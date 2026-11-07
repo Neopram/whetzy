@@ -1,0 +1,19 @@
+{
+  "id": "les220802",
+  "skill_id": "sk220802",
+  "title_es": "Revisiones y despliegue blue-green en Container Apps",
+  "title_en": "Revisions and blue-green deployment in Container Apps",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/container-apps/revisions",
+    "https://learn.microsoft.com/en-us/azure/container-apps/blue-green-deployment"
+  ],
+  "body_es": "Una revisión es una instantánea inmutable de tu container app: cada vez que cambias la sección `properties.template` (imagen, contenedores, reglas de escalado o sufijo de revisión) nace una revisión nueva, mientras que los cambios de `properties.configuration`, como secretos, ingress o etiquetas, se aplican a todas sin crear otra. En modo de revisión única, el tráfico solo se mueve a la nueva cuando está lista. Para controlar tú el reparto, activa el modo `multiple`.\n\nCon ese modo puedes hacer un despliegue blue-green combinando revisiones, pesos de tráfico y etiquetas. La revisión azul (blue) sirve la producción; la verde (green) es una copia con el código nuevo que no recibe tráfico, pero se puede probar en su propia URL de etiqueta, con el formato `app---etiqueta.dominio`. Cuando pasa las pruebas, mueves el peso: blue=0 y green=100. Si aparecen fallos, repites el comando con los pesos invertidos y el tráfico vuelve a la revisión estable, que sigue disponible. En el siguiente ciclo los papeles se intercambian: la verde pasa a ser la estable y la nueva versión se despliega en la azul.\n\nEl ejemplo crea la revisión verde de `album-api`, le pone la etiqueta y le entrega todo el tráfico.",
+  "body_en": "A revision is an immutable snapshot of your container app: every time you change the `properties.template` section (image, containers, scale rules, or revision suffix) a new revision is created, whereas changes to `properties.configuration`, such as secrets, ingress, or labels, apply to all revisions without creating another. In single revision mode, traffic moves to the new revision only once it is ready. To control the split yourself, enable `multiple` mode.\n\nWith that mode you can run a blue-green deployment by combining revisions, traffic weights, and labels. The blue revision serves production; the green one is a copy with the new code that receives no traffic, yet can be tested on its own label URL, which has the form `app---label.domain`. Once it passes testing, you shift the weight: blue=0 and green=100. If problems appear, you run the command again with the weights reversed and traffic returns to the stable revision, which is still available. In the next cycle the roles swap: green becomes the stable one and the new version is deployed to blue.\n\nThe example creates the green revision of `album-api`, labels it, and gives it all the traffic.",
+  "source": "https://learn.microsoft.com/en-us/azure/container-apps/revisions",
+  "language": "shell",
+  "executable": false,
+  "example_code": "az containerapp update --name album-api --resource-group rg-album \\\n  --image myacr.azurecr.io/album-api:7d03fa8 --revision-suffix 7d03fa8\naz containerapp revision label add --name album-api --resource-group rg-album \\\n  --label green --revision album-api--7d03fa8\naz containerapp ingress traffic set --name album-api --resource-group rg-album \\\n  --label-weight blue=0 green=100",
+  "example_output": "{\n  \"traffic\": [\n    {\n      \"revisionName\": \"album-api--b41c9e2\",\n      \"weight\": 0,\n      \"label\": \"blue\"\n    },\n    {\n      \"revisionName\": \"album-api--7d03fa8\",\n      \"weight\": 100,\n      \"label\": \"green\"\n    }\n  ]\n}"
+}

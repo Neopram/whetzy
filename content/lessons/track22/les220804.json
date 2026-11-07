@@ -1,0 +1,26 @@
+{
+  "id": "les220804",
+  "skill_id": "sk220804",
+  "title_es": "Azure Bastion, service endpoints y private endpoints",
+  "title_en": "Azure Bastion, Service Endpoints and Private Endpoints",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
+    "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
+    "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+    "https://learn.microsoft.com/en-us/azure/bastion/design-architecture",
+    "https://learn.microsoft.com/en-us/azure/bastion/bastion-faq",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/vnet-integration-for-azure-services",
+    "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
+    "https://learn.microsoft.com/en-us/azure/private-link/private-link-overview"
+  ],
+  "body_es": "Azure Bastion da RDP/SSH sobre TLS a tus VMs sin que estas tengan IP pública. El nivel Developer es gratuito, pero comparte infraestructura, abre una VM a la vez y no admite peering; para producción se usa un nivel dedicado, que exige una subred llamada AzureBastionSubnet (en la misma red virtual y grupo de recursos que el host, sin otros recursos) y una IP pública Standard estática. Solo Premium permite el despliegue private-only, sin IP pública. No admite UDR en su subred, y una ruta 0.0.0.0/0 inyectada por ExpressRoute o VPN lo rompe.\n\nUn service endpoint extiende la identidad de tu red virtual a un servicio PaaS. Se activa en la subred, el servicio sigue usando su endpoint público y el DNS no cambia, pero el origen del tráfico pasa a ser tu IP privada; por eso las reglas de firewall basadas en IP pública dejan de valer. Se aplica a todas las instancias del servicio y no sirve para tráfico desde on-premises.\n\nUn private endpoint es una interfaz de red con IP privada de tu red virtual que apunta a una instancia concreta del recurso. Alcanza desde peering, VPN o ExpressRoute, exige configurar el DNS (por ejemplo, una zona privada privatelink) y puede requerir aprobación del propietario del recurso. Cada subrecurso necesita su propio endpoint.\n\nRegla práctica: Bastion para administrar VMs; service endpoint para dar a una subred acceso a un servicio PaaS cuando no hay tráfico on-premises; private endpoint cuando necesitas aislar una instancia o llegar desde redes locales.",
+  "body_en": "Azure Bastion provides RDP/SSH over TLS to your VMs without giving them a public IP. The Developer tier is free, but it shares infrastructure, opens one VM at a time and has no peering support; for production you use a dedicated tier, which requires a subnet named AzureBastionSubnet (in the same virtual network and resource group as the host, with no other resources) and a static Standard public IP. Only Premium allows private-only deployment, with no public IP. It doesn't support UDRs on its subnet, and a 0.0.0.0/0 route injected over ExpressRoute or VPN breaks it.\n\nA service endpoint extends your virtual network's identity to a PaaS service. You enable it on the subnet, the service keeps using its public endpoint and DNS doesn't change, but the traffic source becomes your private IP; that's why firewall rules based on public IPs stop working. It applies to all instances of the service and can't serve traffic coming from on-premises.\n\nA private endpoint is a network interface with a private IP from your virtual network that points to one specific resource instance. It is reachable over peering, VPN or ExpressRoute, requires DNS configuration (for example, a privatelink private zone) and may need approval from the resource owner. Each subresource needs its own endpoint.\n\nRule of thumb: Bastion for administering VMs; a service endpoint to give a subnet access to a PaaS service when no on-premises traffic is involved; a private endpoint when you must isolate one instance or reach it from on-premises networks.",
+  "source": "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
+  "language": "shell",
+  "executable": false,
+  "example_code": "az network vnet subnet create --resource-group rg-lab --vnet-name vnet-lab --name AzureBastionSubnet --address-prefixes 10.20.1.0/26\naz network public-ip create --resource-group rg-lab --name pip-bastion-lab --sku Standard --allocation-method Static\naz network bastion create --resource-group rg-lab --name bas-lab --vnet-name vnet-lab --public-ip-address pip-bastion-lab\naz network vnet subnet update --resource-group rg-lab --vnet-name vnet-lab --name snet-app --service-endpoints Microsoft.Storage\naz network nic show-effective-route-table --resource-group rg-lab --name nic-app01",
+  "example_output": "\"nextHopType\": \"VirtualNetworkServiceEndpoint\""
+}

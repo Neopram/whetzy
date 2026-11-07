@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q220601001",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Un equipo asigna una definición con efecto deny sobre una suscripción y alguien despliega una plantilla ARM con un recurso que incumple la regla. ¿Qué resultado obtiene?",
+      "question_en": "A team assigns a definition with the deny effect to a subscription, and someone deploys an ARM template containing a resource that violates the rule. What result do they get?",
+      "options_es": [
+        "Se rechaza con un 403 Forbidden antes de llegar al proveedor de recursos",
+        "El recurso se crea y queda anotado como no conforme en el registro de actividad",
+        "El proveedor procesa la solicitud y luego revierte el recurso",
+        "La solicitud espera en estado pendiente hasta que un administrador la apruebe"
+      ],
+      "options_en": [
+        "The request is rejected with a 403 Forbidden before it reaches the resource provider",
+        "The resource is created and recorded as non-compliant in the activity log",
+        "The resource provider processes the request and later rolls back the created resource",
+        "The request waits in a pending state until an administrator approves it"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con deny, Azure Policy corta la solicitud antes de enviarla al proveedor de recursos y devuelve un 403. Crear el recurso y solo anotarlo es el comportamiento de audit.",
+      "explanation_en": "With deny, Azure Policy stops the request before sending it to the resource provider and returns a 403. Creating the resource and only logging it is what audit does.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny)"
+    },
+    {
+      "id": "q220601002",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Una suscripción tiene dos asignaciones: una definición modify que añade la etiqueta costCenter y otra deny que bloquea recursos sin esa etiqueta. Se despliega un recurso sin la etiqueta. ¿Qué ocurre?",
+      "question_en": "A subscription has two assignments: a modify definition that adds the costCenter tag and a deny definition that blocks resources missing that tag. A resource is deployed without the tag. What happens?",
+      "options_es": [
+        "Se evalúa deny primero y la solicitud se rechaza antes de que modify pueda actuar",
+        "Se crea con la etiqueta, porque modify altera la solicitud antes de evaluar deny",
+        "El recurso se crea sin etiqueta porque modify y deny se anulan entre sí al coincidir",
+        "La solicitud falla con un error de conflicto hasta que se retire una asignación"
+      ],
+      "options_en": [
+        "Deny is evaluated first, so the request is rejected before modify acts",
+        "It is created with the tag, because modify alters the request before deny runs",
+        "The resource is created without the tag because modify and deny cancel each other out",
+        "The request fails with a conflict error until one of the assignments is removed"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Azure Policy evalúa append y modify antes que deny; como alteran la solicitud, el cambio puede evitar que deny llegue a dispararse.",
+      "explanation_en": "Azure Policy evaluates append and modify before deny; since they alter the request, the change can keep deny from triggering.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics)"
+    },
+    {
+      "id": "q220601003",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Una regla de audit compara substring(field('name'), 0, 3) con 'abc' sin comprobar la longitud. Alguien despliega un recurso cuyo nombre tiene solo dos caracteres. ¿Qué pasa con la solicitud?",
+      "question_en": "An audit rule compares substring(field('name'), 0, 3) with 'abc' without checking the length. Someone deploys a resource whose name has only two characters. What happens to the request?",
+      "options_es": [
+        "Se crea y se marca como no conforme porque el nombre no empieza por abc",
+        "Se bloquea, porque el error de la función hace que la evaluación actúe como un deny",
+        "Se omite la regla por no ser aplicable y el recurso se crea sin ningún registro",
+        "Se crea como conforme, porque la función devuelve una cadena vacía y la condición falla"
+      ],
+      "options_en": [
+        "It is created and flagged non-compliant because the name does not start with abc",
+        "It is blocked, because the function error makes the evaluation act as a deny",
+        "The rule is skipped as not applicable, so the resource is created with no record",
+        "It is created as compliant, because the function returns an empty string"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Si una función de plantilla devuelve un error, la evaluación falla y eso equivale a un deny implícito, aunque el efecto declarado sea audit. Se evita con if() y length().",
+      "explanation_en": "If a template function returns an error, the evaluation fails and that is an implicit deny, even though the declared effect is audit. Guard it with if() and length().",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule)"
+    },
+    {
+      "id": "q220601004",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "La identidad administrada de una asignación con efecto modify necesita permisos para actualizar los recursos destino. ¿Qué rol integrado hace falta para concederle esos permisos?",
+      "question_en": "The managed identity of an assignment with the modify effect needs permissions to update the target resources. Which built-in role is needed to grant it those permissions?",
+      "options_es": [
+        "Contributor, porque puede crear y actualizar definiciones y asignaciones de directivas",
+        "User Access Administrator, necesario para dar permisos a la identidad administrada",
+        "Reader, porque tiene acceso a todas las operaciones de lectura de Policy",
+        "Resource Policy Contributor, porque incluye casi todas las operaciones de Policy"
+      ],
+      "options_en": [
+        "Contributor, because it can create and update policy definitions and assignments",
+        "User Access Administrator, required to give permissions to the managed identity",
+        "Reader, because it has access to all of the Policy read operations",
+        "Resource Policy Contributor, because it includes most Policy operations"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El rol que se necesita para dar a la identidad de una asignación modify o deployIfNotExists sus permisos es User Access Administrator. Los otros roles se centran en operaciones de Policy, no en conceder permisos a esa identidad.",
+      "explanation_en": "The role needed to give the identity of a modify or deployIfNotExists assignment its permissions is User Access Administrator. The other roles cover Policy operations, not granting permissions to that identity.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/overview)"
+    },
+    {
+      "id": "q220601005",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Una definición modify usa un alias para activar una propiedad, y su conflictEffect es audit. Una herramienta envía una solicitud con una versión de API donde esa propiedad no es modificable. ¿Qué ocurre?",
+      "question_en": "A modify definition uses an alias to set a property, and its conflictEffect is audit. A tool sends a request with an API version where that property is not modifiable. What happens?",
+      "options_es": [
+        "La solicitud se rechaza con un 403 porque el alias no se puede resolver",
+        "La solicitud pasa y Azure Policy aplica la operación modify con la versión de API más reciente",
+        "La solicitud pasa, pero la operación modify se omite y la propiedad queda sin cambiar",
+        "La definición modify se deshabilita en toda la asignación hasta que se corrija el alias"
+      ],
+      "options_en": [
+        "The request is rejected with a 403 because the alias cannot be resolved",
+        "The request goes through and Azure Policy applies the modify operation using the latest API version",
+        "The request goes through, but the modify operation is skipped and the property stays unchanged",
+        "The modify definition is disabled across the whole assignment until the alias is fixed"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuando la propiedad no es modificable, se usa el conflictEffect: con audit la solicitud continúa y la operación se omite; solo con deny se bloquearía.",
+      "explanation_en": "When the property is not modifiable, the conflictEffect applies: with audit the request continues and the operation is skipped; only deny would block it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-modify)"
+    },
+    {
+      "id": "q220601006",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Una definición deployIfNotExists comprueba el cifrado transparente de bases de datos con una existenceCondition. Se crea una base de datos que ya tiene el cifrado en estado Enabled. ¿Qué hace la directiva?",
+      "question_en": "A deployIfNotExists definition checks transparent encryption on databases using an existenceCondition. A database is created that already has encryption in the Enabled state. What does the policy do?",
+      "options_es": [
+        "No lanza ninguna plantilla, porque el recurso relacionado cumple la existenceCondition",
+        "Rechaza la creación porque el recurso relacionado ya existe antes de la directiva",
+        "Lanza la plantilla de todos modos y sobrescribe el recurso relacionado en modo incremental",
+        "Lanza la plantilla y marca la base de datos como no conforme hasta la siguiente evaluación"
+      ],
+      "options_en": [
+        "It runs no template, since the related resource meets the existenceCondition",
+        "It rejects the creation because the related resource already exists",
+        "It runs the template anyway and overwrites the related resource incrementally",
+        "It runs the template and flags the database non-compliant until the next scan"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El despliegue solo ocurre si no hay recursos relacionados o si la existenceCondition no se cumple. Aquí se cumple, así que no hay nada que desplegar.",
+      "explanation_en": "The deployment only happens when there are no related resources or the existenceCondition is not true. Here it is true, so there is nothing to deploy.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists)"
+    },
+    {
+      "id": "q220601007",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Una suscripción A tiene una asignación deny que solo permite una región, y su grupo de recursos B tiene otra deny que solo permite una región distinta. Nadie logra crear recursos en B. ¿Qué debería hacer el equipo?",
+      "question_en": "Subscription A has a deny assignment that allows only one region, and its resource group B has another deny assignment that allows a different single region. Nobody can create resources in B. What should the team do?",
+      "options_es": [
+        "Subir la prioridad de la asignación del grupo de recursos por encima de la de la suscripción",
+        "Dar a los usuarios el rol Owner para que RBAC prevalezca sobre las directivas",
+        "Esperar a que Azure Policy aplique la asignación del ámbito más específico y descarte la otra",
+        "Revisar las exclusiones de cada asignación, pues el resultado es el más restrictivo"
+      ],
+      "options_en": [
+        "Raise the priority of the resource group assignment above the subscription assignment",
+        "Give users the Owner role so Azure RBAC takes precedence over the policies",
+        "Wait for Azure Policy to apply the assignment at the most specific scope and discard the other",
+        "Review the exclusions on each assignment, since the result is the most restrictive"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cada asignación se evalúa por separado y el resultado es acumulativo y el más restrictivo, así que dos deny en conflicto bloquean todo. Hay que ajustar las exclusiones.",
+      "explanation_en": "Each assignment is evaluated separately and the result is cumulative and most restrictive, so two conflicting denies block everything. The exclusions need adjusting.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics)"
+    },
+    {
+      "id": "q220601008",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Un equipo asigna una iniciativa con una definición de efecto audit que aún no quiere ver en el cumplimiento, y no puede modificar la definición. ¿Qué configuración de la asignación resuelve esto?",
+      "question_en": "A team assigns an initiative containing a definition with the audit effect that it does not yet want to see in compliance results, and it cannot edit the definition. Which assignment configuration solves this?",
+      "options_es": [
+        "Cambiar la definitionVersion a una versión anterior de la iniciativa asignada",
+        "Un resourceSelector de tipo resourceType que deje fuera los tipos de esa definición",
+        "Un override policyEffect con valor disabled para esa definición por su referenceId",
+        "Una exención que marque como conforme todos los recursos evaluados por la definición"
+      ],
+      "options_en": [
+        "Changing definitionVersion to an earlier version of the initiative",
+        "A resourceType resource selector that leaves out the types that definition covers",
+        "A policyEffect override set to disabled for that definition by reference ID",
+        "An exemption that marks all the resources evaluated by the definition as compliant"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los overrides cambian el efecto de una definición desde la asignación, sin tocar la definición; con un selector policyDefinitionReferenceId se limita a una sola.",
+      "explanation_en": "Overrides change a definition's effect from the assignment without touching the definition; a policyDefinitionReferenceId selector limits it to a single one.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure)"
+    },
+    {
+      "id": "q220601009",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Un equipo quiere asignar una definición nueva a una suscripción, pero evaluarla primero solo en dos regiones y ampliar después el alcance sin crear otra asignación. ¿Qué propiedad de la asignación usa?",
+      "question_en": "A team wants to assign a new definition to a subscription but evaluate it in only two regions at first, then widen the reach without creating another assignment. Which assignment property does it use?",
+      "options_es": [
+        "overrides con kind definitionVersion y un selector distinto por cada región evaluada",
+        "notScopes con las regiones restantes, retirando una cada vez que se amplíe",
+        "resourceSelectors con un selector resourceLocation, ampliando después su lista in",
+        "enforcementMode en DoNotEnforce en cada región hasta la siguiente fase"
+      ],
+      "options_en": [
+        "overrides with kind definitionVersion and one selector for each evaluated region",
+        "notScopes listing the remaining regions, removing one each time it widens",
+        "resourceSelectors with a resourceLocation selector, widening its in list later",
+        "enforcementMode set to DoNotEnforce in each region until the next phase"
+      ],
+      "correct_index": 2,
+      "explanation_es": "resourceSelectors limita la evaluación a los recursos que cumplen los selectores y permite desplegar de forma gradual; basta con actualizar la lista de ubicaciones.",
+      "explanation_en": "resourceSelectors limits evaluation to resources that match the selectors and supports gradual rollout; updating the list of locations is enough to widen it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure)"
+    },
+    {
+      "id": "q220601010",
+      "type": "multiple_choice",
+      "skill_id": "sk220601",
+      "question_es": "Un equipo escribe una política que exige una etiqueta, pero en los resultados aparecen como no conformes subrecursos como Microsoft.Network/routeTables/routes, que no admiten etiquetas. ¿Qué debería ajustar en la definición?",
+      "question_en": "A team writes a policy that requires a tag, but the results show sub-resources such as Microsoft.Network/routeTables/routes as non-compliant even though they cannot be tagged. What should it adjust in the definition?",
+      "options_es": [
+        "Cambiar el efecto a append para que los subrecursos hereden la etiqueta del padre",
+        "Añadir un parámetro allowedValues con los tipos que admiten etiquetas",
+        "Establecer el mode en all para que Azure Policy ignore los tipos sin etiquetas",
+        "Establecer el mode en indexed para evaluar solo los tipos con etiquetas"
+      ],
+      "options_en": [
+        "Change the effect to append so sub-resources inherit the tag from their parent",
+        "Add an allowedValues parameter listing the types that can be tagged",
+        "Set the mode to all so Azure Policy ignores the types that have no tags",
+        "Set the mode to indexed so only types with tags and location are evaluated"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El modo indexed solo evalúa tipos que admiten etiquetas y ubicación, y evita que los demás aparezcan como no conformes. El modo all los evaluaría todos.",
+      "explanation_en": "The indexed mode evaluates only types that support tags and location, and keeps the rest from showing up as non-compliant. The all mode would evaluate them all.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-basics)"
+    },
+    {
+      "id": "q220602001",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Un equipo quiere registrar el centro de coste en una etiqueta aplicada al grupo de administración de su área para que todas las suscripciones hijas la muestren. ¿Qué ocurre?",
+      "question_en": "A team wants to record the cost center in a tag applied to the management group of their area so that every child subscription shows it. What happens?",
+      "options_es": [
+        "Se aplica sin problema y Resource Manager la propaga a todas las suscripciones y recursos situados por debajo del grupo",
+        "No es posible: los grupos de administración no pueden recibir etiquetas, a diferencia de recursos y suscripciones",
+        "Solo se acepta si quien la aplica tiene asignado el rol Tag Contributor en el ámbito del grupo de administración",
+        "Se acepta, aunque únicamente aparece en los informes de costes y no en las consultas sobre los recursos del grupo"
+      ],
+      "options_en": [
+        "It applies without trouble and Resource Manager propagates it to every subscription and resource below the group",
+        "It isn't possible: management groups can't take tags, unlike resources, resource groups and subscriptions",
+        "It is only accepted if whoever applies it holds the Tag Contributor role at the management group scope",
+        "It is accepted, but it only appears in cost reports and not in queries over the resources in the group"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las etiquetas pueden ir en recursos, grupos de recursos y suscripciones, pero no en grupos de administración.",
+      "explanation_en": "Tags can be set on resources, resource groups and subscriptions, but not on management groups.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602002",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Una aplicación lee desde una etiqueta llamada `api-key` la clave de acceso a un servicio externo para no guardarla en el código. ¿Por qué es mala idea?",
+      "question_en": "An application reads the access key for an external service from a tag named `api-key` so it doesn't have to store it in code. Why is that a bad idea?",
+      "options_es": [
+        "Azure cifra los valores de etiqueta, de modo que cualquier lectura por la API devuelve un hash que la aplicación no puede interpretar ni usar",
+        "Los valores de etiqueta solo los puede leer el propietario de la suscripción, por lo que la aplicación recibiría un error de acceso al consultarlos",
+        "Las etiquetas son texto plano y el valor puede quedar expuesto en informes de costes, historiales de despliegue y plantillas exportadas",
+        "Azure rechaza en la validación los valores de etiqueta con aspecto de credencial y el despliegue que los contiene termina con error"
+      ],
+      "options_en": [
+        "Azure encrypts tag values, so any read through the API returns a hash that the app cannot use",
+        "Tag values can only be read by the subscription owner, so the application would get an access error when querying them",
+        "Tags are plain text, so the value can be exposed in cost reports, deployment histories and exported templates",
+        "Azure rejects tag values that look like credentials during validation, and the deployment containing them ends in error"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los valores de etiqueta son texto plano y se filtran por informes, historiales y plantillas exportadas; no deben contener datos sensibles.",
+      "explanation_en": "Tag values are plain text and leak through reports, histories and exported templates, so they must not hold sensitive data.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602003",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Un recurso tiene la etiqueta `CostCenter`. Un script de automatización ejecuta una actualización con el nombre `COSTCENTER` y un valor nuevo. ¿Qué hace Azure?",
+      "question_en": "A resource has a tag named `CostCenter`. An automation script runs an update using the name `COSTCENTER` and a new value. What does Azure do?",
+      "options_es": [
+        "Actualiza la etiqueta existente, porque en las operaciones el nombre no distingue entre mayúsculas y minúsculas",
+        "Falla con un error de conflicto, porque el nombre debe coincidir exactamente con la grafía con la que se creó la etiqueta",
+        "Sustituye todas las etiquetas del recurso, porque una grafía distinta del nombre se interpreta como un reinicio del conjunto",
+        "Crea una segunda etiqueta distinta, porque Resource Manager compara los nombres carácter por carácter"
+      ],
+      "options_en": [
+        "It updates the tag already in place, because tag names are matched without regard to case in operations",
+        "It fails with a conflict error, because the name must match exactly the spelling used when the tag was created",
+        "It replaces every tag on the resource, because a different spelling of the name is read as a reset of the set",
+        "It creates a second, separate tag, because Resource Manager compares tag names character by character"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los nombres de etiqueta no distinguen mayúsculas en las operaciones, así que la actualización recae sobre la etiqueta ya existente.",
+      "explanation_en": "Tag names are case-insensitive in operations, so the update lands on the tag that already exists.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602004",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Una auditora debe etiquetar recursos de varias suscripciones con Azure PowerShell, pero no debe tener acceso a los propios recursos. ¿Qué rol encaja mejor?",
+      "question_en": "An auditor must tag resources across several subscriptions using Azure PowerShell, but must not have access to the resources themselves. Which role fits best?",
+      "options_es": [
+        "Reader en cada suscripción, que permite consultar los recursos y modificar también sus etiquetas",
+        "Contributor en cada suscripción, porque es el único rol capaz de aplicar etiquetas a cualquier recurso de ese ámbito",
+        "Tag Contributor, porque da escritura sobre Microsoft.Resources/tags y permite etiquetar sin acceder al recurso",
+        "Virtual Machine Contributor, que concede escritura sobre recursos de cualquier proveedor de Azure"
+      ],
+      "options_en": [
+        "Reader on each subscription, which lets you view the resources and also modify their tags",
+        "Contributor on each subscription, because it is the only role able to apply tags to any resource in that scope",
+        "Tag Contributor, because it has write on Microsoft.Resources/tags and allows tagging without resource access",
+        "Virtual Machine Contributor, which grants write on resources from any Azure resource provider"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Tag Contributor tiene escritura sobre Microsoft.Resources/tags, lo que permite etiquetar sin tener acceso al recurso; Contributor sí da acceso al recurso.",
+      "explanation_en": "Tag Contributor has write on Microsoft.Resources/tags, which allows tagging without access to the resource; Contributor does give access to it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602005",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Finanzas quiere saber a qué centro de coste pertenece cada línea de consumo de varias máquinas virtuales etiquetadas. ¿Dónde puede ver las etiquetas?",
+      "question_en": "Finance wants to know which cost center each usage line of several tagged virtual machines belongs to. Where can it see the tags?",
+      "options_es": [
+        "En el informe de Azure Advisor, que adjunta las etiquetas de cada recurso a sus recomendaciones de ahorro de coste y rendimiento",
+        "En la hoja de propiedades del grupo de recursos, que resume las etiquetas de todos sus recursos y el consumo asociado a cada una",
+        "En el registro de actividad de la suscripción, donde cada evento de consumo incluye las etiquetas del recurso afectado",
+        "En el archivo de uso descargado del Azure portal, en la columna Tags de los servicios que admiten etiquetas con facturación"
+      ],
+      "options_en": [
+        "In the Azure Advisor report, which adds each resource's tags to its cost-saving recommendations",
+        "In the resource group properties blade, which summarizes the tags of all its resources and the usage tied to each",
+        "In the subscription activity log, where each usage event includes the tags of the affected resource",
+        "In the usage file downloaded from the portal, in the Tags column of services that support tags with billing"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El archivo de uso descargado del portal muestra las etiquetas en la columna Tags de los servicios que las admiten con facturación.",
+      "explanation_en": "The usage file downloaded from the portal shows tags in the Tags column for services that support tags with billing.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602006",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Un equipo quiere ver en Cost Management los costes agrupados por el host pool de Azure Virtual Desktop, sin recurrir a filtros. ¿Qué debe hacer?",
+      "question_en": "A team wants to see Cost Management costs grouped by their Azure Virtual Desktop host pool, without using filters. What should they do?",
+      "options_es": [
+        "Etiquetar los recursos con cm-resource-parent y poner como valor el nombre del grupo de recursos del host pool",
+        "Etiquetar los recursos con Environment usando como valor el nombre del host pool, la clave con la que Cost Management agrupa",
+        "Etiquetar el grupo de recursos del host pool y esperar a que los recursos que contiene hereden la etiqueta",
+        "Etiquetar los recursos con cm-resource-parent y poner como valor el id de recurso del host pool de Azure Virtual Desktop"
+      ],
+      "options_en": [
+        "Tag the resources with cm-resource-parent and set the value to the name of the resource group that contains the host pool",
+        "Tag the resources with Environment using the host pool name as the value, which is the key Cost Management groups by",
+        "Tag the host pool's resource group and wait for the resources it contains to inherit that tag",
+        "Tag the resources with cm-resource-parent and set the value to the resource ID of the Azure Virtual Desktop host pool"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La etiqueta cm-resource-parent con el id de recurso del host pool permite agrupar los costes por él sin filtros.",
+      "explanation_en": "The cm-resource-parent tag with the host pool's resource ID groups costs by it without filters.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602007",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Un recurso necesita almacenar más pares nombre-valor de etiqueta de los que admite el límite por recurso. ¿Cómo se resuelve?",
+      "question_en": "A resource needs to store more tag name-value pairs than the per-resource limit allows. How is it solved?",
+      "options_es": [
+        "Repetir el mismo nombre con distinta grafía de mayúsculas, ya que cada variante cuenta como una etiqueta aparte",
+        "Agrupar varios valores en una cadena JSON y usar esa cadena como valor de una única etiqueta del recurso",
+        "Aplicar los pares sobrantes al grupo de recursos para que el recurso los reciba por herencia automática",
+        "Mover el recurso a otro grupo de recursos, porque el límite se cuenta sobre el conjunto de cada grupo"
+      ],
+      "options_en": [
+        "Repeat the same name with different casing, since each variant counts as a separate tag on the resource",
+        "Pack several values into a JSON string and use it as the value of one single tag on the resource",
+        "Apply the extra pairs to the resource group so the resource accumulates them through inheritance",
+        "Move the resource to another resource group, because the limit is counted over each whole group"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una cadena JSON como valor de una sola etiqueta permite acumular muchos valores sin superar el máximo de pares.",
+      "explanation_en": "A JSON string as the value of a single tag lets you hold many values without exceeding the pair maximum.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602008",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Una canalización de despliegue falla al crear la etiqueta `team/owner` con el valor `platform`. ¿Cuál es la causa?",
+      "question_en": "A deployment pipeline fails when creating the tag `team/owner` with the value `platform`. What is the cause?",
+      "options_es": [
+        "El nombre supera la longitud máxima admitida y debe acortarse antes de aplicarlo al recurso",
+        "Los nombres de etiqueta solo admiten letras minúsculas y dígitos, y team/owner incumple esa norma",
+        "El nombre incluye una barra diagonal, carácter que Azure no admite en los nombres de etiqueta",
+        "La barra queda reservada a los valores de etiqueta de las suscripciones y no se admite en recursos"
+      ],
+      "options_en": [
+        "The name exceeds the maximum length and must be shortened before applying it to the resource",
+        "Tag names only accept lowercase letters and digits, and team/owner breaks that rule",
+        "The name contains a forward slash, a character Azure doesn't allow in tag names anywhere",
+        "The slash is reserved for subscription tag values and isn't accepted on resources"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La barra / es uno de los caracteres prohibidos en los nombres de etiqueta, junto con <, >, %, &, \\ y ?.",
+      "explanation_en": "The slash / is one of the characters forbidden in tag names, along with <, >, %, &, \\ and ?.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220602009",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Tras ejecutar `az vm generalize` sobre una máquina virtual de plantilla, un script intenta añadirle una etiqueta de propietario. ¿Qué ocurre?",
+      "question_en": "After running `az vm generalize` on a template virtual machine, a script tries to add an owner tag to it. What happens?",
+      "options_es": [
+        "Azure rechaza la operación, porque una máquina virtual marcada como generalizada no admite añadirle etiquetas",
+        "La operación termina bien solo si la máquina virtual está en ejecución en el momento de aplicar la etiqueta",
+        "La etiqueta se aplica, pero se pierde cuando después se captura una imagen a partir de esa máquina virtual",
+        "La operación termina bien solo si el script se ejecuta con el rol Virtual Machine Contributor sobre esa máquina"
+      ],
+      "options_en": [
+        "Azure rejects the operation, since a generalized virtual machine doesn't accept new tags being added",
+        "The operation succeeds only if the virtual machine is running at the moment the tag is applied",
+        "The tag is applied, but it is lost when an image is captured from that virtual machine afterwards",
+        "The operation succeeds only if the script runs with the Virtual Machine Contributor role on that machine"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Una VM marcada como generalizada no admite que se le añadan etiquetas.",
+      "explanation_en": "A VM marked as generalized doesn't accept new tags.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-support)"
+    },
+    {
+      "id": "q220602010",
+      "type": "multiple_choice",
+      "skill_id": "sk220602",
+      "question_es": "Un administrador intenta cambiar las etiquetas de un IP group desde el Azure portal y la operación falla. ¿Cómo puede actualizarlas?",
+      "question_en": "An administrator tries to change the tags of an IP group in the Azure portal and the operation fails. How can they update them?",
+      "options_es": [
+        "Repitiendo la operación con el rol Tag Contributor, que sí soporta PATCH en este tipo de recurso",
+        "Con el comando de actualización propio del recurso, como az network ip-group update, que no usa PATCH",
+        "Eliminando y recreando el IP group, porque en este tipo de recurso las etiquetas solo se fijan al crearlo",
+        "Aplicando la etiqueta al grupo de recursos para que el IP group la reciba en la siguiente evaluación"
+      ],
+      "options_en": [
+        "Repeating the operation with the Tag Contributor role, which does support PATCH on this type",
+        "With the resource's own update command, such as az network ip-group update, not via PATCH",
+        "Deleting and recreating the IP group, because for this type tags can only be set at creation",
+        "Applying the tag to the resource group so the IP group gets it on the next pass"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los IP Groups no admiten PATCH, así que el portal no puede actualizar sus etiquetas; se usa el comando de actualización del recurso.",
+      "explanation_en": "IP Groups don't support PATCH, so the portal can't update their tags; the resource's update command is used instead.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)"
+    },
+    {
+      "id": "q220603001",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un equipo crea un presupuesto sobre un grupo de administración cuyas suscripciones se facturan en monedas distintas. ¿Qué riesgo corre?",
+      "question_en": "A team creates a budget on a management group whose subscriptions are billed in different currencies. What risk does it take?",
+      "options_es": [
+        "La evaluación multimoneda no se admite, así que podrían perderse algunas alertas del propio presupuesto",
+        "Cost Management normaliza los importes a una sola moneda antes de evaluar, y las alertas se emiten igual",
+        "El portal rechaza el presupuesto al crearlo y obliga a definir uno distinto por cada moneda presente",
+        "Solo se envían alertas por la suscripción cuya moneda coincide con la del propietario del grupo raíz"
+      ],
+      "options_en": [
+        "Multi-currency evaluation isn't supported, so some of the budget's alerts might never be delivered",
+        "Cost Management normalizes the amounts to a single currency before evaluating, so alerts fire as usual",
+        "The portal rejects the budget on creation and forces a separate one for each currency that is present",
+        "Alerts are sent only for the subscription whose currency matches that of the root group's owner"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Para evaluar presupuestos, todas las suscripciones del ámbito deben usar una única moneda. Con varias monedas no hay evaluación válida y se pueden perder alertas.",
+      "explanation_en": "Budget evaluation requires every subscription in the scope to use one currency. With several currencies the evaluation isn't supported, and alerts can be missed.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)"
+    },
+    {
+      "id": "q220603002",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un equipo crea un presupuesto trimestral con un importe fijo para todo el trimestre. ¿Cómo lo trata Cost Management?",
+      "question_en": "A team creates a quarterly budget with one fixed amount for the whole quarter. How does Cost Management treat it?",
+      "options_es": [
+        "Aplica todo el importe al primer mes del trimestre y deja los dos meses siguientes sin presupuesto asignado",
+        "Lo convierte en un presupuesto anual dividido entre doce meses y lo evalúa una sola vez por trimestre",
+        "Reparte el importe en proporción al gasto real de cada mes y lo reajusta tras cada evaluación",
+        "Funciona como uno mensual: el importe del trimestre se reparte a partes iguales entre sus tres meses"
+      ],
+      "options_en": [
+        "It applies the whole amount to the first month of the quarter and leaves the next two months unbudgeted",
+        "It turns it into an annual budget split across twelve months and evaluates it only once per quarter",
+        "It spreads the amount in proportion to each month's actual spending and readjusts it after each evaluation",
+        "It works like a monthly one: the quarter's amount is split evenly across the three months of the quarter"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un presupuesto trimestral se comporta como uno mensual; la diferencia es que su importe se divide a partes iguales entre los tres meses del trimestre.",
+      "explanation_en": "A quarterly budget behaves like a monthly one; the difference is that its amount is divided evenly among the three months of the quarter.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)"
+    },
+    {
+      "id": "q220603003",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un equipo FinOps define un presupuesto sobre un grupo de administración y quiere que dispare un action group con automatización. Según la documentación de Cost Management, ¿qué ocurre?",
+      "question_en": "A FinOps team defines a budget on a management group and wants it to trigger an action group that runs automation. According to the Cost Management documentation, what happens?",
+      "options_es": [
+        "Es posible, pero el action group debe tener activado el esquema de alerta común o no se invocará",
+        "No es posible: los action groups solo se admiten en presupuestos de suscripción y de grupo de recursos",
+        "Es posible solo si el grupo de administración pertenece a un Enterprise Agreement; en otro caso la llamada falla",
+        "Es posible, pero ese action group solo envía correos; webhooks y Azure Functions exigen un ámbito de facturación"
+      ],
+      "options_en": [
+        "It works, but the action group must have the common alert schema enabled or the budget won't invoke it",
+        "It isn't possible: action groups are only supported on subscription-level and resource group budgets",
+        "It works only if the management group belongs to an Enterprise Agreement; otherwise the call fails",
+        "It works, but that action group can only send emails; webhooks and Azure Functions need a billing scope"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los action groups solo se admiten en los ámbitos de suscripción y de grupo de recursos, así que la automatización debe colgar de presupuestos creados ahí.",
+      "explanation_en": "Action groups are only supported for subscription and resource group scopes, so the automation has to hang off budgets created there.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)"
+    },
+    {
+      "id": "q220603004",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un ingeniero descartó una alerta de presupuesto en Cost alerts, pero luego comprueba que sí requería una acción manual. ¿Qué puede hacer?",
+      "question_en": "An engineer dismissed a budget alert on the Cost alerts page, but later finds that it did need manual action. What can the engineer do?",
+      "options_es": [
+        "Crear de nuevo el presupuesto, porque una alerta descartada se elimina y ya no puede recuperarse",
+        "Exportar la alerta a CSV y reimportarla desde la página Cost alerts con el estado marcado como activo",
+        "Esperar a la siguiente evaluación del presupuesto, que la reactivará sola sin intervención del usuario",
+        "Abrir los detalles de la alerta descartada y reactivarla para que vuelva a estar en estado activo"
+      ],
+      "options_en": [
+        "Create the budget again, because a dismissed alert is deleted and can no longer be recovered",
+        "Export the alert to CSV and reimport it from the Cost alerts page with its status set to active",
+        "Wait for the budget's next evaluation, which will reactivate it on its own without user intervention",
+        "Open the dismissed alert's details and reactivate it so that it goes back to the active status"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una alerta descartada conserva sus detalles; desde ellos se puede reactivar cuando hace falta una acción manual.",
+      "explanation_en": "A dismissed alert keeps its details page, and from there it can be reactivated when manual action is needed.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-mgt-alerts-monitor-usage-spending)"
+    },
+    {
+      "id": "q220603005",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un equipo de plataforma quiere alimentar con código su herramienta de estimaciones con los precios unitarios públicos de todos los servicios de Azure. ¿Qué debería usar?",
+      "question_en": "A platform team wants to feed its estimating tool, from code, with the public per-unit prices of all Azure services. What should it use?",
+      "options_es": [
+        "La Cost Details API, que genera y descarga el detalle sin agregar de los cargos facturados en una cuenta",
+        "La Exports API, que programa envíos periódicos a Azure Storage de los datos de facturación de la propia cuenta",
+        "La Azure Retail Prices API, de donde sale el precio unitario que muestra la calculadora de precios de Azure",
+        "La Consumption Usage Details API, que devuelve conjuntos pequeños de datos de uso sin pasar por Azure Storage"
+      ],
+      "options_en": [
+        "The Cost Details API, which generates and downloads unaggregated detail of the charges billed to an account",
+        "The Exports API, which schedules recurring deliveries to Azure Storage of the account's own billing data",
+        "The Azure Retail Prices API, the source of the per-unit prices that the Azure pricing calculator displays",
+        "The Consumption Usage Details API, which returns small usage datasets without using Azure Storage"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El precio unitario de la calculadora procede de la Azure Retail Prices API, pensada para consultar esa información de precios por programa. Las otras tres APIs devuelven datos de facturación o uso de una cuenta, no precios públicos.",
+      "explanation_en": "The calculator's per-unit pricing comes from the Azure Retail Prices API, which is meant for accessing that pricing information programmatically. The other three APIs return an account's billing or usage data, not public prices.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator)"
+    },
+    {
+      "id": "q220603006",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un analista ve en Cost Analysis gasto de un grupo de recursos eliminado la semana pasada, aunque ya no aparece en Azure Resource Manager. ¿Qué lo explica?",
+      "question_en": "An analyst sees spending in Cost Analysis for a resource group that was deleted last week, although it no longer appears in Azure Resource Manager. What explains it?",
+      "options_es": [
+        "Cost Management sincroniza el inventario una vez al mes, así que el grupo sigue listado hasta el siguiente cierre contable",
+        "Los grupos eliminados se archivan y Cost Management los trata como activos hasta que un administrador los purga",
+        "Los datos de coste se basan en registros pasados e incluyen recursos y grupos ya detenidos, cancelados o eliminados",
+        "Cost Analysis lee el inventario actual de Azure Resource Graph, que conserva los recursos eliminados un tiempo"
+      ],
+      "options_en": [
+        "Cost Management syncs its inventory once a month, so the group stays listed until the next month close",
+        "Deleted groups are archived and Cost Management treats them as active until an administrator purges them",
+        "Cost data is based on past records and includes resources and groups that were already stopped or deleted",
+        "Cost Analysis reads the current inventory from Azure Resource Graph, which keeps deleted resources for a while"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cost Management se apoya en registros históricos de uso, por eso incluye recursos y grupos eliminados que Resource Manager ya no muestra.",
+      "explanation_en": "Cost Management relies on historical usage records, so it includes deleted resources and groups that Resource Manager no longer shows.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-cost-mgt-data)"
+    },
+    {
+      "id": "q220603007",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un analista compara el total de Cost Analysis con lo que devuelve la Query API para el mismo periodo y ve diferencias de céntimos. ¿Cuál es la causa?",
+      "question_en": "An analyst compares the Cost Analysis total with what the Query API returns for the same period and sees differences of a few cents. What is the cause?",
+      "options_es": [
+        "La Query API redondea siempre al céntimo hacia arriba, mientras que Cost Analysis trunca los decimales sobrantes",
+        "El portal redondea cada cargo antes de agregarlo, mientras que la Query API suma los importes con todos sus decimales",
+        "La Query API aplica los impuestos y créditos del periodo, que Cost Analysis deja fuera de sus totales por completo",
+        "El portal redondea solo al mostrar los valores, mientras que la Query API devuelve todos los importes sin redondear"
+      ],
+      "options_en": [
+        "The Query API always rounds up to the next cent, while Cost Analysis truncates the leftover decimals",
+        "The portal rounds each charge before aggregating it, while the Query API adds up amounts with all their decimals",
+        "The Query API applies the period's taxes and credits, which Cost Analysis leaves out of its totals entirely",
+        "The portal rounds only when displaying values, while the Query API returns the exact amounts, unrounded"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El redondeo ocurre solo al mostrar valores en el portal, no al procesar ni agregar; la Query API y los archivos de datos no redondean.",
+      "explanation_en": "Rounding happens only when values are shown in the portal, not during processing or aggregation; the Query API and data files don't round.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-cost-mgt-data)"
+    },
+    {
+      "id": "q220603008",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Un equipo acepta la recomendación de Advisor de pasar una VM de producción a un tamaño menor. ¿Qué debe planificar?",
+      "question_en": "A team accepts an Advisor recommendation to move a production VM to a smaller size. What should it plan for?",
+      "options_es": [
+        "Hacerlo en caliente sin interrupción, porque el cambio de tamaño se aplica sobre la VM sin reiniciarla",
+        "Programar el cambio fuera del horario laboral, porque la VM en ejecución tendrá que reiniciarse al redimensionarla",
+        "Esperar a que Advisor aplique el cambio por sí mismo durante la siguiente ventana de mantenimiento de la suscripción",
+        "Liberar antes las reservas de esa VM, ya que cambiar de tamaño invalida la reserva y anula su descuento"
+      ],
+      "options_en": [
+        "Do it live with no interruption, because the resize is applied to the VM without restarting it",
+        "Schedule the change outside business hours, because the running VM will have to restart when it is resized",
+        "Wait for Advisor to apply the change by itself during the subscription's next maintenance window",
+        "Release that VM's reservations first, since changing size invalidates the reservation and voids its discount"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Redimensionar obliga a reiniciar una VM en ejecución, por eso se recomienda hacerlo fuera del horario laboral si es de producción.",
+      "explanation_en": "Resizing forces a running VM to restart, which is why production VMs should be resized after business hours.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-opt-recommendations)"
+    },
+    {
+      "id": "q220603009",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Una directora ve el total de Potential yearly savings en Advisor y presupuesta ese ahorro completo pasando todas esas VM a tamaños menores. ¿Qué falla en su plan?",
+      "question_en": "A director sees the Potential yearly savings total in Advisor and budgets that full saving by moving all those VMs to smaller sizes. What is wrong with the plan?",
+      "options_es": [
+        "Que ese total equivale a apagar o eliminar las VM por completo; redimensionar ahorra, pero no esa cifra",
+        "Que el total ya descuenta el coste de reiniciar las VM, por lo que el ahorro real sería todavía menor",
+        "Que el total solo se consigue con reservas de tres años, no con cambios de tamaño de las VM infrautilizadas",
+        "Que el total solo cuenta VM que Advisor ha eliminado ya, así que aún no hay ahorro que presupuestar"
+      ],
+      "options_en": [
+        "That the total equals shutting down or removing the VMs; resizing saves, but not the full figure",
+        "That the total already deducts the cost of restarting the VMs, so the real saving would be even lower",
+        "That the total is only reached with three-year reservations, not by resizing the underused VMs",
+        "That the total only counts VMs that Advisor has already deleted, so no saving is left to budget"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El total es lo que se ahorraría al apagar o eliminar la VM. Redimensionar probablemente ahorra, pero no la cifra completa.",
+      "explanation_en": "The total is what you would save by shutting down or removing the VM. Resizing will probably save money, but not the full figure.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-opt-recommendations)"
+    },
+    {
+      "id": "q220603010",
+      "type": "multiple_choice",
+      "skill_id": "sk220603",
+      "question_es": "Una empresa con Microsoft Customer Agreement quiere agrupar sus suscripciones en grupos de administración para analizar juntos sus costes. Según la documentación, ¿qué limitación encuentra?",
+      "question_en": "A company on a Microsoft Customer Agreement wants to group its subscriptions in management groups to analyze their costs together. According to the documentation, what limitation does it hit?",
+      "options_es": [
+        "Cost Management no los admite en suscripciones MCA, así que debe recurrir a los ámbitos de facturación",
+        "Solo puede usarlos si antes activa la herencia de etiquetas en el grupo de administración raíz del tenant",
+        "Funcionan, pero en cuentas MCA la jerarquía queda limitada a un único nivel por debajo del grupo raíz",
+        "En MCA los grupos de administración solo admiten presupuestos, no Cost Analysis ni exportaciones de datos"
+      ],
+      "options_en": [
+        "Cost Management doesn't support them for MCA subscriptions, so you must use billing scopes",
+        "It can use them only after enabling tag inheritance on the tenant's root management group",
+        "They work, but on MCA accounts the hierarchy is limited to a single level below the root group",
+        "With MCA, management groups only support budgets, not Cost Analysis or data exports"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las funciones de Cost Management no admiten grupos de administración para suscripciones MCA; hay que usar ámbitos de facturación como el perfil de facturación.",
+      "explanation_en": "Cost Management features don't support management groups for MCA subscriptions; billing scopes such as the billing profile are needed.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-work-scopes)"
+    },
+    {
+      "id": "q220604001",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Una empresa quiere mover una cuenta de almacenamiento a una suscripción asociada a otro tenant de Microsoft Entra ID. ¿Cómo debe proceder?",
+      "question_en": "A company wants to move a storage account to a subscription associated with a different Microsoft Entra ID tenant. How should it proceed?",
+      "options_es": [
+        "Mover el recurso con una identidad administrada que tenga el rol Owner en ambos tenants",
+        "Ejecutar az resource move indicando en --destination-subscription-id la suscripción del otro tenant",
+        "Reconciliar primero los tenants de las dos suscripciones y solo entonces mover el recurso",
+        "Validar con validateMoveResources y confirmar el movimiento cuando la respuesta sea 202"
+      ],
+      "options_en": [
+        "Move the resource using a managed identity that holds the Owner role in both tenants",
+        "Run az resource move and pass the other tenant's subscription in --destination-subscription-id",
+        "Reconcile the tenants of the two subscriptions first, and only then move the resource",
+        "Validate the move with validateMoveResources and confirm it once the response is 202"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un movimiento entre suscripciones exige que ambas pertenezcan al mismo tenant; si no, hay que igualar primero los tenants. Ningún parámetro de la CLI ni un rol alto lo evitan.",
+      "explanation_en": "A cross-subscription move requires both subscriptions to be in the same tenant; if they are not, the tenants must be reconciled first. No CLI parameter or powerful role bypasses that.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604002",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Mientras una máquina virtual se mueve a otro resource group, un técnico intenta cambiarle el tamaño y los usuarios siguen conectados a ella. ¿Qué ocurre?",
+      "question_en": "While a virtual machine is being moved to another resource group, a technician tries to resize it and users are still connected to it. What happens?",
+      "options_es": [
+        "Se aplica el cambio de tamaño, la máquina se reinicia y los usuarios pierden la conexión hasta que termina",
+        "El cambio se pone en cola y se aplica automáticamente en cuanto el movimiento termina con éxito",
+        "Se cancela el movimiento para dejar paso al cambio y la máquina vuelve al grupo de origen",
+        "Se rechaza el cambio porque los grupos están bloqueados, pero la máquina sigue operativa sin interrupción"
+      ],
+      "options_en": [
+        "The resize is applied, the machine restarts and users lose their connection until the move completes",
+        "The change is queued and applied automatically as soon as the move finishes successfully",
+        "The move is cancelled to make room for the change and the machine returns to the source group",
+        "The change is rejected because the groups are locked, but the machine stays up without interruption"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Durante el movimiento se bloquean los grupos de origen y destino, así que no se pueden modificar propiedades como el tamaño. El recurso existente sigue operativo y sin caída.",
+      "explanation_en": "During the move the source and destination groups are locked, so properties such as size can't be modified. The existing resource stays operational with no downtime.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604003",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Un movimiento de varios recursos no termina dentro del plazo máximo que Resource Manager permite porque un resource provider falla. ¿Cuál es el resultado?",
+      "question_en": "A move of several resources doesn't finish within the maximum time Resource Manager allows because a resource provider fails. What is the outcome?",
+      "options_es": [
+        "Se revierte todo el movimiento y todos los recursos, incluidos los que sí se movieron, vuelven al grupo de origen",
+        "Se desbloquean ambos grupos; los recursos ya movidos quedan en el destino y los que fallaron siguen en el origen",
+        "Los recursos movidos quedan en el destino y los grupos siguen bloqueados hasta que alguien reintente el movimiento",
+        "Ambos grupos permanecen bloqueados hasta que un administrador cancele la operación de forma manual"
+      ],
+      "options_en": [
+        "The whole move is rolled back and every resource, including those that did move, returns to the source group",
+        "Both groups are unlocked; moved resources stay in the destination and failed ones remain in the source",
+        "Moved resources stay in the destination and the groups stay locked until someone retries the move",
+        "Both groups stay locked until an administrator cancels the operation manually"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al agotarse el plazo, Resource Manager libera ambos grupos sin revertir nada: lo movido queda en el destino y lo que falló sigue en el origen.",
+      "explanation_en": "When the time runs out, Resource Manager releases both groups without rolling anything back: what moved stays in the destination and what failed stays in the source.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604004",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Un equipo aplica un bloqueo ReadOnly al resource group de destino y después intenta mover recursos hacia él. ¿Qué pasa?",
+      "question_en": "A team applies a ReadOnly lock to the destination resource group and then tries to move resources into it. What happens?",
+      "options_es": [
+        "El movimiento solo falla si el mismo bloqueo existe también en el resource group de origen",
+        "El movimiento se realiza porque los bloqueos solo afectan a recursos individuales y no a los grupos que los contienen",
+        "El movimiento se realiza, pero los recursos llegan al destino marcados como de solo lectura hasta quitar el bloqueo",
+        "El movimiento no puede realizarse mientras exista ese bloqueo de solo lectura en el destino"
+      ],
+      "options_en": [
+        "The move only fails if the same lock also exists on the source resource group",
+        "The move succeeds because locks only affect individual resources and not the groups that contain them",
+        "The move succeeds, but the resources arrive in the destination flagged read-only until the lock is removed",
+        "The move can't be carried out while that read-only lock exists on the destination"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un bloqueo de solo lectura en el origen, el destino o la suscripción impide el movimiento. Hay que quitarlo antes de mover.",
+      "explanation_en": "A read-only lock on the source, destination or subscription blocks the move. It has to be removed before moving.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604005",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Un administrador quiere mover solo la extensión Microsoft.Compute/virtualMachines/extensions de una VM a otro resource group, dejando la máquina donde está. ¿Es posible?",
+      "question_en": "An administrator wants to move only the Microsoft.Compute/virtualMachines/extensions resource of a VM to another resource group, leaving the machine where it is. Is that possible?",
+      "options_es": [
+        "Sí, siempre que incluya en la solicitud el identificador de la extensión y el grupo de destino",
+        "No; es un recurso hijo y solo se mueve junto con su máquina virtual, el recurso principal",
+        "Sí, pero solo después de aplicar a la extensión un bloqueo CanNotDelete que la proteja",
+        "No; las extensiones no admiten ningún movimiento, ni siquiera cuando se mueve su máquina virtual"
+      ],
+      "options_en": [
+        "Yes, as long as the request includes the extension's resource ID and the destination group",
+        "No; it is a child resource and only moves along with its parent, the virtual machine",
+        "Yes, but only after applying a CanNotDelete lock that protects the extension",
+        "No; extensions can't be moved at all, not even when their virtual machine is moved"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los recursos hijos se mueven automáticamente con su padre y no pueden moverse por separado; en la solicitud solo se indica el recurso principal.",
+      "explanation_en": "Child resources move automatically with their parent and can't be moved on their own; the request names only the parent resource.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604006",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Tras mover una aplicación a otro resource group, un panel personalizado del portal y un script de automatización dejan de encontrarla. ¿Cuál es la causa y qué hay que corregir?",
+      "question_en": "After an app is moved to another resource group, a custom portal dashboard and an automation script can no longer find it. What is the cause and what needs fixing?",
+      "options_es": [
+        "Cambió el identificador del recurso; hay que actualizar el panel y el script con el nuevo valor",
+        "Cambió la región del recurso al moverlo; hay que volver a desplegarlo en su región original",
+        "Cambió el nombre del recurso al moverlo; hay que renombrarlo con el nombre original para recuperarlo",
+        "Se perdieron los permisos de lectura al moverlo; hay que asignar de nuevo el rol Reader al panel"
+      ],
+      "options_en": [
+        "The resource ID changed; the dashboard and the script both need to be updated with the new ID",
+        "The resource's region changed in the move; it has to be redeployed to the original region",
+        "The resource name changed during the move; it has to be renamed to the original name to recover it",
+        "Read permissions were lost in the move; the Reader role has to be assigned again to the dashboard"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El identificador incluye la suscripción y el resource group, así que al moverlo cambia. Todo lo que lo referencie, como paneles, scripts o plantillas, debe actualizarse.",
+      "explanation_en": "The ID embeds the subscription and resource group, so it changes on a move. Anything referencing it, such as dashboards, scripts or templates, must be updated.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604007",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Una VM está en rg-compute y sus discos y tarjetas de red en otros dos resource groups. Hay que llevarla a otra suscripción. ¿Qué secuencia sigue el proceso?",
+      "question_en": "A VM sits in rg-compute while its disks and network interfaces are in two other resource groups. It must go to another subscription. What sequence does the process follow?",
+      "options_es": [
+        "Mover solo la VM a la suscripción de destino y luego trasladar cada recurso dependiente en una solicitud independiente",
+        "Mover la VM y dejar que Resource Manager arrastre los dependientes de otros grupos sin incluirlos en la solicitud",
+        "Mover primero cada dependiente a la suscripción de destino y la VM al final, para que encuentre sus recursos",
+        "Reunirlos en un solo grupo, moverlos juntos a la suscripción de destino y, si se quiere, redistribuirlos allí"
+      ],
+      "options_en": [
+        "Move only the VM to the target subscription and then move each dependent in a separate request",
+        "Move the VM and let Resource Manager pull along the dependents from other groups without listing them in the request",
+        "Move each dependent to the target subscription first and the VM last, so it finds its resources",
+        "Gather them in one group, move them together to the target subscription, then optionally redistribute them"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El movimiento entre suscripciones tiene tres pasos: consolidar dependientes en un grupo, mover todo junto y, opcionalmente, redistribuir en destino.",
+      "explanation_en": "A cross-subscription move has three steps: consolidate dependents into one group, move everything together and, optionally, redistribute at the destination.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604008",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Antes de una ventana de cambio, un equipo quiere saber si un conjunto de recursos se puede mover, sin moverlos realmente. ¿Qué usa con az CLI?",
+      "question_en": "Ahead of a change window, a team wants to know whether a set of resources can be moved without actually moving them. What does it use with the az CLI?",
+      "options_es": [
+        "az resource invoke-action con la acción validateMoveResources sobre el resource group de origen",
+        "az resource move --ids con el parámetro --dry-run sobre los recursos que se quieren probar",
+        "az group move con el parámetro --validate-only indicando el grupo de origen y el de destino",
+        "az resource show con --query provisioningState para confirmar que todos los recursos pueden moverse"
+      ],
+      "options_en": [
+        "az resource invoke-action with the validateMoveResources action against the source group",
+        "az resource move --ids with the --dry-run parameter on the resources to be tested",
+        "az group move with the --validate-only parameter naming the source and destination groups",
+        "az resource show with --query provisioningState to confirm that all the resources can be moved"
+      ],
+      "correct_index": 0,
+      "explanation_es": "validateMoveResources modela el movimiento sin ejecutarlo; si pasa, la CLI muestra {} Finished .. y, si falla, devuelve un mensaje con el motivo.",
+      "explanation_en": "validateMoveResources models the move without performing it; if it passes the CLI prints {} Finished .., and if it fails it returns a message explaining why.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604009",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Un movimiento falla con MoveCannotProceedWithResourcesNotInSucceededState. El grupo de origen tiene una virtual network y una VM de otro grupo que la usa no está en estado Succeeded, aunque no se mueve. ¿Cómo se explica?",
+      "question_en": "A move fails with MoveCannotProceedWithResourcesNotInSucceededState. The source group contains a virtual network, and a VM in another group that uses it isn't in the Succeeded state, though it isn't being moved. How is this explained?",
+      "options_es": [
+        "Se revisan los dependientes de la red, estén o no en el movimiento, y uno que no está Succeeded bloquea",
+        "Solo se revisan los recursos de la solicitud, así que el error indica que algún recurso movido está dañado",
+        "El estado de la VM es irrelevante; basta reintentar con la validación desactivada para que continúe",
+        "La red virtual no puede estar en el grupo de origen y hay que eliminarla antes de repetir la solicitud"
+      ],
+      "options_en": [
+        "Every resource depending on the network is checked, moved or not; one not Succeeded blocks the move",
+        "Only the resources in the request are checked, so the error means some resource being moved is damaged",
+        "The VM's state is irrelevant; retrying with validation turned off is enough to proceed",
+        "The virtual network can't be in the source group and must be deleted before repeating the move"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si el grupo de origen o destino contiene una virtual network, se comprueba el estado de todos sus dependientes directos e indirectos. La salida es mover a un grupo sin red o abrir soporte.",
+      "explanation_en": "If the source or destination group holds a virtual network, the state of all its direct and indirect dependents is checked. The way out is to move to a group without a network or contact support.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    },
+    {
+      "id": "q220604010",
+      "type": "multiple_choice",
+      "skill_id": "sk220604",
+      "question_es": "Un equipo quiere llevar un resource group completo, con sus tags, asignaciones de roles y políticas, a otra suscripción del mismo tenant. ¿Qué es posible?",
+      "question_en": "A team wants to take an entire resource group, with its tags, role assignments and policies, to another subscription in the same tenant. What is possible?",
+      "options_es": [
+        "Mover el grupo con az group move; sus tags, asignaciones de roles y políticas viajan con él y se conservan en la nueva suscripción",
+        "Mover el grupo con az group move y recrear solo las asignaciones de roles, porque tags y políticas se conservan en el destino",
+        "El grupo no se puede mover; se mueven sus recursos a un grupo de otra suscripción y tags, roles y políticas se reaplican a mano",
+        "Ninguna parte del contenido puede cambiar de suscripción, de modo que hay que recrear todos los recursos desde cero en el destino"
+      ],
+      "options_en": [
+        "Move the group with az group move; its tags, role assignments and policies travel with it and are kept in the new subscription",
+        "Move the group with az group move and recreate only the role assignments, since tags and policies are kept at the destination group",
+        "The group can't be moved; its resources go to a group in another subscription, and tags, roles and policies are reapplied by hand",
+        "No part of the content can change subscription, so every resource must be recreated from scratch at the destination"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un resource group no cambia de suscripción, pero sus recursos sí pueden ir a otro grupo de otra suscripción. Tags, roles y políticas no se transfieren solos.",
+      "explanation_en": "A resource group can't change subscription, but its resources can go to a group in another subscription. Tags, role assignments and policies don't transfer on their own.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription)"
+    }
+  ]
+}
