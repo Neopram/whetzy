@@ -217,3 +217,46 @@ describe('46.4: pares de los ficheros que dejaron theme/tokens.css', () => {
     expect(ratio(t['--le-editor-loading-text'], t['--le-editor-loading-bg'])).toBeGreaterThanOrEqual(4.5)
   })
 })
+
+/**
+ * 53.13 b: StatusChip. Su fondo es un porcentaje del propio color del texto
+ * sobre la superficie (`color-mix(… currentColor N %, transparent)`), y eso
+ * baja el contraste justo donde el texto es más claro que su tinte. El e2e
+ * `axe-rutas` lo cazó el 2026-11-07 en tema claro (`--le-brand-text` y
+ * `--le-band-developing`, 4,27:1 sobre su tinte); esta guarda lo ve en segundos.
+ * Lee del CSS tanto el token de cada estado como el porcentaje del tinte, y
+ * comprueba las dos superficies de cada tema.
+ */
+describe('53.13 b: StatusChip, texto sobre su propio tinte', () => {
+  const css = readFileSync(join(RAIZ, 'src/components/common/StatusChip.module.css'), 'utf8')
+  const ESTADOS = ['success', 'progress', 'warning', 'error', 'info']
+  const porcentaje = Number(css.match(/background:\s*color-mix\(in srgb,\s*currentColor\s+(\d+)%/)?.[1])
+  const tokenDe = (estado: string) =>
+    css.match(new RegExp(`\\.${estado}\\s*\\{\\s*color:\\s*var\\((--le-[\\w-]+)\\)`))?.[1]
+
+  /** Mezcla sRGB como `color-mix(in srgb, fg p%, bg)`. */
+  function mezcla(fg: string, bg: string, p: number): string {
+    const c = (h: string) => { const n = parseInt(h.replace('#', '').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
+    const [f, b] = [c(fg), c(bg)]
+    return '#' + f.map((v, i) => Math.round(v * p + b[i] * (1 - p)).toString(16).padStart(2, '0')).join('')
+  }
+
+  it('el CSS declara un tinte en porcentaje y un token por estado', () => {
+    expect(porcentaje).toBeGreaterThan(0)
+    for (const e of ESTADOS) expect(tokenDe(e), `estado ${e}`).toBeDefined()
+  })
+
+  for (const [tema, t] of [['oscuro', tokens()], ['claro', tokensClaro()]] as const) {
+    for (const estado of ESTADOS) {
+      it(`${estado} se lee sobre su tinte en el tema ${tema} (≥ 4,5:1)`, () => {
+        const token = tokenDe(estado) as string
+        const fg = t[token]
+        expect(fg, `${token} tiene que ser un color hexadecimal en el tema ${tema}`).toBeDefined()
+        for (const base of ['--le-bg', '--le-surface']) {
+          const fondo = mezcla(fg, t[base], porcentaje / 100)
+          expect(ratio(fg, fondo), `${token} sobre su tinte encima de ${base}`).toBeGreaterThanOrEqual(4.5)
+        }
+      })
+    }
+  }
+})
