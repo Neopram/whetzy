@@ -1,0 +1,230 @@
+{
+  "questions": [
+    {
+      "id": "q060505001",
+      "skill_id": "sk060505",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Ejecutas DBSCAN y casi todos los puntos salen etiquetados como `-1`. ¿Qué ajuste de `eps` es el más probable que lo arregle?",
+      "question_en": "You run DBSCAN and almost every point comes back labeled `-1`. Which adjustment to `eps` is the most likely fix?",
+      "options_es": [
+        "Bajar `eps` para que cada vecindad contenga solo los puntos más cercanos",
+        "Subir `eps`: con un valor demasiado pequeño casi todo queda como ruido",
+        "Dejar `eps` en su valor inicial, porque sirve para cualquier conjunto y distancia",
+        "Subir `min_samples` para que menos puntos tengan que ser densos"
+      ],
+      "options_en": [
+        "Lower `eps` so each neighborhood holds only the closest points",
+        "Raise `eps`: with a value that is too small almost everything is noise",
+        "Keep `eps` at its starting value, since it suits any dataset and distance",
+        "Raise `min_samples` so fewer points have to qualify as dense"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `eps` demasiado pequeño, la mayoría de los datos no se agrupa y se etiqueta `-1` (ruido). Bajarlo empeora el problema, y subir `min_samples` exige aún más densidad.",
+      "explanation_en": "With `eps` too small, most data is not clustered and is labeled `-1` (noise). Lowering it makes things worse, and raising `min_samples` demands even more density.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060505002",
+      "skill_id": "sk060505",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un conjunto grande y ruidoso de lecturas de sensores produce muchos clústeres diminutos y espurios. ¿Qué parámetro conviene aumentar?",
+      "question_en": "A large, noisy set of sensor readings yields many tiny, spurious clusters. Which parameter is the one to increase?",
+      "options_es": [
+        "`eps`, que fija cuántos clústeres devuelve el algoritmo al terminar",
+        "`n_clusters`, que impone el número final de grupos que se buscan",
+        "`metric`, que reescala todas las distancias según el tamaño del conjunto de datos",
+        "`min_samples`, que gobierna cuánto ruido tolera el algoritmo en los datos"
+      ],
+      "options_en": [
+        "`eps`, which sets how many clusters the algorithm returns at the end",
+        "`n_clusters`, which imposes the final number of groups to look for",
+        "`metric`, which rescales every distance according to the data size",
+        "`min_samples`, which governs how much noise the algorithm tolerates"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`min_samples` controla sobre todo la tolerancia al ruido; en datos grandes y ruidosos puede convenir aumentarlo. DBSCAN no recibe un número de clústeres.",
+      "explanation_en": "`min_samples` mainly controls tolerance to noise; on large, noisy data it may be desirable to increase it. DBSCAN does not take a number of clusters.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060505003",
+      "skill_id": "sk060505",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Barajas las filas de tu conjunto de datos y vuelves a ejecutar DBSCAN con los mismos parámetros. ¿Qué puede cambiar legítimamente?",
+      "question_en": "You shuffle the rows of your dataset and rerun DBSCAN with the same parameters. What can legitimately change?",
+      "options_es": [
+        "Qué puntos son muestras núcleo, ya que el recuento de vecinos de cada punto depende de la fila en que aparece",
+        "El clúster de toda muestra núcleo, porque cada núcleo se asigna al primer clúster generado en la pasada",
+        "Solo el número de clústeres hallados, ya que cada reordenación modifica cuántas zonas densas se detectan",
+        "Los números de las etiquetas y el clúster de una muestra no núcleo que está a menos de `eps` de dos clústeres"
+      ],
+      "options_en": [
+        "Which points are core samples, since the neighbor count of each point depends on the row where it appears",
+        "The cluster of every core sample, because each core is assigned to the first cluster generated in the pass",
+        "Only the number of clusters found, since each reordering changes how many dense areas get detected",
+        "The label numbers and the cluster of a non-core sample that lies within `eps` of cores from two clusters"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las muestras núcleo siempre acaban en los mismos clústeres, pero los números de etiqueta dependen del orden y una muestra no núcleo a menos de `eps` de núcleos de clústeres distintos va al que se genera primero.",
+      "explanation_en": "Core samples always end up in the same clusters, but label numbers depend on the order, and a non-core sample within `eps` of core samples from different clusters goes to whichever is generated first.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060505004",
+      "skill_id": "sk060505",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un equipo agrupa una matriz dispersa enorme; no se pueden usar kd-trees ni ball-trees y la ejecución agota la memoria. ¿Qué alternativa evita la matriz completa de n² valores?",
+      "question_en": "A team clusters a huge sparse matrix; kd-trees and ball-trees cannot be used and the run exhausts memory. Which alternative avoids the full n² matrix?",
+      "options_es": [
+        "Precalcular un grafo disperso de vecinos por radio y usarlo con `metric='precomputed'`",
+        "Subir `eps` hasta que la matriz de distancias se reduzca a un único clúster enorme",
+        "Usar un `min_samples` mayor que el número de muestras para que no se construya ninguna matriz",
+        "Convertir los datos a un array denso para que pueda usarse el kd-tree sin problemas"
+      ],
+      "options_en": [
+        "Precompute a sparse radius neighborhood graph and use `metric='precomputed'`",
+        "Raise `eps` until the distance matrix shrinks down to a single huge cluster",
+        "Use a `min_samples` larger than the number of samples so that no matrix is ever built",
+        "Convert the data to a dense array so the kd-tree can be used without trouble"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un grafo disperso de vecinos por radio (las entradas ausentes se tratan como fuera de `eps`) se calcula con poca memoria y se pasa a DBSCAN con `metric='precomputed'`.",
+      "explanation_en": "A sparse radius neighborhood graph (missing entries are treated as beyond `eps`) can be computed memory-efficiently and passed to DBSCAN with `metric='precomputed'`.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060505005",
+      "skill_id": "sk060505",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Una muestra que no es núcleo nunca puede pertenecer a un clúster.",
+      "question_en": "A sample that is not a core sample can never belong to a cluster.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: las muestras no núcleo vecinas de un núcleo pertenecen al clúster, en sus márgenes. Solo es ruido lo que no es núcleo y está lejos de todo núcleo.",
+      "explanation_en": "False: non-core samples that neighbor a core sample belong to the cluster, on its fringes. Only what is non-core and far from every core sample is noise.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q060505006",
+      "skill_id": "sk060505",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si comprimes un conjunto de datos eliminando duplicados exactos, puedes ajustar DBSCAN pasando un `___` para cada representante.",
+      "question_en": "If you compress a dataset by removing exact duplicates, you can still fit DBSCAN by passing a `___` for each representative.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "sample_weight",
+      "correct_answer_en": "sample_weight",
+      "explanation_es": "Tras comprimir los datos quedan pocos representantes; `sample_weight` indica cuántos puntos originales representa cada uno al ajustar DBSCAN.",
+      "explanation_en": "After compressing, few representatives remain; `sample_weight` tells DBSCAN how many original points each one stands for when fitting.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q060505007",
+      "skill_id": "sk060505",
+      "type": "code_output",
+      "difficulty_tier": "easy",
+      "question_es": "Sin árboles de índices, DBSCAN construye una matriz completa de n² valores en coma flotante. ¿Qué imprime este cálculo de su tamaño en bytes?\n\n```python\nn = 20000\nprint(n ** 2 * 8)\n```",
+      "question_en": "Without tree indexes, DBSCAN builds a full matrix of n² floating-point values. What does this calculation of its size in bytes print?\n\n```python\nn = 20000\nprint(n ** 2 * 8)\n```",
+      "options_es": [
+        "3200000000",
+        "400000000",
+        "1600000000",
+        "320000000"
+      ],
+      "options_en": [
+        "3200000000",
+        "400000000",
+        "1600000000",
+        "320000000"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "n² = 400 millones de valores; a 8 bytes cada uno son 3 200 millones de bytes (unos 3,2 GB).",
+      "explanation_en": "n² = 400 million values; at 8 bytes each that is 3,200 million bytes (about 3.2 GB).",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 35000
+    },
+    {
+      "id": "q060505ex001",
+      "skill_id": "sk060505",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "easy",
+      "question_es": "Rellena el hueco para contar los vecinos del punto `1.0`: las otras muestras a distancia como máximo `eps`.\n\n```python\npts = [0.0, 0.5, 1.0, 1.4, 5.0]\neps = 1.0\np = 1.0\nn = sum(1 for q in pts if q != p and abs(q - p) <= ___)\nprint(n)\n```",
+      "question_en": "Fill in the blank to count the neighbors of the point `1.0`: the other samples at distance at most `eps`.\n\n```python\npts = [0.0, 0.5, 1.0, 1.4, 5.0]\neps = 1.0\np = 1.0\nn = sum(1 for q in pts if q != p and abs(q - p) <= ___)\nprint(n)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "Los vecinos de `1.0` a distancia ≤ 1.0 son `0.0`, `0.5` y `1.4`; `5.0` queda fuera. Total: 3.",
+      "explanation_en": "The neighbors of `1.0` within distance ≤ 1.0 are `0.0`, `0.5` and `1.4`; `5.0` is outside. Total: 3.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060505ex002",
+      "skill_id": "sk060505",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un punto es núcleo si tiene al menos un cierto número de **otras** muestras a distancia `eps`. Rellena ese mínimo para que el programa imprima los índices de los núcleos `[1, 2]`.\n\n```python\npts = [0, 1, 2, 3, 10]\neps = 1.5\ncore = []\nfor i, p in enumerate(pts):\n    others = sum(1 for j, q in enumerate(pts) if j != i and abs(p - q) <= eps)\n    if others >= ___:\n        core.append(i)\nprint(core)\n```",
+      "question_en": "A point is a core sample if it has at least some number of **other** samples within distance `eps`. Fill in that minimum so the program prints the core indices `[1, 2]`.\n\n```python\npts = [0, 1, 2, 3, 10]\neps = 1.5\ncore = []\nfor i, p in enumerate(pts):\n    others = sum(1 for j, q in enumerate(pts) if j != i and abs(p - q) <= eps)\n    if others >= ___:\n        core.append(i)\nprint(core)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2]",
+      "correct_answer_en": "[1, 2]",
+      "explanation_es": "Contando solo a los vecinos (sin el propio punto), `1` y `2` tienen 2 vecinos a distancia ≤ 1,5; `0` y `3` solo 1 y `10` ninguno. Con 2 los núcleos son los índices 1 y 2; con 1 serían también 0 y 3.",
+      "explanation_en": "Counting only the neighbors (not the point itself), `1` and `2` have 2 neighbors within distance ≤ 1.5; `0` and `3` have only 1 and `10` none. With 2 the core samples are indices 1 and 2; with 1, 0 and 3 would be core too.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060505ex003",
+      "skill_id": "sk060505",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el mínimo de vecinos (otras muestras a distancia `eps`) que hace núcleo a un punto para que solo se forme **un** clúster y el resto sea ruido (`-1`).\n\n```python\npts = [0, 1, 2, 6, 7, 20]\neps = 1.5\nn = len(pts)\nnb = [[j for j in range(n) if j != i and abs(pts[i] - pts[j]) <= eps] for i in range(n)]\ncore = {i for i in range(n) if len(nb[i]) >= ___}\nlabels = [-1] * n\nc = 0\nfor i in range(n):\n    if i in core and labels[i] == -1:\n        stack = [i]\n        labels[i] = c\n        while stack:\n            k = stack.pop()\n            for j in nb[k]:\n                if labels[j] == -1:\n                    labels[j] = c\n                    if j in core:\n                        stack.append(j)\n        c += 1\nprint(labels)\n```",
+      "question_en": "Fill in the minimum number of neighbors (other samples within distance `eps`) that makes a point a core sample so that only **one** cluster forms and the rest is noise (`-1`).\n\n```python\npts = [0, 1, 2, 6, 7, 20]\neps = 1.5\nn = len(pts)\nnb = [[j for j in range(n) if j != i and abs(pts[i] - pts[j]) <= eps] for i in range(n)]\ncore = {i for i in range(n) if len(nb[i]) >= ___}\nlabels = [-1] * n\nc = 0\nfor i in range(n):\n    if i in core and labels[i] == -1:\n        stack = [i]\n        labels[i] = c\n        while stack:\n            k = stack.pop()\n            for j in nb[k]:\n                if labels[j] == -1:\n                    labels[j] = c\n                    if j in core:\n                        stack.append(j)\n        c += 1\nprint(labels)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[0, 0, 0, -1, -1, -1]",
+      "correct_answer_en": "[0, 0, 0, -1, -1, -1]",
+      "explanation_es": "Los vecinos son `[1, 2, 1, 1, 1, 0]`. Con mínimo 2 solo el índice 1 es núcleo: arrastra a 0 y 2 a su clúster, y 6 y 7 quedan como ruido. Con 1 serían núcleo todos menos el último y saldrían dos clústeres.",
+      "explanation_en": "The neighbor counts are `[1, 2, 1, 1, 1, 0]`. With a minimum of 2 only index 1 is a core sample: it pulls 0 and 2 into its cluster, and 6 and 7 stay as noise. With 1, all but the last would be core and two clusters would form.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html",
+      "expected_time_ms": 45000
+    }
+  ]
+}

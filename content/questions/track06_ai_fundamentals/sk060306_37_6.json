@@ -1,0 +1,230 @@
+{
+  "questions": [
+    {
+      "id": "q060306001",
+      "skill_id": "sk060306",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En scikit-learn, ¿qué significa pasar a `param_grid` una lista con dos diccionarios?",
+      "question_en": "In scikit-learn, what does it mean to pass `param_grid` a list containing two dictionaries?",
+      "options_es": [
+        "Se mezclan las claves de ambos diccionarios en un único producto cartesiano",
+        "Solo se usa el primer diccionario y el segundo queda como reserva",
+        "Se fusionan los diccionarios y la última clave repetida sobrescribe a la anterior",
+        "Se exploran dos rejillas distintas, cada una con sus propias combinaciones"
+      ],
+      "options_en": [
+        "The keys of both dictionaries are mixed into one single Cartesian product",
+        "Only the first dictionary is used and the second one is kept as a backup",
+        "The dictionaries are merged and the last repeated key overwrites the earlier one",
+        "Two separate grids are explored, each with its own combinations of values"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada diccionario define una rejilla independiente; así se evita combinar, por ejemplo, `gamma` con un kernel lineal que no lo usa.",
+      "explanation_en": "Each dictionary defines an independent grid; this avoids combining, for example, `gamma` with a linear kernel that does not use it.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060306002",
+      "skill_id": "sk060306",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un equipo añade tres parámetros que no influyen en el rendimiento a una `RandomizedSearchCV` con un presupuesto fijo. ¿Qué efecto tiene?",
+      "question_en": "A team adds three parameters that do not influence performance to a `RandomizedSearchCV` with a fixed budget. What is the effect?",
+      "options_es": [
+        "El coste sigue fijado por `n_iter` y la eficiencia no baja, pues el presupuesto no varía",
+        "El coste se multiplica por el tamaño de las listas nuevas, porque cada valor se prueba otra vez",
+        "La búsqueda falla, ya que los parámetros irrelevantes no pasan la validación cruzada",
+        "El presupuesto se reparte entre más parámetros y cada uno recibe menos candidatos"
+      ],
+      "options_en": [
+        "The cost stays set by `n_iter` and efficiency does not drop, as the set budget is fixed in advance",
+        "The cost is multiplied by the size of the new lists, because every one of the values is tried once more",
+        "The search fails, since irrelevant parameters cannot pass the cross-validation step properly",
+        "The budget is split among more parameters and each one receives fewer sampled candidates"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El número de candidatos lo fija `n_iter`, no el número de parámetros; en una rejilla, en cambio, cada lista nueva multiplica el coste.",
+      "explanation_en": "The number of candidates is set by `n_iter`, not by the number of parameters; in a grid, by contrast, every new list multiplies the cost.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060306003",
+      "skill_id": "sk060306",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una búsqueda usa `scoring=['accuracy', 'f1']`. ¿Cómo se elige qué conjunto de hiperparámetros se reajusta como `best_estimator_`?",
+      "question_en": "A search uses `scoring=['accuracy', 'f1']`. How do you choose which hyperparameter set is refit as `best_estimator_`?",
+      "options_es": [
+        "Se promedian las dos métricas y `refit` se deja en `None` para que decida solo",
+        "Se fija `refit=True`, que elige la métrica con el valor medio más alto",
+        "Se ejecuta la búsqueda dos veces, una por métrica, y se compara a mano",
+        "Se indica `refit='f1'`, el nombre de la métrica que decide `best_params_`"
+      ],
+      "options_en": [
+        "The two metrics are averaged and `refit` is left as `None` so it decides alone",
+        "`refit=True` is set, which picks the metric with the highest mean value",
+        "The search is run twice, once per metric, and the results are compared by hand",
+        "`refit='f1'` is given, the name of the metric that decides `best_params_`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con varias métricas, `refit` debe ser el nombre de una de ellas (o `False` si no se quiere reajustar); dejarlo en `None` da error.",
+      "explanation_en": "With several metrics, `refit` must be the name of one of them (or `False` to skip refitting); leaving it as `None` raises an error.",
+      "source": "scikit-learn User Guide, Tips for parameter search: https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060306004",
+      "skill_id": "sk060306",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un detector de fraude tiene un 1 % de casos positivos y la búsqueda usa la puntuación por defecto. ¿Qué conviene hacer?",
+      "question_en": "A fraud detector has 1% positive cases and the search uses the default score. What is advisable?",
+      "options_es": [
+        "Cambiar a `scoring='r2'`, porque es la métrica que mejor mide el acierto en problemas de clasificación",
+        "Pasar otro `scoring`, como `'f1'`, porque con clases desbalanceadas la exactitud a menudo no informa",
+        "Subir `cv` hasta 50 pliegues para que la exactitud media refleje mejor a la clase minoritaria rara",
+        "Usar `HalvingGridSearchCV`, que corrige el desbalance al descartar los candidatos peores antes"
+      ],
+      "options_en": [
+        "Switch to `scoring='r2'`, because it is the metric that best measures success in classification problems",
+        "Pass another `scoring`, such as `'f1'`, because with unbalanced classes accuracy is often uninformative",
+        "Raise `cv` to 50 folds so that the mean accuracy better reflects the rare minority class in the data",
+        "Use `HalvingGridSearchCV`, which corrects the imbalance by discarding the weakest candidates early on"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un modelo que predice siempre la clase mayoritaria ya logra un 99 % de exactitud; `scoring` permite elegir una métrica más reveladora.",
+      "explanation_en": "A model that always predicts the majority class already reaches 99% accuracy; `scoring` lets you pick a more revealing metric.",
+      "source": "scikit-learn User Guide, Tips for parameter search: https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060306005",
+      "skill_id": "sk060306",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `HalvingGridSearchCV` es una alternativa a `GridSearchCV` que puede encontrar una buena combinación de parámetros mucho más rápido.",
+      "question_en": "True or false: `HalvingGridSearchCV` is a counterpart of `GridSearchCV` that can be much faster at finding a good parameter combination.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero: las versiones de reducción sucesiva (`HalvingGridSearchCV` y `HalvingRandomSearchCV`) acortan el tiempo para hallar una buena combinación.",
+      "explanation_en": "True: the successive halving versions (`HalvingGridSearchCV` and `HalvingRandomSearchCV`) can cut the time needed to find a good combination.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q060306006",
+      "skill_id": "sk060306",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para expresar de forma continua los valores espaciados en escala logarítmica [1, 10, 100], se usa `___(1, 100)` de `scipy.stats`.",
+      "question_en": "To express the log-spaced values [1, 10, 100] as a continuous variable, you use `___(1, 100)` from `scipy.stats`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "loguniform",
+      "correct_answer_en": "loguniform",
+      "explanation_es": "`loguniform` es la versión continua de un parámetro espaciado logarítmicamente, y permite que subir `n_iter` afine la búsqueda.",
+      "explanation_en": "`loguniform` is the continuous version of a log-spaced parameter, and lets raising `n_iter` refine the search.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q060306007",
+      "skill_id": "sk060306",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Una rejilla se escribe como lista de dos diccionarios (kernel lineal; kernel RBF con `gamma`). Si alguien la fusionara por error en un único diccionario, ¿cuántos candidatos de más evaluaría? ¿Qué imprime?\n```python\nfrom itertools import product\ngrids = [\n    {\"kernel\": [\"linear\"], \"C\": [1, 10, 100, 1000]},\n    {\"kernel\": [\"rbf\"], \"C\": [1, 10, 100, 1000], \"gamma\": [0.001, 0.0001]},\n]\nas_list = sum(len(list(product(*g.values()))) for g in grids)\nmerged = {\"kernel\": [\"linear\", \"rbf\"], \"C\": [1, 10, 100, 1000], \"gamma\": [0.001, 0.0001]}\nas_one = len(list(product(*merged.values())))\nprint(as_one - as_list)\n```",
+      "question_en": "A grid is written as a list of two dictionaries (linear kernel; RBF kernel with `gamma`). If someone merged it by mistake into a single dictionary, how many extra candidates would be evaluated? What does it print?\n```python\nfrom itertools import product\ngrids = [\n    {\"kernel\": [\"linear\"], \"C\": [1, 10, 100, 1000]},\n    {\"kernel\": [\"rbf\"], \"C\": [1, 10, 100, 1000], \"gamma\": [0.001, 0.0001]},\n]\nas_list = sum(len(list(product(*g.values()))) for g in grids)\nmerged = {\"kernel\": [\"linear\", \"rbf\"], \"C\": [1, 10, 100, 1000], \"gamma\": [0.001, 0.0001]}\nas_one = len(list(product(*merged.values())))\nprint(as_one - as_list)\n```",
+      "options_es": [
+        "8",
+        "4",
+        "12",
+        "16"
+      ],
+      "options_en": [
+        "8",
+        "4",
+        "12",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Dos rejillas dan 4 + 4×2 = 12 candidatos; el diccionario único da 2×4×2 = 16, es decir 4 de más (el kernel lineal con `gamma`, que no se pedía).",
+      "explanation_en": "Two grids give 4 + 4×2 = 12 candidates; the single dictionary gives 2×4×2 = 16, that is 4 extra (linear kernel combined with `gamma`, which was not requested).",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 35000
+    },
+    {
+      "id": "q060306ex001",
+      "skill_id": "sk060306",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "easy",
+      "question_es": "Los parámetros de estimadores anidados se nombran `<estimador>__<param>`. Completa el programa para hallar la profundidad máxima de anidamiento. ¿Qué imprime?\n```python\nnames = [\"select__k\", \"model__estimator__max_depth\", \"model__n_estimators\"]\ndepth = max(len(k.___(\"__\")) - 1 for k in names)\nprint(depth)\n```",
+      "question_en": "Nested-estimator parameters are named `<estimator>__<param>`. Complete the program to find the maximum nesting depth. What does it print?\n```python\nnames = [\"select__k\", \"model__estimator__max_depth\", \"model__n_estimators\"]\ndepth = max(len(k.___(\"__\")) - 1 for k in names)\nprint(depth)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "`split(\"__\")` separa los niveles: `model__estimator__max_depth` da 3 trozos, es decir 2 niveles de anidamiento.",
+      "explanation_en": "`split(\"__\")` separates the levels: `model__estimator__max_depth` gives 3 pieces, i.e. 2 levels of nesting.",
+      "source": "scikit-learn User Guide, Tips for parameter search: https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060306ex002",
+      "skill_id": "sk060306",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Una búsqueda en rejilla entrena un modelo por cada combinación y por cada partición de validación cruzada. Rellena `cv` para que el programa imprima 36 ajustes en total con esta rejilla de `C`, `kernel` y `class_weight`.\n\n```python\nfrom itertools import product\nspace = [[1, 10, 100], ['linear', 'rbf'], ['balanced', None]]\ncv = ___\ncombinations = len(list(product(*space)))\nprint(combinations * cv)\n```",
+      "question_en": "A grid search trains one model per combination and per cross-validation fold. Fill in `cv` so the program prints 36 fits in total for this grid of `C`, `kernel` and `class_weight`.\n\n```python\nfrom itertools import product\nspace = [[1, 10, 100], ['linear', 'rbf'], ['balanced', None]]\ncv = ___\ncombinations = len(list(product(*space)))\nprint(combinations * cv)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "36",
+      "correct_answer_en": "36",
+      "explanation_es": "La rejilla tiene 3 × 2 × 2 = 12 combinaciones; con `cv = 3` particiones hay 12 × 3 = 36 ajustes (sin contar el reajuste final).",
+      "explanation_en": "The grid has 3 × 2 × 2 = 12 combinations; with `cv = 3` folds there are 12 × 3 = 36 fits (not counting the final refit).",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060306ex003",
+      "skill_id": "sk060306",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "En una variable log-uniforme entre `lo` y `hi` (como `loguniform(1, 100)`), la probabilidad de caer por debajo de 10 es una razón de logaritmos; en una uniforme, una razón lineal. Completa el programa. ¿Qué imprime?\n```python\nimport math\nlo, hi = 1, 100\nfrac_log = (math.log(10) - math.log(lo)) / (math.log(___) - math.log(lo))\nfrac_lin = (10 - lo) / (hi - lo)\nprint(round(frac_log, 2), round(frac_lin, 2))\n```",
+      "question_en": "For a log-uniform variable between `lo` and `hi` (like `loguniform(1, 100)`), the probability of falling below 10 is a ratio of logarithms; for a uniform one, a linear ratio. Complete the program. What does it print?\n```python\nimport math\nlo, hi = 1, 100\nfrac_log = (math.log(10) - math.log(lo)) / (math.log(___) - math.log(lo))\nfrac_lin = (10 - lo) / (hi - lo)\nprint(round(frac_log, 2), round(frac_lin, 2))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.5 0.09",
+      "correct_answer_en": "0.5 0.09",
+      "explanation_es": "Log-uniforme: log(10)/log(100) = 0,5; uniforme: 9/99 ≈ 0,09. La escala logarítmica reparte los candidatos por órdenes de magnitud.",
+      "explanation_en": "Log-uniform: log(10)/log(100) = 0.5; uniform: 9/99 ≈ 0.09. The log scale spreads candidates across orders of magnitude.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html",
+      "expected_time_ms": 45000
+    }
+  ]
+}

@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 TIEMPO = {"mcq": 25000, "true_false": 15000, "fill_blank": 30000, "code_output": 35000, "fill_blank_exec": 45000}
-SALT = "t06"
+SALT = "t06x428"
 
 
 def mover(q: dict) -> None:
