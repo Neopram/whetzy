@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q270801_001",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Quieres que MongoDB borre solo las sesiones antiguas mediante un índice TTL. ¿Qué tipo de valor debe tener el campo indexado para que el documento pueda expirar?",
+      "question_en": "You want MongoDB to remove old session documents on its own through a TTL index. What kind of value must the indexed field hold for a document to be able to expire?",
+      "options_es": [
+        "Un ObjectId generado en el momento de insertar",
+        "Un valor de tipo fecha, o un array con valores fecha",
+        "Una cadena de texto con la fecha en formato ISO",
+        "Un número entero con los segundos de vida que le quedan"
+      ],
+      "options_en": [
+        "An ObjectId generated at the moment of insertion",
+        "A value of the date type, or an array of date values",
+        "A text string with the date written in ISO format",
+        "An integer counting the seconds of life it has remaining"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El campo indexado debe contener una fecha o un array de fechas. Una cadena, un entero o un ObjectId no sirven como referencia de expiración.",
+      "explanation_en": "The indexed field has to hold a date or an array of dates. A string, an integer or an ObjectId cannot serve as the expiration reference.",
+      "source": "TTL Indexes — https://www.mongodb.com/docs/manual/core/index-ttl/"
+    },
+    {
+      "id": "q270801_002",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Un índice TTL cubre el campo array `avisos`, y un documento guarda en él dos fechas, una de enero y otra de junio. ¿Qué fecha usa MongoDB para decidir cuándo expira el documento?",
+      "question_en": "A TTL index covers the array field `notices`, and one document stores two dates in it, one in January and one in June. Which date does MongoDB use to decide when the document expires?",
+      "options_es": [
+        "La media aritmética de ambas fechas del array",
+        "La de enero, por ser la más antigua de las dos",
+        "La de junio, por ser la más reciente de las dos",
+        "La de inserción del documento en la colección"
+      ],
+      "options_en": [
+        "The arithmetic mean of both dates in the array",
+        "The January one, since it is the earlier of the two",
+        "The June one, since it is the later of the two",
+        "The date the document was inserted in the collection"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cuando el array tiene varias fechas, MongoDB toma la más temprana para calcular el umbral de expiración.",
+      "explanation_en": "When the array holds several dates, MongoDB takes the earliest one to compute the expiration threshold.",
+      "source": "TTL Indexes — https://www.mongodb.com/docs/manual/core/index-ttl/"
+    },
+    {
+      "id": "q270801_003",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Un documento acaba de superar su tiempo de vida bajo un índice TTL. ¿Qué cabe esperar sobre su eliminación?",
+      "question_en": "A document has just passed its time to live under a TTL index. What should you expect about its removal?",
+      "options_es": [
+        "Puede seguir en la colección un tiempo tras haber vencido",
+        "Queda oculto a las consultas hasta reiniciar el servidor",
+        "Se borra cuando una consulta posterior lo encuentra caducado",
+        "Desaparece en el mismo instante en que vence su plazo"
+      ],
+      "options_en": [
+        "It can stay in the collection for a while after expiring",
+        "It is hidden from queries until the server is restarted",
+        "It is removed when a later query happens to find it stale",
+        "It vanishes at the exact moment its deadline is reached"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un proceso en segundo plano, que se ejecuta cada cierto tiempo, hace el borrado; por eso un documento vencido puede seguir presente un tiempo, más aún si el servidor está cargado.",
+      "explanation_en": "A background task that runs at intervals does the deletion, so an expired document can remain for a while, even longer when the server is busy.",
+      "source": "TTL Indexes — https://www.mongodb.com/docs/manual/core/index-ttl/"
+    },
+    {
+      "id": "q270801_004",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Un índice TTL tiene un plazo largo y decides acortar `expireAfterSeconds` con `collMod`. ¿Qué efecto hay que vigilar?",
+      "question_en": "A TTL index has a long lifetime and you decide to shorten `expireAfterSeconds` with `collMod`. Which effect should you watch for?",
+      "options_es": [
+        "MongoDB convierte ese índice en uno compuesto de forma automática",
+        "Los documentos existentes dejan de ser aptos para expirar",
+        "El índice se reconstruye entero y bloquea toda la colección",
+        "Muchos documentos pueden vencer de golpe y saturar de borrados"
+      ],
+      "options_en": [
+        "MongoDB silently turns the index into a compound one automatically",
+        "Existing documents are no longer eligible to expire at all",
+        "The index is rebuilt in full and locks the whole collection",
+        "Many documents can expire at once and trigger a wave of deletes"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Acortar el plazo no reconstruye el índice, pero puede dejar muchos documentos vencidos a la vez y cargar el servidor con borrados. Se recomienda borrar antes por lotes pequeños.",
+      "explanation_en": "Shortening the value does not rebuild the index, but it can make many documents expired at once and burden the server with deletes. Deleting in small batches beforehand is recommended.",
+      "source": "TTL Indexes — https://www.mongodb.com/docs/manual/core/index-ttl/"
+    },
+    {
+      "id": "q270801_005",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "En la colección de una tienda quieres buscar palabras en `nombre` y en `descripcion` con `$text`. ¿Qué regla de los índices de texto condiciona el diseño?",
+      "question_en": "In a shop collection you want to search for words in `name` and in `description` using `$text`. Which rule about text indexes shapes the design?",
+      "options_es": [
+        "Los índices de texto exigen que la colección esté fragmentada",
+        "Cada índice de texto admite un único campo de cadena",
+        "Hace falta un índice de texto distinto por cada campo",
+        "Solo cabe un índice de texto, aunque abarque varios campos"
+      ],
+      "options_en": [
+        "Text indexes require the collection to be sharded beforehand",
+        "Each text index can cover only one string field alone",
+        "A separate text index is needed for each searched field",
+        "Only one text index is allowed, spanning several fields"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una colección admite un solo índice de texto, pero ese índice puede incluir varios campos, así que `nombre` y `descripcion` van juntos en él.",
+      "explanation_en": "A collection allows a single text index, but that index can include several fields, so `name` and `description` go together in it.",
+      "source": "Text Indexes on Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/"
+    },
+    {
+      "id": "q270801_006",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué guarda un índice de texto de los campos que indexa?",
+      "question_en": "What does a text index keep from the fields it indexes?",
+      "options_es": [
+        "Las palabras sueltas, sin cadenas largas ni datos de cercanía",
+        "Solo la primera palabra de cada valor de texto indexado",
+        "La cadena completa tal cual, para poder comparar frases enteras",
+        "Cada palabra junto con su distancia a las palabras vecinas"
+      ],
+      "options_en": [
+        "Individual words, without long strings or proximity details",
+        "Only the first word of every indexed piece of text content",
+        "The whole string as written, in order to compare complete phrases",
+        "Each word along with its distance to the neighboring words"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El índice almacena palabras individuales. No conserva frases de varias palabras ni información de proximidad entre ellas.",
+      "explanation_en": "The index stores individual words. It does not keep multi-word phrases or proximity information between them.",
+      "source": "Text Indexes on Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/indexes/index-types/index-text/"
+    },
+    {
+      "id": "q270801_007",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Vas a guardar la ubicación de Madrid (longitud -3.7, latitud 40.4) como par de coordenadas heredado en un array. ¿Cuál es la forma correcta?",
+      "question_en": "You are going to store the location of Madrid (longitude -3.7, latitude 40.4) as a legacy coordinate pair in an array. Which form is correct?",
+      "options_es": [
+        "`location: { lat: 40.4, lng: -3.7 }`",
+        "`location: [ 40.4, -3.7 ]`",
+        "`location: [ -3.7, 40.4 ]`",
+        "`location: \"-3.7, 40.4\"`"
+      ],
+      "options_en": [
+        "`location: { lat: 40.4, lng: -3.7 }`",
+        "`location: [ 40.4, -3.7 ]`",
+        "`location: [ -3.7, 40.4 ]`",
+        "`location: \"-3.7, 40.4\"`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "En un par de coordenadas se escribe primero la longitud y después la latitud. El array con -3.7 y luego 40.4 cumple ese orden.",
+      "explanation_en": "In a coordinate pair the longitude comes first and the latitude second. The array with -3.7 and then 40.4 follows that order.",
+      "source": "Geospatial Queries — https://www.mongodb.com/docs/manual/geospatial-queries/"
+    },
+    {
+      "id": "q270801_008",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Necesitas consultas esféricas sobre pares de coordenadas heredados y piensas usar un índice `2d`. ¿Qué advierte la documentación?",
+      "question_en": "You need spherical queries over legacy coordinate pairs and plan to use a `2d` index. What does the documentation warn about?",
+      "options_es": [
+        "Pueden surgir errores, así que conviene preferir un `2dsphere`",
+        "MongoDB rechaza esas consultas al crear el propio índice `2d`",
+        "Solo se admiten si los pares van guardados como documentos embebidos",
+        "Los resultados son idénticos a los de un índice `2dsphere`"
+      ],
+      "options_en": [
+        "Errors can occur, so a `2dsphere` index is the better choice",
+        "MongoDB rejects such queries when the `2d` index is created",
+        "They are only allowed if the pairs are stored as embedded documents",
+        "The results are identical to those of a `2dsphere` index"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un índice `2d` admite algunas consultas esféricas, pero usarlo así puede dar errores. Si es posible, se recomienda `2dsphere`.",
+      "explanation_en": "A `2d` index supports some spherical queries, but using it that way can produce errors. When possible, `2dsphere` is recommended.",
+      "source": "Geospatial Queries — https://www.mongodb.com/docs/manual/geospatial-queries/"
+    },
+    {
+      "id": "q270801_009",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué diferencia hay entre un índice compuesto `2dsphere` y uno compuesto `2d` en cuanto a los campos que pueden referenciar?",
+      "question_en": "What is the difference between a compound `2dsphere` index and a compound `2d` index regarding the fields they can reference?",
+      "options_es": [
+        "Ninguno de los dos admite campos que no sean de ubicación",
+        "El `2dsphere` admite varios campos; el `2d`, uno de ubicación y uno más",
+        "El `2d` admite varios campos de ubicación y el `2dsphere` solo uno de ellos",
+        "Ambos admiten tantos campos de ubicación como se necesiten"
+      ],
+      "options_en": [
+        "Neither of them accepts fields that are not location fields",
+        "The `2dsphere` allows many fields; the `2d`, one location and one more",
+        "The `2d` allows several location fields and the `2dsphere` only one of them",
+        "Both accept as many location fields as you need to include"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El compuesto `2dsphere` puede abarcar varios campos de ubicación y de otro tipo. El compuesto `2d` se limita a un campo de ubicación más un campo adicional.",
+      "explanation_en": "The compound `2dsphere` can span several location and non-location fields. The compound `2d` is limited to a single location field plus one additional field.",
+      "source": "2dsphere Indexes — https://www.mongodb.com/docs/manual/core/indexes/index-types/geospatial/2dsphere/"
+    },
+    {
+      "id": "q270801_010",
+      "skill_id": "sk270801",
+      "type": "multiple_choice",
+      "question_es": "Una colección de series temporales guarda lecturas de sensores con un índice `2dsphere`. ¿Cómo las ordenas de la más cercana a la más lejana respecto a un punto?",
+      "question_en": "A time series collection stores sensor readings with a `2dsphere` index. How do you sort them from nearest to farthest relative to a point?",
+      "options_es": [
+        "Con `$nearSphere` dentro de una consulta `find`",
+        "Con la etapa `$geoNear` dentro de un pipeline de agregación",
+        "Con `$geoWithin` y `$centerSphere` dentro de una consulta `find`",
+        "Con el operador `$near` dentro de una consulta `find` normal"
+      ],
+      "options_en": [
+        "With the `$nearSphere` operator inside a regular `find` query",
+        "With the `$geoNear` stage inside an aggregation pipeline",
+        "With `$geoWithin` and `$centerSphere` inside a regular `find` query",
+        "With the `$near` operator inside a regular `find` query"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En colecciones de series temporales no se pueden usar `$near` ni `$nearSphere`; la opción disponible para ordenar por cercanía es la etapa `$geoNear`.",
+      "explanation_en": "On time series collections `$near` and `$nearSphere` cannot be used; the available way to sort by proximity is the `$geoNear` stage.",
+      "source": "Geospatial Queries — https://www.mongodb.com/docs/manual/geospatial-queries/"
+    },
+    {
+      "id": "q270802_001",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Un `find()` llena su primer lote. ¿Cómo sigue el servidor la pista de la consulta para entregar más resultados después?",
+      "question_en": "A `find()` fills its first batch. How does the server keep track of the query so it can deliver more results later?",
+      "options_es": [
+        "Repite la consulta completa cada vez que el cliente pide más",
+        "Copia todos los resultados a una colección temporal",
+        "Mantiene abierta una transacción que bloquea los documentos leídos",
+        "Deja la consulta en pausa, reconocible por un ID de cursor"
+      ],
+      "options_en": [
+        "It repeats the entire query whenever the client asks for more",
+        "It copies all results into a temporary collection",
+        "It holds a transaction open that locks the documents read",
+        "It leaves the query paused and tags it with a cursor ID"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Al llenarse el lote, la consulta se detiene; esa consulta detenida es el cursor, al que el servidor asigna un ID que el cliente guarda para pedir más con `getMore`.",
+      "explanation_en": "Once a batch fills, the query stops; that stopped query is the cursor, which the server labels with an ID the client stores to ask for more with `getMore`.",
+      "source": "Cursors — https://www.mongodb.com/docs/manual/core/cursors/"
+    },
+    {
+      "id": "q270802_002",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Un cursor se creó dentro de una sesión de cliente. ¿Cuál de estos sucesos lo cierra?",
+      "question_en": "A cursor was created inside a client session. Which of these events closes it?",
+      "options_es": [
+        "La aplicación termina la sesión manualmente",
+        "Otro `find()` arranca en esa misma sesión",
+        "El cliente lee solo el primer lote de resultados",
+        "Se inserta un documento en la colección consultada"
+      ],
+      "options_en": [
+        "The application terminates the session by hand",
+        "Another `find()` starts in that same session",
+        "The client reads only the first batch of results",
+        "A document is inserted into the queried collection"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Terminar la sesión a mano cierra sus cursores. Lanzar otra consulta, insertar documentos o leer un solo lote no los cierra.",
+      "explanation_en": "Ending the session manually closes its cursors. Starting another query, inserting documents or reading a single batch does not.",
+      "source": "Cursors — https://www.mongodb.com/docs/manual/core/cursors/"
+    },
+    {
+      "id": "q270802_003",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué parámetro fija cuánto puede estar inactivo un cursor que no pertenece a una sesión antes de que MongoDB lo cierre?",
+      "question_en": "Which setting determines how long a cursor outside any session can sit idle before MongoDB closes it?",
+      "options_es": [
+        "El comando `refreshSessions`",
+        "El ajuste `cursorTimeoutMillis`",
+        "El ajuste `localLogicalSessionTimeoutMinutes`",
+        "El comando `killCursors`"
+      ],
+      "options_en": [
+        "The `refreshSessions` command",
+        "The `cursorTimeoutMillis` setting",
+        "The `localLogicalSessionTimeoutMinutes` setting",
+        "The `killCursors` command"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`cursorTimeoutMillis` define el tiempo de espera de los cursores inactivos. `localLogicalSessionTimeoutMinutes` es para sesiones y los otros dos son comandos.",
+      "explanation_en": "`cursorTimeoutMillis` sets the idle timeout for cursors. `localLogicalSessionTimeoutMinutes` applies to sessions, and the other two are commands.",
+      "source": "Cursors — https://www.mongodb.com/docs/manual/core/cursors/"
+    },
+    {
+      "id": "q270802_004",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Añades `cursor.explain()` a una consulta con `sort()`. ¿Qué indica que MongoDB tuvo que ordenar en memoria?",
+      "question_en": "You append `cursor.explain()` to a query that uses `sort()`. What shows that MongoDB had to sort in memory?",
+      "options_es": [
+        "El resultado muestra una etapa `LIMIT` previa",
+        "El resultado lista varios planes candidatos",
+        "El plan de consulta incluye una etapa `SORT`",
+        "El resultado no informa de documentos examinados"
+      ],
+      "options_en": [
+        "The output shows a `LIMIT` stage",
+        "The output lists several candidate plans",
+        "The query plan includes a `SORT` stage",
+        "The output reports no documents examined"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Si el plan incluye una etapa `SORT`, no se pudo obtener el orden con un índice y hubo ordenación en memoria.",
+      "explanation_en": "If the plan includes a `SORT` stage, no index could provide the order, so the sort happened in memory.",
+      "source": "cursor.sort() (mongosh method) — https://www.mongodb.com/docs/manual/reference/method/cursor.sort/"
+    },
+    {
+      "id": "q270802_005",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Un cliente lee todos los documentos de una colección limitada mediante un tailable cursor. ¿Qué ocurre después?",
+      "question_en": "A client reads every document from a capped collection through a tailable cursor. What happens next?",
+      "options_es": [
+        "Sigue abierto y recibe los documentos nuevos",
+        "Se vuelve un cursor normal sobre el oplog",
+        "Se cierra solo, así que hay que repetir `find`",
+        "Da error hasta la próxima creación de índice"
+      ],
+      "options_en": [
+        "It stays open and gets new documents",
+        "It becomes a regular cursor on the oplog",
+        "It closes itself; run find again",
+        "It errors out until an index build ends"
+      ],
+      "correct_index": 0,
+      "explanation_es": "A diferencia de un cursor normal, el tailable cursor permanece abierto tras agotar los resultados y sigue recibiendo lo que se inserte en la colección limitada.",
+      "explanation_en": "Unlike a regular cursor, a tailable cursor remains open after the results are exhausted and keeps receiving whatever is inserted into the capped collection.",
+      "source": "Tailable Cursors — https://www.mongodb.com/docs/manual/core/tailable-cursors/"
+    },
+    {
+      "id": "q270802_006",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Tu consulta filtra por un campo indexado y quieres recibir los documentos nuevos. ¿Qué recomienda el manual?",
+      "question_en": "Your query filters on an indexed field and you want to pick up newly added documents. What does the manual recommend?",
+      "options_es": [
+        "Un cursor normal ordenado por `$natural`",
+        "Un tailable cursor, que acelera las lecturas indexadas",
+        "Un tailable cursor con un hint sobre el índice",
+        "Un cursor normal con `$gt` sobre el último valor"
+      ],
+      "options_en": [
+        "A regular cursor sorted by `$natural`",
+        "A tailable cursor, since it speeds up indexed reads",
+        "A tailable cursor with a hint naming the index",
+        "A regular cursor with `$gt` on the last value seen"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con un campo indexado basta un cursor normal: guardas el último valor devuelto y vuelves a consultar con `{ campo: { $gt: ultimo } }`.",
+      "explanation_en": "With an indexed field a regular cursor is enough: remember the last value returned and query again with `{ field: { $gt: last } }`.",
+      "source": "Tailable Cursors — https://www.mongodb.com/docs/manual/core/tailable-cursors/"
+    },
+    {
+      "id": "q270802_007",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué situación puede invalidar un tailable cursor?",
+      "question_en": "Which situation can invalidate a tailable cursor?",
+      "options_es": [
+        "Otro cliente abre su propio tailable cursor en la colección",
+        "Las escrituras superan al cliente y pisan su posición actual",
+        "Alguien crea un segundo índice en un campo de la colección",
+        "El cliente llama a `hasNext()` mientras espera documentos nuevos"
+      ],
+      "options_en": [
+        "A second client opens its own tailable cursor on the collection",
+        "Writes outpace the client and overwrite its current position",
+        "Someone builds a second index on a field of the collection",
+        "The client calls `hasNext()` while waiting for new documents"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Si los datos se insertan más rápido de lo que el cursor itera, los datos de su posición pueden sobrescribirse y el cursor queda inválido.",
+      "explanation_en": "If data arrives faster than the cursor iterates, the data at its position can be overwritten and the cursor becomes invalid.",
+      "source": "Tailable Cursors — https://www.mongodb.com/docs/manual/core/tailable-cursors/"
+    },
+    {
+      "id": "q270802_008",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Ordenas `restaurants` por `borough`, que tiene valores repetidos, y el orden entre restaurantes del mismo barrio cambia entre ejecuciones. ¿Qué lo corrige?",
+      "question_en": "You sort `restaurants` by `borough`, which has repeated values, and the order among same-borough restaurants changes between runs. What fixes it?",
+      "options_es": [
+        "`.sort({ borough: 1 }).allowDiskUse(true)`",
+        "`.sort({ borough: 1 }).limit(0)`",
+        "`.sort({ borough: -1 })`",
+        "`.sort({ borough: 1, _id: 1 })`"
+      ],
+      "options_en": [
+        "`.sort({ borough: 1 }).allowDiskUse(true)`",
+        "`.sort({ borough: 1 }).limit(0)`",
+        "`.sort({ borough: -1 })`",
+        "`.sort({ borough: 1, _id: 1 })`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Hay que incluir un campo de valores únicos, como `_id`, para desempatar. Invertir el sentido deja los empates, `limit(0)` equivale a no poner límite y `allowDiskUse` no afecta al orden.",
+      "explanation_en": "Include a field with unique values, such as `_id`, to break ties. Flipping direction keeps the ties, `limit(0)` is the same as no limit, and `allowDiskUse` does not affect order.",
+      "source": "cursor.sort() (mongosh method) — https://www.mongodb.com/docs/manual/reference/method/cursor.sort/"
+    },
+    {
+      "id": "q270802_009",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "Un documento tiene `genres: [\"Drama\", \"Action\", \"Comedy\"]` y ordenas ascendentemente por `genres`. ¿Qué valor usa MongoDB como clave de orden?",
+      "question_en": "A document has `genres: [\"Drama\", \"Action\", \"Comedy\"]` and you sort ascending by `genres`. Which value does MongoDB use as the sort key?",
+      "options_es": [
+        "\"Drama\", el primer elemento tal como se guardó",
+        "\"Drama\", el valor más alto entre los elementos",
+        "\"Action\", el valor más bajo entre los elementos",
+        "\"Comedy\", el último elemento tal como se guardó"
+      ],
+      "options_en": [
+        "\"Drama\", the first element as it was stored",
+        "\"Drama\", the highest value held in the array",
+        "\"Action\", the lowest value held in the array",
+        "\"Comedy\", the last element as it was stored"
+      ],
+      "correct_index": 2,
+      "explanation_es": "En orden ascendente se toma como clave el elemento menor del array; en orden descendente se tomaría el mayor.",
+      "explanation_en": "Ascending order picks the smallest element of the array as the key, whereas descending order would pick the greatest.",
+      "source": "cursor.sort() (mongosh method) — https://www.mongodb.com/docs/manual/reference/method/cursor.sort/"
+    },
+    {
+      "id": "q270802_010",
+      "skill_id": "sk270802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué devuelve `db.movies.find().limit(0)`?",
+      "question_en": "What does `db.movies.find().limit(0)` return?",
+      "options_es": [
+        "Todos los documentos que coinciden",
+        "Un error: el límite debe ser positivo",
+        "Solo el primer lote, y luego cierra",
+        "Ninguno, porque el límite es cero"
+      ],
+      "options_en": [
+        "Every document that matches the query",
+        "An error, as the limit must be positive",
+        "Only the first batch, then it closes",
+        "None, since the limit is zero"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un límite de 0 equivale a no poner límite. El comportamiento de cerrar tras un lote corresponde a los límites negativos.",
+      "explanation_en": "A limit of 0 is the same as no limit. Closing after a single batch is what negative limits do.",
+      "source": "cursor.limit() (mongosh method) — https://www.mongodb.com/docs/manual/reference/method/cursor.limit/"
+    },
+    {
+      "id": "q270803_001",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Sin configuración adicional, ¿qué ocurre cuando una escritura dejaría un documento que incumple las reglas de validación?",
+      "question_en": "With no extra configuration, what happens when a write would leave a document that breaks the validation rules?",
+      "options_es": [
+        "Se acepta la operación y el documento se corrige por sí solo",
+        "La operación se rechaza y el documento no se llega a guardar",
+        "Se acepta la operación y se anota una advertencia en el log",
+        "Se acepta la operación y el documento queda marcado como inválido"
+      ],
+      "options_en": [
+        "The write goes through and the document is fixed automatically",
+        "The write is refused and the invalid document is never stored",
+        "The write goes through and a warning is logged instead",
+        "The write goes through and the document is flagged invalid"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El comportamiento habitual es rechazar la inserción o actualización que produciría un documento inválido. Aceptarlo y dejar solo una advertencia en el log es una alternativa que hay que configurar.",
+      "explanation_en": "The usual behavior is to refuse the insert or update that would produce an invalid document. Accepting it and only logging a warning is an alternative that must be configured.",
+      "source": "Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/"
+    },
+    {
+      "id": "q270803_002",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Una colección se creó sin validación. ¿Cómo se le añaden reglas más adelante?",
+      "question_en": "A collection was created without validation. How do you add rules to it later?",
+      "options_es": [
+        "Ejecutar `collMod` con la regla nueva dentro de `validator`",
+        "Ejecutar `convertToCapped` con la regla nueva en `validator`",
+        "Ejecutar `renameCollection` con la regla en `validator`",
+        "Ejecutar `createIndexes` con la regla en `validator`"
+      ],
+      "options_en": [
+        "Run `collMod` with the new rule placed inside `validator`",
+        "Run `convertToCapped` with the new rule in `validator`",
+        "Run `renameCollection` with the rule placed in `validator`",
+        "Run `createIndexes` with the rule placed in `validator`"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`collMod` modifica una colección existente, también para añadirle validación cuando no la tenía, indicando la definición en `validator`. Los demás comandos hacen otras tareas.",
+      "explanation_en": "`collMod` changes an existing collection, including adding validation to one that had none, with the definition passed in `validator`. The other commands do different jobs.",
+      "source": "Modify Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/update-schema-validation/"
+    },
+    {
+      "id": "q270803_003",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Una regla nueva hace que algunos documentos ya guardados dejen de ser válidos. ¿Qué pasa con esos documentos?",
+      "question_en": "A new rule makes some stored documents invalid. What happens to those documents?",
+      "options_es": [
+        "Se reescriben solos hasta ajustarse a lo que pide la regla",
+        "Se copian a una colección de cuarentena que crea MongoDB",
+        "Permanecen en la colección aunque ya no cumplan la regla",
+        "Se eliminan de la colección en cuanto se aplica la regla"
+      ],
+      "options_en": [
+        "They are rewritten automatically until they satisfy the rule",
+        "They are copied into a quarantine collection MongoDB creates",
+        "They stay in the collection even though they break the rule",
+        "They are deleted from the collection once the rule applies"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cambiar las reglas no borra ni modifica documentos: los que dejan de ser válidos siguen en la colección y su tratamiento posterior depende del nivel de validación.",
+      "explanation_en": "Changing the rules neither deletes nor edits documents: those that become invalid stay in the collection, and how they are treated later depends on the validation level.",
+      "source": "Modify Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/update-schema-validation/"
+    },
+    {
+      "id": "q270803_004",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Tras añadir reglas de validación a una colección, ¿qué operaciones deben ajustarse a ellas sea cual sea el nivel de validación?",
+      "question_en": "Once validation rules exist on a collection, which operations must satisfy them regardless of the validation level?",
+      "options_es": [
+        "Las consultas que devuelven documentos de la colección",
+        "Las actualizaciones de documentos que ya existían",
+        "Los borrados de documentos que dejaron de usarse",
+        "Las inserciones de documentos nuevos en la colección"
+      ],
+      "options_en": [
+        "Queries that return stored documents from the collection",
+        "Updates to documents that were already stored",
+        "Deletes of documents that are no longer needed",
+        "Inserts of brand-new documents into the collection"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Toda inserción debe ajustarse a las reglas; el nivel de validación determina cómo se aplican a los documentos existentes y a las actualizaciones.",
+      "explanation_en": "Every insert must fit the rules; the validation level determines how they apply to existing documents and to updates.",
+      "source": "Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/"
+    },
+    {
+      "id": "q270803_005",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Un `$jsonSchema` usa `additionalProperties: false` y su `properties` solo declara `storeLocation`. ¿Qué ocurre al insertar `{ storeLocation: \"Lyon\" }`, sabiendo que MongoDB añade `_id` al documento?",
+      "question_en": "A `$jsonSchema` sets `additionalProperties: false` and its `properties` only declares `storeLocation`. What happens when you insert `{ storeLocation: \"Lyon\" }`, given that MongoDB adds `_id` to the document?",
+      "options_es": [
+        "Se rechaza, porque `_id` no aparece declarado en `properties`",
+        "Se rechaza, porque falta el campo `required` en el esquema",
+        "Se acepta, porque `_id` queda siempre fuera de la comprobación",
+        "Se acepta, porque `storeLocation` es una cadena válida"
+      ],
+      "options_en": [
+        "It is rejected, because `_id` is not declared in `properties`",
+        "It is rejected, because the schema lacks a `required` list",
+        "It is accepted, because `_id` is always excluded from the check",
+        "It is accepted, because `storeLocation` is a valid string"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Todo documento lleva `_id`; con `additionalProperties: false` ese campo cuenta como no declarado y se rechazan todos los documentos hasta que se añada a `properties`.",
+      "explanation_en": "Every document carries `_id`; with `additionalProperties: false` that field counts as undeclared and all documents are rejected until it is added to `properties`.",
+      "source": "Tips for JSON Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/json-schema-tips/"
+    },
+    {
+      "id": "q270803_006",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Un campo `storeLocation` se valida con `bsonType: \"string\"` y la aplicación a veces envía `null`. ¿Qué cambio hace que esos documentos se acepten?",
+      "question_en": "A `storeLocation` field is validated with `bsonType: \"string\"` and the application sometimes sends `null`. Which change makes those documents acceptable?",
+      "options_es": [
+        "Quitar `storeLocation` de la lista `required` del esquema",
+        "Añadir `nullable: true` junto a `bsonType: \"string\"`",
+        "Poner `bsonType: [ \"null\", \"string\" ]` en esa propiedad",
+        "Añadir `default: null` junto a `bsonType: \"string\"`"
+      ],
+      "options_en": [
+        "Remove `storeLocation` from the schema's `required` list",
+        "Add `nullable: true` next to `bsonType: \"string\"`",
+        "Set `bsonType: [ \"null\", \"string\" ]` on that property",
+        "Add `default: null` next to `bsonType: \"string\"`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El tipo `null` no se admite solo: hay que listarlo de forma explícita en `bsonType` junto a `\"string\"`. `nullable`, `default` o quitar `required` no cambian los tipos permitidos para un valor `null` presente.",
+      "explanation_en": "The `null` type is not accepted on its own: it must be listed explicitly in `bsonType` next to `\"string\"`. `nullable`, `default` or dropping `required` do not change which types are allowed for a `null` value that is present.",
+      "source": "Tips for JSON Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/json-schema-tips/"
+    },
+    {
+      "id": "q270803_007",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Una colección valida `storeLocation` con `bsonType: \"string\"` y no la marca como obligatoria. ¿Qué ocurre al insertar `{ name: \"Norte\" }`, un documento sin ese campo?",
+      "question_en": "A collection validates `storeLocation` with `bsonType: \"string\"` and does not mark it required. What happens when you insert `{ name: \"Norte\" }`, a document without that field?",
+      "options_es": [
+        "Se acepta, pero solo si el campo se rellena con `null`",
+        "Se rechaza, porque lo ausente se trata como `null`",
+        "Se acepta, porque un campo ausente queda sin validar",
+        "Se rechaza, porque debería haber un string en ese campo"
+      ],
+      "options_en": [
+        "It is accepted, but only if the field is filled with `null`",
+        "It is rejected, because a missing field counts as `null`",
+        "It is accepted, because a missing field is not validated",
+        "It is rejected, because the field should hold a string"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un campo ausente no es lo mismo que uno con valor `null`: si falta, MongoDB no lo valida, así que la regla de tipo no entra en juego.",
+      "explanation_en": "A missing field is not the same as one holding `null`: if it is absent, MongoDB does not validate it, so the type rule never comes into play.",
+      "source": "Tips for JSON Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/json-schema-tips/"
+    },
+    {
+      "id": "q270803_008",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "Un documento era válido con la regla anterior y no lo es con la nueva. Si el `validationLevel` es `moderate`, ¿qué se le exige a ese documento?",
+      "question_en": "A document was valid under the old rule but not the new one. If the `validationLevel` is `moderate`, what is required of that document?",
+      "options_es": [
+        "Debe borrarse y volver a insertarse cuando se modifique",
+        "Solo debe cumplir las reglas anteriores, que se guardan aparte",
+        "Debe cumplir las reglas nuevas, igual que con `strict`",
+        "Ninguna exigencia: no debe ajustarse a las reglas nuevas"
+      ],
+      "options_en": [
+        "It must be deleted and reinserted once it is modified",
+        "It only has to meet the old rules, which are kept separately",
+        "It must meet the new rules, just as under `strict`",
+        "No requirement: it does not have to follow the new rules"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con `moderate`, un documento que ya era válido antes del cambio no necesita cumplir las reglas nuevas; con `strict` sí se comprueba en cada actualización.",
+      "explanation_en": "With `moderate`, a document that was valid before the change does not need to satisfy the new rules; with `strict` it is checked on every update.",
+      "source": "Modify Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/update-schema-validation/"
+    },
+    {
+      "id": "q270803_009",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "¿Deben las reglas de validación de esquema describir todos los campos de los documentos?",
+      "question_en": "Do schema validation rules have to describe every field of the documents?",
+      "options_es": [
+        "No, pero entonces MongoDB ignora por completo las reglas",
+        "Sí, aunque basta con nombrar cada campo sin indicar su tipo",
+        "Sí, todo campo del documento tiene que aparecer en las reglas",
+        "No, pueden limitarse a los campos que se quiere controlar"
+      ],
+      "options_en": [
+        "No, but then MongoDB ignores the rules completely",
+        "Yes, although naming each field without a type is enough",
+        "Yes, every field in a document must appear in the rules",
+        "No, they can be limited to the fields worth controlling"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las reglas son flexibles y solo necesitan cubrir los campos que interese vigilar, salvo que la aplicación exija describirlos todos.",
+      "explanation_en": "The rules are flexible and only need to cover the fields worth watching, unless the application requires describing all of them.",
+      "source": "Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/"
+    },
+    {
+      "id": "q270803_010",
+      "skill_id": "sk270803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué palabra clave de `$jsonSchema` fija un mínimo de caracteres para el campo de texto `password`?",
+      "question_en": "Which `$jsonSchema` keyword sets a minimum number of characters for the text field `password`?",
+      "options_es": [
+        "Usar `minProperties` en la propiedad `password`",
+        "Usar `minItems` en la propiedad `password`",
+        "Usar `minimum` en la propiedad `password`",
+        "Usar `minLength` en la propiedad `password`"
+      ],
+      "options_en": [
+        "Use `minProperties` on the `password` property",
+        "Use `minItems` on the `password` property",
+        "Use `minimum` on the `password` property",
+        "Use `minLength` on the `password` property"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El ejemplo cambia el `minLength` de `password` de 8 a 12 mediante `collMod`; esa palabra clave limita la longitud de una cadena.",
+      "explanation_en": "The example changes the `minLength` of `password` from 8 to 12 through `collMod`; that keyword bounds the length of a string.",
+      "source": "Modify Schema Validation — https://www.mongodb.com/docs/manual/core/schema-validation/update-schema-validation/"
+    },
+    {
+      "id": "q270804_001",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ocurre si el nombre indicado en `as` ya existe como campo en el documento de entrada de `$lookup`?",
+      "question_en": "What happens when the name given in `as` already exists as a field in the input document of a `$lookup`?",
+      "options_es": [
+        "Los resultados se añaden al array existente",
+        "Se sobrescribe el campo existente con el array",
+        "La etapa falla con un error de campo duplicado",
+        "Se conserva el campo original y se descarta el array"
+      ],
+      "options_en": [
+        "The matches are appended to the existing array",
+        "The existing field is overwritten by the new array",
+        "The stage fails with a duplicate-field error",
+        "The original field is kept and the new array is dropped"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El campo `as` reemplaza cualquier campo previo con el mismo nombre; no hay error ni mezcla de valores.",
+      "explanation_en": "The `as` field replaces any earlier field with the same name; there is no error and no merging of values.",
+      "source": "$lookup (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+    },
+    {
+      "id": "q270804_002",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Un documento de entrada no contiene el campo indicado en `localField`. ¿Cómo lo trata `$lookup` al buscar coincidencias?",
+      "question_en": "An input document does not contain the field named in `localField`. How does `$lookup` treat it when matching?",
+      "options_es": [
+        "Omite ese documento y no lo devuelve",
+        "Considera que el campo contiene un array vacío",
+        "Considera que el campo ausente vale `null`",
+        "Aborta la agregación por falta del campo"
+      ],
+      "options_en": [
+        "It drops that document from the output",
+        "It assumes the field holds an empty array",
+        "It treats the missing field as a null value",
+        "It aborts the aggregation over the absent field"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un `localField` ausente se compara como `null`, así que el documento puede casar con documentos externos cuyo `foreignField` también falte o sea `null`.",
+      "explanation_en": "A missing `localField` is compared as `null`, so the document can match foreign documents whose `foreignField` is also missing or `null`.",
+      "source": "$lookup (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+    },
+    {
+      "id": "q270804_003",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Dentro del `pipeline` de un `$lookup` has declarado variables con `let`. ¿Qué necesita un `$match` para usarlas?",
+      "question_en": "Inside a `$lookup` `pipeline` you declared variables with `let`. What does a `$match` stage need in order to use them?",
+      "options_es": [
+        "Escribir la variable con un solo `$` en lugar de dos",
+        "Declararla otra vez dentro de un `$project` previo",
+        "Usar `$where` con una función de JavaScript",
+        "Envolver la condición con el operador `$expr`"
+      ],
+      "options_en": [
+        "Write the variable with a single `$` instead of two",
+        "Declare it again inside an earlier `$project` stage",
+        "Use `$where` with a JavaScript function",
+        "Wrap the condition in the `$expr` operator"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`$match` solo accede a las variables de `let` a través de `$expr`, que permite expresiones de agregación; otras etapas no lo requieren.",
+      "explanation_en": "`$match` reaches `let` variables only through `$expr`, which allows aggregation expressions; other stages do not need it.",
+      "source": "$lookup (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+    },
+    {
+      "id": "q270804_004",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ayuda a que un `$lookup` de igualdad con una única condición de unión rinda bien?",
+      "question_en": "What helps a `$lookup` doing an equality match on a single join condition perform well?",
+      "options_es": [
+        "Un índice en `foreignField` de la colección externa",
+        "Un `as` que apunte a un campo ya existente",
+        "Un índice en `localField` de la colección de entrada",
+        "Un bloque `let` que declare todas las variables"
+      ],
+      "options_en": [
+        "An index on the foreign collection's `foreignField`",
+        "An `as` name that points to an existing field",
+        "An index on `localField` in the input documents' collection",
+        "A `let` block that declares all of the variables"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La búsqueda se hace en la colección externa, así que el índice útil está en su `foreignField`; sin él, el rendimiento suele ser malo.",
+      "explanation_en": "The lookup runs against the foreign collection, so the useful index is on its `foreignField`; without it performance is likely poor.",
+      "source": "$lookup (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+    },
+    {
+      "id": "q270804_005",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué caracteriza a una subconsulta no correlacionada dentro de un `$lookup`?",
+      "question_en": "What characterizes an uncorrelated subquery inside a `$lookup`?",
+      "options_es": [
+        "Usa campos del documento de entrada en su `pipeline`",
+        "Su `pipeline` admite solo una etapa `$match`",
+        "Da el mismo resultado a cada documento de entrada",
+        "Se ejecuta solo sobre la colección local de entrada"
+      ],
+      "options_en": [
+        "It uses fields of the input document inside its `pipeline`",
+        "Its `pipeline` may hold only a single `$match` stage",
+        "It returns the same result for every input document",
+        "It runs only against the local collection"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Al no depender de valores del documento local, el resultado es idéntico para todos; la correlacionada, en cambio, usa campos locales.",
+      "explanation_en": "Because it does not depend on values from the local document, the result is identical for all of them; a correlated one uses local fields instead.",
+      "source": "$lookup (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/"
+    },
+    {
+      "id": "q270804_006",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Se aplica `{ $unwind: \"$tags\" }` (forma simple) a un documento cuyo campo `tags` es un array vacío. ¿Qué sale?",
+      "question_en": "`{ $unwind: \"$tags\" }` (the plain form) is applied to a document whose `tags` field is an empty array. What is output?",
+      "options_es": [
+        "No devuelve ningún documento para esa entrada",
+        "Un documento con `tags` como array vacío",
+        "Un documento con `tags` puesto a `null`",
+        "Un documento idéntico pero sin el campo `tags`"
+      ],
+      "options_en": [
+        "No output document for that input document",
+        "One document with `tags` as an empty array",
+        "One document with `tags` set to `null`",
+        "One identical document lacking the `tags` field"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con la ruta simple, valores nulos, ausentes o arrays vacíos no generan salida; para conservarlos hace falta `preserveNullAndEmptyArrays`.",
+      "explanation_en": "With the plain path, null, missing or empty-array values produce no output; keeping them requires `preserveNullAndEmptyArrays`.",
+      "source": "$unwind (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/"
+    },
+    {
+      "id": "q270804_007",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Un documento tiene 2 elementos en `genres` y 3 en `cast`. Se aplica `$unwind` sobre `genres` y luego sobre `cast`. ¿Cuántos documentos salen?",
+      "question_en": "A document has 2 elements in `genres` and 3 in `cast`. `$unwind` is applied on `genres` and then on `cast`. How many documents come out?",
+      "options_es": [
+        "Tres, porque el segundo `$unwind` anula al primero",
+        "Seis, uno por cada combinación de género y actor",
+        "Cinco, uno por cada elemento de ambos arrays",
+        "Dos, con `cast` conservado como array en cada uno"
+      ],
+      "options_en": [
+        "Three, since the second `$unwind` cancels the first",
+        "Six, one for each genre and actor combination",
+        "Five, one for every element of either array",
+        "Two, each still holding `cast` as a whole array"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Encadenar `$unwind` expande cada array y genera una combinación por pareja: 2 × 3 = 6.",
+      "explanation_en": "Chaining `$unwind` expands each array and yields one document per pairing: 2 x 3 = 6.",
+      "source": "$unwind (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/"
+    },
+    {
+      "id": "q270804_008",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué devuelve `$group` cuando su `_id` vale `null`?",
+      "question_en": "What does `$group` return when its `_id` is `null`?",
+      "options_es": [
+        "Un documento por cada campo distinto de la colección",
+        "Un solo documento con el total de todas las entradas",
+        "Un documento por cada documento de entrada",
+        "Ninguno, porque `null` no es válido como clave de grupo"
+      ],
+      "options_en": [
+        "One document for each distinct field in the collection",
+        "One document holding the total over every input",
+        "One document per input document",
+        "None, since `null` cannot be used as a group key"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un `_id` constante hace que todos los documentos caigan en el mismo grupo, y los acumuladores se calculan sobre toda la entrada.",
+      "explanation_en": "A constant `_id` puts every document in the same group, so the accumulators are computed over the entire input.",
+      "source": "$group (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/"
+    },
+    {
+      "id": "q270804_009",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Un pipeline ordena y agrupa por el mismo campo, y su `$group` solo usa `$first`. ¿Qué puede acelerarlo?",
+      "question_en": "A pipeline sorts and groups by the same field, and its `$group` uses only `$first`. What can speed it up?",
+      "options_es": [
+        "Cambiar `$first` por el acumulador `$push`",
+        "Activar `allowDiskUse` al ejecutar la agregación",
+        "Indexar el campo agrupado con el mismo orden",
+        "Colocar el `$group` antes que el `$sort`"
+      ],
+      "options_en": [
+        "Swap `$first` for the `$push` accumulator",
+        "Enable `allowDiskUse` when running the aggregation",
+        "Index the grouped field to match the sort order",
+        "Place the `$group` stage ahead of the `$sort`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un índice con el orden del sort puede permitir a `$group` localizar rápido el primer o último documento de cada grupo.",
+      "explanation_en": "An index matching the sort order can let `$group` locate each group's first or last document without scanning everything.",
+      "source": "$group (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/"
+    },
+    {
+      "id": "q270804_010",
+      "skill_id": "sk270804",
+      "type": "multiple_choice",
+      "question_es": "Tras un `$group` que calcula `totalRuntime`, quieres conservar solo los grupos con un total mínimo, como haría `HAVING` en SQL. ¿Qué haces?",
+      "question_en": "After a `$group` computing `totalRuntime`, you want to keep only groups above a minimum total, as SQL `HAVING` would. What do you do?",
+      "options_es": [
+        "Definir un campo `having` en el `$group`",
+        "Usar `$limit` después del `$group`",
+        "Añadir un `$match` después del `$group`",
+        "Colocar el `$match` antes del `$group`"
+      ],
+      "options_en": [
+        "Define a `having` field inside the `$group`",
+        "Use `$limit` after the `$group` stage",
+        "Add a `$match` stage after the `$group`",
+        "Put the `$match` stage before the `$group`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El total solo existe tras el `$group`, así que el filtro va después, en un `$match` sobre el campo calculado.",
+      "explanation_en": "The total exists only after the `$group`, so the filter goes afterwards, in a `$match` on the computed field.",
+      "source": "$group (aggregation stage) — https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/"
+    }
+  ]
+}

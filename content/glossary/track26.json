@@ -1,0 +1,290 @@
+[
+  {
+    "term_es": "Repositorio bare",
+    "term_en": "Bare repository",
+    "definition_es": "Repositorio creado con `git init --bare`. Si la variable de entorno `GIT_DIR` no está definida, se toma como valor el directorio de trabajo actual.",
+    "definition_en": "A repository created with `git init --bare`. If the `GIT_DIR` environment variable is not set, it is set to the current working directory.",
+    "source": "git-init — https://git-scm.com/docs/git-init",
+    "track_id": "track26",
+    "id": "gl26_01"
+  },
+  {
+    "term_es": "Índice",
+    "term_en": "Index",
+    "definition_es": "Zona intermedia donde Git guarda lo que irá en el siguiente commit. Se rellena con `git add` y puede actualizarse varias veces antes de confirmar.",
+    "definition_en": "The intermediate area where Git records what will go into the next commit. It is filled with `git add` and can be updated several times before committing.",
+    "source": "git-add — https://git-scm.com/docs/git-add",
+    "track_id": "track26",
+    "id": "gl26_02"
+  },
+  {
+    "term_es": "Commit",
+    "term_en": "Commit",
+    "definition_es": "Instantánea del contenido del índice guardada junto con un mensaje que describe los cambios. Cada commit nuevo cuelga de HEAD y hace avanzar la rama actual.",
+    "definition_en": "A snapshot of the index contents saved together with a message describing the changes. Each new commit becomes a child of HEAD and moves the current branch forward.",
+    "source": "git-commit — https://git-scm.com/docs/git-commit",
+    "track_id": "track26",
+    "id": "gl26_03"
+  },
+  {
+    "term_es": "Archivo sin seguimiento",
+    "term_en": "Untracked file",
+    "definition_es": "Archivo del directorio de trabajo que Git todavía no gestiona y que tampoco está ignorado por las reglas de gitignore. `git status` lo lista aparte hasta que se añade con `git add`.",
+    "definition_en": "A file in the working directory that Git does not yet manage and that is not ignored by gitignore rules. `git status` lists it separately until it is added with `git add`.",
+    "source": "git-status — https://git-scm.com/docs/git-status",
+    "track_id": "track26",
+    "id": "gl26_04"
+  },
+  {
+    "term_es": "Punto de inicio",
+    "term_en": "Start point",
+    "definition_es": "Commit desde el que se crea una rama nueva. Si no lo indicas, la rama nace en el commit al que apunta HEAD.",
+    "definition_en": "The commit a new branch is created from. If you leave it out, the branch begins at the commit HEAD points to.",
+    "source": "git-branch — https://git-scm.com/docs/git-branch",
+    "track_id": "track26",
+    "id": "gl26_05"
+  },
+  {
+    "term_es": "Avance rápido",
+    "term_en": "Fast-forward",
+    "definition_es": "Fusión en la que la rama actual es ancestro de la otra, así que Git solo mueve el puntero hacia delante, sin crear un commit de fusión.",
+    "definition_en": "A merge where the current branch is an ancestor of the other one, so Git simply moves the pointer forward without creating a merge commit.",
+    "source": "git-merge — https://git-scm.com/docs/git-merge",
+    "track_id": "track26",
+    "id": "gl26_06"
+  },
+  {
+    "term_es": "Marcadores de conflicto",
+    "term_en": "Conflict markers",
+    "definition_es": "Líneas especiales que Git escribe en un archivo para separar las versiones en disputa de un conflicto de texto, y que debes resolver a mano.",
+    "definition_en": "Special lines Git writes into a file to separate the competing versions of a textual conflict, which you must resolve by hand.",
+    "source": "git-merge — https://git-scm.com/docs/git-merge",
+    "track_id": "track26",
+    "id": "gl26_07"
+  },
+  {
+    "term_es": "Nueva base",
+    "term_en": "New base",
+    "definition_es": "Punto de la historia sobre el que rebase vuelve a aplicar tus commits, de modo que la rama parece haber empezado ahí.",
+    "definition_en": "The point in history onto which rebase reapplies your commits, so the branch looks as if it started there.",
+    "source": "git-rebase — https://git-scm.com/docs/git-rebase",
+    "track_id": "track26",
+    "id": "gl26_08"
+  },
+  {
+    "term_es": "Clon superficial",
+    "term_en": "Shallow clone",
+    "definition_es": "Copia de un repositorio que solo trae los últimos commits en lugar de todo el historial, lo que ahorra tiempo y espacio. Se crea con la opción `--depth`.",
+    "definition_en": "A copy of a repository that downloads only the most recent commits instead of the full history, saving time and disk space. It is created with the `--depth` option.",
+    "source": "git-clone — https://git-scm.com/docs/git-clone",
+    "track_id": "track26",
+    "id": "gl26_09"
+  },
+  {
+    "term_es": "Force with lease",
+    "term_en": "Force with lease",
+    "definition_es": "Forma más segura de forzar un push: solo sobrescribe la rama remota si sigue apuntando al commit que tú esperas, de modo que no se pierde el trabajo que otra persona haya subido entretanto. Se usa con `--force-with-lease`.",
+    "definition_en": "A safer way to force a push: it overwrites the remote branch only if that branch still points where you expect, so work someone else pushed in the meantime is not lost. It is used with `--force-with-lease`.",
+    "source": "git-push — https://git-scm.com/docs/git-push",
+    "track_id": "track26",
+    "id": "gl26_10"
+  },
+  {
+    "term_es": "Rama de seguimiento remoto",
+    "term_en": "Remote-tracking branch",
+    "definition_es": "Referencia local que guarda el último estado conocido de una rama del remoto, por ejemplo `origin/main`. `git fetch` la actualiza sin tocar tus ramas de trabajo.",
+    "definition_en": "A local reference that records the last known state of a branch on the remote, such as `origin/main`. `git fetch` updates it without touching your working branches.",
+    "source": "git-fetch — https://git-scm.com/docs/git-fetch",
+    "track_id": "track26",
+    "id": "gl26_11"
+  },
+  {
+    "term_es": "URL remota",
+    "term_en": "Remote URL",
+    "definition_es": "Dirección que indica dónde está alojado un repositorio, ya sea en GitHub, en el fork de otra persona o en otro servidor. Puede ser HTTPS o SSH, y Git la asocia a un nombre como `origin`.",
+    "definition_en": "The address that tells Git where a repository is hosted, whether on GitHub, in someone else's fork, or on another server. It can be HTTPS or SSH, and Git links it to a name such as `origin`.",
+    "source": "About remote repositories — https://docs.github.com/en/get-started/git-basics/about-remote-repositories",
+    "track_id": "track26",
+    "id": "gl26_12"
+  },
+  {
+    "term_es": "Entrada de stash",
+    "term_en": "Stash entry",
+    "definition_es": "Instantánea guardada de tus cambios locales y del índice que permite volver a un directorio de trabajo limpio. Se nombra como `stash@{0}` (la más reciente), `stash@{1}`, etc., y se puede restaurar después con `git stash apply` o `git stash pop`.",
+    "definition_en": "A saved snapshot of your local changes and the index that lets you return to a clean working directory. It is named `stash@{0}` (the newest), `stash@{1}`, and so on, and can be restored later with `git stash apply` or `git stash pop`.",
+    "source": "git-stash — https://git-scm.com/docs/git-stash",
+    "track_id": "track26",
+    "id": "gl26_13"
+  },
+  {
+    "term_es": "Padre principal",
+    "term_en": "Mainline parent",
+    "definition_es": "Número de padre (desde 1) que indica con `-m` qué lado de un commit de fusión se toma como referencia para reproducir el cambio. Sin él, git no sabe cómo hacer cherry-pick de una fusión.",
+    "definition_en": "The parent number (starting from 1) passed with `-m` that tells git which side of a merge commit to treat as the baseline when replaying its change. Without it, git cannot cherry-pick a merge.",
+    "source": "git-cherry-pick — https://git-scm.com/docs/git-cherry-pick",
+    "track_id": "track26",
+    "id": "gl26_14"
+  },
+  {
+    "term_es": "Búsqueda binaria",
+    "term_en": "Binary search",
+    "definition_es": "Estrategia que usa `git bisect` para encontrar el commit que introdujo un fallo: parte de un commit malo y uno bueno y va probando un commit intermedio del rango, descartando la mitad del historial en cada paso.",
+    "definition_en": "The strategy `git bisect` uses to find the commit that introduced a bug: starting from a known bad and a known good commit, it tests a commit in the middle of the range and discards half of the history at each step.",
+    "source": "git-bisect — https://git-scm.com/docs/git-bisect",
+    "track_id": "track26",
+    "id": "gl26_15"
+  },
+  {
+    "term_es": "Reflog",
+    "term_en": "Reflog",
+    "definition_es": "Registro local de cuándo se actualizaron las puntas de las ramas y otras referencias, incluido `HEAD`. Permite expresiones como `HEAD@{2}` para indicar dónde estaba una referencia hace unos movimientos.",
+    "definition_en": "A local record of when the tips of branches and other references, including `HEAD`, were updated. It enables expressions like `HEAD@{2}` to name where a reference used to point a few moves ago.",
+    "source": "git-reflog — https://git-scm.com/docs/git-reflog",
+    "track_id": "track26",
+    "id": "gl26_16"
+  },
+  {
+    "term_es": "Rama temática",
+    "term_en": "Topic branch",
+    "definition_es": "Rama lateral que se crea para cada funcionalidad o corrección, partiendo de la rama de integración más antigua en la que acabará fusionándose. Así se evita mezclar cambios en paralelo y se pueden probar antes de llegar a una rama estable.",
+    "definition_en": "A side branch created for each feature or bugfix, forked from the oldest integration branch it will eventually be merged into. It keeps parallel work separate and lets changes be tested before they reach a stable branch.",
+    "source": "gitworkflows — https://git-scm.com/docs/gitworkflows",
+    "track_id": "track26",
+    "id": "gl26_17"
+  },
+  {
+    "term_es": "Commits pequeños",
+    "term_en": "Small commits",
+    "definition_es": "Práctica de dividir el trabajo en pasos lógicos reducidos, cada uno coherente y con las pruebas pasando por sí solo. Facilita la revisión y hace que el historial sirva para analizarlo después con herramientas como git bisect.",
+    "definition_en": "The practice of breaking work into small logical steps, each one consistent and passing the tests on its own. It makes review easier and keeps history useful for later analysis with tools such as git bisect.",
+    "source": "gitworkflows — https://git-scm.com/docs/gitworkflows",
+    "track_id": "track26",
+    "id": "gl26_18"
+  },
+  {
+    "term_es": "Autorrevisión",
+    "term_en": "Self-review",
+    "definition_es": "Revisar tu propio pull request antes de pedir opinión a otras personas: leer el diff, buscar cambios accidentales y comprobar que las pruebas se han ejecutado. Detecta errores pronto y muestra que el cambio está listo para el revisor.",
+    "definition_en": "Going over your own pull request before asking others to look at it: reading the diff, spotting accidental changes and confirming that tests have run. It catches mistakes early and signals the change is ready for a reviewer.",
+    "source": "Helping others review your changes — https://docs.github.com/en/pull-requests/concepts/helping-others-review-your-changes",
+    "track_id": "track26",
+    "id": "gl26_19"
+  },
+  {
+    "term_es": "Runner",
+    "term_en": "Runner",
+    "definition_es": "Servidor, alojado por el proveedor o por ti, que ejecuta los flujos de trabajo de CI cuando se disparan. Cada runner procesa un único trabajo a la vez; los que aloja el proveedor ejecutan cada flujo en una máquina virtual nueva.",
+    "definition_en": "A server, provider-hosted or self-hosted, that runs your CI workflows when they are triggered. Each runner handles only one job at a time; provider-hosted runners execute each workflow in a fresh virtual machine.",
+    "source": "Understanding GitHub Actions — https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "track_id": "track26",
+    "id": "gl26_20"
+  },
+  {
+    "term_es": "Commit de reversión",
+    "term_en": "Revert commit",
+    "definition_es": "Commit nuevo, creado con `git revert`, que invierte los cambios de un commit anterior sin reescribir el historial. Por eso es seguro cuando otras personas ya tienen ese historial.",
+    "definition_en": "A new commit, created with `git revert`, that inverts the changes of an earlier commit without rewriting history. That makes it safe when other people already have that history.",
+    "source": "git-revert — https://git-scm.com/docs/git-revert",
+    "track_id": "track26",
+    "id": "gl26_21"
+  },
+  {
+    "term_es": "Base de fusión",
+    "term_en": "Merge base",
+    "definition_es": "Ancestro común de dos commits, el que calcula `git merge-base A B`. La forma `git diff A...B` lo usa como punto de partida de la comparación.",
+    "definition_en": "The common ancestor of two commits, as computed by `git merge-base A B`. The `git diff A...B` form uses it as the starting side of the comparison.",
+    "source": "git-diff — https://git-scm.com/docs/git-diff",
+    "track_id": "track26",
+    "id": "gl26_22"
+  },
+  {
+    "term_es": "force-with-lease",
+    "term_en": "force-with-lease",
+    "definition_es": "Forma de forzar un push que solo se aplica si la rama remota sigue en el commit esperado, de modo que no pisa lo que otras personas hayan subido mientras reescribías.",
+    "definition_en": "A way of forcing a push that goes through only if the remote branch still sits at the expected commit, so it does not overwrite what others pushed while you were rewriting.",
+    "source": "git-push — https://git-scm.com/docs/git-push",
+    "track_id": "track26",
+    "id": "gl26_23"
+  },
+  {
+    "term_es": "Etiqueta anotada",
+    "term_en": "Annotated tag",
+    "definition_es": "Objeto de etiqueta de Git, creado con `-a`, `-s` o `-u`, que guarda quién etiqueta, la fecha, un mensaje y, opcionalmente, una firma. Es el tipo pensado para marcar versiones.",
+    "definition_en": "A Git tag object, created with `-a`, `-s` or `-u`, that stores the tagger, a date, a message and optionally a signature. It is the kind meant for marking releases.",
+    "source": "git-tag — https://git-scm.com/docs/git-tag",
+    "track_id": "track26",
+    "id": "gl26_24"
+  },
+  {
+    "term_es": "Ámbito de configuración",
+    "term_en": "Config scope",
+    "definition_es": "Nivel donde vive un valor de configuración de Git: system, global, local, worktree o command. Determina dónde se escribe un valor y desde dónde se lee.",
+    "definition_en": "The level at which a Git setting lives: system, global, local, worktree or command. It determines where a value is written and where it is read from.",
+    "source": "git-config — https://git-scm.com/docs/git-config",
+    "track_id": "track26",
+    "id": "gl26_25"
+  },
+  {
+    "term_es": "Patrón de ignorado",
+    "term_en": "Ignore pattern",
+    "definition_es": "Línea de un archivo como `.gitignore` que indica qué rutas sin rastrear debe pasar por alto Git. Admite comodines, barras para anclar o limitar a directorios y `!` para crear excepciones.",
+    "definition_en": "A line in a file such as `.gitignore` that tells Git which untracked paths to skip. It supports wildcards, slashes to anchor or limit it to directories, and `!` to create exceptions.",
+    "source": "gitignore — https://git-scm.com/docs/gitignore",
+    "track_id": "track26",
+    "id": "gl26_26"
+  },
+  {
+    "term_es": "HEAD desacoplado",
+    "term_en": "Detached HEAD",
+    "definition_es": "Estado en el que HEAD no es una referencia simbólica a una rama, sino que señala un commit concreto. Se entra con `git switch --detach` para inspeccionar o hacer experimentos descartables.",
+    "definition_en": "A state where HEAD is not a symbolic ref to a branch but marks one specific commit. You enter it with `git switch --detach` to inspect or run throwaway experiments.",
+    "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref",
+    "track_id": "track26",
+    "id": "gl26_27"
+  },
+  {
+    "term_es": "Fusión squash",
+    "term_en": "Squash merge",
+    "definition_es": "Método que condensa todos los commits de un pull request en uno solo sobre la rama destino. Simplifica el historial, pero se pierde la autoría y la fecha de cada commit original.",
+    "definition_en": "A method that condenses all commits of a pull request into a single commit on the target branch. It simplifies history, but the authorship and date of each original commit are lost.",
+    "source": "About merge methods on GitHub — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github",
+    "track_id": "track26",
+    "id": "gl26_28"
+  },
+  {
+    "term_es": "Worktree enlazado",
+    "term_en": "Linked worktree",
+    "definition_es": "Directorio de trabajo adicional asociado al mismo repositorio con `git worktree add`. Comparte objetos y casi todas las referencias con el worktree principal, pero tiene su propio `HEAD` e índice.",
+    "definition_en": "An extra working directory attached to the same repository with `git worktree add`. It shares objects and most refs with the main worktree, but has its own `HEAD` and index.",
+    "source": "git-worktree — https://git-scm.com/docs/git-worktree",
+    "track_id": "track26",
+    "id": "gl26_29"
+  },
+  {
+    "term_es": "Superproyecto",
+    "term_en": "Superproject",
+    "definition_es": "Repositorio que contiene a otros como submódulos y que registra, mediante un `gitlink`, el commit exacto que espera de cada uno.",
+    "definition_en": "The repository that embeds other repositories as submodules and pins, through a `gitlink`, the exact commit it expects from each one.",
+    "source": "gitsubmodules — https://git-scm.com/docs/gitsubmodules",
+    "track_id": "track26",
+    "id": "gl26_30"
+  },
+  {
+    "term_es": "Filtro clean/smudge",
+    "term_en": "Clean/smudge filter",
+    "definition_es": "Par de comandos asociado al atributo `filter`: `clean` transforma el archivo al registrarlo en el repositorio y `smudge` lo transforma al sacarlo al directorio de trabajo. Git LFS los usa para guardar punteros en lugar de archivos pesados.",
+    "definition_en": "A pair of commands tied to the `filter` attribute: `clean` converts a file as it is stored in the repository and `smudge` converts it as it is written to the working directory. Git LFS uses them to keep pointers instead of heavy files.",
+    "source": "gitattributes — https://git-scm.com/docs/gitattributes",
+    "track_id": "track26",
+    "id": "gl26_31"
+  },
+  {
+    "term_es": "Milestone",
+    "term_en": "Milestone",
+    "definition_es": "Agrupación de issues y pull requests bajo una fecha objetivo que muestra el porcentaje de avance y cuántos elementos siguen abiertos.",
+    "definition_en": "A grouping of issues and pull requests under a target date that shows the completion percentage and how many items remain open.",
+    "source": "About milestones — https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones",
+    "track_id": "track26",
+    "id": "gl26_32"
+  }
+]

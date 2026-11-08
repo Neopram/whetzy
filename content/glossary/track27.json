@@ -287,6 +287,90 @@
       "definition_es": "Capacidad de aumentar rendimiento mejorando el servidor existente.",
       "definition_en": "Ability to increase performance by improving existing server.",
       "category": "Architecture"
+    },
+    {
+      "term_es": "Decimal128",
+      "term_en": "Decimal128",
+      "definition_es": "Tipo BSON de 128 bits para números decimales exactos. Evita los errores de redondeo de la coma flotante binaria y es el indicado para importes de dinero.",
+      "definition_en": "A 128-bit BSON type for exact decimal numbers. It avoids the rounding errors of binary floating point and suits monetary amounts.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Operador de consulta",
+      "term_en": "Query Operator",
+      "definition_es": "Expresión que empieza por `$` dentro de un filtro y fija cómo se compara un campo, por ejemplo `$in`, `$all` o `$elemMatch`. Su significado puede variar según el campo sea un arreglo o falte.",
+      "definition_en": "An expression starting with `$` inside a filter that sets how a field is compared, such as `$in`, `$all` or `$elemMatch`. Its meaning can vary depending on whether the field is an array or is missing.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Write Concern",
+      "term_en": "Write Concern",
+      "definition_es": "Nivel de confirmación que se pide a MongoDB para una escritura, expresado con { w, j, wtimeout }: cuántos miembros deben registrarla, si debe llegar al journal y cuánto esperar.",
+      "definition_en": "The level of acknowledgment requested from MongoDB for a write, expressed as { w, j, wtimeout }: how many members must record it, whether it must reach the journal, and how long to wait.",
+      "category": "Consistency"
+    },
+    {
+      "term_es": "Escritura reintentable",
+      "term_en": "Retryable Write",
+      "definition_es": "Operación de escritura con acknowledgment, como una de un solo documento o un `insertMany`, que el driver repite una vez si falla por un error de red transitorio o por la falta de un primario sano. Evita que una elección de primario rompa la operación del cliente.",
+      "definition_en": "A write operation with acknowledgment, such as a single-document write or an `insertMany`, that the driver repeats once if it fails because of a transient network error or a missing healthy primary. It keeps a primary election from breaking the client's operation.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Oplog",
+      "term_en": "Oplog",
+      "definition_es": "Registro de operaciones en el que el primario anota cada cambio que hace a sus datos. Los secundarios lo copian y lo aplican para mantener la misma información.",
+      "definition_en": "The operations log where the primary records every change made to its data. Secondaries copy it and replay it to keep the same information.",
+      "category": "Architecture"
+    },
+    {
+      "term_es": "Chunk",
+      "term_en": "Chunk",
+      "definition_es": "Rango contiguo de valores de la shard key que reside en un único shard. El balancer migra chunks entre shards para equilibrar los datos.",
+      "definition_en": "A contiguous range of shard key values that lives on a single shard. The balancer migrates chunks between shards to even out the data.",
+      "category": "Architecture"
+    },
+    {
+      "term_es": "RBAC",
+      "term_en": "RBAC",
+      "definition_es": "Modelo de control de acceso en el que los permisos se agrupan en roles y cada usuario recibe uno o varios. El usuario solo puede hacer lo que sus roles permiten.",
+      "definition_en": "An access control model in which permissions are bundled into roles and each user is assigned one or more of them. A user can only do what their roles allow.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Cifrado de sobre",
+      "term_en": "Envelope Encryption",
+      "definition_es": "Técnica en la que cada campo cifrado usa su propia clave de datos, y esas claves se cifran a su vez con una clave maestra del cliente. Es la base de Queryable Encryption y CSFLE.",
+      "definition_en": "A technique where each encrypted field uses its own data encryption key, and those keys are themselves encrypted with a customer master key. It underlies Queryable Encryption and CSFLE.",
+      "category": "Architecture"
+    },
+    {
+      "term_es": "Índice geoespacial",
+      "term_en": "Geospatial Index",
+      "definition_es": "Índice que permite consultar datos de ubicación guardados bien como objetos GeoJSON, bien como pares de coordenadas heredados. Existen dos tipos: `2dsphere`, para geometría sobre una esfera, y `2d`, para geometría sobre una superficie plana.",
+      "definition_en": "An index that lets you query location data kept either as GeoJSON objects or as legacy coordinate pairs. There are two kinds: `2dsphere`, for geometry on a sphere, and `2d`, for geometry on a flat surface.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Cursor",
+      "term_en": "Cursor",
+      "definition_es": "Consulta en pausa en el servidor que apunta a los resultados de un `find()` o `aggregate()` y permite recorrerlos lote a lote mediante un identificador.",
+      "definition_en": "A paused query on the server that points to the results of a `find()` or `aggregate()` and lets the client walk through them batch by batch using an identifier.",
+      "category": "MongoDB"
+    },
+    {
+      "term_es": "Validación de esquema",
+      "term_en": "Schema Validation",
+      "definition_es": "Conjunto de reglas de una colección que fija tipos y valores permitidos en sus documentos. MongoDB las comprueba al escribir y, por defecto, rechaza lo que las incumple.",
+      "definition_en": "A set of rules on a collection that fixes the types and values its documents may hold. MongoDB checks them on writes and, by default, refuses whatever breaks them.",
+      "category": "Data Modeling"
+    },
+    {
+      "term_es": "Acumulador",
+      "term_en": "Accumulator",
+      "definition_es": "Operador usado dentro de `$group` para calcular un valor por grupo a partir de los documentos que lo forman, como `$sum`, `$first` o `$push`. Su resultado se guarda en un campo del documento de salida.",
+      "definition_en": "An operator used inside `$group` to compute one value per group from the documents that make it up, such as `$sum`, `$first` or `$push`. Its result is stored in a field of the output document.",
+      "category": "MongoDB"
     }
   ]
 }
