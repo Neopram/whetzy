@@ -112,6 +112,10 @@ def _is_int(v: Any) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
+def _is_number(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
 def test_every_integer_column_gets_an_integer() -> None:
     """Fields the loader writes into integer columns are JSON integers, not strings.
 
@@ -124,29 +128,34 @@ def test_every_integer_column_gets_an_integer() -> None:
     root = _content_root()
     broken: list[str] = []
 
-    def check(where: str, obj: dict[str, Any], *keys: str) -> None:
+    def check(where: str, obj: dict[str, Any], *keys: str, ok: Any = _is_int) -> None:
         for k in keys:
-            if k in obj and not _is_int(obj[k]):
+            if obj.get(k) is not None and not ok(obj[k]):
                 broken.append(f"{where}.{k}={obj[k]!r}")
 
     for t in _tracks():
         check(t["id"], t, "order")
+        cert = t.get("certification") or {}
+        check(f"{t['id']}/certification", cert, "exam_question_count", "exam_duration_minutes")
+        check(f"{t['id']}/certification", cert, "passing_score_pct", ok=_is_number)
         for d in t.get("exam_domains") or []:
             check(f"{t['id']}/{d.get('id')}", d, "order")
         for m in t.get("modules", []):
-            check(m.get("id", "?"), m, "order")
+            check(m.get("id", "?"), m, "order", "level")
+            check(m.get("id", "?"), m, "min_mastery_to_unlock", ok=_is_number)
             for s in m.get("skills", []):
                 check(s.get("id", "?"), s, "order")
     for qfile in sorted((root / "questions").rglob("*.json")):
         payload = json.loads(qfile.read_text(encoding="utf-8"))
         for q in payload if isinstance(payload, list) else payload.get("questions", []):
-            check(f"{qfile.name}:{q.get('id')}", q, "expected_time_ms")
+            check(f"{qfile.name}:{q.get('id')}", q, "expected_time_ms", "correct_index")
     for gfile in sorted((root / "glossary").glob("*.json")):
         payload = json.loads(gfile.read_text(encoding="utf-8"))
         for i, term in enumerate(payload if isinstance(payload, list) else payload.get("terms", [])):
             check(f"{gfile.name}[{i}]", term, "order")
     for lfile in sorted((root / "lessons").rglob("*.json")):
         payload = json.loads(lfile.read_text(encoding="utf-8"))
-        for lesson in payload if isinstance(payload, list) else [payload]:
+        lessons = payload if isinstance(payload, list) else payload.get("lessons", [payload])
+        for lesson in lessons:
             check(lfile.name, lesson, "order")
     assert not broken, f"{len(broken)} non-integer values for integer columns: {broken[:12]}"
