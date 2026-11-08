@@ -5,6 +5,23 @@
       "skill_id": "sk290801",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[1, 1, 1]`. Vacía la lista `w` con un método de lista, de modo que cada paso se cuente por separado.\n\n```python\nimport warnings\n\ndef step(n):\n    warnings.warn(f\"step {n}\", UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    counts = []\n    for n in range(3):\n        ___\n        step(n)\n        counts.append(len(w))\nprint(counts)\n```",
+      "question_en": "Fill in the blank so the program prints `[1, 1, 1]`. Empty the list `w` with a list method, so that each step is counted on its own.\n\n```python\nimport warnings\n\ndef step(n):\n    warnings.warn(f\"step {n}\", UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    counts = []\n    for n in range(3):\n        ___\n        step(n)\n        counts.append(len(w))\nprint(counts)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 1, 1]",
+      "correct_answer_en": "[1, 1, 1]",
+      "explanation_es": "La lista `w` acumula todos los avisos registrados. Si se vacía antes de cada operación, su longitud solo refleja el aviso nuevo, así que confirma que cada paso emitió uno propio. Sin vaciarla, la cuenta crecería a `[1, 2, 3]` y no distinguiría pasos.",
+      "explanation_en": "The list `w` accumulates every recorded warning. Emptying it before each operation makes its length reflect only the new warning, confirming that each step emitted its own. Without clearing, the counts would grow to `[1, 2, 3]` and could not tell the steps apart.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290801ex002",
+      "skill_id": "sk290801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
       "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport warnings\n\ndef f(text):\n    warnings.warn(text, UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    f(\"first\")\n    f(\"second\")\nprint(str(w[-1].___), len(w))\n```",
       "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport warnings\n\ndef f(text):\n    warnings.warn(text, UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    f(\"first\")\n    f(\"second\")\nprint(str(w[-1].___), len(w))\n```",
       "options_es": null,
@@ -18,7 +35,7 @@
       "expected_time_ms": 60000
     },
     {
-      "id": "q290801ex002",
+      "id": "q290801ex003",
       "skill_id": "sk290801",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",
@@ -35,7 +52,7 @@
       "expected_time_ms": 60000
     },
     {
-      "id": "q290801ex003",
+      "id": "q290801ex004",
       "skill_id": "sk290801",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",

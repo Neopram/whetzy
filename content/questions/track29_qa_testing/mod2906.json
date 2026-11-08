@@ -76,17 +76,17 @@
       "question_en": "In a test you use a naive `datetime` as the fixed time. What determines whether that value stands for UTC, local time or some other zone?",
       "options_es": [
         "La configuración regional del sistema operativo",
-        "El programa que utiliza ese valor en su lógica",
         "El módulo `datetime`, que lo toma como UTC",
+        "El programa que utiliza ese valor en su lógica",
         "La base de datos de zonas IANA de la máquina"
       ],
       "options_en": [
         "The regional settings of the operating system",
-        "The program that handles that value in its code",
         "The `datetime` module, which reads it as UTC time",
+        "The program that handles that value in its code",
         "The IANA time zone database on the machine"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Un objeto ingenuo no incluye datos de zona, así que su significado queda en manos del programa, igual que un número puede ser metros o millas. Por eso en un reloj de pruebas conviene usar valores conscientes.",
       "explanation_en": "A naive object holds no zone data, so its meaning is left to the program, much as a plain number could be metres or miles. That is why a test clock is better off using aware values.",
       "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
@@ -99,17 +99,17 @@
       "question_en": "A `datetime` object named `d` counts as aware. What condition defines that?",
       "options_es": [
         "Que `d` tenga un año igual o posterior a 1970",
-        "Que `d.utcoffset()` devuelva un valor distinto de `None`",
         "Que `d.isoformat()` incluya la letra T entre fecha y hora",
-        "Que `d.tzinfo` tenga algún valor, aunque `utcoffset()` dé `None`"
+        "Que `d.tzinfo` tenga algún valor, aunque `utcoffset()` dé `None`",
+        "Que `d.utcoffset()` devuelva un valor distinto de `None`"
       ],
       "options_en": [
         "That `d` has a year of 1970 or later",
-        "That `d.utcoffset()` returns something other than `None`",
         "That `d.isoformat()` includes the letter T between date and time",
-        "That `d.tzinfo` is set, even if `utcoffset()` gives `None`"
+        "That `d.tzinfo` is set, even if `utcoffset()` gives `None`",
+        "That `d.utcoffset()` returns something other than `None`"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Según la documentación, el criterio es el resultado de `utcoffset()`: si no es `None`, el objeto es consciente; en otro caso es ingenuo. Tener o no un `tzinfo` asignado no basta por sí solo.",
       "explanation_en": "Per the documentation, the test is the result of `utcoffset()`: if it is not `None` the object is aware, otherwise it is naive. Merely having a `tzinfo` assigned is not enough on its own.",
       "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
@@ -211,6 +211,23 @@
       "skill_id": "sk290602",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`.\n\n```python\nimport copy\n\nclass Suite:\n    def __init__(self, shared, cases):\n        self.shared = shared\n        self.cases = cases\n\n    def __deepcopy__(self, memo):\n        return Suite(___, copy.deepcopy(self.cases, memo))\n\ndef run():\n    a = Suite({\"db\": \"x\"}, [[1]])\n    b = copy.deepcopy(a)\n    return b.shared is a.shared, b.cases is a.cases\n\nprint(*run())\n```",
+      "question_en": "Fill in the blank so the program prints `True False`.\n\n```python\nimport copy\n\nclass Suite:\n    def __init__(self, shared, cases):\n        self.shared = shared\n        self.cases = cases\n\n    def __deepcopy__(self, memo):\n        return Suite(___, copy.deepcopy(self.cases, memo))\n\ndef run():\n    a = Suite({\"db\": \"x\"}, [[1]])\n    b = copy.deepcopy(a)\n    return b.shared is a.shared, b.cases is a.cases\n\nprint(*run())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "`copy.deepcopy` delega en `__deepcopy__` cuando la clase lo define, así que la clase decide qué componentes se duplican. Pasar `self.shared` tal cual mantiene el mismo objeto en ambas instancias (`True`), mientras que `self.cases` se copia con `deepcopy` y produce una lista nueva (`False`). Como `a` es local a `run`, el método solo puede llegar al diccionario a través de `self`.",
+      "explanation_en": "`copy.deepcopy` hands control to `__deepcopy__` when the class defines it, so the class decides which components get duplicated. Passing `self.shared` unchanged keeps the same object in both instances (`True`), while `self.cases` is copied with `deepcopy` and yields a new list (`False`). Since `a` is local to `run`, the method can only reach the dictionary through `self`.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290602ex002",
+      "skill_id": "sk290602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
       "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport copy\na = []\na.append(a)\nb = copy.___(a)\nprint(b[0] is b, b is a)\n```",
       "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport copy\na = []\na.append(a)\nb = copy.___(a)\nprint(b[0] is b, b is a)\n```",
       "options_es": null,
@@ -224,7 +241,7 @@
       "expected_time_ms": 60000
     },
     {
-      "id": "q290602ex002",
+      "id": "q290602ex003",
       "skill_id": "sk290602",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",
@@ -241,7 +258,7 @@
       "expected_time_ms": 60000
     },
     {
-      "id": "q290602ex003",
+      "id": "q290602ex004",
       "skill_id": "sk290602",
       "type": "fill_blank_exec",
       "difficulty_tier": "medium",
@@ -264,18 +281,18 @@
       "question_es": "Si `a` es una lista y escribes `b = a`, ¿qué ocurre?",
       "question_en": "If `a` is a list and you write `b = a`, what happens?",
       "options_es": [
-        "`b` queda ligado al mismo objeto que `a`",
         "`b` recibe una copia superficial de `a`",
         "`b` recibe una copia profunda e independiente",
+        "`b` queda ligado al mismo objeto que `a`",
         "`b` recibe un duplicado que se separa al editar"
       ],
       "options_en": [
-        "`b` gets tied to the same object as `a`",
         "`b` gets a shallow copy of `a`",
         "`b` gets a deep and independent copy",
+        "`b` gets tied to the same object as `a`",
         "`b` gets a duplicate that detaches on edit"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "La asignación solo crea un enlace entre un nombre y un objeto. Para duplicar hay que usar `copy.copy`, `copy.deepcopy` u otro método de copia.",
       "explanation_en": "Assignment only creates a link between a name and an object. To duplicate anything you need `copy.copy`, `copy.deepcopy` or another copy method.",
       "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html"
@@ -287,18 +304,18 @@
       "question_es": "¿Qué devuelve `copy.copy` cuando recibe una función?",
       "question_en": "What does `copy.copy` return when given a function?",
       "options_es": [
-        "La misma función original, sin duplicarla",
         "Una función nueva con el mismo código",
+        "La misma función original, sin duplicarla",
         "Un error porque las funciones no se copian",
         "Una función nueva con un nombre distinto"
       ],
       "options_en": [
-        "The same function object, returned as is",
         "A new function object with identical code",
+        "The same function object, returned as is",
         "An error, as functions cannot be copied",
         "A new function object under another name"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "El módulo trata las funciones y las clases devolviendo el objeto original sin cambios, igual que hace `pickle`.",
       "explanation_en": "The module handles functions and classes by returning the original object unchanged, in line with how `pickle` treats them.",
       "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html"
@@ -311,17 +328,17 @@
       "question_en": "Which part of a test do pytest fixtures mainly define?",
       "options_es": [
         "La búsqueda de los módulos de prueba",
-        "El informe con el resumen de la ejecución",
         "La preparación de los datos de partida",
+        "El informe con el resumen de la ejecución",
         "La comprobación final del resultado obtenido"
       ],
       "options_en": [
         "Discovering the test modules to execute",
-        "The report summarizing how the run went",
         "Setting up the context and starting data",
+        "The report summarizing how the run went",
         "Checking the final result that was obtained"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Los fixtures aportan un contexto definido y consistente, y forman la fase de preparación (arrange) de la prueba.",
       "explanation_en": "Fixtures supply a defined, consistent context and make up the arrange phase of the test.",
       "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
@@ -379,18 +396,18 @@
       "question_es": "Un fixture gestiona un recurso externo y el proceso termina por `SIGTERM`. ¿Qué riesgo existe?",
       "question_en": "A fixture manages an external resource and the process ends through `SIGTERM`. What is the risk?",
       "options_es": [
+        "Que la limpieza no se ejecute y el recurso quede sin liberar",
         "Que la señal se convierta en un `KeyboardInterrupt` de pytest",
         "Que pytest repita la preparación del fixture al reiniciar",
-        "Que la limpieza no se ejecute y el recurso quede sin liberar",
         "Que pytest reemplace los manejadores de señales del código"
       ],
       "options_en": [
+        "That cleanup does not run and the resource stays unreleased",
         "That the signal gets turned into a pytest `KeyboardInterrupt`",
         "That pytest repeats the fixture setup when it restarts",
-        "That cleanup does not run and the resource stays unreleased",
         "That pytest swaps out the signal handlers of the code"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "pytest no procesa de forma especial `SIGTERM` ni `SIGQUIT`, porque los manejadores de señales son globales y podrían interferir con el código en ejecución.",
       "explanation_en": "pytest does no special processing for `SIGTERM` or `SIGQUIT`, because signal handlers are global and might interfere with the running code.",
       "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
@@ -494,17 +511,17 @@
       "question_en": "A logger has no level of its own, and neither its ancestors nor the root logger have a level other than `NOTSET`. Which messages does that logger process?",
       "options_es": [
         "Solo los de nivel `WARNING` o superior",
-        "Solo los de nivel `INFO` o superior",
         "Todos los mensajes, con cualquier nivel",
+        "Solo los de nivel `INFO` o superior",
         "Ninguno, hasta que se fije un nivel propio"
       ],
       "options_en": [
         "Only those at `WARNING` level or higher",
-        "Only messages at `INFO` or higher",
         "Every message, at any severity level",
+        "Only messages at `INFO` or higher",
         "None, until the logger gets its own level"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Si la búsqueda llega al raíz y este también está en `NOTSET`, no hay umbral que aplicar y todo se procesa. El valor `WARNING` es el nivel con que nace el raíz, pero aquí no se ha dejado así.",
       "explanation_en": "If the search reaches the root and it is also at `NOTSET`, there is no threshold to apply and everything is processed. `WARNING` is the level the root is born with, but here it has not been left that way.",
       "source": "myapp.py — https://docs.python.org/3/library/logging.html"
@@ -539,18 +556,18 @@
       "question_es": "Un manejador tiene tres filtros y el segundo devuelve un valor falso para cierto registro. ¿Qué hace ese manejador con el registro?",
       "question_en": "A handler has three filters and the second one returns a false value for a certain record. What does that handler do with the record?",
       "options_es": [
-        "Lo emite tras saltarse los filtros restantes",
         "No lo emite; basta con ese único rechazo",
+        "Lo emite tras saltarse los filtros restantes",
         "Lo emite si la mayoría de filtros lo acepta",
         "Lo emite, pero con un nivel inferior"
       ],
       "options_en": [
-        "It emits it after skipping the remaining filters",
         "It does not emit it; one rejection is enough",
+        "It emits it after skipping the remaining filters",
         "It emits it if most filters accept it",
         "It emits it, but with a lower level"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Los filtros se consultan en orden y basta que uno devuelva un valor falso para que el manejador descarte el registro.",
       "explanation_en": "Filters are consulted in order, and a single false return is enough for the handler to drop the record.",
       "source": "myapp.py — https://docs.python.org/3/library/logging.html"
@@ -562,20 +579,43 @@
       "question_es": "Escribes una subclase de `Handler` que debe enviar los registros a un destino nuevo. ¿Qué método tienes que implementar para que la salida se produzca de verdad?",
       "question_en": "You write a `Handler` subclass that must send records to a new destination. Which method must you implement so output really happens?",
       "options_es": [
-        "`emit`, que realiza la salida de un registro",
         "`format`, que da forma al texto del registro",
+        "`emit`, que realiza la salida de un registro",
         "`close`, que libera los recursos del manejador",
         "`flush`, que vacía los búferes del destino"
       ],
       "options_en": [
-        "`emit`, which performs the output of a record",
         "`format`, which shapes the record's text",
+        "`emit`, which performs the output of a record",
         "`close`, which releases the handler's resources",
         "`flush`, which empties the destination buffers"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "La versión base de `emit` solo lanza `NotImplementedError` y está pensada para que las subclases hagan la salida real. `flush` y `close` limpian recursos y `format` solo da forma al texto.",
       "explanation_en": "The base `emit` merely raises `NotImplementedError` and is meant for subclasses to perform the real output. `flush` and `close` handle cleanup and `format` only shapes the text.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_006",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Tienes `app = logging.getLogger('app')`. ¿Qué devuelve `app.getChild('db.pool')`?",
+      "question_en": "You have `app = logging.getLogger('app')`. What does `app.getChild('db.pool')` return?",
+      "options_es": [
+        "El mismo logger que devuelve `logging.getLogger('app.db.pool')`, ya registrado",
+        "El logger llamado `db.pool`, colgado directamente de la raíz del programa",
+        "El propio logger `app` con el sufijo anotado y el mismo nivel que ya tenía antes",
+        "Un logger nuevo sin registrar, desligado de la jerarquía y sin padre de ningún tipo"
+      ],
+      "options_en": [
+        "The same registered logger that `logging.getLogger('app.db.pool')` itself returns",
+        "The logger named `db.pool`, attached directly under the program's root logger",
+        "The `app` logger itself with the suffix noted, keeping the level it had before",
+        "A fresh unregistered logger, detached from the hierarchy and with no parent at all"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`getChild` es un atajo: añade el sufijo al nombre del logger actual y devuelve el logger registrado con ese nombre completo. Es útil cuando el padre se nombra con `__name__` en vez de un literal. No crea loggers sueltos ni cuelga nada de la raíz.",
+      "explanation_en": "`getChild` is a shortcut: it appends the suffix to the current logger's name and returns the logger registered under that full name. It is handy when the parent is named with `__name__` instead of a literal. It never creates detached loggers or hangs anything off the root.",
       "source": "myapp.py — https://docs.python.org/3/library/logging.html"
     },
     {
@@ -654,17 +694,17 @@
       "question_en": "Which sequence of pairs does `list(product([\"a\", \"b\"], [1, 2]))` produce?",
       "options_es": [
         "('a', 1), ('b', 2), ('b', 1), ('a', 2)",
-        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
         "('a', 1), ('b', 1), ('a', 2), ('b', 2)",
+        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
         "('a', 2), ('a', 1), ('b', 2), ('b', 1)"
       ],
       "options_en": [
         "('a', 1), ('b', 2), ('b', 1), ('a', 2)",
-        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
         "('a', 1), ('b', 1), ('a', 2), ('b', 2)",
+        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
         "('a', 2), ('a', 1), ('b', 2), ('b', 1)"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "`product` funciona como un cuentakilómetros: el iterable de la derecha avanza en cada paso y el de la izquierda solo cambia cuando el otro se agota.",
       "explanation_en": "`product` works like an odometer: the rightmost iterable advances at every step and the left one only changes once the other has run out.",
       "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
