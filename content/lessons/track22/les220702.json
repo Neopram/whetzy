@@ -1,0 +1,23 @@
+{
+  "id": "les220702",
+  "skill_id": "sk220702",
+  "title_es": "Acceso al almacenamiento: SAS, claves y firewall",
+  "title_en": "Storage Access: SAS, Keys and Firewall",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage",
+    "https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-virtual-networks",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-trusted-azure-services",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-overview"
+  ],
+  "body_es": "Una firma de acceso compartido (SAS) es un token que se añade al URI de un recurso y delega acceso limitado: qué recursos, con qué permisos y durante cuánto tiempo. Existen tres tipos. La SAS de delegación de usuario se protege con credenciales de Microsoft Entra y es la que Microsoft recomienda. Las SAS de servicio y de cuenta se firman con la clave de acceso de la cuenta, y solo las de servicio pueden asociarse a una directiva de acceso almacenada en el contenedor.\n\nLas claves exigen una rotación ordenada: la aplicación pasa primero a la clave secundaria, se regenera la principal y se repite el proceso. Regenerar claves revoca las SAS de cuenta y de servicio, pero no las de delegación de usuario. Para reducir el riesgo, puedes desactivar el acceso con Shared Key: entonces solo se aceptan solicitudes autorizadas con Entra ID. Antes conviene revisar qué clientes dependen de él, por ejemplo Cloud Shell.\n\nEl firewall completa el cuadro. Las reglas de red solo actúan cuando la acción predeterminada es Deny. Los servicios de Azure que operan fuera de tus redes pueden entrar mediante una excepción, y un perímetro de seguridad de red permite gobernar varios recursos con un único conjunto de reglas.",
+  "body_en": "A shared access signature (SAS) is a token appended to a resource URI that delegates limited access: which resources, with what permissions and for how long. There are three types. A user delegation SAS is secured with Microsoft Entra credentials and is the one Microsoft recommends. Service and account SAS tokens are signed with the account access key, and only service SAS tokens can be tied to a stored access policy defined on the container.\n\nKeys call for an orderly rotation: the application moves to the secondary key first, the primary is regenerated, and the process repeats the other way round. Regenerating keys revokes account and service SAS tokens, but not user delegation ones. To reduce risk you can disallow Shared Key access: from then on only requests authorized with Entra ID are accepted. Before doing so, review which clients depend on it, Cloud Shell for example.\n\nThe firewall completes the picture. Network rules only take effect when the default action is Deny. Azure services that operate outside your networks can get in through an exception, and a network security perimeter lets you govern several resources with a single set of rules.",
+  "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
+  "language": "shell",
+  "executable": false,
+  "example_code": "az storage account update --name stlogsdemo --resource-group rg-data --allow-shared-key-access false\naz storage account show --name stlogsdemo --resource-group rg-data --query \"allowSharedKeyAccess\"\naz storage account update --name stlogsdemo --resource-group rg-data --default-action Deny",
+  "example_output": "false"
+}

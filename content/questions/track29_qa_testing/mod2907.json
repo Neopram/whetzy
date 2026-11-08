@@ -1,0 +1,828 @@
+{
+  "questions": [
+    {
+      "id": "q290701ex001",
+      "skill_id": "sk290701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True`.\n\n```python\nimport random\nr = random.Random(11)\nstate = r.getstate()\nfirst = [r.randint(1, 100) for _ in range(3)]\nr.___(state)\nsecond = [r.randint(1, 100) for _ in range(3)]\nprint(first == second)\n```",
+      "question_en": "Fill in the blank so the program prints `True`.\n\n```python\nimport random\nr = random.Random(11)\nstate = r.getstate()\nfirst = [r.randint(1, 100) for _ in range(3)]\nr.___(state)\nsecond = [r.randint(1, 100) for _ in range(3)]\nprint(first == second)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "`getstate` captura el estado interno y `setstate` lo restaura, de modo que el generador repite los mismos valores.",
+      "explanation_en": "`getstate` captures the internal state and `setstate` puts it back, so the generator repeats the same values.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290701ex002",
+      "skill_id": "sk290701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True True`.\n\n```python\nimport random\npop = list(range(10))\nr = random.Random(1)\ns = r.___(pop, 10)\nprint(sorted(s) == pop, pop == list(range(10)))\n```",
+      "question_en": "Fill in the blank so the program prints `True True`.\n\n```python\nimport random\npop = list(range(10))\nr = random.Random(1)\ns = r.___(pop, 10)\nprint(sorted(s) == pop, pop == list(range(10)))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True True",
+      "correct_answer_en": "True True",
+      "explanation_es": "`sample` devuelve una lista nueva de elementos únicos y deja intacta la población original.",
+      "explanation_en": "`sample` returns a new list of unique elements and leaves the original population untouched.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290701ex003",
+      "skill_id": "sk290701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True`.\n\n```python\nimport itertools\nimport random\nw = [10, 5, 30, 5]\na = random.Random(3).choices(\"abcd\", weights=w, k=6)\ncum = list(itertools.___(w))\nb = random.Random(3).choices(\"abcd\", cum_weights=cum, k=6)\nprint(a == b)\n```",
+      "question_en": "Fill in the blank so the program prints `True`.\n\n```python\nimport itertools\nimport random\nw = [10, 5, 30, 5]\na = random.Random(3).choices(\"abcd\", weights=w, k=6)\ncum = list(itertools.___(w))\nb = random.Random(3).choices(\"abcd\", cum_weights=cum, k=6)\nprint(a == b)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "Los pesos relativos equivalen a sus sumas acumuladas, que `itertools.accumulate` calcula; con la misma semilla el resultado coincide.",
+      "explanation_en": "Relative weights are equivalent to their running totals, which `itertools.accumulate` computes; with the same seed the results match.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290701ex004",
+      "skill_id": "sk290701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True`.\n\n```python\nimport random\na = random.Random(9)\nb = random.Random(9)\nx = [a.randint(1, 6) for _ in range(8)]\ny = [b.randrange(1, ___) for _ in range(8)]\nprint(x == y)\n```",
+      "question_en": "Fill in the blank so the program prints `True`.\n\n```python\nimport random\na = random.Random(9)\nb = random.Random(9)\nx = [a.randint(1, 6) for _ in range(8)]\ny = [b.randrange(1, ___) for _ in range(8)]\nprint(x == y)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "`randint(a, b)` es un alias de `randrange(a, b+1)`, así que con 6 como máximo el límite superior de `randrange` es 7.",
+      "explanation_en": "`randint(a, b)` is an alias for `randrange(a, b+1)`, so with a maximum of 6 the `randrange` stop value is 7.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290701_001",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "Dos objetos creados con `random.Random()` en el mismo programa, ¿cómo se relacionan entre sí?",
+      "question_en": "Two objects created with `random.Random()` in the same program: how do they relate to each other?",
+      "options_es": [
+        "Ambos se reinician cuando se llama a `seed` sobre cualquiera de los dos",
+        "Cada uno guarda su propio estado interno, sin afectar al otro",
+        "El intérprete solo permite una instancia activa",
+        "Comparten el estado del generador global, así que avanzar uno desplaza al otro"
+      ],
+      "options_en": [
+        "Both are reset whenever `seed` is called on either one of them",
+        "Each keeps its own internal state, never touching the other",
+        "The interpreter allows only one live instance",
+        "They share the global generator's state, so advancing one moves the other"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las funciones del módulo son métodos de una instancia oculta, pero puedes crear instancias propias que no comparten estado.",
+      "explanation_en": "The module functions are methods of a hidden instance, but you can create your own instances that do not share state.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290701_002",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "Si llamas a `seed()` sin ningún argumento, ¿qué ocurre con el generador?",
+      "question_en": "If you call `seed()` with no argument at all, what happens to the generator?",
+      "options_es": [
+        "Se usa la hora del sistema u otra fuente, y no se repite",
+        "Se reutiliza la última semilla empleada en el programa",
+        "Lanza un error, porque la semilla es obligatoria",
+        "Se usa siempre la semilla cero, así que la secuencia es fija"
+      ],
+      "options_en": [
+        "System time or another OS source is used; it won't repeat",
+        "The last seed used earlier in the program is reused",
+        "It raises an error, because a seed value is mandatory",
+        "The seed is always zero, so the sequence is the same each run"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Sin argumento el generador se inicializa con la hora del sistema o una fuente del sistema operativo, así que cada ejecución arranca distinta y no es reproducible.",
+      "explanation_en": "With no argument the generator is initialised from the system time or an operating-system source, so each run starts differently and is not reproducible.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290701_003",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "Con una misma semilla, comparas `choices(pob, k=5)` con cinco llamadas seguidas a `choice(pob)`. ¿Qué cabe esperar?",
+      "question_en": "With one fixed seed, you compare `choices(pop, k=5)` against five consecutive calls to `choice(pop)`. What should you expect?",
+      "options_es": [
+        "Que suelan diferir, porque usan algoritmos internos distintos",
+        "Que den siempre la misma secuencia, porque parten de la misma semilla",
+        "Que coincidan solo si la población es una cadena de texto",
+        "Que coincidan siempre que `k` sea igual al número de llamadas"
+      ],
+      "options_en": [
+        "That they tend to differ, since their inner algorithms are different",
+        "That they always give the same sequence, since they share the same seed",
+        "That they match only when the population is a text string",
+        "That they match whenever `k` equals the number of calls"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`choices` usa aritmética de coma flotante y `choice` aritmética entera con selecciones repetidas, por lo que las secuencias suelen diferir.",
+      "explanation_en": "`choices` uses floating-point arithmetic while `choice` uses integer arithmetic, so the sequences usually differ.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290701_004",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto tiene el parámetro `counts` de `sample`?",
+      "question_en": "What does the `counts` parameter of `sample` do?",
+      "options_es": [
+        "Fija la semilla que usa la muestra al elegir los elementos",
+        "Cada elemento cuenta como repetido según el contador dado",
+        "Devuelve cuántos elementos distintos contiene la muestra",
+        "Asigna pesos relativos para elegir con reemplazo entre ellos"
+      ],
+      "options_en": [
+        "Sets the seed used by the sample when picking items",
+        "Each element counts as repeated following its given count",
+        "Returns how many distinct elements the resulting sample holds",
+        "Assigns relative weights to draw with replacement among them"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con `counts=[4, 2]` la población `['red', 'blue']` equivale a cuatro rojos y dos azules; la muestra sigue siendo sin reemplazo.",
+      "explanation_en": "With `counts=[4, 2]` the population `['red', 'blue']` acts like four reds and two blues; the sampling is still without replacement.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290701_005",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "¿Qué rango de valores devuelve `random.random()`?",
+      "question_en": "What range of values does `random.random()` return?",
+      "options_es": [
+        "Un entero entre 0 y 1, con ambos extremos incluidos",
+        "Un float de 0.0 incluido a 1.0 excluido (semiabierto)",
+        "Un float desde 0.0 excluido hasta 1.0 incluido",
+        "Un float entre 0.0 y 1.0, con ambos extremos incluidos"
+      ],
+      "options_en": [
+        "An integer between 0 and 1, with both ends included",
+        "A float from 0.0 inclusive to 1.0 exclusive (half-open)",
+        "A float from 0.0 exclusive up to 1.0 inclusive",
+        "A float between 0.0 and 1.0, with both of its ends included"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El intervalo es semiabierto: 0.0 puede salir, pero 1.0 nunca. Casi todas las demás funciones del módulo se apoyan en esta.",
+      "explanation_en": "The interval is half-open: 0.0 can occur but 1.0 never does. Almost every other function in the module builds on this one.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290701_006",
+      "skill_id": "sk290701",
+      "type": "multiple_choice",
+      "question_es": "En la receta `random_combination`, ¿para qué se aplica `sorted` a los índices elegidos con `sample`?",
+      "question_en": "In the `random_combination` recipe, why is `sorted` applied to the indices drawn with `sample`?",
+      "options_es": [
+        "Para que salgan en el mismo orden que el iterable",
+        "Para convertir los índices en una tupla de enteros",
+        "Para que la misma semilla dé siempre el mismo resultado",
+        "Para evitar índices repetidos en la selección"
+      ],
+      "options_en": [
+        "So the items come out in the iterable's own order",
+        "To turn the indices into a tuple of whole numbers",
+        "So that the same seed always gives the same result",
+        "To stop any index repeating inside the selection"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`sample` ya entrega índices únicos pero en orden de selección; ordenarlos hace que la combinación respete el orden del iterable.",
+      "explanation_en": "`sample` already yields unique indices, but in selection order; sorting them makes the combination follow the iterable's order.",
+      "source": "https://www.thoughtco.com/example-of-bootstrapping-3126155 — https://docs.python.org/3/library/random.html"
+    },
+    {
+      "id": "q290702ex001",
+      "skill_id": "sk290702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport traceback\nerr = ValueError(\"bad id\")\nerr.___ = [\"row 7\"]\nlines = traceback.format_exception_only(err)\nprint(len(lines))\nprint(\"\".join(lines), end=\"\")\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport traceback\nerr = ValueError(\"bad id\")\nerr.___ = [\"row 7\"]\nlines = traceback.format_exception_only(err)\nprint(len(lines))\nprint(\"\".join(lines), end=\"\")\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2\nValueError: bad id\nrow 7",
+      "correct_answer_en": "2\nValueError: bad id\nrow 7",
+      "explanation_es": "`format_exception_only` devuelve primero el mensaje de la excepción y, a continuación, sus notas. Las notas viven en el atributo `__notes__`; por eso la lista tiene dos elementos y la nota aparece tras el mensaje.",
+      "explanation_en": "`format_exception_only` returns the exception message first and its notes after it. The notes live in the `__notes__` attribute, which is why the list has two items and the note shows up after the message.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290702ex002",
+      "skill_id": "sk290702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport traceback\nframes = [(\"app.py\", 3, \"main\", \"run()\"), (\"app.py\", 9, \"run\", \"x = 1 / 0\")]\nsummary = traceback.StackSummary.___(frames)\nprint(len(summary.format()))\nprint(summary[-1].name)\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport traceback\nframes = [(\"app.py\", 3, \"main\", \"run()\"), (\"app.py\", 9, \"run\", \"x = 1 / 0\")]\nsummary = traceback.StackSummary.___(frames)\nprint(len(summary.format()))\nprint(summary[-1].name)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2\nrun",
+      "correct_answer_en": "2\nrun",
+      "explanation_es": "`StackSummary.from_list` construye el resumen a partir de tuplas de cuatro elementos (archivo, línea, nombre, texto). `format()` devuelve una cadena por marco, de modo que salen dos, y el último marco se llama `run`.",
+      "explanation_en": "`StackSummary.from_list` builds the summary from 4-tuples (filename, line number, name, source text). `format()` returns one string per frame, so there are two, and the last frame is named `run`.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290702ex003",
+      "skill_id": "sk290702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['<module>', 'outer', 'inner']`.\n\n```python\nimport traceback\n\ndef inner():\n    return 1 / 0\n\ndef outer():\n    inner()\n\ntry:\n    outer()\nexcept ZeroDivisionError as e:\n    tb = e.__traceback__\n    names = [f.f_code.co_name for f, _ in traceback.___(tb)]\nprint(names)\n```",
+      "question_en": "Fill in the blank so the program prints `['<module>', 'outer', 'inner']`.\n\n```python\nimport traceback\n\ndef inner():\n    return 1 / 0\n\ndef outer():\n    inner()\n\ntry:\n    outer()\nexcept ZeroDivisionError as e:\n    tb = e.__traceback__\n    names = [f.f_code.co_name for f, _ in traceback.___(tb)]\nprint(names)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['<module>', 'outer', 'inner']",
+      "correct_answer_en": "['<module>', 'outer', 'inner']",
+      "explanation_es": "`walk_tb` recorre el traceback siguiendo `tb_next` y produce pares (marco, número de línea), del marco más externo al más interno; por eso los nombres salen en el orden de las llamadas.",
+      "explanation_en": "`walk_tb` follows `tb_next` through the traceback and yields (frame, line number) pairs from the outermost frame to the innermost, so the names come out in call order.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290702ex004",
+      "skill_id": "sk290702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True None KeyError`: el informe del fallo debe ocultar la causa encadenada pero conservar el contexto que guarda Python.\n\n```python\ntry:\n    try:\n        {}[\"k\"]\n    except KeyError:\n        raise ValueError(\"bad\") from ___\nexcept ValueError as exc:\n    print(exc.__suppress_context__, exc.__cause__, type(exc.__context__).__name__)\n```",
+      "question_en": "Fill in the blank so the program prints `True None KeyError`: the failure report must hide the chained cause while Python still keeps the context.\n\n```python\ntry:\n    try:\n        {}[\"k\"]\n    except KeyError:\n        raise ValueError(\"bad\") from ___\nexcept ValueError as exc:\n    print(exc.__suppress_context__, exc.__cause__, type(exc.__context__).__name__)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True None KeyError",
+      "correct_answer_en": "True None KeyError",
+      "explanation_es": "`raise ... from None` deja `__cause__` en `None` y marca `__suppress_context__` como verdadero: el informe del fallo ya no muestra la excepción encadenada, aunque `__context__` sigue guardando el `KeyError` original.",
+      "explanation_en": "`raise ... from None` leaves `__cause__` as `None` and sets `__suppress_context__` to true: the failure report no longer shows the chained exception, although `__context__` still holds the original `KeyError`.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290702_001",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "Una excepción se lanza dentro de un bloque `except` que manejaba otra. Se captura la última con `TracebackException.from_exception(exc)` y se unen las líneas de `.format(chain=False)`. ¿Qué texto resulta?",
+      "question_en": "An exception is raised inside an `except` block that was handling another one. The last one is captured with `TracebackException.from_exception(exc)` and the lines from `.format(chain=False)` are joined. What text results?",
+      "options_es": [
+        "Solo el traceback de la última excepción, no el de la previa",
+        "Nada, porque sin encadenado no queda ningún texto que formatear",
+        "Los dos tracebacks, pero sin las líneas de código de cada marco",
+        "Solo el traceback de la excepción original, la causa raíz"
+      ],
+      "options_en": [
+        "Only the last exception's traceback, not the earlier one's",
+        "Nothing, because without chaining there is no text to format",
+        "Both tracebacks, but without the source lines of each frame",
+        "Only the original exception's traceback, the root cause"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con `chain=False` no se formatean `__cause__` ni `__context__`, de modo que la excepción previa no aparece. Solo se muestra el traceback de la excepción capturada.",
+      "explanation_en": "With `chain=False`, neither `__cause__` nor `__context__` is formatted, so the earlier exception does not appear. Only the captured exception's traceback is shown.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290702_002",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "Se llama a `traceback.print_tb(tb, limit=-2)`. ¿Qué entradas se imprimen?",
+      "question_en": "`traceback.print_tb(tb, limit=-2)` is called. Which entries get printed?",
+      "options_es": [
+        "Ninguna entrada, porque un límite negativo se rechaza",
+        "Todas las entradas salvo las dos últimas",
+        "Solo las dos últimas entradas del traceback",
+        "Solo las dos primeras entradas del traceback"
+      ],
+      "options_en": [
+        "Nothing, since a negative limit is rejected outright",
+        "Every entry except the last two",
+        "Only the last two entries of the traceback",
+        "Only the first two entries of the traceback"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuando `limit` es negativo se imprimen las últimas `abs(limit)` entradas; con `-2` son las dos finales. Un `limit` positivo, en cambio, cuenta desde el principio.",
+      "explanation_en": "When `limit` is negative, the last `abs(limit)` entries are printed; with `-2` that means the final two. A positive `limit` counts from the start instead.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290702_003",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja ofrece `TracebackException` frente a guardar la excepción original para imprimirla más tarde?",
+      "question_en": "What advantage does `TracebackException` have over keeping the original exception around to print later?",
+      "options_es": [
+        "Convierte la excepción en un valor de retorno para no detener el programa",
+        "Guarda lo necesario para mostrar el fallo sin retener la excepción real",
+        "Reintenta la operación fallida hasta que deja de lanzar la excepción",
+        "Reemplaza la pila completa por un mensaje de una línea con el tipo"
+      ],
+      "options_en": [
+        "It turns the exception into a return value so the program keeps running",
+        "It stores what is needed to show a failure without the live exception",
+        "It retries the failed operation until it stops raising the exception",
+        "It replaces the whole stack with a one-line message holding the type"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una excepción puede ser la raíz de un grafo grande de objetos. `TracebackException` captura solo la información para imprimirla después, lo que mejora el uso de memoria.",
+      "explanation_en": "An exception can be the root of a large graph of objects. `TracebackException` captures only the information needed to print it later, which improves memory use.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290702_004",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "Una recursión sin fin deja la pila llena del mismo marco y la misma línea, repetidos muchas veces. ¿Cómo lo presenta `StackSummary.format`?",
+      "question_en": "Endless recursion leaves the stack full of the same frame and line, repeated many times. How does `StackSummary.format` present it?",
+      "options_es": [
+        "Muestra unas pocas repeticiones y una línea con cuántas más hubo",
+        "Muestra cada repetición, con una línea de salida para cada una",
+        "Lanza un error porque la pila supera lo que puede formatear",
+        "Muestra solo la primera repetición y descarta el resto sin avisar"
+      ],
+      "options_en": [
+        "It shows a few repeats and a line saying how many more there were",
+        "It shows every repetition, with one line of output for each of them",
+        "It raises an error because the stack is too big for it to format",
+        "It shows only the first repetition and drops the rest without notice"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Para secuencias largas del mismo marco y línea se enseñan unas pocas repeticiones y se añade una línea con el número exacto de las restantes, así la salida sigue siendo legible.",
+      "explanation_en": "For long runs of the same frame and line, a few repetitions are shown and a line gives the exact number of the remaining ones, which keeps the output readable.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290702_005",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "Creas un `FrameSummary` con `lookup_line=False` y sin pasar `line`. ¿Cuándo se busca el texto fuente de ese marco?",
+      "question_en": "You create a `FrameSummary` with `lookup_line=False` and without passing `line`. When is the source text for that frame looked up?",
+      "options_es": [
+        "En el mismo instante en que se crea el objeto",
+        "Solo cuando se llama a `clear_frames` sobre el traceback",
+        "Cuando se accede por primera vez a su atributo `line`",
+        "Nunca, porque ese texto solo existe al capturar las locales"
+      ],
+      "options_en": [
+        "At the very moment the object is created",
+        "Only when `clear_frames` is called on the traceback",
+        "The first time its `line` attribute is accessed",
+        "Never, because that text exists only when locals are captured"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `lookup_line=False` la búsqueda se aplaza hasta que alguien lee `line` (también al convertir el objeto en tupla). Así crear el resumen resulta más barato si quizá nunca se formatea.",
+      "explanation_en": "With `lookup_line=False` the lookup is deferred until someone reads `line` (which also happens when casting the object to a tuple). That makes creating the summary cheaper if it may never be formatted.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290702_006",
+      "skill_id": "sk290702",
+      "type": "multiple_choice",
+      "question_es": "¿Qué se obtiene al concatenar e imprimir la lista de cadenas que devuelve `format_exception`?",
+      "question_en": "What do you get when you concatenate and print the list of strings returned by `format_exception`?",
+      "options_es": [
+        "La pila sin la cabecera ni el mensaje, como ocurre con print_tb",
+        "Una versión abreviada que omite los marcos que se repiten",
+        "Solo la última línea, con el tipo y el mensaje de la excepción",
+        "El mismo texto que imprime print_exception con sus argumentos"
+      ],
+      "options_en": [
+        "The stack without header or message, as happens with print_tb",
+        "A shortened version that leaves out the frames that repeat",
+        "Only the last line, with the exception type and message",
+        "The same text print_exception prints with those arguments"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`format_exception` recibe los mismos argumentos que `print_exception` y devuelve las líneas en lugar de imprimirlas; unidas e impresas dan exactamente el mismo texto.",
+      "explanation_en": "`format_exception` takes the same arguments as `print_exception` and returns the lines instead of printing them; joined and printed they give exactly the same text.",
+      "source": "`traceback` --- Print or retrieve a stack traceback — https://docs.python.org/3/library/traceback.html"
+    },
+    {
+      "id": "q290703ex001",
+      "skill_id": "sk290703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `{\"1\": \"a\", \"2\": \"b\", \"10\": \"c\"}`.\n\n```python\nimport json\ntabla = {10: \"c\", 2: \"b\", 1: \"a\"}\nprint(json.dumps(tabla, sort_keys=___))\n```",
+      "question_en": "Fill in the blank so the program prints `{\"1\": \"a\", \"2\": \"b\", \"10\": \"c\"}`.\n\n```python\nimport json\ntabla = {10: \"c\", 2: \"b\", 1: \"a\"}\nprint(json.dumps(tabla, sort_keys=___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{\"1\": \"a\", \"2\": \"b\", \"10\": \"c\"}",
+      "correct_answer_en": "{\"1\": \"a\", \"2\": \"b\", \"10\": \"c\"}",
+      "explanation_es": "Con `sort_keys=True` las claves se ordenan antes de convertirse en texto, así que los números van por valor (1, 2, 10) y no como cadenas (1, 10, 2). Sin ello se conserva el orden de inserción.",
+      "explanation_en": "With `sort_keys=True` the keys are ordered before they become strings, so numbers go by value (1, 2, 10) rather than as text (1, 10, 2). Without it, insertion order is kept.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290703ex002",
+      "skill_id": "sk290703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True`.\n\n```python\nimport json\nfrom decimal import Decimal\n\ndoc = '{\"a\": 0.1, \"b\": 0.2, \"c\": 0.3}'\nd = json.loads(doc, parse_float=___)\nprint(d[\"a\"] + d[\"b\"] == d[\"c\"])\n```",
+      "question_en": "Fill in the blank so the program prints `True`.\n\n```python\nimport json\nfrom decimal import Decimal\n\ndoc = '{\"a\": 0.1, \"b\": 0.2, \"c\": 0.3}'\nd = json.loads(doc, parse_float=___)\nprint(d[\"a\"] + d[\"b\"] == d[\"c\"])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "`json.loads` reenvía sus argumentos con nombre al decodificador (`JSONDecoder`), y ahí `parse_float` recibe el texto de cada número real del documento. Con `Decimal` los valores se leen como decimales exactos y 0.1 + 0.2 sí es igual a 0.3. Con el comportamiento normal (`float`) la suma binaria daría `False`. Útil en instantáneas con importes que deben compararse sin error de redondeo.",
+      "explanation_en": "`json.loads` forwards its keyword arguments to the decoder (`JSONDecoder`), where `parse_float` receives the text of every real number in the document. Passing `Decimal` reads them as exact decimals, so 0.1 + 0.2 does equal 0.3. With the normal behavior (`float`) the binary sum would give `False`. Handy for snapshots holding amounts that must be compared without rounding error.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290703ex003",
+      "skill_id": "sk290703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `1.30`.\n\n```python\nimport json\nfrom decimal import Decimal\ntexto = '{\"p\": 1.10}'\nprint(json.loads(texto, parse_float=___)[\"p\"] + Decimal(\"0.20\"))\n```",
+      "question_en": "Fill in the blank so the program prints `1.30`.\n\n```python\nimport json\nfrom decimal import Decimal\ntexto = '{\"p\": 1.10}'\nprint(json.loads(texto, parse_float=___)[\"p\"] + Decimal(\"0.20\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1.30",
+      "correct_answer_en": "1.30",
+      "explanation_es": "`parse_float` recibe el texto de cada número real y devuelve el objeto que lo reemplaza. Con `Decimal` el valor leído es un `Decimal` exacto, y la suma con otro `Decimal` da `1.30`. Con `float` o `str` la suma fallaría.",
+      "explanation_en": "`parse_float` receives the text of each real number and returns the object that replaces it. With `Decimal` the value read is an exact `Decimal`, and adding another `Decimal` gives `1.30`. With `float` or `str` the addition would fail.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290703ex004",
+      "skill_id": "sk290703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `{\"s\": [1, 3, 10]}`.\n\n```python\nimport json\ndatos = {\"s\": {10, 3, 1}}\nprint(json.dumps(datos, default=___))\n```",
+      "question_en": "Fill in the blank so the program prints `{\"s\": [1, 3, 10]}`.\n\n```python\nimport json\ndatos = {\"s\": {10, 3, 1}}\nprint(json.dumps(datos, default=___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{\"s\": [1, 3, 10]}",
+      "correct_answer_en": "{\"s\": [1, 3, 10]}",
+      "explanation_es": "Un conjunto no es serializable por sí mismo, así que `json` llama a la función `default`. `sorted` devuelve una lista ordenada (1, 3, 10), mientras que `list` respetaría el orden interno del conjunto, que no es el numérico.",
+      "explanation_en": "A set cannot be serialized on its own, so `json` calls the `default` function. `sorted` returns an ordered list (1, 3, 10), whereas `list` would follow the set's internal order, which is not numeric.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290703_001",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve activar `sort_keys` al comparar instantáneas de JSON en pruebas?",
+      "question_en": "Why turn on `sort_keys` when comparing JSON snapshots in tests?",
+      "options_es": [
+        "Las claves numéricas pasan a ser cadenas antes de compararlas con la copia",
+        "Se quitan los espacios sobrantes entre claves y valores",
+        "Se pueden serializar objetos propios sin escribir una función de conversión",
+        "Dos serializaciones de los mismos datos dan exactamente el mismo texto"
+      ],
+      "options_en": [
+        "Numeric keys are turned into strings before comparing with the copy",
+        "Extra spaces between keys and values are removed to save bytes",
+        "Custom objects can be serialized without writing a conversion function",
+        "Two serializations of the same data give exactly the same final text"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Ordenar las claves da una salida estable, útil para comparar de un día a otro. No cambia los espacios (eso es `separators`) ni convierte objetos (eso es `default`).",
+      "explanation_en": "Sorting the keys gives stable output, handy for comparing from one day to the next. It does not change spacing (that is `separators`) or convert objects (that is `default`).",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290703_002",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "Un diccionario con claves enteras, como `{1: \"a\"}`, se serializa con `dumps` y se lee de vuelta con `loads`. ¿Qué ocurre con el resultado?",
+      "question_en": "A dictionary with integer keys, such as `{1: \"a\"}`, is serialized with `dumps` and read back with `loads`. What happens to the result?",
+      "options_es": [
+        "Se lanza TypeError porque JSON solo admite claves enteras dentro de listas",
+        "Se descartan las claves enteras y el diccionario queda vacío",
+        "Vuelven como cadenas y el diccionario recuperado difiere del original",
+        "Vuelven como enteros y el diccionario recuperado coincide con el original"
+      ],
+      "options_en": [
+        "A TypeError is raised, because JSON only allows integer keys inside lists",
+        "The integer keys are dropped and the result ends up empty",
+        "They come back as strings, so the result no longer equals the original",
+        "They return as integers, so the recovered dictionary matches the original"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las claves JSON son siempre texto: al serializar, `1` pasa a `\"1\"` y no se revierte al leer.",
+      "explanation_en": "JSON keys are always text: on serializing, `1` becomes `\"1\"` and it is not reverted when reading.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290703_003",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "Al leer con `loads` un objeto JSON que repite el mismo nombre, como `{\"x\": 1, \"x\": 2}`, ¿qué hace el módulo por defecto?",
+      "question_en": "When `loads` reads a JSON object that repeats the same name, like `{\"x\": 1, \"x\": 2}`, what does the module do by default?",
+      "options_es": [
+        "Lanza JSONDecodeError porque los nombres de un objeto han de ser únicos",
+        "Guarda los valores repetidos en una lista asociada a ese nombre único",
+        "Se queda con el valor del primer par con ese nombre y descarta los demás",
+        "Se queda con el valor del último par con ese nombre y sigue sin errores"
+      ],
+      "options_en": [
+        "It raises JSONDecodeError because names in an object have to be unique",
+        "It collects the repeated values in a list attached to that single name",
+        "It keeps the value of the first pair with that name",
+        "It keeps the last pair's value for that name and carries on silently"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El RFC no exige un tratamiento concreto y el módulo no falla: gana el último valor. Con `object_pairs_hook` se puede detectar el duplicado.",
+      "explanation_en": "The RFC does not mandate a specific handling and the module does not fail: the last value wins. With `object_pairs_hook` the duplicate can be detected.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290703_004",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "Con la configuración por defecto, ¿cómo trata el serializador de `json` los caracteres que no son ASCII?",
+      "question_en": "With the default configuration, how does the `json` serializer treat non-ASCII characters?",
+      "options_es": [
+        "Los escapa, así que el texto resultante queda en ASCII imprimible",
+        "Los elimina del resultado para evitar problemas con la codificación",
+        "Lanza una excepción salvo que se indique la codificación a mano",
+        "Los escribe en UTF-8 literal y antepone una marca BOM al texto"
+      ],
+      "options_en": [
+        "It escapes them, so the resulting text stays as printable ASCII",
+        "It strips them from the result to avoid any encoding problems",
+        "It raises an exception unless the encoding is given by hand",
+        "It writes them as literal UTF-8 and prepends a BOM mark to the text"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`ensure_ascii=True` es el valor predeterminado. Además, el serializador nunca añade BOM.",
+      "explanation_en": "`ensure_ascii=True` is the default. Also, the serializer never adds a BOM.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290703_005",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "En `JSONDecoder`, ¿qué cambia si se pasa `strict=False`?",
+      "question_en": "In `JSONDecoder`, what changes when `strict=False` is passed?",
+      "options_es": [
+        "Se aceptan nombres repetidos en un mismo objeto sin descartar ninguno",
+        "Se aceptan los valores NaN e Infinity, rechazados hasta entonces",
+        "Se aceptan caracteres de control sin escapar dentro de las cadenas",
+        "Se aceptan comillas simples en lugar de dobles alrededor de las cadenas"
+      ],
+      "options_en": [
+        "Repeated names in one object are accepted without discarding any",
+        "The values NaN and Infinity are accepted, rejected until then",
+        "Unescaped control characters are accepted inside string values",
+        "Single quotes are accepted instead of double ones around strings"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`strict` controla solo los caracteres de control en cadenas. `NaN` e `Infinity` ya se aceptan por defecto.",
+      "explanation_en": "`strict` governs only control characters in strings. `NaN` and `Infinity` are already accepted by default.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290703_006",
+      "skill_id": "sk290703",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto tiene `indent=0` en `json.dumps`?",
+      "question_en": "What effect does `indent=0` have in `json.dumps`?",
+      "options_es": [
+        "Produce la forma más compacta, sin espacios ni saltos de línea",
+        "Sangra cada nivel con un tabulador en lugar de con espacios",
+        "Desactiva el formato y deja todo el resultado en una sola línea",
+        "Inserta saltos de línea pero no añade sangría a ningún nivel"
+      ],
+      "options_en": [
+        "It produces the most compact form, with no spaces or line breaks",
+        "It indents each level with a tab, not spaces",
+        "It turns formatting off and leaves the whole result on a single line",
+        "It inserts line breaks but adds no indentation to the levels"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cero, un negativo o `\"\"` solo meten saltos de línea; el compacto sale con `None`.",
+      "explanation_en": "Zero, a negative, or `\"\"` only insert newlines; the compact form comes from `None`.",
+      "source": "`json` --- JSON encoder and decoder — https://docs.python.org/3/library/json.html"
+    },
+    {
+      "id": "q290704ex001",
+      "skill_id": "sk290704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2`.\n\n```python\nfrom functools import lru_cache\n\ncalls = []\n\n@lru_cache(maxsize=None)\ndef sq(n):\n    calls.append(n)\n    return n * n\n\nsq(4)\nsq(4)\nsq.___()\nsq(4)\nprint(len(calls))\n```",
+      "question_en": "Fill in the blank so the program prints `2`.\n\n```python\nfrom functools import lru_cache\n\ncalls = []\n\n@lru_cache(maxsize=None)\ndef sq(n):\n    calls.append(n)\n    return n * n\n\nsq(4)\nsq(4)\nsq.___()\nsq(4)\nprint(len(calls))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "La segunda llamada con 4 sale de la caché y no ejecuta el cuerpo. `cache_clear()` vacía las entradas, así que la tercera llamada vuelve a ejecutarlo: el cuerpo corrió dos veces en total.",
+      "explanation_en": "The second call with 4 is served from the cache and skips the body. `cache_clear()` empties the entries, so the third call runs the body again: it ran twice in total.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290704ex002",
+      "skill_id": "sk290704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2`.\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None, typed=___)\ndef add(a, b):\n    return a + b\n\nadd(1, 2)\nadd(1.0, 2)\nprint(add.cache_info().currsize)\n```",
+      "question_en": "Fill in the blank so the program prints `2`.\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None, typed=___)\ndef add(a, b):\n    return a + b\n\nadd(1, 2)\nadd(1.0, 2)\nprint(add.cache_info().currsize)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "Con `typed=True`, los argumentos `1` (int) y `1.0` (float) se guardan por separado, así que hay dos entradas. Con `typed=False`, ambas llamadas se consideran equivalentes y queda una sola entrada.",
+      "explanation_en": "With `typed=True`, the arguments `1` (int) and `1.0` (float) are stored separately, giving two entries. With `typed=False`, both calls are treated as equivalent and only one entry remains.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290704ex003",
+      "skill_id": "sk290704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2`.\n\n```python\nfrom functools import lru_cache\n\n@lru_cache\ndef f(a, b):\n    return a + b\n\nf(a=1, b=2)\nf(___)\nprint(f.cache_info().currsize)\n```",
+      "question_en": "Fill in the blank so the program prints `2`.\n\n```python\nfrom functools import lru_cache\n\n@lru_cache\ndef f(a, b):\n    return a + b\n\nf(a=1, b=2)\nf(___)\nprint(f.cache_info().currsize)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "Pasar los mismos argumentos con nombre en otro orden cuenta como un patrón de llamada distinto y crea una segunda entrada. Con el mismo orden habría una sola entrada.",
+      "explanation_en": "Passing the same keyword arguments in a different order counts as a distinct call pattern and creates a second entry. With the same order there would be a single entry.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290704ex004",
+      "skill_id": "sk290704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2`.\n\n```python\nfrom functools import cached_property\n\nclass Box:\n    runs = 0\n\n    @cached_property\n    def value(self):\n        Box.runs += 1\n        return 42\n\nc = Box()\nc.value\nc.value\ndel c.___\nc.value\nprint(Box.runs)\n```",
+      "question_en": "Fill in the blank so the program prints `2`.\n\n```python\nfrom functools import cached_property\n\nclass Box:\n    runs = 0\n\n    @cached_property\n    def value(self):\n        Box.runs += 1\n        return 42\n\nc = Box()\nc.value\nc.value\ndel c.___\nc.value\nprint(Box.runs)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "La primera lectura calcula y guarda el valor como atributo normal; la segunda lo reutiliza. Borrar ese atributo permite que el método se ejecute de nuevo en la lectura siguiente: dos ejecuciones.",
+      "explanation_en": "The first read computes and stores the value as a normal attribute; the second reuses it. Deleting that attribute lets the method run again on the next read: two runs.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290704_001",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve el atributo `__wrapped__` de una función decorada con `lru_cache`?",
+      "question_en": "What is the `__wrapped__` attribute of a function decorated with `lru_cache` for?",
+      "options_es": [
+        "Cuenta cuántas veces se ha reutilizado un resultado ya almacenado en la caché",
+        "Da acceso a la función original, útil para llamarla sin pasar por la caché",
+        "Guarda la función que se ejecuta al desalojar una entrada antigua de la caché",
+        "Devuelve el diccionario interno que almacena los resultados guardados"
+      ],
+      "options_en": [
+        "Counts how many times a result already in the cache has been reused",
+        "Exposes the original function, handy for calling it without the cache",
+        "Holds the function that runs when an old entry is evicted from the cache",
+        "Returns the internal dictionary where the saved results are stored"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`__wrapped__` apunta a la función subyacente sin caché; sirve para inspeccionarla, saltarse la caché o volver a envolverla con otra. El conteo de reutilizaciones lo da `cache_info()`.",
+      "explanation_en": "`__wrapped__` points to the underlying uncached function; it serves for introspection, bypassing the cache, or rewrapping it with another one. Reuse counts come from `cache_info()`.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    },
+    {
+      "id": "q290704_002",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué no tiene sentido aplicar `lru_cache` a una función generadora?",
+      "question_en": "Why does it make no sense to apply `lru_cache` to a generator function?",
+      "options_es": [
+        "Los argumentos de un generador nunca pueden ser hashables, de modo que la llamada fallaría",
+        "La caché solo almacena resultados de tipo numérico, y un generador no devuelve números",
+        "Cada llamada debe dar un objeto nuevo y distinto, pero la caché entregaría siempre el mismo",
+        "Los generadores no admiten ningún decorador, ya que no se comportan como objetos invocables"
+      ],
+      "options_en": [
+        "The arguments of a generator can never be hashable, so every call would fail outright",
+        "The cache only stores results of a numeric type, and a generator returns no numbers",
+        "Each call should yield a fresh, distinct object, yet the cache would return the same",
+        "Generators cannot be decorated at all, since they do not behave like callable objects"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La caché sirve para reutilizar valores ya calculados. Un generador necesita producir un objeto independiente en cada llamada, y reutilizar el guardado rompe esa expectativa.",
+      "explanation_en": "A cache is for reusing already computed values. A generator needs to produce an independent object on every call, and reusing the stored one breaks that expectation.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    },
+    {
+      "id": "q290704_003",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "¿Qué consecuencia tiene que la caché de `lru_cache` conserve referencias a los argumentos y a los valores devueltos?",
+      "question_en": "What follows from the `lru_cache` cache holding references to arguments and returned values?",
+      "options_es": [
+        "La caché se vacía sola al terminar cada llamada, para no retener memoria de más",
+        "Esos objetos siguen vivos mientras estén guardados; `cache_clear()` permite soltarlos",
+        "Los argumentos se copian en profundidad, así que los cambios posteriores no los afectan",
+        "Los valores devueltos se vuelven inmutables mientras permanezcan en la caché"
+      ],
+      "options_en": [
+        "The cache empties itself when each call ends, so it never holds extra memory",
+        "Those objects stay alive while stored; `cache_clear()` lets them be released",
+        "Arguments are deep-copied, so later changes to the originals do not affect them",
+        "Returned values become immutable for as long as they remain in the cache"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al ser referencias, los objetos no se liberan hasta que la entrada se desaloja o se limpia la caché. No hay copia ni cambio de mutabilidad.",
+      "explanation_en": "Being references, the objects are not released until the entry is evicted or the cache is cleared. There is no copying and no change in mutability.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    },
+    {
+      "id": "q290704_004",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "Una función decorada con `lru_cache` se llama así: `f([1, 2])`. ¿Qué ocurre?",
+      "question_en": "A function decorated with `lru_cache` is called like this: `f([1, 2])`. What happens?",
+      "options_es": [
+        "Funciona, y la lista se compara por su contenido al buscar entradas ya guardadas",
+        "Funciona, y la lista se convierte en tupla antes de consultar la caché",
+        "Funciona, pero esa llamada se ejecuta sin que su resultado quede guardado",
+        "Falla con `TypeError`: los argumentos que forman la clave han de ser hashables"
+      ],
+      "options_en": [
+        "It works, and the list is compared by its contents when looking up stored entries",
+        "It works, and the list is turned into a tuple before the cache is consulted",
+        "It works, but that call runs without its result being stored in the cache",
+        "It raises `TypeError`: the arguments that form the key have to be hashable"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La caché usa un diccionario, así que los argumentos posicionales y con nombre deben ser hashables. Una lista no lo es y provoca `TypeError`.",
+      "explanation_en": "The cache uses a dictionary, so positional and keyword arguments must be hashable. A list is not, which raises `TypeError`.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    },
+    {
+      "id": "q290704_005",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "Una función decorada con `lru_cache` se llama primero como `f(a=1, b=2)` y después como `f(b=2, a=1)`. ¿Qué puede ocurrir con la memoria caché?",
+      "question_en": "A function decorated with `lru_cache` is called first as `f(a=1, b=2)` and then as `f(b=2, a=1)`. What can happen in the cache?",
+      "options_es": [
+        "La segunda llamada reutiliza el resultado, y la caché descarta la primera entrada al detectar el reordenamiento",
+        "La segunda llamada lanza `TypeError`, porque la caché no admite argumentos con nombre dados en distinto orden",
+        "Cada orden de argumentos con nombre puede tener su propia entrada, así que quizá se ejecute la función otra vez",
+        "Ambas llamadas comparten una única entrada, porque el orden de los argumentos con nombre se normaliza antes de buscar"
+      ],
+      "options_en": [
+        "The second call reuses the result, and the cache drops the first entry once it detects the reordering",
+        "The second call raises `TypeError`, because the cache does not accept keyword arguments given in a different order",
+        "Each ordering of the keyword arguments may get its own entry, so the second call might run the function again",
+        "Both calls always share one single entry, because keyword order is normalised before the lookup takes place"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La documentación indica que `f(a=1, b=2)` y `f(b=2, a=1)` difieren en el orden de sus argumentos con nombre y pueden tener dos entradas separadas. Por eso la segunda llamada puede fallar en la caché y ejecutar el cuerpo otra vez.",
+      "explanation_en": "The documentation says `f(a=1, b=2)` and `f(b=2, a=1)` differ in keyword order and may be stored as two separate entries. So the second call can miss the cache and run the body again.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    },
+    {
+      "id": "q290704_006",
+      "skill_id": "sk290704",
+      "type": "multiple_choice",
+      "question_es": "Con `@lru_cache(typed=True)`, ¿cómo trata la caché `f(Decimal(42))` frente a `f(Fraction(42))`, y `f((\"answer\", Decimal(42)))` frente a `f((\"answer\", Fraction(42)))`?",
+      "question_en": "With `@lru_cache(typed=True)`, how does the cache treat `f(Decimal(42))` versus `f(Fraction(42))`, and `f((\"answer\", Decimal(42)))` versus `f((\"answer\", Fraction(42)))`?",
+      "options_es": [
+        "Los dos pares son llamadas distintas, porque la caché tipada compara también los tipos de los elementos contenidos",
+        "El primer par cuenta como la misma llamada; el segundo par son llamadas distintas, al examinar la tupla elemento a elemento",
+        "Los dos pares cuentan como la misma llamada, porque `Decimal(42)` y `Fraction(42)` son iguales por valor",
+        "El primer par son llamadas distintas; el segundo cuenta como la misma, pues los tipos no se miran dentro de la tupla"
+      ],
+      "options_en": [
+        "Both pairs are distinct calls, because the typed cache also compares the types of the contained elements",
+        "The first pair counts as the same call; the second pair are distinct calls, as the tuple is examined element by element",
+        "Both pairs count as the same call, because `Decimal(42)` and `Fraction(42)` are equal by value",
+        "The first pair are distinct calls; the second counts as the same, since types are not checked inside the tuple"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con `typed=True` la distinción de tipos se aplica solo a los argumentos inmediatos de la función, no a su contenido. Los escalares `Decimal(42)` y `Fraction(42)` van a entradas distintas, pero las dos tuplas se consideran equivalentes.",
+      "explanation_en": "With `typed=True`, type distinction applies only to the function's immediate arguments, not to what they contain. The scalars `Decimal(42)` and `Fraction(42)` go to different entries, but the two tuples are treated as equivalent.",
+      "source": "`functools` --- Higher-order functions and operations on callable objects — https://docs.python.org/3/library/functools.html"
+    }
+  ]
+}

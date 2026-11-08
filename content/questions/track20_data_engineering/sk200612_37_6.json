@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200612_001",
+      "skill_id": "sk200612",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline guarda el resultado de zlib.crc32 de cada fichero de entrada en una tabla de control. ¿Qué tipo de valor devuelve esa función?",
+      "question_en": "A pipeline stores the zlib.crc32 result of each input file in a control table. What kind of value does that function return?",
+      "options_es": [
+        "Un objeto bytes de cuatro bytes, orden big-endian",
+        "Un entero sin signo de 32 bits, entre 0 y 2**32 - 1",
+        "Una cadena hexadecimal de ocho caracteres en minúsculas",
+        "Un entero con signo de 32 bits que puede salir negativo"
+      ],
+      "options_en": [
+        "A four-byte bytes object in big-endian order",
+        "An unsigned 32-bit integer between 0 and 2**32 - 1",
+        "A lowercase hexadecimal string of eight characters",
+        "A signed 32-bit integer that can even come out negative"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "crc32 devuelve un entero sin signo de 32 bits, así que el valor guardado en la tabla nunca es negativo. Es un error típico esperar una cadena hexadecimal: si la quieres para mostrarla, hay que formatearla aparte.",
+      "explanation_en": "crc32 returns an unsigned 32-bit integer, so the value stored in the table is never negative. Expecting a hexadecimal string is a typical mistake: if you want one for display, you have to format it yourself.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "zlib",
+        "crc32",
+        "checksum"
+      ]
+    },
+    {
+      "id": "q200612_002",
+      "skill_id": "sk200612",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un job de exportación llama a zlib.compress(datos, wbits=-15) para guardar bloques sin cabecera. ¿Qué produce un wbits entre −9 y −15?",
+      "question_en": "An export job calls zlib.compress(data, wbits=-15) to store blocks without a header. What does a wbits value between −9 and −15 produce?",
+      "options_es": [
+        "Un flujo en bruto, sin cabecera y sin suma de control",
+        "Un flujo sin comprimir, como al usar el nivel cero",
+        "Un flujo con cabecera gzip y una suma de control al final",
+        "Un flujo con cabecera zlib y suma de control final"
+      ],
+      "options_en": [
+        "A raw stream with no header and no final checksum",
+        "An uncompressed stream, as when using the level zero",
+        "A stream with a gzip header and a final checksum",
+        "A stream with a zlib header and a final checksum"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un wbits negativo da un flujo en bruto: usa el valor absoluto como tamaño de ventana y omite cabecera y suma final. La cabecera gzip se obtiene con valores de 25 a 31, no con negativos, y el nivel de compresión es otro parámetro.",
+      "explanation_en": "A negative wbits gives a raw stream: it uses the absolute value as the window size and leaves out the header and trailing checksum. The gzip header comes from values 25 to 31, not from negative ones, and the compression level is a separate parameter.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "zlib",
+        "compress",
+        "wbits"
+      ]
+    },
+    {
+      "id": "q200612_003",
+      "skill_id": "sk200612",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un socio sube ficheros a tu pipeline y quieres usar zlib.crc32 para comprobar que los envía él y no otra persona. ¿Por qué es mala idea?",
+      "question_en": "A partner uploads files to your pipeline and you want to use zlib.crc32 to confirm that they, and nobody else, sent them. Why is that a bad idea?",
+      "options_es": [
+        "Porque exige una clave secreta que zlib no permite configurar",
+        "Porque no es criptográficamente fuerte y no autentica a nadie",
+        "Porque solo acepta datos de texto codificados como UTF-8 válido",
+        "Porque devuelve un valor distinto en cada ejecución del job"
+      ],
+      "options_en": [
+        "Because it needs a secret key that zlib does not let you set",
+        "Because it is not cryptographically strong, so it cannot sign",
+        "Because it only accepts text data encoded as valid UTF-8 bytes",
+        "Because it returns a different value on every run of the job"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La documentación indica que el algoritmo no es criptográficamente fuerte y no debe usarse para autenticación ni firmas. El distractor de la clave secreta confunde crc32 con un HMAC; crc32 es determinista y cualquiera puede calcularlo.",
+      "explanation_en": "The documentation says the algorithm is not cryptographically strong and must not be used for authentication or digital signatures. The secret-key distractor confuses crc32 with an HMAC; crc32 is deterministic and anyone can compute it.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "zlib",
+        "crc32",
+        "seguridad"
+      ]
+    },
+    {
+      "id": "q200612_004",
+      "skill_id": "sk200612",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Vas a calcular el SHA-256 de un fichero de entrada con hashlib.file_digest. ¿Cómo debe estar abierto el objeto fichero?",
+      "question_en": "You are going to compute the SHA-256 of an input file with hashlib.file_digest. How must the file object be opened?",
+      "options_es": [
+        "Para escritura y lectura, con el cursor al final del fichero",
+        "En modo texto, con la codificación UTF-8 al abrir el fichero",
+        "Para lectura en modo binario, no como un fichero de texto",
+        "En modo no bloqueante, para que el pipeline no se pare"
+      ],
+      "options_en": [
+        "For reading and writing, with the cursor at the end",
+        "In text mode, with the UTF-8 encoding given when opened",
+        "For reading, in binary mode, not as a plain text file",
+        "In non-blocking mode, so the pipeline never gets stuck"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "file_digest necesita un objeto abierto para lectura en modo binario. Abrirlo en modo texto es el fallo habitual, porque el hash se calcula sobre bytes; y el modo no bloqueante es justo el que la documentación desaconseja.",
+      "explanation_en": "file_digest needs an object opened for reading in binary mode. Opening it in text mode is the usual mistake, because the digest is computed over bytes; and non-blocking mode is exactly what the documentation says to avoid.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "hashlib",
+        "file_digest",
+        "binario"
+      ]
+    },
+    {
+      "id": "q200612_005",
+      "skill_id": "sk200612",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Según la documentación de zlib, un checksum Adler-32 puede calcularse mucho más despacio que un CRC32.",
+      "question_en": "According to the zlib documentation, an Adler-32 checksum can be computed much more slowly than a CRC32.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. La documentación dice que Adler-32 es casi tan fiable como CRC32 pero se calcula mucho más rápido, justo lo contrario. Quien lo cree más lento suele suponer que menos fiabilidad exige más trabajo.",
+      "explanation_en": "False. The documentation says Adler-32 is almost as reliable as CRC32 but is computed much more quickly, the opposite. People who think it is slower often assume that more reliability always costs more work.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "zlib",
+        "adler32",
+        "crc32"
+      ]
+    },
+    {
+      "id": "q200612_006",
+      "skill_id": "sk200612",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un pipeline recibe un fichero en dos trozos y encadena la suma de control: el resultado del primer trozo es el valor inicial del segundo. Completa el hueco con la función de zlib que hace que el programa imprima `True`.\n\n```python\nimport zlib\n\nhead = zlib.crc32(b\"data-\")\ntotal = zlib.___(b\"stream\", head)\nprint(total == zlib.crc32(b\"data-stream\"))\n```",
+      "question_en": "A pipeline receives a file in two chunks and chains the checksum: the result of the first chunk is the starting value of the second. Fill in the blank with the zlib function that makes the program print `True`.\n\n```python\nimport zlib\n\nhead = zlib.crc32(b\"data-\")\ntotal = zlib.___(b\"stream\", head)\nprint(total == zlib.crc32(b\"data-stream\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "crc32 acepta el resultado anterior como valor inicial, así que encadenar los trozos equivale a calcular la suma de la entrada completa. Adler-32 también admite un valor inicial, pero es otro algoritmo y su resultado no coincide con el CRC32 del conjunto, así que daría False.",
+      "explanation_en": "crc32 accepts the previous result as its starting value, so chaining the chunks equals computing the checksum of the whole input. Adler-32 also takes a starting value, but it is a different algorithm and its result does not match the CRC32 of the whole, so it would give False.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "zlib",
+        "crc32",
+        "encadenado"
+      ]
+    },
+    {
+      "id": "q200612_007",
+      "skill_id": "sk200612",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un job comprime un bloque CSV repetitivo antes de guardarlo y luego lo recupera. Completa el hueco con la función de zlib que deshace la compresión para que el programa imprima `True`.\n\n```python\nimport zlib\n\nraw = b\"id,amount\\n\" * 50\npacked = zlib.compress(raw)\nprint(zlib.___(packed) == raw)\n```",
+      "question_en": "A job compresses a repetitive CSV block before storing it and then recovers it. Fill in the blank with the zlib function that undoes the compression so the program prints `True`.\n\n```python\nimport zlib\n\nraw = b\"id,amount\\n\" * 50\npacked = zlib.compress(raw)\nprint(zlib.___(packed) == raw)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "decompress devuelve un objeto bytes con los datos sin comprimir, idénticos a los originales, por lo que la comparación da True. Un error típico es pensar que la compresión pierde información, como en un JPEG; zlib no pierde nada.",
+      "explanation_en": "decompress returns a bytes object with the uncompressed data, identical to the original, so the comparison gives True. A typical mistake is to think compression loses information, as in a JPEG; zlib loses nothing.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "zlib",
+        "decompress",
+        "ida-vuelta"
+      ]
+    },
+    {
+      "id": "q200612_008",
+      "skill_id": "sk200612",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un pipeline lee un fichero de entrada ya cargado en memoria (io.BytesIO) y comprueba su huella con hashlib.file_digest. Completa el hueco con el nombre en minúsculas del algoritmo SHA-256, sin guiones, para que el programa imprima `True`.\n\n```python\nimport io\nimport hashlib\n\nbuf = io.BytesIO(b\"somedata\")\nd = hashlib.file_digest(buf, \"___\")\nprint(d.hexdigest() == hashlib.sha256(b\"somedata\").hexdigest())\n```",
+      "question_en": "A pipeline reads an input file already loaded in memory (io.BytesIO) and checks its fingerprint with hashlib.file_digest. Fill in the blank with the lowercase name of the SHA-256 algorithm, without hyphens, so the program prints `True`.\n\n```python\nimport io\nimport hashlib\n\nbuf = io.BytesIO(b\"somedata\")\nd = hashlib.file_digest(buf, \"___\")\nprint(d.hexdigest() == hashlib.sha256(b\"somedata\").hexdigest())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "file_digest acepta el nombre del algoritmo como cadena y funciona con un io.BytesIO, no solo con ficheros reales. El nombre sha256 produce la misma huella que la comparación de la última línea; un algoritmo distinto, como sha1 o sha512, daría False.",
+      "explanation_en": "file_digest accepts the algorithm name as a string and works with an io.BytesIO, not only with real files. The name sha256 produces the same digest as the comparison on the last line; a different algorithm, such as sha1 or sha512, would give False.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "hashlib",
+        "file_digest",
+        "bytesio"
+      ]
+    },
+    {
+      "id": "q200612_009",
+      "skill_id": "sk200612",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Un script de verificación comprueba el valor inicial de adler32 con y sin parámetro. ¿Qué imprime este programa?\n\n```python\nimport zlib\n\nprint(zlib.adler32(b\"\"), zlib.adler32(b\"\", 7))\n```",
+      "question_en": "A verification script checks the starting value of adler32 with and without the parameter. What does this program print?\n\n```python\nimport zlib\n\nprint(zlib.adler32(b\"\"), zlib.adler32(b\"\", 7))\n```",
+      "options_es": [
+        "0 7",
+        "1 1",
+        "7 7",
+        "1 7"
+      ],
+      "options_en": [
+        "0 7",
+        "1 1",
+        "7 7",
+        "1 7"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin datos, adler32 devuelve su valor inicial: 1 por defecto y 7 si se le pasa 7. El fallo típico es suponer que arranca en 0 como crc32, cuyo valor inicial sí es 0.",
+      "explanation_en": "With no data, adler32 returns its starting value: 1 by default and 7 when 7 is passed. The typical mistake is to assume it starts at 0 like crc32, whose starting value really is 0.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "zlib",
+        "adler32",
+        "valor-inicial"
+      ]
+    },
+    {
+      "id": "q200612_010",
+      "skill_id": "sk200612",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Para pedir a zlib.compress el nivel Z_DEFAULT_COMPRESSION se escribe level=___.",
+      "question_en": "To ask zlib.compress for the Z_DEFAULT_COMPRESSION level you write level=___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-1",
+      "correct_answer_en": "-1",
+      "explanation_es": "Z_DEFAULT_COMPRESSION corresponde al valor -1, que deja a zlib elegir el compromiso entre velocidad y tamaño. Es fácil responder 0, pero ese valor es Z_NO_COMPRESSION, que no comprime.",
+      "explanation_en": "Z_DEFAULT_COMPRESSION corresponds to the value -1, which lets zlib choose the trade-off between speed and size. It is easy to answer 0, but that value is Z_NO_COMPRESSION, which does not compress.",
+      "source": "Python Docs — https://docs.python.org/3/library/zlib.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "zlib",
+        "nivel",
+        "compress"
+      ]
+    }
+  ]
+}

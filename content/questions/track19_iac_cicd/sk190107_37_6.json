@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190107001",
+      "skill_id": "sk190107",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres que un recurso se cree solo cuando una variable booleana `var.enable_cache` sea verdadera. ¿Qué argumento lo consigue?",
+      "question_en": "You want a resource to be created only when a boolean variable `var.enable_cache` is true. Which argument achieves this?",
+      "options_es": [
+        "`for_each = var.enable_cache ? 1 : 0`",
+        "`count = var.enable_cache == 1`",
+        "`count = if var.enable_cache then 1`",
+        "`count = var.enable_cache ? 1 : 0`"
+      ],
+      "options_en": [
+        "`for_each = var.enable_cache ? 1 : 0`",
+        "`count = var.enable_cache == 1`",
+        "`count = if var.enable_cache then 1`",
+        "`count = var.enable_cache ? 1 : 0`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La expresión condicional `condicion ? valor_si_true : valor_si_false` dentro de `count` produce 1 instancia si la condición se cumple y 0 si no. Las otras opciones no son un condicional, comparan un booleano con un número o usan `for_each` en lugar de `count`.",
+      "explanation_en": "A conditional expression of the form `condition ? true_value : false_value` inside `count` yields one instance when the condition holds and zero otherwise. The other options are not conditionals, compare a boolean with a number, or use `for_each` instead of `count`.",
+      "source": "Terraform Documentation, conditionals (https://developer.hashicorp.com/terraform/language/expressions/conditionals)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190107002",
+      "skill_id": "sk190107",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Tienes `var.list` con nombres y necesitas un objeto cuyas claves sean los nombres originales y cuyos valores sean esos nombres en mayúsculas. ¿Qué expresión sirve?",
+      "question_en": "You have `var.list` containing names and need an object whose keys are the original names and whose values are those names uppercased. Which expression works?",
+      "options_es": [
+        "`[ for s in var.list : s => upper(s) ]`",
+        "`{ for i, s in var.list : upper(s) => i }`",
+        "`{ for s in var.list : s => upper(s) }`",
+        "`[ for s in var.list : upper(s) ]`"
+      ],
+      "options_en": [
+        "`[ for s in var.list : s => upper(s) ]`",
+        "`{ for i, s in var.list : upper(s) => i }`",
+        "`{ for s in var.list : s => upper(s) }`",
+        "`[ for s in var.list : upper(s) ]`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El tipo de llaves que rodean la expresión `for` decide el resultado: con `{ }` se obtiene un objeto y hay que dar dos expresiones separadas por `=>`. Con corchetes se obtiene una tupla.",
+      "explanation_en": "The kind of brackets around a `for` expression determines the result: curly braces give an object and require two result expressions separated by `=>`. Square brackets give a tuple.",
+      "source": "Terraform Documentation, for (https://developer.hashicorp.com/terraform/language/expressions/for)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190107003",
+      "skill_id": "sk190107",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un recurso admite varios bloques anidados `setting { ... }` y su número depende de una variable. ¿Por qué una expresión `for` no basta y se usa un bloque `dynamic`?",
+      "question_en": "A resource accepts several nested `setting { ... }` blocks and their number depends on a variable. Why is a `for` expression not enough, and a `dynamic` block used instead?",
+      "options_es": [
+        "Porque `for` crea valores, no bloques; solo `dynamic` genera bloques",
+        "Porque `for` solo funciona con mapas y nunca con listas de valores",
+        "Porque `dynamic` es siempre más rápido de evaluar que una expresión `for` en el plan",
+        "Porque `for` no puede escribirse dentro de ningún bloque de recurso"
+      ],
+      "options_en": [
+        "Because `for` builds values, not blocks; only `dynamic` generates blocks",
+        "Because `for` only works with maps and never with lists of values",
+        "Because `dynamic` is always quicker to evaluate than a `for` expression in the plan",
+        "Because `for` cannot be written inside any resource block at all"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las expresiones `for` producen valores complejos que se asignan a argumentos; los bloques anidados son literales y solo `dynamic` puede generarlos a partir de una colección.",
+      "explanation_en": "`for` expressions produce complex values that are assigned to arguments; nested blocks are literal constructs, and only `dynamic` can generate them from a collection.",
+      "source": "Terraform Documentation, dynamic-blocks (https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190107004",
+      "skill_id": "sk190107",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Quieres que el contenido del bloque `lifecycle` de un recurso se genere con un bloque `dynamic` según una variable. ¿Qué ocurre con esa idea?",
+      "question_en": "You want the content of a resource's `lifecycle` block to be generated with a `dynamic` block driven by a variable. What is the situation with this idea?",
+      "options_es": [
+        "Funciona siempre que `for_each` reciba un mapa y no un conjunto de valores",
+        "Funciona si se declara `iterator` de forma explícita en el bloque dinámico",
+        "No es posible: `lifecycle` queda fuera de lo que `dynamic` puede construir",
+        "Funciona únicamente dentro de bloques `provider`, no en recursos normales"
+      ],
+      "options_en": [
+        "It works as long as `for_each` receives a map and not a plain set of values",
+        "It works if `iterator` is declared explicitly inside the dynamic block",
+        "It is not possible: `lifecycle` is outside what `dynamic` can build here",
+        "It works only inside `provider` blocks, not inside ordinary resources"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Terraform procesa los meta-argumentos antes, cuando aún no es seguro evaluar expresiones, así que `dynamic` solo construye bloques propios del objeto configurado; `lifecycle` queda fuera.",
+      "explanation_en": "Terraform handles meta-arguments earlier, before expressions can safely be evaluated, so `dynamic` only builds blocks that belong to the thing being configured; `lifecycle` is out.",
+      "source": "Terraform Documentation, dynamic-blocks (https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190107005",
+      "skill_id": "sk190107",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un módulo recibe `var.website_setting`, un objeto único con valor por defecto `null`, y usa `dynamic \"website\" { for_each = var.website_setting[*] ... }`. ¿Qué resultado produce cuando el llamador no define el valor?",
+      "question_en": "A module receives `var.website_setting`, a single object defaulting to `null`, and uses `dynamic \"website\" { for_each = var.website_setting[*] ... }`. What happens when the caller leaves the value unset?",
+      "options_es": [
+        "Un error de tipos, porque `[*]` rechaza cualquier valor que no sea una lista o un conjunto",
+        "Ningún bloque: `[*]` convierte `null` en una tupla vacía y no se genera nada",
+        "Un bloque `website` con todos sus atributos vacíos o sin definir, y sin error",
+        "Un bloque `website` con los valores por defecto del proveedor de nube"
+      ],
+      "options_en": [
+        "An error, because `[*]` rejects any value that is not a list or a set",
+        "No block: `[*]` turns `null` into an empty tuple, so none is generated",
+        "One `website` block with all of its attributes empty or unset, without error",
+        "One `website` block with the cloud provider's default values"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Aplicado a un valor que no es lista, conjunto ni tupla, el splat lo envuelve en una tupla de un elemento; si es `null`, devuelve una tupla vacía. Así `dynamic` genera cero bloques o uno.",
+      "explanation_en": "Applied to a value that is not a list, set or tuple, the splat wraps it in a one-element tuple; if it is `null`, it returns an empty tuple. So `dynamic` generates either zero blocks or one.",
+      "source": "Terraform Documentation, splat (https://developer.hashicorp.com/terraform/language/expressions/splat)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190107006",
+      "skill_id": "sk190107",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si los valores que quieres pasar a una función están en una lista, puedes expandirla en argumentos separados escribiendo `...` justo después de la lista, como en `min(var.numbers...)`.",
+      "question_en": "If the values you want to pass to a function are held in a list, you can expand it into separate arguments by writing `...` right after the list, as in `min(var.numbers...)`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es cierto: el símbolo de expansión `...` (tres puntos ASCII) convierte una lista o tupla en argumentos individuales, y esta expansión solo está disponible en llamadas a funciones.",
+      "explanation_en": "True: the expansion symbol `...` (three ASCII periods) turns a list or tuple into individual arguments, and this expansion is only available in function calls.",
+      "source": "Terraform Documentation, function-calls (https://developer.hashicorp.com/terraform/language/expressions/function-calls)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190107007",
+      "skill_id": "sk190107",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Para listar los `id` de las instancias de un recurso creado con `for_each`, puedes escribir `aws_instance.web[*].id`, porque el splat funciona igual con mapas que con listas.",
+      "question_en": "To list the `id` of every instance of a resource created with `for_each`, you can write `aws_instance.web[*].id`, because splat works the same with maps as with lists.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: el splat solo se aplica a listas, conjuntos y tuplas. Un recurso con `for_each` aparece como mapa de objetos, así que para un resultado similar se usa una expresión `for`.",
+      "explanation_en": "False: splat applies only to lists, sets and tuples. A resource using `for_each` appears as a map of objects, so a `for` expression is used for a similar result.",
+      "source": "Terraform Documentation, splat (https://developer.hashicorp.com/terraform/language/expressions/splat)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190107008",
+      "skill_id": "sk190107",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Completa la validación para que solo se acepten los entornos `STAGE` y `PROD`: `condition = ___([\"STAGE\", \"PROD\"], var.environment)`",
+      "question_en": "Complete the validation so only the `STAGE` and `PROD` environments are accepted: `condition = ___([\"STAGE\", \"PROD\"], var.environment)`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "contains",
+      "correct_answer_en": "contains",
+      "explanation_es": "La función `contains` comprueba si un valor es uno de los de una colección de valores válidos predefinidos.",
+      "explanation_en": "The `contains` function checks whether a value is one of a predefined collection of valid values.",
+      "source": "Terraform Documentation, conditionals (https://developer.hashicorp.com/terraform/language/expressions/conditionals)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190107009",
+      "skill_id": "sk190107",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres que una condición sea verdadera si el nombre cumple un patrón y falsa si `regex` falla con un error: `condition = ___(regex(\"^[a-z]+$\", var.name))`",
+      "question_en": "You want a condition that is true when the name matches a pattern and false when `regex` fails with an error: `condition = ___(regex(\"^[a-z]+$\", var.name))`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "can",
+      "correct_answer_en": "can",
+      "explanation_es": "`can` devuelve `true` si su expresión se evalúa sin error y `false` si produce cualquier error, lo que permite usar funciones que fallan como parte de una condición.",
+      "explanation_en": "`can` returns `true` when its expression evaluates without error and `false` when it raises any error, which lets error-prone functions serve inside a condition.",
+      "source": "Terraform Documentation, conditionals (https://developer.hashicorp.com/terraform/language/expressions/conditionals)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190107010",
+      "skill_id": "sk190107",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "El recurso usa `count`, así que puede tener 0 o 1 instancias. Completa el output para obtener su resultado si hay instancia y `null` si `count` es 0: `value = ___(random_string.this[*].result)`",
+      "question_en": "The resource uses `count`, so it can have 0 or 1 instances. Complete the output to get its result when an instance is present and `null` when `count` is 0: `value = ___(random_string.this[*].result)`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "one",
+      "correct_answer_en": "one",
+      "explanation_es": "La función `one` devuelve el valor cuando hay una instancia y `null` cuando `count` es 0.",
+      "explanation_en": "The `one` function returns the value when one instance exists and `null` when `count` is 0.",
+      "source": "Terraform Documentation, conditionals (https://developer.hashicorp.com/terraform/language/expressions/conditionals)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

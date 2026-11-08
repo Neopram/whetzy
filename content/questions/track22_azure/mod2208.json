@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q220801001",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Un equipo tiene servidores Windows Server locales y quiere proteger archivos, carpetas y el estado del sistema directamente en Azure, sin desplegar un servidor de copia de seguridad intermedio. ¿Qué debería hacer?",
+      "question_en": "A team runs on-premises Windows Server machines and wants to protect files, folders, and system state directly in Azure without deploying an intermediate backup server. What should it do?",
+      "options_es": [
+        "Instalar la extensión de copia de seguridad de VM en cada servidor y registrarlo en un Backup vault",
+        "Instalar el agente MARS en cada servidor local y registrarlo con un Recovery Services vault de Azure",
+        "Desplegar Microsoft Azure Backup Server en local y proteger los servidores desde su disco local",
+        "Configurar Azure Site Recovery para replicar cada servidor a un Recovery Services vault en otra región"
+      ],
+      "options_en": [
+        "Install the VM backup extension on each server and register it with a Backup vault",
+        "Install the MARS agent on each server and register it with a Recovery Services vault",
+        "Deploy Microsoft Azure Backup Server on-premises and protect the servers from its local disk",
+        "Set up Azure Site Recovery to replicate each server to a Recovery Services vault in another region"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El agente MARS protege directamente máquinas Windows locales sin servidor intermedio. La extensión de VM solo existe en máquinas virtuales de Azure, y MABS o DPM sí introducen un servidor intermedio.",
+      "explanation_en": "The MARS agent backs up on-premises Windows machines straight to Azure with no intermediate server. The VM extension only exists on Azure VMs, and MABS or DPM would add the intermediate server the team wants to avoid.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-architecture)"
+    },
+    {
+      "id": "q220801002",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Una política de copia de seguridad conserva los puntos de recuperación diarios durante 30 días. Un administrador cambia la retención a 90 días. ¿Qué ocurre con los puntos de recuperación que ya existen?",
+      "question_en": "A backup policy keeps daily recovery points for 30 days. An administrator changes the retention to 90 days. What happens to the recovery points that already exist?",
+      "options_es": [
+        "Conservan los 30 días originales y solo los puntos nuevos usan la retención ampliada",
+        "Se eliminan todos y el almacén vuelve a crear los puntos con la nueva retención",
+        "La nueva retención también se aplica a los puntos existentes, que se conservan más tiempo",
+        "Quedan bloqueados hasta que el administrador reasigna la política a cada elemento protegido"
+      ],
+      "options_en": [
+        "They keep the original 30 days and only new points use the extended retention",
+        "They are all deleted and the vault creates new points under the longer retention",
+        "The new retention also applies to existing points, which are then kept for longer",
+        "They stay locked until the administrator reassigns the policy to each protected item"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un cambio de retención se aplica también a los puntos ya existentes, no solo a los nuevos. Al ampliarla, los puntos actuales se conservan más tiempo.",
+      "explanation_en": "A retention change applies to existing recovery points as well, not just new ones. When it is increased, the current points are kept for longer.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-architecture)"
+    },
+    {
+      "id": "q220801003",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Un administrador cambia la programación de una política de copia de seguridad de diaria a semanal. ¿Qué ocurre con los puntos de recuperación diarios que ya existían?",
+      "question_en": "An administrator changes a backup policy schedule from daily to weekly. What happens to the daily recovery points that already exist?",
+      "options_es": [
+        "Se conservan hasta que caduque la retención diaria y después pasan a ser puntos semanales",
+        "Se mantienen indefinidamente porque la retención no cambió y solo se detiene la creación de nuevos",
+        "Se limpian: los puntos de recuperación diarios existentes se eliminan al pasar a semanal",
+        "Se convierten automáticamente en puntos de recuperación semanales y mensuales"
+      ],
+      "options_en": [
+        "They are kept until the daily retention expires and then become weekly points",
+        "They are kept indefinitely because the retention did not change; only new ones stop",
+        "They are cleaned up, so the existing daily points are removed from the vault",
+        "They are automatically converted into weekly and monthly recovery points"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Pasar de diaria a semanal limpia los puntos de recuperación diarios existentes. No se convierten ni se conservan aparte.",
+      "explanation_en": "Moving from daily to weekly cleans up the existing daily recovery points. They are neither converted nor kept aside.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-architecture)"
+    },
+    {
+      "id": "q220801004",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Un administrador programa el agente MARS para proteger el estado del sistema de un servidor y espera copias incrementales. ¿Qué hace el agente en cada trabajo de copia de seguridad?",
+      "question_en": "An administrator schedules the MARS agent to protect a server's system state and expects incremental copies. What does the agent do on each backup job?",
+      "options_es": [
+        "Una copia completa del estado del sistema, porque para él no existen incrementales",
+        "Una copia incremental de los bloques modificados desde el trabajo anterior del estado del sistema",
+        "Una copia diferencial basada en la copia completa inicial del estado del sistema",
+        "Una copia completa solo la primera vez y después instantáneas VSS coherentes con aplicaciones"
+      ],
+      "options_en": [
+        "A full backup of the system state, because incrementals do not exist for it",
+        "An incremental backup of the blocks changed since the previous system state job",
+        "A differential backup based on the initial full backup of the system state",
+        "A full backup only the first time, then app-consistent VSS snapshots afterwards"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El agente MARS hace una copia completa del estado del sistema en cada ejecución; para él no hay incrementales, a diferencia de los archivos y carpetas.",
+      "explanation_en": "The MARS agent takes a full backup of the system state on every run; unlike files and folders, it has no incrementals for it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-azure-about-mars)"
+    },
+    {
+      "id": "q220801005",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Una VM de producción usa un balanceador de carga interno y varias NIC. Hay que restaurarla desde un punto de recuperación conservando esa configuración de red. ¿Qué opción de restauración conviene?",
+      "question_en": "A production VM uses an internal load balancer and several NICs. It must be restored from a recovery point while keeping that network setup. Which restore option fits?",
+      "options_es": [
+        "Crear una VM nueva con la configuración sencilla del asistente, que recrea balanceador y NIC",
+        "Restaurar solo los archivos necesarios dentro de la VM y reconstruir la red desde cero",
+        "Usar Cross Region Restore, que recrea balanceadores y NIC en la región secundaria",
+        "Restaurar los discos a una cuenta de almacenamiento y crear la VM con la plantilla generada"
+      ],
+      "options_en": [
+        "Create a new VM with the simple wizard settings, which recreates the load balancer and NICs",
+        "Restore only the needed files inside the VM and rebuild the networking from scratch",
+        "Use Cross Region Restore, which recreates load balancers and NICs in the secondary region",
+        "Restore the disks to a storage account, then build the VM from the generated template"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Para redes especiales se usa Restore disks: copia los VHD a una cuenta de almacenamiento y luego creas la VM con el balanceador o las NIC que necesites. La creación rápida no reproduce esa configuración.",
+      "explanation_en": "Special network setups call for Restore disks: it copies the VHDs to a storage account and you then create the VM with the load balancer or NICs you need. The quick create path does not reproduce that setup.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms)"
+    },
+    {
+      "id": "q220801006",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Una VM tenía una dirección IP estática y se restaura creando una VM nueva. ¿Qué dirección tendrá la VM restaurada?",
+      "question_en": "A VM had a static IP address and is restored by creating a new VM. What address will the restored VM have?",
+      "options_es": [
+        "Una IP dinámica para evitar conflictos; después se puede añadir una estática",
+        "Ninguna, hasta que se asigne una IP pública a la NIC de forma manual",
+        "La misma IP estática, porque la restauración conserva la configuración de la NIC original",
+        "Una IP estática nueva que Azure Backup elige dentro de la subred de destino"
+      ],
+      "options_en": [
+        "A dynamic IP to avoid conflicts; a static one can be added back afterwards",
+        "None at all until a public IP address is assigned to the NIC manually",
+        "The same static IP, because the restore keeps the original NIC configuration",
+        "A new static IP that Azure Backup picks from the target subnet"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La VM restaurada recibe una IP dinámica para evitar conflicto con la original, y puedes volver a añadir una estática después.",
+      "explanation_en": "The restored VM gets a dynamic IP to avoid a conflict with the original, and you can add a static one back afterwards.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms)"
+    },
+    {
+      "id": "q220801007",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Un equipo restaura una VM protegida a un grupo de recursos de pruebas y le pone un nombre nuevo para no pisar la original. Quiere que la VM restaurada también tenga copias de seguridad. ¿Qué debe hacer?",
+      "question_en": "A team restores a protected VM into a test resource group and gives it a new name so it does not collide with the original. It wants the restored VM to be backed up too. What must it do?",
+      "options_es": [
+        "Configurar la copia de seguridad de la VM restaurada, pues cuenta como un elemento nuevo",
+        "Reasignar solo la política de la VM original, que se hereda por el identificador de la VM",
+        "Esperar al siguiente trabajo programado, que detecta la VM nueva y la agrega al almacén",
+        "Nada: la copia de seguridad continúa en la VM restaurada porque comparte el mismo almacén"
+      ],
+      "options_en": [
+        "Set up backup for the restored VM, since it is treated as a new protected item",
+        "Reassign only the original VM's policy, which is inherited through the VM identifier",
+        "Wait for the next scheduled job, which detects the new VM and adds it to the vault",
+        "Nothing: backup continues on the restored VM because it shares the same vault"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si cambia el grupo de recursos o el nombre, la VM restaurada es un elemento distinto y hay que configurarle la copia de seguridad. Solo si conserva grupo y nombre sigue protegida.",
+      "explanation_en": "With a different resource group or name, the restored VM is a different item and needs backup configured. Only if it keeps both the group and the name does protection continue.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/backup/backup-azure-arm-restore-vms)"
+    },
+    {
+      "id": "q220801008",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Un equipo de infraestructura quiere que Site Recovery genere puntos de recuperación coherentes frente a fallos con un intervalo más corto que el que usa. ¿Es posible?",
+      "question_en": "An infrastructure team wants Site Recovery to create crash-consistent recovery points at a shorter interval than the one it uses. Is that possible?",
+      "options_es": [
+        "Sí, ajustando el intervalo en la directiva de replicación al activar la replicación",
+        "No: Site Recovery los crea a un intervalo fijo de la plataforma que no se puede cambiar",
+        "Sí, pero solo si se activa la coherencia de varias VM en un grupo de replicación",
+        "Sí, reduciendo la frecuencia de instantáneas coherentes con aplicaciones de la directiva"
+      ],
+      "options_en": [
+        "Yes, by adjusting the interval in the replication policy when enabling replication",
+        "No: Site Recovery creates them at a fixed interval that cannot be modified",
+        "Yes, but only if multi-VM consistency is enabled in a replication group",
+        "Yes, by lowering the app-consistent snapshot frequency in the policy"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El intervalo de los puntos coherentes frente a fallos es fijo y no se puede cambiar. La frecuencia de la directiva solo afecta a las instantáneas coherentes con aplicaciones.",
+      "explanation_en": "The crash-consistent interval is fixed and cannot be changed. The policy frequency only governs app-consistent snapshots.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-architecture)"
+    },
+    {
+      "id": "q220801009",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Una empresa dirige la salida de red de sus VM por un appliance virtual de red (NVA). Al activar la replicación, el NVA se satura con el tráfico de replicación. ¿Qué se recomienda?",
+      "question_en": "A company routes outbound traffic from its VMs through a network virtual appliance (NVA). After enabling replication, the NVA is getting throttled by replication traffic. What is recommended?",
+      "options_es": [
+        "Mover la cuenta de almacenamiento de caché a la región de destino para aliviar el NVA",
+        "Permitir en el NVA las URL de Service Bus y reenviar por él todo el tráfico de replicación",
+        "Habilitar la coherencia de varias VM para repartir el tráfico de replicación entre NVA",
+        "Crear en la red virtual un service endpoint de Storage y evitar así que pase por el NVA"
+      ],
+      "options_en": [
+        "Move the cache storage account to the target region to take load off the NVA",
+        "Allow the Service Bus URLs on the NVA and forward all replication traffic through it",
+        "Enable multi-VM consistency to spread replication traffic across the NVAs",
+        "Create a Storage network service endpoint in the virtual network to bypass the NVA"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un service endpoint de red para Storage hace que el tráfico de replicación no pase por el NVA. Mover la caché o reenviar más tráfico por el NVA no lo evita.",
+      "explanation_en": "A network service endpoint for Storage keeps replication traffic away from the NVA. Moving the cache or sending more traffic through the NVA does not avoid it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-about-networking)"
+    },
+    {
+      "id": "q220801010",
+      "type": "multiple_choice",
+      "skill_id": "sk220801",
+      "question_es": "Tras habilitar la coherencia de varias VM, las máquinas de un grupo de replicación deben comunicarse entre sí, pero hay un firewall interno que filtra tráfico. ¿Qué hay que comprobar?",
+      "question_en": "After enabling multi-VM consistency, the machines in a replication group must talk to each other, but an internal firewall is filtering traffic. What should be checked?",
+      "options_es": [
+        "Que el firewall permita HTTPS saliente hacia login.microsoftonline.com para la autenticación",
+        "Que el firewall permita el tráfico saliente hacia las URL de Service Bus de monitorización",
+        "Que todas las VM del grupo estén en la misma zona de disponibilidad y la misma subred",
+        "Que el puerto 20004 esté abierto entre las VM del grupo en todos los firewalls del camino"
+      ],
+      "options_en": [
+        "That the firewall allows outbound HTTPS to login.microsoftonline.com for authentication",
+        "That the firewall allows outbound traffic to the Service Bus monitoring URLs",
+        "That all VMs in the group sit in the same availability zone and the same subnet",
+        "That port 20004 is open between the group's VMs on every firewall in the path"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las VM de un grupo con coherencia de varias VM se comunican entre sí por el puerto 20004, así que ningún firewall debe bloquearlo. Las URL de Entra ID o Service Bus son otro tráfico.",
+      "explanation_en": "VMs in a multi-VM consistency group talk to each other over port 20004, so no firewall may block it. Entra ID or Service Bus URLs are separate traffic.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-architecture)"
+    },
+    {
+      "id": "q220802001",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Un equipo crea un entorno con `--internal-only true` y habilita en su app ingress de tipo `external`. ¿Quién puede alcanzar la app?",
+      "question_en": "A team creates an environment with `--internal-only true` and enables `external` ingress on its app. Who can reach the app?",
+      "options_es": [
+        "Los clientes de la red virtual conectada y las demás apps del entorno, pero no desde la internet pública",
+        "Cualquier cliente de internet, porque ingress `external` publica la app en una IP pública del entorno",
+        "Solo las demás apps del mismo entorno, porque un entorno interno oculta la app al resto de la red virtual",
+        "Nadie, porque combinar un entorno interno con ingress `external` es una configuración que el despliegue rechaza"
+      ],
+      "options_en": [
+        "Clients in the connected virtual network and other apps in the environment, but not the public internet at large",
+        "Any internet client, because `external` ingress publishes the app on a public IP address of the environment",
+        "Only the other apps in the same environment, because an internal environment hides the app from the rest of the virtual network",
+        "Nobody, because combining an internal environment with `external` ingress is a configuration that deployment rejects"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El entorno interno no tiene endpoint público; ingress `external` publica la app en el balanceador de carga interno, así que la ve la red virtual. Quien lo limita al entorno es ingress `internal`, no `external`.",
+      "explanation_en": "An internal environment has no public endpoint; `external` ingress publishes the app at the internal load balancer, so the virtual network can reach it. It is `internal` ingress, not `external`, that limits access to the environment.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/ingress-overview)"
+    },
+    {
+      "id": "q220802002",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Una app en modo de revisión única recibe una imagen nueva, pero el aprovisionamiento de la revisión falla cuando solo parte de sus réplicas ha arrancado. ¿Qué ve el tráfico de producción?",
+      "question_en": "An app in single revision mode gets a new image, but provisioning of the revision fails when only some of its replicas have started. What does production traffic see?",
+      "options_es": [
+        "Empieza a pasar a la revisión nueva réplica a réplica según arrancan, y retrocede a la anterior si el aprovisionamiento falla",
+        "Sigue en la revisión anterior, porque solo se desvía cuando todas las réplicas nuevas están en marcha",
+        "Se reparte a partes iguales entre ambas revisiones hasta que el equipo corrige el fallo",
+        "Se interrumpe hasta que el equipo reactive a mano la revisión anterior desde el modo de revisiones múltiples"
+      ],
+      "options_en": [
+        "It starts shifting to the new revision replica by replica as each starts, and falls back to the old one if provisioning fails",
+        "It stays on the previous revision, since it is diverted only once all the new replicas are running",
+        "It is split evenly between both revisions until the team fixes the failing deployment",
+        "It is interrupted until the team manually reactivates the old revision from multiple revision mode"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En modo único el tráfico solo pasa a la nueva revisión cuando todas sus réplicas están en marcha; si la actualización falla, sigue apuntando a la anterior sin intervención.",
+      "explanation_en": "In single mode traffic moves to the new revision only once all its replicas are running; if the update fails, it keeps pointing to the old one with no intervention.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/revisions)"
+    },
+    {
+      "id": "q220802003",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Un equipo cambia el valor de un secreto en la sección `configuration` de su container app. ¿Qué efecto tiene el cambio?",
+      "question_en": "A team changes the value of a secret in the `configuration` section of its container app. What effect does the change have?",
+      "options_es": [
+        "Crea una revisión nueva con el secreto actualizado y desactiva la revisión anterior de inmediato",
+        "Crea una revisión nueva, pero las revisiones existentes conservan el valor antiguo del secreto",
+        "Se aplica al instante en los contenedores en ejecución sin necesidad de reiniciar ninguna revisión",
+        "Se aplica a todas las revisiones sin crear otra; reiniciarlas hace que los contenedores lo lean"
+      ],
+      "options_en": [
+        "It creates a new revision with the updated secret and deactivates the previous revision immediately",
+        "It creates a new revision, but the existing revisions keep the old value of the secret",
+        "It takes effect instantly in the running containers without restarting any revision",
+        "It applies to all revisions without creating one; they must be restarted for containers to read it"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los secretos son un cambio de ámbito de aplicación (`properties.configuration`): afectan a todas las revisiones y no crean una nueva, pero los contenedores no ven el valor nuevo hasta reiniciar la revisión.",
+      "explanation_en": "Secrets are an application-scope change (`properties.configuration`): they affect all revisions and create no new one, but containers do not see the new value until the revision restarts.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/revisions)"
+    },
+    {
+      "id": "q220802004",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Una app con `maxReplicas: 20` usa una regla de Azure Service Bus con `messageCount` de 5. Con 1 réplica activa llegan 50 mensajes a la cola. ¿A cuántas réplicas escala KEDA en ese primer paso?",
+      "question_en": "An app with `maxReplicas: 20` uses an Azure Service Bus rule with `messageCount` set to 5. With 1 active replica, 50 messages arrive in the queue. How many replicas does KEDA scale to in that first step?",
+      "options_es": [
+        "A 10 réplicas, el resultado directo de dividir 50 entre 5, sin aplicar ningún límite adicional",
+        "A 2 réplicas, porque KEDA solo duplica las réplicas actuales en cada ciclo de sondeo",
+        "A 20 réplicas, el máximo configurado, porque la cola supera el umbral de golpe",
+        "A 4 réplicas, porque el paso de subida queda limitado por `max(4, 2 × réplicas actuales)`"
+      ],
+      "options_en": [
+        "To 10 replicas, the direct result of dividing 50 by 5 with no further limit",
+        "To 2 replicas, because KEDA only doubles the current replicas on each polling cycle",
+        "To 20 replicas, the configured maximum, because the queue exceeds the threshold at once",
+        "To 4 replicas, because the scale-up step is capped by `max(4, 2 × current replicas)`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las réplicas deseadas serían ceil(50/5) = 10, pero la fórmula aplica el mínimo con `max(4, 2 × actuales)`; con 1 réplica eso da 4.",
+      "explanation_en": "Desired replicas would be ceil(50/5) = 10, but the formula takes the minimum with `max(4, 2 × current)`; with 1 replica that gives 4.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/scale-app)"
+    },
+    {
+      "id": "q220802005",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Un grupo de testers usa la URL de la etiqueta `qa` de una app en modo de revisiones múltiples. Llega una revisión nueva y deben probarla sin cambiar de URL. ¿Qué se hace?",
+      "question_en": "A group of testers uses the URL of the `qa` label on an app in multiple revision mode. A new revision arrives and they must test it without changing URL. What should be done?",
+      "options_es": [
+        "Asignar `qa` también a la revisión nueva, porque una etiqueta admite varias revisiones y reparte entre ellas",
+        "Reemplazar la etiqueta por una regla de reparto de tráfico, porque una etiqueta no puede cambiar de revisión",
+        "Mover la etiqueta `qa` a la revisión nueva, ya que la etiqueta conserva la misma URL al pasar de una revisión a otra",
+        "Crear una etiqueta con otro nombre y avisar a los testers de su URL, porque la de `qa` queda fija a la primera revisión"
+      ],
+      "options_en": [
+        "Assign `qa` to the new revision too, because a label can cover several revisions and spreads traffic across them",
+        "Replace the label with a traffic splitting rule, because a label cannot change revision",
+        "Move the `qa` label to the new revision, since a label keeps the same URL when it is moved",
+        "Create a label with another name and tell the testers its URL, because the `qa` one stays tied to the first revision"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las etiquetas mantienen la misma URL al moverse de una revisión a otra, y una etiqueta solo puede estar en una revisión a la vez.",
+      "explanation_en": "Labels keep the same URL when moved from one revision to another, and a label can be on only one revision at a time.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/revisions)"
+    },
+    {
+      "id": "q220802006",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Una app con identidad asignada por el sistema debe descargar imágenes de un Azure Container Registry privado sin guardar usuario ni contraseña. ¿Qué configuración corresponde?",
+      "question_en": "An app with a system-assigned identity must pull images from a private Azure Container Registry without storing a username or password. Which configuration fits?",
+      "options_es": [
+        "Habilitar la identidad, asignarle `acrPull` en el registro y poner `system` en `identity` del registro",
+        "Dar a la identidad el rol Owner sobre la suscripción y dejar el campo `identity` del registro vacío",
+        "Añadir el registro con un `username` igual al identificador principal de la identidad y sin contraseña",
+        "Guardar un token del registro como secret y referenciarlo en `passwordSecretRef`, con la identidad como respaldo"
+      ],
+      "options_en": [
+        "Enable the identity, assign it `acrPull` on the registry, and set `system` in the registry's `identity`",
+        "Give the identity the Owner role on the subscription and leave the registry's `identity` field empty",
+        "Add the registry with a `username` equal to the identity's principal ID and no password",
+        "Store a registry token as a secret and reference it in `passwordSecretRef`, with the identity as a fallback"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con identidad administrada la identidad debe estar habilitada en la app y tener el rol `acrPull` en el registro; en `identity` del registro se indica `system` y no se configura usuario ni contraseña.",
+      "explanation_en": "With managed identity, the identity must be enabled in the app and hold the `acrPull` role on the registry; the registry's `identity` is set to `system` and no username or password is configured.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/containers)"
+    },
+    {
+      "id": "q220802007",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "En una revisión con varias réplicas, una sola falla su sondeo de disponibilidad (readiness) y las demás están sanas. ¿Cómo lo trata Container Apps?",
+      "question_en": "In a revision with several replicas, only one fails its readiness probe while the others are healthy. How does Container Apps treat it?",
+      "options_es": [
+        "Ignora el fallo de esa réplica hasta que el sondeo de liveness también la marque como caída",
+        "Mantiene la revisión como saludable mientras la mayoría de réplicas superen el sondeo",
+        "Desactiva la revisión entera y desvía de inmediato todo el tráfico a la revisión anterior",
+        "Muestra la revisión como no saludable aunque el resto de sus réplicas estén todas sanas"
+      ],
+      "options_en": [
+        "It ignores that replica's failure until the liveness probe also marks it as down",
+        "It keeps the revision healthy as long as most of the replicas pass the probe",
+        "It deactivates the whole revision and immediately diverts all traffic to the previous revision",
+        "It shows the revision as unhealthy even though the rest of the replicas are healthy"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Basta una réplica que falle el readiness para que el estado de la revisión aparezca como no saludable; no hace falta que fallen todas.",
+      "explanation_en": "A single replica failing readiness is enough for the revision state to appear as unhealthy; not all of them need to fail.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/health-probes)"
+    },
+    {
+      "id": "q220802008",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Una app debe descargar un fichero de configuración a un volumen antes de arrancar su contenedor principal, y no debe arrancar si la descarga falla. ¿Qué debería definir el equipo?",
+      "question_en": "An app must download a configuration file to a volume before its main container starts, and must not start if the download fails. What should the team define?",
+      "options_es": [
+        "Un sidecar en `containers`, que el entorno ejecuta y completa antes de iniciar el contenedor principal",
+        "Un init container en `initContainers`, que debe terminar con éxito antes de que arranque el principal",
+        "Una sonda de inicio HTTP que descargue el fichero en cuanto el contenedor principal empiece a responder",
+        "Una regla de escalado personalizada que lance la descarga al crear la primera réplica de la revisión"
+      ],
+      "options_en": [
+        "A sidecar in `containers`, which the environment runs and completes before starting the main container",
+        "An init container in `initContainers`, which must finish successfully before the main one starts",
+        "An HTTP startup probe that downloads the file as soon as the main container begins to respond",
+        "A custom scale rule that triggers the download when the first replica of the revision is created"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los init containers se ejecutan en el orden definido, antes del contenedor principal, y deben completarse con éxito para que este arranque. Los sondeos solo comprueban el estado.",
+      "explanation_en": "Init containers run in the order defined, before the main container, and must complete successfully for it to start. Probes only check status.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/containers)"
+    },
+    {
+      "id": "q220802009",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "El endpoint `/health` de un sondeo liveness HTTP responde con una redirección 302 cuando la app funciona. ¿Cómo la interpreta Container Apps?",
+      "question_en": "The `/health` endpoint of an HTTP liveness probe responds with a 302 redirect when the app works. How does Container Apps interpret it?",
+      "options_es": [
+        "Como éxito, porque cualquier código desde 200 hasta 399 indica que el sondeo ha pasado",
+        "Como fallo, porque los sondeos no admiten redirecciones y el código se evalúa como error",
+        "Como estado indeterminado que se reintenta hasta que se supera el `failureThreshold`",
+        "Como fallo, porque solo los códigos de la familia 2xx se consideran respuestas correctas"
+      ],
+      "options_en": [
+        "As a success, because any status code from 200 up to 399 means that the probe has passed",
+        "As a failure, because probes do not support redirects and the code is evaluated as an error",
+        "As an undetermined state that is retried until the `failureThreshold` is exceeded",
+        "As a failure, because only codes in the 2xx family count as successful responses"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El éxito es cualquier código mayor o igual que 200 y menor que 400, por lo que un 302 cuenta como correcto.",
+      "explanation_en": "Success is any code greater than or equal to 200 and less than 400, so a 302 counts as passing.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/health-probes)"
+    },
+    {
+      "id": "q220802010",
+      "type": "multiple_choice",
+      "skill_id": "sk220802",
+      "question_es": "Un equipo aloja en Container Apps las apps de pruebas y de producción y quiere aislarlas por uso, sin que compartan recursos de cómputo ni red virtual. ¿Qué diseño encaja?",
+      "question_en": "A team hosts its test and production apps on Container Apps and wants to isolate them by usage, sharing neither compute resources nor a virtual network. Which design fits?",
+      "options_es": [
+        "Un único entorno con una app por etapa, porque las apps de un mismo entorno no comparten red ni registros",
+        "Un único entorno con revisiones etiquetadas `test` y `prod` en la misma app, que aíslan el cómputo",
+        "Un entorno de Container Apps dedicado a las pruebas y otro entorno distinto dedicado a la producción",
+        "Un único entorno con un perfil Dedicated para producción, que le da una red virtual propia aparte"
+      ],
+      "options_en": [
+        "A single environment with one app per stage, because apps in the same environment share neither network nor logs",
+        "A single environment with revisions labeled `test` and `prod` in the same app, which isolate compute",
+        "One Container Apps environment for the test apps and a different, separate one for the production apps",
+        "A single environment with a Dedicated profile for production, which gives it a separate virtual network"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuando se quiere aislar apps por equipo o por uso (pruebas frente a producción) se usan entornos distintos; las apps de un mismo entorno comparten red virtual y destino de logs.",
+      "explanation_en": "To isolate apps by team or usage (test vs. production) you use separate environments; apps in the same environment share the virtual network and log destination.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/container-apps/environment)"
+    },
+    {
+      "id": "q220803001",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Una red spoke ya usa el gateway del hub mediante gateway transit. Un administrador intenta crear además un gateway propio en esa spoke. ¿Qué ocurre?",
+      "question_en": "A spoke network already uses the hub's gateway through gateway transit. An administrator also tries to create a gateway of its own in that spoke. What happens?",
+      "options_es": [
+        "Ambos gateways quedan activos y Azure reparte entre ellos el tráfico hacia la red on-premises",
+        "La configuración no es válida: una red que usa un gateway remoto no puede tener gateway propio",
+        "El gateway propio de la spoke tiene prioridad y el del hub pasa a ser un respaldo para failover",
+        "Se admite si la spoke y el hub están en la misma región; el peering global es lo que lo impediría"
+      ],
+      "options_en": [
+        "Both gateways stay active and Azure spreads the traffic toward the on-premises network across them",
+        "That is not a valid setup, because a network using a remote gateway cannot also have its own",
+        "The spoke's own gateway takes priority and the hub's gateway becomes a failover backup path",
+        "It is allowed when spoke and hub share a region; only global peering would block that setup"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una red virtual solo puede tener un gateway: o usa el local o usa el remoto del peer. No hay reparto de carga ni respaldo entre ambos, y la región no cambia la regla.",
+      "explanation_en": "A virtual network can have only one gateway: either its own or the remote one in the peer. There is no load sharing or backup between the two, and region does not change the rule.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)"
+    },
+    {
+      "id": "q220803002",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Un equipo convierte su VPN gateway route-based a modo activo-activo y mantiene point-to-site habilitado. ¿Qué direcciones IP públicas necesita?",
+      "question_en": "A team converts its route-based VPN gateway to active-active mode and keeps point-to-site enabled. Which public IP addresses does it need?",
+      "options_es": [
+        "Una sola IP pública compartida por las dos instancias del gateway y por el endpoint P2S",
+        "Dos IP públicas dinámicas, una por instancia, y el endpoint P2S reutiliza la de la primera",
+        "Dos IP Standard estáticas para las instancias del gateway y una tercera para el endpoint P2S",
+        "Dos IP Standard estáticas, porque el endpoint P2S se publica con la IP de la segunda instancia"
+      ],
+      "options_en": [
+        "One single public IP shared by both gateway instances and by the point-to-site endpoint",
+        "Two dynamic public IPs, one per instance, with the P2S endpoint reusing the first instance's IP",
+        "Two static Standard public IPs for the gateway instances plus a third one for the P2S endpoint",
+        "Two static Standard public IPs, since the P2S endpoint is published with the second instance's IP"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cada instancia necesita su propia IP Standard estática, y con P2S habilitado hace falta una tercera para el endpoint P2S. Compartir o reutilizar IP no es lo que describe la documentación.",
+      "explanation_en": "Each instance needs its own static Standard IP, and with P2S enabled a third one is required for the P2S endpoint. Sharing or reusing IPs is not what the documentation describes.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/vpn-gateway/about-active-active-gateways)"
+    },
+    {
+      "id": "q220803003",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Un equipo configura su router on-premises con el ASN 65515 para establecer BGP con un VPN gateway que conserva su ASN predeterminado. ¿Qué debe cambiar?",
+      "question_en": "A team configures its on-premises router with ASN 65515 to establish BGP with a VPN gateway that keeps its default ASN. What must change?",
+      "options_es": [
+        "Nada: el mismo ASN en ambos lados es lo que permite que los pares intercambien rutas",
+        "El gateway de Azure debe cambiar a un ASN de 16 bits para coincidir con el router local",
+        "El router local debe usar un ASN distinto: Azure reserva el 65515 y no puede reutilizarse",
+        "Debe sustituirse la conexión por una policy-based, que no exige ASN distintos entre los pares"
+      ],
+      "options_en": [
+        "Nothing: using the same ASN on both sides is what lets the peers exchange routes with each other",
+        "The Azure gateway must switch to a 16-bit ASN so that it matches the on-premises router",
+        "The on-premises router must use a different ASN, as Azure reserves 65515 and it can't be reused",
+        "The connection must be replaced with a policy-based one, which does not need different ASNs"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los pares BGP conectados necesitan ASN distintos, y el 65515 es el que Azure asigna al gateway y se reserva para él. BGP tampoco se admite en gateways policy-based.",
+      "explanation_en": "Connected BGP peers need different ASNs, and 65515 is the one Azure assigns to the gateway and reserves for it. BGP is not supported on policy-based gateways either.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp)"
+    },
+    {
+      "id": "q220803004",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "El dispositivo VPN local usa una dirección APIPA como IP de par BGP y el gateway de Azure tiene configurada una dirección APIPA personalizada correcta, pero la sesión BGP nunca se establece. ¿Qué falta?",
+      "question_en": "The on-premises VPN device uses an APIPA address as its BGP peer IP, and the Azure gateway has a valid custom APIPA address, yet the BGP session never comes up. What is missing?",
+      "options_es": [
+        "Que se habilite eBGP multihop en Azure, que debe abrir la sesión hacia el par local",
+        "Que el gateway pase a modo activo-activo, que es el único que inicia sesiones BGP con APIPA",
+        "Que la dirección APIPA de Azure se repita en el dispositivo local, para que ambos la compartan",
+        "El dispositivo local debe iniciar la sesión BGP, porque el gateway no la inicia con APIPA"
+      ],
+      "options_en": [
+        "That eBGP multihop is enabled on Azure, which must then open the session toward the on-premises peer",
+        "That the gateway moves to active-active mode, the only one that starts BGP sessions with APIPA",
+        "That the Azure APIPA address is repeated on the on-premises device so that both of them share it",
+        "The on-premises device must initiate the BGP session, since the gateway does not do it with APIPA"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con APIPA el gateway de Azure no abre la sesión; debe hacerlo el dispositivo local. Además, las direcciones APIPA deben ser únicas entre dispositivos y gateways, no compartidas.",
+      "explanation_en": "With APIPA the Azure gateway does not open the session; the on-premises device must. Also, APIPA addresses must be unique across devices and gateways, not shared.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp)"
+    },
+    {
+      "id": "q220803005",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Una empresa tiene dos dispositivos VPN on-premises y quiere un diseño de redundancia total con cuatro túneles IPsec en malla completa. ¿Qué debe crear en Azure?",
+      "question_en": "A company has two on-premises VPN devices and wants a fully redundant design with four IPsec tunnels in a full mesh. What must it create in Azure?",
+      "options_es": [
+        "Un gateway activo-pasivo con dos conexiones que apuntan a un único local network gateway",
+        "Un gateway activo-activo, dos local network gateways y dos conexiones, una por dispositivo local",
+        "Dos gateways VPN en la misma red virtual, cada uno con una conexión a un dispositivo local",
+        "Un gateway activo-activo con un único local network gateway y una conexión para ambos dispositivos"
+      ],
+      "options_en": [
+        "An active-standby gateway with two connections that point to a single local network gateway",
+        "An active-active gateway, two local network gateways and two connections, one for each device",
+        "Two VPN gateways in the same virtual network, each one with a connection to one on-premises device",
+        "An active-active gateway with one local network gateway and a single connection for both devices"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El gateway activo-activo aporta dos instancias, y cada dispositivo local necesita su propio local network gateway y su conexión; así resultan cuatro túneles. Una red virtual solo puede tener un gateway VPN.",
+      "explanation_en": "The active-active gateway provides two instances, and each on-premises device needs its own local network gateway and connection, which yields four tunnels. A virtual network can only have one VPN gateway.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/vpn-gateway/about-active-active-gateways)"
+    },
+    {
+      "id": "q220803006",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "En una topología hub-and-spoke con gateway transit, el gateway anuncia a on-premises demasiados prefijos: el del hub y los de cada spoke. ¿Cómo se reduce ese número?",
+      "question_en": "In a hub-and-spoke topology with gateway transit, the gateway advertises too many prefixes to on-premises: the hub's and each spoke's. How can that number be reduced?",
+      "options_es": [
+        "Rellenando summarizedGatewayPrefixes en la red virtual del hub con los prefijos resumidos",
+        "Cambiando el gateway del hub a modo activo-activo para que cada instancia anuncie la mitad",
+        "Desactivando el peering entre el hub y las spokes, que dejan de existir como redes alcanzables",
+        "Añadiendo una UDR en cada spoke cuyo siguiente salto sea el gateway de ExpressRoute"
+      ],
+      "options_en": [
+        "Populating summarizedGatewayPrefixes on the hub virtual network with the summarized address prefixes",
+        "Switching the hub gateway to active-active mode so that each gateway instance advertises half of them",
+        "Disabling the peering between the hub and the spokes, which then stop being reachable networks",
+        "Adding a UDR in each spoke that sends the spoke's traffic to the ExpressRoute gateway as next hop"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La propiedad summarizedGatewayPrefixes del hub hace que el gateway anuncie los prefijos resumidos y suprima los de las spokes que cubren. Los otros cambios no resumen lo que se anuncia.",
+      "explanation_en": "The hub's summarizedGatewayPrefixes property makes the gateway advertise the summarized prefixes and suppress the covered spoke prefixes. The other changes do not summarize what is advertised.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)"
+    },
+    {
+      "id": "q220803007",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Un equipo asocia a una subnet una UDR resumida 10.0.0.0/8 hacia un NVA, pero el tráfico hacia las spokes peered no pasa por él. ¿Cuál es la causa y cómo se corrige?",
+      "question_en": "A team associates a summarized 10.0.0.0/8 UDR toward an NVA with a subnet, yet traffic to the peered spokes does not go through it. What is the cause and how is it fixed?",
+      "options_es": [
+        "El NVA solo inspecciona tráfico entre regiones; se corrige moviendo cada spoke a la región del hub",
+        "Azure ignora las UDR resumidas; se corrige creando una UDR por spoke con su prefijo",
+        "Las rutas de peering son más específicas y ganan; se suprimen con disablePeeringRoute en All",
+        "El peering global invalida las UDR; se corrige reemplazándolo por peering local entre ambas redes"
+      ],
+      "options_en": [
+        "The NVA only inspects cross-region traffic; it is fixed by moving each spoke into the hub's region",
+        "Azure ignores summarized UDRs; it is fixed by creating one UDR per spoke with its exact prefix",
+        "Peering routes are more specific and win; they are suppressed with disablePeeringRoute set to All",
+        "Global peering invalidates UDRs; it is fixed by replacing it with local peering between the networks"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Azure elige por longest prefix match, así que la ruta de peering más específica vence a la UDR resumida. Poner disablePeeringRoute en All suprime esas rutas sin quitar el peering. La UDR resumida no se ignora: solo pierde ante una ruta más específica.",
+      "explanation_en": "Azure selects by longest prefix match, so the more specific peering route beats the summarized UDR. Setting disablePeeringRoute to All suppresses those routes without removing the peering. The summarized UDR is not ignored; it simply loses to a more specific route.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)"
+    },
+    {
+      "id": "q220803008",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Dos redes virtuales están vinculadas al mismo circuito de ExpressRoute y sus máquinas necesitan comunicarse entre sí. ¿Qué recomienda la documentación?",
+      "question_en": "Two virtual networks are linked to the same ExpressRoute circuit and their machines need to communicate with each other. What does the documentation recommend?",
+      "options_es": [
+        "Conectarlas con virtual network peering en lugar de usar el circuito para ese tráfico",
+        "Enrutar el tráfico por el circuito, porque al compartirlo las redes ya se ven entre sí",
+        "Habilitar Microsoft peering en el circuito para que una red alcance a la otra",
+        "Crear una UDR con el gateway de ExpressRoute como siguiente salto entre ambas redes"
+      ],
+      "options_en": [
+        "Connecting them with virtual network peering instead of using the circuit for that traffic",
+        "Routing the traffic over the circuit, since by sharing it the networks already see each other",
+        "Enabling Microsoft peering on the circuit so that one network can reach the other",
+        "Creating a UDR with the ExpressRoute gateway as next hop between the two networks"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La conectividad entre redes virtuales por ExpressRoute está deshabilitada y no se recomienda; el peering es la opción indicada. Además, una UDR no puede enrutar entre redes con un gateway de ExpressRoute como siguiente salto.",
+      "explanation_en": "Virtual network to virtual network connectivity over ExpressRoute is disabled and not recommended; peering is the indicated option. Also, a UDR cannot route between networks with an ExpressRoute gateway as next hop.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways)"
+    },
+    {
+      "id": "q220803009",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Un equipo anuncia rutas más específicas por la conexión primaria de su circuito de ExpressRoute para que la secundaria quede solo en reserva. ¿Qué riesgo introduce esa decisión?",
+      "question_en": "A team advertises more specific routes over the primary connection of its ExpressRoute circuit so that the secondary stays only as a spare. What risk does that decision introduce?",
+      "options_es": [
+        "Microsoft deja de balancear flujos en el circuito y el tráfico se cifra con túneles IPsec",
+        "Si falla la ruta activa pueden caer ambas, por una reserva sin gestionar o con rutas obsoletas",
+        "El circuito pierde su pareja de sesiones BGP y debe recrearse antes de volver a usarse",
+        "La conexión secundaria pasa a anunciar los prefijos de Microsoft peering a la red privada local"
+      ],
+      "options_en": [
+        "Microsoft stops balancing flows across the circuit and the traffic starts using IPsec tunnels",
+        "If the active path fails, both can fail, because of an unmanaged spare or one with stale routes",
+        "The circuit loses its pair of BGP sessions and has to be recreated before it can be used again",
+        "The secondary connection starts advertising the Microsoft peering prefixes into the private network"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Forzar activo-pasivo con rutas más específicas es posible, pero Microsoft recomienda activo-activo: una reserva sin gestionar o con rutas obsoletas puede caer junto con la activa. En activo-activo solo reencamina aproximadamente la mitad de los flujos.",
+      "explanation_en": "Forcing active-passive with more specific routes is possible, but Microsoft recommends active-active: an unmanaged spare, or one with stale routes, can fail along with the active path. In active-active only about half the flows are rerouted.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute)"
+    },
+    {
+      "id": "q220803010",
+      "type": "multiple_choice",
+      "skill_id": "sk220803",
+      "question_es": "Un equipo usa private peering y quiere que la caída de un enlace de capa 2 entre los routers de Microsoft y sus vecinos BGP locales se detecte mucho antes. ¿Qué debe configurar?",
+      "question_en": "A team uses private peering and wants a Layer 2 link failure between the Microsoft routers and its on-premises BGP neighbors to be detected much sooner. What should it configure?",
+      "options_es": [
+        "Un circuito de mayor ancho de banda, porque los circuitos grandes se recuperan antes de los fallos",
+        "Un segundo circuito en otra ubicación de peering, que añade una ruta redundante para el tráfico",
+        "Una conexión site-to-site VPN que vigile el estado del enlace de ExpressRoute",
+        "Bidirectional Forwarding Detection (BFD) activado sobre el private peering del circuito"
+      ],
+      "options_en": [
+        "A circuit with a higher bandwidth tier, because larger circuits recover from link failures faster",
+        "A second circuit at another peering location, which adds a redundant path for the traffic flows",
+        "A site-to-site VPN connection that monitors the state of the ExpressRoute link",
+        "Bidirectional Forwarding Detection (BFD) enabled over the private peering of the circuit"
+      ],
+      "correct_index": 3,
+      "explanation_es": "BFD sobre private peering reduce el tiempo de detección de fallos entre los routers de Microsoft y los vecinos BGP locales. Más ancho de banda o más circuitos no cambian esa detección.",
+      "explanation_en": "BFD over private peering reduces failure detection time between Microsoft's routers and the on-premises BGP neighbors. More bandwidth or more circuits do not change that detection.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute)"
+    },
+    {
+      "id": "q220804001",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Un equipo despliega Azure Bastion en el nivel Developer para dev/test y luego espera que varios administradores abran sesiones a la vez hacia VMs de una red virtual emparejada. ¿Qué ocurrirá?",
+      "question_en": "A team deploys Azure Bastion on the Developer tier for dev/test and then expects several admins to open simultaneous sessions to VMs in a peered virtual network. What will happen?",
+      "options_es": [
+        "Funcionará a través del peering, aunque cada administrador necesitará una dirección IP pública en la VM de destino",
+        "Podrá abrir varias sesiones a la vez, pero solo hacia VMs de la red virtual donde se desplegó Bastion",
+        "Solo podrá abrir una VM a la vez y no cubrirá la red emparejada; hará falta un nivel con subred dedicada",
+        "Alcanzará las VMs emparejadas, pero las sesiones quedarán limitadas a lo que admitan dos instancias fijas"
+      ],
+      "options_en": [
+        "It will work across the peering, although each admin will need a public IP address on the target VM",
+        "It will allow several concurrent sessions, but only to VMs in the virtual network where Bastion was deployed",
+        "It will reach only one VM at a time and skip the peered network; a tier with a dedicated subnet is needed",
+        "It will reach the peered VMs, but sessions will be capped at what two fixed instances can handle"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El nivel Developer usa infraestructura compartida: solo da acceso a una VM a la vez y no admite peering, así que para este caso hace falta un nivel dedicado (Basic, Standard o Premium).",
+      "explanation_en": "The Developer tier runs on shared infrastructure: it gives access to one VM at a time and has no peering support, so this case needs a dedicated tier (Basic, Standard or Premium).",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison)"
+    },
+    {
+      "id": "q220804002",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Una empresa tiene una política que prohíbe direcciones IP públicas en los servicios de acceso remoto; sus administradores llegan desde on-premises por ExpressRoute con private peering. ¿Cómo debe desplegar Azure Bastion?",
+      "question_en": "A company has a policy forbidding public IP addresses on remote-access services; its admins arrive from on-premises over ExpressRoute private peering. How should it deploy Azure Bastion?",
+      "options_es": [
+        "Con el nivel Standard y una IP pública estática asociada al host, restringida por NSG al rango corporativo",
+        "Con el nivel Premium en modo private-only, sin IP pública, accediendo por la IP privada del propio host",
+        "Con el nivel Basic y una IP pública asociada únicamente a las NIC de las VMs de destino, sin NSG",
+        "Con el nivel Standard, retirando la IP pública tras el despliegue y dejando solo la IP privada"
+      ],
+      "options_en": [
+        "With the Standard tier and a static public IP on the host, restricted by an NSG to the corporate range",
+        "With the Premium tier in private-only mode, no public IP, reached through the host's own private IP",
+        "With the Basic tier and a public IP attached only to the NICs of the target VMs, with no NSG protecting them",
+        "With the Standard tier, removing the public IP after deployment and leaving only the private IP"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Solo Premium admite el despliegue private-only, sin IP pública; Basic y Standard exigen una IP pública en el momento del despliegue.",
+      "explanation_en": "Only Premium supports private-only deployment without a public IP; Basic and Standard require a public IP at deployment time.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/bastion/bastion-overview)"
+    },
+    {
+      "id": "q220804003",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Un arquitecto despliega Azure Bastion y Azure Firewall en la misma red virtual y quiere aplicar una ruta definida por el usuario (UDR) a AzureBastionSubnet para enviar todo su tráfico al firewall. ¿Qué debe saber?",
+      "question_en": "An architect deploys Azure Bastion and Azure Firewall in the same virtual network and wants to attach a user-defined route (UDR) to AzureBastionSubnet to send all its traffic to the firewall. What should they know?",
+      "options_es": [
+        "La UDR se admite si el siguiente salto es la IP privada del firewall y se activa el reenvío de IP",
+        "La UDR se admite solo con 0.0.0.0/0, siempre que Bastion tenga una IP pública estática asociada",
+        "No se admiten UDR en esa subred ni hacen falta: la comunicación entre Bastion y las VMs es privada",
+        "La UDR es obligatoria, pues sin ella las VMs situadas detrás del firewall no son alcanzables desde Bastion"
+      ],
+      "options_en": [
+        "The UDR is supported if the next hop is the firewall's private IP address and IP forwarding is enabled",
+        "The UDR is supported only with 0.0.0.0/0, provided Bastion has a static public IP address attached",
+        "UDRs aren't supported on that subnet, nor needed, since communication with the VMs is already private",
+        "The UDR is required, since otherwise the VMs behind the firewall can't be reached from Bastion"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Azure Bastion no admite UDR en su subred, y forzar su tráfico al firewall es innecesario porque la comunicación con las VMs ya es privada.",
+      "explanation_en": "Azure Bastion doesn't support UDRs on its subnet, and forcing its traffic to the firewall is unnecessary because communication with the VMs is already private.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/bastion/bastion-faq)"
+    },
+    {
+      "id": "q220804004",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Una red virtual con private endpoints de Storage está vinculada a una zona DNS privada llamada blob.core.windows.net, y el equipo va a desplegar Azure Bastion en ella. ¿Qué debería hacer antes?",
+      "question_en": "A virtual network with Storage private endpoints is linked to a private DNS zone named blob.core.windows.net, and the team will deploy Azure Bastion in it. What should it do first?",
+      "options_es": [
+        "Usar una zona con otro nombre, como privatelink.blob.core.windows.net, y vincular esa en su lugar",
+        "Mantener la zona y permitir en el NSG de AzureBastionSubnet el tráfico saliente hacia Storage",
+        "Mantener la zona, porque Bastion usa el DNS público del propio host y no resuelve dentro de la red virtual",
+        "Mover Bastion a una red virtual emparejada, que hereda la vinculación a la zona y evita el conflicto"
+      ],
+      "options_en": [
+        "Use a differently named zone, such as privatelink.blob.core.windows.net, and link that one instead",
+        "Keep the zone and allow outbound traffic to Storage in the NSG of AzureBastionSubnet",
+        "Keep the zone, since Bastion uses the host's public DNS and doesn't resolve inside the virtual network",
+        "Move Bastion to a peered virtual network, which inherits the zone link and avoids the conflict"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Bastion necesita resolver ciertos endpoints internos, así que la red no puede estar vinculada a una zona con ese nombre exacto; sí vale una zona que termine en él, como privatelink.blob.core.windows.net.",
+      "explanation_en": "Bastion must resolve certain internal endpoints, so the network can't be linked to a zone with that exact name; a zone that merely ends with it, like privatelink.blob.core.windows.net, is fine.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/bastion/bastion-faq)"
+    },
+    {
+      "id": "q220804005",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Tras habilitar el service endpoint Microsoft.Storage en una subred, un administrador ejecuta nslookup contra el nombre de su cuenta de almacenamiento desde una VM de esa subred. ¿Qué resolución verá?",
+      "question_en": "After enabling the Microsoft.Storage service endpoint on a subnet, an admin runs nslookup against the storage account name from a VM in that subnet. What will it resolve to?",
+      "options_es": [
+        "Una IP privada de la subred, asignada al endpoint en el momento de habilitarlo y registrada en el DNS público",
+        "La IP pública del servicio, igual que antes de habilitar el endpoint; solo cambia la ruta del tráfico",
+        "Ninguna, hasta que se cree una zona DNS privada vinculada a la red virtual de la subred donde está la VM",
+        "Un CNAME hacia una zona privatelink que Azure crea automáticamente dentro de la red virtual de la VM"
+      ],
+      "options_en": [
+        "A private IP from the subnet, assigned to the endpoint when it is enabled and registered in public DNS",
+        "The service's public IP address, same as before enabling the endpoint; only the traffic route changes",
+        "Nothing, until a private DNS zone linked to the virtual network of the subnet is created and populated",
+        "A CNAME to a privatelink zone that Azure creates automatically inside the VM's virtual network"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con service endpoints el DNS no cambia: el nombre sigue resolviendo a la IP pública del servicio y lo que cambia es la ruta y el origen del tráfico.",
+      "explanation_en": "With service endpoints DNS doesn't change: the name still resolves to the service's public IP, and what changes is the route and the traffic's source.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview)"
+    },
+    {
+      "id": "q220804006",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Un equipo quiere que las VMs de una subred lleguen por una vía privada únicamente a su propia cuenta de Storage, sin poder usar esa misma vía para llegar a las cuentas de otros clientes. ¿Qué debe usar?",
+      "question_en": "A team wants the VMs in a subnet to reach only its own Storage account over a private path, with no way to use that same path to reach other customers' accounts. What should it use?",
+      "options_es": [
+        "Una ruta definida por el usuario cuyo siguiente salto sea el prefijo de la cuenta de almacenamiento",
+        "Un service endpoint Microsoft.Storage sin políticas asociadas, que abre la vía a todas las cuentas de Storage",
+        "Un service tag de Storage en una regla NSG, que identifica solo las direcciones de la cuenta propia",
+        "Un private endpoint, que se asigna a una instancia concreta del recurso en lugar de a todo el servicio"
+      ],
+      "options_en": [
+        "A user-defined route whose next hop is the address prefix of the storage account",
+        "A Microsoft.Storage service endpoint with no policies attached, opening the path to every Storage account",
+        "A Storage service tag in an NSG rule, which identifies only the team's own account addresses",
+        "A private endpoint, which maps to a specific resource instance instead of the whole service"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un private endpoint apunta a una instancia concreta del recurso. Un service endpoint sin políticas cubre el servicio entero, y un service tag también.",
+      "explanation_en": "A private endpoint targets one specific resource instance. A service endpoint with no policies covers the whole service, and so does a service tag.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/private-link/private-link-overview)"
+    },
+    {
+      "id": "q220804007",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Una oficina se conecta a Azure mediante VPN de sitio a sitio y necesita llegar a un Key Vault con direcciones privadas, sin salir a Internet. ¿Qué debe configurar?",
+      "question_en": "An office connects to Azure through a site-to-site VPN and needs to reach a Key Vault over private addresses, without going out to the Internet. What should it configure?",
+      "options_es": [
+        "Un service endpoint Microsoft.KeyVault en la GatewaySubnet, que extiende la identidad de la red al tráfico de la oficina",
+        "Un service endpoint Microsoft.KeyVault en cualquier subred, que la oficina alcanzará a través de la VPN de sitio a sitio",
+        "Un private endpoint para el Key Vault, accesible desde la red local a través de la VPN de sitio a sitio",
+        "Una regla NSG con el service tag de Key Vault en la subred de la VPN, que vuelve privado el tráfico"
+      ],
+      "options_en": [
+        "A Microsoft.KeyVault service endpoint on the GatewaySubnet, extending the network identity to office traffic",
+        "A Microsoft.KeyVault service endpoint on any subnet, which the office reaches through the VPN",
+        "A private endpoint for the Key Vault, reachable from the on-premises network through the site-to-site VPN",
+        "An NSG rule with the Key Vault service tag on the VPN subnet, which makes the traffic private"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los private endpoints se pueden alcanzar desde on-premises por VPN o ExpressRoute usando una IP privada, sin atravesar Internet.",
+      "explanation_en": "Private endpoints can be reached from on-premises over VPN or ExpressRoute using a private IP, without traversing the Internet.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/private-link/private-link-overview)"
+    },
+    {
+      "id": "q220804008",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Un equipo protege una cuenta de Storage con reglas de firewall basadas en las IP públicas de sus VMs. Va a habilitar un service endpoint en esa subred y añadir una regla de red virtual. ¿Qué debe tener en cuenta?",
+      "question_en": "A team protects a Storage account with firewall rules based on its VMs' public IPs. It will enable a service endpoint on that subnet and add a virtual network rule. What should it keep in mind?",
+      "options_es": [
+        "Las reglas por IP pública siguen funcionando junto a la regla de red virtual, de modo que el servicio no se interrumpe",
+        "Las conexiones abiertas se conservan, pero las nuevas usarán el origen privado solo tras reiniciar las VMs",
+        "Solo el tráfico de discos de las VMs pasa al origen privado; el tráfico REST sigue usando la IP pública",
+        "Las reglas basadas en IP públicas dejan de funcionar y las conexiones TCP abiertas se cierran durante el cambio"
+      ],
+      "options_en": [
+        "The public-IP rules keep working alongside the virtual network rule, so service isn't interrupted",
+        "Open connections are kept, but new ones use the private source only after the VMs restart",
+        "Only VM disk traffic switches to the private source; REST traffic keeps using the public IP",
+        "The public-IP-based rules stop working, and open TCP connections are closed during the switch"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Al activar el endpoint, el origen pasa de IP pública a IP privada de la red virtual: las reglas por IP pública dejan de valer y las conexiones TCP abiertas se cierran, por lo que conviene planificarlo.",
+      "explanation_en": "When the endpoint is enabled, the source switches from a public IP to the virtual network's private IP: public-IP rules stop working and open TCP connections are closed, so plan for it.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview)"
+    },
+    {
+      "id": "q220804009",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Un equipo crea un private endpoint hacia un recurso de otro departamento sin permisos de aprobación sobre ese recurso; la conexión queda en Pending y no fluye tráfico. ¿Qué hace falta?",
+      "question_en": "A team creates a private endpoint to a resource owned by another department without approval permissions on that resource; the connection stays Pending and no traffic flows. What is needed?",
+      "options_es": [
+        "Que el propietario del recurso apruebe la conexión; solo entonces el endpoint podrá enviar tráfico",
+        "Abrir el puerto del servicio en el NSG de la subred, porque una conexión Pending solo bloquea por NSG",
+        "Esperar a que Azure apruebe la conexión por sí mismo cuando el DNS propague la IP privada",
+        "Eliminar el endpoint y recrearlo con aprobación automática, que no exige permisos sobre el recurso"
+      ],
+      "options_en": [
+        "The resource owner must approve the connection; only then can the endpoint send traffic",
+        "Open the service port in the subnet NSG, since a Pending connection only blocks traffic through the NSG",
+        "Wait for Azure to approve the connection by itself once DNS propagates the private IP",
+        "Delete the endpoint and recreate it with automatic approval, which needs no permissions on the resource"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Sin permisos de aprobación, la conexión se crea en estado Pending y el propietario del recurso debe aprobarla; solo los endpoints en estado Approved envían tráfico.",
+      "explanation_en": "Without approval permissions the connection is created in the Pending state and the resource owner must approve it; only endpoints in the Approved state send traffic.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)"
+    },
+    {
+      "id": "q220804010",
+      "type": "multiple_choice",
+      "skill_id": "sk220804",
+      "question_es": "Una VM ya accede al servicio blob de una cuenta de Storage mediante un private endpoint con el subrecurso blob, y ahora la aplicación debe montar también un recurso compartido file de esa cuenta por vía privada. ¿Qué debe hacer el equipo?",
+      "question_en": "A VM already reaches a storage account's blob service through a private endpoint with the blob subresource, and the app must now also mount a file share from that account privately. What should the team do?",
+      "options_es": [
+        "Reutilizar el endpoint blob, porque un único private endpoint cubre todos los subrecursos de la cuenta",
+        "Crear un segundo private endpoint hacia la misma cuenta, con el subrecurso file como destino final",
+        "Cambiar el subrecurso del endpoint blob a file, ya que un endpoint apunta a un solo subrecurso a la vez",
+        "Ampliar el endpoint blob con una regla NSG que permita los puertos del servicio de archivos"
+      ],
+      "options_en": [
+        "Reuse the blob endpoint, since a single private endpoint covers all of the account's subresources",
+        "Create a second private endpoint to the same account, targeting the file subresource",
+        "Switch the blob endpoint's subresource to file, since an endpoint targets one subresource at a time",
+        "Extend the blob endpoint with an NSG rule that allows the file service's own ports"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cada subrecurso de un mismo servicio necesita su propio private endpoint; cambiar el subrecurso del existente quitaría el acceso privado a blob.",
+      "explanation_en": "Each subresource of a service needs its own private endpoint; changing the existing endpoint's subresource would remove the private access to blob.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview)"
+    }
+  ]
+}

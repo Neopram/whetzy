@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "q200611_001",
+      "skill_id": "sk200611",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un job de enmascarado corre en un servidor con OpenSSL en modo FIPS que bloquea un algoritmo. El código llama al constructor de ese algoritmo en hashlib. ¿Qué ocurre?",
+      "question_en": "A masking job runs on a server whose OpenSSL FIPS mode blocks one algorithm. The code calls that algorithm's constructor in hashlib. What happens?",
+      "options_es": [
+        "Se crea un objeto hash vacío que descarta los datos que recibe",
+        "Devuelve None y la columna de destino queda sin valores",
+        "Python elige otro algoritmo parecido y continúa sin avisar",
+        "Se lanza ValueError al llamar al constructor del algoritmo"
+      ],
+      "options_en": [
+        "An empty hash object is created that discards the data it receives",
+        "It returns None and the target column is left without values",
+        "Python picks a similar algorithm and continues without warning",
+        "A ValueError is raised when the algorithm's constructor is called"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un algoritmo no disponible o bloqueado hace que su constructor lance ValueError, así que el job falla de forma visible. No hay sustitución silenciosa por otro algoritmo ni se devuelve un objeto vacío, y eso protege la coherencia de los tokens.",
+      "explanation_en": "An unavailable or blocked algorithm makes its constructor raise ValueError, so the job fails visibly. There is no silent substitution of another algorithm and no empty object is returned, which protects token consistency.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "hashlib",
+        "valueerror",
+        "fips"
+      ]
+    },
+    {
+      "id": "q200611_002",
+      "skill_id": "sk200611",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un script tokeniza la columna email con hmac.new(clave, valor) y no pasa tercer argumento. ¿Qué dice la documentación sobre digestmod?",
+      "question_en": "A script tokenizes the email column with hmac.new(key, value) and passes no third argument. What does the documentation say about digestmod?",
+      "options_es": [
+        "Es opcional y se asume SHA-256 cuando falta",
+        "Es obligatorio aunque su posición no lo sugiera",
+        "Solo es obligatorio cuando el mensaje llega vacío",
+        "Solo se exige si la clave supera los 64 bytes"
+      ],
+      "options_en": [
+        "It is optional and SHA-256 is assumed when missing",
+        "It is required despite its place in the signature",
+        "It is only required when the message arrives empty",
+        "It is only required if the key exceeds 64 bytes"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La documentación indica que digestmod es obligatorio pese a su posición en la firma. Omitirlo provoca un error en lugar de elegir un algoritmo, de modo que el script del ejemplo no llegaría a tokenizar nada.",
+      "explanation_en": "The documentation states that digestmod is required despite its position in the signature. Leaving it out causes an error instead of picking an algorithm, so the example script would not tokenize anything.",
+      "source": "Python Docs — https://docs.python.org/3/library/hmac.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "hmac",
+        "digestmod"
+      ]
+    },
+    {
+      "id": "q200611_003",
+      "skill_id": "sk200611",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un servicio compara con hmac.compare_digest un token hexadecimal recibido con el guardado, ambos como str. ¿Qué restricción deben cumplir esos str?",
+      "question_en": "A service compares a received hex token with the stored one using hmac.compare_digest, both as str. What restriction must those str values meet?",
+      "options_es": [
+        "Deben contener solo caracteres ASCII, como un hexdigest",
+        "Deben convertirse antes a bytes porque str no se admite",
+        "Pueden llevar tildes siempre que el otro valor sea bytes",
+        "Pueden mezclarse con bytes si ambos miden lo mismo"
+      ],
+      "options_en": [
+        "They must contain only ASCII characters, like a hexdigest",
+        "They must first be converted to bytes because str is not accepted",
+        "They may carry accents as long as the other value is bytes",
+        "They may be mixed with bytes if both have the same length"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "compare_digest acepta dos str solo si son ASCII, como el texto que devuelve hexdigest; si no, ambos deben ser bytes. Mezclar str con bytes no vale aunque la longitud coincida, y str sí está admitido.",
+      "explanation_en": "compare_digest accepts two str values only if they are ASCII, like the text hexdigest returns; otherwise both must be bytes-like. Mixing str with bytes is not allowed even with equal length, and str is accepted.",
+      "source": "Python Docs — https://docs.python.org/3/library/hmac.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "hmac",
+        "compare_digest",
+        "ascii"
+      ]
+    },
+    {
+      "id": "q200611_004",
+      "skill_id": "sk200611",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "El equipo de datos elige qué función hash usar dentro del módulo hmac para firmar filas. ¿Qué condición debe cumplir esa función según la documentación?",
+      "question_en": "The data team chooses which hash function to use inside the hmac module to sign rows. What condition must that function meet according to the documentation?",
+      "options_es": [
+        "Tiene que producir digests de al menos 64 bytes",
+        "Tiene que producir digests de un solo tamaño fijo",
+        "Tiene que aceptar su propia clave mediante key=",
+        "Tiene que pertenecer a la familia SHA-2 de funciones"
+      ],
+      "options_en": [
+        "It has to produce digests of at least 64 bytes",
+        "It has to produce digests of one fixed size",
+        "It has to accept its own key through key=",
+        "It has to belong to the SHA-2 family of functions"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El módulo hmac admite cualquier función hash con un tamaño de digest fijo, no solo SHA-2. No se exige un mínimo de 64 bytes ni que la función tenga su propio parámetro key, porque la clave la aporta HMAC.",
+      "explanation_en": "The hmac module allows any hash function with a fixed digest size, not only SHA-2. No 64-byte minimum is required and the function needs no key= parameter of its own, because HMAC supplies the key.",
+      "source": "Python Docs — https://docs.python.org/3/library/hmac.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "hmac",
+        "digest"
+      ]
+    },
+    {
+      "id": "q200611_005",
+      "skill_id": "sk200611",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: el modo de hash con clave de BLAKE2 puede usarse para autenticar mensajes como un sustituto más rápido y sencillo de HMAC.",
+      "question_en": "True or false: BLAKE2's keyed hashing mode can be used to authenticate messages as a faster and simpler replacement for HMAC.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La documentación presenta el hash con clave de BLAKE2 como reemplazo más rápido y simple de HMAC para autenticar. No implica que HMAC deje de existir, ya que hmac también admite BLAKE2.",
+      "explanation_en": "True. The documentation presents BLAKE2 keyed hashing as a faster and simpler replacement for HMAC when authenticating. It does not mean HMAC stops existing, since hmac also supports BLAKE2.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "blake2",
+        "hmac",
+        "keyed"
+      ]
+    },
+    {
+      "id": "q200611_006",
+      "skill_id": "sk200611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que BLAKE2b genere digests de 20 bytes. El programa debe imprimir exactamente `20 20`.\n\n```python\nfrom hashlib import blake2b\n\nh = blake2b(digest_size=___)\nh.update(b'order_id=1042')\nprint(h.digest_size, len(h.digest()))\n```",
+      "question_en": "Fill in the blank so BLAKE2b produces 20-byte digests. The program must print exactly `20 20`.\n\n```python\nfrom hashlib import blake2b\n\nh = blake2b(digest_size=___)\nh.update(b'order_id=1042')\nprint(h.digest_size, len(h.digest()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "20 20",
+      "correct_answer_en": "20 20",
+      "explanation_es": "El parámetro digest_size fija el tamaño del digest en bytes; con 20, tanto el atributo como la longitud real de digest() valen 20. Un valor distinto cambiaría ambas cifras.",
+      "explanation_en": "The digest_size parameter sets the digest size in bytes; with 20, both the attribute and the real length of digest() equal 20. Any other value would change both figures.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 65000,
+      "tags": [
+        "hashlib",
+        "blake2b",
+        "digest_size"
+      ]
+    },
+    {
+      "id": "q200611_007",
+      "skill_id": "sk200611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un pipeline tokeniza correos con HMAC. Completa el hueco con el constructor de SHA-256 del módulo hashlib para que imprima exactamente `4f82e4e2cd18`.\n\n```python\nimport hashlib\nimport hmac\n\nkey = b'pipeline-secret'\nemail = b'ana@example.com'\ntoken = hmac.new(key, email, hashlib.___).hexdigest()\nprint(token[:12])\n```",
+      "question_en": "A pipeline tokenizes emails with HMAC. Fill in the blank with hashlib's SHA-256 constructor so it prints exactly `4f82e4e2cd18`.\n\n```python\nimport hashlib\nimport hmac\n\nkey = b'pipeline-secret'\nemail = b'ana@example.com'\ntoken = hmac.new(key, email, hashlib.___).hexdigest()\nprint(token[:12])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "4f82e4e2cd18",
+      "correct_answer_en": "4f82e4e2cd18",
+      "explanation_es": "digestmod admite un constructor de hashlib, así que hashlib.sha256 elige SHA-256 sin pasar por un nombre en texto. Con otro constructor, como sha1 o sha512, el token sería distinto y no coincidiría con la salida pedida.",
+      "explanation_en": "digestmod accepts a hashlib constructor, so hashlib.sha256 selects SHA-256 without going through a text name. With another constructor, such as sha1 or sha512, the token would differ and would not match the requested output.",
+      "source": "Python Docs — https://docs.python.org/3/library/hmac.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "hmac",
+        "digestmod",
+        "hashlib"
+      ]
+    },
+    {
+      "id": "q200611_008",
+      "skill_id": "sk200611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "La función de atajo de hmac equivale a construir el objeto y pedir su digest. Completa el hueco con el nombre de esa función para que el programa imprima exactamente `True`.\n\n```python\nimport hmac\n\nkey = b'k1'\nmsg = b'customer=77'\nraw = hmac.___(key, msg, 'sha256')\nprint(raw == hmac.new(key, msg, 'sha256').digest())\n```",
+      "question_en": "hmac's shortcut function is equivalent to building the object and asking for its digest. Fill in the blank with that function's name so the program prints exactly `True`.\n\n```python\nimport hmac\n\nkey = b'k1'\nmsg = b'customer=77'\nraw = hmac.___(key, msg, 'sha256')\nprint(raw == hmac.new(key, msg, 'sha256').digest())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "hmac.digest(key, msg, digest) devuelve lo mismo que HMAC(key, msg, digest).digest(), pero con una implementación optimizada. Por eso la comparación de bytes da True.",
+      "explanation_en": "hmac.digest(key, msg, digest) returns the same as HMAC(key, msg, digest).digest(), but with an optimized implementation. That is why the bytes comparison gives True.",
+      "source": "Python Docs — https://docs.python.org/3/library/hmac.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "hmac",
+        "digest"
+      ]
+    },
+    {
+      "id": "q200611_009",
+      "skill_id": "sk200611",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Un equipo compara huellas de 10 y de 11 bytes del mismo dato vacío. ¿Qué imprime este código?\n\n```python\nfrom hashlib import blake2b\n\na = blake2b(digest_size=10).hexdigest()\nb = blake2b(digest_size=11).hexdigest()\nprint(b.startswith(a), len(a), len(b))\n```",
+      "question_en": "A team compares 10-byte and 11-byte fingerprints of the same empty input. What does this code print?\n\n```python\nfrom hashlib import blake2b\n\na = blake2b(digest_size=10).hexdigest()\nb = blake2b(digest_size=11).hexdigest()\nprint(b.startswith(a), len(a), len(b))\n```",
+      "options_es": [
+        "True 20 22",
+        "False 10 11",
+        "False 22 20",
+        "False 20 22"
+      ],
+      "options_en": [
+        "True 20 22",
+        "False 10 11",
+        "False 22 20",
+        "False 20 22"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los hashes más cortos no son prefijo de los más largos, así que startswith da False; y cada byte son dos caracteres hex, de ahí 20 y 22. True sería la intuición de truncar, pero no ocurre.",
+      "explanation_en": "Shorter hashes are not prefixes of longer ones, so startswith gives False; and each byte is two hex characters, hence 20 and 22. True would be the truncation intuition, but it does not happen.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "hashlib",
+        "blake2b",
+        "hexdigest"
+      ]
+    },
+    {
+      "id": "q200611_010",
+      "skill_id": "sk200611",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Para elegir el algoritmo con una cadena como 'sha256' hay que llamar al constructor genérico hashlib.___('sha256').",
+      "question_en": "To choose the algorithm with a string such as 'sha256' you must call the generic constructor hashlib.___('sha256').",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "new",
+      "correct_answer_en": "new",
+      "explanation_es": "hashlib.new es el constructor genérico que recibe el nombre del algoritmo como primer parámetro. Los constructores como sha256 o blake2b ya tienen el algoritmo fijado en el nombre.",
+      "explanation_en": "hashlib.new is the generic constructor that takes the algorithm name as its first parameter. Constructors such as sha256 or blake2b already fix the algorithm in their name.",
+      "source": "Python Docs — https://docs.python.org/3/library/hashlib.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "hashlib",
+        "new"
+      ]
+    }
+  ]
+}

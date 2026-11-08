@@ -1,0 +1,23 @@
+{
+  "id": "les220601",
+  "skill_id": "sk220601",
+  "title_es": "Azure Policy y bloqueos de recursos",
+  "title_en": "Azure Policy and Resource Locks",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+    "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/definition-structure-policy-rule",
+    "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny",
+    "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics",
+    "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists",
+    "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure"
+  ],
+  "body_es": "Azure Policy compara las propiedades de tus recursos con reglas de negocio escritas en JSON. Cada definición lleva metadatos y una regla con dos bloques: en if pones las condiciones, combinables con allOf, anyOf y not, y en then el efecto que se aplica cuando se cumplen. Ese efecto decide la respuesta. Con deny la solicitud se rechaza con un 403 antes de llegar al proveedor de recursos; audit solo la registra y marca el recurso como no conforme; modify y append alteran la solicitud; deployIfNotExists lanza una plantilla cuando no existe el recurso relacionado que describe su existenceCondition. El orden importa: se comprueba primero disabled, luego append y modify, y después deny y audit, así que una alteración previa puede evitar que deny llegue a dispararse.\n\nUna definición no actúa hasta que la asignas a un ámbito: un management group, una suscripción, un grupo de recursos o un recurso. Los elementos hijos heredan la asignación y puedes excluir subámbitos. Varias definiciones se agrupan en una iniciativa. En la asignación puedes poner enforcementMode en DoNotEnforce para probar sin bloquear, usar resourceSelectors para desplegar por ubicaciones o aplicar overrides para cambiar un efecto sin editar la definición.\n\nEn el ejemplo, la regla exige la etiqueta costCenter: si alguien despliega un recurso sin ella, la solicitud falla con un 403. Para medir el impacto antes de endurecer una norma, empieza con audit y pasa a un efecto de cumplimiento cuando los resultados te convenzan.",
+  "body_en": "Azure Policy compares the properties of your resources with business rules written in JSON. Each definition carries metadata and a rule with two blocks: in if you place the conditions, which you can combine with allOf, anyOf and not, and in then the effect applied when they match. That effect decides the response. With deny the request is rejected with a 403 before it reaches the resource provider; audit only records it and marks the resource as non-compliant; modify and append alter the request; deployIfNotExists launches a template when the related resource described by its existenceCondition is missing. Order matters: disabled is checked first, then append and modify, and after that deny and audit, so an earlier alteration can keep deny from triggering.\n\nA definition does nothing until you assign it to a scope: a management group, a subscription, a resource group or a resource. Child items inherit the assignment and you can exclude subscopes. Several definitions are grouped into an initiative. On the assignment you can set enforcementMode to DoNotEnforce to test without blocking, use resourceSelectors to roll out by location, or apply overrides to change an effect without editing the definition.\n\nIn the example, the rule requires the costCenter tag: if someone deploys a resource without it, the request fails with a 403. To measure the impact before tightening a standard, start with audit and move to an enforcing effect once the results convince you.",
+  "source": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
+  "language": "text",
+  "executable": false,
+  "example_code": "{\n  \"if\": {\n    \"field\": \"tags['costCenter']\",\n    \"exists\": \"false\"\n  },\n  \"then\": {\n    \"effect\": \"deny\"\n  }\n}",
+  "example_output": "403 (Forbidden)"
+}

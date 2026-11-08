@@ -296,6 +296,22 @@
       "definition_es": "Registro de eventos de la aplicación (errores, advertencias, info) para debugging, monitoreo y auditoría. Niveles: DEBUG (detalle), INFO (general), WARN (advertencia), ERROR (error). Estructurado (JSON) vs plaintext.",
       "definition_en": "Recording application events (errors, warnings, info) for debugging, monitoring and audit trails. Levels: DEBUG (detail), INFO (general), WARN (warning), ERROR (error). Structured (JSON) vs plaintext.",
       "source": "The Twelve-Factor App (Logs as Event Streams); Python logging documentation"
+    },
+    {
+      "id": "gl04_38",
+      "term_es": "Strangler Fig",
+      "term_en": "Strangler Fig",
+      "definition_es": "Patrón de migración incremental en el que una fachada enruta las solicitudes y va reemplazando funcionalidades del sistema heredado por otras nuevas hasta poder retirarlo.",
+      "definition_en": "An incremental migration pattern where a façade routes requests while legacy functionality is replaced piece by piece by new services, until the old system can be retired.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "gl04_39",
+      "term_es": "Evento compensatorio",
+      "term_en": "Compensating event",
+      "definition_es": "Registro añadido más tarde para anular o corregir lo que hizo un evento anterior. El registro previo se conserva intacto en el flujo, de modo que la reversión queda a la vista.",
+      "definition_en": "An entry appended later to cancel or fix what an earlier event did. The earlier record stays untouched in the stream, so the reversal remains visible.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing"
     }
   ]
 }

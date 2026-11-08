@@ -34,6 +34,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
   INCOMPLETE, never green. New corpus-wide glossary-id uniqueness guard.
 
 ---
+## [Unreleased] — 2026-11-08 (arreglo: el despliegue de #460 no arrancaba)
+
+**ES**
+
+- 12 lecciones de track26 tenían `"order": "21"` (cadena) en vez de un entero. SQLite, la base de los tests, lo
+  acepta; asyncpg en producción no: `content_loader` fallaba con `DataError`, el contenedor no arrancaba y Railway
+  mantuvo el despliegue anterior (#446). Se corrigen los 12 valores y `test_loader_schema.py` añade
+  `test_every_integer_column_gets_an_integer`, que recorre todos los campos que el cargador escribe en columnas
+  enteras.
+
+**EN**
+
+- 12 track26 lessons had `"order": "21"` (a string) instead of an integer. SQLite (the test database) accepts it;
+  asyncpg in production does not, so `content_loader` raised `DataError`, the container never started and Railway
+  kept the previous deploy (#446). The 12 values are fixed and `test_loader_schema.py` adds
+  `test_every_integer_column_gets_an_integer`, covering every field the loader writes into an integer column.
 
 ## [Unreleased] — 2026-11-06 (documentación; la app no cambia)
 

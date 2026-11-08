@@ -1,0 +1,230 @@
+{
+  "questions": [
+    {
+      "id": "q060407001",
+      "skill_id": "sk060407",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Usas `RidgeCV` con la validación cruzada por defecto y le pasas `alphas=[0, 0.1, 1, 10]`. ¿Qué problema tiene esa lista?",
+      "question_en": "You use `RidgeCV` with its default cross-validation and pass `alphas=[0, 0.1, 1, 10]`. What is wrong with that list?",
+      "options_es": [
+        "Con la validación por defecto `alpha` debe ser una potencia de 10, por el espaciado logarítmico",
+        "Con la validación por defecto la lista debe tener al menos 13 valores, uno por cada pliegue",
+        "Con la validación por defecto `alpha` no puede superar 1, porque se normaliza la penalización",
+        "Con la validación por defecto `alpha` no puede ser 0, por la fórmula del error leave-one-out"
+      ],
+      "options_en": [
+        "With the default cross-validation `alpha` must be a power of 10, because of the log-spaced search",
+        "With the default cross-validation the list needs at least 13 values, one for each fold",
+        "With the default cross-validation `alpha` cannot exceed 1, because the penalty is normalized",
+        "With the default cross-validation `alpha` cannot be 0, because of the leave-one-out error formula"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`RidgeCV` usa por defecto validación cruzada leave-one-out eficiente y, con esa fórmula, `alpha=0` no es válido. Si necesitas probar 0, especifica `cv` (por ejemplo `cv=10`).",
+      "explanation_en": "`RidgeCV` defaults to efficient leave-one-out cross-validation, and with that formula `alpha=0` is not valid. If you need to try 0, specify `cv` (for example `cv=10`).",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060407002",
+      "skill_id": "sk060407",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Vas a ajustar un `Lasso` en scikit-learn. ¿Qué algoritmo usa la clase para calcular los coeficientes?",
+      "question_en": "You are going to fit a `Lasso` in scikit-learn. Which algorithm does the class use to compute the coefficients?",
+      "options_es": [
+        "Fórmula cerrada con la matriz inversa de `X.T @ X + alpha * I`",
+        "Descenso del gradiente estocástico con lotes aleatorios de filas",
+        "Descenso por coordenadas, optimizando un coeficiente cada vez",
+        "Árbol de decisión sobre los umbrales de cada característica"
+      ],
+      "options_en": [
+        "Closed-form solution with the inverse of `X.T @ X + alpha * I`",
+        "Stochastic gradient descent with random mini-batches of rows",
+        "Coordinate descent, optimizing one coefficient at a time",
+        "A decision tree over the thresholds of each feature"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La clase `Lasso` ajusta los coeficientes con descenso por coordenadas. La fórmula cerrada con `X.T @ X + alpha * I` corresponde a Ridge, no a Lasso.",
+      "explanation_en": "The `Lasso` class fits its coefficients with coordinate descent. The closed form with `X.T @ X + alpha * I` belongs to Ridge, not to Lasso.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060407003",
+      "skill_id": "sk060407",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Entrenas un `RidgeClassifier` con dos clases. ¿Cómo obtiene la clase predicha?",
+      "question_en": "You train a `RidgeClassifier` on two classes. How does it obtain the predicted class?",
+      "options_es": [
+        "Aplica una sigmoide a la salida de la regresión y compara la probabilidad con 0.5",
+        "Ajusta un `Lasso` por clase y elige la clase con más coeficientes distintos de cero",
+        "Pasa los objetivos a {-1, 1}, resuelve una regresión y usa el signo del resultado",
+        "Convierte los objetivos a {0, 1} y redondea la predicción al entero más cercano"
+      ],
+      "options_en": [
+        "It applies a sigmoid to the regression output and compares the probability with 0.5",
+        "It fits one `Lasso` per class and picks the class with the most non-zero coefficients",
+        "It maps targets to {-1, 1}, solves a regression and uses the sign of the fitted value",
+        "It converts the targets to {0, 1} and rounds the prediction to the nearest integer"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`RidgeClassifier` convierte los objetivos binarios a {-1, 1}, trata el problema como regresión penalizada y la clase predicha es el signo de la predicción.",
+      "explanation_en": "`RidgeClassifier` converts binary targets to {-1, 1}, treats the problem as penalized regression and the predicted class is the sign of the prediction.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060407004",
+      "skill_id": "sk060407",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Tu matriz `X` es densa y creas `Ridge(positive=True)` con `solver=\"auto\"`. ¿Qué solucionador elige scikit-learn?",
+      "question_en": "Your matrix `X` is dense and you create `Ridge(positive=True)` with `solver=\"auto\"`. Which solver does scikit-learn pick?",
+      "options_es": [
+        "`\"cholesky\"`, porque `X` no es dispersa y eso basta para elegirlo",
+        "`\"lbfgs\"`, porque la condición `positive=True` se comprueba primero",
+        "`\"sparse_cg\"`, porque restringir los coeficientes exige gradiente conjugado",
+        "`\"svd\"`, porque la descomposición en valores singulares maneja las restricciones"
+      ],
+      "options_en": [
+        "`\"cholesky\"`, because `X` is not sparse and that is enough to select it",
+        "`\"lbfgs\"`, because the `positive=True` condition is the first one checked",
+        "`\"sparse_cg\"`, because constraining coefficients requires conjugate gradient",
+        "`\"svd\"`, because the singular value decomposition handles the constraints"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`solver=\"auto\"` revisa las condiciones de arriba abajo: si `positive=True` elige `\"lbfgs\"`; solo si no, mira si `X` no es dispersa para elegir `\"cholesky\"`.",
+      "explanation_en": "`solver=\"auto\"` checks the conditions from top to bottom: if `positive=True` it picks `\"lbfgs\"`; only otherwise does it check whether `X` is not sparse to pick `\"cholesky\"`.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060407005",
+      "skill_id": "sk060407",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: Ridge introduce un sesgo en los coeficientes estimados, pero con un `alpha` apropiado puede reducir el error esperado fuera de la muestra.",
+      "question_en": "True or false: Ridge introduces a bias in the estimated coefficients, but with an appropriate `alpha` it can lower the expected out-of-sample error.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es verdadero: la contracción sesga los coeficientes, pero con un `alpha` bien elegido el riesgo esperado fuera de la muestra baja respecto a mínimos cuadrados.",
+      "explanation_en": "True: shrinkage biases the coefficients, but with a well-chosen `alpha` the expected out-of-sample risk drops compared with ordinary least squares.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q060407006",
+      "skill_id": "sk060407",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Cuando `n_samples < n_features`, los solucionadores `\"cholesky\"` y `\"sparse_cg\"` de Ridge resuelven la formulación ___ en lugar de la primal.",
+      "question_en": "When `n_samples < n_features`, Ridge's `\"cholesky\"` and `\"sparse_cg\"` solvers solve the ___ formulation instead of the primal one.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "dual",
+      "correct_answer_en": "dual",
+      "explanation_es": "Con más características que muestras, se resuelve un sistema con `n_samples` incógnitas (formulación dual) y se recuperan los coeficientes como `w = X^T c`.",
+      "explanation_en": "With more features than samples, a system with `n_samples` unknowns is solved (the dual formulation) and the coefficients are recovered as `w = X^T c`.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q060407007",
+      "skill_id": "sk060407",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "Ridge con pesos de muestra y sin intercepto, con una característica, minimiza `suma(s*(x*w - y)²) + alpha*w²`. Con `x = [1, 2]`, `y = [3, 4]`, `s = [2, 1]` y `alpha = 3`, ¿qué coeficiente `w` resulta (redondeado a 2 decimales)?",
+      "question_en": "Ridge with sample weights, no intercept and one feature minimizes `sum(s*(x*w - y)²) + alpha*w²`. With `x = [1, 2]`, `y = [3, 4]`, `s = [2, 1]` and `alpha = 3`, what coefficient `w` results (rounded to 2 decimals)?",
+      "options_es": [
+        "1.56",
+        "1.38",
+        "2.33",
+        "1.75"
+      ],
+      "options_en": [
+        "1.56",
+        "1.38",
+        "2.33",
+        "1.75"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Derivando, `w = sum(s*x*y) / (sum(s*x²) + alpha) = 14 / (6 + 3) = 1.56`. Ignorar los pesos daría 11/8 = 1.38; sin penalización, 14/6 = 2.33.",
+      "explanation_en": "Differentiating, `w = sum(s*x*y) / (sum(s*x²) + alpha) = 14 / (6 + 3) = 1.56`. Ignoring the weights would give 11/8 = 1.38; with no penalty, 14/6 = 2.33.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 35000
+    },
+    {
+      "id": "q060407ex001",
+      "skill_id": "sk060407",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Ridge con una característica y sin intercepto: `w = sum(x*y) / (sum(x²) + alpha)`. Rellena `alpha` para que el coeficiente quede en la mitad del valor sin penalizar (que es 2.0):\n```python\nx = [1, 2, 3]\ny = [2, 4, 6]\nalpha = ___\nsxy = sum(a * b for a, b in zip(x, y))\nsxx = sum(a * a for a in x)\nprint(round(sxy / (sxx + alpha), 2))\n```",
+      "question_en": "Ridge with one feature and no intercept: `w = sum(x*y) / (sum(x²) + alpha)`. Fill in `alpha` so the coefficient ends up at half its unpenalized value (which is 2.0):\n```python\nx = [1, 2, 3]\ny = [2, 4, 6]\nalpha = ___\nsxy = sum(a * b for a, b in zip(x, y))\nsxx = sum(a * a for a in x)\nprint(round(sxy / (sxx + alpha), 2))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1.0",
+      "correct_answer_en": "1.0",
+      "explanation_es": "Sin penalización `w = 28/14 = 2.0`. Para obtener 1.0 hace falta `28 / (14 + alpha) = 1`, es decir `alpha = 14`: cuanto mayor `alpha`, más se contrae el coeficiente.",
+      "explanation_en": "With no penalty `w = 28/14 = 2.0`. To get 1.0 you need `28 / (14 + alpha) = 1`, that is `alpha = 14`: the larger `alpha`, the more the coefficient shrinks.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060407ex002",
+      "skill_id": "sk060407",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este programa busca en una rejilla el `w` que minimiza `suma((w*x - y)²) + alpha*|w|` (penalización L1 de Lasso). Con un `alpha` suficientemente grande el mejor `w` es exactamente cero. Rellena `alpha` con el menor entero que haga imprimir 0.0:\n```python\nx = [1, 2, 3]\ny = [1, 2, 2]\nalpha = ___\nbest_w, best_cost = 0.0, None\nfor k in range(0, 201):\n    w = k / 100\n    cost = sum((w * a - b) ** 2 for a, b in zip(x, y)) + alpha * abs(w)\n    if best_cost is None or cost < best_cost:\n        best_w, best_cost = w, cost\nprint(best_w)\n```",
+      "question_en": "This program searches a grid for the `w` that minimizes `sum((w*x - y)²) + alpha*|w|` (Lasso's L1 penalty). With a large enough `alpha` the best `w` is exactly zero. Fill in `alpha` with the smallest integer that makes it print 0.0:\n```python\nx = [1, 2, 3]\ny = [1, 2, 2]\nalpha = ___\nbest_w, best_cost = 0.0, None\nfor k in range(0, 201):\n    w = k / 100\n    cost = sum((w * a - b) ** 2 for a, b in zip(x, y)) + alpha * abs(w)\n    if best_cost is None or cost < best_cost:\n        best_w, best_cost = w, cost\nprint(best_w)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.0",
+      "correct_answer_en": "0.0",
+      "explanation_es": "En `w = 0` la pendiente del error es -2·sum(x·y) = -22, así que el mínimo queda exactamente en 0 cuando `alpha >= 22`. Con `alpha = 21` saldría 0.04; el menor entero es 22.",
+      "explanation_en": "At `w = 0` the slope of the error is -2·sum(x·y) = -22, so the minimum sits exactly at 0 when `alpha >= 22`. With `alpha = 21` it would print 0.04; the smallest integer is 22.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060407ex003",
+      "skill_id": "sk060407",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "En un caso simplificado con una sola característica estandarizada, Ridge encoge el coeficiente `w0` dividiéndolo entre `1 + alpha`, mientras que Lasso le resta `alpha` y recorta en cero. Rellena `alpha` para que Ridge deje el coeficiente en 0,4 y Lasso lo anule.\n\n```python\nw0 = 0.8\nalpha = ___\nridge = w0 / (1 + alpha)\nlasso = max(abs(w0) - alpha, 0.0)\nprint(round(ridge, 2), round(lasso, 2))\n```",
+      "question_en": "In a simplified case with a single standardized feature, Ridge shrinks the coefficient `w0` by dividing it by `1 + alpha`, while Lasso subtracts `alpha` and clips at zero. Fill in `alpha` so Ridge leaves the coefficient at 0.4 and Lasso sets it to zero.\n\n```python\nw0 = 0.8\nalpha = ___\nridge = w0 / (1 + alpha)\nlasso = max(abs(w0) - alpha, 0.0)\nprint(round(ridge, 2), round(lasso, 2))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.4 0.0",
+      "correct_answer_en": "0.4 0.0",
+      "explanation_es": "Con `alpha = 1`: Ridge da 0,8 / 2 = 0,4 (encoge pero no llega a cero) y Lasso da max(0,8 − 1; 0) = 0,0. Por eso Lasso puede dejar coeficientes exactamente en cero y Ridge no.",
+      "explanation_en": "With `alpha = 1`: Ridge gives 0.8 / 2 = 0.4 (it shrinks but never reaches zero) and Lasso gives max(0.8 − 1, 0) = 0.0. That is why Lasso can leave coefficients at exactly zero and Ridge cannot.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html",
+      "expected_time_ms": 45000
+    }
+  ]
+}

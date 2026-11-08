@@ -1,0 +1,300 @@
+{
+  "questions": [
+    {
+      "id": "q200607_001",
+      "skill_id": "sk200607",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un trabajo de deduplicación quiere filtrar con row_number() = 1 directamente. ¿En qué partes de un SELECT puede aparecer una función de ventana?",
+      "question_en": "A deduplication job wants to filter on row_number() = 1 directly. In which parts of a SELECT can a window function appear?",
+      "options_es": [
+        "En las cláusulas WHERE y HAVING",
+        "En las columnas del resultado y en ORDER BY",
+        "En las cláusulas FROM y GROUP BY de la consulta",
+        "En cualquier cláusula si va entre paréntesis"
+      ],
+      "options_en": [
+        "In the WHERE and HAVING clauses",
+        "In the result columns and in ORDER BY",
+        "In the FROM and GROUP BY clauses of the query",
+        "In any clause if it is put in parentheses"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Una función de ventana solo puede aparecer en las columnas del resultado y en el ORDER BY del SELECT. Por eso WHERE row_number() OVER (...) = 1 falla: para filtrar hay que envolver la consulta en una subconsulta o CTE.",
+      "explanation_en": "A window function can only appear in the result columns and in the ORDER BY of the SELECT. That is why WHERE row_number() OVER (...) = 1 fails: to filter you must wrap the query in a subquery or CTE.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "window",
+        "select",
+        "dedup"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_002",
+      "skill_id": "sk200607",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un trabajo reparte 7 filas en 3 lotes con ntile(3) OVER (ORDER BY id). ¿Qué tamaños tienen los lotes, en orden?",
+      "question_en": "A job splits 7 rows into 3 batches with ntile(3) OVER (ORDER BY id). What sizes do the batches get, in order?",
+      "options_es": [
+        "2, 2, 3: la fila sobrante cae en el último grupo",
+        "2, 3, 2: la fila sobrante cae en el grupo central",
+        "3, 3, 1: los grupos de tres vienen primero",
+        "3, 2, 2: la fila sobrante cae en el primer grupo"
+      ],
+      "options_en": [
+        "2, 2, 3: the extra row lands in the last group",
+        "2, 3, 2: the extra row lands in the middle group",
+        "3, 3, 1: full groups of three come first",
+        "3, 2, 2: the extra row lands in the first group"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "ntile(N) divide la partición en N grupos lo más parejos posible y, si hace falta, los grupos grandes van primero. Con 7 filas y 3 grupos salen 3, 2 y 2.",
+      "explanation_en": "ntile(N) divides the partition into N groups as evenly as possible and, if necessary, larger groups occur first. With 7 rows and 3 groups the sizes are 3, 2 and 2.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "ntile",
+        "batches",
+        "groups"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_003",
+      "skill_id": "sk200607",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Para medir el cambio respecto a la carga anterior usas lag(rows_in, 1, 0) OVER (ORDER BY day). ¿Qué devuelve en la primera fila, que no tiene fila anterior?",
+      "question_en": "To measure the change from the previous load you use lag(rows_in, 1, 0) OVER (ORDER BY day). What does it return on the first row, which has no previous row?",
+      "options_es": [
+        "0, porque el tercer argumento sustituye al NULL",
+        "Un error, porque falta la fila sobre la que desplazar",
+        "1, porque es el valor del desplazamiento indicado",
+        "NULL, porque no existe ninguna fila anterior"
+      ],
+      "options_en": [
+        "0, because the third argument replaces the NULL",
+        "An error, because the row to shift from is missing",
+        "1, because that is the offset value given",
+        "NULL, because there is no previous row to read"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con tres argumentos, lag() devuelve el valor por defecto cuando la fila pedida no existe, aquí 0. Sin ese tercer argumento devolvería NULL, que es lo que muchos esperan por error.",
+      "explanation_en": "With three arguments, lag() returns the default value when the requested row does not exist, here 0. Without that third argument it would return NULL, which many people wrongly expect.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "lag",
+        "default",
+        "window"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_004",
+      "skill_id": "sk200607",
+      "type": "multiple_choice",
+      "difficulty_tier": "expert",
+      "question_es": "Un paso del pipeline usa last_value(status) OVER (ORDER BY seen ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). ¿De qué fila sale el valor en cada fila de la salida?",
+      "question_en": "A pipeline step uses last_value(status) OVER (ORDER BY seen ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Which row supplies the value on each output row?",
+      "options_es": [
+        "De la última fila de toda la partición ordenada",
+        "De la fila anterior, igual que haría lag()",
+        "De la primera fila de toda la partición",
+        "De la propia fila actual, que cierra su marco"
+      ],
+      "options_en": [
+        "From the last row of the entire ordered partition",
+        "From the previous row, just as lag() would do",
+        "From the first row of the whole partition",
+        "From the current row, which closes its own frame"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "last_value() toma la última fila del marco, y con este marco el último elemento es la fila actual. Para ver la última fila de la partición habría que ampliar el marco hasta UNBOUNDED FOLLOWING.",
+      "explanation_en": "last_value() takes the last row of the frame, and with this frame the last element is the current row. To see the partition's last row you would need to extend the frame to UNBOUNDED FOLLOWING.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "last_value",
+        "frame",
+        "rows"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_005",
+      "skill_id": "sk200607",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En SELECT x, y, row_number() OVER (ORDER BY y) AS n FROM t0 ORDER BY x, ¿qué orden tienen las filas devueltas?",
+      "question_en": "In SELECT x, y, row_number() OVER (ORDER BY y) AS n FROM t0 ORDER BY x, what order do the returned rows have?",
+      "options_es": [
+        "Indefinido, porque hay dos ORDER BY en conflicto",
+        "El de x, porque lo fija el ORDER BY del SELECT",
+        "El de y, porque la ventana ya ordenó las filas",
+        "El de n, porque row_number() numera la salida"
+      ],
+      "options_en": [
+        "Undefined, since two ORDER BY clauses conflict here",
+        "The order of x, as the SELECT's own ORDER BY sets it",
+        "The order of y, since the window already sorted rows",
+        "The order of n, since row_number() numbers the output"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El ORDER BY dentro de OVER solo define cómo se numeran las filas en la ventana; el orden final lo manda el ORDER BY de la consulta. Los dos no entran en conflicto.",
+      "explanation_en": "The ORDER BY inside OVER only defines how rows are numbered within the window; the final order is governed by the query's ORDER BY. The two do not conflict.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "row_number",
+        "order-by",
+        "window"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_006",
+      "skill_id": "sk200607",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: una función de ventana no puede usar la palabra clave DISTINCT, así que count(DISTINCT id) OVER (...) no es válido.",
+      "question_en": "True or false: a window function cannot use the DISTINCT keyword, so count(DISTINCT id) OVER (...) is not valid.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. A diferencia de las funciones ordinarias, las funciones de ventana no admiten DISTINCT. Para contar valores distintos hay que resolverlo antes, por ejemplo con una subconsulta.",
+      "explanation_en": "True. Unlike ordinary functions, window functions do not accept DISTINCT. To count distinct values you have to resolve it beforehand, for example with a subquery.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "window",
+        "distinct",
+        "count"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200607_007",
+      "skill_id": "sk200607",
+      "type": "sql_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que los ficheros empatados compartan posición y el siguiente salte al 5 (posiciones 1, 2, 2, 2, 5).",
+      "question_en": "Fill in the blank so tied files share a position and the next one jumps to 5 (positions 1, 2, 2, 2, 5).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "file | score | pos\n-----+-------+----\na.csv | 30 | 1\nb.csv | 20 | 2\nc.csv | 20 | 2\nd.csv | 20 | 2\ne.csv | 10 | 5",
+      "correct_answer_en": "file | score | pos\n-----+-------+----\na.csv | 30 | 1\nb.csv | 20 | 2\nc.csv | 20 | 2\nd.csv | 20 | 2\ne.csv | 10 | 5",
+      "explanation_es": "rank() da a cada empate el row_number() del primer par del grupo, así que los tres empatados valen 2 y el siguiente salta a 5. dense_rank() no deja huecos y daría 3, y row_number() desempataría de forma arbitraria.",
+      "explanation_en": "rank() gives each tie the row_number() of the first peer in the group, so the three tied rows get 2 and the next one jumps to 5. dense_rank() leaves no gaps and would give 3, while row_number() would break the tie arbitrarily.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "rank",
+        "ties",
+        "window"
+      ],
+      "code_es": "CREATE TABLE runs(file TEXT, score INTEGER);\nINSERT INTO runs VALUES ('a.csv', 30), ('b.csv', 20), ('c.csv', 20), ('d.csv', 20), ('e.csv', 10);\nSELECT file, score, ___() OVER (ORDER BY score DESC) AS pos FROM runs ORDER BY score DESC, file;",
+      "code_en": "CREATE TABLE runs(file TEXT, score INTEGER);\nINSERT INTO runs VALUES ('a.csv', 30), ('b.csv', 20), ('c.csv', 20), ('d.csv', 20), ('e.csv', 10);\nSELECT file, score, ___() OVER (ORDER BY score DESC) AS pos FROM runs ORDER BY score DESC, file;"
+    },
+    {
+      "id": "q200607_008",
+      "skill_id": "sk200607",
+      "type": "sql_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que la columna third muestre el tercer fichero cargado hasta la fila actual.",
+      "question_en": "Fill in the blank so the third column shows the third file loaded up to the current row.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "id | file | third\n---+------+------\n1 | a.csv | null\n2 | b.csv | null\n3 | c.csv | c.csv\n4 | d.csv | c.csv",
+      "correct_answer_en": "id | file | third\n---+------+------\n1 | a.csv | null\n2 | b.csv | null\n3 | c.csv | c.csv\n4 | d.csv | c.csv",
+      "explanation_es": "nth_value(expr, N) evalúa expr contra la fila N del marco de la ventana y devuelve NULL mientras esa fila no existe. Por eso las dos primeras filas dan null.",
+      "explanation_en": "nth_value(expr, N) evaluates expr against row N of the window frame and returns NULL while that row does not exist. That is why the first two rows give null.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 65000,
+      "tags": [
+        "nth_value",
+        "frame",
+        "null"
+      ],
+      "code_es": "CREATE TABLE loads(id INTEGER, file TEXT);\nINSERT INTO loads VALUES (1, 'a.csv'), (2, 'b.csv'), (3, 'c.csv'), (4, 'd.csv');\nSELECT id, file, nth_value(file, ___) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS third FROM loads ORDER BY id;",
+      "code_en": "CREATE TABLE loads(id INTEGER, file TEXT);\nINSERT INTO loads VALUES (1, 'a.csv'), (2, 'b.csv'), (3, 'c.csv'), (4, 'd.csv');\nSELECT id, file, nth_value(file, ___) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS third FROM loads ORDER BY id;"
+    },
+    {
+      "id": "q200607_009",
+      "skill_id": "sk200607",
+      "type": "sql_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para obtener el total acumulado desde la primera carga, sea cual sea el número de cargas, hasta la fila actual.",
+      "question_en": "Fill in the blank to get the running total from the first load, however many loads there are, up to the current row.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "day | rows_in | total\n----+---------+------\n1 | 10 | 10\n2 | 5 | 15\n3 | 20 | 35\n4 | 5 | 40\n5 | 8 | 48\n6 | 2 | 50\n7 | 15 | 65\n8 | 3 | 68",
+      "correct_answer_en": "day | rows_in | total\n----+---------+------\n1 | 10 | 10\n2 | 5 | 15\n3 | 20 | 35\n4 | 5 | 40\n5 | 8 | 48\n6 | 2 | 50\n7 | 15 | 65\n8 | 3 | 68",
+      "explanation_es": "Cada fila suma las filas de su marco, y UNBOUNDED PRECEDING lo extiende hasta la primera carga sea cual sea el tamaño de la tabla. Con un número fijo como 3 PRECEDING el total se quedaría en una ventana corta y dejaría de ser acumulado.",
+      "explanation_en": "Each row sums the rows of its frame, and UNBOUNDED PRECEDING extends it back to the first load whatever the size of the table. With a fixed number such as 3 PRECEDING the total would stay in a short window and stop being cumulative.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "sum",
+        "frame",
+        "running-total"
+      ],
+      "code_es": "CREATE TABLE daily(day INTEGER, rows_in INTEGER);\nINSERT INTO daily VALUES (1, 10), (2, 5), (3, 20), (4, 5), (5, 8), (6, 2), (7, 15), (8, 3);\nSELECT day, rows_in, sum(rows_in) OVER (ORDER BY day ROWS BETWEEN ___ AND CURRENT ROW) AS total FROM daily ORDER BY day;",
+      "code_en": "CREATE TABLE daily(day INTEGER, rows_in INTEGER);\nINSERT INTO daily VALUES (1, 10), (2, 5), (3, 20), (4, 5), (5, 8), (6, 2), (7, 15), (8, 3);\nSELECT day, rows_in, sum(rows_in) OVER (ORDER BY day ROWS BETWEEN ___ AND CURRENT ROW) AS total FROM daily ORDER BY day;"
+    },
+    {
+      "id": "q200607_010",
+      "skill_id": "sk200607",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Añadir una cláusula ___ a una función de ventana integrada como row_number() es un error de sintaxis.",
+      "question_en": "Adding a ___ clause to a built-in window function such as row_number() is a syntax error.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "FILTER",
+      "correct_answer_en": "FILTER",
+      "explanation_es": "Las funciones de ventana integradas no admiten FILTER; esa cláusula solo sirve con las funciones agregadas usadas como ventana. Para contar solo ciertas filas hay que filtrar antes o usar CASE.",
+      "explanation_en": "Built-in window functions do not accept FILTER; that clause only works with aggregate functions used as windows. To count only certain rows you must filter beforehand or use CASE.",
+      "source": "SQLite Documentation — https://www.sqlite.org/windowfunctions.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "filter",
+        "window",
+        "syntax"
+      ],
+      "code_es": null,
+      "code_en": null
+    }
+  ]
+}
