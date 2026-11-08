@@ -27,6 +27,10 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - No cubre: regresión visual y e2e (necesitan Chromium de las capturas y una BD de pruebas), ni escribir contenido
   (necesita un modelo y una clave de API).
 
+- `puertas` añade «cargador real contra Postgres»: crea una base desechable en el Postgres local de
+  `INTEGRAR_PG_URL`, corre `alembic upgrade head` y `content_loader`, y se niega con cualquier host que no sea local.
+  Es la puerta que habría parado el despliegue roto de #460.
+
 **EN**
 
 - `scripts/integracion/`: merges several PR branches into one, auto-resolves mechanical conflicts, recomputes the
@@ -34,6 +38,11 @@ Versioning: [Semantic Versioning](https://semver.org/)
   INCOMPLETE, never green. New corpus-wide glossary-id uniqueness guard.
 
 ---
+- `puertas` adds "real loader against Postgres": it creates a throwaway database on the local Postgres in
+  `INTEGRAR_PG_URL`, runs `alembic upgrade head` and `content_loader`, and refuses any non-local host. It is the
+  gate that would have stopped the broken #460 deploy.
+
+
 ## [Unreleased] — 2026-11-08 (arreglo: el despliegue de #460 no arrancaba)
 
 **ES**

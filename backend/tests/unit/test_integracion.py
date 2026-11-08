@@ -250,8 +250,26 @@ class TestPuertas:
 
     def test_el_catalogo_tiene_las_puertas_que_se_escaparon_a_mano(self):
         nombres = " ".join(p.nombre for p in puertas.catalogo("python"))
-        for imprescindible in ("Pyodide", "cargador del corpus real", "tests/content", "check_docs", "sin marcas"):
+        for imprescindible in ("Pyodide", "cargador del corpus real", "tests/content", "check_docs", "sin marcas",
+                               "contra Postgres"):
             assert imprescindible in nombres
+
+    def test_cargador_postgres_solo_local_y_sin_url_queda_saltada(self, monkeypatch):
+        monkeypatch.delenv(puertas._PG_ENV, raising=False)
+        assert "NO cuenta como verde" in (puertas._sin_pg_local(Path(".")) or "")
+        for remota in ("postgresql://u:p@db.railway.internal:5432/railway",
+                       "postgresql+asyncpg://u:p@api.whetzy.com/x", "mysql://u@localhost/x"):
+            url, motivo = puertas._url_pg_local(remota)
+            assert url is None and motivo
+        url, motivo = puertas._url_pg_local("postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium")
+        assert motivo is None and url == "postgresql+asyncpg://neurium:neurium_dev@localhost:5433/integrar_cargador"
+        assert puertas._url_pg_local("postgresql://127.0.0.1/x")[0] == "postgresql+asyncpg://127.0.0.1/integrar_cargador"
+
+    def test_cargador_postgres_saltada_en_el_veredicto(self, tmp_path: Path, monkeypatch):
+        monkeypatch.delenv(puertas._PG_ENV, raising=False)
+        pg = [p for p in puertas.catalogo(sys.executable) if "Postgres" in p.nombre]
+        res = puertas.correr(tmp_path, pg)
+        assert res[0].estado == puertas.SALTADA and puertas.veredicto(res)[1] == 2
 
 
 # ------------------------------------------------------------------------------------ orquestador (repo git de juguete)

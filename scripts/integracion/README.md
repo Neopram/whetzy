@@ -15,8 +15,9 @@ python scripts/integracion/integrar.py plan origin/claude/web-track26 origin/cla
 python scripts/integracion/integrar.py run --nombre claude/integracion-5 --worktree ../wint5 \
     --json ../integracion-5.json origin/claude/web-track26 origin/claude/python-track20
 
-# 3. Verificar. Antes, una vez: (cd ../wint5/frontend && npm ci)
+# 3. Verificar. Antes, una vez: (cd ../wint5/frontend && npm ci) y un Postgres local (CLAUDE.md, «DB local»)
 cd ../wint5
+export INTEGRAR_PG_URL=postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium
 python scripts/integracion/integrar.py puertas --completa --json ../puertas-5.json
 
 # 4. Si el veredicto es VERDE (código 0): push por el hook y PR en borrador
@@ -29,6 +30,12 @@ divergencia real o contenido que falta). Tras una parada la rama queda en el úl
 
 Códigos de `puertas`: **0** verde · **1** rojo · **2** incompleto. Una puerta saltada (por ejemplo, sin
 `npm ci`) **no es verde**: da 2.
+
+**El cargador contra Postgres es obligatorio.** La suite entera corre sobre SQLite, que acepta `"order": "21"`
+en una columna entera; asyncpg no. El 2026-11-08 eso tumbó el despliegue de #460 con todas las demás puertas en
+verde. La puerta crea una base nueva (`integrar_cargador`) en el Postgres de `INTEGRAR_PG_URL`, corre
+`alembic upgrade head` y `content_loader`, y **se niega** si el host no es `localhost`, `127.0.0.1` o `::1`:
+nunca apunta a producción. Sin la variable queda saltada, y el veredicto es INCOMPLETO.
 
 ## Qué resuelve solo y qué no
 

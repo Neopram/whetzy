@@ -70,6 +70,64 @@ def _alembic_una_cabeza(root: Path) -> tuple[bool, str]:
     return len(cabezas) == 1, f"{len(cabezas)} cabezas: {' | '.join(cabezas)[:200]}"
 
 
+_PG_ENV = "INTEGRAR_PG_URL"
+_PG_HOSTS_LOCALES = {"localhost", "127.0.0.1", "::1"}
+_PG_BASE = "integrar_cargador"
+
+
+def _url_pg_local(url: str | None) -> tuple[str | None, str | None]:
+    """(url de la base desechable, motivo para no ejecutar). Solo Postgres local: nunca producción."""
+    if not url:
+        return None, (f"sin {_PG_ENV} (p. ej. postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium); "
+                      "una puerta saltada NO cuenta como verde")
+    m = re.match(r"^postgresql(\+asyncpg)?://(?P<cred>[^@/]*@)?(?P<host>\[[^\]]+\]|[^:/]+)(?P<port>:\d+)?/(?P<db>[^?]+)", url)
+    if not m:
+        return None, f"{_PG_ENV} no es una URL postgresql://…/base"
+    host = m["host"].strip("[]")
+    if host not in _PG_HOSTS_LOCALES:
+        return None, f"{_PG_ENV} apunta a {host!r}: esta puerta solo corre contra un Postgres local y desechable"
+    return f"postgresql+asyncpg://{m['cred'] or ''}{m['host']}{m['port'] or ''}/{_PG_BASE}", None
+
+
+def _sin_pg_local(_root: Path) -> str | None:
+    return _url_pg_local(os.environ.get(_PG_ENV))[1]
+
+
+def _cargador_postgres(py: str) -> Callable[[Path], tuple[bool, str]]:
+    """El cargador de producción contra Postgres en una base nueva.
+
+    La suite entera corre sobre SQLite, que guarda `"21"` en una columna INTEGER sin quejarse; asyncpg no.
+    El 2026-11-08 eso tumbó el despliegue de #460 con las 18 puertas restantes en verde.
+    """
+    def correr(root: Path) -> tuple[bool, str]:
+        url, motivo = _url_pg_local(os.environ.get(_PG_ENV))
+        if motivo or url is None:
+            return False, motivo or "sin URL"
+        admin = os.environ[_PG_ENV].replace("postgresql+asyncpg://", "postgresql://", 1)
+        crear = (
+            "import asyncio, asyncpg, sys\n"
+            "async def m():\n"
+            "    c = await asyncpg.connect(sys.argv[1])\n"
+            f"    await c.execute('DROP DATABASE IF EXISTS {_PG_BASE} WITH (FORCE)')\n"
+            f"    await c.execute('CREATE DATABASE {_PG_BASE}')\n"
+            "    await c.close()\n"
+            "asyncio.run(m())\n"
+        )
+        env = {**os.environ, "PYTHONPATH": ".", "DATABASE_URL": url}
+        pasos = [([py, "-c", crear, admin], "crear la base"),
+                 ([py, "-m", "alembic", "upgrade", "head"], "alembic upgrade head"),
+                 ([py, "-m", "app.services.content_loader"], "content_loader")]
+        for argv, nombre in pasos:
+            s = subprocess.run(argv, cwd=root / "backend", env=env, capture_output=True, text=True, timeout=1800)
+            if s.returncode != 0:
+                lineas = [l.strip() for l in (s.stdout + s.stderr).splitlines() if l.strip()]
+                errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
+                return False, f"{nombre} falló: {(errores or lineas or ['sin salida'])[-1][:300]}"
+        resumen = [l for l in s.stdout.splitlines() if l.startswith("Content loaded")]
+        return True, resumen[-1] if resumen else "content_loader terminó"
+    return correr
+
+
 _TEXTOS = ("docs", "content/blog", "content/curriculum", "content/economy", "content/exams", "content/glossary",
            "content/personas", "content/sources", "content/questions", "backend/app", "frontend/src", "scripts", ".githooks")
 
@@ -105,6 +163,8 @@ def catalogo(py: str) -> list[Puerta]:
              "tests/integration/test_playground_contextual.py", "tests/unit/test_estado.py", "tests/test_release_check.py"],
             cwd="backend", env=backend, timeout=1800,
         ),
+        Puerta("cargador real contra Postgres (lo que corre producción al arrancar)", interna=_cargador_postgres(py),
+               requiere=_sin_pg_local),
         Puerta("ejercicios resolubles en Pyodide", ["node", "scripts/check-exec-pyodide.mjs"], cwd="frontend", requiere=_sin_node_modules, timeout=1800),
         # --- completas (lo que corre el nivel 2 y tarda) ---
         Puerta("backend: suite entera (sin contenido)", [*pytest, "tests", "--ignore=tests/content"], cwd="backend", env=backend, timeout=3600, nivel="completa"),
