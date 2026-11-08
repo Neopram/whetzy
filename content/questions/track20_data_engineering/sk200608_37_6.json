@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200608_001",
+      "skill_id": "sk200608",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Una cola de trabajos es un heap de tres elementos con las prioridades [2, 5, 9]. Se ejecuta heapq.heapreplace(heap, 1). ¿Qué ocurre?",
+      "question_en": "A job queue is a heap of three items with priorities [2, 5, 9]. heapq.heapreplace(heap, 1) is called. What happens?",
+      "options_es": [
+        "Lanza IndexError porque el heap ya contiene tres elementos",
+        "Devuelve 1, el menor de los cuatro, y el heap queda con tres elementos",
+        "Devuelve 2, el menor que había, e inserta 1; el tamaño no cambia",
+        "Devuelve 1 porque es el menor, y el heap pasa a tener cuatro elementos"
+      ],
+      "options_en": [
+        "Raises IndexError because the heap already holds three items",
+        "Returns 1, the smallest of the four, and leaves the heap with three items",
+        "Returns 2, the smallest it held, and inserts 1; the size is unchanged",
+        "Returns 1 because it is the smallest, and the heap grows to four items"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "heapreplace primero extrae y devuelve el menor que ya estaba en el heap (2) y después inserta el elemento nuevo, así que el tamaño no cambia. Quien cree que devuelve 1 confunde esta función con heappushpop, que sí devuelve el menor de los dos.",
+      "explanation_en": "heapreplace first pops and returns the smallest item that was already in the heap (2) and then pushes the new one, so the size does not change. Thinking it returns 1 mixes it up with heappushpop, which does return the smaller of the two.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "heapq",
+        "heapreplace",
+        "prioridad"
+      ]
+    },
+    {
+      "id": "q200608_002",
+      "skill_id": "sk200608",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un equipo define su propia clase de tarea para guardarla en un heap. ¿Qué operador de comparación usa heapq entre los elementos?",
+      "question_en": "A team defines its own task class to store it in a heap. Which comparison operator does heapq use between items?",
+      "options_es": [
+        "<= y >= alternados según el nivel del árbol del heap",
+        "Solo <, igual que hace list.sort al ordenar una lista",
+        "> para empujar siempre el menor elemento hasta la raíz",
+        "== para detectar empates y > para desempatar entre ellas"
+      ],
+      "options_en": [
+        "<= and >= alternating by the level of the heap tree",
+        "Only <, just like list.sort does when it sorts a list",
+        "> to push the smallest item all the way up to the root",
+        "== to detect ties and > to break them between items"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "heapq se apoya únicamente en <, así que a la clase de la tarea le basta con definir __lt__. Las desigualdades con <= aparecen al describir el invariante del heap, pero no son lo que se invoca al comparar elementos.",
+      "explanation_en": "heapq relies only on <, so the task class just needs to define __lt__. The <= inequalities appear when describing the heap invariant, but they are not what gets called when comparing items.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "heapq",
+        "comparacion",
+        "clases"
+      ]
+    },
+    {
+      "id": "q200608_003",
+      "skill_id": "sk200608",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un planificador guarda entradas [prioridad, contador, tarea] en un heap, donde el contador crece con cada alta. ¿Para qué sirve ese contador?",
+      "question_en": "A scheduler stores [priority, counter, task] entries in a heap, where the counter grows with every insertion. What is that counter for?",
+      "options_es": [
+        "Para cambiar la prioridad de una tarea sin tocar el heap",
+        "Para devolver por orden de llegada las tareas con igual prioridad",
+        "Para que heappush cueste tiempo constante y no logarítmico",
+        "Para contar cuántas tareas hay en la cola sin llamar a len() cada vez"
+      ],
+      "options_en": [
+        "To change a task's priority without touching the heap",
+        "To return tasks with equal priority in their arrival order",
+        "To make heappush cost constant time instead of logarithmic",
+        "To count how many tasks are queued without calling len"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es un desempate: dos tareas con la misma prioridad salen en el orden en que se añadieron, y como el contador nunca se repite, Python jamás llega a comparar las tareas entre sí. Cambiar una prioridad exige otra técnica, marcar la entrada como eliminada y añadir una nueva.",
+      "explanation_en": "It is a tie-breaker: two tasks with the same priority come out in the order they were added, and since the counter never repeats, Python never has to compare the tasks themselves. Changing a priority needs another technique: mark the entry as removed and add a new one.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "heapq",
+        "desempate",
+        "estabilidad"
+      ]
+    },
+    {
+      "id": "q200608_004",
+      "skill_id": "sk200608",
+      "type": "multiple_choice",
+      "difficulty_tier": "expert",
+      "question_es": "Necesitas solo la latencia más baja de una lista, una única vez. ¿Qué es más eficiente que heapq.nsmallest(1, latencias)?",
+      "question_en": "You need only the lowest latency from a list, just once. What is more efficient than heapq.nsmallest(1, latencies)?",
+      "options_es": [
+        "heapq.merge(latencias), que ya devuelve el menor elemento primero",
+        "sorted(latencias)[0], porque ordena la lista en una sola pasada",
+        "min(latencias), la función integrada pensada para un valor único",
+        "deque(latencias).popleft(), porque el deque ya sale ordenado"
+      ],
+      "options_en": [
+        "heapq.merge(latencies), which already returns the smallest item first",
+        "sorted(latencies)[0], because it orders the list in a single pass",
+        "min(latencies), the built-in function designed for a single reading",
+        "deque(latencies).popleft(), because a deque already comes out sorted"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con n igual a 1, las funciones integradas min y max son más eficientes que nsmallest y nlargest. sorted ordena todo para quedarse con un solo valor, y un deque conserva el orden de inserción, no el de tamaño.",
+      "explanation_en": "With n equal to 1, the built-in min and max are more efficient than nsmallest and nlargest. sorted orders everything just to keep one value, and a deque keeps insertion order, not size order.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "heapq",
+        "nsmallest",
+        "rendimiento"
+      ]
+    },
+    {
+      "id": "q200608_005",
+      "skill_id": "sk200608",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: heapq.merge puede unir varios ficheros de log aunque no estén ordenados, y entrega el resultado ya ordenado.",
+      "question_en": "True or false: heapq.merge can join several log files even if they are not sorted, and it delivers the result already sorted.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. merge supone que cada entrada ya viene ordenada de menor a mayor; si no lo está, el resultado no sale ordenado. Lo que aporta es no cargar todos los datos en memoria a la vez.",
+      "explanation_en": "False. merge assumes each input is already sorted from smallest to largest; if it is not, the result does not come out sorted. What it offers is not loading all the data into memory at once.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "heapq",
+        "merge",
+        "logs"
+      ]
+    },
+    {
+      "id": "q200608_006",
+      "skill_id": "sk200608",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "En una heap de prioridades de un pipeline se inserta un valor y se extrae el menor en un solo paso. Rellena el hueco para que el programa imprima exactamente `2` y después `[4, 6, 8]`.\n\n```python\nimport heapq\nheap = [4, 6, 8]\nheapq.heapify(heap)\ntop = heapq.___(heap, 2)\nprint(top)\nprint(heap)\n```",
+      "question_en": "A pipeline priority queue pushes a value and pops the smallest in a single step. Fill in the blank so the program prints exactly `2` and then `[4, 6, 8]`.\n\n```python\nimport heapq\nheap = [4, 6, 8]\nheapq.heapify(heap)\ntop = heapq.___(heap, 2)\nprint(top)\nprint(heap)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2\n[4, 6, 8]",
+      "correct_answer_en": "2\n[4, 6, 8]",
+      "explanation_es": "heappushpop empuja el elemento y extrae el menor de los dos valores, dejando el mayor en el heap. Como 2 es menor que todo lo que hay, vuelve de inmediato y el heap queda intacto. heapreplace habría sacado 4 antes de insertar el 2.",
+      "explanation_en": "heappushpop pushes the item and then pops the smaller of the two values, leaving the larger one on the heap. Since 2 is smaller than everything stored, it comes straight back and the heap is unchanged. heapreplace would have popped 4 before inserting the 2.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "heapq",
+        "heappushpop",
+        "colas"
+      ]
+    },
+    {
+      "id": "q200608_007",
+      "skill_id": "sk200608",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco para que el programa imprima exactamente las dos latencias más altas, de mayor a menor: `[300, 210]`.\n\n```python\nimport heapq\nvalues = [120, 45, 300, 80, 210]\nprint(heapq.___(2, values))\n```",
+      "question_en": "Fill in the blank so the program prints exactly the two highest latencies, from largest to smallest: `[300, 210]`.\n\n```python\nimport heapq\nvalues = [120, 45, 300, 80, 210]\nprint(heapq.___(2, values))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[300, 210]",
+      "correct_answer_en": "[300, 210]",
+      "explanation_es": "nlargest(n, iterable) devuelve una lista con los n elementos mayores, ya en orden descendente. nsmallest daría los dos menores, [45, 80], que es el error típico al leer el enunciado deprisa.",
+      "explanation_en": "nlargest(n, iterable) returns a list with the n largest elements, already in descending order. nsmallest would give the two smallest, [45, 80], which is the typical slip when reading the statement too fast.",
+      "source": "Python Docs — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "heapq",
+        "nlargest",
+        "latencia"
+      ]
+    },
+    {
+      "id": "q200608_008",
+      "skill_id": "sk200608",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "En un planificador por turnos, el último trabajo de la cola debe pasar al principio (rotación de un paso a la derecha). Rellena el hueco para que el programa imprima exactamente `['d', 'a', 'b', 'c']`.\n\n```python\nfrom collections import deque\njobs = deque([\"a\", \"b\", \"c\", \"d\"])\njobs.___(1)\nprint(list(jobs))\n```",
+      "question_en": "In a round-robin scheduler, the last job in the queue must move to the front (a one-step rotation to the right). Fill in the blank so the program prints exactly `['d', 'a', 'b', 'c']`.\n\n```python\nfrom collections import deque\njobs = deque([\"a\", \"b\", \"c\", \"d\"])\njobs.___(1)\nprint(list(jobs))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['d', 'a', 'b', 'c']",
+      "correct_answer_en": "['d', 'a', 'b', 'c']",
+      "explanation_es": "rotate(1) desplaza el deque un paso a la derecha, igual que appendleft(pop()). Con un valor negativo la rotación iría a la izquierda y el primer trabajo pasaría al final, que es el efecto contrario.",
+      "explanation_en": "rotate(1) shifts the deque one step to the right, just like appendleft(pop()). With a negative value the rotation would go left and the first job would move to the end, which is the opposite effect.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "deque",
+        "rotate",
+        "round-robin"
+      ]
+    },
+    {
+      "id": "q200608_009",
+      "skill_id": "sk200608",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Un paso del pipeline coloca los registros urgentes por la izquierda. ¿Qué imprime este código?\n\n```python\nfrom collections import deque\nd = deque([3])\nd.extendleft([1, 2])\nd.append(4)\nprint(list(d))\n```",
+      "question_en": "A pipeline step places urgent records on the left. What does this code print?\n\n```python\nfrom collections import deque\nd = deque([3])\nd.extendleft([1, 2])\nd.append(4)\nprint(list(d))\n```",
+      "options_es": [
+        "[1, 2, 3, 4]",
+        "[3, 1, 2, 4]",
+        "[2, 1, 3, 4]",
+        "[4, 2, 1, 3]"
+      ],
+      "options_en": [
+        "[1, 2, 3, 4]",
+        "[3, 1, 2, 4]",
+        "[2, 1, 3, 4]",
+        "[4, 2, 1, 3]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "extendleft añade los elementos uno a uno por la izquierda, de modo que el orden del iterable queda invertido: primero entra 1 y luego 2, que se coloca delante. Después append(4) lo añade por la derecha, y el resultado es [2, 1, 3, 4].",
+      "explanation_en": "extendleft adds the items one by one on the left, so the order of the iterable ends up reversed: 1 goes in first and then 2 is placed in front of it. Then append(4) adds on the right, giving [2, 1, 3, 4].",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "deque",
+        "extendleft",
+        "orden"
+      ]
+    },
+    {
+      "id": "q200608_010",
+      "skill_id": "sk200608",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Un deque creado sin límite devuelve None al leer su atributo de solo lectura ___.",
+      "question_en": "A deque created without a limit returns None when you read its read-only attribute ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "maxlen",
+      "correct_answer_en": "maxlen",
+      "explanation_es": "El atributo maxlen guarda el tamaño máximo del deque, o None si no está acotado. No confundir con len(d), que cuenta los elementos presentes ahora mismo.",
+      "explanation_en": "The maxlen attribute stores the maximum size of the deque, or None if it is unbounded. Do not confuse it with len(d), which counts the items present right now.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "deque",
+        "maxlen",
+        "atributos"
+      ]
+    }
+  ]
+}

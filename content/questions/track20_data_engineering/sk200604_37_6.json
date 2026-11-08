@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200604_001",
+      "skill_id": "sk200604",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un pipeline resta un microsegundo con `d = timedelta(microseconds=-1)`. ¿Qué valores contienen `(d.days, d.seconds, d.microseconds)` tras la normalización?",
+      "question_en": "A pipeline subtracts one microsecond with `d = timedelta(microseconds=-1)`. Which values do `(d.days, d.seconds, d.microseconds)` hold after normalization?",
+      "options_es": [
+        "days=-1, seconds=86400, microseconds=1000000",
+        "days=-1, seconds=0, microseconds=999999",
+        "days=-1, seconds=86399, microseconds=999999",
+        "days=0, seconds=0, microseconds=-1"
+      ],
+      "options_en": [
+        "days=-1, seconds=86400, microseconds=1000000",
+        "days=-1, seconds=0, microseconds=999999",
+        "days=-1, seconds=86399, microseconds=999999",
+        "days=0, seconds=0, microseconds=-1"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los días se guardan con signo, pero segundos y microsegundos quedan siempre en rangos no negativos: 0 <= seconds < 86400 y 0 <= microseconds < 1000000. Por eso -1 microsegundo es un día atrás más 86399 s y 999999 µs; dejar el signo en los microsegundos rompería la representación única.",
+      "explanation_en": "Days keep the sign, but seconds and microseconds always stay in non-negative ranges: 0 <= seconds < 86400 and 0 <= microseconds < 1000000. So -1 microsecond is one day back plus 86399 s and 999999 µs; leaving the sign on the microseconds would break the unique representation.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "datetime",
+        "timedelta",
+        "normalizacion"
+      ]
+    },
+    {
+      "id": "q200604_002",
+      "skill_id": "sk200604",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Tu pipeline usa solo el módulo `datetime` para asociar zonas de desfase fijo, como UTC, a las marcas de tiempo. ¿Cuál es la única clase `tzinfo` concreta que ese módulo aporta?",
+      "question_en": "Your pipeline uses only the `datetime` module to attach fixed-offset zones, such as UTC, to timestamps. Which is the only concrete `tzinfo` class that module supplies?",
+      "options_es": [
+        "timezone, clase concreta para desfases fijos desde UTC",
+        "utcoffset, clase concreta que sigue el horario de verano",
+        "zone, clase concreta con todas las reglas regionales",
+        "tzinfo, clase concreta que se instancia para cualquier región"
+      ],
+      "options_en": [
+        "timezone, a concrete class for fixed offsets from UTC",
+        "utcoffset, a concrete class that tracks daylight saving",
+        "zone, a concrete class holding every regional rule",
+        "tzinfo, a concrete class you instantiate for any region"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`timezone` es la única clase concreta de `tzinfo` que trae el módulo y sirve para desfases fijos como UTC. `tzinfo` es abstracta, así que no se usa directamente para una región; las reglas regionales finas quedan a cargo de la aplicación.",
+      "explanation_en": "`timezone` is the only concrete `tzinfo` class the module ships, and it covers fixed offsets such as UTC. `tzinfo` itself is abstract, so it is not used directly for a region; finer regional rules are left to the application.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "datetime",
+        "timezone",
+        "tzinfo"
+      ]
+    },
+    {
+      "id": "q200604_003",
+      "skill_id": "sk200604",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un cargador escribe la hora de cada evento con `datetime(2015, 1, 1, 12, 30, 59, 987654).isoformat(timespec='milliseconds')`. ¿Qué cadena produce?",
+      "question_en": "A loader writes each event time with `datetime(2015, 1, 1, 12, 30, 59, 987654).isoformat(timespec='milliseconds')`. What string does it produce?",
+      "options_es": [
+        "2015-01-01T12:30:59",
+        "2015-01-01T12:30:59.987654",
+        "2015-01-01T12:30:59.988",
+        "2015-01-01T12:30:59.987"
+      ],
+      "options_en": [
+        "2015-01-01T12:30:59",
+        "2015-01-01T12:30:59.987654",
+        "2015-01-01T12:30:59.988",
+        "2015-01-01T12:30:59.987"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `'milliseconds'` se incluye la hora completa pero la parte fraccionaria se trunca a milisegundos, y los componentes sobrantes se truncan, no se redondean. Por eso sale `.987` y no `.988`.",
+      "explanation_en": "With `'milliseconds'` the full time is included but the fractional second is truncated to milliseconds, and excluded components are truncated, not rounded. That is why the result ends in `.987` and not `.988`.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "datetime",
+        "isoformat",
+        "timespec"
+      ]
+    },
+    {
+      "id": "q200604_004",
+      "skill_id": "sk200604",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un fichero de entrada trae la cadena `\"2024-03-09 14\"` y la tabla de destino necesita un objeto `datetime`. ¿Qué llamada convierte la cadena en objeto según su formato?",
+      "question_en": "An input file holds the string `\"2024-03-09 14\"` and the target table needs a `datetime` object. Which call parses the string into an object according to its format?",
+      "options_es": [
+        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
+        "datetime.strftime(\"2024-03-09 14\", \"%Y-%m-%d %H:%M\")",
+        "datetime.strptime(\"%Y-%m-%d %H\", \"2024-03-09 14\")",
+        "\"2024-03-09 14\".strptime(\"%Y-%m-%d %H\")"
+      ],
+      "options_en": [
+        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
+        "datetime.strftime(\"2024-03-09 14\", \"%Y-%m-%d %H:%M\")",
+        "datetime.strptime(\"%Y-%m-%d %H\", \"2024-03-09 14\")",
+        "\"2024-03-09 14\".strptime(\"%Y-%m-%d %H\")"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`strptime(date_string, format)` es un método de clase que parsea una cadena a un objeto, con la cadena primero y el formato después. `strftime` hace lo contrario, de objeto a cadena, y no es un método de `str`.",
+      "explanation_en": "`strptime(date_string, format)` is a class method that parses a string into an object, with the string first and the format second. `strftime` does the opposite, object to string, and `str` has no such method.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "datetime",
+        "strptime",
+        "strftime"
+      ]
+    },
+    {
+      "id": "q200604_005",
+      "skill_id": "sk200604",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Al sumar `timedelta(days=1, hours=23)` a un objeto `date`, la fecha avanza dos días naturales.",
+      "question_en": "Adding `timedelta(days=1, hours=23)` to a `date` object moves the date forward two calendar days.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. La suma con un `date` solo usa `timedelta.days`; los segundos y microsegundos se ignoran, y las 23 horas se guardan como segundos. La fecha avanza un solo día.",
+      "explanation_en": "False. Adding to a `date` only uses `timedelta.days`; seconds and microseconds are ignored, and the 23 hours are stored as seconds. The date moves forward a single day.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "date",
+        "timedelta",
+        "aritmetica"
+      ]
+    },
+    {
+      "id": "q200604_006",
+      "skill_id": "sk200604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un trabajo mide el hueco entre dos checkpoints y lo necesita en segundos. Rellena el hueco para que el programa imprima `12600.0`.\n\n```python\nfrom datetime import datetime\nstart = datetime(2024, 3, 9, 22, 0)\nend = datetime(2024, 3, 10, 1, 30)\ngap = end - start\nprint(gap.___())\n```",
+      "question_en": "A job measures the gap between two checkpoints and needs it in seconds. Fill in the blank so the program prints `12600.0`.\n\n```python\nfrom datetime import datetime\nstart = datetime(2024, 3, 9, 22, 0)\nend = datetime(2024, 3, 10, 1, 30)\ngap = end - start\nprint(gap.___())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "12600.0",
+      "correct_answer_en": "12600.0",
+      "explanation_es": "`total_seconds()` devuelve la duración completa en segundos como número decimal: 3 horas y 30 minutos son 12600.0. Usar `gap.seconds` no valdría, porque es un atributo (no se llama) y solo guarda la parte de segundos de un día.",
+      "explanation_en": "`total_seconds()` returns the whole duration in seconds as a float: 3 hours 30 minutes is 12600.0. Using `gap.seconds` would not work, because it is an attribute (not called) and only stores the seconds part within a day.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "timedelta",
+        "total_seconds",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q200604_007",
+      "skill_id": "sk200604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Una ventana de retención dura 1 semana más unas horas. Rellena el hueco con el número de horas para que el programa imprima `8 21600`.\n\n```python\nfrom datetime import timedelta\nwindow = timedelta(weeks=1, hours=___)\nprint(window.days, window.seconds)\n```",
+      "question_en": "A retention window lasts 1 week plus some hours. Fill in the blank with the number of hours so the program prints `8 21600`.\n\n```python\nfrom datetime import timedelta\nwindow = timedelta(weeks=1, hours=___)\nprint(window.days, window.seconds)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8 21600",
+      "correct_answer_en": "8 21600",
+      "explanation_es": "Una semana se convierte en 7 días y cada hora en 3600 segundos. Con 30 horas se suman 24 al conteo de días (7 + 1 = 8) y quedan 6 horas, es decir 21600 segundos; con 24 horas habría 0 segundos.",
+      "explanation_en": "A week becomes 7 days and each hour becomes 3600 seconds. With 30 hours, 24 of them add a day to the count (7 + 1 = 8) and 6 hours remain, which is 21600 seconds; with 24 hours there would be 0 seconds.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "timedelta",
+        "normalizacion",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q200604_008",
+      "skill_id": "sk200604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un evento llega en UTC y la tabla de destino lo guarda en la zona de desfase +01:00 conservando el mismo instante. Rellena el hueco con el método que convierte a esa zona para que el programa imprima `2024-03-10T00:30:00+01:00`.\n\n```python\nfrom datetime import datetime, timezone, timedelta\nutc_time = datetime(2024, 3, 9, 23, 30, tzinfo=timezone.utc)\ncet = timezone(timedelta(hours=1))\nlocal = utc_time.___(cet)\nprint(local.isoformat())\n```",
+      "question_en": "An event arrives in UTC and the target table stores it in the +01:00 zone keeping the same instant. Fill in the blank with the method that converts to that zone so the program prints `2024-03-10T00:30:00+01:00`.\n\n```python\nfrom datetime import datetime, timezone, timedelta\nutc_time = datetime(2024, 3, 9, 23, 30, tzinfo=timezone.utc)\ncet = timezone(timedelta(hours=1))\nlocal = utc_time.___(cet)\nprint(local.isoformat())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2024-03-10T00:30:00+01:00",
+      "correct_answer_en": "2024-03-10T00:30:00+01:00",
+      "explanation_es": "`astimezone(tz)` ajusta la fecha y la hora para que el resultado sea el mismo instante UTC visto en la hora local de `tz`; por eso 23:30 UTC pasa a 00:30 del día siguiente. `replace(tzinfo=...)` solo pegaría la etiqueta sin mover el reloj.",
+      "explanation_en": "`astimezone(tz)` adjusts the date and time so the result is the same UTC instant seen in the local time of `tz`; that is why 23:30 UTC becomes 00:30 on the next day. `replace(tzinfo=...)` would only attach the label without moving the clock.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 85000,
+      "tags": [
+        "datetime",
+        "astimezone",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q200604_009",
+      "skill_id": "sk200604",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "En la documentación, el 11 de marzo de 2002 es el día ISO 1 (lunes) de la semana ISO 11. Para agrupar pedidos por semana ISO se busca el lunes de cada fecha. ¿Qué imprime el siguiente código?\n\n```python\nfrom datetime import date, timedelta\nd = date(2002, 3, 11) + timedelta(days=2)\niso_year, iso_week, iso_day = d.isocalendar()\nmonday = d - timedelta(days=iso_day - 1)\nprint(iso_week, monday)\n```",
+      "question_en": "In the documentation, 11 March 2002 is ISO day 1 (Monday) of ISO week 11. To group orders by ISO week, the Monday of each date is needed. What does the following code print?\n\n```python\nfrom datetime import date, timedelta\nd = date(2002, 3, 11) + timedelta(days=2)\niso_year, iso_week, iso_day = d.isocalendar()\nmonday = d - timedelta(days=iso_day - 1)\nprint(iso_week, monday)\n```",
+      "options_es": [
+        "10 2002-03-11",
+        "11 2002-03-10",
+        "11 2002-03-13",
+        "11 2002-03-11"
+      ],
+      "options_en": [
+        "10 2002-03-11",
+        "11 2002-03-10",
+        "11 2002-03-13",
+        "11 2002-03-11"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El 13 de marzo de 2002 está dos días después del lunes 11, así que es el día ISO 3 de la semana 11. Restar `iso_day - 1` (2 días) devuelve el lunes 2002-03-11; restar `iso_day` completo se pasaría al domingo anterior.",
+      "explanation_en": "13 March 2002 is two days after Monday the 11th, so it is ISO day 3 of week 11. Subtracting `iso_day - 1` (2 days) returns Monday 2002-03-11; subtracting the whole `iso_day` would overshoot to the previous Sunday.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 110000,
+      "tags": [
+        "date",
+        "isocalendar",
+        "ventanas"
+      ]
+    },
+    {
+      "id": "q200604_010",
+      "skill_id": "sk200604",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Una columna de marcas de tiempo sin ningún desfase contiene datetimes ___: no se pueden situar sin ambigüedad respecto a otros valores.",
+      "question_en": "A timestamp column with no offset at all holds ___ datetimes: they cannot be located unambiguously relative to other values.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "naive",
+      "correct_answer_en": "naive",
+      "explanation_es": "Un objeto naive no trae información de zona suficiente para ubicarse sin ambigüedad respecto a otros; si es UTC, hora local u otra zona lo decide solo el programa. Un objeto aware, en cambio, representa un instante concreto.",
+      "explanation_en": "A naive object lacks enough zone information to locate itself unambiguously relative to others; whether it is UTC, local time or another zone is up to the program alone. An aware object, by contrast, represents one specific instant.",
+      "source": "Python Docs — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "datetime",
+        "naive",
+        "aware"
+      ]
+    }
+  ]
+}
