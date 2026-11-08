@@ -119,8 +119,10 @@ def main() -> int:
                 else:
                     if len({o.strip().lower() for o in on}) != 4 or len({o.strip().lower() for o in oe}) != 4:
                         p.append(f"{t}: opciones repetidas")
-                    if len(on[ci]) >= max(len(o) for o in on) and len({len(o) for o in on}) > 1:
-                        p.append(f"{t}: la correcta es la opción más larga")
+                    for idi, ops in (("EN", on), ("ES", oe)):
+                        lg = [len(o) for o in ops]
+                        if lg.count(lg[ci]) == 1 and lg[ci] in (max(lg), min(lg)) and max(lg) != min(lg):
+                            p.append(f"{t}: la correcta es la única opción más {'larga' if lg[ci] == max(lg) else 'corta'} ({idi})")
                     if any(not o.strip() for o in on + oe):
                         p.append(f"{t}: opción vacía")
         elif ty == "true_false":
