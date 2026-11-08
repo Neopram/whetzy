@@ -1,0 +1,22 @@
+{
+  "id": "les220701",
+  "skill_id": "sk220701",
+  "title_es": "Cuentas de almacenamiento: redundancia y cifrado",
+  "title_en": "Storage Accounts: Redundancy and Encryption",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
+    "https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption",
+    "https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview"
+  ],
+  "body_es": "Una cuenta de almacenamiento reúne blobs, ficheros, colas y tablas bajo una única configuración de redundancia. Al crearla con la CLI se indica el tipo (`--kind StorageV2`, el general-purpose v2 recomendado) y, en un solo parámetro, rendimiento y redundancia (`--sku Standard_GRS`).\n\nLas opciones suben en coste y protección. LRS copia los datos dentro de un datacenter; ZRS los reparte de forma síncrona entre zonas de disponibilidad; GRS y GZRS añaden una copia asíncrona en una región secundaria lejana, donde los datos se replican siempre con LRS. Con GRS o GZRS esa copia no se puede leer salvo que haya conmutación por error; con RA-GRS o RA-GZRS sí, mediante el endpoint con sufijo -secondary. Como la replicación es asíncrona, una caída regional puede perder escrituras recientes, y la redundancia no protege frente a borrados o sobrescrituras. Más tarde puedes cambiarla: añadir o quitar geo-redundancia o lectura se hace desde el portal, PowerShell o CLI, mientras que añadir o quitar zonas exige una conversión en un paso aparte.\n\nEl cifrado en reposo está siempre activo y no se puede desactivar. Usa claves gestionadas por Microsoft salvo que configures customer-managed keys, guardadas en Azure Key Vault o Managed HSM y autorizadas con una identidad administrada. Puedes volver a las claves de Microsoft cuando quieras. Si desactivas la clave en el vault, las operaciones de datos fallan con 403.",
+  "body_en": "A storage account groups blobs, files, queues, and tables under one redundancy setting. When you create it from the CLI you give the account type (`--kind StorageV2`, the recommended general-purpose v2) and, in a single parameter, performance and redundancy (`--sku Standard_GRS`).\n\nThe options rise in cost and protection. LRS copies data inside one datacenter; ZRS spreads it synchronously across availability zones; GRS and GZRS add an asynchronous copy in a distant secondary region, where data is always replicated with LRS. With GRS or GZRS that copy cannot be read unless a failover happens; with RA-GRS or RA-GZRS it can, through the endpoint with the -secondary suffix. Because replication is asynchronous, a regional outage can lose recent writes, and redundancy does not protect against deletions or overwrites. You can change it later: adding or removing geo-redundancy or read access works from the portal, PowerShell, or the CLI, while adding or removing zones requires a conversion in a separate step.\n\nEncryption at rest is always on and cannot be turned off. It uses Microsoft-managed keys unless you configure customer-managed keys, stored in Azure Key Vault or Managed HSM and authorized through a managed identity. You can return to Microsoft-managed keys at any time. If you disable the key in the vault, data operations fail with a 403 error.",
+  "source": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create",
+  "language": "text",
+  "executable": false,
+  "example_code": "az storage account create \\\n    --name stlearn01 \\\n    --resource-group rg-learn \\\n    --kind StorageV2 \\\n    --sku Standard_GRS \\\n    --output none\naz storage account update \\\n    --name stlearn01 \\\n    --resource-group rg-learn \\\n    --sku Standard_RAGRS \\\n    --query sku.name \\\n    --output tsv",
+  "example_output": "Standard_RAGRS"
+}
