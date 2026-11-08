@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "q160701_001",
+      "skill_id": "sk160701",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el pseudocódigo de Dijkstra, ¿qué guarda el diccionario costs mientras corre el algoritmo?",
+      "question_en": "In the Dijkstra pseudo-code, what does the costs dictionary hold while the algorithm runs?",
+      "options_es": [
+        "El coste mínimo hallado hasta ahora para llegar a cada nodo",
+        "El número de veces que cada nodo ha entrado en el montículo",
+        "El peso de la arista más barata que sale de cada nodo",
+        "La lista de vecinos que quedan pendientes de explorar por nodo"
+      ],
+      "options_en": [
+        "The lowest cost found so far for reaching a given node",
+        "How many times each node has been pushed to the heap",
+        "The weight of the cheapest edge leaving each node",
+        "The list of neighbors still waiting to be explored per node"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "costs almacena, para cada nodo, el menor coste conocido desde el origen y arranca con el origen a 0. No guarda el peso de una sola arista: esa confusión llevaría a ignorar el coste ya acumulado.",
+      "explanation_en": "costs stores, for each node, the lowest known cost from the start and begins with the start at 0. It does not hold a single edge weight: mixing those up would ignore the cost already accumulated.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "dijkstra",
+        "costs",
+        "diccionario"
+      ]
+    },
+    {
+      "id": "q160701_002",
+      "skill_id": "sk160701",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un grafo tiene las aristas E→B (1), E→G (2), B→C (1), C→D (1), D→F (1) y G→F (1). ¿Qué coste devuelve dijkstra(G3, \"E\", \"F\") y por qué ruta?",
+      "question_en": "A graph has the edges E→B (1), E→G (2), B→C (1), C→D (1), D→F (1) and G→F (1). What cost does dijkstra(G3, \"E\", \"F\") return, and along which route?",
+      "options_es": [
+        "2, el peso de la arista E → G, que deja a F justo al lado",
+        "5, la suma de recorrer las dos rutas desde E hasta F",
+        "4, por E → B → C → D → F, que sale por la arista más barata",
+        "3, por E → G → F, con aristas de pesos 2 y 1 en el camino"
+      ],
+      "options_en": [
+        "2, the weight of edge E → G, which leaves F right next door",
+        "5, the sum of walking both routes from E all the way to F",
+        "4, via E → B → C → D → F, which leaves through the cheapest edge",
+        "3, via E → G → F, with edges of weights 2 and 1 on the way"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La ruta E → G → F suma 2 + 1 = 3, mientras que E → B → C → D → F suma 4. Salir por la arista más barata (E→B) es tentador, pero el camino mínimo mira el coste total y no la primera arista.",
+      "explanation_en": "The route E → G → F adds up to 2 + 1 = 3, while E → B → C → D → F adds up to 4. Leaving through the cheapest edge (E→B) is tempting, but the shortest path looks at the total cost, not the first edge.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "dijkstra",
+        "doctest",
+        "camino-minimo"
+      ]
+    },
+    {
+      "id": "q160701_003",
+      "skill_id": "sk160701",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En la versión en código de dijkstra, ¿cuándo se añade el par (next_cost, v) de un vecino al montículo?",
+      "question_en": "In the code version of dijkstra, when is the (next_cost, v) pair of a neighbor added to the heap?",
+      "options_es": [
+        "Cada vez que v aparece como vecino de un nodo ya extraído",
+        "Cuando el coste nuevo hasta v mejora el menor coste conocido",
+        "Cuando v todavía no figura como clave del diccionario de costes",
+        "Cuando la arista hasta v pesa menos que cualquier otra del grafo"
+      ],
+      "options_en": [
+        "Every time v appears as a neighbor of an extracted node",
+        "When the new cost to v improves the lowest cost known",
+        "When v is not yet a key in the cost dictionary",
+        "When the edge to v weighs less than any other edge in the graph"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El código compara next_cost con costs.get(v, inf) y solo inserta si es menor, de modo que no se acumulan entradas peores. Insertar solo cuando v no tiene coste previo dejaría fuera las mejoras posteriores.",
+      "explanation_en": "The code compares next_cost with costs.get(v, inf) and only pushes when it is lower, so worse entries are not piled up. Pushing only when v has no previous cost would miss later improvements.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "dijkstra",
+        "relajacion",
+        "heap"
+      ]
+    },
+    {
+      "id": "q160701_004",
+      "skill_id": "sk160701",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En cada vuelta del bucle de dijkstra, ¿qué entrada devuelve heapq.heappop(heap)?",
+      "question_en": "On each pass of the dijkstra loop, which entry does heapq.heappop(heap) return?",
+      "options_es": [
+        "La entrada de menor distancia acumulada desde el inicio",
+        "El vecino con la arista de menor peso del último nodo",
+        "La entrada más antigua que sigue guardada en el montículo",
+        "El vértice insertado más recientemente en el montículo"
+      ],
+      "options_en": [
+        "The entry with the least total distance from the start",
+        "The neighbor reached by the lightest edge of the last node",
+        "The oldest entry that is still stored in the heap",
+        "The vertex most recently inserted into the heap"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El montículo guarda la distancia completa desde el inicio y heappop entrega siempre la menor. Por eso no es una cola FIFO ni una pila: el orden de inserción no decide qué se extrae.",
+      "explanation_en": "The heap stores the full distance from the start and heappop always hands back the smallest. That is why it is neither a FIFO queue nor a stack: insertion order does not decide what comes out.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "dijkstra",
+        "heappop",
+        "prioridad"
+      ]
+    },
+    {
+      "id": "q160701_005",
+      "skill_id": "sk160701",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En el código de dijkstra, un nodo se marca como visitado en el momento de insertarlo en el montículo, antes de extraerlo.",
+      "question_en": "In the dijkstra code, a node is marked as visited at the moment it is pushed onto the heap, before it is popped.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. El código añade u a visited después de extraerlo con heappop, no al insertarlo. Por eso un nodo puede estar varias veces en el montículo y las entradas repetidas se descartan con la comprobación de visited.",
+      "explanation_en": "False. The code adds u to visited after removing it with heappop, not when pushing it. That is why a node can sit in the heap several times and the repeated entries are dropped by the visited check.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "dijkstra",
+        "visited",
+        "heapq"
+      ]
+    },
+    {
+      "id": "q160701_006",
+      "skill_id": "sk160701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco ___ para que el programa imprima {'A': 0, 'B': 2, 'C': 3}: debe extraer del montículo la entrada de menor distancia.\n\n```python\nimport heapq\ngraph = {\"A\": [(\"B\", 2), (\"C\", 5)], \"B\": [(\"C\", 1)], \"C\": []}\nheap = [(0, \"A\")]\ncosts = {\"A\": 0}\nwhile heap:\n    cost, u = heapq.___(heap)\n    for v, c in graph[u]:\n        if cost + c < costs.get(v, float(\"inf\")):\n            costs[v] = cost + c\n            heapq.heappush(heap, (cost + c, v))\nprint(costs)\n```",
+      "question_en": "Fill in the blank ___ so the program prints {'A': 0, 'B': 2, 'C': 3}: it must take the entry with the smallest distance out of the heap.\n\n```python\nimport heapq\ngraph = {\"A\": [(\"B\", 2), (\"C\", 5)], \"B\": [(\"C\", 1)], \"C\": []}\nheap = [(0, \"A\")]\ncosts = {\"A\": 0}\nwhile heap:\n    cost, u = heapq.___(heap)\n    for v, c in graph[u]:\n        if cost + c < costs.get(v, float(\"inf\")):\n            costs[v] = cost + c\n            heapq.heappush(heap, (cost + c, v))\nprint(costs)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{'A': 0, 'B': 2, 'C': 3}",
+      "correct_answer_en": "{'A': 0, 'B': 2, 'C': 3}",
+      "explanation_es": "La función de heapq que extrae la entrada mínima es heappop; con ella C se alcanza por A→B→C con coste 3 y no por la arista directa de 5. Usar heappush en el hueco insertaría en lugar de extraer.",
+      "explanation_en": "The heapq function that removes the smallest entry is heappop; with it C is reached through A→B→C at cost 3 rather than through the direct edge of 5. Using heappush in the blank would insert instead of remove.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "heapq",
+        "heappop",
+        "costs"
+      ]
+    },
+    {
+      "id": "q160701_007",
+      "skill_id": "sk160701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco ___ con el operador que calcula el coste del vecino a través de u, de modo que el programa imprima 3.\n\n```python\nimport heapq\ngraph = {\"S\": [(\"A\", 4), (\"B\", 1)], \"B\": [(\"A\", 2)], \"A\": []}\nheap = [(0, \"S\")]\ncosts = {\"S\": 0}\nwhile heap:\n    cost, u = heapq.heappop(heap)\n    for v, c in graph[u]:\n        next_cost = cost ___ c\n        if next_cost < costs.get(v, float(\"inf\")):\n            costs[v] = next_cost\n            heapq.heappush(heap, (next_cost, v))\nprint(costs[\"A\"])\n```",
+      "question_en": "Fill in the blank ___ with the operator that computes the neighbor's cost through u, so the program prints 3.\n\n```python\nimport heapq\ngraph = {\"S\": [(\"A\", 4), (\"B\", 1)], \"B\": [(\"A\", 2)], \"A\": []}\nheap = [(0, \"S\")]\ncosts = {\"S\": 0}\nwhile heap:\n    cost, u = heapq.heappop(heap)\n    for v, c in graph[u]:\n        next_cost = cost ___ c\n        if next_cost < costs.get(v, float(\"inf\")):\n            costs[v] = next_cost\n            heapq.heappush(heap, (next_cost, v))\nprint(costs[\"A\"])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "El coste nuevo del vecino es el coste acumulado de u más el peso c de la arista. Así A cuesta 1 + 2 = 3 por B, mejor que el 4 de la arista directa desde S.",
+      "explanation_en": "The neighbor's new cost is the accumulated cost of u plus the edge weight c. So A costs 1 + 2 = 3 through B, better than the 4 of the direct edge from S.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "relajacion",
+        "aristas",
+        "costes"
+      ]
+    },
+    {
+      "id": "q160701_008",
+      "skill_id": "sk160701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco ___ con el valor que devuelve la función cuando el destino no se puede alcanzar, de modo que el programa imprima -1.\n\n```python\nimport heapq\ndef dijkstra(graph, start, end):\n    heap = [(0, start)]\n    while heap:\n        cost, u = heapq.heappop(heap)\n        if u == end:\n            return cost\n        for v, c in graph[u]:\n            heapq.heappush(heap, (cost + c, v))\n    return ___\nprint(dijkstra({\"A\": [(\"B\", 1)], \"B\": [], \"Z\": []}, \"A\", \"Z\"))\n```",
+      "question_en": "Fill in the blank ___ with the value the function returns when the destination cannot be reached, so the program prints -1.\n\n```python\nimport heapq\ndef dijkstra(graph, start, end):\n    heap = [(0, start)]\n    while heap:\n        cost, u = heapq.heappop(heap)\n        if u == end:\n            return cost\n        for v, c in graph[u]:\n            heapq.heappush(heap, (cost + c, v))\n    return ___\nprint(dijkstra({\"A\": [(\"B\", 1)], \"B\": [], \"Z\": []}, \"A\", \"Z\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-1",
+      "correct_answer_en": "-1",
+      "explanation_es": "Si el montículo se vacía sin haber extraído el destino, el algoritmo termina devolviendo -1. Aquí Z no tiene aristas entrantes desde A, así que nunca se extrae.",
+      "explanation_en": "If the heap empties without the destination ever being removed, the algorithm ends by returning -1. Here Z has no incoming edge from A, so it is never removed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "dijkstra",
+        "inalcanzable"
+      ]
+    },
+    {
+      "id": "q160701_009",
+      "skill_id": "sk160701",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente programa?\n\n```python\nimport heapq\ng = {\"E\": [(\"B\", 1), (\"F\", 3)], \"B\": [(\"C\", 1)], \"C\": [(\"D\", 1)], \"D\": [(\"F\", 1)], \"F\": []}\nheap = [(0, \"E\")]\ncosts = {\"E\": 0}\nwhile heap:\n    cost, u = heapq.heappop(heap)\n    for v, c in g[u]:\n        if cost + c < costs.get(v, float(\"inf\")):\n            costs[v] = cost + c\n            heapq.heappush(heap, (cost + c, v))\nprint(costs[\"F\"], len(costs))\n```",
+      "question_en": "What does the following program print?\n\n```python\nimport heapq\ng = {\"E\": [(\"B\", 1), (\"F\", 3)], \"B\": [(\"C\", 1)], \"C\": [(\"D\", 1)], \"D\": [(\"F\", 1)], \"F\": []}\nheap = [(0, \"E\")]\ncosts = {\"E\": 0}\nwhile heap:\n    cost, u = heapq.heappop(heap)\n    for v, c in g[u]:\n        if cost + c < costs.get(v, float(\"inf\")):\n            costs[v] = cost + c\n            heapq.heappush(heap, (cost + c, v))\nprint(costs[\"F\"], len(costs))\n```",
+      "options_es": [
+        "3 5",
+        "4 4",
+        "4 5",
+        "3 4"
+      ],
+      "options_en": [
+        "3 5",
+        "4 4",
+        "4 5",
+        "3 4"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "F se alcanza primero con la arista directa de coste 3, y el camino de cuatro aristas (coste 4) no mejora ese valor, así que costs[\"F\"] es 3. Los cinco nodos E, B, C, D y F acaban en el diccionario.",
+      "explanation_en": "F is first reached through the direct edge of cost 3, and the four-edge path (cost 4) does not improve it, so costs[\"F\"] is 3. All five nodes E, B, C, D and F end up in the dictionary.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "dijkstra",
+        "doctest",
+        "costs"
+      ]
+    },
+    {
+      "id": "q160701_010",
+      "skill_id": "sk160701",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En el pseudocódigo, H es un min ___ inicializado con (0, s).",
+      "question_en": "In the pseudo-code, H is a min ___ initialized with (0, s).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "heap",
+      "correct_answer_en": "heap",
+      "explanation_es": "H es un min heap (montículo mínimo) que arranca con la pareja (0, s): distancia 0 desde el origen. Una lista ordenada a mano no es lo que describe el pseudocódigo.",
+      "explanation_en": "H is a min heap that starts with the pair (0, s): distance 0 from the start. A hand-sorted list is not what the pseudo-code describes.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/dijkstra.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "dijkstra",
+        "heap",
+        "pseudocodigo"
+      ]
+    }
+  ]
+}

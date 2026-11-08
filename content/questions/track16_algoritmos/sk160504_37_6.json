@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "q160504_001",
+      "skill_id": "sk160504",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En el Deque enlazado, ¿qué ocurre al llamar a `appendleft` sobre un deque que ya tiene elementos?",
+      "question_en": "In the linked Deque, what happens when `appendleft` is called on a deque that already has elements?",
+      "options_es": [
+        "Se recorre la lista desplazando cada valor una posición a la derecha",
+        "El nuevo nodo apunta al primero actual y es el nuevo `_front` ahora",
+        "El nuevo nodo se enlaza tras el último y es el nuevo `_back`",
+        "El nodo nuevo sustituye al `_front` y el antiguo se descarta aparte"
+      ],
+      "options_en": [
+        "The list is walked and each value is shifted one position to the right",
+        "The new node points to the current first one and is the new `_front`",
+        "The new node is linked after the last one and becomes the new `_back`",
+        "The new node replaces `_front` and the old node is discarded too"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nuevo nodo guarda el `_front` actual como siguiente, el antiguo primero apunta de vuelta a él y `_front` pasa a ser el nuevo nodo, sin recorrer nada. Enlazarlo tras el último es lo que hace `append`, no `appendleft`.",
+      "explanation_en": "The new node stores the current `_front` as its next node, the old first node points back to it, and `_front` becomes the new node, with no traversal. Linking it after the last node is what `append` does, not `appendleft`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "deque",
+        "appendleft",
+        "nodos"
+      ]
+    },
+    {
+      "id": "q160504_002",
+      "skill_id": "sk160504",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un programa llama a `pop()` sobre un Deque vacío. ¿Qué comprueba el código antes de tocar ningún nodo?",
+      "question_en": "A program calls `pop()` on an empty Deque. What does the code check before touching any node?",
+      "options_es": [
+        "Devuelve `None` si `_len` vale cero y deja el deque sin cambios",
+        "Reconstruye `_front` y `_back` a partir del último valor guardado",
+        "Lanza `StopIteration` porque el iterador interno ya terminó",
+        "Una aserción exige que haya elementos; si no, falla con error"
+      ],
+      "options_en": [
+        "It returns `None` if `_len` is zero and leaves the deque untouched",
+        "It rebuilds `_front` and `_back` from the last stored value",
+        "It raises `StopIteration` because the internal iterator has finished",
+        "An assertion requires elements to exist, else the code fails"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Al principio de `pop` hay una aserción de que existen elementos que sacar; si el deque está vacío, falla con ese mensaje. Devolver `None` sería lo tentador, pero el código no lo hace.",
+      "explanation_en": "At the start of `pop` there is an assertion that elements exist to pop; if the deque is empty, it fails with that message. Returning `None` is tempting, but the code does not do it.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "deque",
+        "pop",
+        "aserciones"
+      ]
+    },
+    {
+      "id": "q160504_003",
+      "skill_id": "sk160504",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué guarda cada nodo del Deque para poder avanzar y retroceder por la estructura?",
+      "question_en": "What does each node of the Deque store so the structure can be walked forwards and backwards?",
+      "options_es": [
+        "Un valor, un puntero al nodo siguiente y otro al nodo anterior",
+        "Un valor y un puntero al nodo siguiente, sin enlace al anterior",
+        "Un valor y una referencia compartida a `_front` y a `_back`",
+        "Un valor y un índice entero que indica su posición en el deque"
+      ],
+      "options_en": [
+        "A value, a pointer to the next node and another to the previous one",
+        "A value and a pointer to the next node, with no link to the previous one",
+        "A value and a shared reference to both `_front` and `_back`",
+        "A value and an integer index giving its position in the deque"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nodo contiene un valor y dos enlaces, `next_node` y `prev_node`, y eso permite moverse en ambos sentidos. Un solo enlace al siguiente bastaría para una lista simple, pero no permitiría retroceder desde el final.",
+      "explanation_en": "The node holds a value and two links, `next_node` and `prev_node`, which allows moving in both directions. A single link to the next node would suffice for a simple list, but it would not allow stepping back from the end.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "deque",
+        "nodos",
+        "listas-enlazadas"
+      ]
+    },
+    {
+      "id": "q160504_004",
+      "skill_id": "sk160504",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "El deque tiene un único nodo y se ejecuta `pop()`. ¿Cómo queda la estructura según el código?",
+      "question_en": "The deque has a single node and `pop()` runs. How does the structure end up according to the code?",
+      "options_es": [
+        "`_front` pasa a `None` y `_back` conserva el nodo ya extraído",
+        "`_back` pasa a `None` y `_front` sigue apuntando al nodo extraído",
+        "`_back` retrocede por `prev_node` y `_front` queda como estaba",
+        "`_front` y `_back` quedan en `None` y `_len` baja en una unidad"
+      ],
+      "options_en": [
+        "`_front` becomes `None` and `_back` keeps the removed node",
+        "`_back` becomes `None` and `_front` still points to the removed node",
+        "`_back` steps back via `prev_node` and `_front` stays as it was",
+        "`_front` and `_back` are both `None` and `_len` drops by one"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con un solo elemento, `_front` y `_back` coinciden, y el código pone ambos a `None` antes de restar uno a `_len`. Retroceder por `prev_node` solo sirve con varios nodos, porque aquí el anterior es `None`.",
+      "explanation_en": "With one element, `_front` and `_back` are the same node, and the code sets both to `None` before subtracting one from `_len`. Stepping back via `prev_node` only works with several nodes, since here the previous one is `None`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "deque",
+        "pop",
+        "punteros"
+      ]
+    },
+    {
+      "id": "q160504_005",
+      "skill_id": "sk160504",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: al comparar dos Deque con `==`, si tienen longitudes distintas el resultado es `False` sin comparar ningún valor.",
+      "question_en": "True or false: when comparing two Deques with `==`, if their lengths differ the result is `False` without comparing any value.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. `__eq__` comprueba primero `len` de ambos y devuelve `False` si no coinciden; solo si coinciden recorre los nodos comparando valores. Creer que siempre se recorren todos los nodos es el error habitual.",
+      "explanation_en": "True. `__eq__` first checks the `len` of both and returns `False` if they differ; only if they match does it walk the nodes comparing values. Believing that all nodes are always traversed is the usual mistake.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "deque",
+        "igualdad",
+        "longitud"
+      ]
+    },
+    {
+      "id": "q160504_006",
+      "skill_id": "sk160504",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `[1, 2, 3, 4]`. Los valores del iterable `[2, 1]` se insertan uno a uno por la izquierda.\n\n```python\nfrom collections import deque\nd = deque([3, 4])\nd.___([2, 1])\nprint(list(d))\n```",
+      "question_en": "Fill in the blank so the program prints `[1, 2, 3, 4]`. The values of the iterable `[2, 1]` are inserted one by one on the left.\n\n```python\nfrom collections import deque\nd = deque([3, 4])\nd.___([2, 1])\nprint(list(d))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 3, 4]",
+      "correct_answer_en": "[1, 2, 3, 4]",
+      "explanation_es": "`extendleft` toma cada valor del iterable y lo inserta por la izquierda, así que el 2 entra primero y el 1 queda delante. `extend` habría dejado `[3, 4, 2, 1]`.",
+      "explanation_en": "`extendleft` takes each value of the iterable and inserts it on the left, so 2 goes in first and 1 ends up in front. `extend` would have left `[3, 4, 2, 1]`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "deque",
+        "extendleft"
+      ]
+    },
+    {
+      "id": "q160504_007",
+      "skill_id": "sk160504",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `[2, 3, 4, 1]`: se saca el primer valor y se vuelve a añadir al final.\n\n```python\nfrom collections import deque\nd = deque([1, 2, 3, 4])\nx = d.___()\nd.append(x)\nprint(list(d))\n```",
+      "question_en": "Fill in the blank so the program prints `[2, 3, 4, 1]`: the first value is removed and added again at the end.\n\n```python\nfrom collections import deque\nd = deque([1, 2, 3, 4])\nx = d.___()\nd.append(x)\nprint(list(d))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[2, 3, 4, 1]",
+      "correct_answer_en": "[2, 3, 4, 1]",
+      "explanation_es": "`popleft` quita el primer elemento y lo devuelve, y `append` lo coloca al final. Con `pop` se habría sacado el 4 y el resultado sería `[1, 2, 3, 4]`.",
+      "explanation_en": "`popleft` removes the first element and returns it, and `append` puts it at the end. With `pop` the 4 would have been removed and the result would be `[1, 2, 3, 4]`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 65000,
+      "tags": [
+        "deque",
+        "popleft"
+      ]
+    },
+    {
+      "id": "q160504_008",
+      "skill_id": "sk160504",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['a', 'b', 'c', 'd']`: cada carácter de `'cd'` se añade al final como elemento propio, conservando su orden.\n\n```python\nfrom collections import deque\nd = deque('ab')\nd.___('cd')\nprint(list(d))\n```",
+      "question_en": "Fill in the blank so the program prints `['a', 'b', 'c', 'd']`: each character of `'cd'` is added at the end as its own element, keeping their order.\n\n```python\nfrom collections import deque\nd = deque('ab')\nd.___('cd')\nprint(list(d))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['a', 'b', 'c', 'd']",
+      "correct_answer_en": "['a', 'b', 'c', 'd']",
+      "explanation_es": "`extend` añade cada valor del iterable al final, uno tras otro, así que `c` y `d` entran como elementos separados. `extendleft` los pondría por la izquierda y daría `['d', 'c', 'a', 'b']`; `append` dejaría `'cd'` como un único elemento.",
+      "explanation_en": "`extend` adds each value of the iterable at the end, one after another, so `c` and `d` enter as separate elements. `extendleft` would put them on the left and give `['d', 'c', 'a', 'b']`; `append` would leave `'cd'` as a single element.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "deque",
+        "extend"
+      ]
+    },
+    {
+      "id": "q160504_009",
+      "skill_id": "sk160504",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom collections import deque\nd = deque([2])\nd.appendleft(1)\nd.extend([3, 4])\nd.pop()\nprint(list(d), len(d))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom collections import deque\nd = deque([2])\nd.appendleft(1)\nd.extend([3, 4])\nd.pop()\nprint(list(d), len(d))\n```",
+      "options_es": [
+        "[1, 2, 3] 4",
+        "[1, 2, 3, 4] 4",
+        "[1, 2, 3] 3",
+        "[2, 3, 4] 3"
+      ],
+      "options_en": [
+        "[1, 2, 3] 4",
+        "[1, 2, 3, 4] 4",
+        "[1, 2, 3] 3",
+        "[2, 3, 4] 3"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Tras `appendleft` y `extend` el deque es `[1, 2, 3, 4]`, y `pop` quita el último, el 4, dejando `[1, 2, 3]` con longitud 3. Quitar el 1 daría `[2, 3, 4]`, pero eso es `popleft`.",
+      "explanation_en": "After `appendleft` and `extend` the deque is `[1, 2, 3, 4]`, and `pop` removes the last one, the 4, leaving `[1, 2, 3]` with length 3. Removing the 1 would give `[2, 3, 4]`, but that is `popleft`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "deque",
+        "pop",
+        "len"
+      ]
+    },
+    {
+      "id": "q160504_010",
+      "skill_id": "sk160504",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "La representación de un Deque, como `Deque([1, 2, 3])`, muestra sus valores entre corchetes con el formato de una ___ de Python.",
+      "question_en": "The representation of a Deque, such as `Deque([1, 2, 3])`, shows its values between brackets in the format of a Python ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "lista",
+      "correct_answer_en": "list",
+      "explanation_es": "`__repr__` recorre los nodos desde `_front` y los presenta como una lista entre corchetes, por ejemplo `[1, 2, 3]`. No usa la forma `deque([...])` de la biblioteca estándar.",
+      "explanation_en": "`__repr__` walks the nodes from `_front` and presents them as a list between brackets, for example `[1, 2, 3]`. It does not use the `deque([...])` form of the standard library.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/double_ended_queue.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "deque",
+        "repr"
+      ]
+    }
+  ]
+}

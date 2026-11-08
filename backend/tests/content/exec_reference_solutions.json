@@ -2998,5 +2998,245 @@
   },
   "q130703009": {
     "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
+  },
+  "q160401_006": {
+    "kind": "exec",
+    "fill": "None"
+  },
+  "q160401_007": {
+    "kind": "exec",
+    "fill": "enumerate"
+  },
+  "q160401_008": {
+    "kind": "exec",
+    "fill": "block"
+  },
+  "q160402_006": {
+    "kind": "exec",
+    "fill": "-="
+  },
+  "q160402_007": {
+    "kind": "exec",
+    "fill": "*="
+  },
+  "q160402_008": {
+    "kind": "exec",
+    "fill": "10"
+  },
+  "q160403_006": {
+    "kind": "exec",
+    "fill": "2"
+  },
+  "q160403_007": {
+    "kind": "exec",
+    "fill": "-1"
+  },
+  "q160403_008": {
+    "kind": "exec",
+    "fill": "0"
+  },
+  "q160404_006": {
+    "kind": "exec",
+    "fill": ">"
+  },
+  "q160404_007": {
+    "kind": "exec",
+    "fill": "5"
+  },
+  "q160404_008": {
+    "kind": "exec",
+    "fill": "+"
+  },
+  "q160501_006": {
+    "kind": "exec",
+    "fill": "new_node"
+  },
+  "q160501_007": {
+    "kind": "exec",
+    "fill": "tail"
+  },
+  "q160501_008": {
+    "kind": "exec",
+    "fill": "previous"
+  },
+  "q160502_006": {
+    "kind": "exec",
+    "fill": "min"
+  },
+  "q160502_007": {
+    "kind": "exec",
+    "fill": "priority"
+  },
+  "q160502_008": {
+    "kind": "exec",
+    "fill": "UnderFlowError"
+  },
+  "q160503_006": {
+    "kind": "exec",
+    "fill": "%"
+  },
+  "q160503_007": {
+    "kind": "exec",
+    "fill": "self"
+  },
+  "q160503_008": {
+    "kind": "exec",
+    "fill": "None"
+  },
+  "q160504_006": {
+    "kind": "exec",
+    "fill": "extendleft"
+  },
+  "q160504_007": {
+    "kind": "exec",
+    "fill": "popleft"
+  },
+  "q160504_008": {
+    "kind": "exec",
+    "fill": "extend"
+  },
+  "q160601_006": {
+    "kind": "exec",
+    "fill": "child"
+  },
+  "q160601_007": {
+    "kind": "exec",
+    "fill": "k - 1"
+  },
+  "q160601_008": {
+    "kind": "exec",
+    "fill": "node.r"
+  },
+  "q160602_006": {
+    "kind": "exec",
+    "fill": "[t[0]]"
+  },
+  "q160602_007": {
+    "kind": "exec",
+    "fill": "1"
+  },
+  "q160602_008": {
+    "kind": "exec",
+    "fill": "popleft"
+  },
+  "q160603_006": {
+    "kind": "exec",
+    "fill": "Node"
+  },
+  "q160603_007": {
+    "kind": "exec",
+    "fill": "key"
+  },
+  "q160603_008": {
+    "kind": "exec",
+    "fill": "is_leaf"
+  },
+  "q160604_006": {
+    "kind": "exec",
+    "fill": "lowbit"
+  },
+  "q160604_007": {
+    "kind": "exec",
+    "fill": "1"
+  },
+  "q160604_008": {
+    "kind": "exec",
+    "fill": "4"
+  },
+  "q160701_006": {
+    "kind": "exec",
+    "fill": "heappop"
+  },
+  "q160701_007": {
+    "kind": "exec",
+    "fill": "+"
+  },
+  "q160701_008": {
+    "kind": "exec",
+    "fill": "-1"
+  },
+  "q160702_006": {
+    "kind": "exec",
+    "fill": "i"
+  },
+  "q160702_007": {
+    "kind": "exec",
+    "fill": "append"
+  },
+  "q160702_008": {
+    "kind": "exec",
+    "fill": "None"
+  },
+  "q160703_006": {
+    "kind": "exec",
+    "fill": "ra"
+  },
+  "q160703_007": {
+    "kind": "exec",
+    "fill": "parent[i]"
+  },
+  "q160703_008": {
+    "kind": "exec",
+    "fill": "1"
+  },
+  "q160801_006": {
+    "kind": "exec",
+    "fill": "n"
+  },
+  "q160801_007": {
+    "kind": "exec",
+    "fill": "0"
+  },
+  "q160801_008": {
+    "kind": "exec",
+    "fill": "wt[i - 1]"
+  },
+  "q160802_006": {
+    "kind": "exec",
+    "fill": "1"
+  },
+  "q160802_007": {
+    "kind": "exec",
+    "fill": "dp[i - 1][j - 1]"
+  },
+  "q160802_008": {
+    "kind": "exec",
+    "fill": "seq"
+  },
+  "q160803_006": {
+    "kind": "exec",
+    "fill": "pop"
+  },
+  "q160803_007": {
+    "kind": "exec",
+    "fill": "-1"
+  },
+  "q160803_008": {
+    "kind": "exec",
+    "fill": "0"
+  },
+  "q160804_006": {
+    "kind": "exec",
+    "fill": "i"
+  },
+  "q160804_007": {
+    "kind": "exec",
+    "fill": "1"
+  },
+  "q160804_008": {
+    "kind": "exec",
+    "fill": "-1"
+  },
+  "q160805_006": {
+    "kind": "exec",
+    "fill": "abs"
+  },
+  "q160805_007": {
+    "kind": "exec",
+    "fill": "x % y"
+  },
+  "q160805_008": {
+    "kind": "exec",
+    "fill": "b % a"
   }
 }

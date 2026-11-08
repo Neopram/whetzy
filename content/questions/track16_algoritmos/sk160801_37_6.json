@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "q160801_001",
+      "skill_id": "sk160801",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Según el fragmento, ¿qué condición sobre los datos hace que el problema de la mochila 0-1 se pueda resolver con programación dinámica?",
+      "question_en": "According to the fragment, which condition on the data makes the 0-1 knapsack problem solvable with dynamic programming?",
+      "options_es": [
+        "Los pesos deben venir ordenados de menor a mayor",
+        "Los pesos de los objetos deben ser números enteros",
+        "La capacidad debe ser mayor que el número de objetos",
+        "Todos los valores deben ser distintos entre sí, sin repetir"
+      ],
+      "options_en": [
+        "The weights must come sorted from smallest to largest",
+        "The weights of the items must be integer numbers",
+        "The capacity must be larger than the item count",
+        "All the values must be distinct, with no repeats"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La tabla de programación dinámica indexa capacidades enteras, así que el fragmento exige pesos enteros. Pedir valores distintos, una capacidad mayor que el número de objetos o pesos ordenados no aparece como requisito: ordenar los pesos no cambia la solución.",
+      "explanation_en": "The dynamic programming table indexes integer capacities, so the fragment requires integer weights. Distinct values, a capacity larger than the item count or sorted weights are not stated as requirements: sorting the weights does not change the answer.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "knapsack",
+        "dp",
+        "pesos"
+      ]
+    },
+    {
+      "id": "q160801_002",
+      "skill_id": "sk160801",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En `knapsack(w, wt, val, n)` la tabla se crea con `dp = [[0] * (w + 1) for _ in range(n + 1)]`. ¿Qué forma tiene `dp`?",
+      "question_en": "In `knapsack(w, wt, val, n)` the table is created with `dp = [[0] * (w + 1) for _ in range(n + 1)]`. What shape does `dp` have?",
+      "options_es": [
+        "n + 1 filas (objetos) y w + 1 columnas",
+        "w + 1 filas y n + 1 columnas",
+        "n + 1 filas y n + 1 columnas, cuadrada",
+        "n filas y w columnas, sin fila ni columna extra"
+      ],
+      "options_en": [
+        "n + 1 rows (items) and w + 1 columns",
+        "w + 1 rows and n + 1 columns",
+        "n + 1 rows and n + 1 columns, square",
+        "n rows and w columns, with no extra row or column"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La lista externa tiene `n + 1` elementos (una fila por prefijo de objetos, incluida la de cero objetos) y cada fila tiene `w + 1` casillas, de la capacidad 0 a `w`. La opción de `n` filas y `w` columnas olvida la fila y la columna de ceros que sirven de caso base.",
+      "explanation_en": "The outer list has `n + 1` entries (one row per prefix of items, including zero items) and each row has `w + 1` cells, for capacity 0 up to `w`. The option with `n` rows and `w` columns forgets the row and column of zeros that act as the base case.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "knapsack",
+        "dp",
+        "tabla"
+      ]
+    },
+    {
+      "id": "q160801_003",
+      "skill_id": "sk160801",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En `knapsack`, cuando el objeto actual cabe (`wt[i - 1] <= w_`), ¿cómo se calcula `dp[i][w_]`?",
+      "question_en": "In `knapsack`, when the current item fits (`wt[i - 1] <= w_`), how is `dp[i][w_]` computed?",
+      "options_es": [
+        "`dp[i - 1][w_ - wt[i - 1]]`, sin sumar el valor del objeto",
+        "`dp[i - 1][w_] + val[i - 1]`, sumando el valor del objeto sin reducir la capacidad",
+        "El máximo entre `val[i - 1] + dp[i - 1][w_ - wt[i - 1]]` y `dp[i - 1][w_]`",
+        "`val[i - 1] + dp[i][w_ - wt[i - 1]]`, usando la misma fila"
+      ],
+      "options_en": [
+        "`dp[i - 1][w_ - wt[i - 1]]`, without adding the item value",
+        "`dp[i - 1][w_] + val[i - 1]`, adding the item value without reducing the capacity",
+        "The maximum of `val[i - 1] + dp[i - 1][w_ - wt[i - 1]]` and `dp[i - 1][w_]`",
+        "`val[i - 1] + dp[i][w_ - wt[i - 1]]`, reusing the same row"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Se compara incluir el objeto (su valor más la mejor solución con la capacidad que queda, en la fila anterior) con excluirlo (copiar la celda de arriba) y se toma el máximo. Usar la misma fila para la parte restante permitiría repetir el objeto, y sumar el valor sin restar el peso ignora la capacidad.",
+      "explanation_en": "The code compares including the item (its value plus the best result for the remaining capacity, in the previous row) with excluding it (copying the cell above) and keeps the maximum. Using the same row for the remainder would allow the item to repeat, and adding the value without subtracting the weight ignores the capacity.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 50000,
+      "tags": [
+        "knapsack",
+        "recurrencia",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160801_004",
+      "skill_id": "sk160801",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En `_construct_solution`, en una celda `(i, j)` con `i > 0` y `j > 0`, ¿cuándo se añade el objeto `i` a `optimal_set`?",
+      "question_en": "In `_construct_solution`, at a cell `(i, j)` with `i > 0` and `j > 0`, when is item `i` added to `optimal_set`?",
+      "options_es": [
+        "Cuando `wt[i - 1] <= j`, aunque el valor no mejore",
+        "Cuando `i` es el último índice, sin comparar celdas",
+        "Cuando `dp[i - 1][j] != dp[i][j]`, es decir, cuando el valor mejora",
+        "Cuando `dp[i - 1][j] == dp[i][j]`, porque el objeto no aporta valor extra"
+      ],
+      "options_en": [
+        "When `wt[i - 1] <= j`, even if the value does not improve",
+        "When `i` is the last index, without comparing cells",
+        "When `dp[i - 1][j] != dp[i][j]`, that is, when the value improves",
+        "When `dp[i - 1][j] == dp[i][j]`, because the item adds no extra value"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si el valor de la celda difiere del de la fila anterior, el objeto `i` formó parte de la solución: se añade y se sigue con `j - wt[i - 1]`. Si son iguales ocurre lo contrario, el objeto se descarta y se pasa a `i - 1` con la misma capacidad. Por eso la condición de igualdad sirve para descartar, no para elegir.",
+      "explanation_en": "If the cell value differs from the one in the previous row, item `i` was part of the solution: it is added and the walk continues with `j - wt[i - 1]`. If they are equal the opposite happens, the item is skipped and the walk moves to `i - 1` with the same capacity. So the equality condition marks a skip, not a choice.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 55000,
+      "tags": [
+        "knapsack",
+        "reconstruccion",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160801_005",
+      "skill_id": "sk160801",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`knapsack_with_example_solution` devuelve todos los subconjuntos óptimos cuando varios empatan en el valor máximo.",
+      "question_en": "`knapsack_with_example_solution` returns every optimal subset when several of them tie for the maximum value.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Devuelve el valor óptimo y un único conjunto de índices, uno de los posibles subconjuntos óptimos. Los empates existen, pero la función se queda con el que sale de recorrer la tabla.",
+      "explanation_en": "False. It returns the optimal value and a single set of indices, one of the possible optimal subsets. Ties do exist, but the function keeps only the one found by walking the table.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "knapsack",
+        "reconstruccion",
+        "empates"
+      ]
+    },
+    {
+      "id": "q160801_006",
+      "skill_id": "sk160801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `8`, el valor óptimo de la mochila: la respuesta está en la última fila de la tabla, la de todos los objetos, y en la columna de capacidad `w`.\n\n```python\nwt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\nn = len(wt)\ndp = [[0] * (w + 1) for _ in range(n + 1)]\nfor i in range(1, n + 1):\n    for c in range(1, w + 1):\n        dp[i][c] = dp[i - 1][c]\n        if wt[i - 1] <= c:\n            dp[i][c] = max(dp[i][c], val[i - 1] + dp[i - 1][c - wt[i - 1]])\nprint(dp[___][w])\n```",
+      "question_en": "Fill in the blank so the program prints `8`, the optimal knapsack value: the answer sits in the last row of the table, the one for all items, at the column for capacity `w`.\n\n```python\nwt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\nn = len(wt)\ndp = [[0] * (w + 1) for _ in range(n + 1)]\nfor i in range(1, n + 1):\n    for c in range(1, w + 1):\n        dp[i][c] = dp[i - 1][c]\n        if wt[i - 1] <= c:\n            dp[i][c] = max(dp[i][c], val[i - 1] + dp[i - 1][c - wt[i - 1]])\nprint(dp[___][w])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "El valor de la mochila completa está en la fila `n`, la que ya ha considerado todos los objetos, y en la columna `w`. La fila anterior solo ha visto parte de los objetos y daría `7`.",
+      "explanation_en": "The value for the whole knapsack is in row `n`, the one that has already considered every item, at column `w`. The previous row has seen only some of the items and would give `7`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "knapsack",
+        "dp",
+        "resultado"
+      ]
+    },
+    {
+      "id": "q160801_007",
+      "skill_id": "sk160801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Esta versión con memoria marca con `-1` las celdas aún no calculadas. Completa el hueco para que imprima `5 3` (el valor óptimo y cuántas celdas se calcularon).\n\n```python\nwt, val = [2, 3], [4, 5]\nf = [[0] * 5] + [[0] + [-1] * 4 for _ in range(2)]\nn = 0\ndef mf(i, j):\n    global n\n    if f[i][j] < ___:\n        n += 1\n        if j < wt[i - 1]:\n            f[i][j] = mf(i - 1, j)\n        else:\n            f[i][j] = max(mf(i - 1, j), mf(i - 1, j - wt[i - 1]) + val[i - 1])\n    return f[i][j]\nprint(mf(2, 4), n)\n```",
+      "question_en": "This memoized version marks cells not yet computed with `-1`. Fill in the blank so it prints `5 3` (the optimal value and how many cells were computed).\n\n```python\nwt, val = [2, 3], [4, 5]\nf = [[0] * 5] + [[0] + [-1] * 4 for _ in range(2)]\nn = 0\ndef mf(i, j):\n    global n\n    if f[i][j] < ___:\n        n += 1\n        if j < wt[i - 1]:\n            f[i][j] = mf(i - 1, j)\n        else:\n            f[i][j] = max(mf(i - 1, j), mf(i - 1, j - wt[i - 1]) + val[i - 1])\n    return f[i][j]\nprint(mf(2, 4), n)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "5 3",
+      "correct_answer_en": "5 3",
+      "explanation_es": "Una celda está pendiente mientras vale `-1`, es decir, mientras es menor que `0`; la fila de ceros del caso base nunca se recalcula. Solo se calculan las 3 celdas que hacen falta, no toda la tabla.",
+      "explanation_en": "A cell is pending while it holds `-1`, that is, while it is less than `0`; the base-case row of zeros is never recomputed. Only the 3 cells that are needed get computed, not the whole table.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "knapsack",
+        "memoizacion",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160801_008",
+      "skill_id": "sk160801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Este programa rellena la tabla y luego reconstruye los objetos elegidos (numerados desde 1). Completa el hueco para que imprima `[3, 4]`.\n\n```python\nwt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\ndp = [[0] * (w + 1) for _ in range(5)]\nfor i in range(1, 5):\n    for c in range(w + 1):\n        dp[i][c] = max(dp[i - 1][c], val[i - 1] + dp[i - 1][c - wt[i - 1]] if wt[i - 1] <= c else 0)\ni, c, chosen = 4, w, []\nwhile i > 0 and c > 0:\n    if dp[i][c] != dp[i - 1][c]:\n        chosen.append(i)\n        c -= ___\n    i -= 1\nprint(sorted(chosen))\n```",
+      "question_en": "This program fills the table and then rebuilds the chosen items (numbered from 1). Fill in the blank so it prints `[3, 4]`.\n\n```python\nwt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\ndp = [[0] * (w + 1) for _ in range(5)]\nfor i in range(1, 5):\n    for c in range(w + 1):\n        dp[i][c] = max(dp[i - 1][c], val[i - 1] + dp[i - 1][c - wt[i - 1]] if wt[i - 1] <= c else 0)\ni, c, chosen = 4, w, []\nwhile i > 0 and c > 0:\n    if dp[i][c] != dp[i - 1][c]:\n        chosen.append(i)\n        c -= ___\n    i -= 1\nprint(sorted(chosen))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[3, 4]",
+      "correct_answer_en": "[3, 4]",
+      "explanation_es": "Al elegir el objeto `i` hay que seguir con la capacidad que queda, es decir, restar su peso `wt[i - 1]`. Si no se restara, `c` seguiría igual y se compararían celdas con una capacidad que el objeto ya ha consumido.",
+      "explanation_en": "When item `i` is chosen the walk must continue with the capacity that remains, that is, subtract its weight `wt[i - 1]`. If nothing were subtracted, `c` would stay the same and cells would be compared at a capacity the item has already used up.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "knapsack",
+        "reconstruccion",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160801_009",
+      "skill_id": "sk160801",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\ndef knapsack(w, wt, val):\n    n = len(wt)\n    dp = [[0] * (w + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for c in range(1, w + 1):\n            dp[i][c] = dp[i - 1][c]\n            if wt[i - 1] <= c:\n                dp[i][c] = max(dp[i][c], val[i - 1] + dp[i - 1][c - wt[i - 1]])\n    return dp[n][w]\nprint(knapsack(10, [1, 3, 5, 2], [10, 20, 100, 22]), knapsack(6, [4, 3, 2, 3], [3, 2, 4, 4]))\n```",
+      "question_en": "What does this program print?\n\n```python\ndef knapsack(w, wt, val):\n    n = len(wt)\n    dp = [[0] * (w + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for c in range(1, w + 1):\n            dp[i][c] = dp[i - 1][c]\n            if wt[i - 1] <= c:\n                dp[i][c] = max(dp[i][c], val[i - 1] + dp[i - 1][c - wt[i - 1]])\n    return dp[n][w]\nprint(knapsack(10, [1, 3, 5, 2], [10, 20, 100, 22]), knapsack(6, [4, 3, 2, 3], [3, 2, 4, 4]))\n```",
+      "options_es": [
+        "132 8",
+        "142 6",
+        "142 8",
+        "152 8"
+      ],
+      "options_en": [
+        "132 8",
+        "142 6",
+        "142 8",
+        "152 8"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": "142 8",
+      "correct_answer_en": "142 8",
+      "explanation_es": "Con capacidad 10 se eligen los objetos de peso 3, 5 y 2 (valor 142) y con capacidad 6 los de peso 2 y 3 (valor 4 + 4 = 8), como en los doctests del fragmento. Un resultado como 132 o 152 sale de sumar mal los valores elegidos.",
+      "explanation_en": "With capacity 10 the items of weight 3, 5 and 2 are chosen (value 142) and with capacity 6 those of weight 2 and 3 (value 4 + 4 = 8), as in the fragment's doctests. A result such as 132 or 152 comes from adding the chosen values wrongly.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "knapsack",
+        "dp",
+        "salida"
+      ]
+    },
+    {
+      "id": "q160801_010",
+      "skill_id": "sk160801",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Según los doctests, `knapsack_with_example_solution` lanza ___ cuando la cantidad de pesos no coincide con la de valores.",
+      "question_en": "According to the doctests, `knapsack_with_example_solution` raises ___ when the number of weights does not match the number of values.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ValueError",
+      "correct_answer_en": "ValueError",
+      "explanation_es": "El doctest con 4 pesos y 3 valores termina en `ValueError`. `TypeError` se reserva para pesos que no son enteros, que es el error que más se confunde con este.",
+      "explanation_en": "The doctest with 4 weights and 3 values ends in `ValueError`. `TypeError` is reserved for weights that are not integers, which is the error most often confused with this one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/knapsack.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "knapsack",
+        "errores"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "left y right, ambos inicializados a None al construir el nodo",
+        "head y tail, ambos inicializados a None al construir el nodo",
+        "next y tail, ambos puestos a None al crear el nodo",
+        "previous y next, ambos inicializados a None al crear el nodo"
+      ],
+      "options_en": [
+        "left and right, both initialized to None when the node is built",
+        "head and tail, both initialized to None when the node is built",
+        "next and tail, both set to None when the node is made",
+        "previous and next, both initialized to None at node creation"
+      ],
+      "correct_index": 3,
+      "id": "q160501_001",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Cada nodo de una lista doblemente enlazada guarda su dato y dos enlaces. ¿Qué atributos de enlace tiene Node y con qué valor nacen?",
+      "question_en": "Each node of a doubly linked list stores its data and two links. Which link attributes does Node have, and what value do they start with?",
+      "explanation_es": "Node define self.previous y self.next, y ambos empiezan en None. head y tail pertenecen a la lista, no al nodo, que es lo que confunde con la opción de head y tail.",
+      "explanation_en": "Node defines self.previous and self.next, and both start as None. head and tail belong to the list, not to the node, which is why the head-and-tail option is tempting but wrong.",
+      "expected_time_ms": 25000,
+      "tags": [
+        "linked-list",
+        "node",
+        "doubly"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "El índice 0",
+        "El índice len(self)",
+        "El índice -1",
+        "El índice len(self) - 1"
+      ],
+      "options_en": [
+        "Index 0",
+        "Index len(self)",
+        "Index -1",
+        "Index len(self) - 1"
+      ],
+      "correct_index": 1,
+      "id": "q160501_002",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Para añadir un elemento al final, insert_at_tail delega en insert_at_nth. ¿Qué índice le pasa?",
+      "question_en": "To add an element at the end, insert_at_tail delegates to insert_at_nth. Which index does it pass?",
+      "explanation_es": "insert_at_tail llama a self.insert_at_nth(len(self), data); el índice igual a la longitud es el hueco justo después del último nodo. El índice 0 es el de insert_at_head, y len(self) - 1 insertaría antes del último.",
+      "explanation_en": "insert_at_tail calls self.insert_at_nth(len(self), data); the index equal to the length is the slot right after the last node. Index 0 belongs to insert_at_head, and len(self) - 1 would insert before the last node.",
+      "expected_time_ms": 40000,
+      "tags": [
+        "linked-list",
+        "insercion",
+        "cola"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "tail apunta al nodo nuevo y head sigue en None",
+        "head y tail pasan a apuntar al mismo nodo nuevo",
+        "head y tail siguen en None hasta la segunda inserción",
+        "head apunta al nodo nuevo y tail sigue en None"
+      ],
+      "options_en": [
+        "tail points to the new node and head stays None",
+        "head and tail both point to the same newly made node",
+        "head and tail stay None until the second node is inserted",
+        "head points to the new node and tail stays None"
+      ],
+      "correct_index": 1,
+      "id": "q160501_003",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Se inserta el primer nodo en una DoublyLinkedList vacía con insert_at_nth(0, x). ¿Qué ocurre con head y tail?",
+      "question_en": "The first node is inserted into an empty DoublyLinkedList with insert_at_nth(0, x). What happens to head and tail?",
+      "explanation_es": "Si head es None, el código asigna self.head = self.tail = new_node: con un solo nodo, cabeza y cola coinciden. Dejar tail en None rompería la siguiente inserción al final, que necesita tail.",
+      "explanation_en": "If head is None, the code assigns self.head = self.tail = new_node: with a single node, head and tail coincide. Leaving tail as None would break the next insertion at the end, which needs tail.",
+      "expected_time_ms": 45000,
+      "tags": [
+        "linked-list",
+        "insercion",
+        "lista-vacia"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "El previous del siguiente apunta al anterior y el next del anterior apunta al siguiente",
+        "head pasa a ser el nodo siguiente y tail pasa a ser el nodo anterior",
+        "Solo el next del anterior apunta al siguiente nodo; ningún previous cambia",
+        "El next del siguiente nodo apunta al anterior y el previous del nodo anterior apunta al siguiente"
+      ],
+      "options_en": [
+        "The previous of the following node points to the earlier node, and the next of the earlier node points to the following node",
+        "head becomes the following node and tail becomes the earlier node",
+        "Only the next of the earlier node points to the following node; no previous link changes",
+        "The next of the following node points back to the earlier node, and the previous of the earlier node points forward to the following node"
+      ],
+      "correct_index": 0,
+      "id": "q160501_004",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "En delete_at_nth, para quitar un nodo intermedio temp hay que saltarlo. ¿Qué dos enlaces se reasignan?",
+      "question_en": "In delete_at_nth, removing a middle node temp means skipping over it. Which two links are reassigned?",
+      "explanation_es": "El código hace temp.next.previous = temp.previous y temp.previous.next = temp.next, así que ningún vecino conserva un enlace al nodo borrado en ninguno de los dos sentidos. Actualizar solo next deja un previous colgando hacia el nodo eliminado.",
+      "explanation_en": "The code does temp.next.previous = temp.previous and temp.previous.next = temp.next, so no neighbor keeps a link to the deleted node in either direction. Updating only next leaves a previous still pointing at the removed node.",
+      "expected_time_ms": 80000,
+      "tags": [
+        "linked-list",
+        "borrado",
+        "enlaces"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "id": "q160501_005",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: __len__ de DoublyLinkedList devuelve un contador guardado en la lista, sin recorrer los nodos.",
+      "question_en": "True or false: __len__ of DoublyLinkedList returns a stored counter from the list, without walking the nodes.",
+      "explanation_es": "Falso. __len__ devuelve sum(1 for _ in self), es decir, recorre la lista con el iterador y cuenta los nodos; no hay ningún contador guardado, así que su coste crece con el número de elementos.",
+      "explanation_en": "False. __len__ returns sum(1 for _ in self), that is, it walks the list through the iterator and counts the nodes; there is no stored counter, so its cost grows with the number of elements.",
+      "expected_time_ms": 25000,
+      "tags": [
+        "linked-list",
+        "longitud",
+        "coste"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": "1 2 True",
+      "correct_answer_en": "1 2 True",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "id": "q160501_006",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Se inserta new_node al principio de una lista con un solo nodo. Rellena el hueco para que el programa imprima `1 2 True`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\nhead = Node(2)\nnew_node = Node(1)\nhead.previous = ___\nnew_node.next = head\nhead = new_node\nprint(head.data, head.next.data, head.next.previous is head)\n```",
+      "question_en": "new_node is inserted at the front of a one-node list. Fill in the blank so the program prints `1 2 True`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\nhead = Node(2)\nnew_node = Node(1)\nhead.previous = ___\nnew_node.next = head\nhead = new_node\nprint(head.data, head.next.data, head.next.previous is head)\n```",
+      "explanation_es": "Insertar en cabeza enlaza en los dos sentidos: head.previous apunta al nodo nuevo y new_node.next apunta a la cabeza antigua. Con otro nodo en el hueco, head.next.previous no sería la nueva cabeza y la última comparación daría False.",
+      "explanation_en": "Inserting at the head links both ways: head.previous points to the new node and new_node.next points to the old head. With any other node in the blank, head.next.previous would not be the new head and the last comparison would give False.",
+      "expected_time_ms": 60000,
+      "tags": [
+        "linked-list",
+        "insercion",
+        "cabeza"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": "2 1 True",
+      "correct_answer_en": "2 1 True",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "id": "q160501_007",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Se añade new_node al final de una lista con un solo nodo. Rellena el hueco para que el programa imprima `2 1 True`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\ntail = Node(1)\nnew_node = Node(2)\ntail.next = new_node\nnew_node.previous = ___\ntail = new_node\nprint(tail.data, tail.previous.data, tail.previous.next is tail)\n```",
+      "question_en": "new_node is appended to the end of a one-node list. Fill in the blank so the program prints `2 1 True`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\ntail = Node(1)\nnew_node = Node(2)\ntail.next = new_node\nnew_node.previous = ___\ntail = new_node\nprint(tail.data, tail.previous.data, tail.previous.next is tail)\n```",
+      "explanation_es": "Al insertar en cola, el nodo nuevo recibe como previous la cola antigua (new_node.previous = self.tail) antes de mover tail. Si el hueco fuera un nodo distinto, tail.previous.next no sería la nueva cola.",
+      "explanation_en": "When inserting at the tail, the new node gets the old tail as its previous (new_node.previous = self.tail) before tail moves. If the blank held a different node, tail.previous.next would not be the new tail.",
+      "expected_time_ms": 80000,
+      "tags": [
+        "linked-list",
+        "insercion",
+        "cola"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": "3 1",
+      "correct_answer_en": "3 1",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "id": "q160501_008",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Se borra el nodo b (el del medio) saltándolo. Rellena el hueco con el atributo correcto para que el programa imprima `3 1`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\na, b, c = Node(1), Node(2), Node(3)\na.next, b.previous = b, a\nb.next, c.previous = c, b\nb.previous.next = b.next\nb.next.___ = b.previous\nprint(a.next.data, c.previous.data)\n```",
+      "question_en": "Node b (the middle one) is deleted by skipping it. Fill in the blank with the right attribute so the program prints `3 1`.\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\na, b, c = Node(1), Node(2), Node(3)\na.next, b.previous = b, a\nb.next, c.previous = c, b\nb.previous.next = b.next\nb.next.___ = b.previous\nprint(a.next.data, c.previous.data)\n```",
+      "explanation_es": "El siguiente nodo debe volver a apuntar hacia atrás al anterior: b.next.previous = b.previous, igual que temp.next.previous = temp.previous en el fragmento. Con next, c.previous seguiría siendo b y se imprimiría 3 2.",
+      "explanation_en": "The following node must point back to the earlier one: b.next.previous = b.previous, just like temp.next.previous = temp.previous in the fragment. With next, c.previous would still be b and the output would be 3 2.",
+      "expected_time_ms": 80000,
+      "tags": [
+        "linked-list",
+        "borrado",
+        "enlaces"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "options_es": [
+        "b b True None None",
+        "b b False None None",
+        "b b True None b",
+        "b c True None None"
+      ],
+      "options_en": [
+        "b b True None None",
+        "b b False None None",
+        "b b True None b",
+        "b c True None None"
+      ],
+      "correct_index": 0,
+      "id": "q160501_009",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Se borran la cabeza y la cola de una lista de tres nodos con la misma lógica que delete_at_nth(0) y delete_at_nth(len - 1). ¿Qué imprime este código?\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\na, b, c = Node(\"a\"), Node(\"b\"), Node(\"c\")\na.next, b.previous = b, a\nb.next, c.previous = c, b\nhead, tail = a, c\nhead = head.next\nhead.previous = None\ntail = tail.previous\ntail.next = None\nprint(head.data, tail.data, head is tail, head.next, tail.previous)\n```",
+      "question_en": "The head and the tail of a three-node list are deleted with the same logic as delete_at_nth(0) and delete_at_nth(len - 1). What does this code print?\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\na, b, c = Node(\"a\"), Node(\"b\"), Node(\"c\")\na.next, b.previous = b, a\nb.next, c.previous = c, b\nhead, tail = a, c\nhead = head.next\nhead.previous = None\ntail = tail.previous\ntail.next = None\nprint(head.data, tail.data, head is tail, head.next, tail.previous)\n```",
+      "explanation_es": "Tras quitar la cabeza queda b con previous en None, y tras quitar la cola queda b con next en None; head y tail son el mismo nodo b, y ninguno de sus dos enlaces apunta a nada. Sin head.previous = None, la última salida sería a en lugar de None.",
+      "explanation_en": "After removing the head, b has previous set to None, and after removing the tail, b has next set to None; head and tail are the same node b, and neither of its links points anywhere. Without tail.next = None, the fourth output would be c instead of None.",
+      "expected_time_ms": 110000,
+      "tags": [
+        "linked-list",
+        "borrado",
+        "extremos"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    },
+    {
+      "skill_id": "sk160501",
+      "correct_answer_es": "0",
+      "correct_answer_en": "0",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "id": "q160501_010",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Una DoublyLinkedList recién creada, sin nodos, cumple is_empty() porque su len vale ___.",
+      "question_en": "A freshly created DoublyLinkedList with no nodes satisfies is_empty() because its len is ___.",
+      "explanation_es": "is_empty devuelve len(self) == 0, y una lista sin nodos se recorre en cero pasos, así que su longitud es 0. Tras un insert_at_tail devolvería False.",
+      "explanation_en": "is_empty returns len(self) == 0, and a list with no nodes is walked in zero steps, so its length is 0. After an insert_at_tail it would return False.",
+      "expected_time_ms": 40000,
+      "tags": [
+        "linked-list",
+        "vacia",
+        "longitud"
+      ],
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/doubly_linked_list.py"
+    }
+  ]
+}
