@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q130801001",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Un equipo de evaluación ya tiene listo el plan de evaluación de controles de un sistema y quiere empezar las pruebas mañana. ¿Qué debe ocurrir antes de comenzar?",
+      "question_en": "An assessment team has finished the control assessment plan for a system and wants to begin testing tomorrow. What must happen first?",
+      "options_es": [
+        "El propietario del sistema redacta de antemano el informe final de la evaluación",
+        "Los evaluadores reparten los hallazgos preliminares entre todo el personal",
+        "El responsable de autorizar el sistema o su delegado designado aprueba el plan",
+        "El equipo de desarrollo da el visto bueno al plan sin ninguna revisión adicional"
+      ],
+      "options_en": [
+        "The system owner drafts the final assessment report ahead of the testing",
+        "The assessors circulate preliminary findings to all staff",
+        "The authorizing official or a designated delegate approves the plan",
+        "The development team signs off on the plan without any further review"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El plan debe ser revisado y aprobado por el authorizing official o su representante designado antes de evaluar. El informe se produce después, con los resultados.",
+      "explanation_en": "The plan has to be reviewed and approved by the authorizing official or a designated representative before assessing. The report comes afterward, with the results.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-2 Control Assessments (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801002",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Una organización pequeña solo dispone de evaluadores que dependen jerárquicamente del propietario del sistema. ¿Cómo puede lograr independencia en la evaluación?",
+      "question_en": "A small organization only has assessors who sit in the system owner's management chain. How can it still achieve independence in the assessment?",
+      "options_es": [
+        "Aceptando los resultados sin cambios porque los evaluadores conocen bien el sistema",
+        "Dejando que el propietario del sistema valide los resultados para agilizar el proceso",
+        "Reduciendo el alcance a los controles que los propios evaluadores diseñaron",
+        "Haciendo que equipos independientes de expertos revisen con cuidado los resultados"
+      ],
+      "options_en": [
+        "By accepting the results unchanged because the assessors know the system well",
+        "By letting the system owner validate the results to speed up the process",
+        "By narrowing the scope to the controls the assessors designed themselves",
+        "By having independent expert teams carefully review and analyze the results"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cuando la estructura obliga a usar evaluadores de la cadena del propietario, la independencia se logra con una revisión cuidadosa por equipos independientes de expertos. Que valide el propietario lo contradice.",
+      "explanation_en": "When the structure forces assessors from the owner's chain, independence comes from careful review by independent expert teams. Having the owner validate would defeat that.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-2.1 Independent Assessors (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801003",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Un equipo debe evaluar un sistema que otra organización ya evaluó aportando evidencia detallada. ¿Qué ventaja ofrece aprovechar esos resultados externos cuando cumplen los requisitos?",
+      "question_en": "A team must assess a system that another organization has already assessed, with detailed evidence. What benefit comes from leveraging those external results when they meet the requirements?",
+      "options_es": [
+        "Evita tener que mantener un plan de acción e hitos para el sistema evaluado",
+        "Permite omitir la decisión de autorización que debe tomar el responsable",
+        "Convierte al evaluador externo en el responsable de autorizar el sistema",
+        "Reduce el tiempo y los recursos al limitar el trabajo de evaluación propio"
+      ],
+      "options_en": [
+        "It removes the need to keep a remediation plan with actions and milestones",
+        "It lets the organization skip the authorization decision made by the official",
+        "It makes the external assessor the authorizing official for the system under review",
+        "It cuts the time and resources by limiting the assessment work it must do itself"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Reutilizar la evidencia externa disminuye el tiempo y los recursos al limitar las actividades de evaluación independiente propias. No sustituye ni la autorización ni el plan de acción.",
+      "explanation_en": "Reusing external evidence decreases time and resources by limiting the independent assessment activities the organization must run. It replaces neither the authorization nor the plan of action.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-2.3 Leveraging Results from External Organizations (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801004",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Dos sistemas que intercambian información tienen el mismo responsable de autorización. ¿Qué se espera respecto a los acuerdos de intercambio?",
+      "question_en": "Two systems that exchange information share one authorizing official. What is expected regarding exchange agreements?",
+      "options_es": [
+        "Deben firmar un acuerdo aprobado por una organización externa",
+        "No necesitan acuerdo; la interfaz se describe en el plan de cada sistema",
+        "Deben sustituir el acuerdo por una autorización conjunta con un responsable externo",
+        "Deben dejar la interfaz sin documentar porque ambos pertenecen a la misma entidad"
+      ],
+      "options_en": [
+        "They must sign an agreement approved by an outside organization",
+        "They need no agreement; the interface goes in each system's own plan",
+        "They must replace the agreement with a joint authorization that includes an outside official",
+        "They must leave the interface undocumented because both belong to the same entity"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con el mismo authorizing official no hace falta desarrollar acuerdos; las características de la interfaz se describen en los planes de cada sistema. Documentar sigue siendo necesario.",
+      "explanation_en": "With the same authorizing official no agreement is required; the interface characteristics go in the respective plans. Documentation is still needed.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-3 Information Exchange (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801005",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Un sistema protegido recibe cargas de datos desde un sistema interconectado. ¿Qué debe comprobar antes de aceptar esos datos?",
+      "question_en": "A protected system receives data uploads from an interconnected system. What should it check before accepting that data?",
+      "options_es": [
+        "Que el sistema remitente use el mismo proveedor de nube que el receptor",
+        "Que el sistema remitente haya superado una prueba de penetración reciente",
+        "Que quien transfiere los datos posea permisos de escritura para hacerlo",
+        "Que el remitente haya anotado la transferencia en su propio inventario"
+      ],
+      "options_en": [
+        "That the sending system runs on the same cloud provider as the receiver",
+        "That the sending system has passed a recent penetration test",
+        "That whoever transfers the data holds the write permissions required",
+        "That the sending team has logged the transfer in its asset inventory"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El sistema protegido debe verificar que quien transfiere tiene la autorización requerida (permisos de escritura) antes de aceptar los datos.",
+      "explanation_en": "The protected system must verify that the sender holds the requisite authorization, meaning write permissions, before accepting the data.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-3.6 Transfer Authorizations (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801006",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Un socio conectado al sistema reenvía datos a un tercer sistema cuyos controles no pueden verificarse ni validarse. ¿Qué debe hacer la organización?",
+      "question_en": "A partner connected to the system forwards data to a third system whose controls cannot be verified or validated. What should the organization do?",
+      "options_es": [
+        "Mantener el intercambio y anotar el riesgo para la próxima reautorización",
+        "Reducir el intercambio a los datos menos sensibles hacia ese sistema posterior",
+        "Confiar en los controles del socio directo y revisar con más frecuencia sus informes",
+        "Tomar medidas para que cesen los intercambios transitivos con ese sistema posterior"
+      ],
+      "options_en": [
+        "Keep the exchange running and note the risk for the next reauthorization",
+        "Limit the exchange to the least sensitive data going to that downstream system",
+        "Rely on the direct partner's controls and review its reports more often",
+        "Take measures so the transitive exchanges with that downstream system cease"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si los controles de un sistema transitivo no pueden verificarse, los intercambios hacia él deben cesar. El riesgo se hereda a través de las conexiones indirectas.",
+      "explanation_en": "When a downstream system's controls cannot be verified, exchanges with it must cease, because risk is inherited through indirect connections.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-3.7 Transitive Information Exchanges (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801007",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Una evaluación de controles halla deficiencias que no pueden corregirse de inmediato. ¿Qué documento debe registrar las acciones correctivas planificadas?",
+      "question_en": "A control assessment finds weaknesses that cannot be fixed right away. Which document should record the planned remediation actions?",
+      "options_es": [
+        "El plan de evaluación de controles que se aprobó antes de las pruebas",
+        "El acuerdo de intercambio de información firmado con el socio",
+        "El plan de acción e hitos del sistema, actualizado con los hallazgos",
+        "La política de evaluación, autorización y monitorización de la organización"
+      ],
+      "options_en": [
+        "The control assessment plan that was approved before the testing",
+        "The information exchange agreement signed with the partner",
+        "The system's plan of action and milestones, updated with findings",
+        "The organization's assessment, authorization, and monitoring policy"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El plan de acción e hitos documenta las acciones correctivas planificadas para corregir las deficiencias halladas en la evaluación.",
+      "explanation_en": "The plan of action and milestones documents the planned remediation of weaknesses noted during the assessment.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-5 Plan of Action and Milestones (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801008",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Una agencia tiene un programa sólido de monitorización continua y se acerca la decisión de reautorizar un sistema. ¿Cómo puede el responsable de autorizar reducir el coste?",
+      "question_en": "An agency has a robust continuous monitoring program and a reauthorization decision is approaching. How can the authorizing official reduce the cost?",
+      "options_es": [
+        "Repitiendo desde cero todas las evaluaciones para disponer de evidencia nueva",
+        "Usando al máximo los resultados de la monitorización continua como base de la decisión",
+        "Delegando la decisión en el equipo que opera el sistema para ahorrar tiempo",
+        "Suspendiendo la monitorización continua para concentrar el esfuerzo en la reautorización"
+      ],
+      "options_en": [
+        "Repeating every assessment from scratch to have fresh evidence",
+        "Using continuous monitoring results to the fullest extent as the decision basis",
+        "Handing the decision to the team that operates the system to save time",
+        "Suspending continuous monitoring so that all the effort goes into the reauthorization"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La monitorización continua mantiene al día los paquetes de autorización, así que sus resultados pueden servir de base para reautorizar y abaratar el proceso.",
+      "explanation_en": "Continuous monitoring keeps authorization packages current, so its results can be the basis for reauthorization and lower its cost.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-6 Authorization (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801009",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Dos organizaciones comparten un sistema y la externa tiene un interés directo en el resultado de la autorización. ¿Qué enfoque encaja mejor?",
+      "question_en": "Two organizations share a system, and the external one has a vested interest in the authorization outcome. Which approach fits best?",
+      "options_es": [
+        "Una autorización con un único responsable, elegido por el propietario del sistema",
+        "Una autorización conjunta con al menos un responsable de una organización externa",
+        "Una autorización conjunta en la que todos los responsables sean de la misma organización",
+        "Un acuerdo de nivel de servicio que sustituya la decisión de autorización"
+      ],
+      "options_en": [
+        "An authorization with a single official chosen by the system owner",
+        "A joint authorization including at least one external organization's official",
+        "A joint authorization in which every official comes from the very same organization",
+        "A service level agreement that takes the place of the authorization decision"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La autorización conjunta interorganizacional incluye al menos un authorizing official externo, útil cuando esa organización tiene intereses en el resultado.",
+      "explanation_en": "Inter-organization joint authorization includes at least one external authorizing official, which suits cases where that organization has equities in the outcome.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-6.2 Joint Authorization — Inter-organization (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130801010",
+      "type": "multiple_choice",
+      "skill_id": "sk130801",
+      "question_es": "Un panel de monitorización agrupa varios controles en una capacidad y muestra que esa capacidad falla. ¿Qué puede hacer falta para saber qué control concreto falló?",
+      "question_en": "A monitoring dashboard groups several controls into one capability and shows that the capability is failing. What may be needed to find the specific control that failed?",
+      "options_es": [
+        "Un análisis de causa raíz sobre la capacidad que ha fallado",
+        "Una reautorización completa del sistema desde su inicio",
+        "Un nuevo acuerdo de intercambio con los sistemas conectados",
+        "Un reemplazo inmediato de todos los controles de la capacidad"
+      ],
+      "options_en": [
+        "A root-cause analysis of the capability that has failed",
+        "A full reauthorization of the system from scratch",
+        "A new exchange agreement with the connected systems",
+        "An immediate replacement of every control in the capability"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Al monitorizar controles agrupados en capacidades, puede necesitarse un análisis de causa raíz para identificar el control concreto que falló.",
+      "explanation_en": "When controls are bundled together as capabilities, finding the failed one may take a root cause analysis.",
+      "source": "NIST SP 800-53 Rev. 5 — CA-7 Continuous Monitoring (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802001",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Un equipo de desarrollo recibe formación de seguridad solo con presentaciones teóricas. ¿Qué ejercicio práctico propone AT-3.3 para reforzarla?",
+      "question_en": "A development team gets security training only through slide decks. Which practical exercise does AT-3.3 suggest to reinforce it?",
+      "options_es": [
+        "Un examen escrito sobre la historia de los ciberataques famosos",
+        "Una charla de la dirección sobre la importancia de las contraseñas seguras",
+        "Ataques simulados que aprovechan vulnerabilidades comunes del software",
+        "La lectura obligatoria del manual de uso del correo corporativo"
+      ],
+      "options_en": [
+        "A written exam on the history of well-known cyberattacks",
+        "A management keynote on why strong passwords matter to staff",
+        "Mock attacks that exploit common software vulnerabilities",
+        "Mandatory reading of the corporate email usage handbook"
+      ],
+      "correct_index": 2,
+      "explanation_es": "AT-3.3 pone como ejemplo para desarrolladores los ataques simulados que explotan vulnerabilidades comunes. Los exámenes teóricos, las charlas y las lecturas no son ejercicios prácticos que simulen un ataque.",
+      "explanation_en": "AT-3.3 gives simulated attacks exploiting common vulnerabilities as the developer example. Written exams, talks and reading are not practical exercises that simulate an attack.",
+      "source": "NIST SP 800-53 Rev. 5 — AT-3.3 Practical Exercises (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802002",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Una administradora de bases de datos se incorpora a la empresa y su puesto exige formación basada en roles. ¿Cuándo debe recibirla según AT-3?",
+      "question_en": "A database administrator joins the company and her position calls for role-based training. When must she receive it under AT-3?",
+      "options_es": [
+        "Antes de autorizar su acceso o sus funciones, y luego con la frecuencia definida",
+        "Tras su primera auditoría interna, una vez detectados errores en su trabajo habitual",
+        "Cuando ocurra un incidente grave que afecte a alguna de las bases de datos",
+        "Al cumplir un año en el puesto, junto con su primera evaluación de desempeño"
+      ],
+      "options_en": [
+        "Before access is authorized or duties begin, and again at the defined frequency",
+        "After her first internal audit, once errors have surfaced in her day-to-day work",
+        "When a serious incident affects one of the databases she is responsible for",
+        "On her first work anniversary, together with her first performance review"
+      ],
+      "correct_index": 0,
+      "explanation_es": "AT-3 exige la formación antes de autorizar el acceso o las tareas, y repetirla con la frecuencia definida. Esperar a un incidente, una auditoría o un aniversario deja a la persona con acceso sin preparación.",
+      "explanation_en": "AT-3 requires training before access or duties, then repeated at the defined frequency. Waiting for an incident, an audit or an anniversary leaves a person with access and no preparation.",
+      "source": "NIST SP 800-53 Rev. 5 — AT-3 Role-based Training (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802003",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Un auditor pide pruebas de que la plantilla completó la formación de concienciación y la de roles. ¿Qué debe conservar la empresa según AT-4?",
+      "question_en": "An auditor asks for proof that staff completed both awareness and role-based training. What must the company keep under AT-4?",
+      "options_es": [
+        "Registros individuales de la formación por un periodo definido",
+        "Solo los registros de quienes suspendieron alguna evaluación",
+        "Copias del temario de cada curso durante un periodo indefinido",
+        "Una lista agregada de cursos impartidos, sin nombres de asistentes"
+      ],
+      "options_en": [
+        "Individual training records kept for a defined period",
+        "Only the records of people who failed an assessment",
+        "Copies of each course's slides kept for an indefinite period",
+        "A pooled list of courses delivered, with no attendee names"
+      ],
+      "correct_index": 0,
+      "explanation_es": "AT-4 pide documentar y supervisar la actividad formativa, de concienciación y de roles, y conservar los registros individuales durante un periodo definido. Sin ellos no hay evidencia de quién se formó.",
+      "explanation_en": "AT-4 asks to document and monitor awareness and role-based training and to retain individual records for a defined period. Without them there is no evidence of who was trained.",
+      "source": "NIST SP 800-53 Rev. 5 — AT-4 Training Records (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802004",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Los resultados muestran que varios responsables de respuesta a incidentes suspendieron la evaluación de su formación. ¿Qué conviene hacer según AT-6?",
+      "question_en": "Results show that several incident response leads failed the assessment of their role-based training. What does AT-6 suggest doing?",
+      "options_es": [
+        "Archivar los resultados en el expediente de cada persona sin más trámite",
+        "Aplazar la comunicación hasta que termine el ciclo anual de formación",
+        "Repetir la evaluación hasta que aprueben y registrar solo el último intento",
+        "Informar al personal definido, ya que pueden indicar un problema serio"
+      ],
+      "options_en": [
+        "File the results in each person's record and take no further action on them",
+        "Hold the results back until the whole annual training cycle has finished",
+        "Repeat the assessment until they pass and keep only the final attempt on file",
+        "Share them with defined personnel, since they may signal a serious problem"
+      ],
+      "correct_index": 3,
+      "explanation_es": "AT-6 pide dar retroalimentación al personal definido, porque los fallos en roles críticos pueden indicar un problema grave y debe poder reaccionarse. Archivar, repetir sin informar o aplazar los resultados lo impide.",
+      "explanation_en": "AT-6 calls for feedback to defined personnel, because failures in critical roles may indicate a serious problem and someone must be able to respond. Filing, retesting without reporting or delaying results prevents that.",
+      "source": "NIST SP 800-53 Rev. 5 — AT-6 Training Feedback (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802005",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Una empresa contrata a un administrador de nóminas con acceso a datos sensibles y a un recepcionista sin acceso a sistemas. ¿Cómo decide la profundidad de la investigación de cada uno según PS-2?",
+      "question_en": "A company hires a payroll administrator with access to sensitive data and a receptionist with no system access. How does PS-2 decide how deep each background investigation goes?",
+      "options_es": [
+        "Aplica la misma investigación a todos para evitar agravios entre puestos",
+        "Pide al proveedor de selección que determine el nivel caso por caso",
+        "Deja que cada candidato elija qué antecedentes quiere presentar",
+        "Asigna una designación de riesgo a cada puesto, y esta fija el nivel"
+      ],
+      "options_en": [
+        "It applies one identical investigation to everyone to avoid unfair treatment",
+        "It asks the hiring agency to determine the level on a case-by-case basis",
+        "It lets each candidate choose which background details to submit",
+        "It assigns a risk designation to each position, which sets the level"
+      ],
+      "correct_index": 3,
+      "explanation_es": "PS-2 pide asignar una designación de riesgo a todos los puestos según sus funciones, y el resultado determina el nivel de investigación. Por eso puestos distintos no reciben la misma comprobación.",
+      "explanation_en": "PS-2 assigns a risk designation to every position based on its duties, and the result determines the level of investigation. That is why different positions do not get the same check.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-2 Position Risk Designation (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802006",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "RR. HH. va a despedir por causa justificada a un ingeniero con privilegios elevados y teme un sabotaje durante la reunión. ¿Qué contempla PS-4 en estos casos?",
+      "question_en": "HR is about to dismiss for cause an engineer with elevated privileges and fears sabotage during the meeting. What does PS-4 contemplate in such cases?",
+      "options_es": [
+        "Esperar a que termine su periodo de preaviso antes de tocar sus cuentas",
+        "Deshabilitar sus cuentas antes de notificarle formalmente el despido",
+        "Pedirle que entregue sus contraseñas durante la entrevista de salida",
+        "Dejar sus cuentas activas para auditar después lo que haga al salir"
+      ],
+      "options_en": [
+        "Waiting until his notice period ends before touching his accounts",
+        "Disabling his accounts before he is formally told about the dismissal",
+        "Asking him to hand over his passwords during the exit interview",
+        "Leaving his accounts active to audit later what he does on the way out"
+      ],
+      "correct_index": 1,
+      "explanation_es": "PS-4 señala que en ciertas situaciones se considera deshabilitar las cuentas de quien va a ser cesado antes de notificárselo, y que la ejecución oportuna de la baja es esencial en los despidos por causa. Esperar o dejar las cuentas activas mantiene abierta la ventana de riesgo.",
+      "explanation_en": "PS-4 notes that in certain situations accounts of the person being terminated may be disabled before notification, and that timely execution of termination actions is essential in dismissals for cause. Waiting or leaving them active keeps the risk window open.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-4 Personnel Termination (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802007",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Una desarrolladora pasa al equipo de finanzas dentro de la misma empresa y conserva sus permisos anteriores. ¿Qué pide PS-5 en este traslado?",
+      "question_en": "A developer moves to the finance team within the same company and keeps her old permissions. What does PS-5 ask for in this transfer?",
+      "options_es": [
+        "Mantener todos sus permisos para no frenar el trabajo del nuevo equipo",
+        "Revisar si aún necesita el acceso actual y ajustarlo al nuevo puesto",
+        "Dejar que su antiguo jefe decida por su cuenta qué accesos conserva",
+        "Pedirle una nueva entrevista de salida con el equipo anterior"
+      ],
+      "options_en": [
+        "Keep all her permissions so the new team's work is not slowed down",
+        "Review whether she still needs her current access and adjust it",
+        "Let her former manager decide alone which access she keeps",
+        "Request a new exit interview with her previous team lead"
+      ],
+      "correct_index": 1,
+      "explanation_es": "PS-5 pide revisar y confirmar la necesidad operativa de los accesos al reasignar a alguien y modificarlos según corresponda. Mantener todo sin revisar acumula permisos que ya no hacen falta.",
+      "explanation_en": "PS-5 asks to review and confirm the operational need for access when someone is reassigned and to modify it as needed. Keeping everything unreviewed piles up permissions no longer needed.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-5 Personnel Transfer (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802008",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "La empresa actualiza sus reglas de comportamiento en el uso de los sistemas y un empleado quiere conservar su acceso. ¿Qué debe ocurrir según PS-6?",
+      "question_en": "The company updates its rules of behavior for system use and an employee wants to keep her access. What must happen under PS-6?",
+      "options_es": [
+        "Basta con que su jefe confirme que ha leído el correo informativo",
+        "Se le retira el acceso de forma definitiva y se le concede uno nuevo desde cero",
+        "Debe volver a firmar el acuerdo actualizado para mantener su acceso",
+        "Debe pasar de nuevo el cribado de antecedentes completo"
+      ],
+      "options_en": [
+        "Her manager only needs to confirm that she read the notice email",
+        "Her access is withdrawn permanently and a new one is assigned",
+        "She must re-sign the updated agreement to maintain her access",
+        "She must go through the whole background screening again"
+      ],
+      "correct_index": 2,
+      "explanation_es": "PS-6 obliga a volver a firmar los acuerdos de acceso cuando se actualizan, o con la frecuencia definida, para mantener el acceso. Una confirmación del jefe o un nuevo cribado no cumplen ese requisito.",
+      "explanation_en": "PS-6 requires re-signing access agreements when they are updated, or at the defined frequency, to maintain access. A manager's confirmation or a new screening does not meet that requirement.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-6 Access Agreements (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802009",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "Un proveedor externo tiene personal con credenciales y acreditaciones de la empresa, y uno de sus ingenieros se reasigna a otro cliente. ¿Qué debería exigir el contrato según PS-7?",
+      "question_en": "An external provider has staff holding the company's credentials and badges, and one of its engineers is reassigned to another client. What should the contract require under PS-7?",
+      "options_es": [
+        "Avisar de traslados y bajas de ese personal para retirar sus privilegios",
+        "Entregar cada año una lista de todos sus empleados, con o sin acceso",
+        "Sustituir sus credenciales por las de un empleado interno de la propia empresa",
+        "Retirar las acreditaciones solo cuando termine el contrato completo"
+      ],
+      "options_en": [
+        "Notify the company of transfers and terminations so privileges can be removed",
+        "Hand over a yearly list of all of its employees, whether or not they have access",
+        "Replace their credentials with those of an internal company employee",
+        "Withdraw the badges only when the whole contract comes to an end"
+      ],
+      "correct_index": 0,
+      "explanation_es": "PS-7 exige que los proveedores externos avisen de los traslados o bajas de su personal con credenciales, acreditaciones o privilegios, para poder retirar esos accesos. Sin aviso los accesos quedarían activos.",
+      "explanation_en": "PS-7 requires external providers to report transfers or terminations of their personnel holding credentials, badges or privileges, so that access can be removed. Without notice the access would stay active.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-7 External Personnel Security (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130802010",
+      "type": "multiple_choice",
+      "skill_id": "sk130802",
+      "question_es": "La dirección abre un proceso formal de sanciones contra un empleado que incumplió la política de seguridad. ¿Qué exige además PS-8?",
+      "question_en": "Management opens a formal sanctions process against an employee who broke the security policy. What else does PS-8 require?",
+      "options_es": [
+        "Comunicarlo a toda la plantilla para que sirva de ejemplo a todos",
+        "Avisar solo al empleado, sin informar a ninguna otra persona",
+        "Avisar a los responsables sin indicar quién es la persona ni el motivo",
+        "Avisar a las personas definidas, indicando a quién y el motivo"
+      ],
+      "options_en": [
+        "Announce it to the whole workforce as a warning to others",
+        "Tell only the employee, without informing anyone else",
+        "Notify defined personnel but leave out the person and the reason",
+        "Notify defined personnel, naming the person and the reason"
+      ],
+      "correct_index": 3,
+      "explanation_es": "PS-8 exige, al iniciar el proceso, notificar a las personas o roles definidos indicando a quién se sanciona y por qué. Avisar a toda la plantilla, solo al empleado o sin identificarlo no cumple eso.",
+      "explanation_en": "PS-8 requires notifying defined personnel or roles when the process starts, identifying the individual sanctioned and the reason. Telling everyone, only the employee, or omitting those details does not meet that.",
+      "source": "NIST SP 800-53 Rev. 5 — PS-8 Personnel Sanctions (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130803001",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Un analista descubre que el intruso añadió código de arranque para conservar su acceso aunque el equipo se reinicie y se cambien las contraseñas. ¿Qué táctica ATT&CK describe este objetivo?",
+      "question_en": "An analyst finds that the intruder added startup code to keep access even after the machine restarts and passwords are changed. Which ATT&CK tactic describes this goal?",
+      "options_es": [
+        "Lateral Movement: avanzar entre sistemas",
+        "Collection: reunir los datos de interés",
+        "Discovery: conocer el entorno de la víctima",
+        "Persistence: mantener el acceso al sistema"
+      ],
+      "options_en": [
+        "Lateral Movement: moving between systems",
+        "Collection: gathering the data of interest",
+        "Discovery: learning the victim's environment",
+        "Persistence: keeping access to the system"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Persistence agrupa las técnicas que mantienen el acceso a pesar de reinicios o cambios de credenciales, y el código de arranque es un ejemplo directo.",
+      "explanation_en": "Persistence groups techniques that keep access across restarts and changed credentials, and adding startup code is a direct example.",
+      "source": "MITRE ATT&CK® — TA0003 Persistence (https://attack.mitre.org/tactics/TA0003) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803002",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Durante un incidente, el atacante apaga el agente de registro y manipula los reenviadores de eventos para que el SOC deje de ver lo que ocurre. En la taxonomía actual de ATT&CK, ¿qué táctica encaja mejor?",
+      "question_en": "During an incident, the attacker shuts down the logging agent and tampers with the event forwarders so the SOC stops seeing what happens. In the current ATT&CK taxonomy, which tactic fits best?",
+      "options_es": [
+        "Stealth: imitar el comportamiento normal del sistema",
+        "Defense Impairment: anular los controles clave",
+        "Impact: destruir los datos de la organización",
+        "Execution: ejecutar código malicioso en un equipo"
+      ],
+      "options_en": [
+        "Stealth: mimicking the normal behavior of the system",
+        "Defense Impairment: degrading the security controls",
+        "Impact: destroying the organization's data",
+        "Execution: running malicious code on a machine"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Defense Impairment engloba la interferencia directa con controles y monitorización para que los defensores no vean ni confíen en lo que pasa. Stealth, en cambio, oculta sin tocar los controles.",
+      "explanation_en": "Defense Impairment covers direct interference with controls and monitoring so defenders cannot see or trust what happens. Stealth, by contrast, conceals activity without touching the controls.",
+      "source": "MITRE ATT&CK® — TA0112 Defense Impairment (https://attack.mitre.org/tactics/TA0112) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803003",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Tras entrar en un servidor, el atacante usa herramientas nativas del sistema operativo para listar equipos, cuentas y recursos cercanos antes de decidir su siguiente paso. ¿Qué táctica está aplicando?",
+      "question_en": "After getting into a server, the attacker uses native operating system tools to list nearby machines, accounts and resources before deciding the next step. Which tactic is being applied?",
+      "options_es": [
+        "Resource Development: preparar infraestructura propia",
+        "Discovery: orientarse dentro del entorno",
+        "Initial Access: lograr la primera entrada a la red",
+        "Exfiltration: sacar los datos de la red"
+      ],
+      "options_en": [
+        "Resource Development: preparing infrastructure of their own",
+        "Discovery: getting oriented in the environment",
+        "Initial Access: achieving the first entry to the network",
+        "Exfiltration: moving data out of the network"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Discovery reúne las técnicas con las que el adversario se orienta en el entorno antes de actuar, a menudo con herramientas nativas del sistema operativo.",
+      "explanation_en": "Discovery gathers the techniques an adversary uses to get oriented in the environment before acting, often with native operating system tools.",
+      "source": "MITRE ATT&CK® — TA0007 Discovery (https://attack.mitre.org/tactics/TA0007) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803004",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Un equipo de respuesta observa que los datos robados viajan codificados dentro del mismo protocolo que el malware ya usa para recibir órdenes. ¿Qué técnica ATT&CK es?",
+      "question_en": "A response team notices that stolen data travels encoded inside the same protocol the malware already uses to receive its orders. Which ATT&CK technique is it?",
+      "options_es": [
+        "Ingress Tool Transfer",
+        "Command and Scripting Interpreter",
+        "Data Encrypted for Impact",
+        "Exfiltration Over C2 Channel"
+      ],
+      "options_en": [
+        "Ingress Tool Transfer",
+        "Command and Scripting Interpreter",
+        "Data Encrypted for Impact",
+        "Exfiltration Over C2 Channel"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Exfiltration Over C2 Channel describe justo esto: los datos robados se codifican en el canal normal de mando y control con su mismo protocolo. Ingress Tool Transfer mueve herramientas en sentido contrario, hacia la víctima.",
+      "explanation_en": "Exfiltration Over C2 Channel describes exactly this: stolen data is encoded into the normal command and control channel using the same protocol. Ingress Tool Transfer moves tools the other way, toward the victim.",
+      "source": "MITRE ATT&CK® — T1041 Exfiltration Over C2 Channel (https://attack.mitre.org/techniques/T1041) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803005",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Una empresa descubre que sus documentos y discos están cifrados y que el atacante retiene la clave de descifrado. ¿Qué propiedad ataca de forma directa esta técnica (T1486)?",
+      "question_en": "A company finds its documents and drives encrypted while the attacker withholds the decryption key. Which property does this technique (T1486) attack directly?",
+      "options_es": [
+        "La autenticidad de los certificados de servidor",
+        "La confidencialidad de las credenciales de usuarios",
+        "La trazabilidad de los registros de auditoría",
+        "La disponibilidad de los datos y de los sistemas"
+      ],
+      "options_en": [
+        "The authenticity of server certificates",
+        "The confidentiality of user credentials",
+        "The traceability of audit records",
+        "The availability of data and systems"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Data Encrypted for Impact cifra los datos para interrumpir la disponibilidad de los recursos, reteniendo la clave de descifrado.",
+      "explanation_en": "Data Encrypted for Impact encrypts data to interrupt the availability of resources while withholding the decryption key.",
+      "source": "MITRE ATT&CK® — T1486 Data Encrypted for Impact (https://attack.mitre.org/techniques/T1486) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803006",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Antes de lanzar una campaña, un grupo compra dominios y crea cuentas de correo que luego usará para el mando y control y el phishing. ¿Qué táctica describe esta preparación?",
+      "question_en": "Before launching a campaign, a group buys domains and creates email accounts it will later use for command and control and phishing. Which tactic describes this preparation?",
+      "options_es": [
+        "Reconnaissance: recopilar información de la víctima",
+        "Execution: lanzar código sobre el sistema",
+        "Resource Development: crear recursos de apoyo",
+        "Initial Access: entrar en la red objetivo"
+      ],
+      "options_en": [
+        "Reconnaissance: collecting data on the victim",
+        "Execution: launching code on the system",
+        "Resource Development: creating support resources",
+        "Initial Access: getting into the target's network"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Resource Development cubre crear, comprar o robar recursos como dominios o cuentas, que luego apoyan otras fases como Command and Control.",
+      "explanation_en": "Resource Development covers creating, buying or stealing resources such as domains or accounts that later support other phases like Command and Control.",
+      "source": "MITRE ATT&CK® — TA0042 Resource Development (https://attack.mitre.org/tactics/TA0042) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803007",
+      "type": "multiple_choice",
+      "skill_id": "sk130803",
+      "question_es": "Un equipo cree que el phishing solo llega por correo electrónico y su política solo revisa el correo. Según la descripción de T1566, ¿qué afirmación corrige esa idea?",
+      "question_en": "A team believes phishing only arrives by email, and its policy only inspects email. According to the T1566 description, which statement corrects that idea?",
+      "options_es": [
+        "También puede llegar por redes sociales o invitaciones de calendario",
+        "Solo cuenta como phishing el mensaje dirigido a una persona o empresa concreta",
+        "Todo mensaje de phishing necesita un adjunto malicioso para funcionar",
+        "Un mensaje que lleva solo un enlace queda fuera de esta técnica"
+      ],
+      "options_en": [
+        "It can also arrive through social media or calendar invitations",
+        "Only a message aimed at one specific person or company counts",
+        "Every phishing message needs a malicious attachment in order to work",
+        "A message carrying only a link falls outside this technique"
+      ],
+      "correct_index": 0,
+      "explanation_es": "T1566 indica que el phishing también puede hacerse por servicios de terceros como redes sociales o por invitaciones de calendario, no solo por correo. Además admite el phishing no dirigido y los enlaces.",
+      "explanation_en": "T1566 notes that phishing can also be conducted through third-party services such as social media or through calendar invites, not just email. It also covers non-targeted phishing and links.",
+      "source": "MITRE ATT&CK® — T1566 Phishing (https://attack.mitre.org/techniques/T1566) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803008",
+      "type": "code_output",
+      "skill_id": "sk130803",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport json\nraw = '{\"objects\":[{\"name\":\"Phishing\",\"kill_chain_phases\":[{\"phase_name\":\"initial-access\"}]},{\"name\":\"Process Injection\",\"kill_chain_phases\":[{\"phase_name\":\"stealth\"},{\"phase_name\":\"privilege-escalation\"}]},{\"name\":\"Valid Accounts\",\"kill_chain_phases\":[{\"phase_name\":\"stealth\"},{\"phase_name\":\"persistence\"},{\"phase_name\":\"privilege-escalation\"},{\"phase_name\":\"initial-access\"}]}]}'\nbundle = json.loads(raw)\nhits = [o[\"name\"] for o in bundle[\"objects\"]\n        if any(p[\"phase_name\"] == \"initial-access\" for p in o[\"kill_chain_phases\"])]\nprint(\", \".join(hits))\n```",
+      "question_en": "What does this code print?\n\n```python\nimport json\nraw = '{\"objects\":[{\"name\":\"Phishing\",\"kill_chain_phases\":[{\"phase_name\":\"initial-access\"}]},{\"name\":\"Process Injection\",\"kill_chain_phases\":[{\"phase_name\":\"stealth\"},{\"phase_name\":\"privilege-escalation\"}]},{\"name\":\"Valid Accounts\",\"kill_chain_phases\":[{\"phase_name\":\"stealth\"},{\"phase_name\":\"persistence\"},{\"phase_name\":\"privilege-escalation\"},{\"phase_name\":\"initial-access\"}]}]}'\nbundle = json.loads(raw)\nhits = [o[\"name\"] for o in bundle[\"objects\"]\n        if any(p[\"phase_name\"] == \"initial-access\" for p in o[\"kill_chain_phases\"])]\nprint(\", \".join(hits))\n```",
+      "options_es": [
+        "Phishing",
+        "Phishing, Valid Accounts",
+        "Phishing, Process Injection, Valid Accounts",
+        "['Phishing', 'Valid Accounts']"
+      ],
+      "options_en": [
+        "Phishing",
+        "Phishing, Valid Accounts",
+        "Phishing, Process Injection, Valid Accounts",
+        "['Phishing', 'Valid Accounts']"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El filtro conserva las técnicas con alguna fase initial-access: Phishing y Valid Accounts, que figura en cuatro tácticas. join las une con coma, sin corchetes.",
+      "explanation_en": "The filter keeps techniques with any initial-access phase: Phishing and Valid Accounts, which appears under four tactics. join glues them with a comma, no brackets.",
+      "source": "MITRE ATT&CK® — T1078 Valid Accounts (https://attack.mitre.org/techniques/T1078) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803009",
+      "type": "code_output",
+      "skill_id": "sk130803",
+      "question_es": "¿Qué imprime este código?\n\n```python\nentries = {\n    \"Scheduled Task/Job\": [\"execution\", \"persistence\", \"privilege-escalation\"],\n    \"Boot or Logon Autostart Execution\": [\"persistence\", \"privilege-escalation\"],\n}\nby_tactic = {}\nfor tech, tactics in entries.items():\n    for t in tactics:\n        by_tactic.setdefault(t, []).append(tech)\nprint(len(by_tactic), len(by_tactic[\"persistence\"]))\n```",
+      "question_en": "What does this code print?\n\n```python\nentries = {\n    \"Scheduled Task/Job\": [\"execution\", \"persistence\", \"privilege-escalation\"],\n    \"Boot or Logon Autostart Execution\": [\"persistence\", \"privilege-escalation\"],\n}\nby_tactic = {}\nfor tech, tactics in entries.items():\n    for t in tactics:\n        by_tactic.setdefault(t, []).append(tech)\nprint(len(by_tactic), len(by_tactic[\"persistence\"]))\n```",
+      "options_es": [
+        "5 2",
+        "2 3",
+        "3 1",
+        "3 2"
+      ],
+      "options_en": [
+        "5 2",
+        "2 3",
+        "3 1",
+        "3 2"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El diccionario invertido tiene tres claves (execution, persistence y privilege-escalation) y persistence agrupa las dos técnicas.",
+      "explanation_en": "The inverted dictionary has three keys (execution, persistence and privilege-escalation), and persistence groups both techniques.",
+      "source": "MITRE ATT&CK® — T1053 Scheduled Task/Job (https://attack.mitre.org/techniques/T1053) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130803010",
+      "type": "code_output",
+      "skill_id": "sk130803",
+      "question_es": "¿Qué imprime este código?\n\n```python\ntactics = {\"TA0040\": \"Impact\", \"TA0003\": \"Persistence\",\n           \"TA0010\": \"Exfiltration\", \"TA0007\": \"Discovery\"}\nordered = [tactics[k] for k in sorted(tactics)]\nprint(ordered[0], ordered[-1], len(ordered))\n```",
+      "question_en": "What does this code print?\n\n```python\ntactics = {\"TA0040\": \"Impact\", \"TA0003\": \"Persistence\",\n           \"TA0010\": \"Exfiltration\", \"TA0007\": \"Discovery\"}\nordered = [tactics[k] for k in sorted(tactics)]\nprint(ordered[0], ordered[-1], len(ordered))\n```",
+      "options_es": [
+        "Persistence Exfiltration 4",
+        "Persistence Impact 4",
+        "Persistence Impact 3",
+        "Impact Discovery 4"
+      ],
+      "options_en": [
+        "Persistence Exfiltration 4",
+        "Persistence Impact 4",
+        "Persistence Impact 3",
+        "Impact Discovery 4"
+      ],
+      "correct_index": 1,
+      "explanation_es": "sorted ordena las claves como cadenas: TA0003, TA0007, TA0010, TA0040. El primero es Persistence, el último Impact y hay 4 elementos.",
+      "explanation_en": "sorted orders the keys as strings: TA0003, TA0007, TA0010, TA0040. The first is Persistence, the last is Impact, and there are 4 items.",
+      "source": "MITRE ATT&CK® — TA0040 Impact (https://attack.mitre.org/tactics/TA0040) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804001",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Una empresa teme que sus equipos de usuario sean víctimas de exploits de red como EternalBlue. ¿Qué medida de filtrado por protocolo encaja mejor?",
+      "question_en": "A company fears its user endpoints could fall victim to network exploits like EternalBlue. Which protocol-filtering measure fits best?",
+      "options_es": [
+        "Deshabilitar el protocolo SMBv1 en los equipos de los usuarios",
+        "Permitir SSH y RDP únicamente desde rangos de IP autorizados",
+        "Bloquear en el firewall el tráfico saliente hacia direcciones IP maliciosas conocidas",
+        "Colocar un WAF delante de las aplicaciones web corporativas"
+      ],
+      "options_en": [
+        "Disable the SMBv1 protocol on the users' endpoints",
+        "Allow SSH and RDP only from authorized IP ranges",
+        "Block outbound traffic to known malicious IP addresses at the firewall",
+        "Place a WAF in front of the corporate web applications"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El filtrado por protocolo restringe protocolos que los adversarios abusan; deshabilitar SMBv1 en los endpoints evita exploits como EternalBlue. Las otras medidas filtran otros vectores (salida, acceso remoto, web).",
+      "explanation_en": "Protocol-based filtering restricts protocols adversaries abuse; disabling SMBv1 on endpoints prevents exploits like EternalBlue. The other measures filter different vectors (egress, remote access, web).",
+      "source": "MITRE ATT&CK® — M1037 Filter Network Traffic (https://attack.mitre.org/mitigations/M1037) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804002",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Los servidores públicos de una empresa aceptan conexiones SSH y RDP desde cualquier dirección de internet. ¿Qué filtrado de entrada reduce esa exposición?",
+      "question_en": "A company's public-facing servers accept SSH and RDP connections from any internet address. Which ingress filtering reduces that exposure?",
+      "options_es": [
+        "Exigir a los usuarios que cambien sus contraseñas con regularidad",
+        "Bloquear en el firewall el tráfico saliente hacia regiones inesperadas",
+        "Restringir SSH y RDP a rangos de IP concretos con reglas del firewall",
+        "Activar el escaneo en tiempo real de adjuntos en esos servidores"
+      ],
+      "options_en": [
+        "Require users to change their passwords on a regular basis",
+        "Block outbound traffic to unexpected regions at the network firewall",
+        "Restrict SSH and RDP to specific IP ranges with firewall rules",
+        "Enable real-time scanning of attachments on those servers"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El filtrado de entrada permite tráfico solo desde direcciones autorizadas hacia los servidores públicos, limitando SSH y RDP a rangos de IP concretos. Filtrar la salida no restringe quién llega.",
+      "explanation_en": "Ingress filtering allows traffic to public-facing servers only from authorized addresses, limiting SSH and RDP to specific IP ranges. Egress filtering does not restrict who connects in.",
+      "source": "MITRE ATT&CK® — M1037 Filter Network Traffic (https://attack.mitre.org/mitigations/M1037) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804003",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Un grupo de ransomware controla ya buena parte de la red corporativa, y el servidor de copias está montado como recurso compartido en esa misma red. ¿Qué principio de M1053 se está incumpliendo?",
+      "question_en": "A ransomware group already controls much of the corporate network, and the backup server is mounted as a share on that same network. Which M1053 principle is being violated?",
+      "options_es": [
+        "Programar las copias fuera del horario laboral para no saturar la red",
+        "Concentrar todas las copias en un único servidor para simplificar su gestión",
+        "Mantener las copias aisladas de la red corporativa en un incidente activo",
+        "Cifrar las copias con una clave distinta para cada servidor de archivos"
+      ],
+      "options_en": [
+        "Schedule backups outside working hours so the network is not saturated",
+        "Concentrate all backups on a single server to simplify management",
+        "Keep backups isolated from the corporate network during an incident",
+        "Encrypt backups with a different key for every file server"
+      ],
+      "correct_index": 2,
+      "explanation_es": "M1053 pide aislar las copias de la red corporativa para que no se comprometan mientras el incidente sigue activo. Un recurso compartido en la misma red las deja al alcance del atacante.",
+      "explanation_en": "M1053 calls for keeping backups isolated from the corporate network so they are not compromised while an incident is active. A share on the same network leaves them within the attacker's reach.",
+      "source": "MITRE ATT&CK® — M1053 Data Backup (https://attack.mitre.org/mitigations/M1053) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804004",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Los analistas ven que un malware se descarga en la carpeta temporal de un usuario y se ejecuta desde allí. ¿Qué medida de M1038 lo habría frenado?",
+      "question_en": "Analysts see malware dropped into a user's temp folder and run from there. Which M1038 measure would have stopped it?",
+      "options_es": [
+        "Exigir MFA a cada usuario que inicie sesión en el equipo afectado",
+        "Bloquear la ejecución de binarios desde directorios escribibles, como %TEMP%",
+        "Cifrar el contenido de la carpeta temporal con una clave gestionada por TI",
+        "Permitir la ejecución solo a quienes hayan completado la formación de seguridad"
+      ],
+      "options_en": [
+        "Require MFA for every user who signs in to the affected machine",
+        "Block execution of binaries from user-writable directories like %TEMP%",
+        "Encrypt the contents of the temp folder with a key managed by IT",
+        "Allow execution only for users who have completed the security training course"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Execution Prevention incluye bloquear ejecutables en ubicaciones sospechosas o escribibles por el usuario, como %TEMP% o %APPDATA%. Cifrar la carpeta no impide ejecutar lo que contiene.",
+      "explanation_en": "Execution Prevention includes blocking executables in suspicious or user-writable locations such as %TEMP% or %APPDATA%. Encrypting the folder does not stop what it holds from running.",
+      "source": "MITRE ATT&CK® — M1038 Execution Prevention (https://attack.mitre.org/mitigations/M1038) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804005",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "En una auditoría aparecen cuentas de usuario sin ningún responsable asignado. Según M1018, ¿qué son y qué hay que hacer con ellas?",
+      "question_en": "An audit turns up user accounts with no assigned owner. According to M1018, what are they and what should be done with them?",
+      "options_es": [
+        "Cuentas de servicio, que se excluyen de las auditorías para evitar fallos",
+        "Cuentas privilegiadas, que se protegen con MFA obligatorio en cada inicio de sesión",
+        "Cuentas huérfanas, que se eliminan en las auditorías periódicas de cuentas",
+        "Cuentas latentes, que se bloquean tras varios intentos fallidos"
+      ],
+      "options_en": [
+        "Service accounts, which are excluded from audits to avoid outages",
+        "Privileged accounts, which are protected with mandatory MFA on every login",
+        "Orphaned accounts, which are removed during regular account audits",
+        "Dormant accounts, which are locked after several failed login attempts"
+      ],
+      "correct_index": 2,
+      "explanation_es": "M1018 define las cuentas huérfanas como las que no tienen propietario asignado y manda retirarlas en las auditorías regulares. Las latentes son otra cosa: cuentas inactivas durante un tiempo.",
+      "explanation_en": "M1018 defines orphaned accounts as those without an assigned owner and says to remove them in regular audits. Dormant accounts are different: accounts inactive for a period.",
+      "source": "MITRE ATT&CK® — M1018 User Account Management (https://attack.mitre.org/mitigations/M1018) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804006",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Un administrador de dominio inicia sesión a diario en estaciones de trabajo corrientes, y sus credenciales podrían quedar expuestas allí. ¿Qué debería aplicar el equipo?",
+      "question_en": "A domain administrator signs in daily on ordinary workstations, where the credentials could be exposed. What should the team apply?",
+      "options_es": [
+        "Una única cuenta administrativa compartida para facilitar su auditoría",
+        "Desactivar el bloqueo de cuentas para que los administradores no queden fuera",
+        "Limitar el acceso interactivo privilegiado a sistemas seguros con GPO",
+        "Eliminar la caducidad de contraseñas en las cuentas privilegiadas"
+      ],
+      "options_en": [
+        "A single shared administrative account to make auditing easier",
+        "Turn off account lockout so administrators never get locked out of systems",
+        "Restrict privileged interactive logins to secure systems using GPOs",
+        "Remove password expiration on all of the privileged accounts"
+      ],
+      "correct_index": 2,
+      "explanation_es": "M1018 propone limitar los inicios de sesión interactivos de las cuentas privilegiadas a sistemas seguros o consolas de gestión y reforzarlo con directivas de grupo.",
+      "explanation_en": "M1018 proposes limiting privileged accounts' interactive logins to secure systems or management consoles and enforcing it with group policies.",
+      "source": "MITRE ATT&CK® — M1018 User Account Management (https://attack.mitre.org/mitigations/M1018) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804007",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Aparece una variante de ransomware nueva, sin firma conocida todavía. ¿Qué capacidad del antimalware puede detectarla al ver que cifra archivos en masa?",
+      "question_en": "A brand-new ransomware variant appears with no known signature yet. Which antimalware capability can catch it by noticing it encrypting files in bulk?",
+      "options_es": [
+        "Actualizaciones automáticas de definiciones desde la consola centralizada",
+        "Detección conductual, que reconoce comportamientos anómalos como el cifrado masivo",
+        "Detección por firmas, que compara hashes de archivos con una base de datos conocida",
+        "Cuarentena manual de cada archivo tras la revisión de un analista"
+      ],
+      "options_en": [
+        "Automatic definition updates pushed from the centralized console",
+        "Behavioral detection, which recognizes abnormal activity such as mass encryption",
+        "Signature-based detection, which compares file hashes with a known malware database",
+        "Manual quarantine of each file after an analyst reviews it"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La detección conductual identifica patrones como el cifrado masivo incluso antes de existir una firma. La detección por firmas solo reconoce amenazas ya conocidas.",
+      "explanation_en": "Behavioral detection identifies patterns such as mass encryption even before a signature exists. Signature-based detection only recognizes already-known threats.",
+      "source": "MITRE ATT&CK® — M1049 Antivirus/Antimalware (https://attack.mitre.org/mitigations/M1049) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804008",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "La VPN de un sistema antiguo no admite MFA de forma nativa. ¿Qué opción de M1032 permite añadirlo sin sustituirla?",
+      "question_en": "An old system's VPN does not support MFA natively. Which M1032 option lets the team add it without replacing the VPN?",
+      "options_es": [
+        "Alargar los PIN de acceso que ya usa el concentrador de la VPN",
+        "Exigir MFA solo a quienes se conecten desde la red interna",
+        "Limitar el uso de la VPN al horario laboral con reglas del firewall",
+        "Usar servidores RADIUS/NPS que faciliten MFA en la VPN y en el RDP"
+      ],
+      "options_en": [
+        "Lengthen the access PINs the VPN concentrator already uses",
+        "Require MFA only for users connecting from the internal network",
+        "Limit VPN use to working hours with firewall rules",
+        "Use RADIUS/NPS servers that facilitate MFA for the VPN and RDP"
+      ],
+      "correct_index": 3,
+      "explanation_es": "M1032 propone integrar MFA con sistemas antiguos mediante herramientas de terceros y servidores RADIUS/NPS para VPN, RDP y otros accesos de red. Un PIN más largo sigue siendo un solo factor.",
+      "explanation_en": "M1032 suggests integrating MFA with older systems using third-party tools and RADIUS/NPS servers for VPNs, RDP and other network logins. A longer PIN is still a single factor.",
+      "source": "MITRE ATT&CK® — M1032 Multi-factor Authentication (https://attack.mitre.org/mitigations/M1032) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804009",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Un SOC quiere alertar cuando alguien es añadido a un grupo local de un servidor Windows. ¿Qué evento del componente Group Modification debe vigilar?",
+      "question_en": "A SOC wants to alert when someone is added to a local group on a Windows server. Which Group Modification event should it watch?",
+      "options_es": [
+        "Event ID 4732, miembro añadido a un grupo local de la máquina",
+        "Event ID 4728, miembro añadido a un grupo global del directorio",
+        "Event ID 4729, miembro retirado de un grupo del dominio",
+        "Event ID 5137, objeto nuevo creado en Active Directory"
+      ],
+      "options_en": [
+        "Event ID 4732: a member joins a local group on the machine",
+        "Event ID 4728: a member joins a global group of the directory",
+        "Event ID 4729, member removed from a group in the domain",
+        "Event ID 5137, new object created in Active Directory"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El 4732 registra altas en grupos locales; el 4728 cubre grupos globales, el 4729 las bajas y el 5137 la creación de objetos, no cambios de pertenencia.",
+      "explanation_en": "4732 records additions to local groups; 4728 covers global groups, 4729 removals and 5137 object creation, not membership changes.",
+      "source": "MITRE ATT&CK® — Group Modification (https://attack.mitre.org/datasources/) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    },
+    {
+      "id": "q130804010",
+      "type": "multiple_choice",
+      "skill_id": "sk130804",
+      "question_es": "Un analista sospecha de inyección en memoria y necesita saber qué proceso abrió a cuál y con qué derechos. ¿Qué telemetría de Sysmon le sirve?",
+      "question_en": "An analyst suspects memory injection and needs to know which process opened which, and with what rights. Which Sysmon telemetry helps?",
+      "options_es": [
+        "Event ID 10, con proceso origen, destino y los derechos pedidos",
+        "Event ID 3, conexiones de red iniciadas por los procesos del sistema",
+        "Event ID 1, creación de procesos y sus líneas de comandos",
+        "Event ID 22, consultas DNS realizadas por los procesos del sistema"
+      ],
+      "options_en": [
+        "Event ID 10, with source, target and the access rights requested",
+        "Event ID 3, network connections initiated by processes on the system",
+        "Event ID 1, process creation events on the system",
+        "Event ID 22, DNS queries made by processes on the system"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El componente Process Access se recoge con el Event ID 10 de Sysmon, que captura proceso origen, destino y derechos de acceso solicitados.",
+      "explanation_en": "The Process Access component is collected with Sysmon Event ID 10, which captures the source process, target process and access rights requested.",
+      "source": "MITRE ATT&CK® — Process Access (https://attack.mitre.org/datasources/) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+    }
+  ]
+}
