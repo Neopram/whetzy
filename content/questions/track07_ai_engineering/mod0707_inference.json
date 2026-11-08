@@ -1,0 +1,841 @@
+{
+  "questions": [
+    {
+      "id": "q070701ex001",
+      "skill_id": "sk070701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `Bx 0.27 4`.\n\n```python\nfirst = {\"A\": 0.5, \"B\": 0.3, \"C\": 0.2}\nsecond = {\"A\": {\"x\": 0.4, \"y\": 0.3}, \"B\": {\"x\": 0.9, \"y\": 0.1}, \"C\": {\"x\": 0.5, \"y\": 0.5}}\nnum_beams = ___\nbeams = sorted(first.items(), key=lambda t: -t[1])[:num_beams]\npaths = [(p * q, a + b) for a, p in beams for b, q in second[a].items()]\nbest = max(paths)\nprint(best[1], round(best[0], 2), len(paths))\n```",
+      "question_en": "Fill in the blank so the program prints `Bx 0.27 4`.\n\n```python\nfirst = {\"A\": 0.5, \"B\": 0.3, \"C\": 0.2}\nsecond = {\"A\": {\"x\": 0.4, \"y\": 0.3}, \"B\": {\"x\": 0.9, \"y\": 0.1}, \"C\": {\"x\": 0.5, \"y\": 0.5}}\nnum_beams = ___\nbeams = sorted(first.items(), key=lambda t: -t[1])[:num_beams]\npaths = [(p * q, a + b) for a, p in beams for b, q in second[a].items()]\nbest = max(paths)\nprint(best[1], round(best[0], 2), len(paths))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Bx 0.27 4",
+      "correct_answer_en": "Bx 0.27 4",
+      "explanation_es": "Con un solo haz el programa se comporta como la búsqueda voraz: se queda con A (0,5) y termina en Ax con 0,2 tras explorar 2 caminos. Con dos haces conserva también B, cuyo primer token es menos probable pero que da la secuencia Bx con probabilidad global 0,27, la mayor, tras explorar 4 caminos. Con tres haces se explorarían 6 caminos, así que solo el valor 2 produce esta salida.",
+      "explanation_en": "With a single beam the program behaves like greedy search: it commits to A (0.5) and ends at Ax with 0.2 after exploring 2 paths. With two beams it also keeps B, whose first token is less likely but yields the sequence Bx with the highest overall probability, 0.27, after exploring 4 paths. Three beams would explore 6 paths, so only the value 2 gives this output.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070701ex002",
+      "skill_id": "sk070701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[0, 1, 2]`.\n\n```python\nprobs = [0.7, 0.2, 0.1]\n\ndef decode(u, do_sample):\n    if do_sample is not True:\n        return probs.index(max(probs))\n    total = 0\n    for i, p in enumerate(probs):\n        total += p\n        if u < total:\n            return i\n\nprint([decode(u, ___) for u in (0.1, 0.8, 0.95)])\n```",
+      "question_en": "Fill in the blank so the program prints `[0, 1, 2]`.\n\n```python\nprobs = [0.7, 0.2, 0.1]\n\ndef decode(u, do_sample):\n    if do_sample is not True:\n        return probs.index(max(probs))\n    total = 0\n    for i, p in enumerate(probs):\n        total += p\n        if u < total:\n            return i\n\nprint([decode(u, ___) for u in (0.1, 0.8, 0.95)])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[0, 1, 2]",
+      "correct_answer_en": "[0, 1, 2]",
+      "explanation_es": "Si `do_sample` no es exactamente `True`, la función siempre devuelve el índice más probable (0). Con `True` recorre las probabilidades acumuladas: según el número aleatorio puede salir cualquier token con probabilidad mayor que cero, incluidos el 1 y el 2.",
+      "explanation_en": "Unless `do_sample` is exactly `True`, the function always returns the most likely index (0). With `True` it walks the cumulative probabilities, so depending on the random number any token with non-zero probability can come out, including 1 and 2.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070701ex003",
+      "skill_id": "sk070701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[3, 5]`.\n\n```python\ndef pad(seqs, side):\n    n = max(len(s) for s in seqs)\n    out = []\n    for s in seqs:\n        fill = [0] * (n - len(s))\n        out.append(fill + s if side == \"left\" else s + fill)\n    return out\n\nprint([row[-1] for row in pad([[1, 2, 3], [7, 8, 9, 4, 5]], ___)])\n```",
+      "question_en": "Fill in the blank so the program prints `[3, 5]`.\n\n```python\ndef pad(seqs, side):\n    n = max(len(s) for s in seqs)\n    out = []\n    for s in seqs:\n        fill = [0] * (n - len(s))\n        out.append(fill + s if side == \"left\" else s + fill)\n    return out\n\nprint([row[-1] for row in pad([[1, 2, 3], [7, 8, 9, 4, 5]], ___)])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[3, 5]",
+      "correct_answer_en": "[3, 5]",
+      "explanation_es": "Con relleno a la izquierda, el último elemento de cada fila es un token real del prompt, desde el que el modelo continúa. Con relleno a la derecha la primera fila terminaría en 0, un token de relleno, y se imprimiría [0, 5].",
+      "explanation_en": "With left padding, the last element of every row is a real prompt token, which is where the model continues from. With right padding the first row would end in 0, a pad token, and the output would be [0, 5].",
+      "source": "Text generation — https://huggingface.co/docs/transformers/llm_tutorial",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070701_001",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "¿Qué condiciones ponen fin a la generación de texto de un modelo de lenguaje?",
+      "question_en": "What conditions bring the text generation of a language model to an end?",
+      "options_es": [
+        "El texto generado repite por primera vez una palabra que ya estaba presente en el prompt",
+        "Se alcanza la longitud máxima prefijada o el modelo emite el token de fin de secuencia",
+        "Se agota la memoria de la GPU o el tokenizador devuelve una lista de ids vacía",
+        "Se recorren todas las capas del modelo o la máscara de atención queda sin ningún valor útil"
+      ],
+      "options_en": [
+        "The generated text repeats for the first time a word already present in the prompt itself",
+        "A preset length limit is reached or the model emits the end-of-sequence token",
+        "The GPU memory runs out or the tokenizer returns an empty list of ids",
+        "Every layer of the model has been traversed or the attention mask has no values left at all"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El modelo produce un token tras otro, alimentándose de sus propias salidas, hasta llegar a una longitud predefinida o hasta que emite el token EOS. Los demás supuestos no son condiciones de parada de la generación.",
+      "explanation_en": "The model produces one token after another, feeding on its own outputs, until it hits a predefined length or emits the EOS token. The other scenarios are not stopping conditions of generation.",
+      "source": "Text generation — https://huggingface.co/docs/transformers/llm_tutorial"
+    },
+    {
+      "id": "q070701_002",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "Se combina beam search con `do_sample=True`. ¿Qué ocurre entre un paso y el siguiente?",
+      "question_en": "Beam search is combined with `do_sample=True`. What happens from one step to the next?",
+      "options_es": [
+        "Se conservan todas las secuencias candidatas sin podar ninguna hasta que termina la generación",
+        "Se ignora `num_beams` y la generación pasa a ser una búsqueda voraz de un solo camino",
+        "Se muestrea un token en cada paso, pero se sigue podando de forma voraz lo poco probable",
+        "El muestreo solo se aplica al último token, tras elegir la secuencia de mayor probabilidad global"
+      ],
+      "options_en": [
+        "All candidate sequences are kept with no pruning at all until generation finishes completely",
+        "`num_beams` is ignored and generation becomes a single-path greedy search",
+        "A token is sampled at each step, but unlikely sequences keep being pruned greedily",
+        "Sampling applies only to the last token, after the most probable sequence has been chosen"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El muestreo introduce variedad en cada paso, pero la búsqueda por haces sigue podando de forma voraz las secuencias de baja probabilidad entre pasos, así que ambos mecanismos conviven.",
+      "explanation_en": "Sampling adds variety at each step, but the beam procedure keeps greedily pruning low-probability sequences between steps, so both mechanisms coexist.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+      "id": "q070701_003",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "Al guardar un `GenerationConfig`, ¿para qué sirve el parámetro `config_file_name`?",
+      "question_en": "When saving a `GenerationConfig`, what is the `config_file_name` parameter for?",
+      "options_es": [
+        "Define el fichero donde se registran los tokens producidos durante la inferencia del modelo",
+        "Permite guardar varias configuraciones en un directorio y elegir cuál cargar después",
+        "Renombra el modelo en el Hub para que su generación use otro tokenizador",
+        "Indica el archivo de pesos desde el que se reanuda una generación que se había interrumpido"
+      ],
+      "options_en": [
+        "It sets the file where the tokens produced during inference get logged for later review",
+        "It lets you store several configurations in one directory and pick which to load later",
+        "It renames the model on the Hub so generation uses another tokenizer",
+        "It points to the weights file from which an interrupted generation is resumed later on"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con nombres de fichero distintos se pueden tener, por ejemplo, una configuración con muestreo para texto creativo y otra con beam search para resumir, y cargar la deseada con el mismo modelo.",
+      "explanation_en": "With different file names you can keep, for instance, a sampling configuration for creative text and a beam search one for summarization, and load the one you want for the same model.",
+      "source": "Text generation — https://huggingface.co/docs/transformers/llm_tutorial"
+    },
+    {
+      "id": "q070701_004",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "¿Qué permite el argumento `custom_generate` de `generate`?",
+      "question_en": "What does the `custom_generate` argument of `generate` allow?",
+      "options_es": [
+        "Que se entrene un método de decodificación nuevo a partir de las salidas del modelo base",
+        "Que un modelo use el método de generación de otro repositorio sin instalar paquetes",
+        "Que el tokenizador se sustituya por otro almacenado en la caché local de la máquina",
+        "Que el modelo pase a ser de solo lectura para impedir código remoto"
+      ],
+      "options_en": [
+        "A new decoding method is trained from the outputs of the model that is being used",
+        "Any model can use another repository's generation method, no extra packages needed",
+        "The tokenizer is replaced by another one that is stored in the machine's local cache",
+        "The model becomes read-only so that remote code can never be executed on the machine"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El método de generación publicado en un repositorio se puede cargar desde cualquier modelo mediante este argumento, de modo que compartirlo no exige que los usuarios instalen dependencias adicionales.",
+      "explanation_en": "A generation method published in a repository can be loaded from any model through this argument, so sharing it does not require users to install additional dependencies.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+      "id": "q070701_005",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "¿Qué consigue quien pasa una función (callable) a `custom_generate` en lugar de una ruta de repositorio?",
+      "question_en": "What does someone gain by passing a callable to `custom_generate` instead of a repository path?",
+      "options_es": [
+        "Sustituye la preparación de entradas y conserva el bucle de decodificación estándar de siempre",
+        "Conserva la preparación de entradas de `generate` y sustituye solo el bucle de decodificación",
+        "Ejecuta el modelo en varias GPU a la vez sin pasar por ningún bucle de decodificación propio",
+        "Publica el bucle en el Hub para que otros usuarios lo descarguen de forma automática ya"
+      ],
+      "options_en": [
+        "It replaces the input preparation and keeps the standard decoding loop as it always was",
+        "It keeps the input preparation of `generate` and replaces only the decoding loop itself",
+        "It runs the model on several GPUs at once without going through any decoding loop at all",
+        "It publishes the loop to the Hub so that other users download it automatically"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con una función propia se aprovecha todo el trabajo previo que hace `generate` antes de decodificar, como preparar los lotes y aplicar las máscaras, y solo se redefine el bucle que elige los tokens.",
+      "explanation_en": "With your own function you reuse all the groundwork `generate` does before decoding, such as preparing the batches and applying the masks, and only the loop that picks the tokens is redefined.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+      "id": "q070701_006",
+      "skill_id": "sk070701",
+      "type": "multiple_choice",
+      "question_es": "Pasas a `custom_generate` la ruta de un directorio local con la estructura `custom_generate`. ¿Qué ocurre con `trust_remote_code`?",
+      "question_en": "You pass `custom_generate` the path of a local directory with the `custom_generate` structure. What applies to `trust_remote_code`?",
+      "options_es": [
+        "Hace falta `trust_remote_code=True`, porque también se ejecuta su `generate.py`",
+        "Hace falta solo si el directorio incluye un `requirements.txt`",
+        "No hace falta, porque el código local ya se considera revisado por quien lo ha escrito",
+        "Hace falta solo cuando el directorio local se ha descargado antes desde el Hub oficial"
+      ],
+      "options_en": [
+        "`trust_remote_code=True` is required, because its `generate.py` is executed as well",
+        "It is required only if the directory includes a `requirements.txt`",
+        "It is not required, because local code is already considered reviewed by whoever wrote it",
+        "It is required only when the local directory was previously downloaded from the Hub"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cargar un directorio local también ejecuta su `custom_generate/generate.py`, por lo que se exige la misma confirmación que con un repositorio del Hub. Solo debe darse para código escrito o revisado por uno mismo.",
+      "explanation_en": "Loading a local directory also executes its `custom_generate/generate.py`, so the same confirmation is demanded as with a Hub repository. It should be given only for code you wrote or reviewed.",
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+      "id": "q070702_001",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Una conversación se pasa a un modelo de chat como lista de diccionarios con `role` y `content`. ¿Qué ve realmente el modelo causal después de aplicar la plantilla?",
+      "question_en": "A conversation is given to a chat model as a list of dictionaries with `role` and `content`. What does the causal model actually see once the template is applied?",
+      "options_es": [
+        "Una lista de mensajes que una capa específica de roles procesa antes del texto base",
+        "Varias secuencias paralelas, una por cada rol, que se combinan en la atención",
+        "Una única secuencia de tokens, con marcas de control que delimitan el diálogo",
+        "El texto de los mensajes sin marcas, porque los roles se guardan fuera"
+      ],
+      "options_en": [
+        "A list of messages that a dedicated role layer processes before the text",
+        "Several parallel sequences, one per role, that are merged inside the attention",
+        "A single sequence of tokens, with control marks that delimit the dialogue",
+        "The raw message text with no marks at all, because roles are kept outside it"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un modelo causal, esté ajustado para chat o no, solo continúa tokens. La plantilla convierte la lista de mensajes en una secuencia con marcas de control para que el modelo distinga la estructura.",
+      "explanation_en": "A causal model, whether tuned for chat or not, only continues tokens. The template turns the message list into one sequence with control marks so the model can tell the structure apart.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_002",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto tiene pasar `add_generation_prompt=True` a `apply_chat_template`?",
+      "question_en": "What effect does passing `add_generation_prompt=True` to `apply_chat_template` have?",
+      "options_es": [
+        "Añade al final las marcas que abren un turno del asistente para responder",
+        "Elimina la marca de cierre del último mensaje para que el modelo lo prolongue",
+        "Tokeniza el texto y lo devuelve como tensor listo para generar",
+        "Inserta al inicio las instrucciones que fijan el comportamiento del modelo"
+      ],
+      "options_en": [
+        "Appends the marks that open an assistant turn, so the model replies to it",
+        "Strips the closing mark from the last message so the model extends that text",
+        "Tokenizes the text and returns a tensor ready for the generation method",
+        "Inserts at the start the instructions that set the model's behavior"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Esas marcas finales indican que lo siguiente es una respuesta del asistente. Sin ellas el modelo podría seguir escribiendo el mensaje del usuario en lugar de contestar.",
+      "explanation_en": "Those trailing marks signal that an assistant reply comes next. Without them the model might keep writing the user's message instead of answering.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_003",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Un equipo formatea el chat con `apply_chat_template(tokenize=False)` y tokeniza el resultado en un paso aparte. ¿Qué ajuste evita problemas en ese segundo paso?",
+      "question_en": "A team formats the chat with `apply_chat_template(tokenize=False)` and tokenizes the result in a separate step. Which setting avoids trouble in that second step?",
+      "options_es": [
+        "Quitar los roles de la salida, pues el tokenizador los añade de nuevo",
+        "Repetir `apply_chat_template` sobre el texto para normalizar los especiales",
+        "Pasar `add_special_tokens=False`, porque la plantilla ya incluye los especiales",
+        "Pasar `add_special_tokens=True`, para que el tokenizador complete los que falten"
+      ],
+      "options_en": [
+        "Remove the roles from the output, as the tokenizer adds them back itself",
+        "Run `apply_chat_template` again on the text to normalize the special tokens",
+        "Pass `add_special_tokens=False`, since the template already has the special ones",
+        "Pass `add_special_tokens=True`, so the tokenizer fills in the missing ones for it"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Si el tokenizador añade sus propios tokens especiales sobre un texto que ya los trae, se duplican y el rendimiento baja. Con `tokenize=True` el problema no aparece.",
+      "explanation_en": "If the tokenizer adds its own special tokens to text that already has them, they get duplicated and quality drops. With `tokenize=True` the problem does not arise.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_004",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Se quiere prefijar el inicio de la respuesta del asistente para que el modelo la complete. ¿Qué hace `continue_final_message=True` en este caso?",
+      "question_en": "You want to prefill the start of the assistant's reply so the model completes it. What does `continue_final_message=True` do here?",
+      "options_es": [
+        "Añade un turno nuevo vacío del asistente para que el modelo lo rellene desde cero ya",
+        "Convierte el último mensaje en una instrucción de rol `system` que guía la salida",
+        "Duplica el último mensaje del chat para reforzar el formato que se debe imitar",
+        "Quita los tokens de fin de secuencia y la generación sigue desde el último mensaje"
+      ],
+      "options_en": [
+        "Adds a new empty assistant turn for the model to fill in from scratch right now",
+        "Turns the last message into a `system` role instruction that guides the output",
+        "Duplicates the last chat message to reinforce the format that should be imitated",
+        "Removes the end-of-sequence tokens, so generation resumes from the last message"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Al quitar el cierre del mensaje final, el modelo no empieza un mensaje nuevo sino que prolonga el texto dado, útil por ejemplo para empezar una cadena JSON.",
+      "explanation_en": "By removing the closing of the final message, the model does not start a new message but extends the given text, which helps for example to begin a JSON string.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_005",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué no se deben pasar a la vez `add_generation_prompt=True` y `continue_final_message=True`?",
+      "question_en": "Why should `add_generation_prompt=True` and `continue_final_message=True` not be passed together?",
+      "options_es": [
+        "Una abre un mensaje nuevo y la otra quita el cierre del último; juntas dan error",
+        "Ambas dependen de un modelo con varios idiomas y chocan con los roles de mensaje",
+        "La primera solo funciona con la tokenización activada y la segunda sin ella",
+        "Las dos producen exactamente el mismo texto y la plantilla lo repetiría dos veces"
+      ],
+      "options_en": [
+        "One opens a new message and the other removes the last closing; together they fail",
+        "Both depend on a multilingual model, and they clash with the message roles in it",
+        "The first only works with tokenization switched on and the second with it switched off",
+        "Both produce exactly the same text and the template would repeat it twice over"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los dos parámetros piden cosas opuestas sobre el final del chat: empezar un mensaje frente a continuar el existente. Usarlos juntos devuelve un error.",
+      "explanation_en": "The two parameters ask for opposite things at the end of the chat: starting a message versus continuing the existing one. Using them together returns an error.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_006",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Al preprocesar un conjunto de datos de conversaciones con la plantilla para entrenar, ¿qué valor conviene usar en `add_generation_prompt` y por qué?",
+      "question_en": "When preprocessing a conversation dataset with the template for training, which value of `add_generation_prompt` is appropriate, and why?",
+      "options_es": [
+        "`False`, porque en entrenamiento la plantilla no admite tokens especiales de ningún tipo",
+        "`True`, porque el modelo debe aprender siempre a reconocer dónde empieza su respuesta",
+        "`True`, porque sin esas marcas la plantilla no puede procesar los ejemplos",
+        "`False`, porque las marcas que invitan a responder no aportan nada al entrenar"
+      ],
+      "options_en": [
+        "`False`, because during training the template accepts no special tokens of any kind",
+        "`True`, because the model must always learn where its own reply begins",
+        "`True`, because without those marks the template cannot process the examples",
+        "`False`, because the marks that invite a reply add nothing during training"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los ejemplos de entrenamiento ya contienen la respuesta del asistente completa, así que los tokens que solicitan una respuesta nueva sobran.",
+      "explanation_en": "Training examples already contain the full assistant reply, so the tokens that request a new reply are unnecessary.",
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+    },
+    {
+      "id": "q070702_007",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Una plantilla Jinja con sangrías y saltos de línea imprime espacios sobrantes en el texto final. ¿Cuál es el problema y cómo se corrige?",
+      "question_en": "A Jinja template with indentation and line breaks prints extra spaces in the final text. What is the problem and how is it fixed?",
+      "options_es": [
+        "Esos espacios no estaban en el entrenamiento y pueden perjudicar; se evitan con `-`",
+        "Los espacios encarecen el tokenizador; se evitan guardando la plantilla en otro fichero aparte",
+        "Los espacios hacen fallar el análisis de la plantilla; se evitan con una línea",
+        "Los espacios cambian el rol de cada mensaje; se evitan declarándola en el procesador"
+      ],
+      "options_en": [
+        "Those spaces were not in training and can hurt the model; avoid them by adding `-`",
+        "The spaces raise tokenizer cost; avoid them by storing the template in a separate file",
+        "The spaces make template parsing fail; avoid them by writing it all on one line, too",
+        "The spaces change each message role; avoid them by declaring it on the processor"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Jinja imprime el espacio en blanco alrededor de los bloques. Si el modelo no lo vio en el entrenamiento, el formato difiere y el rendimiento puede bajar; el guion lo recorta.",
+      "explanation_en": "Jinja prints whitespace around blocks. If the model never saw it in training, the format differs and quality may drop; the dash trims it.",
+      "source": "Writing a chat template — https://huggingface.co/docs/transformers/chat_templating_writing"
+    },
+    {
+      "id": "q070702_008",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Un repositorio tiene una plantilla en el campo `chat_template` de `tokenizer_config.json` y otra en `chat_template.jinja`. ¿Cuál se usa como plantilla `default` al cargar?",
+      "question_en": "A repository has one template in the `chat_template` field of `tokenizer_config.json` and another in `chat_template.jinja`. Which one becomes the `default` template on load?",
+      "options_es": [
+        "La de `chat_template.jinja`, porque los ficheros sueltos priman sobre la configuración",
+        "Una combinación de ambas, con las líneas del fichero añadidas tras las del campo",
+        "Ninguna, porque dos plantillas en el mismo repositorio impiden cargar el tokenizador",
+        "La del campo de `tokenizer_config.json`, porque la configuración se lee al final y manda"
+      ],
+      "options_en": [
+        "The one in `chat_template.jinja`, because standalone files take priority over the config",
+        "A merge of both, with the lines of the file appended after those of the field",
+        "Neither, because having two templates in one repository prevents the tokenizer from loading",
+        "The one in the `tokenizer_config.json` field, because the config is read last and prevails"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El cargador lee primero el campo de la configuración y después `chat_template.jinja`, que lo sobrescribe como plantilla `default`. El formato antiguo solo se mantiene para poder cargar.",
+      "explanation_en": "The loader reads the config field first and then `chat_template.jinja`, which overrides it as the `default` template. The old format is kept only so it can still be loaded.",
+      "source": "Writing a chat template — https://huggingface.co/docs/transformers/chat_templating_writing"
+    },
+    {
+      "id": "q070702_009",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "Se pasa una función de Python como herramienta a `apply_chat_template`. ¿Qué forma tiene la variable `tools` cuando la plantilla accede a ella?",
+      "question_en": "A Python function is passed as a tool to `apply_chat_template`. What form does the `tools` variable have when the template reads it?",
+      "options_es": [
+        "Una cadena de texto con la cabecera de la función escrita al estilo de Python",
+        "Un diccionario que asocia cada nombre de función con su objeto ejecutable",
+        "El código fuente de la función, que la plantilla debe analizar por su cuenta",
+        "Una lista de esquemas JSON, generados de forma automática desde la función"
+      ],
+      "options_en": [
+        "A text string with the function header written in Python style",
+        "A dictionary mapping each function name to its callable object",
+        "The function's source code, which the template must parse by itself",
+        "A list of JSON schemas, generated automatically from the function"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las funciones se convierten en esquemas JSON antes de llegar a la plantilla. Si el modelo se entrenó con otro formato, la plantilla debe reescribirlos ella misma.",
+      "explanation_en": "Functions are converted into JSON schemas before reaching the template. If the model was trained on another format, the template has to rewrite them itself.",
+      "source": "Writing a chat template — https://huggingface.co/docs/transformers/chat_templating_writing"
+    },
+    {
+      "id": "q070702_010",
+      "skill_id": "sk070702",
+      "type": "multiple_choice",
+      "question_es": "En una plantilla multimodal, ¿quién se ocupa de los datos concretos de imagen o vídeo?",
+      "question_en": "In a multimodal template, who deals with the actual image or video data?",
+      "options_es": [
+        "El procesador, cuando la plantilla ya se ha renderizado y ha dejado un token especial",
+        "El tokenizador de texto, que sustituye cada imagen por una descripción escrita en texto",
+        "El usuario, que debe expandir a mano cada marcador antes de llamar al modelo",
+        "La propia plantilla, que lee los píxeles y los convierte en texto al renderizar la imagen"
+      ],
+      "options_en": [
+        "The processor, after the template has been rendered and left a special token behind",
+        "The text tokenizer, which replaces each image with a written description",
+        "The user, who must manually expand each placeholder before calling the model",
+        "The template itself, which reads the pixels and turns them into text while rendering"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La plantilla solo emite un marcador especial por imagen o vídeo. El procesador lo expande después en la secuencia de tokens correspondiente.",
+      "explanation_en": "The template only emits one special marker per image or video. The processor expands it afterwards into the matching token sequence.",
+      "source": "Writing a chat template — https://huggingface.co/docs/transformers/chat_templating_writing"
+    },
+    {
+      "id": "q070703ex001",
+      "skill_id": "sk070703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `120 GB`.\n\n```python\nsizes = {\"float32\": 4, \"bfloat16\": 2, \"float16\": 2}\nbillions = 30\nprint(billions * sizes[___], \"GB\")\n```",
+      "question_en": "Fill in the blank so the program prints `120 GB`.\n\n```python\nsizes = {\"float32\": 4, \"bfloat16\": 2, \"float16\": 2}\nbillions = 30\nprint(billions * sizes[___], \"GB\")\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "120 GB",
+      "correct_answer_en": "120 GB",
+      "explanation_es": "La regla práctica es que cada parámetro en float32 ocupa 4 bytes, es decir, unos 4 GB por cada mil millones de parámetros. Con 30 mil millones salen 120 GB; en bfloat16 serían la mitad.",
+      "explanation_en": "The rule of thumb is that each float32 parameter takes 4 bytes, roughly 4 GB per billion parameters. With 30 billion that gives 120 GB; bfloat16 would need half of that.",
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070703ex002",
+      "skill_id": "sk070703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `8`.\n\n```python\ndef kv_values(seq, layers, heads, dim):\n    return 2 * seq * layers * heads * dim\n\nfull = kv_values(1000, 4, 8, 64)\nshared = kv_values(1000, 4, ___, 64)\nprint(full // shared)\n```",
+      "question_en": "Fill in the blank so the program prints `8`.\n\n```python\ndef kv_values(seq, layers, heads, dim):\n    return 2 * seq * layers * heads * dim\n\nfull = kv_values(1000, 4, 8, 64)\nshared = kv_values(1000, 4, ___, 64)\nprint(full // shared)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "Con atención de consulta múltiple se guarda un único par clave-valor compartido por todas las cabezas, así que el número de valores baja a la octava parte cuando había 8 cabezas.",
+      "explanation_en": "With multi-query attention a single key-value pair is shared by all heads, so the number of stored values drops to one eighth when there were 8 heads.",
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070703ex003",
+      "skill_id": "sk070703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[12, 5, 7] 24`.\n\n```python\ncached = 0\nfed = []\nfor new in [12, 5, 7]:\n    fed.append(___)\n    cached += new\nprint(fed, cached)\n```",
+      "question_en": "Fill in the blank so the program prints `[12, 5, 7] 24`.\n\n```python\ncached = 0\nfed = []\nfor new in [12, 5, 7]:\n    fed.append(___)\n    cached += new\nprint(fed, cached)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[12, 5, 7] 24",
+      "correct_answer_en": "[12, 5, 7] 24",
+      "explanation_es": "Gracias a la caché, en cada turno de chat solo se procesa el fragmento nuevo; el historial ya codificado se conserva. Por eso lo procesado coincide con cada mensaje nuevo, mientras que lo guardado acumula 24 tokens.",
+      "explanation_en": "Thanks to the cache, each chat turn processes only the new fragment; the already encoded history is kept. So what is fed equals each new message, while what is stored accumulates 24 tokens.",
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070703_001",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué se pueden guardar y reutilizar las claves y valores de posiciones anteriores durante la generación?",
+      "question_en": "Why can the keys and values of earlier positions be stored and reused during generation?",
+      "options_es": [
+        "Porque el modelo descarta la atención de los tokens previos y conserva solo la distribución final",
+        "Porque la caché guarda los logits de todo el vocabulario y evita ejecutar de nuevo las capas del modelo",
+        "Porque cada token solo atiende a posiciones previas, así que sus claves y valores no cambian después",
+        "Porque todas las posiciones comparten la misma clave y el mismo valor, y basta con guardar un único par"
+      ],
+      "options_en": [
+        "Because the model drops attention for tokens already generated and keeps only the final distribution",
+        "Because the cache stores the logits of the whole vocabulary and avoids running the model layers again",
+        "Because each token attends only to earlier positions, so their keys and values stay fixed afterwards",
+        "Because all positions share the same key and the same value, so storing a single pair is enough"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La máscara causal impide que un token dependa de los posteriores. Por eso las claves y valores de lo ya procesado son estables y se pueden guardar por capa para no recalcularlos.",
+      "explanation_en": "The causal mask stops a token from depending on later ones. So the keys and values of what has been processed are stable and can be stored per layer instead of recomputed.",
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization"
+    },
+    {
+      "id": "q070703_002",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "Un equipo deja una sola cabeza de clave-valor, pero ejecuta el modelo sin caché. ¿Qué pasa con el pico de memoria de un paso hacia delante?",
+      "question_en": "A team keeps a single key-value head but runs the model without a cache. What happens to the peak memory of a forward pass?",
+      "options_es": [
+        "Baja en proporción al número de cabezas, porque ya no se calcula ninguna matriz de puntuaciones por cabeza",
+        "Sube, porque la cabeza única debe atender a todas las consultas dentro de una sola matriz mucho mayor",
+        "Baja a la mitad, porque las claves y los valores pasan a almacenarse con menor precisión numérica",
+        "No cambia, porque cada cabeza conserva su propio vector de consulta y su propia matriz de puntuaciones"
+      ],
+      "options_en": [
+        "It drops in proportion to the number of heads, because no per-head score matrix is computed any more",
+        "It rises, because the single head must serve all queries inside one much larger score matrix",
+        "It halves, because the keys and values are now stored with lower numerical precision on the device",
+        "It stays the same, because each head keeps its own query vector and, with it, its own score matrix"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Reducir las cabezas de clave-valor solo ahorra memoria si hay caché. Sin ella, cada cabeza sigue teniendo una consulta propia y, por tanto, su propia matriz de puntuaciones.",
+      "explanation_en": "Cutting key-value heads only saves memory when a cache is used. Without one, each head still has its own query and therefore its own score matrix.",
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization"
+    },
+    {
+      "id": "q070703_003",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace la descarga (offloading) de la caché KV y qué cuesta?",
+      "question_en": "What does KV cache offloading do, and what does it cost?",
+      "options_es": [
+        "Reserva en la GPU un tamaño máximo fijo para la caché, con un desperdicio de posiciones enmascaradas",
+        "Comprime la caché de todas las capas a menos bits dentro de la GPU, con una pequeña pérdida de precisión",
+        "Deja en la GPU solo la caché de la capa activa y manda el resto a la CPU, con poca pérdida de velocidad",
+        "Borra las claves de las capas intermedias y las recalcula al final, con una pequeña pérdida de coherencia"
+      ],
+      "options_en": [
+        "It reserves a fixed maximum size for the cache on the GPU, at the cost of wasted masked positions",
+        "It compresses every layer's cache to fewer bits inside the GPU, at a small cost in accuracy for each token",
+        "It keeps only the active layer's cache on the GPU and sends the rest to the CPU, costing some speed",
+        "It deletes the keys of middle layers and recomputes them at the end, at a small cost in coherence"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La descarga mueve a la CPU la caché de todas las capas menos la que se está usando, y trae la siguiente por adelantado. Ahorra memoria de GPU, pero mover los datos resta algo de rendimiento.",
+      "explanation_en": "Offloading moves the cache of every layer except the one in use to the CPU and prefetches the next one. It saves GPU memory, but moving the data costs some throughput.",
+      "source": "Cache strategies — https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "id": "q070703_004",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "¿En qué carga de trabajo encaja peor una caché de tamaño fijo preasignada?",
+      "question_en": "In which workload does a pre-allocated fixed-size cache fit worst?",
+      "options_es": [
+        "Una mezcla de una secuencia muy larga con muchas cortas, porque el tamaño fijo se desperdicia en las cortas",
+        "Modelos con atención de ventana deslizante, porque la caché fija nunca puede alcanzar el tamaño de la ventana",
+        "Muchas secuencias de longitud casi igual, porque el tamaño fijo obliga a recompilar la decodificación en cada una",
+        "Una sola secuencia generada sin límite, porque el tamaño fijo se amplía solo con cada token nuevo"
+      ],
+      "options_en": [
+        "A mix of one very long sequence and many short ones, because the fixed size is wasted on the short ones",
+        "Models with sliding-window attention, because a fixed cache can never reach the size of the window",
+        "Many sequences of nearly equal length, because the fixed size forces decoding to be recompiled for each one",
+        "A single sequence generated without limit, because the fixed size grows by itself with each new token"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La caché fija reserva un tamaño máximo; con longitudes parecidas compensa y permite compilar, pero con una secuencia enorme y otras cortas se enmascaran muchas posiciones que no aportan.",
+      "explanation_en": "The fixed cache reserves a maximum size; with similar lengths it pays off and allows compilation, but with one huge sequence and several short ones many masked positions are wasted.",
+      "source": "Cache strategies — https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "id": "q070703_005",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "Un modelo trabaja con contextos cortos y la GPU tiene memoria de sobra. ¿Qué consecuencia puede tener activar la caché cuantizada?",
+      "question_en": "A model works with short contexts and the GPU has plenty of free memory. What can enabling the quantized cache lead to?",
+      "options_es": [
+        "Reduce la latencia de forma notable, porque las claves y valores cuantizados se leen más rápido en contextos cortos",
+        "Impide generar texto, porque la cuantización exige un contexto largo para poder inicializarse",
+        "Puede empeorar la latencia sin aportar un ahorro que haga falta, porque la memoria ya era suficiente",
+        "Hace que la caché deje de crecer, porque cuantizar fija su tamaño en el valor que tenía al empezar"
+      ],
+      "options_en": [
+        "It cuts latency noticeably, because quantized keys and values are read faster in short contexts",
+        "It prevents text generation, because quantization needs a long context in order to initialize",
+        "It can worsen latency without giving a saving that is needed, because memory was already enough",
+        "It stops the cache from growing, because quantizing pins its size at the value it had at the start"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuantizar cuesta cálculo extra. Si el contexto es corto y la memoria sobra, ese coste no se compensa, así que conviene buscar un equilibrio entre memoria y latencia.",
+      "explanation_en": "Quantizing costs extra computation. If the context is short and memory is plentiful, that cost is not repaid, so a balance between memory and latency should be sought.",
+      "source": "Cache strategies — https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "id": "q070703_006",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve retirar tokens de la caché durante una generación iterativa?",
+      "question_en": "What is the purpose of removing tokens from the cache during iterative generation?",
+      "options_es": [
+        "Se pueden retirar tokens de la caché para volver atrás cuando se rechaza una continuación candidata",
+        "Se pueden fusionar las cachés de dos conversaciones distintas en una sola para ahorrar memoria total",
+        "Se puede cambiar la longitud máxima del contexto del modelo sin tener que volver a cargar los pesos",
+        "Se puede reiniciar la caché de cada capa para que el modelo olvide por completo las instrucciones"
+      ],
+      "options_en": [
+        "Tokens can be removed from the cache to step back when a candidate continuation gets rejected",
+        "The caches of two separate conversations can be merged into a single one to save total memory",
+        "The maximum context length of the model can be changed without having to reload the weights",
+        "The cache of every layer can be reset so that the model fully forgets the earlier instructions"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Recortar la caché permite deshacer los últimos tokens guardados, por ejemplo cuando una continuación propuesta no se acepta, sin tener que volver a procesar todo desde el principio.",
+      "explanation_en": "Cropping the cache lets you undo the most recently stored tokens, for example when a proposed continuation is not accepted, without reprocessing everything from the start.",
+      "source": "Cache strategies — https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "id": "q070703_007",
+      "skill_id": "sk070703",
+      "type": "multiple_choice",
+      "question_es": "Una aplicación empieza cada petición con las mismas instrucciones largas. ¿Cómo ayuda rellenar antes una caché con ese prefijo?",
+      "question_en": "An application starts every request with the same long instructions. How does prefilling a cache with that prefix help?",
+      "options_es": [
+        "El prefijo se elimina del contexto de cada petición, así que el modelo deja de procesarlo por completo",
+        "Las claves y valores del prefijo se calculan una vez y se reutilizan en varias generaciones distintas",
+        "Cada petición recibe un modelo distinto ajustado al prefijo, que sustituye al original al generar",
+        "La caché se llena con las respuestas anteriores de cada usuario para repetirlas sin llamar al modelo"
+      ],
+      "options_en": [
+        "The prefix is removed from each request's context, so the model stops processing it altogether",
+        "The keys and values of the prefix are computed once and reused for several different generations",
+        "Each request gets a distinct model tuned to the prefix, which replaces the original when generating",
+        "The cache is filled with each user's earlier answers so they are repeated without calling the model"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El prefijo común se procesa una sola vez y su caché sirve de punto de partida para cada nueva secuencia, en lugar de recalcularlo en todas las peticiones.",
+      "explanation_en": "The common prefix is processed once and its cache serves as a starting point for each new sequence, instead of being recomputed for every request.",
+      "source": "Cache strategies — https://huggingface.co/docs/transformers/kv_cache"
+    },
+    {
+      "id": "q070704ex001",
+      "skill_id": "sk070704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `-19 11`.\n\n```python\nlo, hi = -1.8, 2.4\ns = (hi - lo) / 255\nz = -128 - round(lo / s)\nq = round(0.5 / s + ___)\nprint(z, q)\n```",
+      "question_en": "Fill in the blank so the program prints `-19 11`.\n\n```python\nlo, hi = -1.8, 2.4\ns = (hi - lo) / 255\nz = -128 - round(lo / s)\nq = round(0.5 / s + ___)\nprint(z, q)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-19 11",
+      "correct_answer_en": "-19 11",
+      "explanation_es": "En la cuantización afín, el valor se divide entre la escala y se desplaza con el punto cero. Aquí el punto cero vale -19 y 0,5 se convierte en el entero 11.",
+      "explanation_en": "In affine quantization, the value is divided by the scale and then shifted by the zero point. Here the zero point is -19 and 0.5 becomes the integer 11.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070704ex002",
+      "skill_id": "sk070704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `53 5 3`.\n\n```python\na, b = 5, 3\npacked = (b << ___) | a\nprint(packed, packed & 15, packed >> 4)\n```",
+      "question_en": "Fill in the blank so the program prints `53 5 3`.\n\n```python\na, b = 5, 3\npacked = (b << ___) | a\nprint(packed, packed & 15, packed >> 4)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "53 5 3",
+      "correct_answer_en": "53 5 3",
+      "explanation_es": "Dos valores de 4 bits caben en un byte: el primero ocupa los 4 bits bajos y el segundo los 4 altos, así que el segundo se desplaza 4 posiciones. Después se separan con una máscara y un desplazamiento.",
+      "explanation_en": "Two 4-bit values fit in one byte: the first takes the low 4 bits and the second the high 4 bits, so the second is shifted by 4 positions. A mask and a shift then separate them again.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070704ex003",
+      "skill_id": "sk070704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `1 3 6`.\n\n```python\nrows, cols, group = 3, 256, 128\nper_tensor = 1\nper_channel = rows\nper_group = rows * cols // ___\nprint(per_tensor, per_channel, per_group)\n```",
+      "question_en": "Fill in the blank so the program prints `1 3 6`.\n\n```python\nrows, cols, group = 3, 256, 128\nper_tensor = 1\nper_channel = rows\nper_group = rows * cols // ___\nprint(per_tensor, per_channel, per_group)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1 3 6",
+      "correct_answer_en": "1 3 6",
+      "explanation_es": "Por tensor hay una escala; por canal, una por fila; por grupo, una por cada bloque de valores consecutivos, es decir, el total de pesos dividido entre el tamaño del grupo.",
+      "explanation_en": "Per-tensor has one scale; per-channel has one per row; per-group has one for each block of consecutive values, which is the total weight count divided by the group size.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070704ex004",
+      "skill_id": "sk070704",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nparams = 8_000_000_000\nfor bits in (16, 8, 4):\n    print(params * bits // ___ // 10**9)\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nparams = 8_000_000_000\nfor bits in (16, 8, 4):\n    print(params * bits // ___ // 10**9)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "16\n8\n4",
+      "correct_answer_en": "16\n8\n4",
+      "explanation_es": "Para pasar de bits a bytes se divide entre 8. Con 16 bits son 2 bytes por parámetro (16 GB para 8 mil millones), y cada reducción de bits reduce la memoria en proporción.",
+      "explanation_en": "Converting bits to bytes means dividing by 8. At 16 bits that is 2 bytes per parameter (16 GB for 8 billion), and each cut in bit width shrinks memory proportionally.",
+      "source": "Overview — https://huggingface.co/docs/transformers/quantization/overview",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070704_001",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "Un modelo genera un token por paso y guarda solo los pesos en 4 bits. ¿Por qué ese esquema puede acelerar la generación aunque deba descuantizar los pesos?",
+      "question_en": "A model generates one token per step and stores only its weights in 4 bits. Why can this scheme speed up generation even though the weights must be dequantized?",
+      "options_es": [
+        "La multiplicación de matrices corre directamente sobre enteros de 4 bits, de modo que no hace falta descuantizar nada.",
+        "La descuantización elimina por completo el cálculo de la matmul y deja solo lecturas desde la caché.",
+        "Las activaciones también se cuantizan y el hardware las procesa de una sola vez en lotes de gran tamaño.",
+        "Cada paso pasa casi todo el tiempo leyendo pesos de memoria, y los de 4 bits mueven menos datos que los de bf16."
+      ],
+      "options_en": [
+        "The matrix multiplication runs directly on 4-bit integers, so there is no need to dequantize anything.",
+        "Dequantization removes the matmul computation entirely and leaves only reads from the on-chip cache.",
+        "The activations are quantized too, and the hardware processes them in a single pass over large batches.",
+        "Each step mostly waits on reading weights from memory, and 4-bit weights move less data than bf16 ones."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Al generar token a token el modelo está limitado por memoria: leer pesos domina el tiempo. Leer una cuarta parte de los datos puede compensar el coste extra de descuantizar.",
+      "explanation_en": "When generating token by token the model is memory-bound: reading weights dominates the time. Reading a quarter of the data can outweigh the extra cost of dequantizing.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide"
+    },
+    {
+      "id": "q070704_002",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "¿Cómo logra el entrenamiento consciente de la cuantización (QAT) que el modelo tolere el error de redondeo?",
+      "question_en": "How does quantization-aware training (QAT) make a model tolerate rounding error?",
+      "options_es": [
+        "Cuantiza los pesos una sola vez al terminar el entrenamiento, usando un conjunto pequeño de datos de calibración.",
+        "Simula el redondeo en la pasada hacia delante y los gradientes actualizan los pesos de precisión completa.",
+        "Sustituye la retropropagación por un ajuste de columnas que compensa el error de cada capa.",
+        "Congela los pesos como enteros desde la primera iteración y entrena únicamente los factores de escala."
+      ],
+      "options_en": [
+        "It quantizes the weights once after training ends, using a small set of calibration data.",
+        "It simulates rounding in the forward pass while gradients update the full-precision weights.",
+        "It drops backpropagation in favor of a column-by-column tweak that offsets each layer's error.",
+        "It freezes the weights as integers from the first iteration and trains only the scale factors."
+      ],
+      "correct_index": 1,
+      "explanation_es": "En QAT la cuantización se simula durante el entrenamiento, y las actualizaciones se aplican a los pesos de precisión completa, por lo que el modelo aprende a convivir con el redondeo.",
+      "explanation_en": "In QAT, rounding is simulated while training runs and the optimizer updates the full-precision copies, so the model learns to tolerate that rounding.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide"
+    },
+    {
+      "id": "q070704_003",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace AWQ para proteger la precisión al redondear los pesos?",
+      "question_en": "What does AWQ do to protect accuracy when rounding weights?",
+      "options_es": [
+        "Cuantiza cada capa columna por columna y ajusta las columnas restantes para compensar el error.",
+        "Detecta los canales de pesos con las mayores activaciones y los amplía antes de redondearlos.",
+        "Entrena el modelo con el redondeo simulado para que los pesos aprendan a tolerar su error.",
+        "Aplica una única escala al tensor completo para que todos los canales compartan el mismo rango."
+      ],
+      "options_en": [
+        "It quantizes each layer column by column and adjusts the remaining columns to offset the error.",
+        "It spots weight channels whose inputs are largest and amplifies them before they are rounded.",
+        "It trains the model with simulated rounding so that the weights learn to tolerate its error.",
+        "It applies a single scale to the whole tensor so every channel shares the same range."
+      ],
+      "correct_index": 1,
+      "explanation_es": "AWQ usa los datos de calibración para ver qué canales tienen las activaciones más fuertes y los refuerza antes del redondeo. Ajustar columnas es GPTQ y simular el redondeo durante el entrenamiento es QAT.",
+      "explanation_en": "AWQ uses calibration data to see which channels have the strongest activations and boosts them ahead of rounding. Column adjustment is GPTQ, and simulated rounding during training is QAT.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide"
+    },
+    {
+      "id": "q070704_004",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "En PEFT, ¿por qué fusionar un adaptador con pesos cuantizados y luego separarlo puede no devolver los pesos cuantizados originales?",
+      "question_en": "In PEFT, why can merging an adapter into quantized weights and then unmerging it fail to return the original quantized weights?",
+      "options_es": [
+        "La fusión cambia la capa a bf16 de forma permanente, y la separación no puede deshacer ese cambio de tipo.",
+        "La separación solo restaura la mitad de las filas de cada matriz, porque el adaptador es de rango bajo.",
+        "La fusión descuantiza la base, suma el adaptador y vuelve a cuantizar, y cada ciclo puede acumular error de redondeo.",
+        "La fusión sobrescribe el checkpoint guardado en disco, así que los pesos originales dejan de existir en cualquier lugar."
+      ],
+      "options_en": [
+        "Merging switches the layer to bf16 permanently, and unmerging cannot undo that change of type.",
+        "Unmerging restores only half the rows of each matrix, because the adapter is a low-rank update.",
+        "Merging dequantizes, adds the adapter and requantizes, so each cycle can accumulate rounding error.",
+        "Merging overwrites the checkpoint saved on disk, so the original weights no longer exist anywhere at all."
+      ],
+      "correct_index": 2,
+      "explanation_es": "La fusión pasa por descuantizar y recuantizar; la operación inversa hace lo mismo al revés, por lo que no recupera exactamente los valores cuantizados. Para recuperarlos hay que recargar el modelo base.",
+      "explanation_en": "Merging dequantizes and requantizes the weights; unmerging repeats that round trip, so it cannot return the exact quantized values. Reload the base model to get them back.",
+      "source": "Quantization — https://huggingface.co/docs/peft/developer_guides/quantization"
+    },
+    {
+      "id": "q070704_005",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja ofrece el esquema de escalas de NVFP4 frente al de MXFP4?",
+      "question_en": "What advantage does the NVFP4 scale scheme offer over the MXFP4 one?",
+      "options_es": [
+        "No necesita ninguna escala por bloque, porque sus valores ya llegan normalizados.",
+        "Usa bloques más grandes que MXFP4, de modo que se almacenan menos escalas en total.",
+        "Sus escalas son potencias de dos, así que aplicarlas solo desplaza el exponente y es más barato.",
+        "Sus escalas FP8 pueden caer entre potencias de dos, lo que conserva más precisión."
+      ],
+      "options_en": [
+        "It needs no per-block scale at all, because its values already arrive normalized.",
+        "It uses larger blocks than MXFP4, so fewer scales are stored in total.",
+        "Its scales are powers of two, so applying them only shifts the exponent and is cheaper.",
+        "Its FP8 scales can land between powers of two, which preserves more accuracy."
+      ],
+      "correct_index": 3,
+      "explanation_es": "MXFP4 usa escalas de potencia de dos, baratas pero poco flexibles. NVFP4 usa bloques más pequeños y escalas FP8 que admiten valores intermedios.",
+      "explanation_en": "MXFP4 uses power-of-two scales, which are cheap but inflexible. NVFP4 uses smaller blocks and FP8 scales that allow in-between values.",
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide"
+    },
+    {
+      "id": "q070704_006",
+      "skill_id": "sk070704",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué PEFT permite entrenar un modelo ya cuantizado, algo que normalmente se evita?",
+      "question_en": "Why does PEFT make it possible to train an already quantized model, something normally avoided?",
+      "options_es": [
+        "La cuantización con bitsandbytes ya trae gradientes estables que hacen innecesario el adaptador.",
+        "Fusiona los pesos cuantizados con el adaptador en cada paso para poder actualizarlos directamente.",
+        "Devuelve los pesos a precisión completa antes de cada paso y los vuelve a cuantizar después.",
+        "Solo añade parámetros entrenables nuevos, así que los pesos de baja precisión no se entrenan."
+      ],
+      "options_en": [
+        "Quantization with bitsandbytes already brings stable gradients that make the adapter unnecessary.",
+        "It merges the quantized weights with the adapter at every step so they can be updated directly.",
+        "It returns the weights to full precision before every step and requantizes them afterward.",
+        "It only adds new trainable parameters, so the low-precision weights never have to be trained."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Entrenar pesos de baja precisión puede ser inestable. Con un adaptador, solo se entrenan los parámetros extra y la base cuantizada queda como está; así se puede afinar incluso un modelo grande en una sola GPU.",
+      "explanation_en": "Training low-precision weights can be unstable. With an adapter, only the extra parameters are trained and the quantized base stays as it is, which lets you fine-tune even a large model on a single GPU.",
+      "source": "Quantization — https://huggingface.co/docs/peft/developer_guides/quantization"
+    }
+  ]
+}
