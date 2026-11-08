@@ -1,0 +1,425 @@
+{
+ "nuevas": [
+  {
+   "id": "sk190105",
+   "modulo": "mod1901",
+   "es": "Variables de entrada, salidas y locals",
+   "en": "Input variables, outputs and locals",
+   "tf": [
+    "language/values/variables",
+    "language/values/outputs",
+    "language/values/locals"
+   ],
+   "gh": [],
+   "k8s": [],
+   "leccion": "les19021",
+   "lang": "text"
+  },
+  {
+   "id": "sk190106",
+   "modulo": "mod1901",
+   "es": "Meta-argumentos: count, for_each, depends_on y lifecycle",
+   "en": "Meta-arguments: count, for_each, depends_on and lifecycle",
+   "tf": [
+    "language/meta-arguments/count",
+    "language/meta-arguments/for_each",
+    "language/meta-arguments/depends_on",
+    "language/meta-arguments/lifecycle"
+   ],
+   "gh": [],
+   "k8s": [],
+   "leccion": "les19022",
+   "lang": "text"
+  },
+  {
+   "id": "sk190107",
+   "modulo": "mod1901",
+   "es": "Expresiones, funciones y bloques dinámicos",
+   "en": "Expressions, functions and dynamic blocks",
+   "tf": [
+    "language/expressions/conditionals",
+    "language/expressions/for",
+    "language/expressions/dynamic-blocks",
+    "language/expressions/function-calls",
+    "language/expressions/splat"
+   ],
+   "gh": [],
+   "k8s": [],
+   "leccion": "les19023",
+   "lang": "text"
+  },
+  {
+   "id": "sk190205",
+   "modulo": "mod1902",
+   "es": "Importar recursos y refactorizar con bloques moved",
+   "en": "Importing resources and refactoring with moved blocks",
+   "tf": [
+    "language/import",
+    "language/modules/develop/refactoring"
+   ],
+   "gh": [],
+   "k8s": [],
+   "leccion": "les19024",
+   "lang": "text"
+  },
+  {
+   "id": "sk190206",
+   "modulo": "mod1902",
+   "es": "Validar y probar configuraciones de Terraform",
+   "en": "Validating and testing Terraform configurations",
+   "tf": [
+    "cli/commands/validate",
+    "cli/commands/fmt",
+    "cli/commands/plan",
+    "language/tests"
+   ],
+   "gh": [],
+   "k8s": [],
+   "leccion": "les19025",
+   "lang": "text"
+  },
+  {
+   "id": "sk190305",
+   "modulo": "mod1903",
+   "es": "Estrategias de ramas y GitHub flow",
+   "en": "Branching strategies and GitHub flow",
+   "tf": [],
+   "gh": [
+    "content/get-started/using-github/github-flow.md",
+    "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md"
+   ],
+   "k8s": [],
+   "leccion": "les19026",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190306",
+   "modulo": "mod1903",
+   "es": "Puertas de calidad y ramas protegidas",
+   "en": "Quality gates and protected branches",
+   "tf": [],
+   "gh": [
+    "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches.md",
+    "content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+    "content/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs.md"
+   ],
+   "k8s": [],
+   "leccion": "les19027",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190405",
+   "modulo": "mod1904",
+   "es": "Matrices, caché y artefactos en GitHub Actions",
+   "en": "Matrix builds, caching and artifacts in GitHub Actions",
+   "tf": [],
+   "gh": [
+    "content/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations.md",
+    "content/actions/concepts/workflows-and-actions/dependency-caching.md",
+    "content/actions/concepts/workflows-and-actions/workflow-artifacts.md"
+   ],
+   "k8s": [],
+   "leccion": "les19028",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190406",
+   "modulo": "mod1904",
+   "es": "Entornos, protección de despliegues y OIDC",
+   "en": "Environments, deployment protection and OIDC",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/workflows-and-actions/deployment-environments.md",
+    "content/actions/concepts/security/openid-connect.md",
+    "content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md"
+   ],
+   "k8s": [],
+   "leccion": "les19029",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190407",
+   "modulo": "mod1904",
+   "es": "Contextos, expresiones y ejecución condicional",
+   "en": "Contexts, expressions and conditional execution",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/workflows-and-actions/contexts.md",
+    "content/actions/concepts/workflows-and-actions/expressions.md",
+    "content/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs.md",
+    "content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md"
+   ],
+   "k8s": [],
+   "leccion": "les19030",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190505",
+   "modulo": "mod1905",
+   "es": "Construir y publicar imágenes de contenedor en CI/CD",
+   "en": "Building and publishing container images in CI/CD",
+   "tf": [],
+   "gh": [
+    "content/actions/tutorials/publish-packages/publish-docker-images.md",
+    "content/actions/tutorials/use-containerized-services/use-docker-service-containers.md"
+   ],
+   "k8s": [],
+   "leccion": "les19031",
+   "lang": "yaml"
+  },
+  {
+   "id": "sk190506",
+   "modulo": "mod1905",
+   "es": "Atestaciones de artefactos y seguridad de la cadena de suministro",
+   "en": "Artifact attestations and supply chain security",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/security/artifact-attestations.md",
+    "content/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations.md",
+    "content/actions/how-tos/secure-your-work/use-artifact-attestations/enforce-artifact-attestations.md"
+   ],
+   "k8s": [],
+   "leccion": "les19032",
+   "lang": "yaml"
+  }
+ ],
+ "terminos_existentes": [
+  {
+   "id": "sk190101",
+   "modulo": "mod1901",
+   "es": "Fundamentos y configuración inicial de Terraform",
+   "en": "Terraform Basics and Initial Setup",
+   "tf": [
+    "cli/commands/init",
+    "cli/commands/plan",
+    "cli/commands/apply"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190102",
+   "modulo": "mod1901",
+   "es": "Sintaxis HCL",
+   "en": "HCL Syntax and Language Fundamentals",
+   "tf": [
+    "language/syntax/configuration"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190103",
+   "modulo": "mod1901",
+   "es": "Gestión del estado",
+   "en": "State Management and State Files",
+   "tf": [
+    "language/state"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190104",
+   "modulo": "mod1901",
+   "es": "Proveedores",
+   "en": "Providers and Provider Configuration",
+   "tf": [
+    "language/providers/configuration",
+    "language/providers/requirements"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190201",
+   "modulo": "mod1902",
+   "es": "Módulos y reutilización",
+   "en": "Terraform Modules and Code Reusability",
+   "tf": [
+    "language/modules",
+    "language/modules/develop"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190202",
+   "modulo": "mod1902",
+   "es": "Workspaces",
+   "en": "Workspaces and Environment Isolation",
+   "tf": [
+    "cli/workspaces"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190203",
+   "modulo": "mod1902",
+   "es": "Backends remotos",
+   "en": "Remote Backends and State Synchronization",
+   "tf": [
+    "language/backend",
+    "language/state/backends"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190204",
+   "modulo": "mod1902",
+   "es": "Detección de deriva",
+   "en": "Drift Detection and State Reconciliation",
+   "tf": [
+    "cli/commands/refresh",
+    "cli/commands/plan"
+   ],
+   "gh": [],
+   "k8s": []
+  },
+  {
+   "id": "sk190301",
+   "modulo": "mod1903",
+   "es": "Arquitectura de pipelines y etapas",
+   "en": "Pipeline Architecture and Stages",
+   "tf": [],
+   "gh": [
+    "content/actions/get-started/understand-github-actions.md",
+    "content/actions/concepts/workflows-and-actions/workflows.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190302",
+   "modulo": "mod1903",
+   "es": "Artefactos de compilación",
+   "en": "Build Artifacts and Artifact Management",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/workflows-and-actions/workflow-artifacts.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190303",
+   "modulo": "mod1903",
+   "es": "Configuración de entornos y promoción",
+   "en": "Environment Configuration and Promotion",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/workflows-and-actions/deployment-environments.md",
+    "content/actions/reference/workflows-and-actions/deployments-and-environments.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190304",
+   "modulo": "mod1903",
+   "es": "Herramientas de compilación",
+   "en": "Build Tools and Build Systems",
+   "tf": [],
+   "gh": [
+    "content/actions/tutorials/build-and-test-code/nodejs.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190401",
+   "modulo": "mod1904",
+   "es": "Sintaxis de workflows y disparadores",
+   "en": "Workflow Syntax and Triggers",
+   "tf": [],
+   "gh": [
+    "content/actions/reference/workflows-and-actions/workflow-syntax.md",
+    "content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190402",
+   "modulo": "mod1904",
+   "es": "Marketplace y acciones reutilizables",
+   "en": "Actions Marketplace and Reusable Actions",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/workflows-and-actions/reusing-workflow-configurations.md",
+    "content/actions/concepts/workflows-and-actions/custom-actions.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190403",
+   "modulo": "mod1904",
+   "es": "Runners y runners autoalojados",
+   "en": "Runners and Self-Hosted Runners",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/runners/github-hosted-runners.md",
+    "content/actions/concepts/runners/self-hosted-runners.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190404",
+   "modulo": "mod1904",
+   "es": "Secretos y variables de entorno",
+   "en": "Secrets and Environment Variables",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/security/secrets.md",
+    "content/actions/concepts/workflows-and-actions/variables.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190501",
+   "modulo": "mod1905",
+   "es": "Estrategias de despliegue y blue-green",
+   "en": "Deployment Strategies and Blue-Green Deployments",
+   "tf": [],
+   "gh": [
+    "content/actions/get-started/continuous-deployment.md",
+    "content/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190502",
+   "modulo": "mod1905",
+   "es": "GitOps e infraestructura declarativa",
+   "en": "GitOps and Declarative Infrastructure",
+   "tf": [],
+   "gh": [],
+   "k8s": [
+    "content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md"
+   ]
+  },
+  {
+   "id": "sk190503",
+   "modulo": "mod1905",
+   "es": "Monitorización y observabilidad de CI/CD",
+   "en": "CI/CD Monitoring and Observability",
+   "tf": [],
+   "gh": [
+    "content/actions/how-tos/monitor-workflows/use-workflow-run-logs.md",
+    "content/actions/concepts/workflows-and-actions/notifications-for-workflow-runs.md",
+    "content/actions/concepts/metrics.md"
+   ],
+   "k8s": []
+  },
+  {
+   "id": "sk190504",
+   "modulo": "mod1905",
+   "es": "Escaneo de seguridad y cumplimiento",
+   "en": "Security Scanning and Compliance",
+   "tf": [],
+   "gh": [
+    "content/actions/concepts/security/script-injections.md",
+    "content/actions/concepts/security/secrets.md",
+    "content/actions/concepts/security/github_token.md"
+   ],
+   "k8s": []
+  }
+ ]
+}
