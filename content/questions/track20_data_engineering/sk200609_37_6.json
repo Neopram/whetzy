@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200609_001",
+      "skill_id": "sk200609",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline define `TopologicalSorter({\"report\": {\"sales\", \"users\"}})`. ¿Qué expresa esa entrada del diccionario?",
+      "question_en": "A pipeline defines `TopologicalSorter({\"report\": {\"sales\", \"users\"}})`. What does that dictionary entry express?",
+      "options_es": [
+        "sales y users son predecesores y se ejecutan antes de report",
+        "sales y users son sucesores y se ejecutan después de report",
+        "sales y users son copias de report y se fusionan con esa tarea",
+        "sales y users son opcionales y report no depende de ellos dos"
+      ],
+      "options_en": [
+        "sales and users are predecessors and run before report",
+        "sales and users are successors and run after report",
+        "sales and users are copies of report and get merged into that task",
+        "sales and users are optional and report does not depend on them"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las claves son los nodos y los valores son los predecesores de cada nodo, es decir, las tareas que deben terminar antes. Leerlo al revés, como si los valores fueran lo que viene después, es el error típico del principiante.",
+      "explanation_en": "The keys are the nodes and the values are the predecessors of each node, meaning the tasks that must finish first. Reading it backwards, as if the values were what comes next, is the typical beginner mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "graphlib",
+        "dag",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "q200609_002",
+      "skill_id": "sk200609",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un job recorre sus tareas con `static_order()`. ¿Qué dos métodos no debe llamar el propio código del job?",
+      "question_en": "A job walks its tasks with `static_order()`. Which two methods should the job's own code not call?",
+      "options_es": [
+        "get_ready() y done(), porque solo sirven con hilos aparte",
+        "prepare() y done(), porque static_order() ya se ocupa de ambos",
+        "add() y prepare(), porque el grafo queda cerrado de antemano y no cambia",
+        "add() y is_active(), porque static_order() los sustituye"
+      ],
+      "options_en": [
+        "get_ready() and done(), because they only work with extra threads",
+        "prepare() and done(), because static_order() already handles both",
+        "add() and prepare(), because the graph is closed beforehand",
+        "add() and is_active(), because static_order() replaces them"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "static_order() equivale a llamar internamente a prepare(), recorrer las tandas y marcar cada una con done(), así que repetir esas llamadas a mano rompe el recorrido. add() sigue siendo válido antes de empezar, por eso no es la pareja correcta.",
+      "explanation_en": "static_order() is equivalent to calling prepare() internally, walking the batches and marking each one with done(), so repeating those calls by hand breaks the walk. add() remains valid before starting, which is why it is not the right pair.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "graphlib",
+        "static_order",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "q200609_003",
+      "skill_id": "sk200609",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "El grafo de tareas de un pipeline contiene un ciclo y `prepare()` lanza `CycleError`. ¿Qué cláusula `except` captura también ese error?",
+      "question_en": "A pipeline's task graph contains a cycle and `prepare()` raises `CycleError`. Which `except` clause also catches that error?",
+      "options_es": [
+        "except KeyError",
+        "except RuntimeError",
+        "except TypeError",
+        "except ValueError"
+      ],
+      "options_en": [
+        "except KeyError",
+        "except RuntimeError",
+        "except TypeError",
+        "except ValueError"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "CycleError es una subclase de ValueError, así que un `except ValueError` también la atrapa. RuntimeError suena razonable para un fallo de ejecución, pero no está en su jerarquía.",
+      "explanation_en": "CycleError is a subclass of ValueError, so an `except ValueError` catches it too. RuntimeError sounds reasonable for an execution failure, but it is not in its hierarchy.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "graphlib",
+        "cycleerror",
+        "excepciones"
+      ]
+    },
+    {
+      "id": "q200609_004",
+      "skill_id": "sk200609",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Se captura el fallo con `except CycleError as e`. ¿Cómo se obtiene el ciclo detectado para mostrarlo en el aviso?",
+      "question_en": "The failure is caught with `except CycleError as e`. How do you get the detected cycle to show it in the alert?",
+      "options_es": [
+        "e.cycle, una lista que empieza y termina en el mismo nodo",
+        "e.args[1], un conjunto en el que cada nodo del ciclo aparece una vez",
+        "e.args[0], un conjunto con los nodos que bloquean el orden de ejecución",
+        "e.args[1], una lista cuyo primer y último nodo del ciclo coinciden"
+      ],
+      "options_en": [
+        "e.cycle, a list that starts and ends at the same node",
+        "e.args[1], a set in which each node of the cycle appears once",
+        "e.args[0], a set with the nodes that block the execution order",
+        "e.args[1], a list whose first and last node of the cycle match"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El ciclo está en el segundo elemento de args y es una lista de nodos donde el primero y el último son el mismo, para dejar claro que es cíclico. Un conjunto perdería ese orden y no repetiría el nodo inicial.",
+      "explanation_en": "The cycle is in the second element of args and is a list of nodes where the first and last are the same, to make clear it is cyclic. A set would lose that order and would not repeat the starting node.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "graphlib",
+        "cycleerror",
+        "args"
+      ]
+    },
+    {
+      "id": "q200609_005",
+      "skill_id": "sk200609",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: si se llama a `add()` varias veces con el mismo nodo, sus dependencias finales son la unión de todas las pasadas.",
+      "question_en": "True or false: if `add()` is called several times with the same node, its final dependencies are the union of all those passed in.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Cada llamada suma predecesores a los que el nodo ya tenía, y no sustituye la lista anterior; así se puede construir el grafo por tramos.",
+      "explanation_en": "True. Each call adds predecessors to those the node already had and does not replace the earlier list, so the graph can be built in pieces.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "graphlib",
+        "add",
+        "dependencias"
+      ]
+    },
+    {
+      "id": "q200609_006",
+      "skill_id": "sk200609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la primera tanda de tareas listas, `['extract', 'rates']`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"load\": {\"extract\", \"rates\"}}\nts = TopologicalSorter(graph)\nts.___()\nprint(sorted(ts.get_ready()))\n```",
+      "question_en": "Fill in the blank so the program prints the first batch of ready tasks, `['extract', 'rates']`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"load\": {\"extract\", \"rates\"}}\nts = TopologicalSorter(graph)\nts.___()\nprint(sorted(ts.get_ready()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['extract', 'rates']",
+      "correct_answer_en": "['extract', 'rates']",
+      "explanation_es": "get_ready() lanza ValueError si antes no se llamó a prepare(), que además cierra el grafo y revisa ciclos. Sin esa llamada, el programa fallaría en vez de listar las tareas sin predecesores.",
+      "explanation_en": "get_ready() raises ValueError if prepare() was not called first, and prepare() also closes the graph and checks for cycles. Without it, the program would fail instead of listing the tasks with no predecessors.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "graphlib",
+        "prepare",
+        "get_ready"
+      ]
+    },
+    {
+      "id": "q200609_007",
+      "skill_id": "sk200609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima las tareas que quedan listas después de terminar la primera tanda, `['audit', 'clean']`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"clean\": {\"extract\"}, \"load\": {\"clean\"}, \"audit\": {\"extract\"}}\nts = TopologicalSorter(graph)\nts.prepare()\nfirst = ts.get_ready()\nts.___(*first)\nprint(sorted(ts.get_ready()))\n```",
+      "question_en": "Fill in the blank so the program prints the tasks that become ready after the first batch finishes, `['audit', 'clean']`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"clean\": {\"extract\"}, \"load\": {\"clean\"}, \"audit\": {\"extract\"}}\nts = TopologicalSorter(graph)\nts.prepare()\nfirst = ts.get_ready()\nts.___(*first)\nprint(sorted(ts.get_ready()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['audit', 'clean']",
+      "correct_answer_en": "['audit', 'clean']",
+      "explanation_es": "done() marca como procesados los nodos entregados por get_ready() y desbloquea a sus sucesores. Sin esa llamada, get_ready() devolvería una tupla vacía porque extract seguiría sin terminar.",
+      "explanation_en": "done() marks the nodes returned by get_ready() as processed and unblocks their successors. Without that call, get_ready() would return an empty tuple because extract would still count as unfinished.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "graphlib",
+        "done",
+        "get_ready"
+      ]
+    },
+    {
+      "id": "q200609_008",
+      "skill_id": "sk200609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Este grafo de tareas tiene un ciclo entre c y d, y prepare() lo detecta. Completa el hueco para que el programa imprima la tanda que aún se puede obtener, `cycle` y después `('a',) True`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"b\": {\"a\"}, \"c\": {\"b\", \"d\"}, \"d\": {\"c\"}}\nts = TopologicalSorter(graph)\ntry:\n    ts.prepare()\nexcept ValueError:\n    print(\"cycle\")\nprint(ts.___(), ts.is_active())\n```",
+      "question_en": "This task graph has a cycle between c and d, and prepare() detects it. Fill in the blank so the program prints the batch that can still be obtained, `cycle` and then `('a',) True`:\n\n```python\nfrom graphlib import TopologicalSorter\n\ngraph = {\"b\": {\"a\"}, \"c\": {\"b\", \"d\"}, \"d\": {\"c\"}}\nts = TopologicalSorter(graph)\ntry:\n    ts.prepare()\nexcept ValueError:\n    print(\"cycle\")\nprint(ts.___(), ts.is_active())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "cycle\n('a',) True",
+      "correct_answer_en": "cycle\n('a',) True",
+      "explanation_es": "Aunque prepare() detecte el ciclo, get_ready() sigue entregando los nodos que el ciclo no bloquea, aquí solo a. Llamar a is_active() en ese hueco imprimiría True dos veces y no mostraría la tanda lista.",
+      "explanation_en": "Even though prepare() detects the cycle, get_ready() keeps returning the nodes the cycle does not block, here only a. Calling is_active() in that slot would print True twice and would not show the ready batch.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 110000,
+      "tags": [
+        "graphlib",
+        "get_ready",
+        "ciclos"
+      ]
+    },
+    {
+      "id": "q200609_009",
+      "skill_id": "sk200609",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom graphlib import TopologicalSorter\n\na = TopologicalSorter()\na.add(3, 2, 1)\na.add(1, 0)\nb = TopologicalSorter()\nb.add(1, 0)\nb.add(3, 2, 1)\nprint([*a.static_order()], [*b.static_order()])\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom graphlib import TopologicalSorter\n\na = TopologicalSorter()\na.add(3, 2, 1)\na.add(1, 0)\nb = TopologicalSorter()\nb.add(1, 0)\nb.add(3, 2, 1)\nprint([*a.static_order()], [*b.static_order()])\n```",
+      "options_es": [
+        "[0, 2, 1, 3] [2, 0, 1, 3]",
+        "[0, 2, 1, 3] [0, 2, 1, 3]",
+        "[2, 0, 1, 3] [0, 2, 1, 3]",
+        "[2, 0, 1, 3] [2, 0, 1, 3]"
+      ],
+      "options_en": [
+        "[0, 2, 1, 3] [2, 0, 1, 3]",
+        "[0, 2, 1, 3] [0, 2, 1, 3]",
+        "[2, 0, 1, 3] [0, 2, 1, 3]",
+        "[2, 0, 1, 3] [2, 0, 1, 3]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los nodos 0 y 2 están en el mismo nivel y salen en la misma tanda, así que su orden depende del orden en que se insertaron. En a se añadió primero el 2 y en b el 0, por eso difieren, aunque ambos órdenes son válidos.",
+      "explanation_en": "Nodes 0 and 2 sit at the same level and come out in the same batch, so their order depends on the order they were inserted. In a the 2 was added first and in b the 0, so they differ, although both orders are valid.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "graphlib",
+        "static_order",
+        "orden"
+      ]
+    },
+    {
+      "id": "q200609_010",
+      "skill_id": "sk200609",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si un nodo que no se había dado antes aparece entre los predecesores de otro, se añade automáticamente al ___ sin predecesores propios.",
+      "question_en": "If a node that was not provided before appears among another node's predecessors, it is automatically added to the ___ with no predecessors of its own.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "grafo",
+      "correct_answer_en": "graph",
+      "explanation_es": "Ese nodo entra solo en el grafo como una tarea sin dependencias, así que puede salir en la primera tanda. No hace falta registrarlo antes con add(), y no hereda los predecesores de la tarea que lo menciona.",
+      "explanation_en": "That node enters the graph on its own as a task with no dependencies, so it can come out in the first batch. It does not need to be registered earlier with add(), and it does not inherit the predecessors of the task that mentions it.",
+      "source": "Python Docs — https://docs.python.org/3/library/graphlib.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "graphlib",
+        "add",
+        "nodos"
+      ]
+    }
+  ]
+}

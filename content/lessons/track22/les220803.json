@@ -1,0 +1,23 @@
+{
+  "id": "les220803",
+  "skill_id": "sk220803",
+  "title_es": "Peering, VPN Gateway y ExpressRoute: conectar redes",
+  "title_en": "Peering, VPN Gateway and ExpressRoute: connecting networks",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/design",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-active-active-gateways",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings",
+    "https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute"
+  ],
+  "body_es": "Azure ofrece tres piezas para conectar redes. El peering de redes virtuales une dos VNets por la red troncal de Microsoft, sin internet público, gateways ni cifrado, y vale tanto en la misma región como entre regiones. En un diseño hub-and-spoke, el hub aloja un NVA o un gateway y las spokes hacen peering con él. Con gateway transit, una spoke usa el gateway del hub, pero entonces no puede tener uno propio: una red virtual solo admite un gateway.\n\nVPN Gateway cifra el tráfico con IPsec/IKE. Site-to-site conecta un dispositivo local con IP pública; point-to-site conecta equipos individuales sin ese requisito. El modo activo-activo crea dos túneles, uno por instancia, y exige un gateway route-based con IP Standard estáticas. BGP intercambia rutas entre pares, pero cada par necesita un ASN distinto y el 65515 queda reservado a Azure.\n\nExpressRoute es un circuito lógico con un proveedor, identificado por un service key. Incluye private peering y Microsoft peering, cada uno con un par de sesiones BGP redundantes. Para alta disponibilidad, Microsoft recomienda mantener ambas conexiones activo-activo y no terminarlas en el mismo CPE. Si necesitas un respaldo cifrado, un site-to-site VPN puede coexistir con el circuito usando dos gateways en la misma red virtual.\n\nEjemplo: un hub con gateway y dos spokes. Tras configurar el peering con gateway transit, comprueba las rutas efectivas de una interfaz de red de una spoke: cada espacio de direcciones de una red con la que hace peering aparece con el siguiente salto Virtual network peering. Aquí spoke-app solo ve el del hub.",
+  "body_en": "Azure offers three building blocks for connecting networks. Virtual network peering joins two VNets over the Microsoft backbone, with no public internet, gateways or encryption involved, and works within a region or across regions. In a hub-and-spoke design, the hub hosts an NVA or a gateway and the spokes peer with it. With gateway transit, a spoke uses the hub's gateway, but then it cannot have one of its own: a virtual network supports only one gateway.\n\nVPN Gateway encrypts traffic with IPsec/IKE. Site-to-site connects an on-premises device that has a public IP; point-to-site connects individual computers without that requirement. Active-active mode creates two tunnels, one per instance, and requires a route-based gateway with static Standard public IPs. BGP exchanges routes between peers, but each peer needs a different ASN, and 65515 is reserved for Azure.\n\nExpressRoute is a logical circuit through a connectivity provider, identified by a service key. It includes private peering and Microsoft peering, each with a pair of redundant BGP sessions. For high availability, Microsoft recommends keeping both connections active-active and not terminating them on the same CPE. If you need an encrypted backup path, a site-to-site VPN can coexist with the circuit by using two gateways on the same virtual network.\n\nExample: a hub with a gateway and two spokes. After configuring peering with gateway transit, check the effective routes of a spoke's network interface: each address space of a network it peers with appears with the next hop type Virtual network peering. Here spoke-app only sees the hub's.",
+  "source": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+  "language": "text",
+  "executable": false,
+  "example_code": "hub-vnet        10.0.0.0/16   VPN gateway (route-based, active-active)\nspoke-app       10.1.0.0/16   peered with hub-vnet\nspoke-data      10.2.0.0/16   peered with hub-vnet\npeering hub-vnet -> spoke-app     gateway transit: on\npeering spoke-app -> hub-vnet     use remote gateway: on\npeering hub-vnet -> spoke-data    gateway transit: on\npeering spoke-data -> hub-vnet    use remote gateway: on\ncheck: effective routes of a NIC in spoke-app",
+  "example_output": "10.0.0.0/16    next hop type: Virtual network peering"
+}

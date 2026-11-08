@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200602_001",
+      "skill_id": "sk200602",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline lee un registro por línea con `json.loads`. ¿De qué excepción integrada es subclase `json.JSONDecodeError`?",
+      "question_en": "A pipeline reads one record per line with `json.loads`. Which built-in exception is `json.JSONDecodeError` a subclass of?",
+      "options_es": [
+        "TypeError",
+        "RuntimeError",
+        "KeyError",
+        "ValueError"
+      ],
+      "options_en": [
+        "TypeError",
+        "RuntimeError",
+        "KeyError",
+        "ValueError"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`JSONDecodeError` es subclase de `ValueError`, así que un `except ValueError` también atrapa una línea mal formada. `TypeError` tienta porque `json` lo lanza al codificar tipos que no sabe serializar, pero no es el padre de este error.",
+      "explanation_en": "`JSONDecodeError` is a subclass of `ValueError`, so an `except ValueError` also catches a malformed line. `TypeError` is tempting because `json` raises it when encoding types it cannot serialize, but it is not the parent of this error.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "json",
+        "excepciones",
+        "jsonl"
+      ]
+    },
+    {
+      "id": "q200602_002",
+      "skill_id": "sk200602",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un job llama a `json.dump(registro, f)` una vez por registro sobre el mismo fichero abierto, sin escribir saltos de línea. ¿Qué queda en el fichero?",
+      "question_en": "A job calls `json.dump(record, f)` once per record on the same open file, without writing any newlines. What ends up in the file?",
+      "options_es": [
+        "Un fichero inválido, pues `dump` no delimita objetos",
+        "Un fichero válido que conserva solo el último registro",
+        "Un fichero que `json.load` lee como una lista",
+        "Un array JSON válido con todos los registros ordenados"
+      ],
+      "options_en": [
+        "An invalid file, since `dump` does not delimit them",
+        "A valid file that keeps only the last record written",
+        "A file that `json.load` reads back as a list of objects",
+        "A valid JSON array holding every record in order"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Repetir `dump` sobre el mismo `fp` produce objetos pegados, que no forman un documento JSON válido, porque JSON no es un protocolo con marcos. Lo tentador es pensar que `json.load` los recompone en una lista, pero lo rechaza; por eso se escribe un registro por línea y se lee con `loads` línea a línea.",
+      "explanation_en": "Repeating `dump` on the same `fp` yields objects glued together, which is not a valid JSON document, because JSON is not a framed protocol. It is tempting to think `json.load` rebuilds them as a list, but it rejects the file; that is why you write one record per line and read it back with `loads` line by line.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "json",
+        "dump",
+        "jsonl"
+      ]
+    },
+    {
+      "id": "q200602_003",
+      "skill_id": "sk200602",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Una herramienta exporta el JSON en UTF-8 con un BOM al inicio. Al pasar ese texto a `json.loads`, ¿qué ocurre?",
+      "question_en": "A tool exports the JSON as UTF-8 with a leading BOM. When that text is passed to `json.loads`, what happens?",
+      "options_es": [
+        "Ignora el BOM y devuelve el documento sin problemas",
+        "Lanza `ValueError` porque rechaza un BOM inicial",
+        "Añade el BOM como primera clave del diccionario",
+        "Elimina el BOM y registra un aviso antes de seguir"
+      ],
+      "options_en": [
+        "It ignores the BOM and returns the document normally",
+        "It raises `ValueError` as it rejects an initial BOM",
+        "It adds the BOM as the first key of the dictionary",
+        "It strips the BOM and logs a warning before continuing"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El deserializador del módulo lanza `ValueError` cuando encuentra un BOM inicial; el RFC permite ignorarlo, pero no lo exige y `json` no lo hace. Ignorarlo en silencio parece lo razonable, pero no es lo que implementa el módulo.",
+      "explanation_en": "The module's deserializer raises `ValueError` when it meets an initial BOM; the RFC allows ignoring it but does not require it, and `json` does not. Ignoring it silently sounds reasonable, but it is not what the module implements.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "json",
+        "bom",
+        "codificacion"
+      ]
+    },
+    {
+      "id": "q200602_004",
+      "skill_id": "sk200602",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Para un log legible quieres probar `json.dumps([1, 2], indent=0)`. ¿Qué texto produce?",
+      "question_en": "For a readable log you try `json.dumps([1, 2], indent=0)`. What text does it produce?",
+      "options_es": [
+        "Un elemento por línea, sin ninguna sangría",
+        "Salida compacta, sin espacio tras las comas",
+        "Cada elemento con un espacio de sangría",
+        "Una sola línea, igual que sin `indent`"
+      ],
+      "options_en": [
+        "One element per line, with no indentation",
+        "Compact output, with no space after the commas",
+        "Each element with one space of indentation",
+        "A single line, same as without `indent`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `indent=0` solo se insertan saltos de línea, así que cada elemento queda en su línea sin sangría. Se confunde con la salida compacta, pero esa se obtiene con `separators=(',', ':')`, no con `indent`.",
+      "explanation_en": "With `indent=0` only newlines are inserted, so each element lands on its own line with no indentation. It is easy to mix it up with compact output, but that comes from `separators=(',', ':')`, not from `indent`.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "json",
+        "indent",
+        "dumps"
+      ]
+    },
+    {
+      "id": "q200602_005",
+      "skill_id": "sk200602",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En el módulo `json` de Python, `json.loads(\"42\")` falla porque el valor de nivel superior de un texto JSON debe ser un objeto o un array.",
+      "question_en": "In Python's `json` module, `json.loads(\"42\")` fails because the top-level value of a JSON text must be an object or an array.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. El módulo nunca ha aplicado esa restricción, que venía del RFC antiguo 4627 y que el RFC 7159 eliminó, así que un número suelto se carga sin error. Aun así, por interoperabilidad con otros consumidores puedes optar por exigir un objeto o un array.",
+      "explanation_en": "False. The module has never enforced that restriction, which came from the old RFC 4627 and was removed by RFC 7159, so a bare number loads without error. Still, for interoperability with other consumers you may choose to require an object or an array.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "json",
+        "loads",
+        "rfc"
+      ]
+    },
+    {
+      "id": "q200602_006",
+      "skill_id": "sk200602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un pipeline serializa un `set`, que `json` no sabe codificar. Completa el hueco con el nombre del parámetro de `json.dumps` que recibe `conv`, para que el programa imprima exactamente `{\"tags\": [\"a\", \"b\"]}`.\n\n```python\nimport json\n\ndef conv(o):\n    if isinstance(o, set):\n        return sorted(o)\n    raise TypeError(\"no\")\n\nprint(json.dumps({\"tags\": {\"b\", \"a\"}}, ___=conv))\n```",
+      "question_en": "A pipeline serializes a `set`, which `json` cannot encode. Fill the blank with the name of the `json.dumps` parameter that receives `conv`, so the program prints exactly `{\"tags\": [\"a\", \"b\"]}`.\n\n```python\nimport json\n\ndef conv(o):\n    if isinstance(o, set):\n        return sorted(o)\n    raise TypeError(\"no\")\n\nprint(json.dumps({\"tags\": {\"b\", \"a\"}}, ___=conv))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{\"tags\": [\"a\", \"b\"]}",
+      "correct_answer_en": "{\"tags\": [\"a\", \"b\"]}",
+      "explanation_es": "El parámetro `default` recibe una función que `json` llama para los objetos que no sabe serializar, y aquí se le pasa `conv`. Sin él, `dumps` lanzaría `TypeError` al encontrar el `set`.",
+      "explanation_en": "The `default` parameter takes a function that `json` calls for objects it cannot serialize, and here it is given `conv`. Without it, `dumps` would raise `TypeError` on the `set`.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "json",
+        "default",
+        "dumps"
+      ]
+    },
+    {
+      "id": "q200602_007",
+      "skill_id": "sk200602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un pipeline guarda la severidad de cada registro como un `IntEnum` y la serializa con `json`. Completa el hueco con el nombre del miembro para que el programa imprima `{\"lvl\": 3}`.\n\n```python\nimport enum, json\n\nclass Level(enum.IntEnum):\n    LOW = 1\n    MID = 2\n    HIGH = 3\n\nprint(json.dumps({\"lvl\": Level.___}))\n```",
+      "question_en": "A pipeline stores each record's severity as an `IntEnum` and serializes it with `json`. Fill the blank with the member name so the program prints `{\"lvl\": 3}`.\n\n```python\nimport enum, json\n\nclass Level(enum.IntEnum):\n    LOW = 1\n    MID = 2\n    HIGH = 3\n\nprint(json.dumps({\"lvl\": Level.___}))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{\"lvl\": 3}",
+      "correct_answer_en": "{\"lvl\": 3}",
+      "explanation_es": "`json` codifica como número los miembros de enums derivados de `int`, así que `Level.HIGH` sale como `3`. `LOW` o `MID` darían `1` o `2`, y con un `Enum` a secas `dumps` lanzaría `TypeError`.",
+      "explanation_en": "`json` encodes members of `int`-derived enums as numbers, so `Level.HIGH` comes out as `3`. `LOW` or `MID` would give `1` or `2`, and with a plain `Enum` `dumps` would raise `TypeError`.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "json",
+        "enum",
+        "dumps"
+      ]
+    },
+    {
+      "id": "q200602_008",
+      "skill_id": "sk200602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco con el parámetro de `json.dumps` que hace que un `nan` lance `ValueError` en lugar de escribirse, de modo que el programa imprima `rejected`.\n\n```python\nimport json\n\ntry:\n    print(json.dumps({\"v\": float(\"nan\")}, ___=False))\nexcept ValueError:\n    print(\"rejected\")\n```",
+      "question_en": "Fill the blank with the `json.dumps` parameter that makes a `nan` raise `ValueError` instead of being written, so the program prints `rejected`.\n\n```python\nimport json\n\ntry:\n    print(json.dumps({\"v\": float(\"nan\")}, ___=False))\nexcept ValueError:\n    print(\"rejected\")\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "rejected",
+      "correct_answer_en": "rejected",
+      "explanation_es": "Con `allow_nan=False`, serializar `nan`, `inf` o `-inf` lanza `ValueError`, y el `except` imprime `rejected`. Con el valor por defecto, `dumps` escribiría `NaN`, que no es JSON válido, sin ningún error.",
+      "explanation_en": "With `allow_nan=False`, serializing `nan`, `inf` or `-inf` raises `ValueError`, and the `except` prints `rejected`. With the default value, `dumps` would write `NaN`, which is not valid JSON, with no error at all.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "json",
+        "nan",
+        "allow_nan"
+      ]
+    },
+    {
+      "id": "q200602_009",
+      "skill_id": "sk200602",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nimport json\n\nraw = '{\"id\": 1, \"id\": 2, \"tag\": \"x\", \"id\": 3}'\nprint(json.loads(raw))\n```",
+      "question_en": "What does the following code print?\n\n```python\nimport json\n\nraw = '{\"id\": 1, \"id\": 2, \"tag\": \"x\", \"id\": 3}'\nprint(json.loads(raw))\n```",
+      "options_es": [
+        "{'tag': 'x', 'id': 3}",
+        "{'id': 1, 'tag': 'x'}",
+        "{'id': 3, 'tag': 'x'}",
+        "{'id': 2, 'tag': 'x'}"
+      ],
+      "options_en": [
+        "{'tag': 'x', 'id': 3}",
+        "{'id': 1, 'tag': 'x'}",
+        "{'id': 3, 'tag': 'x'}",
+        "{'id': 2, 'tag': 'x'}"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": "{'id': 3, 'tag': 'x'}",
+      "correct_answer_en": "{'id': 3, 'tag': 'x'}",
+      "explanation_es": "Con claves repetidas, `json` no lanza error y se queda con el último valor de cada nombre, aquí `3`. La clave `id` conserva la posición de su primera aparición, por eso sigue antes de `tag`.",
+      "explanation_en": "With repeated names, `json` raises no error and keeps the last value for each name, here `3`. The `id` key keeps the position of its first appearance, which is why it still comes before `tag`.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "json",
+        "claves-repetidas",
+        "loads"
+      ]
+    },
+    {
+      "id": "q200602_010",
+      "skill_id": "sk200602",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Para que `json.dumps` omita las claves que no son de tipo básico en lugar de lanzar `TypeError`, hay que pasar `___=True`.",
+      "question_en": "For `json.dumps` to skip keys that are not of a basic type instead of raising `TypeError`, you must pass `___=True`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "skipkeys",
+      "correct_answer_en": "skipkeys",
+      "explanation_es": "Con `skipkeys=True`, las claves que no son `str`, `int`, `float`, `bool` ni `None` se omiten. Con el valor por defecto, que es falso, `dumps` lanza `TypeError` al encontrarlas.",
+      "explanation_en": "With `skipkeys=True`, keys that are not `str`, `int`, `float`, `bool` or `None` are skipped. With the default value, which is false, `dumps` raises `TypeError` when it meets them.",
+      "source": "Python Docs — https://docs.python.org/3/library/json.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "json",
+        "skipkeys",
+        "dumps"
+      ]
+    }
+  ]
+}

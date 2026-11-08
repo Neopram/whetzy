@@ -320,6 +320,38 @@
       "definition_es": "Algoritmo de diferenciación automática que calcula ∂L/∂θ por cada parámetro usando la regla de la cadena, propagando errores hacia atrás. Eficiente: O(1) vez el costo de forward. Piedra angular de aprendizaje profundo moderno.",
       "definition_en": "Automatic differentiation algorithm computing ∂L/∂θ for each parameter via the chain rule, propagating errors backward. Efficient: O(1) times forward cost. Cornerstone of modern deep learning.",
       "source": "Rumelhart, Hinton & Williams — Learning Representations by Backpropagating Errors (1986)"
+    },
+    {
+      "id": "gl06_41",
+      "term_es": "Hiperparámetro",
+      "term_en": "Hyperparameter",
+      "definition_es": "Parámetro que no se aprende directamente dentro del estimador y se pasa a su constructor, como `C`, `kernel` o `gamma` en un SVC.",
+      "definition_en": "A parameter that is not directly learnt within the estimator and is passed to its constructor, such as `C`, `kernel` or `gamma` for an SVC.",
+      "source": "scikit-learn User Guide, Tuning the hyper-parameters of an estimator (grid and randomized search): https://scikit-learn.org/stable/modules/grid_search.html"
+    },
+    {
+      "id": "gl06_42",
+      "term_es": "Suavizado de Laplace",
+      "term_en": "Laplace smoothing",
+      "definition_es": "Suavizado aditivo con α = 1 que suma un conteo a cada atributo para que ninguna probabilidad estimada sea cero.",
+      "definition_en": "Additive smoothing with α = 1 that adds one count to every feature so no estimated probability is zero.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html"
+    },
+    {
+      "id": "gl06_43",
+      "term_es": "Lasso",
+      "term_en": "Lasso",
+      "definition_es": "Modelo lineal que estima coeficientes dispersos: puede fijar algunos exactamente en cero, lo que reduce las características de las que depende la solución.",
+      "definition_en": "A linear model that estimates sparse coefficients: it can set some exactly to zero, reducing the features the solution depends on.",
+      "source": "scikit-learn User Guide, Ridge regression and Lasso: https://scikit-learn.org/stable/modules/linear_model.html"
+    },
+    {
+      "id": "gl06_44",
+      "term_es": "Muestra núcleo",
+      "term_en": "Core sample",
+      "definition_es": "Muestra de una zona densa que tiene al menos `min_samples` otras muestras a distancia `eps`; los clústeres de DBSCAN se construyen a partir de ellas.",
+      "definition_en": "A sample in a dense area that has at least `min_samples` other samples within a distance of `eps`; DBSCAN clusters are built from them.",
+      "source": "scikit-learn User Guide, DBSCAN: https://scikit-learn.org/stable/modules/clustering.html"
     }
   ]
 }

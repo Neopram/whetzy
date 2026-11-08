@@ -1,0 +1,33 @@
+/* Paginación (53.13 b, ADR-87 #9). Las acciones son el Button común; aquí solo el reparto. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--le-space-xs);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--le-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un número cabe en un cuadrado de 44 px, el objetivo táctil mínimo. */
+.num {
+  min-width: 44px;
+  padding-inline: var(--le-space-xs);
+}
+
+.gap {
+  min-width: var(--le-space-xl);
+  text-align: center;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-none);
+}

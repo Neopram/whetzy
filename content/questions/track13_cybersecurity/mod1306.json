@@ -1,0 +1,912 @@
+{
+  "questions": [
+    {
+      "id": "q130601001",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "Un contratista recibe una cuenta temporal para un proyecto corto. Pasan las semanas y nadie la cierra, porque depende de que el administrador tenga tiempo. ¿Qué mejora plantea AC-2(2)?",
+      "question_en": "A contractor gets a temporary account for a short project. Weeks go by and nobody closes it, because it depends on the administrator finding time. What improvement does AC-2(2) call for?",
+      "options_es": [
+        "Pedir al contratista que avise por correo en cuanto termine su trabajo en el proyecto",
+        "Deshabilitarla o eliminarla automáticamente al cumplirse un plazo predefinido",
+        "Revisar a mano todas las cuentas temporales cuando haya una auditoría anual",
+        "Prohibir las cuentas temporales en todos los sistemas de la organización"
+      ],
+      "options_en": [
+        "Ask the contractor to send an email as soon as the work on the project is finished",
+        "Disable or remove it automatically once a predefined time period has passed",
+        "Manually review all temporary accounts whenever an annual audit takes place",
+        "Ban temporary accounts across every system in the organization"
+      ],
+      "correct_index": 1,
+      "explanation_es": "AC-2(2) pide quitar o deshabilitar las cuentas temporales y de emergencia de forma automática tras un plazo, en lugar de dejarlo a criterio del administrador; así el resultado es más consistente.",
+      "explanation_en": "AC-2(2) calls for temporary and emergency accounts to be removed or disabled automatically after a set period instead of at the administrator's convenience, which makes the outcome more consistent.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-2.2 Automated Temporary and Emergency Account Management (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601002",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "Según AC-7, ¿por qué los bloqueos automáticos tras demasiados intentos fallidos de inicio de sesión suelen ser temporales?",
+      "question_en": "According to AC-7, why are automatic lockouts after too many failed logon attempts usually temporary?",
+      "options_es": [
+        "Porque un bloqueo permanente le permitiría a un atacante denegar el servicio",
+        "Porque los intentos fallidos solo se contabilizan en accesos locales, no por red",
+        "Porque los usuarios suelen recordar su contraseña tras esperar unos minutos",
+        "Porque el registro de auditoría solo conserva los eventos de un periodo breve"
+      ],
+      "options_en": [
+        "Because a permanent lockout would let an attacker cause a denial of service",
+        "Because failed attempts are only counted on local logons, not over the network",
+        "Because users tend to remember their password after waiting a few minutes",
+        "Because the audit log only keeps the events of a short period of time"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El riesgo de denegación de servicio es la razón que da el control: si bastara con fallar para bloquear para siempre, cualquiera podría dejar sin acceso a los usuarios legítimos. Además, el límite aplica tanto a accesos locales como de red.",
+      "explanation_en": "The control gives denial of service as the reason: if failing enough times locked an account forever, anyone could shut legitimate users out. The limit also applies to both local and network logons.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-7 Unsuccessful Logon Attempts (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601003",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "Un teléfono corporativo se borra tras varios intentos consecutivos fallidos de desbloqueo. Su dueño falla dos veces y a la tercera acierta. ¿Qué ocurre con el contador de fallos según AC-7(2)?",
+      "question_en": "A corporate phone wipes itself after several consecutive failed unlock attempts. Its owner fails twice and succeeds on the third try. What happens to the failure counter under AC-7(2)?",
+      "options_es": [
+        "Vuelve a cero, porque un acceso correcto reinicia la cuenta de fallos",
+        "Se mantiene hasta que un administrador lo restablece manualmente",
+        "Se conserva, de modo que esos dos fallos cuentan para el siguiente borrado",
+        "Solo se reinicia si el dispositivo se apaga y se vuelve a encender"
+      ],
+      "options_en": [
+        "It returns to zero, since a successful logon resets the count",
+        "It stays as it is until an administrator resets it by hand",
+        "It is kept, so those two failures count toward the next wipe attempt",
+        "It only resets if the device is powered off and back on again"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los accesos correctos a la cuenta del dispositivo ponen a cero el contador de intentos fallidos, así que dos errores seguidos de un acierto no acercan el borrado.",
+      "explanation_en": "Successful logons reset the unsuccessful logon count to zero, so two misses followed by a success do not bring the wipe any closer.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-7.2 Purge or Wipe Mobile Device (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601004",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "La política exige cerrar sesión al terminar la jornada. Una empleada se limita a activar el bloqueo de pantalla y se marcha a casa. ¿Cumple lo que pide la política?",
+      "question_en": "Policy requires users to log out at the end of the workday. An employee just activates the screen lock and goes home. Does that meet the policy?",
+      "options_es": [
+        "Sí, porque el bloqueo de dispositivo equivale a cerrar la sesión de usuario",
+        "No, porque el bloqueo de dispositivo no sustituye al cierre de sesión",
+        "Sí, siempre que el bloqueo salte tras un periodo de inactividad definido",
+        "No, porque el bloqueo de dispositivo solo funciona con acceso remoto"
+      ],
+      "options_en": [
+        "Yes, because a device lock is equivalent to logging the user out",
+        "No, because a device lock is not a valid substitute for logging out",
+        "Yes, as long as the lock kicks in after a defined period of inactivity",
+        "No, because a device lock only works for remote access sessions"
+      ],
+      "correct_index": 1,
+      "explanation_es": "AC-11 deja claro que el bloqueo es una medida temporal para ausencias breves y que no es un sustituto aceptable de cerrar sesión cuando la organización lo exige al final de la jornada.",
+      "explanation_en": "AC-11 makes clear that a lock is a temporary measure for short absences and is not an acceptable replacement for logging out when the organization requires it at the end of the workday.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-11 Device Lock (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601005",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "En una empresa pequeña, la misma persona crea y modifica las cuentas de usuario y además configura y revisa los registros de auditoría. ¿Qué plantea AC-5 sobre este reparto?",
+      "question_en": "At a small company, the same person creates and modifies user accounts and also configures and reviews the audit logs. What does AC-5 say about this arrangement?",
+      "options_es": [
+        "Debe evitarse: quien administra el control de acceso no administra la auditoría",
+        "Es aceptable si esa persona cambia su contraseña con la frecuencia debida",
+        "Es lo recomendable, porque concentra el control en una única persona de confianza",
+        "Solo es un problema cuando esa persona trabaja desde fuera de la oficina"
+      ],
+      "options_en": [
+        "It should be avoided, since access control admins must not run audit",
+        "It is acceptable if that person changes their password often enough",
+        "It is recommended, because it concentrates control in one trusted person",
+        "It is only a problem when that person works from outside the office"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La separación de funciones busca reducir el abuso de privilegios sin necesidad de colusión; por eso el personal que administra el control de acceso no debe administrar también la auditoría.",
+      "explanation_en": "Separation of duties aims to reduce abuse of privileges without collusion, which is why the people who administer access control should not also administer audit functions.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-5 Separation of Duties (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601006",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "Cada departamento de una empresa ha montado su propia pasarela para que su personal acceda por internet a los sistemas internos. ¿Qué recomienda AC-17(3)?",
+      "question_en": "Each department of a company has built its own gateway so staff can reach internal systems over the internet. What does AC-17(3) recommend?",
+      "options_es": [
+        "Mantener todas las pasarelas, pero sin documentar sus restricciones de uso",
+        "Encaminar el acceso remoto por puntos de control autorizados y gestionados",
+        "Permitir cada pasarela mientras use cifrado, sin exigir ningún otro control",
+        "Eliminar todo acceso remoto aunque exista una necesidad operativa real"
+      ],
+      "options_en": [
+        "Keep every gateway, but without documenting their usage restrictions",
+        "Route remote access through authorized, managed access control points",
+        "Allow each gateway as long as it uses encryption, with no other controls",
+        "Remove all remote access even when a real operational need exists"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los accesos remotos deben pasar por puntos de control autorizados y gestionados; además, limitar su número reduce la superficie de ataque, justo lo contrario de una pasarela por departamento.",
+      "explanation_en": "Remote access should go through authorized and managed access control points, and limiting their number reduces attack surface, the opposite of one gateway per department.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-17.3 Managed Access Control Points (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601007",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "El wifi de una oficina se capta con claridad desde la calle y una revisión lo señala como riesgo. ¿Qué medida describe AC-18(5)?",
+      "question_en": "An office's wifi signal can be picked up clearly from the street and a review flags it as a risk. Which measure does AC-18(5) describe?",
+      "options_es": [
+        "Desactivar el cifrado de la red para reducir el alcance de la señal",
+        "Ocultar el nombre de la red y dejar la potencia de transmisión al máximo",
+        "Instalar más puntos de acceso fuera del edificio para cubrir la calle",
+        "Elegir antenas y calibrar la potencia para limitar su alcance externo"
+      ],
+      "options_en": [
+        "Turn off network encryption in order to reduce the reach of the signal",
+        "Hide the network name and leave the transmission power at its maximum",
+        "Install more access points outside the building to cover the street",
+        "Pick antennas and calibrate power to keep the signal inside the site"
+      ],
+      "correct_index": 3,
+      "explanation_es": "AC-18(5) reduce la probabilidad de que la señal se reciba fuera de los límites controlados por la organización, bajando la potencia o usando antenas direccionales.",
+      "explanation_en": "AC-18(5) lowers the chance that signals can be received outside organization-controlled boundaries, by reducing power or using directional antennas.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-18.5 Antennas and Transmission Power Levels (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601008",
+      "type": "multiple_choice",
+      "skill_id": "sk130601",
+      "question_es": "Una empresa limita cada cuenta a una sola sesión simultánea siguiendo AC-10. Un administrador abre sesión a la vez con dos cuentas del sistema distintas, ambas suyas. ¿Qué cubre el control en ese caso?",
+      "question_en": "A company limits each account to one concurrent session following AC-10. An administrator logs in at once with two different system accounts, both his own. What does the control cover in that case?",
+      "options_es": [
+        "Lo impide, porque AC-10 cuenta las sesiones por persona y no por cuenta",
+        "No lo cubre: limita las sesiones de cada cuenta, no las de una persona",
+        "Lo impide, porque las cuentas privilegiadas comparten un límite común",
+        "Lo permite solo si ambas sesiones salen de la misma dirección IP"
+      ],
+      "options_en": [
+        "It prevents it, because AC-10 counts sessions per person rather than per account",
+        "It does not cover it: it limits sessions per account, not per person",
+        "It prevents it, because privileged accounts share a common limit",
+        "It allows it only if both sessions come from the same IP address"
+      ],
+      "correct_index": 1,
+      "explanation_es": "AC-10 trata las sesiones simultáneas de cada cuenta de sistema; no aborda las que una misma persona abre mediante varias cuentas distintas.",
+      "explanation_en": "AC-10 deals with concurrent sessions of each system account; it does not address a single user's sessions spread across several accounts.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-10 Concurrent Session Control (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601009",
+      "type": "code_output",
+      "skill_id": "sk130601",
+      "question_es": "Una política basada en atributos solo concede acceso al puesto «analyst» durante el horario laboral. ¿Qué imprime este código?\n\n```python\nrule = {\"role\": \"analyst\", \"hours\": range(8, 18)}\nrequests = [(\"analyst\", 9), (\"analyst\", 22), (\"intern\", 10)]\nprint([r == rule[\"role\"] and h in rule[\"hours\"] for r, h in requests])\n```",
+      "question_en": "An attribute-based policy grants access only to the \"analyst\" job function during business hours. What does this code print?\n\n```python\nrule = {\"role\": \"analyst\", \"hours\": range(8, 18)}\nrequests = [(\"analyst\", 9), (\"analyst\", 22), (\"intern\", 10)]\nprint([r == rule[\"role\"] and h in rule[\"hours\"] for r, h in requests])\n```",
+      "options_es": [
+        "[True, False, False]",
+        "[True, True, False]",
+        "[False, False, False]",
+        "[True, True, True]"
+      ],
+      "options_en": [
+        "[True, False, False]",
+        "[True, True, False]",
+        "[False, False, False]",
+        "[True, True, True]"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Solo la primera petición cumple a la vez el atributo de puesto y el ambiental de hora del día; la segunda llega fuera de horario y la tercera tiene otro puesto. AC-3(13) cita ambos tipos de atributo.",
+      "explanation_en": "Only the first request meets both the job-function attribute and the time-of-day environmental attribute; the second arrives outside hours and the third has another role. AC-3(13) names both kinds of attribute.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-3.13 Attribute-based Access Control (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130601010",
+      "type": "code_output",
+      "skill_id": "sk130601",
+      "question_es": "Una auditoría de mínimo privilegio compara los permisos concedidos con los necesarios para el puesto. ¿Qué imprime este código?\n\n```python\ngranted = {\"read\", \"write\", \"delete\", \"admin\"}\nneeded = {\"read\", \"write\"}\nexcess = granted - needed\nprint(sorted(excess))\n```",
+      "question_en": "A least-privilege audit compares the permissions granted with those the role needs. What does this code print?\n\n```python\ngranted = {\"read\", \"write\", \"delete\", \"admin\"}\nneeded = {\"read\", \"write\"}\nexcess = granted - needed\nprint(sorted(excess))\n```",
+      "options_es": [
+        "['read', 'write']",
+        "[]",
+        "['admin', 'delete', 'read', 'write']",
+        "['admin', 'delete']"
+      ],
+      "options_en": [
+        "['read', 'write']",
+        "[]",
+        "['admin', 'delete', 'read', 'write']",
+        "['admin', 'delete']"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La diferencia de conjuntos deja los permisos concedidos que no hacen falta, «admin» y «delete», ordenados alfabéticamente; justo lo que mínimo privilegio manda retirar.",
+      "explanation_en": "The set difference leaves the granted permissions that are not needed, 'admin' and 'delete', sorted alphabetically; exactly what least privilege says to remove.",
+      "source": "NIST SP 800-53 Rev. 5 — AC-6 Least Privilege (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602001",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Dos equipos discuten la política de contraseñas: uno quiere exigir muchas clases de caracteres y otro fomentar frases largas. ¿Qué respalda la guía de IA-5(1)?",
+      "question_en": "Two teams debate password policy: one wants many mandatory character classes, the other wants long passphrases. What does the IA-5(1) guidance support?",
+      "options_es": [
+        "Prohibir los espacios, porque las frases con espacios eluden las reglas de composición",
+        "Reglas de composición estrictas, porque son el control más fuerte contra las contraseñas débiles",
+        "Limitar la longitud máxima, porque las contraseñas largas dificultan el trabajo de los usuarios",
+        "Frases largas, porque las reglas de composición aportan poca seguridad y restan usabilidad"
+      ],
+      "options_en": [
+        "Banning spaces, since passphrases with spaces bypass any composition rule",
+        "Strict composition rules, since they are the strongest control against weak passwords",
+        "Capping the maximum length, since long passwords make life harder for the users",
+        "Long passphrases, since composition rules add little security and cost usability"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El comentario de IA-5(1) dice que las reglas de composición obligatorias dan beneficios marginales y reducen la usabilidad, y que las contraseñas largas o frases son preferibles. Además el control pide permitir espacios.",
+      "explanation_en": "The IA-5(1) discussion says enforced composition rules give marginal benefits and reduce usability, while long passwords or passphrases are preferable. The control also requires allowing spaces.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-5.1 Password-based Authentication (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602002",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "En un portátil están el gestor de contraseñas y la semilla del código OTP. Una auditora recomienda un token de hardware según IA-2(6). ¿Qué riesgo reduce?",
+      "question_en": "A laptop holds both the password manager and the OTP seed. An auditor recommends a hardware token under IA-2(6). What risk does it reduce?",
+      "options_es": [
+        "Que el portátil deje de registrar eventos de autenticación al delegar el registro en el token",
+        "Que el inicio de sesión sea lento por usar el procesador del portátil para el cifrado de datos",
+        "Que quien comprometa el sistema pueda usar autenticadores almacenados en él para suplantar",
+        "Que el token sustituya por completo al factor de conocimiento y desaparezca la contraseña"
+      ],
+      "options_en": [
+        "That the laptop stops logging authentication events once the token keeps the record",
+        "That sign-in becomes slow because the laptop's own processor handles all the encryption",
+        "That an adversary who compromises the system could use authenticators stored on it",
+        "That the token fully replaces the knowledge factor and the password disappears"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Poner un factor en un dispositivo separado reduce la probabilidad de que se comprometan autenticadores o credenciales almacenados en el propio sistema, con lo que un adversario no puede suplantar al usuario con solo ese equipo.",
+      "explanation_en": "Putting one factor on a separate device reduces the likelihood that authenticators or credentials stored on the system itself are compromised, so an adversary holding only that machine cannot impersonate the user.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-2.6 Access to Accounts —separate Device (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602003",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Llega un equipo de red nuevo con la contraseña de administrador de fábrica impresa en el manual del fabricante. ¿Cuándo debe cambiarse?",
+      "question_en": "A new network appliance arrives with the factory administrator password printed in the vendor manual. When must it be changed?",
+      "options_es": [
+        "En la próxima revisión periódica del inventario de dispositivos de la red",
+        "Solo después de que un incidente de seguridad afecte al equipo recién instalado",
+        "Cuando el equipo supere un periodo de prueba en producción",
+        "Antes de que el equipo se utilice por primera vez en la red de producción"
+      ],
+      "options_en": [
+        "At the next periodic review of the device inventory across the network",
+        "Only after a security incident involves the newly installed appliance",
+        "Once the appliance has passed a probation period in production use",
+        "Before the appliance is used for the first time on the live network"
+      ],
+      "correct_index": 3,
+      "explanation_es": "IA-5 exige cambiar los autenticadores por defecto antes del primer uso, porque las credenciales por defecto suelen ser muy conocidas, fáciles de descubrir y suponen un riesgo significativo.",
+      "explanation_en": "IA-5 requires changing default authenticators before first use, because default credentials are often well known, easily discoverable, and a significant risk.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-5 Authenticator Management (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602004",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Una pasarela emite un token de acceso para la aplicación de facturación, pero el servicio de pagos también lo acepta. ¿Qué práctica de IA-13(3) lo evitaría?",
+      "question_en": "A gateway issues an access token for the billing app, yet the payments service accepts it too. Which IA-13(3) practice would prevent this?",
+      "options_es": [
+        "Acortar la clave de firma para que los tokens se generen y validen con más rapidez",
+        "Emitir tokens que nunca caducan para que los llamantes legítimos no necesiten renovarlos",
+        "Guardar el token en el navegador para presentarlo automáticamente en cada llamada",
+        "Restringir la validez del token a una audiencia concreta, como una aplicación o dominio"
+      ],
+      "options_en": [
+        "Shortening the signing key so tokens are generated and validated faster",
+        "Issuing tokens that never expire so legitimate callers never need to refresh them",
+        "Storing the token in the browser so it is presented automatically on every call",
+        "Restricting token validity to a specific audience, such as one application"
+      ],
+      "correct_index": 3,
+      "explanation_es": "IA-13(3) pide tokens restringidos por audiencia y por tiempo; limitar su validez a una aplicación o dominio de seguridad impide que otro servicio los acepte.",
+      "explanation_en": "IA-13(3) calls for audience-restricted and time-restricted tokens; limiting validity to one application or security domain stops other services from accepting them.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-13.3 Token Management (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602005",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "El usuario jsmith dejó la empresa y RR. HH. quiere asignar ese mismo nombre de usuario a un nuevo empleado la semana próxima. ¿Qué objeta IA-4?",
+      "question_en": "The user jsmith left the company and HR wants to give that same username to a new hire next week. What does IA-4 object to?",
+      "options_es": [
+        "Que los identificadores individuales solo tengan sentido en cuentas compartidas del sistema",
+        "Que el nombre de usuario no coincida con la parte pública de su correo electrónico",
+        "Que el nombre de usuario de una persona sirva también de nombre de su cuenta",
+        "Asignar a otra persona un identificador ya usado, cuando debe evitarse reutilizarlo"
+      ],
+      "options_en": [
+        "Individual identifiers only making sense for shared accounts in a given system",
+        "The new username not matching the public part of the person's email address",
+        "A person's username also serving as the name of their system account",
+        "Reassigning a used identifier to someone else, since reuse is to be prevented"
+      ],
+      "correct_index": 3,
+      "explanation_es": "IA-4 incluye impedir la reutilización de identificadores durante un periodo que define la organización, es decir, no asignar uno ya usado a otro individuo, grupo, rol, servicio o dispositivo.",
+      "explanation_en": "IA-4 includes preventing identifier reuse for an organization-defined period, meaning a previously used identifier is not assigned to a different individual, group, role, service or device.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-4 Identifier Management (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602006",
+      "type": "code_output",
+      "skill_id": "sk130602",
+      "question_es": "¿Qué imprime este código?\n\n```python\nSERVICE, USER = \"acme\", \"marta\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Marta#91\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
+      "question_en": "What does this code print?\n\n```python\nSERVICE, USER = \"acme\", \"marta\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Marta#91\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
+      "options_es": [
+        "[True, True, False]",
+        "[True, False, True]",
+        "[False, True, False]",
+        "[True, False, False]"
+      ],
+      "options_en": [
+        "[True, True, False]",
+        "[True, False, True]",
+        "[False, True, False]",
+        "[True, False, False]"
+      ],
+      "correct_index": 0,
+      "explanation_es": "«acme-2024» contiene el nombre del servicio y «marta#91» contiene «marta», el nombre de usuario; la tercera no contiene ninguna palabra de la lista.",
+      "explanation_en": "\"acme-2024\" contains the service name and \"marta#91\" contains \"marta\", the username; the third contains none of the listed words.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-5.1 Password-based Authentication (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602007",
+      "type": "code_output",
+      "skill_id": "sk130602",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport hashlib, hmac\nKEY = b\"k3y\"\ndef sign(msg):\n    return hmac.new(KEY, msg, hashlib.sha256).hexdigest()\ntoken = b\"user=ana;role=user\"\ntag = sign(token)\nforged = b\"user=ana;role=admin\"\nprint(hmac.compare_digest(tag, sign(token)), hmac.compare_digest(tag, sign(forged)))\n```",
+      "question_en": "What does this code print?\n\n```python\nimport hashlib, hmac\nKEY = b\"k3y\"\ndef sign(msg):\n    return hmac.new(KEY, msg, hashlib.sha256).hexdigest()\ntoken = b\"user=ana;role=user\"\ntag = sign(token)\nforged = b\"user=ana;role=admin\"\nprint(hmac.compare_digest(tag, sign(token)), hmac.compare_digest(tag, sign(forged)))\n```",
+      "options_es": [
+        "True True",
+        "False True",
+        "True False",
+        "False False"
+      ],
+      "options_en": [
+        "True True",
+        "False True",
+        "True False",
+        "False False"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La etiqueta original verifica contra el mismo mensaje (True), pero el mensaje manipulado con role=admin produce otra etiqueta HMAC y falla (False): se detecta que la integridad del token se rompió.",
+      "explanation_en": "The original tag verifies against the same message (True), but the tampered role=admin message yields a different HMAC tag and fails (False): the broken token integrity is detected.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-13.2 Verification of Identity Assertions and Access Tokens (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602008",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Una organización identifica dispositivos mediante atestación basada en el hash criptográfico de su configuración. ¿Qué debe cuidar al desplegar parches en esos dispositivos?",
+      "question_en": "An organization identifies devices through attestation based on a cryptographic hash of their configuration. What must it take care of when deploying patches to those devices?",
+      "options_es": [
+        "Aplicarlos mediante gestión de configuración que no rompa la autenticación",
+        "Evitarlos para que el hash de referencia del dispositivo no cambie",
+        "Dejar que cada usuario los instale cuando quiera y con su propia cuenta personal",
+        "Aplicarlos primero en los dispositivos vecinos y luego en el propio"
+      ],
+      "options_en": [
+        "Deploy them through configuration management that keeps authentication working",
+        "Skip them entirely so the reference hash of the device never changes",
+        "Let each user install them whenever they like, using their own personal account",
+        "Apply them to neighboring devices first and to the device itself later"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si la atestación es el medio de autenticación, los parches deben pasar por gestión de configuración para aplicarse de forma segura y sin interrumpir la autenticación frente a otros dispositivos. Evitar parches no es lo que pide el control.",
+      "explanation_en": "When attestation is the means of authentication, patches must go through configuration management so they are applied securely and do not disrupt authentication to other devices. The control does not ask to avoid patching.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-3.4 Device Attestation (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602009",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Un proveedor de identidad da acceso a tres aplicaciones y la organización quiere que estas no puedan correlacionar la actividad de una misma persona. ¿Qué identificador debe emitir el proveedor?",
+      "question_en": "An identity provider gives access to three applications, and the organization wants those applications to be unable to correlate the activity of the same person. Which identifier should the provider issue?",
+      "options_es": [
+        "Un identificador opaco y pseudónimo distinto para cada aplicación",
+        "La parte local del correo del usuario, igual en todas las aplicaciones",
+        "Un único identificador opaco que comparten las tres aplicaciones",
+        "El número de empleado del usuario, enviado a todas las aplicaciones"
+      ],
+      "options_en": [
+        "A distinct, opaque, pseudonymous identifier for each application",
+        "The local part of the user's email address, reused in every application",
+        "A single opaque identifier that all three applications share",
+        "The employee number of the user, sent to every application"
+      ],
+      "correct_index": 0,
+      "explanation_es": "IA-4(8) pide identificadores pseudónimos por pareja: únicos para cada parte confiante, lo que desalienta el seguimiento y la elaboración de perfiles. Un identificador común permitiría correlacionar.",
+      "explanation_en": "IA-4(8) calls for pairwise pseudonymous identifiers, unique to each relying party, which discourages tracking and profiling. A common identifier would let the applications correlate the person.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-4.8 Pairwise Pseudonymous Identifiers (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130602010",
+      "type": "multiple_choice",
+      "skill_id": "sk130602",
+      "question_es": "Los portátiles de una empresa permiten iniciar sesión sin red usando credenciales guardadas en caché. ¿Qué exige IA-5(13) sobre ellas?",
+      "question_en": "A company's laptops allow sign-in without a network using cached credentials. What does IA-5(13) require about them?",
+      "options_es": [
+        "Que se renueven solo cuando el usuario cambie de puesto",
+        "Que la caché se desactive y no se permita iniciar sesión sin red",
+        "Que se cifren y puedan usarse sin límite de tiempo",
+        "Que no se usen pasado el periodo que la organización defina"
+      ],
+      "options_en": [
+        "That they be renewed only when the user changes to a new role",
+        "That the cache be disabled and users be barred from signing in offline",
+        "That they be encrypted and remain usable for an unlimited time",
+        "That they stop being used after an organization-defined time period"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los autenticadores en caché sirven cuando no hay red, pero si están desfasados su validez es dudosa; por eso se prohíbe usarlos pasado un periodo definido. El control no pide eliminar el acceso sin red.",
+      "explanation_en": "Cached authenticators serve when the network is unavailable, but stale ones are questionable, so their use is prohibited after a defined period. The control does not ask to remove offline access.",
+      "source": "NIST SP 800-53 Rev. 5 — IA-5.13 Expiration of Cached Authenticators (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603001",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Un servidor de aplicaciones deja de registrar eventos porque la partición que guarda sus registros de auditoría se llenó. Según AU-5, ¿cómo se clasifica este problema?",
+      "question_en": "An application server stops recording events because the partition holding its audit logs has filled up. Under AU-5, how is this problem classified?",
+      "options_es": [
+        "Un fallo del proceso de registro de auditoría, ante el que se alerta a los roles designados",
+        "Un cambio de configuración que solo debe revisarse en la próxima auditoría programada",
+        "Un evento de auditoría normal que no requiere acción, porque lo ya registrado sigue intacto en disco",
+        "Una pérdida de confidencialidad de los registros, que se resuelve cifrando la partición"
+      ],
+      "options_en": [
+        "An audit logging process failure, to which the designated personnel or roles must be alerted",
+        "A configuration change that only needs review at the next scheduled audit",
+        "A normal audit event that needs no action, because what was already recorded remains intact on disk",
+        "A loss of confidentiality of the records, which is resolved by encrypting the partition"
+      ],
+      "correct_index": 0,
+      "explanation_es": "AU-5 incluye entre los fallos del proceso de registro el agotamiento de la capacidad de almacenamiento, y ante un fallo así se alerta a las personas o roles designados. No es un evento normal ni un asunto de confidencialidad.",
+      "explanation_en": "AU-5 counts exhausting storage capacity as an audit logging process failure, and such a failure triggers an alert to designated personnel or roles. It is neither a routine event nor a confidentiality matter.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-5 Response to Audit Logging Process Failures (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603002",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Tras una intrusión, el atacante que controlaba un servidor borró los registros guardados en ese mismo servidor. ¿Qué diseño habría conservado las pruebas según AU-9(2)?",
+      "question_en": "After an intrusion, the attacker who controlled a server deleted the audit logs stored on that same server. Which design would have preserved the evidence under AU-9(2)?",
+      "options_es": [
+        "Guardar los registros en una máquina virtual alojada en el servidor físico auditado",
+        "Guardar los registros en otra partición del mismo servidor con permisos más estrictos",
+        "Guardar los registros en una carpeta oculta del mismo disco con un nombre difícil de adivinar",
+        "Guardar los registros en un repositorio de un sistema físicamente distinto del auditado"
+      ],
+      "options_en": [
+        "Keeping the records on a virtual machine hosted on the physical server being audited",
+        "Keeping the records on another partition of the same server with much tighter permissions",
+        "Keeping the records in a hidden folder on the same disk under a hard-to-guess name",
+        "Keeping the records in a repository on a physically different system than the one audited"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un repositorio en un componente físicamente distinto evita que el compromiso del sistema auditado arrastre también los registros. Otra partición, una carpeta oculta o una máquina virtual en el mismo equipo siguen dependiendo de él.",
+      "explanation_en": "A repository on a physically different component keeps a compromise of the audited system from also compromising the records. Another partition, a hidden folder or a VM on the same machine still depend on it.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.2 Store on Separate Physical Systems or Components (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603003",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Un equipo debe escribir sus pistas de auditoría en medios de escritura única impuesta por hardware (AU-9(1)). ¿Cuál de estos medios cumple ese requisito?",
+      "question_en": "A team must write its audit trails to hardware-enforced write-once media (AU-9(1)). Which of these media meets that requirement?",
+      "options_es": [
+        "Una unidad USB con interruptor físico de protección contra escritura",
+        "Un disco CD-RW protegido contra escritura tras grabarlo",
+        "Un disco CD-R que se graba una vez y no admite reescritura",
+        "Un cartucho de cinta con la lengüeta de protección activada"
+      ],
+      "options_en": [
+        "A USB drive with a physical write-protect switch on its casing",
+        "A CD-RW disc that was write-protected after burning",
+        "A CD-R disc that is burned once and cannot be rewritten",
+        "A tape cartridge with its write-protection tab set"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los discos grabables como CD-R, BD-R o DVD-R son medios de escritura única. USB, cinta y CD-RW con protección conmutable quedan protegidos contra escritura, pero no son de escritura única.",
+      "explanation_en": "Recordable discs such as CD-R, BD-R or DVD-R are write-once media. USB drives, tapes and CD-RW with switchable protection are write-protected but not write-once.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.1 Hardware Write-once Media (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603004",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Un administrador con privilegios totales es también uno de los usuarios que el registro de auditoría debe vigilar. ¿Qué medida de AU-9(4) reduce el riesgo de que altere los registros?",
+      "question_en": "An administrator with full privileges is also one of the users the audit log is meant to watch. Which AU-9(4) measure reduces the risk that they tamper with the records?",
+      "options_es": [
+        "Dar los mismos privilegios de auditoría a todos los administradores para repartir la carga",
+        "Pedirle que firme un compromiso de confidencialidad antes de renovar sus credenciales",
+        "Cambiar su contraseña de administrador cada semana para que nadie más la reutilice",
+        "Separar los privilegios de auditoría de los demás y limitarlos a un subconjunto de roles"
+      ],
+      "options_en": [
+        "Give every administrator the same audit privileges so the workload is spread evenly",
+        "Have the administrator sign a confidentiality pledge before renewing their credentials",
+        "Change the administrator's password every week so nobody else can reuse it",
+        "Separate audit privileges from other privileges and limit them to a subset of roles"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un administrador que también es objeto de la auditoría podría inhibirla o modificar registros. Por eso se definen privilegios de auditoría distintos del resto y se limitan a un subconjunto de roles.",
+      "explanation_en": "An administrator who is also the subject of the audit could inhibit it or modify records. That is why audit privileges are defined apart from other privileges and limited to a subset of roles.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.4 Access by Subset of Privileged Users (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603005",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Una organización exige dos aprobaciones para borrar archivos de auditoría (AU-9(5)), pero siempre firman las mismas dos personas. ¿Qué conviene hacer para reducir el riesgo de colusión?",
+      "question_en": "An organization requires two approvals to delete audit files (AU-9(5)), but the same two people always sign. What helps reduce the risk of collusion?",
+      "options_es": [
+        "Eliminar la doble autorización cuando las dos personas llevan años de confianza mutua y sin incidentes",
+        "Exigir que las dos personas sean siempre del mismo equipo para facilitar la coordinación",
+        "Hacer que ambas firmen siempre el mismo documento con un único certificado compartido",
+        "Rotar las tareas de doble autorización entre otras personas autorizadas para cambiar los pares"
+      ],
+      "options_en": [
+        "Drop dual authorization once the two people have built years of mutual trust and a clean record",
+        "Require both people to always be on the same team so coordination stays easy",
+        "Have both sign the same document every time with a single shared certificate",
+        "Rotate the dual authorization duties among other authorized people so the pairs change"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La fuente recomienda rotar las tareas de doble autorización entre otras personas para reducir el riesgo de colusión. Quitar el control o fijar siempre a los mismos firmantes lo agrava.",
+      "explanation_en": "The source recommends rotating dual authorization duties to other individuals to reduce collusion risk. Removing the control or fixing the same signers makes it worse.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.5 Dual Authorization (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603006",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Un analista resume millones de registros de auditoría en un informe para una investigación posterior. Según AU-7, ¿qué debe respetar esa capacidad de reducción?",
+      "question_en": "An analyst condenses millions of audit records into a report for an after-the-fact investigation. Under AU-7, what must that reduction capability respect?",
+      "options_es": [
+        "No alterar el contenido original ni el orden temporal de los registros guardados",
+        "Reemplazar los registros originales por el resumen para liberar almacenamiento",
+        "Reordenar los registros por gravedad para que los críticos aparezcan primero",
+        "Anonimizar los identificadores de usuario de los registros originales al resumirlos"
+      ],
+      "options_en": [
+        "It must keep the content and chronological order of the records unchanged",
+        "It must replace the original records with the summary to free up storage",
+        "It must reorder the records by severity so critical ones appear first",
+        "It must anonymize the user identifiers in the original records when summarizing"
+      ],
+      "correct_index": 0,
+      "explanation_es": "AU-7 pide que la reducción y la generación de informes no cambien el contenido original ni el orden temporal. El resumen es una vista; los registros originales deben seguir intactos.",
+      "explanation_en": "AU-7 requires that reduction and report generation leave the original content and time ordering unchanged. The summary is a view; the original records must stay intact.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-7 Audit Record Reduction and Report Generation (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603007",
+      "type": "multiple_choice",
+      "skill_id": "sk130603",
+      "question_es": "Un equipo puede registrar cada acceso a ficheros, con éxito o fallo, pero teme degradar el rendimiento. ¿Qué enfoque describe AU-2?",
+      "question_en": "A team is able to log every file access, successful or not, but fears degrading performance. Which approach does AU-2 describe?",
+      "options_es": [
+        "Desactivar por completo esa capacidad para evitar cualquier impacto en el rendimiento",
+        "Mantener la capacidad lista y activarla solo en circunstancias específicas del sistema",
+        "Activarla de forma permanente en todos los sistemas aunque se degrade el rendimiento",
+        "Registrar solo los accesos exitosos, porque los fallidos no aportan a una investigación"
+      ],
+      "options_en": [
+        "Turn the capability off completely to avoid any performance impact",
+        "Keep the capability available and activate it only in specific circumstances",
+        "Enable it permanently on every system even if performance suffers",
+        "Log only successful accesses, because failed ones add nothing to an investigation"
+      ],
+      "correct_index": 1,
+      "explanation_es": "AU-2 admite tener la capacidad de registrar todos los accesos y activarla solo en circunstancias específicas, por la carga que supone para el rendimiento. No obliga a mantenerla siempre activa ni a descartarla.",
+      "explanation_en": "AU-2 allows having the capability to log every access while activating it only in specific circumstances, because of the performance burden. It neither requires keeping it always on nor discarding it.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-2 Event Logging (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603008",
+      "type": "code_output",
+      "skill_id": "sk130603",
+      "question_es": "¿Qué imprime este código, que cuenta los inicios de sesión fallidos por usuario?\n\n```python\nimport re\nfrom collections import Counter\nlog = [\"FAIL alice 10.0.0.5\", \"OK bob 10.0.0.7\", \"FAIL alice 10.0.0.5\",\n       \"FAIL carol 10.0.0.9\", \"FAIL alice 10.0.0.8\"]\nfails = Counter(m.group(1) for line in log\n                if (m := re.match(r\"FAIL (\\w+)\", line)))\nprint(fails.most_common(1))\n```",
+      "question_en": "What does this code print? It counts failed logins per user.\n\n```python\nimport re\nfrom collections import Counter\nlog = [\"FAIL alice 10.0.0.5\", \"OK bob 10.0.0.7\", \"FAIL alice 10.0.0.5\",\n       \"FAIL carol 10.0.0.9\", \"FAIL alice 10.0.0.8\"]\nfails = Counter(m.group(1) for line in log\n                if (m := re.match(r\"FAIL (\\w+)\", line)))\nprint(fails.most_common(1))\n```",
+      "options_es": [
+        "[('alice', 4)]",
+        "[('alice', 2)]",
+        "[('bob', 1)]",
+        "[('alice', 3)]"
+      ],
+      "options_en": [
+        "[('alice', 4)]",
+        "[('alice', 2)]",
+        "[('bob', 1)]",
+        "[('alice', 3)]"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La expresión regular solo coincide con las líneas FAIL; alice aparece en tres de ellas, así que most_common(1) devuelve esa pareja. La línea OK de bob no cuenta.",
+      "explanation_en": "The regex only matches FAIL lines; alice appears in three of them, so most_common(1) returns that pair. Bob's OK line is not counted.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-6 Audit Record Review, Analysis, and Reporting (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603009",
+      "type": "code_output",
+      "skill_id": "sk130603",
+      "question_es": "Se edita una entrada de un registro encadenado con hash. ¿Qué imprime este código?\n\n```python\nimport hashlib\ndef chain(entries):\n    h, out = \"0\", []\n    for e in entries:\n        h = hashlib.sha256((h + e).encode()).hexdigest()\n        out.append(h)\n    return out\na = chain([\"login\", \"sudo\", \"logout\"])\nb = chain([\"login\", \"sudo!\", \"logout\"])\nprint([x == y for x, y in zip(a, b)])\n```",
+      "question_en": "One entry of a hash-chained log is edited. What does this code print?\n\n```python\nimport hashlib\ndef chain(entries):\n    h, out = \"0\", []\n    for e in entries:\n        h = hashlib.sha256((h + e).encode()).hexdigest()\n        out.append(h)\n    return out\na = chain([\"login\", \"sudo\", \"logout\"])\nb = chain([\"login\", \"sudo!\", \"logout\"])\nprint([x == y for x, y in zip(a, b)])\n```",
+      "options_es": [
+        "[True, False, True]",
+        "[True, False, False]",
+        "[False, False, False]",
+        "[True, True, False]"
+      ],
+      "options_en": [
+        "[True, False, True]",
+        "[True, False, False]",
+        "[False, False, False]",
+        "[True, True, False]"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cambiar la segunda entrada altera su hash y, al estar encadenado, también el de la tercera. Solo la primera coincide, lo que delata dónde empezó la manipulación. Es la idea de AU-9(3): proteger con mecanismos criptográficos la integridad de la información de auditoría.",
+      "explanation_en": "Changing the second entry alters its hash and, because of the chaining, the third too. Only the first matches, which reveals where the tampering began. This is the idea behind AU-9(3): protecting the integrity of audit information with cryptographic mechanisms.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.3 Cryptographic Protection (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130603010",
+      "type": "fix_bug",
+      "skill_id": "sk130603",
+      "question_es": "Un equipo avisa cuando el almacenamiento de auditoría llega al 80 % de su capacidad (AU-5(1)), pero el aviso nunca salta. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\ncapacity = 500\nwarn_at = 80\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
+      "question_en": "A team warns when audit storage reaches 80% of its capacity (AU-5(1)), but the warning never fires. Fix the bug: what does the fixed version print?\n\n```python\ncapacity = 500\nwarn_at = 80\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "explanation_es": "Con warn_at = 80 el umbral sería 40 000 y nunca se alcanza. Con 0,8 el umbral es 400: el uso acumulado es 90, 210, 320 y 420, así que el día 4 salta el aviso y el break detiene el bucle.",
+      "explanation_en": "With warn_at = 80 the threshold would be 40,000 and is never reached. With 0.8 the threshold is 400: cumulative usage is 90, 210, 320 and 420, so the warning fires on day 4 and break stops the loop.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-5.1 Storage Capacity Warning (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)",
+      "difficulty_tier": "easy",
+      "correct_answer_es": "warning on day 4 at 420",
+      "correct_answer_en": "warning on day 4 at 420",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q130604001",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Un equipo solo dispone de una infraestructura de virtualización y le piden mantener una línea base de pruebas aparte de la operativa. ¿Qué es correcto?",
+      "question_en": "A team has a single virtualization infrastructure and is asked to keep a test baseline apart from the operational one. What is correct?",
+      "options_es": [
+        "Necesita hardware aparte, porque mantener dos líneas base separadas exige entornos físicamente distintos",
+        "Debe tratar las pruebas con la misma rigidez estable que producción para que sean fiables",
+        "Puede separar las líneas base sin entornos físicos distintos, reflejando producción en lo posible",
+        "No necesita línea base de pruebas, porque solo la configuración operativa se documenta de manera formal"
+      ],
+      "options_en": [
+        "It needs separate hardware, because keeping two separate baselines requires physically distinct environments",
+        "It must treat testing with the same stable rigidity as production so results stay reliable",
+        "It can separate baselines without distinct physical environments, mirroring production if practicable",
+        "It needs no test baseline, because only the operational configuration is formally documented"
+      ],
+      "correct_index": 2,
+      "explanation_es": "CM-2(6) pide una línea base de desarrollo y pruebas gestionada por separado, y aclara que esa separación no exige entornos físicos distintos. Además, el entorno de pruebas debe reflejar al operativo en lo practicable.",
+      "explanation_en": "CM-2(6) requires a development and test baseline managed separately, and clarifies that this does not require distinct physical environments. The test environment should also mirror the operational one where practicable.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-2.6 Development and Test Environments (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604002",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una organización quiere que los cambios en producción solo puedan aplicarse en franjas horarias definidas de antemano. ¿Qué mecanismo de restricción de acceso para cambios encaja?",
+      "question_en": "An organization wants production changes to be applicable only in time slots defined in advance. Which access restriction for change mechanism fits?",
+      "options_es": [
+        "Una ventana de cambios que limite las modificaciones a horas fijadas",
+        "Un registro de auditoría que anote los cambios sin impedir ninguno de ellos",
+        "Una lista de componentes que indique quién administra cada equipo",
+        "Una revisión posterior que sustituya cualquier restricción de acceso previa"
+      ],
+      "options_en": [
+        "A change window that limits modifications to the specified times",
+        "An audit log that records every change without preventing any of them",
+        "A component list that shows who administers each server",
+        "A later review that replaces any prior access restriction"
+      ],
+      "correct_index": 0,
+      "explanation_es": "CM-5 incluye las ventanas de cambio entre las restricciones de acceso: los cambios ocurren solo en los momentos especificados. Un registro o una lista no impiden aplicar cambios fuera de horario.",
+      "explanation_en": "CM-5 lists change windows among the access restrictions: changes occur only at specified times. A log or a list does not stop out-of-hours changes.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-5 Access Restrictions for Change (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604003",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una organización quiere reducir el riesgo de que alguien altere programas privilegiados guardados en una biblioteca de software compartida. ¿Qué medida pide CM-5(6)?",
+      "question_en": "An organization wants to reduce the risk that someone tampers with privileged programs stored in a shared software library. Which measure does CM-5(6) call for?",
+      "options_es": [
+        "Limitar los privilegios para modificar el software de las bibliotecas",
+        "Permitir que cualquier desarrollador reemplace los programas de la biblioteca",
+        "Conceder la modificación solo a quien más antigüedad tenga en el equipo",
+        "Bloquear la lectura de la biblioteca para todos los usuarios del sistema"
+      ],
+      "options_en": [
+        "Limit the privileges to change the software held in the libraries",
+        "Let any developer replace the programs held in the library",
+        "Grant modification rights only to the longest-serving team member",
+        "Block read access to the library for every user on the system"
+      ],
+      "correct_index": 0,
+      "explanation_es": "CM-5(6) limita los privilegios para cambiar el software de las bibliotecas, que incluyen programas privilegiados. Dejar que cualquiera los reemplace lo contradice; la antigüedad no es un criterio de autorización y bloquear toda lectura impediría usar la biblioteca.",
+      "explanation_en": "CM-5(6) limits the privileges to change software in libraries, which include privileged programs. Letting anyone replace them contradicts it; seniority is not an authorization criterion and blocking all reads would make the library unusable.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-5.6 Limit Library Privileges (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604004",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una organización quiere que en sus servidores solo se ejecuten los programas previamente verificados y que todo lo demás quede bloqueado. ¿Qué política aplica?",
+      "question_en": "An organization wants only previously vetted programs to run on its servers, with everything else blocked. Which policy applies?",
+      "options_es": [
+        "Permitir todo y denegar por excepción, con una lista de programas no autorizados",
+        "Dejar que cada usuario decida qué ejecutar y revisar los registros después",
+        "Bloquear solo los puertos de red y dejar libres los programas locales",
+        "Denegar todo y permitir por excepción, con una lista de programas autorizados"
+      ],
+      "options_en": [
+        "Allow all and deny by exception, with a list of unauthorized programs",
+        "Let each user decide what to run and review the logs afterwards",
+        "Block only the network ports and leave local programs unrestricted",
+        "Deny all and permit by exception, with a list of authorized programs"
+      ],
+      "correct_index": 3,
+      "explanation_es": "CM-7(5) describe la política de denegar todo y permitir por excepción para el software autorizado. La opción de permitir todo (CM-7(4)) deja correr cualquier programa que no esté en la lista negra.",
+      "explanation_en": "CM-7(5) describes a deny-all, permit-by-exception policy for authorized software. The allow-all option (CM-7(4)) lets any program run that is not on the blocklist.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-7.5 Authorized Software — Allow-by-exception (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604005",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Tras un análisis en una red con IPv4 e IPv6, el inventario muestra el mismo servidor dos veces, una por cada dirección. ¿Qué debe hacer el inventario?",
+      "question_en": "After a scan on a network running IPv4 and IPv6, the inventory lists the same server twice, once per address. What should the inventory do?",
+      "options_es": [
+        "Mantener ambos registros, porque cada dirección corresponde a un componente distinto",
+        "Excluir IPv6 de los análisis para evitar nuevas coincidencias en el futuro",
+        "Asignar un identificador único a cada componente para no contarlo dos veces",
+        "Asociar el servidor a otro sistema para que salga de este inventario"
+      ],
+      "options_en": [
+        "Keep both records, because each address corresponds to a different component",
+        "Exclude IPv6 from scans to avoid further matches in the future",
+        "Assign a unique identifier to each component so it is not counted twice",
+        "Associate the server with another system so it leaves this inventory"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El análisis con varios protocolos puede duplicar componentes en distintos espacios de direcciones; evitarlo exige un identificador único por componente (CM-8).",
+      "explanation_en": "Scanning with several protocols can duplicate components across address spaces; preventing it requires a unique identifier for each component (CM-8).",
+      "source": "NIST SP 800-53 Rev. 5 — CM-8 System Component Inventory (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604006",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una red incluye sensores IoT que no pueden ejecutar agentes. Al elegir una herramienta de detección automática de componentes no autorizados, ¿qué debe comprobar la organización?",
+      "question_en": "A network includes IoT sensors that cannot run agents. When choosing an automated unauthorized component detection tool, what should the organization check?",
+      "options_es": [
+        "Si la herramienta depende de que el componente admita un agente para ser detectado",
+        "Si cada sensor puede recibir un agente instalado manualmente por sus usuarios finales",
+        "Si la herramienta solo detecta equipos de escritorio y no dispositivos conectados",
+        "Si basta con detectar los componentes una vez, durante la instalación inicial del sistema"
+      ],
+      "options_en": [
+        "Whether the tool depends on the component supporting an agent to be detected",
+        "Whether each sensor can take an agent installed manually by its end users",
+        "Whether the tool detects only desktop machines and not any connected devices",
+        "Whether detecting the components once, at initial installation of the system, is enough"
+      ],
+      "correct_index": 0,
+      "explanation_es": "CM-8(3) avisa de que algunos mecanismos necesitan agente y ciertos componentes, como sensores o IoT, no pueden tenerlo. La detección debe ser continua o por análisis periódicos, no una sola vez.",
+      "explanation_en": "CM-8(3) warns that some mechanisms need an agent and certain components, such as sensors or IoT, cannot support one. Detection should be ongoing or via periodic scanning, not a one-time event.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-8.3 Automated Unauthorized Component Detection (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604007",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una empleada vuelve de un viaje a una zona de riesgo alto con el portátil que la organización le configuró especialmente. ¿Qué debe hacerse con él al regresar?",
+      "question_en": "An employee returns from a trip to a high-risk area with the notebook the organization specially configured for her. What should be done with it on return?",
+      "options_es": [
+        "Instalar las actualizaciones pendientes y devolvérselo sin más comprobaciones",
+        "Buscar señales de manipulación física y purgar y reinstalar los discos del equipo",
+        "Cambiar la contraseña de la usuaria como única medida posterior al viaje",
+        "Reconectarlo de inmediato a la red, porque su configuración previa sigue siendo válida"
+      ],
+      "options_en": [
+        "Install pending updates and hand it back with no further checks",
+        "Look for signs of physical tampering and purge and reimage its disks",
+        "Change the user's password as the only measure after the trip",
+        "Reconnect it to the network right away, since its prior configuration remains valid"
+      ],
+      "correct_index": 1,
+      "explanation_es": "CM-2(7) indica aplicar controles al volver del viaje, como examinar el dispositivo por manipulación física y purgar y reinstalar las unidades de disco.",
+      "explanation_en": "CM-2(7) calls for controls on return from travel, such as examining the device for physical tampering and purging and reimaging the disk drives.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-2.7 Configure Systems and Components for High-risk Areas (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604008",
+      "type": "multiple_choice",
+      "skill_id": "sk130604",
+      "question_es": "Una aplicación heredada necesita un servicio que la configuración endurecida de la organización mantiene desactivado. ¿Qué debe hacer el equipo conforme a CM-6?",
+      "question_en": "A legacy application needs a service that the organization's hardened configuration keeps disabled. What should the team do under CM-6?",
+      "options_es": [
+        "Activar el servicio sin avisar a nadie y esperar a que alguien lo detecte",
+        "Rebajar la configuración de toda la organización al nivel del sistema heredado",
+        "Identificar, documentar y aprobar la desviación respecto de los ajustes fijados",
+        "Retirar el servicio de la línea base para todos los sistemas de toda la organización"
+      ],
+      "options_en": [
+        "Enable the service quietly and then wait for someone to notice it",
+        "Lower the configuration of the whole organization to the legacy system's level",
+        "Identify, document and approve the deviation from the established settings",
+        "Remove the service from the baseline for every system across the organization"
+      ],
+      "correct_index": 2,
+      "explanation_es": "CM-6 pide identificar, documentar y aprobar cualquier desviación de los ajustes establecidos, en lugar de aplicarla de forma informal o generalizarla.",
+      "explanation_en": "CM-6 requires identifying, documenting and approving any deviation from established settings, rather than applying it informally or generalizing it.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-6 Configuration Settings (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130604009",
+      "type": "fix_bug",
+      "skill_id": "sk130604",
+      "question_es": "Un script de revisión compara la configuración actual de un host con su línea base (CM-3(7)), pero falla con un error al encontrar una clave ausente. Cada clave debe salir en una sola lista (changed solo con claves presentes en ambos diccionarios). Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "question_en": "A review script compares a host's current configuration with its baseline (CM-3(7)), but it crashes when a key is absent. Each key must appear in only one list (changed only with keys present in both dictionaries). Fix the bug: what does the fixed version print?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "explanation_es": "El fallo es leer now[k] de una clave que ya no existe (tls). Con la comprobación k in now, ftp sale como cambiada, telnet como añadida y tls como ausente.",
+      "explanation_en": "The bug is reading now[k] for a key that no longer exists (tls). With the k in now check, ftp is listed as changed, telnet as added and tls as missing.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-3.7 Review System Changes (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)",
+      "difficulty_tier": "medium",
+      "correct_answer_es": "['ftp'] ['telnet'] ['tls']",
+      "correct_answer_en": "['ftp'] ['telnet'] ['tls']",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q130604010",
+      "type": "code_output",
+      "skill_id": "sk130604",
+      "question_es": "Un proceso de cumplimiento compara el estado de un host con su línea base para restaurar ajustes. ¿Qué imprime?\n\n```python\nbase = {\"umask\": \"027\", \"banner\": \"on\", \"usb\": \"off\"}\nnow = {\"umask\": \"022\", \"banner\": \"on\", \"usb\": \"on\", \"wifi\": \"on\"}\nfix = [f\"{k}={base[k]}\" for k in sorted(base) if now.get(k) != base[k]]\nextra = sorted(now.keys() - base.keys())\nprint(fix, extra)\n```",
+      "question_en": "A compliance job compares a host's state against its baseline to restore settings. What does it print?\n\n```python\nbase = {\"umask\": \"027\", \"banner\": \"on\", \"usb\": \"off\"}\nnow = {\"umask\": \"022\", \"banner\": \"on\", \"usb\": \"on\", \"wifi\": \"on\"}\nfix = [f\"{k}={base[k]}\" for k in sorted(base) if now.get(k) != base[k]]\nextra = sorted(now.keys() - base.keys())\nprint(fix, extra)\n```",
+      "options_es": [
+        "['umask=022', 'usb=on'] ['wifi']",
+        "['umask=027', 'usb=off'] []",
+        "['umask=027', 'usb=off'] ['wifi']",
+        "['banner=on', 'umask=027', 'usb=off'] ['wifi']"
+      ],
+      "options_en": [
+        "['umask=022', 'usb=on'] ['wifi']",
+        "['umask=027', 'usb=off'] []",
+        "['umask=027', 'usb=off'] ['wifi']",
+        "['banner=on', 'umask=027', 'usb=off'] ['wifi']"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Solo umask y usb difieren de la base, así que se restauran a sus valores base; banner coincide y wifi es una clave extra que no existe en la base.",
+      "explanation_en": "Only umask and usb differ from the baseline, so they are restored to baseline values; banner matches and wifi is an extra key absent from the baseline.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-6.2 Respond to Unauthorized Changes (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    }
+  ]
+}

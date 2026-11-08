@@ -1,0 +1,440 @@
+{
+  "questions": [
+    {
+      "id": "q040801_001",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué problema enfrentan los clientes cuando dos versiones completas de una aplicación conviven durante una migración?",
+      "question_en": "What problem do clients face when two complete versions of an application run side by side during a migration?",
+      "options_es": [
+        "Deben compilar su propio código contra los esquemas de datos de ambas",
+        "Deben pagar licencias separadas por cada una de las versiones consultadas",
+        "Deben cifrar de nuevo todas sus credenciales con cada versión que usen",
+        "Deben averiguar en cuál de las dos versiones vive cada función concreta"
+      ],
+      "options_en": [
+        "They must compile their own client code against both data schemas",
+        "They must buy a separate license for every version they happen to query",
+        "They must re-encrypt all of their credentials for each version used",
+        "They must keep track of which version hosts each individual feature"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con versiones en paralelo, el cliente debe saber qué versión contiene cada funcionalidad y redirigirse al migrarla. Por eso se busca un enfoque que minimice esa carga.",
+      "explanation_en": "With versions in parallel, the client has to know which one holds each feature and redirect when a feature moves. That is why an approach that limits this burden is preferred.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_002",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "Al iniciar el patrón, ¿hacia dónde envía la fachada la mayoría de las solicitudes?",
+      "question_en": "When the pattern starts, where does the façade send most requests?",
+      "options_es": [
+        "Las retiene en una cola de espera hasta que termine la migración",
+        "Las reparte a partes iguales entre el sistema heredado y el nuevo",
+        "Hacia el sistema nuevo, que atiende casi todo desde el primer día de uso",
+        "Hacia el sistema heredado, que sigue atendiendo casi todo el tráfico"
+      ],
+      "options_en": [
+        "It holds them in a queue until the whole migration is done",
+        "It spreads the load evenly across both systems at once",
+        "To the new system, which serves nearly everything from day one",
+        "To the legacy system, which keeps serving nearly everything"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La migración empieza con la fachada enviando casi todo al sistema heredado; el tráfico pasa al nuevo a medida que se implementan funcionalidades.",
+      "explanation_en": "The migration starts with the façade sending almost everything to the legacy system; traffic moves to the new one as features are implemented.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_003",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "En el último paso descrito del patrón, cuando ya no quedan dependencias del sistema heredado y este se retira, ¿qué ocurre con la fachada?",
+      "question_en": "In the last step the pattern describes, once no dependencies on the legacy system remain and it is retired, what happens to the façade?",
+      "options_es": [
+        "Se replica para que cada cliente tenga su propia fachada dedicada",
+        "Se mantiene de forma obligatoria como intermediario de todas las llamadas",
+        "Se elimina y el cliente pasa a comunicarse directamente con el sistema nuevo",
+        "Se integra dentro del sistema heredado para reutilizarlo como su base de datos"
+      ],
+      "options_en": [
+        "It is cloned so that each client gets its own dedicated façade copy",
+        "It stays in place permanently as a mandatory intermediary for every call",
+        "It is removed, and clients are then pointed at the new system directly",
+        "It is merged into the legacy system so that it can serve as its database"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El último paso es retirar la fachada y reconfigurar al cliente para que hable directamente con el sistema nuevo; eso completa la migración.",
+      "explanation_en": "The last step is to remove the façade and reconfigure the client to talk straight to the new system, which completes the migration.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_004",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué riesgo hay que evitar respecto a la propia fachada durante la migración?",
+      "question_en": "Which risk should you guard against regarding the façade itself during the migration?",
+      "options_es": [
+        "Que obligue a reescribir el sistema heredado antes de enrutar nada",
+        "Que impida retirar el sistema heredado una vez completada la migración",
+        "Que su caída o su lentitud afecte a todo el tráfico de la migración",
+        "Que exponga al cliente los nombres internos de las tablas heredadas"
+      ],
+      "options_en": [
+        "It forcing a rewrite of the legacy system before any routing starts",
+        "It preventing the legacy system from being retired once migration ends",
+        "It becoming the one part whose failure or slowness hits all traffic",
+        "It exposing the internal table names of the legacy system to clients"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Como todo el tráfico pasa por la fachada, esta debe estar diseñada para no ser un punto único de fallo ni limitar el rendimiento.",
+      "explanation_en": "Since all traffic goes through the façade, it must be designed so it is neither a single point of failure nor a performance limit.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_005",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿En qué situación el patrón Strangler Fig no resulta adecuado?",
+      "question_en": "In which situation is the Strangler Fig pattern a poor fit?",
+      "options_es": [
+        "Cuando los clientes ya usan una interfaz estable y bien documentada",
+        "Cuando reemplazar una funcionalidad compleja implica un riesgo real",
+        "Cuando el sistema heredado debe seguir funcionando durante bastante tiempo",
+        "Cuando no es posible interceptar las solicitudes que llegan al back-end"
+      ],
+      "options_en": [
+        "When clients already rely on a stable, well-documented interface",
+        "When replacing a complex feature all at once carries real risk",
+        "When the legacy system has to keep running for a long period",
+        "When requests sent to the back end cannot be intercepted at all"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El patrón depende de una fachada que intercepte las solicitudes; si eso no se puede hacer, no sirve. Las otras opciones describen casos favorables o irrelevantes.",
+      "explanation_en": "The pattern relies on a façade that intercepts requests; if that is impossible, it does not work. The other options describe favorable or irrelevant cases.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_006",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "En la migración de una base de datos monolítica por dominios, ¿cuándo conviene borrar las tablas heredadas de un dominio?",
+      "question_en": "When migrating a monolithic database domain by domain, when should the legacy tables of a domain be dropped?",
+      "options_es": [
+        "Solo después de validar el sistema nuevo, ya que revertir luego es costoso",
+        "Nada más crear la base del dominio, para evitar tener datos duplicados",
+        "Antes de validar, para obligar al equipo a descartar toda reversión posterior",
+        "Durante la carga inicial, para que la sincronización resulte más rápida"
+      ],
+      "options_en": [
+        "Only once the new system is validated, as undoing it later is costly",
+        "Right after the domain database is created, to avoid keeping duplicate data",
+        "Before validation, to force the team to abandon any later rollback option",
+        "During the initial data load, so that synchronization runs faster"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Retirar los objetos heredados es un paso final deliberado: después hay que restaurarlos y reproducir cambios para volver atrás, con mucho más esfuerzo y riesgo.",
+      "explanation_en": "Removing legacy objects is a deliberate final step: afterwards you must restore them and replay changes to roll back, at much higher effort and risk.",
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "id": "q040801_007",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿Cómo puede desplegarse una capa anticorrupción?",
+      "question_en": "How can an anti-corruption layer be deployed?",
+      "options_es": [
+        "Como una base de datos común que comparten ambos subsistemas",
+        "Como un componente de la aplicación o un servicio independiente",
+        "Como un balanceador de carga colocado delante de todos los clientes",
+        "Como una biblioteca compilada dentro del código del sistema heredado"
+      ],
+      "options_en": [
+        "As a common database that both subsystems read and write to",
+        "As a component inside the application or a standalone service",
+        "As a load balancer placed directly in front of every client",
+        "As a library compiled directly into the legacy system's own code"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La capa contiene la lógica de traducción y puede vivir dentro de la aplicación o ejecutarse como servicio propio.",
+      "explanation_en": "The layer holds the translation logic and can live inside the application or run as its own service.",
+      "source": "Anti-Corruption Layer Pattern — https://learn.microsoft.com/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "id": "q040801_008",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué costo operativo introduce una capa anticorrupción?",
+      "question_en": "What operational cost does an anti-corruption layer introduce?",
+      "options_es": [
+        "Exige que ambos subsistemas compartan el mismo modelo de datos",
+        "Añade latencia a las llamadas y un servicio adicional que mantener",
+        "Obliga a replicar el esquema heredado completo dentro del sistema nuevo",
+        "Impide escalar el sistema nuevo mientras el heredado siga activo"
+      ],
+      "options_en": [
+        "It requires both subsystems to share one common data model",
+        "It adds call latency and one more service you have to maintain",
+        "It forces you to copy the whole legacy schema into the new system",
+        "It stops the new system from scaling while the legacy one is active"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La capa es un intermediario más: suma latencia entre los sistemas y es un servicio extra que hay que operar y mantener.",
+      "explanation_en": "The layer is one more intermediary: it adds latency between the systems and is an extra service to operate and maintain.",
+      "source": "Anti-Corruption Layer Pattern — https://learn.microsoft.com/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "id": "q040801_009",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "Si el sistema nuevo y el heredado casi no difieren semánticamente, ¿qué se recomienda para la capa anticorrupción?",
+      "question_en": "If the new and legacy systems barely differ semantically, what is advised for the anti-corruption layer?",
+      "options_es": [
+        "Asignarle la orquestación de procesos, pues ya está en el medio",
+        "Añadirle las reglas de negocio de ambos sistemas para unificarlas",
+        "Centrarla en traducir datos y evitar meter en ella reglas de negocio",
+        "Duplicarla en cada servicio para repartir mejor las responsabilidades"
+      ],
+      "options_en": [
+        "Give it process orchestration, since it already sits in the middle",
+        "Add the business rules of both systems so they get unified there",
+        "Keep it focused on translation and leave business rules out of it",
+        "Duplicate it inside every service to spread out the responsibilities"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La capa debe limitarse a la lógica de traducción; las reglas de negocio y la orquestación no pertenecen a ese límite.",
+      "explanation_en": "The layer should stay limited to translation logic; business rules and orchestration do not belong at that boundary.",
+      "source": "Anti-Corruption Layer Pattern — https://learn.microsoft.com/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "id": "q040801_010",
+      "skill_id": "sk040801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja aporta que la capa anticorrupción use mensajería asíncrona basada en eventos?",
+      "question_en": "What benefit does an asynchronous, event-driven approach give the anti-corruption layer?",
+      "options_es": [
+        "Desacopla el dominio moderno de los límites de caudal del sistema heredado",
+        "Garantiza que cada traducción termine antes de aceptar otra solicitud",
+        "Permite retirar el sistema heredado sin migrar ninguna funcionalidad",
+        "Elimina la necesidad de traducir entre los modelos de datos de ambos sistemas"
+      ],
+      "options_en": [
+        "It shields the newer domain from how fast the old system can process",
+        "It guarantees each translation finishes before another request is accepted",
+        "It lets the legacy system be retired without migrating any feature",
+        "It removes any need to translate between the two data models"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con colas o eventos, la traducción se hace por mensajes y el dominio moderno no queda atado a la capacidad de procesamiento del sistema heredado.",
+      "explanation_en": "With queues or events, translation happens through messages and the modern domain is not tied to the legacy system's processing capacity.",
+      "source": "Anti-Corruption Layer Pattern — https://learn.microsoft.com/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "id": "q040802ex001",
+      "skill_id": "sk040802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `4`.\n\n```python\ndef apply(seats, event):\n    kind, n = event\n    return seats - n if kind == \"reserved\" else seats + n\n\nevents = [(\"reserved\", 5), (\"reserved\", 2), (\"canceled\", 1)]\nseats = 10\nfor e in events:\n    seats = ___\nprint(seats)\n```",
+      "question_en": "Fill in the blank so the program prints `4`.\n\n```python\ndef apply(seats, event):\n    kind, n = event\n    return seats - n if kind == \"reserved\" else seats + n\n\nevents = [(\"reserved\", 5), (\"reserved\", 2), (\"canceled\", 1)]\nseats = 10\nfor e in events:\n    seats = ___\nprint(seats)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "4",
+      "correct_answer_en": "4",
+      "explanation_es": "El estado se reconstruye reproduciendo los eventos en orden sobre el estado anterior: 10 - 5 - 2 + 1 = 4. Cada vuelta aplica un evento al resultado acumulado.",
+      "explanation_en": "State is rebuilt by replaying the events in order on top of the previous state: 10 - 5 - 2 + 1 = 4. Each loop turn applies one event to the running result.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q040802ex002",
+      "skill_id": "sk040802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `9`.\n\n```python\nevents = [5, -2, 3, -1, 4]\nversion, state = 3, 6\nfor delta in ___:\n    state += delta\nprint(state)\n```",
+      "question_en": "Fill in the blank so the program prints `9`.\n\n```python\nevents = [5, -2, 3, -1, 4]\nversion, state = 3, 6\nfor delta in ___:\n    state += delta\nprint(state)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "9",
+      "correct_answer_en": "9",
+      "explanation_es": "La instantánea ya incluye los tres primeros eventos (estado 6), así que solo se reproducen los posteriores: 6 - 1 + 4 = 9.",
+      "explanation_en": "The snapshot already covers the first three events (state 6), so only the later ones are replayed: 6 - 1 + 4 = 9.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q040802ex003",
+      "skill_id": "sk040802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `14`.\n\n```python\ndeliveries = [(1, 2), (2, 3), (2, 3), (3, 1)]\nlast, seats = 0, 20\nfor seq, n in deliveries:\n    if ___:\n        continue\n    seats -= n\n    last = seq\nprint(seats)\n```",
+      "question_en": "Fill in the blank so the program prints `14`.\n\n```python\ndeliveries = [(1, 2), (2, 3), (2, 3), (3, 1)]\nlast, seats = 0, 20\nfor seq, n in deliveries:\n    if ___:\n        continue\n    seats -= n\n    last = seq\nprint(seats)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "14",
+      "correct_answer_en": "14",
+      "explanation_es": "Se omite todo evento cuyo número de secuencia no supere el último procesado, de modo que la entrega duplicada (2, 3) no descuenta dos veces: 20 - 2 - 3 - 1 = 14.",
+      "explanation_en": "Any event whose sequence number does not exceed the last processed one is skipped, so the duplicated (2, 3) delivery does not decrement twice: 20 - 2 - 3 - 1 = 14.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q040802ex004",
+      "skill_id": "sk040802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `rejected 3`.\n\n```python\nstream = [\"created\", \"reserved\"]\ndef append(stream, event, expected):\n    if len(stream) != expected:\n        return \"rejected\"\n    stream.append(event)\n    return \"ok\"\n\nappend(stream, \"a\", 2)\nprint(append(stream, \"b\", ___), len(stream))\n```",
+      "question_en": "Fill in the blank so the program prints `rejected 3`.\n\n```python\nstream = [\"created\", \"reserved\"]\ndef append(stream, event, expected):\n    if len(stream) != expected:\n        return \"rejected\"\n    stream.append(event)\n    return \"ok\"\n\nappend(stream, \"a\", 2)\nprint(append(stream, \"b\", ___), len(stream))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "rejected 3",
+      "correct_answer_en": "rejected 3",
+      "explanation_es": "Los dos manejadores leyeron el flujo cuando tenía 2 eventos. El primero añade y el flujo pasa a 3; el segundo aún espera la versión 2, así que la concurrencia optimista rechaza su anexo.",
+      "explanation_en": "Both handlers read the stream when it held 2 events. The first appends and the stream grows to 3; the second still expects version 2, so optimistic concurrency rejects its append.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q040802_001",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "En una aplicación de reservas de hotel que usa CQRS, ¿cuál es la mejor forma de definir la orden de escritura?",
+      "question_en": "In a hotel-booking application that uses CQRS, what is the best way to define the write command?",
+      "options_es": [
+        "Una consulta «Listar habitaciones» que además bloquea la primera libre",
+        "Una orden «Reservar habitación» que expresa la tarea de negocio",
+        "Una orden «Reemplazar fila de habitación» con todos sus campos",
+        "Una orden «Fijar estado de reserva en Reservada» que escribe un campo"
+      ],
+      "options_en": [
+        "A \"List rooms\" query that also locks the first free room",
+        "A \"Book room\" command that expresses the business purpose",
+        "A \"Replace room row\" command carrying every column value",
+        "A \"Set status to Reserved\" command that writes a single field"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los comandos deben representar tareas de negocio y captar la intención del usuario, no actualizaciones de datos de bajo nivel. Una consulta nunca debe modificar datos.",
+      "explanation_en": "Commands should represent business tasks and capture the user's intent, not low-level data updates. A query must never alter data.",
+      "source": "CQRS Pattern — https://learn.microsoft.com/azure/architecture/patterns/cqrs"
+    },
+    {
+      "id": "q040802_002",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué afirmación sobre el uso de mensajería en CQRS es correcta?",
+      "question_en": "Which statement about using messaging in CQRS is correct?",
+      "options_es": [
+        "Elimina los duplicados, porque los brokers entregan cada mensaje una vez",
+        "Es obligatorio, porque los comandos solo pueden viajar por una cola",
+        "Está prohibido, porque lectura y escritura deben llamarse directamente",
+        "Es opcional; si se usa, hay que prever fallos, duplicados y reintentos"
+      ],
+      "options_en": [
+        "It removes duplicates, because brokers deliver each message exactly once",
+        "It is mandatory, because commands can only travel through a queue",
+        "It is forbidden, because reads and writes must call each other directly",
+        "It is optional; if used, plan for failures, duplicates and retries"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La mensajería no es un requisito de CQRS, aunque suele usarse para procesar comandos y publicar eventos. Al incluirla, el sistema debe contemplar fallos de mensajes, duplicados y reintentos.",
+      "explanation_en": "Messaging is not a CQRS requirement, although it is often used to process commands and publish events. Once included, the system must account for message failures, duplicates and retries.",
+      "source": "CQRS Pattern — https://learn.microsoft.com/azure/architecture/patterns/cqrs"
+    },
+    {
+      "id": "q040802_003",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "Un equipo quiere adoptar event sourcing sin comprometer todo el sistema. ¿Qué reparto recomienda el patrón?",
+      "question_en": "A team wants to adopt event sourcing without committing the whole system. Which split does the pattern recommend?",
+      "options_es": [
+        "Los perfiles de usuario sí, y el libro de pagos con CRUD simple",
+        "Un libro de pagos sí, y los perfiles de usuario con CRUD simple",
+        "Solo las tablas de consulta y catálogos de datos de referencia",
+        "Todos los módulos por igual, porque la adopción parcial rompe el patrón"
+      ],
+      "options_en": [
+        "User profiles yes, and the payment ledger with plain CRUD",
+        "A payment ledger yes, and user profiles with plain CRUD",
+        "Only lookup tables and catalogs of reference data",
+        "Every module equally, because partial adoption breaks the pattern"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Conviene aplicarlo donde más aporta, como un libro de pagos, y dejar CRUD para partes donde la complejidad no se justifica, como perfiles. Los datos casi estáticos no se benefician del historial.",
+      "explanation_en": "It fits best where it pays off, such as a payment ledger, with CRUD kept for parts where the complexity is not justified, such as profiles. Mostly static data gains nothing from history.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing"
+    },
+    {
+      "id": "q040802_004",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "En un sistema de reserva de asientos con event sourcing, ¿qué evento resulta más valioso y por qué?",
+      "question_en": "In a seat-reservation system built with event sourcing, which event is most valuable, and why?",
+      "options_es": [
+        "«Se reservaron dos asientos», porque conserva la intención del cambio",
+        "«Sala guardada», porque resume en un solo evento todo el proceso",
+        "«Quedan 17 asientos», porque basta con guardar el estado resultante",
+        "«Fila de asientos modificada», porque describe la operación en la tabla"
+      ],
+      "options_en": [
+        "\"Two seats were reserved\", since it keeps the intent of the change",
+        "\"Room saved\", because it summarizes the whole process in one event",
+        "\"17 seats remain\", because storing the resulting state is enough",
+        "\"Seat row modified\", because it describes the operation on the table"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los eventos con intención de negocio dicen qué ocurrió y permiten proyecciones más ricas, auditoría con sentido y nuevos modelos de lectura. Los eventos de solo estado convierten el almacén en un registro de cambios sin significado.",
+      "explanation_en": "Intent-focused events say what happened and enable richer projections, meaningful audit trails and new read models. State-only events reduce the store to a change log with no business meaning.",
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing"
+    },
+    {
+      "id": "q040802_005",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "En un sistema donde las lecturas superan con mucho a las escrituras, ¿cómo se reparte la carga entre los modelos de CQRS?",
+      "question_en": "In a system where reads far outnumber writes, how does CQRS distribute load between the models?",
+      "options_es": [
+        "Modelo de lectura en muchas instancias y modelo de escritura en pocas",
+        "Ambos modelos fusionados en uno para evitar sincronizaciones",
+        "Ambos modelos con el mismo número de instancias para mantenerse alineados",
+        "Modelo de escritura en muchas instancias y modelo de lectura en pocas"
+      ],
+      "options_en": [
+        "Read model on many instances, write model on few",
+        "Both models merged into one to skip synchronization",
+        "Both models on the same number of instances",
+        "Write model on many instances, read model on few"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El modelo de lectura escala horizontalmente para absorber muchas consultas, mientras que el de escritura usa pocas instancias para reducir conflictos y mantener la consistencia.",
+      "explanation_en": "The read model scales horizontally to absorb many queries, while the write model runs on few instances to reduce conflicts and preserve consistency.",
+      "source": "CQRS Pattern — https://learn.microsoft.com/azure/architecture/patterns/cqrs"
+    },
+    {
+      "id": "q040802_006",
+      "skill_id": "sk040802",
+      "type": "multiple_choice",
+      "question_es": "Un equipo separa los almacenes de datos de lectura y de escritura en CQRS. ¿Qué ventaja obtiene?",
+      "question_en": "A team splits the read and write data stores in CQRS. What advantage does it gain?",
+      "options_es": [
+        "Ambos almacenes deben usar el mismo motor para sincronizarse con eventos",
+        "El almacén de lectura no puede guardar vistas precalculadas por quedar viejas",
+        "Cada almacén puede usar una tecnología distinta y escalarse según su carga",
+        "El almacén de lectura se rellena a mano, sin recibir eventos de escritura"
+      ],
+      "options_en": [
+        "Both stores must use the same engine so they can sync through events",
+        "The read store cannot hold precomputed views because they would go stale",
+        "Each store can use a different technology and scale to its specific load",
+        "The read store is filled by hand, never receiving events from the write side"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con almacenes separados se puede escalar cada modelo a su carga y elegir tecnología distinta, por ejemplo documental para leer y relacional para escribir. Las vistas materializadas del lado de lectura son justamente una ventaja.",
+      "explanation_en": "With separate stores each model can scale to its load and use a different technology, for example a document database for reads and a relational one for writes. Materialized views on the read side are in fact a benefit.",
+      "source": "CQRS Pattern — https://learn.microsoft.com/azure/architecture/patterns/cqrs"
+    }
+  ]
+}

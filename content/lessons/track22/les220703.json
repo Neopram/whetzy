@@ -1,0 +1,21 @@
+{
+  "id": "les220703",
+  "skill_id": "sk220703",
+  "title_es": "Blob: niveles de acceso, ciclo de vida y protección de datos",
+  "title_en": "Blob: Access Tiers, Lifecycle and Data Protection",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview",
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure",
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview",
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+  ],
+  "body_es": "Un equipo guarda informes trimestrales en Blob Storage. Los primeros meses se leen a diario y viven en hot; después apenas se consultan y pasan a cool o cold, que siguen siendo online. Pasado el plazo legal van a archive, un nivel offline: el blob no se puede leer ni modificar hasta rehidratarlo.\n\nHay dos formas de rehidratar. Set Blob Tier cambia el nivel del propio blob; Copy Blob crea un blob nuevo en un nivel online, con otro nombre o en otro contenedor, y el original sigue en archive. La prioridad Standard es la habitual; High cuesta más y se reserva para emergencias, y una operación pendiente puede subirse a High pero no bajarse. Para saber cuándo termina, en lugar de consultar Get Blob Properties en bucle, conviene escuchar el evento BlobTierChanged de Event Grid.\n\nAquí aparece la trampa con el ciclo de vida. Una política es una colección de reglas en JSON, con filtros que solo incluyen y acciones como tierToCool, tierToArchive o delete. Cambiar el nivel no altera la fecha de última modificación, así que una regla con tierToArchive puede devolver el blob a archive nada más rehidratarlo. Se evita añadiendo daysAfterLastTierChangeGreaterThan a la acción, o rehidratando por copia, que genera un blob con fecha nueva.\n\nCon el versionado activo, cada escritura crea una versión. Las anteriores pueden pasar a niveles más fríos o borrarse con reglas que las incluyan: el borrado de la versión actual espera a que desaparezcan sus versiones y snapshots.",
+  "body_en": "A team keeps quarterly reports in Blob Storage. During the first months they are read daily and live in hot; later they are rarely touched and move to cool or cold, which are still online tiers. After the legal retention period they go to archive, an offline tier: the blob cannot be read or modified until it is rehydrated.\n\nThere are two ways to rehydrate. Set Blob Tier changes the tier of the blob itself; Copy Blob creates a new blob in an online tier, under another name or in another container, and the original stays in archive. Standard priority is the usual choice; High costs more and is reserved for emergencies, and a pending operation can be raised to High but never lowered. To learn when it finishes, instead of polling Get Blob Properties in a loop, listen for the Event Grid BlobTierChanged event.\n\nHere the lifecycle trap appears. A policy is a collection of JSON rules, with filters that only include and actions such as tierToCool, tierToArchive, or delete. Changing the tier does not alter the last modified time, so a rule with tierToArchive can send the blob back to archive right after rehydration. You avoid it by adding daysAfterLastTierChangeGreaterThan to the action, or by rehydrating through a copy, which produces a blob with a fresh date.\n\nWith versioning on, every write creates a version. Previous versions can move to colder tiers or be deleted by rules that include them: deleting the current version waits until its versions and snapshots are gone.",
+  "source": "https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview",
+  "language": "text",
+  "executable": false,
+  "example_code": "az storage blob set-tier \\\n    --account-name stdocs01 \\\n    --container-name reports \\\n    --name q3-report.pdf \\\n    --tier Hot \\\n    --auth-mode login\naz storage account management-policy create \\\n    --account-name stdocs01 \\\n    --policy @policy.json \\\n    --resource-group rg-docs",
+  "example_output": "x-ms-rehydrate-priority: Standard\naccess tier during rehydration: Archive\naccess tier when rehydration completes: Hot"
+}

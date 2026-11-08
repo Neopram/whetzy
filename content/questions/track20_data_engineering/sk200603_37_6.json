@@ -1,0 +1,278 @@
+{
+  "questions": [
+    {
+      "id": "q200603_001",
+      "skill_id": "sk200603",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un servicio recibe por red registros binarios y los lee con `struct.unpack`. El formato empieza por `!`. ¿Qué orden de bytes selecciona ese prefijo?",
+      "question_en": "A service receives binary records over the network and reads them with `struct.unpack`. The format starts with `!`. Which byte order does that prefix select?",
+      "options_es": [
+        "Little-endian en cualquier plataforma",
+        "El orden que use el compilador de Python",
+        "El orden nativo de la máquina que ejecuta el código",
+        "Big-endian, que es el orden de red estándar"
+      ],
+      "options_en": [
+        "Little-endian on any platform",
+        "Whatever order the Python compiler uses",
+        "The native order of the machine running the code",
+        "Big-endian, which is the standard network order"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`!` representa el orden de red, que siempre es big-endian. El distractor más tentador es el nativo, que corresponde a `@` o a `=`, no a `!`.",
+      "explanation_en": "`!` stands for network byte order, which is always big-endian. The most tempting distractor is native order, which belongs to `@` or `=`, not to `!`.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "struct",
+        "endianness",
+        "red"
+      ]
+    },
+    {
+      "id": "q200603_002",
+      "skill_id": "sk200603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un compañero duda entre los prefijos `@` y `=` al empaquetar una cabecera. ¿Qué los distingue?",
+      "question_en": "A teammate hesitates between the `@` and `=` prefixes when packing a header. What sets them apart?",
+      "options_es": [
+        "`@` fuerza big-endian y `=` fuerza little-endian en la red",
+        "Ambos usan orden nativo; `=` estandariza tamaño y relleno",
+        "`@` omite el relleno entre campos y `=` lo añade en todos",
+        "`=` usa tamaño y alineación nativos; `@` usa los estándar"
+      ],
+      "options_en": [
+        "`@` forces big-endian and `=` forces little-endian on the wire",
+        "Both keep native order; `=` standardizes size and alignment",
+        "`@` skips padding between fields while `=` adds it to all",
+        "`=` keeps native size and alignment while `@` standardizes both"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los dos usan el orden de bytes nativo, pero `=` estandariza tamaño y alineación (sin relleno), mientras que `@` los deja nativos. Invertir los papeles, como hacen varios distractores, contradice la tabla.",
+      "explanation_en": "Both use native byte order, but `=` standardizes size and alignment (no padding), while `@` keeps them native. Swapping the roles, as several distractors do, contradicts the table.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "struct",
+        "prefijos",
+        "alineacion"
+      ]
+    },
+    {
+      "id": "q200603_003",
+      "skill_id": "sk200603",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un job de ingesta empaqueta cada fila con el formato `'<ci'` y otro lo hace con `'@ci'`. ¿Qué afirmación sobre el relleno es correcta para el primero?",
+      "question_en": "One ingestion job packs each row with the format `'<ci'` and another uses `'@ci'`. Which statement about padding is correct for the first one?",
+      "options_es": [
+        "El relleno depende del compilador con que se construyó Python",
+        "Se añade relleno delante del primer campo del bloque",
+        "Se añade relleno al final de la estructura para alinearla",
+        "No hay relleno automático; el programador añade bytes `x`"
+      ],
+      "options_en": [
+        "Padding depends on the compiler Python was built with",
+        "Padding is added before the first field of the block",
+        "Padding is added at the end of the structure to align it",
+        "No padding is added; the programmer inserts `x` bytes"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `<`, `>`, `=` y `!` no se añade relleno, así que cualquier hueco lo pones tú con `x`. El comportamiento que depende del compilador es el del modo nativo `@`, que es el que confunde el último distractor.",
+      "explanation_en": "With `<`, `>`, `=` and `!` no padding is added, so any gap is yours to fill with `x`. Compiler-dependent behavior belongs to native mode `@`, which is what the last distractor confuses.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "struct",
+        "relleno",
+        "alineacion"
+      ]
+    },
+    {
+      "id": "q200603_004",
+      "skill_id": "sk200603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un proceso lee millones de registros con el mismo diseño binario. ¿Por qué conviene crear un objeto `Struct` una vez y llamar a sus métodos?",
+      "question_en": "A process reads millions of records that share one binary layout. Why is it better to create a `Struct` object once and call its methods?",
+      "options_es": [
+        "Hace que `unpack` acepte buffers de cualquier longitud",
+        "El formato se compila una sola vez en lugar de en cada llamada",
+        "Permite usar tamaños de campo que las funciones del módulo no admiten",
+        "Cambia la alineación a nativa para ir más rápido"
+      ],
+      "options_en": [
+        "It makes `unpack` accept buffers of any length",
+        "The format string is compiled once instead of on every call",
+        "It allows field sizes that the module-level functions do not support",
+        "It switches alignment to native to run faster"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `Struct` compila el formato una vez, y eso ahorra trabajo en un bucle largo. Los demás métodos hacen lo mismo que las funciones del módulo: `unpack` sigue exigiendo que el buffer mida exactamente `size`.",
+      "explanation_en": "A `Struct` compiles the format once, which saves work in a long loop. Its methods do the same as the module-level functions: `unpack` still requires the buffer to be exactly `size` bytes.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "struct",
+        "rendimiento",
+        "clase-struct"
+      ]
+    },
+    {
+      "id": "q200603_005",
+      "skill_id": "sk200603",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `base64.urlsafe_b64encode` sustituye `+` por `-` y `/` por `_` respecto al alfabeto estándar de Base64.",
+      "question_en": "True or false: `base64.urlsafe_b64encode` substitutes `-` for `+` and `_` for `/` compared with the standard Base64 alphabet.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La variante segura para URL y nombres de fichero usa `-` y `_`; el alfabeto estándar mantiene `+` y `/`.",
+      "explanation_en": "True. The URL- and filesystem-safe variant uses `-` and `_`; the standard alphabet keeps `+` and `/`.",
+      "source": "Python Docs — https://docs.python.org/3/library/base64.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "base64",
+        "urlsafe"
+      ]
+    },
+    {
+      "id": "q200603_006",
+      "skill_id": "sk200603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un valor de 99999 no cabe en un campo `h`. Completa el hueco con el nombre de la excepción del módulo para que el programa imprima `overflow`.\n\n```python\nimport struct\n\ntry:\n    struct.pack('>h', 99999)\nexcept struct.___:\n    print('overflow')\n```",
+      "question_en": "The value 99999 does not fit in an `h` field. Fill in the blank with the module's exception name so the program prints `overflow`.\n\n```python\nimport struct\n\ntry:\n    struct.pack('>h', 99999)\nexcept struct.___:\n    print('overflow')\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "overflow",
+      "correct_answer_en": "overflow",
+      "explanation_es": "`struct.pack` lanza `struct.error` cuando el entero no cabe en el campo definido, como los 99999 en un `h` con rango hasta 32767. Por eso se captura esa clase y se imprime `overflow`.",
+      "explanation_en": "`struct.pack` raises `struct.error` when the integer does not fit in the defined field, like 99999 in an `h` whose range ends at 32767. That is why that class is caught and `overflow` is printed.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "struct",
+        "errores",
+        "pack"
+      ]
+    },
+    {
+      "id": "q200603_007",
+      "skill_id": "sk200603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco con el atributo del objeto `Struct` que guarda el tamaño calculado en bytes, para que el programa imprima `8 8`.\n\n```python\nimport struct\n\nregistro = struct.Struct('>HHI')\npaquete = registro.pack(80, 443, 7)\nprint(registro.___, len(paquete))\n```",
+      "question_en": "Fill in the blank with the `Struct` attribute that holds the calculated size in bytes so the program prints `8 8`.\n\n```python\nimport struct\n\nregistro = struct.Struct('>HHI')\npaquete = registro.pack(80, 443, 7)\nprint(registro.___, len(paquete))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8 8",
+      "correct_answer_en": "8 8",
+      "explanation_es": "El atributo `size` coincide con la longitud de lo que produce `pack`: 2 + 2 + 4 bytes con el prefijo `>`. `format` devolvería el texto del formato, no un tamaño.",
+      "explanation_en": "The `size` attribute equals the length of what `pack` produces: 2 + 2 + 4 bytes with the `>` prefix. `format` would return the format text, not a size.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "struct",
+        "clase-struct",
+        "size"
+      ]
+    },
+    {
+      "id": "q200603_008",
+      "skill_id": "sk200603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "El texto de entrada contiene un espacio, que no pertenece al alfabeto Base64, y se decodifica con `validate=True`. Completa el hueco con el nombre de la excepción de `binascii` para que el programa imprima `error`.\n\n```python\nimport base64\nimport binascii\n\ntry:\n    base64.b64decode('SG k=', validate=True)\n    print('ok')\nexcept binascii.___:\n    print('error')\n```",
+      "question_en": "The input text contains a space, which is not in the Base64 alphabet, and it is decoded with `validate=True`. Fill in the blank with the `binascii` exception name so the program prints `error`.\n\n```python\nimport base64\nimport binascii\n\ntry:\n    base64.b64decode('SG k=', validate=True)\n    print('ok')\nexcept binascii.___:\n    print('error')\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "error",
+      "correct_answer_en": "error",
+      "explanation_es": "Con `validate=True`, un carácter fuera del alfabeto provoca `binascii.Error`, así que se ejecuta el `except`. Con `validate=False` se descartaría en silencio y se imprimiría `ok`.",
+      "explanation_en": "With `validate=True`, a character outside the alphabet raises `binascii.Error`, so the `except` runs. With `validate=False` it would be silently discarded and `ok` would be printed.",
+      "source": "Python Docs — https://docs.python.org/3/library/base64.html",
+      "expected_time_ms": 85000,
+      "tags": [
+        "base64",
+        "validate",
+        "errores"
+      ]
+    },
+    {
+      "id": "q200603_009",
+      "skill_id": "sk200603",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Un pipeline empaqueta dos enteros de 2 bytes y los codifica en Base64 para enviarlos como texto. ¿Qué imprime el programa?\n\n```python\nimport base64\nimport struct\n\nblob = struct.pack('>HH', 1, 2)\nenc = base64.b64encode(blob)\nprint(enc, len(enc))\n```",
+      "question_en": "A pipeline packs two 2-byte integers and encodes them in Base64 to send them as text. What does the program print?\n\n```python\nimport base64\nimport struct\n\nblob = struct.pack('>HH', 1, 2)\nenc = base64.b64encode(blob)\nprint(enc, len(enc))\n```",
+      "options_es": [
+        "b'AAEAAg==' 6",
+        "b'AAEAAg=' 7",
+        "b'AAEAAg==' 8",
+        "'AAEAAg==' 8"
+      ],
+      "options_en": [
+        "b'AAEAAg==' 6",
+        "b'AAEAAg=' 7",
+        "b'AAEAAg==' 8",
+        "'AAEAAg==' 8"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Son 4 bytes, que Base64 expande a 8 caracteres con `==` de relleno hasta múltiplo de 4; además `b64encode` devuelve `bytes`, por eso aparece el prefijo `b`. Las opciones sin relleno completo o con comillas de `str` no respetan eso.",
+      "explanation_en": "The 4 bytes expand to 8 Base64 characters, with `==` padding up to a multiple of 4; `b64encode` also returns `bytes`, hence the `b` prefix. Options with incomplete padding or `str` quotes ignore that.",
+      "source": "Python Docs — https://docs.python.org/3/library/base64.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "base64",
+        "relleno",
+        "struct"
+      ]
+    },
+    {
+      "id": "q200603_010",
+      "skill_id": "sk200603",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "El resultado de `struct.unpack` es siempre una ___, incluso cuando el formato describe un solo campo.",
+      "question_en": "The result of `struct.unpack` is always a ___, even when the format describes a single field.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "tupla",
+      "correct_answer_en": "tuple",
+      "explanation_es": "La documentación indica que el resultado es una tupla aunque contenga exactamente un elemento, por lo que hay que indexar `[0]` para sacar el valor.",
+      "explanation_en": "The documentation states the result is a tuple even if it holds exactly one item, so you must index `[0]` to get the value.",
+      "source": "Python Docs — https://docs.python.org/3/library/struct.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "struct",
+        "unpack"
+      ]
+    }
+  ]
+}
