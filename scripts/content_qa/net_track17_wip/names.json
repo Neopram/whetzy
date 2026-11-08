@@ -1,0 +1,162 @@
+{
+ "sk170401": {
+  "name_es": "Ethernet y direcciones MAC",
+  "name_en": "Ethernet and MAC addresses",
+  "module": "mod1704",
+  "scope": "Ethernet frames, structure of MAC addresses (OUI, individual/group and local/universal bits per RFC 7042), EtherType and how IP datagrams ride on Ethernet (RFC 894).",
+  "exec_n": 3,
+  "exec_hint": "el desempaquetado de una cabecera Ethernet con struct o la lectura de los bits de una dirección MAC"
+ },
+ "sk170402": {
+  "name_es": "ARP: resolución de direcciones",
+  "name_en": "ARP: address resolution",
+  "module": "mod1704",
+  "scope": "Why ARP exists, request/reply packets, what the fields mean (hardware/protocol type, sender/target addresses), caching, proxying and gratuitous behaviour as described in RFC 826.",
+  "exec_n": 2,
+  "exec_hint": "el empaquetado y desempaquetado de un paquete ARP con struct"
+ },
+ "sk170403": {
+  "name_es": "IPv4: cabecera, fragmentación y MTU",
+  "name_en": "IPv4: header, fragmentation and MTU",
+  "module": "mod1704",
+  "scope": "IPv4 header fields (IHL, total length, identification, flags, fragment offset, TTL, protocol, checksum), how fragmentation and reassembly work (RFC 791) and path MTU discovery (RFC 1191).",
+  "exec_n": 3,
+  "exec_hint": "el cálculo de desplazamientos y tamaños de fragmentos o la lectura de campos de una cabecera IPv4"
+ },
+ "sk170404": {
+  "name_es": "ICMP",
+  "name_en": "ICMP",
+  "module": "mod1704",
+  "scope": "ICMP message types and codes, error reporting versus query messages, echo request/reply, destination unreachable, time exceeded, redirect, and the checksum (RFC 792).",
+  "exec_n": 2,
+  "exec_hint": "el cálculo del checksum ICMP o la lectura de tipo y código de un mensaje"
+ },
+ "sk170501": {
+  "name_es": "CIDR y agregación de rutas",
+  "name_en": "CIDR and route aggregation",
+  "module": "mod1705",
+  "scope": "Classless addressing, prefix notation, supernetting and aggregation, longest-prefix match and why it matters (RFC 4632).",
+  "exec_n": 3,
+  "exec_hint": "la agregación de prefijos o la selección de la ruta de prefijo más largo con el módulo ipaddress"
+ },
+ "sk170502": {
+  "name_es": "OSPF y estado de enlace",
+  "name_en": "OSPF and link-state routing",
+  "module": "mod1705",
+  "scope": "Link-state routing concepts from RFC 2328: areas, link-state advertisements, the link-state database, shortest-path-first calculation, costs, router roles and why areas reduce overhead.",
+  "exec_n": 2,
+  "exec_hint": "un cálculo de camino más corto sobre un pequeño grafo de enlaces con coste"
+ },
+ "sk170503": {
+  "name_es": "BGP y rutas entre sistemas autónomos",
+  "name_en": "BGP and inter-AS routing",
+  "module": "mod1705",
+  "scope": "BGP-4 from RFC 4271: autonomous systems, peering sessions, UPDATE messages, path attributes (AS_PATH, NEXT_HOP, LOCAL_PREF, MED, ORIGIN), loop prevention and the decision process.",
+  "exec_n": 2,
+  "exec_hint": "la elección de la mejor ruta según LOCAL_PREF y longitud de AS_PATH"
+ },
+ "sk170504": {
+  "name_es": "NAT y PAT",
+  "name_en": "NAT and PAT",
+  "module": "mod1705",
+  "scope": "Network address translation per RFC 3022 (basic NAT, NAPT/PAT, bindings, how port numbers are rewritten) and its behavioural properties for UDP in RFC 4787 (mapping, filtering, hairpinning).",
+  "exec_n": 2,
+  "exec_hint": "una tabla de traducción PAT que asigna puertos externos a pares (IP, puerto) internos"
+ },
+ "sk170601": {
+  "name_es": "IPv6: cabecera y direccionamiento",
+  "name_en": "IPv6: header and addressing",
+  "module": "mod1706",
+  "scope": "IPv6 header and extension headers (RFC 8200: fields, hop limit, flow label, next header chain, no router fragmentation) and address types and scopes from RFC 4291 (unicast, multicast, anycast).",
+  "exec_n": 2,
+  "exec_hint": "el desempaquetado de la primera palabra de una cabecera IPv6 o el recorrido de la cadena Next Header"
+ },
+ "sk170602": {
+  "name_es": "Descubrimiento de vecinos y SLAAC",
+  "name_en": "Neighbor Discovery and SLAAC",
+  "module": "mod1706",
+  "scope": "Neighbor Discovery message types (RS, RA, NS, NA, Redirect) in RFC 4861 and stateless address autoconfiguration in RFC 4862: prefixes, interface identifiers, duplicate address detection, address lifetimes.",
+  "exec_n": 3,
+  "exec_hint": "la derivación de un identificador de interfaz EUI-64 a partir de una MAC o de la dirección multicast de nodo solicitado"
+ },
+ "sk170603": {
+  "name_es": "DHCP para IPv4",
+  "name_en": "DHCP for IPv4",
+  "module": "mod1706",
+  "scope": "DHCP from RFC 2131: DISCOVER/OFFER/REQUEST/ACK exchange, leases, renewal and rebinding timers (T1, T2), relay agents, how clients and servers pick and confirm addresses.",
+  "exec_n": 2,
+  "exec_hint": "el cálculo de los temporizadores T1 y T2 de una concesión o la asignación de direcciones desde un rango"
+ },
+ "sk170604": {
+  "name_es": "Notación textual de IPv6",
+  "name_en": "IPv6 text representation",
+  "module": "mod1706",
+  "scope": "Canonical textual form of IPv6 addresses (RFC 5952): leading zeros, :: compression rules, lowercase, embedded IPv4, and why a recommended form exists.",
+  "exec_n": 3,
+  "exec_hint": "la forma comprimida y expandida de una dirección IPv6 con el módulo ipaddress"
+ },
+ "sk170701": {
+  "name_es": "DNS: mensajes y tipos de registro",
+  "name_en": "DNS: messages and record types",
+  "module": "mod1707",
+  "scope": "DNS message format and resource records from RFC 1035: header flags, question/answer/authority/additional sections, record types (A, NS, CNAME, SOA, MX, PTR, TXT), name compression, TTL.",
+  "exec_n": 2,
+  "exec_hint": "la lectura de la cabecera de un mensaje DNS con struct o la codificación de un nombre en etiquetas"
+ },
+ "sk170702": {
+  "name_es": "DNSSEC",
+  "name_en": "DNSSEC",
+  "module": "mod1707",
+  "scope": "DNS Security Extensions overview from RFC 4033: the problem it solves, what it does and does not protect (authenticity and integrity of DNS data, not confidentiality), trust anchors, chain of trust, signed zones, validating resolvers.",
+  "exec_n": 0,
+  "exec_hint": ""
+ },
+ "sk170703": {
+  "name_es": "HTTP/2",
+  "name_en": "HTTP/2",
+  "module": "mod1707",
+  "scope": "HTTP/2 from RFC 9113: binary framing, streams and multiplexing, stream identifiers, frame header, header compression, flow control, server push and prioritisation concepts as described.",
+  "exec_n": 2,
+  "exec_hint": "el desempaquetado de una cabecera de trama HTTP/2 de 9 bytes"
+ },
+ "sk170704": {
+  "name_es": "QUIC y HTTP/3",
+  "name_en": "QUIC and HTTP/3",
+  "module": "mod1707",
+  "scope": "QUIC transport (RFC 9000) and HTTP/3 over QUIC (RFC 9114): streams, connections, UDP as substrate, integrated TLS, connection IDs, head-of-line blocking differences, mapping of HTTP onto QUIC streams.",
+  "exec_n": 2,
+  "exec_hint": "la decodificación de enteros de longitud variable de QUIC"
+ },
+ "sk170801": {
+  "name_es": "TCP: conexión y estados",
+  "name_en": "TCP: connection and states",
+  "module": "mod1708",
+  "scope": "TCP from RFC 9293: three-way handshake, connection states, sequence and acknowledgement numbers, windows, retransmission, close handshake and TIME-WAIT.",
+  "exec_n": 2,
+  "exec_hint": "la aritmética de números de secuencia o una pequeña máquina de estados de TCP"
+ },
+ "sk170802": {
+  "name_es": "Control de congestión TCP",
+  "name_en": "TCP congestion control",
+  "module": "mod1708",
+  "scope": "Slow start, congestion avoidance, fast retransmit and fast recovery from RFC 5681; cwnd, ssthresh, effect of loss.",
+  "exec_n": 2,
+  "exec_hint": "la evolución de cwnd durante slow start y congestion avoidance tras una pérdida"
+ },
+ "sk170803": {
+  "name_es": "TLS 1.3",
+  "name_en": "TLS 1.3",
+  "module": "mod1708",
+  "scope": "TLS 1.3 from RFC 8446: goals, handshake flow, key exchange, authentication, record protocol, what changed from earlier versions.",
+  "exec_n": 2,
+  "exec_hint": "la lectura de una cabecera de registro TLS (tipo, versión, longitud) con struct"
+ },
+ "sk170804": {
+  "name_es": "IPsec",
+  "name_en": "IPsec",
+  "module": "mod1708",
+  "scope": "IPsec architecture from RFC 4301: security associations, SPD and SAD, transport versus tunnel mode, AH versus ESP, IKE role, processing of inbound and outbound packets.",
+  "exec_n": 0,
+  "exec_hint": ""
+ }
+}
