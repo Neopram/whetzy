@@ -625,8 +625,8 @@
       "id": "q130703008",
       "type": "code_output",
       "skill_id": "sk130703",
-      "question_es": "¿Qué imprime este código?\n\n```python\nimport hashlib\noriginal = b\"config=prod;debug=off\"\nbaseline = hashlib.sha256(original).hexdigest()\ncurrent = b\"config=prod;debug=on\"\nok = hashlib.sha256(original).hexdigest() == baseline\nbad = hashlib.sha256(current).hexdigest() == baseline\nprint(ok, bad)\n```",
-      "question_en": "What does this code print?\n\n```python\nimport hashlib\noriginal = b\"config=prod;debug=off\"\nbaseline = hashlib.sha256(original).hexdigest()\ncurrent = b\"config=prod;debug=on\"\nok = hashlib.sha256(original).hexdigest() == baseline\nbad = hashlib.sha256(current).hexdigest() == baseline\nprint(ok, bad)\n```",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nbaseline = h(b\"config=prod;debug=off\")\nread_1 = b\"config=prod;debug=off\"\nread_2 = b\"config=prod;debug=on\"\nok = h(read_1) == baseline\nbad = h(read_2) == baseline\nprint(ok, bad)\n```",
+      "question_en": "What does this code print?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nbaseline = h(b\"config=prod;debug=off\")\nread_1 = b\"config=prod;debug=off\"\nread_2 = b\"config=prod;debug=on\"\nok = h(read_1) == baseline\nbad = h(read_2) == baseline\nprint(ok, bad)\n```",
       "options_es": [
         "False True",
         "False False",
@@ -640,16 +640,16 @@
         "True True"
       ],
       "correct_index": 2,
-      "explanation_es": "El hash de los bytes originales coincide con la línea base (True); el contenido modificado da otro hash (False). Es la comprobación de integridad con hashes criptográficos de SI-7.",
-      "explanation_en": "The hash of the original bytes matches the baseline (True); the modified content produces a different hash (False). This is the integrity check with cryptographic hashes from SI-7.",
+      "explanation_es": "La primera lectura del fichero coincide con la línea base (True); la segunda, con el contenido modificado, da otro hash (False). Es la comprobación de integridad con hashes criptográficos de SI-7.",
+      "explanation_en": "The first read of the file matches the baseline (True); the second, with the modified content, produces a different hash (False). This is the integrity check with cryptographic hashes from SI-7.",
       "source": "NIST SP 800-53 Rev. 5 — SI-7 Software, Firmware, and Information Integrity (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
     },
     {
       "id": "q130703009",
       "type": "fix_bug",
       "skill_id": "sk130703",
-      "question_es": "Un script acepta las descargas cuyo hash coincide con el checksum publicado por el proveedor (SI-7(12)), pero rechaza todas, incluso las buenas. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]  # BUG: compara bytes con un hash\nprint(accepted)\n```",
-      "question_en": "A script accepts downloads whose hash matches the checksum published by the vendor (SI-7(12)), but it rejects every file, even good ones. Fix the bug: what does the fixed version print?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]  # BUG: compares bytes with a hash\nprint(accepted)\n```",
+      "question_es": "Un script acepta las descargas cuyo hash coincide con el checksum publicado por el proveedor (SI-7(12)), pero rechaza todas, incluso las buenas. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]\nprint(accepted)\n```",
+      "question_en": "A script accepts downloads whose hash matches the checksum published by the vendor (SI-7(12)), but it rejects every file, even good ones. Fix the bug: what does the fixed version print?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]\nprint(accepted)\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,
@@ -905,7 +905,7 @@
       ],
       "options_en": [
         "That disposal can occur in any phase and must follow defined techniques",
-        "That it applies to digital data but not to paper documentation",
+        "That it applies to digital data but not to paper documentation or shipments",
         "That it is only required for whole devices, not memory sticks holding code",
         "That it is only needed at the end, when the system enters retirement"
       ],

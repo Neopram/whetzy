@@ -349,8 +349,8 @@
       "id": "q130602006",
       "type": "code_output",
       "skill_id": "sk130602",
-      "question_es": "¿Qué imprime este código?\n\n```python\nSERVICE, USER = \"acme\", \"ana\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Banana!77\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
-      "question_en": "What does this code print?\n\n```python\nSERVICE, USER = \"acme\", \"ana\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Banana!77\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
+      "question_es": "¿Qué imprime este código?\n\n```python\nSERVICE, USER = \"acme\", \"marta\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Marta#91\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
+      "question_en": "What does this code print?\n\n```python\nSERVICE, USER = \"acme\", \"marta\"\ncommon = {\"password\", \"123456\", \"qwerty\", SERVICE, USER}\n\ndef rejected(p):\n    return any(w in p.lower() for w in common)\n\npwds = [\"Acme-2024\", \"Marta#91\", \"t7#Kd9$wLm2\"]\nprint([rejected(p) for p in pwds])\n```",
       "options_es": [
         "[True, True, False]",
         "[True, False, True]",
@@ -364,8 +364,8 @@
         "[True, False, False]"
       ],
       "correct_index": 0,
-      "explanation_es": "«acme-2024» contiene el nombre del servicio y «banana!77» contiene «ana», el nombre de usuario; la tercera no contiene ninguna palabra de la lista.",
-      "explanation_en": "\"acme-2024\" contains the service name and \"banana!77\" contains \"ana\", the username; the third contains none of the listed words.",
+      "explanation_es": "«acme-2024» contiene el nombre del servicio y «marta#91» contiene «marta», el nombre de usuario; la tercera no contiene ninguna palabra de la lista.",
+      "explanation_en": "\"acme-2024\" contains the service name and \"marta#91\" contains \"marta\", the username; the third contains none of the listed words.",
       "source": "NIST SP 800-53 Rev. 5 — IA-5.1 Password-based Authentication (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
     },
     {
@@ -515,13 +515,13 @@
       "options_es": [
         "Una unidad USB con interruptor físico de protección contra escritura",
         "Un disco CD-RW protegido contra escritura tras grabarlo",
-        "Un disco óptico de una sola escritura que no admite reescritura",
+        "Un disco CD-R que se graba una vez y no admite reescritura",
         "Un cartucho de cinta con la lengüeta de protección activada"
       ],
       "options_en": [
         "A USB drive with a physical write-protect switch on its casing",
         "A CD-RW disc that was write-protected after burning",
-        "A write-once optical disc that cannot be rewritten",
+        "A CD-R disc that is burned once and cannot be rewritten",
         "A tape cartridge with its write-protection tab set"
       ],
       "correct_index": 2,
@@ -663,16 +663,16 @@
         "[True, True, False]"
       ],
       "correct_index": 1,
-      "explanation_es": "Cambiar la segunda entrada altera su hash y, al estar encadenado, también el de la tercera. Solo la primera coincide, lo que delata dónde empezó la manipulación.",
-      "explanation_en": "Changing the second entry alters its hash and, because of the chaining, the third too. Only the first matches, which reveals where the tampering began.",
-      "source": "NIST SP 800-53 Rev. 5 — AU-10.2 Validate Binding of Information Producer Identity (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+      "explanation_es": "Cambiar la segunda entrada altera su hash y, al estar encadenado, también el de la tercera. Solo la primera coincide, lo que delata dónde empezó la manipulación. Es la idea de AU-9(3): proteger con mecanismos criptográficos la integridad de la información de auditoría.",
+      "explanation_en": "Changing the second entry alters its hash and, because of the chaining, the third too. Only the first matches, which reveals where the tampering began. This is the idea behind AU-9(3): protecting the integrity of audit information with cryptographic mechanisms.",
+      "source": "NIST SP 800-53 Rev. 5 — AU-9.3 Cryptographic Protection (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
     },
     {
       "id": "q130603010",
       "type": "fix_bug",
       "skill_id": "sk130603",
-      "question_es": "Un equipo avisa cuando el almacenamiento de auditoría llega al 80 % de su capacidad (AU-5(1)), pero el aviso nunca salta. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\ncapacity = 500\nwarn_at = 80  # BUG: el umbral es una fracción, no un porcentaje\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
-      "question_en": "A team warns when audit storage reaches 80% of its capacity (AU-5(1)), but the warning never fires. Fix the bug: what does the fixed version print?\n\n```python\ncapacity = 500\nwarn_at = 80  # BUG: the threshold is a fraction, not a percentage\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
+      "question_es": "Un equipo avisa cuando el almacenamiento de auditoría llega al 80 % de su capacidad (AU-5(1)), pero el aviso nunca salta. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\ncapacity = 500\nwarn_at = 80\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
+      "question_en": "A team warns when audit storage reaches 80% of its capacity (AU-5(1)), but the warning never fires. Fix the bug: what does the fixed version print?\n\n```python\ncapacity = 500\nwarn_at = 80\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,
@@ -734,24 +734,24 @@
       "id": "q130604003",
       "type": "multiple_choice",
       "skill_id": "sk130604",
-      "question_es": "Dos administradores aprueban e implementan siempre juntos los cambios en componentes críticos, y una auditoría teme que se pongan de acuerdo para eludir el control. ¿Qué medida reduce ese riesgo?",
-      "question_en": "Two administrators always approve and implement changes to critical components together, and an audit fears they could collude to bypass the control. Which measure reduces that risk?",
+      "question_es": "Una organización quiere reducir el riesgo de que alguien altere programas privilegiados guardados en una biblioteca de software compartida. ¿Qué medida pide CM-5(6)?",
+      "question_en": "An organization wants to reduce the risk that someone tampers with privileged programs stored in a shared software library. Which measure does CM-5(6) call for?",
       "options_es": [
-        "Rotar las tareas de autorización dual entre otras personas cualificadas",
-        "Retirar la autorización dual y confiar únicamente en el registro de auditoría",
-        "Fijar siempre al mismo par para que conserve toda la experiencia",
-        "Dar a uno solo de ellos autoridad plena para agilizar el proceso"
+        "Limitar los privilegios para modificar el software que reside en las bibliotecas",
+        "Permitir que cualquier desarrollador reemplace los programas de la biblioteca",
+        "Conceder la modificación solo a quien más antigüedad tenga en el equipo",
+        "Bloquear la lectura de la biblioteca para todos los usuarios del sistema"
       ],
       "options_en": [
-        "Rotate the dual authorization duties among other qualified people",
-        "Drop dual authorization and rely solely on the audit log",
-        "Always keep the same pair so that it retains all of its experience",
-        "Give just one of them full authority to speed up the whole process"
+        "Limit the privileges to change software that resides in the libraries",
+        "Let any developer replace the programs held in the library",
+        "Grant modification rights only to the longest-serving team member",
+        "Block read access to the library for every user on the system"
       ],
       "correct_index": 0,
-      "explanation_es": "Con la autorización dual (CM-5(4)), rotar las tareas entre otras personas reduce la posibilidad de colusión. Mantener al mismo par para siempre la favorece.",
-      "explanation_en": "With dual authorization (CM-5(4)), rotating duties among other people lowers the chance of collusion. Keeping the same pair forever favors it.",
-      "source": "NIST SP 800-53 Rev. 5 — CM-5.4 Dual Authorization (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+      "explanation_es": "CM-5(6) limita los privilegios para cambiar el software de las bibliotecas, que incluyen programas privilegiados. Dejar que cualquiera los reemplace lo contradice; la antigüedad no es un criterio de autorización y bloquear toda lectura impediría usar la biblioteca.",
+      "explanation_en": "CM-5(6) limits the privileges to change software in libraries, which include privileged programs. Letting anyone replace them contradicts it; seniority is not an authorization criterion and blocking all reads would make the library unusable.",
+      "source": "NIST SP 800-53 Rev. 5 — CM-5.6 Limit Library Privileges (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
     },
     {
       "id": "q130604004",
@@ -872,8 +872,8 @@
       "id": "q130604009",
       "type": "fix_bug",
       "skill_id": "sk130604",
-      "question_es": "Un script de revisión compara la configuración actual de un host con su línea base (CM-3(7)), pero falla con un error al encontrar una clave ausente. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])  # BUG: now[k] no existe para 'tls'\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
-      "question_en": "A review script compares a host's current configuration with its baseline (CM-3(7)), but it crashes when a key is absent. Fix the bug: what does the fixed version print?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])  # BUG: now[k] does not exist for 'tls'\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "question_es": "Un script de revisión compara la configuración actual de un host con su línea base (CM-3(7)), pero falla con un error al encontrar una clave ausente. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "question_en": "A review script compares a host's current configuration with its baseline (CM-3(7)), but it crashes when a key is absent. Fix the bug: what does the fixed version print?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,

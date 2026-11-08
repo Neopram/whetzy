@@ -490,13 +490,13 @@
       "question_es": "Durante un incidente, el atacante apaga el agente de registro y manipula los reenviadores de eventos para que el SOC deje de ver lo que ocurre. En la taxonomía actual de ATT&CK, ¿qué táctica encaja mejor?",
       "question_en": "During an incident, the attacker shuts down the logging agent and tampers with the event forwarders so the SOC stops seeing what happens. In the current ATT&CK taxonomy, which tactic fits best?",
       "options_es": [
-        "Stealth: imitar el comportamiento normal del sistema",
+        "Stealth: ocultar la actividad sin tocar los controles",
         "Defense Impairment: anular los controles clave",
         "Impact: destruir los datos de la organización",
         "Execution: ejecutar código malicioso en un equipo"
       ],
       "options_en": [
-        "Stealth: mimicking the normal behavior of the system",
+        "Stealth: hiding activity without touching the controls",
         "Defense Impairment: degrading the security controls",
         "Impact: destroying the organization's data",
         "Execution: running malicious code on a machine"
@@ -878,24 +878,24 @@
       "id": "q130804009",
       "type": "multiple_choice",
       "skill_id": "sk130804",
-      "question_es": "Un SOC quiere alertar cuando alguien es añadido a un grupo local de un servidor Windows. ¿Qué evento del componente Group Modification debe vigilar?",
-      "question_en": "A SOC wants to alert when someone is added to a local group on a Windows server. Which Group Modification event should it watch?",
+      "question_es": "Un SOC quiere ver qué procesos se crean en un servidor Windows, con su línea de comandos completa. ¿Qué evento de Sysmon debe recoger?",
+      "question_en": "A SOC wants to see which processes are created on a Windows server, with the full command line. Which Sysmon event should it collect?",
       "options_es": [
-        "Event ID 4732, miembro añadido a un grupo local de la máquina",
-        "Event ID 4728, miembro añadido a un grupo global del directorio",
-        "Event ID 4729, miembro retirado de un grupo del dominio",
-        "Event ID 5137, objeto nuevo creado en Active Directory"
+        "Event ID 1, creación de procesos con su línea de comandos",
+        "Event ID 3, conexiones de red TCP y UDP detectadas en la máquina",
+        "Event ID 11, ficheros creados o sobrescritos en los discos locales",
+        "Event ID 22, consultas DNS lanzadas por cualquier proceso"
       ],
       "options_en": [
-        "Event ID 4732: a member joins a local group on the machine",
-        "Event ID 4728: a member joins a global group of the directory",
-        "Event ID 4729, member removed from a group in the domain",
-        "Event ID 5137, new object created in Active Directory"
+        "Event ID 1, process creation with the full command line",
+        "Event ID 3, TCP and UDP network connections on the machine",
+        "Event ID 11, files created or overwritten on local disks",
+        "Event ID 22, DNS queries made by any process"
       ],
       "correct_index": 0,
-      "explanation_es": "El 4732 registra altas en grupos locales; el 4728 cubre grupos globales, el 4729 las bajas y el 5137 la creación de objetos, no cambios de pertenencia.",
-      "explanation_en": "4732 records additions to local groups; 4728 covers global groups, 4729 removals and 5137 object creation, not membership changes.",
-      "source": "MITRE ATT&CK® — Group Modification (https://attack.mitre.org/datasources/) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+      "explanation_es": "El Event ID 1 de Sysmon registra la creación de procesos con su línea de comandos; el 3 recoge conexiones de red, el 11 la creación de ficheros y el 22 las consultas DNS.",
+      "explanation_en": "Sysmon Event ID 1 logs process creation with its command line; 3 covers network connections, 11 file creation and 22 DNS queries.",
+      "source": "Microsoft Learn — Sysmon (https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)"
     },
     {
       "id": "q130804010",
@@ -906,19 +906,19 @@
       "options_es": [
         "Event ID 10, con proceso origen, destino y los derechos pedidos",
         "Event ID 3, conexiones de red iniciadas por los procesos del sistema",
-        "Event ID 1, creación de procesos y sus líneas de comandos",
+        "Event ID 7, módulos cargados en los procesos del sistema",
         "Event ID 22, consultas DNS realizadas por los procesos del sistema"
       ],
       "options_en": [
         "Event ID 10, with source, target and the access rights requested",
         "Event ID 3, network connections initiated by processes on the system",
-        "Event ID 1, process creation events on the system",
+        "Event ID 7, modules loaded into processes on the system",
         "Event ID 22, DNS queries made by processes on the system"
       ],
       "correct_index": 0,
-      "explanation_es": "El componente Process Access se recoge con el Event ID 10 de Sysmon, que captura proceso origen, destino y derechos de acceso solicitados.",
-      "explanation_en": "The Process Access component is collected with Sysmon Event ID 10, which captures the source process, target process and access rights requested.",
-      "source": "MITRE ATT&CK® — Process Access (https://attack.mitre.org/datasources/) — © The MITRE Corporation, used under the ATT&CK Terms of Use"
+      "explanation_es": "El Event ID 10 (ProcessAccess) de Sysmon informa de cuándo un proceso abre otro, con proceso origen, destino y derechos de acceso solicitados; es la pista típica de la lectura de memoria de otro proceso.",
+      "explanation_en": "Sysmon Event ID 10 (ProcessAccess) reports when one process opens another, with the source process, target process and access rights requested; it is the typical clue to reading another process's memory.",
+      "source": "Microsoft Learn — Sysmon (https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)"
     }
   ]
 }
