@@ -1,0 +1,18 @@
+{
+  "id": "les300604",
+  "skill_id": "sk300604",
+  "title_es": "Pruebas A/B y experimentos de producto",
+  "title_en": "A/B Testing and Product Experiments",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://en.wikipedia.org/wiki/A/B_testing"
+  ],
+  "body_es": "Una prueba A/B es un experimento aleatorizado: los usuarios se reparten al azar entre una versión de control (A) y una variante (B) que cambia un solo elemento, por ejemplo la llamada a la acción de un correo. Antes de lanzarla hay que fijar una métrica de resultado medible, como la tasa de compra o de registro, porque el ganador depende de lo que se mida: un correo puede atraer más visitas y aun así vender menos.\n\nAl terminar no basta con comparar porcentajes. Hay que aplicar una prueba estadística para saber si la diferencia es real y repetible o fruto del azar. La t de Welch se usa con medias y la prueba exacta de Fisher con proporciones, como una tasa de clics. Estas pruebas son sensibles a la varianza y piden una muestra grande; si el tráfico escasea, se alarga el periodo de inscripción, y técnicas como CUPED aprovechan datos previos al experimento para necesitar menos usuarios.\n\nSi se esperan respuestas distintas por segmento, la prueba debe incluir una muestra representativa de cada segmento y asignarla al azar a cada variante; de lo contrario aparece sesgo. Con más de dos versiones o más controles se habla de prueba multivariante. Y una A/B simple no es válida con datos observacionales, como los de una encuesta ya recogida.",
+  "body_en": "An A/B test is a randomized experiment: users are split at random between a control version (A) and a variant (B) that changes a single element, such as the call to action of an email. Before launching it, you must fix a measurable outcome metric, such as purchase or sign-up rate, because the winner depends on what is measured: an email can bring more visits and still sell less.\n\nWhen the test ends, comparing percentages is not enough. You need a statistical test to learn whether the gap is real and repeatable or just chance. Welch's t-test is used with means, and Fisher's exact test with proportions such as a click-through rate. These tests are sensitive to variance and call for a large sample; if traffic is thin, you extend the enrollment period, and techniques like CUPED use data from before the experiment to need fewer users.\n\nIf you expect different responses by segment, the test should include a representative sample of each segment and assign it randomly to each variant; otherwise bias creeps in. With more than two versions or more controls, we speak of a multivariate test. And a simple A/B test is not valid for observational data, such as a survey already collected.",
+  "source": "https://en.wikipedia.org/wiki/A/B_testing",
+  "language": "text",
+  "executable": false,
+  "example_code": "Experiment: email call to action, 2,400 recipients per version\nGiven version A (old text) gets 96 purchases\nAnd version B (new text) gets 120 purchases\nWhen we compute the purchase rates\nThen A = 96 / 2,400 = 4.0%\nAnd B = 120 / 2,400 = 5.0%\nSo the gap is 1.0 point, a 25% relative lift\nBut the gap may still be random chance\nSo run a statistical test on the two proportions\n(for example, Fisher's exact test)\nBefore rolling out B to everyone",
+  "example_output": "B converts at 5.0% versus 4.0% for A (+25% relative). Do not roll it out yet: a statistical test must first confirm the gap is real and not just chance."
+}
