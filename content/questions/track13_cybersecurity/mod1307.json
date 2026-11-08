@@ -1,0 +1,918 @@
+{
+  "questions": [
+    {
+      "id": "q130701001",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Un equipo elige un sitio alternativo de almacenamiento y le preocupan sobre todo los huracanes. ¿Qué debería guiar la distancia que lo separe del sitio principal?",
+      "question_en": "A team is choosing an alternate storage site and is mainly worried about hurricanes. What should guide how far it sits from the primary site?",
+      "options_es": [
+        "Los tipos de amenazas que preocupan, según su análisis de riesgos",
+        "La cercanía a las oficinas principales para que el personal llegue rápido",
+        "El volumen de copias de seguridad que habrá que almacenar en ese sitio",
+        "Una distancia fija y única, igual para cualquier tipo de amenaza"
+      ],
+      "options_en": [
+        "The kinds of threats it worries about, per its risk assessment",
+        "Closeness to the main offices so that staff can get there quickly",
+        "The volume of backups that will need to be stored at that site",
+        "One fixed, single distance that is identical for every threat"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las amenazas relevantes, definidas en las evaluaciones de riesgos, determinan qué separación es suficiente entre el sitio principal y el alternativo.",
+      "explanation_en": "The relevant threats, defined in risk assessments, determine what separation is sufficient between the primary and alternate sites.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-6.1 Separation from Primary Site (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701002",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Un equipo quiere comprobar que sus copias de seguridad de verdad se pueden recuperar con integridad. ¿Qué prueba ilustra el control para ello?",
+      "question_en": "A team wants to check that its backups can really be retrieved with their integrity intact. Which test does the control use as an example?",
+      "options_es": [
+        "Contar los ficheros del volumen de respaldo y comparar el total con el esperado",
+        "Revisar el registro de la copia para confirmar que terminó sin avisos",
+        "Cifrar de nuevo todo el respaldo y guardar un segundo ejemplar en el mismo armario",
+        "Descifrar una muestra aleatoria del sitio alterno y compararla con el original"
+      ],
+      "options_en": [
+        "Counting the files on the backup volume and comparing that total with the expected count",
+        "Reviewing the backup job log to confirm that it finished without warnings",
+        "Re-encrypting the whole backup and keeping a second copy in the same cabinet",
+        "Decrypting a random sample from the alternate site and comparing it with the original"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Recuperar y comparar una muestra real demuestra a la vez que el medio, la recuperación y los datos son fiables. Un registro sin avisos no prueba que se pueda restaurar.",
+      "explanation_en": "Retrieving and comparing a real sample shows that the media, the retrieval and the data are all reliable. A clean log does not prove restoration works.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-9.1 Testing for Reliability and Integrity (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701003",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Una administradora puede borrar ella sola las copias antiguas y la organización quiere reducir el riesgo de borrados indebidos. ¿Qué exige CP-9(7)?",
+      "question_en": "An administrator can delete old backups on her own and the organization wants to lower the risk of improper deletions. What does CP-9(7) require?",
+      "options_es": [
+        "Que cada copia se cifre con una clave distinta antes de eliminarse",
+        "Que dos personas cualificadas intervengan para borrar o destruir la copia",
+        "Que el borrado se haga solo fuera del horario laboral y quede en un registro",
+        "Que el borrado lo anote y lo revise después la misma persona que lo hizo"
+      ],
+      "options_en": [
+        "That each backup is encrypted with its own key before removal",
+        "That two qualified individuals take part in deleting or destroying the backup",
+        "That deletion happens only outside the usual working hours and is written to a log",
+        "That the deletion is noted and later reviewed by the person who did it"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La autorización dual significa control de dos personas: nadie borra o destruye una copia sin otra persona cualificada. Revisar después por la misma persona no es dual.",
+      "explanation_en": "Dual authorization means two-person control: nobody deletes or destroys a backup without a second qualified person. A later review by the same person is not dual.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-9.7 Dual Authorization for Deletion or Destruction (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701004",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Una organización hizo un ejercicio de contingencia con una sesión de lecciones aprendidas y se pregunta si cuenta como formación. ¿Qué dice CP-3?",
+      "question_en": "An organization ran a contingency exercise with a lessons-learned session and wonders whether it counts as training. What does CP-3 say?",
+      "options_es": [
+        "Solo cuenta para los directivos, no para los administradores de sistemas",
+        "No, la formación exige un curso independiente y los ejercicios no pueden sustituirlo",
+        "Sí, pero solo si participa toda la plantilla de la organización",
+        "Puede satisfacer el requisito de formación si la organización así lo decide"
+      ],
+      "options_en": [
+        "It counts only for executives, not for system administrators",
+        "No, training requires an independent course and exercises cannot substitute for it",
+        "Yes, but only if the whole workforce of the organization takes part",
+        "It may satisfy the training requirement if the organization chooses so"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La participación en pruebas o ejercicios, con su sesión posterior, puede cubrir la formación a criterio de la organización.",
+      "explanation_en": "Taking part in tests or exercises, with their follow-up session, may cover training at the organization's discretion.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-3 Contingency Training (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701005",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "En un entorno de pruebas, un equipo apaga a propósito componentes críticos y limita el ancho de banda para ver qué se rompe. ¿Qué beneficio busca con esta práctica de CP-4(5)?",
+      "question_en": "In a test environment, a team deliberately shuts down critical components and throttles bandwidth to see what breaks. What benefit does it seek from this CP-4(5) practice?",
+      "options_es": [
+        "Sustituir las copias de seguridad por una redundancia permanente en producción",
+        "Medir el consumo eléctrico del sistema mientras opera en modo degradado",
+        "Cumplir el requisito de formar al personal en las herramientas nuevas",
+        "Descubrir dependencias funcionales inesperadas y evaluar su resiliencia"
+      ],
+      "options_en": [
+        "Replacing backups with permanent redundancy in the production environment",
+        "Measuring the system's power draw while it runs in degraded mode",
+        "Meeting the requirement to train staff on the new tools",
+        "Uncovering unexpected functional dependencies and gauging resilience"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Alterar el sistema de forma deliberada es el autodesafío: revela dependencias que nadie había previsto y mide la resiliencia.",
+      "explanation_en": "Deliberately disrupting the system is the self-challenge: it reveals dependencies nobody expected and measures resilience.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-4.5 Self-challenge (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701006",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Una empresa contrata un segundo proveedor de telecomunicaciones como respaldo, pero descubre que ambos usan las mismas líneas físicas. ¿Qué problema plantea?",
+      "question_en": "A company hires a second telecommunications provider as a fallback but finds that both use the same physical lines. What problem does this create?",
+      "options_es": [
+        "Comparten un punto único de fallo y una avería puede cortar ambos servicios",
+        "Aumenta la latencia porque las líneas compartidas se saturan con el tráfico de ambos",
+        "Incumple la exigencia de que el proveedor alterno sea de propiedad estatal",
+        "Obliga a inscribirse en un programa federal de prioridad de servicio"
+      ],
+      "options_en": [
+        "They share a single point of failure, so one fault hits both",
+        "Latency rises because the shared lines become saturated",
+        "It breaks the rule that the alternate provider be state-owned",
+        "It forces enrollment in a service priority program"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si los dos servicios comparten las líneas físicas, un único fallo los afecta a ambos; por eso el control pide transparencia sobre la transmisión real.",
+      "explanation_en": "If both services share physical lines, one failure hits both; that is why the control asks for transparency about the real transmission capability.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-8.2 Single Points of Failure (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701007",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Un responsable cree que el programa Telecommunications Service Priority (TSP) solo se activa cuando se declara un desastre mayor. ¿Qué corrección es cierta?",
+      "question_en": "A manager believes the Telecommunications Service Priority (TSP) program only kicks in once a major disaster is declared. Which correction is true?",
+      "options_es": [
+        "Está vigente en todo momento, sin depender de un desastre o un ataque",
+        "Solo se aplica a las líneas nuevas, no a restaurar las existentes",
+        "Se activa únicamente tras una declaración formal de emergencia nacional",
+        "Funciona solo cuando se prueban los planes de contingencia del proveedor"
+      ],
+      "options_en": [
+        "It is always in effect, with no dependence on a disaster or attack",
+        "It applies only to new lines, not to restoring existing ones",
+        "It activates only after a formal declaration of a national emergency",
+        "It works only when the provider's contingency plans are being tested"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El TSP está siempre en vigor y no depende de un desastre. Además cubre tanto añadir líneas nuevas como restaurar las caídas.",
+      "explanation_en": "TSP is always in effect and does not depend on a disaster. It also covers both adding new lines and restoring failed ones.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-8.1 Priority of Service Provisions (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701008",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Una organización planifica ante una interrupción de área amplia que podría dejar inaccesible su sitio alternativo de almacenamiento. ¿Qué mitigación explícita cita el control?",
+      "question_en": "An organization plans for an area-wide disruption that could make its alternate storage site unreachable. Which explicit mitigation does the control cite?",
+      "options_es": [
+        "Aumentar la frecuencia de las copias en el sitio principal para compensarlo",
+        "Reducir la frecuencia de las copias mientras dure el problema",
+        "Duplicar copias en otros sitios alternativos o planificar el acceso físico",
+        "Cifrar las copias del sitio alterno con una clave de mayor longitud"
+      ],
+      "options_en": [
+        "Increasing how often backups are taken at the primary site to make up for it",
+        "Reducing how often backups are made while the problem lasts",
+        "Duplicating backups at other alternate sites or planning physical access",
+        "Encrypting the alternate site's backups again with a longer key length"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El control propone duplicar copias en otros sitios alternativos o prever el acceso físico si falla el electrónico. Más copias en el sitio principal no resuelven que el alterno sea inaccesible.",
+      "explanation_en": "The control proposes duplicating backups at other alternate sites or planning physical access if electronic access fails. More backups at the primary site do not fix an unreachable alternate site.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-6.3 Accessibility (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701009",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Tras recuperar un sistema con una solución provisional, el equipo declara terminada la reconstitución sin más pasos. ¿Qué actividad sigue pendiente según CP-10?",
+      "question_en": "After recovering a system with an interim workaround, the team declares reconstitution finished with no further steps. What activity is still pending under CP-10?",
+      "options_es": [
+        "Ampliar la capacidad provisional para mantenerla como infraestructura permanente",
+        "Evaluar las capacidades restauradas y restablecer la monitorización continua",
+        "Aplazar toda evaluación hasta la siguiente prueba programada del plan",
+        "Eliminar el plan de contingencia ejecutado para evitar confusiones futuras"
+      ],
+      "options_en": [
+        "Expanding the interim capacity so that it stays as permanent infrastructure",
+        "Assessing restored capabilities and reestablishing continuous monitoring",
+        "Postponing any assessment until the plan's next scheduled test",
+        "Deleting the executed contingency plan to avoid future confusion"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La reconstitución va más allá de recuperar: incluye evaluar lo restaurado y reanudar la monitorización continua, entre otras actividades.",
+      "explanation_en": "Reconstitution goes beyond recovery: it includes assessing what was restored and reestablishing continuous monitoring, among other activities.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-10 System Recovery and Reconstitution (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130701010",
+      "type": "multiple_choice",
+      "skill_id": "sk130701",
+      "question_es": "Un equipo cifra las copias del sitio alternativo pero deja sin cifrar las del sitio principal porque están en sus propias instalaciones. ¿Qué falla según CP-9(8)?",
+      "question_en": "A team encrypts the backups at the alternate site but leaves the ones at the primary site unencrypted because they are kept in-house. What is wrong under CP-9(8)?",
+      "options_es": [
+        "La protección criptográfica también aplica a las copias de ubicaciones principales",
+        "Solo las copias de documentación necesitan cifrado, no las de datos de usuario",
+        "El cifrado es obligatorio solo para las copias que viajan por la red al sitio alterno",
+        "Las copias del sitio principal quedan protegidas por el propio sistema operativo en producción"
+      ],
+      "options_en": [
+        "Cryptographic protection also applies to backups stored at primary locations",
+        "Only documentation backups need encryption, not user-level data",
+        "Encryption is required only for copies traveling over the network to the alternate site",
+        "Primary site backups are already covered by the production operating system"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El cifrado de las copias en reposo aplica tanto en la ubicación principal como en la alternativa.",
+      "explanation_en": "Encryption of backups at rest applies at both the primary and the alternate location.",
+      "source": "NIST SP 800-53 Rev. 5 — CP-9.8 Cryptographic Protection (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702001",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Una empresa ya limita quién puede retirar soportes de su mediateca (MP-2). Ahora quiere impedir que el personal conecte memorias flash a las estaciones de trabajo. ¿Qué control cubre esa necesidad?",
+      "question_en": "A company already limits who can check media out of its media library (MP-2). It now wants to stop staff from plugging flash drives into workstations. Which control addresses that need?",
+      "options_es": [
+        "MP-3, que aplica marcas de distribución y manejo a cada soporte",
+        "MP-5, que protege y documenta el traslado de soportes fuera de zonas controladas",
+        "MP-7, que restringe o prohíbe usar ciertos tipos de soporte en los sistemas",
+        "MP-4, que guarda los soportes bajo llave hasta destruirlos o sanearlos"
+      ],
+      "options_en": [
+        "MP-3, which applies distribution and handling markings to each item of media",
+        "MP-5, which protects and documents moving media outside controlled areas",
+        "MP-7, which restricts or prohibits using certain media types on systems",
+        "MP-4, which keeps media locked away until it is destroyed or sanitized"
+      ],
+      "correct_index": 2,
+      "explanation_es": "MP-2 regula quién accede a los soportes; MP-7 regula qué tipos de soporte pueden usarse en los sistemas, como las memorias flash o los discos externos.",
+      "explanation_en": "MP-2 governs who may access media, while MP-7 governs which types of media may be used on systems, such as flash drives or external disks.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-7 Media Use (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702002",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "¿Por qué MP-7 exige que los dispositivos de almacenamiento portátiles tengan un propietario identificable?",
+      "question_en": "Why does MP-7 require portable storage devices to have an identifiable owner?",
+      "options_es": [
+        "Porque así el dispositivo queda exento de saneamiento antes de conectarse al sistema",
+        "Porque obliga a marcar el dispositivo con la clasificación de su contenido",
+        "Porque permite cifrar su contenido cada vez que se conecta al equipo",
+        "Porque permite asignar responsabilidad sobre sus vulnerabilidades conocidas"
+      ],
+      "options_en": [
+        "So the device is exempt from sanitization before it is connected",
+        "So the device can be marked with the classification of its contents",
+        "So its contents can be encrypted whenever it joins the system",
+        "So someone can be made responsible for its known vulnerabilities"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un propietario identificable permite asignar responsabilidad para tratar las vulnerabilidades conocidas del dispositivo, lo que reduce el riesgo de usarlo.",
+      "explanation_en": "An identifiable owner lets the organization assign responsibility for dealing with the device's known vulnerabilities, which lowers the risk of using it.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-7 Media Use (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702003",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Una organización compra unidades USB nuevas a un proveedor y no puede mantener una cadena de custodia positiva sobre ellas. ¿Qué debería considerar antes de conectarlas a sus sistemas?",
+      "question_en": "An organization buys new USB drives from a vendor and cannot maintain a positive chain of custody over them. What should it consider before connecting them to its systems?",
+      "options_es": [
+        "Destruir todas las unidades y comprar otras a un proveedor distinto",
+        "Aplicarles saneamiento no destructivo antes de usarlas en los equipos",
+        "Marcarlas con la clasificación del sistema al que se conectarán después",
+        "Darlas por seguras porque proceden directamente de un fabricante conocido"
+      ],
+      "options_en": [
+        "Destroy every unit and buy replacements from another vendor",
+        "Apply nondestructive sanitization to them before plugging them in",
+        "Mark them with the classification of the system they will later join",
+        "Treat them as safe since they came straight from a manufacturer"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los dispositivos portátiles pueden traer código malicioso; ante compras nuevas o sin cadena de custodia, MP-6.3 apunta al saneamiento no destructivo antes de conectarlos.",
+      "explanation_en": "Portable devices can carry malicious code; for new purchases or a broken chain of custody, MP-6.3 points to nondestructive sanitization before connecting them.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-6.3 Nondestructive Techniques (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702004",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Los mismos dos técnicos hacen siempre juntos el saneamiento de soportes bajo doble autorización. ¿Qué medida reduce el riesgo de colusión?",
+      "question_en": "The same two technicians always sanitize media together under dual authorization. Which measure reduces the risk of collusion?",
+      "options_es": [
+        "Que las tareas de doble autorización roten entre otras personas",
+        "Que ambos firmen un informe conjunto al terminar cada mes",
+        "Que el saneamiento se haga solo fuera del horario laboral",
+        "Que un único técnico experto haga el trabajo y se revise después"
+      ],
+      "options_en": [
+        "That dual authorization duties rotate among other individuals",
+        "That both of them sign a joint report at the end of each month",
+        "That sanitization is carried out only outside working hours",
+        "That a single expert technician does the work and it is reviewed later"
+      ],
+      "correct_index": 0,
+      "explanation_es": "MP-6.7 sugiere rotar los deberes de doble autorización para reducir la colusión; un solo técnico anularía precisamente la idea de control de dos personas.",
+      "explanation_en": "MP-6.7 suggests rotating dual authorization duties to reduce collusion; a single technician would defeat the very idea of two-person control.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-6.7 Dual Authorization (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702005",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Una empresa implanta el borrado remoto de portátiles perdidos. ¿Qué salvaguarda necesitan los propios comandos de purga o borrado remoto?",
+      "question_en": "A company rolls out remote wiping for lost laptops. What safeguard do the remote purge or wipe commands themselves need?",
+      "options_es": [
+        "Que se desactiven en los equipos cuyo disco está cifrado por completo",
+        "Autenticación fuerte para que nadie ajeno pueda borrar el equipo",
+        "Que solo puedan lanzarse desde la red interna de las oficinas",
+        "Que exijan la presencia de un guardia junto al equipo perdido"
+      ],
+      "options_en": [
+        "That they are disabled on laptops whose disk is fully encrypted",
+        "Strong authentication so that outsiders cannot wipe the laptop",
+        "That they can only be issued from the internal office network",
+        "That they require a guard to be present beside the lost laptop"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un comando de borrado remoto es poderoso, así que MP-6.8 exige autenticación fuerte para que un atacante no pueda borrar el dispositivo.",
+      "explanation_en": "A remote wipe command is powerful, so MP-6.8 calls for strong authentication so that an attacker cannot wipe the device.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-6.8 Remote Purging or Wiping of Information (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702006",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Unas cintas de respaldo salen de la zona controlada y, a mitad del trayecto, quien las lleva las entrega a un mensajero. ¿Qué condición permite transferir la responsabilidad de custodia?",
+      "question_en": "Backup tapes leave the controlled area and, partway through the trip, the person carrying them hands them to a courier. What condition allows custody responsibility to be transferred?",
+      "options_es": [
+        "Que el mensajero firme una política general de medios",
+        "Que las cintas se vuelvan a marcar con su clasificación",
+        "Que quede identificado sin ambigüedad el nuevo custodio",
+        "Que se repita el saneamiento de las cintas tras la entrega"
+      ],
+      "options_en": [
+        "That the courier signs a general media policy",
+        "That the tapes are re-marked with their classification",
+        "That the new custodian is unambiguously identified",
+        "That the tapes are sanitized again after the hand-off"
+      ],
+      "correct_index": 2,
+      "explanation_es": "MP-5.3 permite pasar la custodia de una persona a otra siempre que haya un custodio claramente identificado, para mantener la rendición de cuentas.",
+      "explanation_en": "MP-5.3 allows custody to pass from one person to another as long as a clearly identified custodian exists, which preserves accountability.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-5.3 Custodians (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702007",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "El responsable de una mediateca quiere mantener la rendición de cuentas sobre los soportes almacenados. ¿Qué prácticas encajan con el control físico de soportes de MP-4?",
+      "question_en": "A media librarian wants to maintain accountability for stored media. Which practices fit the physical control of stored media under MP-4?",
+      "options_es": [
+        "Cifrar cada soporte y destruir las claves al cierre de cada mes",
+        "Marcar cada soporte y retirarlo del inventario pasado un año",
+        "Inventariar los soportes y fijar cómo se sacan y devuelven",
+        "Sanear cada soporte después de cada préstamo a un usuario"
+      ],
+      "options_en": [
+        "Encrypting each item and destroying its keys every month",
+        "Marking each item and removing it from inventory yearly",
+        "Running inventories and check-out and return procedures",
+        "Sanitizing each item after every loan to a borrower"
+      ],
+      "correct_index": 2,
+      "explanation_es": "MP-4 entiende el control físico como inventarios, procedimientos de salida y devolución y rendición de cuentas sobre lo almacenado.",
+      "explanation_en": "MP-4 treats physical control as inventories, check-out and return procedures, and accountability for what is stored.",
+      "source": "NIST SP 800-53 Rev. 5 — MP-4 Media Storage (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702008",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Un proveedor visita por primera vez un centro de datos. ¿Qué exige PE-2.2 para concederle acceso como visitante?",
+      "question_en": "A vendor visits a data center for the first time. What does PE-2.2 require before granting visitor access?",
+      "options_es": [
+        "Una identificación y la aprobación verbal de un empleado",
+        "Una carta de su empresa y la firma de un guardia de seguridad",
+        "Dos formas de identificación entre las que acepta la organización",
+        "Una única identificación con foto emitida por una autoridad pública"
+      ],
+      "options_en": [
+        "One form of ID plus verbal approval from an employee",
+        "A letter from the vendor's employer and a guard's signature",
+        "Two forms of ID from those the organization accepts",
+        "A single government-issued photo identification"
+      ],
+      "correct_index": 2,
+      "explanation_es": "PE-2.2 pide dos formas de identificación tomadas de la lista que defina la organización, como pasaportes o tarjetas PIV.",
+      "explanation_en": "PE-2.2 asks for two forms of identification drawn from the organization's list, such as passports or PIV cards.",
+      "source": "NIST SP 800-53 Rev. 5 — PE-2.2 Two Forms of Identification (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702009",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Un centro de datos graba vídeo de sus salas, revisa las grabaciones con la frecuencia definida y las conserva el tiempo establecido, pero nadie vigila las pantallas en directo. ¿Cumple PE-6.3?",
+      "question_en": "A data center records video of its rooms, reviews the recordings at the defined frequency and retains them for the set period, but nobody watches the screens live. Does it satisfy PE-6.3?",
+      "options_es": [
+        "Sí, porque el vídeo se revisa y no hace falta verlo en directo",
+        "No, porque las grabaciones deben borrarse tras cada revisión",
+        "No, porque exige un guardia que vea las pantallas de forma continua",
+        "Sí, pero solo si las cámaras también cubren las zonas públicas"
+      ],
+      "options_en": [
+        "Yes, because watching the video live is not required by PE-6.3",
+        "No, because recordings must be deleted after every review",
+        "No, because it requires a guard to watch the screens continuously",
+        "Yes, but only if the cameras also cover every public area"
+      ],
+      "correct_index": 0,
+      "explanation_es": "PE-6.3 se centra en grabar, revisar y retener; la vigilancia en directo es opcional.",
+      "explanation_en": "PE-6.3 centers on recording, reviewing and retaining; live watching is optional.",
+      "source": "NIST SP 800-53 Rev. 5 — PE-6.3 Video Surveillance (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130702010",
+      "type": "multiple_choice",
+      "skill_id": "sk130702",
+      "question_es": "Al revisar los registros de acceso físico, un analista detecta entradas fuera de secuencia en una sala de servidores. ¿Qué exige PE-6 con los resultados de la revisión?",
+      "question_en": "While reviewing physical access logs, an analyst spots out-of-sequence entries at a server room. What does PE-6 require be done with the review results?",
+      "options_es": [
+        "Coordinarlos con la respuesta a incidentes de la empresa",
+        "Difundirlos entre la plantilla para disuadir a intrusos",
+        "Eliminar las entradas anómalas para depurar el registro",
+        "Archivarlos y revisarlos de nuevo en la próxima auditoría"
+      ],
+      "options_en": [
+        "Coordinate them with the organization's incident response",
+        "Share them with all staff to discourage would-be intruders",
+        "Delete the anomalous entries so the log is consistent",
+        "Archive them and look at them again at the next audit"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los accesos fuera de secuencia son actividad sospechosa; PE-6 pide coordinar los resultados con la respuesta a incidentes en lugar de archivarlos o borrarlos.",
+      "explanation_en": "Out-of-sequence accesses are suspicious activity; PE-6 asks that results be coordinated with incident response rather than filed or deleted.",
+      "source": "NIST SP 800-53 Rev. 5 — PE-6 Monitoring Physical Access (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703001",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Un equipo prepara la instalación de varias actualizaciones de seguridad en servidores críticos y quiere saber cuál puede instalarse sin fase de pruebas previa por no ser necesaria o práctica. ¿Cuál es?",
+      "question_en": "A team is preparing several security updates for critical servers and wants to know which one can go in without a prior testing phase because testing is unnecessary or impractical. Which is it?",
+      "options_es": [
+        "Un parche del kernel que modifica el comportamiento de los controladores de red",
+        "Una actualización de firmware que cambia la secuencia de arranque del servidor",
+        "Una sencilla actualización de firmas de código malicioso para el antivirus",
+        "Un service pack con funciones nuevas para la aplicación principal"
+      ],
+      "options_en": [
+        "A kernel patch that changes how the network drivers behave on the server",
+        "A firmware update that alters the boot sequence of the server itself",
+        "A simple update of malicious code signatures for the antivirus scanner",
+        "A service pack that adds several new features to the main application"
+      ],
+      "correct_index": 2,
+      "explanation_es": "SI-2 pide probar las actualizaciones, pero admite que puede ser innecesario o poco práctico en casos como una simple actualización de firmas de código malicioso. Parches, firmware y service packs sí necesitan pruebas de efectividad y de efectos secundarios.",
+      "explanation_en": "SI-2 requires testing updates, but accepts that testing may be unnecessary or impractical for something like a simple malicious code signature update. Patches, firmware and service packs still need tests for effectiveness and side effects.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-2 Flaw Remediation (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703002",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Tras migrar varios servidores a la nueva versión de un componente, los binarios de la versión anterior siguen en disco. ¿Qué debería hacer el equipo según SI-2(6)?",
+      "question_en": "After moving several servers to the new version of a component, the binaries of the previous version are still on disk. What should the team do according to SI-2(6)?",
+      "options_es": [
+        "Renombrar los binarios antiguos para que nadie los ejecute",
+        "Eliminar las versiones anteriores de los componentes ya sustituidos",
+        "Moverlos a una carpeta compartida para que otros equipos los reutilicen",
+        "Bloquear su acceso a la red pero conservar los ficheros en el servidor"
+      ],
+      "options_en": [
+        "Rename the old binaries so that nobody runs them",
+        "Remove the superseded versions of those components",
+        "Move them to a shared folder so other teams can reuse them",
+        "Block their network access but keep the files on the server"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las versiones previas que no se retiran tras actualizar pueden ser explotadas por adversarios, así que SI-2(6) pide eliminarlas. Renombrarlas, compartirlas o aislarlas de la red las deja disponibles.",
+      "explanation_en": "Previous versions left behind after an update may be exploited by adversaries, so SI-2(6) asks for their removal. Renaming, sharing or cutting their network access still leaves them available.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-2.6 Removal of Previous Versions of Software and Firmware (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703003",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Un responsable de seguridad quiere una métrica que muestre con qué rapidez su equipo corrige los fallos. ¿Qué plantea SI-2(3)?",
+      "question_en": "A security manager wants a metric that shows how quickly the team fixes flaws. What does SI-2(3) propose?",
+      "options_es": [
+        "Contar los parches instalados cada mes y compararlos con el mes anterior",
+        "Contabilizar los fallos abiertos al cierre de cada trimestre en un informe final",
+        "Medir el tiempo entre detectar y corregir un fallo, con plazos según su gravedad",
+        "Registrar cuántos analistas participan en cada revisión de fallos abiertos"
+      ],
+      "options_en": [
+        "Count the patches installed each month and compare them to last month",
+        "Tally the flaws still open at the end of each quarter in a report",
+        "Measure the time from finding to fixing a flaw, with severity targets",
+        "Record how many analysts take part in each vulnerability review meeting"
+      ],
+      "correct_index": 2,
+      "explanation_es": "SI-2(3) pide medir el tiempo entre la identificación de un fallo y su corrección, y fijar referencias de plazo según el tipo de fallo o su gravedad. Contar parches o fallos abiertos no mide ese intervalo.",
+      "explanation_en": "SI-2(3) asks to measure the time between identifying a flaw and remediating it, and to set benchmarks by flaw type or severity. Counting patches or open flaws does not capture that interval.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-2.3 Time to Remediate Flaws and Benchmarks for Corrective Actions (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703004",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Un socio externo envía un informe de actividad sospechosa sobre una posible amenaza interna, y la organización quiere avisar al personal designado por medios automáticos. ¿Qué tipo de alerta es?",
+      "question_en": "An external partner sends a suspicious activity report about a potential insider threat, and the organization wants to notify designated staff by automated means. What kind of alert is this?",
+      "options_es": [
+        "Alertas generadas por el sistema a partir de sus propios registros de auditoría",
+        "Alertas generadas por la organización a partir de fuentes externas al sistema",
+        "Alertas de rendimiento originadas por el consumo de memoria en los servidores",
+        "Alertas de verificación emitidas al reiniciar los componentes de seguridad"
+      ],
+      "options_en": [
+        "System-generated alerts built from the system's own audit records",
+        "Organization-generated alerts built from sources outside the system",
+        "Performance alerts triggered by memory consumption on the servers",
+        "Verification alerts issued when the security components are restarted"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las alertas generadas por la organización (SI-4(12)) se basan en fuentes ajenas al sistema, como informes de actividad sospechosa o de amenazas internas. Las del sistema (SI-4(5)) parten de fuentes internas como los registros de auditoría.",
+      "explanation_en": "Organization-generated alerts (SI-4(12)) rely on sources outside the system, such as suspicious activity reports and insider threat reports. System-generated alerts (SI-4(5)) come from internal sources such as audit records.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-4.12 Automated Organization-generated Alerts (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703005",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Una herramienta detecta una modificación no autorizada en un fichero crítico de seguridad y la organización quiere una reacción automática. ¿Qué respuesta encaja con SI-7(5)?",
+      "question_en": "A tool detects an unauthorized modification to a critical security file and the organization wants an automatic reaction. Which response fits SI-7(5)?",
+      "options_es": [
+        "Sobrescribir la línea base de hashes con el valor nuevo para que la comprobación pase",
+        "Esperar a la revisión trimestral antes de tomar cualquier medida sobre el fichero",
+        "Borrar el fichero sin dejar rastro para evitar que alguien más lo copie",
+        "Revertir el cambio o lanzar una alerta de auditoría, según el tipo de información"
+      ],
+      "options_en": [
+        "Overwrite the hash baseline with the new value so the check passes again",
+        "Wait for the quarterly review before taking any action on the file",
+        "Delete the file without leaving a trace so nobody else can copy it",
+        "Reverse the change or raise an audit alert, per the type of information"
+      ],
+      "correct_index": 3,
+      "explanation_es": "SI-7(5) contempla respuestas automáticas como revertir los cambios, detener el sistema o lanzar alertas de auditoría, definidas según el tipo de información. Actualizar la línea base ocultaría la violación.",
+      "explanation_en": "SI-7(5) covers automatic responses such as undoing the changes, stopping the system or raising audit alerts, defined by type of information. Updating the baseline would hide the violation.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-7.5 Automated Response to Integrity Violations (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703006",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Durante las pruebas, enviar un valor mal formado a una API deja el servicio colgado en un estado indefinido. ¿Qué exige SI-10(3)?",
+      "question_en": "During testing, sending a malformed value to an API leaves the service hung in an undefined state. What does SI-10(3) require?",
+      "options_es": [
+        "Corregir en silencio cualquier entrada inválida para que el proceso pueda continuar",
+        "Dejar que cada componente reaccione a su manera siempre que deje un registro",
+        "Verificar la respuesta predecible y documentada del sistema ante entradas inválidas",
+        "Bloquear a los usuarios externos para que ninguna entrada inválida llegue al sistema"
+      ],
+      "options_en": [
+        "Silently fix any invalid input so that processing can carry on afterwards",
+        "Let each component react in its own way as long as it keeps a log of it",
+        "Verify the system responds in a predictable, documented way to bad input",
+        "Block all external users so that no invalid input reaches the system at all"
+      ],
+      "correct_index": 2,
+      "explanation_es": "SI-10(3) exige verificar que, ante entradas inválidas, el sistema se comporte de forma predecible y documentada y pase a estados conocidos sin efectos adversos. Un servicio colgado incumple eso.",
+      "explanation_en": "SI-10(3) requires verifying that the system behaves in a predictable, documented way on invalid inputs, moving to known states without adverse side effects. A hung service fails that.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-10.3 Predictable Behavior (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703007",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "La página de inicio de sesión de una aplicación muestra al usuario la traza completa de la excepción, con rutas internas y versiones de librerías. ¿Cuál es la corrección acorde a SI-11?",
+      "question_en": "An application's login page shows the user the full exception trace, with internal paths and library versions. What is the fix in line with SI-11?",
+      "options_es": [
+        "Mantener la traza completa para que el usuario la copie en su ticket de soporte técnico",
+        "Mostrar un mensaje útil sin datos explotables y reservar el detalle a roles definidos",
+        "Incluir la contraseña escrita para que el usuario localice su error tipográfico",
+        "Sustituir el mensaje por una página en blanco que no informe ni a administradores"
+      ],
+      "options_en": [
+        "Keep the full trace visible so the user can copy it into their own support ticket",
+        "Show a helpful message without exploitable data; detail only for defined roles",
+        "Include the typed password so the user can spot their own typing mistake",
+        "Replace the message with a blank page that tells nobody, not even administrators"
+      ],
+      "correct_index": 1,
+      "explanation_es": "SI-11 pide mensajes que den la información necesaria para actuar sin revelar datos explotables como trazas o detalles de implementación, y que el detalle solo lo vea el personal definido.",
+      "explanation_en": "SI-11 asks for messages that give what is needed to take corrective action without revealing exploitable data such as stack traces or implementation details, with the detail visible only to defined personnel.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-11 Error Handling (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703008",
+      "type": "code_output",
+      "skill_id": "sk130703",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nbaseline = h(b\"config=prod;debug=off\")\nread_1 = b\"config=prod;debug=off\"\nread_2 = b\"config=prod;debug=on\"\nok = h(read_1) == baseline\nbad = h(read_2) == baseline\nprint(ok, bad)\n```",
+      "question_en": "What does this code print?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nbaseline = h(b\"config=prod;debug=off\")\nread_1 = b\"config=prod;debug=off\"\nread_2 = b\"config=prod;debug=on\"\nok = h(read_1) == baseline\nbad = h(read_2) == baseline\nprint(ok, bad)\n```",
+      "options_es": [
+        "False True",
+        "False False",
+        "True False",
+        "True True"
+      ],
+      "options_en": [
+        "False True",
+        "False False",
+        "True False",
+        "True True"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La primera lectura del fichero coincide con la línea base (True); la segunda, con el contenido modificado, da otro hash (False). Es la comprobación de integridad con hashes criptográficos de SI-7.",
+      "explanation_en": "The first read of the file matches the baseline (True); the second, with the modified content, produces a different hash (False). This is the integrity check with cryptographic hashes from SI-7.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-7 Software, Firmware, and Information Integrity (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130703009",
+      "type": "fix_bug",
+      "skill_id": "sk130703",
+      "question_es": "Un script acepta las descargas cuyo hash coincide con el checksum publicado por el proveedor (SI-7(12)), pero rechaza todas, incluso las buenas. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]\nprint(accepted)\n```",
+      "question_en": "A script accepts downloads whose hash matches the checksum published by the vendor (SI-7(12)), but it rejects every file, even good ones. Fix the bug: what does the fixed version print?\n\n```python\nimport hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if d == vendor[n]]\nprint(accepted)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "explanation_es": "Comparar los bytes crudos con un hash nunca coincide. Hay que calcular el hash de la descarga: a.bin coincide con el checksum del proveedor; b.bin tiene un carácter de más y se rechaza.",
+      "explanation_en": "Comparing raw bytes with a hash never matches. The download must be hashed first: a.bin matches the vendor checksum; b.bin has an extra character and is rejected.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-7.12 Integrity Verification (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)",
+      "difficulty_tier": "medium",
+      "correct_answer_es": "['a.bin']",
+      "correct_answer_en": "['a.bin']",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q130703010",
+      "type": "multiple_choice",
+      "skill_id": "sk130703",
+      "question_es": "Un equipo debe proteger la memoria de sus servidores frente a la ejecución de código en regiones no ejecutables y puede elegir entre dos formas de aplicar data execution prevention. ¿Cuál ofrece el mecanismo más fuerte?",
+      "question_en": "A team must protect its servers' memory against code running in non-executable regions and can choose between two ways of applying data execution prevention. Which gives the stronger mechanism?",
+      "options_es": [
+        "La aplicada por software, porque se puede parchear con rapidez",
+        "La aplicada por hardware, que aporta mayor fuerza de mecanismo",
+        "La aplicada por el antivirus, porque inspecciona cada archivo",
+        "Ninguna difiere, ya que ambas ofrecen la misma fuerza de mecanismo"
+      ],
+      "options_en": [
+        "The software-enforced one, because it can be patched quickly",
+        "The hardware-enforced one, which gives it the greater strength",
+        "The one run by the antivirus, because it inspects every file",
+        "Neither differs, since both give the same strength of mechanism"
+      ],
+      "correct_index": 1,
+      "explanation_es": "SI-16 cita la data execution prevention (junto a ASLR) y señala que la versión reforzada por hardware aporta la mayor fuerza de mecanismo frente a la de software.",
+      "explanation_en": "SI-16 names data execution prevention (alongside ASLR) and says the hardware-enforced version provides the greater strength of mechanism than the software one.",
+      "source": "NIST SP 800-53 Rev. 5 — SI-16 Memory Protection (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704001",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Un equipo publica como política de cadena de suministro un documento que solo copia los enunciados de los controles SR. ¿Qué conclusión es correcta?",
+      "question_en": "A team publishes, as its supply chain policy, a document that only copies the wording of the SR controls. Which conclusion is correct?",
+      "options_es": [
+        "Es válida si se revisa cada año sin cambiar el texto copiado",
+        "No basta: repetir los controles no constituye política ni procedimiento",
+        "Es válida, porque los controles SR ya hacen de política de la organización",
+        "Solo falta el procedimiento, pues el texto copiado ya sirve como política"
+      ],
+      "options_en": [
+        "It is valid if it is reviewed each year without changing the copied text",
+        "It is not enough, as restating controls is neither a policy nor a procedure",
+        "It is valid, since the SR controls already serve as the organization's policy",
+        "Only the procedure is missing, since the copied text already works as policy"
+      ],
+      "correct_index": 1,
+      "explanation_es": "NIST aclara que reproducir los controles no equivale a una política ni a un procedimiento; la organización debe definir propósito, alcance, roles y responsabilidades propios.",
+      "explanation_en": "NIST states that restating controls is not a policy or procedure; the organization must set out its own purpose, scope, roles and responsibilities.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-1 Policy and Procedures (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704002",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Al redactar el plan de gestión de riesgos de la cadena de suministro, ¿qué elemento debe incluir?",
+      "question_en": "When drafting the supply chain risk management plan, which element should it include?",
+      "options_es": [
+        "Una declaración de tolerancia al riesgo de la cadena de suministro",
+        "Un informe de rendimiento operativo de cada proveedor del año",
+        "Un inventario completo de las licencias de software que se usan",
+        "Un calendario anual de formación para todo el personal de seguridad"
+      ],
+      "options_en": [
+        "A statement of the organization's supply chain risk tolerance",
+        "A yearly report on the operating performance of each supplier",
+        "An inventory of the software licenses that the organization uses",
+        "A yearly training calendar for all of the security staff"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El plan recoge la tolerancia al riesgo, las estrategias de mitigación aceptables y un proceso para evaluar y vigilar el riesgo de forma coherente.",
+      "explanation_en": "The plan records the risk tolerance, the acceptable mitigation strategies and a process for evaluating and monitoring risk consistently.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-2 Supply Chain Risk Management Plan (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704003",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Una empresa forma su equipo de gestión de riesgos de la cadena de suministro solo con personal de TI. ¿Cómo debería corregirlo?",
+      "question_en": "A company forms its supply chain risk management team using only IT staff. How should it fix this?",
+      "options_es": [
+        "Reducirlo a un ejecutivo de riesgo, sin áreas técnicas ni contractuales",
+        "Sumar perfiles como contratación, legal, privacidad y continuidad, además de TI",
+        "Delegarlo por completo en el proveedor principal para evitar fricciones internas",
+        "Mantenerlo solo con TI, porque los demás roles no intervienen en el ciclo de vida"
+      ],
+      "options_en": [
+        "Reduce it to a single risk executive, with no technical or contract areas",
+        "Add roles like contracting, legal, privacy and continuity alongside IT",
+        "Hand it over entirely to the main supplier to avoid internal friction",
+        "Keep it IT-only, because other roles take no part in the life cycle"
+      ],
+      "correct_index": 1,
+      "explanation_es": "SR-2(1) pide un equipo con funciones diversas (riesgo, TI, contratación, seguridad, privacidad, legal, continuidad) para analizar la cadena con visión amplia.",
+      "explanation_en": "SR-2(1) calls for a team with diverse functions (risk, IT, contracting, security, privacy, legal, continuity) so the supply chain is analyzed from a broad view.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-2.1 Establish SCRM Team (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704004",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Una organización firma un contrato con controles de cadena de suministro con un contratista principal que a su vez subcontrata a otras empresas. ¿Qué debe asegurar?",
+      "question_en": "An organization signs a contract containing supply chain controls with a prime contractor that in turn subcontracts to other firms. What must it ensure?",
+      "options_es": [
+        "Que el contrato principal basta, porque los subcontratistas quedan cubiertos de forma implícita",
+        "Que solo los proveedores de primer nivel cumplan los controles, sin extenderlos a niveles inferiores",
+        "Que los controles del contrato principal figuren también en los contratos de los subcontratistas",
+        "Que cada subcontratista elija sus propios controles sin vincularlos al contrato"
+      ],
+      "options_en": [
+        "That the prime contract is enough, since subcontractors are covered implicitly",
+        "That only first-tier suppliers meet the controls, without extending them to lower tiers",
+        "That the controls in the prime contract also appear in the subcontractors' contracts",
+        "That each subcontractor picks its own controls without tying them to the contract"
+      ],
+      "correct_index": 2,
+      "explanation_es": "SR-3(3) exige que los controles incluidos en los contratos de los contratistas principales se trasladen (flow down) a los contratos de los subcontratistas, en todos los niveles.",
+      "explanation_en": "SR-3(3) requires that the controls in prime contractors' contracts also be included in subcontractors' contracts, at all tiers.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-3.3 Sub-tier Flow Down (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704005",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Un fabricante de equipos quiere poder investigar qué piezas críticas pasaron por un transportista tras un incidente en la cadena. ¿Qué debe establecer?",
+      "question_en": "An equipment maker wants to be able to investigate which critical parts went through a carrier after a supply chain incident. What should it establish?",
+      "options_es": [
+        "Un inventario mensual agrupado por lotes de fabricación y envío",
+        "Un certificado de calidad firmado para cada lote entregado",
+        "Fotografías del lote completo tomadas al salir de la fábrica",
+        "Identificadores únicos, como números de serie o etiquetas RFID"
+      ],
+      "options_en": [
+        "A monthly inventory report grouped by manufacturing and shipping batch",
+        "A signed quality certificate for every batch that gets delivered",
+        "Photographs of the whole batch taken as it leaves the factory floor",
+        "Unique identifiers, such as serial numbers or RFID tags, on each part"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Track and trace (SR-4.2) etiqueta los componentes con números de serie o RFID para dar visibilidad de su procedencia y permitir una investigación forense.",
+      "explanation_en": "Track and trace (SR-4.2) labels components with serial numbers or RFID tags to give visibility into provenance and support a forensic investigation.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-4.2 Track and Trace (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704006",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Al recibir un envío de servidores, el almacén observa precintos rotos y etiquetas incorrectas. ¿Qué debería hacer?",
+      "question_en": "When receiving a shipment of servers, the warehouse notices broken seals and incorrect labels. What should it do?",
+      "options_es": [
+        "Aceptar la entrega y anotar la incidencia para el próximo pedido",
+        "Tratarlo como posible manipulación y resolverlo antes de aceptarlo",
+        "Reetiquetar los equipos con los datos correctos y aceptar el envío",
+        "Aceptar el envío si los números de serie coinciden con el albarán"
+      ],
+      "options_en": [
+        "Accept the delivery and note the issue for review on the next order",
+        "Treat it as possible tampering and resolve it before accepting it",
+        "Relabel the devices with the correct data and then accept the shipment",
+        "Accept the shipment if the serial numbers match the delivery note"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los precintos rotos, el embalaje incoherente y las etiquetas erróneas son indicios visibles que se pueden atender antes de aceptar la entrega.",
+      "explanation_en": "Broken seals, inconsistent packaging and wrong labels are visible indications that can be addressed before delivery is accepted.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-4.3 Validate as Genuine and Not Altered (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704007",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "En SR-4.4, ¿qué se valida al establecer el pedigrí de un producto de software?",
+      "question_en": "In SR-4.4, what is validated when establishing the pedigree of a software product?",
+      "options_es": [
+        "La velocidad de ejecución del software frente a la de sus versiones anteriores",
+        "El número de usuarios que emplean el software dentro de la organización",
+        "El nombre del proveedor que figura en la factura de compra del producto",
+        "La composición de código abierto y propietario y la versión de cada pieza"
+      ],
+      "options_en": [
+        "The execution speed of the software compared with that of earlier releases",
+        "The number of people who use the software within the whole organization",
+        "The name of the supplier shown on the purchase invoice for the product",
+        "The open-source and proprietary code composition and component versions"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El pedigrí valida la composición interna y la procedencia; en software incluye el código abierto y propietario y la versión del componente en un momento dado.",
+      "explanation_en": "Pedigree validates internal composition and provenance; for software this covers open-source and proprietary code and the component version at a given time.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-4.4 Supply Chain Integrity — Pedigree (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704008",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Una planta depende de un único proveedor para un componente crítico y teme que un adversario altere su suministro. ¿Qué medida encaja con SR-5.1?",
+      "question_en": "A plant depends on a single supplier for a critical component and fears an adversary may disrupt its supply. Which measure fits SR-5.1?",
+      "options_es": [
+        "Concentrar todas las compras en ese proveedor de confianza para simplificar",
+        "Reducir el inventario de repuestos para ahorrar en costes de almacenaje",
+        "Tener varios proveedores, guardar repuestos y hallar piezas equivalentes",
+        "Posponer las compras hasta que el componente se agote en el almacén"
+      ],
+      "options_en": [
+        "Concentrate all purchases with that trusted supplier to keep management simple",
+        "Reduce the stock of spare units to save on storage costs and floor space",
+        "Use several suppliers, keep spare units and identify equivalent components",
+        "Delay purchases until the component runs out in the central warehouse"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Para asegurar el suministro adecuado, SR-5.1 propone varios proveedores, repuestos almacenados y componentes funcionalmente equivalentes.",
+      "explanation_en": "To ensure adequate supply, SR-5.1 suggests multiple suppliers, stockpiled spares and functionally equivalent components.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-5.1 Adequate Supply (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704009",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "¿Cuál de estas situaciones es un indicio de que conviene inspeccionar un componente según SR-10?",
+      "question_en": "Which of these situations indicates that a component should be inspected under SR-10?",
+      "options_es": [
+        "El proveedor publica un catálogo nuevo con la misma gama de piezas",
+        "El proveedor renueva su certificado anual de gestión de calidad",
+        "El fabricante traslada la producción de la pieza a otra fábrica",
+        "El proveedor adelanta unos días la fecha de entrega del pedido"
+      ],
+      "options_en": [
+        "The supplier publishes a new catalog with the same range of parts",
+        "The supplier renews its annual quality management certificate",
+        "The manufacturer moves production of the part to another factory",
+        "The supplier moves up the delivery date of the order by a few days"
+      ],
+      "correct_index": 2,
+      "explanation_es": "SR-10 señala como indicios los cambios de embalaje, especificaciones, ubicación de fábrica o entidad vendedora, y los viajes a lugares de alto riesgo.",
+      "explanation_en": "SR-10 lists changes in packaging, specifications, factory location or selling entity, and travel to high-risk locations, as reasons to inspect.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-10 Inspection of Systems or Components (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    },
+    {
+      "id": "q130704010",
+      "type": "multiple_choice",
+      "skill_id": "sk130704",
+      "question_es": "Durante el diseño, un equipo descarta servidores de prototipo que contienen documentación sensible. ¿Qué indica SR-12 sobre esta eliminación?",
+      "question_en": "During design, a team discards prototype servers that hold sensitive documentation. What does SR-12 indicate about this disposal?",
+      "options_es": [
+        "Que puede ocurrir en cualquier fase y exige técnicas definidas de eliminación",
+        "Que aplica a los datos digitales pero no a la documentación en papel ni a envíos",
+        "Que solo se exige con equipos completos, no con memorias USB con código",
+        "Que solo hace falta al final, cuando el sistema entra en retiro"
+      ],
+      "options_en": [
+        "That disposal can occur in any phase and must follow defined techniques",
+        "That it applies to digital data but not to paper documentation or shipments",
+        "That it is only required for whole devices, not memory sticks holding code",
+        "That it is only needed at the end, when the system enters retirement"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La eliminación puede darse en cualquier etapa del ciclo de vida, incluidos el diseño y el prototipado, no solo en la fase de retiro.",
+      "explanation_en": "Disposal can occur at any stage of the life cycle, including design and prototyping, not only in the retirement phase.",
+      "source": "NIST SP 800-53 Rev. 5 — SR-12 Component Disposal (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)"
+    }
+  ]
+}

@@ -3133,5 +3133,14 @@
   "q290804ex004": {
     "fill": "restore",
     "kind": "exec"
+  },
+  "q130603010": {
+    "fixed": "capacity = 500\nwarn_at = 0.8\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break"
+  },
+  "q130604009": {
+    "fixed": "base = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if k in now and base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)"
+  },
+  "q130703009": {
+    "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
   }
 }
