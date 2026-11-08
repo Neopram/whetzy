@@ -1,0 +1,30 @@
+/* Avatares solapados (53.13 b, ADR-87 #9). El solape es un margen negativo: el último queda encima. */
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.item {
+  /* El borde del color del fondo separa un avatar del siguiente. */
+  box-shadow: 0 0 0 2px var(--le-s1);
+}
+
+.group > * + * {
+  margin-inline-start: calc(var(--le-space-xs) * -1);
+}
+
+.more {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s3);
+  color: var(--le-text-secondary);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-none);
+  box-shadow: 0 0 0 2px var(--le-s1);
+}
+
+/* Mismas medidas que Avatar sm y md. */
+.sm { width: 32px; height: 32px; font-size: var(--le-fs-sm); }
+.md { width: 40px; height: 40px; font-size: var(--le-fs-base); }
