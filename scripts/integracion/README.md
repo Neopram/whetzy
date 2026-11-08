@@ -34,7 +34,7 @@ Códigos de `puertas`: **0** verde · **1** rojo · **2** incompleto. Una puerta
 **El cargador contra Postgres es obligatorio.** La suite entera corre sobre SQLite, que acepta `"order": "21"`
 en una columna entera; asyncpg no. El 2026-11-08 eso tumbó el despliegue de #460 con todas las demás puertas en
 verde. La puerta crea una base nueva (`integrar_cargador`) en el Postgres de `INTEGRAR_PG_URL`, corre
-`alembic upgrade head` y `content_loader`, y **se niega** si el host no es `localhost`, `127.0.0.1` o `::1`:
+`alembic upgrade head` y `content_loader`, (Postgres ≥ 13; **borra** una base local llamada `integrar_cargador` si existe) y **no se ejecuta** (queda saltada) si el host no es `localhost`, `127.0.0.1` o `::1`:
 nunca apunta a producción. Sin la variable queda saltada, y el veredicto es INCOMPLETO.
 
 ## Qué resuelve solo y qué no

@@ -263,6 +263,8 @@ class TestPuertas:
             assert url is None and motivo
         url, motivo = puertas._url_pg_local("postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium")
         assert motivo is None and url == "postgresql+asyncpg://neurium:neurium_dev@localhost:5433/integrar_cargador"
+        for con_query in ("postgresql://localhost/x?host=evil.com", "postgresql://localhost/x#a"):
+            assert puertas._url_pg_local(con_query)[0] is None
         assert puertas._url_pg_local("postgresql://127.0.0.1/x")[0] == "postgresql+asyncpg://127.0.0.1/integrar_cargador"
 
     def test_cargador_postgres_saltada_en_el_veredicto(self, tmp_path: Path, monkeypatch):
@@ -372,3 +374,10 @@ class TestOrquestador:
         assert integrar.clase("content/sources/index.json") == "fuentes"
         assert integrar.clase("backend/tests/content/sql_exec_reference_fills.json") == "json"
         assert integrar.clase("backend/app/core/security.py") == "manual"
+
+
+def test_puerta_interna_con_timeout_es_rojo_y_no_tumba_el_ejecutor(tmp_path: Path):
+    def cuelga(_r: Path) -> tuple[bool, str]:
+        raise subprocess.TimeoutExpired("x", 1)
+    res = puertas.correr(tmp_path, [puertas.Puerta("c", interna=cuelga)])
+    assert res[0].estado == puertas.TIMEOUT and puertas.veredicto(res)[1] == 1

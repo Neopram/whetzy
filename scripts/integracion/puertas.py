@@ -80,6 +80,8 @@ def _url_pg_local(url: str | None) -> tuple[str | None, str | None]:
     if not url:
         return None, (f"sin {_PG_ENV} (p. ej. postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium); "
                       "una puerta saltada NO cuenta como verde")
+    if "?" in url or "#" in url:
+        return None, f"{_PG_ENV} no admite parámetros (?host=…) ni fragmentos"
     m = re.match(r"^postgresql(\+asyncpg)?://(?P<cred>[^@/]*@)?(?P<host>\[[^\]]+\]|[^:/]+)(?P<port>:\d+)?/(?P<db>[^?]+)", url)
     if not m:
         return None, f"{_PG_ENV} no es una URL postgresql://…/base"
@@ -124,7 +126,10 @@ def _cargador_postgres(py: str) -> Callable[[Path], tuple[bool, str]]:
                 errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
                 return False, f"{nombre} falló: {(errores or lineas or ['sin salida'])[-1][:300]}"
         resumen = [l for l in s.stdout.splitlines() if l.startswith("Content loaded")]
-        return True, resumen[-1] if resumen else "content_loader terminó"
+        cargadas = re.search(r"'questions': (\d+)", resumen[-1]) if resumen else None
+        if not cargadas or int(cargadas[1]) == 0:
+            return False, "content_loader terminó sin cargar preguntas (0 o sin línea «Content loaded»)"
+        return True, resumen[-1]
     return correr
 
 
@@ -188,8 +193,11 @@ def correr(root: Path, puertas: list[Puerta], en_vivo: Callable[[Resultado], Non
         if motivo:
             r = Resultado(p.nombre, SALTADA, 0.0, motivo)
         elif p.interna:
-            ok, detalle = p.interna(root)
-            r = Resultado(p.nombre, OK if ok else FALLA, time.time() - t0, detalle)
+            try:
+                ok, detalle = p.interna(root)
+                r = Resultado(p.nombre, OK if ok else FALLA, time.time() - t0, detalle)
+            except subprocess.TimeoutExpired:
+                r = Resultado(p.nombre, TIMEOUT, time.time() - t0, "un paso no terminó a tiempo")
         else:
             assert p.argv is not None
             try:
