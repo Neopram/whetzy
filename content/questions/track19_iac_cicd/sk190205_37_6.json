@@ -9,15 +9,15 @@
       "question_en": "You rename the resource `aws_instance.web` to `aws_instance.app` in your configuration and you do not want Terraform to destroy and recreate the instance. What do you add?",
       "options_es": [
         "Un bloque `import` con el ID de la instancia y su nueva dirección en el estado",
-        "Un bloque `moved` con `from = aws_instance.web` y `to = aws_instance.app`",
-        "Un segundo recurso `aws_instance.app` y borrar a mano el bloque antiguo del código",
-        "Un argumento `rename = true` dentro del bloque del recurso para conservar el objeto"
+        "Un bloque `moved` con `from = aws_instance.web` y `to = aws_instance.app`, en la configuración",
+        "Un segundo recurso `aws_instance.app` y borrar a mano el bloque antiguo del código de la configuración",
+        "Un argumento `rename = true` dentro del bloque del recurso para conservar el objeto ya creado"
       ],
       "options_en": [
         "An `import` block with the instance ID and its new address in state",
-        "A `moved` block with `from = aws_instance.web` and `to = aws_instance.app`",
-        "A second `aws_instance.app` resource and deleting the old block from the code by hand",
-        "A `rename = true` argument inside the resource block to keep the object"
+        "A `moved` block with `from = aws_instance.web` and `to = aws_instance.app`, in the configuration",
+        "A second `aws_instance.app` resource and deleting the old block from the configuration code by hand",
+        "A `rename = true` argument inside the resource block to keep the object that was already created"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
@@ -75,16 +75,16 @@
       "question_es": "Tu equipo creó un bucket a mano en la consola de la nube y ahora quiere gestionarlo con Terraform. ¿Qué bloque usas para traerlo al estado?",
       "question_en": "Your team created a bucket by hand in the cloud console and now wants to manage it with Terraform. Which block brings it into state?",
       "options_es": [
-        "`moved`, con `from` apuntando al ID del bucket creado a mano",
-        "`import`, con el ID del recurso y su dirección",
-        "`data`, que convierte el bucket existente en un recurso gestionado",
-        "`locals`, guardando el nombre del bucket como valor reutilizable"
+        "`moved`, con `from` apuntando al ID del bucket creado a mano en la consola de la nube",
+        "`import`, con el ID del bucket existente y la dirección que tendrá en el estado de Terraform",
+        "`data`, que convierte el bucket existente en un recurso gestionado por Terraform en el estado",
+        "`locals`, guardando el nombre del bucket como un valor reutilizable dentro del módulo"
       ],
       "options_en": [
-        "`moved`, with `from` pointing to the ID of the bucket created by hand",
-        "`import`, with the resource ID and its address",
-        "`data`, which turns the existing bucket into a managed resource",
-        "`locals`, storing the bucket name as a reusable value"
+        "`moved`, with `from` pointing to the ID of the bucket created by hand in the cloud console",
+        "`import`, with the existing bucket's ID and the address it will have in state",
+        "`data`, which turns the existing bucket into a resource managed by Terraform in the state",
+        "`locals`, storing the bucket name as a reusable value inside the module"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
@@ -196,16 +196,16 @@
       "question_es": "Divides un módulo grande: el recurso `aws_instance.c` pasa a un módulo nuevo llamado `y`, que el módulo original ahora invoca como un módulo de compatibilidad (shim). ¿Dónde se declara el `moved` y cómo es su destino?",
       "question_en": "You split a large module: the resource `aws_instance.c` moves into a new module called `y`, which the original module now calls as a compatibility shim. Where is the `moved` declared and what is its target?",
       "options_es": [
-        "En el módulo `y`, con `to = aws_instance.c` para que coincida con su nombre",
-        "En el original, con `to = module.y.aws_instance.c`",
-        "En un módulo hermano, con `from = module.y.aws_instance.c` hacia la dirección vieja",
-        "En el módulo original, con `to = module.y` como destino de todo el módulo"
+        "En el módulo `y`, con `to = aws_instance.c` para que coincida con su nombre dentro del módulo nuevo",
+        "En el módulo original, con `to = module.y.aws_instance.c` como nueva dirección del recurso",
+        "En un módulo hermano, con `from = module.y.aws_instance.c` hacia la dirección vieja del recurso",
+        "En el módulo original, con `to = module.y` como destino de todo el módulo y sus recursos"
       ],
       "options_en": [
-        "In module `y`, with `to = aws_instance.c` so it matches its name",
-        "In the original, with `to = module.y.aws_instance.c`",
-        "In a sibling module, with `from = module.y.aws_instance.c` toward the old address",
-        "In the original module, with `to = module.y` as the target for the whole module"
+        "In module `y`, with `to = aws_instance.c` so it matches its name inside the new module",
+        "In the original module, with `to = module.y.aws_instance.c` as the new address of the resource",
+        "In a sibling module, with `from = module.y.aws_instance.c` toward the old address of the resource",
+        "In the original module, with `to = module.y` as the target for the whole module and its resources"
       ],
       "correct_index": 1,
       "correct_answer_es": null,

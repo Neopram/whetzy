@@ -9,15 +9,15 @@
       "question_en": "A workflow job references an environment that has protection rules and its own secrets. When can the job read those environment secrets?",
       "options_es": [
         "Desde que empieza la ejecución del workflow, incluso antes de evaluar las reglas de protección",
-        "Solo si el job se ejecuta en una rama que no sea la principal",
-        "Solo una vez que el job se ha enviado a un runner",
-        "Solo cuando un administrador copia los secretos al repositorio"
+        "Solo si el job se ejecuta en una rama que no sea la principal del repositorio",
+        "Solo una vez superadas las reglas de protección y enviado el job a un runner",
+        "Solo cuando un administrador copia los secretos del entorno al repositorio"
       ],
       "options_en": [
         "From the moment the workflow run starts, even before the protection rules are evaluated",
-        "Only if the job runs on a branch other than the main one",
-        "Only once the job has been sent to a runner",
-        "Only when an administrator copies the secrets to the repository"
+        "Only if the job runs on a branch other than the main one of the repository",
+        "Only once the protection rules have passed and the job has been sent to a runner",
+        "Only when an administrator copies the environment secrets to the repository"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -35,14 +35,14 @@
       "question_es": "Un desarrollador con permiso para editar workflows escribe `environment: canary` en un job, pero ese entorno no existe en el repositorio. ¿Qué ocurre al ejecutarlo?",
       "question_en": "A developer who can edit workflows writes `environment: canary` in a job, but that environment does not exist in the repository. What happens when it runs?",
       "options_es": [
-        "Se crea un entorno vacío, sin reglas ni secretos",
-        "El workflow falla de inmediato porque el entorno no está definido",
+        "Se crea automáticamente un entorno nuevo, vacío y sin reglas de protección ni secretos",
+        "El workflow falla de inmediato porque el entorno no está definido en el repositorio",
         "Se crea el entorno heredando las reglas de protección y los secretos del entorno `production`",
         "Se crea el entorno y exige revisores obligatorios hasta que un administrador lo apruebe"
       ],
       "options_en": [
-        "An empty environment is created, without rules or secrets",
-        "The workflow fails immediately because the environment is not defined",
+        "An empty environment is created automatically, with no protection rules or any secrets",
+        "The workflow fails immediately because the environment is not defined in the repository",
         "The environment is created inheriting the protection rules and secrets of `production`",
         "The environment is created and requires reviewers until an administrator approves it"
       ],
@@ -62,15 +62,15 @@
       "question_es": "Un entorno `production` tiene activada la regla Required reviewers con cinco personas designadas. ¿Cuántas deben aprobar un job para que continúe?",
       "question_en": "A `production` environment has the Required reviewers rule enabled with five people designated. How many of them must approve a job for it to proceed?",
       "options_es": [
-        "Las cinco, en el orden en que figuran en la lista",
-        "Basta con una de ellas",
-        "Al menos tres, es decir, la mayoría simple",
+        "Las cinco, una tras otra en el orden exacto en que figuran en la lista de revisores",
+        "Basta con la aprobación de una sola de ellas para que el job continúe",
+        "Al menos tres, es decir, la mayoría simple de las cinco personas designadas",
         "Dos, para garantizar la revisión cruzada"
       ],
       "options_en": [
-        "All five, in the order they appear in the list",
-        "Just one of them is enough",
-        "At least three, that is, a simple majority",
+        "All five, one after another in the exact order they appear in the reviewer list",
+        "Approval from just one of them is enough for the job to continue",
+        "At least three, that is, a simple majority of the five designated people",
         "Two, to guarantee a cross review"
       ],
       "correct_index": 1,
@@ -116,13 +116,13 @@
       "question_es": "Un equipo sustituye la clave de nube guardada como secreto por autenticación OIDC. ¿Qué característica tiene el token de acceso que emite el proveedor en la nube?",
       "question_en": "A team replaces the cloud key stored as a secret with OIDC authentication. What characteristic does the access token issued by the cloud provider have?",
       "options_es": [
-        "Solo vale para un job y luego caduca",
+        "Es de corta duración: solo vale para un job y caduca al terminar",
         "Es válido durante un año y se renueva a mano",
         "Se guarda cifrado en los secretos del repositorio para reutilizarlo en cada ejecución",
         "Es válido para todos los workflows de la organización hasta que alguien lo revoque"
       ],
       "options_en": [
-        "It is valid for one job, then expires",
+        "It is short-lived: valid for one job only, and it expires when the job ends",
         "It is valid for a year and renewed by hand",
         "It is stored encrypted in the repository secrets to be reused on every run",
         "It is valid for every workflow in the organization until someone revokes it"

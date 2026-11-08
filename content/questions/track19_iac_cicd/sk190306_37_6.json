@@ -9,14 +9,14 @@
       "question_en": "A repository requires the `test` check on `main`, but two different workflows define a job named `test` and some pull requests end up blocked with ambiguous results. Which fix does the documentation point to?",
       "options_es": [
         "Añadir más revisores aprobadores a la regla de protección",
-        "Dar nombres de job únicos",
+        "Dar a cada job un nombre único entre todos los workflows",
         "Activar la opción de historial lineal en la regla de la rama",
         "Mover ambos jobs al mismo archivo de workflow existente"
       ],
       "options_en": [
         "Add more approving reviewers to the protection rule",
-        "Give jobs unique names",
-        "Turn on the linear history option in the branch rule",
+        "Give every job a name that is unique across workflows",
+        "Turn on the linear history option in the branch protection rule",
         "Move both jobs into the same existing workflow file"
       ],
       "correct_index": 1,
@@ -36,13 +36,13 @@
       "question_en": "A person with admin permissions pushes straight to a branch that has a freshly created protection rule with initial settings. You want the rule to bind them too. What do you adjust?",
       "options_es": [
         "Subir a dos las aprobaciones requeridas en la regla",
-        "Activar «Do not allow bypassing»",
+        "Activar «Do not allow bypassing» en la regla de la rama",
         "Añadir un check de estado más a la lista de requeridos",
         "Cambiar el patrón de nombre de la regla a `*` para todas"
       ],
       "options_en": [
         "Raise the required approvals to two in the rule",
-        "Enable \"Do not allow bypassing\"",
+        "Enable \"Do not allow bypassing\" in the branch rule",
         "Add one more status check to the list of required ones",
         "Change the rule's name pattern to `*` to cover all"
       ],
@@ -62,15 +62,15 @@
       "question_es": "Quieres proteger ramas como `qa/foo/bar/hello-world`, pero la regla `qa/*` no las cubre. ¿Qué patrón sí cubre cualquier número de barras tras `qa`?",
       "question_en": "You want to protect branches like `qa/foo/bar/hello-world`, but the `qa/*` rule does not cover them. Which pattern covers any number of slashes after `qa`?",
       "options_es": [
-        "`qa/*/` con barra final",
-        "`qa/**/*`",
-        "`qa*` sin barra intermedia",
+        "`qa/*/` con barra final añadida",
+        "`qa/**/*` con un doble asterisco",
+        "`qa*` sin barra intermedia alguna",
         "`qa/?` con un comodín de un carácter"
       ],
       "options_en": [
-        "`qa/*/` with a trailing slash",
-        "`qa/**/*`",
-        "`qa*` with no inner slash",
+        "`qa/*/` with a trailing slash added",
+        "`qa/**/*` with a double asterisk",
+        "`qa*` with no inner slash at all",
         "`qa/?` with a single-character wildcard"
       ],
       "correct_index": 1,
@@ -90,13 +90,13 @@
       "question_en": "Which branch protection automates PR merges into a busy branch so that incompatible changes can never break it?",
       "options_es": [
         "Require linear history",
-        "Require merge queue",
+        "Require merge queue for pull requests",
         "Require signed commits",
         "Require conversation resolution before merging"
       ],
       "options_en": [
         "Require linear history",
-        "Require merge queue",
+        "Require merge queue for pull requests",
         "Require signed commits",
         "Require conversation resolution before merging"
       ],
@@ -116,16 +116,16 @@
       "question_es": "Una rama exige commits firmados y una colaboradora empuja un commit sin firmar. ¿Qué debe hacer para poder publicarlo?",
       "question_en": "A branch requires signed commits and a collaborator pushes an unsigned commit. What must they do to publish it?",
       "options_es": [
-        "Pedir a un administrador que desactive la protección durante ese push",
-        "Añadir un commit de fusión encima que sí esté firmado",
-        "Reescribir el commit con rebase para incluir una firma verificada y empujar con force push",
-        "Marcar la opción «Require linear history» en la regla"
+        "Pedir a un administrador que desactive la protección de la rama durante ese push concreto",
+        "Añadir encima un commit de fusión que sí esté firmado con una clave verificada",
+        "Reescribir el commit con rebase para añadir una firma verificada y forzar el push",
+        "Marcar la opción «Require linear history» en la regla de protección de esa rama"
       ],
       "options_en": [
-        "Ask an admin to turn protection off for that push",
-        "Add a signed merge commit on top of it",
+        "Ask an admin to turn branch protection off for that push",
+        "Add a merge commit on top of it that is signed with a verified key",
         "Rebase the commit to include a verified signature and force push it",
-        "Enable \"Require linear history\" in the rule"
+        "Enable \"Require linear history\" in the branch protection rule for that branch"
       ],
       "correct_index": 2,
       "correct_answer_es": null,

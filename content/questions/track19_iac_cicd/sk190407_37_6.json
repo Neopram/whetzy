@@ -92,13 +92,13 @@
         "Se ejecutan ambos pasos y el primero falla por usar PowerShell en macOS",
         "Solo se ejecuta el paso `condition 1` en el runner",
         "Ninguno se ejecuta porque el job exige un runner Windows",
-        "Solo se ejecuta `condition 2`"
+        "Solo se ejecuta el paso `condition 2` en el runner macOS"
       ],
       "options_en": [
         "Both steps run and the first one fails for using PowerShell on macOS",
         "Only the `condition 1` step runs on the runner",
         "Neither runs because the job requires a Windows runner",
-        "Only `condition 2` runs"
+        "Only the `condition 2` step runs on the macOS runner"
       ],
       "correct_index": 3,
       "correct_answer_es": null,
@@ -118,13 +118,13 @@
       "options_es": [
         "Ambas formas las resuelve el shell del runner en el mismo momento exacto del paso",
         "`$Greeting` lo sustituye GitHub Actions antes del envío y el contexto lo resuelve el shell",
-        "El contexto se sustituye antes del runner; `$Greeting` lo resuelve el shell",
+        "El contexto se sustituye antes de llegar al runner; `$Greeting` lo resuelve el shell",
         "El contexto solo funciona dentro de `if` y `$Greeting` solo dentro de `run`"
       ],
       "options_en": [
         "The runner's shell resolves both forms at exactly the same moment of the step",
         "GitHub Actions replaces `$Greeting` before dispatch and the shell resolves the context",
-        "The context is replaced before the runner; the shell resolves `$Greeting`",
+        "The context is replaced before reaching the runner; the shell resolves `$Greeting`",
         "The context only works inside `if` and `$Greeting` only works inside `run`"
       ],
       "correct_index": 2,

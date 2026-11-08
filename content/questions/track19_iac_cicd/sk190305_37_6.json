@@ -8,16 +8,16 @@
       "question_es": "En una rama vas a renombrar una variable y añadir pruebas, y quizá más adelante quieras conservar las pruebas pero revertir el renombrado. ¿Cómo conviene organizar los commits?",
       "question_en": "On a branch you are going to rename a variable and add tests, and later you may want to keep the tests but revert the rename. How should you organize the commits?",
       "options_es": [
-        "Un único commit al final del día con todos los cambios pendientes",
-        "Un solo commit con el renombrado y las pruebas para que el historial sea corto",
-        "Repartir el renombrado en varios commits y dejar las pruebas en el último",
-        "Un commit para el renombrado y otro commit para las pruebas"
+        "Un único commit al final del día con todos los cambios pendientes de la rama",
+        "Un solo commit con el renombrado y las pruebas para que el historial sea corto y lineal",
+        "Repartir el renombrado en varios commits pequeños y dejar las pruebas en el último de ellos",
+        "Un commit solo con el renombrado y otro commit aparte solo con las pruebas nuevas"
       ],
       "options_en": [
-        "A single commit at the end of the day with all pending changes",
-        "One commit with the rename and the tests together so the history stays short",
-        "Spread the rename across several commits and leave the tests in the last one",
-        "One commit for the rename and another commit for the tests"
+        "A single commit at the end of the day with all the pending changes on the branch",
+        "One commit with the rename and the tests together so the history stays short and linear",
+        "Spread the rename across several small commits and leave the tests in the last one of them",
+        "One commit with only the rename and another separate commit with only the new tests"
       ],
       "correct_index": 3,
       "correct_answer_es": null,
@@ -35,13 +35,13 @@
       "question_es": "Tienes pendiente una corrección menor y una refactorización grande que no están relacionadas, y la refactorización puede tardar en revisarse. ¿Qué haces?",
       "question_en": "You have a small fix and a large refactor that are unrelated, and the refactor may take a while to review. What do you do?",
       "options_es": [
-        "Usar una rama por cada conjunto de cambios no relacionados",
+        "Usar una rama distinta por cada conjunto de cambios que no estén relacionados entre sí",
         "Mantenerlos juntos en una sola rama y abrir un pull request combinado para revisión",
         "Hacer commit de ambos directamente en la rama predeterminada y revertir lo que dé problemas",
         "Retener la corrección en local hasta terminar la refactorización y subir todo después"
       ],
       "options_en": [
-        "Use one branch per set of unrelated changes",
+        "Use a separate branch for each set of changes that are unrelated to each other",
         "Keep them together on a single branch and open one combined pull request for review",
         "Commit both directly to the default branch and revert whatever causes problems",
         "Hold the fix locally until the refactor is complete and then push everything"

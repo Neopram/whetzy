@@ -89,16 +89,16 @@
       "question_es": "Un compañero propone guardar un token de despliegue dentro de una caché de dependencias para ahorrar un paso. ¿Por qué es mala idea?",
       "question_en": "A teammate proposes storing a deployment token inside a dependency cache to save a step. Why is that a bad idea?",
       "options_es": [
-        "La caché se vacía por completo cuando termina cada job y el valor se perdería antes de que otro paso pudiera usarlo",
-        "La caché solo admite ficheros que un gestor de paquetes haya descargado y rechazaría un valor de texto suelto",
+        "La caché se vacía por completo cuando termina cada job, y el valor se perdería antes de que otro paso o job posterior pudiera usarlo",
+        "La caché solo admite ficheros que un gestor de paquetes haya descargado y rechazaría un valor de texto suelto escrito a mano",
         "Cualquier ejecución que pueda leer la caché restaura su contenido tal cual, y la caché se comparte por rama o etiqueta",
         "GitHub cifra cada caché con la identidad del job que la creó y cualquier otro job la vería corrupta"
       ],
       "options_en": [
-        "The cache is emptied entirely when each job ends and the value would be lost before another step could use it",
-        "The cache only accepts files that a package manager has downloaded and would reject a loose text value",
+        "The cache is emptied entirely when each job ends and the value would be lost before another step or later job could use it",
+        "The cache only accepts files that a package manager has downloaded and would reject a loose, hand-written text value",
         "Any run that can read the cache restores its contents as-is, and the cache is shared by branch or tag",
-        "GitHub encrypts each cache with the identity of the job that created it and any other job would see it corrupted"
+        "GitHub encrypts each cache per job identity and any other job would see it corrupted"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -116,16 +116,16 @@
       "question_es": "Con este workflow, ¿qué ocurre con los demás jobs si falla el job de `version: 9`?\n```yaml\njobs:\n  test:\n    runs-on: ubuntu-latest\n    continue-on-error: ${{ matrix.experimental }}\n    strategy:\n      fail-fast: true\n      matrix:\n        version: [6, 7, 8]\n        experimental: [false]\n        include:\n          - version: 9\n            experimental: true\n```",
       "question_en": "With this workflow, what happens to the other jobs if the `version: 9` job fails?\n```yaml\njobs:\n  test:\n    runs-on: ubuntu-latest\n    continue-on-error: ${{ matrix.experimental }}\n    strategy:\n      fail-fast: true\n      matrix:\n        version: [6, 7, 8]\n        experimental: [false]\n        include:\n          - version: 9\n            experimental: true\n```",
       "options_es": [
-        "Se cancelan todos los jobs en curso y en cola",
-        "Se cancelan solo los jobs en cola, no los que ya corren",
-        "El workflow se reinicia desde el primer job de la matriz",
-        "Los demás jobs no se ven afectados"
+        "Se cancelan todos los jobs de la matriz que estén en curso o en cola",
+        "Se cancelan solo los jobs en cola de la matriz, pero no los que ya están corriendo",
+        "El workflow completo se reinicia desde el primer job de la matriz",
+        "Los demás jobs de la matriz siguen ejecutándose y no se ven afectados"
       ],
       "options_en": [
-        "All in-progress and queued jobs are cancelled",
-        "Only queued jobs are cancelled, not those already running",
-        "The workflow restarts from the first job of the matrix",
-        "The other jobs are not affected"
+        "All in-progress and queued jobs of the matrix are cancelled",
+        "Only queued jobs of the matrix are cancelled, not those already running",
+        "The whole workflow restarts from the first job of the matrix",
+        "The other jobs in the matrix keep running and are not affected"
       ],
       "correct_index": 3,
       "correct_answer_es": null,

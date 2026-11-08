@@ -62,15 +62,15 @@
       "question_es": "Un recurso admite varios bloques anidados `setting { ... }` y su número depende de una variable. ¿Por qué una expresión `for` no basta y se usa un bloque `dynamic`?",
       "question_en": "A resource accepts several nested `setting { ... }` blocks and their number depends on a variable. Why is a `for` expression not enough, and a `dynamic` block used instead?",
       "options_es": [
-        "Porque `for` crea valores, no bloques; `dynamic` sí",
+        "Porque `for` crea valores, no bloques; solo `dynamic` genera bloques",
         "Porque `for` solo funciona con mapas y nunca con listas de valores",
-        "Porque `dynamic` es siempre más rápido de evaluar que una expresión `for`",
+        "Porque `dynamic` es siempre más rápido de evaluar que una expresión `for` en el plan",
         "Porque `for` no puede escribirse dentro de ningún bloque de recurso"
       ],
       "options_en": [
-        "Because `for` builds values, not blocks; `dynamic` does",
+        "Because `for` builds values, not blocks; only `dynamic` generates blocks",
         "Because `for` only works with maps and never with lists of values",
-        "Because `dynamic` is always quicker to evaluate than a `for` expression",
+        "Because `dynamic` is always quicker to evaluate than a `for` expression in the plan",
         "Because `for` cannot be written inside any resource block at all"
       ],
       "correct_index": 0,
@@ -91,13 +91,13 @@
       "options_es": [
         "Funciona siempre que `for_each` reciba un mapa y no un conjunto de valores",
         "Funciona si se declara `iterator` de forma explícita en el bloque dinámico",
-        "No es posible: `lifecycle` queda fuera de lo que `dynamic` construye",
+        "No es posible: `lifecycle` queda fuera de lo que `dynamic` puede construir",
         "Funciona únicamente dentro de bloques `provider`, no en recursos normales"
       ],
       "options_en": [
-        "It works as long as `for_each` receives a map and not a set of values",
-        "It works if `iterator` is declared explicitly in the dynamic block",
-        "It is not possible: `lifecycle` is outside what `dynamic` can build",
+        "It works as long as `for_each` receives a map and not a plain set of values",
+        "It works if `iterator` is declared explicitly inside the dynamic block",
+        "It is not possible: `lifecycle` is outside what `dynamic` can build here",
         "It works only inside `provider` blocks, not inside ordinary resources"
       ],
       "correct_index": 2,
@@ -116,15 +116,15 @@
       "question_es": "Un módulo recibe `var.website_setting`, un objeto único con valor por defecto `null`, y usa `dynamic \"website\" { for_each = var.website_setting[*] ... }`. ¿Qué resultado produce cuando el llamador no define el valor?",
       "question_en": "A module receives `var.website_setting`, a single object defaulting to `null`, and uses `dynamic \"website\" { for_each = var.website_setting[*] ... }`. What happens when the caller leaves the value unset?",
       "options_es": [
-        "Un error, porque `[*]` rechaza cualquier valor que no sea una lista",
-        "Ningún bloque: `[*]` convierte `null` en una tupla vacía",
-        "Un bloque `website` con todos sus atributos vacíos o sin definir",
+        "Un error de tipos, porque `[*]` rechaza cualquier valor que no sea una lista o un conjunto",
+        "Ningún bloque: `[*]` convierte `null` en una tupla vacía y no se genera nada",
+        "Un bloque `website` con todos sus atributos vacíos o sin definir, y sin error",
         "Un bloque `website` con los valores por defecto del proveedor de nube"
       ],
       "options_en": [
-        "An error, because `[*]` rejects any value that is not a list",
-        "No block: `[*]` turns `null` into an empty tuple",
-        "One `website` block with all of its attributes empty or unset",
+        "An error, because `[*]` rejects any value that is not a list or a set",
+        "No block: `[*]` turns `null` into an empty tuple, so none is generated",
+        "One `website` block with all of its attributes empty or unset, without error",
         "One `website` block with the cloud provider's default values"
       ],
       "correct_index": 1,

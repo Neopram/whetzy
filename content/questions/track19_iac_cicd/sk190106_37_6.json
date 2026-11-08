@@ -91,14 +91,14 @@
       "options_es": [
         "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
         "`for_each = aws_iam_role_policy.example` dentro de la instancia",
-        "`depends_on = [aws_iam_role_policy.example]`",
-        "`prevent_destroy = true` en el recurso de la política de IAM"
+        "`depends_on = [aws_iam_role_policy.example]` en la instancia",
+        "`prevent_destroy = true` en la política"
       ],
       "options_en": [
         "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
         "`for_each = aws_iam_role_policy.example` inside the instance",
-        "`depends_on = [aws_iam_role_policy.example]`",
-        "`prevent_destroy = true` on the IAM policy resource"
+        "`depends_on = [aws_iam_role_policy.example]` in the instance",
+        "`prevent_destroy = true` on the policy"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -116,16 +116,16 @@
       "question_es": "Un agente externo modifica las etiquetas de una instancia y cada `terraform apply` intenta devolverlas al valor del código. ¿Qué bloque evita ese conflicto?",
       "question_en": "An external agent edits the tags of an instance and every `terraform apply` tries to restore the values in the code. Which block avoids that conflict?",
       "options_es": [
-        "`lifecycle { prevent_destroy = [tags] }`",
-        "`lifecycle { create_before_destroy = tags }`",
-        "`lifecycle { replace_triggered_by = [tags] }`",
-        "`lifecycle { ignore_changes = [tags] }`"
+        "`lifecycle { prevent_destroy = [tags] }` en la máquina",
+        "`lifecycle { create_before_destroy = tags }` en la instancia",
+        "`lifecycle { replace_triggered_by = [tags] }` en la instancia",
+        "`lifecycle { ignore_changes = [tags] }` en la instancia"
       ],
       "options_en": [
-        "`lifecycle { prevent_destroy = [tags] }`",
-        "`lifecycle { create_before_destroy = tags }`",
-        "`lifecycle { replace_triggered_by = [tags] }`",
-        "`lifecycle { ignore_changes = [tags] }`"
+        "`lifecycle { prevent_destroy = [tags] }` on the machine",
+        "`lifecycle { create_before_destroy = tags }` in the instance",
+        "`lifecycle { replace_triggered_by = [tags] }` in the instance",
+        "`lifecycle { ignore_changes = [tags] }` in the instance"
       ],
       "correct_index": 3,
       "correct_answer_es": null,

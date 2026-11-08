@@ -35,16 +35,16 @@
       "question_es": "Un paso usa `docker/build-push-action` con `push: true`, pero la compilación de la imagen falla. ¿Qué ocurre con el registro?",
       "question_en": "A step uses `docker/build-push-action` with `push: true`, but the image build fails. What happens to the registry?",
       "options_es": [
-        "Se sube la última capa que llegó a compilarse bien",
-        "Se sube una imagen vacía con la etiqueta indicada",
-        "No se sube nada porque la compilación no terminó con éxito",
-        "Se sube la imagen y el registro la marca como fallida"
+        "Se sube la última capa que llegó a compilarse bien antes del error del paso",
+        "Se sube una imagen vacía con la etiqueta indicada porque el registro la reserva",
+        "No se sube ninguna imagen, porque la compilación del paso no terminó con éxito",
+        "Se sube la imagen completa y el registro la marca como fallida en su historial"
       ],
       "options_en": [
-        "The last layer that built correctly is uploaded",
-        "An empty image with the given tag is uploaded",
-        "Nothing is uploaded because the build did not succeed",
-        "The image is uploaded and the registry flags it as failed"
+        "The last layer that built correctly is uploaded before the step error",
+        "An empty image with the given tag is uploaded because the registry reserves it",
+        "Nothing is uploaded, because the build of that step did not succeed at all",
+        "The image is uploaded in full and the registry flags it as failed in its history"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -169,16 +169,16 @@
       "question_es": "Un job se ejecuta dentro de un contenedor y declara un servicio con la etiqueta `redis`. ¿Con qué nombre de host llegan los pasos a ese servicio?",
       "question_en": "A job runs inside a container and declares a service with the label `redis`. Which hostname do the steps use to reach that service?",
       "options_es": [
-        "`localhost`",
-        "`127.0.0.1`",
-        "`service-redis`",
-        "`redis`"
+        "`localhost`, la dirección de bucle del propio contenedor del job",
+        "`127.0.0.1`, la dirección de bucle de la máquina que ejecuta el job",
+        "`service-redis`, la etiqueta con el prefijo de servicio añadido",
+        "`redis`, el mismo nombre que la etiqueta del servicio declarado"
       ],
       "options_en": [
-        "`localhost`",
-        "`127.0.0.1`",
-        "`service-redis`",
-        "`redis`"
+        "`localhost`, the loopback address of the job's own container",
+        "`127.0.0.1`, the loopback address of the machine running the job",
+        "`service-redis`, the label with a service prefix added to it",
+        "`redis`, the same name as the service label declared in the job"
       ],
       "correct_index": 3,
       "correct_answer_es": null,

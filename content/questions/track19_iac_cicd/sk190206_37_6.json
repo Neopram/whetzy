@@ -37,14 +37,14 @@
       "options_es": [
         "`command = apply`",
         "`parallel = true`",
-        "`command = plan`",
-        "`state_key = \"unit\"`"
+        "`command = plan` en ese bloque `run`",
+        "`state_key = \"unit\"` para aislar el estado de la prueba"
       ],
       "options_en": [
         "`command = apply`",
         "`parallel = true`",
-        "`command = plan`",
-        "`state_key = \"unit\"`"
+        "`command = plan` in that `run` block",
+        "`state_key = \"unit\"` to isolate the state of the test"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -64,14 +64,14 @@
       "options_es": [
         "`format_version`, que vale `\"1.0\"` si todo está bien",
         "`warning_count`, que es cero cuando no hay problemas",
-        "`snippet`, que está vacío cuando no hay errores",
-        "`valid`, un booleano con el resultado global"
+        "`snippet`, que aparece vacío cuando no hay errores en el código",
+        "`valid`, un booleano con el resultado global de la validación"
       ],
       "options_en": [
         "`format_version`, which is `\"1.0\"` when all is well",
         "`warning_count`, which is zero when there are no problems",
-        "`snippet`, which is empty when there are no errors",
-        "`valid`, a boolean with the overall result"
+        "`snippet`, which shows up empty when there are no errors in the code",
+        "`valid`, a boolean that sums up the overall result of the validation"
       ],
       "correct_index": 3,
       "correct_answer_es": null,
@@ -91,13 +91,13 @@
       "options_es": [
         "`ci`, porque las variables de entorno del runner se aplican por encima de lo escrito en el archivo",
         "Ninguno: Terraform falla por definir la misma variable en dos sitios distintos del entorno",
-        "`test`, porque los valores del archivo de pruebas tienen la mayor precedencia",
+        "`test`, porque los valores del bloque `variables` del archivo tienen la prioridad más alta",
         "El valor `default` de la declaración `variable`, ignorando tanto el entorno como el archivo"
       ],
       "options_en": [
         "`ci`, because the runner's environment variables are applied above whatever the file says",
         "Neither: Terraform fails for defining the same variable in two different places of the environment",
-        "`test`, because values from the test file have the highest precedence",
+        "`test`, because values from the `variables` block of the test file have the highest precedence",
         "The `default` value of the `variable` declaration, ignoring both the environment and the file"
       ],
       "correct_index": 2,
@@ -119,13 +119,13 @@
         "Con `variables { network_id = var.crear_red.id }` en el bloque de nivel de archivo del fichero de pruebas",
         "Con `variables { network_id = output.id }` en el bloque de nivel de archivo del fichero de pruebas",
         "Con `state_key = \"crear_red\"` dentro del bloque `crear_app`, para compartir su estado",
-        "Con `variables { network_id = run.crear_red.id }` dentro de `crear_app`"
+        "Con `variables { network_id = run.crear_red.id }` dentro del bloque `run` llamado `crear_app`"
       ],
       "options_en": [
         "With `variables { network_id = var.crear_red.id }` in the file-level block of the test file",
         "With `variables { network_id = output.id }` in the file-level block of the test file",
         "With `state_key = \"crear_red\"` inside the `crear_app` block, to share its state",
-        "With `variables { network_id = run.crear_red.id }` inside `crear_app`"
+        "With `variables { network_id = run.crear_red.id }` inside the `run` block named `crear_app`"
       ],
       "correct_index": 3,
       "correct_answer_es": null,
