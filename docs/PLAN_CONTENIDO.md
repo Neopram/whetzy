@@ -226,6 +226,7 @@ Reglas de todo carril:
   `backend/requirements.txt` sin `pywebpush` ni `http-ece` (no compilan) y ejecuta el script con ese
   Python. No instales en el Python del sistema: deja un `ruff` 0.16.9 que el hook de push rechaza
   frente al 0.16.8 de CI.
+- **Arnés de integración (2026-11-08).** Antes de escribir «listo para integrar», `bash scripts/content_qa/arnes_integracion.sh` en verde: Python 3.12 (el de CI), el cargador contra PostgreSQL con 0 saltadas y recuentos iguales a los ficheros, ids únicos, columnas enteras, `check-exec-pyodide`, guardas y la medición de claves y longitudes de lo que cambia respecto a `origin/master`; lo encontró la integración 3 a mano (`"order": "21"` en texto, `Fraction` con `#` de Python 3.13, claves periódicas).
 - **Paradas** (se avisa al coordinador por `send_message`): un track por encima de 60 M de tokens,
   más de 3 de 10 con `blocker`/`major`, o cualquier mensaje de límite de uso. Con el límite semanal
   se pausan todos los carriles.
