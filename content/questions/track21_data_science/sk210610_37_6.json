@@ -160,21 +160,21 @@
       "skill_id": "sk210610",
       "type": "fill_blank_exec",
       "difficulty_tier": "hard",
-      "question_es": "Rellena el hueco con la bandera de formato que obliga a mostrar el denominador explícito aunque el valor sea un entero, para que el programa imprima `3/1`.\n\n```python\nfrom fractions import Fraction\n\nprint(format(Fraction(3, 1), '___'))\n```",
-      "question_en": "Fill in the blank with the format flag that forces the explicit denominator to be shown even when the value is an integer, so that the program prints `3/1`.\n\n```python\nfrom fractions import Fraction\n\nprint(format(Fraction(3, 1), '___'))\n```",
+      "question_es": "Rellena el hueco con el método de `Fraction` que devuelve la fracción más cercana cuyo denominador no supera el límite dado, para que el programa imprima `355/113`.\n\n```python\nfrom fractions import Fraction\n\nprint(Fraction('3.1415926535897932').___(1000))\n```",
+      "question_en": "Fill in the blank with the `Fraction` method that returns the closest fraction whose denominator does not exceed the given limit, so that the program prints `355/113`.\n\n```python\nfrom fractions import Fraction\n\nprint(Fraction('3.1415926535897932').___(1000))\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,
-      "correct_answer_es": "3/1",
-      "correct_answer_en": "3/1",
-      "explanation_es": "La bandera `#` fuerza que el resultado incluya siempre el denominador, incluso con un entero exacto. Con una especificación vacía el resultado sería solo `3`.",
-      "explanation_en": "The `#` flag makes the output always include the denominator, even for an exact integer. With an empty specification the result would be just `3`.",
+      "correct_answer_es": "355/113",
+      "correct_answer_en": "355/113",
+      "explanation_es": "`limit_denominator(1000)` busca la fracción más cercana con denominador de como máximo 1000, y para esta aproximación de pi es 355/113. Sin el límite, la fracción conservaría todos los decimales de la cadena.",
+      "explanation_en": "`limit_denominator(1000)` finds the closest fraction with a denominator of at most 1000, which for this approximation of pi is 355/113. Without the limit, the fraction would keep every decimal of the string.",
       "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
       "expected_time_ms": 75000,
       "tags": [
         "fractions",
-        "format",
-        "formato"
+        "limit_denominator",
+        "aproximacion"
       ]
     },
     {
