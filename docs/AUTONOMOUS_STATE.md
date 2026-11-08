@@ -32,6 +32,7 @@
 | Contenido | **12.921 preguntas** / 35 tracks / 802 skills / **802 lecciones (100 %)** / **1.130 términos glosario**. Tracks 09/10/11 =… |
 | Contenido | **13.001 preguntas** / 35 tracks / 810 skills / **810 lecciones (100 %)** / **1.138 términos glosario**. Tracks 09/10/11 =… |
 | Contenido | **13.001 preguntas** / 35 tracks / 810 skills / **810 lecciones (100 %)** / **1.153 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **13.001 preguntas** / 35 tracks / 810 skills / **810 lecciones (100 %)** / **1.138 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 

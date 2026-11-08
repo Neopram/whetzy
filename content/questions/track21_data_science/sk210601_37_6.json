@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210601_001",
+      "skill_id": "sk210601",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Una columna de un conjunto de datos tiene 4 valores ordenados. ¿Qué devuelve statistics.median sobre ella?",
+      "question_en": "A dataset column has 4 sorted values. What does statistics.median return for it?",
+      "options_es": [
+        "El valor que más veces se repite en la columna",
+        "El promedio de los dos valores centrales",
+        "El menor de los dos valores centrales",
+        "El mayor de los dos valores centrales"
+      ],
+      "options_en": [
+        "The value that repeats most in the column",
+        "The average of the two middle values",
+        "The smaller of the two middle values",
+        "The larger of the two middle values"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con una cantidad par de datos, la mediana se interpola promediando los dos valores centrales, así que puede no ser un dato real. El mayor o el menor de los dos centrales son lo que devuelven median_high y median_low, no median.",
+      "explanation_en": "With an even number of data points, the median is interpolated by averaging the two middle values, so it may not be an actual data point. The larger or smaller of the two middle values is what median_high and median_low return, not median.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "statistics",
+        "median",
+        "python"
+      ]
+    },
+    {
+      "id": "q210601_002",
+      "skill_id": "sk210601",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Al llamar a quantiles(datos, n=10) sobre una muestra, ¿cuántos puntos de corte devuelve?",
+      "question_en": "When calling quantiles(data, n=10) on a sample, how many cut points does it return?",
+      "options_es": [
+        "Cien, uno por cada percentil exacto posible",
+        "Diez, uno por cada grupo de datos resultante",
+        "Once, contando el mínimo y el máximo",
+        "Nueve, que separan diez grupos de datos"
+      ],
+      "options_en": [
+        "One hundred, one for each exact percentile",
+        "Ten, one for each group of data",
+        "Eleven, counting the minimum and maximum",
+        "Nine, which separate ten groups of data"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "quantiles divide los datos en n intervalos y devuelve n - 1 cortes, por lo que n=10 (deciles) da nueve. Es tentador contar un corte por grupo, pero los extremos de la muestra no son puntos de corte.",
+      "explanation_en": "quantiles divides the data into n intervals and returns n - 1 cut points, so n=10 (deciles) gives nine. Counting one cut per group is tempting, but the sample's extremes are not cut points.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "deciles"
+      ]
+    },
+    {
+      "id": "q210601_003",
+      "skill_id": "sk210601",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Para una columna de categorías de texto, ¿qué función de statistics es la única del paquete que también aplica a datos nominales?",
+      "question_en": "For a column of text categories, which statistics function is the only one in the package that also applies to nominal data?",
+      "options_es": [
+        "`quantiles`, que devuelve puntos de corte",
+        "`median`, que devuelve el valor central",
+        "`pstdev`, que mide la dispersión poblacional",
+        "`mode`, que devuelve el valor más frecuente"
+      ],
+      "options_en": [
+        "`quantiles`, which returns cut points",
+        "`median`, which returns the central value",
+        "`pstdev`, which measures population spread",
+        "`mode`, which gives the most common value"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "mode es la única estadística del paquete que también sirve para datos nominales, no numéricos, como nombres de colores. median y quantiles necesitan valores numéricos con orden y cálculo, y pstdev mide dispersión numérica.",
+      "explanation_en": "mode is the only statistic in the package that also works on nominal, non-numeric data such as color names. median and quantiles need numeric values to order and compute with, and pstdev measures numeric spread.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "statistics",
+        "mode",
+        "nominal"
+      ]
+    },
+    {
+      "id": "q210601_004",
+      "skill_id": "sk210601",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Estás estimando cuantiles de una muestra tomada de una población. ¿En qué caso encaja el método por defecto, 'exclusive'?",
+      "question_en": "You are estimating quantiles from a sample drawn from a population. In which case does the default method, 'exclusive', fit?",
+      "options_es": [
+        "Cuando hay menos datos que cortes pedidos en la llamada a la función",
+        "Cuando la población puede tener extremos más lejanos que la muestra",
+        "Cuando los datos describen a la población completa, sin excepción alguna",
+        "Cuando la muestra ya contiene el mínimo y el máximo reales"
+      ],
+      "options_en": [
+        "When there are fewer data points than the cuts requested in the call",
+        "When the population may have extremes farther out than the sample",
+        "When the data describe the entire population, without any exception",
+        "When the sample already contains the real minimum and maximum"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El método exclusive se usa con datos muestreados de una población que puede tener valores más extremos que los observados. Si la muestra ya contiene los extremos o describe a toda la población, lo adecuado es inclusive.",
+      "explanation_en": "The exclusive method is used for data sampled from a population that can have more extreme values than those observed. If the sample already contains the extremes or describes the whole population, inclusive is the right choice.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "method"
+      ]
+    },
+    {
+      "id": "q210601_005",
+      "skill_id": "sk210601",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si una columna es ordinal (admite ordenar) pero no numérica (no admite sumar), la documentación sugiere median_low o median_high en lugar de median.",
+      "question_en": "If a column is ordinal (supports ordering) but not numeric (does not support addition), the documentation suggests median_low or median_high instead of median.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. median promedia los dos centrales cuando hay una cantidad par de datos, y eso exige poder sumar. median_low y median_high solo necesitan ordenar y devuelven un dato de la columna.",
+      "explanation_en": "True. median averages the two middle values when the count is even, which requires addition. median_low and median_high only need ordering and return a value from the column.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "median",
+        "ordinal"
+      ]
+    },
+    {
+      "id": "q210601_006",
+      "skill_id": "sk210601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima el mayor de los dos valores centrales de la columna, que además es un dato real. Debe imprimir `25`.\n\n```python\nimport statistics\ndata = [12, 18, 25, 40]\nprint(statistics.___(data))\n```",
+      "question_en": "Fill in the blank so the program prints the larger of the column's two middle values, which is also an actual data point. It must print `25`.\n\n```python\nimport statistics\ndata = [12, 18, 25, 40]\nprint(statistics.___(data))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "25",
+      "correct_answer_en": "25",
+      "explanation_es": "Con una cantidad par de datos, median_high devuelve el mayor de los dos centrales (18 y 25), y siempre es miembro del conjunto. median_low daría 18 y median daría 21.5, que no es un dato real.",
+      "explanation_en": "With an even number of data points, median_high returns the larger of the two middle values (18 and 25), and it is always a member of the data set. median_low would give 18 and median would give 21.5, which is not an actual data point.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "statistics",
+        "median",
+        "median_high"
+      ]
+    },
+    {
+      "id": "q210601_007",
+      "skill_id": "sk210601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "En una columna de etiquetas hay empate entre los valores más frecuentes. Completa el hueco para que el programa imprima el menor de esos valores empatados. Debe imprimir `a`.\n\n```python\nimport statistics\ndata = ['b', 'a', 'a', 'b', 'c']\nprint(min(statistics.___(data)))\n```",
+      "question_en": "In a column of labels, the most frequent values are tied. Fill in the blank so the program prints the smallest of those tied values. It must print `a`.\n\n```python\nimport statistics\ndata = ['b', 'a', 'a', 'b', 'c']\nprint(min(statistics.___(data)))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "a",
+      "correct_answer_en": "a",
+      "explanation_es": "multimode devuelve la lista de todos los valores más frecuentes (aquí 'b' y 'a'), y min elige el menor, 'a'. mode devolvería solo el primero encontrado, 'b', así que min aplicado a ese resultado imprimiría 'b' y no el menor del empate.",
+      "explanation_en": "multimode returns the list of all the most frequent values (here 'b' and 'a'), and min picks the smallest, 'a'. mode would return only the first one encountered, 'b', so min applied to that result would print 'b' instead of the smallest of the tie.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "statistics",
+        "multimode",
+        "mode"
+      ]
+    },
+    {
+      "id": "q210601_008",
+      "skill_id": "sk210601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Los datos de la lista describen a la población completa, así que el mínimo cuenta como percentil 0 y el máximo como percentil 100. Completa el hueco con el método de quantiles adecuado. Debe imprimir `[2.0, 3.0, 4.0]`.\n\n```python\nimport statistics\ndata = [1, 2, 3, 4, 5]\nprint(statistics.quantiles(data, n=4, method='___'))\n```",
+      "question_en": "The data in the list describe the whole population, so the minimum counts as the 0th percentile and the maximum as the 100th. Fill in the blank with the right quantiles method. It must print `[2.0, 3.0, 4.0]`.\n\n```python\nimport statistics\ndata = [1, 2, 3, 4, 5]\nprint(statistics.quantiles(data, n=4, method='___'))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[2.0, 3.0, 4.0]",
+      "correct_answer_en": "[2.0, 3.0, 4.0]",
+      "explanation_es": "El método inclusive trata el mínimo como percentil 0 y el máximo como percentil 100, y con cinco datos coloca los cuartiles en 2, 3 y 4. El método exclusive, el predeterminado, daría [1.5, 3.0, 4.5].",
+      "explanation_en": "The inclusive method treats the minimum as the 0th percentile and the maximum as the 100th, and with five data points it places the quartiles at 2, 3 and 4. The exclusive method, the default, would give [1.5, 3.0, 4.5].",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "inclusive"
+      ]
+    },
+    {
+      "id": "q210601_009",
+      "skill_id": "sk210601",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nimport statistics\nd = [100, 112]\nprint(statistics.quantiles(d, n=3, method='inclusive'))\n```",
+      "question_en": "What does the following code print?\n\n```python\nimport statistics\nd = [100, 112]\nprint(statistics.quantiles(d, n=3, method='inclusive'))\n```",
+      "options_es": [
+        "[104.0, 108.0, 112.0]",
+        "[104.0, 108.0]",
+        "[100.0, 112.0]",
+        "[106.0]"
+      ],
+      "options_en": [
+        "[104.0, 108.0, 112.0]",
+        "[104.0, 108.0]",
+        "[100.0, 112.0]",
+        "[106.0]"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los cortes se interpolan linealmente entre los datos más cercanos: con inclusive, 100 y 112 son el mínimo y el máximo, y n=3 pone los cortes a un tercio y a dos tercios, es decir 104.0 y 108.0. Devolver los propios datos es tentador, pero los cortes no son datos.",
+      "explanation_en": "Cut points are linearly interpolated between the nearest data points: with inclusive, 100 and 112 are the minimum and maximum, and n=3 places the cuts at one third and two thirds, that is 104.0 and 108.0. Returning the data points themselves is tempting, but cut points are not data.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "interpolation"
+      ]
+    },
+    {
+      "id": "q210601_010",
+      "skill_id": "sk210601",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Como mode solo admite entradas hashables, para pasarle una lista la documentación sugiere convertirla a ___.",
+      "question_en": "Since mode only supports hashable inputs, to pass it a list the documentation suggests casting it to a ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "tuple",
+      "correct_answer_en": "tuple",
+      "explanation_es": "Las listas no son hashables, pero las tuplas sí, por eso se recomienda convertir la lista con tuple. Un set se convertiría a frozenset por el mismo motivo.",
+      "explanation_en": "Lists are not hashable but tuples are, which is why casting the list with tuple is recommended. A set would be cast to a frozenset for the same reason.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "statistics",
+        "mode",
+        "hashable"
+      ]
+    }
+  ]
+}
