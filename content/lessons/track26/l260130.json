@@ -10,5 +10,5 @@
   "example_code": "git submodule add https://example.org/libs/util.git vendor/util\ngit commit -m \"Add util as a submodule\"\ngit clone https://example.org/app.git\ncd app\ngit submodule update --init\ngit submodule status",
   "example_output": "Cloning into '/home/dev/proyecto/vendor/util'...\n[main 4f2a9c1] Add util as a submodule\n 2 files changed, 4 insertions(+)\n create mode 100644 .gitmodules\n create mode 160000 vendor/util\nCloning into 'app'...\nSubmodule 'vendor/util' (https://example.org/libs/util.git) registered for path 'vendor/util'\nCloning into '/home/dev/app/vendor/util'...\nSubmodule path 'vendor/util': checked out '9b3e7d0a51c2f84e6a7d1b0c3e5f2a8d4c6b9e71'\n 9b3e7d0a51c2f84e6a7d1b0c3e5f2a8d4c6b9e71 vendor/util (heads/main)",
   "source": "gitsubmodules — https://git-scm.com/docs/gitsubmodules",
-  "order": "30"
+  "order": 30
 }

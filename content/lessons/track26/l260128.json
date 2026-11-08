@@ -10,5 +10,5 @@
   "example_code": "git switch main\ngit merge --no-ff -m \"Merge login\" feature/login\ngit merge --squash feature/search\ngit commit -m \"Add search page\"\ngit log --oneline -3",
   "example_output": "Switched to branch 'main'\nMerge made by the 'ort' strategy.\n src/login.py | 24 ++++++++++++++++++++++++\n 1 file changed, 24 insertions(+)\n create mode 100644 src/login.py\nSquash commit -- not updating HEAD\nAutomatic merge went well; stopped before committing as requested\n[main 4c1d9a7] Add search page\n 2 files changed, 41 insertions(+)\n create mode 100644 src/search.py\n4c1d9a7 Add search page\n8e02b3f Merge login\n1a7f6d0 Fix typo in README",
   "source": "git-merge — https://git-scm.com/docs/git-merge",
-  "order": "28"
+  "order": 28
 }
