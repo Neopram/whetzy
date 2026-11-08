@@ -901,23 +901,23 @@
       "id": "q130804010",
       "type": "multiple_choice",
       "skill_id": "sk130804",
-      "question_es": "Un analista sospecha de inyección en memoria y necesita saber qué proceso abrió a cuál y con qué derechos. ¿Qué telemetría de Sysmon le sirve?",
-      "question_en": "An analyst suspects memory injection and needs to know which process opened which, and with what rights. Which Sysmon telemetry helps?",
+      "question_es": "Un analista sospecha de inyección en memoria y necesita saber qué proceso abrió a cuál. ¿Qué telemetría de Sysmon le sirve?",
+      "question_en": "An analyst suspects memory injection and needs to know which process opened which. Which Sysmon telemetry helps?",
       "options_es": [
-        "Event ID 10, con proceso origen, destino y los derechos pedidos",
+        "Event ID 10, con el proceso origen y el proceso destino",
         "Event ID 3, conexiones de red iniciadas por los procesos del sistema",
         "Event ID 7, módulos cargados en los procesos del sistema",
         "Event ID 22, consultas DNS realizadas por los procesos del sistema"
       ],
       "options_en": [
-        "Event ID 10, with source, target and the access rights requested",
+        "Event ID 10, with the source process and the target process",
         "Event ID 3, network connections initiated by processes on the system",
         "Event ID 7, modules loaded into processes on the system",
         "Event ID 22, DNS queries made by processes on the system"
       ],
       "correct_index": 0,
-      "explanation_es": "El Event ID 10 (ProcessAccess) de Sysmon informa de cuándo un proceso abre otro, con proceso origen, destino y derechos de acceso solicitados; es la pista típica de la lectura de memoria de otro proceso.",
-      "explanation_en": "Sysmon Event ID 10 (ProcessAccess) reports when one process opens another, with the source process, target process and access rights requested; it is the typical clue to reading another process's memory.",
+      "explanation_es": "El Event ID 10 (ProcessAccess) de Sysmon informa de cuándo un proceso abre otro, con proceso origen y destino; es la pista típica de la lectura de memoria de otro proceso.",
+      "explanation_en": "Sysmon Event ID 10 (ProcessAccess) reports when one process opens another, with the source and target process; it is the typical clue to reading another process's memory.",
       "source": "Microsoft Learn — Sysmon (https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)"
     }
   ]

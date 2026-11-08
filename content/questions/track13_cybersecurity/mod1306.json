@@ -737,13 +737,13 @@
       "question_es": "Una organización quiere reducir el riesgo de que alguien altere programas privilegiados guardados en una biblioteca de software compartida. ¿Qué medida pide CM-5(6)?",
       "question_en": "An organization wants to reduce the risk that someone tampers with privileged programs stored in a shared software library. Which measure does CM-5(6) call for?",
       "options_es": [
-        "Limitar los privilegios para modificar el software que reside en las bibliotecas",
+        "Limitar los privilegios para modificar el software de las bibliotecas",
         "Permitir que cualquier desarrollador reemplace los programas de la biblioteca",
         "Conceder la modificación solo a quien más antigüedad tenga en el equipo",
         "Bloquear la lectura de la biblioteca para todos los usuarios del sistema"
       ],
       "options_en": [
-        "Limit the privileges to change software that resides in the libraries",
+        "Limit the privileges to change the software held in the libraries",
         "Let any developer replace the programs held in the library",
         "Grant modification rights only to the longest-serving team member",
         "Block read access to the library for every user on the system"
@@ -872,8 +872,8 @@
       "id": "q130604009",
       "type": "fix_bug",
       "skill_id": "sk130604",
-      "question_es": "Un script de revisión compara la configuración actual de un host con su línea base (CM-3(7)), pero falla con un error al encontrar una clave ausente. Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
-      "question_en": "A review script compares a host's current configuration with its baseline (CM-3(7)), but it crashes when a key is absent. Fix the bug: what does the fixed version print?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "question_es": "Un script de revisión compara la configuración actual de un host con su línea base (CM-3(7)), pero falla con un error al encontrar una clave ausente. Cada clave debe salir en una sola lista (changed solo con claves presentes en ambos diccionarios). Corrige el fallo: ¿qué imprime la versión corregida?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
+      "question_en": "A review script compares a host's current configuration with its baseline (CM-3(7)), but it crashes when a key is absent. Each key must appear in only one list (changed only with keys present in both dictionaries). Fix the bug: what does the fixed version print?\n\n```python\nbase = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,
