@@ -1,0 +1,16 @@
+{
+  "id": "les19026",
+  "skill_id": "sk190305",
+  "description_es": "Cómo trabajar con ramas de nombre corto y descriptivo, pull requests y comprobaciones antes de fusionar.",
+  "description_en": "How to work with short, descriptive branch names, pull requests and checks before merging.",
+  "duration_minutes": 30,
+  "title_es": "Del cambio al merge con GitHub flow",
+  "title_en": "From change to merge with GitHub flow",
+  "body_es": "GitHub flow es un flujo de trabajo ligero basado en ramas. Empiezas creando una rama con un nombre corto y descriptivo, como `increase-test-timeout`. Así tienes un espacio para trabajar sin afectar a la rama predeterminada y tus colaboradores ven de un vistazo qué trabajo está en marcha.\n\nEn la rama haces commit y push de tus cambios. Conviene que cada commit contenga un cambio aislado y completo: si renombras una variable y añades pruebas, ponlos en commits distintos para poder revertir solo uno. Usa una rama separada para cada conjunto de cambios no relacionados. Cuando quieras comentarios, abre un pull request con un resumen del cambio y enlaza la incidencia con una palabra clave para que se cierre sola al fusionar. Si el repositorio tiene comprobaciones configuradas para los pull requests, verás las que fallen antes de fusionar.\n\nResponde a las revisiones con más commits: el pull request se actualiza solo. Cuando lo aprueben, fusiónalo; las reglas de protección de rama pueden bloquear la fusión si faltan revisiones o comprobaciones. Al terminar, elimina la rama: el historial del pull request se conserva y puedes restaurarla si hace falta.",
+  "body_en": "GitHub flow is a lightweight, branch-based workflow. You start by creating a branch with a short, descriptive name, such as `increase-test-timeout`. This gives you a space to work without affecting the default branch, and your collaborators can see at a glance what work is in progress.\n\nOn the branch you commit and push your changes. Each commit should contain one isolated, complete change: if you rename a variable and add tests, put them in different commits so you can revert only one of them. Use a separate branch for each set of unrelated changes. When you want feedback, open a pull request with a summary of the change and link the issue with a keyword so it closes itself on merge. If the repository has checks configured for pull requests, you will see the ones that failed before merging.\n\nAnswer reviews with more commits: the pull request updates on its own. Once it is approved, merge it; branch protection rules can block the merge if reviews or checks are missing. When you finish, delete the branch: the pull request history is kept and you can restore the branch if needed.",
+  "language": "text",
+  "example_code": "git switch -c increase-test-timeout\n# commit 1: rename variable\n# commit 2: add tests\ngit push -u origin increase-test-timeout\n# open a pull request, review, merge, delete the branch",
+  "example_output": "The branch increase-test-timeout holds two independent commits (rename variable, add tests), so either one can be reverted on its own; the pull request is opened from that branch.",
+  "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+  "executable": false
+}

@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q220701001",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Un script de mantenimiento borra por error un contenedor entero en una cuenta con GRS. ¿Qué cabe esperar de la redundancia?",
+      "question_en": "A maintenance script accidentally deletes an entire container in a GRS account. What can be expected from redundancy?",
+      "options_es": [
+        "El borrado se aplica a todas las copias y la redundancia no lo puede deshacer",
+        "La región secundaria conserva el contenedor intacto y permite recuperarlo",
+        "Las réplicas de otras zonas guardan una versión previa que se restaura de inmediato",
+        "Azure reconstruye el contenedor desde la réplica más reciente que siga disponible"
+      ],
+      "options_en": [
+        "The deletion is applied to every copy, so redundancy cannot reverse that action",
+        "The secondary region keeps the container intact and lets you recover it from there",
+        "Replicas in other zones keep a prior version that is restored right away",
+        "Azure rebuilds the container from the newest replica that is still reachable"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Todas las réplicas reflejan el mismo estado: los borrados y las sobrescrituras se aplican a todas las copias a la vez. La redundancia cubre fallos de hardware, no operaciones que modifican datos.",
+      "explanation_en": "All replicas reflect the same state, so deletions and overwrites reach every copy at once. Redundancy covers hardware failures, not operations that modify data.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)"
+    },
+    {
+      "id": "q220701002",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Un equipo acaba de convertir una cuenta de LRS a ZRS y quiere pasar a GZRS esa misma tarde. ¿Qué debe tener en cuenta?",
+      "question_en": "A team has just converted an account from LRS to ZRS and wants to move to GZRS the same afternoon. What must they take into account?",
+      "options_es": [
+        "Que ambos cambios deben ir juntos en una sola solicitud combinada desde el portal",
+        "Que el segundo cambio se aplica al instante porque la conversión ya terminó",
+        "Que debe esperar al menos 24 horas tras la conversión antes del siguiente cambio",
+        "Que necesita abrir una incidencia de soporte para que Microsoft encadene los dos pasos"
+      ],
+      "options_en": [
+        "That both changes have to go together in one combined request from the portal",
+        "That the second change applies instantly because the conversion has finished",
+        "That it must wait at least 24 hours after the conversion before the next change",
+        "That it needs to open a support ticket so Microsoft can chain the two steps together"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Tras una conversión de redundancia de zona hay que esperar al menos 24 horas antes de volver a cambiar la redundancia, para que terminen los procesos en segundo plano. Por eso LRS a GZRS se hace en dos pasos separados.",
+      "explanation_en": "After a zone-redundancy conversion you must wait at least 24 hours before changing redundancy again, so background processes can finish. That is why LRS to GZRS happens in two separate steps.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration)"
+    },
+    {
+      "id": "q220701003",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Una cuenta existente ya usa customer-managed keys. Auditoría pregunta si los datos de Queue Storage y Table Storage quedan cubiertos por esa clave. ¿Qué respuesta es correcta?",
+      "question_en": "An existing account already uses customer-managed keys. An auditor asks whether Queue Storage and Table Storage data is covered by that key. Which answer is correct?",
+      "options_es": [
+        "No automáticamente: colas y tablas se incluyen al crear la cuenta si se configura así",
+        "Sí, siempre que se rote la clave una vez para que alcance a colas y tablas",
+        "Solo si se activa el cifrado de infraestructura, que extiende la clave a esos servicios",
+        "Sí, porque la clave del Key Vault se aplica a todos los servicios de la cuenta"
+      ],
+      "options_en": [
+        "Not automatically: queues and tables are covered if chosen at account creation",
+        "Yes, as long as the key is rotated once so it reaches queues and tables",
+        "Only if infrastructure encryption is on, which extends the key to those services",
+        "Yes, because the Key Vault key applies to every service in the account"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Blob Storage y Azure Files quedan protegidos siempre, pero Queue y Table no lo están de forma automática. Hay que incluirlos opcionalmente al crear la cuenta.",
+      "explanation_en": "Blob Storage and Azure Files are always protected, but Queue and Table are not covered automatically. They have to be included, optionally, when the account is created.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)"
+    },
+    {
+      "id": "q220701004",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Ante un posible compromiso, seguridad debe cortar de inmediato el acceso a los datos de una cuenta que usa customer-managed keys. ¿Qué acción lo logra?",
+      "question_en": "Facing a possible compromise, security must immediately cut off access to the data of an account that uses customer-managed keys. Which action achieves that?",
+      "options_es": [
+        "Deshabilitar la clave en el key vault, con lo que las operaciones fallan con error 403",
+        "Rotar la clave creando una versión nueva, lo que invalida las sesiones que siguen abiertas",
+        "Activar el cifrado de infraestructura, lo que bloquea las operaciones hasta nueva autorización",
+        "Cambiar a claves gestionadas por Microsoft, que bloquea todo hasta nueva autorización"
+      ],
+      "options_en": [
+        "Disable the key in the key vault, so all operations on data fail with a 403 error",
+        "Rotate the key by creating a new version, which invalidates all open sessions",
+        "Turn on infrastructure encryption, which blocks operations until it is reauthorized",
+        "Switch to Microsoft-managed keys, which blocks access until it is reauthorized"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Para revocar el acceso se deshabilita la clave en el key vault; después, las operaciones de lectura y escritura sobre recursos y metadatos fallan con 403 para todos los usuarios. El acceso vuelve al restaurar la clave.",
+      "explanation_en": "To revoke access you disable the key in the key vault; afterwards read and write operations on resources and metadata fail with 403 for every user. Access returns once the key is restored.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)"
+    },
+    {
+      "id": "q220701005",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "El equipo de seguridad rota la clave con una política en el key vault y quiere que la cuenta use cada versión nueva sin intervención manual. ¿Cómo debe configurarse el cifrado?",
+      "question_en": "The security team rotates the key with a policy in the key vault and wants the account to adopt each new version without manual work. How should encryption be configured?",
+      "options_es": [
+        "Indicando la URI de la versión concreta de la clave para fijarla sin cambios",
+        "Activando el cifrado de infraestructura para que gestione todas las versiones nuevas",
+        "Registrando la rotación en Azure Monitor para que la cuenta detecte el cambio",
+        "Omitiendo la versión de la clave al activar customer-managed keys en la cuenta"
+      ],
+      "options_en": [
+        "Specifying the URI of one particular key version so as to pin it permanently",
+        "Turning on infrastructure encryption so it handles the new versions itself",
+        "Logging the rotation in Azure Monitor so the account detects the change",
+        "Omitting the key version when enabling customer-managed keys on the account"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si se omite la versión, Azure Storage consulta el key vault cada día y usa la última. Si se fija una versión, hay que actualizar la cuenta a mano con cada rotación.",
+      "explanation_en": "If the version is omitted, Azure Storage checks the key vault daily and uses the latest one. If a version is pinned, you must update the account by hand after each rotation.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)"
+    },
+    {
+      "id": "q220701006",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Una normativa exige que los datos sigan protegidos aunque se comprometa un algoritmo o una clave de cifrado. ¿Qué debe habilitar el equipo en la cuenta?",
+      "question_en": "A regulation requires data to stay protected even if one encryption algorithm or key is compromised. What should the team enable on the account?",
+      "options_es": [
+        "Customer-managed keys, que añaden una segunda capa independiente de cifrado en la cuenta",
+        "Redundancia GZRS, que vuelve a cifrar la copia de la región secundaria",
+        "Cifrado de cliente v1 en el SDK para proteger los datos antes de subirlos",
+        "Cifrado de infraestructura para cifrar dos veces con algoritmos y claves distintos"
+      ],
+      "options_en": [
+        "Customer-managed keys, which add a second independent layer of encryption to the account",
+        "GZRS redundancy, which encrypts the secondary region copy a second time",
+        "Client-side encryption v1 in the SDK to protect data before it is uploaded",
+        "Infrastructure encryption to encrypt twice with different algorithms and keys"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El cifrado de infraestructura cifra los datos dos veces, en el nivel de servicio y en el de infraestructura, con dos algoritmos y dos claves. Si uno se compromete, la otra capa sigue protegiendo.",
+      "explanation_en": "Infrastructure encryption encrypts data twice, at the service level and the infrastructure level, with two algorithms and two keys. If one is compromised, the other layer still protects the data.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption)"
+    },
+    {
+      "id": "q220701007",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Un administrador crea una cuenta nueva y quiere habilitar customer-managed keys en el mismo asistente de creación, con el key vault en el mismo tenant. ¿Qué identidad debe usar para autorizar el acceso al key vault?",
+      "question_en": "An administrator is creating a new account and wants to enable customer-managed keys in the same creation wizard, with the key vault in the same tenant. Which identity must be used to authorize access to the key vault?",
+      "options_es": [
+        "Una identidad administrada asignada por el sistema, que se crea junto con el recurso",
+        "La cuenta de Microsoft Entra del administrador que ejecuta el asistente de creación",
+        "Una identidad administrada asignada por el usuario, creada antes de la cuenta",
+        "Una entidad de servicio con una contraseña almacenada en el propio key vault"
+      ],
+      "options_en": [
+        "A system-assigned managed identity that appears when the account is created",
+        "The Microsoft Entra account of the administrator running the creation wizard",
+        "A user-assigned managed identity that you create before the new account",
+        "A service principal with a password stored in the key vault itself"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Al configurar customer-managed keys durante la creación de la cuenta es obligatorio usar una identidad administrada asignada por el usuario. El fragmento distingue este caso del de una cuenta ya creada, donde se admiten ambos tipos.",
+      "explanation_en": "When customer-managed keys are configured while the account is being created, a user-assigned managed identity is mandatory. The source contrasts this with an existing account, where either identity type is allowed.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview)"
+    },
+    {
+      "id": "q220701008",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Un equipo debe tener sus datos en ZRS antes de una fecha fija de auditoría y necesita controlar cuándo empieza y termina el cambio. ¿Qué opción encaja mejor?",
+      "question_en": "A team must have its data on ZRS before a fixed audit date and needs to control when the change starts and finishes. Which option fits best?",
+      "options_es": [
+        "Una conversión desde el portal, que garantiza un plazo máximo para finalizar el cambio",
+        "Una migración manual a una cuenta nueva, aceptando una posible indisponibilidad",
+        "Un cambio de SKU con az storage account update, que se completa al instante",
+        "Una conmutación por error de la cuenta, que fija la hora exacta del traslado"
+      ],
+      "options_en": [
+        "A conversion from the portal, which guarantees a maximum completion time",
+        "A manual migration to a new account, accepting possible downtime",
+        "A SKU change with az storage account update, which completes instantly",
+        "An account failover, which fixes the exact time of the move"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una conversión no tiene SLA de finalización y puede tardar más de lo previsto, así que no sirve con una fecha límite. Quien necesita más control sobre cuándo empieza y termina el cambio debe optar por la migración manual.",
+      "explanation_en": "A conversion has no completion SLA and can take longer than expected, so it does not suit a deadline. A team that needs more control over when the change begins and finishes should choose a manual migration.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration)"
+    },
+    {
+      "id": "q220701009",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Para reducir costes, un equipo cambia una cuenta de RA-GRS a GRS y espera que la factura baje desde mañana. ¿Qué ocurrirá en realidad?",
+      "question_en": "To cut costs, a team changes an account from RA-GRS to GRS and expects the bill to drop starting tomorrow. What will actually happen?",
+      "options_es": [
+        "Se cobrará un cargo único de salida de datos por reconfigurar la replicación de la cuenta",
+        "La factura bajará de inmediato, pero se perderá el acceso de lectura previo",
+        "Se borrará la copia de la región secundaria y la cuenta pasará a ser LRS",
+        "Se seguirá facturando como RA-GRS durante un periodo adicional tras el cambio"
+      ],
+      "options_en": [
+        "A one-time data egress charge will apply for reconfiguring replication on the account",
+        "The bill will drop immediately, but the earlier read access will be lost",
+        "The secondary region copy will be deleted and the account will become LRS",
+        "It will keep being billed as RA-GRS for an additional period after the change"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Quitar el acceso de lectura a la región secundaria mantiene la facturación como RA-GRS durante un periodo adicional tras la fecha del cambio. El ahorro no es inmediato.",
+      "explanation_en": "Removing read access to the secondary region keeps the account billed as RA-GRS for an additional period after the change date, so the saving is not immediate.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration)"
+    },
+    {
+      "id": "q220701010",
+      "type": "multiple_choice",
+      "skill_id": "sk220701",
+      "question_es": "Una cuenta contiene recursos compartidos NFSv4.1 de Azure Files con endpoint público y el equipo quiere convertirla a otra redundancia. ¿Qué secuencia debe seguir?",
+      "question_en": "An account holds Azure Files NFSv4.1 shares with a public endpoint, and the team wants to convert it to another redundancy. What sequence should it follow?",
+      "options_es": [
+        "Enviar la conversión directamente y reconfigurar los endpoints cuando acabe",
+        "Bloquear el acceso al endpoint público, convertir y reconfigurar los endpoints",
+        "Convertir primero los recursos a SMB y luego solicitar el cambio de redundancia",
+        "Eliminar los recursos compartidos y recrearlos con la nueva redundancia desde cero"
+      ],
+      "options_en": [
+        "Submit the conversion directly and reconfigure the public endpoints after it finishes",
+        "Disable access to the public endpoint, convert, then reconfigure the endpoints",
+        "Convert the shares to SMB first and then request the redundancy change",
+        "Delete the shares and recreate them with the new redundancy from scratch"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con NFSv4.1 y endpoint público no se admite la conversión. Hay que deshabilitar el acceso al endpoint público, enviar la conversión y, una vez migrada la cuenta, configurar de nuevo los endpoints.",
+      "explanation_en": "Conversion is not supported with NFSv4.1 shares behind a public endpoint. You disable public endpoint access, submit the conversion, and configure the endpoints again once the account has migrated.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration)"
+    },
+    {
+      "id": "q220702001",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Una aplicación web debe darle a sus usuarios acceso temporal a blobs concretos y el equipo prioriza la máxima seguridad. ¿Qué tipo de SAS debería emitir?",
+      "question_en": "A web app must give its users temporary access to specific blobs, and the team puts maximum security first. Which type of SAS should it issue?",
+      "options_es": [
+        "Una SAS ad hoc de servicio, firmada con la clave de la cuenta y con la caducidad indicada en el URI",
+        "Una SAS de servicio, firmada con la clave de acceso de la cuenta y limitada a un servicio",
+        "Una SAS de cuenta, firmada con la clave de acceso de la cuenta y con alcance sobre varios servicios",
+        "Una SAS de delegación de usuario, protegida con credenciales de Microsoft Entra, no con la clave"
+      ],
+      "options_en": [
+        "An ad hoc service SAS, signed with the account key and with its expiry given in the URI",
+        "A service SAS, signed with the storage account access key and limited to a single service",
+        "An account SAS, signed with the account access key and valid across several storage services",
+        "A user delegation SAS, secured with Microsoft Entra credentials rather than the account key"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Microsoft recomienda la SAS de delegación de usuario porque se protege con credenciales de Entra y no con la clave de la cuenta. Las SAS de servicio y de cuenta dependen de esa clave, por lo que resultan menos seguras.",
+      "explanation_en": "Microsoft recommends the user delegation SAS because it is secured with Entra credentials rather than the account key. Service and account SAS both depend on that key, so they are less secure.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)"
+    },
+    {
+      "id": "q220702002",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Un equipo rota a mano las claves de acceso de una cuenta de almacenamiento y quiere que se le avise cuando pase el intervalo definido sin haberlas rotado. ¿Qué debería configurar?",
+      "question_en": "A team rotates a storage account's access keys by hand and wants to be notified when the defined interval passes without the keys having been rotated. What should it configure?",
+      "options_es": [
+        "Una directiva de acceso almacenada en el contenedor, con la fecha límite de rotación de las claves de acceso de la cuenta",
+        "Una directiva de caducidad de claves, que muestra un recordatorio si no se rotaron en el intervalo",
+        "Una SAS de delegación de usuario cuya caducidad coincida con el intervalo de rotación elegido",
+        "Una regla de red virtual que bloquee las claves de acceso al superar el intervalo"
+      ],
+      "options_en": [
+        "A stored access policy on the container, carrying the deadline for rotating the account keys",
+        "A key expiration policy, which shows a reminder if the keys went unrotated in the interval",
+        "A user delegation SAS whose expiry matches the rotation interval that the team has chosen",
+        "A virtual network rule that blocks the access keys once the configured interval has elapsed"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una directiva de caducidad de claves permite fijar un recordatorio de rotación que se muestra cuando pasa el intervalo sin rotar las claves. Las directivas de acceso almacenadas y las reglas de red tratan otra cosa.",
+      "explanation_en": "A key expiration policy sets a rotation reminder that is displayed once the interval passes without the keys being rotated. Stored access policies and network rules address something else.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage)"
+    },
+    {
+      "id": "q220702003",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Un equipo quiere gestionar desde el propio contenedor la hora de inicio, la caducidad y los permisos de muchos tokens SAS ya entregados. ¿Qué enfoque lo permite?",
+      "question_en": "A team wants to manage the start time, expiry and permissions of many already-issued SAS tokens from the container itself. Which approach allows this?",
+      "options_es": [
+        "Una SAS de delegación de usuario vinculada a una directiva almacenada en el contenedor",
+        "Una SAS de cuenta vinculada a una directiva almacenada en la cuenta",
+        "Una SAS ad hoc de servicio cuyos parámetros se leen del contenedor en cada solicitud",
+        "Una SAS de servicio asociada a una directiva de acceso almacenada en el contenedor"
+      ],
+      "options_en": [
+        "A user delegation SAS linked to a stored access policy on the container",
+        "An account SAS linked to a stored access policy on the storage account",
+        "An ad hoc service SAS whose parameters are read from the container on each request",
+        "A service SAS associated with a stored access policy defined on the container"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La directiva de acceso almacenada se define en el contenedor y solo la usan las SAS de servicio, que heredan de ella inicio, caducidad y permisos. La de delegación de usuario y la de cuenta deben ser ad hoc, y una ad hoc lleva sus parámetros en el URI.",
+      "explanation_en": "A stored access policy is defined on the container and only service SAS tokens use it, inheriting start, expiry and permissions from it. User delegation and account SAS must be ad hoc, and an ad hoc SAS carries its parameters in the URI.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview)"
+    },
+    {
+      "id": "q220702004",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Una cuenta tiene AllowSharedKeyAccess en false. Dos clientes acceden a Blob Storage: uno con una SAS de servicio y otro con una SAS de delegación de usuario. ¿Qué ocurre con las solicitudes?",
+      "question_en": "A storage account has AllowSharedKeyAccess set to false. Two clients access Blob Storage: one with a service SAS and one with a user delegation SAS. What happens to their requests?",
+      "options_es": [
+        "Ambos clientes siguen autorizados, ya que una SAS nunca se evalúa contra la propiedad",
+        "Solo el cliente con SAS de servicio sigue autorizado, porque la SAS incluye su propia firma",
+        "Solo el cliente con SAS de delegación de usuario sigue autorizado, porque usa Entra ID",
+        "Ambos clientes quedan rechazados, porque la propiedad bloquea cualquier tipo de SAS"
+      ],
+      "options_en": [
+        "Both clients stay authorized, since a SAS is never checked against that property",
+        "Only the client with the service SAS stays authorized, as the SAS includes its own signature",
+        "Only the client with the user delegation SAS stays authorized, as it uses Entra ID",
+        "Both clients are rejected, since the property blocks every type of SAS"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La SAS de servicio se autoriza con Shared Key y se deniega, mientras que la de delegación de usuario se autoriza con Microsoft Entra ID y se permite en Blob Storage.",
+      "explanation_en": "The service SAS is authorized with Shared Key and is denied, whereas the user delegation SAS is authorized with Microsoft Entra ID and is permitted on Blob Storage.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent)"
+    },
+    {
+      "id": "q220702005",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Un administrador añadió una regla de red virtual a una cuenta de almacenamiento, pero clientes de otras redes siguen conectándose. ¿Qué falta por hacer?",
+      "question_en": "An administrator added a virtual network rule to a storage account, yet clients from other networks can still connect. What is missing?",
+      "options_es": [
+        "Poner la acción predeterminada en Deny, pues sin ello las reglas de red no actúan",
+        "Crear un punto de conexión privado, que activa por sí solo el filtrado por redes de la cuenta",
+        "Reiniciar el punto de conexión de servicio de la subred donde se definió la regla de red virtual",
+        "Migrar los datos a una cuenta nueva, la única clase que admite reglas de red"
+      ],
+      "options_en": [
+        "Set the default action to Deny, since network rules have no effect without it",
+        "Create a private endpoint, which switches on network filtering on its own",
+        "Restart the service endpoint of the subnet where the rule was first defined",
+        "Migrate the data to a brand new account, the only kind that supports network rules"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las reglas de red no tienen efecto mientras la acción predeterminada no sea Deny. Antes de cambiarla conviene conceder acceso a las redes permitidas o configurar un punto de conexión privado.",
+      "explanation_en": "Network rules have no effect until the default action is Deny. Before changing it, grant access to the allowed networks or set up a private endpoint.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-virtual-networks)"
+    },
+    {
+      "id": "q220702006",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Una organización exige que cualquier SAS con una validez mayor que el límite de la directiva de caducidad sea rechazada, no solo registrada. ¿Qué acción de caducidad debe configurar?",
+      "question_en": "An organization requires any SAS whose validity exceeds the expiration policy limit to be rejected, not merely logged. Which expiration action should it configure?",
+      "options_es": [
+        "Block, que deniega las solicitudes hechas con una SAS fuera de la directiva",
+        "Log combinada con una alerta, que cancela la solicitud al detectar la infracción",
+        "Block, pero únicamente para las SAS de cuenta firmadas con la clave",
+        "Log, que añade un mensaje a SasExpiryStatus y permite la solicitud"
+      ],
+      "options_en": [
+        "Block, which denies requests made with an SAS that is out of policy",
+        "Log combined with an alert, which cancels the request once it detects the breach",
+        "Block, but only for account SAS tokens signed with the account key",
+        "Log, which adds a message to SasExpiryStatus and lets the request go through"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Block deniega las solicitudes con una SAS fuera de la directiva y es la opción más estricta. Log solo las permite y deja constancia en los registros.",
+      "explanation_en": "Block denies requests made with an out-of-policy SAS and is the strictest option. Log only allows them and leaves a record in the logs.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/sas-expiration-policy)"
+    },
+    {
+      "id": "q220702007",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Azure Monitor debe escribir registros de recursos en una cuenta de almacenamiento protegida con firewall, pero la escritura falla. El servicio no puede incluirse en las redes virtuales ni en los rangos de IP de la cuenta. ¿Qué solución encaja?",
+      "question_en": "Azure Monitor must write resource logs to a storage account protected by a firewall, but the write fails. The service cannot be included in the account's virtual networks or IP ranges. Which solution fits?",
+      "options_es": [
+        "Desactivar la transferencia segura para que Azure Monitor use HTTP",
+        "Abrir la acción predeterminada a todas las redes y filtrar el acceso solo con SAS",
+        "Crear una regla de red virtual con la subred de Azure Monitor en el mismo inquilino",
+        "Añadir una excepción de red para que los servicios de confianza puedan escribir"
+      ],
+      "options_en": [
+        "Turn off secure transfer so that Azure Monitor can use plain HTTP on it",
+        "Open the default action to all networks and filter access only through SAS tokens",
+        "Create a virtual network rule with the Azure Monitor subnet from the same tenant",
+        "Add a network security exception that lets trusted Azure services write to it"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cuando un servicio de Azure opera desde una red que no cabe en las reglas de red virtual ni de IP, se añade una excepción de seguridad de red. Azure Monitor figura entre los servicios que pueden escribir datos de monitorización así.",
+      "explanation_en": "When an Azure service operates from a network that cannot fit the virtual network or IP rules, you add a network security exception. Azure Monitor is among the services that can write monitoring data this way.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-trusted-azure-services)"
+    },
+    {
+      "id": "q220702008",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Un equipo quiere asignar el rol Contributor a un grupo de desarrolladores que solo gestionará la configuración de las cuentas, sin tocar datos. ¿Qué riesgo debe tener en cuenta?",
+      "question_en": "A team wants to assign the Contributor role to a group of developers who will only manage storage account settings, never data. What risk must it consider?",
+      "options_es": [
+        "Contributor concede permisos de escritura sobre los blobs mediante Entra ID",
+        "Contributor incluye la acción listkeys, con la que pueden leer todos los datos",
+        "Contributor obliga a esos usuarios a regenerar las claves cada vez que entran",
+        "Contributor impide crear SAS de delegación de usuario, aunque tengan otros roles"
+      ],
+      "options_en": [
+        "Contributor grants write permissions over the blobs through Entra ID",
+        "Contributor includes the listkeys action, which lets them read all the data",
+        "Contributor forces those users to regenerate the keys each time they sign in",
+        "Contributor prevents creating user delegation SAS tokens, even with other roles"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Ese rol no da acceso a datos mediante Entra ID, pero incluye listkeys: quien obtiene las claves puede acceder a todos los datos de la cuenta. Por eso se aplica el mínimo privilegio.",
+      "explanation_en": "That role gives no data access through Entra ID, but it includes listkeys: whoever obtains the keys can access all data in the account. That is why least privilege applies.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent)"
+    },
+    {
+      "id": "q220702009",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Un equipo desactiva el acceso con Shared Key en la cuenta cuyo recurso compartido de archivos usa Azure Cloud Shell para persistir ficheros. ¿Qué consecuencia es de esperar?",
+      "question_en": "A team disables Shared Key access on the account whose file share Azure Cloud Shell uses to persist files. What consequence should it expect?",
+      "options_es": [
+        "Cloud Shell migra por sí solo sus ficheros a otra cuenta que acepte el acceso con Shared Key",
+        "Cloud Shell sigue accediendo al recurso compartido gracias a una SAS de cuenta firmada",
+        "Los ficheros quedan inaccesibles, y gestionar la cuenta exige antes permisos de Azure RBAC",
+        "Cloud Shell pasa a leer los ficheros por HTTP, ya que se deja de exigir el cifrado"
+      ],
+      "options_en": [
+        "Cloud Shell moves its files on its own to another account that does allow Shared Key",
+        "Cloud Shell keeps reaching the file share thanks to a signed account SAS token it generates",
+        "The files become inaccessible, and managing the account first needs Azure RBAC permissions",
+        "Cloud Shell starts reading its files over plain HTTP, as encryption is no longer required"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cloud Shell guarda sus ficheros en un recurso compartido de Azure Files y esos ficheros quedan inaccesibles si se impide Shared Key. Para gestionar la cuenta con comandos hacen falta antes los permisos adecuados de Azure RBAC.",
+      "explanation_en": "Cloud Shell stores its files in an Azure Files share, and those files become inaccessible once Shared Key is disallowed. Running commands to manage the account first requires suitable Azure RBAC permissions.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent)"
+    },
+    {
+      "id": "q220702010",
+      "type": "multiple_choice",
+      "skill_id": "sk220702",
+      "question_es": "Una empresa quiere aplicar un único conjunto de reglas de entrada y de salida, incluida protección frente a la exfiltración, a seis cuentas de almacenamiento y a otros recursos PaaS. ¿Qué debería usar?",
+      "question_en": "A company wants one set of inbound and outbound rules, including protection against data exfiltration, applied to six storage accounts and other PaaS resources. What should it use?",
+      "options_es": [
+        "Un perímetro de seguridad de red que agrupe todos esos recursos y sus reglas",
+        "Reglas de firewall configuradas por separado en cada cuenta de almacenamiento",
+        "Un punto de conexión privado compartido entre las seis cuentas y los recursos PaaS",
+        "Una regla de red virtual por subred, con la acción predeterminada en Allow"
+      ],
+      "options_en": [
+        "A network security perimeter that includes all of those resources together",
+        "Firewall rules configured separately on each individual storage account",
+        "A private endpoint shared across the six accounts and the other PaaS resources",
+        "One virtual network rule per subnet, with the default action set to Allow"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un network security perimeter aplica controles de entrada, salida y PaaS a PaaS a todo el perímetro, en lugar de configurarlos recurso por recurso, y permite reglas de salida contra la exfiltración. El firewall de cada cuenta es específico de esa cuenta.",
+      "explanation_en": "A network security perimeter applies inbound, outbound and PaaS-to-PaaS controls to the whole perimeter instead of resource by resource, and supports outbound rules against exfiltration. Each account's firewall is specific to that account.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-overview)"
+    },
+    {
+      "id": "q220703001",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un equipo rehidrata un blob archivado cambiando su nivel con Set Blob Tier y, al día siguiente, una regla de ciclo de vida con tierToArchive lo devuelve a archive porque su última modificación es antigua. ¿Qué debería añadir a la regla?",
+      "question_en": "A team rehydrates an archived blob by changing its tier with Set Blob Tier, and the next day a lifecycle rule with tierToArchive sends it back to archive because its last modified time is old. What should it add to the rule?",
+      "options_es": [
+        "Un filtro blobIndexMatch que excluya los blobs que acaban de rehidratarse",
+        "Un valor mayor de daysAfterCreationGreaterThan en la acción tierToArchive de la regla",
+        "La acción enableAutoTierToHotFromCool para que el blob rehidratado vuelva a hot",
+        "La condición daysAfterLastTierChangeGreaterThan en la acción tierToArchive"
+      ],
+      "options_en": [
+        "A blobIndexMatch filter that excludes the blobs that were just rehydrated",
+        "A larger daysAfterCreationGreaterThan value on the tierToArchive action of the rule",
+        "The enableAutoTierToHotFromCool action so the rehydrated blob returns to hot",
+        "The daysAfterLastTierChangeGreaterThan condition on the tierToArchive action"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cambiar el nivel no modifica la fecha de última modificación, así que la regla sigue viendo el blob como antiguo. Esa condición fija cuánto tiempo permanece el blob rehidratado en un nivel online antes de volver a archive.",
+      "explanation_en": "Changing the tier does not touch the last modified time, so the rule still sees the blob as old. That condition sets how long a rehydrated blob stays in an online tier before it can return to archive.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview)"
+    },
+    {
+      "id": "q220703002",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un equipo lanzó la rehidratación de un blob grande con prioridad Standard y la operación sigue pendiente, pero ahora necesita ese blob antes. ¿Qué puede hacer?",
+      "question_en": "A team started rehydrating a large blob with Standard priority and the operation is still pending, but it now needs that blob sooner. What can it do?",
+      "options_es": [
+        "Cancelar la solicitud de Set Blob Tier y volver a lanzarla con prioridad High",
+        "Esperar, porque la prioridad queda fijada al iniciar la operación y no se cambia",
+        "Eliminar el blob de origen para que el servicio complete la copia más deprisa",
+        "Subir a High la prioridad de la operación mientras sigue pendiente de completar"
+      ],
+      "options_en": [
+        "Cancel the Set Blob Tier request and submit it again with High priority",
+        "Wait, because the priority is fixed when the operation starts and cannot be changed",
+        "Delete the source blob so the service finishes the copy more quickly",
+        "Update the priority of the pending operation to High while it is still running"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Mientras la rehidratación Standard está pendiente se puede actualizar a High, pero no al revés. Una solicitud de Set Blob Tier ya iniciada no se puede cancelar.",
+      "explanation_en": "A pending Standard rehydration can be updated to High, but not back down. A Set Blob Tier request that has started cannot be cancelled.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview)"
+    },
+    {
+      "id": "q220703003",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Una regla de ciclo de vida borra blobs pasados 90 días, pero en una cuenta con versionado los blobs actuales siguen ahí tras varias ejecuciones. ¿Qué falta en la regla?",
+      "question_en": "A lifecycle rule deletes blobs after 90 days, but in an account with versioning the current blobs are still there after several runs. What is missing from the rule?",
+      "options_es": [
+        "Añadir un filtro blobIndexMatch con el nombre de cada blob que deba borrarse",
+        "Activar el seguimiento del último acceso antes de usar la condición de borrado de la regla",
+        "Incluir también las versiones anteriores y los snapshots en la acción delete de la regla",
+        "Sustituir la acción delete por tierToArchive para que actúe sobre el historial"
+      ],
+      "options_en": [
+        "Add a blobIndexMatch filter naming each blob that has to be deleted",
+        "Enable last access time tracking before using the deletion condition",
+        "Include the previous versions and snapshots in the rule's delete action",
+        "Replace the delete action with tierToArchive so it acts on the version history"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La política no elimina la versión actual mientras existan versiones anteriores o snapshots asociados, así que la acción delete debe cubrirlos también.",
+      "explanation_en": "The policy will not delete the current version while associated previous versions or snapshots exist, so the delete action has to cover them as well.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure)"
+    },
+    {
+      "id": "q220703004",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un equipo rehidrata miles de blobs y su script consulta Get Blob Properties en bucle para saber cuándo terminan. ¿Qué alternativa es más eficiente?",
+      "question_en": "A team is rehydrating thousands of blobs and its script polls Get Blob Properties in a loop to learn when they finish. Which alternative is more efficient?",
+      "options_es": [
+        "Suscribirse al evento BlobCreated de Event Grid, que se emite al terminar la copia",
+        "Activar el seguimiento del último acceso y leer LastAccessTime hasta que cambie",
+        "Programar una política de ciclo de vida que notifique cuando el blob salga de archive",
+        "Suscribirse al evento Microsoft.Storage.BlobTierChanged de Event Grid al completarse"
+      ],
+      "options_en": [
+        "Subscribe to the Event Grid BlobCreated event, which is emitted when the copy finishes",
+        "Turn on last access tracking and read LastAccessTime until it changes",
+        "Schedule a lifecycle policy that sends a notification when the blob leaves archive",
+        "Subscribe to the Event Grid BlobTierChanged event, which fires on completion"
+      ],
+      "correct_index": 3,
+      "explanation_es": "BlobTierChanged se dispara cuando el blob pasa de archive a un nivel online, es decir, al terminar la rehidratación. BlobCreated se emite al empezar la copia, con el blob aún en archive.",
+      "explanation_en": "BlobTierChanged fires when the blob moves from archive to an online tier, that is, when rehydration finishes. BlobCreated is emitted when the copy starts, while the blob is still in archive.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/archive-rehydrate-overview)"
+    },
+    {
+      "id": "q220703005",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un administrador quiere que una regla de ciclo de vida afecte a todo el contenedor records salvo a los blobs bajo records/legal. ¿Qué enfoque es válido?",
+      "question_en": "An administrator wants a lifecycle rule to affect the whole records container except the blobs under records/legal. Which approach is valid?",
+      "options_es": [
+        "Añadir en blobIndexMatch una condición negada que descarte los blobs de records/legal",
+        "Poner records/legal en un filtro de exclusión de prefixMatch y records en uno de inclusión",
+        "Limitar la regla con prefixMatch a las rutas deseadas, porque un filtro solo incluye",
+        "Crear una segunda regla para records/legal con enabled en false que anule a la primera"
+      ],
+      "options_en": [
+        "Add a negated condition in blobIndexMatch that discards the records/legal blobs",
+        "Put records/legal in a prefixMatch exclusion filter and records in an inclusion one",
+        "Limit the rule with prefixMatch to the wanted paths, because a filter can only include",
+        "Create a second rule for records/legal with enabled set to false that overrides the first"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los filtros solo sirven para incluir blobs, no para excluirlos; por eso hay que enumerar con prefixMatch las rutas que sí deben procesarse.",
+      "explanation_en": "Filters can only include blobs, never exclude them, so the paths that should be processed have to be listed with prefixMatch.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure)"
+    },
+    {
+      "id": "q220703006",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Una regla elimina blobs de más de un año, pero en un contenedor con política de inmutabilidad los blobs siguen ahí. ¿Por qué ocurre?",
+      "question_en": "A rule deletes blobs older than a year, but in a container with an immutability policy the blobs are still there. Why does this happen?",
+      "options_es": [
+        "La acción delete no funciona con blobs de un contenedor inmutable, así que los omite",
+        "La regla debe usar daysAfterLastAccessTimeGreaterThan para actuar en contenedores inmutables",
+        "Los blobs de ese contenedor son page blobs y la acción delete solo admite append blobs",
+        "La política solo se evalúa una vez al año y todavía no ha hecho su primera pasada"
+      ],
+      "options_en": [
+        "The delete action does not work on blobs in an immutable container, so they stay",
+        "The rule must use daysAfterLastAccessTimeGreaterThan to act on immutable containers",
+        "The blobs in that container are page blobs, and delete only supports append blobs",
+        "The policy is evaluated only once a year and has not made its first pass yet"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con una política de inmutabilidad los objetos se pueden crear y leer, pero no modificar ni borrar, y la acción delete de lifecycle management no actúa sobre ellos.",
+      "explanation_en": "With an immutability policy, objects can be created and read but not modified or deleted, and the lifecycle delete action does not work on them.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview)"
+    },
+    {
+      "id": "q220703007",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Una regla define tierToArchive y delete con el mismo umbral de días sobre los mismos blobs. ¿Qué ocurre con un blob que cumple ambas condiciones?",
+      "question_en": "A rule defines tierToArchive and delete with the same day threshold on the same blobs. What happens to a blob that meets both conditions?",
+      "options_es": [
+        "Se aplica tierToArchive, porque conserva los datos y tiene prioridad sobre delete",
+        "Se aplica delete, porque lifecycle management elige la acción menos costosa",
+        "Se ejecutan las dos en la misma pasada: primero archive y después delete",
+        "La regla no se puede guardar, porque no admite dos acciones sobre los mismos blobs"
+      ],
+      "options_en": [
+        "tierToArchive is applied, because it keeps the data and takes priority over delete",
+        "delete is applied, because lifecycle management picks the least expensive action",
+        "Both run in the same pass: archive first and then delete after the transition",
+        "The rule cannot be saved, because it does not allow two actions on the same blobs"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cuando varias acciones coinciden sobre un blob se aplica la menos costosa, y delete cuesta menos que tierToArchive.",
+      "explanation_en": "When several actions match a blob, the least expensive one is applied, and delete is cheaper than tierToArchive.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure)"
+    },
+    {
+      "id": "q220703008",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un equipo quiere desactivar el versionado de blobs en una cuenta que tiene configurada la replicación de objetos. ¿Qué debe hacer primero?",
+      "question_en": "A team wants to disable blob versioning on an account that has object replication configured. What must it do first?",
+      "options_es": [
+        "Eliminar todas las versiones anteriores de los blobs que se replican",
+        "Eliminar las políticas de replicación de objetos que haya en la cuenta",
+        "Activar soft delete para que las versiones se conserven durante el cambio",
+        "Mover los blobs a cool para que el versionado deje de aplicarse a ellos"
+      ],
+      "options_en": [
+        "Delete all the previous versions of the blobs that are being replicated",
+        "Delete the object replication policies defined on the storage account",
+        "Enable soft delete so the versions are kept while the change is made",
+        "Move the blobs to the cool tier so versioning no longer applies to them"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La replicación de objetos depende del versionado, de modo que antes de desactivarlo hay que borrar sus políticas en la cuenta. Las versiones existentes no impiden el cambio.",
+      "explanation_en": "Object replication depends on versioning, so its policies have to be deleted from the account before versioning can be disabled. Existing versions do not block the change.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview)"
+    },
+    {
+      "id": "q220703009",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Una cuenta tiene activado el seguimiento del último acceso y un blob se lee muchas veces en 24 horas. ¿Cómo se actualiza su LastAccessTime?",
+      "question_en": "An account has last access time tracking enabled and a blob is read many times within 24 hours. How is its LastAccessTime updated?",
+      "options_es": [
+        "Se actualiza con cada lectura, de modo que siempre refleja la lectura más reciente",
+        "Se actualiza una vez por cada hora del día en la que hubo alguna lectura",
+        "Solo la primera lectura dentro de esas 24 horas actualiza la propiedad del blob",
+        "Solo se actualiza con la última lectura, cuando se cierra el día natural"
+      ],
+      "options_en": [
+        "It is updated on every read, so it always reflects the most recent read of the blob",
+        "It is updated once for each hour of the day in which there was a read",
+        "Only the first read within that 24-hour window updates the blob's property",
+        "It is updated only by the last read, when the calendar day closes"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Para no penalizar la latencia de lectura, solo la primera lectura de cada ventana de 24 horas actualiza el último acceso.",
+      "explanation_en": "To avoid hurting read latency, only the first read in each 24-hour window updates the last access time.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-structure)"
+    },
+    {
+      "id": "q220703010",
+      "type": "multiple_choice",
+      "skill_id": "sk220703",
+      "question_es": "Un equipo activa el versionado y asume que así podrá recuperar cualquier borrado accidental, incluido el de un contenedor entero. ¿Qué es correcto?",
+      "question_en": "A team enables versioning and assumes it can now recover from any accidental deletion, including that of a whole container. What is correct?",
+      "options_es": [
+        "No cubre el borrado de contenedores ni de la cuenta; solo protege cada blob individual",
+        "Las versiones sobreviven al borrado del contenedor y se recuperan con su identificador de versión",
+        "El versionado cubre el borrado de la cuenta si la versión anterior está en archive",
+        "El versionado recupera contenedores borrados mientras queden versiones anteriores de sus blobs"
+      ],
+      "options_en": [
+        "It covers neither container nor account deletion; it only protects individual blobs",
+        "Versions survive the deletion of the container and are recovered with their version ID",
+        "Versioning covers deletion of the account if the previous version is in archive",
+        "Versioning recovers deleted containers as long as previous versions of their blobs remain"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El versionado protege blobs concretos frente a sobrescrituras y borrados, pero no frente al borrado de un contenedor o de la cuenta. Para la cuenta se recomienda un lock sobre el recurso.",
+      "explanation_en": "Versioning protects individual blobs from overwrites and deletes, but not from deleting a container or the account. For the account, a lock on the resource is recommended.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/blobs/versioning-overview)"
+    },
+    {
+      "id": "q220704001",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un técnico borra por error un único archivo de un recurso compartido de Azure Files que tiene soft delete activado. ¿Cómo puede recuperarlo?",
+      "question_en": "A technician accidentally deletes a single file from an Azure Files share in a storage account that has soft delete enabled. How can the file be recovered?",
+      "options_es": [
+        "Con una conmutación por error de la cuenta, que restablece los archivos eliminados a partir de los datos de la región secundaria",
+        "Con la opción undelete de soft delete, que también cubre los archivos individuales que se borran dentro de un recurso compartido de la cuenta",
+        "Esperando a que el periodo de retención de soft delete lo devuelva, puesto que los archivos borrados pasan a una papelera interna",
+        "Desde una instantánea del recurso compartido o desde Azure file share backup, porque soft delete solo actúa sobre recursos completos"
+      ],
+      "options_en": [
+        "With a storage account failover, which restores deleted files by using the data kept in the secondary region of the account",
+        "With the soft delete undelete option, which also covers individual files that get deleted from inside a file share in the storage account",
+        "By waiting for the soft delete retention period to bring it back, since deleted files are moved into an internal recycle bin first",
+        "From a share snapshot or from Azure file share backup, because soft delete only operates on whole file shares, never on single files"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Soft delete protege recursos compartidos completos, no archivos sueltos. Para un archivo borrado hay que recurrir a instantáneas o a Azure file share backup.",
+      "explanation_en": "Soft delete protects whole shares, not individual files. A deleted file has to come back from a share snapshot or Azure file share backup.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion)"
+    },
+    {
+      "id": "q220704002",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un equipo borró un recurso compartido de Azure Files y necesita eliminarlo de forma definitiva antes de que expire su retención de soft delete. ¿Qué debe hacer?",
+      "question_en": "A team deleted an Azure Files share and now needs to remove it permanently before its soft delete retention period runs out. What should it do?",
+      "options_es": [
+        "Ejecutar de nuevo la eliminación sobre el recurso en estado Deleted, lo que fuerza su borrado permanente de forma inmediata",
+        "Reducir el periodo de retención al mínimo, lo que purga al instante todos los recursos ya eliminados de la cuenta de almacenamiento",
+        "Restaurar el recurso, deshabilitar soft delete en la cuenta y volver a eliminarlo, reactivando soft delete después si hace falta",
+        "Aplicar un bloqueo de recurso a la cuenta de almacenamiento, lo que provoca la expiración inmediata de los recursos eliminados"
+      ],
+      "options_en": [
+        "Run the delete operation again on the share while it is in the Deleted state, which forces its permanent removal right away",
+        "Shorten the retention period to the minimum, which instantly purges every already deleted share in the storage account",
+        "Undelete the share, disable soft delete on the account, and delete it again, re-enabling soft delete afterward if needed",
+        "Apply a resource lock to the storage account, which makes every deleted share expire immediately"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El recurso en estado eliminado solo se puede borrar de forma definitiva tras restaurarlo y desactivar soft delete. Cambiar la retención no afecta a lo ya eliminado.",
+      "explanation_en": "A soft deleted share can only be removed early by undeleting it and disabling soft delete first. Changing the retention period does not affect shares already deleted.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion)"
+    },
+    {
+      "id": "q220704003",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Una cuenta de almacenamiento se configura con RA-GZRS y aloja recursos compartidos de Azure Files. ¿Cómo se tratan esos recursos?",
+      "question_en": "A storage account is configured with RA-GZRS and hosts Azure Files shares. How are those shares treated?",
+      "options_es": [
+        "Se pueden leer desde la región secundaria sin conmutación por error, aunque solo en modo de lectura y sin escritura",
+        "Se configuran y facturan como GZRS, porque Azure Files no admite lectura desde la región secundaria sin conmutación por error",
+        "Se mantienen en LRS, ya que la redundancia geográfica con acceso de lectura no se aplica a los recursos de Azure Files",
+        "Se rechazan al crearlos, porque Azure Files no admite cuentas con esa redundancia y la cuenta de almacenamiento no puede alojarlos"
+      ],
+      "options_en": [
+        "They can be read from the secondary region without a failover, although only in read mode and with no write access",
+        "They are billed as GZRS, because Azure Files offers no read access to the secondary region without a failover",
+        "They stay on LRS, since read-access geo-redundancy does not apply to Azure Files shares in a storage account",
+        "They are rejected at creation time, because Azure Files cannot run on accounts with that redundancy setting at all"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Azure Files no ofrece lectura en la región secundaria sin conmutación, así que RA-GZRS se interpreta como GZRS.",
+      "explanation_en": "Azure Files has no read access to the secondary region without a failover, so RA-GZRS is handled as plain GZRS.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy)"
+    },
+    {
+      "id": "q220704004",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un administrador tiene varias instantáneas incrementales de un recurso compartido y borra todas salvo la más reciente. ¿Puede seguir restaurando el recurso?",
+      "question_en": "An administrator has several incremental snapshots of a file share and deletes all of them except the most recent one. Can the share still be restored?",
+      "options_es": [
+        "Sí: basta con conservar la más reciente, porque al borrar una instantánea solo se elimina lo exclusivo de ella y no lo compartido",
+        "No: cada instantánea guarda solo sus propios cambios, así que hace falta la cadena completa desde la primera para reconstruir datos",
+        "No: Azure Files promociona la instantánea más antigua a recurso base, y sin ella las demás quedan inutilizables para restaurar",
+        "Sí, pero solo si antes copia la restante a otra cuenta de almacenamiento, porque las instantáneas no se restauran en su sitio"
+      ],
+      "options_en": [
+        "Yes: keeping the most recent one is enough, because deleting a snapshot only removes the data that is unique to that snapshot",
+        "No: each snapshot stores only its own changes, so the whole chain from the first snapshot is needed to rebuild the data of the share",
+        "No: Azure Files promotes the oldest snapshot to be the base share, and without it the others cannot be used to restore",
+        "Yes, but only after copying the remaining one to another storage account, because snapshots cannot be restored in place"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las instantáneas son incrementales pero cada una conserva lo necesario para examinar y restaurar los datos de su momento.",
+      "explanation_en": "Snapshots are incremental, yet each active one holds what is needed to browse and restore the data from its point in time.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files)"
+    },
+    {
+      "id": "q220704005",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un equipo cree proteger sus datos con instantáneas diarias y alguien elimina por error el recurso compartido. ¿Qué ocurre con esas instantáneas?",
+      "question_en": "A team thinks daily snapshots protect its data, and someone accidentally deletes the file share. What happens to those snapshots?",
+      "options_es": [
+        "Se conservan como copias independientes, y desde ellas se puede recrear el recurso en la misma cuenta",
+        "Se trasladan a la región secundaria, donde permanecen disponibles hasta que alguien las elimine una por una a mano desde allí",
+        "Se eliminan junto con el recurso, porque las instantáneas no protegen frente al borrado del recurso compartido completo",
+        "Se archivan en un nivel de acceso más barato, desde el cual se rehidratan cuando se quiere restaurar el recurso"
+      ],
+      "options_en": [
+        "They are kept as independent copies, and the file share can be recreated from them inside the same storage account",
+        "They are moved to the secondary region, where they stay available until someone removes them one by one by hand",
+        "They are deleted along with the share, because snapshots do not protect against deletion of the whole file share",
+        "They are archived to a cheaper access tier, and are rehydrated from there when the file share needs to be restored"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Al borrar un recurso se borran sus instantáneas; para proteger frente a ese error hay que usar soft delete o bloqueos.",
+      "explanation_en": "Deleting a share deletes its snapshots too; protecting against that mistake takes soft delete or a lock.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files)"
+    },
+    {
+      "id": "q220704006",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un administrador habilita el origen de identidad en una cuenta de almacenamiento, pero no asigna roles a nivel de recurso compartido ni permiso predeterminado. ¿Qué acceso tienen los usuarios autenticados?",
+      "question_en": "An administrator enables an identity source on a storage account but assigns no share-level roles and sets no default permission. What access do authenticated users get?",
+      "options_es": [
+        "Lectura en todos los recursos, porque basta con autenticarse contra el AD DS asociado a la cuenta de almacenamiento",
+        "Control total mientras las ACL de Windows de cada directorio lo permitan, sin necesidad de ningún rol de Azure",
+        "Ninguno: el permiso predeterminado se inicializa en None, así que no se permite acceso a archivos ni a directorios",
+        "Contribuidor en todos los recursos, hasta que se restrinja usuario por usuario mediante asignaciones individuales de Azure RBAC"
+      ],
+      "options_en": [
+        "Read access to every share, because authenticating against the AD DS tied to the storage account is enough",
+        "Full control as long as the Windows ACLs on each directory allow it, with no Azure role needed at the share level",
+        "None: the default share-level permission starts as None, so files and directories in the share are inaccessible",
+        "Contributor on every share, until it is restricted user by user through individual Azure RBAC role assignments"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Sin rol asignado ni permiso predeterminado el valor es None, de modo que nadie accede aunque exista identidad.",
+      "explanation_en": "With no role assigned and no default permission the value stays None, so nobody gets in even with a valid identity.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions)"
+    },
+    {
+      "id": "q220704007",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Una aplicación se ejecuta con cuentas de equipo de un dominio local, sin identidad en Microsoft Entra ID, y debe montar un recurso compartido SMB. ¿Cómo se les concede acceso?",
+      "question_en": "An application runs under on-premises domain computer accounts that have no identity in Microsoft Entra ID, and it must mount an SMB file share. How is access granted?",
+      "options_es": [
+        "Asignando a cada cuenta de equipo el rol Storage File Data SMB Share Contributor mediante Azure RBAC en la cuenta",
+        "Registrándolas como entidades de servicio en Microsoft Entra ID y asignándoles después un rol integrado de Azure",
+        "Con el rol Storage File Data Privileged Reader, que concede acceso a cualquier cuenta aunque no exista en Microsoft Entra ID",
+        "Con un permiso predeterminado a nivel de recurso compartido, ya que no se puede configurar Azure RBAC para esas cuentas"
+      ],
+      "options_en": [
+        "By assigning the Storage File Data SMB Share Contributor role to each computer account through Azure RBAC",
+        "By registering them as service principals in Microsoft Entra ID and then assigning a built-in Azure role to each",
+        "With the Storage File Data Privileged Reader role, which grants access to any account even if it is missing from Entra ID",
+        "With a default share-level permission on the storage account, since Azure RBAC cannot be configured for those accounts"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las cuentas de equipo no existen en Entra ID, así que no admiten RBAC; el permiso predeterminado sí les llega.",
+      "explanation_en": "Computer accounts do not exist in Entra ID, so RBAC is out; the default share-level permission still reaches them.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions)"
+    },
+    {
+      "id": "q220704008",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Una empresa quiere montar recursos SMB de Azure Files desde servidores locales, pero su proveedor de internet bloquea el puerto 445 en el tráfico saliente. ¿Qué configuración procede?",
+      "question_en": "A company wants to mount Azure Files SMB shares from on-premises servers, but its internet provider blocks outbound port 445. Which setup fits?",
+      "options_es": [
+        "Un service endpoint que cambie el puerto de SMB al 443, de modo que el tráfico atraviese al proveedor sin bloqueo alguno en la ruta",
+        "Una conexión VPN o ExpressRoute desde local a la red de Azure, exponiendo Azure Files en la red interna con endpoints privados",
+        "Cambiar el recurso a NFS, que usa otro puerto y puede alcanzarse desde internet sin ninguna configuración de red adicional",
+        "Habilitar SMB over QUIC directamente sobre el recurso de Azure Files, que ofrece una VPN SMB sin ningún componente extra"
+      ],
+      "options_en": [
+        "A service endpoint that switches the SMB port to 443, so the traffic crosses the provider without being blocked at any point",
+        "A VPN or ExpressRoute connection to the Azure network, exposing Azure Files on the internal network with private endpoints",
+        "Switching the share to NFS, which uses another port and can be reached over the internet with no extra network setup needed",
+        "Enabling SMB over QUIC directly on the Azure Files share, which provides an SMB VPN with no additional component"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El puerto 445 bloqueado se evita llevando el acceso a una red privada con VPN o ExpressRoute y endpoints privados.",
+      "explanation_en": "A blocked port 445 is avoided by moving access onto a private network through VPN or ExpressRoute and private endpoints.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning)"
+    },
+    {
+      "id": "q220704009",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Una carga de trabajo Linux monta un recurso NFS de Azure Files y necesita una IP estática y alta disponibilidad. ¿Qué opción de red conviene y por qué?",
+      "question_en": "A Linux workload mounts an Azure Files NFS share and needs a static IP address and high availability. Which network option fits, and why?",
+      "options_es": [
+        "Un endpoint privado, porque con service endpoints una caída de zona podría cambiar la IP y obligar a remontar el recurso",
+        "Un service endpoint, porque mantiene fija la IP subyacente de la cuenta incluso cuando ocurre una caída de zona de disponibilidad",
+        "El punto de conexión público, porque NFS admite acceso desde internet y conserva una IP estable sin más configuración",
+        "Ninguna configuración de red, porque NFS autentica por host y el recurso conserva siempre la IP sin depender de Azure"
+      ],
+      "options_en": [
+        "A private endpoint, because with service endpoints a zone outage could change the IP and force the share to be remounted",
+        "A service endpoint, because it keeps the underlying IP of the storage account fixed even when a zone outage happens in the region",
+        "The public endpoint, because NFS allows internet access and keeps a stable IP address without any further configuration",
+        "No network setup at all, because NFS authenticates by host and the share always keeps its IP without depending on Azure services"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El endpoint privado da IP fija; con service endpoints la IP puede cambiar ante una caída de zona y el cliente debe remontar.",
+      "explanation_en": "A private endpoint gives a fixed IP; with service endpoints the IP may change after a zone outage and the client must remount.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning)"
+    },
+    {
+      "id": "q220704010",
+      "type": "multiple_choice",
+      "skill_id": "sk220704",
+      "question_es": "Un servidor local antiguo solo habla SMB 2.1. El equipo deshabilita el cifrado en tránsito de la cuenta para que pueda conectarse. ¿Qué ocurre con la conexión?",
+      "question_en": "An old on-premises server only speaks SMB 2.1. The team disables encryption in transit on the account so it can connect. What happens to the connection?",
+      "options_es": [
+        "Conecta sin problema desde cualquier ubicación, porque sin cifrado Azure Files admite SMB 2.1 desde redes locales y otras regiones",
+        "Conecta solo si el servidor está en una región de Azure distinta de la del recurso, porque SMB 2.1 se reserva a conexiones entre regiones",
+        "Conecta mediante HTTPS en lugar de SMB, ya que deshabilitar el cifrado solo cambia el comportamiento de las llamadas a la API FileREST",
+        "Sigue sin conectar: SMB 2.1 solo se admite dentro de la misma región de Azure que el recurso, y un servidor local queda fuera de ella"
+      ],
+      "options_en": [
+        "It connects without trouble from anywhere, because without encryption Azure Files accepts SMB 2.1 from on-premises and from other regions",
+        "It connects only if the server is in an Azure region different from the share's, because SMB 2.1 is reserved for cross-region connections",
+        "It connects over HTTPS instead of SMB, since disabling encryption only changes how the FileREST API calls behave",
+        "It still cannot connect: SMB 2.1 is allowed only within the same Azure region as the share, and an on-premises server falls outside it"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Aun sin cifrado, SMB 2.1 solo funciona dentro de la región del recurso, así que un servidor local no puede conectar.",
+      "explanation_en": "Even without encryption, SMB 2.1 works only inside the share's region, so an on-premises server still cannot connect.",
+      "source": "Microsoft Azure Documentation (https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning)"
+    }
+  ]
+}

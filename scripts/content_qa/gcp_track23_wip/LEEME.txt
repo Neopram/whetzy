@@ -1,0 +1,10 @@
+# Carril 1 · track23 (GCP) — cómo se produjo el lote (2026-11-07)
+
+Fuente: cloud.google.com/docs (CC BY 4.0, `reusar`, alias https://cloud.google.com en content/sources/index.json).
+No se guarda el corpus (ADR-46): `frag.py` baja las páginas con curl y las trocea por encabezados.
+Orden: frag.py (paquetes pkg_<sk>.json/.md) → prep.py (bank.tsv y prohib_<sk>.json con las 60 más parecidas;
+necesita names.json) → wf_gcp.js (Workflow: escritor → juez de gemelas → revisor → corrector, Sonnet 5.5; args
+{work, track, nq, skills}) → integ_gcp.py (comprobación a máquina y escritura en content/) → keys.py (claves de
+respuesta: balance y periodicidad) y lenchk.py (correcta ni la más larga ni la más corta).
+Las rutas absolutas del scratchpad de la sesión (G = ...) hay que cambiarlas.
+Tras integrar se hizo un §7 independiente (4 revisores) y el reparto de la correcta por hash del id.

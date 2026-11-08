@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q230801001",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Dos reglas de entrada tienen prioridad 1000 y se aplican a las mismas VMs y al mismo tráfico TCP 22: una permite 0.0.0.0/0 y la otra lo deniega. ¿Qué ocurre con las conexiones SSH?",
+      "question_en": "Two ingress rules share priority 1000 for the same VMs and TCP 22, one allowing 0.0.0.0/0 and one denying 0.0.0.0/0. What happens to SSH connections?",
+      "options_es": [
+        "Se permiten, porque las reglas allow se evalúan antes",
+        "Se bloquean, porque en un empate de prioridad gana la deny",
+        "Se rechaza la creación de la segunda regla por tener prioridad duplicada",
+        "Se permiten, porque la regla más reciente tiene preferencia"
+      ],
+      "options_en": [
+        "They are allowed, because allow rules are evaluated first",
+        "They are blocked, because deny wins when priorities are equal",
+        "The second rule is rejected at creation for duplicating a priority",
+        "They are allowed, because the newest rule takes precedence"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una regla deny solo se impone a una allow cuando ambas tienen la misma prioridad. Compartir prioridad está permitido, así que no hay error de creación.",
+      "explanation_en": "A deny rule overrides an allow rule only when both have the same priority. Sharing a priority is allowed, so creation does not fail.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801002",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Una regla de entrada deny 0.0.0.0/0 para todo el tráfico tiene prioridad 1000. Para permitir TCP 80 solo a las VMs con la etiqueta webserver, ¿qué prioridad debe tener la regla allow?",
+      "question_en": "An ingress deny rule for all traffic from 0.0.0.0/0 has priority 1000. To allow TCP 80 only to VMs with the webserver tag, what priority must the allow rule have?",
+      "options_es": [
+        "Un número mayor que 1000, porque los números altos pesan más",
+        "Exactamente 1000, porque a igual prioridad la allow más específica gana",
+        "Un número menor que 1000, porque un número más bajo es mayor prioridad",
+        "Cualquiera, porque la etiqueta webserver ya hace la regla más específica"
+      ],
+      "options_en": [
+        "A number above 1000, because bigger numbers take precedence",
+        "Exactly 1000, because the more specific allow wins a tie",
+        "A number lower than 1000, because lower numbers rank higher",
+        "Any value, because the webserver tag already makes it more specific"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un número menor significa mayor prioridad, y solo así la allow supera a la deny general. La especificidad del destino no influye en la evaluación.",
+      "explanation_en": "A lower number means higher priority, and only then does the allow beat the broad deny. Target specificity does not matter in evaluation.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801003",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Un equipo crea una regla de salida que permite a una VM conectarse por TCP 443 a una API externa. ¿Qué más necesita para recibir las respuestas?",
+      "question_en": "A team creates an egress rule that lets a VM connect over TCP 443 to an external API. What else do they need so the responses arrive?",
+      "options_es": [
+        "Añadir una regla allow de entrada con puerto de origen 443",
+        "Añadir una regla de entrada distinta para cada respuesta",
+        "Nada más: la respuesta de la conexión permitida también pasa",
+        "Asignar una IP externa a la VM para que las respuestas entren"
+      ],
+      "options_en": [
+        "Add an ingress allow rule using source port 443",
+        "Add a separate ingress rule for each response",
+        "Nothing: the allowed connection's replies pass too",
+        "Assign an external IP to the VM so responses get in"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las reglas son con estado: si la conexión se permite en una dirección, el tráfico de respuesta que coincide también pasa.",
+      "explanation_en": "Rules are stateful: once a connection is allowed in one direction, matching return traffic is allowed too.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801004",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Un equipo quiere un control estricto sobre qué VMs reciben una regla de entrada, pero varios administradores pueden editar instancias. ¿Qué debería usar para definir los destinos?",
+      "question_en": "A team wants strict control over which VMs a rule applies to, but several admins can edit instances. What should they use to define the targets?",
+      "options_es": [
+        "Etiquetas de red, porque solo las edita el propietario",
+        "Etiquetas de red, porque se aplican incluso con la VM detenida",
+        "Cuentas de servicio, porque exigen el rol Service Account User",
+        "Rangos de IP de origen, porque las etiquetas no admiten destinos"
+      ],
+      "options_en": [
+        "Network tags, because only the project owner can change them",
+        "Network tags, because they apply even while the VM is stopped",
+        "Service accounts, because using one needs a dedicated role",
+        "Source IP ranges, because tags cannot serve as targets"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Quien pueda editar una instancia puede cambiar sus etiquetas y alterar las reglas aplicables. Usar una cuenta de servicio requiere además el rol Service Account User.",
+      "explanation_en": "Anyone who can edit an instance can change its tags and so alter the rules that apply. Using a service account also requires the Service Account User role.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801005",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Un ingeniero quiere acotar una regla con una cuenta de servicio de destino y una etiqueta de red de destino a la vez. ¿Qué ocurre?",
+      "question_en": "An engineer wants to narrow one rule with both a target service account and a target network tag at once. What happens?",
+      "options_es": [
+        "La regla no admite mezclar cuentas de servicio con etiquetas",
+        "La regla vale para las VMs que cumplan cualquiera de los dos",
+        "La mezcla solo se admite en reglas de salida, no de entrada",
+        "La regla vale solo para las VMs que cumplan los dos"
+      ],
+      "options_en": [
+        "The rule does not allow mixing service accounts and tags",
+        "The rule covers VMs that match either of the two targets",
+        "Mixing is only accepted in egress rules, not ingress ones",
+        "The rule covers only VMs that match both of the targets"
+      ],
+      "correct_index": 0,
+      "explanation_es": "No se pueden mezclar destinos por cuenta de servicio y por etiqueta de red en ninguna regla, ni de entrada ni de salida.",
+      "explanation_en": "Service account targets and network tag targets cannot be mixed in any rule, whether ingress or egress.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801006",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Un administrador crea una regla de entrada deny para TCP 22 mientras un compañero mantiene una sesión SSH abierta. ¿Qué pasa con esa sesión?",
+      "question_en": "An admin adds an ingress deny rule for TCP 22 while a colleague has an SSH session open. What happens to that session?",
+      "options_es": [
+        "Se corta de inmediato, porque la regla se aplica a todo el tráfico",
+        "Se corta cuando la VM se reinicia y reevalúa las reglas",
+        "Continúa, ya que el cambio solo afecta a conexiones nuevas",
+        "Se mantiene, pero solo en modo lectura, sin poder enviar datos"
+      ],
+      "options_en": [
+        "It is cut right away, since the new rule applies to all traffic",
+        "It is cut when the VM restarts and reloads the rules",
+        "It continues, because the change only affects new connections",
+        "It stays up, but in read-only mode, unable to send data"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los cambios de reglas se aplican solo a conexiones nuevas; las existentes persisten sin verse afectadas.",
+      "explanation_en": "Rule changes are enforced only on new connections; existing connections persist unaffected.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801007",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Un técnico ejecuta un comando gcloud con `--allow=80`, esperando abrir el puerto web. ¿Cómo interpreta Google Cloud ese valor?",
+      "question_en": "A technician runs a gcloud command with `--allow=80`, expecting to open the web port. How does Google Cloud interpret that value?",
+      "options_es": [
+        "Como el puerto TCP 80, que es el habitual del tráfico web",
+        "Como el puerto UDP 80, al ser el protocolo más ligero",
+        "Como un error de sintaxis, así que la regla no se crea",
+        "Como el protocolo IP número 80, no como el puerto tcp:80"
+      ],
+      "options_en": [
+        "As TCP port 80, the usual port for web traffic",
+        "As UDP port 80, since UDP is the lighter protocol",
+        "As a syntax error, so the rule is never created",
+        "As IP protocol number 80, not as the port tcp:80"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un puerto no puede indicarse solo: un número suelto se toma como número de protocolo IP. Para el puerto TCP 80 hay que escribir tcp:80.",
+      "explanation_en": "A port cannot stand alone: a bare number is read as an IP protocol number. For TCP port 80 you must write tcp:80.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801008",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Una VM tiene una regla de salida deny con prioridad 0 hacia 0.0.0.0/0 para todos los protocolos. ¿Puede aún consultar su servidor de metadatos en 169.254.169.254?",
+      "question_en": "A VM has an egress deny rule with priority 0 to 0.0.0.0/0 for all protocols. Can it still reach its metadata server at 169.254.169.254?",
+      "options_es": [
+        "No, porque la regla de prioridad 0 bloquea todo el rango IPv4",
+        "No, salvo que exista una regla allow de salida hacia esa IP",
+        "Sí, pero solo si la VM tiene una dirección IP externa",
+        "Sí, el tráfico con el servidor de metadatos queda exento"
+      ],
+      "options_en": [
+        "No, because the priority 0 rule blocks the whole IPv4 range",
+        "No, unless an egress allow rule exists for that address",
+        "Yes, but only if the VM has an external IP address",
+        "Yes, traffic with the metadata server is exempt from rules"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El servidor de metadatos es esencial para la instancia, por lo que su tráfico no está sujeto a las reglas de cortafuegos.",
+      "explanation_en": "The metadata server is essential to the instance, so traffic with it is not subject to firewall rules.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801009",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "Dos redes VPC están conectadas mediante VPC Network Peering. Un equipo crea una regla de cortafuegos en la red A y espera que también proteja la red B. ¿Qué ocurre?",
+      "question_en": "Two VPC networks are connected with VPC Network Peering. A team creates a firewall rule in network A and expects it to protect network B too. What happens?",
+      "options_es": [
+        "La regla solo vale en la red A, pues no se comparten entre redes",
+        "La regla se aplica en B solo al tráfico que cruza el peering",
+        "La regla se replica en la red B mientras dure el peering",
+        "La regla se copia en B si ambas redes comparten el mismo proyecto"
+      ],
+      "options_en": [
+        "The rule works only in network A, since rules cannot be shared",
+        "The rule applies in B only to the traffic that crosses the peering",
+        "The rule is replicated to B while the peering stays active",
+        "The rule is copied to B when both networks share one project"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cada regla está asociada a una red VPC y no se comparte con otras, ni siquiera con redes conectadas por peering o Cloud VPN.",
+      "explanation_en": "Each rule is tied to one VPC network and is not shared with others, even peered or Cloud VPN-connected ones.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewalls)"
+    },
+    {
+      "id": "q230801010",
+      "type": "multiple_choice",
+      "skill_id": "sk230801",
+      "question_es": "El equipo de seguridad debe aplicar el mismo bloqueo en las VPC de varios proyectos de la organización y mantenerlo como un único objeto. ¿Qué encaja?",
+      "question_en": "The security team must apply the same block across the VPC networks of several projects in the organization and maintain it as one object. What fits?",
+      "options_es": [
+        "Una regla de VPC compartida entre las redes de los proyectos",
+        "Una política jerárquica que se aplica a muchas redes a la vez",
+        "Una regla de VPC idéntica creada y mantenida en cada red",
+        "Una regla de VPC con la etiqueta de red del equipo de seguridad"
+      ],
+      "options_en": [
+        "A VPC firewall rule shared across the networks of the projects",
+        "A hierarchical policy that applies to many networks at once",
+        "An identical VPC firewall rule created and kept in every network",
+        "A VPC firewall rule using the security team's network tag"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las políticas jerárquicas agrupan reglas en un objeto que se aplica a muchas redes de varios proyectos. Las reglas de VPC, en cambio, pertenecen a una sola red y no se comparten.",
+      "explanation_en": "Hierarchical policies group rules into one object that applies to many networks across projects. VPC rules, by contrast, belong to a single network and are not shared.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/firewall/docs/firewall-policies-overview)"
+    },
+    {
+      "id": "q230802001",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "net-a está emparejada con net-b y también con net-c, sin ninguna otra conexión entre redes. Una VM de net-b intenta llegar a una VM de net-c por IP interna. ¿Qué ocurre?",
+      "question_en": "net-a is peered with net-b and also with net-c, with no other connection between networks. A VM in net-b tries to reach a VM in net-c over internal IPs. What happens?",
+      "options_es": [
+        "Falla: el emparejamiento de VPC no ofrece enrutamiento transitivo",
+        "El tráfico fluye solo si net-b y net-c comparten proyecto",
+        "El tráfico pasa por net-a porque está emparejada con ambas",
+        "Funciona si net-a añade una regla de firewall que conecte net-b con net-c"
+      ],
+      "options_en": [
+        "It fails, since VPC Network Peering provides no transitive routing",
+        "Traffic flows only if net-b and net-c share the same project",
+        "Traffic flows through net-a because it is peered with both networks",
+        "It works after net-a adds a firewall rule between them"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El emparejamiento no es transitivo: que net-a vea a net-b y a net-c no conecta a estas dos entre sí. Haría falta emparejarlas directamente.",
+      "explanation_en": "Peering is not transitive: net-a seeing both net-b and net-c does not connect those two to each other. They would need their own direct peering.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/vpc-peering)"
+    },
+    {
+      "id": "q230802002",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Un equipo quiere conectar con VPC Network Peering dos redes VPC creadas en modo automático (auto mode). ¿Qué ocurre?",
+      "question_en": "A team wants to connect two VPC networks created in auto mode by using VPC Network Peering. What happens?",
+      "options_es": [
+        "Funciona siempre que las redes pertenezcan a proyectos distintos",
+        "Funciona, pero solo si ambas redes están en la misma región",
+        "No es posible, porque todas sus subredes caen en 10.128.0.0/9",
+        "Solo funciona tras convertir las dos redes en redes de tipo legacy"
+      ],
+      "options_en": [
+        "It works as long as the networks are in different projects",
+        "It works, but only if both networks sit in the same region",
+        "It is impossible, as their subnets all fall within 10.128.0.0/9",
+        "It works only after both networks are converted into legacy mode"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Todas las subredes de una red auto mode usan rangos dentro de 10.128.0.0/9, así que dos de ellas se solaparían. Además, el peering no admite redes legacy.",
+      "explanation_en": "Every subnet of an auto mode network uses a range inside 10.128.0.0/9, so two such networks would overlap. Peering does not support legacy networks either.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/vpc-peering)"
+    },
+    {
+      "id": "q230802003",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Un equipo intenta emparejar la VPC prod, con una subred 10.0.0.0/16, con la VPC data, que ya tiene una subred 10.0.4.0/24. ¿Qué ocurre al crear el emparejamiento?",
+      "question_en": "A team tries to peer the VPC prod, which has a 10.0.0.0/16 subnet, with the VPC data, which already has a 10.0.4.0/24 subnet. What happens when the peering is created?",
+      "options_es": [
+        "Se crea y el rango mayor gana cualquier conflicto de rutas",
+        "Se crea, pero el tráfico hacia la zona solapada se descarta",
+        "Se crea después de que Google Cloud fusione ambos rangos",
+        "Falla, porque un rango de subred ya queda dentro del otro"
+      ],
+      "options_en": [
+        "It is created, and the larger range wins any route conflict",
+        "It is created, but traffic to the overlap is dropped",
+        "It is created once Google Cloud merges both ranges",
+        "It fails, because one subnet range sits inside the other"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Ningún rango de subred puede coincidir, contener o estar dentro de otro de la red emparejada. Google Cloud lo comprueba al emparejar y, si hay solapamiento, el emparejamiento falla.",
+      "explanation_en": "No subnet range may match, contain or fit within a range in the peered network. Google Cloud checks this when peering and the peering fails if ranges overlap.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/vpc-peering)"
+    },
+    {
+      "id": "q230802004",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Dos redes VPC emparejadas, net-a y net-b, solo tienen las reglas de firewall implícitas. Una VM de net-b no logra conectar con una VM de net-a. ¿Qué debe hacer el equipo?",
+      "question_en": "Two peered VPC networks, net-a and net-b, have only the implied firewall rules. A VM in net-b cannot connect to a VM in net-a. What should the team do?",
+      "options_es": [
+        "Crear en net-a una regla de entrada que permita el rango de net-b",
+        "Exportar las reglas de firewall de net-b en la configuración del peering",
+        "Crear en net-a una regla de entrada con una etiqueta de red de net-b",
+        "Crear en net-b una regla de salida que permita el rango de net-a"
+      ],
+      "options_en": [
+        "Add an ingress allow rule in net-a for the net-b IP ranges",
+        "Export the net-b firewall rules in the peering configuration",
+        "Add an ingress allow rule in net-a using a net-b network tag",
+        "Add an egress allow rule in net-b toward net-a's IP range"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El peering no intercambia reglas de firewall y la regla implícita deniega la entrada, así que net-a necesita una regla de entrada con el rango de net-b como origen. La salida ya está permitida de forma implícita.",
+      "explanation_en": "Peering does not exchange firewall rules and the implied rule denies ingress, so net-a needs an ingress allow rule with the net-b range as source. Egress is already implicitly allowed.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/vpc-peering)"
+    },
+    {
+      "id": "q230802005",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "net-b tiene túneles Cloud VPN con enrutamiento dinámico hacia on-premises y net-a está emparejada con net-b, con exportación e importación de rutas personalizadas activas. On-premises llega a net-b pero no a net-a. ¿Qué falta?",
+      "question_en": "net-b has Cloud VPN tunnels with dynamic routing to on-premises, and net-a is peered with net-b with custom route export and import enabled. On-premises reaches net-b but not net-a. What is missing?",
+      "options_es": [
+        "Activar el modo de anuncio predeterminado en el Cloud Router de net-b",
+        "Usar anuncio personalizado en el Cloud Router de net-b para net-a",
+        "Pasar net-a a enrutamiento dinámico regional en su VPC",
+        "Activar la exportación de rutas con IP pública en el peering"
+      ],
+      "options_en": [
+        "Turn on the default advertisement mode on the net-b Cloud Router",
+        "Use custom advertisement on the net-b Cloud Router for net-a",
+        "Switch net-a to regional dynamic routing in its VPC",
+        "Enable export of public-IP subnet routes on the peering"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En modo de anuncio predeterminado el Cloud Router no anuncia las rutas de subred recibidas por peering. Con el modo personalizado se incluyen los rangos de net-a.",
+      "explanation_en": "In default advertisement mode the Cloud Router does not advertise subnet routes received through peering. Custom advertisement lets you include the net-a ranges.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/vpc-peering)"
+    },
+    {
+      "id": "q230802006",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Una empresa usa Classic VPN y ahora necesita intercambiar tráfico IPv6 con su red on-premises. ¿Qué debería hacer?",
+      "question_en": "A company uses Classic VPN and now needs to exchange IPv6 traffic with its on-premises network. What should it do?",
+      "options_es": [
+        "Crear reglas de reenvío IPv6 en la puerta de enlace Classic VPN",
+        "Añadir un segundo túnel Classic VPN con tipo de pila IPV4_IPV6",
+        "Activar IKEv2 en el túnel Classic VPN para habilitar IPv6",
+        "Migrar a HA VPN, que sí admite el intercambio de tráfico IPv6"
+      ],
+      "options_en": [
+        "Create IPv6 forwarding rules on the Classic VPN gateway",
+        "Add a second Classic VPN tunnel with the IPV4_IPV6 stack type",
+        "Turn on IKEv2 in the Classic VPN tunnel to enable IPv6",
+        "Move to HA VPN, which does support exchanging IPv6 traffic"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los túneles Classic VPN no admiten IPv6; HA VPN sí, usando un tipo de pila IPV4_IPV6 o IPV6_ONLY. Por eso hay que migrar.",
+      "explanation_en": "Classic VPN tunnels do not support IPv6, while HA VPN does through the IPV4_IPV6 or IPV6_ONLY stack type. That is why migration is needed.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview)"
+    },
+    {
+      "id": "q230802007",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Una empresa quiere que sus empleados remotos se conecten desde sus portátiles a una VPC con software cliente de VPN. ¿Sirve Cloud VPN para esto?",
+      "question_en": "A company wants its remote employees to connect from their laptops to a VPC using VPN client software. Is Cloud VPN suitable for this?",
+      "options_es": [
+        "No, porque solo admite sitio a sitio, no clientes remotos",
+        "Sí, si cada portátil tiene IP externa estática e IKEv2",
+        "No, porque IPsec no admite claves precompartidas en portátiles",
+        "Sí, con una puerta de enlace HA VPN y un cliente SSL VPN"
+      ],
+      "options_en": [
+        "No, as it only supports site-to-site, not client dial-in",
+        "Yes, if each laptop has a static external IP and IKEv2",
+        "No, since laptops cannot use pre-shared keys with IPsec tunnels",
+        "Yes, with an HA VPN gateway and an SSL VPN client"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cloud VPN solo soporta IPsec sitio a sitio y no los escenarios en los que equipos cliente marcan hacia la VPN con software cliente.",
+      "explanation_en": "Cloud VPN supports only site-to-site IPsec and not scenarios where client computers dial in with client software.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview)"
+    },
+    {
+      "id": "q230802008",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Una organización tiene dos proyectos host de Shared VPC, test y prod. El proyecto de servicio app-x ya está asociado a test y un admin intenta asociarlo también a prod. ¿Qué ocurre?",
+      "question_en": "An organization has two Shared VPC host projects, test and prod. The service project app-x is already attached to test, and an admin tries to attach it to prod as well. What happens?",
+      "options_es": [
+        "Se permite y app-x usa subredes de las dos redes host a la vez",
+        "Se permite tras convertir app-x también en proyecto host",
+        "No se permite: solo puede haber un proyecto host por organización",
+        "No se permite: cada proyecto de servicio solo tiene un host"
+      ],
+      "options_en": [
+        "It is allowed, and app-x uses subnets from both host networks",
+        "It is allowed after app-x also becomes a host project",
+        "It is not allowed: only one host project exists per organization",
+        "It is not allowed: a service project attaches to one host"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Se pueden tener varios proyectos host, pero cada proyecto de servicio solo se asocia a uno. Además, un proyecto no puede ser host y de servicio a la vez.",
+      "explanation_en": "Multiple host projects are fine, but each service project attaches to only one. A project also cannot be both a host and a service project.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/shared-vpc)"
+    },
+    {
+      "id": "q230802009",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Un Shared VPC Admin asocia como proyecto de servicio un proyecto existente que ya tiene una VM en su propia red. ¿Cómo logra el equipo que esa carga use la red compartida?",
+      "question_en": "A Shared VPC Admin attaches an existing project, which already has a VM on its own network, as a service project. How can the team get that workload onto the shared network?",
+      "options_es": [
+        "Crear una VM nueva en una subred de la red Shared VPC del host",
+        "No hace nada: los recursos pasan solos a la red compartida",
+        "Reconfigurar la interfaz de la VM existente hacia una subred compartida",
+        "Desasociar el proyecto y volver a asociarlo como proyecto host"
+      ],
+      "options_en": [
+        "Create a new VM on a shared subnet of the Shared VPC network",
+        "Nothing: attached resources move to the shared network",
+        "Reconfigure the existing VM interface to a subnet of the shared network",
+        "Detach the project and re-attach it as a host project"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los recursos existentes no usan la red compartida de forma automática ni se pueden reconfigurar; hay que crear uno nuevo con una subred de la Shared VPC.",
+      "explanation_en": "Existing resources do not use the shared network automatically and cannot be reconfigured; you must create a new one on a Shared VPC subnet.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/shared-vpc)"
+    },
+    {
+      "id": "q230802010",
+      "type": "multiple_choice",
+      "skill_id": "sk230802",
+      "question_es": "Un equipo debe crear VMs en una red Shared VPC, pero solo en la subred 10.0.1.0/24 del proyecto host, siguiendo el mínimo privilegio. ¿Qué debe hacer el Shared VPC Admin?",
+      "question_en": "A team must create VMs on a Shared VPC network, but only in the 10.0.1.0/24 subnet of the host project, following least privilege. What should the Shared VPC Admin do?",
+      "options_es": [
+        "Conceder compute.networkUser solo en esa subred del host",
+        "Conceder compute.networkAdmin en el proyecto host al equipo",
+        "Conceder compute.xpnAdmin al equipo a nivel de carpeta",
+        "Conceder compute.networkUser en todo el proyecto host"
+      ],
+      "options_en": [
+        "Grant compute.networkUser on that single subnet only",
+        "Grant compute.networkAdmin on the host project to the team",
+        "Grant compute.xpnAdmin to the team at the folder level",
+        "Grant compute.networkUser on the whole host project"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con compute.networkUser concedido solo sobre las subredes elegidas, el administrador del proyecto de servicio queda limitado a ellas. A nivel de proyecto daría acceso a todas.",
+      "explanation_en": "With compute.networkUser granted only on the selected subnets, the service project admin is limited to them. At project level it would cover every subnet.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/vpc/docs/shared-vpc)"
+    },
+    {
+      "id": "q230803001",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo cambia en su archivo de configuración el tamaño de un recurso que ya desplegó y ejecuta terraform apply. ¿Qué hace Terraform con ese recurso?",
+      "question_en": "A team changes the size of an already deployed resource in its configuration file and runs terraform apply. What does Terraform do with that resource?",
+      "options_es": [
+        "Crea un segundo recurso con la configuración nueva",
+        "Lo deja intacto porque ya aparece en el estado",
+        "Rechaza el cambio hasta que se borre el estado local",
+        "Lo actualiza para que coincida con la configuración"
+      ],
+      "options_en": [
+        "It creates a second resource using the new configuration",
+        "It leaves it alone because the state already lists it",
+        "It refuses the change until the local state is deleted",
+        "It updates the resource to match the configuration file"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si un recurso existe en el estado pero su configuración difiere de la del archivo, Terraform lo actualiza para igualarlo. Dejarlo intacto solo ocurre cuando ya coinciden.",
+      "explanation_en": "When a resource exists in the state but differs from the configuration file, Terraform updates it to match. It is left unchanged only when both already agree.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/docs/terraform/terraform-overview)"
+    },
+    {
+      "id": "q230803002",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo pregunta dónde se ejecutan los comandos de Terraform cuando despliega con Infrastructure Manager y qué pasa con ese entorno después. ¿Cuál es la respuesta?",
+      "question_en": "A team asks where the Terraform commands run when it deploys with Infrastructure Manager and what happens to that environment afterwards. What is the answer?",
+      "options_es": [
+        "En un entorno efímero de Cloud Build que luego se descarta",
+        "En una VM de Compute Engine reservada para cada equipo",
+        "En un clúster de GKE permanente que gestiona el proyecto",
+        "En el equipo local de quien crea el despliegue desde la terminal"
+      ],
+      "options_en": [
+        "In an ephemeral Cloud Build environment that is then discarded",
+        "On a Compute Engine VM that stays dedicated to the team",
+        "In a permanent GKE cluster that the project keeps running",
+        "On the local machine of whoever creates the deployment from the CLI"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Infra Manager ejecuta Terraform en un entorno efímero de Cloud Build y lo descarta al terminar. No usa VMs ni clústeres propios del equipo.",
+      "explanation_en": "Infra Manager runs Terraform in an ephemeral Cloud Build environment and discards it afterwards. It does not use VMs or clusters owned by the team.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/infrastructure-manager/docs/overview)"
+    },
+    {
+      "id": "q230803003",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo quiere que Infrastructure Manager también despliegue las nuevas versiones de su aplicación sobre los recursos creados. ¿Qué debería hacer?",
+      "question_en": "A team wants Infrastructure Manager to also roll out new versions of its application onto the resources it created. What should it do?",
+      "options_es": [
+        "Pasar la imagen de la app como input value en el despliegue",
+        "Usar otro producto como Cloud Deploy para desplegar la app",
+        "Añadir un segundo despliegue de Infra Manager por cada versión",
+        "Activar la gestión de aplicaciones en cada revisión"
+      ],
+      "options_en": [
+        "Pass the app image as an input value in the deployment",
+        "Use a different product, like Cloud Deploy, for the app",
+        "Create a second Infra Manager deployment for each version",
+        "Turn on application management in each revision"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Infra Manager gestiona la infraestructura, no el despliegue de aplicaciones; para eso se recomiendan productos como Cloud Build o Cloud Deploy.",
+      "explanation_en": "Infra Manager manages infrastructure, not application deployment; products such as Cloud Build or Cloud Deploy are suggested for that.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/infrastructure-manager/docs/overview)"
+    },
+    {
+      "id": "q230803004",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo usa la misma configuración de Terraform para desarrollo y producción, pero algunos valores cambian. ¿Cómo lo resuelve en Infrastructure Manager sin tocar el código fuente?",
+      "question_en": "A team uses the same Terraform configuration for development and production, but some values differ. How does it handle this in Infrastructure Manager without touching the source code?",
+      "options_es": [
+        "Copiando la configuración y editando cada copia a mano",
+        "Dando input values al crear o actualizar el despliegue",
+        "Creando un módulo distinto para cada entorno del proyecto",
+        "Cambiando los valores en el archivo de estado de cada uno"
+      ],
+      "options_en": [
+        "Copying the whole configuration and editing each copy by hand",
+        "Passing input values when creating or updating a deployment",
+        "Writing a separate module for each environment you manage",
+        "Changing the values inside the state file of each deployment"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las variables de Terraform se llaman input values en Infra Manager y se pasan al crear, actualizar o previsualizar un despliegue, reutilizando la misma configuración.",
+      "explanation_en": "Terraform variables are called input values in Infra Manager and are passed when creating, updating or previewing a deployment, reusing the same configuration.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/infrastructure-manager/docs/overview)"
+    },
+    {
+      "id": "q230803005",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Tras varias actualizaciones, un equipo quiere auditar qué se aplicó en una revisión de Infrastructure Manager. ¿Qué información guarda Infra Manager por cada revisión?",
+      "question_en": "After several updates, a team wants to audit what was applied in an Infrastructure Manager revision. What does Infra Manager store for each revision?",
+      "options_es": [
+        "Logs, configuración usada, recursos creados y archivo de estado",
+        "La configuración usada y una estimación del coste de los recursos",
+        "Los logs y un resumen de las métricas de uso de cada recurso",
+        "El archivo de estado y las credenciales de quien lanzó la revisión"
+      ],
+      "options_en": [
+        "Logs, configuration, created resources and the state file",
+        "The configuration used and a cost estimate of the resources",
+        "Logs and a summary of the usage metrics of each resource",
+        "The state file and the credentials of whoever ran the revision"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cada revisión conserva los logs, la configuración, la lista de recursos creados y el archivo de estado. No se guardan costes ni credenciales.",
+      "explanation_en": "Each revision keeps the logs, the configuration, the list of created resources and the state file. Costs and credentials are not stored.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/infrastructure-manager/docs/overview)"
+    },
+    {
+      "id": "q230803006",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un despliegue de Infrastructure Manager falla por un corte de red intermitente durante terraform init. ¿Qué hará Infra Manager?",
+      "question_en": "An Infrastructure Manager deployment fails because of an intermittent network outage during terraform init. What will Infra Manager do?",
+      "options_es": [
+        "Destruirá los recursos creados y marcará el despliegue como fallido",
+        "Reintentará init o apply, aunque solo un número limitado de veces",
+        "Reintentará sin parar hasta que la red vuelva a responder",
+        "Esperará a que alguien relance a mano el trabajo de Cloud Build"
+      ],
+      "options_en": [
+        "It will delete the created resources and mark the deployment failed",
+        "It will retry the operation, a limited number of times",
+        "It will keep retrying until the network works again",
+        "It will wait until someone restarts the Cloud Build job by hand"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En ciertos casos, como cortes de red intermitentes, Infra Manager reintenta init o apply automáticamente, pero un número limitado de veces.",
+      "explanation_en": "In certain cases, such as intermittent network outages, Infra Manager automatically retries init or apply, but only a limited number of times.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/infrastructure-manager/docs/overview)"
+    },
+    {
+      "id": "q230803007",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo aplicó un manifiesto de Config Connector y quiere saber si el recurso de Google Cloud ya está listo o si hay un error. ¿Dónde mira?",
+      "question_en": "A team applied a Config Connector manifest and wants to know whether the Google Cloud resource is ready or has an error. Where does it look?",
+      "options_es": [
+        "En spec.resourceID, que muestra el estado real del recurso",
+        "En metadata.annotations, donde se anota el último error",
+        "En metadata.labels, donde aparece la etiqueta managed-by-cnrm",
+        "En status.condition, mirando la condición ready y su Message"
+      ],
+      "options_en": [
+        "In spec.resourceID, which reflects the resource's current state",
+        "In metadata.annotations, where the last error is recorded",
+        "In metadata.labels, where the managed-by-cnrm label appears",
+        "In status.condition, via the ready condition and its Message"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Config Connector usa la condición ready de status.condition para indicar que el recurso está listo y para mostrar mensajes de error o información mediante Message y Reason.",
+      "explanation_en": "Config Connector uses the ready condition in status.condition to signal that a resource is ready and to show errors or information through Message and Reason.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/config-connector/docs/concepts/resources)"
+    },
+    {
+      "id": "q230803008",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo quiere que un bucket gestionado con Config Connector acabe en el proyecto de producción y no en el de pruebas. ¿Qué determina el proyecto?",
+      "question_en": "A team wants a bucket managed with Config Connector to end up in the production project rather than the test one. What determines the project?",
+      "options_es": [
+        "La etiqueta managed-by-cnrm que añade el controlador",
+        "El valor del campo metadata.name del manifiesto aplicado",
+        "El namespace donde se crea el recurso de Config Connector",
+        "El nombre del clúster de Kubernetes que aplica el manifiesto"
+      ],
+      "options_en": [
+        "The managed-by-cnrm label that the controller adds",
+        "The value of the metadata.name field of the applied manifest",
+        "The namespace where the Config Connector resource is made",
+        "The name of the Kubernetes cluster applying the manifest"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El namespace en el que creas el recurso de Config Connector determina el proyecto que contiene el recurso de Google Cloud. El nombre solo define el nombre del recurso.",
+      "explanation_en": "The namespace in which you create the Config Connector resource determines the project that holds the Google Cloud resource. The name only sets the resource's name.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/config-connector/docs/concepts/resources)"
+    },
+    {
+      "id": "q230803009",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo define en Terraform el bucket de Cloud Storage que guarda su estado. Quiere impedir que un apply elimine el bucket mientras contiene objetos de estado, y no solo poder recuperar versiones. ¿Qué atributo configura?",
+      "question_en": "A team defines in Terraform the Cloud Storage bucket that holds its state. It wants to stop an apply from deleting the bucket while it contains state objects, not just to be able to recover versions. Which setting does it configure?",
+      "options_es": [
+        "uniform_bucket_level_access = true, para gestionar el acceso con IAM en vez de ACLs",
+        "public_access_prevention = enforced, para impedir la exposición pública",
+        "versioning habilitado, para conservar versiones anteriores del estado",
+        "force_destroy = false, para no eliminar el bucket si tiene objetos dentro"
+      ],
+      "options_en": [
+        "uniform_bucket_level_access = true, to manage access through IAM instead of ACLs",
+        "public_access_prevention = enforced, to block any public exposure",
+        "versioning enabled, to keep earlier versions of the state",
+        "force_destroy = false, to avoid deleting the bucket while it holds objects"
+      ],
+      "correct_index": 3,
+      "explanation_es": "force_destroy en false impide borrar el bucket si contiene objetos, protegiendo el estado. Los otros ajustes controlan acceso público, IAM y versiones, no el borrado.",
+      "explanation_en": "Setting force_destroy to false prevents deleting the bucket if it has objects, protecting the state. The other settings control public access, IAM and versions, not deletion.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/docs/terraform/resource-management/store-state)"
+    },
+    {
+      "id": "q230803010",
+      "type": "multiple_choice",
+      "skill_id": "sk230803",
+      "question_es": "Un equipo sigue el tutorial para guardar el estado en Cloud Storage. Ejecuta terraform init por primera vez, cuando el bucket aún no existe. ¿Qué backend inicializa Terraform?",
+      "question_en": "A team follows the tutorial to store state in Cloud Storage. It runs terraform init for the first time, before the bucket exists. Which backend does Terraform initialize?",
+      "options_es": [
+        "Uno remoto en Cloud Storage, creando el bucket sobre la marcha",
+        "Uno remoto temporal en Cloud Shell hasta que se cree el bucket",
+        "Ninguno, y el comando termina con un error por no hallar el backend",
+        "Uno local, con el estado en el sistema de archivos de la máquina"
+      ],
+      "options_en": [
+        "A remote one in Cloud Storage, creating the bucket on the fly",
+        "A temporary remote one in Cloud Shell until the bucket exists",
+        "None, and the command ends with an error about a missing backend",
+        "A local backend that stores the state in the local file system"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Como el bucket aún no existe, Terraform inicializa un backend local; después el apply crea el bucket y el estado se migra.",
+      "explanation_en": "Since the bucket does not exist yet, Terraform initializes a local backend; the apply later creates the bucket and the state is migrated.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/docs/terraform/resource-management/store-state)"
+    },
+    {
+      "id": "q230804001",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Un equipo crea un repositorio remoto que hace de proxy de Docker Hub. Un build pide una versión de imagen por primera vez, ¿qué ocurre?",
+      "question_en": "A team creates a remote repository that proxies Docker Hub. A build requests an image version for the first time. What happens?",
+      "options_es": [
+        "Devuelve un error, porque el repositorio remoto empieza vacío",
+        "Redirige al cliente a Docker Hub sin guardar nada localmente",
+        "Descarga la versión desde Docker Hub y guarda una copia en caché",
+        "Rechaza la petición hasta que un administrador suba la imagen a mano"
+      ],
+      "options_en": [
+        "It returns an error, because a remote repository starts empty",
+        "It redirects the client to Docker Hub without storing anything",
+        "It downloads the version from Docker Hub and keeps a cached copy",
+        "It rejects the request until an administrator uploads the image by hand"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La primera petición de una versión hace que el repositorio remoto la descargue del origen y la cachee; las siguientes se sirven desde esa copia. No hace falta subir nada a mano.",
+      "explanation_en": "The first request for a version makes the remote repository fetch it from upstream and cache it; later requests are served from that copy. Nothing needs to be uploaded by hand.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804002",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Una política de cumplimiento prohíbe cachear dependencias de terceros y exige poder auditar por completo el origen. Según la documentación actual (modo en Preview), ¿qué modo de repositorio encaja?",
+      "question_en": "A compliance policy forbids caching third-party dependencies and requires full auditability of the upstream source. According to the current documentation (a Preview mode), which repository mode fits?",
+      "options_es": [
+        "Un repositorio estándar, donde se suben a mano los paquetes públicos",
+        "Un repositorio remoto, que guarda en caché cada versión pedida",
+        "Un repositorio connector, que actúa de proxy sin cachear artefactos",
+        "Un repositorio virtual, que sirve copias guardadas de los orígenes"
+      ],
+      "options_en": [
+        "A standard repository, where public packages are uploaded by hand",
+        "A remote repository, which caches every version requested",
+        "A connector repository, which proxies upstream without caching",
+        "A virtual repository, which serves stored copies of the sources"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los repositorios connector hacen de proxy pero no cachean, así que todas las peticiones las atiende el origen y queda auditable. El remoto sí guarda copias.",
+      "explanation_en": "Connector repositories proxy requests without caching, so the upstream handles everything and stays fully auditable. A remote repository does keep copies.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804003",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Un equipo agrupa en un repositorio virtual su repositorio estándar de paquetes privados y un repositorio remoto que cachea un índice público. Para mitigar ataques de dependency confusion, ¿qué debería configurar?",
+      "question_en": "A team groups its standard repository of private packages and a remote repository caching a public index behind a virtual repository. To mitigate dependency confusion attacks, what should they configure?",
+      "options_es": [
+        "Dar a ambos repositorios el mismo nivel y dejar que gane la versión más reciente",
+        "Poner el repositorio remoto primero para que los paquetes públicos tengan prioridad",
+        "Priorizar el repositorio de paquetes privados sobre el remoto",
+        "Publicar los paquetes privados en el índice público"
+      ],
+      "options_en": [
+        "Give both repositories equal priority and let the newest version win",
+        "Put the remote repository first so public packages take precedence",
+        "Prioritize the private-package repository over the remote one",
+        "Publish the private packages to the public index as well"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La política upstream del repositorio virtual permite ordenar los orígenes; si los paquetes privados van antes, un paquete público homónimo no los suplanta.",
+      "explanation_en": "The virtual repository's upstream policy orders its sources; with private packages first, a same-named public package cannot replace them.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804004",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Una versión de imagen cumple los criterios de una política de borrado y también los de una política de conservación en el mismo repositorio. ¿Qué ocurre con ella?",
+      "question_en": "An image version matches the criteria of both a delete policy and a keep policy in the same repository. What happens to it?",
+      "options_es": [
+        "Se conserva, porque la política de conservación tiene prioridad",
+        "Se elimina, porque Artifact Registry evalúa antes la política de borrado",
+        "Se elimina únicamente si además la versión carece de etiquetas",
+        "Se rechaza la configuración hasta resolver el conflicto a mano"
+      ],
+      "options_en": [
+        "It is kept, because the keep policy wins over the delete policy",
+        "It is deleted, because Artifact Registry evaluates delete policies first",
+        "It is deleted only if the version also lacks tags",
+        "The configuration is rejected until the conflict is resolved by hand"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cuando coinciden ambas, Artifact Registry aplica la política de conservación, no la de borrado.",
+      "explanation_en": "When both match, Artifact Registry applies the keep policy, not the delete policy.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804005",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Una carga de trabajo de GKE quiere usar image streaming, pero sus imágenes están en un repositorio de una región distinta a la del clúster. ¿Qué debería hacer el equipo?",
+      "question_en": "A GKE workload wants to use image streaming, but its images sit in a repository in a different region from the cluster. What should the team do?",
+      "options_es": [
+        "Convertir el repositorio en uno virtual con prioridad alta",
+        "Dar el rol Reader a la cuenta de servicio de los nodos",
+        "Usar un repositorio de la misma región o de su multirregión",
+        "Mover las imágenes a un repositorio con claves CMEK activadas"
+      ],
+      "options_en": [
+        "Turn the repository into a virtual one with a high priority",
+        "Grant the Reader role to the node service account",
+        "Use a repository in the same region or its multi-region",
+        "Move the images to a repository protected with CMEK keys"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Image streaming solo funciona si las imágenes están en la misma región que la carga o en la multirregión correspondiente. Ni los roles ni CMEK cambian eso.",
+      "explanation_en": "Image streaming only works when the images are in the workload's region or its corresponding multi-region. Roles and CMEK do not change that.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804006",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Una organización añade una restricción de resource locations a su política de organización, pero ya tiene repositorios en ubicaciones no permitidas. ¿Qué debe hacer el equipo con ellos?",
+      "question_en": "An organization adds a resource locations constraint to its organization policy, but it already has repositories in disallowed locations. What must the team do with them?",
+      "options_es": [
+        "Esperar a que Artifact Registry migre los repositorios existentes",
+        "Mover los artefactos a una ubicación permitida y borrar el antiguo",
+        "Nada: la restricción bloquea y elimina los repositorios incumplidores",
+        "Recrear cada repositorio con el mismo nombre en la misma ubicación"
+      ],
+      "options_en": [
+        "Wait for Artifact Registry to migrate the existing repositories itself",
+        "Move the artifacts to a compliant location and delete the old one",
+        "Nothing: the constraint blocks and removes every noncompliant repository",
+        "Recreate each repository under the same name in the same location"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La restricción solo impide crear repositorios en ubicaciones no permitidas; los existentes los traslada el propio equipo y luego borra el antiguo.",
+      "explanation_en": "The constraint only stops new repositories in disallowed locations; the team itself must move the existing artifacts and then delete the old repository.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/repositories)"
+    },
+    {
+      "id": "q230804007",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Un administrador concede un rol a un grupo sobre un repositorio virtual cuyo upstream incluye un repositorio con permisos más restrictivos para ese grupo. ¿Qué efecto tiene?",
+      "question_en": "An administrator grants a role to a group on a virtual repository whose upstream includes a repository with stricter permissions for that group. What is the effect?",
+      "options_es": [
+        "El grupo conserva solo los permisos propios de cada repositorio upstream",
+        "El rol solo se aplica a los upstream de tipo remoto, no a los estándar",
+        "El rol aplica a todos los upstream, sin importar sus permisos propios",
+        "Se ignora el rol hasta que se repita la concesión en cada upstream"
+      ],
+      "options_en": [
+        "The group only keeps the permissions set on each upstream repository",
+        "The role applies only to the upstream repositories of the remote type",
+        "It reaches all upstream repositories despite their own permissions",
+        "The role is ignored until it is granted again on each upstream one"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un rol concedido en un repositorio virtual se extiende a todos sus upstream, aunque estos tengan permisos individuales más estrictos. Conviene tenerlo en cuenta al conceder acceso.",
+      "explanation_en": "A role granted on a virtual repository extends to all its upstream repositories even if their own permissions are stricter, so grant it with care.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/access-control)"
+    },
+    {
+      "id": "q230804008",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Un equipo quiere que cualquier persona de internet descargue sus paquetes sin autenticarse. ¿Cómo debe configurar el repositorio?",
+      "question_en": "A team wants anyone on the internet to download its packages without authenticating. How should it configure the repository?",
+      "options_es": [
+        "Conceder el rol Writer a allUsers para que todos puedan descargar paquetes",
+        "Asignar el rol básico Viewer a todos los miembros del proyecto",
+        "Compartir una clave de cuenta de servicio en la documentación pública",
+        "Conceder el rol Reader al principal allUsers en el repositorio"
+      ],
+      "options_en": [
+        "Grant the Writer role to allUsers so everyone can download packages",
+        "Assign the basic Viewer role to every member of the project team",
+        "Share a service account key in the public project documentation",
+        "Grant the Reader role to the allUsers principal on the repository"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El acceso público de solo lectura se logra dando Artifact Registry Reader a allUsers. Writer daría permisos de escritura, y compartir claves es un riesgo de seguridad.",
+      "explanation_en": "Public read-only access comes from granting Artifact Registry Reader to allUsers. Writer would allow uploads, and sharing keys is a security risk.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/access-control)"
+    },
+    {
+      "id": "q230804009",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Una VM de Compute Engine usa la cuenta de servicio predeterminada (con rol Editor) y los ámbitos de acceso predeterminados. Falla al hacer push de una imagen a un repositorio del mismo proyecto. ¿Por qué?",
+      "question_en": "A Compute Engine VM uses the default service account (with the Editor role) and the default access scopes. It fails to push an image to a repository in the same project. Why?",
+      "options_es": [
+        "Las VM no pueden empujar imágenes a repositorios del mismo proyecto",
+        "El rol Editor no incluye ningún permiso sobre repositorios de Docker",
+        "El ámbito de acceso de la VM es de solo lectura y limita a descargar",
+        "La cuenta predeterminada solo puede usarse con repositorios virtuales"
+      ],
+      "options_en": [
+        "VMs cannot push images to repositories in their own project",
+        "The Editor role has no permissions on Docker repositories",
+        "The VM's read-only storage access scope limits it to downloads",
+        "The default service account only works with virtual repositories"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El ámbito de acceso de solo lectura de storage limita a la cuenta a descargar, aunque Editor permita escribir. Hay que parar la VM y cambiar el ámbito (por ejemplo a storage-rw).",
+      "explanation_en": "The read-only storage access scope restricts the account to downloads even though Editor allows writes. Stop the VM and change the scope (for example to storage-rw).",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/access-control)"
+    },
+    {
+      "id": "q230804010",
+      "type": "multiple_choice",
+      "skill_id": "sk230804",
+      "question_es": "Un servicio de Cloud Run debe descargar imágenes de un repositorio que está en otro proyecto. En el proyecto del repositorio, ¿a quién hay que conceder el rol necesario?",
+      "question_en": "A Cloud Run service must pull images from a repository in another project. In the repository's project, who needs to be granted the required role?",
+      "options_es": [
+        "El Cloud Run Service Agent del servicio que hace la descarga",
+        "El usuario que desplegó el servicio en el otro proyecto",
+        "La cuenta de servicio de App Engine del proyecto del repositorio",
+        "La cuenta de servicio heredada de Cloud Build del proyecto del repositorio"
+      ],
+      "options_en": [
+        "The Cloud Run Service Agent of the service doing the pull",
+        "The user who deployed the service in the other project",
+        "The App Engine service account of the repository's project",
+        "The legacy Cloud Build service account of the repository's project"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Para acceder entre proyectos hay que dar el rol, en el proyecto con Artifact Registry, al Cloud Run Service Agent. Las otras identidades no son las que descargan.",
+      "explanation_en": "For cross-project access, the role must be granted in the Artifact Registry project to the Cloud Run Service Agent. The other identities are not the ones pulling.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/artifact-registry/docs/access-control)"
+    }
+  ]
+}

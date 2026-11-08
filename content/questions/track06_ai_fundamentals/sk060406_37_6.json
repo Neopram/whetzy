@@ -1,0 +1,230 @@
+{
+  "questions": [
+    {
+      "id": "q060406001",
+      "skill_id": "sk060406",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué hay que tener presente sobre las probabilidades que devuelve `predict_proba` en un clasificador Naive Bayes?",
+      "question_en": "What should you keep in mind about the probabilities returned by `predict_proba` in a naive Bayes classifier?",
+      "options_es": [
+        "No conviene tomarlas demasiado en serio: Naive Bayes es un buen clasificador pero un mal estimador",
+        "Son posteriores exactas, porque el teorema de Bayes se aplica sin ninguna aproximación sobre los datos",
+        "Solo son fiables después de equilibrar el conjunto de entrenamiento entre todas las clases",
+        "Están calibradas por el suavizado de Laplace, así que cada valor se lee como frecuencia real de clase"
+      ],
+      "options_en": [
+        "They should not be taken too seriously: naive Bayes is a decent classifier but a bad estimator",
+        "They are exact posteriors, because Bayes' theorem is applied without any approximation to the data",
+        "They are trustworthy only after the training set has been balanced across every one of the classes",
+        "They are calibrated by Laplace smoothing, so each value can be read as a true class frequency"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La documentación advierte de que Naive Bayes clasifica bien pero estima mal, así que la clase predicha suele ser útil y el valor numérico de la probabilidad no hay que tomarlo demasiado en serio.",
+      "explanation_en": "The documentation warns that naive Bayes classifies well but estimates poorly, so the predicted class is usually useful while the numeric probability should not be taken too seriously.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060406002",
+      "skill_id": "sk060406",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Entrenas un clasificador de texto con un conjunto muy desequilibrado. ¿Qué variante de scikit-learn adapta el Naive Bayes multinomial a ese caso?",
+      "question_en": "You train a text classifier on a heavily imbalanced data set. Which scikit-learn variant adapts multinomial naive Bayes to that case?",
+      "options_es": [
+        "`BernoulliNB`, que convierte cada atributo en presencia o ausencia",
+        "`GaussianNB`, que ajusta una normal a cada atributo continuo",
+        "`ComplementNB`, que usa estadísticas del complemento de cada clase",
+        "`CategoricalNB`, que modela cada atributo con su propia distribución"
+      ],
+      "options_en": [
+        "`BernoulliNB`, which turns each feature into presence or absence",
+        "`GaussianNB`, which fits a normal distribution to each continuous feature",
+        "`ComplementNB`, which uses statistics from the complement of each class",
+        "`CategoricalNB`, which models each feature with its own distribution"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`ComplementNB` es una adaptación del Naive Bayes multinomial pensada para conjuntos desequilibrados: calcula los pesos con lo que ocurre fuera de cada clase, y sus estimaciones resultan más estables.",
+      "explanation_en": "`ComplementNB` is an adaptation of multinomial naive Bayes meant for imbalanced sets: it computes weights from what happens outside each class, and its estimates turn out more stable.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060406003",
+      "skill_id": "sk060406",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una palabra que señala la clase \"y\" no aparece en el documento. ¿Cómo trata esa ausencia `BernoulliNB` y cómo `MultinomialNB`?",
+      "question_en": "A word that signals class y does not appear in the document. How do `BernoulliNB` and `MultinomialNB` treat that absence?",
+      "options_es": [
+        "Ambos la penalizan por igual, ya que una palabra ausente aporta un conteo cero al producto",
+        "`MultinomialNB` la penaliza de forma explícita; `BernoulliNB` ignora cualquier atributo que esté ausente",
+        "`BernoulliNB` la penaliza de forma explícita; `MultinomialNB` ignora un atributo que no aparece en ella",
+        "Ninguno la usa, porque ambos descartan las palabras ausentes antes de estimar las probabilidades"
+      ],
+      "options_en": [
+        "Both penalize it equally, since an absent word contributes a zero count to the final product",
+        "`MultinomialNB` penalizes it explicitly, while `BernoulliNB` ignores any feature that is absent",
+        "`BernoulliNB` penalizes it explicitly; `MultinomialNB` ignores a feature that does not occur",
+        "Neither uses it, because both drop absent words before estimating the per-class probabilities"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La regla de Bernoulli incluye el término `1 - P(x_i = 1 | y)` cuando el atributo vale 0, de modo que la ausencia de un indicador de clase resta evidencia. La multinomial solo cuenta lo que aparece.",
+      "explanation_en": "The Bernoulli rule includes the term `1 - P(x_i = 1 | y)` when the feature is 0, so the absence of a class indicator subtracts evidence. The multinomial rule only counts what appears.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060406004",
+      "skill_id": "sk060406",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un atributo tiene las categorías «rojo», «verde» y «azul» guardadas como cadenas. ¿Qué necesita `CategoricalNB` antes de ajustar?",
+      "question_en": "A feature has the categories \"red\", \"green\" and \"blue\" stored as strings. What does `CategoricalNB` need before fitting?",
+      "options_es": [
+        "Columnas one-hot escaladas a media cero y varianza uno para cada categoría",
+        "Las cadenas tal cual, pues el modelo construye su propia tabla de categorías por clase",
+        "Códigos enteros de 0 a n_i - 1 por atributo, por ejemplo con `OrdinalEncoder`",
+        "Las frecuencias de cada categoría sustituidas por su logaritmo para evitar desbordes"
+      ],
+      "options_en": [
+        "One-hot columns scaled to zero mean and unit variance for each category",
+        "The strings as they are, since the model builds its own category table per class",
+        "Integer codes 0 to n_i - 1 for each feature, for instance from `OrdinalEncoder`",
+        "Category frequencies replaced by their logarithm to avoid numerical underflow"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`CategoricalNB` espera que cada categoría de cada atributo esté representada por un número entero hasta n_i - 1, donde n_i es el número de categorías disponibles; `OrdinalEncoder` sirve para ello.",
+      "explanation_en": "`CategoricalNB` expects every category of each feature to be represented by an integer up to n_i - 1, where n_i is the number of available categories; `OrdinalEncoder` does the job.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q060406005",
+      "skill_id": "sk060406",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: para elegir la clase más probable, Naive Bayes puede ignorar P(x_1, ..., x_n), porque es la misma para todas las clases.",
+      "question_en": "True or false: to choose the most probable class, naive Bayes can ignore P(x_1, ..., x_n), because it is the same for every class.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Dado el vector de entrada, el denominador es constante, así que la posterior es proporcional a P(y) por el producto de P(x_i | y) y basta con el argmax de ese producto.",
+      "explanation_en": "Given the input, the denominator is constant, so the posterior is proportional to P(y) times the product of P(x_i | y) and the argmax of that product is enough.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q060406006",
+      "skill_id": "sk060406",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Fijar α = 1 en el suavizado de `MultinomialNB` se llama suavizado de ___.",
+      "question_en": "Setting α = 1 in the smoothing of `MultinomialNB` is called ___ smoothing.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Laplace",
+      "correct_answer_en": "Laplace",
+      "explanation_es": "Con α = 1 se habla de suavizado de Laplace; con otros valores de α, de Lidstone. Evita probabilidades cero para atributos no vistos en una clase.",
+      "explanation_en": "With α = 1 it is called Laplace smoothing; with other values of α, Lidstone smoothing. It avoids zero probabilities for features unseen in a class.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q060406007",
+      "skill_id": "sk060406",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "Un atributo categórico tiene n_i = 3 categorías. En la clase c hay N_c = 5 muestras y la categoría t aparece 2 veces. ¿Qué imprime el programa, que aplica la fórmula de `CategoricalNB` con α = 1?\n\n```python\nn_i, N_c, N_tic, alpha = 3, 5, 2, 1\nprint(round((N_tic + alpha) / (N_c + alpha * n_i), 3))\n```",
+      "question_en": "A categorical feature has n_i = 3 categories. In class c there are N_c = 5 samples and category t appears 2 times. What does the program print, which applies the `CategoricalNB` formula with α = 1?\n\n```python\nn_i, N_c, N_tic, alpha = 3, 5, 2, 1\nprint(round((N_tic + alpha) / (N_c + alpha * n_i), 3))\n```",
+      "options_es": [
+        "0.4",
+        "0.375",
+        "0.5",
+        "0.333"
+      ],
+      "options_en": [
+        "0.4",
+        "0.375",
+        "0.5",
+        "0.333"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La fórmula es (N_tic + α) / (N_c + α n_i) = (2 + 1) / (5 + 3) = 0.375. Sin suavizado habría salido 0.4.",
+      "explanation_en": "The formula is (N_tic + α) / (N_c + α n_i) = (2 + 1) / (5 + 3) = 0.375. Without smoothing it would have been 0.4.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 35000
+    },
+    {
+      "id": "q060406ex001",
+      "skill_id": "sk060406",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Los priors ya son frecuencias relativas: 0.4 para spam y 0.6 para ham. El programa puntúa cada clase con P(y) por el producto de P(x_i | y) y elige la mayor. Completa la verosimilitud que falta para que la puntuación de ham sea 0.036.\n\n```python\nprior = {\"spam\": 0.4, \"ham\": 0.6}\nlikes = {\"spam\": [0.5, 0.2], \"ham\": [0.1, ___]}\nscore = {}\nfor c in prior:\n    s = prior[c]\n    for p in likes[c]:\n        s *= p\n    score[c] = s\nprint(max(score, key=score.get), round(score[\"spam\"], 3), round(score[\"ham\"], 3))\n```",
+      "question_en": "The priors are already relative frequencies: 0.4 for spam and 0.6 for ham. The program scores each class as P(y) times the product of P(x_i | y) and picks the highest. Fill in the missing likelihood so that ham's score is 0.036.\n\n```python\nprior = {\"spam\": 0.4, \"ham\": 0.6}\nlikes = {\"spam\": [0.5, 0.2], \"ham\": [0.1, ___]}\nscore = {}\nfor c in prior:\n    s = prior[c]\n    for p in likes[c]:\n        s *= p\n    score[c] = s\nprint(max(score, key=score.get), round(score[\"spam\"], 3), round(score[\"ham\"], 3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "spam 0.04 0.036",
+      "correct_answer_en": "spam 0.04 0.036",
+      "explanation_es": "Puntuación de ham: 0.6·0.1·p = 0.036, luego p = 0.6. La de spam es 0.4·0.5·0.2 = 0.04, que supera a 0.036: gana spam.",
+      "explanation_en": "Ham's score: 0.6·0.1·p = 0.036, so p = 0.6. Spam's is 0.4·0.5·0.2 = 0.04, which beats 0.036: spam wins.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060406ex002",
+      "skill_id": "sk060406",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Una clase tiene conteos de palabras [3, 1, 0] en un vocabulario de 3. Con suavizado de Lidstone, la tercera palabra (nunca vista) debe recibir probabilidad 0.091. Completa α.\n\n```python\ncounts = [3, 1, 0]\nalpha = ___\ntheta = (counts[2] + alpha) / (sum(counts) + alpha * len(counts))\nprint(round(theta, 3))\n```",
+      "question_en": "A class has word counts [3, 1, 0] over a vocabulary of 3. With Lidstone smoothing, the third word (never seen) must get probability 0.091. Fill in α.\n\n```python\ncounts = [3, 1, 0]\nalpha = ___\ntheta = (counts[2] + alpha) / (sum(counts) + alpha * len(counts))\nprint(round(theta, 3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.091",
+      "correct_answer_en": "0.091",
+      "explanation_es": "(0 + 0.5) / (4 + 0.5·3) = 0.5 / 5.5 ≈ 0.091. Con α = 1 saldría 1/7 ≈ 0.143; un α menor da menos masa a lo no visto.",
+      "explanation_en": "(0 + 0.5) / (4 + 0.5·3) = 0.5 / 5.5 ≈ 0.091. With α = 1 it would be 1/7 ≈ 0.143; a smaller α gives less mass to unseen features.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 45000
+    },
+    {
+      "id": "q060406ex003",
+      "skill_id": "sk060406",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "`GaussianNB` supone que P(x_i | y) es una normal con media μ_y y varianza σ²_y. Para una clase con μ = 1, la densidad en x = 3 es 0,104. Rellena la varianza (un número entero).\n\n```python\nimport math\n\nmu = 1\nx = 3\nvar = ___\ndensity = math.exp(-(x - mu) ** 2 / (2 * var)) / math.sqrt(2 * math.pi * var)\nprint(round(density, 3))\n```",
+      "question_en": "`GaussianNB` assumes P(x_i | y) is a normal distribution with mean μ_y and variance σ²_y. For a class with μ = 1, the density at x = 3 is 0.104. Fill in the variance (a whole number).\n\n```python\nimport math\n\nmu = 1\nx = 3\nvar = ___\ndensity = math.exp(-(x - mu) ** 2 / (2 * var)) / math.sqrt(2 * math.pi * var)\nprint(round(density, 3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.104",
+      "correct_answer_en": "0.104",
+      "explanation_es": "Con var = 2: exp(-4/4) / sqrt(4π) = 0,3679 / 3,5449 ≈ 0,104. La densidad de la normal en un punto depende a la vez de la distancia a la media y de la varianza.",
+      "explanation_en": "With var = 2: exp(-4/4) / sqrt(4π) = 0.3679 / 3.5449 ≈ 0.104. The normal density at a point depends on both the distance to the mean and the variance.",
+      "source": "scikit-learn User Guide, Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "expected_time_ms": 45000
+    }
+  ]
+}

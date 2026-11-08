@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190206001",
+      "skill_id": "sk190206",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline de CI debe comprobar un módulo reutilizable sin conectarse al backend remoto configurado. ¿Qué secuencia de comandos usas?",
+      "question_en": "A CI pipeline must check a reusable module without connecting to the configured remote backend. Which command sequence do you use?",
+      "options_es": [
+        "`terraform init -backend=false` y después `terraform validate`",
+        "`terraform plan -refresh=false` y después `terraform fmt`",
+        "`terraform validate` directamente, sin inicializar nada antes",
+        "`terraform apply -target=module.app` y después `terraform validate`"
+      ],
+      "options_en": [
+        "`terraform init -backend=false` and then `terraform validate`",
+        "`terraform plan -refresh=false` and then `terraform fmt`",
+        "`terraform validate` directly, with no initialization beforehand",
+        "`terraform apply -target=module.app` and then `terraform validate`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La validación necesita un directorio inicializado con proveedores y módulos instalados; `init -backend=false` lo prepara sin tocar el backend.",
+      "explanation_en": "Validation needs an initialized directory with providers and modules installed; `init -backend=false` prepares it without touching the backend.",
+      "source": "Terraform Documentation, validate (https://developer.hashicorp.com/terraform/cli/commands/validate)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190206002",
+      "skill_id": "sk190206",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres comprobar en un archivo de pruebas que el nombre calculado de un bucket es correcto, sin crear infraestructura real. ¿Qué pones en el bloque `run`?",
+      "question_en": "In a test file you want to check that a bucket's computed name is correct, without creating real infrastructure. What do you put in the `run` block?",
+      "options_es": [
+        "`command = apply`",
+        "`parallel = true`",
+        "`command = plan` en ese bloque `run`",
+        "`state_key = \"unit\"` para aislar el estado de la prueba"
+      ],
+      "options_en": [
+        "`command = apply`",
+        "`parallel = true`",
+        "`command = plan` in that `run` block",
+        "`state_key = \"unit\"` to isolate the state of the test"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `command = plan` el bloque no crea recursos y sirve para validar lógica, como una prueba unitaria. El valor por omisión, `apply`, sí crea infraestructura de prueba.",
+      "explanation_en": "With `command = plan` the block creates no resources and is useful for checking logic, like a unit test. The default, `apply`, does create test infrastructure.",
+      "source": "Terraform Documentation, tests (https://developer.hashicorp.com/terraform/language/tests)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190206003",
+      "skill_id": "sk190206",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un script de un editor lee la salida de `terraform validate -json`. ¿Qué campo del objeto principal resume si la configuración es válida?",
+      "question_en": "An editor integration script reads the output of `terraform validate -json`. Which field of the top-level object summarizes whether the configuration is valid?",
+      "options_es": [
+        "`format_version`, que vale `\"1.0\"` si todo está bien",
+        "`warning_count`, que es cero cuando no hay problemas",
+        "`snippet`, que aparece vacío cuando no hay errores en el código",
+        "`valid`, un booleano con el resultado global de la validación"
+      ],
+      "options_en": [
+        "`format_version`, which is `\"1.0\"` when all is well",
+        "`warning_count`, which is zero when there are no problems",
+        "`snippet`, which shows up empty when there are no errors in the code",
+        "`valid`, a boolean that sums up the overall result of the validation"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`valid` es un booleano que resume el resultado global: es falso si se detecta algún error. `format_version` solo indica la versión del formato de la salida.",
+      "explanation_en": "`valid` is a boolean summarizing the overall result: it is false if any error was detected. `format_version` only states the version of the output format.",
+      "source": "Terraform Documentation, validate (https://developer.hashicorp.com/terraform/cli/commands/validate)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190206004",
+      "skill_id": "sk190206",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "En CI está definida la variable de entorno `TF_VAR_bucket_prefix=\"ci\"`, y tu archivo `.tftest.hcl` tiene un bloque `variables { bucket_prefix = \"test\" }` a nivel de archivo. ¿Qué valor usará `terraform test`?",
+      "question_en": "In CI the environment variable `TF_VAR_bucket_prefix=\"ci\"` is set, and your `.tftest.hcl` file has a file-level `variables { bucket_prefix = \"test\" }` block. Which value will `terraform test` use?",
+      "options_es": [
+        "`ci`, porque las variables de entorno del runner se aplican por encima de lo escrito en el archivo",
+        "Ninguno: Terraform falla por definir la misma variable en dos sitios distintos del entorno",
+        "`test`, porque los valores del bloque `variables` del archivo tienen la prioridad más alta",
+        "El valor `default` de la declaración `variable`, ignorando tanto el entorno como el archivo"
+      ],
+      "options_en": [
+        "`ci`, because the runner's environment variables are applied above whatever the file says",
+        "Neither: Terraform fails for defining the same variable in two different places of the environment",
+        "`test`, because values from the `variables` block of the test file have the highest precedence",
+        "The `default` value of the `variable` declaration, ignoring both the environment and the file"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las variables definidas en el archivo de pruebas pasan por encima de variables de entorno, archivos de variables y línea de comandos.",
+      "explanation_en": "Variables defined in the test file override environment variables, variable files and command-line input.",
+      "source": "Terraform Documentation, tests (https://developer.hashicorp.com/terraform/language/tests)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190206005",
+      "skill_id": "sk190206",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Tienes dos bloques `run`: `\"crear_red\"` y `\"crear_app\"`. El segundo necesita en su variable `network_id` el output `id` del primero. ¿Cómo lo expresas?",
+      "question_en": "You have two `run` blocks: `\"crear_red\"` and `\"crear_app\"`. The second needs the first one's `id` output in its `network_id` variable. How do you express it?",
+      "options_es": [
+        "Con `variables { network_id = var.crear_red.id }` en el bloque de nivel de archivo del fichero de pruebas",
+        "Con `variables { network_id = output.id }` en el bloque de nivel de archivo del fichero de pruebas",
+        "Con `state_key = \"crear_red\"` dentro del bloque `crear_app`, para compartir su estado",
+        "Con `variables { network_id = run.crear_red.id }` dentro del bloque `run` llamado `crear_app`"
+      ],
+      "options_en": [
+        "With `variables { network_id = var.crear_red.id }` in the file-level block of the test file",
+        "With `variables { network_id = output.id }` in the file-level block of the test file",
+        "With `state_key = \"crear_red\"` inside the `crear_app` block, to share its state",
+        "With `variables { network_id = run.crear_red.id }` inside the `run` block named `crear_app`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las variables de un bloque `run` pueden referirse a outputs de bloques anteriores con `run.<nombre>.<output>`. Las del nivel de archivo solo ven variables globales.",
+      "explanation_en": "Variables inside a `run` block can refer to earlier blocks' outputs via `run.<name>.<output>`. File-level variables can only see global ones.",
+      "source": "Terraform Documentation, tests (https://developer.hashicorp.com/terraform/language/tests)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190206006",
+      "skill_id": "sk190206",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`terraform validate` comprueba además que las APIs de los proveedores respondan y que el estado remoto sea accesible.",
+      "question_en": "`terraform validate` additionally confirms that provider APIs respond and that the remote state can be accessed.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: solo revisa la configuración local; los servicios externos, como el estado remoto o las APIs de proveedores, no se comprueban.",
+      "explanation_en": "False: it only reviews the local configuration; services outside it, like remote state or provider APIs, are not checked.",
+      "source": "Terraform Documentation, validate (https://developer.hashicorp.com/terraform/cli/commands/validate)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190206007",
+      "skill_id": "sk190206",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "En un paso de CI, `terraform fmt -check` termina con código distinto de cero y lista los archivos mal formateados cuando alguno no cumple el estilo canónico.",
+      "question_en": "In a CI step, `terraform fmt -check` exits with a non-zero code and lists the badly formatted files when any of them departs from the canonical style.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero: con `-check` el comando no reescribe archivos; informa los incumplimientos mediante el código de salida y la lista de nombres.",
+      "explanation_en": "True: with `-check` the command does not rewrite files; it reports violations through its exit code and the list of names.",
+      "source": "Terraform Documentation, fmt (https://developer.hashicorp.com/terraform/cli/commands/fmt)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190206008",
+      "skill_id": "sk190206",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para que `terraform fmt` procese también los subdirectorios del directorio actual, añades la opción ___.",
+      "question_en": "To make `terraform fmt` also process the subdirectories of the current directory, you add the option ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-recursive",
+      "correct_answer_en": "-recursive",
+      "explanation_es": "Sin esa opción solo se procesa el directorio indicado o el actual.",
+      "explanation_en": "Without that option only the given directory, or the current one, is processed.",
+      "source": "Terraform Documentation, fmt (https://developer.hashicorp.com/terraform/cli/commands/fmt)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190206009",
+      "skill_id": "sk190206",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Terraform descubre los archivos de prueba por su extensión: `.tftest.json` o ___.",
+      "question_en": "Terraform discovers test files by their extension: `.tftest.json` or ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": ".tftest.hcl",
+      "correct_answer_en": ".tftest.hcl",
+      "explanation_es": "Los archivos de prueba en HCL llevan la extensión `.tftest.hcl`, por ejemplo `valid_name.tftest.hcl`.",
+      "explanation_en": "HCL test files use the `.tftest.hcl` extension, for example `valid_name.tftest.hcl`.",
+      "source": "Terraform Documentation, tests (https://developer.hashicorp.com/terraform/language/tests)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190206010",
+      "skill_id": "sk190206",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "El bloque `test` activa la ejecución en paralelo, pero el bloque `run \"third\"` debe ejecutarse sin compañía. Completa el atributo que falta:\n\n```hcl\nrun \"third\" {\n  ___ = false\n}\n```",
+      "question_en": "The `test` block enables parallel execution, but the `run \"third\"` block must run on its own. Fill in the missing attribute:\n\n```hcl\nrun \"third\" {\n  ___ = false\n}\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "parallel",
+      "correct_answer_en": "parallel",
+      "explanation_es": "Un atributo `parallel = false` dentro de un `run` sustituye el valor global del bloque `test`.",
+      "explanation_en": "A `parallel = false` attribute inside a `run` overrides the global setting from the `test` block.",
+      "source": "Terraform Documentation, tests (https://developer.hashicorp.com/terraform/language/tests)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

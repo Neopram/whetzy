@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q230601001",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Un equipo quiere cambiar el ID de un proyecto ya en uso porque el nombre ya no encaja. ¿Qué debe esperar?",
+      "question_en": "A team wants to change the ID of a project already in use because the name no longer fits. What should they expect?",
+      "options_es": [
+        "El ID es permanente una vez creado el proyecto, así que no se puede cambiar después",
+        "Solo podrá cambiarlo mientras el proyecto no tenga ninguna API habilitada todavía",
+        "Podrá editarlo en cualquier momento desde los ajustes, igual que el nombre visible",
+        "Un administrador de la organización puede reasignarlo si antes mueve el proyecto de carpeta"
+      ],
+      "options_en": [
+        "The ID is permanent once the project is created, so it cannot be changed later",
+        "They can change it only while the project still has no APIs enabled in it",
+        "They can edit it at any time from the project settings, just like the display name",
+        "An organization administrator can reassign it after first moving the project to a folder"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El project ID se puede ajustar durante la creación, pero después es permanente. Lo que sí se puede editar en cualquier momento es el nombre visible.",
+      "explanation_en": "The project ID can be adjusted during creation but is permanent afterwards. Only the display name stays editable at any time.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/creating-managing-projects)"
+    },
+    {
+      "id": "q230601002",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Una ingeniera que creó varios proyectos dentro de la organización deja la empresa. ¿Qué pasa con esos proyectos?",
+      "question_en": "An engineer who created several projects inside the organization leaves the company. What happens to those projects?",
+      "options_es": [
+        "Siguen activos y seguros, porque son de la organización y no de quien los creó",
+        "Quedan suspendidos hasta que un administrador elija un nuevo propietario",
+        "Quedan bloqueados y solo se recuperan abriendo un caso de soporte de Google Cloud",
+        "Se transfieren automáticamente a su manager, que pasa a ser el nuevo propietario"
+      ],
+      "options_en": [
+        "They stay active and secure, because the organization owns them, not their creator",
+        "They are suspended until an administrator picks a new owner for each one",
+        "They are locked and can only be recovered by opening a Google Cloud support case",
+        "They are automatically transferred to her manager, who becomes the new project owner"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La jerarquía ata el ciclo de vida del proyecto a su padre, la organización, no al empleado. Por eso la salida de una persona no afecta al proyecto.",
+      "explanation_en": "The hierarchy binds a project's lifecycle to its parent, the organization, not to the employee. So a person leaving does not affect the project.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy)"
+    },
+    {
+      "id": "q230601003",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Un equipo quiere ver cómo afectaría una nueva organization policy a sus cargas de trabajo antes de aplicarla. ¿Qué le conviene hacer?",
+      "question_en": "A team wants to see how a new organization policy would affect their workloads before enforcing it. What should they do?",
+      "options_es": [
+        "Crearla ya con enforcement completo y revertirla si algo se rompe en producción",
+        "Aplicarla solo a un proyecto vacío, porque los demás no heredan su efecto",
+        "Definirla sin reglas, ya que una política sin reglas registra los incumplimientos",
+        "Usar dry-run, que registra las violaciones en audit logs sin denegar acciones"
+      ],
+      "options_en": [
+        "Enforce it fully right away and roll it back if something breaks in production",
+        "Apply it to an empty project only, since other resources won't inherit its effect",
+        "Create it with no rules, because a policy without rules logs the violations",
+        "Use dry-run mode, which audit-logs the violations without denying the actions"
+      ],
+      "correct_index": 3,
+      "explanation_es": "En dry-run la política se crea como las demás, pero las violaciones solo se anotan en los audit logs y no se deniega nada, así que sirve para medir el impacto.",
+      "explanation_en": "A dry-run policy is created like any other, but violations are only audit-logged and nothing is denied, so it measures impact safely.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/organization-policy/overview)"
+    },
+    {
+      "id": "q230601004",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Una empresa activa una organization policy que prohíbe una configuración en la que ya están varias VMs existentes. ¿Qué ocurre con esas VMs?",
+      "question_en": "A company enables an organization policy that forbids a setup several existing VMs already have. What happens to those VMs?",
+      "options_es": [
+        "Se detienen de inmediato para que su configuración cumpla la nueva restricción",
+        "Siguen funcionando, pero figuran como violación y se corrigen a mano",
+        "Se migran solas a una configuración conforme sin interrumpir el servicio",
+        "Quedan exentas para siempre y ya no se evalúan con esa política"
+      ],
+      "options_en": [
+        "They are stopped immediately so their whole setup matches the new restriction",
+        "They keep running, but count as violations that someone must fix manually",
+        "They are migrated on their own to a compliant setup without any downtime",
+        "They are exempted permanently and no longer evaluated by that policy"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las nuevas políticas normalmente no son retroactivas: el servicio no detiene su comportamiento original y la violación se resuelve manualmente, para no paralizar el negocio.",
+      "explanation_en": "New policies are usually not retroactive: the service does not stop its original behavior and the violation must be fixed by hand, which avoids halting the business.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/organization-policy/overview)"
+    },
+    {
+      "id": "q230601005",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Un administrador quiere imponer límites sobre cómo pueden configurarse los recursos de toda la empresa, en vez de repartir permisos a personas. ¿Qué debería usar?",
+      "question_en": "An administrator wants to impose limits on how the company's resources can be configured, rather than hand out permissions to people. What should they use?",
+      "options_es": [
+        "Roles de IAM concedidos a nivel de organización, porque IAM define qué se puede configurar",
+        "Un rol personalizado de IAM con solo los permisos de configuración permitidos",
+        "Una organization policy, que fija restricciones sobre cómo se configuran los recursos",
+        "Una etiqueta de entorno en cada proyecto, que bloquea las configuraciones no deseadas"
+      ],
+      "options_en": [
+        "IAM roles granted at the organization level, since IAM defines what may be configured",
+        "A custom IAM role bundling only the configuration permissions that are allowed",
+        "An organization policy, which sets restrictions on how resources can be configured",
+        "An environment tag on every project, which blocks the unwanted configurations"
+      ],
+      "correct_index": 2,
+      "explanation_es": "IAM responde a quién puede actuar; Organization Policy se centra en qué restricciones se imponen a la configuración de los recursos.",
+      "explanation_en": "IAM answers who can act; Organization Policy covers which restrictions apply to how resources are configured.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/organization-policy/overview)"
+    },
+    {
+      "id": "q230601006",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Una empleada con cuenta del dominio de su empresa, que ya tiene recurso de organización, quiere crear un proyecto sin organización. ¿Es posible?",
+      "question_en": "An employee with an account on her company's domain, which already has an organization resource, wants to create a project with no organization. Is that possible?",
+      "options_es": [
+        "No: las cuentas asociadas a una organización deben crear sus proyectos dentro de ella",
+        "Sí, si tiene el rol Project Creator, que le permite crear el proyecto sin ningún padre",
+        "Sí, pero solo si crea el proyecto con gcloud en lugar de usar la consola web",
+        "Sí, siempre que antes pida una carpeta propia bajo la organización de su dominio"
+      ],
+      "options_en": [
+        "No: accounts tied to an organization must create their projects inside an organization",
+        "Yes, if she has the Project Creator role, which lets her create a project with no parent",
+        "Yes, but only if she creates the project with gcloud instead of using the web console",
+        "Yes, provided she first requests a folder of her own under her domain's organization"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Una vez que existe la organización del dominio, sus usuarios gestionados no pueden crear proyectos fuera de ella, sea cual sea el rol o la herramienta.",
+      "explanation_en": "Once the domain has an organization, its managed users cannot create projects outside it, whatever the role or tool.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy)"
+    },
+    {
+      "id": "q230601007",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Un equipo con proyectos sueltos, sin recurso de organización, quiere crear carpetas para agruparlos. ¿Qué necesita antes?",
+      "question_en": "A team with standalone projects and no organization resource wants to create folders to group them. What do they need first?",
+      "options_es": [
+        "Activar la facturación en cada proyecto, lo que por sí mismo habilita las carpetas",
+        "Pedir una cuota de carpetas en la página Quotas & System Limits",
+        "Conceder a todo el equipo el rol Project Creator sobre cada proyecto",
+        "Un recurso de organización, imprescindible para poder usar carpetas"
+      ],
+      "options_en": [
+        "Enable billing on each project, which turns folders on all by itself",
+        "Request a folder quota from the Quotas & System Limits page",
+        "Grant the Project Creator role to the whole team on every project",
+        "An organization resource, which is required in order to use folders"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las carpetas son una capa opcional entre la organización y los proyectos, y solo existen si hay un recurso de organización.",
+      "explanation_en": "Folders are an optional layer between the organization and projects, and they exist only when an organization resource does.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy)"
+    },
+    {
+      "id": "q230601008",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Se quiere que una restricción se aplique solo a los recursos con la etiqueta environment=development. ¿Qué mecanismo lo permite?",
+      "question_en": "A team wants a constraint to apply only to resources tagged environment=development. Which mechanism allows that?",
+      "options_es": [
+        "Copiar la política en cada proyecto y borrarla a mano de los de producción",
+        "Una etiqueta de entorno en el proyecto, que activa la restricción ella sola",
+        "Una organization policy condicional que usa tags para aplicarse a esos recursos",
+        "Un rol de IAM condicionado a la etiqueta, que limita lo que el recurso puede hacer"
+      ],
+      "options_en": [
+        "Copying the policy into each project and then deleting it by hand from production ones",
+        "An environment tag on the project, which turns the constraint on all by itself",
+        "A conditional organization policy that uses tags to enforce it on such resources",
+        "An IAM role conditioned on the tag, limiting what the resource is able to do"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los tags permiten imponer un constraint de forma condicional según el recurso tenga o no una etiqueta concreta, con control centralizado.",
+      "explanation_en": "Tags let you enforce a constraint conditionally depending on whether a resource carries a specific tag, with centralized control.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/organization-policy/overview)"
+    },
+    {
+      "id": "q230601009",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Una organization policy con un constraint legacy de lista permite solo un proyecto de imágenes en compute.trustedImageProjects. ¿Qué pasa con los demás proyectos de imágenes?",
+      "question_en": "An organization policy using a legacy list constraint allows only one image project in compute.trustedImageProjects. What happens to all other image projects?",
+      "options_es": [
+        "Siguen permitidos, porque la lista solo añade un valor a los ya admitidos",
+        "Se evalúan caso por caso según el rol IAM de quien crea la máquina virtual",
+        "Quedan denegados implícitamente y no pueden usarse para crear máquinas virtuales",
+        "Se permiten solo si están en la misma carpeta que el proyecto indicado en la lista"
+      ],
+      "options_en": [
+        "They stay allowed, because the list only adds one value to those already accepted",
+        "They are judged case by case based on the IAM role of whoever creates the VM",
+        "They are implicitly denied and cannot be used when creating new virtual machines",
+        "They are allowed only if they sit in the same folder as the project on the list"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuando se especifica una lista de valores permitidos, solo esos valores se permiten y todo lo demás queda denegado implícitamente.",
+      "explanation_en": "When you give a list of allowed values, only those are allowed and everything else is implicitly denied.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/organization-policy/overview)"
+    },
+    {
+      "id": "q230601010",
+      "type": "multiple_choice",
+      "skill_id": "sk230601",
+      "question_es": "Un desarrollador pide poder elegir el número de su proyecto al crearlo, como hace con el ID. ¿Qué es cierto sobre el project number?",
+      "question_en": "A developer asks to choose the number of their project at creation, as they do with the ID. What is true about the project number?",
+      "options_es": [
+        "Se deriva del nombre visible y cambia cada vez que este se edita después",
+        "Se propone en la consola, pero se puede editar durante la creación como el ID",
+        "Lo asigna Google Cloud al crear el proyecto, y no se puede modificar después",
+        "Lo elige el administrador de la organización al aprobar la creación del proyecto"
+      ],
+      "options_en": [
+        "It is derived from the display name and changes whenever that is edited",
+        "It is proposed in the console but can be edited during creation like the ID",
+        "Google Cloud assigns it when the project is created, and it is read-only",
+        "The organization administrator picks it when approving the new project"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El project number lo genera Google Cloud al crear el proyecto y es de solo lectura; solo el project ID se personaliza.",
+      "explanation_en": "Google Cloud generates the project number at creation and it is read-only; only the project ID is customized.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy)"
+    },
+    {
+      "id": "q230602001",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Una empresa define un presupuesto alerts-only con un importe fijo para su proyecto. A mitad de mes el gasto supera el umbral del 100 %. ¿Qué ocurre con los servicios?",
+      "question_en": "A company sets an alerts-only budget with a fixed amount for its project. Halfway through the month, spend passes the 100% threshold. What happens to the services?",
+      "options_es": [
+        "Se suspenden los recursos nuevos hasta que alguien revise el presupuesto",
+        "Se avisa a los destinatarios, pero el uso y la facturación continúan",
+        "Se bloquea la facturación del proyecto hasta el siguiente mes natural",
+        "Se detienen primero los servicios que más gasto están generando"
+      ],
+      "options_en": [
+        "New resources are suspended until someone reviews the budget",
+        "Recipients are notified, but usage and billing keep going",
+        "Billing on the project is blocked until the next calendar month",
+        "The highest-spending services are stopped first"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un presupuesto alerts-only solo informa de la tendencia del gasto: envía alertas, pero no impide el uso ni la facturación de los servicios. Para un tope real hay que recurrir a un spend cap budget (si el servicio lo admite) o a automatización.",
+      "explanation_en": "An alerts-only budget only reports how spend is trending: it sends alerts but does not stop usage or billing. A real cap needs a spend cap budget (where supported) or automation.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/budgets)"
+    },
+    {
+      "id": "q230602002",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "A un desarrollador le cierran la cuenta de Cloud Billing vinculada a su proyecto, que solo usa servicios gratuitos. ¿Puede seguir usándolos?",
+      "question_en": "A developer's linked Cloud Billing account is closed, and the project only uses free services. Can the project keep using them?",
+      "options_es": [
+        "Solo los de capa gratuita, aunque con cuotas reducidas",
+        "Sí, porque los servicios gratuitos no necesitan facturación habilitada",
+        "Sí, pero solo desde la consola y no con gcloud ni con la API",
+        "No: sin una cuenta activa vinculada, no puede usar ningún servicio"
+      ],
+      "options_en": [
+        "Only free-tier services, though with reduced quotas",
+        "Yes, because free services do not need billing to be enabled",
+        "Yes, but only from the console, not through gcloud or the API",
+        "No: with no active linked account, no service will work"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un proyecto necesita estar vinculado a una cuenta de Cloud Billing activa para usar cualquier servicio, incluso los gratuitos. Sin esa vinculación, el proyecto no puede usar Google Cloud.",
+      "explanation_en": "A project must be linked to an active Cloud Billing account to use any service, even free ones. Without that link, the project cannot use Google Cloud.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/manage-billing-account)"
+    },
+    {
+      "id": "q230602003",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Un equipo quiere detener todos los cargos eliminando su cuenta de Cloud Billing. ¿Qué debe saber?",
+      "question_en": "A team wants to stop all charges by deleting its Cloud Billing account. What should it know?",
+      "options_es": [
+        "Se borra desde la consola en cuanto se desvinculan todos los proyectos",
+        "Se elimina sola cuando se desvincula al último administrador",
+        "Basta con quitar el método de pago para que desaparezca",
+        "No se borra a mano: se cierra, o se deshabilita la facturación"
+      ],
+      "options_en": [
+        "It is deleted from the console as soon as all its projects are unlinked",
+        "It deletes itself when the last administrator is removed",
+        "Removing the payment method is enough to make it disappear",
+        "It can't be deleted by hand: close it or disable billing on projects"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las cuentas de Cloud Billing no se pueden borrar manualmente; para detener cargos se cierra la cuenta o se deshabilita la facturación en los proyectos asociados.",
+      "explanation_en": "Cloud Billing accounts can't be deleted manually; to stop charges you close the account or disable billing on the associated projects.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/manage-billing-account)"
+    },
+    {
+      "id": "q230602004",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Una desarrolladora es propietaria de un proyecto, pero no tiene acceso a la cuenta de facturación. En Budgets & alerts, ¿qué presupuestos puede ver?",
+      "question_en": "A developer owns one project but has no access to the billing account. In Budgets & alerts, which budgets can she see?",
+      "options_es": [
+        "Todos los presupuestos de la cuenta de facturación vinculada",
+        "Solo los presupuestos configurados para el proyecto seleccionado",
+        "Ninguno, porque la página exige permisos sobre la cuenta de facturación",
+        "Los de la organización, pero sin poder abrirlos para editarlos"
+      ],
+      "options_en": [
+        "Every budget configured on the linked billing account",
+        "Only the budgets configured for the project she selected",
+        "None, since the page requires permissions on the billing account",
+        "The organization's budgets, but without being able to edit them"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con permisos solo a nivel de proyecto, la lista se limita a los presupuestos del único proyecto seleccionado. Ver todos requiere permisos sobre la cuenta de facturación.",
+      "explanation_en": "With project-level permissions only, the list is limited to the budgets of the single selected project. Seeing all of them requires billing-account-level permissions.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/budgets)"
+    },
+    {
+      "id": "q230602005",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Un equipo crea un presupuesto con un rango de fechas personalizado para una campaña puntual y quiere que su importe se base en el gasto del periodo anterior. ¿Qué debe hacer?",
+      "question_en": "A team creates a budget with a custom date range for a one-off campaign and wants its amount based on the previous period's spend. What should it do?",
+      "options_es": [
+        "Elige Last period's spend, que admite cualquier rango de tiempo",
+        "Usa Last period's spend y fija el objetivo a mano cada semana",
+        "No es posible; un rango personalizado exige Specified amount",
+        "Crea dos presupuestos mensuales y suma sus importes"
+      ],
+      "options_en": [
+        "Choose Last period's spend, which supports any time range",
+        "Use Last period's spend and set the target by hand each week",
+        "It isn't possible; a custom range requires Specified amount",
+        "Create two monthly budgets and add their amounts together"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Last period's spend solo está disponible con rangos de calendario recurrentes (mensual, trimestral o anual). Con un rango personalizado se usa Specified amount.",
+      "explanation_en": "Last period's spend is only available for recurring calendar ranges (monthly, quarterly or yearly). With a custom range you use Specified amount.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/budgets)"
+    },
+    {
+      "id": "q230602006",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Varios project managers, sin ningún rol de facturación, deben recibir los correos de alerta de un presupuesto. ¿Qué se configura?",
+      "question_en": "Several project managers with no billing role must receive a budget's alert emails. What should be configured?",
+      "options_es": [
+        "Activar la opción role-based, que ya incluye a toda la organización",
+        "Vincular al presupuesto canales de correo de Cloud Monitoring",
+        "Reenviar cada correo a mano desde la bandeja de un admin",
+        "Crear un presupuesto por persona con su correo como propietario"
+      ],
+      "options_en": [
+        "Turn on the role-based option, which already covers the whole organization",
+        "Link Cloud Monitoring email notification channels to the budget",
+        "Forward each email by hand from an administrator's inbox",
+        "Create one budget per person with their address as owner"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La opción por roles solo llega a administradores y usuarios de la cuenta (y Project Owners en presupuestos de un proyecto). Para otras personas se usan canales de notificación de Cloud Monitoring.",
+      "explanation_en": "The role-based option only reaches the account's administrators and users (plus Project Owners on single-project budgets). For other people you use Cloud Monitoring notification channels.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/budgets)"
+    },
+    {
+      "id": "q230602007",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Un equipo conecta un tema de Pub/Sub a su presupuesto para automatizar acciones de coste. ¿Cuándo recibirá mensajes ese tema?",
+      "question_en": "A team connects a Pub/Sub topic to its budget to automate cost actions. When will the topic receive messages?",
+      "options_es": [
+        "Solo una vez, en el momento exacto en que se cruza el primer umbral",
+        "Una vez al día, al cerrarse el periodo de facturación diario",
+        "Únicamente cuando el gasto real supera el 100 % del importe fijado",
+        "Varias veces al día, informando del estado actual del presupuesto"
+      ],
+      "options_en": [
+        "Once only, the moment the first configured threshold is crossed",
+        "Once a day, when the daily billing period closes",
+        "Only when actual spend exceeds the full budget amount",
+        "Several times a day, reporting the budget's current status"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las notificaciones programáticas llegan al tema varias veces al día con el estado actual, a diferencia de los correos, que se envían solo cuando se alcanza un umbral.",
+      "explanation_en": "Programmatic notifications reach the topic several times a day with the current status, unlike emails, which are sent only when a threshold is met.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/budgets)"
+    },
+    {
+      "id": "q230602008",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Un equipo activa la exportación de facturación a un dataset de BigQuery con una región concreta y espera ver el mes pasado. ¿Qué verán?",
+      "question_en": "A team enables billing export to a BigQuery dataset in a single region and expects to see last month. What will they see?",
+      "options_es": [
+        "Verán el mes anterior completo, cargado de forma retroactiva",
+        "Solo los costes desde que activan la exportación, sin histórico",
+        "Verán el mes anterior, tras varios días de espera",
+        "No verán nada hasta que el dataset pase a una ubicación multirregión"
+      ],
+      "options_en": [
+        "The full previous month, loaded retroactively",
+        "Only costs from the activation date onward, no history",
+        "The previous month, after a wait of several days",
+        "Nothing until the dataset is moved to a multi-region location"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con un dataset en región (no multirregión) los datos no se añaden de forma retroactiva: solo aparece el gasto posterior a la activación. La carga retroactiva es propia de las multirregiones EU y US.",
+      "explanation_en": "With a single-region dataset (not multi-region), data is not backfilled: only spend after activation appears. Retroactive loading applies to the EU and US multi-regions.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/export-data-bigquery)"
+    },
+    {
+      "id": "q230602009",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Un equipo FinOps quiere localizar en BigQuery qué máquina virtual concreta dispara su gasto. ¿Qué exportación debe habilitar?",
+      "question_en": "A FinOps team wants to find, in BigQuery, which specific virtual machine is driving its spend. Which export should it enable?",
+      "options_es": [
+        "Standard usage cost, pensado para ver tendencias generales",
+        "Pricing data, que recoge precios por SKU y por unidad",
+        "Detailed usage cost, que añade el coste a nivel de recurso",
+        "CUD metadata export, que detalla cada máquina virtual"
+      ],
+      "options_en": [
+        "Standard usage cost, intended for analyzing broad trends",
+        "Pricing data, which holds prices per SKU and unit",
+        "Detailed usage cost, adding resource-level cost data",
+        "CUD metadata export, which details each virtual machine"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La exportación Detailed incluye todo lo de Standard más datos a nivel de recurso, como una VM concreta. Standard sirve para tendencias generales.",
+      "explanation_en": "The Detailed export includes everything in Standard plus resource-level data, such as a specific VM. Standard is for broad trends.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/export-data-bigquery)"
+    },
+    {
+      "id": "q230602010",
+      "type": "multiple_choice",
+      "skill_id": "sk230602",
+      "question_es": "Los dashboards de un equipo fallan porque Google añadió columnas nuevas a las tablas de exportación de facturación. ¿Qué práctica evita que se repita?",
+      "question_en": "A team's dashboards break because Google added new columns to the billing export tables. Which practice prevents this from recurring?",
+      "options_es": [
+        "Recrear el dataset de exportación cada vez que cambie el esquema",
+        "Crear vistas de BigQuery y apuntar los informes a esas vistas",
+        "Desactivar la exportación para congelar el esquema actual",
+        "Añadir a mano las columnas nuevas a las tablas exportadas"
+      ],
+      "options_en": [
+        "Recreate the export dataset every time the schema changes",
+        "Create BigQuery views and point the dashboards at them",
+        "Disable the export to freeze the current schema",
+        "Manually add the new columns to the exported tables"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El esquema de la exportación puede cambiar, así que conviene consultar vistas que normalicen la estructura; si el esquema cambia, solo se ajusta la consulta de la vista.",
+      "explanation_en": "The export schema can change, so you should query views that normalize the structure; if the schema changes, only the view's underlying query needs adjusting.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/billing/docs/how-to/export-data-bigquery)"
+    },
+    {
+      "id": "q230603001",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un equipo quiere ver en un único panel las métricas de tres proyectos de Google Cloud, pero la consola solo muestra las del proyecto seleccionado. ¿Qué debería hacer?",
+      "question_en": "A team wants to see the metrics of three Google Cloud projects in a single view, but the console only shows those of the selected project. What should it do?",
+      "options_es": [
+        "Crear una copia de los paneles dentro de cada proyecto",
+        "Conceder a cada usuario el rol Monitoring Editor en los tres proyectos",
+        "Exportar las series temporales de cada proyecto a otro proyecto",
+        "Configurar un ámbito de métricas que abarque los tres proyectos"
+      ],
+      "options_en": [
+        "Create a copy of the dashboards inside each of the projects",
+        "Grant every user the Monitoring Editor role on all three projects",
+        "Export each project's time series to a separate project",
+        "Configure a metrics scope that covers all three projects"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Por defecto la consola solo da acceso a las series del proyecto de ámbito; un metrics scope multiproyecto define qué otros proyectos (y cuentas de AWS) son visibles desde él.",
+      "explanation_en": "By default the console only exposes the time series of the scoping project; a multi-project metrics scope defines which other projects (and AWS accounts) it can see.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/docs/monitoring-overview)"
+    },
+    {
+      "id": "q230603002",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un equipo hará mantenimiento programado el sábado y no quiere que una política de alertas avise a nadie durante esas horas. ¿Qué debería hacer?",
+      "question_en": "A team has scheduled maintenance on Saturday and does not want an alerting policy to notify anyone during those hours. What should it do?",
+      "options_es": [
+        "Crear un snooze que desactive la política durante esa ventana",
+        "Borrar la política y volver a crearla al terminar el mantenimiento",
+        "Quitar todos los canales de notificación de la política",
+        "Limitar la condición para que solo evalúe fuera del horario previsto"
+      ],
+      "options_en": [
+        "Create a snooze that disables the policy during that time window",
+        "Delete the policy and recreate it once the maintenance is over",
+        "Remove every notification channel from the policy",
+        "Restrict the condition so it only evaluates outside the planned hours"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Una política no puede configurarse para vigilar solo ciertos periodos; para desactivarla temporalmente se crea un snooze.",
+      "explanation_en": "A policy cannot be configured to watch conditions only during certain periods; to disable it temporarily you create a snooze.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/alerts)"
+    },
+    {
+      "id": "q230603003",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un equipo configura una uptime check sobre una página cuyo contenido se genera con JavaScript y espera validar lo que ve el usuario. ¿Qué debe tener en cuenta?",
+      "question_en": "A team sets up an uptime check on a page whose content is generated with JavaScript and expects to validate what the user sees. What should it keep in mind?",
+      "options_es": [
+        "La comprobación ejecuta el JavaScript de la página en un navegador real",
+        "La comprobación no ejecuta JavaScript ni carga los recursos de la página",
+        "La comprobación carga las imágenes pero no ejecuta los scripts",
+        "La comprobación ejecuta JavaScript solo si se activa una opción de renderizado"
+      ],
+      "options_en": [
+        "The check runs the page's JavaScript in a full browser engine",
+        "The check neither runs JavaScript nor loads the page's assets",
+        "The check loads images but skips the scripts",
+        "The check runs JavaScript only if a rendering option is enabled"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las uptime checks solo evalúan la respuesta HTTP o TCP: no cargan recursos de la página ni ejecutan JavaScript, así que no ven contenido generado en el cliente.",
+      "explanation_en": "Uptime checks only evaluate the HTTP or TCP response: they neither load page assets nor run JavaScript, so they cannot see client-side generated content.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/uptime-checks)"
+    },
+    {
+      "id": "q230603004",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Una uptime check pública falla de vez en cuando y el equipo no sabe si la causa es la conectividad de red o un timeout de la aplicación. ¿Qué debería hacer?",
+      "question_en": "A public uptime check fails now and then, and the team cannot tell whether the cause is network connectivity or an application timeout. What should it do?",
+      "options_es": [
+        "Convertirla en una comprobación privada para obtener más detalle de red",
+        "Añadir más canales de notificación a la política de alertas asociada",
+        "Reducir el número de ubicaciones desde las que se ejecuta la comprobación",
+        "Configurar pings ICMP en la comprobación y revisar sus resultados en logs"
+      ],
+      "options_en": [
+        "Convert it into a private check to obtain extra network detail",
+        "Add more notification channels to the associated alerting policy",
+        "Reduce the number of locations that the check is sent from",
+        "Configure ICMP pings on the check and read their logged results"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los pings ICMP ayudan a distinguir problemas de red de timeouts de la aplicación, y sus resultados en checks fallidos se escriben en Cloud Logging. Las comprobaciones privadas ni siquiera pueden enviar pings.",
+      "explanation_en": "ICMP pings help tell network problems apart from application timeouts, and their results for failed checks are written to Cloud Logging. Private checks cannot even send pings.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/uptime-checks)"
+    },
+    {
+      "id": "q230603005",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Una uptime check se ejecuta desde varias ubicaciones. Por congestión temporal de red un checker agota el tiempo de espera mientras los demás responden bien, y la política usa su configuración por defecto. ¿Qué ocurre?",
+      "question_en": "An uptime check runs from several locations. Due to temporary network congestion one checker times out while the rest succeed, and the alerting policy uses its default configuration. What happens?",
+      "options_es": [
+        "Se notifica enseguida a todos los canales de la política",
+        "No se envía ninguna notificación por el fallo de un único checker",
+        "La comprobación se marca como caída para todos los checkers",
+        "La política se desactiva hasta que ese checker vuelva a responder"
+      ],
+      "options_en": [
+        "Every channel on the policy is notified immediately",
+        "No notification is sent for one checker failing alone",
+        "The whole check is marked as down at every location",
+        "The policy is disabled until that checker answers again"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con la configuración por defecto, que falle un solo checker (por ejemplo por congestión temporal) no provoca notificación.",
+      "explanation_en": "With the default configuration, a single checker failing (for example because of temporary congestion) does not trigger a notification.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/uptime-checks)"
+    },
+    {
+      "id": "q230603006",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un administrador ejecuta `gcloud monitoring uptime create my-check --resource-type=uptime_url` y el comando rechaza el valor. ¿Qué debe cambiar?",
+      "question_en": "An administrator runs `gcloud monitoring uptime create my-check --resource-type=uptime_url` and the command rejects the value. What needs to change?",
+      "options_es": [
+        "Quitar el valor y dejar que gcloud lo deduzca de la URL",
+        "Usar UPTIME_URL en mayúsculas para que coincida con la API",
+        "Usar uptime-url con guion, ya que gcloud usa otra convención",
+        "Añadir --protocol=http, que es obligatorio para este recurso"
+      ],
+      "options_en": [
+        "Remove the value and let gcloud infer it from the target URL",
+        "Use UPTIME_URL in capitals so it matches the Monitoring API",
+        "Use uptime-url with a hyphen, as gcloud uses other naming rules",
+        "Add --protocol=http, which is mandatory for this kind of resource"
+      ],
+      "correct_index": 2,
+      "explanation_es": "En gcloud el valor correcto es uptime-url: sus comandos no siguen la nomenclatura de Cloud Monitoring. Solo hay que indicar --protocol cuando el protocolo no es http.",
+      "explanation_en": "In gcloud the right value is uptime-url, since its commands do not follow Cloud Monitoring naming. You only need --protocol when the protocol is not http.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/uptime-checks)"
+    },
+    {
+      "id": "q230603007",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Una métrica registra las ganancias o pérdidas de una acción en cada intervalo. ¿Qué metricKind encaja?",
+      "question_en": "A metric records a stock's gains or losses over each interval. Which metricKind fits?",
+      "options_es": [
+        "DELTA, que guarda cuánto cambió el valor en cada periodo",
+        "GAUGE, que guarda el valor en un instante concreto",
+        "CUMULATIVE, que guarda el valor acumulado hasta el momento",
+        "DISTRIBUTION, que describe la forma de los valores"
+      ],
+      "options_en": [
+        "DELTA, which stores how much it changed per period",
+        "GAUGE, which stores the value at a single moment",
+        "CUMULATIVE, which stores the value accumulated so far",
+        "DISTRIBUTION, which describes the spread of the values"
+      ],
+      "correct_index": 0,
+      "explanation_es": "DELTA guarda el cambio durante un periodo; GAUGE guarda el valor en un instante y CUMULATIVE el valor acumulado. DISTRIBUTION es un valueType, no un metricKind.",
+      "explanation_en": "DELTA stores the change over a period; GAUGE stores the value at a moment and CUMULATIVE the accumulated value. DISTRIBUTION is a valueType, not a metricKind.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/docs/monitoring-overview)"
+    },
+    {
+      "id": "q230603008",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un proyecto tiene cuatro instancias de VM de Compute Engine y se mide la utilización de CPU de cada una. ¿Cuántas series temporales escribe Cloud Monitoring para esa métrica?",
+      "question_en": "A project has four Compute Engine VM instances, and CPU utilization is measured on each. How many time series does Cloud Monitoring write for that metric?",
+      "options_es": [
+        "Cuatro, porque cada instancia genera su propia serie temporal",
+        "Una serie por cada zona en la que haya alguna instancia",
+        "Dos series: una para el recurso y otra para la métrica",
+        "Una sola serie que reúne los datos de las cuatro instancias de VM"
+      ],
+      "options_en": [
+        "Four, because every instance produces its own time series",
+        "One per zone in which the project has at least one instance",
+        "Two: one for the resource and another for the metric",
+        "Just one series that merges the data of all four instances"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Se escribe una serie por cada combinación de recurso y etiquetas de métrica, así que la CPU de cada VM es una serie distinta que luego puedes filtrar o agrupar.",
+      "explanation_en": "One series is written per combination of resource and metric labels, so each VM's CPU is a distinct series that you can later filter or group.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/docs/monitoring-overview)"
+    },
+    {
+      "id": "q230603009",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Un equipo acaba de desplegar una base de datos Cloud SQL y quiere alertas de fallos de instancia y transacciones lentas sin definir condiciones desde cero. ¿Qué debería hacer?",
+      "question_en": "A team has just deployed a Cloud SQL database and wants alerts for failed instances and slow transactions without building conditions from scratch. What should it do?",
+      "options_es": [
+        "Instalar el paquete de integración de Cloud SQL y activar sus políticas recomendadas",
+        "Crear un uptime check sobre la instancia para detectar fallos y consultas lentas",
+        "Escribir desde cero una condición con PromQL por cada alerta y probarla en Metrics Explorer",
+        "Importar un panel de Grafana y esperar a que genere las alertas por sí solo"
+      ],
+      "options_en": [
+        "Install the integration package and enable its recommended alerting policies",
+        "Create an uptime check on the instance to catch failures and slow queries",
+        "Write a PromQL condition from scratch for each alert and test it in Metrics Explorer",
+        "Import a Grafana dashboard and wait for it to produce the alerts on its own"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El paquete de integración incluye políticas recomendadas con la condición ya rellenada; al activarlas solo hay que configurar el canal de notificación y empiezan a vigilar de inmediato.",
+      "explanation_en": "The integration package ships recommended policies with the condition pre-populated; when enabling them you only configure the notification channel and they start monitoring immediately.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/alerts)"
+    },
+    {
+      "id": "q230603010",
+      "type": "multiple_choice",
+      "skill_id": "sk230603",
+      "question_es": "Una uptime check sobre un servicio de Cloud Run falla con «403 Forbidden». ¿Qué debería verificar el equipo?",
+      "question_en": "An uptime check on a Cloud Run service fails with “403 Forbidden”. What should the team verify?",
+      "options_es": [
+        "Que el equipo tenga el permiso run.routes.invoke sobre ese servicio",
+        "Que el servicio tenga instalado un servidor web Apache en la instancia",
+        "Que el nombre de host de la comprobación esté bien escrito",
+        "Que el puerto de la comprobación sea el que escucha el servicio"
+      ],
+      "options_en": [
+        "That they hold the run.routes.invoke permission on that service",
+        "That the service has an Apache web server installed on the instance",
+        "That the check's hostname has been spelled correctly",
+        "That the port in the check matches the one the service listens on"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un 403 en un servicio de Cloud Run suele indicar falta del permiso run.routes.invoke. Un host mal escrito da «Name or service not found» y un puerto incorrecto suele dar un 408.",
+      "explanation_en": "A 403 on a Cloud Run service points to a missing run.routes.invoke permission. A misspelled host gives “Name or service not found” and a wrong port tends to give a 408.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/monitoring/uptime-checks)"
+    },
+    {
+      "id": "q230604001",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo quiere enviar sus registros de Cloud Logging a Splunk para analizarlos allí. ¿A qué destino de un sink debería enrutarlos?",
+      "question_en": "A team wants to send its Cloud Logging entries to Splunk for analysis there. Which sink destination should it route them to?",
+      "options_es": [
+        "A un bucket de registros propio del mismo proyecto",
+        "A un conjunto de datos de BigQuery vinculado a un bucket de registros",
+        "A un tema de Pub/Sub al que el sink publica las entradas",
+        "A un bucket de Cloud Storage configurado con Rapid storage"
+      ],
+      "options_en": [
+        "A user-defined log bucket in the same project",
+        "A linked BigQuery dataset that sits on top of a log bucket",
+        "A Pub/Sub topic that the sink publishes the entries to",
+        "A Cloud Storage bucket that has been configured for Rapid storage"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Pub/Sub es el destino pensado para exportar registros fuera de Google Cloud hacia herramientas de terceros como Splunk o Datadog. Los buckets y BigQuery sirven para almacenar y analizar dentro de Google Cloud.",
+      "explanation_en": "Pub/Sub is the destination meant for exporting logs out of Google Cloud to third-party tools such as Splunk or Datadog. Log buckets and BigQuery are for storing and analyzing inside Google Cloud.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604002",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo creó hoy un sink hacia Cloud Storage, pero también necesita los registros de la semana pasada, que ya están en un bucket de registros. ¿Qué debería hacer?",
+      "question_en": "A team created a sink to Cloud Storage today, but it also needs last week's logs, which are already in a log bucket. What should it do?",
+      "options_es": [
+        "Copiar los registros del bucket a Cloud Storage por separado",
+        "Esperar a que el sink procese las entradas anteriores",
+        "Editar el filtro de inclusión para que el sink abarque fechas pasadas",
+        "Reiniciar el Log Router del proyecto para que reenvíe el historial"
+      ],
+      "options_en": [
+        "Copy the logs from the bucket to Cloud Storage separately",
+        "Wait for the sink to process earlier entries",
+        "Edit the inclusion filter so the sink covers dates in the past",
+        "Restart the project's Log Router so that it resends the history"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un sink solo enruta las entradas que llegan después de crearlo; no puede actuar de forma retroactiva. Para el historial hay que copiar los registros del bucket a Cloud Storage.",
+      "explanation_en": "A sink only routes entries that arrive after it was created; it can't act retroactively. For the history, the logs must be copied from the bucket to Cloud Storage.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604003",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un administrador quiere eliminar el sink _Required de un proyecto para reducir costes de almacenamiento. ¿Qué ocurrirá?",
+      "question_en": "An administrator wants to delete a project's _Required sink to reduce storage costs. What will happen?",
+      "options_es": [
+        "Podrá eliminarlo una vez que haya desactivado el sink _Default",
+        "Podrá desactivarlo, pero no cambiar su filtro",
+        "No podrá, porque ese sink no se puede modificar ni eliminar",
+        "Podrá eliminarlo solo si es propietario de toda la organización"
+      ],
+      "options_en": [
+        "It can be deleted once the _Default sink has been disabled first",
+        "It can be turned off, but its filter can't change",
+        "It can't be done: that sink is neither editable nor deletable",
+        "It can be deleted only by an owner of the whole organization"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El sink _Required lo crea el sistema y no admite modificación ni eliminación. Quien sí se puede modificar o desactivar es el sink _Default.",
+      "explanation_en": "The _Required sink is system-created and can be neither modified nor deleted. The sink that can be modified or disabled is _Default.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604004",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un proyecto recibe muchísimas entradas de depuración y el equipo añade un filtro de exclusión a un sink para reducir las llamadas a entries.write. ¿Qué resultado tendrá?",
+      "question_en": "A project receives a huge volume of debug entries, and the team adds an exclusion filter to a sink to cut entries.write calls. What will the result be?",
+      "options_es": [
+        "El consumo de cuota de entries.write bajará en proporción a lo excluido",
+        "Solo bajarán las llamadas que vengan de las bibliotecas cliente de Logging",
+        "Las llamadas a entries.write seguirán siendo las mismas que antes",
+        "Solo bajarán las llamadas del Ops Agent instalado en el proyecto"
+      ],
+      "options_en": [
+        "The entries.write quota consumption will fall in proportion to what is excluded",
+        "Only calls coming from the Cloud Logging client libraries will decrease",
+        "The entries.write calls will stay the same as they were before the filter",
+        "Only calls made by the Ops Agent installed in the project will decrease"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los filtros de exclusión se aplican después de que la API de Logging recibe las entradas, así que no reducen ni las llamadas ni la cuota de entries.write. Solo evitan que se enruten al destino.",
+      "explanation_en": "Exclusion filters are applied after the Logging API receives the entries, so they reduce neither the entries.write calls nor its quota. They only stop the entries from being routed to the destination.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604005",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un ingeniero crea un bucket de registros con un conjunto de datos vinculado de BigQuery y configura un sink cuyo destino es ese conjunto vinculado. ¿Qué problema tiene esta configuración?",
+      "question_en": "An engineer creates a log bucket with a linked BigQuery dataset and sets a sink's destination to that linked dataset. What is wrong with this setup?",
+      "options_es": [
+        "Un conjunto vinculado solo admite entradas de auditoría de Admin Activity",
+        "BigQuery exige que cada tabla del conjunto se llame igual que el sink",
+        "El conjunto vinculado tendría que estar en un proyecto distinto del bucket de origen",
+        "Un conjunto vinculado es de solo lectura y el destino debe permitir escritura"
+      ],
+      "options_en": [
+        "A linked dataset only accepts Admin Activity audit entries",
+        "BigQuery requires every table in the dataset to be named like the sink",
+        "The linked dataset would have to live in a project other than the bucket's own",
+        "A linked dataset is read-only, while the destination must be write-enabled"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los conjuntos de datos vinculados son de solo lectura, por lo que no pueden recibir lo que enruta un sink. El destino en BigQuery debe ser un conjunto con escritura habilitada.",
+      "explanation_en": "Linked datasets are read-only, so they can't receive what a sink routes. The BigQuery destination must be a write-enabled dataset.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604006",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo bloqueó un bucket de registros con una retención larga y quiere eliminarlo mañana, aunque sus entradas aún no han cumplido ese periodo. ¿Qué pasará?",
+      "question_en": "A team locked a log bucket with a long retention period and wants to delete it tomorrow, although its entries haven't yet met that period. What will happen?",
+      "options_es": [
+        "Podrá eliminarlo si antes borra todos los sinks que enrutan al bucket",
+        "No podrá eliminarlo hasta que todas las entradas cumplan el periodo de retención",
+        "Podrá eliminarlo si lo pide un usuario con el rol Logs Configuration Writer",
+        "Podrá eliminarlo, aunque las entradas se conservarán hasta el final del periodo de retención"
+      ],
+      "options_en": [
+        "The team can delete it if it first removes all the sinks that route to the bucket",
+        "The team can't delete it until every entry has fulfilled the retention period",
+        "The team can delete it if a user with the Logs Configuration Writer role asks for it",
+        "The team can delete it, but the entries stay until the retention period ends"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Bloquear un bucket bloquea también su política de retención, y no se puede eliminar hasta que cada entrada haya cumplido el periodo. Quitar sinks o tener un rol concreto no cambia esa restricción.",
+      "explanation_en": "Locking a bucket also locks its retention policy, and it can't be deleted until every entry has met the period. Removing sinks or holding a particular role doesn't change that restriction.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/buckets)"
+    },
+    {
+      "id": "q230604007",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo necesita conservar más tiempo los registros de nivel organización, que están en un bucket de la propia organización. ¿Cómo puede conseguirlo?",
+      "question_en": "A team needs to keep organization-level logs for longer, and they are stored in a bucket of the organization itself. How can it achieve that?",
+      "options_es": [
+        "Ampliando directamente la retención del bucket de la organización",
+        "Con un sink hacia un bucket de proyecto, fijando allí la retención",
+        "Bloqueando el bucket de la organización para fijar su retención actual",
+        "Creando un bucket definido por el usuario dentro de la organización"
+      ],
+      "options_en": [
+        "By extending the retention of the organization's bucket directly",
+        "By routing them with a sink to a project bucket and setting retention",
+        "By locking the organization's bucket so its current retention stays fixed",
+        "By creating a user-defined log bucket inside the organization"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La retención de un bucket de organización o carpeta no se puede ampliar y tampoco se pueden crear buckets definidos por el usuario allí. La salida es un sink hacia un bucket de un proyecto, donde sí se configura la retención.",
+      "explanation_en": "The retention of an organization or folder bucket can't be extended, and user-defined buckets can't be created there either. The way out is a sink to a bucket in a project, where retention can be configured.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/buckets)"
+    },
+    {
+      "id": "q230604008",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo de seguridad quiere un sink a nivel de carpeta cuyo enrutamiento prevalezca sobre el de los proyectos hijos para las entradas coincidentes. ¿Qué debería crear?",
+      "question_en": "A security team wants a folder-level sink whose routing prevails over that of the child projects for the matching entries. What should it create?",
+      "options_es": [
+        "Un sink agregado de carpeta que no intercepta las entradas",
+        "Un sink de proyecto con un filtro de exclusión global",
+        "Un sink _Default de la carpeta con un filtro de inclusión más amplio",
+        "Un sink agregado de carpeta que sí intercepta las entradas"
+      ],
+      "options_en": [
+        "A folder-level aggregated sink that doesn't intercept entries",
+        "A project sink with a global exclusion filter",
+        "A folder _Default sink with a broader inclusion filter",
+        "A folder-level aggregated sink that intercepts entries"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Solo un sink agregado que intercepta puede anular el enrutamiento de los recursos inferiores. Uno que no intercepta deja que los sinks de los proyectos sigan evaluando la entrada.",
+      "explanation_en": "Only an intercepting aggregated sink can override routing for lower resources. A non-intercepting one lets the project sinks keep evaluating the entry.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604009",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un sink tiene como inclusión severity>=ERROR y como exclusión resource.type=\"gce_instance\". Llega una entrada de nivel ERROR de una instancia de Compute Engine. ¿Qué hace el sink?",
+      "question_en": "A sink has severity>=ERROR as its inclusion filter and resource.type=\"gce_instance\" as an exclusion filter. An ERROR entry arrives from a Compute Engine instance. What does the sink do?",
+      "options_es": [
+        "No la enruta, porque coincidir con una exclusión la descarta",
+        "La enruta, porque la inclusión tiene prioridad sobre la exclusión",
+        "La enruta, pero la marca para que se revise en el destino",
+        "La enruta únicamente si el destino es un bucket de registros"
+      ],
+      "options_en": [
+        "It doesn't route it, because matching an exclusion discards it",
+        "It routes it, because the inclusion takes priority over the exclusion",
+        "It routes it, but flags it so that it gets reviewed at the destination",
+        "It routes it only if the destination is a log bucket"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Una entrada que cumple la inclusión pero también al menos una exclusión no se enruta. La exclusión prevalece sobre la inclusión.",
+      "explanation_en": "An entry that matches the inclusion filter but also at least one exclusion filter isn't routed. The exclusion wins over the inclusion.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/routing/overview)"
+    },
+    {
+      "id": "q230604010",
+      "type": "multiple_choice",
+      "skill_id": "sk230604",
+      "question_es": "Un equipo intenta eliminar un bucket de registros y falla porque tiene un conjunto de datos vinculado de BigQuery. ¿Qué debe hacer antes de volver a intentarlo?",
+      "question_en": "A team tries to delete a log bucket and fails because it has a linked BigQuery dataset. What must it do before trying again?",
+      "options_es": [
+        "Bloquear el bucket para liberar el vínculo",
+        "Eliminar primero el vínculo que une el bucket a BigQuery",
+        "Cambiar el destino del sink _Default a otro proyecto",
+        "Esperar a que el bucket pase solo al estado de eliminación"
+      ],
+      "options_en": [
+        "Lock the bucket to release the link",
+        "Delete the link that ties the bucket to BigQuery first",
+        "Change the destination of the _Default sink to another project",
+        "Wait for the bucket to enter the deletion state on its own"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un bucket con vínculos no se puede eliminar. Hay que borrar primero el vínculo con gcloud logging links delete, lo que también elimina artefactos asociados como el conjunto vinculado.",
+      "explanation_en": "A bucket with links can't be deleted. The link must be removed first with gcloud logging links delete, which also removes associated artifacts such as the linked dataset.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/logging/docs/buckets)"
+    }
+  ]
+}

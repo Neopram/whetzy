@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190106001",
+      "skill_id": "sk190106",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un recurso declara `count = 3`. ¿Qué dirección apunta a su tercera instancia?",
+      "question_en": "A resource declares `count = 3`. Which address points to its third instance?",
+      "options_es": [
+        "`aws_instance.web[2]`",
+        "`aws_instance.web[3]`",
+        "`aws_instance.web[\"api\"]`",
+        "`aws_instance.web`"
+      ],
+      "options_en": [
+        "`aws_instance.web[2]`",
+        "`aws_instance.web[3]`",
+        "`aws_instance.web[\"api\"]`",
+        "`aws_instance.web`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los índices de `count` empiezan en 0, así que la tercera instancia es `[2]`; `[3]` sería la cuarta. Una clave de texto como `[\"api\"]` corresponde a `for_each`, y sin índice la dirección se refiere al bloque entero.",
+      "explanation_en": "Indexes from `count` start at 0, so the third instance is `[2]`; `[3]` would be the fourth. A text key such as `[\"api\"]` belongs to `for_each`, and with no index the address refers to the whole block.",
+      "source": "Terraform Documentation, count (https://developer.hashicorp.com/terraform/language/meta-arguments/count)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190106002",
+      "skill_id": "sk190106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un equipo quiere generar las claves de un `for_each` con una función que da un valor distinto en cada evaluación. ¿Cuál de estas fuentes de claves Terraform no admite?",
+      "question_en": "A team wants to build the keys of a `for_each` with a function that returns a different value on every evaluation. Which of these key sources does Terraform not accept?",
+      "options_es": [
+        "Claves que salen de `uuid()`",
+        "Un mapa literal escrito en el propio bloque",
+        "Un conjunto de cadenas creado con `toset()`",
+        "Un mapa creado con `tomap()`"
+      ],
+      "options_en": [
+        "Keys that come from `uuid()`",
+        "A literal map written in the block itself",
+        "A set of strings created with `toset()`",
+        "A map created with `tomap()`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las claves no pueden depender de funciones impuras como `uuid`, `bcrypt` o `timestamp`, porque Terraform aplaza la evaluación de esas funciones durante la evaluación principal. Los mapas y conjuntos con valores conocidos sí valen.",
+      "explanation_en": "Keys cannot rely on impure functions such as `uuid`, `bcrypt` or `timestamp`, because Terraform defers the evaluation of those functions during the main evaluation. Maps and sets with known values are fine.",
+      "source": "Terraform Documentation, for_each (https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190106003",
+      "skill_id": "sk190106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una variable `zones` de tipo `list(string)` se pasa directamente a `for_each` y Terraform da error. ¿Cómo se corrige?",
+      "question_en": "A variable `zones` of type `list(string)` is passed straight to `for_each` and Terraform reports an error. How is it fixed?",
+      "options_es": [
+        "Añadir `count = 1` junto a `for_each`",
+        "Marcar la variable como `sensitive`",
+        "Añadir `depends_on = [var.zones]`",
+        "Usar `for_each = toset(var.zones)`"
+      ],
+      "options_en": [
+        "Add `count = 1` next to `for_each`",
+        "Mark the variable as `sensitive`",
+        "Add `depends_on = [var.zones]`",
+        "Use `for_each = toset(var.zones)`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`for_each` exige un mapa o un conjunto y no convierte listas de forma implícita; `toset()` lo hace de forma explícita.",
+      "explanation_en": "`for_each` needs a map or a set and does not convert lists implicitly; `toset()` does it explicitly.",
+      "source": "Terraform Documentation, for_each (https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190106004",
+      "skill_id": "sk190106",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Una instancia EC2 necesita, para arrancar bien, que exista una política IAM concreta, pero ningún argumento de la instancia la referencia. ¿Qué se añade al bloque de la instancia?",
+      "question_en": "An EC2 instance needs a specific IAM policy to exist in order to boot properly, yet no argument of the instance references it. What is added to the instance block?",
+      "options_es": [
+        "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
+        "`for_each = aws_iam_role_policy.example` dentro de la instancia",
+        "`depends_on = [aws_iam_role_policy.example]` en la instancia",
+        "`prevent_destroy = true` en la política"
+      ],
+      "options_en": [
+        "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
+        "`for_each = aws_iam_role_policy.example` inside the instance",
+        "`depends_on = [aws_iam_role_policy.example]` in the instance",
+        "`prevent_destroy = true` on the policy"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es una dependencia oculta: la instancia depende del comportamiento de la política, no de sus datos. `depends_on` lo declara con una lista de referencias.",
+      "explanation_en": "This is a hidden dependency: the instance relies on the policy's behavior, not on its data. `depends_on` declares it with a list of references.",
+      "source": "Terraform Documentation, depends_on (https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190106005",
+      "skill_id": "sk190106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un agente externo modifica las etiquetas de una instancia y cada `terraform apply` intenta devolverlas al valor del código. ¿Qué bloque evita ese conflicto?",
+      "question_en": "An external agent edits the tags of an instance and every `terraform apply` tries to restore the values in the code. Which block avoids that conflict?",
+      "options_es": [
+        "`lifecycle { prevent_destroy = [tags] }` en la máquina",
+        "`lifecycle { create_before_destroy = tags }` en la instancia",
+        "`lifecycle { replace_triggered_by = [tags] }` en la instancia",
+        "`lifecycle { ignore_changes = [tags] }` en la instancia"
+      ],
+      "options_en": [
+        "`lifecycle { prevent_destroy = [tags] }` on the machine",
+        "`lifecycle { create_before_destroy = tags }` in the instance",
+        "`lifecycle { replace_triggered_by = [tags] }` in the instance",
+        "`lifecycle { ignore_changes = [tags] }` in the instance"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`ignore_changes` indica qué atributos no se tocan al planificar actualizaciones, de modo que Terraform comparte la gestión con otro proceso.",
+      "explanation_en": "`ignore_changes` lists which attributes are left alone when planning updates, so Terraform shares management with another process.",
+      "source": "Terraform Documentation, lifecycle (https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190106006",
+      "skill_id": "sk190106",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Con `count = var.creator ? 3 : 0`, si `creator` es falso Terraform no crea ninguna instancia del recurso.",
+      "question_en": "With `count = var.creator ? 3 : 0`, if `creator` is false Terraform creates no instance of the resource.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `count` de 0 produce cero instancias, por lo que sirve como condicional para crear o no un recurso.",
+      "explanation_en": "A `count` of 0 yields zero instances, so it works as a conditional for creating a resource or not.",
+      "source": "Terraform Documentation, count (https://developer.hashicorp.com/terraform/language/meta-arguments/count)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190106007",
+      "skill_id": "sk190106",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "Con `prevent_destroy = true`, borrar el bloque del recurso de la configuración sigue impidiendo que Terraform destruya el objeto real.",
+      "question_en": "With `prevent_destroy = true`, deleting the resource block from the configuration still stops Terraform from destroying the real object.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: la regla solo rechaza planes que destruyen un recurso presente en la configuración. Si se elimina el bloque, Terraform destruye el objeto real.",
+      "explanation_en": "False: the rule only rejects plans that destroy a resource still present in the configuration. If the block is removed, Terraform destroys the real object.",
+      "source": "Terraform Documentation, lifecycle (https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190106008",
+      "skill_id": "sk190106",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Cuando `for_each` recibe un conjunto de cadenas, `each.value` coincide con ___.",
+      "question_en": "When `for_each` receives a set of strings, `each.value` equals ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "each.key",
+      "correct_answer_en": "each.key",
+      "explanation_es": "En un conjunto no hay claves separadas de los valores, así que ambos atributos devuelven el mismo elemento.",
+      "explanation_en": "A set has no keys separate from its values, so both attributes return the same member.",
+      "source": "Terraform Documentation, for_each (https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190106009",
+      "skill_id": "sk190106",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para que Terraform cree primero el objeto de reemplazo y después destruya el actual, se activa la regla `___ = true` dentro de `lifecycle`.",
+      "question_en": "To make Terraform build the replacement object first and destroy the current one afterwards, enable the rule `___ = true` inside `lifecycle`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "create_before_destroy",
+      "correct_answer_en": "create_before_destroy",
+      "explanation_es": "Por defecto se destruye antes de crear; `create_before_destroy` invierte el orden, siempre que el tipo de recurso admita que convivan ambos objetos.",
+      "explanation_en": "The default is to destroy before creating; `create_before_destroy` reverses the order, provided the resource type allows both objects to coexist.",
+      "source": "Terraform Documentation, lifecycle (https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190106010",
+      "skill_id": "sk190106",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Un recurso debe reemplazarse cada vez que se reemplace `aws_ecs_service.svc`: `lifecycle { ___ = [aws_ecs_service.svc.id] }`.",
+      "question_en": "A resource must be replaced whenever `aws_ecs_service.svc` is replaced: `lifecycle { ___ = [aws_ecs_service.svc.id] }`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "replace_triggered_by",
+      "correct_answer_en": "replace_triggered_by",
+      "explanation_es": "`replace_triggered_by` enlaza el reemplazo de un recurso con cambios en otros recursos gestionados que se le indican en la lista.",
+      "explanation_en": "`replace_triggered_by` ties a resource's replacement to changes in the other managed resources named in its list.",
+      "source": "Terraform Documentation, lifecycle (https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

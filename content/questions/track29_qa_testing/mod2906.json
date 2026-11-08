@@ -1,0 +1,828 @@
+{
+  "questions": [
+    {
+      "id": "q290601ex001",
+      "skill_id": "sk290601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `-1 86340`.\n\n```python\nfrom datetime import timedelta\nfake_clock = iter([100, 40])\nstart = next(fake_clock)\nelapsed = timedelta(seconds=next(fake_clock) - start)\nprint(elapsed.days, elapsed.___)\n```",
+      "question_en": "Fill in the blank so the program prints `-1 86340`.\n\n```python\nfrom datetime import timedelta\nfake_clock = iter([100, 40])\nstart = next(fake_clock)\nelapsed = timedelta(seconds=next(fake_clock) - start)\nprint(elapsed.days, elapsed.___)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-1 86340",
+      "correct_answer_en": "-1 86340",
+      "explanation_es": "El reloj falso retrocede 60 segundos y `timedelta` normaliza el valor negativo: los días pasan a -1 y los segundos quedan entre 0 y 86399, es decir 86340. El atributo `seconds` es solo ese componente normalizado.",
+      "explanation_en": "The fake clock goes back 60 seconds and `timedelta` normalizes the negative value: days become -1 and seconds stay in the 0 to 86399 range, giving 86340. The `seconds` attribute is just that normalized component.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290601ex002",
+      "skill_id": "sk290601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `1970-01-02T00:00:00+00:00`.\n\n```python\nfrom datetime import datetime, timezone\ndef make_clock(ts):\n    return lambda: datetime.fromtimestamp(ts, ___)\nclock = make_clock(86400)\nprint(clock().isoformat())\n```",
+      "question_en": "Fill in the blank so the program prints `1970-01-02T00:00:00+00:00`.\n\n```python\nfrom datetime import datetime, timezone\ndef make_clock(ts):\n    return lambda: datetime.fromtimestamp(ts, ___)\nclock = make_clock(86400)\nprint(clock().isoformat())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1970-01-02T00:00:00+00:00",
+      "correct_answer_en": "1970-01-02T00:00:00+00:00",
+      "explanation_es": "Al pasar `timezone.utc` como segundo argumento, `fromtimestamp` devuelve un valor consciente en UTC, por lo que el reloj falso da el mismo instante en cualquier máquina. Sin zona, el resultado sería ingenuo y en hora local.",
+      "explanation_en": "Passing `timezone.utc` as the second argument makes `fromtimestamp` return an aware UTC value, so the fake clock gives the same instant on any machine. Without a zone the result would be naive and in local time.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290601ex003",
+      "skill_id": "sk290601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `10 0:10:00`.\n\n```python\nfrom datetime import timedelta\ntick = timedelta(minutes=15)\nelapsed = timedelta(hours=2, minutes=40)\nq, r = ___(elapsed, tick)\nprint(q, r)\n```",
+      "question_en": "Fill in the blank so the program prints `10 0:10:00`.\n\n```python\nfrom datetime import timedelta\ntick = timedelta(minutes=15)\nelapsed = timedelta(hours=2, minutes=40)\nq, r = ___(elapsed, tick)\nprint(q, r)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "10 0:10:00",
+      "correct_answer_en": "10 0:10:00",
+      "explanation_es": "`divmod` entre dos `timedelta` devuelve el cociente entero (10 ticks completos) y el resto como `timedelta` (10 minutos). Sirve para saber cuántos pasos de un reloj simulado caben en un intervalo.",
+      "explanation_en": "`divmod` on two `timedelta` values returns an integer quotient (10 whole ticks) and the remainder as a `timedelta` (10 minutes). It tells you how many simulated clock steps fit in an interval.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290601ex004",
+      "skill_id": "sk290601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2024-03-01T09:30:00+00:00`.\n\n```python\nfrom datetime import date, time, datetime, timezone\nstamp = datetime.combine(date(2024, 3, 1), ___, timezone.utc)\nprint(stamp.isoformat())\n```",
+      "question_en": "Fill in the blank so the program prints `2024-03-01T09:30:00+00:00`.\n\n```python\nfrom datetime import date, time, datetime, timezone\nstamp = datetime.combine(date(2024, 3, 1), ___, timezone.utc)\nprint(stamp.isoformat())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2024-03-01T09:30:00+00:00",
+      "correct_answer_en": "2024-03-01T09:30:00+00:00",
+      "explanation_es": "`combine` toma la fecha del primer argumento, la hora del segundo (un objeto `time`) y la zona del tercero. Con `time(9, 30)` el instante resultante es consciente y queda fijado a las 09:30 UTC, algo útil para un reloj falso.",
+      "explanation_en": "`combine` takes the date from the first argument, the time of day from the second (a `time` object) and the zone from the third. With `time(9, 30)` the resulting instant is aware and pinned to 09:30 UTC, handy for a fake clock.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290601_001",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "En una prueba usas un `datetime` ingenuo como hora fija. ¿Quién determina si ese valor representa UTC, hora local u otra zona?",
+      "question_en": "In a test you use a naive `datetime` as the fixed time. What determines whether that value stands for UTC, local time or some other zone?",
+      "options_es": [
+        "La configuración regional del sistema operativo",
+        "El módulo `datetime`, que lo toma como UTC",
+        "El programa que utiliza ese valor en su lógica",
+        "La base de datos de zonas IANA de la máquina"
+      ],
+      "options_en": [
+        "The regional settings of the operating system",
+        "The `datetime` module, which reads it as UTC time",
+        "The program that handles that value in its code",
+        "The IANA time zone database on the machine"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un objeto ingenuo no incluye datos de zona, así que su significado queda en manos del programa, igual que un número puede ser metros o millas. Por eso en un reloj de pruebas conviene usar valores conscientes.",
+      "explanation_en": "A naive object holds no zone data, so its meaning is left to the program, much as a plain number could be metres or miles. That is why a test clock is better off using aware values.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290601_002",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "Un objeto `datetime` llamado `d` se considera consciente (aware). ¿Qué condición lo define?",
+      "question_en": "A `datetime` object named `d` counts as aware. What condition defines that?",
+      "options_es": [
+        "Que `d` tenga un año igual o posterior a 1970",
+        "Que `d.isoformat()` incluya la letra T entre fecha y hora",
+        "Que `d.tzinfo` tenga algún valor, aunque `utcoffset()` dé `None`",
+        "Que `d.utcoffset()` devuelva un valor distinto de `None`"
+      ],
+      "options_en": [
+        "That `d` has a year of 1970 or later",
+        "That `d.isoformat()` includes the letter T between date and time",
+        "That `d.tzinfo` is set, even if `utcoffset()` gives `None`",
+        "That `d.utcoffset()` returns something other than `None`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Según la documentación, el criterio es el resultado de `utcoffset()`: si no es `None`, el objeto es consciente; en otro caso es ingenuo. Tener o no un `tzinfo` asignado no basta por sí solo.",
+      "explanation_en": "Per the documentation, the test is the result of `utcoffset()`: if it is not `None` the object is aware, otherwise it is naive. Merely having a `tzinfo` assigned is not enough on its own.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290601_003",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "Necesitas obtener la hora actual en UTC dentro de tu código de producción. ¿Qué ventaja tiene `datetime.now(timezone.utc)` frente a `datetime.utcnow()`?",
+      "question_en": "You need the current UTC time in your production code. What advantage does `datetime.now(timezone.utc)` have over `datetime.utcnow()`?",
+      "options_es": [
+        "Un valor consciente que incluye la zona UTC",
+        "Un valor con mayor precisión en microsegundos",
+        "Un número de segundos en vez de un objeto",
+        "La hora local acompañada del nombre de zona"
+      ],
+      "options_en": [
+        "An aware value that includes the UTC zone",
+        "A value with finer precision in microseconds",
+        "A count of seconds instead of an object",
+        "Local time plus the name of its zone"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`utcnow()` produce un objeto ingenuo, y muchos métodos tratan los ingenuos como hora local. Pasando `timezone.utc` a `now` el resultado lleva su zona y no se malinterpreta.",
+      "explanation_en": "`utcnow()` produces a naive object, and many methods treat naive values as local time. Passing `timezone.utc` to `now` gives a result that carries its zone and cannot be misread.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290601_004",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `datetime.combine(d, t)` donde `d` es un `datetime` de las 08:00 y `t` es un `time` de las 17:00. ¿Qué hora tiene el resultado?",
+      "question_en": "You run `datetime.combine(d, t)` where `d` is a `datetime` at 08:00 and `t` is a `time` at 17:00. What time does the result have?",
+      "options_es": [
+        "Las 08:00, tomadas del propio `datetime`",
+        "Las 17:00, que se toman del objeto `time`",
+        "La 01:00 del día siguiente, por suma de horas",
+        "Falla con un `ValueError` por mezclar tipos"
+      ],
+      "options_en": [
+        "08:00, taken from the `datetime` itself",
+        "17:00, as it comes from the `time` object",
+        "01:00 the next day, adding both times",
+        "It fails with a `ValueError` for mixed types"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cuando el primer argumento ya es un `datetime`, sus componentes de hora y su `tzinfo` se ignoran; la hora sale del objeto `time`. Así se puede fijar la hora de un reloj falso sobre cualquier fecha.",
+      "explanation_en": "When the first argument is already a `datetime`, its time components and `tzinfo` are ignored; the time comes from the `time` object. This lets a fake clock pin the time of day onto any date.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290601_005",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "Tu reloj falso avanza 2 días y 3 horas. Si mides el tiempo transcurrido con el atributo `seconds` del `timedelta` resultante, ¿qué obtienes?",
+      "question_en": "Your fake clock moves forward 2 days and 3 hours. If you measure the elapsed time with the `seconds` attribute of the resulting `timedelta`, what do you get?",
+      "options_es": [
+        "La duración completa expresada en segundos",
+        "Un error, pues ese atributo solo existe en `time`",
+        "Los segundos desde el comienzo del año 1970",
+        "Solo el componente de segundos del intervalo"
+      ],
+      "options_en": [
+        "The whole duration expressed in seconds",
+        "An error, since that attribute exists only on `time`",
+        "The seconds elapsed since the year 1970",
+        "Just the seconds component of the interval"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El atributo `seconds` es una parte normalizada que va de 0 a 86399; aquí valdría 10800 y los 2 días quedan en `days`. Para la duración completa hay que usar `total_seconds()`.",
+      "explanation_en": "The `seconds` attribute is a normalized part ranging from 0 to 86399; here it would be 10800 and the 2 days stay in `days`. For the full duration you must use `total_seconds()`.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290601_006",
+      "skill_id": "sk290601",
+      "type": "multiple_choice",
+      "question_es": "Conviertes con `astimezone` un `datetime` consciente de una zona con desfase +4:30 a UTC. Al compararlos con `==`, ¿qué resulta?",
+      "question_en": "You convert an aware `datetime` from a +4:30 zone to UTC with `astimezone`. What do you get when you compare the two with `==`?",
+      "options_es": [
+        "Son iguales, porque ambos denotan el mismo instante",
+        "Son distintos, porque las horas escritas no coinciden",
+        "Son iguales solo si comparten el mismo objeto de zona",
+        "Lanza `TypeError`, porque las zonas son diferentes"
+      ],
+      "options_en": [
+        "They are equal, because both denote the same instant",
+        "They differ, because the written hours do not match",
+        "They are equal only if they share the same zone object",
+        "It raises `TypeError`, because the zones are different"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los valores conscientes se comparan por el instante que representan, no por los campos escritos. Esa propiedad permite comprobar un reloj falso en UTC contra resultados expresados en otra zona.",
+      "explanation_en": "Aware values are compared by the instant they represent, not by their written fields. That property lets you check a fake UTC clock against results expressed in another zone.",
+      "source": "doctest seems to turn the warning into an error which makes it — https://docs.python.org/3/library/datetime.html"
+    },
+    {
+      "id": "q290602ex001",
+      "skill_id": "sk290602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`.\n\n```python\nimport copy\n\nclass Suite:\n    def __init__(self, shared, cases):\n        self.shared = shared\n        self.cases = cases\n\n    def __deepcopy__(self, memo):\n        return Suite(___, copy.deepcopy(self.cases, memo))\n\ndef run():\n    a = Suite({\"db\": \"x\"}, [[1]])\n    b = copy.deepcopy(a)\n    return b.shared is a.shared, b.cases is a.cases\n\nprint(*run())\n```",
+      "question_en": "Fill in the blank so the program prints `True False`.\n\n```python\nimport copy\n\nclass Suite:\n    def __init__(self, shared, cases):\n        self.shared = shared\n        self.cases = cases\n\n    def __deepcopy__(self, memo):\n        return Suite(___, copy.deepcopy(self.cases, memo))\n\ndef run():\n    a = Suite({\"db\": \"x\"}, [[1]])\n    b = copy.deepcopy(a)\n    return b.shared is a.shared, b.cases is a.cases\n\nprint(*run())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "`copy.deepcopy` delega en `__deepcopy__` cuando la clase lo define, así que la clase decide qué componentes se duplican. Pasar `self.shared` tal cual mantiene el mismo objeto en ambas instancias (`True`), mientras que `self.cases` se copia con `deepcopy` y produce una lista nueva (`False`). Como `a` es local a `run`, el método solo puede llegar al diccionario a través de `self`.",
+      "explanation_en": "`copy.deepcopy` hands control to `__deepcopy__` when the class defines it, so the class decides which components get duplicated. Passing `self.shared` unchanged keeps the same object in both instances (`True`), while `self.cases` is copied with `deepcopy` and yields a new list (`False`). Since `a` is local to `run`, the method can only reach the dictionary through `self`.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290602ex002",
+      "skill_id": "sk290602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport copy\na = []\na.append(a)\nb = copy.___(a)\nprint(b[0] is b, b is a)\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport copy\na = []\na.append(a)\nb = copy.___(a)\nprint(b[0] is b, b is a)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "`deepcopy` recuerda en su `memo` los objetos ya copiados, así que la lista que se contiene a sí misma se copia sin bucle infinito y la copia apunta a sí misma, no al original. Con `copy.copy` la copia seguiría apuntando a `a`.",
+      "explanation_en": "`deepcopy` remembers already-copied objects in its `memo`, so the self-containing list is copied without an endless loop and the copy points to itself, not to the original. With `copy.copy` the copy would still point to `a`.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290602ex003",
+      "skill_id": "sk290602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`.\n\n```python\nimport copy\nclass Box:\n    def __init__(self, shared, own):\n        self.shared, self.own = shared, own\n    def __deepcopy__(self, memo):\n        return Box(___, copy.deepcopy(self.own, memo))\ncache = {\"k\": 1}\na = Box(cache, [1])\nb = copy.deepcopy(a)\nprint(b.shared is cache, b.own is a.own)\n```",
+      "question_en": "Fill in the blank so the program prints `True False`.\n\n```python\nimport copy\nclass Box:\n    def __init__(self, shared, own):\n        self.shared, self.own = shared, own\n    def __deepcopy__(self, memo):\n        return Box(___, copy.deepcopy(self.own, memo))\ncache = {\"k\": 1}\na = Box(cache, [1])\nb = copy.deepcopy(a)\nprint(b.shared is cache, b.own is a.own)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "`__deepcopy__` permite a la clase decidir qué se duplica. Pasar `self.shared` sin copiarlo mantiene la caché compartida, mientras que `self.own` se copia con el mismo `memo`.",
+      "explanation_en": "`__deepcopy__` lets the class decide what gets duplicated. Passing `self.shared` uncopied keeps the cache shared, while `self.own` is copied with the same `memo`.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290602ex004",
+      "skill_id": "sk290602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nlog = []\ndef first():\n    log.append(\"first\")\n    raise ___(\"boom\")\ndef second():\n    log.append(\"second\")\nstatus = \"passed\"\ntry:\n    for step in (first, second):\n        step()\nexcept KeyError:\n    status = \"error\"\nprint(status, log)\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nlog = []\ndef first():\n    log.append(\"first\")\n    raise ___(\"boom\")\ndef second():\n    log.append(\"second\")\nstatus = \"passed\"\ntry:\n    for step in (first, second):\n        step()\nexcept KeyError:\n    status = \"error\"\nprint(status, log)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "error ['first']",
+      "correct_answer_en": "error ['first']",
+      "explanation_es": "Igual que con los fixtures encadenados, cuando el primer paso lanza una excepción no se ejecuta el siguiente y el resultado es un error de preparación. Por eso el registro solo contiene `first`.",
+      "explanation_en": "Just like chained fixtures, once the first step raises, the next one never runs and the outcome is a setup error. That is why the log holds only `first`.",
+      "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290602_001",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "Si `a` es una lista y escribes `b = a`, ¿qué ocurre?",
+      "question_en": "If `a` is a list and you write `b = a`, what happens?",
+      "options_es": [
+        "`b` recibe una copia superficial de `a`",
+        "`b` recibe una copia profunda e independiente",
+        "`b` queda ligado al mismo objeto que `a`",
+        "`b` recibe un duplicado que se separa al editar"
+      ],
+      "options_en": [
+        "`b` gets a shallow copy of `a`",
+        "`b` gets a deep and independent copy",
+        "`b` gets tied to the same object as `a`",
+        "`b` gets a duplicate that detaches on edit"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La asignación solo crea un enlace entre un nombre y un objeto. Para duplicar hay que usar `copy.copy`, `copy.deepcopy` u otro método de copia.",
+      "explanation_en": "Assignment only creates a link between a name and an object. To duplicate anything you need `copy.copy`, `copy.deepcopy` or another copy method.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html"
+    },
+    {
+      "id": "q290602_002",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "¿Qué devuelve `copy.copy` cuando recibe una función?",
+      "question_en": "What does `copy.copy` return when given a function?",
+      "options_es": [
+        "Una función nueva con el mismo código",
+        "La misma función original, sin duplicarla",
+        "Un error porque las funciones no se copian",
+        "Una función nueva con un nombre distinto"
+      ],
+      "options_en": [
+        "A new function object with identical code",
+        "The same function object, returned as is",
+        "An error, as functions cannot be copied",
+        "A new function object under another name"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El módulo trata las funciones y las clases devolviendo el objeto original sin cambios, igual que hace `pickle`.",
+      "explanation_en": "The module handles functions and classes by returning the original object unchanged, in line with how `pickle` treats them.",
+      "source": "`copy` --- Shallow and deep copy operations — https://docs.python.org/3/library/copy.html"
+    },
+    {
+      "id": "q290602_003",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "¿Qué parte de una prueba definen principalmente los fixtures de pytest?",
+      "question_en": "Which part of a test do pytest fixtures mainly define?",
+      "options_es": [
+        "La búsqueda de los módulos de prueba",
+        "La preparación de los datos de partida",
+        "El informe con el resumen de la ejecución",
+        "La comprobación final del resultado obtenido"
+      ],
+      "options_en": [
+        "Discovering the test modules to execute",
+        "Setting up the context and starting data",
+        "The report summarizing how the run went",
+        "Checking the final result that was obtained"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los fixtures aportan un contexto definido y consistente, y forman la fase de preparación (arrange) de la prueba.",
+      "explanation_en": "Fixtures supply a defined, consistent context and make up the arrange phase of the test.",
+      "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
+    },
+    {
+      "id": "q290602_004",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace modulares a los fixtures de pytest?",
+      "question_en": "What makes pytest fixtures modular?",
+      "options_es": [
+        "Los fixtures solo se definen dentro de clases",
+        "Una prueba solo puede declarar un fixture",
+        "Cada fixture debe vivir en un archivo propio",
+        "Un fixture puede apoyarse en otros fixtures"
+      ],
+      "options_en": [
+        "Fixtures can only be defined inside of classes",
+        "A test may declare just one fixture",
+        "Each fixture has to live in a file of its own",
+        "A fixture can build on other fixtures"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cada nombre de fixture activa una función que a su vez puede usar otros fixtures, y una prueba puede depender de todos los que necesite.",
+      "explanation_en": "Each fixture name triggers a function that can use further fixtures, and a test may depend on as many as it needs.",
+      "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
+    },
+    {
+      "id": "q290602_005",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "Un fixture lanza una excepción antes de que arranque la prueba. ¿Cómo se registra el resultado?",
+      "question_en": "A fixture raises an exception before the test starts. How is the outcome recorded?",
+      "options_es": [
+        "Como fallo: una aserción no se cumplió",
+        "Como omitida: la prueba se salta sin ejecutarse",
+        "Como aprobada, porque no se violó ninguna aserción",
+        "Como error: la prueba no llegó a intentarse"
+      ],
+      "options_en": [
+        "As a failure: an assertion was not met",
+        "As skipped: the test is bypassed without running",
+        "As passed, since no assertion was ever violated",
+        "As an error: the test could not be attempted"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un error no significa que la prueba falló, sino que no pudo intentarse porque algo de lo que depende tuvo un problema.",
+      "explanation_en": "An error does not mean the test failed; it means it could not be attempted because something it depends on had a problem.",
+      "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
+    },
+    {
+      "id": "q290602_006",
+      "skill_id": "sk290602",
+      "type": "multiple_choice",
+      "question_es": "Un fixture gestiona un recurso externo y el proceso termina por `SIGTERM`. ¿Qué riesgo existe?",
+      "question_en": "A fixture manages an external resource and the process ends through `SIGTERM`. What is the risk?",
+      "options_es": [
+        "Que la limpieza no se ejecute y el recurso quede sin liberar",
+        "Que la señal se convierta en un `KeyboardInterrupt` de pytest",
+        "Que pytest repita la preparación del fixture al reiniciar",
+        "Que pytest reemplace los manejadores de señales del código"
+      ],
+      "options_en": [
+        "That cleanup does not run and the resource stays unreleased",
+        "That the signal gets turned into a pytest `KeyboardInterrupt`",
+        "That pytest repeats the fixture setup when it restarts",
+        "That pytest swaps out the signal handlers of the code"
+      ],
+      "correct_index": 0,
+      "explanation_es": "pytest no procesa de forma especial `SIGTERM` ni `SIGQUIT`, porque los manejadores de señales son globales y podrían interferir con el código en ejecución.",
+      "explanation_en": "pytest does no special processing for `SIGTERM` or `SIGQUIT`, because signal handlers are global and might interfere with the running code.",
+      "source": "About fixtures — https://docs.pytest.org/en/stable/explanation/fixtures.html"
+    },
+    {
+      "id": "q290603ex001",
+      "skill_id": "sk290603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `app.db:x`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nh = logging.StreamHandler(buf)\nh.setFormatter(logging.Formatter(\"%(name)s:%(message)s\"))\nparent = logging.getLogger(\"app\")\nparent.addHandler(h)\nparent.propagate = False\nchild = logging.getLogger(\"___\")\nchild.warning(\"x\")\nprint(buf.getvalue().strip())\n```",
+      "question_en": "Fill in the blank so the program prints `app.db:x`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nh = logging.StreamHandler(buf)\nh.setFormatter(logging.Formatter(\"%(name)s:%(message)s\"))\nparent = logging.getLogger(\"app\")\nparent.addHandler(h)\nparent.propagate = False\nchild = logging.getLogger(\"___\")\nchild.warning(\"x\")\nprint(buf.getvalue().strip())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "app.db:x",
+      "correct_answer_en": "app.db:x",
+      "explanation_es": "El nombre con punto define la jerarquía: `app.db` es hijo de `app`, así que su registro sube hasta el manejador del padre. Con otro nombre fuera de `app`, el manejador no lo recibiría y no se imprimiría nada.",
+      "explanation_en": "The dotted name defines the hierarchy: `app.db` is a child of `app`, so its record climbs to the parent's handler. With a name outside `app`, that handler would never receive it and nothing would print.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290603ex002",
+      "skill_id": "sk290603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `40`.\n\n```python\nimport logging\n\nparent = logging.getLogger(\"svc\")\nparent.setLevel(___)\nchild = logging.getLogger(\"svc.db\")\nprint(child.getEffectiveLevel())\n```",
+      "question_en": "Fill in the blank so the program prints `40`.\n\n```python\nimport logging\n\nparent = logging.getLogger(\"svc\")\nparent.setLevel(___)\nchild = logging.getLogger(\"svc.db\")\nprint(child.getEffectiveLevel())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "40",
+      "correct_answer_en": "40",
+      "explanation_es": "El hijo conserva `NOTSET`, así que su nivel efectivo se toma del primer ancestro con nivel concreto, `svc`. Como se imprime 40, el padre debe tener `ERROR`.",
+      "explanation_en": "The child stays at `NOTSET`, so its effective level comes from the nearest ancestor with a concrete level, `svc`. Since 40 is printed, the parent must be set to `ERROR`.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290603ex003",
+      "skill_id": "sk290603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `w`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nh = logging.StreamHandler(buf)\nh.setLevel(___)\nlg = logging.getLogger(\"lvl\")\nlg.setLevel(logging.DEBUG)\nlg.propagate = False\nlg.addHandler(h)\nlg.info(\"i\")\nlg.warning(\"w\")\nprint(buf.getvalue().strip())\n```",
+      "question_en": "Fill in the blank so the program prints `w`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nh = logging.StreamHandler(buf)\nh.setLevel(___)\nlg = logging.getLogger(\"lvl\")\nlg.setLevel(logging.DEBUG)\nlg.propagate = False\nlg.addHandler(h)\nlg.info(\"i\")\nlg.warning(\"w\")\nprint(buf.getvalue().strip())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "w",
+      "correct_answer_en": "w",
+      "explanation_es": "El logger deja pasar todo desde `DEBUG`, pero el manejador aplica su propio umbral. Con `WARNING` descarta el mensaje `info` y solo escribe el `warning`.",
+      "explanation_en": "The logger lets everything through from `DEBUG`, but the handler applies its own threshold. With `WARNING` it drops the `info` message and writes only the `warning`.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290603ex004",
+      "skill_id": "sk290603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `abc.def.ghi`.\n\n```python\nimport logging\n\nabc = logging.getLogger(\"abc\")\nchild = abc.getChild(\"___\")\nprint(child.name)\n```",
+      "question_en": "Fill in the blank so the program prints `abc.def.ghi`.\n\n```python\nimport logging\n\nabc = logging.getLogger(\"abc\")\nchild = abc.getChild(\"___\")\nprint(child.name)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "abc.def.ghi",
+      "correct_answer_en": "abc.def.ghi",
+      "explanation_es": "`getChild` antepone el nombre del logger al sufijo que le pasas. Con `\"def.ghi\"` se obtiene el mismo logger que con `getLogger(\"abc.def.ghi\")`.",
+      "explanation_en": "`getChild` prepends the logger's own name to the suffix you give it. With `\"def.ghi\"` you get the same logger as `getLogger(\"abc.def.ghi\")`.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290603_001",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "En el módulo `logging`, ¿qué componente toma los registros creados por los loggers y los entrega a un destino como un fichero o un flujo?",
+      "question_en": "In the `logging` module, which component takes the records created by loggers and delivers them to a destination such as a file or a stream?",
+      "options_es": [
+        "Un `Handler`, que se añade a un logger",
+        "Un `Filter`, asociado al manejador",
+        "Un `Formatter`, que se asocia al manejador",
+        "Un `LogRecord`, que crea el propio logger"
+      ],
+      "options_en": [
+        "A `Handler`, which is added to a logger",
+        "A `Filter`, which sits on a handler",
+        "A `Formatter`, which is bound to a handler",
+        "A `LogRecord`, which the logger itself makes"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los manejadores son quienes envían los registros a su destino. El formateador solo da el aspecto al texto, el filtro decide qué registros pasan y el `LogRecord` es el propio registro.",
+      "explanation_en": "Handlers are the ones that send records to their destination. The formatter only shapes the text, the filter decides which records pass, and a `LogRecord` is the record itself.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_002",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Un logger no tiene nivel propio, y ni sus ancestros ni el logger raíz tienen un nivel distinto de `NOTSET`. ¿Qué mensajes procesa ese logger?",
+      "question_en": "A logger has no level of its own, and neither its ancestors nor the root logger have a level other than `NOTSET`. Which messages does that logger process?",
+      "options_es": [
+        "Solo los de nivel `WARNING` o superior",
+        "Todos los mensajes, con cualquier nivel",
+        "Solo los de nivel `INFO` o superior",
+        "Ninguno, hasta que se fije un nivel propio"
+      ],
+      "options_en": [
+        "Only those at `WARNING` level or higher",
+        "Every message, at any severity level",
+        "Only messages at `INFO` or higher",
+        "None, until the logger gets its own level"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Si la búsqueda llega al raíz y este también está en `NOTSET`, no hay umbral que aplicar y todo se procesa. El valor `WARNING` es el nivel con que nace el raíz, pero aquí no se ha dejado así.",
+      "explanation_en": "If the search reaches the root and it is also at `NOTSET`, there is no threshold to apply and everything is processed. `WARNING` is the level the root is born with, but here it has not been left that way.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_003",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Según la documentación, un programa define un nivel propio con el mismo número que el nivel predefinido `WARNING`. ¿Qué ocurre con el nombre predefinido?",
+      "question_en": "According to the documentation, a program defines its own level with the same number as the predefined `WARNING` level. What happens to the predefined name?",
+      "options_es": [
+        "Se conserva: ambos nombres comparten número",
+        "Python lanza `ValueError` al repetir el número",
+        "Se pierde: la nueva definición lo sobrescribe",
+        "El nivel propio se ignora y queda el predefinido"
+      ],
+      "options_en": [
+        "It stays: both names share the same number",
+        "Python raises `ValueError` on a repeated number",
+        "It is lost: the new definition overwrites it",
+        "The custom level is ignored; the predefined stays"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La tabla de niveles advierte que definir un nivel con un valor numérico ya usado reemplaza al predefinido y su nombre desaparece.",
+      "explanation_en": "The levels table warns that defining a level with an already used numeric value replaces the predefined one, and its name disappears.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_004",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Un manejador tiene tres filtros y el segundo devuelve un valor falso para cierto registro. ¿Qué hace ese manejador con el registro?",
+      "question_en": "A handler has three filters and the second one returns a false value for a certain record. What does that handler do with the record?",
+      "options_es": [
+        "No lo emite; basta con ese único rechazo",
+        "Lo emite tras saltarse los filtros restantes",
+        "Lo emite si la mayoría de filtros lo acepta",
+        "Lo emite, pero con un nivel inferior"
+      ],
+      "options_en": [
+        "It does not emit it; one rejection is enough",
+        "It emits it after skipping the remaining filters",
+        "It emits it if most filters accept it",
+        "It emits it, but with a lower level"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los filtros se consultan en orden y basta que uno devuelva un valor falso para que el manejador descarte el registro.",
+      "explanation_en": "Filters are consulted in order, and a single false return is enough for the handler to drop the record.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_005",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Escribes una subclase de `Handler` que debe enviar los registros a un destino nuevo. ¿Qué método tienes que implementar para que la salida se produzca de verdad?",
+      "question_en": "You write a `Handler` subclass that must send records to a new destination. Which method must you implement so output really happens?",
+      "options_es": [
+        "`format`, que da forma al texto del registro",
+        "`emit`, que realiza la salida de un registro",
+        "`close`, que libera los recursos del manejador",
+        "`flush`, que vacía los búferes del destino"
+      ],
+      "options_en": [
+        "`format`, which shapes the record's text",
+        "`emit`, which performs the output of a record",
+        "`close`, which releases the handler's resources",
+        "`flush`, which empties the destination buffers"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La versión base de `emit` solo lanza `NotImplementedError` y está pensada para que las subclases hagan la salida real. `flush` y `close` limpian recursos y `format` solo da forma al texto.",
+      "explanation_en": "The base `emit` merely raises `NotImplementedError` and is meant for subclasses to perform the real output. `flush` and `close` handle cleanup and `format` only shapes the text.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290603_006",
+      "skill_id": "sk290603",
+      "type": "multiple_choice",
+      "question_es": "Tienes `app = logging.getLogger('app')`. ¿Qué devuelve `app.getChild('db.pool')`?",
+      "question_en": "You have `app = logging.getLogger('app')`. What does `app.getChild('db.pool')` return?",
+      "options_es": [
+        "El mismo logger que devuelve `logging.getLogger('app.db.pool')`, ya registrado",
+        "El logger llamado `db.pool`, colgado directamente de la raíz del programa",
+        "El propio logger `app` con el sufijo anotado y el mismo nivel que ya tenía antes",
+        "Un logger nuevo sin registrar, desligado de la jerarquía y sin padre de ningún tipo"
+      ],
+      "options_en": [
+        "The same registered logger that `logging.getLogger('app.db.pool')` itself returns",
+        "The logger named `db.pool`, attached directly under the program's root logger",
+        "The `app` logger itself with the suffix noted, keeping the level it had before",
+        "A fresh unregistered logger, detached from the hierarchy and with no parent at all"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`getChild` es un atajo: añade el sufijo al nombre del logger actual y devuelve el logger registrado con ese nombre completo. Es útil cuando el padre se nombra con `__name__` en vez de un literal. No crea loggers sueltos ni cuelga nada de la raíz.",
+      "explanation_en": "`getChild` is a shortcut: it appends the suffix to the current logger's name and returns the logger registered under that full name. It is handy when the parent is named with `__name__` instead of a literal. It never creates detached loggers or hangs anything off the root.",
+      "source": "myapp.py — https://docs.python.org/3/library/logging.html"
+    },
+    {
+      "id": "q290604ex001",
+      "skill_id": "sk290604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['aa', 'ab', 'ba', 'bb']`.\n\n```python\nfrom itertools import product\n\ncombos = list(product(\"ab\", repeat=___))\nprint([\"\".join(c) for c in combos])\n```",
+      "question_en": "Fill in the blank so the program prints `['aa', 'ab', 'ba', 'bb']`.\n\n```python\nfrom itertools import product\n\ncombos = list(product(\"ab\", repeat=___))\nprint([\"\".join(c) for c in combos])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['aa', 'ab', 'ba', 'bb']",
+      "correct_answer_en": "['aa', 'ab', 'ba', 'bb']",
+      "explanation_es": "`repeat=2` equivale a `product(\"ab\", \"ab\")`: cada posición recorre las dos letras y la de la derecha avanza más rápido, lo que da cuatro cadenas de longitud 2.",
+      "explanation_en": "`repeat=2` is the same as `product(\"ab\", \"ab\")`: each position walks through both letters and the rightmost one moves fastest, giving four strings of length 2.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290604ex002",
+      "skill_id": "sk290604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `6 (1, 3)`.\n\n```python\nfrom itertools import permutations\n\nperms = list(permutations([1, 2, 3], ___))\nprint(len(perms), perms[1])\n```",
+      "question_en": "Fill in the blank so the program prints `6 (1, 3)`.\n\n```python\nfrom itertools import permutations\n\nperms = list(permutations([1, 2, 3], ___))\nprint(len(perms), perms[1])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "6 (1, 3)",
+      "correct_answer_en": "6 (1, 3)",
+      "explanation_es": "Con `r=2` las tuplas salen en orden lexicográfico: (1, 2), (1, 3), (2, 1)... Hay 6 y la segunda es (1, 3). Con `r=3` la segunda tendría tres elementos.",
+      "explanation_en": "With `r=2` the tuples come out in lexicographic order: (1, 2), (1, 3), (2, 1)... There are 6 and the second one is (1, 3). With `r=3` the second tuple would have three elements.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290604ex003",
+      "skill_id": "sk290604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[('a', 2), ('b', 2)]`.\n\n```python\nfrom itertools import groupby\n\ndata = [\"b1\", \"a1\", \"b2\", \"a2\"]\ngroups = groupby(___, key=lambda s: s[0])\nprint([(k, len(list(g))) for k, g in groups])\n```",
+      "question_en": "Fill in the blank so the program prints `[('a', 2), ('b', 2)]`.\n\n```python\nfrom itertools import groupby\n\ndata = [\"b1\", \"a1\", \"b2\", \"a2\"]\ngroups = groupby(___, key=lambda s: s[0])\nprint([(k, len(list(g))) for k, g in groups])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[('a', 2), ('b', 2)]",
+      "correct_answer_en": "[('a', 2), ('b', 2)]",
+      "explanation_es": "`groupby` abre un grupo nuevo cada vez que cambia la clave. Sin ordenar saldrían cuatro grupos de un elemento; ordenando antes, los elementos con la misma clave quedan juntos.",
+      "explanation_en": "`groupby` starts a new group each time the key changes. Without sorting you would get four one-item groups; sorting first puts items with the same key next to each other.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290604ex004",
+      "skill_id": "sk290604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[1, 4, 5] [3, 8]`.\n\n```python\nfrom itertools import takewhile\n\nit = iter([1, 4, 5, 6, 3, 8])\nhead = list(takewhile(lambda x: x < ___, it))\nprint(head, list(it))\n```",
+      "question_en": "Fill in the blank so the program prints `[1, 4, 5] [3, 8]`.\n\n```python\nfrom itertools import takewhile\n\nit = iter([1, 4, 5, 6, 3, 8])\nhead = list(takewhile(lambda x: x < ___, it))\nprint(head, list(it))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 4, 5] [3, 8]",
+      "correct_answer_en": "[1, 4, 5] [3, 8]",
+      "explanation_es": "`takewhile` se detiene en el primer elemento que no cumple la condición (6) y lo consume del iterador, por eso al seguir leyendo `it` ya solo quedan 3 y 8. Con un límite menor el 5 se perdería; con uno mayor entraría el 6.",
+      "explanation_en": "`takewhile` stops at the first element that fails the condition (6) and consumes it from the iterator, so reading `it` afterwards yields only 3 and 8. A smaller limit would lose the 5; a larger one would let the 6 in.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290604_001",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "¿Qué secuencia de pares produce `list(product([\"a\", \"b\"], [1, 2]))`?",
+      "question_en": "Which sequence of pairs does `list(product([\"a\", \"b\"], [1, 2]))` produce?",
+      "options_es": [
+        "('a', 1), ('b', 2), ('b', 1), ('a', 2)",
+        "('a', 1), ('b', 1), ('a', 2), ('b', 2)",
+        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
+        "('a', 2), ('a', 1), ('b', 2), ('b', 1)"
+      ],
+      "options_en": [
+        "('a', 1), ('b', 2), ('b', 1), ('a', 2)",
+        "('a', 1), ('b', 1), ('a', 2), ('b', 2)",
+        "('a', 1), ('a', 2), ('b', 1), ('b', 2)",
+        "('a', 2), ('a', 1), ('b', 2), ('b', 1)"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`product` funciona como un cuentakilómetros: el iterable de la derecha avanza en cada paso y el de la izquierda solo cambia cuando el otro se agota.",
+      "explanation_en": "`product` works like an odometer: the rightmost iterable advances at every step and the left one only changes once the other has run out.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    },
+    {
+      "id": "q290604_002",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "¿Cómo se relaciona `permutations` con `product` sobre la misma entrada?",
+      "question_en": "How does `permutations` relate to `product` over the same input?",
+      "options_es": [
+        "Todas las tuplas de `product`, pero emitidas en orden lexicográfico inverso",
+        "Las tuplas de `product` que quedan tras descartar las que repiten un elemento",
+        "Las tuplas de `product` que quedan tras conservar solo las de valores ascendentes",
+        "Las tuplas de `product` que quedan tras descartar las que no repiten ningún elemento"
+      ],
+      "options_en": [
+        "All of the `product` tuples, but in reverse lexicographic order",
+        "The `product` tuples left once those that repeat an element are dropped",
+        "The `product` tuples left once only the strictly ascending ones are kept",
+        "The `product` tuples left once those with no repeated element are dropped"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La documentación define la salida de `permutations` como un subconjunto de `product` en el que se han filtrado las entradas con elementos repetidos.",
+      "explanation_en": "`permutations` yields what `product` gives after dropping every tuple that repeats an element.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    },
+    {
+      "id": "q290604_003",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué `product(itertools.count(), \"ab\")` es una mala idea?",
+      "question_en": "Why is `product(itertools.count(), \"ab\")` a bad idea?",
+      "options_es": [
+        "Rechaza los iteradores y solo acepta listas, así que lanza un `TypeError` al instante",
+        "Solo consume la primera entrada y descarta la segunda, así que da pares incompletos",
+        "Trabaja de forma perezosa y emite los pares según llegan, aunque en orden impredecible",
+        "Vuelca cada entrada en memoria antes de empezar, así que uno infinito no acaba nunca"
+      ],
+      "options_en": [
+        "It rejects iterators and accepts only lists, so a `TypeError` is raised right away",
+        "It consumes only the first input and drops the second, so the pairs come out incomplete",
+        "It works lazily and emits pairs as they arrive, though in an unpredictable order",
+        "It drains every input into memory up front, so an endless iterator never finishes"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`product` agota por completo sus entradas antes de generar nada y guarda sus valores, por eso solo es útil con entradas finitas.",
+      "explanation_en": "`product` completely exhausts its inputs before producing anything and keeps their values, which is why it is only useful with finite inputs.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    },
+    {
+      "id": "q290604_004",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "Con la entrada `[1, 1, 2]`, ¿puede `combinations(data, 2)` emitir `(1, 1)`?",
+      "question_en": "Given the input `[1, 1, 2]`, can `combinations(data, 2)` emit `(1, 1)`?",
+      "options_es": [
+        "No, porque los valores iguales se fusionan en uno solo antes de elegir los elementos",
+        "Sí, pero solo cuando la entrada se ha ordenado antes de forma ascendente",
+        "Sí, porque dos valores iguales en posiciones distintas son elementos distintos",
+        "No, porque `combinations` rechaza las entradas que contengan valores duplicados"
+      ],
+      "options_en": [
+        "No, because equal values are merged into a single one before the elements are chosen",
+        "Yes, but only when the input has been sorted in ascending order beforehand",
+        "Yes, because equal values at different positions count as different elements",
+        "No, because `combinations` rejects any input that contains duplicate values"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los elementos se distinguen por su posición, no por su valor, así que un duplicado en la entrada puede aparecer dos veces en una misma tupla.",
+      "explanation_en": "Elements are distinguished by position rather than value, so a duplicate in the input can show up twice inside one tuple.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    },
+    {
+      "id": "q290604_005",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "Para generar pares de `[\"a\", \"b\"]` donde un elemento puede usarse dos veces (`('a', 'a')`) pero no se emite `('b', 'a')`, ¿qué llamada sirve?",
+      "question_en": "To build pairs from `[\"a\", \"b\"]` where one item may be used twice (`('a', 'a')`) but `('b', 'a')` is not emitted, which call fits?",
+      "options_es": [
+        "`itertools.combinations(items, r=2)`",
+        "`itertools.product(items, repeat=2)`",
+        "`sorted(itertools.permutations(items, 2))`",
+        "`combinations_with_replacement(items, 2)`"
+      ],
+      "options_en": [
+        "`itertools.combinations(items, r=2)`",
+        "`itertools.product(items, repeat=2)`",
+        "`sorted(itertools.permutations(items, 2))`",
+        "`combinations_with_replacement(items, 2)`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`combinations_with_replacement` emite aa, ab y bb: permite repetir elementos y respeta el orden de la entrada. `combinations` no repite, y `permutations` y `product` también emiten ba.",
+      "explanation_en": "`combinations_with_replacement` emits aa, ab and bb: it allows repeated elements and follows the input order. `combinations` never repeats, while `permutations` and `product` also emit ba.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    },
+    {
+      "id": "q290604_006",
+      "skill_id": "sk290604",
+      "type": "multiple_choice",
+      "question_es": "Con `groups = [g for k, g in groupby(data)]`, ¿qué problema aparece al leer luego `list(groups[0])`?",
+      "question_en": "With `groups = [g for k, g in groupby(data)]`, what goes wrong when you later read `list(groups[0])`?",
+      "options_es": [
+        "Cada `g` guarda en caché todos los grupos y por eso consume mucha memoria",
+        "Cada `g` es una tupla inmutable, por lo que no se puede convertir después en lista",
+        "Cada `g` comparte la fuente con `groupby`, así que los grupos previos no se leen",
+        "Cada `g` conserva solo la clave, de modo que hay que buscar los elementos otra vez"
+      ],
+      "options_en": [
+        "Each `g` caches all of the groups and therefore uses a great deal of memory",
+        "Each `g` is an immutable tuple, so it cannot be turned into a list afterwards",
+        "Each `g` shares its source with `groupby`, so earlier groups can't be read again",
+        "Each `g` keeps only the key, so the items must be looked up in the data again, one by one"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El grupo es un iterador sobre la misma fuente; al avanzar `groupby` el anterior deja de estar disponible. Si los datos se necesitan después, hay que guardarlos con `list(g)`.",
+      "explanation_en": "The group is an iterator over the same source; once `groupby` moves on, the previous one is no longer available. If the data is needed later, store it with `list(g)`.",
+      "source": "==== Basic one liners ==== — https://docs.python.org/3/library/itertools.html"
+    }
+  ]
+}

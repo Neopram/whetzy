@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190306001",
+      "skill_id": "sk190306",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un repositorio exige el check `test` en `main`, pero dos workflows distintos definen un job llamado `test` y algunos pull requests quedan bloqueados con resultados ambiguos. ¿Qué corrección apunta la documentación?",
+      "question_en": "A repository requires the `test` check on `main`, but two different workflows define a job named `test` and some pull requests end up blocked with ambiguous results. Which fix does the documentation point to?",
+      "options_es": [
+        "Añadir más revisores aprobadores a la regla de protección",
+        "Dar a cada job un nombre único entre todos los workflows",
+        "Activar la opción de historial lineal en la regla de la rama",
+        "Mover ambos jobs al mismo archivo de workflow existente"
+      ],
+      "options_en": [
+        "Add more approving reviewers to the protection rule",
+        "Give every job a name that is unique across workflows",
+        "Turn on the linear history option in the branch protection rule",
+        "Move both jobs into the same existing workflow file"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con checks requeridos, los nombres de job deben ser únicos entre workflows; repetirlos genera resultados ambiguos que pueden impedir la fusión.",
+      "explanation_en": "With required checks, job names must be unique across workflows; repeating them produces ambiguous results that can block merging.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190306002",
+      "skill_id": "sk190306",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Una persona con permisos de administrador empuja directamente a una rama con una regla de protección recién creada con los valores iniciales. Quieres que la regla también la obligue a ella. ¿Qué ajustas?",
+      "question_en": "A person with admin permissions pushes straight to a branch that has a freshly created protection rule with initial settings. You want the rule to bind them too. What do you adjust?",
+      "options_es": [
+        "Subir a dos las aprobaciones requeridas en la regla",
+        "Activar «Do not allow bypassing» en la regla de la rama",
+        "Añadir un check de estado más a la lista de requeridos",
+        "Cambiar el patrón de nombre de la regla a `*` para todas"
+      ],
+      "options_en": [
+        "Raise the required approvals to two in the rule",
+        "Enable \"Do not allow bypassing\" in the branch rule",
+        "Add one more status check to the list of required ones",
+        "Change the rule's name pattern to `*` to cover all"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las restricciones no se aplican a administradores salvo que se active la opción de no permitir saltarse los ajustes.",
+      "explanation_en": "The restrictions do not bind administrators unless you enable the option that disallows bypassing the settings.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190306003",
+      "skill_id": "sk190306",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres proteger ramas como `qa/foo/bar/hello-world`, pero la regla `qa/*` no las cubre. ¿Qué patrón sí cubre cualquier número de barras tras `qa`?",
+      "question_en": "You want to protect branches like `qa/foo/bar/hello-world`, but the `qa/*` rule does not cover them. Which pattern covers any number of slashes after `qa`?",
+      "options_es": [
+        "`qa/*/` con barra final añadida",
+        "`qa/**/*` con un doble asterisco",
+        "`qa*` sin barra intermedia alguna",
+        "`qa/?` con un comodín de un carácter"
+      ],
+      "options_en": [
+        "`qa/*/` with a trailing slash added",
+        "`qa/**/*` with a double asterisk",
+        "`qa*` with no inner slash at all",
+        "`qa/?` with a single-character wildcard"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El comodín `*` no cruza separadores `/`; `qa/**/*` admite cualquier cantidad de barras.",
+      "explanation_en": "The `*` wildcard does not cross `/` separators; `qa/**/*` allows any number of slashes.",
+      "source": "GitHub Docs, managing-a-branch-protection-rule (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190306004",
+      "skill_id": "sk190306",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué protección de rama automatiza las fusiones de PRs en una rama concurrida para que cambios incompatibles entre sí nunca la rompan?",
+      "question_en": "Which branch protection automates PR merges into a busy branch so that incompatible changes can never break it?",
+      "options_es": [
+        "Require linear history",
+        "Require merge queue for pull requests",
+        "Require signed commits",
+        "Require conversation resolution before merging"
+      ],
+      "options_en": [
+        "Require linear history",
+        "Require merge queue for pull requests",
+        "Require signed commits",
+        "Require conversation resolution before merging"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La cola de fusión automatiza las fusiones en una rama concurrida y evita que cambios incompatibles la rompan, sin que el autor tenga que actualizar su rama ni esperar los checks antes de intentar fusionar.",
+      "explanation_en": "A merge queue automates merges into a busy branch and keeps incompatible changes from breaking it, without the author having to update their branch and wait for checks before trying to merge.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190306005",
+      "skill_id": "sk190306",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una rama exige commits firmados y una colaboradora empuja un commit sin firmar. ¿Qué debe hacer para poder publicarlo?",
+      "question_en": "A branch requires signed commits and a collaborator pushes an unsigned commit. What must they do to publish it?",
+      "options_es": [
+        "Pedir a un administrador que desactive la protección de la rama durante ese push concreto",
+        "Añadir encima un commit de fusión que sí esté firmado con una clave verificada",
+        "Reescribir el commit con rebase para añadir una firma verificada y forzar el push",
+        "Marcar la opción «Require linear history» en la regla de protección de esa rama"
+      ],
+      "options_en": [
+        "Ask an admin to turn branch protection off for that push",
+        "Add a merge commit on top of it that is signed with a verified key",
+        "Rebase the commit to include a verified signature and force push it",
+        "Enable \"Require linear history\" in the branch protection rule for that branch"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con la firma obligatoria hay que rehacer el commit con rebase para que lleve una firma verificada y después empujar con force push.",
+      "explanation_en": "With required signing, the commit has to be rebased to carry a verified signature and then force pushed.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190306006",
+      "skill_id": "sk190306",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Un check requerido cuyo resultado es `skipped` no impide fusionar en la rama protegida.",
+      "question_en": "A required check whose result is `skipped` does not prevent merging into the protected branch.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los checks requeridos admiten los estados `successful`, `skipped` o `neutral`.",
+      "explanation_en": "Required checks accept the `successful`, `skipped` or `neutral` statuses.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190306007",
+      "skill_id": "sk190306",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Si dos reglas afectan a `main`, una con el patrón `*` y otra con el nombre exacto `main`, prevalece la del patrón `*` por abarcar más ramas.",
+      "question_en": "If two rules affect `main`, one with the pattern `*` and another with the exact name `main`, the `*` rule prevails because it covers more branches.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Tiene mayor prioridad la regla que menciona el nombre concreto de la rama, lo que sirve para crear excepciones.",
+      "explanation_en": "The rule naming the specific branch has higher priority, which is how you create exceptions.",
+      "source": "GitHub Docs, managing-a-branch-protection-rule (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190306008",
+      "skill_id": "sk190306",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Una regla de protección recién creada deshabilita los ___ a las ramas que coinciden y evita que se borren.",
+      "question_en": "A newly created protection rule disables ___ to the matching branches and prevents them from being deleted.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "force pushes",
+      "correct_answer_en": "force pushes",
+      "explanation_es": "Los empujes forzados y el borrado quedan bloqueados salvo que se habiliten explícitamente.",
+      "explanation_en": "Force pushes and deletion are blocked unless you explicitly enable them.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190306009",
+      "skill_id": "sk190306",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Al exigir la firma de commits en una rama, solo se pueden empujar commits firmados y ___.",
+      "question_en": "When commit signing is required on a branch, only commits that are signed and ___ can be pushed.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "verificados",
+      "correct_answer_en": "verified",
+      "explanation_es": "La rama solo admite commits firmados y verificados, tanto de personas como de bots.",
+      "explanation_en": "The branch only accepts signed and verified commits, from contributors and bots alike.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190306010",
+      "skill_id": "sk190306",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "El job `deploy` lee la salida `version` de `build`, pero todavía no está declarada su dependencia. Completa la clave que falta:\n\n```yaml\njobs:\n  deploy:\n    ___: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./deploy.sh\n```",
+      "question_en": "The `deploy` job reads the `version` output of `build`, but its dependency is not declared yet. Complete the missing key:\n\n```yaml\njobs:\n  deploy:\n    ___: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./deploy.sh\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "needs",
+      "correct_answer_en": "needs",
+      "explanation_es": "Para que un job use las salidas de otro hay que hacerlo dependiente con `needs`; después se leen con `needs.<job_id>.outputs.<nombre>`.",
+      "explanation_en": "To use another job's outputs you make the job dependent with `needs`; then you read them with `needs.<job_id>.outputs.<name>`.",
+      "source": "GitHub Docs, pass-job-outputs (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs)",
+      "expected_time_ms": 30000
+    }
+  ]
+}
