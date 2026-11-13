@@ -528,6 +528,7 @@ async def _select_question(
         # Ni practica ni repaso sirven preguntas de un track retirado de
         # `tracks.json`: siguen en la base de datos por el historial (S.12).
         Track.is_active.is_(True),
+        Question.is_active.is_(True),
     ]
     query = (
         select(Question)

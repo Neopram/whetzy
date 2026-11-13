@@ -101,7 +101,7 @@ async def block_user(
     )
 
 
-@router.delete("/block/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/block/{user_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 async def unblock_user(
     user_id: uuid.UUID,
     current_user: User = Depends(get_current_user),

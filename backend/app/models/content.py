@@ -209,6 +209,9 @@ class Question(Base):
     elo_updates: Mapped[int] = mapped_column(
         Integer, default=0, server_default="0", nullable=False
     )
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default=true(), nullable=False
+    )
     discrimination: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
     guessing: Mapped[float] = mapped_column(Float, default=0.2, nullable=False)
     expected_time_ms: Mapped[int] = mapped_column(Integer, default=15000, nullable=False)

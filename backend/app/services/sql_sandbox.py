@@ -95,7 +95,9 @@ def has_statement(sql: str) -> bool:
 _KILL_GRACE_S = 0.5
 # forkserver: el hijo nace de un proceso limpio, no del worker con hilos y
 # conexiones abiertas (fork desde un hilo de asyncio.to_thread no es seguro).
-_CTX = multiprocessing.get_context("forkserver")
+_CTX = multiprocessing.get_context(
+    "forkserver" if "forkserver" in multiprocessing.get_all_start_methods() else "spawn"
+)
 
 
 def check_sql(code: str, test: str, time_limit_s: float = TIME_LIMIT_S) -> SqlCheck:
