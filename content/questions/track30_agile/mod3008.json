@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q300801001",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Durante una iteración, QA reporta un fallo en el cálculo de descuentos de un módulo. Siguiendo las reglas de XP, ¿qué debe hacer primero la pareja?",
+      "question_en": "During an iteration, QA reports a defect in a module's discount calculation. Following XP rules, what should the pair do first?",
+      "options_es": [
+        "Reescribir el módulo entero desde cero para que el fallo no pueda volver a aparecer",
+        "Corregir el código de inmediato y añadir la prueba cuando termine todo el ciclo de entrega",
+        "Registrar el fallo en una especificación formal y esperar a que el comité de cambios lo revise",
+        "Escribir primero una prueba que reproduzca el fallo y solo después corregir el código"
+      ],
+      "options_en": [
+        "Rewrite the whole module from scratch so the defect cannot come back",
+        "Fix the code right away and add the test once the delivery cycle ends",
+        "Record the defect in a formal specification and wait for the change board to review it",
+        "Write a test that reproduces the defect first, and only then fix the module's code"
+      ],
+      "correct_index": 3,
+      "explanation_es": "En XP un fallo se interpreta como una prueba que faltaba, así que antes de tocar el código se escribe la prueba que lo reproduce. Dejarla para después rompe esa regla.",
+      "explanation_en": "In XP a defect is read as a test that was missing, so the test that reproduces it is written before touching the code. Postponing it breaks that rule.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+    },
+    {
+      "id": "q300801002",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Una directora duda de adoptar programación en pareja porque dos personas ante un teclado suben las horas-persona. ¿Qué argumento a favor respalda mejor la fuente?",
+      "question_en": "A director hesitates to adopt pair programming because two people at one keyboard raise the person-hours. Which argument in its favor does the source support best?",
+      "options_es": [
+        "Cada pareja termina siempre con menos horas-persona que dos programadores trabajando por separado en paralelo",
+        "El coste de soporte y de aseguramiento de calidad desaparece al trabajar en pareja",
+        "Se gastan más horas-persona, pero salen menos defectos, lo que podría compensar costes posteriores",
+        "El número de defectos no cambia, aunque la dirección gana control sobre cada línea escrita"
+      ],
+      "options_en": [
+        "Every pair always ends up spending fewer person-hours than two programmers working apart on separate tasks",
+        "Support and quality-assurance costs vanish completely once developers start working in pairs",
+        "More person-hours are spent, but the code has fewer defects, possibly offsetting later support costs",
+        "The defect count stays the same, although management gains control over every line written"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El emparejamiento cuesta más horas-persona, pero reduce defectos y con ello podría rebajar gastos de soporte y de calidad más adelante. No elimina esos costes ni ahorra horas.",
+      "explanation_en": "Pairing costs more person-hours but lowers defects, which may cut later support and quality-assurance expenses. It neither removes those costs nor saves hours.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+    },
+    {
+      "id": "q300801003",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Dos desarrolladores con experiencia van a emparejarse para cambiar el texto de un mensaje de error, algo que ya entienden por completo. ¿Qué cabe esperar?",
+      "question_en": "Two experienced developers are about to pair on changing the wording of an error message, something they already understand fully. What should they expect?",
+      "options_es": [
+        "Más calidad, pues la pareja detectaría defectos de diseño que el trabajo individual dejaría pasar",
+        "El mismo rendimiento que en solitario, porque emparejarse no altera la productividad",
+        "Una caída neta de productividad, porque el emparejamiento rinde menos en tareas ya dominadas",
+        "Mucho aprendizaje mutuo, ya que la tarea obliga a negociar entre varias alternativas de diseño"
+      ],
+      "options_en": [
+        "Higher quality, because the pair would catch design defects that individual work would let through",
+        "The same output as working alone, because pairing leaves productivity unchanged on every kind of task",
+        "A net drop in productivity, because pairing pays off less on tasks that are already understood",
+        "Plenty of mutual learning, since the task forces them to negotiate among many design options"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El beneficio de la pareja se concentra en tareas difíciles o poco comprendidas. En una tarea trivial y dominada solo queda el coste extra, así que la productividad baja.",
+      "explanation_en": "The benefit of pairing concentrates on hard or poorly understood tasks. On a trivial, mastered task only the extra cost remains, so productivity drops.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+    },
+    {
+      "id": "q300801004",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "En una pareja, la persona junior apenas toca el teclado: observa y asiente mientras la senior programa casi todo. ¿Qué riesgo describe esto?",
+      "question_en": "In a pair, the junior barely touches the keyboard, watching and nodding while the senior does almost all the coding. Which risk does this describe?",
+      "options_es": [
+        "Una pareja experto–experto que no cuestiona las prácticas establecidas del equipo",
+        "El exceso de comunicación verbal, que satura el ancho de banda de la pareja",
+        "La rotación entre parejas, que dispersa el conocimiento del sistema por todo el equipo",
+        "El fenómeno «Watch the Master», que suele acabar en desconexión de quien observa"
+      ],
+      "options_en": [
+        "An expert–expert pair that never questions the team's established practices",
+        "Too much verbal communication, which saturates the pair's communication bandwidth",
+        "Pair rotation, which scatters knowledge of the system across the entire team",
+        "The \"Watch the Master\" effect, which tends to end in the observer disengaging"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cuando el junior se limita a observar y ceder ante el senior aparece «Watch the Master», que fácilmente termina en desconexión. Las otras opciones describen otras situaciones.",
+      "explanation_en": "When the junior just observes and defers to the senior, the \"Watch the Master\" effect appears, and it easily ends in disengagement. The other options describe different situations.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+    },
+    {
+      "id": "q300801005",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Antes de irse, una desarrolladora sube un cambio que hace fallar varias pruebas unitarias existentes, y sus compañeros pierden la tarde. ¿Qué valor de XP incumple?",
+      "question_en": "Before leaving, a developer commits a change that makes several existing unit tests fail, and her teammates lose the afternoon. Which XP value does she violate?",
+      "options_es": [
+        "Simplicidad, porque el cambio añadió más funciones de las que hacían falta hoy",
+        "Respeto, porque su cambio retrasa a los demás y descuida la calidad de su propio trabajo",
+        "Coraje, porque no se atrevió a descartar el código obsoleto del módulo",
+        "Retroalimentación, porque no consultó al cliente durante la planificación de la iteración"
+      ],
+      "options_en": [
+        "Simplicity, because the change added more features than were needed today",
+        "Respect, because her change delays teammates and neglects the quality of her work",
+        "Courage, because she did not dare to discard the module's obsolete code",
+        "Feedback, because she did not consult the customer at the iteration planning meeting"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Subir cambios que rompen pruebas existentes y frenan a los compañeros es una falta de respeto hacia el equipo y hacia el propio trabajo. Nada indica un exceso de funciones ni falta de coraje.",
+      "explanation_en": "Committing changes that break existing tests and hold up teammates shows a lack of respect for the team and for one's own work. Nothing suggests excess features or lack of courage.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+    },
+    {
+      "id": "q300801006",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Un programador modifica una función de facturación sin conocer el módulo de informes, que depende de ella. El equipo tiene una batería unitaria automatizada que se lanza con un solo comando. ¿Qué ocurre al ejecutarla?",
+      "question_en": "A programmer changes a billing function without knowing the reporting module that depends on it. The team has an automated unit suite that runs with a single command. What happens when it runs?",
+      "options_es": [
+        "Las pruebas de todo el software revelan al instante la incompatibilidad con informes",
+        "Solo corren las pruebas de la función modificada, así que el fallo pasa inadvertido",
+        "El cliente detecta la incompatibilidad en la revisión de la siguiente iteración",
+        "Nada, hasta la integración semanal o hasta que el fallo aparezca ya en producción real"
+      ],
+      "options_en": [
+        "Tests across the whole software expose the incompatibility with reporting immediately",
+        "Only the modified function's own tests run, so the failure goes completely unnoticed",
+        "The customer spots the incompatibility during the next iteration's review meeting",
+        "Nothing happens until the weekly integration run, or until the failure reaches production"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La batería completa se ejecuta contra todo el software, de modo que el fallo en informes sale al instante aunque el autor no conozca ese módulo. Sin ella, el problema aparecería mucho más tarde.",
+      "explanation_en": "The full suite runs against all the software, so the reporting failure shows up at once even if the author does not know that module. Without it, the problem would surface much later.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+    },
+    {
+      "id": "q300801007",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Un proyecto XP depende de una sola persona del cliente, que decide todo y empieza a sufrir estrés. ¿Qué riesgo de esa práctica se está materializando?",
+      "question_en": "An XP project depends on a single person from the customer side who decides everything and starts to feel stress. Which risk of that practice is materializing?",
+      "options_es": [
+        "Un punto único de fallo, con posible estrés y microgestión técnica sobre el equipo",
+        "Imposibilidad de entregar versiones pequeñas, porque exige un diseño inicial cerrado",
+        "Pérdida de calidad por el exceso de pruebas automatizadas escritas por esa persona",
+        "Falta de contacto con el cliente, que obliga a estimar los requisitos a ciegas"
+      ],
+      "options_en": [
+        "A single point of failure, with possible stress and technical micro-management",
+        "Inability to ship small releases, because the role demands a closed up-front design",
+        "Quality loss from the excess of automated tests written by that person",
+        "Lack of customer contact, which forces the team to estimate requirements blindly"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los críticos señalan que el representante del cliente puede convertirse en punto único de fallo, además de fuente de estrés y de microgestión técnica. El problema es de exceso de dependencia, no de falta de contacto.",
+      "explanation_en": "Critics point out that the customer representative can become a single point of failure, as well as a source of stress and technical micro-management. The problem is over-dependence, not lack of contact.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+    },
+    {
+      "id": "q300801008",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Una líder junta a sus dos mejores programadores esperando soluciones innovadoras, pero apenas surgen ideas nuevas. ¿Qué explica la fuente?",
+      "question_en": "A lead pairs her two best programmers expecting innovative solutions, but few new ideas emerge. What does the source say explains this?",
+      "options_es": [
+        "Que uno cede enseguida el teclado, de forma que el otro se desconecta pronto",
+        "Que les falta autoridad para negociar un curso de acción compartido entre ellos",
+        "Que su inexperiencia con herramientas remotas introduce retrasos de coordinación",
+        "Que ninguno suele cuestionar lo establecido, así que surgen pocas ideas nuevas"
+      ],
+      "options_en": [
+        "That one hands over the keyboard quickly, so the other soon disengages from work",
+        "That they lack the authority to negotiate a shared course of action between them",
+        "That their inexperience with remote tools introduces coordination delays",
+        "That neither tends to question established practice, so few new ideas emerge"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Dos expertos rinden bien, pero es poco probable que cuestionen las prácticas establecidas, y por eso aportan poca visión nueva. Un novato, en cambio, suele preguntar por qué se hace así.",
+      "explanation_en": "Two experts perform well, but they are unlikely to question established practices, so they bring little fresh insight. A novice, by contrast, tends to ask why things are done that way.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+    },
+    {
+      "id": "q300801009",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Un equipo teme que solo dos personas conozcan cierto subsistema y quiere que el conocimiento circule. ¿Qué variante de emparejamiento encaja mejor?",
+      "question_en": "A team worries that only two people understand a certain subsystem and wants knowledge to circulate. Which pairing variant fits best?",
+      "options_es": [
+        "Emparejar siempre a las mismas dos personas durante todo el proyecto",
+        "Rotar para que cada programador trabaje con todos los demás compañeros",
+        "Reservar el emparejamiento solo para tareas sencillas que ya se comprenden",
+        "Sustituir el emparejamiento por una revisión de código al final de cada mes"
+      ],
+      "options_en": [
+        "Always pair the same two people together for the whole project",
+        "Rotate so every programmer works with all the other teammates",
+        "Reserve pairing for simple tasks that are already fully understood",
+        "Replace pairing with a code review at the end of each month"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En el emparejamiento promiscuo cada persona trabaja con todas las demás, y así el conocimiento del sistema se extiende por todo el equipo. Fijar siempre la misma pareja lo concentra.",
+      "explanation_en": "In promiscuous pairing everyone works with everyone else, so knowledge of the system spreads across the whole team. Always keeping the same pair concentrates it.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+    },
+    {
+      "id": "q300801010",
+      "type": "multiple_choice",
+      "skill_id": "sk300801",
+      "question_es": "Todas las pruebas unitarias de un equipo pasan, pero el cliente dice que el informe entregado no es lo que pidió. ¿Qué tipo de prueba debería añadir el equipo para detectar este tipo de problema?",
+      "question_en": "A team's unit tests all pass, yet the customer says the delivered report is not what they asked for. Which kind of test should the team add to catch this kind of problem?",
+      "options_es": [
+        "Pruebas de integración de todo el sistema, que buscan interfaces incompatibles entre módulos distintos",
+        "Pruebas unitarias ejecutadas con más frecuencia, pues muestran si cada pieza se comporta como pensó su propio autor",
+        "Pruebas de aceptación, que contrastan lo que entendieron los programadores con la necesidad real del cliente",
+        "Revisión de código en pareja, que garantiza que un segundo programador lea cada línea mientras se escribe"
+      ],
+      "options_en": [
+        "Integration tests of the whole system, which look for incompatible interfaces between different modules",
+        "Unit tests run more often, since they show whether each small piece behaves as its author intended",
+        "Acceptance tests, which compare what the programmers understood with what the customer really needs",
+        "Code review in pairs, which makes sure a second programmer reads each line as it is typed"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las pruebas de aceptación son las que contrastan los requisitos tal como los entendieron los programadores con lo que el cliente necesita de verdad. Las unitarias solo confirman que el código hace lo que su autor quiso, así que no revelan un malentendido.",
+      "explanation_en": "Acceptance tests are the ones that check the requirements as the programmers understood them against what the customer actually needs. Unit tests only confirm the code does what its author meant, so they cannot expose a misunderstanding.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+    },
+    {
+      "id": "q300802001",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Una directiva cree que BDD es solo «TDD con otro nombre» y quiere que los analistas dejen de participar. ¿Qué objetivo central de BDD contradice esa idea?",
+      "question_en": "A director thinks BDD is just \"TDD under another name\" and wants analysts to stop taking part. Which core goal of BDD contradicts that idea?",
+      "options_es": [
+        "Lograr que los analistas programen las pruebas automatizadas sin que el equipo de desarrollo intervenga en ellas",
+        "Sustituir las pruebas unitarias del equipo por documentos de requisitos que ya no necesiten ninguna automatización",
+        "Acelerar el ciclo rojo-verde-refactor generando el código de producción a partir de las pruebas ya escritas",
+        "Alcanzar una comprensión compartida del problema entre negocio y técnicos, por escrito y en lenguaje de negocio"
+      ],
+      "options_en": [
+        "Make analysts program the automated tests themselves without the development team getting involved in that work",
+        "Replace the team's unit tests with requirement documents that no longer need any kind of test automation behind them",
+        "Speed up the red-green-refactor cycle by generating the production code from the tests that have already been written",
+        "Reach a shared understanding of the problem among business and technical people, and write it in business language"
+      ],
+      "correct_index": 3,
+      "explanation_es": "BDD nace de TDD, pero su propósito es que negocio y técnicos entiendan el problema igual y lo escriban en lenguaje de negocio. No es un refinamiento de la técnica de pruebas.",
+      "explanation_en": "BDD grew out of TDD, but its purpose is for business and technical people to understand the problem the same way and write it in business language. It is not a refinement of the testing technique.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Behavior-driven_development)"
+    },
+    {
+      "id": "q300802002",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Un escenario dice: «Cuando el usuario hace clic en el botón azul inferior y teclea su tarjeta en el campo central…». ¿Qué debería hacer el equipo con esa redacción?",
+      "question_en": "A scenario reads: \"When the user clicks the blue button at the bottom and types the card into the middle field…\". What should the team do with that wording?",
+      "options_es": [
+        "Mantenerla, porque describir cada paso de la pantalla es lo que permite automatizar el escenario",
+        "Moverla a la sección de narrativa, donde se detallan los elementos de la interfaz que se usan",
+        "Convertirla en una lista numerada de pasos técnicos que cada desarrollador pueda reproducir a mano",
+        "Reformularla en lenguaje de negocio, por ejemplo «cuando el cliente paga con su tarjeta válida»"
+      ],
+      "options_en": [
+        "Keep it, because describing every step on the screen is what allows the scenario to be automated",
+        "Move it to the narrative section, where the interface elements that are being used get detailed",
+        "Turn it into a numbered list of technical steps that each developer can reproduce by hand",
+        "Rewrite it in business language, for example \"when the customer pays with their valid card\""
+      ],
+      "correct_index": 3,
+      "explanation_es": "BDD recomienda escenarios declarativos, en lenguaje de negocio y sin aludir a elementos de la interfaz. Así no se rompen cada vez que cambia la pantalla.",
+      "explanation_en": "BDD recommends declarative scenarios in business language with no mention of interface elements. That way they do not break each time the screen changes.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Behavior-driven_development)"
+    },
+    {
+      "id": "q300802003",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "En un taller de tres amigos, la persona de negocio empieza a decidir qué tabla de base de datos y qué API se usarán. ¿Qué papel le corresponde realmente?",
+      "question_en": "In a three amigos workshop, the business person starts deciding which database table and which API will be used. What role does that person really have?",
+      "options_es": [
+        "Plantear escenarios hipotéticos para cuestionar la solución y hacerla más precisa para todos",
+        "Proponer la solución técnica, porque quien conoce el negocio sabe mejor cómo debe construirse",
+        "Definir solo el problema y dejar que los desarrolladores propongan cómo resolverlo técnicamente",
+        "Revisar el código ya escrito para confirmar que respeta las decisiones de diseño acordadas antes"
+      ],
+      "options_en": [
+        "Raise hypothetical scenarios to challenge the solution and make it more precise for everyone",
+        "Propose the technical solution, because whoever knows the business best knows how to build it",
+        "Define just the problem and leave the developers to propose how it should be solved technically",
+        "Review the code that is already written to confirm it respects the design choices agreed earlier"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Negocio define el problema sin entrar en la solución; los desarrolladores sugieren cómo resolverlo y los testers lo cuestionan con escenarios «¿y si…?».",
+      "explanation_en": "The business role defines the problem without moving into the solution; developers suggest how to solve it and testers challenge it with what-if scenarios.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Behavior-driven_development)"
+    },
+    {
+      "id": "q300802004",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Al escribir el test de una nueva variante del comportamiento, y ejecutar toda la suite, el test pasa en verde sin haber tocado el código. ¿Qué conclusión es la correcta?",
+      "question_en": "After writing the test for a new behavior variant and running the whole suite, the test passes without any production code having been touched. Which conclusion is correct?",
+      "options_es": [
+        "Que el arnés de pruebas funciona bien, porque un verde en la primera ejecución lo confirma",
+        "Que la variante queda cubierta y basta con registrarla como terminada en la lista de escenarios",
+        "Que el equipo puede saltarse la implementación y pasar directamente al refactor del código existente",
+        "Que el test podría estar mal planteado y pasar siempre, pues no ha probado que faltara código"
+      ],
+      "options_en": [
+        "That the test harness works fine, because a green result on the first run confirms it",
+        "That the variant is covered and it is enough to record it as finished in the list of scenarios",
+        "That the team can skip the implementation and go straight to refactoring the code that already exists",
+        "That the test may be flawed and pass no matter what, since it has not shown that new code was needed"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Ver el test fallar por el motivo esperado demuestra que hace falta código y que el arnés funciona. Un verde inmediato no descarta que el test sea defectuoso.",
+      "explanation_en": "Seeing the test fail for the expected reason shows that code is needed and that the harness works. An immediate green does not rule out a flawed test.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300802005",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Para pasar su primer test, una desarrolladora hace que la función devuelva el valor fijo 42 y todos los tests quedan en verde. ¿Cómo debe eliminarse ese valor fijo?",
+      "question_en": "To pass her first test, a developer makes the function return the fixed value 42 and every test goes green. How should that fixed value be removed?",
+      "options_es": [
+        "Revirtiendo el commit y empezando de nuevo, porque ningún valor fijo es aceptable en el ciclo",
+        "Dejándolo hasta la entrega y quitándolo en una fase final de limpieza ajena al ciclo de pruebas",
+        "En el paso de refactor, retirando los datos de prueba del código y ejecutando la suite después",
+        "Añadiendo cuanto antes la lógica general para todos los casos, aunque ningún test la exija todavía"
+      ],
+      "options_en": [
+        "By reverting the commit and starting over, because no fixed value is acceptable inside the cycle",
+        "By leaving it until delivery and removing it in a final cleanup phase outside the cycle",
+        "In the refactor step, taking the test data out of the code and then running the suite again",
+        "By adding the general logic for every case right away, even though no test demands it yet"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Pasar el test con código tosco o valores fijos es válido; es en el refactor donde se quitan los datos de prueba del código de producción, comprobando que todo sigue en verde.",
+      "explanation_en": "Passing the test with crude code or fixed values is valid; the refactor step is where test data leaves the production code, with the suite confirming everything stays green.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300802006",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Las analistas escriben los requisitos con una redacción libre que la herramienta BDD del equipo no consigue ejecutar como pruebas. ¿Qué opciones tiene el equipo?",
+      "question_en": "The analysts write requirements in free-form wording that the team's BDD tool cannot run as tests. What options does the team have?",
+      "options_es": [
+        "Cambiar el estilo de redacción de los requisitos o bien cambiar la herramienta, de modo que se ejecuten",
+        "Descartar la ejecución automática, porque el valor de BDD está solo en que los requisitos se lean",
+        "Exigir que los desarrolladores traduzcan cada requisito a código en una sesión final de integración",
+        "Mantener ambos mundos por separado: requisitos para negocio y pruebas escritas a mano por los desarrolladores"
+      ],
+      "options_en": [
+        "Change the way the requirements are written, or else replace the tool so that they can be executed",
+        "Drop automatic execution, because the value of BDD lies only in requirements being read by people",
+        "Require the developers to translate each requirement into code in a final integration session",
+        "Keep the two worlds apart: requirements for the business and tests written by hand by the developers"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El principio de las herramientas BDD es que el documento de requisitos sea directamente ejecutable. Si no lo es, se altera el estilo de redacción o se cambia la herramienta.",
+      "explanation_en": "The principle behind BDD tools is that the requirements document is directly executable. If it is not, either the writing style or the tool has to change.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Behavior-driven_development)"
+    },
+    {
+      "id": "q300802007",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Un módulo de pagos se prueba con un doble de prueba en lugar de la pasarela real, y los tests unitarios pasan en milisegundos. ¿Qué debe añadir el equipo?",
+      "question_en": "A payments module is tested with a test double instead of the real gateway, and the unit tests pass in milliseconds. What should the team add?",
+      "options_es": [
+        "Tests de integración a un nivel adecuado, porque el doble no demuestra que la conexión real funcione",
+        "Más dobles de prueba para la pasarela, hasta que cada llamada externa quede simulada con todo detalle",
+        "Nada, porque unos tests unitarios rápidos y en verde demuestran que el módulo funciona",
+        "Pruebas unitarias que incluyan la red y la pasarela real, para que no haya diferencias con producción"
+      ],
+      "options_en": [
+        "Integration tests at the right level, because the double does not prove the real connections work",
+        "More test doubles for the gateway, until every external call has been simulated in complete detail",
+        "Nothing, because fast unit tests that are green prove that the module works",
+        "Unit tests that include the network and the real gateway, so that nothing differs in production"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los dobles mantienen los tests unitarios rápidos y aislados, pero no prueban la conexión con componentes reales. Por eso se complementan con pruebas de integración.",
+      "explanation_en": "Doubles keep unit tests fast and isolated, but they do not prove the connection to real components. That is why they are complemented with integration tests.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300802008",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "En una suite, el test B falla siempre que el test A falla antes, aunque la unidad bajo prueba no tiene ningún fallo en el código de B. ¿Cuál es el diagnóstico?",
+      "question_en": "In a suite, test B always fails whenever test A fails first, even though the unit under test has no fault in the code B exercises. What is the diagnosis?",
+      "options_es": [
+        "B es un oráculo omnisciente, porque inspecciona más resultados de los necesarios para su propósito",
+        "Los tests son interdependientes: un fallo temprano rompe otro posterior y genera falsos negativos",
+        "B prueba detalles de implementación, así que cualquier cambio interno de la unidad lo hace fallar",
+        "La suite es demasiado lenta, de modo que los fallos se acumulan y acaban afectando a otros tests"
+      ],
+      "options_en": [
+        "B is an all-knowing oracle, because it inspects more results than its own purpose requires",
+        "The tests are interdependent: an early failure breaks a later one and causes false negatives",
+        "B tests implementation details, so any internal change in the unit makes it fail unexpectedly",
+        "The suite is too slow, so failures pile up and end up affecting other tests that run later"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cuando un test depende del estado que deja otro, el fallo del primero rompe el segundo sin que exista un defecto real, lo que encarece el análisis de defectos.",
+      "explanation_en": "When one test depends on state left by another, the first failure breaks the second without any real defect, which makes defect analysis more expensive.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300802009",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Una desarrolladora entiende mal una regla de descuento y escribe tanto el test como el código según esa interpretación. Todos los tests pasan. ¿Qué ocurre?",
+      "question_en": "A developer misreads a discount rule and writes both the test and the code according to that reading. All tests pass. What is happening?",
+      "options_es": [
+        "Nada grave: si el test y el código coinciden, la regla queda validada frente al negocio",
+        "Ambos recogen la misma suposición errónea, así que el verde da falsa seguridad y el software sigue mal",
+        "El ciclo ha fallado en el paso rojo, porque el test debería haber fallado antes de escribir el código de producción",
+        "El test es demasiado pequeño, y bastaría con unirlo a otros hasta formar una prueba de mayor tamaño"
+      ],
+      "options_en": [
+        "Nothing serious: if the test and the code agree, the rule is validated against the business",
+        "Both capture the same wrong assumption, so green gives false confidence and the software stays wrong",
+        "The cycle failed at the red step, because the test should have failed before the production code was written",
+        "The test is too small, and it would be enough to merge it with others into one larger test"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El test y el código pueden compartir el mismo malentendido, de modo que pasan sin que el software sea correcto. Por eso hace falta contrastar los requisitos con el negocio.",
+      "explanation_en": "Test and code can share the same misunderstanding, so they pass while the software is incorrect. That is why requirements must be checked with the business.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300802010",
+      "type": "multiple_choice",
+      "skill_id": "sk300802",
+      "question_es": "Un equipo con integración continua exige que cada commit deje la suite en verde y choca con TDD, porque el primer test nuevo falla. ¿Qué momento del ciclo permite confirmar?",
+      "question_en": "A team with continuous integration requires every commit to leave the suite green, and it clashes with TDD because the first new test fails. At which point can the work be committed?",
+      "options_es": [
+        "Justo tras escribir el test, porque un test que falla es el mejor registro del comportamiento esperado",
+        "Solo al terminar todos los elementos de la lista de escenarios, que es cuando el trabajo está completo",
+        "Cuando ya existe el código más simple que hace pasar el test nuevo, y el cambio puede integrarse ya",
+        "Antes de ejecutar nada, porque la integración continua se encarga de detectar después los fallos"
+      ],
+      "options_en": [
+        "Right after writing the test, because a failing test is the best record of the expected behavior",
+        "Only when every item on the scenario list is done, which is when the work is complete as a whole",
+        "Once the simplest code that makes the new test pass exists, and the change can then be integrated",
+        "Before running anything, because continuous integration takes care of detecting failures afterwards"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El test inicial no puede incluirse en un commit atómico hasta que existe el código mínimo que lo pasa, que es el paso 4. Si se quieren commits con fallos hay que adaptar TDD o la integración continua.",
+      "explanation_en": "The initial test cannot go into an atomic commit until the minimal code that passes it exists, which is step 4. Allowing failing commits means adapting TDD or continuous integration.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Test-driven_development)"
+    },
+    {
+      "id": "q300803001",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "En un equipo, el pipeline compila y prueba bien, pero solo la persona que libera sabe en qué etapa va cada versión; el resto pregunta por el chat. ¿Qué propósito del pipeline de despliegue no se está cumpliendo?",
+      "question_en": "On one team the pipeline builds and tests fine, but only the release engineer knows which stage each version has reached, and everyone else asks in chat. Which purpose of the deployment pipeline is not being met?",
+      "options_es": [
+        "Retroalimentación: que cada persona se entere de los problemas poco después de que aparezcan en una etapa del flujo",
+        "Visibilidad: que todo el equipo vea el estado de la compilación, las pruebas, el despliegue y la liberación",
+        "Despliegue continuo: que cualquier versión llegue a cualquier entorno mediante un proceso automatizado",
+        "Aislamiento: que cada persona trabaje en su propia rama de larga vida hasta terminar su tarea"
+      ],
+      "options_en": [
+        "Feedback: whoever is working hears about problems soon after they show up in any stage of the pipeline",
+        "Visibility: everyone on the team can see the state of building, testing, deploying and releasing",
+        "Continual deployment: any version can reach any environment through a fully automated process",
+        "Isolation: each person works on a personal long-lived branch until their own task is finished"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El problema es que el estado del sistema de entrega no es visible para todos. La retroalimentación y el despliegue automático son otros dos propósitos distintos, y aquí no fallan.",
+      "explanation_en": "The gap is that the state of the delivery system is not visible to everyone. Feedback and automated deployment are two other, separate purposes, and neither is failing here.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Continuous_delivery)"
+    },
+    {
+      "id": "q300803002",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Un equipo lanza compilación y pruebas tras cada commit. La última compilación se pone en rojo. ¿Qué puede deducir el equipo sin investigar más?",
+      "question_en": "A team runs a build and tests after every single commit. The latest build turns red. What can the team conclude before investigating further?",
+      "options_es": [
+        "El fallo viene de alguno de los cambios acumulados durante el día, así que hay que revisarlos todos",
+        "Lo más probable es que la suite sea inestable, porque las compilaciones anteriores salieron verdes",
+        "Ese último commit es el único cambio desde la última compilación buena, así que contiene la causa",
+        "El fallo procede de la integración con la rama de otra persona, que aún no se ha fusionado"
+      ],
+      "options_en": [
+        "The failure comes from one of the changes piled up during the day, so all of them need checking",
+        "The suite is most likely unstable, since the earlier builds all came out green",
+        "That last commit is the only change since the last good build, so the cause must be inside it",
+        "The failure comes from integrating with someone else's branch, which has not been merged yet"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Al construir tras cada cambio, entre la última compilación buena y la roja hay exactamente un cambio, y ahí está la causa. Con lotes grandes de commits esa certeza se pierde.",
+      "explanation_en": "Building after every change leaves exactly one change between the last good build and the red one, so the cause is there. With big batches of commits that certainty disappears.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Continuous_integration)"
+    },
+    {
+      "id": "q300803003",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Una empresa de señalización ferroviaria quiere liberar cada commit, pero el regulador del sector exige que cada versión nueva se valide con el cliente, en su propia sede. ¿Qué obstáculo de la entrega continua describe esto?",
+      "question_en": "A railway signalling company wants to release every commit, but the sector regulator requires every new version to be validated with the customer at their own site. Which obstacle to continuous delivery does this describe?",
+      "options_es": [
+        "Falta de automatización de pruebas: sin ella el equipo pierde la confianza en el código y frena las liberaciones",
+        "Restricciones del dominio: en sectores regulados, validar en sede limita con qué frecuencia se puede liberar",
+        "Diferencias entre entornos: lo que falla en producción no apareció antes en desarrollo ni en las pruebas",
+        "Preferencias del cliente: ciertos clientes prefieren no recibir actualizaciones de su sistema tan a menudo"
+      ],
+      "options_en": [
+        "Lack of test automation: without it the team loses confidence in the code and holds back releases",
+        "Domain restrictions: in regulated sectors, on-site validation limits how often a release can go out",
+        "Environment differences: what breaks in production never showed up earlier in development or testing",
+        "Customer preferences: certain customers would rather not get updates to their systems so often"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El motivo es normativo, no una falta de pruebas automáticas ni una preferencia del cliente: en sectores regulados, probar en el sitio del cliente limita el ritmo de liberación.",
+      "explanation_en": "The cause is regulatory, not missing automated tests or a customer preference: in regulated sectors, testing on the customer's site limits the release pace.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Continuous_delivery)"
+    },
+    {
+      "id": "q300803004",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Una directiva sostiene que liberar cada semana es más arriesgado que hacerlo cada trimestre, porque el despliegue se ejecuta más veces. ¿Qué argumento a favor de la entrega continua es correcto?",
+      "question_en": "A manager claims weekly releases are riskier than quarterly ones because the deployment runs more often. Which argument in favour of continuous delivery is correct?",
+      "options_es": [
+        "Cada ejecución semanal omite las pruebas del despliegue, así que los errores solo los ven los usuarios",
+        "Los scripts de despliegue se prueban repetidamente antes de producción, y sus errores ya salieron a la luz",
+        "Cada despliegue es único y se escribe a mano, de modo que repetirlo solo añade experiencia al equipo",
+        "Cada versión trimestral tiene tiempo de sobra para detectar errores, por lo que apenas hacen falta scripts de despliegue propios"
+      ],
+      "options_en": [
+        "Each weekly run skips the deployment tests, so only users end up seeing the errors in production",
+        "The deployment scripts are exercised repeatedly before production, so most of their errors have surfaced",
+        "Each deployment is unique and written by hand, so repeating it only adds experience for the team",
+        "Each quarterly version has plenty of time to expose errors, so dedicated deployment scripts are barely needed"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con entrega continua el despliegue se ensaya una y otra vez antes de llegar a producción, así que la mayoría de sus errores ya se han descubierto. Liberar cada trimestre da menos ensayos, no más seguridad.",
+      "explanation_en": "With continuous delivery the deployment is rehearsed again and again before reaching production, so most of its errors have already been found. Releasing quarterly means fewer rehearsals, not more safety.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Continuous_delivery)"
+    },
+    {
+      "id": "q300803005",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Un equipo ha automatizado casi todo su pipeline, pero decidir si una pantalla nueva resulta intuitiva solo lo puede juzgar una persona. ¿Qué efecto tiene esto en el pipeline?",
+      "question_en": "A team has automated nearly its whole pipeline, but deciding whether a new screen feels intuitive can only be judged by a person. What effect does this have on the pipeline?",
+      "options_es": [
+        "Impide por completo la entrega continua, porque cualquier paso manual invalida el enfoque de raíz",
+        "Obliga a eliminar ese atributo de calidad de los criterios de aceptación del producto en cada versión",
+        "No afecta al pipeline, porque esa valoración la hacen los usuarios después de liberar, fuera del flujo",
+        "Pone a una persona en el circuito y frena el pipeline, pues no todo atributo de calidad se automatiza"
+      ],
+      "options_en": [
+        "It rules out continuous delivery entirely, because any manual step invalidates the whole approach",
+        "It forces the team to drop that quality attribute from the product's acceptance criteria",
+        "It has no effect on the pipeline, because users make that judgment after release, outside the flow",
+        "It puts a person in the loop and slows the pipeline, since not all attributes can be automated"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los atributos que solo puede valorar una persona exigen intervención humana y frenan el flujo. No impiden la entrega continua: el propio pipeline puede incluir pruebas manuales antes de marcar la versión como liberable.",
+      "explanation_en": "Attributes only a person can assess require human involvement and slow the flow. They do not rule out continuous delivery: the pipeline itself may include manual testing before a version is marked releasable.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Continuous_delivery)"
+    },
+    {
+      "id": "q300803006",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "En un trimestre un equipo hizo 40 despliegues y 6 de ellos causaron incidencias en producción. ¿Cuál es su tasa de fallos de cambios (Change Failure Rate)?",
+      "question_en": "In one quarter a team made 40 deployments, and 6 of them caused production incidents. What is its Change Failure Rate?",
+      "options_es": [
+        "85 %, el porcentaje de despliegues que no provocaron ninguna incidencia en producción",
+        "6 %, contando los seis despliegues fallidos como parte de un total de cien despliegues realizados",
+        "15 %, porque seis de los cuarenta despliegues del trimestre provocaron incidencias en producción",
+        "7 %, el resultado de dividir los 40 despliegues entre las 6 incidencias registradas en el trimestre"
+      ],
+      "options_en": [
+        "85 %, the percentage of deployments in the quarter that did not cause any incident in production",
+        "6 %, counting the six failed deployments as part of a total of one hundred deployments made",
+        "15 %, because six of the forty deployments in the quarter caused incidents in live production",
+        "7 %, the result of dividing the 40 deployments by the 6 incidents recorded in the quarter"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La métrica es el porcentaje de despliegues que causan problemas en producción: 6 / 40 = 15 %. El 85 % es el complementario, es decir, los despliegues sin problemas.",
+      "explanation_en": "The metric is the percentage of deployments that cause production problems: 6 / 40 = 15 %. The 85 % figure is the complement, meaning deployments without problems.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/DevOps)"
+    },
+    {
+      "id": "q300803007",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Un cambio se confirma el lunes a las 10:00 y está funcionando en producción el miércoles a las 10:00. ¿Qué métrica DORA representan esas 48 horas?",
+      "question_en": "A change is committed on Monday at 10:00 and is running in production on Wednesday at 10:00. Which DORA metric do those 48 hours represent?",
+      "options_es": [
+        "Tiempo de recuperación tras un despliegue fallido, desde la caída hasta el arreglo",
+        "Frecuencia de despliegue, que mide cuánto transcurre entre un despliegue y el siguiente en producción",
+        "Tasa de fallos de cambios, que cuenta cuántos despliegues acaban dando problemas en producción",
+        "Tiempo de entrega de los cambios (lead time), el que pasa entre el commit y el despliegue"
+      ],
+      "options_en": [
+        "Failed deployment recovery time, from the outage until the fix is back in service",
+        "Deployment frequency, which measures the time elapsing between one deployment and the next",
+        "Change failure rate, which counts how many deployments end up causing problems",
+        "Lead time for changes, the time that passes between the commit and the deployment"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El lead time para cambios mide el tiempo entre confirmar el código y desplegarlo. Las otras métricas miden cadencia, proporción de fallos o tiempo de recuperación.",
+      "explanation_en": "Lead time for changes measures the time between committing code and deploying it. The other metrics measure cadence, share of failures or recovery time.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/DevOps)"
+    },
+    {
+      "id": "q300803008",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "En una empresa, desarrollo y operaciones trabajan separados y se pasan tickets, las liberaciones son manuales y los fallos de producción llegan a desarrollo meses después. ¿Qué combinación de principios aportaría un cambio hacia DevOps?",
+      "question_en": "At one company, development and operations work apart and pass tickets back and forth, releases are manual, and production faults reach developers months later. Which combination of principles would a move to DevOps bring?",
+      "options_es": [
+        "Propiedad separada por área, aprobaciones manuales en cada fase e informes trimestrales del equipo de operaciones",
+        "Propiedad compartida, aprobaciones manuales en cada fase y auditorías anuales de los errores que se hallaron",
+        "Propiedad compartida, automatización del flujo y retroalimentación rápida entre desarrollo y operaciones",
+        "Propiedad en manos de operaciones, liberaciones congeladas durante meses y revisiones muy espaciadas"
+      ],
+      "options_en": [
+        "Separate ownership by area, manual approvals at each phase and quarterly reports from the operations team",
+        "Shared ownership, manual approvals at each phase and yearly audits of the errors that were found",
+        "Shared ownership, workflow automation and rapid feedback between development and operations teams",
+        "Ownership held by operations, releases frozen for months and reviews spaced far apart in time"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Aunque se debate, DevOps se resume en propiedad compartida, automatización del flujo y retroalimentación rápida. Mantener silos, aprobaciones manuales o revisiones espaciadas es lo contrario.",
+      "explanation_en": "Though debated, DevOps is usually summed up as shared ownership, workflow automation and rapid feedback. Keeping silos, manual approvals or widely spaced reviews is the opposite.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/DevOps)"
+    },
+    {
+      "id": "q300803009",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Un equipo despliega su aplicación con un pipeline, pero un administrador aplica a mano los cambios de esquema en producción, y el esquema de pruebas y el real ya no coinciden. ¿Qué debería hacer?",
+      "question_en": "A team deploys its application through a pipeline, but an administrator applies schema changes to production by hand, and the test schema no longer matches the real one. What should the team do?",
+      "options_es": [
+        "Versionar el esquema, probar los cambios y desplegarlos mediante el mismo pipeline que el código",
+        "Probar las migraciones en un entorno aparte, pero ejecutarlas a mano en producción fuera del pipeline",
+        "Seguir aplicándolos a mano y anotar cada cambio en una wiki compartida por todo el equipo",
+        "Dejar el esquema fuera del repositorio y regenerarlo en cada entorno desde una copia de producción"
+      ],
+      "options_en": [
+        "Version the schema, test the changes and deploy them through the same pipeline as the code",
+        "Test the migrations in a separate environment, but run them by hand in production outside the pipeline",
+        "Keep applying them by hand and record every change on a wiki shared by the whole team",
+        "Leave the schema out of the repository and regenerate it in each environment from a production copy"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Poner el esquema bajo control de versiones, probar las migraciones y desplegarlas por el pipeline reduce la deriva de esquema entre entornos y el riesgo de fallos al desplegar.",
+      "explanation_en": "Putting the schema under version control, testing migrations and deploying them through the pipeline reduces schema drift between environments and the risk of failed deployments.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/DevOps)"
+    },
+    {
+      "id": "q300803010",
+      "type": "multiple_choice",
+      "skill_id": "sk300803",
+      "question_es": "Un cambio de configuración hecho directamente en un servidor tumbó la aplicación, y nadie sabe qué se modificó ni cómo volver atrás. ¿Qué enfoque evitaría el problema?",
+      "question_en": "A configuration change made straight on a server brought the application down, and nobody knows what was altered or how to go back. Which approach would have avoided the problem?",
+      "options_es": [
+        "GitOps: versionar la configuración de despliegue en Git, revisarla y revertirla con su historial de cambios",
+        "Anotar en una hoja de cálculo qué se tocó, con la fecha y el nombre de quien lo hizo en cada ocasión",
+        "Reservar a un solo administrador el recuerdo de cómo estaba configurado cada servidor en cada momento",
+        "Dar a más gente permiso para editar los servidores directamente, de modo que cualquiera corrija un fallo enseguida"
+      ],
+      "options_en": [
+        "GitOps: version the deployment configuration in Git, review it and revert it through its history log",
+        "Note what was touched in a spreadsheet, with the date and the name of whoever did it each time",
+        "Rely on a single administrator to remember how each server was configured at any given moment",
+        "Give more people permission to edit servers directly, so that anybody can fix a fault the moment it appears"
+      ],
+      "correct_index": 0,
+      "explanation_es": "En GitOps la configuración de despliegue está versionada, los cambios pasan por revisión de código y se pueden revertir con el historial. Una hoja de cálculo no permite restaurar nada.",
+      "explanation_en": "With GitOps the deployment configuration is versioned, changes go through code review, and they can be reverted from the history. A spreadsheet cannot restore anything.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/DevOps)"
+    },
+    {
+      "id": "q300804001",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un equipo recibe de media 6 tareas nuevas por semana y cada una pasa de media 3 semanas en el sistema. ¿Cuántas tareas hay en curso en promedio?",
+      "question_en": "A team receives 6 new tasks per week on average, and each one spends 3 weeks in the system on average. How many tasks are in progress on average?",
+      "options_es": [
+        "9 tareas: la suma de la tasa de llegada y la permanencia media en el sistema",
+        "2 tareas: la tasa de llegada dividida entre la permanencia media en el sistema",
+        "18 tareas: la tasa de llegada por el tiempo medio que cada tarea pasa dentro",
+        "3 tareas: solo la permanencia media, que no depende de la tasa de llegada"
+      ],
+      "options_en": [
+        "9 tasks: the sum of the arrival rate and the average stay in the system",
+        "2 tasks: the arrival rate divided by the average stay in the system overall",
+        "18 tasks: the arrival rate times the average stay of a task in the system",
+        "3 tasks: just the average stay, which does not depend on the arrival rate"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El trabajo en curso es la tasa de llegada por el tiempo medio en el sistema: 6 × 3 = 18. Dividir o sumar ambos valores no sigue la ley.",
+      "explanation_en": "Work in progress equals arrival rate times average time in the system: 6 × 3 = 18. Dividing or adding the two figures does not follow the law.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804002",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un equipo de soporte comprueba que su trabajo en curso medio, su tasa de llegada y su tiempo en el sistema cumplen L = λW atendiendo los tickets por orden de llegada. Después empieza a atender primero los urgentes. ¿Qué cabe esperar de esa relación?",
+      "question_en": "A support team checks that its average work in progress, arrival rate and time in the system satisfy L = λW while serving tickets in arrival order. It then starts handling urgent tickets first. What should it expect from that relationship?",
+      "options_es": [
+        "Sigue cumpliéndose, porque no depende del orden en que se atiende el trabajo",
+        "Se cumple únicamente si los tickets llegan a intervalos perfectamente regulares",
+        "Deja de cumplirse, porque solo vale cuando los tickets se atienden por orden de llegada",
+        "Se cumple solo si cada ticket tarda exactamente lo mismo en resolverse"
+      ],
+      "options_en": [
+        "It still holds, because it does not depend on the order in which work is served",
+        "It holds only if the tickets arrive at perfectly regular intervals",
+        "It stops holding, because it only applies when tickets are served in arrival order",
+        "It holds only if every ticket takes exactly the same time to resolve"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La ley no depende del orden de atención ni de cómo se distribuyen las llegadas o los tiempos de servicio. Cambiar la regla de prioridad no la rompe.",
+      "explanation_en": "The law is insensitive to service order and to how arrivals or service times are distributed. Changing the priority rule does not break it.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804003",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un servicio tiene de media 30 peticiones en el sistema, contando las que esperan y las que se procesan, y su rendimiento medio es de 60 peticiones por segundo. ¿Cuál es su tiempo medio de respuesta?",
+      "question_en": "A service holds 30 requests in the system on average, counting both those waiting and those being processed, and its mean throughput is 60 requests per second. What is its mean response time?",
+      "options_es": [
+        "2 s: 60 por segundo de rendimiento entre las 30 peticiones del sistema",
+        "1800 s: 30 peticiones del sistema multiplicadas por 60 por segundo",
+        "0,5 s: las 30 peticiones del sistema divididas entre 60 por segundo",
+        "90 s: 30 peticiones del sistema sumadas al rendimiento de 60 por segundo"
+      ],
+      "options_en": [
+        "2 s: 60 per second of throughput divided by the 30 requests in the system",
+        "1800 s: 30 requests in the system multiplied by 60 per second",
+        "0.5 s: the 30 requests in the system divided by a rate of 60 per second",
+        "90 s: 30 requests in the system added to a throughput of 60 per second"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El tiempo medio de respuesta sale de dividir el número medio de peticiones en el sistema entre el rendimiento: 30 / 60 = 0,5 s. Multiplicar, sumar o invertir la división no sigue la ley.",
+      "explanation_en": "Mean response time comes from dividing the mean number of requests in the system by the throughput: 30 / 60 = 0.5 s. Multiplying, adding or inverting the division does not follow the law.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804004",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "En un tablero kanban, la columna de revisión contiene de media 6 elementos y entran 3 por semana. ¿Cuánto tiempo pasa un elemento en revisión, de media?",
+      "question_en": "On a kanban board, the review column holds 6 items on average and 3 items enter it per week. How long does an item spend in review on average?",
+      "options_es": [
+        "18 semanas: se multiplican los 6 elementos por las 3 llegadas semanales",
+        "2 semanas: se aplica la ley a esa columna sola, 6 elementos entre 3 por semana",
+        "0,5 semanas: se dividen las 3 llegadas semanales entre los 6 elementos",
+        "No se puede saber: la ley solo se aplica al tablero entero y no a una columna suelta"
+      ],
+      "options_en": [
+        "18 weeks: multiply the 6 items by the 3 arrivals per week",
+        "2 weeks: apply the law to that column alone, dividing 6 items by 3 per week",
+        "0.5 weeks: divide the 3 arrivals per week by the 6 items",
+        "It cannot be known: the law only applies to the whole board, not to one column"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La ley también se aplica a una parte del sistema, así que W = L / λ = 6 / 3 = 2 semanas en la columna de revisión. No se limita al tablero entero.",
+      "explanation_en": "The law also applies to a part of the system, so W = L / λ = 6 / 3 = 2 weeks for the review column. It is not limited to the whole board.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804005",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un equipo recibe 4 peticiones por semana, cada una tarda 2 semanas, así que tiene 8 elementos en curso. La demanda sube a 8 por semana, pero no puede superar los 8 elementos en curso. ¿Qué tiempo medio por elemento debe lograr?",
+      "question_en": "A team gets 4 requests per week, each taking 2 weeks, so it has 8 items in progress. Demand rises to 8 per week, but the team cannot exceed 8 items in progress. What average time per item must it reach?",
+      "options_es": [
+        "2 semanas: el tope de elementos en curso no cambia, así que el tiempo tampoco",
+        "4 semanas: al duplicarse las llegadas, cada elemento puede tardar el doble de tiempo",
+        "1 semana: con el mismo tope y el doble de llegadas, cada elemento tarda la mitad",
+        "0,5 semanas: el tope se reparte entre más llegadas, así que baja a la cuarta parte"
+      ],
+      "options_en": [
+        "2 weeks: the cap on items in progress is unchanged, so the time is unchanged too",
+        "4 weeks: once arrivals double, each item can take twice as long to get through",
+        "1 week: with the same cap and double the arrivals, each item takes half as long",
+        "0.5 weeks: the cap is shared among more arrivals, so the time drops to a quarter"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con L fija en 8 y λ duplicada a 8, W = L / λ = 1 semana. Mantener 2 semanas exigiría 16 elementos en curso.",
+      "explanation_en": "With L fixed at 8 and λ doubled to 8, W = L / λ = 1 week. Keeping 2 weeks would require 16 items in progress.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804006",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Durante meses, un equipo recibe 12 peticiones por semana de media y completa 9 por semana. ¿Qué ocurre con el número de peticiones en espera?",
+      "question_en": "For months, a team receives 12 requests per week on average and completes 9 per week. What happens to the number of requests waiting?",
+      "options_es": [
+        "Se estabiliza en 3 peticiones en espera, la diferencia entre las tasas de llegada y de salida por semana",
+        "Se estabiliza en un promedio fijo, porque L = λW siempre se compensa sola con el tiempo",
+        "Disminuye con el tiempo, porque el equipo se adapta a la mayor demanda trabajando más rápido",
+        "Sigue creciendo sin límite, porque el sistema es inestable y la cola nunca llega a vaciarse"
+      ],
+      "options_en": [
+        "It settles at 3 waiting requests, the difference between the arrival and completion rates per week",
+        "It settles at a steady average, because L = λW always balances itself out as time passes",
+        "It shrinks over time, because the team adapts to the higher demand by working faster",
+        "It keeps growing without bound, because the system is unstable and the queue never drains"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cuando el trabajo entra más rápido de lo que sale, el sistema es inestable y la cola no deja de crecer. La ley presupone un sistema estable y no lo reequilibra.",
+      "explanation_en": "When work arrives faster than it leaves, the system is unstable and the queue keeps growing. The law assumes a stable system and cannot rebalance it.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804007",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un equipo tiene un tablero con espacio limitado. Cada semana llegan 15 peticiones, pero con el tablero lleno se rechazan 5 y se aceptan las demás. ¿Qué tasa de llegada corresponde usar en la ley de Little?",
+      "question_en": "A team has a board with limited space. Each week 15 requests arrive, but when the board is full 5 are turned away and the rest are accepted. Which arrival rate belongs in Little's law?",
+      "options_es": [
+        "15 por semana: la tasa bruta de peticiones que llegan al tablero, entren o no",
+        "5 por semana: la tasa a la que se rechazan peticiones por falta de espacio",
+        "20 por semana: las peticiones que llegan más las que se rechazan, contadas dos veces",
+        "10 por semana: la tasa efectiva, la de las peticiones que entran en el tablero"
+      ],
+      "options_en": [
+        "15 per week: the raw rate of requests reaching the board, whether or not they get in",
+        "5 per week: the rate at which requests are rejected for lack of space",
+        "20 per week: requests that arrive plus those rejected, counting rejections twice",
+        "10 per week: the effective rate, that of requests that actually enter the board"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La ley usa la tasa efectiva de llegada, es decir, lo que realmente entra en el sistema: 15 − 5 = 10. Las peticiones rechazadas nunca llegan a ser trabajo en curso.",
+      "explanation_en": "The law uses the effective arrival rate, meaning what actually enters the system: 15 − 5 = 10. Rejected requests never become work in progress.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804008",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un analista calcula L, λ y W con los registros de un trimestre y las tres cifras no cuadran exactamente. ¿Cuál es una causa legítima?",
+      "question_en": "An analyst computes L, λ and W from one quarter of logs and the three figures do not match exactly. What is a legitimate cause?",
+      "options_es": [
+        "Que no cuadren demuestra que la ley no se cumple en ese sistema, pues sus resultados deberían ser exactos",
+        "Los elementos ya dentro al empezar o aún dentro al terminar distorsionan el cálculo en un periodo finito",
+        "La ley exige que todos los elementos tarden exactamente lo mismo, y aquí los tiempos varían entre sí",
+        "La ley mide solo la espera en cola, así que hay que quitar antes el tiempo de servicio del cálculo"
+      ],
+      "options_en": [
+        "A mismatch proves the law does not hold in that system, since its results should always be exact",
+        "Items already inside at the start or still inside at the end skew a finite-period calculation",
+        "The law requires every item to take exactly the same time, and here the times differ from item to item",
+        "The law measures only waiting time in queue, so the service time must be removed first"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En una ventana finita la ley no se aplica con exactitud, porque hay elementos que cruzan el inicio y el final del registro. No es una refutación.",
+      "explanation_en": "Over a finite window the law does not apply exactly, because items straddle the start and end of the log. It is not a refutation of the law.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804009",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un equipo somete un servicio a pruebas de carga y quiere asegurarse de que los números que obtiene no reflejan límites de su propio montaje de pruebas. ¿Qué uso de la ley de Little encaja con ese objetivo?",
+      "question_en": "A team runs load tests on a service and wants to make sure the numbers it gets do not reflect limits of its own testing setup. Which use of Little's law fits that goal?",
+      "options_es": [
+        "Predecir el plazo de entrega a partir de la rapidez con que salen las piezas y del trabajo inacabado que contiene la línea, como en fabricación",
+        "Estimar el tamaño de una población a partir de los nacimientos anuales y la esperanza de vida",
+        "Dimensionar la plantilla de un servicio de urgencias hospitalario a partir de la demanda de pacientes",
+        "Contrastar las cifras medidas para descartar que el cuello de botella lo cause el propio banco de pruebas"
+      ],
+      "options_en": [
+        "Predicting lead time from how fast items leave a line and how much unfinished work sits in it, as in manufacturing",
+        "Estimating the size of a population from the yearly births and the life expectancy",
+        "Sizing the staff of a hospital emergency department from the demand of incoming patients",
+        "Checking the measured figures to rule out that the bottleneck is caused by the test rig itself"
+      ],
+      "correct_index": 3,
+      "explanation_es": "En pruebas de rendimiento de software se aplica la ley para verificar que los cuellos de botella proceden del sistema evaluado y no del montaje de la prueba. Las otras aplicaciones son reales, pero atienden a otros objetivos.",
+      "explanation_en": "In software performance testing the law is applied to verify that bottlenecks originate in the system being evaluated rather than in the test setup. The other uses are real applications, but they serve different goals.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    },
+    {
+      "id": "q300804010",
+      "type": "multiple_choice",
+      "skill_id": "sk300804",
+      "question_es": "Un paso del proceso solo puede atender un elemento a la vez. Un medidor indica que, de media, hay 0,7 elementos siendo atendidos ahí, sin contar la cola. ¿Cómo se interpreta ese 0,7?",
+      "question_en": "A process step can handle only one item at a time. A meter reports an average of 0.7 items being served there, not counting the queue. How should that 0.7 be read?",
+      "options_es": [
+        "Como la utilización de ese paso, que con un solo servidor queda entre 0 y 1",
+        "Como el tiempo medio en horas que un elemento pasa siendo atendido en el paso",
+        "Como la tasa efectiva de llegada al paso, medida en elementos por hora",
+        "Como la longitud media de la cola, que con un servidor no puede superar 1"
+      ],
+      "options_en": [
+        "As the utilisation of that step, which for one server lies between 0 and 1",
+        "As the average time in hours that one item spends being served within the step",
+        "As the effective arrival rate into the step, measured in items per hour",
+        "As the average queue length, which cannot be higher than 1 for one server"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con un solo servidor, el número medio en servicio es la utilización, por lo que queda entre 0 y 1. No indica longitud de cola ni tiempo.",
+      "explanation_en": "With a single server, the average number in service is the utilisation, so it must lie between 0 and 1. It says nothing about queue length or time.",
+      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+    }
+  ]
+}
