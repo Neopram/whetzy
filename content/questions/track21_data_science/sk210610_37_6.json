@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "q210610_001",
+      "skill_id": "sk210610",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En un análisis de razones entre columnas, ¿qué devuelve `Fraction(6, 4).as_integer_ratio()`?",
+      "question_en": "In an analysis of ratios between columns, what does `Fraction(6, 4).as_integer_ratio()` return?",
+      "options_es": [
+        "La tupla (2, 3), con el orden invertido",
+        "La tupla (1.5, 1), con numerador decimal",
+        "La tupla (6, 4), tal como se escribió",
+        "La tupla (3, 2), ya en términos mínimos"
+      ],
+      "options_en": [
+        "The tuple (2, 3), with the order swapped",
+        "The tuple (1.5, 1), with a decimal numerator",
+        "The tuple (6, 4), exactly as it was typed",
+        "The tuple (3, 2), already in lowest terms"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El método devuelve dos enteros cuya razón es la de la fracción, ya reducida y con denominador positivo, por eso 6/4 sale como (3, 2). La tupla (6, 4) es la tentación de quien cree que se conserva la escritura original.",
+      "explanation_en": "The method returns two integers whose ratio equals the fraction, already reduced and with a positive denominator, so 6/4 comes out as (3, 2). The tuple (6, 4) tempts anyone who thinks the original writing is kept.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "fractions",
+        "as_integer_ratio",
+        "terminos-minimos"
+      ]
+    },
+    {
+      "id": "q210610_002",
+      "skill_id": "sk210610",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una celda de la columna contiene el texto `' -3/7 '` con espacios a ambos lados. ¿Qué hace `Fraction(' -3/7 ')`?",
+      "question_en": "A cell in the column holds the text `' -3/7 '` with spaces on both sides. What does `Fraction(' -3/7 ')` do?",
+      "options_es": [
+        "Devuelve Fraction(-3, 1) e ignora el 7",
+        "Devuelve Fraction(3, 7) y pierde el signo",
+        "Lanza ValueError por los espacios sobrantes",
+        "Devuelve Fraction(-3, 7) y no lanza error"
+      ],
+      "options_en": [
+        "Returns Fraction(-3, 1) and ignores the 7",
+        "Returns Fraction(3, 7) and loses the sign",
+        "Raises ValueError because of the extra spaces",
+        "Returns Fraction(-3, 7) and raises no error"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La cadena puede llevar espacios al principio y al final, y el signo y el denominador se leen igual. Lanzar ValueError es lo que supone quien cree que primero hay que limpiar la celda con strip().",
+      "explanation_en": "The string may carry leading and trailing whitespace, and the sign and denominator are read the same way. Raising ValueError is what you assume if you believe the cell must be cleaned with strip() first.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "fractions",
+        "cadenas",
+        "espacios"
+      ]
+    },
+    {
+      "id": "q210610_003",
+      "skill_id": "sk210610",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un script calcula `Fraction(5, 0)` con un denominador que viene de una columna. ¿Qué ocurre?",
+      "question_en": "A script evaluates `Fraction(5, 0)` with a denominator that comes from a column. What happens?",
+      "options_es": [
+        "Lanza ZeroDivisionError al crear un valor",
+        "Devuelve Fraction(5, 0) como un infinito",
+        "Devuelve Fraction(0, 1) como valor neutro",
+        "Lanza ValueError por denominador inválido"
+      ],
+      "options_en": [
+        "Raises ZeroDivisionError when building it",
+        "Returns Fraction(5, 0) as an infinity",
+        "Returns Fraction(0, 1) as a neutral value",
+        "Raises ValueError for an invalid denominator"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con denominador cero el constructor lanza ZeroDivisionError, igual que una división normal entre cero. ValueError es el error que se espera por costumbre de otras conversiones, pero aquí no es el que se usa.",
+      "explanation_en": "With a zero denominator the constructor raises ZeroDivisionError, just like an ordinary division by zero. ValueError is the error people expect from other conversions, but it is not the one used here.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "fractions",
+        "errores",
+        "constructor"
+      ]
+    },
+    {
+      "id": "q210610_004",
+      "skill_id": "sk210610",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un informe redondea un reparto con `round(Fraction(5, 2))`. ¿Qué devuelve?",
+      "question_en": "A report rounds a split with `round(Fraction(5, 2))`. What does it return?",
+      "options_es": [
+        "El entero 2, pues el empate va al par",
+        "El float 2.5, pues no hay nada que redondear",
+        "Fraction(5, 2), pues no cambia nada",
+        "El entero 3, pues el empate sube al mayor"
+      ],
+      "options_en": [
+        "The int 2, since ties go to the even one",
+        "The float 2.5, since nothing is rounded",
+        "Fraction(5, 2), since nothing changes",
+        "The int 3, since the tie rounds to the larger"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin ndigits, round devuelve el entero más cercano y los empates se resuelven hacia el par, así que 5/2 da 2. El 3 es lo que da el redondeo escolar de «medio hacia arriba», que aquí no se aplica.",
+      "explanation_en": "Without ndigits, round returns the nearest integer and ties go to the even one, so 5/2 gives 2. The 3 is what schoolbook round-half-up gives, which does not apply here.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "fractions",
+        "round",
+        "redondeo"
+      ]
+    },
+    {
+      "id": "q210610_005",
+      "skill_id": "sk210610",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `Fraction(6, 3).is_integer()` devuelve `True`.",
+      "question_en": "True or false: `Fraction(6, 3).is_integer()` returns `True`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La fracción 6/3 queda reducida a 2/1, y el método devuelve True cuando la fracción es un entero. Es fácil dudar por ver un denominador distinto de 1 al escribirla.",
+      "explanation_en": "True. The fraction 6/3 is reduced to 2/1, and the method returns True when the fraction is an integer. It is easy to doubt it because the denominator written is not 1.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "fractions",
+        "is_integer"
+      ]
+    },
+    {
+      "id": "q210610_006",
+      "skill_id": "sk210610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco con el método de `Fraction` que devuelve la fracción más cercana cuyo denominador no supera el límite dado, para que el programa imprima `355/113`.\n\n```python\nfrom fractions import Fraction\n\nprint(Fraction('3.1415926535897932').___(1000))\n```",
+      "question_en": "Fill in the blank with the `Fraction` method that returns the closest fraction whose denominator does not exceed the given limit, so that the program prints `355/113`.\n\n```python\nfrom fractions import Fraction\n\nprint(Fraction('3.1415926535897932').___(1000))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "355/113",
+      "correct_answer_en": "355/113",
+      "explanation_es": "`limit_denominator(1000)` busca la fracción más cercana con denominador de como máximo 1000, y para esta aproximación de pi es 355/113. Sin el límite, la fracción conservaría todos los decimales de la cadena.",
+      "explanation_en": "`limit_denominator(1000)` finds the closest fraction with a denominator of at most 1000, which for this approximation of pi is 355/113. Without the limit, the fraction would keep every decimal of the string.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "fractions",
+        "limit_denominator",
+        "aproximacion"
+      ]
+    },
+    {
+      "id": "q210610_007",
+      "skill_id": "sk210610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Rellena el hueco con la función de `math` que devuelve el mayor entero menor o igual que la fracción, para que el programa imprima `-4`.\n\n```python\nimport math\nfrom fractions import Fraction\n\nprint(math.___(Fraction(-7, 2)))\n```",
+      "question_en": "Fill in the blank with the `math` function that returns the greatest integer less than or equal to the fraction, so that the program prints `-4`.\n\n```python\nimport math\nfrom fractions import Fraction\n\nprint(math.___(Fraction(-7, 2)))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-4",
+      "correct_answer_en": "-4",
+      "explanation_es": "`math.floor` llama a `__floor__` de la fracción y devuelve el mayor entero que no la supera, que para -7/2 es -4. Con `ceil` se obtendría -3, el entero hacia cero que suele confundir con valores negativos.",
+      "explanation_en": "`math.floor` calls the fraction's `__floor__` and returns the greatest integer that does not exceed it, which for -7/2 is -4. `ceil` would give -3, the integer toward zero that often gets mixed up with negative values.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "fractions",
+        "floor",
+        "enteros"
+      ]
+    },
+    {
+      "id": "q210610_008",
+      "skill_id": "sk210610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco con el separador de la cadena para que el programa imprima `2/3`.\n\n```python\nfrom fractions import Fraction\n\nr = Fraction('4 ___ 6')\nprint(r)\n```",
+      "question_en": "Fill in the blank with the separator of the string so that the program prints `2/3`.\n\n```python\nfrom fractions import Fraction\n\nr = Fraction('4 ___ 6')\nprint(r)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2/3",
+      "correct_answer_en": "2/3",
+      "explanation_es": "La barra separa numerador y denominador, y se admiten espacios a su alrededor, así que `'4 / 6'` es válido y se reduce a 2/3. Un guion o una coma no forman una cadena de fracción.",
+      "explanation_en": "The slash separates numerator and denominator, and spaces around it are allowed, so `'4 / 6'` is valid and reduces to 2/3. A hyphen or a comma does not form a fraction string.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "fractions",
+        "cadenas",
+        "normalizacion"
+      ]
+    },
+    {
+      "id": "q210610_009",
+      "skill_id": "sk210610",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom fractions import Fraction\n\nx = Fraction(2.25)\nprint(x, x.numerator, x.denominator, x.is_integer())\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom fractions import Fraction\n\nx = Fraction(2.25)\nprint(x, x.numerator, x.denominator, x.is_integer())\n```",
+      "options_es": [
+        "2.25 9 4 False",
+        "9/4 9 4 False",
+        "9/4 9 4 True",
+        "18/8 18 8 False"
+      ],
+      "options_en": [
+        "2.25 9 4 False",
+        "9/4 9 4 False",
+        "9/4 9 4 True",
+        "18/8 18 8 False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El float 2.25 se guarda exactamente en binario, así que la fracción conserva el mismo valor: 9/4, ya en términos mínimos, y no es un entero. El 2.25 decimal lo imprimiría quien crea que el objeto conserva el float original.",
+      "explanation_en": "The float 2.25 is stored exactly in binary, so the fraction keeps the same value: 9/4, already in lowest terms, and not an integer. Printing 2.25 is what you would expect if you thought the object kept the original float.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "fractions",
+        "float",
+        "atributos"
+      ]
+    },
+    {
+      "id": "q210610_010",
+      "skill_id": "sk210610",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Las instancias de `Fraction` son ___ y deben tratarse como inmutables.",
+      "question_en": "`Fraction` instances are ___ and should be treated as immutable.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "hashable",
+      "correct_answer_en": "hashable",
+      "explanation_es": "La documentación indica que las instancias son hashable y deben tratarse como inmutables. No son «mutables», aunque el aspecto de una variable numérica pueda sugerir que se reasigna.",
+      "explanation_en": "The documentation states that instances are hashable and should be treated as immutable. They are not mutable, even though a numeric variable may look like something that gets reassigned.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "fractions",
+        "hashable",
+        "inmutabilidad"
+      ]
+    }
+  ]
+}

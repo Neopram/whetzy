@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210603_001",
+      "skill_id": "sk210603",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Al modelar una columna de tiempos de carga con `NormalDist`, ¿qué devuelve `cdf(x)`?",
+      "question_en": "When modeling a column of load times with `NormalDist`, what does `cdf(x)` return?",
+      "options_es": [
+        "La probabilidad de que X resulte menor o igual que x",
+        "El valor de x que corresponde a una probabilidad dada",
+        "La verosimilitud relativa de que X quede cerca de x",
+        "La probabilidad de que X sea mayor o igual que x"
+      ],
+      "options_en": [
+        "The probability that X is lower than or equal to x",
+        "The value of x that matches a given probability level",
+        "The relative likelihood that X falls near the value x",
+        "The probability that X is above or equal to x"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`cdf(x)` calcula P(X <= x), la probabilidad acumulada hasta x. La opción de la verosimilitud relativa describe `pdf`, y la del valor de x para una probabilidad dada describe `inv_cdf`; ambas se confunden con facilidad.",
+      "explanation_en": "`cdf(x)` computes P(X <= x), the cumulative probability up to x. The relative-likelihood option describes `pdf`, and the value-for-a-probability option describes `inv_cdf`; both are easy to mix up.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "normaldist",
+        "cdf",
+        "probabilidad"
+      ]
+    },
+    {
+      "id": "q210603_002",
+      "skill_id": "sk210603",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "En un análisis de una variable muy concentrada se obtiene `pdf(x)` igual a 2.5 para un valor x. ¿Qué conclusión es correcta?",
+      "question_en": "In an analysis of a tightly concentrated variable, `pdf(x)` returns 2.5 for some value x. Which conclusion is correct?",
+      "options_es": [
+        "Es posible: pdf mide verosimilitud relativa, no probabilidad",
+        "Es imposible, porque un resultado de pdf jamás pasa de 1.0",
+        "Es posible solo si la columna tiene una media negativa o nula",
+        "Es un error de cálculo, ya que pdf debe sumar 1.0 en cada punto"
+      ],
+      "options_en": [
+        "It is possible: pdf gives relative likelihood, not probability",
+        "It is impossible, because a pdf result can never exceed 1.0",
+        "It is possible only if the column has a negative or zero mean",
+        "It is a calculation error, as pdf must add up to 1.0 at each point"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`pdf` devuelve una densidad relativa a otros puntos, así que puede ser mayor que 1.0 cuando los datos están muy concentrados. Quien cree que pdf es una probabilidad descarta el 2.5 por error.",
+      "explanation_en": "`pdf` returns a density relative to other points, so it can exceed 1.0 when the data are tightly concentrated. Anyone who treats pdf as a probability wrongly rejects the 2.5.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "normaldist",
+        "pdf",
+        "densidad"
+      ]
+    },
+    {
+      "id": "q210603_003",
+      "skill_id": "sk210603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Para comparar un valor de una columna con los demás, se usa `zscore(x)` de un `NormalDist` ajustado a esa columna. ¿Qué expresa el resultado?",
+      "question_en": "To compare one value in a column against the rest, you call `zscore(x)` on a `NormalDist` fitted to that column. What does the result express?",
+      "options_es": [
+        "La probabilidad acumulada hasta x tras restar la media",
+        "La distancia absoluta entre x y la media, sin escala ni signo",
+        "La razón x / media, que compara el valor con el promedio",
+        "Cuántas desviaciones estándar queda x sobre o bajo la media"
+      ],
+      "options_en": [
+        "The cumulative probability up to x after subtracting the mean",
+        "The absolute distance between x and the mean, with no scaling",
+        "The ratio x / mean, comparing the value with the average",
+        "How many standard deviations x lies above or below the mean"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`zscore` aplica (x - mean) / stdev, de modo que cuenta desviaciones estándar con signo respecto a la media. Dividir por la media o devolver una probabilidad acumulada es una confusión con otras operaciones.",
+      "explanation_en": "`zscore` applies (x - mean) / stdev, so it counts signed standard deviations from the mean. Dividing by the mean or returning a cumulative probability confuses it with other operations.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "normaldist",
+        "zscore",
+        "estandarizar"
+      ]
+    },
+    {
+      "id": "q210603_004",
+      "skill_id": "sk210603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Se ajustan dos objetos `NormalDist` a dos muestras distintas y se llama a `overlap`. ¿Qué devuelve?",
+      "question_en": "Two `NormalDist` objects are fitted to two different samples and `overlap` is called. What does it return?",
+      "options_es": [
+        "Un número entre 0.0 y 1.0 con el área común de ambas densidades",
+        "El valor de x donde se cruzan las dos curvas de densidad",
+        "La diferencia entre las medias de las dos distribuciones normales",
+        "Un booleano que indica si las dos desviaciones estándar coinciden"
+      ],
+      "options_en": [
+        "A number from 0.0 to 1.0 giving the shared area of both densities",
+        "The value of x where the two density curves cross each other",
+        "The difference between the means of the two normal distributions",
+        "A boolean telling whether the two standard deviations are the same"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`overlap` mide el acuerdo entre dos distribuciones como el área compartida de sus funciones de densidad, entre 0.0 y 1.0. Devolver la diferencia de medias o un punto de cruce no es lo que hace el método.",
+      "explanation_en": "`overlap` measures agreement between two distributions as the shared area of their density functions, between 0.0 and 1.0. Returning a mean difference or a crossing point is not what the method does.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "normaldist",
+        "overlap",
+        "comparar"
+      ]
+    },
+    {
+      "id": "q210603_005",
+      "skill_id": "sk210603",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: en `NormalDist` se puede dividir una constante entre una instancia, por ejemplo `100 / NormalDist(5, 2)`, y se obtiene otra distribución normal.",
+      "question_en": "True or false: with `NormalDist` you can divide a constant by an instance, for example `100 / NormalDist(5, 2)`, and get another normal distribution.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Dividir una constante entre una instancia no se admite, porque el resultado no tendría distribución normal. Sí se admiten la suma, la resta, la multiplicación y la división por una constante.",
+      "explanation_en": "False. Dividing a constant by an instance is not supported, because the result would not be normally distributed. Addition, subtraction, multiplication and division by a constant are supported.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "normaldist",
+        "operaciones",
+        "division"
+      ]
+    },
+    {
+      "id": "q210603_006",
+      "skill_id": "sk210603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima el valor de la puntuación de CI por debajo del cual queda el 50 % de la población, es decir, `100.0`.\n\n```python\nfrom statistics import NormalDist\niq = NormalDist(100, 15)\nprint(iq.___(0.5))\n```",
+      "question_en": "Fill in the blank so the program prints the IQ score below which 50% of the population falls, that is, `100.0`.\n\n```python\nfrom statistics import NormalDist\niq = NormalDist(100, 15)\nprint(iq.___(0.5))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "100.0",
+      "correct_answer_en": "100.0",
+      "explanation_es": "`inv_cdf(p)` busca el valor x tal que P(X <= x) = p; con p = 0.5 devuelve la media 100.0. `cdf(0.5)` haría lo contrario: recibiría un valor y devolvería una probabilidad.",
+      "explanation_en": "`inv_cdf(p)` finds the value x such that P(X <= x) = p; with p = 0.5 it returns the mean 100.0. `cdf(0.5)` would do the opposite: it takes a value and returns a probability.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "normaldist",
+        "inv_cdf",
+        "cuantil"
+      ]
+    },
+    {
+      "id": "q210603_007",
+      "skill_id": "sk210603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Dos efectos independientes se modelan como distribuciones normales. Completa el hueco para obtener la distribución del efecto combinado (sumado) e imprime `15.0 2.5`.\n\n```python\nfrom statistics import NormalDist\nbase = NormalDist(10, 2)\nextra = NormalDist(5, 1.5)\ntotal = base ___ extra\nprint(total.mean, total.stdev)\n```",
+      "question_en": "Two independent effects are modeled as normal distributions. Fill in the blank to get the distribution of the combined (summed) effect and print `15.0 2.5`.\n\n```python\nfrom statistics import NormalDist\nbase = NormalDist(10, 2)\nextra = NormalDist(5, 1.5)\ntotal = base ___ extra\nprint(total.mean, total.stdev)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "15.0 2.5",
+      "correct_answer_en": "15.0 2.5",
+      "explanation_es": "Sumar dos `NormalDist` independientes da otra distribución normal: las medias se suman (15.0) y la desviación combinada es 2.5. Con `-` la media sería 5.0, que no coincide con la salida pedida.",
+      "explanation_en": "Adding two independent `NormalDist` objects gives another normal distribution: the means add up (15.0) and the combined deviation is 2.5. With `-` the mean would be 5.0, which does not match the requested output.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "normaldist",
+        "suma",
+        "operadores"
+      ]
+    },
+    {
+      "id": "q210603_008",
+      "skill_id": "sk210603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Una columna tiene los valores 4, 6, 8 y 10. Completa el hueco para crear la distribución con mu y sigma estimados desde esos datos e imprime `7.0 2.58`.\n\n```python\nfrom statistics import NormalDist\ncol = [4, 6, 8, 10]\nd = NormalDist.___(col)\nprint(d.mean, round(d.stdev, 2))\n```",
+      "question_en": "A column holds the values 4, 6, 8 and 10. Fill in the blank to build the distribution with mu and sigma estimated from that data and print `7.0 2.58`.\n\n```python\nfrom statistics import NormalDist\ncol = [4, 6, 8, 10]\nd = NormalDist.___(col)\nprint(d.mean, round(d.stdev, 2))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "7.0 2.58",
+      "correct_answer_en": "7.0 2.58",
+      "explanation_es": "`from_samples(data)` estima mu con `fmean` y sigma con `stdev` a partir de los datos, dando media 7.0 y desviación 2.58. El constructor `NormalDist(col)` fallaría porque espera números, no una lista.",
+      "explanation_en": "`from_samples(data)` estimates mu with `fmean` and sigma with `stdev` from the data, giving mean 7.0 and deviation 2.58. The plain constructor `NormalDist(col)` would fail because it expects numbers, not a list.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "normaldist",
+        "from_samples",
+        "muestra"
+      ]
+    },
+    {
+      "id": "q210603_009",
+      "skill_id": "sk210603",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom statistics import NormalDist\nd = NormalDist(50, 4)\nprint([round(q) for q in d.quantiles()])\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom statistics import NormalDist\nd = NormalDist(50, 4)\nprint([round(q) for q in d.quantiles()])\n```",
+      "options_es": [
+        "[47, 50, 53]",
+        "[44, 50, 56]",
+        "[46, 50, 54]",
+        "[48, 50, 52]"
+      ],
+      "options_en": [
+        "[47, 50, 53]",
+        "[44, 50, 56]",
+        "[46, 50, 54]",
+        "[48, 50, 52]"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": "[47, 50, 53]",
+      "correct_answer_en": "[47, 50, 53]",
+      "explanation_es": "Con n = 4 por defecto, `quantiles` devuelve tres puntos de corte (cuartiles): 47.3, 50 y 52.7, que redondean a 47, 50 y 53. Los otros intervalos simétricos mezclan el ancho real de los cuartiles con la regla de una o dos desviaciones.",
+      "explanation_en": "With the default n = 4, `quantiles` returns three cut points (quartiles): 47.3, 50 and 52.7, which round to 47, 50 and 53. The other symmetric lists confuse the real quartile width with one- or two-deviation rules.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "normaldist",
+        "quantiles",
+        "cuartiles"
+      ]
+    },
+    {
+      "id": "q210603_010",
+      "skill_id": "sk210603",
+      "type": "fill_blank",
+      "difficulty_tier": "expert",
+      "question_es": "Si los datos que se pasan a `NormalDist.from_samples` tienen menos de dos elementos, se lanza la excepción ___.",
+      "question_en": "If the data passed to `NormalDist.from_samples` has fewer than two elements, the exception raised is ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "StatisticsError",
+      "correct_answer_en": "StatisticsError",
+      "explanation_es": "Hace falta al menos un punto para estimar un valor central y dos para estimar la dispersión, y por eso con menos de dos elementos se lanza `StatisticsError`. No es un `ValueError` genérico, aunque es el error que muchos alumnos esperan.",
+      "explanation_en": "At least one point is needed to estimate a central value and two to estimate dispersion, so fewer than two elements raises `StatisticsError`. It is not a generic `ValueError`, although many learners expect that.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "normaldist",
+        "from_samples",
+        "excepcion"
+      ]
+    }
+  ]
+}

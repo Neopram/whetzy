@@ -1,0 +1,281 @@
+{
+  "questions": [
+    {
+      "id": "q210611_001",
+      "skill_id": "sk210611",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Llamas a `accumulate(valores, initial=0)` sobre una columna con 5 valores. ¿Cuántos elementos produce el iterador?",
+      "question_en": "You call `accumulate(values, initial=0)` on a column holding 5 values. How many items does the iterator produce?",
+      "options_es": [
+        "Cinco, porque initial solo fija el tipo numérico del acumulado",
+        "Cinco, porque initial reemplaza el primer valor de la entrada",
+        "Cuatro, porque el valor inicial se descarta tras el primer paso",
+        "Seis, porque el valor inicial se emite antes del resto de datos"
+      ],
+      "options_en": [
+        "Five, because initial only fixes the numeric type of the total",
+        "Five, because initial replaces the first input value",
+        "Four, because the initial value is dropped after the first step",
+        "Six, because the initial value is emitted ahead of the others"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `initial`, la acumulación arranca en ese valor y la salida tiene un elemento más que la entrada, así que aquí salen seis. Quien piensa que `initial` sustituye al primer dato olvida que el valor inicial se emite además de los cinco originales.",
+      "explanation_en": "With `initial`, accumulation starts at that value and the output has one more element than the input, so six come out here. Thinking that `initial` replaces the first item overlooks that the starting value is emitted in addition to the original five.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "itertools",
+        "accumulate",
+        "initial"
+      ]
+    },
+    {
+      "id": "q210611_002",
+      "skill_id": "sk210611",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres usar `accumulate` con tu propia función para combinar los valores de una muestra. ¿Qué debe aceptar esa función?",
+      "question_en": "You want to use `accumulate` with your own function to combine the values of a sample. What must that function accept?",
+      "options_es": [
+        "Dos argumentos: el dato anterior de la entrada y el siguiente",
+        "Dos argumentos: el total acumulado y el siguiente dato",
+        "Un argumento: la lista completa de los valores vistos",
+        "Tres argumentos: el total, el siguiente dato y su posición"
+      ],
+      "options_en": [
+        "Two arguments: the previous input value and the next one",
+        "Two arguments: the running total and the next value",
+        "One argument: the full list of values seen so far",
+        "Three arguments: the total, the next value and its position"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La función recibe el total acumulado y un valor del iterable, y su resultado pasa a ser el nuevo total. El distractor de «anterior y siguiente» parece razonable, pero se compara con el acumulado, no con el dato previo de la entrada.",
+      "explanation_en": "The function receives the accumulated total and one value from the iterable, and its result becomes the new total. The \"previous and next\" distractor looks reasonable, but the function works with the running total, not the previous input item.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "itertools",
+        "accumulate",
+        "funciones"
+      ]
+    },
+    {
+      "id": "q210611_003",
+      "skill_id": "sk210611",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Guardas en `r` el resultado de `d.reverse()` sobre un deque `d` con las lecturas de una columna. ¿Qué contienen `d` y `r` después?",
+      "question_en": "You store in `r` the result of `d.reverse()` on a deque `d` holding the readings of a column. What do `d` and `r` hold afterward?",
+      "options_es": [
+        "`d` queda sin cambios y `r` es un deque nuevo invertido",
+        "`d` se invierte en el sitio y `r` es el propio `d`",
+        "`d` se invierte en el sitio y `r` vale `None`",
+        "`d` queda sin cambios y `r` vale `None`"
+      ],
+      "options_en": [
+        "`d` is left unchanged and `r` is a new reversed deque",
+        "`d` is reversed in place and `r` is `d` itself",
+        "`d` is reversed in place and `r` is `None`",
+        "`d` is left unchanged and `r` is `None`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`reverse()` invierte los elementos del deque en el sitio y devuelve `None`, como `list.reverse()`. Esperar un deque nuevo confunde este método con `reversed(d)`, que sí produce un iterador aparte.",
+      "explanation_en": "`reverse()` reverses the deque's elements in place and returns `None`, like `list.reverse()`. Expecting a new deque confuses this method with `reversed(d)`, which does give a separate iterator.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "collections",
+        "deque",
+        "reverse"
+      ]
+    },
+    {
+      "id": "q210611_004",
+      "skill_id": "sk210611",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Creas `ventana = deque([1, 2, 3])` sin indicar `maxlen`. ¿Qué devuelve `ventana.maxlen`?",
+      "question_en": "You create `window = deque([1, 2, 3])` without giving `maxlen`. What does `window.maxlen` return?",
+      "options_es": [
+        "3, el número de elementos actuales",
+        "None, porque el deque no está acotado",
+        "Una excepción, porque falta el límite",
+        "0, porque no se ha fijado ningún límite"
+      ],
+      "options_en": [
+        "3, the number of current items",
+        "None, because the window is not bounded",
+        "An exception, because the limit is missing",
+        "0, because no limit has been set at all"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`maxlen` es el tamaño máximo del deque, o `None` si no está acotado. Confundirlo con `len(ventana)` daría 3, pero son cosas distintas.",
+      "explanation_en": "`maxlen` is the maximum size of the deque, or `None` if it is unbounded. Mixing it up with `len(window)` would give 3, but they are different things.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "collections",
+        "deque",
+        "maxlen"
+      ]
+    },
+    {
+      "id": "q210611_005",
+      "skill_id": "sk210611",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "Verdadero o falso: si haces `insert` en un deque acotado que ya está lleno, Python descarta en silencio un elemento del otro extremo, igual que con `append`.",
+      "question_en": "True or false: if you `insert` into a bounded deque that is already full, Python silently discards an item from the other end, just like with `append`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Si la inserción haría crecer el deque acotado más allá de `maxlen`, se lanza `IndexError`; el descarte silencioso es el comportamiento de `append` y `appendleft`, no de `insert`.",
+      "explanation_en": "False. If the insertion would make the bounded deque grow beyond `maxlen`, an `IndexError` is raised; silent discarding is the behaviour of `append` and `appendleft`, not of `insert`.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 50000,
+      "tags": [
+        "collections",
+        "deque",
+        "insert"
+      ]
+    },
+    {
+      "id": "q210611_006",
+      "skill_id": "sk210611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima el máximo acumulado de la columna.\n\n```python\nfrom itertools import accumulate\n\ndata = [4, 2, 7, 5, 9, 1]\nprint(list(accumulate(data, ___)))\n```\n\nDebe imprimir `[4, 4, 7, 7, 9, 9]`.",
+      "question_en": "Fill in the blank so the program prints the running maximum of the column.\n\n```python\nfrom itertools import accumulate\n\ndata = [4, 2, 7, 5, 9, 1]\nprint(list(accumulate(data, ___)))\n```\n\nIt must print `[4, 4, 7, 7, 9, 9]`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[4, 4, 7, 7, 9, 9]",
+      "correct_answer_en": "[4, 4, 7, 7, 9, 9]",
+      "explanation_es": "Para un máximo acumulado se pasa `max` como función de `accumulate`. Con `min` saldría el mínimo acumulado, que en esta columna sería `[4, 2, 2, 2, 2, 1]`.",
+      "explanation_en": "For a running maximum you pass `max` as the function of `accumulate`. With `min` you would get the running minimum, which for this column would be `[4, 2, 2, 2, 2, 1]`.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 65000,
+      "tags": [
+        "itertools",
+        "accumulate",
+        "maximo"
+      ]
+    },
+    {
+      "id": "q210611_007",
+      "skill_id": "sk210611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco con el nombre de tres letras de la función de `operator` que hace que `accumulate` calcule el producto acumulado.\n\n```python\nfrom itertools import accumulate\nimport operator\n\ndata = [1, 2, 3, 4]\nprint(list(accumulate(data, operator.___)))\n```\n\nDebe imprimir `[1, 2, 6, 24]`.",
+      "question_en": "Fill in the blank with the three-letter name of the `operator` function that makes `accumulate` compute the running product.\n\n```python\nfrom itertools import accumulate\nimport operator\n\ndata = [1, 2, 3, 4]\nprint(list(accumulate(data, operator.___)))\n```\n\nIt must print `[1, 2, 6, 24]`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 6, 24]",
+      "correct_answer_en": "[1, 2, 6, 24]",
+      "explanation_es": "El producto acumulado se obtiene con `operator.mul`. `operator.add` daría las sumas acumuladas `[1, 3, 6, 10]`, que es el comportamiento por omisión.",
+      "explanation_en": "The running product comes from `operator.mul`. `operator.add` would give the running sums `[1, 3, 6, 10]`, which is the default behaviour.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "itertools",
+        "accumulate",
+        "operator"
+      ]
+    },
+    {
+      "id": "q210611_008",
+      "skill_id": "sk210611",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Girar un deque un paso a la derecha equivale a `d.appendleft(d.pop())`. Completa el hueco para que el programa lo haga así.\n\n```python\nfrom collections import deque\n\nd = deque([1, 2, 3, 4])\nd.appendleft(d.___())\nprint(list(d))\n```\n\nDebe imprimir `[4, 1, 2, 3]`.",
+      "question_en": "Rotating a deque one step to the right is equivalent to `d.appendleft(d.pop())`. Fill in the blank so the program does it that way.\n\n```python\nfrom collections import deque\n\nd = deque([1, 2, 3, 4])\nd.appendleft(d.___())\nprint(list(d))\n```\n\nIt must print `[4, 1, 2, 3]`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[4, 1, 2, 3]",
+      "correct_answer_en": "[4, 1, 2, 3]",
+      "explanation_es": "Para girar a la derecha se saca el último elemento con `pop()` y se coloca a la izquierda. Con `popleft()` se sacaría y volvería a poner el primero, y la lista no cambiaría.",
+      "explanation_en": "To rotate right, you take the last element with `pop()` and place it on the left. With `popleft()` you would remove and put back the first one, and the list would not change.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "collections",
+        "deque",
+        "rotate"
+      ]
+    },
+    {
+      "id": "q210611_009",
+      "skill_id": "sk210611",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Un deque mantiene una ventana de tres valores y se actualiza la suma al vuelo. ¿Qué imprime este código?\n\n```python\nfrom collections import deque\n\nd = deque([0, 40, 30])\ns = sum(d)\nout = []\nfor elem in [50, 46]:\n    s += elem - d.popleft()\n    d.append(elem)\n    out.append(s / 3)\nprint(out)\n```",
+      "question_en": "A deque keeps a window of three values and the sum is updated on the fly. What does this code print?\n\n```python\nfrom collections import deque\n\nd = deque([0, 40, 30])\ns = sum(d)\nout = []\nfor elem in [50, 46]:\n    s += elem - d.popleft()\n    d.append(elem)\n    out.append(s / 3)\nprint(out)\n```",
+      "options_es": [
+        "[40.0, 43.0]",
+        "[23.3, 42.0]",
+        "[40.0, 42.0]",
+        "[50.0, 46.0]"
+      ],
+      "options_en": [
+        "[40.0, 43.0]",
+        "[23.3, 42.0]",
+        "[40.0, 42.0]",
+        "[50.0, 46.0]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada vuelta suma el valor nuevo y resta el que sale por la izquierda: la suma pasa de 70 a 120 y luego a 126, que dividido entre 3 da 40.0 y 42.0. Imprimir las propias lecturas sería ignorar la suma que se mantiene.",
+      "explanation_en": "Each turn adds the new value and subtracts the one leaving on the left: the sum goes from 70 to 120 and then to 126, which divided by 3 gives 40.0 and 42.0. Printing the readings themselves would ignore the running sum.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "collections",
+        "deque",
+        "media-movil",
+        "popleft"
+      ]
+    },
+    {
+      "id": "q210611_010",
+      "skill_id": "sk210611",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Completa: tras `d = deque()` y `d.extendleft([1, 2, 3])`, el valor de `d[0]` es ___.",
+      "question_en": "Fill in: after `d = deque()` and `d.extendleft([1, 2, 3])`, the value of `d[0]` is ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "`extendleft` añade los elementos uno a uno por la izquierda, así que invierte el orden de la entrada y el deque queda `deque([3, 2, 1])`. Esperar `1` en la posición cero supone que el orden se conserva.",
+      "explanation_en": "`extendleft` adds the elements one by one on the left, so it reverses the order of the input and the deque ends up as `deque([3, 2, 1])`. Expecting `1` at position zero assumes the order is kept.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "collections",
+        "deque",
+        "extendleft"
+      ]
+    }
+  ]
+}
