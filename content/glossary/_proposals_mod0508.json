@@ -1,0 +1,37 @@
+{
+  "track_id": "track05",
+  "terms": [
+    {
+      "id": "gl05_47",
+      "term_es": "Transacción compensatoria",
+      "term_en": "Compensating transaction",
+      "definition_es": "Operación que deshace semánticamente el efecto de una transacción local en un patrón saga, sin requerir rollback global ni afectar recursos compartidos del sistema, garantizando consistencia eventual.",
+      "definition_en": "An operation that semantically undoes the effect of a local transaction in a Saga pattern, without requiring a global rollback or affecting shared system resources, guaranteeing eventual consistency.",
+      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction"
+    },
+    {
+      "id": "gl05_48",
+      "term_es": "Consumidor idempotente",
+      "term_en": "Idempotent consumer",
+      "definition_es": "Componente que procesa mensajes repetidos de manera que la misma entrada siempre produce el mismo efecto observable, satisfaciendo la garantía at-least-once sin causar duplicados ni efectos secundarios adversos.",
+      "definition_en": "A component that processes repeated messages such that the same input always produces the same observable effect, satisfying the at-least-once guarantee without duplicates or adverse side effects.",
+      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer"
+    },
+    {
+      "id": "gl05_49",
+      "term_es": "Backend for Frontend (BFF)",
+      "term_en": "Backend for Frontend (BFF)",
+      "definition_es": "Capa de servicio dedicada a un tipo concreto de cliente (web, móvil, API partners) que adapta payloads y flujos al contexto y capacidades del canal del cliente, isolating the main service from client-specific complexities.",
+      "definition_en": "A dedicated service layer for a specific client type (web, mobile, API partners) that adapts payloads and flows to the channel context and capabilities, isolating the main service from client-specific complexities.",
+      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends"
+    },
+    {
+      "id": "gl05_50",
+      "term_es": "Patrón Sidecar",
+      "term_en": "Sidecar pattern",
+      "definition_es": "Proceso auxiliar co-ubicado que comparte ciclo de vida y red con el servicio principal, gestionando preocupaciones transversales como TLS, observabilidad y descubrimiento de servicios, sin interferir en la lógica de negocio del servicio principal.",
+      "definition_en": "An auxiliary process co-located with the main service, sharing its lifecycle and network, managing cross-cutting concerns such as TLS, observability and service discovery, without interfering in the main service's business logic.",
+      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar"
+    }
+  ]
+}

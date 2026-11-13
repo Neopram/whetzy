@@ -1,0 +1,12 @@
+{
+  "id": "l05082",
+  "skill_id": "sk050801",
+  "title_es": "Saga y transacciones compensatorias",
+  "title_en": "Saga and compensating transactions",
+  "body_es": "El patrón Saga es un enfoque para lograr consistencia eventual en sistemas distribuidos...",
+  "body_en": "The Saga pattern is an approach to achieve eventual consistency in distributed systems...",
+  "example_code": "def compensate(step):\n    mp = {\"step1\": \"refund_customer\", \"step2\": \"release_reservation\", \"step3\": \"rollback_changes\"}\n    a = mp.get(step)\n    if a: print(f\"Compensating {step}: {a}\")\n    else: print(f\"No compensation defined for step: {step}\")\n\ncompensate(\"step1\")\ncompensate(\"step2\")",
+  "example_output": "Compensating step1: refund_customer\nCompensating step2: release_reservation",
+  "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+  "order": 29
+}
