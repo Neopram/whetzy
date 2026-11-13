@@ -9,5 +9,5 @@
 export const CATALOG_TRACKS = 35;
 /** Curso = módulo del molde (ADR-46, 37.2); antes «track × nivel» (49). Solo es unidad de
  *  presentación: el plan del catálogo mide skills y temario (ADR-53). */
-export const CATALOG_COURSES = 211;
-export const CATALOG_QUESTIONS = 14021;
+export const CATALOG_COURSES = 213;
+export const CATALOG_QUESTIONS = 14091;
