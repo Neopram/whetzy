@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160604_001",
+      "skill_id": "sk160604",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un árbol de Fenwick guarda [5, 1, 2, 3, 9]. ¿Qué elementos suma `query(1, 4)`?",
+      "question_en": "A Fenwick tree stores [5, 1, 2, 3, 9]. Which elements does `query(1, 4)` add up?",
+      "options_es": [
+        "Los índices 1, 2, 3 y 4, porque ambos extremos se incluyen",
+        "Los índices 1, 2 y 3, porque el extremo derecho se excluye",
+        "Los índices 0, 1, 2 y 3, porque toda consulta empieza en cero",
+        "Los índices 2 y 3, porque ambos extremos se excluyen"
+      ],
+      "options_en": [
+        "Indices 1, 2, 3 and 4, because both bounds are included",
+        "Indices 1, 2 and 3, because the right bound is excluded",
+        "Indices 0, 1, 2 and 3, because every query starts at zero",
+        "Indices 2 and 3, because both bounds are excluded"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El rango es [left, right): el extremo izquierdo entra y el derecho no, así que se suman los índices 1, 2 y 3 (1 + 2 + 3 = 6). Incluir el índice 4 es el error tentador, pero eso correspondería a `query(1, 5)`.",
+      "explanation_en": "The range is [left, right): the left bound is in and the right bound is out, so indices 1, 2 and 3 are added (1 + 2 + 3 = 6). Including index 4 is the tempting mistake, but that would be `query(1, 5)`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "fenwick",
+        "query",
+        "rango"
+      ]
+    },
+    {
+      "id": "q160604_002",
+      "skill_id": "sk160604",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un árbol de Fenwick almacena N valores y recibe muchas sumas puntuales con `add(index, value)`. ¿Cuánto cuesta cada una?",
+      "question_en": "A Fenwick tree stores N values and receives many point additions with `add(index, value)`. What does each one cost?",
+      "options_es": [
+        "Unos N pasos, porque se actualiza cada celda posterior",
+        "Unos lg N pasos, porque el índice sigue saltando",
+        "Unos N lg N pasos, porque cada salto recorre todas las celdas",
+        "Un solo paso, porque solo cambia una celda"
+      ],
+      "options_en": [
+        "About N steps, since every later cell is updated",
+        "About lg N steps, because the index keeps jumping",
+        "About N lg N steps, since each jump rescans all cells",
+        "A single step, since only one cell is changed"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`add` cuesta O(lg N): en cada paso el índice salta a la celda siguiente que cubre ese valor. Pensar que se tocan todas las celdas posteriores daría O(N), que es lo que evita la estructura.",
+      "explanation_en": "`add` costs O(lg N): at each step the index jumps to the next cell that covers that value. Thinking every later cell is touched would give O(N), which is exactly what the structure avoids.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "fenwick",
+        "coste",
+        "add"
+      ]
+    },
+    {
+      "id": "q160604_003",
+      "skill_id": "sk160604",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un árbol se construye con [5, 4, 3, 2, 1]. Tras `update(0, 1)`, ¿qué valor devuelve `get_array()` en la posición 0?",
+      "question_en": "A tree is built from [5, 4, 3, 2, 1]. After `update(0, 1)`, what does `get_array()` hold at position 0?",
+      "options_es": [
+        "1, porque update sobrescribe el valor guardado",
+        "6, porque update suma 1 al valor anterior",
+        "5, porque update solo toca posiciones posteriores",
+        "0, porque update vacía antes la posición"
+      ],
+      "options_en": [
+        "1, because update overwrites the stored value",
+        "6, because update adds 1 on top of the old value",
+        "5, because update only touches later positions",
+        "0, because update clears the position first"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`update` fija el valor del índice, así que la posición 0 pasa de 5 a 1; internamente suma la diferencia con `add`. Confundirlo con `add` daría 6, pero `add` es la operación que acumula.",
+      "explanation_en": "`update` sets the value at the index, so position 0 goes from 5 to 1; internally it adds the difference through `add`. Mixing it up with `add` would give 6, but `add` is the one that accumulates.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "fenwick",
+        "update",
+        "actualizacion"
+      ]
+    },
+    {
+      "id": "q160604_004",
+      "skill_id": "sk160604",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Debes construir un árbol de Fenwick a partir de una lista de N valores iniciales. ¿Qué construcción describe el fragmento como O(N)?",
+      "question_en": "You must build a Fenwick tree from a list of N starting values. Which construction does the fragment describe as O(N)?",
+      "options_es": [
+        "Empezar vacío y llamar a update con cada valor",
+        "Pasar la lista completa al constructor de una vez",
+        "Empezar vacío y llamar a prefix en cada posición necesaria",
+        "Empezar vacío y llamar a add con cada valor"
+      ],
+      "options_en": [
+        "Start empty and call update for every value",
+        "Pass the whole list to the constructor at once",
+        "Start empty and call prefix for each position it needs",
+        "Start empty and call add for every value"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Al pasar la lista al constructor se ejecuta `init`, que prepara el árbol en O(N) con una sola pasada. Llamar a `add` N veces es el atajo tentador, pero cada llamada cuesta O(lg N) y el total sube.",
+      "explanation_en": "Passing the list to the constructor runs `init`, which prepares the tree in O(N) with a single pass. Calling `add` N times is the tempting shortcut, but each call costs O(lg N) and the total grows.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 50000,
+      "tags": [
+        "fenwick",
+        "init",
+        "construccion"
+      ]
+    },
+    {
+      "id": "q160604_005",
+      "skill_id": "sk160604",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `get_array` reconstruye la lista original a partir del árbol en O(lg N), igual que una sola llamada a `add`.",
+      "question_en": "True or false: `get_array` rebuilds the original list from the tree in O(lg N), the same as a single call to `add`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. `get_array` recorre todas las posiciones para deshacer las sumas parciales y cuesta O(N). Solo operaciones puntuales como `add` o `prefix` cuestan O(lg N).",
+      "explanation_en": "False. `get_array` walks every position to undo the partial sums and costs O(N). Only point operations such as `add` or `prefix` cost O(lg N).",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "fenwick",
+        "get_array",
+        "coste"
+      ]
+    },
+    {
+      "id": "q160604_006",
+      "skill_id": "sk160604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "En un árbol de Fenwick, `prev` salta a la celda anterior quitando el bit menos significativo del índice. Completa el hueco con el nombre de la función auxiliar para que el código imprima `8`.\n\n```python\ndef lowbit(i):\n    return i & (-i)\n\ndef prev(index):\n    return index - ___(index)\n\nprint(prev(12))\n```",
+      "question_en": "In a Fenwick tree, `prev` jumps to the previous cell by removing the lowest set bit of the index. Fill the blank with the name of the helper function so the code prints `8`.\n\n```python\ndef lowbit(i):\n    return i & (-i)\n\ndef prev(index):\n    return index - ___(index)\n\nprint(prev(12))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "`prev` resta el bit menos significativo, que calcula `lowbit`: 12 es 1100 en binario, `lowbit(12)` vale 4 y 12 - 4 = 8. Llamar a otra función no definida daría un error, y sumar en vez de restar avanzaría como `next_`.",
+      "explanation_en": "`prev` subtracts the lowest set bit, which `lowbit` computes: 12 is 1100 in binary, `lowbit(12)` is 4, and 12 - 4 = 8. Calling any other undefined function would raise an error, and adding instead of subtracting would move like `next_`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "fenwick",
+        "bits",
+        "prev"
+      ]
+    },
+    {
+      "id": "q160604_007",
+      "skill_id": "sk160604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Este código copia el método de construcción en O(N): cada celda i suma su valor a la celda que la cubre. Completa el hueco con el índice por el que empieza el bucle del fragmento. Debe imprimir `[1, 2, 5, 4, 14]`.\n\n```python\nclass F:\n    def __init__(self, arr):\n        self.tree = list(arr)\n        for i in range(___, len(arr)):\n            j = i + (i & -i)\n            if j < len(arr):\n                self.tree[j] += self.tree[i]\n\nf = F([1, 2, 3, 4, 5])\nprint(f.tree)\n```",
+      "question_en": "This code copies the O(N) construction method: each cell i adds its value to the cell that covers it. Fill the blank with the index where the fragment's loop starts. It must print `[1, 2, 5, 4, 14]`.\n\n```python\nclass F:\n    def __init__(self, arr):\n        self.tree = list(arr)\n        for i in range(___, len(arr)):\n            j = i + (i & -i)\n            if j < len(arr):\n                self.tree[j] += self.tree[i]\n\nf = F([1, 2, 3, 4, 5])\nprint(f.tree)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 5, 4, 14]",
+      "correct_answer_en": "[1, 2, 5, 4, 14]",
+      "explanation_es": "El bucle empieza en 1, como el `range(1, self.size)` del fragmento: la celda 0 se trata aparte y con `i & -i` valdría 0, así que su salto sería a sí misma y se duplicaría. Con 1 salen las sumas parciales 5 y 14.",
+      "explanation_en": "The loop starts at 1, like the fragment's `range(1, self.size)`: cell 0 is handled separately and its `i & -i` would be 0, so its jump would land on itself and double it. With 1 the partial sums 5 and 14 appear.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "fenwick",
+        "init",
+        "bucle"
+      ]
+    },
+    {
+      "id": "q160604_008",
+      "skill_id": "sk160604",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "El árbol de abajo se construyó a partir de [1, 2, 3, 4, 5]. Completa el hueco para que `prefix` devuelva la suma de los cuatro primeros elementos e imprima `10`.\n\n```python\ntree = [1, 2, 5, 4, 14]\n\ndef prefix(right):\n    if right == 0:\n        return 0\n    result = tree[0]\n    right -= 1\n    while right > 0:\n        result += tree[right]\n        right -= right & (-right)\n    return result\n\nprint(prefix(___))\n```",
+      "question_en": "The tree below was built from [1, 2, 3, 4, 5]. Fill the blank so `prefix` returns the sum of the first four elements and prints `10`.\n\n```python\ntree = [1, 2, 5, 4, 14]\n\ndef prefix(right):\n    if right == 0:\n        return 0\n    result = tree[0]\n    right -= 1\n    while right > 0:\n        result += tree[right]\n        right -= right & (-right)\n    return result\n\nprint(prefix(___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "10",
+      "correct_answer_en": "10",
+      "explanation_es": "`prefix(right)` suma los elementos del rango [0, right), con el extremo derecho excluido: para sumar 1 + 2 + 3 + 4 hay que pasar 4. Pasar 5 incluiría el último elemento y daría 15.",
+      "explanation_en": "`prefix(right)` sums the elements of [0, right), with the right bound excluded: to add 1 + 2 + 3 + 4 you must pass 4. Passing 5 would include the last element and give 15.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "fenwick",
+        "prefix",
+        "sumas"
+      ]
+    },
+    {
+      "id": "q160604_009",
+      "skill_id": "sk160604",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Un árbol de Fenwick tiene tamaño 16 y se suma un valor en el índice 3. ¿Qué imprime este código con los índices que visita `add`?\n\n```python\nsize = 16\nindex = 3\npath = []\nwhile index < size:\n    path.append(index)\n    index += index & (-index)\nprint(path)\n```",
+      "question_en": "A Fenwick tree has size 16 and a value is added at index 3. What does this code print for the indices that `add` visits?\n\n```python\nsize = 16\nindex = 3\npath = []\nwhile index < size:\n    path.append(index)\n    index += index & (-index)\nprint(path)\n```",
+      "options_es": [
+        "[3, 4]",
+        "[3, 6, 12]",
+        "[3, 4, 8, 16]",
+        "[3, 4, 8]"
+      ],
+      "options_en": [
+        "[3, 4]",
+        "[3, 6, 12]",
+        "[3, 4, 8, 16]",
+        "[3, 4, 8]"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": "[3, 4, 8]",
+      "correct_answer_en": "[3, 4, 8]",
+      "explanation_es": "Cada salto suma el bit menos significativo: 3 + 1 = 4, 4 + 4 = 8, 8 + 8 = 16, y 16 ya no es menor que el tamaño, así que no se visita. Incluir 16 es el error típico, porque el bucle comprueba `index < size` antes de usarlo.",
+      "explanation_en": "Each jump adds the lowest set bit: 3 + 1 = 4, 4 + 4 = 8, 8 + 8 = 16, and 16 is no longer below the size, so it is never visited. Including 16 is the typical slip, because the loop checks `index < size` before using it.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "fenwick",
+        "bits",
+        "add"
+      ]
+    },
+    {
+      "id": "q160604_010",
+      "skill_id": "sk160604",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si se crea `FenwickTree()` sin lista ni tamaño, el constructor lanza un ___.",
+      "question_en": "If `FenwickTree()` is created with neither a list nor a size, the constructor raises a ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ValueError",
+      "correct_answer_en": "ValueError",
+      "explanation_es": "El constructor lanza `ValueError` con el mensaje de que hay que indicar `arr` o `size`. No es un `TypeError`: los tipos de los argumentos son correctos, lo que falta es información.",
+      "explanation_en": "The constructor raises `ValueError` with a message saying that `arr` or `size` must be given. It is not a `TypeError`: the argument types are fine, what is missing is information.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/fenwick_tree.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "fenwick",
+        "constructor",
+        "errores"
+      ]
+    }
+  ]
+}

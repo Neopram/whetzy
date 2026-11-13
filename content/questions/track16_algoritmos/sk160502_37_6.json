@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160502_001",
+      "skill_id": "sk160502",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Una FixedPriorityQueue recibe, solo en el nivel 1, las tareas 70, 7, 64 y 12 (en ese orden). ¿Cuál devuelve dequeue primero?",
+      "question_en": "A FixedPriorityQueue receives, only in level 1, the tasks 70, 7, 64 and 12 (in that order). Which one does dequeue return first?",
+      "options_es": [
+        "El 64, porque la cola se recorre desde el final",
+        "El 7, porque es el de menor valor",
+        "El 70, porque es el primero que llegó",
+        "El 12, porque es el último que llegó"
+      ],
+      "options_en": [
+        "The 64, because the queue is read from the end",
+        "The 7, because it has the smallest value",
+        "The 70, because it was the first to arrive",
+        "The 12, because it was the last to arrive"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Dentro de un mismo nivel las tareas salen en orden FIFO, así que sale la que lleva más tiempo esperando: el 70. El valor de la tarea no influye, por eso el 7 no sale antes aunque sea menor.",
+      "explanation_en": "Inside one level, tasks leave in FIFO order, so the one that has waited longest comes out: the 70. The value of the task plays no role, which is why the 7 does not leave first even though it is smaller.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "priority-queue",
+        "fifo",
+        "list"
+      ]
+    },
+    {
+      "id": "q160502_002",
+      "skill_id": "sk160502",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Se crea fpq = FixedPriorityQueue() y se ejecuta fpq.enqueue(3, 50). ¿Qué ocurre?",
+      "question_en": "fpq = FixedPriorityQueue() is created and fpq.enqueue(3, 50) is executed. What happens?",
+      "options_es": [
+        "Se añade un cuarto nivel para la prioridad 3",
+        "Se lanza OverflowError porque el nivel no existe",
+        "Se propaga el IndexError de la lista interna",
+        "Se lanza ValueError por una prioridad inválida"
+      ],
+      "options_en": [
+        "A fourth level is added for priority 3",
+        "OverflowError is raised since the level is missing",
+        "The inner list's IndexError propagates",
+        "ValueError is raised for an invalid priority"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Solo existen los niveles 0, 1 y 2; el código convierte el fallo de índice en un ValueError. El IndexError es tentador porque es lo que produce la lista, pero enqueue lo captura y lo sustituye.",
+      "explanation_en": "Only levels 0, 1 and 2 exist; the code turns the index failure into a ValueError. The IndexError is tempting because the list produces it, but enqueue catches it and replaces it.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "priority-queue",
+        "errors",
+        "valueerror"
+      ]
+    },
+    {
+      "id": "q160502_003",
+      "skill_id": "sk160502",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En una FixedPriorityQueue, el nivel 1 ya contiene 100 elementos. ¿Qué hace fpq.enqueue(1, 5)?",
+      "question_en": "In a FixedPriorityQueue, level 1 already holds 100 elements. What does fpq.enqueue(1, 5) do?",
+      "options_es": [
+        "Lanza ValueError porque el nivel está lleno",
+        "Lanza OverflowError y no añade el elemento",
+        "Añade el elemento y deja el nivel con 101",
+        "Descarta el elemento más antiguo del nivel 1"
+      ],
+      "options_en": [
+        "It raises ValueError because the level is full",
+        "It raises OverflowError and adds nothing",
+        "It appends the element, leaving 101 in level 1",
+        "It drops the oldest element of level 1"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El tamaño máximo es 100: con el nivel lleno, enqueue lanza OverflowError antes de añadir nada. El ValueError queda reservado para prioridades fuera de 0, 1 y 2.",
+      "explanation_en": "The maximum size is 100: with the level full, enqueue raises OverflowError before appending anything. ValueError is reserved for priorities outside 0, 1 and 2.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "priority-queue",
+        "overflow",
+        "limits"
+      ]
+    },
+    {
+      "id": "q160502_004",
+      "skill_id": "sk160502",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una FixedPriorityQueue vacía recibe primero dos tareas de prioridad 2 y después una de prioridad 0. ¿Cuál sale primero con dequeue?",
+      "question_en": "An empty FixedPriorityQueue first receives two priority 2 tasks and then one priority 0 task. Which one leaves first with dequeue?",
+      "options_es": [
+        "La última en llegar, porque se apila encima",
+        "Las de prioridad 2, porque su número es el mayor",
+        "Una tarea de prioridad 2, porque llegó antes",
+        "La de prioridad 0, aunque llegó en último lugar"
+      ],
+      "options_en": [
+        "The last one to arrive, since it sits on top",
+        "The priority 2 tasks, since their number is higher",
+        "A priority 2 task, because it arrived earlier",
+        "The priority 0 task, even though it came last"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las tareas pueden añadirse en cualquier momento y orden, pero al retirar manda el nivel: el 0 es el más urgente. La antigüedad solo desempata dentro del mismo nivel, así que llegar antes no da ventaja a las de prioridad 2.",
+      "explanation_en": "Tasks can be added at any time and in any order, but on removal the level decides: 0 is the most urgent. Age only breaks ties inside the same level, so arriving earlier gives no advantage to the priority 2 tasks.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "priority-queue",
+        "levels",
+        "dequeue"
+      ]
+    },
+    {
+      "id": "q160502_005",
+      "skill_id": "sk160502",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Cuando todas las colas de una FixedPriorityQueue están vacías, dequeue devuelve None.",
+      "question_en": "When all the queues of a FixedPriorityQueue are empty, dequeue returns None.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Con todos los niveles vacíos, dequeue lanza una excepción de subdesbordamiento (UnderFlowError) en lugar de devolver un valor.",
+      "explanation_en": "False. With every level empty, dequeue raises an underflow exception (UnderFlowError) instead of returning a value.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 20000,
+      "tags": [
+        "priority-queue",
+        "underflow",
+        "errors"
+      ]
+    },
+    {
+      "id": "q160502_006",
+      "skill_id": "sk160502",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Una cola de prioridad de elementos retira el de mayor prioridad, que es el de menor valor. Completa el hueco para que el programa imprima `1 [10, 4, 4]`.\n\n```python\nqueue = [10, 4, 1, 4]\ndata = ___(queue)\nqueue.remove(data)\nprint(data, queue)\n```",
+      "question_en": "An element priority queue removes the highest priority element, which is the one with the smallest value. Fill in the blank so the program prints `1 [10, 4, 4]`.\n\n```python\nqueue = [10, 4, 1, 4]\ndata = ___(queue)\nqueue.remove(data)\nprint(data, queue)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1 [10, 4, 4]",
+      "correct_answer_en": "1 [10, 4, 4]",
+      "explanation_es": "El valor del propio elemento hace de prioridad, así que se elige el mínimo y se quita una sola copia. Con max saldría el 10, que es el valor más grande y por tanto el menos prioritario.",
+      "explanation_en": "The element's own value acts as its priority, so the minimum is chosen and only one copy is removed. With max the 10 would come out, which is the largest value and thus the least urgent.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "priority-queue",
+        "min",
+        "element-priority"
+      ]
+    },
+    {
+      "id": "q160502_007",
+      "skill_id": "sk160502",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Cada nivel de prioridad es una lista guardada en la posición de ese mismo número. Completa el hueco para que el programa imprima `[[9], [], [5]]`.\n\n```python\nqueues = [[], [], []]\n\n\ndef enqueue(priority, data):\n    queues[___].append(data)\n\n\nenqueue(2, 5)\nenqueue(0, 9)\nprint(queues)\n```",
+      "question_en": "Each priority level is a list stored at the position of that same number. Fill in the blank so the program prints `[[9], [], [5]]`.\n\n```python\nqueues = [[], [], []]\n\n\ndef enqueue(priority, data):\n    queues[___].append(data)\n\n\nenqueue(2, 5)\nenqueue(0, 9)\nprint(queues)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[[9], [], [5]]",
+      "correct_answer_en": "[[9], [], [5]]",
+      "explanation_es": "El elemento se añade a la lista cuyo índice es la prioridad recibida. Usar data como índice fallaría o colocaría el elemento en otro nivel.",
+      "explanation_en": "The element is appended to the list whose index is the priority received. Using data as the index would fail or place the element in another level.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "priority-queue",
+        "enqueue",
+        "index"
+      ]
+    },
+    {
+      "id": "q160502_008",
+      "skill_id": "sk160502",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Una ElementPriorityQueue vacía lanza una excepción al desencolar. Completa el hueco para que el programa imprima `UnderFlowError The queue is empty`.\n\n```python\nclass UnderFlowError(Exception):\n    pass\n\n\nqueue = []\ntry:\n    if not queue:\n        raise ___(\"The queue is empty\")\nexcept Exception as e:\n    print(type(e).__name__, e)\n```",
+      "question_en": "An empty ElementPriorityQueue raises an exception on dequeue. Fill in the blank so the program prints `UnderFlowError The queue is empty`.\n\n```python\nclass UnderFlowError(Exception):\n    pass\n\n\nqueue = []\ntry:\n    if not queue:\n        raise ___(\"The queue is empty\")\nexcept Exception as e:\n    print(type(e).__name__, e)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "UnderFlowError The queue is empty",
+      "correct_answer_en": "UnderFlowError The queue is empty",
+      "explanation_es": "Con la cola vacía, dequeue lanza UnderFlowError con ese mensaje, y el programa imprime el nombre del tipo seguido del texto. Usar Exception mostraría ese nombre en vez de UnderFlowError.",
+      "explanation_en": "With the queue empty, dequeue raises UnderFlowError with that message, and the program prints the type name followed by the text. Using Exception would show that name instead of UnderFlowError.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "priority-queue",
+        "underflow",
+        "exceptions"
+      ]
+    },
+    {
+      "id": "q160502_009",
+      "skill_id": "sk160502",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nqueues = [[], [], []]\nfor p, d in [(2, 1), (0, 10), (1, 70), (0, 100)]:\n    queues[p].append(d)\nout = []\nfor _ in range(3):\n    for q in queues:\n        if q:\n            out.append(q.pop(0))\n            break\nprint(out, queues)\n```",
+      "question_en": "What does the following code print?\n\n```python\nqueues = [[], [], []]\nfor p, d in [(2, 1), (0, 10), (1, 70), (0, 100)]:\n    queues[p].append(d)\nout = []\nfor _ in range(3):\n    for q in queues:\n        if q:\n            out.append(q.pop(0))\n            break\nprint(out, queues)\n```",
+      "options_es": [
+        "[100, 10, 70] [[], [], [1]]",
+        "[10, 70, 100] [[], [], [1]]",
+        "[10, 100, 70] [[], [], [1]]",
+        "[10, 100, 1] [[], [70], []]"
+      ],
+      "options_en": [
+        "[100, 10, 70] [[], [], [1]]",
+        "[10, 70, 100] [[], [], [1]]",
+        "[10, 100, 70] [[], [], [1]]",
+        "[10, 100, 1] [[], [70], []]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nivel 0 se vacía primero y en orden de llegada (10, 100); después sale el 70 del nivel 1. Queda solo el 1 en el nivel 2; el orden 70, 100 fallaría porque el 100 pertenece a un nivel más urgente.",
+      "explanation_en": "Level 0 is emptied first and in arrival order (10, 100); then the 70 leaves level 1. Only the 1 remains in level 2; the order 70, 100 would be wrong because the 100 belongs to a more urgent level.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "priority-queue",
+        "dequeue",
+        "trace"
+      ]
+    },
+    {
+      "id": "q160502_010",
+      "skill_id": "sk160502",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "En ElementPriorityQueue, la prioridad de cada elemento es su propio ___.",
+      "question_en": "In ElementPriorityQueue, the priority of each element is its own ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "valor",
+      "correct_answer_en": "value",
+      "explanation_es": "Esta clase usa el valor del elemento como prioridad, así que no hay niveles numerados aparte. Confundirla con FixedPriorityQueue llevaría a buscar un nivel 0, 1 o 2 que aquí no existe.",
+      "explanation_en": "This class uses the element's value as its priority, so there are no separate numbered levels. Mixing it up with FixedPriorityQueue would lead you to look for a level 0, 1 or 2 that does not exist here.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/priority_queue_using_list.py",
+      "expected_time_ms": 65000,
+      "tags": [
+        "priority-queue",
+        "element",
+        "value"
+      ]
+    }
+  ]
+}

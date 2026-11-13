@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160401_001",
+      "skill_id": "sk160401",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Una colección ordenada tiene 100 elementos y se busca un valor con jump search. ¿Qué tamaño de paso usa el algoritmo?",
+      "question_en": "A sorted collection has 100 elements and a value is searched with jump search. What step size does the algorithm use?",
+      "options_es": [
+        "Un paso de 1 posición, como el lineal",
+        "Un paso de 50 posiciones, la mitad de n",
+        "Un paso de 10 posiciones, la raíz de n",
+        "Un paso de 25 posiciones, un cuarto de n"
+      ],
+      "options_en": [
+        "A step of 1 position, like linear search",
+        "A step of 50 positions, half of n",
+        "A step of 10 positions, the root of n",
+        "A step of 25 positions, a quarter of n"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El paso es de n^(1/2): con n = 100 son 10 posiciones. El paso de 50 corresponde a dividir entre dos, como haría la búsqueda binaria, y el de 1 sería recorrer uno a uno.",
+      "explanation_en": "The step is n^(1/2): with n = 100 that is 10 positions. A step of 50 would be halving, as binary search does, and a step of 1 would be walking one by one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/jump_search.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "jump",
+        "paso",
+        "coste"
+      ]
+    },
+    {
+      "id": "q160401_002",
+      "skill_id": "sk160401",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un servicio llama a linear_search para localizar un identificador de pedido en una lista, pero ese identificador no está. ¿Qué devuelve la función?",
+      "question_en": "A service calls linear_search to locate an order id in a list, but that id is not there. What does the function return?",
+      "options_es": [
+        "Devuelve la longitud de la secuencia",
+        "Devuelve None al terminar de recorrerla",
+        "Lanza un ValueError al llegar al final",
+        "Devuelve -1 al terminar de recorrerla"
+      ],
+      "options_en": [
+        "Returns the length of the sequence",
+        "Returns None after scanning the whole sequence",
+        "Raises a ValueError at the end of the scan",
+        "Returns -1 after scanning the whole sequence"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si ningún elemento coincide, linear_search recorre todo y devuelve -1. Devolver None es lo que hace la búsqueda por interpolación, no la lineal.",
+      "explanation_en": "If no item matches, linear_search scans everything and returns -1. Returning None is what interpolation search does, not the linear one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/linear_search.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "lineal",
+        "retorno",
+        "indice"
+      ]
+    },
+    {
+      "id": "q160401_003",
+      "skill_id": "sk160401",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una lista de lecturas de sensores llega sin ordenar y hay que localizar una lectura concreta con linear_search. ¿Qué es correcto?",
+      "question_en": "A list of sensor readings arrives unsorted and one reading must be located with linear_search. What is correct?",
+      "options_es": [
+        "Solo funciona si los valores van en orden descendente",
+        "Hay que ordenarla antes, o el resultado falla",
+        "Solo funciona si la lista tiene menos de mil elementos",
+        "Se puede buscar tal cual: no hace falta ordenar"
+      ],
+      "options_en": [
+        "It only works if the values are in descending order",
+        "It must be sorted first, or the result fails",
+        "It only works if the list has fewer than a thousand items",
+        "It can be searched as is: no sorting is needed"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La documentación indica que la búsqueda lineal no requiere ordenación, así que funciona con datos desordenados. Ordenar antes es lo que exigen jump e interpolación, no la lineal.",
+      "explanation_en": "The documentation says linear search does not require sorting, so it works on unsorted data. Sorting first is what jump and interpolation need, not the linear one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/linear_search.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "lineal",
+        "orden",
+        "precondicion"
+      ]
+    },
+    {
+      "id": "q160401_004",
+      "skill_id": "sk160401",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "En rec_linear_search, si ni sequence[low] ni sequence[high] son el objetivo, ¿cómo se reduce el rango en la siguiente llamada recursiva?",
+      "question_en": "In rec_linear_search, if neither sequence[low] nor sequence[high] is the target, how is the range reduced in the next recursive call?",
+      "options_es": [
+        "Avanza low una posición y retrocede high una posición",
+        "Avanza low una posición y deja high exactamente donde estaba",
+        "Parte el rango por la mitad y sigue por un solo lado",
+        "Salta bloques de tamaño raíz de n a partir de low"
+      ],
+      "options_en": [
+        "It advances low by one and moves high back by one",
+        "It advances only low by one and leaves high where it was",
+        "It halves the range and continues on one side only",
+        "It jumps blocks of size root of n from low"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La llamada es rec_linear_search(sequence, low + 1, high - 1, target): se estrecha por ambos extremos a la vez. Partir por la mitad es búsqueda binaria, y mover solo low ignoraría que el código ya comparó high.",
+      "explanation_en": "The call is rec_linear_search(sequence, low + 1, high - 1, target): the range shrinks from both ends at once. Halving is binary search, and moving only low would ignore that the code already compared high.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/linear_search.py",
+      "expected_time_ms": 65000,
+      "tags": [
+        "recursion",
+        "lineal",
+        "rango"
+      ]
+    },
+    {
+      "id": "q160401_005",
+      "skill_id": "sk160401",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: en jump search, si tras la fase de búsqueda lineal no aparece el número buscado, el algoritmo devuelve -1.",
+      "question_en": "True or false: in jump search, if the linear phase does not find the wanted number, the algorithm returns -1.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La documentación de jump search indica que, si no se encuentra el número, devuelve -1. Devolver None es el convenio de la búsqueda por interpolación, no el de jump.",
+      "explanation_en": "True. The jump search documentation says that, if the number is not found, it returns -1. Returning None is the interpolation search convention, not jump's.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/jump_search.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "jump",
+        "retorno",
+        "lineal"
+      ]
+    },
+    {
+      "id": "q160401_006",
+      "skill_id": "sk160401",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este programa imita el caso de extremos iguales de la búsqueda por interpolación cuando el elemento no está. Rellena el hueco para que imprima `None`.\n\n```python\ndef interp(a, item):\n    if a[0] == a[-1]:\n        return 0 if a[0] == item else ___\n    return a.index(item)\n\nprint(interp([5, 5, 5, 5, 5], 3))\n```",
+      "question_en": "This program mimics the equal-ends case of interpolation search when the item is missing. Fill in the blank so it prints `None`.\n\n```python\ndef interp(a, item):\n    if a[0] == a[-1]:\n        return 0 if a[0] == item else ___\n    return a.index(item)\n\nprint(interp([5, 5, 5, 5, 5], 3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "None",
+      "correct_answer_en": "None",
+      "explanation_es": "Cuando los extremos coinciden y no son el elemento, la búsqueda por interpolación devuelve None (no -1, que es el convenio de la lineal y de jump). Así se evita además dividir entre cero.",
+      "explanation_en": "When the ends are equal and are not the item, interpolation search returns None (not -1, the convention of linear and jump search). This also avoids a division by zero.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/interpolation_search.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "interpolacion",
+        "none",
+        "retorno"
+      ]
+    },
+    {
+      "id": "q160401_007",
+      "skill_id": "sk160401",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que la función recorra la secuencia con su índice y el programa imprima `0`, el índice de la primera coincidencia.\n\n```python\ndef linear_search(sequence, target):\n    for index, item in ___(sequence):\n        if item == target:\n            return index\n    return -1\n\nprint(linear_search([3, 8, 3, 9], 3))\n```",
+      "question_en": "Fill in the blank so the function walks the sequence together with its index and the program prints `0`, the index of the first match.\n\n```python\ndef linear_search(sequence, target):\n    for index, item in ___(sequence):\n        if item == target:\n            return index\n    return -1\n\nprint(linear_search([3, 8, 3, 9], 3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0",
+      "correct_answer_en": "0",
+      "explanation_es": "enumerate entrega (índice, elemento); al primer elemento igual al objetivo se hace return, por eso con dos 3 se devuelve 0 y no 2. Sin el índice no habría qué devolver.",
+      "explanation_en": "enumerate yields (index, item); at the first item equal to the target the function returns, so with two 3s it gives 0 and not 2. Without the index there would be nothing to return.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/linear_search.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "lineal",
+        "enumerate",
+        "indice"
+      ]
+    },
+    {
+      "id": "q160401_008",
+      "skill_id": "sk160401",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este código reproduce la fase de saltos de jump search. Rellena el hueco con el nombre de la variable que da el tamaño del salto (no un número) para que el programa imprima `6`.\n\n```python\nimport math\ndata = [1, 3, 5, 11, 12, 13, 14, 15, 17]\nblock = int(math.sqrt(len(data)))\nstep = block\nwhile data[min(step, len(data)) - 1] < 10:\n    step += ___\nprint(step)\n```",
+      "question_en": "This code reproduces the jumping phase of jump search. Fill in the blank with the name of the variable that holds the jump size (not a number) so the program prints `6`.\n\n```python\nimport math\ndata = [1, 3, 5, 11, 12, 13, 14, 15, 17]\nblock = int(math.sqrt(len(data)))\nstep = block\nwhile data[min(step, len(data)) - 1] < 10:\n    step += ___\nprint(step)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "6",
+      "correct_answer_en": "6",
+      "explanation_es": "Con 9 elementos el bloque es 3: data[2] = 5 es menor que 10, así que step pasa a 6, donde data[5] = 13 ya no es menor. Avanzar de uno en uno se detendría en 4, porque no son saltos de bloque.",
+      "explanation_en": "With 9 elements the block is 3: data[2] = 5 is smaller than 10, so step becomes 6, where data[5] = 13 is no longer smaller. Advancing by one would stop at 4, because those are not block jumps.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/jump_search.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "jump",
+        "bloque",
+        "salto"
+      ]
+    },
+    {
+      "id": "q160401_009",
+      "skill_id": "sk160401",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este programa?\n\n```python\na = [10, 20, 30, 40, 50]\nitem = 40\nleft, right = 0, len(a) - 1\npoint = left + ((item - a[left]) * (right - left)) // (a[right] - a[left])\nprint(point, a[point] == item)\n```",
+      "question_en": "What does this program print?\n\n```python\na = [10, 20, 30, 40, 50]\nitem = 40\nleft, right = 0, len(a) - 1\npoint = left + ((item - a[left]) * (right - left)) // (a[right] - a[left])\nprint(point, a[point] == item)\n```",
+      "options_es": [
+        "3 True",
+        "4 False",
+        "2 True",
+        "3 False"
+      ],
+      "options_en": [
+        "3 True",
+        "4 False",
+        "2 True",
+        "3 False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La posición estimada es 0 + (30 * 4) // 40 = 3, y a[3] vale 40, así que la comparación es True. Con valores repartidos de forma regular la estimación cae justo en el elemento.",
+      "explanation_en": "The estimated position is 0 + (30 * 4) // 40 = 3, and a[3] is 40, so the comparison is True. With regularly spaced values the estimate lands right on the item.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/interpolation_search.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "interpolacion",
+        "formula",
+        "posicion"
+      ]
+    },
+    {
+      "id": "q160401_010",
+      "skill_id": "sk160401",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Según la documentación de interpolation_search_by_recursion, la colección debe estar ordenada de forma ___ (una palabra); si no, el resultado es impredecible.",
+      "question_en": "According to the documentation of interpolation_search_by_recursion, the collection must be sorted in ___ order (one word); otherwise the result is unpredictable.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ascendente",
+      "correct_answer_en": "ascending",
+      "explanation_es": "La precondición es una colección ordenada de menor a mayor. Con datos desordenados la posición estimada no dice nada útil, a diferencia de la búsqueda lineal, que no pide orden.",
+      "explanation_en": "The precondition is a collection sorted from smallest to largest. With unsorted data the estimated position says nothing useful, unlike linear search, which asks for no order.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/searches/interpolation_search.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "interpolacion",
+        "orden",
+        "precondicion"
+      ]
+    }
+  ]
+}

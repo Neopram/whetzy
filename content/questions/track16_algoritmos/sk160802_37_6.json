@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160802_001",
+      "skill_id": "sk160802",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el problema de la subsecuencia común más larga, ¿qué define a una subsecuencia de una cadena?",
+      "question_en": "In the longest common subsequence problem, what defines a subsequence of a string?",
+      "options_es": [
+        "Caracteres en su mismo orden relativo, aunque no contiguos",
+        "Un tramo de caracteres contiguos de la cadena original",
+        "Los caracteres de la cadena leídos del final al inicio",
+        "Cualquier reordenación de algunos de los caracteres de la cadena"
+      ],
+      "options_en": [
+        "Characters in the same relative order, maybe not adjacent",
+        "A run of contiguous characters from the original string",
+        "The characters of the string read from the end to the start",
+        "Any reordering of some characters taken from the string"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Una subsecuencia conserva el orden relativo de los caracteres, pero admite huecos entre ellos. La opción del tramo contiguo describe una subcadena, que es lo que más se confunde con ella.",
+      "explanation_en": "A subsequence keeps the relative order of the characters but allows gaps between them. The contiguous run describes a substring, which is the most common mix-up.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "lcs",
+        "subsecuencia",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160802_002",
+      "skill_id": "sk160802",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Una función recibe x de longitud m e y de longitud n y llena una tabla dp con filas 0..m y columnas 0..n. ¿Qué celda contiene la longitud de la subsecuencia común más larga?",
+      "question_en": "A function takes x of length m and y of length n and fills a dp table with rows 0..m and columns 0..n. Which cell holds the length of the longest common subsequence?",
+      "options_es": [
+        "dp[0][0], la esquina superior izquierda de la tabla",
+        "dp[m][n], la esquina inferior derecha de la tabla",
+        "dp[0][n], el final de la primera fila de la tabla",
+        "dp[m][0], el inicio de la fila final de la tabla"
+      ],
+      "options_en": [
+        "dp[0][0], the top-left corner of the table",
+        "dp[m][n], the bottom-right corner of the table",
+        "dp[0][n], the end of the first row of the table",
+        "dp[m][0], the start of the last row of the table"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La celda dp[m][n] resume los prefijos completos de ambas cadenas, así que ahí queda la longitud final. dp[0][0] corresponde a dos prefijos vacíos y siempre vale 0.",
+      "explanation_en": "Cell dp[m][n] summarizes the full prefixes of both strings, so the final length ends up there. dp[0][0] stands for two empty prefixes and is always 0.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 26000,
+      "tags": [
+        "lcs",
+        "tabla",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160802_003",
+      "skill_id": "sk160802",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En la tabla de la subsecuencia común más larga, ¿cómo se calcula dp[i][j] para cada par de posiciones?",
+      "question_en": "In the longest common subsequence table, how is dp[i][j] computed for each pair of positions?",
+      "options_es": [
+        "Es la suma de la celda de arriba y la celda de la izquierda",
+        "Es el máximo de arriba, izquierda y diagonal (+1 si coinciden)",
+        "Es el mínimo entre la celda de arriba y la celda de la izquierda",
+        "Es dp[i - 1][j - 1] + 1 si los caracteres coinciden, y 0 si no"
+      ],
+      "options_en": [
+        "It is the sum of the cell above and the cell to the left",
+        "It is the max of above, left and diagonal (+1 if they match)",
+        "It is the minimum of the cell above and the cell to the left",
+        "It is dp[i - 1][j - 1] + 1 if the characters match, and 0 if not"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada celda toma el máximo entre la de arriba, la de la izquierda y la diagonal, a la que se suma 1 solo si los caracteres coinciden. La opción que pone 0 en el caso de no coincidencia descarta lo ya acumulado y subestima la longitud.",
+      "explanation_en": "Each cell takes the maximum of the cell above, the cell to the left and the diagonal, with 1 added only when the characters match. The option that gives 0 on a mismatch discards what was already accumulated and underestimates the length.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "lcs",
+        "recurrencia",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160802_004",
+      "skill_id": "sk160802",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En min_dist_bottom_up, ¿qué valor recibe dp[i][0] cuando la segunda cadena está vacía y se consideran i caracteres de la primera?",
+      "question_en": "In min_dist_bottom_up, what value does dp[i][0] get when the second string is empty and i characters of the first one are considered?",
+      "options_es": [
+        "i + 1, porque se cuenta además un paso extra por la cadena vacía",
+        "1, porque una sola operación vacía cualquier prefijo",
+        "i, porque se borran los i caracteres de la primera cadena",
+        "0, porque no queda nada que comparar con la cadena vacía"
+      ],
+      "options_en": [
+        "i + 1, because an extra step is counted for the empty string",
+        "1, because a single operation clears any prefix",
+        "i, because the i characters of the first string are removed",
+        "0, because nothing is left to compare with the empty string"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con la segunda cadena vacía hay que eliminar uno a uno los i caracteres, de modo que el coste es i. El valor 0 sería correcto solo si ambas cadenas estuvieran vacías.",
+      "explanation_en": "With the second string empty, the i characters must be removed one by one, so the cost is i. The value 0 would be right only if both strings were empty.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/edit_distance.py",
+      "expected_time_ms": 50000,
+      "tags": [
+        "edicion",
+        "caso-base",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160802_005",
+      "skill_id": "sk160802",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Según el enunciado del módulo de distancia de edición, solo se permiten insertar y borrar caracteres; la sustitución no es una operación permitida.",
+      "question_en": "According to the statement of the edit distance module, only inserting and removing characters is allowed; substitution is not a permitted operation.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. El enunciado enumera tres operaciones permitidas: borrado, inserción y sustitución. Con solo inserciones y borrados, cambiar una letra costaría dos operaciones en lugar de una.",
+      "explanation_en": "False. The statement lists three permitted operations: removal, insertion and substitution. With only insertions and removals, changing one letter would cost two operations instead of one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/edit_distance.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "edicion",
+        "operaciones",
+        "dp"
+      ]
+    },
+    {
+      "id": "q160802_006",
+      "skill_id": "sk160802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `4`, la longitud de la subsecuencia común más larga de \"AGGTAB\" y \"GXTXAYB\".\n\n```python\ndef lcs(x, y):\n    dp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\n    for i in range(1, len(x) + 1):\n        for j in range(1, len(y) + 1):\n            match = ___ if x[i - 1] == y[j - 1] else 0\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + match)\n    return dp[-1][-1]\n\n\nprint(lcs(\"AGGTAB\", \"GXTXAYB\"))\n```",
+      "question_en": "Fill in the blank so the program prints `4`, the length of the longest common subsequence of \"AGGTAB\" and \"GXTXAYB\".\n\n```python\ndef lcs(x, y):\n    dp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\n    for i in range(1, len(x) + 1):\n        for j in range(1, len(y) + 1):\n            match = ___ if x[i - 1] == y[j - 1] else 0\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + match)\n    return dp[-1][-1]\n\n\nprint(lcs(\"AGGTAB\", \"GXTXAYB\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "4",
+      "correct_answer_en": "4",
+      "explanation_es": "La variable match debe valer 1 cuando los caracteres coinciden, porque cada coincidencia añade exactamente un carácter a la subsecuencia. Con 2 se contaría el doble por coincidencia y la salida sería 8 en lugar de 4.",
+      "explanation_en": "The variable match must be 1 when the characters are equal, because each match adds exactly one character to the subsequence. With 2 every match would count double and the output would be 8 instead of 4.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "lcs",
+        "tabla",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160802_007",
+      "skill_id": "sk160802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `5`, la distancia de edición entre \"intention\" y \"execution\".\n\n```python\ndef edit(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        for j in range(n + 1):\n            if i == 0 or j == 0:\n                dp[i][j] = i + j\n            elif a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i][j - 1], dp[i - 1][j], ___)\n    return dp[m][n]\nprint(edit(\"intention\", \"execution\"))\n```",
+      "question_en": "Fill in the blank so the program prints `5`, the edit distance between \"intention\" and \"execution\".\n\n```python\ndef edit(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        for j in range(n + 1):\n            if i == 0 or j == 0:\n                dp[i][j] = i + j\n            elif a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i][j - 1], dp[i - 1][j], ___)\n    return dp[m][n]\nprint(edit(\"intention\", \"execution\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "5",
+      "correct_answer_en": "5",
+      "explanation_es": "Cuando los caracteres difieren, el coste es 1 más el mínimo entre insertar, borrar y reemplazar; el reemplazo se lee en la diagonal dp[i - 1][j - 1]. Si faltara ese término, nunca se consideraría sustituir una letra por otra.",
+      "explanation_en": "When the characters differ, the cost is 1 plus the minimum of insert, delete and replace; replace is read from the diagonal dp[i - 1][j - 1]. Without that term, replacing one letter with another would never be considered.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/edit_distance.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "edicion",
+        "recurrencia",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160802_008",
+      "skill_id": "sk160802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Completa el hueco para que el programa reconstruya la subsecuencia común más larga de \"ABCD\" y \"ACBD\" e imprima `ABD`.\n\n```python\nx, y, seq = \"ABCD\", \"ACBD\", \"\"\ndp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\nfor i, a in enumerate(x, 1):\n    for j, b in enumerate(y, 1):\n        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (a == b))\ni, j = len(x), len(y)\nwhile i > 0 and j > 0:\n    if x[i - 1] == y[j - 1] and dp[i][j] == dp[i - 1][j - 1] + 1:\n        seq = x[i - 1] + ___\n        i, j = i - 1, j - 1\n    else:\n        i, j = (i - 1, j) if dp[i][j] == dp[i - 1][j] else (i, j - 1)\nprint(seq)\n```",
+      "question_en": "Fill in the blank so the program rebuilds the longest common subsequence of \"ABCD\" and \"ACBD\" and prints `ABD`.\n\n```python\nx, y, seq = \"ABCD\", \"ACBD\", \"\"\ndp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\nfor i, a in enumerate(x, 1):\n    for j, b in enumerate(y, 1):\n        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (a == b))\ni, j = len(x), len(y)\nwhile i > 0 and j > 0:\n    if x[i - 1] == y[j - 1] and dp[i][j] == dp[i - 1][j - 1] + 1:\n        seq = x[i - 1] + ___\n        i, j = i - 1, j - 1\n    else:\n        i, j = (i - 1, j) if dp[i][j] == dp[i - 1][j] else (i, j - 1)\nprint(seq)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ABD",
+      "correct_answer_en": "ABD",
+      "explanation_es": "El recorrido va de la esquina final hacia el inicio, así que cada carácter hallado se antepone a lo ya reconstruido. Si se añadiera por detrás, la cadena saldría invertida.",
+      "explanation_en": "The walk goes from the final corner back to the start, so each character found is prepended to what was already rebuilt. Appending it at the end would produce the string reversed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 110000,
+      "tags": [
+        "lcs",
+        "reconstruccion",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160802_009",
+      "skill_id": "sk160802",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nx, y = \"abcdef\", \"ace\"\ndp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\nfor i in range(1, len(x) + 1):\n    for j in range(1, len(y) + 1):\n        match = 1 if x[i - 1] == y[j - 1] else 0\n        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + match)\nprint(dp[3])\n```",
+      "question_en": "What does this program print?\n\n```python\nx, y = \"abcdef\", \"ace\"\ndp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\nfor i in range(1, len(x) + 1):\n    for j in range(1, len(y) + 1):\n        match = 1 if x[i - 1] == y[j - 1] else 0\n        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + match)\nprint(dp[3])\n```",
+      "options_es": [
+        "[0, 1, 2, 3]",
+        "[0, 1, 1, 2]",
+        "[0, 1, 1, 1]",
+        "[0, 1, 2, 2]"
+      ],
+      "options_en": [
+        "[0, 1, 2, 3]",
+        "[0, 1, 1, 2]",
+        "[0, 1, 1, 1]",
+        "[0, 1, 2, 2]"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La fila 3 corresponde al prefijo \"abc\": con \"a\" la longitud es 1, con \"ac\" sube a 2 y con \"ace\" se queda en 2, porque la \"e\" aún no ha aparecido en x. El 3 de [0, 1, 2, 3] solo se alcanza en la fila 5, al leer la \"e\".",
+      "explanation_en": "Row 3 corresponds to the prefix \"abc\": with \"a\" the length is 1, with \"ac\" it rises to 2, and with \"ace\" it stays at 2 because the \"e\" has not appeared in x yet. The 3 in [0, 1, 2, 3] is only reached at row 5, when the \"e\" is read.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "lcs",
+        "tabla",
+        "salida"
+      ]
+    },
+    {
+      "id": "q160802_010",
+      "skill_id": "sk160802",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Las celdas dp[i][j] se rellenan con dos bucles anidados: i recorre 1..m y j recorre 1..n. Por tanto, el coste en tiempo es proporcional a m × ___.",
+      "question_en": "The dp[i][j] cells are filled by two nested loops: i runs over 1..m and j runs over 1..n. Therefore the time cost is proportional to m × ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "n",
+      "correct_answer_en": "n",
+      "explanation_es": "Cada una de las m iteraciones externas ejecuta n iteraciones internas, y cada celda se calcula con un número constante de comparaciones. El coste es O(m·n), no O(m + n).",
+      "explanation_en": "Each of the m outer iterations runs n inner iterations, and every cell is computed with a constant number of comparisons. The cost is O(m·n), not O(m + n).",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "lcs",
+        "coste",
+        "bucles"
+      ]
+    }
+  ]
+}

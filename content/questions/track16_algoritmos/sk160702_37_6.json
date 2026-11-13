@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160702_001",
+      "skill_id": "sk160702",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el algoritmo de Kahn de esta función, ¿con qué vértices se llena la cola antes de empezar a recorrer el grafo?",
+      "question_en": "In this function's Kahn algorithm, which vertices are put in the queue before the traversal of the graph begins?",
+      "options_es": [
+        "Con el vértice que tiene más aristas salientes",
+        "Con los vértices que no tienen ninguna arista saliente",
+        "Con los vértices que no tienen ninguna arista entrante",
+        "Con todos los vértices del grafo, en orden de aparición"
+      ],
+      "options_en": [
+        "With the vertex that has the most outgoing edges",
+        "With the vertices that have no outgoing edge at all",
+        "With the vertices that have no incoming edge at all",
+        "With every vertex of the graph, in order of appearance"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un grado de entrada 0 significa que nadie apunta al vértice, así que no depende de ningún otro y puede ir el primero. Los vértices sin aristas salientes no sirven como punto de partida: pueden tener dependencias pendientes.",
+      "explanation_en": "An indegree of 0 means nothing points at the vertex, so it depends on no other vertex and can go first. Vertices with no outgoing edges are not valid starting points: they may still have pending dependencies.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "kahn",
+        "indegree",
+        "queue"
+      ]
+    },
+    {
+      "id": "q160702_002",
+      "skill_id": "sk160702",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué estrategia de recorrido emplea la función para aplicar el algoritmo de Kahn?",
+      "question_en": "Which traversal strategy does the function use to apply Kahn's algorithm?",
+      "options_es": [
+        "Backtracking sobre permutaciones de vértices",
+        "Algoritmo de Dijkstra con cola de prioridad",
+        "Búsqueda en anchura (BFS) con cola de nodos",
+        "Búsqueda en profundidad (DFS) con una pila"
+      ],
+      "options_en": [
+        "Backtracking over all vertex permutations",
+        "Dijkstra's algorithm using a priority queue",
+        "Breadth-first search (BFS) using a queue",
+        "Depth-first search (DFS) using a stack"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La docstring dice que Kahn se aplica mediante búsqueda en anchura. Es tentador pensar en DFS porque también sirve para ordenar topológicamente, pero esta versión no lo usa.",
+      "explanation_en": "The docstring says Kahn's algorithm is applied via breadth-first search. DFS is tempting because it can also produce a topological order, but this version does not use it.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 24000,
+      "tags": [
+        "kahn",
+        "bfs",
+        "recorrido"
+      ]
+    },
+    {
+      "id": "q160702_003",
+      "skill_id": "sk160702",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un grafo dirigido de dependencias tiene la arista 3 → 4. Si el resto de aristas lo permiten y el orden obtenido es un orden topológico válido, ¿qué se cumple?",
+      "question_en": "A directed dependency graph has the edge 3 → 4. If the order obtained is a valid topological order, what holds?",
+      "options_es": [
+        "El 3 tiene que ser el primer vértice de la lista",
+        "El 4 se coloca por delante del 3 en el orden final",
+        "El 3 queda en alguna posición anterior a la del 4",
+        "El 3 y el 4 deben quedar en posiciones contiguas"
+      ],
+      "options_en": [
+        "Vertex 3 must be the very first vertex in the list",
+        "Vertex 4 is placed ahead of vertex 3 in the final order",
+        "Vertex 3 appears at an earlier position than vertex 4",
+        "Vertices 3 and 4 must sit in adjacent positions"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Para cada arista u → v, u debe salir antes que v; el 3 solo tiene que ir antes que el 4, no inmediatamente antes. Colocar el 4 primero rompería justo la condición de la arista.",
+      "explanation_en": "For every edge u → v, u must come before v; vertex 3 only has to precede vertex 4, not immediately precede it. Putting 4 first would break exactly the condition of the edge.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "orden-topologico",
+        "aristas",
+        "definicion"
+      ]
+    },
+    {
+      "id": "q160702_004",
+      "skill_id": "sk160702",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En el parámetro graph de la función, que es un diccionario como {0: [1, 2], 1: [3]}, ¿qué representan las claves y los valores?",
+      "question_en": "In the function's graph parameter, a dictionary such as {0: [1, 2], 1: [3]}, what do the keys and the values represent?",
+      "options_es": [
+        "Cada clave es un vértice y su lista guarda sus grados de entrada",
+        "Cada clave es un vértice y su lista guarda los vértices adyacentes",
+        "Cada clave es una arista y su lista guarda los vértices que une",
+        "Cada clave es un peso y su lista guarda los vértices que tienen ese peso"
+      ],
+      "options_en": [
+        "Each key is a vertex and its list holds its indegree counts",
+        "Each key is a vertex and its list holds the adjacent vertices",
+        "Each key is an edge and its list holds the vertices it joins",
+        "Each key is a weight and its list holds the vertices with that weight"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es una lista de adyacencia: la clave es el vértice y los valores son los vértices a los que apunta. Los grados de entrada no vienen en la entrada: la función los calcula aparte en otro diccionario.",
+      "explanation_en": "It is an adjacency list: the key is the vertex and the values are the vertices it points to. Indegrees are not part of the input: the function computes them separately in another dictionary.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 38000,
+      "tags": [
+        "lista-de-adyacencia",
+        "grafo",
+        "entrada"
+      ]
+    },
+    {
+      "id": "q160702_005",
+      "skill_id": "sk160702",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: en esta función, cada paso del bucle principal extrae el vértice del extremo derecho de la cola con pop().",
+      "question_en": "True or false: in this function, each step of the main loop takes the vertex from the right end of the queue using pop().",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. El bucle usa queue.popleft(), que saca el vértice del frente de la cola, como corresponde a un recorrido en anchura. Cambiar de extremo alteraría el orden en que se procesan los vértices.",
+      "explanation_en": "False. The loop uses queue.popleft(), which takes the vertex from the front of the queue, as a breadth-first traversal requires. Switching ends would change the order in which vertices are processed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 28000,
+      "tags": [
+        "cola",
+        "popleft",
+        "bfs"
+      ]
+    },
+    {
+      "id": "q160702_006",
+      "skill_id": "sk160702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa calcule el grado de entrada de cada vértice e imprima exactamente `{0: 0, 1: 1, 2: 1, 3: 2}`.\n\n```python\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[___] += 1\nprint(indegree)\n```",
+      "question_en": "Fill in the blank so the program computes the indegree of every vertex and prints exactly `{0: 0, 1: 1, 2: 1, 3: 2}`.\n\n```python\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[___] += 1\nprint(indegree)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "{0: 0, 1: 1, 2: 1, 3: 2}",
+      "correct_answer_en": "{0: 0, 1: 1, 2: 1, 3: 2}",
+      "explanation_es": "El grado de entrada se suma al vértice de destino de cada arista, es decir, a cada elemento i de las listas de vecinos. Usar la clave del origen contaría las aristas salientes, que es otra cosa.",
+      "explanation_en": "The indegree is added to the target vertex of each edge, that is, to each element i of the neighbor lists. Using the source key would count outgoing edges instead, which is something else.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "indegree",
+        "diccionario",
+        "bucles"
+      ]
+    },
+    {
+      "id": "q160702_007",
+      "skill_id": "sk160702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Se acaba de sacar el vértice 0 de la cola. Completa el hueco para que el programa añada a la cola los vecinos cuyo grado de entrada llega a 0 e imprima exactamente `[1, 2]`.\n\n```python\nfrom collections import deque\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = {0: 0, 1: 1, 2: 1, 3: 2}\nqueue = deque([0])\nvertex = queue.popleft()\nfor neighbor in graph[vertex]:\n    indegree[neighbor] -= 1\n    if indegree[neighbor] == 0:\n        queue.___(neighbor)\nprint(list(queue))\n```",
+      "question_en": "Vertex 0 has just been taken out of the queue. Fill in the blank so the program adds to the queue the neighbors whose indegree reaches 0 and prints exactly `[1, 2]`.\n\n```python\nfrom collections import deque\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = {0: 0, 1: 1, 2: 1, 3: 2}\nqueue = deque([0])\nvertex = queue.popleft()\nfor neighbor in graph[vertex]:\n    indegree[neighbor] -= 1\n    if indegree[neighbor] == 0:\n        queue.___(neighbor)\nprint(list(queue))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2]",
+      "correct_answer_en": "[1, 2]",
+      "explanation_es": "Tras restar 1 al grado de entrada, los vecinos 1 y 2 llegan a 0 y entran a la cola por el final con append, en ese orden. El vecino 3 no entra: aún le queda una dependencia sin procesar.",
+      "explanation_en": "After subtracting 1 from the indegree, neighbors 1 and 2 reach 0 and join the queue at the back with append, in that order. Vertex 3 does not join: it still has an unprocessed dependency.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "kahn",
+        "indegree",
+        "deque"
+      ]
+    },
+    {
+      "id": "q160702_008",
+      "skill_id": "sk160702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "El grafo tiene un ciclo, así que no existe orden topológico. Completa el hueco con el valor que la función de Kahn devolvería en ese caso para que el programa imprima exactamente `None`.\n\n```python\ngraph = {0: [1], 1: [2], 2: [0]}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[i] += 1\nready = [v for v in indegree if indegree[v] == 0]\nresult = ready if len(ready) == len(graph) else ___\nprint(result)\n```",
+      "question_en": "The graph has a cycle, so no topological order exists. Fill in the blank with the value Kahn's function would return in that case so the program prints exactly `None`.\n\n```python\ngraph = {0: [1], 1: [2], 2: [0]}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[i] += 1\nready = [v for v in indegree if indegree[v] == 0]\nresult = ready if len(ready) == len(graph) else ___\nprint(result)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "None",
+      "correct_answer_en": "None",
+      "explanation_es": "En un ciclo ningún vértice tiene grado de entrada 0, así que no hay con qué empezar y no se llega a ordenar todo el grafo. En ese caso la función devuelve None, no una lista parcial.",
+      "explanation_en": "In a cycle no vertex has indegree 0, so there is nothing to start with and the whole graph cannot be ordered. In that case the function returns None, not a partial list.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "ciclo",
+        "none",
+        "kahn"
+      ]
+    },
+    {
+      "id": "q160702_009",
+      "skill_id": "sk160702",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este programa, que aplica el algoritmo de Kahn con una cola?\n\n```python\nfrom collections import deque\ngraph = {5: [2, 0], 4: [0, 1], 2: [3], 3: [1], 0: [], 1: []}\nindegree = {5: 0, 4: 0, 2: 1, 3: 1, 0: 2, 1: 2}\nqueue = deque(v for v in graph if indegree[v] == 0)\norder = []\nwhile queue:\n    v = queue.popleft()\n    order.append(v)\n    for n in graph[v]:\n        indegree[n] -= 1\n        if indegree[n] == 0:\n            queue.append(n)\nprint(order)\n```",
+      "question_en": "What does this program print, which applies Kahn's algorithm with a queue?\n\n```python\nfrom collections import deque\ngraph = {5: [2, 0], 4: [0, 1], 2: [3], 3: [1], 0: [], 1: []}\nindegree = {5: 0, 4: 0, 2: 1, 3: 1, 0: 2, 1: 2}\nqueue = deque(v for v in graph if indegree[v] == 0)\norder = []\nwhile queue:\n    v = queue.popleft()\n    order.append(v)\n    for n in graph[v]:\n        indegree[n] -= 1\n        if indegree[n] == 0:\n            queue.append(n)\nprint(order)\n```",
+      "options_es": [
+        "[5, 4, 2, 0, 3, 1]",
+        "[5, 2, 3, 4, 0, 1]",
+        "[5, 4, 2, 3, 0, 1]",
+        "[4, 5, 2, 0, 3, 1]"
+      ],
+      "options_en": [
+        "[5, 4, 2, 0, 3, 1]",
+        "[5, 2, 3, 4, 0, 1]",
+        "[5, 4, 2, 3, 0, 1]",
+        "[4, 5, 2, 0, 3, 1]"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La cola empieza con [5, 4]. Al sacar el 5 entra el 2, al sacar el 4 entra el 0, al sacar el 2 entra el 3, y el 1 solo entra al sacar el 3. Por ser una cola FIFO el resultado no sigue una rama hasta el fondo como haría un DFS.",
+      "explanation_en": "The queue starts as [5, 4]. Taking 5 adds 2, taking 4 adds 0, taking 2 adds 3, and 1 is only added after taking 3. Because the queue is FIFO the result does not follow one branch to the end as a DFS would.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "kahn",
+        "orden-topologico",
+        "traza"
+      ]
+    },
+    {
+      "id": "q160702_010",
+      "skill_id": "sk160702",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Al terminar, la función compara el número de vértices procesados con len(___), donde el hueco es el parámetro que recibe la lista de adyacencia: si no coinciden, hay un ciclo.",
+      "question_en": "When it finishes, the function compares the number of processed vertices with len(___), where the blank is the parameter that receives the adjacency list: if they differ, there is a cycle.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "graph",
+      "correct_answer_en": "graph",
+      "explanation_es": "El contador se compara con el tamaño de la entrada, len(graph). Si el grafo es acíclico, todos los vértices acaban procesados; con un ciclo, sus vértices nunca llegan a grado 0 y el contador se queda corto. indegree tiene las mismas claves, pero no es el parámetro.",
+      "explanation_en": "The counter is compared with the size of the input, len(graph). If the graph is acyclic, every vertex ends up processed; with a cycle, its vertices never reach indegree 0 and the counter falls short. indegree has the same keys, but it is not the parameter.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/kahns_algorithm_topo.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "ciclo",
+        "contador",
+        "len"
+      ]
+    }
+  ]
+}

@@ -94,5 +94,165 @@
     "definition_en": "Algorithmic strategy that divides a problem into independent subproblems, solves them recursively, and combines solutions.",
     "skill_id": "sk160301",
     "track_id": "track16"
+  },
+  {
+    "term_es": "Búsqueda por saltos",
+    "term_en": "Jump search",
+    "definition_es": "Algoritmo para colecciones ordenadas que avanza en bloques de tamaño raíz de n hasta que el final de un bloque supera el valor buscado y entonces recorre ese bloque de forma lineal.",
+    "definition_en": "Algorithm for sorted collections that moves ahead in blocks of size root of n until the end of a block exceeds the target value, then scans that block linearly.",
+    "skill_id": "sk160401",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Ordenamiento por conteo",
+    "term_en": "Counting sort",
+    "definition_es": "Algoritmo que ordena enteros sin comparar claves: cuenta cuántas veces aparece cada valor dentro de un rango, acumula esos conteos y coloca cada elemento en su posición final de forma estable.",
+    "definition_en": "An algorithm that sorts integers without comparing keys: it counts how often each value appears within a range, accumulates those counts and places each element in its final position in a stable way.",
+    "skill_id": "sk160402",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Montículo máximo (max-heap)",
+    "term_en": "Max heap",
+    "definition_es": "Árbol binario guardado en una lista en el que cada padre es mayor o igual que sus hijos, de modo que el mayor elemento siempre está en el índice 0.",
+    "definition_en": "Binary tree stored in a list in which every parent is at least as large as its children, so the largest element is always at index 0.",
+    "skill_id": "sk160403",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Quickselect",
+    "term_en": "Quickselect",
+    "definition_es": "Algoritmo que encuentra el valor que ocuparía una posición dada si la lista estuviera ordenada, sin ordenarla entera. Reparte los datos en torno a un pivote y sigue solo por la parte que contiene esa posición.",
+    "definition_en": "An algorithm that finds the value that would occupy a given position if the list were sorted, without sorting all of it. It splits the data around a pivot and continues only in the part that holds that position.",
+    "skill_id": "sk160404",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Lista doblemente enlazada",
+    "term_en": "Doubly linked list",
+    "definition_es": "Estructura de nodos en la que cada uno guarda su dato y referencias al nodo anterior (previous) y al siguiente (next), con head y tail marcando los extremos.",
+    "definition_en": "A structure of nodes where each one stores its data and references to the previous node and the next node, with head and tail marking the two ends.",
+    "skill_id": "sk160501",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Cola de prioridad",
+    "term_en": "Priority queue",
+    "definition_es": "Estructura de datos donde cada elemento tiene una urgencia y siempre sale primero el más urgente; a igual urgencia, el que llegó antes.",
+    "definition_en": "A data structure where each element has an urgency and the most urgent one always leaves first; among equal urgency, the one that arrived earlier.",
+    "skill_id": "sk160502",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Cola circular",
+    "term_en": "Circular queue",
+    "definition_es": "Cola FIFO de capacidad fija sobre un arreglo, donde los índices `front` y `rear` avanzan con módulo y vuelven al inicio al pasar la última casilla.",
+    "definition_en": "A fixed-capacity FIFO queue stored in an array, where the `front` and `rear` indexes advance with a modulo and return to the start after the last slot.",
+    "skill_id": "sk160503",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Deque",
+    "term_en": "Deque",
+    "definition_es": "Estructura de datos que permite añadir y quitar elementos por ambos extremos en tiempo O(1); en la versión enlazada, cada nodo apunta al siguiente y al anterior.",
+    "definition_en": "A data structure that lets you add and remove elements at both ends in O(1) time; in the linked version, each node points to the next and to the previous one.",
+    "skill_id": "sk160504",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Árbol binario de búsqueda",
+    "term_en": "Binary search tree",
+    "definition_es": "Estructura de nodos con hasta dos hijos en la que los valores menores de cada nodo cuelgan a su izquierda y los demás a su derecha. Esa regla permite buscar, insertar y borrar siguiendo un único camino desde la raíz.",
+    "definition_en": "A structure of nodes with up to two children where the smaller values of each node hang to its left and the others to its right. That rule lets you search, insert and delete by following a single path from the root.",
+    "skill_id": "sk160601",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Recorrido de árbol",
+    "term_en": "Tree traversal",
+    "definition_es": "Forma sistemática de visitar cada nodo de un árbol exactamente una vez; según cuándo se emite la raíz es preorden, inorden o postorden, y por niveles si se avanza con una cola.",
+    "definition_en": "A systematic way of visiting every node of a tree exactly once; depending on when the root is emitted it is pre-order, in-order or post-order, and level order if it advances with a queue.",
+    "skill_id": "sk160602",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Trie (árbol de prefijos)",
+    "term_en": "Trie (prefix tree)",
+    "definition_es": "Árbol en el que cada nodo asocia caracteres con nodos hijo, de modo que las palabras que comparten prefijo comparten camino, y una bandera marca dónde termina cada palabra guardada.",
+    "definition_en": "A tree in which each node maps characters to child nodes, so words sharing a prefix share a path, and a flag marks where each stored word ends.",
+    "skill_id": "sk160603",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Árbol de Fenwick",
+    "term_en": "Fenwick tree",
+    "definition_es": "Estructura que guarda sumas parciales en una lista y permite sumar un valor en una posición y calcular sumas de prefijo en O(log N), saltando entre celdas con el bit menos significativo del índice.",
+    "definition_en": "A structure that keeps partial sums in a list and supports adding a value at a position and computing prefix sums in O(log N), by jumping between cells using the lowest set bit of the index.",
+    "skill_id": "sk160604",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Relajación de aristas",
+    "term_en": "Edge relaxation",
+    "definition_es": "Paso en el que, para cada vecino de un nodo cerrado, se calcula la distancia acumulada más el peso de la arista y se actualiza la distancia conocida solo si resulta menor.",
+    "definition_en": "The step where, for each neighbor of a closed node, the accumulated distance plus the edge weight is computed and the known distance is updated only if it turns out smaller.",
+    "skill_id": "sk160701",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Grado de entrada",
+    "term_en": "Indegree",
+    "definition_es": "Número de aristas que llegan a un vértice de un grafo dirigido. En el algoritmo de Kahn, un vértice con grado de entrada 0 no tiene dependencias pendientes y puede colocarse ya en el orden.",
+    "definition_en": "The number of edges arriving at a vertex of a directed graph. In Kahn's algorithm, a vertex with indegree 0 has no pending dependencies and can be placed in the order right away.",
+    "skill_id": "sk160702",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Union-Find (conjuntos disjuntos)",
+    "term_en": "Union-Find (disjoint sets)",
+    "definition_es": "Estructura que agrupa elementos en conjuntos separados y responde con rapidez si dos elementos están en el mismo, mediante find (raíz del conjunto) y union (fusión de dos conjuntos).",
+    "definition_en": "A structure that groups elements into separate sets and quickly tells whether two elements share a set, using find (the set's root) and union (merging two sets).",
+    "skill_id": "sk160703",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Mochila 0/1",
+    "term_en": "0/1 knapsack",
+    "definition_es": "Problema de elegir, entre objetos con peso y valor, cuáles llevar enteros o dejar para maximizar el valor total sin superar una capacidad. Con pesos enteros se resuelve rellenando una tabla de programación dinámica.",
+    "definition_en": "The problem of choosing, among items with a weight and a value, which to take whole or leave out so the total value is maximal without exceeding a capacity. With integer weights it is solved by filling a dynamic programming table.",
+    "skill_id": "sk160801",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Subsecuencia común más larga (LCS)",
+    "term_en": "Longest common subsequence (LCS)",
+    "definition_es": "Subsecuencia de mayor longitud que aparece en las dos cadenas, con sus caracteres en el mismo orden relativo aunque no sean contiguos. Se calcula con una tabla de programación dinámica de coste O(m·n).",
+    "definition_en": "The longest subsequence present in both strings, with its characters in the same relative order even if they are not contiguous. It is computed with a dynamic programming table at O(m·n) cost.",
+    "skill_id": "sk160802",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Backtracking",
+    "term_en": "Backtracking",
+    "definition_es": "Técnica recursiva que construye una solución elección a elección, descarta una rama en cuanto incumple una restricción y deshace la última elección para probar otra alternativa.",
+    "definition_en": "A recursive technique that builds a solution choice by choice, drops a branch as soon as it breaks a constraint, and undoes the last choice to try another alternative.",
+    "skill_id": "sk160803",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Tabla de fallo",
+    "term_en": "Failure table",
+    "definition_es": "Lista calculada a partir del patrón que indica, para cada posición, a qué índice del patrón volver tras un desacierto, según el prefijo más largo que también es sufijo. Permite no retroceder en el texto.",
+    "definition_en": "A list computed from the pattern that tells, for each position, which pattern index to return to after a mismatch, based on the longest prefix that is also a suffix. It lets the search avoid stepping back in the text.",
+    "skill_id": "sk160804",
+    "track_id": "track16"
+  },
+  {
+    "term_es": "Criba de Eratóstenes",
+    "term_en": "Sieve of Eratosthenes",
+    "definition_es": "Algoritmo que encuentra todos los primos hasta n tachando, para cada primo hallado, sus múltiplos a partir de su cuadrado en una lista de marcas.",
+    "definition_en": "An algorithm that finds all primes up to n by crossing off, for each prime found, its multiples starting from its square in a list of marks.",
+    "skill_id": "sk160805",
+    "track_id": "track16"
   }
 ]
