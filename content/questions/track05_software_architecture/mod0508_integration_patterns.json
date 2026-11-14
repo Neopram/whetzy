@@ -1,1243 +1,1243 @@
 {
   "questions": [
     {
-      "id": "q0508000041",
+      "id": "q05080001",
       "skill_id": "sk050801",
       "type": "mcq",
       "difficulty_tier": "easy",
-      "question_es": "Sobre ¿Por qué saga? en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 1: About Why saga? in distributed patterns, which statement is correct?",
+      "question_es": "¿Qué problema aborda el patrón Saga?",
+      "question_en": "What problem does the Saga pattern address?",
       "options_es": [
-        "Aproach correcta sobre ¿Por qué saga?",
-        "Enfoque erróneo sobre ¿Por qué saga?",
-        "Aplicación inadecuada sobre ¿Por qué saga?",
-        "Confusión con patrones sincrónicos"
+        "Autenticar usuarios con múltiples proveedores.",
+        "Comprimir las respuestas HTTP para reducir la latencia.",
+        "Consistencia entre servicios sin transacción global.",
+        "Balancear la carga entre réplicas de una base de datos."
       ],
       "options_en": [
-        "Correct approach about Why saga?",
-        "Wrong approach about Why saga?",
-        "Inadequate application about Why saga?",
-        "Confusion with synchronous patterns"
+        "Authenticating users with multiple providers.",
+        "Compressing HTTP responses to reduce latency.",
+        "Keeping data consistent across several services without a global distributed transaction.",
+        "Balancing load between database replicas."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Una saga coordina transacciones locales en servicios distintos y las compensa si algo falla. No es compresión, autenticación ni balanceo: es una alternativa a la transacción distribuida cuando esta no es viable.",
+      "explanation_en": "A saga coordinates local transactions across services and compensates them if something fails. It is not compression, authentication or load balancing: it is an alternative to a distributed transaction when that is not viable.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "consistencia"
+      ]
+    },
+    {
+      "id": "q05080002",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cómo se define una saga?",
+      "question_en": "How is a saga defined?",
+      "options_es": [
+        "Una copia de seguridad incremental de la base de datos.",
+        "Una única transacción ACID que abarca todos los servicios.",
+        "Un proceso batch nocturno que consolida datos.",
+        "Una secuencia de transacciones locales con compensaciones."
+      ],
+      "options_en": [
+        "An incremental database backup.",
+        "A single ACID transaction spanning all services.",
+        "A nightly batch process that consolidates data.",
+        "A sequence of coordinated local transactions that are compensated if a later step fails."
+      ],
+      "correct_index": 3,
+      "explanation_es": "La saga es una colección de transacciones locales, cada una confirmada en su servicio, más un plan de compensación. No hay una transacción ACID global ni un proceso batch: la consistencia se construye paso a paso.",
+      "explanation_en": "A saga is a collection of local transactions, each committed in its service, plus a compensation plan. There is no global ACID transaction or batch process: consistency is built step by step.",
+      "source": "Garcia-Molina, H. y Salem, K. (1987) - Sagas - https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "definicion"
+      ]
+    },
+    {
+      "id": "q05080003",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es una transacción compensatoria?",
+      "question_en": "What is a compensating transaction?",
+      "options_es": [
+        "Una acción que deshace el efecto de un paso ya confirmado.",
+        "Una transacción que se ejecuta antes de la saga para preparar el entorno.",
+        "Un índice que acelera las consultas de la saga.",
+        "Un mensaje que se descarta si el consumidor falla."
+      ],
+      "options_en": [
+        "An action that reverses the effect of an already committed step when the saga cannot complete.",
+        "A transaction run before the saga to prepare the environment.",
+        "An index that speeds up the saga's queries.",
+        "A message discarded when the consumer fails."
       ],
       "correct_index": 0,
-      "explanation_es": "The correct approach for ¿Por qué saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Why saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
+      "explanation_es": "Como no hay rollback global, cada paso confirmado necesita una acción que deshaga su efecto: reembolsar un cobro, liberar una reserva. Esa acción es la compensación, y debe diseñarse junto con el paso original.",
+      "explanation_en": "Since there is no global rollback, each committed step needs an action that undoes its effect: refund a charge, release a reservation. That action is the compensation, and it must be designed together with the original step.",
+      "source": "Garcia-Molina, H. y Salem, K. (1987) - Sagas - https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "compensacion"
+      ]
+    },
+    {
+      "id": "q05080004",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué diferencia hay entre una saga orquestada y una coreografiada?",
+      "question_en": "What is the difference between an orchestrated and a choreographed saga?",
+      "options_es": [
+        "La orquestada solo usa bases de datos relacionales.",
+        "En la orquestada un coordinador decide los pasos; en la coreografiada los servicios reaccionan a eventos.",
+        "La coreografiada no admite compensaciones.",
+        "La orquestada no puede fallar."
+      ],
+      "options_en": [
+        "The orchestrated one only uses relational databases.",
+        "In the orchestrated one a coordinator decides the steps; in the choreographed one services react to events.",
+        "The choreographed one does not support compensations.",
+        "The orchestrated one cannot fail."
+      ],
+      "correct_index": 1,
+      "explanation_es": "La orquestación centraliza el flujo en un coordinador que conoce el orden y las compensaciones. La coreografía reparte la lógica: cada servicio escucha eventos y decide su siguiente paso. Ambas pueden compensar y fallar.",
+      "explanation_en": "Orchestration centralises the flow in a coordinator that knows the order and compensations. Choreography distributes the logic: each service listens to events and decides its next step. Both can compensate and fail.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "¿por-qué-saga?",
-        "why-saga?"
+        "saga",
+        "orquestacion"
       ]
     },
     {
-      "id": "q0508000042",
+      "id": "q05080005",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué es la transacción pivote en una saga?",
+      "question_en": "What is the pivot transaction in a saga?",
+      "options_es": [
+        "El mensaje que se envía al usuario al terminar.",
+        "La primera consulta de lectura de la saga.",
+        "El punto en que la saga ya no puede abortar.",
+        "La transacción que crea el esquema de la base de datos."
+      ],
+      "options_en": [
+        "The message sent to the user at the end.",
+        "The saga's first read query.",
+        "The point after which the saga can no longer abort without compensating earlier steps.",
+        "The transaction that creates the database schema."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Antes del pivote la saga puede cancelarse sin dejar efectos; después, solo cabe seguir adelante o compensar. Identificarlo ayuda a decidir qué pasos son reversibles y dónde colocar los puntos de no retorno.",
+      "explanation_en": "Before the pivot the saga can be cancelled without leaving effects; after it, the only options are to continue or compensate. Identifying it helps decide which steps are reversible and where the points of no return sit.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "pivote"
+      ]
+    },
+    {
+      "id": "q05080006",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué garantía de aislamiento ofrece una saga frente a una transacción ACID?",
+      "question_en": "What isolation guarantee does a saga offer compared with an ACID transaction?",
+      "options_es": [
+        "Aislamiento por snapshot idéntico al de una base de datos relacional.",
+        "Aislamiento serializable completo, igual que ACID.",
+        "Ningún otro proceso puede leer los datos hasta que termina.",
+        "Aislamiento débil: otros procesos ven estados intermedios."
+      ],
+      "options_en": [
+        "Snapshot isolation identical to a relational database.",
+        "Full serializable isolation, just like ACID.",
+        "No other process can read the data until it finishes.",
+        "Weak isolation: other processes can see intermediate states, so countermeasures are needed."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una saga no bloquea los datos durante todo el flujo: cada transacción local confirma y deja su efecto visible. Por eso pueden aparecer lecturas sucias o inconsistentes y se usan contramedidas como el bloqueo semántico.",
+      "explanation_en": "A saga does not lock data for the whole flow: each local transaction commits and leaves its effect visible. That is why dirty or inconsistent reads can appear and countermeasures such as semantic locking are used.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "aislamiento"
+      ]
+    },
+    {
+      "id": "q05080007",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Por qué las compensaciones de una saga deben ser idempotentes?",
+      "question_en": "Why must saga compensations be idempotent?",
+      "options_es": [
+        "Porque los reintentos pueden ejecutar la misma compensación más de una vez y no deben duplicar efectos.",
+        "Porque la saga siempre se ejecuta una sola vez.",
+        "Porque las compensaciones nunca fallan.",
+        "Porque el coordinador no guarda estado."
+      ],
+      "options_en": [
+        "Because retries can run the same compensation more than once and must not duplicate effects.",
+        "Because the saga always runs exactly once.",
+        "Because compensations never fail.",
+        "Because the coordinator keeps no state."
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si la compensación falla a mitad, se reintenta; si no es idempotente, un reembolso puede ejecutarse dos veces. La idempotencia convierte el reintento en una operación segura, igual que en cualquier consumidor de mensajes.",
+      "explanation_en": "If the compensation fails midway it is retried; if it is not idempotent, a refund can run twice. Idempotency turns the retry into a safe operation, just as in any message consumer.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "idempotencia"
+      ]
+    },
+    {
+      "id": "q05080008",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Por qué muchas arquitecturas de microservicios prefieren una saga a una transacción de dos fases (2PC)?",
+      "question_en": "Why do many microservice architectures prefer a saga over two-phase commit (2PC)?",
+      "options_es": [
+        "Porque 2PC no garantiza atomicidad en ningún sistema.",
+        "Porque 2PC requiere bloqueos y un coordinador que reduce la disponibilidad; la saga tolera fallos parciales a cambio de consistencia eventual.",
+        "Porque la saga elimina por completo los estados intermedios.",
+        "Porque 2PC solo funciona con bases de datos NoSQL."
+      ],
+      "options_en": [
+        "Because 2PC never guarantees atomicity in any system.",
+        "Because 2PC requires locks and a coordinator that reduces availability; a saga tolerates partial failures in exchange for eventual consistency.",
+        "Because a saga completely eliminates intermediate states.",
+        "Because 2PC only works with NoSQL databases."
+      ],
+      "correct_index": 1,
+      "explanation_es": "2PC es atómico pero bloquea recursos y depende de un coordinador; en servicios distribuidos y heterogéneos eso es frágil. La saga acepta consistencia eventual y estados intermedios para mantener disponibilidad y tolerar fallos parciales.",
+      "explanation_en": "2PC is atomic but locks resources and depends on a coordinator; across distributed, heterogeneous services that is fragile. A saga accepts eventual consistency and intermediate states to keep availability and tolerate partial failures.",
+      "source": "Garcia-Molina, H. y Salem, K. (1987) - Sagas - https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "2pc"
+      ]
+    },
+    {
+      "id": "q05080009",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Una saga envía eventos y un consumidor los procesa fuera de orden. ¿Qué medida ayuda a mantener la corrección?",
+      "question_en": "A saga sends events and a consumer processes them out of order. Which measure helps preserve correctness?",
+      "options_es": [
+        "Usar una única cola sin particiones para todos los eventos.",
+        "Aumentar el tamaño de los mensajes.",
+        "Desactivar los reintentos del consumidor.",
+        "Incluir un número de secuencia y descartar los obsoletos."
+      ],
+      "options_en": [
+        "Using a single unpartitioned queue for all events.",
+        "Increasing message size.",
+        "Disabling consumer retries.",
+        "Including a sequence number or version and rejecting or postponing stale events."
+      ],
+      "correct_index": 3,
+      "explanation_es": "El orden entre particiones no está garantizado. Un número de secuencia o una versión permiten detectar que un evento llegó tarde y descartarlo o esperar al que falta, en lugar de aplicar un estado viejo sobre uno nuevo.",
+      "explanation_en": "Ordering across partitions is not guaranteed. A sequence number or version lets the consumer detect that an event arrived late and discard it or wait for the missing one, instead of applying an old state over a new one.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "orden"
+      ]
+    },
+    {
+      "id": "q05080010",
+      "skill_id": "sk050801",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "En una saga de reserva de viaje, el pago se confirma y luego falla la reserva de hotel. ¿Qué debe ocurrir?",
+      "question_en": "In a travel-booking saga, payment is confirmed and then the hotel reservation fails. What should happen?",
+      "options_es": [
+        "Ejecutar una compensación que reembolse el pago y registre el resultado, reintentando de forma segura si falla.",
+        "Ignorar el fallo porque el pago ya está confirmado.",
+        "Borrar el registro del pago para ocultar la inconsistencia.",
+        "Repetir la reserva de hotel indefinidamente sin compensar."
+      ],
+      "options_en": [
+        "Run a compensation that refunds the payment and records the result, retrying safely if it fails.",
+        "Ignoring the failure because the payment is already confirmed.",
+        "Deleting the payment record to hide the inconsistency.",
+        "Retrying the hotel reservation indefinitely without compensating."
+      ],
+      "correct_index": 0,
+      "explanation_es": "El pago confirmado es un efecto que ya no se puede deshacer con un rollback; hay que compensarlo con un reembolso. El reintento de la compensación debe ser idempotente y quedar registrado para saber en qué estado quedó la saga.",
+      "explanation_en": "The confirmed payment is an effect that can no longer be undone with a rollback; it must be compensated with a refund. Retrying the compensation must be idempotent and recorded so the saga's final state is known.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 4 (Manning, 2018) - https://microservices.io/patterns/data/saga.html - https://en.wikipedia.org/wiki/Distributed_transaction",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "saga",
+        "escenario"
+      ]
+    },
+    {
+      "id": "q05080011",
       "skill_id": "sk050802",
       "type": "mcq",
       "difficulty_tier": "easy",
-      "question_es": "Pregunta 2: Sobre ¿Por qué saga? en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 2: Question 2: About Why saga? in distributed patterns, which statement is correct?",
+      "question_es": "¿Qué significa que un consumidor sea idempotente?",
+      "question_en": "What does it mean for a consumer to be idempotent?",
       "options_es": [
-        "Enfoque erróneo sobre ¿Por qué saga?",
-        "Aproach correcta sobre ¿Por qué saga?",
-        "Aplicación inadecuada sobre ¿Por qué saga?",
-        "Confusión con patrones sincrónicos"
+        "Que solo puede procesar un mensaje por hora.",
+        "Que procesa los mensajes en orden alfabético.",
+        "Que descarta todos los mensajes duplicados sin mirar su contenido.",
+        "Que procesar el mismo mensaje dos veces produce el mismo efecto."
       ],
       "options_en": [
-        "Wrong approach about Why saga?",
-        "Correct approach about Why saga?",
-        "Inadequate application about Why saga?",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for ¿Por qué saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Why saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 30000,
-      "tags": [
-        "track05",
-        "0508",
-        "¿por-qué-saga?",
-        "why-saga?"
-      ]
-    },
-    {
-      "id": "q0508000043",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 3: Sobre ¿Por qué saga? en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 3: Question 3: About Why saga? in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre ¿Por qué saga?",
-        "Enfoque erróneo sobre ¿Por qué saga?",
-        "Aproach correcta sobre ¿Por qué saga?",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Why saga?",
-        "Wrong approach about Why saga?",
-        "Correct approach about Why saga?",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for ¿Por qué saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Why saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 30000,
-      "tags": [
-        "track05",
-        "0508",
-        "¿por-qué-saga?",
-        "why-saga?"
-      ]
-    },
-    {
-      "id": "q0508000044",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 4: Sobre ¿Por qué saga? en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 4: Question 4: About Why saga? in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre ¿Por qué saga?",
-        "Aplicación inadecuada sobre ¿Por qué saga?",
-        "Aproach correcta sobre ¿Por qué saga?"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Why saga?",
-        "Inadequate application about Why saga?",
-        "Correct approach about Why saga?"
+        "That it can process only one message per hour.",
+        "That it processes messages in alphabetical order.",
+        "That it discards every duplicate message without looking at its content.",
+        "That processing the same message several times produces the same effect as processing it once."
       ],
       "correct_index": 3,
-      "explanation_es": "The correct approach for ¿Por qué saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Why saga? addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 30000,
+      "explanation_es": "Idempotencia significa que el efecto final no cambia al repetir la operación. No basta con descartar duplicados a ciegas: hay que reconocer si el efecto ya se aplicó y no volver a aplicarlo.",
+      "explanation_en": "Idempotency means the final effect does not change when the operation is repeated. It is not enough to discard duplicates blindly: you must recognise whether the effect was already applied and not apply it again.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
+      "expected_time_ms": 20000,
       "tags": [
         "track05",
         "0508",
-        "¿por-qué-saga?",
-        "why-saga?"
+        "idempotencia",
+        "definicion"
       ]
     },
     {
-      "id": "q0508000045",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Sobre Compensación en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 5: About Compensation in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Compensación",
-        "Enfoque erróneo sobre Compensación",
-        "Aplicación inadecuada sobre Compensación",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Compensation",
-        "Wrong approach about Compensation",
-        "Inadequate application about Compensation",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Compensación addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Compensation addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 30000,
-      "tags": [
-        "track05",
-        "0508",
-        "compensación",
-        "compensation"
-      ]
-    },
-    {
-      "id": "q0508000046",
+      "id": "q05080012",
       "skill_id": "sk050802",
       "type": "mcq",
       "difficulty_tier": "easy",
-      "question_es": "Pregunta 6: Sobre Compensación en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 6: Question 6: About Compensation in distributed patterns, which statement is correct?",
+      "question_es": "¿Por qué aparece la necesidad de consumidores idempotentes en sistemas de mensajería?",
+      "question_en": "Why do messaging systems need idempotent consumers?",
       "options_es": [
-        "Enfoque erróneo sobre Compensación",
-        "Aproach correcta sobre Compensación",
-        "Aplicación inadecuada sobre Compensación",
-        "Confusión con patrones sincrónicos"
+        "Porque las colas no permiten reintentos.",
+        "Porque los mensajes siempre llegan exactamente una vez.",
+        "Porque la entrega es al menos una vez.",
+        "Porque los consumidores nunca fallan."
       ],
       "options_en": [
-        "Wrong approach about Compensation",
-        "Correct approach about Compensation",
-        "Inadequate application about Compensation",
-        "Confusion with synchronous patterns"
+        "Because queues do not allow retries.",
+        "Because messages always arrive exactly once.",
+        "Because delivery is usually at least once and retries can duplicate messages.",
+        "Because consumers never fail."
+      ],
+      "correct_index": 2,
+      "explanation_es": "La garantía habitual es al menos una vez: si el consumidor cae antes de confirmar, el broker reentrega. Esa reentrega es la que obliga a que el efecto sea idempotente; la entrega exactamente una vez es mucho más cara y no siempre está disponible.",
+      "explanation_en": "The usual guarantee is at least once: if the consumer crashes before acknowledging, the broker redelivers. That redelivery is what forces the effect to be idempotent; exactly-once delivery is much more expensive and not always available.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 3 (Manning, 2018) - https://microservices.io/patterns/communication-style/messaging.html - https://en.wikipedia.org/wiki/Idempotence",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "idempotencia",
+        "entrega"
+      ]
+    },
+    {
+      "id": "q05080013",
+      "skill_id": "sk050802",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Para qué sirve una clave de idempotencia en una API?",
+      "question_en": "What is an idempotency key used for in an API?",
+      "options_es": [
+        "Para cifrar el cuerpo de la petición.",
+        "Para que el servidor reconozca un reintento de la misma operación y no la ejecute dos veces.",
+        "Para ordenar las peticiones por prioridad.",
+        "Para sustituir la autenticación del usuario."
+      ],
+      "options_en": [
+        "To encrypt the request body.",
+        "So the server recognises a retry of the same operation and does not execute it twice.",
+        "To order requests by priority.",
+        "To replace user authentication."
       ],
       "correct_index": 1,
-      "explanation_es": "The correct approach for Compensación addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Compensation addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Software_quality",
+      "explanation_es": "El cliente envía una clave única por operación; si reintenta con la misma clave, el servidor devuelve el resultado anterior en lugar de crear otro efecto. Es la forma habitual de hacer idempotente un POST que crea un recurso.",
+      "explanation_en": "The client sends a unique key per operation; if it retries with the same key, the server returns the previous result instead of creating another effect. This is the usual way to make a resource-creating POST idempotent.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "compensación",
-        "compensation"
+        "idempotencia",
+        "clave"
       ]
     },
     {
-      "id": "q0508000047",
-      "skill_id": "sk050803",
+      "id": "q05080014",
+      "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 7: Sobre Compensación en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 7: Question 7: About Compensation in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué estructura mínima necesita un consumidor para deduplicar mensajes?",
+      "question_en": "What minimum structure does a consumer need to deduplicate messages?",
       "options_es": [
-        "Aplicación inadecuada sobre Compensación",
-        "Enfoque erróneo sobre Compensación",
-        "Aproach correcta sobre Compensación",
-        "Confusión con patrones sincrónicos"
+        "Un registro persistente de los identificadores ya procesados, con una restricción de unicidad.",
+        "Una lista en memoria que se pierde al reiniciar.",
+        "Un contador de mensajes recibidos.",
+        "Una copia del mensaje en el log de la aplicación."
       ],
       "options_en": [
-        "Inadequate application about Compensation",
-        "Wrong approach about Compensation",
-        "Correct approach about Compensation",
-        "Confusion with synchronous patterns"
+        "A persistent record of processed identifiers, with a uniqueness constraint.",
+        "An in-memory list that is lost on restart.",
+        "A counter of received messages.",
+        "A copy of the message in the application log."
       ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Compensación addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Compensation addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
+      "correct_index": 0,
+      "explanation_es": "La deduplicación tiene que sobrevivir a reinicios y a varias instancias. Una tabla o almacén persistente con el id del mensaje y una restricción única permite detectar el duplicado aunque el consumidor se reinicie.",
+      "explanation_en": "Deduplication must survive restarts and multiple instances. A persistent table or store with the message id and a unique constraint lets the duplicate be detected even after a consumer restart.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "compensación",
-        "compensation"
+        "idempotencia",
+        "deduplicacion"
       ]
     },
     {
-      "id": "q0508000048",
-      "skill_id": "sk050804",
+      "id": "q05080015",
+      "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 8: Sobre Compensación en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 8: Question 8: About Compensation in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "Dos instancias del consumidor reciben el mismo mensaje a la vez. ¿Qué evita el doble efecto?",
+      "question_en": "Two consumer instances receive the same message at the same time. What prevents the double effect?",
       "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Compensación",
-        "Aplicación inadecuada sobre Compensación",
-        "Aproach correcta sobre Compensación"
+        "Aumentar el número de consumidores.",
+        "Comprobar la existencia con una consulta y luego insertar sin transacción.",
+        "Confiar en que la cola nunca entrega duplicados.",
+        "Insertar el id en una tabla única dentro de la misma transacción."
       ],
       "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Compensation",
-        "Inadequate application about Compensation",
-        "Correct approach about Compensation"
+        "Increasing the number of consumers.",
+        "Checking existence with a query and then inserting without a transaction.",
+        "Trusting that the queue never delivers duplicates.",
+        "Inserting the identifier into a table with a unique constraint inside the same transaction as the effect."
       ],
       "correct_index": 3,
-      "explanation_es": "The correct approach for Compensación addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Compensation addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/List_of_system_quality_attributes",
+      "explanation_es": "Comprobar y luego insertar deja una ventana de carrera entre ambas instancias. La restricción única, dentro de la misma transacción que el efecto, hace que solo una gane y la otra falle de forma segura.",
+      "explanation_en": "Check-then-insert leaves a race window between both instances. The unique constraint, inside the same transaction as the effect, makes only one win and the other fail safely.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "compensación",
-        "compensation"
+        "idempotencia",
+        "concurrencia"
       ]
     },
     {
-      "id": "q0508000049",
-      "skill_id": "sk050801",
+      "id": "q05080016",
+      "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Sobre Orquestación vs coreografía en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 9: About Orchestration vs choreography in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué distingue una operación idempotente de una operación conmutativa?",
+      "question_en": "What distinguishes an idempotent operation from a commutative one?",
       "options_es": [
-        "Aproach correcta sobre Orquestación vs coreografía",
-        "Enfoque erróneo sobre Orquestación vs coreografía",
-        "Aplicación inadecuada sobre Orquestación vs coreografía",
-        "Confusión con patrones sincrónicos"
+        "La conmutatividad solo aplica a operaciones de lectura.",
+        "Son lo mismo en todos los casos.",
+        "La idempotencia repite el mismo efecto; la conmutatividad permite cambiar el orden sin alterar el resultado.",
+        "La idempotencia exige ordenar los mensajes."
       ],
       "options_en": [
-        "Correct approach about Orchestration vs choreography",
-        "Wrong approach about Orchestration vs choreography",
-        "Inadequate application about Orchestration vs choreography",
-        "Confusion with synchronous patterns"
+        "Commutativity only applies to read operations.",
+        "They are the same in every case.",
+        "Idempotency repeats the same effect; commutativity allows changing the order without altering the result.",
+        "Idempotency requires ordering messages."
       ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Orquestación vs coreografía addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Orchestration vs choreography addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/C4_model",
+      "correct_index": 2,
+      "explanation_es": "Idempotente significa que repetir no cambia el resultado; conmutativo, que el orden de dos operaciones no importa. Una operación puede ser idempotente y no conmutativa, o al revés; son propiedades distintas.",
+      "explanation_en": "Idempotent means repeating does not change the result; commutative means the order of two operations does not matter. An operation can be idempotent without being commutative, or vice versa; they are distinct properties.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 3 (Manning, 2018) - https://microservices.io/patterns/communication-style/messaging.html - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "orquestación-vs-coreografía",
-        "orchestration-vs-choreography"
+        "idempotencia",
+        "conmutatividad"
       ]
     },
     {
-      "id": "q0508000050",
+      "id": "q05080017",
       "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 10: Sobre Orquestación vs coreografía en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 10: Question 10: About Orchestration vs choreography in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué método HTTP se considera idempotente por definición?",
+      "question_en": "Which HTTP method is considered idempotent by definition?",
       "options_es": [
-        "Enfoque erróneo sobre Orquestación vs coreografía",
-        "Aproach correcta sobre Orquestación vs coreografía",
-        "Aplicación inadecuada sobre Orquestación vs coreografía",
-        "Confusión con patrones sincrónicos"
+        "POST, porque cada envío crea un recurso nuevo.",
+        "PUT, porque repetirlo deja el mismo estado.",
+        "PATCH, porque siempre incrementa un contador.",
+        "CONNECT, porque abre un túnel."
       ],
       "options_en": [
-        "Wrong approach about Orchestration vs choreography",
-        "Correct approach about Orchestration vs choreography",
-        "Inadequate application about Orchestration vs choreography",
-        "Confusion with synchronous patterns"
+        "POST, because each submission creates a new resource.",
+        "PUT, because repeating the same representation leaves the resource in the same state.",
+        "PATCH, because it always increments a counter.",
+        "CONNECT, because it opens a tunnel."
       ],
       "correct_index": 1,
-      "explanation_es": "The correct approach for Orquestación vs coreografía addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Orchestration vs choreography addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
+      "explanation_es": "PUT reemplaza el recurso con la representación enviada: repetirlo deja el mismo estado. POST no es idempotente por defecto porque cada llamada puede crear un recurso distinto; PATCH tampoco lo es si la operación es incremental.",
+      "explanation_en": "PUT replaces the resource with the submitted representation: repeating it leaves the same state. POST is not idempotent by default because each call can create a different resource; PATCH is not either if the operation is incremental.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "orquestación-vs-coreografía",
-        "orchestration-vs-choreography"
+        "idempotencia",
+        "http"
       ]
     },
     {
-      "id": "q0508000051",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 11: Sobre Orquestación vs coreografía en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 11: Question 11: About Orchestration vs choreography in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre Orquestación vs coreografía",
-        "Enfoque erróneo sobre Orquestación vs coreografía",
-        "Aproach correcta sobre Orquestación vs coreografía",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Orchestration vs choreography",
-        "Wrong approach about Orchestration vs choreography",
-        "Correct approach about Orchestration vs choreography",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Orquestación vs coreografía addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Orchestration vs choreography addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/C4_model",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "orquestación-vs-coreografía",
-        "orchestration-vs-choreography"
-      ]
-    },
-    {
-      "id": "q0508000052",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 12: Sobre Orquestación vs coreografía en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 12: Question 12: About Orchestration vs choreography in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Orquestación vs coreografía",
-        "Aplicación inadecuada sobre Orquestación vs coreografía",
-        "Aproach correcta sobre Orquestación vs coreografía"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Orchestration vs choreography",
-        "Inadequate application about Orchestration vs choreography",
-        "Correct approach about Orchestration vs choreography"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Orquestación vs coreografía addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Orchestration vs choreography addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/List_of_system_quality_attributes",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "orquestación-vs-coreografía",
-        "orchestration-vs-choreography"
-      ]
-    },
-    {
-      "id": "q0508000053",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Transacción pivote en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 13: About Pivot transaction in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Transacción pivote",
-        "Enfoque erróneo sobre Transacción pivote",
-        "Aplicación inadecuada sobre Transacción pivote",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Pivot transaction",
-        "Wrong approach about Pivot transaction",
-        "Inadequate application about Pivot transaction",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Transacción pivote addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Pivot transaction addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "transacción-pivote",
-        "pivot-transaction"
-      ]
-    },
-    {
-      "id": "q0508000054",
+      "id": "q05080018",
       "skill_id": "sk050802",
       "type": "mcq",
       "difficulty_tier": "medium",
-      "question_es": "Pregunta 14: Sobre Transacción pivote en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 14: Question 14: About Pivot transaction in distributed patterns, which statement is correct?",
+      "question_es": "Un consumidor cobra un pago y luego falla antes de confirmar el mensaje. ¿Qué diseño reduce el riesgo de cobrar dos veces?",
+      "question_en": "A consumer charges a payment and then fails before acknowledging the message. Which design reduces the risk of charging twice?",
       "options_es": [
-        "Enfoque erróneo sobre Transacción pivote",
-        "Aproach correcta sobre Transacción pivote",
-        "Aplicación inadecuada sobre Transacción pivote",
-        "Confusión con patrones sincrónicos"
+        "Registrar la clave del pago y el estado en la misma transacción que el cobro, y consultar ese registro en el reintento.",
+        "Confiar en que el broker no reentregará el mensaje.",
+        "Guardar el estado solo en memoria.",
+        "Enviar el cobro dos veces para asegurarse."
       ],
       "options_en": [
-        "Wrong approach about Pivot transaction",
-        "Correct approach about Pivot transaction",
-        "Inadequate application about Pivot transaction",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Transacción pivote addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Pivot transaction addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Architectural_decision",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "transacción-pivote",
-        "pivot-transaction"
-      ]
-    },
-    {
-      "id": "q0508000055",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 15: Sobre Transacción pivote en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 15: Question 15: About Pivot transaction in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre Transacción pivote",
-        "Enfoque erróneo sobre Transacción pivote",
-        "Aproach correcta sobre Transacción pivote",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Pivot transaction",
-        "Wrong approach about Pivot transaction",
-        "Correct approach about Pivot transaction",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Transacción pivote addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Pivot transaction addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Architectural_decision",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "transacción-pivote",
-        "pivot-transaction"
-      ]
-    },
-    {
-      "id": "q0508000056",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 16: Sobre Transacción pivote en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 16: Question 16: About Pivot transaction in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Transacción pivote",
-        "Aplicación inadecuada sobre Transacción pivote",
-        "Aproach correcta sobre Transacción pivote"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Pivot transaction",
-        "Inadequate application about Pivot transaction",
-        "Correct approach about Pivot transaction"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Transacción pivote addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Pivot transaction addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Architectural_decision",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "transacción-pivote",
-        "pivot-transaction"
-      ]
-    },
-    {
-      "id": "q0508000057",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Fallos y reintentos en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 17: About Failures and retries in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Fallos y reintentos",
-        "Enfoque erróneo sobre Fallos y reintentos",
-        "Aplicación inadecuada sobre Fallos y reintentos",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Failures and retries",
-        "Wrong approach about Failures and retries",
-        "Inadequate application about Failures and retries",
-        "Confusion with synchronous patterns"
+        "Recording the payment key and state in the same transaction as the charge, and checking that record on retry.",
+        "Trusting that the broker will not redeliver the message.",
+        "Keeping the state only in memory.",
+        "Sending the charge twice to be sure."
       ],
       "correct_index": 0,
-      "explanation_es": "The correct approach for Fallos y reintentos addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Failures and retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 45000,
+      "explanation_es": "El estado del cobro y la marca de idempotencia deben confirmarse juntos; si el proceso cae entre ambos, el reintento no sabe qué pasó. Al consultar el registro, el consumidor decide si debe cobrar o devolver el resultado ya guardado.",
+      "explanation_en": "The charge state and the idempotency mark must be committed together; if the process crashes between them, the retry does not know what happened. By checking the record, the consumer decides whether to charge or return the stored result.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
+      "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "fallos-y-reintentos",
-        "failures-and-retries"
+        "idempotencia",
+        "pagos"
       ]
     },
     {
-      "id": "q0508000058",
+      "id": "q05080019",
       "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 18: Sobre Fallos y reintentos en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 18: Question 18: About Failures and retries in distributed patterns, which statement is correct?",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué aporta el patrón inbox al consumidor?",
+      "question_en": "What does the inbox pattern contribute to a consumer?",
       "options_es": [
-        "Enfoque erróneo sobre Fallos y reintentos",
-        "Aproach correcta sobre Fallos y reintentos",
-        "Aplicación inadecuada sobre Fallos y reintentos",
-        "Confusión con patrones sincrónicos"
+        "Sustituir la cola de mensajes por una base de datos.",
+        "Acelerar la red entre el broker y el consumidor.",
+        "Registrar los mensajes recibidos en una tabla y procesarlos de forma transaccional para evitar duplicados.",
+        "Eliminar la necesidad de claves de idempotencia."
       ],
       "options_en": [
-        "Wrong approach about Failures and retries",
-        "Correct approach about Failures and retries",
-        "Inadequate application about Failures and retries",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Fallos y reintentos addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Failures and retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "fallos-y-reintentos",
-        "failures-and-retries"
-      ]
-    },
-    {
-      "id": "q0508000059",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 19: Sobre Fallos y reintentos en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 19: Question 19: About Failures and retries in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre Fallos y reintentos",
-        "Enfoque erróneo sobre Fallos y reintentos",
-        "Aproach correcta sobre Fallos y reintentos",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Failures and retries",
-        "Wrong approach about Failures and retries",
-        "Correct approach about Failures and retries",
-        "Confusion with synchronous patterns"
+        "Replacing the message queue with a database.",
+        "Speeding up the network between broker and consumer.",
+        "Recording received messages in a table and processing them transactionally to avoid duplicates.",
+        "Eliminating the need for idempotency keys."
       ],
       "correct_index": 2,
-      "explanation_es": "The correct approach for Fallos y reintentos addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Failures and retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/List_of_system_quality_attributes",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "fallos-y-reintentos",
-        "failures-and-retries"
-      ]
-    },
-    {
-      "id": "q0508000060",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 20: Sobre Fallos y reintentos en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 20: Question 20: About Failures and retries in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Fallos y reintentos",
-        "Aplicación inadecuada sobre Fallos y reintentos",
-        "Aproach correcta sobre Fallos y reintentos"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Failures and retries",
-        "Inadequate application about Failures and retries",
-        "Correct approach about Failures and retries"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Fallos y reintentos addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Failures and retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "fallos-y-reintentos",
-        "failures-and-retries"
-      ]
-    },
-    {
-      "id": "q0508000061",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Saga log persistente en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 21: About Saga log in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Saga log persistente",
-        "Enfoque erróneo sobre Saga log persistente",
-        "Aplicación inadecuada sobre Saga log persistente",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Saga log",
-        "Wrong approach about Saga log",
-        "Inadequate application about Saga log",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Saga log persistente addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Saga log addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/List_of_system_quality_attributes",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "saga-log-persistente",
-        "saga-log"
-      ]
-    },
-    {
-      "id": "q0508000062",
-      "skill_id": "sk050802",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 22: Sobre Saga log persistente en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 22: Question 22: About Saga log in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Enfoque erróneo sobre Saga log persistente",
-        "Aproach correcta sobre Saga log persistente",
-        "Aplicación inadecuada sobre Saga log persistente",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Wrong approach about Saga log",
-        "Correct approach about Saga log",
-        "Inadequate application about Saga log",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Saga log persistente addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Saga log addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "saga-log-persistente",
-        "saga-log"
-      ]
-    },
-    {
-      "id": "q0508000063",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 23: Sobre Saga log persistente en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 23: Question 23: About Saga log in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre Saga log persistente",
-        "Enfoque erróneo sobre Saga log persistente",
-        "Aproach correcta sobre Saga log persistente",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Saga log",
-        "Wrong approach about Saga log",
-        "Correct approach about Saga log",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Saga log persistente addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Saga log addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "saga-log-persistente",
-        "saga-log"
-      ]
-    },
-    {
-      "id": "q0508000064",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 24: Sobre Saga log persistente en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 24: Question 24: About Saga log in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Saga log persistente",
-        "Aplicación inadecuada sobre Saga log persistente",
-        "Aproach correcta sobre Saga log persistente"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Saga log",
-        "Inadequate application about Saga log",
-        "Correct approach about Saga log"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Saga log persistente addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Saga log addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "saga-log-persistente",
-        "saga-log"
-      ]
-    },
-    {
-      "id": "q0508000065",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Anomalías de aislamiento en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 25: About Isolation anomalies in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Anomalías de aislamiento",
-        "Enfoque erróneo sobre Anomalías de aislamiento",
-        "Aplicación inadecuada sobre Anomalías de aislamiento",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Isolation anomalies",
-        "Wrong approach about Isolation anomalies",
-        "Inadequate application about Isolation anomalies",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Anomalías de aislamiento addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Isolation anomalies addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "anomalías-de-aislamiento",
-        "isolation-anomalies"
-      ]
-    },
-    {
-      "id": "q0508000066",
-      "skill_id": "sk050802",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 26: Sobre Anomalías de aislamiento en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 26: Question 26: About Isolation anomalies in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Enfoque erróneo sobre Anomalías de aislamiento",
-        "Aproach correcta sobre Anomalías de aislamiento",
-        "Aplicación inadecuada sobre Anomalías de aislamiento",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Wrong approach about Isolation anomalies",
-        "Correct approach about Isolation anomalies",
-        "Inadequate application about Isolation anomalies",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Anomalías de aislamiento addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Isolation anomalies addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "anomalías-de-aislamiento",
-        "isolation-anomalies"
-      ]
-    },
-    {
-      "id": "q0508000067",
-      "skill_id": "sk050803",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 27: Sobre Anomalías de aislamiento en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 27: Question 27: About Isolation anomalies in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aplicación inadecuada sobre Anomalías de aislamiento",
-        "Enfoque erróneo sobre Anomalías de aislamiento",
-        "Aproach correcta sobre Anomalías de aislamiento",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Inadequate application about Isolation anomalies",
-        "Wrong approach about Isolation anomalies",
-        "Correct approach about Isolation anomalies",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Anomalías de aislamiento addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Isolation anomalies addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/C4_model",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "anomalías-de-aislamiento",
-        "isolation-anomalies"
-      ]
-    },
-    {
-      "id": "q0508000068",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 28: Sobre Anomalías de aislamiento en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 28: Question 28: About Isolation anomalies in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Anomalías de aislamiento",
-        "Aplicación inadecuada sobre Anomalías de aislamiento",
-        "Aproach correcta sobre Anomalías de aislamiento"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Isolation anomalies",
-        "Inadequate application about Isolation anomalies",
-        "Correct approach about Isolation anomalies"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Anomalías de aislamiento addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Isolation anomalies addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0508",
-        "anomalías-de-aislamiento",
-        "isolation-anomalies"
-      ]
-    },
-    {
-      "id": "q0508000069",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Idempotencia en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 29: About Idempotency in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Idempotencia",
-        "Enfoque erróneo sobre Idempotencia",
-        "Aplicación inadecuada sobre Idempotencia",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Idempotency",
-        "Wrong approach about Idempotency",
-        "Inadequate application about Idempotency",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 0,
-      "explanation_es": "The correct approach for Idempotencia addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Idempotency addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
+      "explanation_es": "El inbox guarda el mensaje recibido y lo marca como procesado en la misma transacción que el efecto de negocio. Así, un reintento encuentra la marca y no vuelve a aplicar el efecto; no sustituye a la cola ni elimina la clave, la hace persistente.",
+      "explanation_en": "The inbox stores the received message and marks it as processed in the same transaction as the business effect. A retry then finds the mark and does not apply the effect again; it does not replace the queue or remove the key, it makes it persistent.",
+      "source": "Richardson, C. - Microservices Patterns, cap. 3 (Manning, 2018) - https://microservices.io/patterns/communication-style/messaging.html - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0508",
         "idempotencia",
-        "idempotency"
+        "inbox"
       ]
     },
     {
-      "id": "q0508000070",
+      "id": "q05080020",
       "skill_id": "sk050802",
       "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 30: Sobre Idempotencia en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 30: Question 30: About Idempotency in distributed patterns, which statement is correct?",
+      "difficulty_tier": "hard",
+      "question_es": "Una cola reintenta un mensaje porque el consumidor tardó en confirmar, pero el efecto ya se aplicó. ¿Cuál es la respuesta correcta?",
+      "question_en": "A queue retries a message because the consumer was slow to acknowledge, but the effect was already applied. What is the correct response?",
       "options_es": [
-        "Enfoque erróneo sobre Idempotencia",
-        "Aproach correcta sobre Idempotencia",
-        "Aplicación inadecuada sobre Idempotencia",
-        "Confusión con patrones sincrónicos"
+        "Borrar el registro de la clave para empezar de cero.",
+        "Repetir el efecto para que el reintento no se pierda.",
+        "Desactivar los reintentos de la cola para siempre.",
+        "Aceptar la reentrega y descartarla al detectar que la clave ya está registrada, sin repetir el efecto."
       ],
       "options_en": [
-        "Wrong approach about Idempotency",
-        "Correct approach about Idempotency",
-        "Inadequate application about Idempotency",
-        "Confusion with synchronous patterns"
+        "Delete the key record to start from scratch.",
+        "Repeat the effect so the retry is not lost.",
+        "Disable queue retries forever.",
+        "Accept the redelivery and discard it upon detecting that the key is already recorded, without repeating the effect."
       ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Idempotencia addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Idempotency addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+      "correct_index": 3,
+      "explanation_es": "La reentrega es normal, no un error. El consumidor idempotente la reconoce por la clave, confirma el mensaje y no repite el efecto; borrar el registro o desactivar reintentos rompe la garantía de entrega.",
+      "explanation_en": "Redelivery is normal, not an error. The idempotent consumer recognises it by the key, acknowledges the message and does not repeat the effect; deleting the record or disabling retries breaks the delivery guarantee.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer - https://en.wikipedia.org/wiki/Idempotence",
       "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0508",
         "idempotencia",
-        "idempotency"
+        "reintentos"
       ]
     },
     {
-      "id": "q0508000071",
+      "id": "q05080021",
       "skill_id": "sk050803",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 31: Sobre Idempotencia en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 31: Question 31: About Idempotency in distributed patterns, which statement is correct?",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es el patrón Backend for Frontend (BFF)?",
+      "question_en": "What is the Backend for Frontend (BFF) pattern?",
       "options_es": [
-        "Aplicación inadecuada sobre Idempotencia",
-        "Enfoque erróneo sobre Idempotencia",
-        "Aproach correcta sobre Idempotencia",
-        "Confusión con patrones sincrónicos"
+        "Un backend específico para un tipo de cliente que adapta y agrega las respuestas de los servicios internos.",
+        "Una base de datos compartida por todos los clientes.",
+        "Un servidor de correo para notificaciones.",
+        "Un balanceador de carga de capa 4."
       ],
       "options_en": [
-        "Inadequate application about Idempotency",
-        "Wrong approach about Idempotency",
-        "Correct approach about Idempotency",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Idempotencia addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Idempotency addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0508",
-        "idempotencia",
-        "idempotency"
-      ]
-    },
-    {
-      "id": "q0508000072",
-      "skill_id": "sk050804",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 32: Sobre Idempotencia en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 32: Question 32: About Idempotency in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Idempotencia",
-        "Aplicación inadecuada sobre Idempotencia",
-        "Aproach correcta sobre Idempotencia"
-      ],
-      "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Idempotency",
-        "Inadequate application about Idempotency",
-        "Correct approach about Idempotency"
-      ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Idempotencia addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Idempotency addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0508",
-        "idempotencia",
-        "idempotency"
-      ]
-    },
-    {
-      "id": "q0508000073",
-      "skill_id": "sk050801",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Sobre Inbox/outbox en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 33: About Inbox/outbox in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Aproach correcta sobre Inbox/outbox",
-        "Enfoque erróneo sobre Inbox/outbox",
-        "Aplicación inadecuada sobre Inbox/outbox",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Correct approach about Inbox/outbox",
-        "Wrong approach about Inbox/outbox",
-        "Inadequate application about Inbox/outbox",
-        "Confusion with synchronous patterns"
+        "A backend specific to one client type that adapts and aggregates responses from internal services.",
+        "A database shared by all clients.",
+        "A mail server for notifications.",
+        "A layer-4 load balancer."
       ],
       "correct_index": 0,
-      "explanation_es": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 65000,
+      "explanation_es": "El BFF es una capa de adaptación por cliente: recibe la petición del móvil o de la web, llama a los servicios necesarios y devuelve la forma que ese cliente necesita. No es una base de datos, un servidor de correo ni un balanceador.",
+      "explanation_en": "The BFF is a per-client adaptation layer: it receives the mobile or web request, calls the necessary services and returns the shape that client needs. It is not a database, a mail server or a load balancer.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 20000,
       "tags": [
         "track05",
         "0508",
-        "inbox/outbox",
-        "inbox/outbox"
+        "bff",
+        "definicion"
       ]
     },
     {
-      "id": "q0508000074",
-      "skill_id": "sk050802",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 34: Sobre Inbox/outbox en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 34: Question 34: About Inbox/outbox in distributed patterns, which statement is correct?",
-      "options_es": [
-        "Enfoque erróneo sobre Inbox/outbox",
-        "Aproach correcta sobre Inbox/outbox",
-        "Aplicación inadecuada sobre Inbox/outbox",
-        "Confusión con patrones sincrónicos"
-      ],
-      "options_en": [
-        "Wrong approach about Inbox/outbox",
-        "Correct approach about Inbox/outbox",
-        "Inadequate application about Inbox/outbox",
-        "Confusion with synchronous patterns"
-      ],
-      "correct_index": 1,
-      "explanation_es": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/ambassador",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0508",
-        "inbox/outbox",
-        "inbox/outbox"
-      ]
-    },
-    {
-      "id": "q0508000075",
+      "id": "q05080022",
       "skill_id": "sk050803",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 35: Sobre Inbox/outbox en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 35: Question 35: About Inbox/outbox in distributed patterns, which statement is correct?",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué problema resuelve un BFF?",
+      "question_en": "What problem does a BFF solve?",
       "options_es": [
-        "Aplicación inadecuada sobre Inbox/outbox",
-        "Enfoque erróneo sobre Inbox/outbox",
-        "Aproach correcta sobre Inbox/outbox",
-        "Confusión con patrones sincrónicos"
+        "Eliminar la necesidad de autenticación.",
+        "Evitar que cada cliente conozca y combine los servicios internos.",
+        "Sustituir la base de datos por un caché compartido entre los servicios.",
+        "Compilar el frontend en el servidor."
       ],
       "options_en": [
-        "Inadequate application about Inbox/outbox",
-        "Wrong approach about Inbox/outbox",
-        "Correct approach about Inbox/outbox",
-        "Confusion with synchronous patterns"
+        "Removing the need for authentication.",
+        "Preventing every client from having to know and combine all internal services.",
+        "Replacing the database with a cache.",
+        "Compiling the frontend on the server."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Sin BFF, cada cliente repite la lógica de llamadas, composición y adaptación, y queda acoplado a los servicios internos. El BFF concentra esa adaptación en un punto por cliente; no elimina la autenticación ni sustituye la base de datos.",
+      "explanation_en": "Without a BFF, every client repeats the logic of calling, composing and adapting, and becomes coupled to internal services. The BFF concentrates that adaptation in one point per client; it does not remove authentication or replace the database.",
+      "source": "Newman, S. - Pattern: Backends For Frontends - https://samnewman.io/patterns/architectural/bff/ - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "bff",
+        "problema"
+      ]
+    },
+    {
+      "id": "q05080023",
+      "skill_id": "sk050803",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cuántos BFF suelen existir en una arquitectura con web y móvil?",
+      "question_en": "How many BFFs usually exist in an architecture with web and mobile?",
+      "options_es": [
+        "Uno por cada desarrollador del equipo.",
+        "Uno solo para todos los clientes, siempre.",
+        "Uno por tipo de cliente.",
+        "Ninguno; el BFF es solo un concepto teórico."
+      ],
+      "options_en": [
+        "One per developer on the team.",
+        "Only one for all clients, always.",
+        "One per client type, because each has different needs.",
+        "None; the BFF is only a theoretical concept."
       ],
       "correct_index": 2,
-      "explanation_es": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 65000,
+      "explanation_es": "La gracia del patrón es separar las necesidades de cada experiencia: la web suele querer más detalle y el móvil respuestas pequeñas. Un único BFF para todos vuelve al problema del API genérico; uno por desarrollador no tiene sentido.",
+      "explanation_en": "The point of the pattern is to separate the needs of each experience: web usually wants more detail and mobile wants smaller responses. A single BFF for all returns to the generic-API problem; one per developer makes no sense.",
+      "source": "Newman, S. - Pattern: Backends For Frontends - https://samnewman.io/patterns/architectural/bff/ - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 20000,
       "tags": [
         "track05",
         "0508",
-        "inbox/outbox",
-        "inbox/outbox"
+        "bff",
+        "clientes"
       ]
     },
     {
-      "id": "q0508000076",
-      "skill_id": "sk050804",
+      "id": "q05080024",
+      "skill_id": "sk050803",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 36: Sobre Inbox/outbox en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 36: Question 36: About Inbox/outbox in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué hace un BFF cuando una pantalla necesita datos de tres servicios?",
+      "question_en": "What does a BFF do when a screen needs data from three services?",
       "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Inbox/outbox",
-        "Aplicación inadecuada sobre Inbox/outbox",
-        "Aproach correcta sobre Inbox/outbox"
+        "Elimina los servicios que no responden.",
+        "Obliga al cliente a hacer las tres llamadas por separado y a combinarlas.",
+        "Copia los datos en el frontend al compilar.",
+        "Llama a los servicios y compone una respuesta adaptada a esa pantalla."
       ],
       "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Inbox/outbox",
-        "Inadequate application about Inbox/outbox",
-        "Correct approach about Inbox/outbox"
+        "Deletes the services that do not respond.",
+        "Forces the client to make the three calls separately.",
+        "Copies the data into the frontend at build time.",
+        "It calls the services and composes a response tailored to that screen."
       ],
       "correct_index": 3,
-      "explanation_es": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Inbox/outbox addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 65000,
+      "explanation_es": "Una de las funciones centrales del BFF es la agregación: hace las llamadas internas, combina los resultados y devuelve una sola respuesta con la forma que la pantalla espera. Así el cliente no encadena llamadas ni conoce los servicios internos.",
+      "explanation_en": "One of the BFF's central jobs is aggregation: it makes the internal calls, combines the results and returns a single response shaped for the screen. The client then does not chain calls or know the internal services.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "inbox/outbox",
-        "inbox/outbox"
+        "bff",
+        "agregacion"
       ]
     },
     {
-      "id": "q0508000077",
-      "skill_id": "sk050801",
+      "id": "q05080025",
+      "skill_id": "sk050803",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Sobre Reintentos seguros en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 37: About Safe retries in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué diferencia hay entre un BFF y un API gateway?",
+      "question_en": "What is the difference between a BFF and an API gateway?",
       "options_es": [
-        "Aproach correcta sobre Reintentos seguros",
-        "Enfoque erróneo sobre Reintentos seguros",
-        "Aplicación inadecuada sobre Reintentos seguros",
-        "Confusión con patrones sincrónicos"
+        "El gateway se ocupa de preocupaciones transversales de tráfico; el BFF se ocupa de la experiencia y composición de un cliente concreto.",
+        "Son exactamente el mismo componente con distinto nombre.",
+        "El BFF solo enruta paquetes de red.",
+        "El gateway solo existe en aplicaciones móviles."
       ],
       "options_en": [
-        "Correct approach about Safe retries",
-        "Wrong approach about Safe retries",
-        "Inadequate application about Safe retries",
-        "Confusion with synchronous patterns"
+        "The gateway handles cross-cutting traffic concerns; the BFF handles the experience and composition for one specific client.",
+        "They are exactly the same component with different names.",
+        "The BFF only routes network packets.",
+        "The gateway only exists in mobile applications."
       ],
       "correct_index": 0,
-      "explanation_es": "The correct approach for Reintentos seguros addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Safe retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
-      "expected_time_ms": 65000,
+      "explanation_es": "El gateway es infraestructura compartida: enrutado, límites de tasa, TLS, autenticación básica. El BFF es lógica de producto por cliente: qué datos, en qué forma y con qué agregación. Pueden coexistir, pero no son lo mismo.",
+      "explanation_en": "The gateway is shared infrastructure: routing, rate limits, TLS, basic authentication. The BFF is per-client product logic: which data, in what shape and with what aggregation. They can coexist, but they are not the same.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "reintentos-seguros",
-        "safe-retries"
+        "bff",
+        "gateway"
       ]
     },
     {
-      "id": "q0508000078",
-      "skill_id": "sk050802",
+      "id": "q05080026",
+      "skill_id": "sk050803",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 38: Sobre Reintentos seguros en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 38: Question 38: About Safe retries in distributed patterns, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué modelo de propiedad encaja mejor con un BFF?",
+      "question_en": "Which ownership model fits a BFF best?",
       "options_es": [
-        "Enfoque erróneo sobre Reintentos seguros",
-        "Aproach correcta sobre Reintentos seguros",
-        "Aplicación inadecuada sobre Reintentos seguros",
-        "Confusión con patrones sincrónicos"
+        "Un equipo central es dueño de todos los BFF y nunca habla con los clientes.",
+        "El equipo del cliente es dueño del BFF y lo evoluciona con la interfaz.",
+        "Cada BFF lo mantiene el proveedor cloud.",
+        "El BFF no necesita dueño."
       ],
       "options_en": [
-        "Wrong approach about Safe retries",
-        "Correct approach about Safe retries",
-        "Inadequate application about Safe retries",
-        "Confusion with synchronous patterns"
+        "A central team owns all BFFs and never talks to clients.",
+        "The client team owns the BFF and evolves it with the interface.",
+        "Each BFF is maintained by the cloud provider.",
+        "The BFF does not need an owner."
       ],
       "correct_index": 1,
-      "explanation_es": "The correct approach for Reintentos seguros addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Safe retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Software_quality",
-      "expected_time_ms": 65000,
+      "explanation_es": "Si el BFF existe para adaptar la experiencia, quien conoce esa experiencia debe poder cambiarlo. Un equipo central para todos los BFF reproduce el cuello de botella que el patrón intenta evitar.",
+      "explanation_en": "If the BFF exists to adapt the experience, whoever knows that experience must be able to change it. A central team for all BFFs recreates the bottleneck the pattern tries to avoid.",
+      "source": "Newman, S. - Pattern: Backends For Frontends - https://samnewman.io/patterns/architectural/bff/ - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0508",
-        "reintentos-seguros",
-        "safe-retries"
+        "bff",
+        "equipos"
       ]
     },
     {
-      "id": "q0508000079",
+      "id": "q05080027",
+      "skill_id": "sk050803",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Dónde suele terminar la autenticación en una arquitectura con BFF?",
+      "question_en": "Where does authentication usually end in a BFF architecture?",
+      "options_es": [
+        "En cada servicio interno, que confía en cualquier petición.",
+        "En el navegador, que guarda las credenciales de todos los servicios internos de la plataforma.",
+        "En el BFF, que valida la sesión y llama a los servicios con credenciales adecuadas.",
+        "En la base de datos, que valida las contraseñas."
+      ],
+      "options_en": [
+        "In each internal service, which trusts any request.",
+        "In the browser, which stores the internal services' credentials.",
+        "At the BFF, which validates the session and calls the services with appropriate credentials.",
+        "In the database, which validates passwords."
+      ],
+      "correct_index": 2,
+      "explanation_es": "El BFF es un bonito lugar para terminar la sesión del usuario y emitir llamadas internas con el token o la identidad adecuada. Guardar credenciales internas en el navegador o confiar en cualquier petición rompe el modelo de seguridad.",
+      "explanation_en": "The BFF is a good place to terminate the user session and issue internal calls with the right token or identity. Storing internal credentials in the browser or trusting any request breaks the security model.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "bff",
+        "autenticacion"
+      ]
+    },
+    {
+      "id": "q05080028",
       "skill_id": "sk050803",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 39: Sobre Reintentos seguros en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 39: Question 39: About Safe retries in distributed patterns, which statement is correct?",
+      "question_es": "¿Puede GraphQL actuar como BFF?",
+      "question_en": "Can GraphQL act as a BFF?",
       "options_es": [
-        "Aplicación inadecuada sobre Reintentos seguros",
-        "Enfoque erróneo sobre Reintentos seguros",
-        "Aproach correcta sobre Reintentos seguros",
-        "Confusión con patrones sincrónicos"
+        "GraphQL y BFF son incompatibles por definición.",
+        "No: GraphQL solo funciona como base de datos.",
+        "Solo si se usa desde un servidor FTP.",
+        "Sí: puede exponer un esquema adaptado al cliente y resolver los datos desde varios servicios."
       ],
       "options_en": [
-        "Inadequate application about Safe retries",
-        "Wrong approach about Safe retries",
-        "Correct approach about Safe retries",
-        "Confusion with synchronous patterns"
+        "GraphQL and BFF are incompatible by definition.",
+        "No: GraphQL only works as a database.",
+        "Only if it is used from an FTP server.",
+        "Yes: it can expose a client-tailored schema and resolve data from several services."
       ],
-      "correct_index": 2,
-      "explanation_es": "The correct approach for Reintentos seguros addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Safe retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/C4_model",
-      "expected_time_ms": 65000,
+      "correct_index": 3,
+      "explanation_es": "GraphQL encaja bien como BFF porque el esquema puede modelar lo que el cliente necesita y los resolvers agregan datos de varios servicios. Sigue siendo una capa de adaptación; no sustituye a la base de datos ni es incompatible con el patrón.",
+      "explanation_en": "GraphQL fits well as a BFF because the schema can model what the client needs and resolvers aggregate data from several services. It is still an adaptation layer; it does not replace the database or conflict with the pattern.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0508",
-        "reintentos-seguros",
-        "safe-retries"
+        "bff",
+        "graphql"
       ]
     },
     {
-      "id": "q0508000080",
-      "skill_id": "sk050804",
+      "id": "q05080029",
+      "skill_id": "sk050803",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 40: Sobre Reintentos seguros en patrones distribuidos, cuál afirmación es correcta?",
-      "question_en": "Question 40: Question 40: About Safe retries in distributed patterns, which statement is correct?",
+      "question_es": "Dos BFF para web y móvil duplican la lógica de negocio. ¿Cuál es la respuesta más razonable?",
+      "question_en": "Two BFFs for web and mobile duplicate business logic. What is the most reasonable response?",
       "options_es": [
-        "Confusión con patrones sincrónicos",
-        "Enfoque erróneo sobre Reintentos seguros",
-        "Aplicación inadecuada sobre Reintentos seguros",
-        "Aproach correcta sobre Reintentos seguros"
+        "Duplicar toda la lógica en ambos BFF para que sean independientes.",
+        "Dejar la lógica compartida en los servicios.",
+        "Eliminar uno de los BFF y forzar al otro cliente a usarlo.",
+        "Mover la lógica a la base de datos."
       ],
       "options_en": [
-        "Confusion with synchronous patterns",
-        "Wrong approach about Safe retries",
-        "Inadequate application about Safe retries",
-        "Correct approach about Safe retries"
+        "Duplicate all logic in both BFFs so they stay independent.",
+        "Keep shared logic in the services and leave only client-specific composition in each BFF.",
+        "Remove one BFF and force the other client to use it.",
+        "Move the logic into the database."
       ],
-      "correct_index": 3,
-      "explanation_es": "The correct approach for Reintentos seguros addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect aspect",
-      "explanation_en": "The correct approach for Safe retries addresses the distributed pattern properly. Distractors fail by misapplying or confusing with other pattern(s). factor factor factor factor factor factor factor factor factor factor",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
-      "expected_time_ms": 65000,
+      "correct_index": 1,
+      "explanation_es": "El BFF debe adaptar, no convertirse en el segundo dueño del dominio. La lógica compartida vive en los servicios; el BFF compone y transforma. Duplicarla o centralizarla en un BFF para todos vuelve a acoplar a los clientes.",
+      "explanation_en": "The BFF should adapt, not become the domain's second owner. Shared logic lives in the services; the BFF composes and transforms. Duplicating it or centralising it in one BFF for all re-couples the clients.",
+      "source": "Newman, S. - Pattern: Backends For Frontends - https://samnewman.io/patterns/architectural/bff/ - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0508",
-        "reintentos-seguros",
-        "safe-retries"
+        "bff",
+        "duplicacion"
+      ]
+    },
+    {
+      "id": "q05080030",
+      "skill_id": "sk050803",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "El equipo móvil necesita una respuesta más pequeña y el equipo web necesita más detalle. ¿Qué diseño conviene?",
+      "question_en": "The mobile team needs a smaller response and the web team needs more detail. Which design fits?",
+      "options_es": [
+        "Que cada cliente consulte directamente todas las bases de datos.",
+        "Un único endpoint que devuelva todos los campos a ambos clientes.",
+        "Un BFF por cliente que adapte forma y tamaño de los datos.",
+        "Duplicar los servicios internos para cada cliente."
+      ],
+      "options_en": [
+        "Letting each client query all databases directly.",
+        "A single endpoint that returns every field to both clients.",
+        "One BFF per client that adapts the size and shape of the data, backed by stable internal services.",
+        "Duplicating the internal services for each client."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las necesidades de forma y tamaño son distintas; un BFF por cliente las resuelve sin contaminar el contrato interno. Un endpoint único con todos los campos castiga al móvil y expone datos de más; duplicar servicios multiplica el mantenimiento.",
+      "explanation_en": "Shape and size needs differ; one BFF per client solves them without polluting the internal contract. A single endpoint with every field punishes mobile and over-exposes data; duplicating services multiplies maintenance.",
+      "source": "Azure Architecture Center - Backends for frontends - https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends - https://en.wikipedia.org/wiki/Microservices",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "bff",
+        "escenario"
+      ]
+    },
+    {
+      "id": "q05080031",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es el patrón Sidecar?",
+      "question_en": "What is the Sidecar pattern?",
+      "options_es": [
+        "Ejecutar la aplicación en varios servidores a la vez.",
+        "Desplegar un proceso auxiliar junto a la aplicación para aportar capacidades transversales sin cambiar su código.",
+        "Guardar una copia de la base de datos en otro continente.",
+        "Dividir la aplicación en módulos de código."
+      ],
+      "options_en": [
+        "Running the application on several servers at once.",
+        "Deploying a helper process next to the application to provide cross-cutting capabilities without changing its code.",
+        "Storing a database copy on another continent.",
+        "Splitting the application into code modules."
+      ],
+      "correct_index": 1,
+      "explanation_es": "El sidecar acompaña a la aplicación en la misma unidad de despliegue y se ocupa de tareas como TLS, métricas o logs. La aplicación sigue centrada en su negocio y no necesita recompilarse para cambiar esas capacidades.",
+      "explanation_en": "The sidecar accompanies the application in the same deployment unit and handles tasks such as TLS, metrics or logs. The application stays focused on its business and does not need recompiling to change those capabilities.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "definicion"
+      ]
+    },
+    {
+      "id": "q05080032",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es el patrón Ambassador?",
+      "question_en": "What is the Ambassador pattern?",
+      "options_es": [
+        "Un proxy para las llamadas a servicios externos.",
+        "Un servicio que sustituye a la base de datos principal.",
+        "Una herramienta de compilación del frontend.",
+        "Un formato de serialización de mensajes."
+      ],
+      "options_en": [
+        "A proxy placed between the application and external services to manage communication.",
+        "A service that replaces the main database.",
+        "A frontend build tool.",
+        "A message serialization format."
+      ],
+      "correct_index": 0,
+      "explanation_es": "El ambassador es un caso especial de sidecar orientado a las llamadas salientes: centraliza descubrimiento, reintentos, TLS o facturación de servicios externos. No sustituye la base de datos ni compila el frontend.",
+      "explanation_en": "The ambassador is a special case of sidecar aimed at outbound calls: it centralises discovery, retries, TLS or billing for external services. It does not replace the database or compile the frontend.",
+      "source": "Azure Architecture Center - Ambassador pattern - https://learn.microsoft.com/azure/architecture/patterns/ambassador - https://en.wikipedia.org/wiki/Proxy_server",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0508",
+        "ambassador",
+        "definicion"
+      ]
+    },
+    {
+      "id": "q05080033",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué ventaja tiene un sidecar frente a una biblioteca embebida?",
+      "question_en": "What advantage does a sidecar have over an embedded library?",
+      "options_es": [
+        "Elimina la necesidad de comunicarse por red.",
+        "Siempre consume menos memoria que una biblioteca.",
+        "No necesita configuración ni observabilidad.",
+        "Se puede actualizar y configurar sin recompilar ni desplegar la aplicación, y aislar el lenguaje."
+      ],
+      "options_en": [
+        "It removes the need to communicate over the network.",
+        "It always consumes less memory than a library.",
+        "It needs no configuration or observability.",
+        "It can be updated and configured without recompiling or redeploying the application, and it isolates the language."
+      ],
+      "correct_index": 3,
+      "explanation_es": "El sidecar se despliega y actualiza por separado de la aplicación, y funciona igual con servicios escritos en lenguajes distintos. A cambio consume recursos y añade un salto de red; no es gratis ni elimina la comunicación.",
+      "explanation_en": "The sidecar is deployed and updated separately from the application, and works the same with services written in different languages. In exchange it consumes resources and adds a network hop; it is not free and does not remove communication.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "biblioteca"
+      ]
+    },
+    {
+      "id": "q05080034",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué preocupaciones son típicas de un sidecar?",
+      "question_en": "Which concerns are typical of a sidecar?",
+      "options_es": [
+        "El diseño de la interfaz de usuario.",
+        "La lógica de negocio del dominio.",
+        "TLS, métricas, trazas y reintentos.",
+        "La facturación de los clientes."
+      ],
+      "options_en": [
+        "The user interface design.",
+        "The domain business logic.",
+        "TLS, request logging, metrics and retries.",
+        "Customer billing."
+      ],
+      "correct_index": 2,
+      "explanation_es": "El sidecar se ocupa de preocupaciones transversales de comunicación y operación: cifrado, telemetría, reintentos, límites. La lógica de negocio y la interfaz deben quedarse en la aplicación, no en el proceso auxiliar.",
+      "explanation_en": "The sidecar handles cross-cutting communication and operational concerns: encryption, telemetry, retries, limits. Business logic and the interface should stay in the application, not in the helper process.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "transversal"
+      ]
+    },
+    {
+      "id": "q05080035",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Cómo se despliega normalmente un sidecar?",
+      "question_en": "How is a sidecar normally deployed?",
+      "options_es": [
+        "En un centro de datos distinto al de la aplicación.",
+        "En el mismo pod que la aplicación.",
+        "Como un proceso que solo se inicia manualmente.",
+        "En la base de datos, como un procedimiento almacenado."
+      ],
+      "options_en": [
+        "In a different data centre from the application.",
+        "In the same pod or deployment unit as the application, sharing its life cycle and local network.",
+        "As a process that is only started manually.",
+        "In the database, as a stored procedure."
+      ],
+      "correct_index": 1,
+      "explanation_es": "El sidecar comparte la unidad de despliegue para poder hablar con la aplicación por localhost y nacer y morir con ella. Si vive en otro centro de datos o se arranca a mano, pierde la principal ventaja del patrón.",
+      "explanation_en": "The sidecar shares the deployment unit so it can talk to the application over localhost and be born and die with it. If it lives in another data centre or is started by hand, it loses the pattern's main advantage.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "despliegue"
+      ]
+    },
+    {
+      "id": "q05080036",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué papel tienen los sidecars en una service mesh?",
+      "question_en": "What role do sidecars play in a service mesh?",
+      "options_es": [
+        "Interceptar el tráfico de cada pod para aplicar políticas, telemetría y cifrado sin tocar la aplicación.",
+        "Sustituir a Kubernetes como orquestador.",
+        "Almacenar los datos de la aplicación.",
+        "Compilar el código de los servicios."
+      ],
+      "options_en": [
+        "Intercepting each pod's traffic to apply policies, telemetry and encryption without touching the application.",
+        "Replacing Kubernetes as the orchestrator.",
+        "Storing the application's data.",
+        "Compiling the services' code."
+      ],
+      "correct_index": 0,
+      "explanation_es": "En una service mesh, el sidecar de cada pod intercepta el tráfico y aplica mTLS, políticas, métricas y trazas de forma uniforme. Kubernetes sigue orquestando; el sidecar no guarda los datos ni compila nada.",
+      "explanation_en": "In a service mesh, each pod's sidecar intercepts traffic and applies mTLS, policies, metrics and traces uniformly. Kubernetes still orchestrates; the sidecar does not store data or compile anything.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "service-mesh"
+      ]
+    },
+    {
+      "id": "q05080037",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿En qué se diferencia un ambassador de un sidecar de entrada?",
+      "question_en": "How does an ambassador differ from an inbound sidecar?",
+      "options_es": [
+        "Ambos son idénticos y no hay diferencia.",
+        "El ambassador solo funciona en el navegador.",
+        "El sidecar de entrada no existe.",
+        "El ambassador media en las llamadas salientes."
+      ],
+      "options_en": [
+        "Both are identical and there is no difference.",
+        "The ambassador only works in the browser.",
+        "An inbound sidecar does not exist.",
+        "The ambassador mediates outbound calls to external services."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Ambos son proxies junto a la aplicación, pero el ambassador se especializa en el tráfico de salida: descubrimiento, reintentos, credenciales y cuotas de servicios externos. El sidecar de entrada se centra en lo que llega a la aplicación.",
+      "explanation_en": "Both are proxies next to the application, but the ambassador specialises in outbound traffic: discovery, retries, credentials and quotas for external services. The inbound sidecar focuses on what reaches the application.",
+      "source": "Azure Architecture Center - Ambassador pattern - https://learn.microsoft.com/azure/architecture/patterns/ambassador - https://en.wikipedia.org/wiki/Proxy_server",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "ambassador",
+        "salida"
+      ]
+    },
+    {
+      "id": "q05080038",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué coste introduce un sidecar?",
+      "question_en": "What cost does a sidecar introduce?",
+      "options_es": [
+        "La pérdida de aislamiento entre servicios.",
+        "La obligación de reescribir la aplicación en otro lenguaje.",
+        "Más CPU y memoria, y un salto de red extra por petición.",
+        "La eliminación de la observabilidad."
+      ],
+      "options_en": [
+        "The loss of isolation between services.",
+        "The obligation to rewrite the application in another language.",
+        "Additional CPU and memory consumption, and an extra network hop per request.",
+        "The removal of observability."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cada sidecar es un proceso más que consume recursos y añade latencia al pasar por él. A cambio aporta aislamiento y capacidades uniformes; el diseño debe medir ese coste, sobre todo con muchos pods.",
+      "explanation_en": "Each sidecar is another process that consumes resources and adds latency as traffic passes through it. In exchange it provides isolation and uniform capabilities; the design must measure that cost, especially with many pods.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "coste"
+      ]
+    },
+    {
+      "id": "q05080039",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "El sidecar de un pod falla pero la aplicación sigue viva. ¿Qué debe hacer el diseño?",
+      "question_en": "A pod's sidecar fails but the application stays alive. What should the design do?",
+      "options_es": [
+        "Definir reintentos y degradación si cae el proxy.",
+        "Ignorar el fallo porque la aplicación sigue ejecutándose.",
+        "Reiniciar toda la base de datos.",
+        "Desactivar las políticas de seguridad."
+      ],
+      "options_en": [
+        "Define the behaviour when the proxy is lost: retries, timeouts and controlled degradation.",
+        "Ignore the failure because the application is still running.",
+        "Restart the entire database.",
+        "Disable the security policies."
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si el proxy media todo el tráfico, su caída deja a la aplicación incomunicada aunque el proceso siga vivo. Hay que decidir si se reinicia el pod, si se degrada el servicio o si se falla rápido, con timeouts y reintentos acotados.",
+      "explanation_en": "If the proxy mediates all traffic, its failure leaves the application unable to communicate even though the process is alive. You must decide whether to restart the pod, degrade the service or fail fast, with bounded timeouts and retries.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "fallos"
+      ]
+    },
+    {
+      "id": "q05080040",
+      "skill_id": "sk050804",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un equipo quiere añadir mTLS y métricas a servicios escritos en tres lenguajes distintos sin modificar su código. ¿Qué combinación encaja?",
+      "question_en": "A team wants to add mTLS and metrics to services written in three different languages without modifying their code. Which combination fits?",
+      "options_es": [
+        "Reescribir los tres servicios en un único lenguaje.",
+        "Sidecars inyectados por la plataforma con mTLS y métricas.",
+        "Añadir una biblioteca distinta a cada servicio y configurarla a mano.",
+        "Mover toda la lógica a un único servidor central."
+      ],
+      "options_en": [
+        "Rewriting the three services in a single language.",
+        "Platform-injected sidecars that apply mTLS and collect metrics transparently.",
+        "Adding a different library to each service and configuring it by hand.",
+        "Moving all logic to a single central server."
+      ],
+      "correct_index": 1,
+      "explanation_es": "El sidecar permite aplicar mTLS y telemetría de forma uniforme sin tocar el código de cada servicio ni depender de su lenguaje. Reescribir o añadir bibliotecas distintas multiplica el trabajo y deja configuraciones desiguales.",
+      "explanation_en": "The sidecar makes it possible to apply mTLS and telemetry uniformly without touching each service's code or depending on its language. Rewriting or adding different libraries multiplies work and leaves uneven configurations.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar - https://en.wikipedia.org/wiki/Service_mesh",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0508",
+        "sidecar",
+        "escenario"
       ]
     }
   ]

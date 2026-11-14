@@ -336,6 +336,70 @@
       "definition_es": "Un tipo de Saga donde servicios coordinan transacciones distribuidas respondiendo a eventos entre sí, sin un orquestador central; cada servicio sabe cuándo actuar basándose en eventos recibidos.",
       "definition_en": "A type of Saga where services coordinate distributed transactions by responding to events from each other, without a central orchestrator; each service knows when to act based on received events.",
       "source": "Chris Richardson — Microservices Patterns, ch. 4; Sam Newman — Building Microservices 2e"
+    },
+    {
+      "id": "gl05_43",
+      "term_es": "Registro de decisiones de arquitectura (ADR)",
+      "term_en": "Architecture decision record (ADR)",
+      "definition_es": "Documento breve que registra una decisión arquitectónica significativa, el contexto en que se tomó y sus consecuencias. Su estado pasa de propuesto a aceptado o reemplazado, y el historial no se borra: se enlaza la decisión nueva.",
+      "definition_en": "A short document that records a significant architectural decision, the context in which it was made and its consequences. Its status moves from proposed to accepted or superseded, and the history is kept by linking the new decision.",
+      "source": "Nygard, M. - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+    },
+    {
+      "id": "gl05_44",
+      "term_es": "Modelo C4",
+      "term_en": "C4 model",
+      "definition_es": "Modelo de cuatro niveles de zoom —contexto, contenedores, componentes y código— para documentar una arquitectura según la audiencia. Es independiente de la notación y evita mezclar niveles en una misma vista.",
+      "definition_en": "A four-level zoom model —context, containers, components and code— for documenting an architecture for its audience. It is notation-independent and avoids mixing levels in a single view.",
+      "source": "Brown, S. - The C4 model - https://c4model.com/"
+    },
+    {
+      "id": "gl05_45",
+      "term_es": "Atributos de calidad",
+      "term_en": "Quality attributes",
+      "definition_es": "Propiedades medibles del sistema, como disponibilidad, rendimiento, seguridad, modificabilidad o testabilidad, que orientan las decisiones de arquitectura. Se concretan en escenarios con estímulo, respuesta y medida verificable.",
+      "definition_en": "Measurable system properties, such as availability, performance, security, modifiability or testability, that guide architecture decisions. They are made concrete in scenarios with a stimulus, response and verifiable measure.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. - https://en.wikipedia.org/wiki/Software_quality"
+    },
+    {
+      "id": "gl05_46",
+      "term_es": "Deuda técnica",
+      "term_en": "Technical debt",
+      "definition_es": "Coste futuro que genera una solución rápida o incompleta que hoy funciona. El principal es el esfuerzo de corregirla y el interés, el sobrecoste que se paga en cada cambio mientras sigue sin corregirse.",
+      "definition_en": "The future cost created by a quick or incomplete solution that works today. The principal is the effort to fix it and the interest is the extra cost paid on every change while it remains unfixed.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html"
+    },
+    {
+      "id": "gl05_47",
+      "term_es": "Transacción compensatoria",
+      "term_en": "Compensating transaction",
+      "definition_es": "Acción que deshace el efecto de un paso ya confirmado cuando una saga no puede completarse. Debe diseñarse junto con el paso original y ser idempotente, porque los reintentos pueden ejecutarla más de una vez.",
+      "definition_en": "An action that undoes the effect of an already committed step when a saga cannot complete. It must be designed together with the original step and be idempotent, because retries can run it more than once.",
+      "source": "Azure Architecture Center - Compensating transaction - https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction"
+    },
+    {
+      "id": "gl05_48",
+      "term_es": "Consumidor idempotente",
+      "term_en": "Idempotent consumer",
+      "definition_es": "Consumidor que procesa el mismo mensaje varias veces con el mismo efecto que procesarlo una vez. Suele apoyarse en un registro persistente del identificador con restricción única, dentro de la transacción del efecto.",
+      "definition_en": "A consumer that processes the same message several times with the same effect as processing it once. It usually relies on a persistent record of the identifier with a unique constraint, inside the effect's transaction.",
+      "source": "Azure Architecture Center - Idempotent consumer - https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer"
+    },
+    {
+      "id": "gl05_49",
+      "term_es": "Backend for Frontend (BFF)",
+      "term_en": "Backend for frontend (BFF)",
+      "definition_es": "Backend específico para un tipo de cliente que agrega y adapta las respuestas de los servicios internos a la forma que ese cliente necesita. No sustituye al API gateway ni debe acumular la lógica de negocio compartida.",
+      "definition_en": "A backend specific to one client type that aggregates and adapts responses from internal services to the shape that client needs. It does not replace the API gateway and should not accumulate shared business logic.",
+      "source": "Newman, S. - Pattern: Backends For Frontends - https://samnewman.io/patterns/architectural/bff/"
+    },
+    {
+      "id": "gl05_50",
+      "term_es": "Patrón Sidecar",
+      "term_en": "Sidecar pattern",
+      "definition_es": "Proceso auxiliar desplegado junto a la aplicación, en la misma unidad, que aporta TLS, métricas, trazas o reintentos sin cambiar su código. Añade consumo de recursos y un salto de red adicional.",
+      "definition_en": "A helper process deployed next to the application in the same unit that provides TLS, metrics, traces or retries without changing its code. It adds resource consumption and an extra network hop.",
+      "source": "Azure Architecture Center - Sidecar pattern - https://learn.microsoft.com/azure/architecture/patterns/sidecar"
     }
   ]
 }

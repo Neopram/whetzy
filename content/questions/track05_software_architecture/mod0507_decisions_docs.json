@@ -1,1243 +1,1243 @@
 {
   "questions": [
     {
-      "id": "q0507000001",
+      "id": "q05070001",
       "skill_id": "sk050701",
       "type": "mcq",
       "difficulty_tier": "easy",
-      "question_es": "Sobre ¿Qué es un ADR? en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 1: About What is an ADR? in software architecture, which statement is correct?",
+      "question_es": "¿Qué es un registro de decisión de arquitectura (ADR)?",
+      "question_en": "What is an architecture decision record (ADR)?",
       "options_es": [
-        "Definición correcta sobre ¿Qué es un ADR?",
-        "Error común sobre ¿Qué es un ADR?",
-        "Aplicación errónea sobre ¿Qué es un ADR?",
-        "Confusión con conceptos relacionados"
+        "Un documento breve con la decisión, su contexto y sus consecuencias.",
+        "Un diagrama de despliegue que muestra la infraestructura de producción.",
+        "Un contrato legal entre el proveedor cloud y el equipo de desarrollo.",
+        "Una prueba automatizada que mide el rendimiento de la aplicación."
       ],
       "options_en": [
-        "Correct definition about What is an ADR?",
-        "Common misconception about What is an ADR?",
-        "Incorrect application about What is an ADR?",
-        "Confusion with related concepts"
+        "A short document that captures an architectural decision, its context and its consequences.",
+        "A deployment diagram that shows the production infrastructure.",
+        "A legal contract between the cloud provider and the development team.",
+        "An automated test that measures application performance."
       ],
       "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente ¿Qué es un ADR? considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines What is an ADR? considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+      "explanation_es": "Un ADR registra una decisión arquitectónicamente significativa con el contexto que la explica y las consecuencias que acepta. No es un diagrama de infraestructura, un contrato ni una prueba: es memoria del razonamiento para quien venga después.",
+      "explanation_en": "An ADR records an architecturally significant decision together with the context that explains it and the consequences it accepts. It is not an infrastructure diagram, a contract or a test: it is a memory of the reasoning for whoever comes later.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "documentacion"
+      ]
+    },
+    {
+      "id": "q05070002",
+      "skill_id": "sk050701",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué sección de un ADR explica qué se gana y qué se pierde con la decisión?",
+      "question_en": "Which section of an ADR explains what is gained and what is lost with the decision?",
+      "options_es": [
+        "El título, que resume la decisión en una frase.",
+        "Las consecuencias: los trade-offs aceptados.",
+        "El estado, que indica si la decisión sigue vigente.",
+        "La fecha, que sitúa la decisión en el tiempo."
+      ],
+      "options_en": [
+        "The title, which summarises the decision in one sentence.",
+        "The consequences section, which records the accepted trade-offs.",
+        "The status, which indicates whether the decision is still current.",
+        "The date, which places the decision in time."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las consecuencias son la parte que obliga a mirar el coste: qué mejora, qué empeora y qué se acepta a cambio. Sin ellas el ADR parece una justificación y no una decisión consciente.",
+      "explanation_en": "Consequences are the part that forces you to look at the cost: what improves, what gets worse and what is accepted in exchange. Without them an ADR looks like a justification rather than a conscious decision.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "consecuencias"
+      ]
+    },
+    {
+      "id": "q05070003",
+      "skill_id": "sk050701",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué debe describir el título de un ADR?",
+      "question_en": "What should the title of an ADR describe?",
+      "options_es": [
+        "El número de línea de código afectada.",
+        "El nombre del equipo que aprobó la decisión.",
+        "La decisión concreta, en una frase entendible.",
+        "La fecha exacta de la reunión en la que se habló."
+      ],
+      "options_en": [
+        "The line number of the affected code.",
+        "The name of the team that approved the decision.",
+        "The concrete decision, in one sentence that makes sense without reading the rest.",
+        "The exact date of the meeting where it was discussed."
+      ],
+      "correct_index": 2,
+      "explanation_es": "El título es lo único que se ve en un listado de ADR. Debe decir qué se decidió, no cuándo ni quién: «Usar una cola gestionada para los pedidos» se entiende; «Reunión del martes» no.",
+      "explanation_en": "The title is the only thing visible in an ADR list. It should say what was decided, not when or by whom: \"Use a managed queue for orders\" is understandable; \"Tuesday meeting\" is not.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "titulo"
+      ]
+    },
+    {
+      "id": "q05070004",
+      "skill_id": "sk050701",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un ADR aceptado deja de ser la decisión vigente porque otra decisión lo reemplaza. ¿Qué estado debe reflejar el registro antiguo?",
+      "question_en": "An accepted ADR is no longer the current decision because another decision replaces it. What status should the old record show?",
+      "options_es": [
+        "Propuesto, a la espera de una nueva votación.",
+        "Borrado, eliminando el registro del repositorio.",
+        "Aceptado, porque el historial no se modifica nunca.",
+        "Reemplazado, con un enlace al ADR que lo sustituye."
+      ],
+      "options_en": [
+        "Proposed, pending a new vote.",
+        "Deleted, removing the record from the repository.",
+        "Accepted, because history is never modified.",
+        "Superseded, with a link to the ADR that replaces it."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los ADR son un historial: no se borran. Cuando una decisión cambia, el antiguo pasa a reemplazado y apunta al nuevo, de modo que se pueda reconstruir por qué se eligió cada camino.",
+      "explanation_en": "ADRs are a history: they are not deleted. When a decision changes, the old one becomes superseded and points to the new one, so the reason for each path can be reconstructed.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "¿qué-es-un-adr?",
-        "what-is-an-adr?"
+        "adr",
+        "estado"
       ]
     },
     {
-      "id": "q0507000002",
-      "skill_id": "sk050702",
+      "id": "q05070005",
+      "skill_id": "sk050701",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 2: Sobre ¿Qué es un ADR? en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 2: Question 2: About What is an ADR? in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué cambio justifica escribir un ADR?",
+      "question_en": "Which change justifies writing an ADR?",
       "options_es": [
-        "Error común sobre ¿Qué es un ADR?",
-        "Definición correcta sobre ¿Qué es un ADR?",
-        "Aplicación errónea sobre ¿Qué es un ADR?",
-        "Confusión con conceptos relacionados"
+        "Elegir una cola o un bus para integrar dos servicios.",
+        "Renombrar una variable local dentro de un método.",
+        "Actualizar una dependencia menor usada solo en pruebas.",
+        "Corregir una falta de ortografía en un comentario."
       ],
       "options_en": [
-        "Common misconception about What is an ADR?",
-        "Correct definition about What is an ADR?",
-        "Incorrect application about What is an ADR?",
-        "Confusion with related concepts"
+        "Choosing between a managed queue and an event bus to integrate two services.",
+        "Renaming a local variable inside a method.",
+        "Updating a minor dependency used only in tests.",
+        "Fixing a typo in a comment."
       ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente ¿Qué es un ADR? considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines What is an ADR? considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
+      "correct_index": 0,
+      "explanation_es": "La decisión entre una cola y un bus afecta a acoplamiento, entrega, operación y coste: es arquitectónicamente significativa. Renombrar una variable o corregir una tilde no cambia la estructura del sistema.",
+      "explanation_en": "Choosing between a queue and a bus affects coupling, delivery, operations and cost: it is architecturally significant. Renaming a variable or fixing a typo does not change the structure of the system.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "¿qué-es-un-adr?",
-        "what-is-an-adr?"
+        "adr",
+        "cuando"
       ]
     },
     {
-      "id": "q0507000003",
-      "skill_id": "sk050703",
+      "id": "q05070006",
+      "skill_id": "sk050701",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 3: Sobre ¿Qué es un ADR? en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 3: Question 3: About What is an ADR? in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Por qué un ADR aceptado no se reescribe para cambiar la decisión?",
+      "question_en": "Why is an accepted ADR not rewritten to change the decision?",
       "options_es": [
-        "Aplicación errónea sobre ¿Qué es un ADR?",
-        "Error común sobre ¿Qué es un ADR?",
-        "Definición correcta sobre ¿Qué es un ADR?",
-        "Confusión con conceptos relacionados"
+        "Porque el formato JSON no permite editar ficheros ya guardados.",
+        "Porque el historial no se reescribe; el cambio va en un ADR nuevo.",
+        "Porque el autor original conserva los derechos de autor del texto.",
+        "Porque los ADR solo se pueden modificar durante la reunión de arquitectura."
       ],
       "options_en": [
-        "Incorrect application about What is an ADR?",
-        "Common misconception about What is an ADR?",
-        "Correct definition about What is an ADR?",
-        "Confusion with related concepts"
+        "Because the JSON format does not allow editing files that were already saved.",
+        "Because the history must show what was known and decided at each moment; the change is made with a new ADR.",
+        "Because the original author retains the copyright on the text.",
+        "Because ADRs can only be modified during the architecture meeting."
       ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente ¿Qué es un ADR? considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines What is an ADR? considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Software_quality",
+      "correct_index": 1,
+      "explanation_es": "Reescribir el pasado borra la evidencia de por qué se tomó una decisión. El ADR nuevo explica el cambio y enlaza al anterior; el viejo se marca como reemplazado.",
+      "explanation_en": "Rewriting the past erases the evidence of why a decision was made. The new ADR explains the change and links to the previous one; the old one is marked as superseded.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "¿qué-es-un-adr?",
-        "what-is-an-adr?"
+        "adr",
+        "inmutabilidad"
       ]
     },
     {
-      "id": "q0507000004",
-      "skill_id": "sk050704",
+      "id": "q05070007",
+      "skill_id": "sk050701",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 4: Sobre ¿Qué es un ADR? en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 4: Question 4: About What is an ADR? in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Dónde conviene guardar los ADR de un servicio?",
+      "question_en": "Where should a service's ADRs be stored?",
       "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre ¿Qué es un ADR?",
-        "Aplicación errónea sobre ¿Qué es un ADR?",
-        "Definición correcta sobre ¿Qué es un ADR?"
+        "En una carpeta compartida sin control de versiones.",
+        "En un correo electrónico que solo conserva el arquitecto.",
+        "En el repositorio del código, versionados con él.",
+        "En la wiki privada del proveedor cloud."
       ],
       "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about What is an ADR?",
-        "Incorrect application about What is an ADR?",
-        "Correct definition about What is an ADR?"
+        "In a shared folder without version control.",
+        "In an email that only the architect keeps.",
+        "In the same repository as the code, versioned with it and reviewed in pull requests.",
+        "In the cloud provider's private wiki."
       ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente ¿Qué es un ADR? considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines What is an ADR? considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
+      "correct_index": 2,
+      "explanation_es": "Junto al código, el ADR se revisa en el mismo pull request que lo motiva y evoluciona con el servicio. Fuera del repositorio se pierde la relación con el cambio y nadie lo actualiza.",
+      "explanation_en": "Next to the code, the ADR is reviewed in the same pull request that motivates it and evolves with the service. Outside the repository the link to the change is lost and nobody updates it.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "¿qué-es-un-adr?",
-        "what-is-an-adr?"
+        "adr",
+        "repositorio"
       ]
     },
     {
-      "id": "q0507000005",
+      "id": "q05070008",
       "skill_id": "sk050701",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Sobre Anatomía de un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 5: About ADR anatomy in software architecture, which statement is correct?",
+      "difficulty_tier": "hard",
+      "question_es": "¿Por qué se recomienda un ADR por decisión?",
+      "question_en": "Why is one ADR per decision recommended?",
       "options_es": [
-        "Definición correcta sobre Anatomía de un ADR",
-        "Error común sobre Anatomía de un ADR",
-        "Aplicación errónea sobre Anatomía de un ADR",
-        "Confusión con conceptos relacionados"
+        "Porque las decisiones técnicas nunca están relacionadas entre sí.",
+        "Porque un fichero con dos decisiones no cabe en el repositorio.",
+        "Porque el cargador de contenido solo admite un título por fichero.",
+        "Porque cada decisión se acepta o reemplaza por separado."
       ],
       "options_en": [
-        "Correct definition about ADR anatomy",
-        "Common misconception about ADR anatomy",
-        "Incorrect application about ADR anatomy",
-        "Confusion with related concepts"
+        "Because technical decisions are never related to each other.",
+        "Because a file with two decisions does not fit in the repository.",
+        "Because the content loader only accepts one title per file.",
+        "Because each decision can then be accepted, replaced or looked up separately without dragging the others along."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Las decisiones tienen ciclos de vida distintos: una puede reemplazarse mientras otra sigue vigente. Separarlas permite enlazar, revisar y retirar cada una sin invalidar el resto del registro.",
+      "explanation_en": "Decisions have different life cycles: one can be replaced while another remains current. Separating them lets each one be linked, reviewed and retired without invalidating the rest of the record.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "granularidad"
+      ]
+    },
+    {
+      "id": "q05070009",
+      "skill_id": "sk050701",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un equipo hereda un sistema sin documentación de decisiones. ¿Cuál es la forma más útil de empezar?",
+      "question_en": "A team inherits a system with no decision documentation. What is the most useful way to start?",
+      "options_es": [
+        "Reconstruir cronológicamente todas las decisiones desde el primer commit.",
+        "Registrar las decisiones que hoy limitan el cambio y enlazarlas al código.",
+        "Esperar a la próxima decisión para no documentar historia.",
+        "Sustituir el sistema por uno nuevo para no arrastrar decisiones antiguas."
+      ],
+      "options_en": [
+        "Reconstruct every decision chronologically from the first commit.",
+        "Record first the current decisions that constrain change the most and link them to the affected code.",
+        "Wait for the next decision so as not to document history.",
+        "Replace the system with a new one so as not to carry old decisions forward."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Documentar arqueología completa suele ser caro y de valor dudoso. Lo urgente es hacer explícitas las restricciones que hoy impiden cambiar el sistema, para que el próximo equipo no las descubra a golpes.",
+      "explanation_en": "Documenting the complete archaeology is usually expensive and of doubtful value. The urgent thing is to make explicit the constraints that currently block change, so the next team does not discover them the hard way.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "retroactivo"
+      ]
+    },
+    {
+      "id": "q05070010",
+      "skill_id": "sk050701",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué papel cumple la revisión de un ADR por personas fuera del equipo?",
+      "question_en": "What role does reviewing an ADR by people outside the team play?",
+      "options_es": [
+        "Sustituir al equipo en la implementación de la decisión.",
+        "Aprobar por unanimidad cada decisión, de modo que nadie pueda discrepar después.",
+        "Aportar contexto y detectar consecuencias no previstas antes de aceptar la decisión, sin convertir el registro en un documento de consenso.",
+        "Medir el rendimiento del sistema después del despliegue."
+      ],
+      "options_en": [
+        "Replacing the team in implementing the decision.",
+        "Approving every decision unanimously so that nobody can disagree later.",
+        "Contributing context and spotting unforeseen consequences before the decision is accepted, without turning the record into a consensus document.",
+        "Measuring system performance after deployment."
+      ],
+      "correct_index": 2,
+      "explanation_es": "La revisión mejora la decisión con experiencia externa, pero el ADR no necesita unanimidad: necesita dueño, contexto y consecuencias honestas. Un comité que aprueba todo convierte el registro en burocracia.",
+      "explanation_en": "Review improves the decision with outside experience, but an ADR does not need unanimity: it needs an owner, context and honest consequences. A committee that approves everything turns the record into bureaucracy.",
+      "source": "Nygard, M. (2011) - Documenting Architecture Decisions - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions - https://en.wikipedia.org/wiki/Architectural_decision",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "adr",
+        "revision"
+      ]
+    },
+    {
+      "id": "q05070011",
+      "skill_id": "sk050702",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cuáles son los cuatro niveles del modelo C4?",
+      "question_en": "What are the four levels of the C4 model?",
+      "options_es": [
+        "Cliente, servidor, base de datos y red.",
+        "Contexto, contenedores, componentes y código.",
+        "Vista lógica, física, de despliegue y de procesos.",
+        "Requisitos, diseño, implementación y pruebas."
+      ],
+      "options_en": [
+        "Client, server, database and network.",
+        "Context, containers, components and code.",
+        "Logical, physical, deployment and process view.",
+        "Requirements, design, implementation and testing."
+      ],
+      "correct_index": 1,
+      "explanation_es": "C4 son cuatro niveles de zoom: contexto (el sistema y su entorno), contenedores (unidades desplegables), componentes (piezas dentro de un contenedor) y código (clases o funciones). El nombre viene de esas cuatro palabras en inglés.",
+      "explanation_en": "C4 is four levels of zoom: context (the system and its environment), containers (deployable units), components (pieces inside a container) and code (classes or functions). The name comes from those four words.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "c4",
+        "niveles"
+      ]
+    },
+    {
+      "id": "q05070012",
+      "skill_id": "sk050702",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Para qué audiencia es más útil el diagrama de contexto?",
+      "question_en": "For which audience is the context diagram most useful?",
+      "options_es": [
+        "Para quien necesita ver el sistema y su entorno.",
+        "Para el equipo que implementa cada clase del dominio.",
+        "Para el administrador de la base de datos que ajusta índices.",
+        "Para el equipo de seguridad que revisa el código fuente."
+      ],
+      "options_en": [
+        "For technical and non-technical people who need to see the system and its users or external systems.",
+        "For the team implementing every domain class.",
+        "For the database administrator tuning indexes.",
+        "For the security team reviewing source code."
       ],
       "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Anatomía de un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR anatomy considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/ambassador",
+      "explanation_es": "El contexto es el nivel que entiende un directivo o una persona de negocio: qué sistema es, quién lo usa y con qué otros sistemas habla. Bajar a clases o índices en esa vista solo añade ruido.",
+      "explanation_en": "Context is the level a manager or business person understands: what the system is, who uses it and which other systems it talks to. Dropping to classes or indexes in that view only adds noise.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "c4",
+        "contexto"
+      ]
+    },
+    {
+      "id": "q05070013",
+      "skill_id": "sk050702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué representa un contenedor en C4?",
+      "question_en": "What does a container represent in C4?",
+      "options_es": [
+        "Un servidor físico con su sistema operativo.",
+        "Una clase con una única responsabilidad.",
+        "Un módulo de código dentro de un fichero.",
+        "Una unidad desplegable o ejecutable, como una aplicación web, un servicio o una base de datos."
+      ],
+      "options_en": [
+        "A physical server with its operating system.",
+        "A class with a single responsibility.",
+        "A code module inside a file.",
+        "A deployable or runnable unit, such as a web application, a service or a database."
+      ],
+      "correct_index": 3,
+      "explanation_es": "En C4, contenedor no significa Docker: significa algo que se ejecuta o se despliega por separado. Un servidor físico es un nodo de despliegue; una clase es un componente o código, según el nivel.",
+      "explanation_en": "In C4, container does not mean Docker: it means something that runs or is deployed separately. A physical server is a deployment node; a class is a component or code, depending on the level.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "anatomía-de-un-adr",
-        "adr-anatomy"
+        "c4",
+        "contenedores"
       ]
     },
     {
-      "id": "q0507000006",
+      "id": "q05070014",
       "skill_id": "sk050702",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 6: Sobre Anatomía de un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 6: Question 6: About ADR anatomy in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Cuándo suele omitirse el nivel de código del modelo C4?",
+      "question_en": "When is the code level of the C4 model usually omitted?",
       "options_es": [
-        "Error común sobre Anatomía de un ADR",
-        "Definición correcta sobre Anatomía de un ADR",
-        "Aplicación errónea sobre Anatomía de un ADR",
-        "Confusión con conceptos relacionados"
+        "Siempre que el sistema tenga más de dos contenedores.",
+        "Nunca: el nivel de código es obligatorio en toda documentación C4.",
+        "Cuando el código cambia rápido o se genera desde las clases.",
+        "Cuando el equipo usa un lenguaje interpretado."
       ],
       "options_en": [
-        "Common misconception about ADR anatomy",
-        "Correct definition about ADR anatomy",
-        "Incorrect application about ADR anatomy",
-        "Confusion with related concepts"
+        "Whenever the system has more than two containers.",
+        "Never: the code level is mandatory in all C4 documentation.",
+        "When the code changes quickly or can be generated automatically from the classes.",
+        "When the team uses an interpreted language."
       ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Anatomía de un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR anatomy considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Architecturally_significant_requirements",
+      "correct_index": 2,
+      "explanation_es": "El nivel de código es el más caro de mantener y el que más rápido queda obsoleto. Simon Brown lo trata como opcional: a menudo basta con generarlo desde el IDE o con herramientas, no dibujarlo a mano.",
+      "explanation_en": "The code level is the most expensive to maintain and the one that goes stale fastest. Simon Brown treats it as optional: it is often enough to generate it from the IDE or with tools rather than draw it by hand.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "anatomía-de-un-adr",
-        "adr-anatomy"
+        "c4",
+        "codigo"
       ]
     },
     {
-      "id": "q0507000007",
-      "skill_id": "sk050703",
+      "id": "q05070015",
+      "skill_id": "sk050702",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 7: Sobre Anatomía de un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 7: Question 7: About ADR anatomy in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué significa que C4 sea independiente de la notación?",
+      "question_en": "What does it mean that C4 is notation-independent?",
       "options_es": [
-        "Aplicación errónea sobre Anatomía de un ADR",
-        "Error común sobre Anatomía de un ADR",
-        "Definición correcta sobre Anatomía de un ADR",
-        "Confusión con conceptos relacionados"
+        "Que solo se puede dibujar con la herramienta oficial del autor.",
+        "Que se puede dibujar con UML, con cajas y flechas o con una herramienta propia, siempre que se respeten los niveles y sus relaciones.",
+        "Que no admite relaciones entre elementos.",
+        "Que sustituye a UML en todos los proyectos."
       ],
       "options_en": [
-        "Incorrect application about ADR anatomy",
-        "Common misconception about ADR anatomy",
-        "Correct definition about ADR anatomy",
-        "Confusion with related concepts"
+        "That it can only be drawn with the author's official tool.",
+        "That it can be drawn with UML, with boxes and arrows or with a custom tool, as long as the levels and their relationships are respected.",
+        "That it does not allow relationships between elements.",
+        "That it replaces UML in every project."
       ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Anatomía de un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR anatomy considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
+      "correct_index": 1,
+      "explanation_es": "C4 define qué mostrar y para quién, no qué símbolos usar. Se puede aplicar con UML, con la notación de arquitectura de AWS o con post-its; lo importante es no mezclar niveles en una misma vista.",
+      "explanation_en": "C4 defines what to show and for whom, not which symbols to use. It can be applied with UML, with AWS architecture notation or with sticky notes; the important thing is not to mix levels in one view.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "anatomía-de-un-adr",
-        "adr-anatomy"
+        "c4",
+        "notacion"
       ]
     },
     {
-      "id": "q0507000008",
-      "skill_id": "sk050704",
+      "id": "q05070016",
+      "skill_id": "sk050702",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 8: Sobre Anatomía de un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 8: Question 8: About ADR anatomy in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "En un diagrama de contexto, ¿qué se dibuja alrededor del sistema?",
+      "question_en": "In a context diagram, what is drawn around the system?",
       "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Anatomía de un ADR",
-        "Aplicación errónea sobre Anatomía de un ADR",
-        "Definición correcta sobre Anatomía de un ADR"
+        "Los actores y sistemas externos.",
+        "Las tablas y los índices de la base de datos.",
+        "Las clases internas y sus interfaces.",
+        "Los nodos del clúster y sus direcciones IP."
       ],
       "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about ADR anatomy",
-        "Incorrect application about ADR anatomy",
-        "Correct definition about ADR anatomy"
+        "The people and external systems it exchanges information with.",
+        "The database tables and indexes.",
+        "The internal classes and their interfaces.",
+        "The cluster nodes and their IP addresses."
       ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Anatomía de un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR anatomy considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
+      "correct_index": 0,
+      "explanation_es": "El contexto responde a «quién usa esto y con qué habla», no a «cómo está construido por dentro». Los actores y sistemas externos son el entorno; las tablas y clases pertenecen a niveles inferiores.",
+      "explanation_en": "Context answers \"who uses this and what does it talk to\", not \"how is it built inside\". Actors and external systems are the environment; tables and classes belong to lower levels.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "anatomía-de-un-adr",
-        "adr-anatomy"
+        "c4",
+        "contexto"
       ]
     },
     {
-      "id": "q0507000009",
-      "skill_id": "sk050701",
+      "id": "q05070017",
+      "skill_id": "sk050702",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Sobre Ciclo de vida del ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 9: About ADR lifecycle in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué decisión ayuda a comunicar un diagrama de contenedores?",
+      "question_en": "Which decision does a container diagram help communicate?",
       "options_es": [
-        "Definición correcta sobre Ciclo de vida del ADR",
-        "Error común sobre Ciclo de vida del ADR",
-        "Aplicación errónea sobre Ciclo de vida del ADR",
-        "Confusión con conceptos relacionados"
+        "Qué personas aprueban los presupuestos.",
+        "Qué algoritmo usa cada método privado.",
+        "Qué versión de cada dependencia está instalada.",
+        "Reparto en unidades desplegables y comunicación."
       ],
       "options_en": [
-        "Correct definition about ADR lifecycle",
-        "Common misconception about ADR lifecycle",
-        "Incorrect application about ADR lifecycle",
-        "Confusion with related concepts"
+        "Which people approve budgets.",
+        "Which algorithm each private method uses.",
+        "Which version of each dependency is installed.",
+        "How the system is split into deployable units and how they communicate with each other."
       ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Ciclo de vida del ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR lifecycle considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Software_quality",
+      "correct_index": 3,
+      "explanation_es": "El diagrama de contenedores muestra la forma macro del sistema: aplicaciones, servicios, almacenes de datos y sus protocolos de comunicación. Es la vista que suele faltar cuando solo hay un diagrama de despliegue lleno de servidores.",
+      "explanation_en": "The container diagram shows the system's macro shape: applications, services, data stores and their communication protocols. It is the view usually missing when all you have is a deployment diagram full of servers.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "ciclo-de-vida-del-adr",
-        "adr-lifecycle"
+        "c4",
+        "contenedores"
       ]
     },
     {
-      "id": "q0507000010",
+      "id": "q05070018",
       "skill_id": "sk050702",
       "type": "mcq",
-      "difficulty_tier": "easy",
-      "question_es": "Pregunta 10: Sobre Ciclo de vida del ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 10: Question 10: About ADR lifecycle in software architecture, which statement is correct?",
+      "difficulty_tier": "medium",
+      "question_es": "¿Para qué sirve un diagrama dinámico en C4?",
+      "question_en": "What is a dynamic diagram in C4 for?",
       "options_es": [
-        "Error común sobre Ciclo de vida del ADR",
-        "Definición correcta sobre Ciclo de vida del ADR",
-        "Aplicación errónea sobre Ciclo de vida del ADR",
-        "Confusión con conceptos relacionados"
+        "Para medir la latencia de cada consulta en producción.",
+        "Para listar todos los contenedores del sistema en orden alfabético.",
+        "Para mostrar la colaboración en un escenario concreto.",
+        "Para definir el esquema de la base de datos."
       ],
       "options_en": [
-        "Common misconception about ADR lifecycle",
-        "Correct definition about ADR lifecycle",
-        "Incorrect application about ADR lifecycle",
-        "Confusion with related concepts"
+        "To measure the latency of each production query.",
+        "To list every container in the system alphabetically.",
+        "To show how elements collaborate in a specific scenario, for example a login.",
+        "To define the database schema."
       ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Ciclo de vida del ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR lifecycle considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-aggregation",
+      "correct_index": 2,
+      "explanation_es": "Los diagramas estáticos muestran estructura; el dinámico muestra una secuencia de interacciones en el tiempo. Sirve para explicar un flujo concreto, no para inventariar componentes ni para medir rendimiento.",
+      "explanation_en": "Static diagrams show structure; the dynamic one shows a sequence of interactions over time. It is useful to explain a specific flow, not to inventory components or measure performance.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
       "expected_time_ms": 30000,
       "tags": [
         "track05",
         "0507",
-        "ciclo-de-vida-del-adr",
-        "adr-lifecycle"
+        "c4",
+        "dinamico"
       ]
     },
     {
-      "id": "q0507000011",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 11: Sobre Ciclo de vida del ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 11: Question 11: About ADR lifecycle in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Ciclo de vida del ADR",
-        "Error común sobre Ciclo de vida del ADR",
-        "Definición correcta sobre Ciclo de vida del ADR",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about ADR lifecycle",
-        "Common misconception about ADR lifecycle",
-        "Correct definition about ADR lifecycle",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Ciclo de vida del ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR lifecycle considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "ciclo-de-vida-del-adr",
-        "adr-lifecycle"
-      ]
-    },
-    {
-      "id": "q0507000012",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 12: Sobre Ciclo de vida del ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 12: Question 12: About ADR lifecycle in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Ciclo de vida del ADR",
-        "Aplicación errónea sobre Ciclo de vida del ADR",
-        "Definición correcta sobre Ciclo de vida del ADR"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about ADR lifecycle",
-        "Incorrect application about ADR lifecycle",
-        "Correct definition about ADR lifecycle"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Ciclo de vida del ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines ADR lifecycle considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "ciclo-de-vida-del-adr",
-        "adr-lifecycle"
-      ]
-    },
-    {
-      "id": "q0507000013",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Inmutabilidad en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 13: About Immutability in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Inmutabilidad",
-        "Error común sobre Inmutabilidad",
-        "Aplicación errónea sobre Inmutabilidad",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about Immutability",
-        "Common misconception about Immutability",
-        "Incorrect application about Immutability",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Inmutabilidad considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Immutability considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "inmutabilidad",
-        "immutability"
-      ]
-    },
-    {
-      "id": "q0507000014",
-      "skill_id": "sk050702",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 14: Sobre Inmutabilidad en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 14: Question 14: About Immutability in software architecture, which statement is correct?",
-      "options_es": [
-        "Error común sobre Inmutabilidad",
-        "Definición correcta sobre Inmutabilidad",
-        "Aplicación errónea sobre Inmutabilidad",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Common misconception about Immutability",
-        "Correct definition about Immutability",
-        "Incorrect application about Immutability",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Inmutabilidad considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Immutability considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "inmutabilidad",
-        "immutability"
-      ]
-    },
-    {
-      "id": "q0507000015",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 15: Sobre Inmutabilidad en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 15: Question 15: About Immutability in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Inmutabilidad",
-        "Error común sobre Inmutabilidad",
-        "Definición correcta sobre Inmutabilidad",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about Immutability",
-        "Common misconception about Immutability",
-        "Correct definition about Immutability",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Inmutabilidad considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Immutability considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "inmutabilidad",
-        "immutability"
-      ]
-    },
-    {
-      "id": "q0507000016",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 16: Sobre Inmutabilidad en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 16: Question 16: About Immutability in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Inmutabilidad",
-        "Aplicación errónea sobre Inmutabilidad",
-        "Definición correcta sobre Inmutabilidad"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about Immutability",
-        "Incorrect application about Immutability",
-        "Correct definition about Immutability"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Inmutabilidad considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Immutability considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "inmutabilidad",
-        "immutability"
-      ]
-    },
-    {
-      "id": "q0507000017",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Cuándo merece un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 17: About When to write ADR in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Cuándo merece un ADR",
-        "Error común sobre Cuándo merece un ADR",
-        "Aplicación errónea sobre Cuándo merece un ADR",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about When to write ADR",
-        "Common misconception about When to write ADR",
-        "Incorrect application about When to write ADR",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Cuándo merece un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines When to write ADR considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "cuándo-merece-un-adr",
-        "when-to-write-adr"
-      ]
-    },
-    {
-      "id": "q0507000018",
-      "skill_id": "sk050702",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 18: Sobre Cuándo merece un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 18: Question 18: About When to write ADR in software architecture, which statement is correct?",
-      "options_es": [
-        "Error común sobre Cuándo merece un ADR",
-        "Definición correcta sobre Cuándo merece un ADR",
-        "Aplicación errónea sobre Cuándo merece un ADR",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Common misconception about When to write ADR",
-        "Correct definition about When to write ADR",
-        "Incorrect application about When to write ADR",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Cuándo merece un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines When to write ADR considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "cuándo-merece-un-adr",
-        "when-to-write-adr"
-      ]
-    },
-    {
-      "id": "q0507000019",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 19: Sobre Cuándo merece un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 19: Question 19: About When to write ADR in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Cuándo merece un ADR",
-        "Error común sobre Cuándo merece un ADR",
-        "Definición correcta sobre Cuándo merece un ADR",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about When to write ADR",
-        "Common misconception about When to write ADR",
-        "Correct definition about When to write ADR",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Cuándo merece un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines When to write ADR considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "cuándo-merece-un-adr",
-        "when-to-write-adr"
-      ]
-    },
-    {
-      "id": "q0507000020",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 20: Sobre Cuándo merece un ADR en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 20: Question 20: About When to write ADR in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Cuándo merece un ADR",
-        "Aplicación errónea sobre Cuándo merece un ADR",
-        "Definición correcta sobre Cuándo merece un ADR"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about When to write ADR",
-        "Incorrect application about When to write ADR",
-        "Correct definition about When to write ADR"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Cuándo merece un ADR considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir.",
-      "explanation_en": "The correct answer adequately defines When to write ADR considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "cuándo-merece-un-adr",
-        "when-to-write-adr"
-      ]
-    },
-    {
-      "id": "q0507000021",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre ADR vs diseño/RFC en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 21: About ADR vs design in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre ADR vs diseño/RFC",
-        "Error común sobre ADR vs diseño/RFC",
-        "Aplicación errónea sobre ADR vs diseño/RFC",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about ADR vs design",
-        "Common misconception about ADR vs design",
-        "Incorrect application about ADR vs design",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente ADR vs diseño/RFC considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines ADR vs design considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "adr-vs-diseño/rfc",
-        "adr-vs-design"
-      ]
-    },
-    {
-      "id": "q0507000022",
-      "skill_id": "sk050702",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 22: Sobre ADR vs diseño/RFC en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 22: Question 22: About ADR vs design in software architecture, which statement is correct?",
-      "options_es": [
-        "Error común sobre ADR vs diseño/RFC",
-        "Definición correcta sobre ADR vs diseño/RFC",
-        "Aplicación errónea sobre ADR vs diseño/RFC",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Common misconception about ADR vs design",
-        "Correct definition about ADR vs design",
-        "Incorrect application about ADR vs design",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente ADR vs diseño/RFC considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines ADR vs design considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/choreography",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "adr-vs-diseño/rfc",
-        "adr-vs-design"
-      ]
-    },
-    {
-      "id": "q0507000023",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 23: Sobre ADR vs diseño/RFC en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 23: Question 23: About ADR vs design in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre ADR vs diseño/RFC",
-        "Error común sobre ADR vs diseño/RFC",
-        "Definición correcta sobre ADR vs diseño/RFC",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about ADR vs design",
-        "Common misconception about ADR vs design",
-        "Correct definition about ADR vs design",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente ADR vs diseño/RFC considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines ADR vs design considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Architectural_decision",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "adr-vs-diseño/rfc",
-        "adr-vs-design"
-      ]
-    },
-    {
-      "id": "q0507000024",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 24: Sobre ADR vs diseño/RFC en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 24: Question 24: About ADR vs design in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre ADR vs diseño/RFC",
-        "Aplicación errónea sobre ADR vs diseño/RFC",
-        "Definición correcta sobre ADR vs diseño/RFC"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about ADR vs design",
-        "Incorrect application about ADR vs design",
-        "Correct definition about ADR vs design"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente ADR vs diseño/RFC considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines ADR vs design considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/choreography",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "adr-vs-diseño/rfc",
-        "adr-vs-design"
-      ]
-    },
-    {
-      "id": "q0507000025",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Numeración y descubrimiento en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 25: About Numbering and discovery in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Numeración y descubrimiento",
-        "Error común sobre Numeración y descubrimiento",
-        "Aplicación errónea sobre Numeración y descubrimiento",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about Numbering and discovery",
-        "Common misconception about Numbering and discovery",
-        "Incorrect application about Numbering and discovery",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Numeración y descubrimiento considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Numbering and discovery considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "numeración-y-descubrimiento",
-        "numbering-and-discovery"
-      ]
-    },
-    {
-      "id": "q0507000026",
-      "skill_id": "sk050702",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 26: Sobre Numeración y descubrimiento en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 26: Question 26: About Numbering and discovery in software architecture, which statement is correct?",
-      "options_es": [
-        "Error común sobre Numeración y descubrimiento",
-        "Definición correcta sobre Numeración y descubrimiento",
-        "Aplicación errónea sobre Numeración y descubrimiento",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Common misconception about Numbering and discovery",
-        "Correct definition about Numbering and discovery",
-        "Incorrect application about Numbering and discovery",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Numeración y descubrimiento considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Numbering and discovery considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "numeración-y-descubrimiento",
-        "numbering-and-discovery"
-      ]
-    },
-    {
-      "id": "q0507000027",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 27: Sobre Numeración y descubrimiento en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 27: Question 27: About Numbering and discovery in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Numeración y descubrimiento",
-        "Error común sobre Numeración y descubrimiento",
-        "Definición correcta sobre Numeración y descubrimiento",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about Numbering and discovery",
-        "Common misconception about Numbering and discovery",
-        "Correct definition about Numbering and discovery",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Numeración y descubrimiento considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Numbering and discovery considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "numeración-y-descubrimiento",
-        "numbering-and-discovery"
-      ]
-    },
-    {
-      "id": "q0507000028",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 28: Sobre Numeración y descubrimiento en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 28: Question 28: About Numbering and discovery in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Numeración y descubrimiento",
-        "Aplicación errónea sobre Numeración y descubrimiento",
-        "Definición correcta sobre Numeración y descubrimiento"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about Numbering and discovery",
-        "Incorrect application about Numbering and discovery",
-        "Correct definition about Numbering and discovery"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Numeración y descubrimiento considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Numbering and discovery considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "numeración-y-descubrimiento",
-        "numbering-and-discovery"
-      ]
-    },
-    {
-      "id": "q0507000029",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Sobre Consecuencias y trade-offs en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 29: About Consequences and trade-offs in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Consecuencias y trade-offs",
-        "Error común sobre Consecuencias y trade-offs",
-        "Aplicación errónea sobre Consecuencias y trade-offs",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about Consequences and trade-offs",
-        "Common misconception about Consequences and trade-offs",
-        "Incorrect application about Consequences and trade-offs",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Consecuencias y trade-offs considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Consequences and trade-offs considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "consecuencias-y-trade-offs",
-        "consequences-and-trade-offs"
-      ]
-    },
-    {
-      "id": "q0507000030",
-      "skill_id": "sk050702",
-      "type": "mcq",
-      "difficulty_tier": "medium",
-      "question_es": "Pregunta 30: Sobre Consecuencias y trade-offs en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 30: Question 30: About Consequences and trade-offs in software architecture, which statement is correct?",
-      "options_es": [
-        "Error común sobre Consecuencias y trade-offs",
-        "Definición correcta sobre Consecuencias y trade-offs",
-        "Aplicación errónea sobre Consecuencias y trade-offs",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Common misconception about Consequences and trade-offs",
-        "Correct definition about Consequences and trade-offs",
-        "Incorrect application about Consequences and trade-offs",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Consecuencias y trade-offs considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Consequences and trade-offs considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
-      "expected_time_ms": 45000,
-      "tags": [
-        "track05",
-        "0507",
-        "consecuencias-y-trade-offs",
-        "consequences-and-trade-offs"
-      ]
-    },
-    {
-      "id": "q0507000031",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 31: Sobre Consecuencias y trade-offs en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 31: Question 31: About Consequences and trade-offs in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Consecuencias y trade-offs",
-        "Error común sobre Consecuencias y trade-offs",
-        "Definición correcta sobre Consecuencias y trade-offs",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about Consequences and trade-offs",
-        "Common misconception about Consequences and trade-offs",
-        "Correct definition about Consequences and trade-offs",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Consecuencias y trade-offs considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Consequences and trade-offs considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "consecuencias-y-trade-offs",
-        "consequences-and-trade-offs"
-      ]
-    },
-    {
-      "id": "q0507000032",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 32: Sobre Consecuencias y trade-offs en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 32: Question 32: About Consequences and trade-offs in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Consecuencias y trade-offs",
-        "Aplicación errónea sobre Consecuencias y trade-offs",
-        "Definición correcta sobre Consecuencias y trade-offs"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about Consequences and trade-offs",
-        "Incorrect application about Consequences and trade-offs",
-        "Correct definition about Consequences and trade-offs"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Consecuencias y trade-offs considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect",
-      "explanation_en": "The correct answer adequately defines Consequences and trade-offs considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/List_of_system_quality_attributes",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "consecuencias-y-trade-offs",
-        "consequences-and-trade-offs"
-      ]
-    },
-    {
-      "id": "q0507000033",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Sobre Gobernanza en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 33: About Governance in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Gobernanza",
-        "Error común sobre Gobernanza",
-        "Aplicación errónea sobre Gobernanza",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about Governance",
-        "Common misconception about Governance",
-        "Incorrect application about Governance",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Gobernanza considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Governance considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "gobernanza",
-        "governance"
-      ]
-    },
-    {
-      "id": "q0507000034",
+      "id": "q05070019",
       "skill_id": "sk050702",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 34: Sobre Gobernanza en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 34: Question 34: About Governance in software architecture, which statement is correct?",
+      "question_es": "¿Cuál es la relación entre C4 y UML?",
+      "question_en": "What is the relationship between C4 and UML?",
       "options_es": [
-        "Error común sobre Gobernanza",
-        "Definición correcta sobre Gobernanza",
-        "Aplicación errónea sobre Gobernanza",
-        "Confusión con conceptos relacionados"
+        "C4 es un enfoque de niveles y audiencias; UML es una notación que puede usarse para dibujar esos niveles.",
+        "C4 es una versión de UML con menos tipos de diagrama.",
+        "UML sustituyó a C4 en la industria desde 2015.",
+        "Ambos son metodologías de gestión de proyectos."
       ],
       "options_en": [
-        "Common misconception about Governance",
-        "Correct definition about Governance",
-        "Incorrect application about Governance",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Gobernanza considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Governance considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/sidecar",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "gobernanza",
-        "governance"
-      ]
-    },
-    {
-      "id": "q0507000035",
-      "skill_id": "sk050703",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 35: Sobre Gobernanza en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 35: Question 35: About Governance in software architecture, which statement is correct?",
-      "options_es": [
-        "Aplicación errónea sobre Gobernanza",
-        "Error común sobre Gobernanza",
-        "Definición correcta sobre Gobernanza",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Incorrect application about Governance",
-        "Common misconception about Governance",
-        "Correct definition about Governance",
-        "Confusion with related concepts"
-      ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Gobernanza considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Governance considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/idempotent-consumer",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "gobernanza",
-        "governance"
-      ]
-    },
-    {
-      "id": "q0507000036",
-      "skill_id": "sk050704",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Pregunta 36: Sobre Gobernanza en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 36: Question 36: About Governance in software architecture, which statement is correct?",
-      "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Gobernanza",
-        "Aplicación errónea sobre Gobernanza",
-        "Definición correcta sobre Gobernanza"
-      ],
-      "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about Governance",
-        "Incorrect application about Governance",
-        "Correct definition about Governance"
-      ],
-      "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Gobernanza considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect aspect",
-      "explanation_en": "The correct answer adequately defines Governance considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction",
-      "expected_time_ms": 65000,
-      "tags": [
-        "track05",
-        "0507",
-        "gobernanza",
-        "governance"
-      ]
-    },
-    {
-      "id": "q0507000037",
-      "skill_id": "sk050701",
-      "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Sobre Errores comunes en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 37: About Common errors in software architecture, which statement is correct?",
-      "options_es": [
-        "Definición correcta sobre Errores comunes",
-        "Error común sobre Errores comunes",
-        "Aplicación errónea sobre Errores comunes",
-        "Confusión con conceptos relacionados"
-      ],
-      "options_en": [
-        "Correct definition about Common errors",
-        "Common misconception about Common errors",
-        "Incorrect application about Common errors",
-        "Confusion with related concepts"
+        "C4 is an approach of levels and audiences; UML is a notation that can be used to draw those levels.",
+        "C4 is a version of UML with fewer diagram types.",
+        "UML replaced C4 in the industry from 2015 onwards.",
+        "Both are project management methodologies."
       ],
       "correct_index": 0,
-      "explanation_es": "La respuesta correcta define adecuadamente Errores comunes considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect",
-      "explanation_en": "The correct answer adequately defines Common errors considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/C4_model",
-      "expected_time_ms": 65000,
+      "explanation_es": "No compiten en el mismo plano: C4 decide qué vistas hacen falta y para quién; UML ofrece un vocabulario gráfico. Se puede hacer C4 con UML, pero también con cajas y flechas o con una herramienta específica.",
+      "explanation_en": "They do not compete on the same plane: C4 decides which views are needed and for whom; UML offers a graphical vocabulary. You can do C4 with UML, but also with boxes and arrows or a dedicated tool.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0507",
-        "errores-comunes",
-        "common-errors"
+        "c4",
+        "uml"
       ]
     },
     {
-      "id": "q0507000038",
+      "id": "q05070020",
       "skill_id": "sk050702",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 38: Sobre Errores comunes en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 38: Question 38: About Common errors in software architecture, which statement is correct?",
+      "question_es": "Un equipo mantiene diagramas C4 de todos los niveles y los actualiza a mano tras cada cambio. ¿Qué riesgo describe mejor este enfoque?",
+      "question_en": "A team keeps C4 diagrams of every level and updates them by hand after every change. Which risk best describes this approach?",
       "options_es": [
-        "Error común sobre Errores comunes",
-        "Definición correcta sobre Errores comunes",
-        "Aplicación errónea sobre Errores comunes",
-        "Confusión con conceptos relacionados"
+        "Que el equipo dibuje demasiados diagramas de contexto y olvide los de código.",
+        "Que la documentación se convierta en un fin y quede desactualizada; conviene generar las vistas desde el código o limitarlas a las decisiones que importan.",
+        "Que C4 prohíba actualizar los diagramas después de la primera versión.",
+        "Que los diagramas de contenedores no puedan incluir bases de datos."
       ],
       "options_en": [
-        "Common misconception about Common errors",
-        "Correct definition about Common errors",
-        "Incorrect application about Common errors",
-        "Confusion with related concepts"
+        "That the team draws too many context diagrams and forgets the code ones.",
+        "That documentation becomes an end in itself and goes stale; it is better to generate views from the code or limit them to the decisions that matter.",
+        "That C4 forbids updating diagrams after the first version.",
+        "That container diagrams cannot include databases."
       ],
       "correct_index": 1,
-      "explanation_es": "La respuesta correcta define adecuadamente Errores comunes considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect",
-      "explanation_en": "The correct answer adequately defines Common errors considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/saga",
-      "expected_time_ms": 65000,
+      "explanation_es": "C4 es un mapa para comunicar, no un plano exhaustivo que haya que mantener sincronizado a mano. Si el coste de actualizar supera el valor de comunicar, la documentación muere; mejor generar lo automático y cuidar a mano las vistas de decisión.",
+      "explanation_en": "C4 is a map for communication, not an exhaustive blueprint that must be kept in sync by hand. If the cost of updating exceeds the value of communicating, the documentation dies; better to generate what is automatic and curate the decision views by hand.",
+      "source": "Brown, S. - The C4 model for visualising software architecture - https://c4model.com/ - https://en.wikipedia.org/wiki/C4_model",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0507",
-        "errores-comunes",
-        "common-errors"
+        "c4",
+        "mantenimiento"
       ]
     },
     {
-      "id": "q0507000039",
+      "id": "q05070021",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es un atributo de calidad en arquitectura de software?",
+      "question_en": "What is a quality attribute in software architecture?",
+      "options_es": [
+        "Un error conocido que se corrige antes del despliegue.",
+        "Una función del producto que el usuario final puede pulsar.",
+        "Una propiedad medible del sistema, como disponibilidad, rendimiento o modificabilidad, que orienta las decisiones de diseño.",
+        "Una herramienta de gestión de incidencias."
+      ],
+      "options_en": [
+        "A known bug that is fixed before deployment.",
+        "A product feature the end user can click.",
+        "A measurable property of the system, such as availability, performance or modifiability, that guides design decisions.",
+        "An incident management tool."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los atributos de calidad son propiedades no funcionales que se pueden medir y que condicionan la estructura: latencia, disponibilidad, seguridad, modificabilidad. Una pantalla o un botón son funcionalidad, no un atributo de calidad.",
+      "explanation_en": "Quality attributes are measurable non-functional properties that shape structure: latency, availability, security, modifiability. A screen or a button is functionality, not a quality attribute.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "atributos"
+      ]
+    },
+    {
+      "id": "q05070022",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué mide la disponibilidad de un sistema?",
+      "question_en": "What does system availability measure?",
+      "options_es": [
+        "El tiempo que tarda un equipo en escribir una prueba.",
+        "La probabilidad de que una operación concreta devuelva un resultado correcto.",
+        "El número de usuarios simultáneos que admite.",
+        "La proporción del tiempo en que el sistema está operativo y accesible."
+      ],
+      "options_en": [
+        "The time it takes a team to write a test.",
+        "The probability that a specific operation returns a correct result.",
+        "The number of simultaneous users it supports.",
+        "The proportion of time the system is operational and accessible."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Disponibilidad es tiempo operativo / tiempo total. La probabilidad de que una operación devuelva el resultado correcto se acerca más a la fiabilidad; la capacidad de usuarios es escalabilidad.",
+      "explanation_en": "Availability is uptime divided by total time. The probability that an operation returns the correct result is closer to reliability; user capacity is scalability.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "disponibilidad"
+      ]
+    },
+    {
+      "id": "q05070023",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cuál es la diferencia entre latencia y rendimiento (throughput)?",
+      "question_en": "What is the difference between latency and throughput?",
+      "options_es": [
+        "La latencia es el tiempo de una petición; el rendimiento es la cantidad de peticiones completadas por unidad de tiempo.",
+        "La latencia es el número de servidores; el rendimiento es su memoria.",
+        "La latencia se mide en bytes; el rendimiento en peticiones.",
+        "Son sinónimos y se usan indistintamente."
+      ],
+      "options_en": [
+        "Latency is the time of one request; throughput is the number of requests completed per unit of time.",
+        "Latency is the number of servers; throughput is their memory.",
+        "Latency is measured in bytes; throughput in requests.",
+        "They are synonyms and are used interchangeably."
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un sistema puede tener buena latencia y mal rendimiento, o al contrario: procesar cada petición rápido pero pocas por segundo. Optimizar uno sin medir el otro suele trasladar el cuello de botella.",
+      "explanation_en": "A system can have good latency and poor throughput, or the reverse: process each request quickly but few per second. Optimising one without measuring the other usually moves the bottleneck.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "rendimiento"
+      ]
+    },
+    {
+      "id": "q05070024",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué táctica favorece la modificabilidad?",
+      "question_en": "Which tactic favours modifiability?",
+      "options_es": [
+        "Aumentar el número de dependencias compartidas entre módulos.",
+        "Separar responsabilidades y reducir el acoplamiento.",
+        "Duplicar la lógica en cada pantalla para evitar abstracciones.",
+        "Ocultar los cambios detrás de una única clase gigante."
+      ],
+      "options_en": [
+        "Increasing the number of shared dependencies between modules.",
+        "Separating responsibilities behind stable interfaces and reducing coupling between modules.",
+        "Duplicating logic in every screen to avoid abstractions.",
+        "Hiding changes behind a single giant class."
+      ],
+      "correct_index": 1,
+      "explanation_es": "La modificabilidad baja cuando un cambio obliga a tocar muchos sitios. Interfaces estables y bajo acoplamiento permiten cambiar una pieza sin arrastrar el resto; duplicar lógica o centralizarlo todo en una clase gigante hace lo contrario.",
+      "explanation_en": "Modifiability drops when one change forces edits in many places. Stable interfaces and low coupling let one piece change without dragging the rest; duplicating logic or centralising everything in a giant class does the opposite.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "modificabilidad"
+      ]
+    },
+    {
+      "id": "q05070025",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué distingue una táctica arquitectónica de un patrón de diseño?",
+      "question_en": "What distinguishes an architectural tactic from a design pattern?",
+      "options_es": [
+        "El patrón siempre mejora el rendimiento y la táctica no.",
+        "La táctica solo se aplica en la fase de pruebas.",
+        "La táctica describe una decisión para alcanzar un atributo de calidad; el patrón describe una solución recurrente a un problema de diseño.",
+        "No hay diferencia: son términos intercambiables."
+      ],
+      "options_en": [
+        "A pattern always improves performance and a tactic does not.",
+        "A tactic is only applied during testing.",
+        "A tactic describes a decision to achieve a quality attribute; a pattern describes a recurring solution to a design problem.",
+        "There is no difference: they are interchangeable terms."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las tácticas son medios para un atributo: reintentos para disponibilidad, caché para rendimiento. Los patrones son estructuras de solución probadas. Un mismo patrón puede servir a varias tácticas y una táctica puede implementarse con varios patrones.",
+      "explanation_en": "Tactics are means to an attribute: retries for availability, caching for performance. Patterns are proven solution structures. One pattern can serve several tactics and one tactic can be implemented with several patterns.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "tacticas"
+      ]
+    },
+    {
+      "id": "q05070026",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un requisito exige cifrar todos los datos en reposo. ¿Qué atributo de calidad suele verse afectado como contrapartida?",
+      "question_en": "A requirement demands encrypting all data at rest. Which quality attribute is usually affected as a trade-off?",
+      "options_es": [
+        "La cantidad de usuarios registrados.",
+        "La accesibilidad de la interfaz.",
+        "La legibilidad del código.",
+        "El rendimiento, por el cifrado."
+      ],
+      "options_en": [
+        "The number of registered users.",
+        "The accessibility of the interface.",
+        "The readability of the code.",
+        "Performance, because of the cost of encrypting and decrypting."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cifrar y descifrar consume CPU y puede añadir latencia, sobre todo en volúmenes altos. Es el trade-off clásico entre seguridad y rendimiento; la accesibilidad o la legibilidad no son consecuencias directas.",
+      "explanation_en": "Encrypting and decrypting consumes CPU and can add latency, especially at high volume. It is the classic security-versus-performance trade-off; accessibility or readability are not direct consequences.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "trade-offs"
+      ]
+    },
+    {
+      "id": "q05070027",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Para qué se usan los escenarios de atributos de calidad en una evaluación como ATAM?",
+      "question_en": "What are quality-attribute scenarios used for in an evaluation such as ATAM?",
+      "options_es": [
+        "Para concretar estímulos, respuestas y medidas que permitan comparar decisiones arquitectónicas.",
+        "Para enumerar todas las clases del sistema.",
+        "Para decidir el lenguaje de programación del proyecto.",
+        "Para calcular el salario del equipo."
+      ],
+      "options_en": [
+        "To make stimuli, responses and measures concrete enough to compare architectural decisions.",
+        "To enumerate every class in the system.",
+        "To decide the project's programming language.",
+        "To calculate the team's salary."
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un escenario convierte «debe ser rápido» en algo comprobable: quién estimula, qué ocurre, qué respuesta se espera y cuánto se tolera. Sin esa concreción, dos arquitecturas no se pueden comparar de forma honesta.",
+      "explanation_en": "A scenario turns \"it must be fast\" into something testable: who stimulates, what happens, what response is expected and how much is tolerated. Without that concreteness, two architectures cannot be compared honestly.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "escenarios"
+      ]
+    },
+    {
+      "id": "q05070028",
       "skill_id": "sk050703",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 39: Sobre Errores comunes en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 39: Question 39: About Common errors in software architecture, which statement is correct?",
+      "question_es": "¿Qué decisión mejora la testabilidad de un servicio?",
+      "question_en": "Which decision improves the testability of a service?",
       "options_es": [
-        "Aplicación errónea sobre Errores comunes",
-        "Error común sobre Errores comunes",
-        "Definición correcta sobre Errores comunes",
-        "Confusión con conceptos relacionados"
+        "Ocultar el estado interno detrás de variables globales.",
+        "Inyectar dependencias y exponer puntos de observación.",
+        "Mezclar la lógica de negocio con el acceso a la base de datos.",
+        "Eliminar los registros de ejecución."
       ],
       "options_en": [
-        "Incorrect application about Common errors",
-        "Common misconception about Common errors",
-        "Correct definition about Common errors",
-        "Confusion with related concepts"
+        "Hiding internal state behind global variables.",
+        "Injecting its dependencies and exposing clear observation points.",
+        "Mixing business logic with database access.",
+        "Removing execution logs."
       ],
-      "correct_index": 2,
-      "explanation_es": "La respuesta correcta define adecuadamente Errores comunes considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect",
-      "explanation_en": "The correct answer adequately defines Common errors considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://learn.microsoft.com/azure/architecture/patterns/backends-for-frontends",
-      "expected_time_ms": 65000,
+      "correct_index": 1,
+      "explanation_es": "La testabilidad depende de poder sustituir colaboradores y observar resultados. Inyección de dependencias y puntos de observación lo permiten; las variables globales y la mezcla de capas esconden el estado y hacen las pruebas frágiles.",
+      "explanation_en": "Testability depends on being able to replace collaborators and observe results. Dependency injection and observation points allow that; global variables and mixed layers hide state and make tests fragile.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0507",
-        "errores-comunes",
-        "common-errors"
+        "calidad",
+        "testabilidad"
       ]
     },
     {
-      "id": "q0507000040",
-      "skill_id": "sk050704",
+      "id": "q05070029",
+      "skill_id": "sk050703",
       "type": "mcq",
       "difficulty_tier": "hard",
-      "question_es": "Pregunta 40: Sobre Errores comunes en arquitectura de software, cuál afirmación es correcta?",
-      "question_en": "Question 40: Question 40: About Common errors in software architecture, which statement is correct?",
+      "question_es": "¿Qué elemento de un escenario de calidad define «en menos de 200 ms»?",
+      "question_en": "Which element of a quality scenario defines \"in less than 200 ms\"?",
       "options_es": [
-        "Confusión con conceptos relacionados",
-        "Error común sobre Errores comunes",
-        "Aplicación errónea sobre Errores comunes",
-        "Definición correcta sobre Errores comunes"
+        "El entorno.",
+        "La fuente que origina el estímulo.",
+        "El artefacto.",
+        "La medida de la respuesta."
       ],
       "options_en": [
-        "Confusion with related concepts",
-        "Common misconception about Common errors",
-        "Incorrect application about Common errors",
-        "Correct definition about Common errors"
+        "The environment.",
+        "The stimulus source.",
+        "The artifact.",
+        "The response measure."
       ],
       "correct_index": 3,
-      "explanation_es": "La respuesta correcta define adecuadamente Errores comunes considerando el contexto arquitectural y los trade-offs. Las distractores fallan al abordar solo parte del problema o al confundir con conceptos asociados. Es esencial evaluar impacto y trade-offs antes de decidir. aspect aspect",
-      "explanation_en": "The correct answer adequately defines Common errors considering context and trade-offs. Distractors fail by addressing only part or confusing related concepts. It is essential to evaluate impact and trade-offs before deciding.",
-      "source": "https://en.wikipedia.org/wiki/Technical_debt",
-      "expected_time_ms": 65000,
+      "explanation_es": "Un escenario de calidad tiene fuente, estímulo, artefacto, entorno, respuesta y medida. «En menos de 200 ms» es la medida que hace verificable la respuesta; sin ella, el requisito no se puede comprobar.",
+      "explanation_en": "A quality scenario has a source, stimulus, artifact, environment, response and measure. \"In less than 200 ms\" is the measure that makes the response verifiable; without it, the requirement cannot be tested.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 45000,
       "tags": [
         "track05",
         "0507",
-        "errores-comunes",
-        "common-errors"
+        "calidad",
+        "escenarios"
+      ]
+    },
+    {
+      "id": "q05070030",
+      "skill_id": "sk050703",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Cómo afectan el acoplamiento y la cohesión a la modificabilidad?",
+      "question_en": "How do coupling and cohesion affect modifiability?",
+      "options_es": [
+        "Bajo acoplamiento y alta cohesión facilitan cambiar un módulo sin romper otros.",
+        "Alto acoplamiento y baja cohesión reducen el número de cambios que hay que hacer.",
+        "El acoplamiento no influye; solo importa el lenguaje.",
+        "La cohesión mide el número de servidores."
+      ],
+      "options_en": [
+        "Low coupling and high cohesion make it easier to change one module without breaking others.",
+        "High coupling and low cohesion reduce the number of changes needed.",
+        "Coupling does not matter; only the language does.",
+        "Cohesion measures the number of servers."
+      ],
+      "correct_index": 0,
+      "explanation_es": "La cohesión mide cuánto pertenecen juntas las responsabilidades de un módulo; el acoplamiento, cuánto depende de otros. Un módulo cohesivo y poco acoplado se puede cambiar en un sitio y con confianza.",
+      "explanation_en": "Cohesion measures how much a module's responsibilities belong together; coupling measures how much it depends on others. A cohesive, loosely coupled module can be changed in one place and with confidence.",
+      "source": "Bass, L., Clements, P. y Kazman, R. - Software Architecture in Practice, 4.ª ed. (Addison-Wesley, 2021) - https://en.wikipedia.org/wiki/Software_quality",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "calidad",
+        "acoplamiento"
+      ]
+    },
+    {
+      "id": "q05070031",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué es la deuda técnica?",
+      "question_en": "What is technical debt?",
+      "options_es": [
+        "Un fallo que impide desplegar la aplicación.",
+        "El dinero que la empresa debe a proveedores de software.",
+        "La suma de las horas extras del equipo.",
+        "El coste futuro que genera una solución rápida o incompleta que hoy funciona pero dificulta el cambio."
+      ],
+      "options_en": [
+        "A bug that prevents deploying the application.",
+        "The money the company owes software vendors.",
+        "The sum of the team's overtime hours.",
+        "The future cost created by a quick or incomplete solution that works today but makes change harder."
+      ],
+      "correct_index": 3,
+      "explanation_es": "La deuda técnica es una metáfora financiera: hoy se paga menos por una solución rápida, pero mañana cada cambio cuesta más. No es una deuda contable ni un fallo que rompe el despliegue, sino un coste acumulado de diseño.",
+      "explanation_en": "Technical debt is a financial metaphor: today you pay less for a quick solution, but tomorrow every change costs more. It is not an accounting debt or a bug that breaks deployment, but an accumulated design cost.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "definicion"
+      ]
+    },
+    {
+      "id": "q05070032",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En la metáfora de la deuda técnica, ¿qué representa el «interés»?",
+      "question_en": "In the technical debt metaphor, what does \"interest\" represent?",
+      "options_es": [
+        "El número de pruebas automatizadas.",
+        "La tasa de descuento del proveedor cloud.",
+        "El esfuerzo adicional que hay que pagar en cada cambio futuro por haber elegido una solución deficiente.",
+        "La comisión del intermediario de software."
+      ],
+      "options_en": [
+        "The number of automated tests.",
+        "The cloud provider's discount rate.",
+        "The extra effort paid on every future change because a deficient solution was chosen.",
+        "The software broker's commission."
+      ],
+      "correct_index": 2,
+      "explanation_es": "El interés es el sobrecoste recurrente: cada nueva funcionalidad tarda más o exige más cuidado por la deuda acumulada. El principal sería el esfuerzo de corregirla; el interés, lo que se paga mientras no se corrige.",
+      "explanation_en": "Interest is the recurring extra cost: every new feature takes longer or needs more care because of accumulated debt. The principal would be the effort to fix it; interest is what is paid while it remains unfixed.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 20000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "interes"
+      ]
+    },
+    {
+      "id": "q05070033",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un equipo decide no implementar caché para entregar antes y lo anota como deuda. ¿Qué tipo de deuda es?",
+      "question_en": "A team decides not to implement caching in order to ship sooner and records it as debt. What kind of debt is this?",
+      "options_es": [
+        "Inadvertida, porque el equipo no sabía que existía la caché.",
+        "Deliberada y prudente, con el coste conocido y revisado.",
+        "Imprudente, porque entregar antes siempre es incorrecto.",
+        "No es deuda técnica, porque no hay un error."
+      ],
+      "options_en": [
+        "Inadvertent, because the team did not know caching existed.",
+        "Deliberate and prudent, if the cost of the quick solution is known and reviewed.",
+        "Reckless, because shipping sooner is always wrong.",
+        "It is not technical debt, because there is no bug."
+      ],
+      "correct_index": 1,
+      "explanation_es": "El cuadrante de Fowler distingue deliberada/inadvertida y prudente/imprudente. Aquí la decisión es consciente y el coste se conoce: es deuda deliberada y prudente, no un descuido ni un fallo funcional.",
+      "explanation_en": "Fowler's quadrant distinguishes deliberate/inadvertent and prudent/reckless. Here the decision is conscious and the cost is known: it is deliberate and prudent debt, not an oversight or a functional bug.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "cuadrante"
+      ]
+    },
+    {
+      "id": "q05070034",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué dos ejes usa el cuadrante de deuda técnica de Martin Fowler?",
+      "question_en": "Which two axes does Martin Fowler's technical debt quadrant use?",
+      "options_es": [
+        "Deliberada o inadvertida, y prudente o imprudente.",
+        "Pública o privada, y barata o cara.",
+        "Frontend o backend, y comunicación síncrona o asíncrona.",
+        "Interna o externa, y manual o automática."
+      ],
+      "options_en": [
+        "Deliberate or inadvertent, and prudent or reckless.",
+        "Public or private, and cheap or expensive.",
+        "Frontend or backend, and synchronous or asynchronous.",
+        "Internal or external, and manual or automatic."
+      ],
+      "correct_index": 0,
+      "explanation_es": "El cuadrante cruza dos preguntas: ¿se tomó la decisión a sabiendas? y ¿era una apuesta razonable en ese momento? De ahí salen cuatro tipos: deliberada-prudente, deliberada-imprudente, inadvertida-prudente e inadvertida-imprudente.",
+      "explanation_en": "The quadrant crosses two questions: was the decision taken knowingly? and was it a reasonable bet at the time? That yields four types: deliberate-prudent, deliberate-reckless, inadvertent-prudent and inadvertent-reckless.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "cuadrante"
+      ]
+    },
+    {
+      "id": "q05070035",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Cuándo conviene pagar deuda técnica primero?",
+      "question_en": "When should technical debt be paid down first?",
+      "options_es": [
+        "Nunca, porque la deuda no afecta al producto.",
+        "Siempre, antes de cualquier funcionalidad nueva.",
+        "Solo cuando el código tiene más de diez años.",
+        "Cuando bloquea cambios frecuentes o eleva el riesgo de fallos en una zona que se va a modificar."
+      ],
+      "options_en": [
+        "Never, because debt does not affect the product.",
+        "Always, before any new feature.",
+        "Only when the code is more than ten years old.",
+        "When it blocks frequent changes or raises the risk of failure in an area that is about to change."
+      ],
+      "correct_index": 3,
+      "explanation_es": "La deuda se paga donde duele y donde se va a seguir trabajando. Una zona estable que nadie toca puede esperar; una que frena cada entrega o acumula incidentes es la primera candidata.",
+      "explanation_en": "Debt is paid where it hurts and where work will continue. A stable area nobody touches can wait; one that slows every release or accumulates incidents is the first candidate.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "prioridad"
+      ]
+    },
+    {
+      "id": "q05070036",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué relación hay entre un code smell y la deuda técnica?",
+      "question_en": "What is the relationship between a code smell and technical debt?",
+      "options_es": [
+        "Son sinónimos exactos.",
+        "Todo code smell es deuda técnica y toda deuda produce un smell.",
+        "Un code smell puede ser un síntoma de deuda, pero no toda deuda se ve como un smell ni todo smell es deuda.",
+        "Un smell siempre indica un fallo funcional."
+      ],
+      "options_en": [
+        "They are exact synonyms.",
+        "Every code smell is technical debt and all debt produces a smell.",
+        "A code smell can be a symptom of debt, but not all debt appears as a smell and not every smell is debt.",
+        "A smell always indicates a functional bug."
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un smell es una señal superficial de un posible problema de diseño; la deuda es el coste de haber elegido esa solución. Puede haber deuda sin smell (una dependencia obsoleta que funciona) y smells que no generan deuda relevante.",
+      "explanation_en": "A smell is a surface signal of a possible design problem; debt is the cost of having chosen that solution. There can be debt without a smell (an obsolete dependency that works) and smells that create no relevant debt.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "smells"
+      ]
+    },
+    {
+      "id": "q05070037",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué es una función de fitness en una arquitectura evolutiva?",
+      "question_en": "What is a fitness function in evolutionary architecture?",
+      "options_es": [
+        "Una métrica de popularidad de la aplicación.",
+        "Una comprobación automatizada que verifica que una característica arquitectónica se mantiene con el tiempo.",
+        "Una prueba manual que se ejecuta una vez al año.",
+        "Un documento que describe el organigrama."
+      ],
+      "options_en": [
+        "A metric of the application's popularity.",
+        "An automated check that verifies an architectural characteristic is preserved over time.",
+        "A manual test run once a year.",
+        "A document describing the org chart."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una función de fitness mide una propiedad que la arquitectura debe conservar, como el tiempo de arranque o el número de dependencias entre módulos, y falla cuando se degrada. Es el equivalente arquitectónico de una prueba unitaria.",
+      "explanation_en": "A fitness function measures a property the architecture must preserve, such as startup time or the number of dependencies between modules, and fails when it degrades. It is the architectural equivalent of a unit test.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "evolutiva"
+      ]
+    },
+    {
+      "id": "q05070038",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué mide una herramienta de análisis estático cuando informa de «deuda técnica» en minutos?",
+      "question_en": "What does a static analysis tool measure when it reports \"technical debt\" in minutes?",
+      "options_es": [
+        "Una estimación del esfuerzo de corregir lo detectado.",
+        "El tiempo exacto que tardará el equipo en reescribir el sistema.",
+        "Los minutos de caída del servicio en producción.",
+        "La duración de la reunión de planificación."
+      ],
+      "options_en": [
+        "An estimate of the effort needed to fix the issues it detected according to its rules.",
+        "The exact time it will take the team to rewrite the system.",
+        "The minutes of production service downtime.",
+        "The duration of the planning meeting."
+      ],
+      "correct_index": 0,
+      "explanation_es": "La cifra sale de reglas y umbrales, no de una medición del equipo real: sirve para comparar y priorizar, no como compromiso de plazo. Confundirla con un plan es una forma clásica de prometer lo que no se puede.",
+      "explanation_en": "The figure comes from rules and thresholds, not from measuring the real team: it is useful for comparison and prioritisation, not as a schedule commitment. Mistaking it for a plan is a classic way to promise what cannot be delivered.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "medicion"
+      ]
+    },
+    {
+      "id": "q05070039",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un módulo acumula tanta deuda que cada cambio tarda semanas. ¿Cuál es la primera decisión sensata?",
+      "question_en": "A module has accumulated so much debt that every change takes weeks. What is the first sensible decision?",
+      "options_es": [
+        "Ignorar la deuda porque el módulo aún funciona.",
+        "Reescribir todo el sistema inmediatamente sin análisis.",
+        "Medir el coste de los cambios y evaluar si conviene aislar, reemplazar por partes o reescribir, con criterios explícitos.",
+        "Añadir más funcionalidades al módulo para compensar."
+      ],
+      "options_en": [
+        "Ignore the debt because the module still works.",
+        "Rewrite the entire system immediately without analysis.",
+        "Measure the cost of changes and evaluate whether to isolate, replace in parts or rewrite, with explicit criteria.",
+        "Add more features to the module to compensate."
+      ],
+      "correct_index": 2,
+      "explanation_es": "La reescritura total es la opción más arriesgada y a menudo innecesaria. Antes hay que medir qué partes frenan el cambio y elegir entre aislarlas, sustituirlas por partes o reescribir con un criterio y un límite claros.",
+      "explanation_en": "A full rewrite is the riskiest option and often unnecessary. First measure which parts slow change and choose between isolating them, replacing them in parts or rewriting with clear criteria and a boundary.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 45000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "reescritura"
+      ]
+    },
+    {
+      "id": "q05070040",
+      "skill_id": "sk050704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Por qué la deuda técnica es también una preocupación arquitectónica y no solo de código?",
+      "question_en": "Why is technical debt also an architectural concern and not only a code concern?",
+      "options_es": [
+        "Porque la deuda solo la pagan los desarrolladores junior.",
+        "Porque la arquitectura solo se ocupa de los diagramas.",
+        "Porque el código y la arquitectura son independientes.",
+        "Porque las decisiones estructurales, como acoplamientos o dependencias, multiplican el coste de los cambios futuros."
+      ],
+      "options_en": [
+        "Because only junior developers pay the debt.",
+        "Because architecture only deals with diagrams.",
+        "Because code and architecture are independent.",
+        "Because structural decisions, such as coupling or dependencies, multiply the cost of future changes."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una mala decisión de estructura —un acoplamiento síncrono entre servicios, una dependencia compartida— encarece todos los cambios, no solo los de un fichero. Por eso la deuda se revisa también en las decisiones de arquitectura.",
+      "explanation_en": "A bad structural decision —a synchronous coupling between services, a shared dependency— makes every change more expensive, not just changes in one file. That is why debt is also reviewed in architecture decisions.",
+      "source": "Fowler, M. - Technical Debt Quadrant - https://martinfowler.com/bliki/TechnicalDebtQuadrant.html - https://en.wikipedia.org/wiki/Technical_debt",
+      "expected_time_ms": 30000,
+      "tags": [
+        "track05",
+        "0507",
+        "deuda",
+        "arquitectura"
       ]
     }
   ]
