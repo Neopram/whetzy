@@ -176,6 +176,50 @@ parada superada (§7). El dueño ordenó repetirlo **con el diseño corregido**.
 - **Si vuelve a fallar con el diseño ya corregido,** mi recomendación al dueño es sacar las largas del
   calendario y quedarse con las cortas; la decisión es suya.
 
+## 5.6 Tercera vuelta del piloto de lecciones largas (dueño, 2026-11-14)
+
+El dueño descartó retirar las largas y ordenó **rediseñar y reintentar** tras el 3 de 10 del v2. Todo lo
+que sigue queda fijado antes de correr.
+
+- **Diagnóstico que ataca.** El v2 arregló lo mecánico y falló en lo que ninguna comprobación miraba:
+  hechos ciertos pero ajenos al fragmento (6 de las 7 lecciones que fallan), cifras anunciadas que
+  contradicen su propia lista (pl05) y ejemplos que no demuestran la afirmación (pl06, con 3 `blocker`,
+  y pl07). En total, 4 `blocker` y 43 `major`.
+- **Cambio de fondo: libro de hechos (`hechos.json`).** Cada afirmación factual del cuerpo declara `id`,
+  `texto`, `tipo` (definición, cifra, nombre de excepción o API, enumeración, consejo o comportamiento),
+  `fuente_fid` y `cita` textual de ≤ 8 palabras. Sin cita no hay afirmación: se borra o se parafrasea.
+  Los tres revisores ven el mismo libro y citan `hecho_id` y clase (`hecho_sin_cita`, `cita_falsa`,
+  `error_de_contenido`, `desajuste_de_cifra`, `mini_pregunta_ajena`); la confirmación se agrupa por
+  `hecho_id` + clase, no por prosa, para que una lección no pase o falle por cómo redacta el revisor.
+- **Verificador nuevo `check_leccion_v3.py`**, además de las reglas del v2 (copia ≤ 8 palabras, longitud,
+  referencias, visual bilingüe, código 10/10):
+  1. Todo token de código del cuerpo (`` `X` ``, `XError`, CamelCase) aparece literalmente en los
+     fragmentos asignados.
+  2. Toda cifra de título o resumen coincide con el número de filas de su tabla o de elementos de su lista.
+  3. Cada cita del libro es subcadena textual del fragmento declarado y contiene el token clave del hecho.
+  4. Cada mini-pregunta comparte ≥ 3 palabras de contenido con el cuerpo de la lección.
+  5. Cada programa declara `demuestra` y una `variante` que elimina el constructo; las dos se ejecutan en
+     3.12 y 3.13 y sus salidas deben diferir.
+- **Mismos 10 capítulos y fragmentos que el v2**, prompt general y sin citar defectos concretos de las
+  vueltas anteriores.
+- **Modelo y desviación declarada.** Sonnet 5.5 sigue bloqueado por crédito. Esta vuelta corre con el
+  modelo de la sesión (`deepseek-v4.1-flash-free`) en 10 escritores y 30 revisores independientes. La
+  comparación con v1/v2 deja de ser controlada: el veredicto mide el diseño (libro de hechos +
+  verificador), no el modelo. Queda registrado en el informe y en §7.
+- **Criterio, idéntico y fijado antes:** 8 de 10 sin `blocker`/`major` confirmado por ≥ 2 de 3 revisores
+  sobre el mismo `hecho_id` + clase, copia ≤ 8 palabras seguidas y código 10/10 en 3.12 y 3.13. Se mide
+  sobre la lección tal como la escribe el escritor, antes de corrector.
+- **Parada y tope:** más de 3 de 10 con grave confirmado, o 8 M de tokens de subagente; un solo reintento
+  ante límite de uso. Corrector solo si el veredicto pasa, con 2 M aparte.
+- **Salida:** `scripts/content_qa/piloto_lecciones_v3/` (v1 y v2 intactos), sin esquema, cargador ni
+  pantalla. Informe con las tablas del v2 más hechos declarados, hechos sin cita que detectó el
+  verificador y qué comprobación cubrió cada fallo.
+- **Predicción registrada antes de correr:** las comprobaciones 1-3 deberían eliminar la clase «hecho
+  fuera del fragmento» que hundió pl02, pl03, pl06-B, pl07-B, pl08 y pl09; la 2 ataca las cifras de pl05
+  y pl07-A; la 4, la mini-pregunta de pl09; la 5, el ejemplo de pl06-A. pl05-B (orden de la sintaxis
+  invertido) queda solo en manos de los revisores. Si vuelve a fallar con ≥ 2 revisores sobre el mismo
+  hecho, el diseño no basta y la recomendación vuelve a ser retirar las largas del calendario.
+
 ## 6. Organización
 
 - **Rama y PR por track:** `claude/youthful-allen-i8k7zb-<trackNN>`, con unas 100 preguntas o
@@ -298,3 +342,4 @@ Reglas de todo carril:
 | 2026-11-08 | **#458 (track19 IaC y CI/CD, carril 5, `53b5b3cb`) verificado tras corregir las pistas de longitud** | Medido por mí en worktree (base = master `7ad3d257`): la correcta única más corta pasó de 27/60 (ES) y 28/60 (EN) a 0/60 en ambos idiomas, y única más larga 0; claves 13/14/17/16 con mejor retardo 0,27 y sin secuencias repetidas; `check-exec-pyodide.mjs` PASS (1.094 pares); guardas, `check_docs` y test de integración (11) PASS; `tests/content` 82.833 pasan / 1 falla ajena (`les200203`) / 21 xfail. Informe del carril, no reproducido: la corrección costó 2,4 M de tokens (superó mi aviso de 1 M sin avisar antes), acumulado de track19 ≈ 10,5 M; §7 de la primera versión 0 `blocker`, 1 `major` corregido; 7 fallos de 2FA/TOTP del backend entero que dice ver también en master `7ad3d257` ([Likely]: no los reproduje). Contenido de las preguntas no leído por mí |
 | 2026-11-08 | **#465 (track29 QA y Testing, carril 3, `8b03a2b7`) verificado; corrección mía sobre track30** | **#465 OK**, medido por mí en worktree (base = integración 1): 72 `multiple_choice` y 48 `fill_blank_exec`; `check-exec-pyodide.mjs` PASS (1.190 pares); guardas, `check_docs` y test de integración (11) PASS; `tests/content` 82.848 pasan / 1 falla ajena (`les200203`) / 21 xfail; claves 18/18/18/18 con mejor retardo 0,30, sin secuencias repetidas, y la correcta nunca única más larga ni única más corta (0/72 en ES y EN). Informe del carril, no reproducido: 13,07 M de tokens (0,07 M sobre el tope de 13 M); se sustituyó a mano 1 ejercicio y 1 lección que no corrían en Pyodide real (traceback+linecache importan `os`); `unittest`, `unittest.mock` y `doctest` quedan fuera del track por no ejecutarse en el navegador (exención por skill pendiente del dueño, como track20). **Corrección sobre track30:** yo lo había aparcado diciendo que sin fuente `reusar` era decisión del dueño; era inconsistente con lo que aprobé para track17: la variante `cita` (palabras propias desde un fragmento, ≤ 8 palabras seguidas, `source` con URL) es práctica establecida (track26, track27, AWS) y ADR-47 veta copiar CC BY-SA, no citarla. El carril 4 ya lo ejecuta con fuentes `cita` (Scrum Guide, Manifiesto, Wikipedia) y el carril 2 no lo toca; el PR debe avisar de que ninguna fuente de track30 es `reusar`. Deja de ser una decisión pendiente del dueño |
 | 2026-11-08 | **#466 (track04 Ingeniería de Software, carril 3, `cff690cd`) verificado** | Medido por mí en worktree (base = master `7ad3d257`): alcance real de 2 skills nuevas (track04 pasa de 30 a 32): mod0408 con sk040801 (Strangler Fig y capa anticorrupción, conceptual, sin ejecutables) y sk040802 (CQRS y event sourcing: 4 `fill_blank_exec` + 6 de opción múltiple); 20 preguntas en total (16 `multiple_choice` y 4 `fill_blank_exec`), posiciones 4/4/4/4, la correcta nunca única más larga ni única más corta (0/16 en ES y EN); `check-exec-pyodide.mjs` PASS (1.184 pares); guardas, `check_docs` y test de integración (11) PASS; `tests/content` entero pasa con la sola falla ajena `les200203` (cifra exacta en el log del carril: 84.779 pasan). Informe del carril, no reproducido: ≈ 1,39 M de tokens, comprobación ciega Sonnet 16/16, fuente Azure Architecture Center (CC BY 4.0, LICENSE leído por el carril). Con n = 16 la medición de retardos no tiene potencia. Contenido no leído por mí. Sigue pendiente la exención por skill para la skill conceptual |
+| 2026-11-14 | **El dueño decide rediseñar y reintentar las lecciones largas** (en vez de retirarlas, que era la recomendación del informe v2) | Diseño v3 fijado en §5.6 antes de correr: libro de hechos con cita por afirmación, verificador `check_leccion_v3.py` con 5 comprobaciones nuevas y confirmación por `hecho_id` + clase. Sonnet 5.5 sigue bloqueado por crédito: la vuelta corre con el modelo de la sesión y la comparación con v1/v2 deja de ser controlada. Pendiente: implementar el verificador y lanzar 10 escritores + 30 revisores. |
