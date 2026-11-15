@@ -12,6 +12,12 @@
   font-weight: var(--le-fw-bold);
 }
 
+.hint {
+  margin: 0;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+}
+
 .list {
   list-style: none;
   margin: 0;
@@ -84,6 +90,99 @@
 }
 
 .action { justify-self: start; }
+
+/* ── Variante tarjeta (v3, panel 40) ───────────────────────────────────────
+   La tarjeta de progreso por dominio o módulo: icono en su baldosa, banda en
+   píldora, peso, skills practicadas con barra y la acción a todo el ancho. */
+.row[data-variant="card"] {
+  gap: var(--le-space-sm);
+  padding: var(--le-space-md);
+  border-left-width: 1px;
+}
+
+.row[data-variant="card"][data-band="strong"] { border-color: var(--le-band-strong); }
+.row[data-variant="card"][data-band="developing"] { border-color: var(--le-band-developing); }
+.row[data-variant="card"][data-band="insufficient"] { border-color: var(--le-band-insufficient); }
+
+.cardHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--le-space-sm);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  background: color-mix(in srgb, var(--le-neon) 12%, var(--le-s2));
+}
+
+.cardHeadText {
+  display: grid;
+  gap: var(--le-space-2xs);
+  min-width: 0;
+}
+
+/* En la tarjeta el nombre manda: si la insignia no cabe a su lado, baja a la
+   línea siguiente en vez de estrangular el nombre palabra por palabra. */
+.row[data-variant="card"] .top {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row[data-variant="card"] .name {
+  flex: 1 1 9rem;
+  font-size: var(--le-fs-md);
+  line-height: var(--le-lh-snug);
+}
+
+.row[data-variant="card"] .badge {
+  flex: 0 1 auto;
+  border-radius: var(--le-radius-full);
+  white-space: normal;
+}
+
+.row[data-variant="card"] .meta {
+  gap: var(--le-space-2xs) var(--le-space-sm);
+}
+
+.progress {
+  overflow: hidden;
+  block-size: 6px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
+  box-shadow: inset 0 1px 0 var(--le-inner-light);
+}
+
+.progressFill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--le-brand);
+}
+
+.cardEvidence {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.cardEvidence b {
+  color: var(--le-text);
+  font-size: var(--le-fs-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--le-fw-semibold);
+}
+
+.row[data-variant="card"] .action {
+  justify-self: stretch;
+  width: 100%;
+}
 
 /* 46.3b, ahora por grupo: la fila que subió de banda late una vez. */
 .row[data-band-up] { border-color: var(--le-brand); }
