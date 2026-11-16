@@ -1,9 +1,28 @@
-# Los scripts de shell SIEMPRE en LF, aunque el repo se clone en Windows.
+# El banco de contenido se comprueba byte a byte.
 #
-# `.githooks/pre-push` se commiteo en LF y git lo devolvio en CRLF al hacer
-# checkout (core.autocrlf). Bash lo tolero por suerte, pero un `\r` al final de
-# una linea entra en el comando: `cd "$RAIZ"\r` no encuentra el directorio, y el
-# error no se parece en nada a la causa. Sin esto, la puerta de pre-push depende
-# de la configuracion local de cada clon.
+# El Content Studio solo produce un parche para una pregunta si el fichero es
+# identico a su serializacion canonica: `json.dumps(payload, indent=2,
+# ensure_ascii=False) + "\n"`. El proposito es que el parche no arrastre
+# cambios de formato ajenos a la edicion.
+#
+# Con `core.autocrlf=true` (el valor por defecto de Git en Windows) el arbol
+# de trabajo recibe CRLF aunque el repositorio guarde LF. El fichero deja de
+# ser canonico y el Studio lo rechaza — con lo que, en Windows, ninguna
+# pregunta del banco se puede editar. Fijar LF aqui deja el arbol de trabajo
+# igual en todas las plataformas y deja intacto lo que hay en el repositorio:
+# los blobs ya son LF.
+content/** text eol=lf
+
+# El resto del texto tambien con LF, para que las diferencias entre maquinas
+# no aparezcan como cambios de contenido.
+*.md text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
 *.sh text eol=lf
-.githooks/* text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
