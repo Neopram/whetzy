@@ -339,7 +339,7 @@ async def _upsert_lesson(db: AsyncSession, data: dict[str, Any]) -> bool:
 async def load_content(db: AsyncSession) -> dict[str, Any]:
     root = _content_root()
     stats = {"tracks": 0, "questions": 0, "skipped": 0, "files": 0, "glossary": 0,
-             "lessons": 0, "retired_tracks": 0, "bkt_params": 0}
+             "lessons": 0, "retired_tracks": 0}
 
     # 1) Curriculum
     tracks_file = root / "curriculum" / "tracks.json"
@@ -428,14 +428,6 @@ async def load_content(db: AsyncSession) -> dict[str, Any]:
             track.is_active = False
             stats["retired_tracks"] += 1
     await db.flush()
-
-    # 4c) Per-skill BKT parameters (BUILD-08, G1). The prior of a skill is a
-    # function of its own questions, so it is recomputed whenever the bank
-    # changes. Without this the engine would keep using the shared constants
-    # for every skill.
-    from app.services.engine.bkt_params import refresh_all_skill_params
-
-    stats["bkt_params"] = await refresh_all_skill_params(db)
 
     # 5) Denormalized question count per track (explicit join — async has no lazy load)
     await db.flush()

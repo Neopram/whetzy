@@ -226,6 +226,12 @@ async def refresh_all_skill_params(db: AsyncSession) -> int:
 
     One pass over the question bank, one upsert per skill. Returns the number
     of skills whose row was written.
+
+    The bulk recompute is driven by `scripts/refresh_bkt_params.py`, not by
+    the content loader: the content service must not import the engine
+    service, and these parameters belong to the engine group. The engine
+    derives a skill's parameters on demand anyway (`ensure_params`), so this
+    is an optimisation, not a requirement.
     """
     populations = await collect_populations(db)
     if not populations:
@@ -263,7 +269,8 @@ async def load_registry(db: AsyncSession, model: BKTModel) -> int:
 
     Called at start-up, the way the DKT registry is loaded. After this,
     `model.get_params(skill_id)` returns the skill's own parameters instead of
-    the shared defaults.
+    the shared defaults. A skill with no persisted row keeps the shared
+    defaults until `ensure_params` derives one for it.
     """
     rows = (await db.execute(select(SkillBKTParams))).scalars().all()
     for row in rows:
