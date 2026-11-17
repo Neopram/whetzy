@@ -1,0 +1,319 @@
+{
+ "id": "pl01",
+ "skill_id": "sk010103",
+ "fuente_fichero": "Doc/tutorial/introduction.rst",
+ "titulo_es": "Strings: crear, cortar y construir texto",
+ "titulo_en": "Strings: creating, slicing and building text",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Una ficha para la palabra Python",
+   "titulo_en": "A label card for the word Python",
+   "texto_es": "Imagina que guardas el nombre de un lenguaje en una variable y quieres imprimir una ficha corta con él. La ficha lleva una línea de separación de veinte signos, igual arriba y abajo; el nombre completo; la primera y la última letra juntas; una sigla con las tres primeras letras; el número de caracteres en una línea propia; y una variante del nombre cuya inicial sea una J. Todo sale de una sola variable, y el nombre se escribe una única vez. Para conseguirlo necesitas crear texto con comillas, pegar y repetir con operadores, sacar trozos por posición y recordar que un texto ya creado no se modifica. Primero verás cada idea, después resolverás la ficha en seis pasos y por último repasarás los errores frecuentes.",
+   "texto_en": "Imagine you keep a language name in a variable and want to print a short label card with it. The card has a divider line of twenty signs, the same one on top and at the bottom; the full name; the first and the last letter side by side; an abbreviation made of the first three letters; the number of characters on a line of its own; and a variant of the name whose initial is a J. Everything comes from a single variable, and the name is typed only once. To get there you need to create text with quotes, glue and repeat with operators, pull out pieces by position, and remember that text, once created, is never modified. First you will see each idea, then you will solve the card in six steps, and finally you will review the frequent mistakes."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Crear texto: comillas, escapes y varias líneas",
+   "titulo_en": "Creating text: quotes, escapes and several lines",
+   "texto_es": "Un string es el tipo str de Python: texto que puede ser una letra, una palabra, un nombre o una frase completa. Se escribe entre comillas simples o entre comillas dobles, y el resultado es idéntico con las dos. Unas cifras entre comillas forman un string, no una cantidad. Un carácter suelto no tiene tipo propio: es un string de longitud uno.\n\nLa elección de comillas importa cuando el propio texto contiene una comilla. Si lleva un apóstrofo, hay dos salidas equivalentes: precederlo de una barra invertida, lo que se llama escapar, o encerrar todo el texto entre comillas dobles y dejar el apóstrofo tal cual.\n\nLa barra invertida sirve además para escribir caracteres especiales. El más común es el salto de línea, que se escribe con la barra seguida de la letra n. En el intérprete interactivo, pedir el valor de un string muestra su definición con comillas y escapes, mientras que print interpreta los caracteres especiales y muestra el texto sin comillas. El string es el mismo; solo cambia cómo se enseña.\n\nA veces la barra debe seguir siendo una barra, por ejemplo en una ruta de Windows donde una carpeta empieza por la letra n. Si pones una r justo antes de la primera comilla, obtienes un string crudo y los caracteres que siguen a la barra no se interpretan. Tiene una limitación sutil: un string crudo no puede terminar en un número impar de barras invertidas, y la documentación remite a una entrada de preguntas frecuentes con alternativas.\n\nPara escribir texto de varias líneas se usan tres comillas seguidas, simples o dobles, al abrir y al cerrar. Los saltos de línea del código pasan al string de forma automática. Si no quieres uno de ellos, termina esa línea con una barra invertida. Por eso una barra colocada justo detrás de las comillas de apertura impide que el primer salto de línea forme parte del texto.",
+   "texto_en": "A string is Python's str type: text that can be a single letter, a word, a name or a whole sentence. You write it between single quotes or between double quotes, and the outcome is identical with both. A few digits inside quotes make a string, not a quantity. A lone character has no type of its own: it is a string whose length is one.\n\nThe choice of quotes matters when the text itself contains a quote mark. If it holds an apostrophe, there are two equivalent ways out: put a backslash in front of it, which is called escaping, or wrap the whole text in double quotes and leave the apostrophe untouched.\n\nThe backslash also writes special characters. The most common one is the line break, typed as the backslash followed by the letter n. In the interactive interpreter, asking for the value of a string shows its definition with quotes and escapes, whereas print interprets the special characters and shows the text without quotes. The string is the same one; only the way it is shown changes.\n\nSometimes a backslash must stay a backslash, for instance in a Windows path where one folder starts with the letter n. If you put an r right before the opening quote, you get a raw string and the characters after each backslash are not interpreted. It has a subtle limitation: a raw string cannot end with an odd number of backslashes, and the documentation points to a frequently-asked-questions entry with workarounds.\n\nTo write text over several lines you use three quote marks in a row, single or double, when opening and when closing. The line breaks in your code go into the string by themselves. If you do not want one of them, finish that line with a backslash. That is why a backslash placed right after the opening triple quotes keeps the first line break out of the text."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Pegar, repetir y unir literales",
+   "titulo_en": "Gluing, repeating and joining literals",
+   "texto_es": "El operador de suma pega dos strings y el de multiplicación repite un string tantas veces como indique un número entero. Se pueden combinar en una misma expresión, y el tutorial lo ilustra con un fragmento corto repetido tres veces y rematado con otro fragmento, que forma una palabra larga. La ficha usará la repetición para dibujar su separador.\n\nExiste además un atajo: dos literales de texto, trozos escritos directamente entre comillas, que aparecen uno junto al otro se unen sin operador. Sirve para partir un texto largo en varias líneas de código, con los trozos dentro de paréntesis.\n\nEse atajo tiene una frontera clara: solo funciona con literales. Si uno de los lados es una variable, o una expresión como una repetición entre paréntesis, el intérprete responde con un error de sintaxis. En cuanto haya una variable de por medio, la unión se hace con el operador de suma.",
+   "texto_en": "The addition operator glues two strings together and the multiplication operator repeats a string as many times as a whole number says. They can be mixed in one expression, and the tutorial shows this with a short fragment repeated three times and finished with another fragment, which makes a long word. The card will use repetition to draw its divider.\n\nThere is also a shortcut: two text literals, pieces written directly between quotes, that appear next to each other are joined with no operator. It serves to split a long text over several lines of code, with the pieces inside parentheses.\n\nThat shortcut has a clear boundary: it works only with literals. If one side is a variable, or an expression such as a repetition in parentheses, the interpreter answers with a syntax error. As soon as a variable is involved, the joining is done with the addition operator."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Índices y cortes: leer por posición",
+   "titulo_en": "Indexes and slices: reading by position",
+   "texto_es": "Cada carácter de un string tiene una posición, y se lee escribiendo la variable seguida de corchetes con ella. La primera es la cero: en la palabra Python, la posición 0 devuelve la P y la 5 devuelve la n. Los índices negativos cuentan desde la derecha: -1 es el último carácter, -2 el penúltimo y -6 la P. Como -0 es igual que 0, los negativos arrancan en -1 y no en cero.\n\nPara obtener un trozo en lugar de un único carácter se usa un corte. Se escriben dos índices separados por dos puntos: el primero se incluye y el segundo queda fuera. El corte de 0 a 2 da las dos primeras letras y el corte de 2 a 5 da tres letras del medio. Ambos índices tienen un valor por defecto: si falta el primero se toma cero y si falta el segundo se toma la longitud del string.\n\nLa regla de inclusión y exclusión tiene una consecuencia útil: pegar el corte que llega hasta un índice con el corte que empieza en ese mismo índice devuelve siempre el string completo, sea cual sea el índice.\n\nUna imagen que ayuda es pensar que los índices apuntan entre los caracteres, y que el borde izquierdo de la primera letra lleva el número cero. En un string de n caracteres, el borde derecho de la última letra lleva el número n. El corte de i a j contiene todo lo que queda entre los bordes i y j. De ahí sale otra regla: si ambos índices no son negativos y están dentro del string, la longitud del corte es la resta de j menos i; el corte de 1 a 3 mide dos.\n\nLa función len devuelve la longitud de un string. Para Python, que tiene seis caracteres, devuelve 6, y la última posición válida es la 5. Fuera de rango, un índice suelto y un corte se comportan distinto. Pedir un índice que no existe produce un error de tipo IndexError. En cambio, un corte con extremos fuera del string no falla: el corte de 4 a 42 devuelve los dos últimos caracteres, y un corte que empieza más allá del final devuelve un string vacío.",
+   "texto_en": "Each character of a string has a position, and you read it by writing the variable followed by square brackets holding it. The first position is zero: in the word Python, position 0 returns the P and position 5 returns the n. Negative indexes count from the right: -1 is the last character, -2 the one before it and -6 the P. Since -0 equals 0, negatives start at -1 and not at zero.\n\nTo obtain a piece instead of a single character you use a slice. You write two indexes separated by a colon: the first one is part of the result and the second one is left out. The slice from 0 to 2 gives the first two letters and the slice from 2 to 5 gives three letters from the middle. Both indexes have a default: if the first is missing, zero is used, and if the second is missing, the length of the string is used.\n\nThe inclusion and exclusion rule has a useful consequence: gluing the slice that runs up to an index to the slice that begins at that same index always returns the complete string, whatever the index is.\n\nA helpful picture is to think of the indexes as pointing between the characters, with the left edge of the first letter numbered zero. In a string of n characters, the right edge of the last letter is numbered n. The slice from i to j holds everything between the edges i and j. Another rule follows: if both indexes are non-negative and inside the string, the length of the slice is j minus i; the slice from 1 to 3 is two characters long.\n\nThe len function returns the length of a string. For Python, which has six characters, it returns 6, and the last valid position is 5. Out of range, a single index and a slice behave differently. Asking for an index that does not exist raises an error of type IndexError. A slice with ends outside the string, however, does not fail: the slice from 4 to 42 returns the last two characters, and a slice that starts beyond the end returns an empty string."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Inmutables: construir en vez de modificar",
+   "titulo_en": "Immutable: build instead of modify",
+   "texto_es": "Los strings de Python no se pueden cambiar; son inmutables. Por eso asignar un valor a una posición, o a un corte, produce un error de tipo TypeError que avisa de que el objeto string no admite asignación de elementos.\n\nLa salida es crear un string nuevo a partir de trozos del anterior. Si necesitas «Jython» a partir de «Python», pegas la letra J con el corte que empieza en la posición 1. Si necesitas «Pypy», pegas el corte inicial de dos letras con el trozo nuevo. Los cortes dejan intacto el original.",
+   "texto_en": "Python strings cannot be changed; they are immutable. That is why assigning a value to a position, or to a slice, raises a TypeError that says the string object does not support item assignment.\n\nThe way out is to create a new string from pieces of the old one. If you need \"Jython\" starting from \"Python\", you glue the letter J to the slice that begins at position 1. If you need \"Pypy\", you glue the initial two-letter slice to the new piece. Slices leave the original untouched."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Resolver la ficha de Python",
+   "titulo_en": "Solving the Python card",
+   "intro_es": "Este programa imprime la ficha del escenario a partir de una única variable. Las etiquetas están en inglés para que la salida no dependa de la configuración regional.",
+   "intro_en": "This program prints the scenario's card from a single variable. The labels are in English so the output does not depend on the regional setting.",
+   "pasos": [
+    {
+     "es": "Se guarda el nombre en la variable. A partir de aquí, el texto Python no vuelve a escribirse: todo lo demás sale de esa variable.",
+     "en": "The name is stored in the variable. From here on, the text Python is never typed again: everything else comes from that variable.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La línea de separación es el signo igual repetido veinte veces con el operador de multiplicación. Se imprime aquí y otra vez en la última línea.",
+     "en": "The divider line is the equals sign repeated twenty times with the multiplication operator. It is printed here and once more on the last line.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La etiqueta del nombre se une a la variable con el operador de suma; poner los dos textos juntos no serviría, porque uno es una variable.",
+     "en": "The name label is joined to the variable with the addition operator; putting the two texts side by side would not work, because one is a variable.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "El índice 0 da la P y el índice -1 da la n. Pegados a la etiqueta forman la salida de esa línea, que muestra la primera y la última letra juntas.",
+     "en": "Index 0 gives the P and index -1 gives the n. Glued to the label they form the output of that line, which shows the first and the last letter together.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "El corte con el primer índice vacío toma desde el principio hasta la posición 3 excluida, es decir, las tres primeras letras. La función len devuelve la cantidad de caracteres y se imprime sola, en su propia línea.",
+     "en": "The slice with an empty first index takes everything from the start up to position 3, which is excluded, that is, the first three letters. The len function returns the number of characters and it is printed alone, on its own line.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La variante pega la J a un corte que empieza en la posición 1 y llega hasta el final. No se modifica el nombre original: se construye un string nuevo. La última línea repite el separador.",
+     "en": "The variant glues the J to a slice that starts at position 1 and runs to the end. The original name is not modified: a new string is built. The last line repeats the divider.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Posiciones de cada letra de Python",
+   "titulo_en": "Position of every letter in Python",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Carácter",
+       "en": "Character"
+      },
+      {
+       "es": "Índice desde la izquierda",
+       "en": "Index from the left"
+      },
+      {
+       "es": "Índice desde la derecha",
+       "en": "Index from the right"
+      }
+     ],
+     "filas": [
+      [
+       "P",
+       "0",
+       "-6"
+      ],
+      [
+       "y",
+       "1",
+       "-5"
+      ],
+      [
+       "t",
+       "2",
+       "-4"
+      ],
+      [
+       "h",
+       "3",
+       "-3"
+      ],
+      [
+       "o",
+       "4",
+       "-2"
+      ],
+      [
+       "n",
+       "5",
+       "-1"
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de seis filas con cada letra de la palabra Python, su índice contando desde la izquierda, de 0 a 5, y su índice negativo contando desde la derecha, de -6 a -1.",
+   "alt_en": "Table of six rows with each letter of the word Python, its index counted from the left, from 0 to 5, and its negative index counted from the right, from -6 to -1."
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Cortes de la variable nombre",
+   "titulo_en": "Slices of the nombre variable",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Corte",
+       "en": "Slice"
+      },
+      {
+       "es": "Resultado",
+       "en": "Result"
+      },
+      {
+       "es": "Qué ocurre",
+       "en": "What happens"
+      }
+     ],
+     "filas": [
+      [
+       "nombre[0:2]",
+       "'Py'",
+       {
+        "es": "Incluye la posición 0 y excluye la 2.",
+        "en": "Includes position 0 and excludes position 2."
+       }
+      ],
+      [
+       "nombre[:3]",
+       "'Pyt'",
+       {
+        "es": "Sin primer índice se empieza en cero.",
+        "en": "With no first index it starts at zero."
+       }
+      ],
+      [
+       "nombre[4:]",
+       "'on'",
+       {
+        "es": "Sin segundo índice se llega hasta el final.",
+        "en": "With no second index it runs to the end."
+       }
+      ],
+      [
+       "nombre[-2:]",
+       "'on'",
+       {
+        "es": "Un índice negativo inicial toma las últimas letras.",
+        "en": "A negative first index takes the last letters."
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla con cuatro cortes de la palabra Python, el resultado de cada uno y una frase que explica la regla que aplica.",
+   "alt_en": "Table with four slices of the word Python, the result of each one and a sentence explaining the rule it applies."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Errores típicos con strings",
+   "titulo_en": "Typical mistakes with strings",
+   "items": [
+    {
+     "es": "Pedir una posición que no existe. Con seis caracteres, la posición 42 produce IndexError, cuyo mensaje habla de un índice fuera de rango. El corte equivalente no falla: de 4 a 42 devuelve los dos últimos caracteres y desde 42 devuelve un string vacío. También se ve que la posición -0 es la primera, porque -0 vale lo mismo que 0.",
+     "en": "Asking for a position that does not exist. With six characters, position 42 raises IndexError, whose message talks about an index out of range. The equivalent slice does not fail: from 4 to 42 returns the last two characters and from 42 returns an empty string. It also shows that position -0 is the first one, because -0 is the same value as 0.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Intentar corregir una letra en su sitio. Asignar a una posición produce TypeError, porque el string es inmutable. La solución es construir otro: el corte inicial de dos letras más un trozo nuevo da un nombre distinto, y la variable original queda como estaba.",
+     "en": "Trying to correct a letter in place. Assigning to a position raises TypeError, because the string is immutable. The solution is to build another one: the initial two-letter slice plus a new piece gives a different name, and the original variable stays as it was.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Olvidar que la barra invertida se interpreta. En la ruta del programa, cada barra seguida de una n se convierte en un salto de línea y la ruta sale partida en tres líneas. Con una r antes de la comilla, el texto sale tal cual.",
+     "en": "Forgetting that the backslash is interpreted. In the path of the program, every backslash followed by an n turns into a line break and the path comes out split over three lines. With an r before the quote, the text comes out as written.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Dejar entrar el primer salto de línea en un texto de tres comillas. Si abres las comillas y pulsas Intro, el salto inicial pasa al string. El programa compara dos textos casi iguales: el que lleva la barra tras las comillas mide 11 y el otro mide 12.",
+     "en": "Letting the first line break into a triple-quoted text. If you open the quotes and press Enter, the initial break goes into the string. The program compares two almost identical texts: the one with a backslash after the quotes is 11 long and the other one is 12 long.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Unir una variable y un literal sin operador. Dos literales juntos se unen solos, pero una variable seguida de un literal, o una repetición entre paréntesis seguida de un literal, produce un error de sintaxis. Escribe el operador de suma entre los dos.",
+     "en": "Joining a variable and a literal with no operator. Two literals side by side join by themselves, but a variable followed by a literal, or a repetition in parentheses followed by a literal, raises a syntax error. Write the addition operator between the two."
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010103003",
+    "q010103002"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Lo esencial sobre strings",
+   "titulo_en": "The essentials about strings",
+   "puntos_es": [
+    "Un string es texto de tipo str, entre comillas simples o dobles con el mismo resultado.",
+    "Una comilla interior se escapa con barra invertida o se evita eligiendo las otras comillas; una r inicial crea un string crudo y tres comillas permiten varias líneas.",
+    "La suma pega, la multiplicación repite, y dos literales juntos se unen solos, pero solo si ambos son literales.",
+    "Los índices empiezan en 0 por la izquierda y en -1 por la derecha; un corte incluye el primer índice, excluye el segundo y admite extremos fuera de rango, a diferencia de un índice suelto.",
+    "Los strings son inmutables: para obtener otro texto se construye uno nuevo con trozos."
+   ],
+   "puntos_en": [
+    "A string is str text, between single or double quotes with the same result.",
+    "An inner quote is escaped with a backslash or avoided by choosing the other quotes; a leading r creates a raw string and three quotes allow several lines.",
+    "Addition glues, multiplication repeats, and two literals side by side join by themselves, but only if both are literals.",
+    "Indexes start at 0 from the left and at -1 from the right; a slice includes the first index, excludes the second and tolerates out-of-range ends, unlike a single index.",
+    "Strings are immutable: to get other text you build a new one from pieces."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial (3.12): An Informal Introduction to Python, Text",
+     "url": "https://docs.python.org/3.12/tutorial/introduction.html#text"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "nombre = 'Python'\nprint('=' * 20)\nprint('name: ' + nombre)\nprint('ends: ' + nombre[0] + nombre[-1])\nprint('short: ' + nombre[:3])\nprint(len(nombre))\nprint('variant: ' + 'J' + nombre[1:])\nprint('=' * 20)",
+   "salida_esperada": "====================\nname: Python\nends: Pn\nshort: Pyt\n6\nvariant: Jython\n===================="
+  },
+  {
+   "id": "c2",
+   "codigo": "word = 'Python'\ntry:\n    word[42]\nexcept IndexError as e:\n    print(e)\nprint(word[4:42])\nprint(word[42:] == '')\nprint(word[-0])",
+   "salida_esperada": "string index out of range\non\nTrue\nP"
+  },
+  {
+   "id": "c3",
+   "codigo": "word = 'Python'\ntry:\n    word[0] = 'J'\nexcept TypeError as e:\n    print(e)\nprint(word[:2] + 'py')\nprint(word)",
+   "salida_esperada": "'str' object does not support item assignment\nPypy\nPython"
+  },
+  {
+   "id": "c4",
+   "codigo": "print('C:\\norte\\nuevo')\nprint(r'C:\\norte\\nuevo')",
+   "salida_esperada": "C:\norte\nuevo\nC:\\norte\\nuevo"
+  },
+  {
+   "id": "c5",
+   "codigo": "con = \"\"\"\\\nUso: ayuda\n\"\"\"\nsin = \"\"\"\nUso: ayuda\n\"\"\"\nprint(len(con))\nprint(len(sin))",
+   "salida_esperada": "11\n12"
+  }
+ ]
+}

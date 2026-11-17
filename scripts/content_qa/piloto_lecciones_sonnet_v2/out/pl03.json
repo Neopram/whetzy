@@ -1,0 +1,355 @@
+{
+ "id": "pl03",
+ "skill_id": "sk010402",
+ "fuente_fichero": "Doc/tutorial/datastructures.rst",
+ "titulo_es": "Métodos de lista",
+ "titulo_en": "List methods",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f02"
+   ],
+   "titulo_es": "Una lista de invitados que no para de cambiar",
+   "titulo_en": "A guest list that keeps changing",
+   "texto_es": "Organizas una cena y empiezas con tres invitados: Marta, Luis y Ana. Pero la lista no se queda quieta. Primero confirma Pablo, que llega tarde y debe ir al final. Después se apuntan Eva y otro Luis, y enseguida te das cuenta de que ese Luis es en realidad el mismo que ya estaba, así que figura dos veces. Rosa, que organiza la cena, tiene que aparecer la primera. Además quieres saber cuántas veces sale Luis, en qué posición queda el que se mantiene, dar de baja a quien está en último lugar porque avisa de que no puede venir, y por fin dejar el resto ordenado alfabéticamente para el cartel de la puerta.\n\nLos métodos de lista hacen una sola operación cada uno sobre la lista que ya tienes. Aquí verás qué hace cada uno, qué devuelve, cuándo falla y cómo usarlos como pila o cola.",
+   "texto_en": "You are organizing a dinner and you start with three guests: Marta, Luis and Ana. But the list never stays still. First Pablo confirms, arrives late and must go at the end. Then Eva and another Luis sign up, and you soon realize that this Luis is really the same one who was already there, so he appears twice. Rosa, who is hosting the dinner, has to appear first. You also want to know how many times Luis shows up, which position the remaining Luis ends up in, to drop whoever is last because they warn they cannot come, and finally to leave the rest sorted alphabetically for the sign on the door.\n\nList methods each perform one operation on the list you already have. Here you will see what each does, what it returns, when it fails and how to use them as a stack or queue."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f02"
+   ],
+   "titulo_es": "Añadir, quitar y buscar con métodos",
+   "titulo_en": "Adding, removing and searching with methods",
+   "texto_es": "Los métodos de lista se escriben con un punto después del nombre de la variable, por ejemplo invitados.append(...). Se pueden agrupar por lo que hacen.\n\nPara añadir hay tres. append(x) pone un elemento al final de la lista. extend(iterable) recorre otro conjunto de elementos, por ejemplo otra lista, y añade uno por uno todos sus elementos al final; por eso extend con una lista de dos nombres suma dos elementos, mientras que append con esa misma lista de dos nombres sumaría un único elemento que sería una lista dentro de la lista. insert(i, x) coloca el elemento antes de la posición i: el primer argumento es el índice del elemento delante del cual se inserta. De ahí salen dos casos útiles. Si insertas en la posición 0, el nuevo elemento pasa a ser el primero. Si insertas en la posición igual al tamaño de la lista, el resultado es el mismo que con append.\n\nPara quitar hay tres más. remove(x) busca el primer elemento cuyo valor sea igual a x y lo elimina; solo uno, aunque haya más repetidos. Si no hay ningún elemento igual a x, lanza ValueError. pop(i) elimina el elemento que está en la posición i y además lo devuelve, de modo que puedes guardarlo en una variable. Si no indicas índice, pop() saca el último. Si la lista está vacía, o el índice cae fuera de la lista, lanza IndexError. Por último, clear() vacía la lista entera.\n\nPara preguntar sobre el contenido hay dos. index(x) devuelve la posición, contando desde cero, del primer elemento igual a x, y lanza ValueError si no existe. count(x) devuelve cuántas veces aparece x; si no aparece, devuelve 0, sin error.",
+   "texto_en": "List methods are written with a dot after the variable name, for example guests.append(...). They can be grouped by what they do.\n\nThere are three for adding. append(x) puts one element at the end of the list. extend(iterable) walks through another collection of elements, for example another list, and adds all of its elements one by one at the end; that is why extend with a list of two names adds two elements, whereas append with that same two-name list would add a single element that is a list inside the list. insert(i, x) places the element before position i: i is the index of the element that the new one will precede. Two useful cases follow. If you insert at position 0, the new element becomes the first one. If you insert at a position equal to the size of the list, the result is the same as with append.\n\nThere are three more for removing. remove(x) looks for the first element whose value equals x and deletes it; only one, even if there are more repeats. If no element equals x, it raises ValueError. pop(i) deletes the element at position i and also returns it, so you can keep it in a variable. If you give no index, pop() takes out the last one. If the list is empty, or the index falls outside the list, it raises IndexError. Finally, clear() empties the whole list.\n\nThere are two for asking about the content. index(x) returns the position, counting from zero, of the first element equal to x, and raises ValueError if there is none. count(x) returns how many times x appears; if it does not appear, it returns 0 with no error."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f02"
+   ],
+   "titulo_es": "Métodos que modifican la lista y devuelven None",
+   "titulo_en": "Methods that change the list and return None",
+   "texto_es": "El concepto central de esta lección es una regla de diseño: los métodos que solo modifican la lista no devuelven un resultado, y lo que devuelven es None. Es un principio general para todas las estructuras de datos mutables de Python. Los ejemplos que da la documentación son insert, remove y sort. Cuando los llamas, no ves nada impreso porque no hay valor que mostrar; el efecto está en la propia lista, que ha cambiado en su sitio.\n\nPor eso conviene distinguir dos tipos de métodos. Los primeros actúan sobre la lista y no devuelven nada útil: la lista se transforma. Los segundos consultan o extraen y devuelven un valor: pop devuelve el elemento eliminado, index devuelve una posición y count devuelve un número.\n\nsort es el caso más ilustrativo. La instrucción notas.sort() ordena notas de menor a mayor en su sitio. Si escribes resultado = notas.sort(), resultado vale None y la lista notas ya está ordenada. El método admite argumentos con nombre para personalizar la ordenación, por ejemplo key y reverse; la documentación remite a la función sorted para su explicación. reverse() invierte el orden de los elementos también en su sitio, y copy() devuelve una copia superficial, equivalente a tomar una porción completa de la lista, de modo que puedes conservar el original antes de cambiarlo.\n\nHay otra limitación. No todos los datos se pueden ordenar ni comparar. Una lista con None, un texto y un entero no se deja ordenar, porque un entero no se puede comparar con un texto y None no se puede comparar con otros tipos. Además, algunos tipos ni siquiera tienen definida una relación de orden: por ejemplo, la comparación entre dos números complejos como 3+4j y 5+7j no es válida. Al intentar ordenar datos mezclados verás un TypeError.",
+   "texto_en": "The central concept of this lesson is a design rule: methods that only modify the list do not produce a result, and what they return is None. It is a general principle for all mutable data structures in Python. The examples the documentation gives are insert, remove and sort. When you call them, nothing is printed because there is no value to show; the effect is in the list itself, which has changed in place.\n\nThat is why it helps to tell two kinds of methods apart. The first kind acts on the list and returns nothing useful: the list is transformed. The second kind queries or extracts and returns a value: pop returns the removed element, index returns a position and count returns a number.\n\nsort is the clearest case. The statement grades.sort() sorts grades from smallest to largest in place. If you write result = grades.sort(), result is None and the list grades is already sorted. The method accepts keyword arguments to customize the sorting, for example key and reverse; the documentation points to the sorted function for their explanation. reverse() inverts the order of the elements also in place, and copy() returns a shallow copy, equivalent to taking a full slice of the list, so you can keep the original before changing it.\n\nThere is one more limitation. Not all data can be sorted or compared. A list holding None, a string and an integer cannot be sorted, because an integer cannot be compared with a string and None cannot be compared with other types. Besides, some types do not even have a defined ordering relation: for example, comparing two complex numbers such as 3+4j and 5+7j is not valid. When you try to sort mixed data you will see a TypeError."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f03",
+    "f04"
+   ],
+   "titulo_es": "La lista como pila y como cola",
+   "titulo_en": "The list as a stack and as a queue",
+   "texto_es": "Los métodos de lista hacen muy fácil usarla como pila. Una pila es una estructura en la que el último elemento que entra es el primero que sale, lo que se conoce como último en entrar, primero en salir. Para poner algo en la cima de la pila se usa append, y para recuperar lo que hay en la cima se usa pop sin índice. Si apilas el 6 y luego el 7 sobre una pila que ya tenía 3, 4 y 5, el primer pop te devuelve el 7, el siguiente el 6 y el siguiente el 5.\n\nTambién es posible usar una lista como cola, donde el primer elemento que entra es el primero que sale: primero en entrar, primero en salir. Sin embargo, la lista no es eficiente para esto. Las operaciones de añadir y sacar por el final son rápidas, pero insertar o sacar por el principio es lento, porque todos los demás elementos tienen que desplazarse una posición.\n\nPara implementar una cola se usa collections.deque, una clase diseñada para que añadir y sacar sea rápido por ambos extremos. Se crea con deque([...]) a partir de una lista, se añade al final con append y se saca del principio con popleft. La regla práctica queda así: para una pila, la lista basta; para una cola con muchos movimientos, deque.",
+   "texto_en": "With these methods, a list turns into a stack with almost no effort. A stack is a structure in which the last element that goes in is the first one that comes out, known as last in, first out. To put something on top of the stack you use append, and to retrieve what is on top you use pop with no index. If you push 6 and then 7 on a stack that already held 3, 4 and 5, the first pop gives you 7, the next gives 6 and the next gives 5.\n\nA list can also act as a queue, in which whatever arrives earliest leaves earliest (first in, first out). However, the list is not efficient for this. Adding and taking from the end are fast operations, but inserting or taking from the beginning is slow, because all the other elements have to shift by one position.\n\nTo implement a queue you use collections.deque, a class designed so that adding and taking is fast at both ends. You create it with deque([...]) from a list, add at the end with append and take from the front with popleft. The practical rule is: for a stack, the list is enough; for a queue with many movements, deque."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f02"
+   ],
+   "titulo_es": "Resolver la cena paso a paso",
+   "titulo_en": "Solving the dinner step by step",
+   "intro_es": "Este programa resuelve la lista de invitados del escenario: añade a los que llegan, pone a Rosa la primera, quita el Luis duplicado, comprueba cuántas veces queda y dónde, da de baja al último y ordena el resto.",
+   "intro_en": "This program solves the guest list from the scenario: it adds the new arrivals, puts Rosa first, removes the duplicate Luis, checks how many times he remains and where, drops the last guest and sorts the rest.",
+   "pasos": [
+    {
+     "es": "La lista empieza con los tres invitados iniciales: Marta, Luis y Ana.",
+     "en": "The list starts with the three initial guests: Marta, Luis and Ana.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "append añade a Pablo al final, porque llega tarde. No guardamos nada del resultado, ya que append solo modifica la lista.",
+     "en": "append adds Pablo at the end, because he arrives late. We keep nothing from the result, since append only modifies the list.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "extend recibe una lista con Eva y Luis y añade los dos nombres al final, uno por uno. La lista pasa a tener seis nombres.",
+     "en": "extend receives a list with Eva and Luis and adds both names at the end, one by one. The list now has six names.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "insert con la posición 0 coloca a Rosa delante de todos. El primer print muestra los siete nombres, con Rosa primera y Luis dos veces.",
+     "en": "insert with position 0 places Rosa in front of everyone. The first print shows the seven names, with Rosa first and Luis twice.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "remove elimina el primer Luis que encuentra, el de la posición 2, y solo ese. El segundo print muestra seis nombres, y el Luis que queda es el último.",
+     "en": "remove deletes the first Luis it finds, the one at position 2, and only that one. The second print shows six names, and the Luis who remains is the last one.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "count responde 1: ahora Luis aparece una sola vez. index responde 5, porque contando desde cero el Luis restante ocupa la posición 5.",
+     "en": "count answers 1: now Luis appears only once. index answers 5, because counting from zero the remaining Luis is at position 5.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "pop sin índice saca al último de la lista, Luis, y lo devuelve; lo guardamos en la variable ultimo. El print muestra ese nombre y la lista ya sin él.",
+     "en": "pop with no index takes the last one out of the list, Luis, and returns him; we store him in the variable ultimo. The print shows that name and the list without him.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "sort ordena en su sitio los cinco nombres que quedan: Ana, Eva, Marta, Pablo y Rosa. El último print enseña la lista ordenada lista para el cartel.",
+     "en": "sort sorts the five remaining names in place: Ana, Eva, Marta, Pablo and Rosa. The last print shows the sorted list, ready for the sign.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Los métodos de un vistazo",
+   "titulo_en": "The methods at a glance",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Método",
+       "en": "Method"
+      },
+      {
+       "es": "Qué hace",
+       "en": "What it does"
+      },
+      {
+       "es": "Falla con",
+       "en": "Fails with"
+      }
+     ],
+     "filas": [
+      [
+       "append(x)",
+       {
+        "es": "Añade x al final",
+        "en": "Adds x at the end"
+       },
+       "—"
+      ],
+      [
+       "extend(iterable)",
+       {
+        "es": "Añade todos los elementos del iterable",
+        "en": "Adds every element of the iterable"
+       },
+       "—"
+      ],
+      [
+       "insert(i, x)",
+       {
+        "es": "Inserta x antes de la posición i",
+        "en": "Inserts x before position i"
+       },
+       "—"
+      ],
+      [
+       "remove(x)",
+       {
+        "es": "Elimina el primer elemento igual a x",
+        "en": "Deletes the first element equal to x"
+       },
+       {
+        "es": "ValueError",
+        "en": "ValueError"
+       }
+      ],
+      [
+       "pop([i])",
+       {
+        "es": "Elimina y devuelve el elemento de la posición i, o el último",
+        "en": "Deletes and returns the element at position i, or the last one"
+       },
+       {
+        "es": "IndexError",
+        "en": "IndexError"
+       }
+      ],
+      [
+       "clear()",
+       {
+        "es": "Vacía la lista",
+        "en": "Empties the list"
+       },
+       "—"
+      ],
+      [
+       "index(x)",
+       {
+        "es": "Devuelve la posición del primer elemento igual a x",
+        "en": "Returns the position of the first element equal to x"
+       },
+       {
+        "es": "ValueError",
+        "en": "ValueError"
+       }
+      ],
+      [
+       "count(x)",
+       {
+        "es": "Cuenta cuántas veces aparece x",
+        "en": "Counts how many times x appears"
+       },
+       "—"
+      ],
+      [
+       "sort()",
+       {
+        "es": "Ordena la lista en su sitio",
+        "en": "Sorts the list in place"
+       },
+       {
+        "es": "TypeError",
+        "en": "TypeError"
+       }
+      ],
+      [
+       "reverse()",
+       {
+        "es": "Invierte el orden en su sitio",
+        "en": "Reverses the order in place"
+       },
+       "—"
+      ],
+      [
+       "copy()",
+       {
+        "es": "Devuelve una copia superficial",
+        "en": "Returns a shallow copy"
+       },
+       "—"
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla con once métodos de lista: para cada uno, qué hace y qué error lanza cuando falla. remove e index lanzan ValueError, pop lanza IndexError y sort lanza TypeError con datos que no se pueden comparar.",
+   "alt_en": "Table with eleven list methods: for each one, what it does and which error it raises when it fails. remove and index raise ValueError, pop raises IndexError and sort raises TypeError on data that cannot be compared."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f02",
+    "f03",
+    "f04"
+   ],
+   "titulo_es": "Errores típicos",
+   "titulo_en": "Typical mistakes",
+   "items": [
+    {
+     "es": "Guardar el resultado de sort. Escribir resultado = notas.sort() deja resultado en None, mientras la lista ya está ordenada. Usa notas.sort() solo, y consulta notas después. El programa lo muestra: el primer print da None y el segundo da la lista ordenada.",
+     "en": "Storing the result of sort. Writing result = grades.sort() leaves result as None, while the list is already sorted. Use grades.sort() alone and look at grades afterwards. The program shows it: the first print gives None and the second gives the sorted list.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Pedir a remove o a index un valor que no está. Los dos lanzan ValueError. El programa los atrapa con try y except e imprime qué método falló. Si no estás seguro de que el valor existe, cuenta primero con count: devuelve 0 en vez de fallar.",
+     "en": "Asking remove or index for a value that is not there. Both raise ValueError. The program catches them with try and except and prints which method failed. If you are not sure the value exists, count first with count: it returns 0 instead of failing.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Hacer pop en una lista vacía, o con un índice fuera de la lista, lanza IndexError. En una pila, comprueba que no esté vacía antes de sacar.",
+     "en": "Calling pop on an empty list, or with an index outside the list, raises IndexError. With a stack, check that it is not empty before taking from it.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Ordenar datos mezclados. Una lista con None, un texto y un entero no se puede ordenar y produce TypeError, porque esos tipos no se comparan entre sí. Ordena solo listas cuyos elementos se puedan comparar.",
+     "en": "Sorting mixed data. A list with None, a string and an integer cannot be sorted and produces TypeError, because those types cannot be compared with each other. Sort only lists whose elements can be compared.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Creer que pop() saca el primero. Sin índice saca el último, que es lo que hace una pila: tras apilar 6 y 7, el primer pop devuelve 7, luego 6 y luego 5, y la pila acaba en 3 y 4.",
+     "en": "Believing pop() takes the first one. With no index it takes the last, which is what a stack does: after pushing 6 and 7, the first pop returns 7, then 6, then 5, and the stack ends with 3 and 4.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Usar una lista como cola cuando se mueve mucho el principio. Sacar o insertar por el principio es lento porque se desplaza todo lo demás. Usa deque: con popleft sale primero quien llegó primero, y lo que queda se imprime en orden de llegada.",
+     "en": "Using a list as a queue when the front moves a lot. Taking or inserting at the front is slow because everything else shifts. Use deque: with popleft the one who arrived first leaves first, and what remains prints in order of arrival.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Olvidar que index puede empezar a buscar más adelante. Con un segundo argumento limitas la búsqueda a una parte de la lista, pero el número que devuelve cuenta desde el inicio de toda la lista, no desde el punto donde empezaste. Por eso, en el programa, el primer banana está en 3 y el siguiente, buscando desde 4, en 6.",
+     "en": "Forgetting that index can start searching later. With a second argument you limit the search to part of the list, but the number it returns counts from the start of the whole list, not from where you began. That is why, in the program, the first banana is at 3 and the next one, searching from 4, at 6.",
+     "codigo_ref": "c5"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010402011",
+    "q010402017"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f02",
+    "f03",
+    "f04"
+   ],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "append añade al final, extend añade todos los elementos de un iterable e insert coloca un elemento antes de una posición; insertar en la posición 0 lo deja el primero.",
+    "remove elimina el primer elemento igual al valor y lanza ValueError si no existe; pop elimina por posición, devuelve el elemento y lanza IndexError con una lista vacía.",
+    "index da la posición del primer elemento igual y count cuenta las apariciones; index lanza ValueError y count devuelve 0.",
+    "Los métodos que solo modifican la lista, como insert, remove y sort, devuelven None: no guardes su resultado.",
+    "sort ordena en su sitio, reverse invierte en su sitio y copy devuelve una copia superficial; sort falla con datos que no se pueden comparar.",
+    "Una pila usa append y pop sin índice; una cola eficiente usa collections.deque con append y popleft."
+   ],
+   "puntos_en": [
+    "append adds at the end, extend adds all the elements of an iterable and insert places an element before a position; inserting at position 0 makes it the first.",
+    "remove deletes the first element equal to the value and raises ValueError if it does not exist; pop deletes by position, returns the element and raises IndexError on an empty list.",
+    "index gives the position of the first equal element and count counts the appearances; index raises ValueError and count returns 0.",
+    "Methods that only modify the list, like insert, remove and sort, return None: do not store their result.",
+    "sort sorts in place, reverse reverses in place and copy returns a shallow copy; sort fails on data that cannot be compared.",
+    "A stack uses append and pop with no index; an efficient queue uses collections.deque with append and popleft."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: More on Lists",
+     "url": "https://docs.python.org/3.12/tutorial/datastructures.html#more-on-lists"
+    },
+    {
+     "titulo": "The Python Tutorial: Using Lists as Stacks",
+     "url": "https://docs.python.org/3.12/tutorial/datastructures.html#using-lists-as-stacks"
+    },
+    {
+     "titulo": "The Python Tutorial: Using Lists as Queues",
+     "url": "https://docs.python.org/3.12/tutorial/datastructures.html#using-lists-as-queues"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "invitados = [\"Marta\", \"Luis\", \"Ana\"]\ninvitados.append(\"Pablo\")\ninvitados.extend([\"Eva\", \"Luis\"])\ninvitados.insert(0, \"Rosa\")\nprint(invitados)\ninvitados.remove(\"Luis\")\nprint(invitados)\nprint(invitados.count(\"Luis\"))\nprint(invitados.index(\"Luis\"))\nultimo = invitados.pop()\nprint(ultimo, invitados)\ninvitados.sort()\nprint(invitados)",
+   "salida_esperada": "['Rosa', 'Marta', 'Luis', 'Ana', 'Pablo', 'Eva', 'Luis']\n['Rosa', 'Marta', 'Ana', 'Pablo', 'Eva', 'Luis']\n1\n5\nLuis ['Rosa', 'Marta', 'Ana', 'Pablo', 'Eva']\n['Ana', 'Eva', 'Marta', 'Pablo', 'Rosa']"
+  },
+  {
+   "id": "c2",
+   "codigo": "notas = [7, 3, 9]\nresultado = notas.sort()\nprint(resultado)\nprint(notas)\ntry:\n    notas.remove(10)\nexcept ValueError:\n    print(\"remove: ValueError\")\ntry:\n    notas.index(10)\nexcept ValueError:\n    print(\"index: ValueError\")\nvacia = []\ntry:\n    vacia.pop()\nexcept IndexError:\n    print(\"pop: IndexError\")\nmezcla = [None, \"hola\", 10]\ntry:\n    mezcla.sort()\nexcept TypeError:\n    print(\"sort: TypeError\")",
+   "salida_esperada": "None\n[3, 7, 9]\nremove: ValueError\nindex: ValueError\npop: IndexError\nsort: TypeError"
+  },
+  {
+   "id": "c3",
+   "codigo": "pila = [3, 4, 5]\npila.append(6)\npila.append(7)\nprint(pila)\nprint(pila.pop())\nprint(pila)\nprint(pila.pop())\nprint(pila.pop())\nprint(pila)",
+   "salida_esperada": "[3, 4, 5, 6, 7]\n7\n[3, 4, 5, 6]\n6\n5\n[3, 4]"
+  },
+  {
+   "id": "c4",
+   "codigo": "from collections import deque\ncola = deque([\"Eric\", \"John\", \"Michael\"])\ncola.append(\"Terry\")\ncola.append(\"Graham\")\nprint(cola.popleft())\nprint(cola.popleft())\nprint(cola)",
+   "salida_esperada": "Eric\nJohn\ndeque(['Michael', 'Terry', 'Graham'])"
+  },
+  {
+   "id": "c5",
+   "codigo": "frutas = [\"naranja\", \"manzana\", \"pera\", \"banana\", \"kiwi\", \"manzana\", \"banana\"]\nprint(frutas.index(\"banana\"))\nprint(frutas.index(\"banana\", 4))\ncopia = frutas.copy()\nfrutas.reverse()\nprint(frutas)\nprint(copia)\nfrutas.clear()\nprint(frutas, len(copia))",
+   "salida_esperada": "3\n6\n['banana', 'manzana', 'kiwi', 'banana', 'pera', 'manzana', 'naranja']\n['naranja', 'manzana', 'pera', 'banana', 'kiwi', 'manzana', 'banana']\n[] 7"
+  }
+ ]
+}
