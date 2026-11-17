@@ -5,6 +5,44 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-08 (caja de herramientas para integrar PR en uno solo; la app no cambia)
+
+**ES**
+
+- `scripts/integracion/` (`integrar.py`, `resolvers.py`, `figuras.py`, `puertas.py`, README): integra varias ramas en
+  una, resuelve solo los choques mecánicos (unión de CHANGELOG/ledger, JSON de referencias por clave, índice de
+  fuentes por `url`, cifras recalculadas con `project_snapshot.py`) y **para** ante un conflicto de código, una
+  divergencia real o contenido que falta. Sin push, sin `--no-verify`.
+- Cada cifra se reescribe con un patrón anclado a su línea que debe casar exactamente una vez (el `sed` global
+  de la integración del 2026-11-08 cambiaba cualquier «834»).
+- `puertas` da tres veredictos: verde, rojo e **incompleto**. Una puerta saltada (p. ej. Pyodide sin
+  `npm ci`) no cuenta como verde; el hook y el nivel 2 sí la dejaban pasar.
+- Comprueba que el contenido de una rama fusionada y revertida antes no se pierde en silencio (pasó con
+  track26 y track27).
+- Guarda nueva `tests/content/test_ids_unicos_glosario.py`: ids de glosario únicos en todo el corpus. Detecta los
+  27 ids que repetían track18 y el track22 antiguo de #463 (14 fallos de la suite entera que `tests/content` no veía).
+- 42 tests nuevos (incluye un repo git de juguete con cada tipo de conflicto). Mutaciones vistas en rojo: unión
+  sin `theirs`, JSON sin divergencia, patrón que casa 0 veces, puerta saltada como verde, contenido contra
+  `merge-base` (el defecto original) y «todo conflicto se resuelve solo». Cada una pone en rojo el test que la vigila.
+- No cubre: regresión visual y e2e (necesitan Chromium de las capturas y una BD de pruebas), ni escribir contenido
+  (necesita un modelo y una clave de API).
+
+- `puertas` añade «cargador real contra Postgres»: crea una base desechable en el Postgres local de
+  `INTEGRAR_PG_URL`, corre `alembic upgrade head` y `content_loader`, y se niega con cualquier host que no sea local.
+  Es la puerta que habría parado el despliegue roto de #460.
+
+**EN**
+
+- `scripts/integracion/`: merges several PR branches into one, auto-resolves mechanical conflicts, recomputes the
+  catalogue figures with anchored patterns, and stops on code conflicts. Skipped gates make the verdict
+  INCOMPLETE, never green. New corpus-wide glossary-id uniqueness guard.
+
+---
+- `puertas` adds "real loader against Postgres": it creates a throwaway database on the local Postgres in
+  `INTEGRAR_PG_URL`, runs `alembic upgrade head` and `content_loader`, and refuses any non-local host. It is the
+  gate that would have stopped the broken #460 deploy.
+
+
 ## [Unreleased] — 2026-11-08 (arreglo: el despliegue de #460 no arrancaba)
 
 **ES**
