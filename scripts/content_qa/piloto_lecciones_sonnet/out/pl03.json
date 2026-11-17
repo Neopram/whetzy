@@ -1,0 +1,208 @@
+{
+ "id": "pl03",
+ "skill_id": "sk010402",
+ "fuente_fichero": "Doc/tutorial/datastructures.rst",
+ "titulo_es": "Métodos de lista: modificar en el sitio y recibir None",
+ "titulo_en": "List methods: changing in place and getting None",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "titulo_es": "La lista de la compra con el pan repetido",
+   "titulo_en": "The shopping list with bread written twice",
+   "texto_es": "Tienes apuntada la compra de la semana: leche, pan, huevos y, por descuido, pan otra vez. Antes de salir necesitas dejarla bien: añadir queso al final, poner café en primer lugar, sumar sal y arroz que vienen de una segunda lista, comprobar cuántos panes hay, quitar solo uno de ellos, apartar el último artículo (el arroz lo comprará otra persona y quieres saber cuál era) y entregar lo que quede ordenado alfabéticamente. Todo ello con una única lista que se va transformando, sin crear copias. Para conseguirlo vas a usar siete métodos de lista, y sobre todo vas a aprender a distinguir cuáles cambian la lista y no te devuelven nada útil y cuáles te devuelven un valor.",
+   "texto_en": "You have this week's groceries written down: milk, bread, eggs and, by mistake, bread again. Before leaving you need to fix it: add cheese at the end, put coffee first, add salt and rice from a second list, check how many loaves are listed, remove only one of them, set aside the last item (someone else will buy the rice and you want to know what it was) and hand over whatever remains in alphabetical order. All of that happens on one single list that keeps changing, with no copies. You will use seven list methods, and above all you will learn to tell apart the ones that change the list and give you nothing useful back from the ones that return a value."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Modificar en el sitio devuelve None",
+   "titulo_en": "Changing in place returns None",
+   "texto_es": "Una lista es mutable: sus métodos pueden alterar el mismo objeto que ya tienes en una variable. Los métodos que solo alteran la lista, como insert, remove o sort, no devuelven un resultado que te sirva: devuelven None, el valor por defecto de Python cuando una función no devuelve nada. El tutorial oficial lo presenta como un principio de diseño de todas las estructuras mutables. Otros lenguajes devuelven el objeto modificado, y eso permite encadenar llamadas una detrás de otra; en Python esa cadena no funciona, porque la primera llamada ya te entrega None.\n\nEl error más habitual es escribir ordenada = nums.sort(). La lista nums queda ordenada, pero ordenada vale None. Si quieres conservar la lista original y obtener otra ordenada, existe la función sorted, que recibe la lista y devuelve una lista nueva; con el método sort no hay lista nueva.\n\nPara no equivocarte, pregúntate por cada método qué hace con la lista y qué te entrega. Unos modifican y no entregan nada. Otros modifican y además entregan un valor, como pop. Otros solo consultan y entregan un dato, como count e index. Esa clasificación te dice si tiene sentido guardar el resultado en una variable.",
+   "texto_en": "A list is mutable: its methods can alter the very object already stored in your variable. Methods that only alter the list, such as insert, remove or sort, do not return anything useful: they return None, the value Python uses when a function returns nothing. The official tutorial presents this as a design principle shared by all mutable data structures. Other languages hand back the modified object, which lets you chain calls one after another; in Python such a chain fails, because the first call already gives you None.\n\nThe most common mistake is writing ordered = nums.sort(). The list nums ends up sorted, but ordered holds None. If you want to keep the original list and also get a sorted one, the sorted function takes the list and returns a new list; the sort method creates no new list.\n\nTo avoid slips, ask two questions about each method: what does it do to the list, and what does it hand back? Some modify and hand back nothing. Others modify and also hand back a value, like pop. Others only inspect and hand back a fact, like count and index. That classification tells you whether storing the result in a variable makes sense."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Añadir, quitar y consultar",
+   "titulo_en": "Adding, removing and inspecting",
+   "texto_es": "Para añadir hay tres métodos. append pone un único elemento al final. insert recibe una posición y un valor y coloca el valor antes del elemento que ocupa esa posición; con la posición 0 queda el primero, y con la longitud de la lista equivale a append. extend recibe cualquier iterable y añade cada uno de sus elementos uno por uno. Esa diferencia es importante: si le pasas a append otra lista, esa lista entera pasa a ser un solo elemento; si se la pasas a extend, sus elementos se incorporan por separado. Como extend recorre lo que recibe, una cadena como «ab» se añade carácter a carácter.\n\nPara quitar hay dos caminos según lo que conozcas. remove recibe un valor, busca el primero que sea igual y lo elimina; los repetidos posteriores se quedan donde están. Si el valor no existe, lanza ValueError. pop recibe una posición, elimina el elemento que la ocupa y lo devuelve; sin argumento actúa sobre el último. Si la lista está vacía o la posición queda fuera, lanza IndexError. Por eso pop sirve para apartar un elemento y a la vez saber cuál era, algo que remove no te da. Usar append para meter y pop para sacar convierte una lista en una pila, donde lo último en entrar es lo primero en salir.\n\nPara consultar, count devuelve cuántas veces aparece un valor, y devuelve 0 si no aparece. index devuelve la posición, contada desde cero, de la primera aparición, y lanza ValueError si el valor no está. Admite dos límites opcionales que acotan la búsqueda como lo hacen los cortes, y la posición devuelta se cuenta siempre desde el principio de la lista completa, no desde el límite.",
+   "texto_en": "There are three ways to add. append puts a single element at the end. insert takes a position and a value and places the value before the element currently at that position; position 0 makes it first, and using the list length is equivalent to append. extend takes any iterable and adds each of its elements one by one. That difference matters: if you pass another list to append, the whole list becomes one single element; if you pass it to extend, its elements join separately. Because extend walks through what it receives, a string such as «ab» is added character by character.\n\nThere are two ways to remove, depending on what you know. remove takes a value, finds the first one that is equal and deletes it; later duplicates stay where they are. If the value does not exist, it raises ValueError. pop takes a position, deletes the element there and returns it; with no argument it acts on the last one. If the list is empty or the position is out of range, it raises IndexError. That is why pop can set an element aside and tell you what it was at the same time, which remove cannot do. Using append to push and pop to take out turns a list into a stack, where the last one in is the first one out.\n\nTo inspect, count returns how many times a value appears, and returns 0 when it does not appear. index returns the position, counted from zero, of the first occurrence, and raises ValueError when the value is missing. It accepts two optional limits that narrow the search like slices do, and the returned position is always counted from the start of the whole list, not from the limit."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Ordenar, invertir y copiar",
+   "titulo_en": "Sorting, reversing and copying",
+   "texto_es": "sort ordena la lista en el sitio de menor a mayor. Acepta dos argumentos que solo se pueden dar por nombre: key, una función que se aplica a cada elemento para decidir su orden (por ejemplo len para ordenar cadenas por longitud), y reverse, que con True invierte el criterio. reverse() es otro método distinto: no ordena, solo da la vuelta a la lista tal como está. Ambos devuelven None.\n\nNo todo se puede ordenar. Si la lista mezcla un None, un texto y un entero, sort lanza TypeError, porque Python no compara tipos que no tienen una relación de orden entre sí. Las cadenas se comparan por el número de código Unicode de cada carácter, así que una letra acentuada puede quedar detrás de la z; por eso en el ejemplo de la compra se escribe cafe sin tilde.\n\nSi necesitas una versión intacta antes de modificar, copy devuelve una copia superficial, equivalente a tomar el corte completo de la lista. clear vacía la lista, igual que borrar su corte completo. En ambos casos conviene recordar que copy crea una lista nueva pero no duplica los objetos que contiene: los elementos de la copia son los mismos objetos que los del original.",
+   "texto_en": "sort orders the list in place from smallest to largest. It accepts two arguments that can only be given by name: key, a function applied to each element to decide its order (for example len to order strings by length), and reverse, which when True flips the criterion. reverse() is a different method: it does not sort, it just turns the list around as it stands. Both return None.\n\nNot everything can be sorted. If the list mixes a None, a text and an integer, sort raises TypeError, because Python does not compare types that have no ordering relation between them. Strings are compared by the Unicode code number of each character, so an accented letter can land after z; that is why the shopping example writes cafe without an accent.\n\nIf you need an untouched version before modifying, copy returns a shallow copy, equivalent to taking the full slice of the list. clear empties the list, just like deleting its full slice. In both cases remember that copy creates a new list but does not duplicate the objects inside it: the elements of the copy are the same objects as those of the original."
+  },
+  {
+   "tipo": "ejemplo",
+   "titulo_es": "Resolver la lista de la compra",
+   "titulo_en": "Solving the shopping list",
+   "intro_es": "Este programa resuelve exactamente lo que pedía el escenario, con una sola lista y sin copias. Cada print enseña el estado de la lista tras un bloque de cambios.",
+   "intro_en": "This program solves exactly what the scenario asked for, with one list and no copies. Each print shows the state of the list after a group of changes.",
+   "pasos": [
+    {
+     "es": "La primera línea crea la lista con el pan apuntado dos veces, en las posiciones 1 y 3.",
+     "en": "The first line creates the list with bread written twice, at positions 1 and 3.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "append añade queso al final, insert con la posición 0 coloca cafe el primero y extend suma sal y arroz, cada uno como elemento aparte. El primer print muestra ocho productos.",
+     "en": "append adds cheese at the end, insert with position 0 puts cafe first and extend adds salt and rice, each as a separate element. The first print shows eight products.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "count devuelve 2: confirma que el pan está duplicado. Es una consulta, así que la lista no cambia y el valor sí se imprime.",
+     "en": "count returns 2, confirming that bread is duplicated. It is an inspection, so the list does not change and the value is printed.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "remove elimina la primera aparición de pan, la que estaba en la posición 2 tras los cambios. La segunda sigue en la lista, ahora en la posición 3, y el siguiente print lo comprueba junto con index.",
+     "en": "remove deletes the first occurrence of pan, the one at position 2 after the changes. The second one stays in the list, now at position 3, and the next print checks it together with index.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "pop sin argumento saca el último elemento, arroz, y lo guarda en ultimo. Aquí sí tiene sentido asignar el resultado, porque pop devuelve algo.",
+     "en": "pop with no argument takes out the last element, rice, and stores it in ultimo. Assigning the result makes sense here, because pop returns something.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "sort ordena la lista en el sitio y no se asigna a nada. El último print muestra seis productos en orden alfabético con el pan una sola vez.",
+     "en": "sort orders the list in place and is not assigned to anything. The last print shows six products in alphabetical order with bread only once.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué hace cada método y qué devuelve",
+   "titulo_en": "What each method does and what it returns",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": ["Método", "Efecto sobre la lista", "Devuelve", "Error posible"],
+     "filas": [
+      ["append(x)", "Añade x al final", "None", "Ninguno"],
+      ["extend(it)", "Añade cada elemento del iterable", "None", "TypeError si no es iterable"],
+      ["insert(i, x)", "Coloca x antes de la posición i", "None", "Ninguno"],
+      ["remove(x)", "Elimina la primera aparición de x", "None", "ValueError si x no está"],
+      ["pop(i)", "Elimina el elemento de la posición i (último si se omite)", "El elemento eliminado", "IndexError si no hay elemento"],
+      ["count(x)", "Ninguno, solo consulta", "Número de apariciones", "Ninguno"],
+      ["index(x)", "Ninguno, solo consulta", "Posición de la primera aparición", "ValueError si x no está"],
+      ["sort()", "Ordena en el sitio", "None", "TypeError si no se comparan"],
+      ["reverse()", "Invierte en el sitio", "None", "Ninguno"],
+      ["copy()", "Ninguno, crea otra lista", "Copia superficial", "Ninguno"]
+     ]
+    }
+   },
+   "alt_es": "Tabla de diez métodos de lista con cuatro columnas: qué hace cada uno con la lista, qué devuelve y qué error puede lanzar. Solo pop, count, index y copy devuelven algo distinto de None.",
+   "alt_en": "Table of ten list methods with four columns: what each does to the list, what it returns and which error it can raise. Only pop, count, index and copy return something other than None."
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "La lista paso a paso",
+   "titulo_en": "The list step by step",
+   "visual": {
+    "forma": "estados",
+    "datos": {
+     "variables": ["compra"],
+     "pasos": [
+      {"linea": 1, "valores": {"compra": "['leche', 'pan', 'huevos', 'pan']"}},
+      {"linea": 2, "valores": {"compra": "['leche', 'pan', 'huevos', 'pan', 'queso']"}},
+      {"linea": 3, "valores": {"compra": "['cafe', 'leche', 'pan', 'huevos', 'pan', 'queso']"}},
+      {"linea": 4, "valores": {"compra": "['cafe', 'leche', 'pan', 'huevos', 'pan', 'queso', 'sal', 'arroz']"}},
+      {"linea": 7, "valores": {"compra": "['cafe', 'leche', 'huevos', 'pan', 'queso', 'sal', 'arroz']"}},
+      {"linea": 10, "valores": {"compra": "['cafe', 'leche', 'huevos', 'pan', 'queso', 'sal']", "ultimo": "'arroz'"}},
+      {"linea": 12, "valores": {"compra": "['cafe', 'huevos', 'leche', 'pan', 'queso', 'sal']", "ultimo": "'arroz'"}}
+     ]
+    }
+   },
+   "alt_es": "Siete estados de la variable compra en las líneas 1, 2, 3, 4, 7, 10 y 12 del programa: crece de cuatro a ocho elementos, pierde un pan, pierde el arroz que pasa a la variable ultimo y termina ordenada.",
+   "alt_en": "Seven states of the variable compra at lines 1, 2, 3, 4, 7, 10 and 12 of the program: it grows from four to eight elements, loses one bread, loses the rice that moves to the variable ultimo and ends up sorted."
+  },
+  {
+   "tipo": "errores",
+   "titulo_es": "Errores frecuentes",
+   "titulo_en": "Common mistakes",
+   "items": [
+    {
+     "es": "Guardar el resultado de un método que modifica. En el programa de ejemplo, resultado vale None aunque nums sí quedó ordenada. Después de un error así, lo habitual es que la siguiente línea falle al tratar None como si fuera una lista.",
+     "en": "Storing the result of a method that modifies. In the example program, resultado is None even though nums did end up sorted. After a mistake like this, the next line usually fails when it treats None as if it were a list.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Pedir un valor o una posición que no existen. remove(9) y index(9) lanzan ValueError cuando el 9 no está; pop sobre una lista vacía lanza IndexError. Comprueba con count o con la palabra in antes de quitar o buscar si no tienes la certeza de que el valor está.",
+     "en": "Asking for a value or position that does not exist. remove(9) and index(9) raise ValueError when 9 is missing; pop on an empty list raises IndexError. Check with count or the in keyword before removing or searching if you are not sure the value is there.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Ordenar elementos que no se comparan entre sí. Una lista con None, un texto y un entero lanza TypeError al ordenarla; hay que dejar listas de un mismo tipo de dato antes de llamar a sort.",
+     "en": "Sorting elements that cannot be compared with each other. A list holding None, a text and an integer raises TypeError when sorted; keep lists to a single kind of data before calling sort.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Confundir append con extend. Con append([3, 4]) la lista gana un solo elemento, que es otra lista; con extend([3, 4]) gana dos. Y con extend('ab') se añaden las letras sueltas, no la cadena.",
+     "en": "Mixing up append and extend. With append([3, 4]) the list gains one element, which is another list; with extend([3, 4]) it gains two. And with extend('ab') the separate letters are added, not the string.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Creer que index siempre encuentra la primera aparición de la lista entera. Con un segundo argumento la búsqueda empieza más tarde, y el número devuelto se mide igualmente desde el principio de la lista. Con key=len, sort ordena por longitud; si usas sorted conservas la lista original, y si usas sort la pierdes.",
+     "en": "Believing index always finds the first occurrence in the whole list. With a second argument the search starts later, and the number returned is still measured from the start of the list. With key=len, sort orders by length; if you use sorted you keep the original list, and if you use sort you lose it.",
+     "codigo_ref": "c4"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": ["q010402011", "q010402012"]
+  },
+  {
+   "tipo": "resumen",
+   "titulo_es": "Lo esencial",
+   "titulo_en": "Key points",
+   "puntos_es": [
+    "Los métodos que solo modifican una lista (append, extend, insert, remove, sort, reverse) devuelven None; guardar su resultado en una variable deja None.",
+    "append añade un elemento; extend añade cada elemento de un iterable; insert coloca un valor antes de una posición dada.",
+    "remove quita por valor la primera coincidencia y falla con ValueError si no existe; pop quita por posición, devuelve el elemento y falla con IndexError si no hay.",
+    "count e index solo consultan: el primero devuelve cuántas veces aparece un valor; el segundo, su primera posición contada desde cero.",
+    "sort ordena en el sitio y acepta key y reverse; para obtener una lista nueva ordenada se usa sorted, y copy hace una copia superficial."
+   ],
+   "puntos_en": [
+    "Methods that only modify a list (append, extend, insert, remove, sort, reverse) return None; storing their result in a variable leaves None.",
+    "append adds one element; extend adds each element of an iterable; insert places a value before a given position.",
+    "remove deletes the first match by value and fails with ValueError if there is none; pop deletes by position, returns the element and fails with IndexError if there is none.",
+    "count and index only inspect: the first returns how many times a value appears; the second, its first position counted from zero.",
+    "sort orders in place and accepts key and reverse; to get a new sorted list you use sorted, and copy makes a shallow copy."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {"titulo": "The Python Tutorial: Data Structures, More on Lists", "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"},
+    {"titulo": "The Python Tutorial: Using Lists as Stacks", "url": "https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks"}
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "compra = ['leche', 'pan', 'huevos', 'pan']\ncompra.append('queso')\ncompra.insert(0, 'cafe')\ncompra.extend(['sal', 'arroz'])\nprint(compra)\nprint(compra.count('pan'))\ncompra.remove('pan')\nprint(compra)\nprint(compra.index('pan'))\nultimo = compra.pop()\nprint(ultimo, compra)\ncompra.sort()\nprint(compra)",
+   "salida_esperada": "['cafe', 'leche', 'pan', 'huevos', 'pan', 'queso', 'sal', 'arroz']\n2\n['cafe', 'leche', 'huevos', 'pan', 'queso', 'sal', 'arroz']\n3\narroz ['cafe', 'leche', 'huevos', 'pan', 'queso', 'sal']\n['cafe', 'huevos', 'leche', 'pan', 'queso', 'sal']"
+  },
+  {
+   "id": "c2",
+   "codigo": "nums = [3, 1, 2]\nresultado = nums.sort()\nprint(resultado, nums)\nfor accion in (lambda: nums.remove(9), lambda: [].pop(), lambda: nums.index(9), lambda: sorted([None, 'hola', 10])):\n    try:\n        accion()\n    except Exception as e:\n        print(type(e).__name__)",
+   "salida_esperada": "None [1, 2, 3]\nValueError\nIndexError\nValueError\nTypeError"
+  },
+  {
+   "id": "c3",
+   "codigo": "a = [1, 2]\nb = [1, 2]\na.append([3, 4])\nb.extend([3, 4])\nprint(a, len(a))\nprint(b, len(b))\nc = [1, 2]\nc.extend('ab')\nprint(c)",
+   "salida_esperada": "[1, 2, [3, 4]] 3\n[1, 2, 3, 4] 4\n[1, 2, 'a', 'b']"
+  },
+  {
+   "id": "c4",
+   "codigo": "pan = ['pan', 'sal', 'pan', 'pan']\nprint(pan.index('pan'))\nprint(pan.index('pan', 1))\ncopia = pan.copy()\ncopia.clear()\nprint(pan, copia)\npalabras = ['kiwi', 'uva', 'manzana']\nprint(sorted(palabras, key=len))\nprint(palabras)\npalabras.sort(key=len, reverse=True)\nprint(palabras)",
+   "salida_esperada": "0\n2\n['pan', 'sal', 'pan', 'pan'] []\n['uva', 'kiwi', 'manzana']\n['kiwi', 'uva', 'manzana']\n['manzana', 'kiwi', 'uva']"
+  }
+ ]
+}
