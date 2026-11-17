@@ -24,10 +24,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 100 |
-| histórico | 84 |
+| histórico | 85 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **256** |
+| **Total** | **257** |
 
 ## Raíz del repo y otras carpetas
 
@@ -104,6 +104,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `design/v2/brief-msg2.md` | histórico | brief de diseño enviado a la herramienta de diseño, fechado | se queda; no se reescribe | 2026-10-01 |
 | `scripts/content_qa/reservadas_37_24/README.md` | referencia-viva | estado y cómo retomar las reservadas de 37.24 | se queda; dueño de contenido | 2026-10-13 |
 | `scripts/content_qa/known_defects/README.md` | referencia-viva | banco de defectos conocidos de los lotes 3 y 4 de ADR-85, para medir revisores | se queda; dueño de contenido | 2026-10-31 |
+| `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe del piloto de lecciones largas con Sonnet (ADR-99 #4), resultado y evidencia | se conserva como evidencia; piloto no superado | 2026-11-06 |
 
 ## `docs/` — vivos
 

@@ -68,7 +68,7 @@ def _expired(moment: datetime | None) -> bool:
         return False
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=UTC)
-    return moment < datetime.now(UTC)
+    return moment <= datetime.now(UTC)
 
 
 def effective_tier(user: User) -> str:

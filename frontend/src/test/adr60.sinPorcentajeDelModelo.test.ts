@@ -12,7 +12,7 @@
  * cuentas, no estimaciones del modelo.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import en from '../i18n/en/common.json';
@@ -42,7 +42,7 @@ describe('ADR-60: ninguna pantalla enseña el dominio del modelo como %', () => 
   const files = [...tsxFiles(join(SRC, 'pages')), ...tsxFiles(join(SRC, 'components'))];
 
   it('ve los ficheros que vigila', () => {
-    const names = files.map((f) => relative(SRC, f));
+    const names = files.map((f) => relative(SRC, f).split(sep).join('/'));
     for (const f of ['pages/MasteryReportScreen.tsx', 'pages/StatsScreen.tsx', 'pages/TracksScreen.tsx', 'pages/QuizScreen.tsx']) {
       expect(names).toContain(f);
     }
@@ -51,7 +51,7 @@ describe('ADR-60: ninguna pantalla enseña el dominio del modelo como %', () => 
   it('ninguna expresión convierte una estimación del modelo en %', () => {
     const offenders: string[] = [];
     for (const file of files) {
-      const rel = relative(SRC, file).split('\\').join('/');
+      const rel = relative(SRC, file).split(sep).join('/');
       const src = readFileSync(file, 'utf8');
       const hits = src.split('\n').flatMap((line, i) =>
         MODEL_PERCENT.test(line) && !line.trim().startsWith('//') ? [`${rel}:${i + 1}: ${line.trim()}`] : [],

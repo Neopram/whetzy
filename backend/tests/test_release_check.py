@@ -212,10 +212,13 @@ def test_texto_sin_cifras_no_dispara_el_detector(texto: str):
     assert not rc.FIGURE.search(texto), texto
 
 
-def test_git_roto_no_da_verde_en_silencio(root: Path, tmp_path_factory: pytest.TempPathFactory):
+def test_git_roto_no_da_verde_en_silencio(
+    root: Path, tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+):
     # Fuera del árbol de `root`: dentro, `git` encontraría el repositorio padre y no fallaría.
     sin_git = tmp_path_factory.mktemp("sin_git")
     shutil.copytree(root, sin_git, ignore=shutil.ignore_patterns(".git"), dirs_exist_ok=True)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(sin_git.parent))
     assert any("git" in m for m in warns(sin_git))
 
 
