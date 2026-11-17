@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160603_001",
+      "skill_id": "sk160603",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el trie de TheAlgorithms, ¿qué guarda cada TrieNode para llegar a sus hijos?",
+      "question_en": "In the TheAlgorithms trie, what does each TrieNode keep in order to reach its children?",
+      "options_es": [
+        "Un array de 26 posiciones, una por cada letra",
+        "Un diccionario que asocia cada carácter a su hijo",
+        "Una lista de hijos ordenada alfabéticamente por inicial",
+        "Un puntero al primer hijo y otro al hermano siguiente"
+      ],
+      "options_en": [
+        "A 26-slot array, one slot per letter",
+        "A dictionary that maps each character to a child node",
+        "A list of children sorted alphabetically by first letter",
+        "A pointer to the first child and one to the next sibling"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada TrieNode tiene self.nodes, un dict que va de carácter a TrieNode, y la bandera is_leaf. El código no usa listas ordenadas ni arrays de 26 posiciones: cualquier carácter puede ser clave del diccionario.",
+      "explanation_en": "Each TrieNode has self.nodes, a dict going from character to TrieNode, plus the is_leaf flag. The code uses no sorted lists or 26-slot arrays: any character can be a key of the dictionary.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "trie",
+        "nodo",
+        "diccionario"
+      ]
+    },
+    {
+      "id": "q160603_002",
+      "skill_id": "sk160603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un trie contiene solo la palabra «apple». ¿Qué hace find(\"apps\") al llegar a la «s»?",
+      "question_en": "A trie holds only the word \"apple\". What does find(\"apps\") do when it reaches the \"s\"?",
+      "options_es": [
+        "Devuelve el valor de is_leaf del nodo en que se encuentra",
+        "Crea un nodo nuevo para la «s» y sigue recorriendo",
+        "Devuelve False al instante: «s» no está entre los hijos",
+        "Lanza KeyError porque la clave «s» no existe en el dict"
+      ],
+      "options_en": [
+        "It returns the is_leaf value of the node it is standing on",
+        "It creates a new node for the \"s\" and keeps walking",
+        "It returns False at once: \"s\" is not among the children",
+        "It raises KeyError because the key \"s\" is missing from the dict"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "find comprueba char not in curr.nodes antes de bajar, y si falta devuelve False sin seguir. Crear nodos es cosa de insert, y la lectura de is_leaf solo ocurre si se consumen todas las letras.",
+      "explanation_en": "find checks char not in curr.nodes before descending, and returns False right away if the key is missing. Creating nodes is insert's job, and is_leaf is only read when every letter has been consumed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "trie",
+        "find",
+        "busqueda"
+      ]
+    },
+    {
+      "id": "q160603_003",
+      "skill_id": "sk160603",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Se quieren listar todas las palabras de un trie con print_words. ¿Qué valor debe tener word en la primera llamada?",
+      "question_en": "You want to list every word in a trie with print_words. What value should word have in the first call?",
+      "options_es": [
+        "La inicial de la palabra más corta que esté guardada",
+        "Una cadena vacía: aún no hay caracteres recorridos",
+        "El último carácter que se insertó en el trie",
+        "La primera palabra que se insertó en el trie"
+      ],
+      "options_en": [
+        "The first letter of the shortest stored word",
+        "An empty string: no characters have been walked yet",
+        "The last character that was inserted into the trie",
+        "The first word that was ever inserted into the whole trie"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "print_words va construyendo la palabra con word + key mientras baja, así que debe partir de vacío en la raíz. Pasar una palabra o una letra haría que todas las salidas llevaran ese prefijo de más.",
+      "explanation_en": "print_words builds the word with word + key while descending, so it has to start empty at the root. Passing a word or a letter would put that extra prefix in front of every printed result.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "trie",
+        "recorrido",
+        "palabras"
+      ]
+    },
+    {
+      "id": "q160603_004",
+      "skill_id": "sk160603",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Según el comentario inicial del módulo, ¿qué inconveniente tiene un trie básico?",
+      "question_en": "According to the module's opening comment, what drawback does a basic trie have?",
+      "options_es": [
+        "Su búsqueda tarda tiempo proporcional a las palabras guardadas",
+        "Solo admite palabras que no compartan ningún prefijo",
+        "Su espacio crece como O(n^2), lo que lo hace poco práctico",
+        "Exige insertar las palabras en orden alfabético"
+      ],
+      "options_en": [
+        "Its lookup takes time proportional to the stored words",
+        "It only accepts words that share no prefix at all",
+        "Its space grows as O(n^2), which makes it impractical",
+        "It requires inserting the words in alphabetical order"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El texto dice que un trie básico tiene complejidad de espacio O(n^2) y por eso es poco práctico. La búsqueda, en cambio, no depende del número de palabras sino del mayor entre la cadena buscada y la palabra más larga.",
+      "explanation_en": "The text says a basic trie has O(n^2) space complexity and is therefore impractical. Lookup, on the other hand, does not depend on the number of words but on the larger of the search string and the longest word.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "trie",
+        "complejidad",
+        "espacio"
+      ]
+    },
+    {
+      "id": "q160603_005",
+      "skill_id": "sk160603",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: en el doctest de test_trie, tras borrar «all» y luego «banana», find(\"bananas\") sigue devolviendo True.",
+      "question_en": "True or false: in the test_trie doctest, after deleting \"all\" and then \"banana\", find(\"bananas\") still returns True.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Borrar «banana» solo apaga su marca de fin de palabra, porque su nodo aún tiene un hijo que sirve a «bananas». Falso sería suponer que borrar una palabra arrasa también las más largas que la contienen como prefijo.",
+      "explanation_en": "True. Deleting \"banana\" only clears its end-of-word mark, because its node still has a child that serves \"bananas\". Believing that deleting a word also wipes out the longer words that contain it as a prefix would be wrong.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "trie",
+        "delete",
+        "doctest"
+      ]
+    },
+    {
+      "id": "q160603_006",
+      "skill_id": "sk160603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco con el constructor de la clase definida arriba, igual que hace insert con su nodo, para crear un hijo cuando falta la clave. El programa debe imprimir `['t'] True 0`.\n\n```python\nclass Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\ncurr = root\nfor ch in \"tea\":\n    curr = curr.nodes.setdefault(ch, ___())\ncurr.is_leaf = True\nprint(list(root.nodes), curr.is_leaf, len(curr.nodes))\n```",
+      "question_en": "Fill the blank with the constructor of the class defined above, as insert does with its node, to create a child when the key is missing. The program must print `['t'] True 0`.\n\n```python\nclass Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\ncurr = root\nfor ch in \"tea\":\n    curr = curr.nodes.setdefault(ch, ___())\ncurr.is_leaf = True\nprint(list(root.nodes), curr.is_leaf, len(curr.nodes))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['t'] True 0",
+      "correct_answer_en": "['t'] True 0",
+      "explanation_es": "setdefault(ch, Node()) crea el hijo solo si la clave falta, como hace insert con TrieNode(). Tras «tea» la raíz tiene un único hijo «t» y el último nodo está marcado pero sin hijos.",
+      "explanation_en": "setdefault(ch, Node()) creates the child only if the key is missing, as insert does with TrieNode(). After \"tea\" the root has a single child \"t\" and the last node is flagged but has no children.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "trie",
+        "insert",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160603_007",
+      "skill_id": "sk160603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco con la variable del bucle que contiene el carácter del hijo, para que print_words construya cada palabra. El programa debe imprimir `to tea`.\n\n```python\nclass Node:\n    def __init__(self): self.nodes, self.is_leaf = {}, False\ndef print_words(node, word):\n    if node.is_leaf:\n        print(word, end=\" \")\n    for key, value in node.nodes.items():\n        print_words(value, word + ___)\nroot = Node()\nfor w in [\"to\", \"tea\"]:\n    cur = root\n    for ch in w: cur = cur.nodes.setdefault(ch, Node())\n    cur.is_leaf = True\nprint_words(root, \"\")\n```",
+      "question_en": "Fill the blank with the loop variable that holds the child's character, so print_words builds each word. The program must print `to tea`.\n\n```python\nclass Node:\n    def __init__(self): self.nodes, self.is_leaf = {}, False\ndef print_words(node, word):\n    if node.is_leaf:\n        print(word, end=\" \")\n    for key, value in node.nodes.items():\n        print_words(value, word + ___)\nroot = Node()\nfor w in [\"to\", \"tea\"]:\n    cur = root\n    for ch in w: cur = cur.nodes.setdefault(ch, Node())\n    cur.is_leaf = True\nprint_words(root, \"\")\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "to tea",
+      "correct_answer_en": "to tea",
+      "explanation_es": "print_words baja por cada hijo y le pasa word + key, de modo que el prefijo crece con cada letra recorrida. Usar value sumaría un nodo a una cadena y daría un error de tipos.",
+      "explanation_en": "print_words descends into each child and passes word + key, so the prefix grows with every letter walked. Using value would add a node to a string and raise a type error.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "trie",
+        "recorrido",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160603_008",
+      "skill_id": "sk160603",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco con el atributo que marca que por un nodo termina una palabra guardada. El programa debe listar las letras que, justo después de «t», completan una palabra: `['o']`.\n\n```python\nclass Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\nfor word in [\"to\", \"tea\", \"ten\"]:\n    curr = root\n    for ch in word:\n        curr = curr.nodes.setdefault(ch, Node())\n    curr.is_leaf = True\ncurr = root.nodes[\"t\"]\nprint(sorted(k for k, v in curr.nodes.items() if v.___))\n```",
+      "question_en": "Fill the blank with the attribute that marks that a stored word ends at a node. The program must list the letters that, right after \"t\", complete a word: `['o']`.\n\n```python\nclass Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\nfor word in [\"to\", \"tea\", \"ten\"]:\n    curr = root\n    for ch in word:\n        curr = curr.nodes.setdefault(ch, Node())\n    curr.is_leaf = True\ncurr = root.nodes[\"t\"]\nprint(sorted(k for k, v in curr.nodes.items() if v.___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['o']",
+      "correct_answer_en": "['o']",
+      "explanation_es": "Solo «to» termina en el hijo «o»; el nodo «e» es parte del camino de «tea» y «ten» pero no cierra palabra. Por eso el filtro correcto lee is_leaf, la misma bandera que print_words consulta para imprimir.",
+      "explanation_en": "Only \"to\" ends at the child \"o\"; the \"e\" node is on the path of \"tea\" and \"ten\" but closes no word. That is why the right filter reads is_leaf, the same flag print_words consults before printing.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "trie",
+        "is_leaf",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160603_009",
+      "skill_id": "sk160603",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente programa?\n\n```python\nclass T:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = T()\nfor w in [\"band\", \"ban\", \"bat\"]:\n    curr = root\n    for ch in w:\n        curr = curr.nodes.setdefault(ch, T())\n    curr.is_leaf = True\nprint(list(root.nodes[\"b\"].nodes[\"a\"].nodes), root.nodes[\"b\"].nodes[\"a\"].nodes[\"n\"].is_leaf)\n```",
+      "question_en": "What does the following program print?\n\n```python\nclass T:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = T()\nfor w in [\"band\", \"ban\", \"bat\"]:\n    curr = root\n    for ch in w:\n        curr = curr.nodes.setdefault(ch, T())\n    curr.is_leaf = True\nprint(list(root.nodes[\"b\"].nodes[\"a\"].nodes), root.nodes[\"b\"].nodes[\"a\"].nodes[\"n\"].is_leaf)\n```",
+      "options_es": [
+        "['n', 't'] True",
+        "['n'] True",
+        "['t', 'n'] True",
+        "['n', 't'] False"
+      ],
+      "options_en": [
+        "['n', 't'] True",
+        "['n'] True",
+        "['t', 'n'] True",
+        "['n', 't'] False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "«band», «ban» y «bat» comparten «ba», cuyos hijos son «n» y «t» en orden de inserción. El nodo «ban» está marcado porque «ban» se insertó como palabra aunque siga como camino hacia «band».",
+      "explanation_en": "\"band\", \"ban\" and \"bat\" share \"ba\", whose children are \"n\" and \"t\" in insertion order. The \"ban\" node is flagged because \"ban\" was inserted as a word even though it continues as a path towards \"band\".",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 105000,
+      "tags": [
+        "trie",
+        "prefijos",
+        "salida"
+      ]
+    },
+    {
+      "id": "q160603_010",
+      "skill_id": "sk160603",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En delete, cuando el hijo ya puede eliminarse se ejecuta `del curr.nodes[___]`, donde el hueco es la variable que guarda el carácter actual. ¿Cuál es?",
+      "question_en": "In delete, when the child can already be removed, `del curr.nodes[___]` runs, where the blank is the variable holding the current character. Which one is it?",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "char",
+      "correct_answer_en": "char",
+      "explanation_es": "La clave del hijo es char, definida como word[index]; borrar esa entrada corta la rama que ya no sirve a ninguna palabra. Usar word borraría una clave que no existe en el diccionario.",
+      "explanation_en": "The child's key is char, defined as word[index]; deleting that entry cuts off the branch that no longer serves any word. Using word would try to delete a key that does not exist in the dictionary.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/trie/trie.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "trie",
+        "delete",
+        "diccionario"
+      ]
+    }
+  ]
+}
