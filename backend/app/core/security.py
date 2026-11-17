@@ -183,7 +183,7 @@ async def rotate_refresh_jti(
         .values(prev_refresh_jti=UserSession.refresh_jti, refresh_jti=nuevo, refreshed_at=ahora)
     )
     await db.commit()
-    if res.rowcount == 1:  # type: ignore[attr-defined]
+    if res.rowcount == 1:
         return "rotated", nuevo
 
     fila = (await db.execute(select(UserSession).where(UserSession.id == sid))).scalar_one_or_none()
@@ -805,7 +805,7 @@ async def _consume_totp_step(user_id: uuid.UUID, step: int, interval: int, db: A
         .values(last_used=step_time)
     )
     await db.commit()
-    return bool(result.rowcount == 1)  # type: ignore[attr-defined]
+    return bool(result.rowcount == 1)
 
 
 async def enable_2fa(

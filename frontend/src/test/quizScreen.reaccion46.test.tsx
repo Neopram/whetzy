@@ -6,7 +6,7 @@
  * directamente en el marcador.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { QuizScreen } from '../pages/QuizScreen';
 import { useAppStore } from '../stores/useAppStore';

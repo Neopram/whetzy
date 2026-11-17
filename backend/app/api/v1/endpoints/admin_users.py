@@ -264,7 +264,7 @@ async def user_action(
         cleared = await db.execute(
             delete(LoginAttempt).where(LoginAttempt.email == u.email, LoginAttempt.success.is_(False))
         )
-        data["cleared"] = cleared.rowcount  # type: ignore[attr-defined]
+        data["cleared"] = cleared.rowcount
     elif action == "grant_plan":
         if payload.tier is None or payload.days is None:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="tier and days are required")

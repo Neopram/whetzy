@@ -100,7 +100,7 @@ async def _sessions_by_user(
 
 
 def _count_returned_in_window(
-    eligible: Sequence[Row[uuid.UUID, datetime]],
+    eligible: Sequence[Row[tuple[uuid.UUID, datetime]]],
     sessions_by_user: dict[uuid.UUID, list[datetime]],
     window_start_offset: timedelta,
     window_end_offset: timedelta,
@@ -168,7 +168,7 @@ async def funnel(db: AsyncSession, period_days: int = 30) -> dict[str, object]:
         "d7": (timedelta(days=6, hours=12), timedelta(days=8)),
         "d30": (timedelta(days=29, hours=12), timedelta(days=31)),
     }
-    cohorts: dict[str, Sequence[Row[uuid.UUID, datetime]]] = {}
+    cohorts: dict[str, Sequence[Row[tuple[uuid.UUID, datetime]]]] = {}
     for name, (_, window_end) in windows.items():
         cohort_until = now - window_end
         cohorts[name] = (

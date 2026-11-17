@@ -12,13 +12,12 @@ from __future__ import annotations
 import ipaddress
 import logging
 from datetime import UTC, datetime
-from typing import Any, cast
+from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select
-from sqlalchemy.engine import CursorResult
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -156,14 +155,11 @@ async def unsubscribe(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Remove a push subscription for the current user."""
-    result = cast(
-        "CursorResult[Any]",
-        await db.execute(
-            delete(PushSubscription).where(
-                PushSubscription.user_id == user.id,
-                PushSubscription.endpoint == body.endpoint,
-            )
-        ),
+    result = await db.execute(
+        delete(PushSubscription).where(
+            PushSubscription.user_id == user.id,
+            PushSubscription.endpoint == body.endpoint,
+        )
     )
     await db.commit()
     removed = result.rowcount > 0

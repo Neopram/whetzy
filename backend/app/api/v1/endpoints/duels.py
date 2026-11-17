@@ -112,7 +112,7 @@ async def _pick_skill(
         .order_by(UserSkillState.attempts.desc())
         .limit(10)
     )
-    attempted = [row[0] for row in result.all()]
+    attempted = list(result.scalars().all())
     both = await lesson_gate.practice_unlocked_skill_ids(
         db, challenger.id, attempted
     ) & await lesson_gate.practice_unlocked_skill_ids(db, opponent.id, attempted)

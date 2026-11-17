@@ -616,7 +616,7 @@ async def verify_email(
         .where(EmailVerificationToken.id == evt.id, EmailVerificationToken.used.is_(False))
         .values(used=True)
     )
-    if claimed.rowcount != 1:  # type: ignore[attr-defined]
+    if claimed.rowcount != 1:
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -627,7 +627,7 @@ async def verify_email(
         .where(User.id == user.id, User.email_verified.is_(False))
         .values(email_verified=True)
     )
-    first_time = verified_now.rowcount == 1  # type: ignore[attr-defined]
+    first_time = verified_now.rowcount == 1
     await db.commit()
     await db.refresh(user)
     if first_time:
