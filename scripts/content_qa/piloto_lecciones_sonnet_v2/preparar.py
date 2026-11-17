@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cortar import cortar  # noqa: E402
+from cortar import cortar
 
 REPO = Path(__file__).resolve().parents[3]
 TUT = REPO / "corpus/cpython-docs-312/raw/Doc/tutorial"
@@ -37,7 +37,8 @@ LECCIONES = {
 def banco(skills: list[str]) -> list[dict]:
     out = []
     for f in glob.glob(str(REPO / "content/questions/track01_python_basics/*.json")):
-        d = json.load(open(f, encoding="utf-8"))
+        with open(f, encoding="utf-8") as source:
+            d = json.load(source)
         for q in d if isinstance(d, list) else d["questions"]:
             if q["skill_id"] in skills:
                 out.append({"id": q["id"], "type": q["type"], "q_es": q["question_es"], "q_en": q["question_en"],

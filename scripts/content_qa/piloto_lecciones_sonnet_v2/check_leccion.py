@@ -55,7 +55,9 @@ def textos(x, lang: str, key: str = "", out: list[str] | None = None, dentro_vis
 def ejecuta(py: str, codigo: str) -> tuple[bool, str]:
     with tempfile.TemporaryDirectory() as d:
         try:
-            r = subprocess.run([py, "-I", "-c", codigo], cwd=d, capture_output=True, text=True, timeout=10)
+            r = subprocess.run(
+                [py, "-I", "-c", codigo], cwd=d, capture_output=True, text=True, timeout=10, check=False
+            )
         except subprocess.TimeoutExpired:
             return False, "TIMEOUT"
     return r.returncode == 0, (r.stdout.strip() if r.returncode == 0 else r.stderr[-200:])
@@ -169,7 +171,10 @@ def main() -> int:
         npasos = len(ej.get("pasos", []))
         for lang in ("es", "en"):
             alltxt = " ".join(textos([b for b in bl if b.get("tipo") in ("escenario", "ejemplo")], lang))
-            for m in re.finditer(r"\b(\d+|" + "|".join(NUM) + r")\s+(?:\w+\s+){0,2}?" + SUST + r"\b", alltxt, re.I):
+            for m in re.finditer(
+                r"\b(\d+|" + "|".join(NUM) + r")\s+(?:\w+\s+){0,2}?" + SUST + r"\b",
+                alltxt, re.IGNORECASE,
+            ):
                 n = int(m.group(1)) if m.group(1).isdigit() else NUM[m.group(1).lower()]
                 noun = m.group(2).lower()
                 if noun.startswith(("método", "metodo", "method")) and metodos and n != len(metodos):
