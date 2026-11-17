@@ -3142,5 +3142,57 @@
   },
   "q130703009": {
     "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
+  },
+  "q070701ex001": {
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q070701ex002": {
+    "fill": "True",
+    "kind": "exec"
+  },
+  "q070701ex003": {
+    "fill": "\"left\"",
+    "kind": "exec"
+  },
+  "q070703ex001": {
+    "fill": "\"float32\"",
+    "kind": "exec"
+  },
+  "q070703ex002": {
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q070703ex003": {
+    "fill": "new",
+    "kind": "exec"
+  },
+  "q070704ex001": {
+    "fill": "z",
+    "kind": "exec"
+  },
+  "q070704ex002": {
+    "fill": "4",
+    "kind": "exec"
+  },
+  "q070704ex003": {
+    "fill": "group",
+    "kind": "exec"
+  },
+  "q070704ex004": {
+    "fill": "8",
+    "kind": "exec"
+  },
+  "q070801ex001": {
+    "fill": "r * (d_out + d_in)",
+    "kind": "exec"
+  },
+  "q070801ex002": {
+    "fill": "0.0",
+    "kind": "exec"
+  },
+  "q070801ex003": {
+    "fill": "a:b",
+    "kind": "exec"
   }
 }
