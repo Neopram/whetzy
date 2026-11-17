@@ -1,6 +1,7 @@
-/* Hoy (ADR-75, 2026-10-26): una sola acción arriba («Hoy toca»), «Tu estado»
-   en una línea con el detalle plegado, y una tira con la racha y las misiones.
-   El acento «chispa» solo marca la acción principal. */
+/* Hoy (ADR-75, 2026-10-26; v3, panel 40): una sola acción. «Tu preparación»
+   reúne la ruta activa y su evidencia contable; «Hoy toca» decide y lleva la
+   diana de la lámina; «Tu estado» enseña la banda y el progreso por dominio o
+   módulo; racha y misiones cierran en una tira. Sin porcentajes del modelo. */
 
 .screen {
   display: flex;
@@ -9,40 +10,47 @@
   padding: var(--le-space-lg) var(--le-space-md) var(--le-space-2xl);
 }
 
+/* ── Tu preparación ─────────────────────────────────────────────────────── */
+
 .head {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--le-space-sm);
-  row-gap: var(--le-space-2xs);
+  align-content: start;
+  gap: var(--le-space-2xs);
+  padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
-.head > * { grid-column: 1; }
-
-/* 53.4: la pieza 3D de la lámina maestra a la derecha del saludo y el título. */
-.head { position: relative; }
+.head > * { min-width: 0; }
 .head > :not(.decor) { position: relative; z-index: 1; }
 
+/* 53.4: la pieza 3D de la lámina, decorativa y superpuesta. En móvil, pequeña
+   y tenue para no tapar el saludo; en escritorio, a la izquierda como el panel 40. */
 .head > .decor {
-  /* 53.18 (lámina 00): la pieza grande, superpuesta al borde derecho del título; no le
-     quita ancho, así «Tu preparación» cabe en una línea. */
   position: absolute;
-  right: calc(-1 * var(--le-space-sm));
-  top: 3.75rem;
+  top: var(--le-space-lg);
+  right: var(--le-space-md);
   z-index: 0;
-  width: 8rem;
+  width: 4.5rem;
   height: auto;
+  opacity: 0.35;
+  pointer-events: none;
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--le-neon) 60%, transparent));
 }
 
-/* 53.18 (lámina 00): el saludo en blanco y en frase. */
-.greeting {
-  margin: 0;
-  color: var(--le-text);
-  font-size: var(--le-fs-lg);
-  font-weight: var(--le-fw-semibold);
+.prepEyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-xs);
 }
 
 .eyebrow {
+  margin: 0;
   color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
@@ -50,38 +58,149 @@
   text-transform: uppercase;
 }
 
+.prepBand {
+  margin: 0;
+  padding: 2px var(--le-space-sm);
+  border: 1px solid var(--le-band-developing);
+  border-radius: var(--le-radius-full);
+  background: var(--le-band-developing-tint);
+  color: var(--le-text);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-semibold);
+  white-space: nowrap;
+}
+
+.prepBand[data-band='strong'] {
+  border-color: var(--le-band-strong);
+  background: var(--le-band-strong-tint);
+  color: var(--le-success-text);
+}
+
+.prepBand[data-band='insufficient'] {
+  border-color: var(--le-band-insufficient);
+  background: var(--le-band-insufficient-tint);
+}
+
 .title {
-  /* 53.18 (lámina 00): el título a 40 px. */
+  margin: 0;
   font-size: var(--le-fs-3xl);
   font-weight: var(--le-fw-black);
   line-height: var(--le-lh-tight);
   letter-spacing: var(--le-ls-heading);
 }
 
-/* 43.4: «Tu ruta: …» con «Cambiar», bajo el título. */
-.activeTrack {
+.titleName { color: var(--le-brand-text); }
+
+/* 43.4: «Tu ruta: …» con «Cambiar», bajo el saludo. */
+.trackName {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--le-space-sm);
+  gap: var(--le-space-xs);
   margin: 0;
-  color: var(--le-text-secondary);
+  color: var(--le-text);
   font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+}
+
+.trackMeta {
+  margin: 0;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+}
+
+/* La evidencia contable: respuestas, aciertos y fallos. Reserva su alto
+   mientras cargan las skills para que la tarjeta no salte (hoy-47: CLS < 0,01). */
+.prepEvidence {
+  display: grid;
+  gap: var(--le-space-xs);
+  margin-top: var(--le-space-sm);
+  min-height: 5rem;
+}
+
+.prepEvidence:not([data-ready]) > * { visibility: hidden; }
+
+.prepStats {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--le-space-md);
+}
+
+.prepAnswers {
+  display: flex;
+  align-items: baseline;
+  gap: var(--le-space-xs);
+}
+
+.prepAnswers strong {
+  color: var(--le-text);
+  font-size: var(--le-fs-2xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-none);
+}
+
+.prepAnswers span {
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+}
+
+.prepBreakdown {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--le-space-md);
+  border-left: 1px solid var(--le-border);
+}
+
+.prepBreakdown p {
+  margin: 0;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+}
+
+.prepBreakdown strong {
+  color: var(--le-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--le-fw-semibold);
+}
+
+/* La barra es decorativa: no lleva cifra ni porcentaje (ADR-60 / D2). */
+.accuracyTrack {
+  overflow: hidden;
+  block-size: 6px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
+  box-shadow: inset 0 1px 0 var(--le-inner-light);
+}
+
+.accuracyTrack span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--le-brand), var(--le-brand-2));
+}
+
+.disclaimer {
+  margin-top: var(--le-space-xs);
+  max-width: 34rem;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-snug);
 }
 
 /* ── Hoy toca ──────────────────────────────────────────────────────────── */
 
 /* Mientras se decide, el bloque reserva su alto y el contenido (la rama de
-   práctica, la más larga) espera oculto: al llegar los datos nada se mueve
-   (hoy-47 mide CLS < 0,01 con la red lenta). */
+   práctica, la más larga) espera oculto: al llegar los datos nada se mueve. */
 .today {
-  /* 52.3.1 (ADR-82): «Hoy toca» es la pieza de foco de la pantalla. */
   position: relative;
   display: grid;
   gap: var(--le-space-xs);
   align-content: start;
-  min-height: 11rem;
+  min-height: 14rem;
   padding: var(--le-space-lg);
+  overflow: hidden;
   border: 1px solid var(--le-neon-line-strong);
   border-radius: var(--le-radius-card);
   background: var(--le-gradient-focus);
@@ -95,6 +214,14 @@
 
 .todayPending { visibility: hidden; }
 
+.todayMain {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--le-space-xs);
+  align-content: start;
+}
+
 .todayLoading {
   position: absolute;
   inset: 0;
@@ -103,11 +230,24 @@
   padding: var(--le-space-lg);
 }
 
+/* La diana de la lámina, decorativa: tenue en móvil y protagonista en escritorio. */
+.todayDecor {
+  position: absolute;
+  top: var(--le-space-sm);
+  right: var(--le-space-sm);
+  z-index: 0;
+  width: 5.5rem;
+  height: auto;
+  opacity: 0.28;
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--le-brand) 55%, transparent));
+}
+
 .nextLabel {
   display: flex;
   align-items: center;
   gap: var(--le-space-xs);
-  /* 53.18 (lámina 00): el rótulo «Hoy toca» en cian, con su calendario. */
+  margin: 0;
   color: var(--le-brand-text);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
@@ -119,6 +259,7 @@
   font-family: var(--le-font-display);
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-tight);
 }
 
 .nextHint {
@@ -135,10 +276,48 @@
   font-size: var(--le-fs-lg);
 }
 
+/* Métricas observables de la acción: grupos con poca evidencia, repasos y
+   skills practicadas. Nada de minutos estimados ni refuerzos inventados (D3). */
+.quickMetrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--le-space-sm);
+  margin-top: var(--le-space-sm);
+  padding-top: var(--le-space-sm);
+  border-top: 1px solid var(--le-neon-line);
+}
+
+.quickMetric {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+  min-width: 0;
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+  line-height: var(--le-lh-snug);
+}
+
+.quickMetric strong {
+  color: var(--le-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--le-fw-semibold);
+}
+
+.quickIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-sm);
+  background: color-mix(in srgb, var(--le-neon) 10%, var(--le-s2));
+}
+
 /* ── Tu estado ─────────────────────────────────────────────────────────── */
 
 .state {
-  /* 53.18 (lámina 00, halo A): tarjeta con la línea neón y el halo, como «Hoy toca». */
   display: grid;
   gap: var(--le-space-sm);
   padding: var(--le-space-md) var(--le-space-lg);
@@ -152,12 +331,29 @@
    para que la banda, que entra con las skills, no mueva nada. */
 .stateLine {
   position: relative;
-  /* 53.18 (lámina 00): rótulo y estado en píldora arriba, la evidencia debajo y la flecha a la derecha. */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--le-space-sm);
   min-height: 44px;
+}
+
+.stateTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  min-width: 0;
+}
+
+.stateIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  background: color-mix(in srgb, var(--le-neon) 10%, var(--le-s2));
 }
 
 /* La banda y su evidencia siguen en la línea; mientras cargan las skills
@@ -176,6 +372,16 @@
   place-items: center;
 }
 
+.bandError {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-sm);
+}
+
+.bandError .threshold { max-width: none; }
+
 .bandLabel {
   display: inline-flex;
   align-items: center;
@@ -184,8 +390,8 @@
   color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
-  text-transform: uppercase;
   letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
 }
 
 .bandName {
@@ -198,9 +404,26 @@
   color: var(--le-brand-text);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
+  white-space: nowrap;
 }
 
-.bandName.dominated { color: var(--le-success-text); }
+.bandName.dominated {
+  border-color: var(--le-band-strong);
+  background: var(--le-band-strong-tint);
+  color: var(--le-success-text);
+}
+
+.bandName.partial {
+  border-color: var(--le-band-developing);
+  background: var(--le-band-developing-tint);
+  color: var(--le-text);
+}
+
+.bandName.frontier {
+  border-color: var(--le-band-insufficient);
+  background: var(--le-band-insufficient-tint);
+  color: var(--le-text);
+}
 
 .gaugeMeta {
   grid-column: 1 / -1;
@@ -209,15 +432,8 @@
   align-items: center;
   gap: var(--le-space-sm);
   margin: 0;
-  color: var(--le-text);
-  font-size: var(--le-fs-md);
-}
-
-.readyDot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--le-radius-full);
-  background: var(--le-green);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
 }
 
 .stateToggle {
@@ -247,6 +463,7 @@
   max-width: 24rem;
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-snug);
 }
 
 .badge {
@@ -257,6 +474,7 @@
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
+  font-variant-numeric: tabular-nums;
   text-transform: none;
   letter-spacing: var(--le-ls-normal);
 }
@@ -264,7 +482,6 @@
 /* ── Racha y misiones ──────────────────────────────────────────────────── */
 
 .strip {
-  /* 52.3.1: racha y misiones en dos baldosas s2; sin misiones, la racha ocupa la fila. */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--le-space-sm);
@@ -283,22 +500,40 @@
 
 .strip > :only-child { grid-column: 1 / -1; }
 
-/* En móvil la racha no cabe en media fila (lleva mejor racha, comodines y su estado): una baldosa por fila. */
+/* En móvil la racha no cabe en media fila (lleva mejor racha, comodines y su
+   estado): una baldosa por fila. */
 @media (max-width: 480px) {
   .strip { grid-template-columns: minmax(0, 1fr); }
 }
 
 .streakLine {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
   font-size: var(--le-fs-sm);
 }
 
-.streakLine strong {
+.streakBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.streakValue {
+  color: var(--le-text);
+  font-size: var(--le-fs-md);
   font-weight: var(--le-fw-bold);
 }
 
 .muted {
   color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
+  font-size: var(--le-fs-xs);
+}
+
+.streakHint {
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-snug);
 }
 
 .missionsToggle {
@@ -306,11 +541,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--le-space-xs);
+  width: 100%;
   min-height: 44px;
-  padding: 0 var(--le-space-xs);
   color: var(--le-text);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
+  text-align: left;
 }
 
 .missionsToggle:hover { color: var(--le-brand-text); border-color: var(--le-neon-line-strong); }
@@ -321,20 +557,11 @@
   gap: var(--le-space-sm);
 }
 
-/* ── ADR-80: pila de repasos, «Después» y llama ────────────────────────── */
+/* ── ADR-80: pila de repasos y llama ───────────────────────────────────── */
 
 .reviewStack {
   display: grid;
   gap: var(--le-space-xs);
-}
-
-.reward {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--le-space-2xs);
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
 }
 
 .stackList {
@@ -374,24 +601,6 @@
 
 .stackMarks { grid-column: 2; grid-row: 1 / 3; }
 
-.after {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
-
-.afterLabel {
-  color: var(--le-text-secondary);
-  font-weight: var(--le-fw-bold);
-  letter-spacing: var(--le-ls-caps);
-  text-transform: uppercase;
-}
-
-.streakLine {
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-xs);
-}
-
 /* La llama: apagada (gris) hasta que la actividad de hoy cuenta; encendida,
    respira (nivel 2 del dial; con data-fx a 0 o 1, quieta). */
 .flame {
@@ -424,8 +633,8 @@
 .streakLine[data-lit] .flameState { color: var(--le-success-text); }
 
 /* ── Escritorio (53.22, panel 40 del dueño) ─────────────────────────────
-   Tres filas: «Tu preparación» y «Tu siguiente paso»; «Tu estado» con el progreso por
-   dominio abierto; racha y misiones. Mismos datos y mismos componentes que en móvil. */
+   Tres filas: «Tu preparación» y «Hoy toca»; «Tu estado» con el progreso por
+   dominio abierto; racha y misiones. Mismos datos y componentes que en móvil. */
 @media (min-width: 64rem) {
   /* Ancho propio (sin tocar `.app-content`): ensanchar el contenedor global hacía saltar
      el marco entero al entrar y salir de Inicio (CLS 0,23 en el e2e). */
@@ -441,15 +650,49 @@
 
   .head {
     align-content: center;
+    gap: var(--le-space-xs);
+    min-height: 18rem;
     padding: var(--le-space-xl);
-    border: 1px solid var(--le-neon-line);
-    border-radius: var(--le-radius-card);
-    background: var(--le-card-bg);
-    box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+    padding-left: 12rem;
   }
 
-  .head > .decor { top: 50%; right: var(--le-space-xl); width: 11rem; transform: translateY(-50%); }
-  .head > :not(.decor) { max-width: 60%; }
+  .head > .decor {
+    top: 50%;
+    right: auto;
+    left: var(--le-space-lg);
+    width: 9.5rem;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  .head > :not(.decor) { max-width: none; }
+
+  .today {
+    min-height: 18rem;
+    padding: var(--le-space-xl);
+  }
+
+  .todayMain { padding-right: 6.5rem; }
+
+  .todayDecor {
+    top: var(--le-space-lg);
+    right: var(--le-space-lg);
+    width: 8.5rem;
+    opacity: 0.9;
+  }
+
+  .quickMetrics { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); align-items: start; }
+
+  .quickMetric + .quickMetric {
+    padding-left: var(--le-space-sm);
+    border-left: 1px solid var(--le-border);
+  }
+
+  .state {
+    padding: var(--le-space-xl);
+  }
+
+  .stateDetail { gap: var(--le-space-md); }
 
   .state,
   .strip,
