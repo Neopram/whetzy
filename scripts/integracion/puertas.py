@@ -65,7 +65,9 @@ def _ruff_de_ci(root: Path) -> str | None:
 
 
 def _alembic_una_cabeza(root: Path) -> tuple[bool, str]:
-    s = subprocess.run(["alembic", "heads"], cwd=root / "backend", capture_output=True, text=True)
+    s = subprocess.run(
+        ["alembic", "heads"], cwd=root / "backend", capture_output=True, text=True, check=False
+    )
     cabezas = [l for l in s.stdout.splitlines() if "(head)" in l]
     return len(cabezas) == 1, f"{len(cabezas)} cabezas: {' | '.join(cabezas)[:200]}"
 
@@ -120,7 +122,10 @@ def _cargador_postgres(py: str) -> Callable[[Path], tuple[bool, str]]:
                  ([py, "-m", "alembic", "upgrade", "head"], "alembic upgrade head"),
                  ([py, "-m", "app.services.content_loader"], "content_loader")]
         for argv, nombre in pasos:
-            s = subprocess.run(argv, cwd=root / "backend", env=env, capture_output=True, text=True, timeout=1800)
+            s = subprocess.run(
+                argv, cwd=root / "backend", env=env, capture_output=True, text=True,
+                timeout=1800, check=False,
+            )
             if s.returncode != 0:
                 lineas = [l.strip() for l in (s.stdout + s.stderr).splitlines() if l.strip()]
                 errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
@@ -203,7 +208,7 @@ def correr(root: Path, puertas: list[Puerta], en_vivo: Callable[[Resultado], Non
             try:
                 s = subprocess.run(
                     p.argv, cwd=root / p.cwd, capture_output=True, text=True, timeout=p.timeout,
-                    env={**os.environ, **p.env},
+                    env={**os.environ, **p.env}, check=False,
                 )
                 cola = "\n".join((s.stdout + s.stderr).strip().splitlines()[-6:])
                 r = Resultado(p.nombre, OK if s.returncode == 0 else FALLA, time.time() - t0, "" if s.returncode == 0 else cola)

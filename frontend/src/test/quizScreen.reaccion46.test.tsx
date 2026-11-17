@@ -11,6 +11,7 @@ import i18n from '../i18n';
 import { QuizScreen } from '../pages/QuizScreen';
 import { useAppStore } from '../stores/useAppStore';
 import { quiz as quizApi, type QuestionPublic } from '../services/api';
+import { XP_FLIGHT } from '../lib/motion';
 
 let reduce = false;
 vi.mock('framer-motion', async (importOriginal) => {
@@ -57,12 +58,25 @@ beforeEach(async () => {
   useAppStore.setState({ hydrateFromApi: vi.fn().mockResolvedValue(undefined) });
   start.mockResolvedValue({ session_id: 's1', question: Q, selection_reason: null });
 });
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
 
 describe('QuizScreen — la opción reacciona (46.10)', () => {
   it('acierto: la correcta late y el «+XP» vuela de la tarjeta al marcador', async () => {
     answer.mockResolvedValue(res(true, 12));
     await open();
+    const departing: (() => void)[] = [];
+    const realSetTimeout = globalThis.setTimeout;
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation((handler, timeout, ...args) => {
+      if (timeout === XP_FLIGHT.departMs && typeof handler === 'function') {
+        departing.push(() => handler(...args));
+        return 0;
+      }
+      return realSetTimeout(handler, timeout, ...args);
+    });
     fireEvent.keyDown(window, { key: '2' });
     await screen.findByText('Dos.');
     expect(option('B')).toHaveAttribute('data-fx', 'pulse');
@@ -70,7 +84,9 @@ describe('QuizScreen — la opción reacciona (46.10)', () => {
     // Nace en la tarjeta…
     expect(within(screen.getByTestId('feedback-panel')).getByText('+12 XP')).toBeInTheDocument();
     // …y aterriza en el marcador.
-    await waitFor(() => expect(within(screen.getByTestId('xp-badge')).getByText('+12 XP')).toBeInTheDocument());
+    expect(departing).toHaveLength(1);
+    act(() => departing[0]());
+    expect(within(screen.getByTestId('xp-badge')).getByText('+12 XP')).toBeInTheDocument();
     expect(within(screen.getByTestId('feedback-panel')).queryByText('+12 XP')).toBeNull();
   });
 
