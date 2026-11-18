@@ -38,7 +38,7 @@ rank-bm25==0.2.2
 opentelemetry-api==1.45.1
 opentelemetry-sdk==1.45.1
 opentelemetry-instrumentation-fastapi==0.66b1
-opentelemetry-instrumentation-sqlalchemy==0.66b1
+opentelemetry-instrumentation-sqlalchemy==0.66b2
 opentelemetry-exporter-otlp-proto-grpc==1.45.1
 
 # Observability
@@ -67,4 +67,3 @@ scikit-learn==1.9.1
 # scipy se importa directamente (services/exam_pass_predictor.py, ml/irt_calibration.py:
 # 14.8 y 14.10); antes solo llegaba como dependencia de scikit-learn (scipy>=1.10.0).
 scipy==1.18.1
-
