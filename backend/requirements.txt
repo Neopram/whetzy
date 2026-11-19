@@ -1,4 +1,4 @@
-fastapi==0.162.2
+fastapi==0.163.1
 uvicorn[standard]==0.54.0
 gunicorn==26.2.0
 
@@ -10,14 +10,14 @@ alembic==1.20.1
 
 # Settings & validation
 pydantic==2.14.3
-pydantic-settings==2.16.2
-email-validator==2.3.0
+pydantic-settings==2.16.3
+email-validator==2.4.0
 
 # Auth
 PyJWT[crypto]==2.15.1
 bcrypt==5.0.0
 python-multipart==0.0.33
-pyotp==2.10.0
+pyotp==2.12.0
 
 # Caching / rate limiting
 redis==8.1.0
@@ -43,7 +43,7 @@ opentelemetry-exporter-otlp-proto-grpc==1.45.2
 
 # Observability
 prometheus-client==0.26.0
-sentry-sdk[fastapi]==2.74.0
+sentry-sdk[fastapi]==2.75.0
 
 # Commerce (Stripe)
 stripe==15.6.2
@@ -53,7 +53,7 @@ pywebpush==2.5.0
 
 # Testing & Security scanning
 pytest==9.2.0
-pytest-asyncio==1.4.1
+pytest-asyncio==1.5.0
 bandit==1.9.4
 
 # Open Badges 3.0 / QR codes (29.10, ADR-37)
@@ -67,3 +67,4 @@ scikit-learn==1.9.1
 # scipy se importa directamente (services/exam_pass_predictor.py, ml/irt_calibration.py:
 # 14.8 y 14.10); antes solo llegaba como dependencia de scikit-learn (scipy>=1.10.0).
 scipy==1.18.1
+

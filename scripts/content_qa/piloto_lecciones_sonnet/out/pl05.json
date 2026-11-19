@@ -1,0 +1,186 @@
+{
+  "id": "pl05",
+  "skill_id": "sk010901",
+  "fuente_fichero": "Doc/tutorial/inputoutput.rst",
+  "titulo_es": "Leer ficheros de texto línea a línea",
+  "titulo_en": "Reading text files line by line",
+  "bloques": [
+    {
+      "tipo": "escenario",
+      "titulo_es": "Sumar los minutos de un registro de visitas",
+      "titulo_en": "Adding up the minutes in a visit log",
+      "texto_es": "Tienes un fichero llamado visitas.txt. Cada línea contiene un nombre y los minutos que esa persona estuvo en tu sala de estudio, separados por un espacio: tres líneas, tres personas. Quieres obtener dos cosas: ver cada registro por pantalla y calcular el total de minutos. El fichero hoy es diminuto, pero mañana puede ser el registro de todo un año, así que conviene escribir un programa que no dependa de que el contenido quepa cómodamente en memoria. Para lograrlo hay que decidir tres cosas: cómo abrir el fichero y garantizar que se cierre, qué método de lectura usar y qué hacer con el salto de línea que acompaña a cada línea leída. Esta lección resuelve exactamente ese problema.",
+      "texto_en": "You have a file called visitas.txt. Each line holds a name and the number of minutes that person spent in your study room, separated by a space: three lines, three people. You want two results: show every record on screen and compute the total number of minutes. Today the file is tiny, but tomorrow it could be a whole year of records, so the program should not rely on the contents fitting comfortably in memory. Three decisions are needed: how to open the file and make sure it gets closed, which reading method to use, and what to do with the line break that comes attached to every line you read. This lesson solves exactly that problem."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Abrir con with: el fichero se cierra solo",
+      "titulo_en": "Opening with with: the file closes itself",
+      "texto_es": "La función open devuelve un objeto fichero. Lo habitual es darle dos argumentos posicionales: el nombre del fichero y el modo. El modo es una cadena corta que describe el uso: 'r' abre solo para leer, 'w' solo para escribir (y borra lo que hubiera con ese nombre), 'a' añade al final y 'r+' permite leer y escribir. Si omites el modo, Python asume 'r'; por eso, para leer, basta con pasar el nombre.\n\nLa práctica recomendada es abrir el fichero dentro de una sentencia with. Al terminar el bloque sangrado, el fichero queda cerrado aunque dentro haya saltado una excepción, y escribirlo así resulta más corto que montar un try con finally. Fuera del bloque, el objeto sigue existiendo, pero su atributo closed vale True y cualquier intento de usarlo falla. Si decides no usar with, tendrás que llamar a close tú mismo para liberar recursos del sistema.\n\nHay además una razón de peso para cerrar siempre: escribir sin with ni close puede dejar datos sin volcar al disco, incluso si el programa termina sin errores. Al leer ese riesgo es menor, pero el hábito se aplica por igual a ambos casos.",
+      "texto_en": "The open function returns a file object. It is most often called with two positional arguments: the file name and the mode. The mode is a short string describing the intended use: 'r' opens for reading only, 'w' for writing only (and wipes anything already stored under that name), 'a' appends at the end, and 'r+' allows both reading and writing. If you leave the mode out, Python assumes 'r', so to read you can pass just the name.\n\nThe recommended practice is to open the file inside a with statement. When the indented block ends, the file is closed even if an exception was raised inside it, and writing it this way is shorter than building a try with a finally. Outside the block the object still exists, but its closed attribute is True and any attempt to use it fails. If you decide against with, you must call close yourself to release system resources.\n\nThere is also a serious reason to always close: writing without with or close may leave data unflushed to disk, even when the program exits without errors. Reading carries less risk, but the habit applies to both cases."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Cuatro formas de leer el contenido",
+      "titulo_en": "Four ways to read the contents",
+      "texto_es": "Con el fichero abierto en modo texto, lo que recibes siempre son cadenas. Hay cuatro herramientas principales.\n\nread(tamaño) devuelve datos de golpe. Sin argumento (o con un número negativo) entrega el fichero entero como una única cadena; con un número, entrega como máximo ese número de caracteres. La documentación avisa de que, si el fichero ocupa el doble que tu memoria, el problema es tuyo. Cuando se alcanza el final, read devuelve la cadena vacía.\n\nreadline() devuelve una sola línea. El carácter de salto de línea se conserva al final de la cadena, y solo falta en la última línea si el fichero no termina en salto. Esa regla hace el resultado inequívoco: una línea en blanco llega como una cadena que contiene únicamente el salto, mientras que la cadena vacía significa que no queda nada por leer.\n\nRecorrer el objeto fichero con un bucle for entrega una línea por vuelta. Es eficiente en memoria, rápido y el código resultante es sencillo, de modo que es la opción por defecto para procesar un fichero entero.\n\nPor último, list(f) o f.readlines() reúnen todas las líneas en una lista. Es cómodo si necesitas acceso por posición, pero carga todo el contenido a la vez, justo lo que queríamos evitar.\n\nLas lecturas avanzan una posición interna: lo que ya has consumido no vuelve a salir, salvo que muevas esa posición con seek.",
+      "texto_en": "With the file open in text mode, what you get back is always strings. There are four main tools.\n\nread(size) returns data in one go. With no argument (or a negative one) it hands over the whole file as a single string; with a number, it returns at most that many characters. The documentation warns that if the file is twice the size of your memory, that is your problem. Once the end is reached, read returns the empty string.\n\nreadline() returns a single line. The newline character is kept at the end of the string, and is missing only on the last line when the file does not end with a newline. That rule makes the result unambiguous: a blank line arrives as a string holding just the newline, whereas the empty string means nothing is left to read.\n\nLooping over the file object with a for statement yields one line per iteration. It is memory-efficient, fast, and the resulting code is simple, so it is the default choice for processing a whole file.\n\nFinally, list(f) or f.readlines() gather every line into a list. That is handy if you need access by position, but it loads all the contents at once, exactly what we wanted to avoid.\n\nReads advance an internal position: what you have already consumed does not come out again, unless you move that position with seek."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Texto frente a binario y los saltos de línea",
+      "titulo_en": "Text versus binary and line breaks",
+      "texto_es": "Por defecto los ficheros se abren en modo texto: lees y escribes cadenas, que se codifican y decodifican con una codificación concreta. Si añades una 'b' al modo (por ejemplo 'rb'), pasas a modo binario, donde los datos son objetos bytes. En binario no se puede indicar la codificación.\n\nEl modo texto hace además un cambio silencioso al leer: los finales de línea propios de la plataforma, como \\r\\n en Windows, se convierten en un simple \\n. Al escribir ocurre lo inverso. Eso es inofensivo en texto, pero estropearía datos binarios como una imagen JPEG o un ejecutable, así que para esos hay que usar siempre modo binario.\n\nEn la práctica, esto significa que tu código de lectura puede contar con terminar cada línea en \\n sin importar en qué sistema se creó el fichero. La conclusión para el escenario: indica la codificación de forma explícita al abrir (encoding='utf-8') para que el resultado no cambie de un ordenador a otro, y trata el salto final de cada línea como parte de lo leído.",
+      "texto_en": "By default files are opened in text mode: you read and write strings, which are encoded and decoded with a specific encoding. If you add a 'b' to the mode (for example 'rb'), you switch to binary mode, where the data are bytes objects. In binary mode you cannot specify the encoding.\n\nText mode also makes a silent change when reading: platform-specific line endings, such as \\r\\n on Windows, are converted to a plain \\n. The reverse happens when writing. That is harmless for text, but it would corrupt binary data such as a JPEG image or an executable, so those must always use binary mode.\n\nIn practice, this means your reading code can count on every line ending in \\n no matter which system created the file. The conclusion for our scenario: state the encoding explicitly when opening (encoding='utf-8') so results do not change from one computer to another, and treat the trailing newline of each line as part of what was read."
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo_es": "Solución: mostrar cada registro y sumar los minutos",
+      "titulo_en": "Solution: show each record and add up the minutes",
+      "intro_es": "El programa crea primero visitas.txt en un directorio temporal, para que sea autocontenido, y después lo lee igual que lo harías con un fichero real. Resuelve el problema planteado: imprime cada registro, calcula el total de minutos y comprueba que el fichero quedó cerrado.",
+      "intro_en": "The program first creates visitas.txt in a temporary directory so it is self-contained, and then reads it exactly as you would a real file. It solves the stated problem: it prints each record, computes the total minutes, and checks that the file ended up closed.",
+      "pasos": [
+        {
+          "es": "El bloque with de arriba solo prepara los datos: escribe tres líneas, cada una terminada en salto de línea. En un caso real, ese fichero ya existiría.",
+          "en": "The first with block only prepares the data: it writes three lines, each ending in a newline. In a real case that file would already exist.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "total empieza en cero y acumulará los minutos. Se abre la ruta en modo de lectura (el modo por defecto) con la codificación indicada, dentro de un nuevo with.",
+          "en": "total starts at zero and will accumulate the minutes. The path is opened for reading (the default mode) with the given encoding, inside a new with.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "El bucle for pide al fichero una línea por vuelta. Nunca existe una lista con todas, así que el consumo de memoria no crece con el tamaño del registro.",
+          "en": "The for loop asks the file for one line per iteration. A list holding all of them never exists, so memory use does not grow with the size of the log.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "linea.split() separa por espacios y descarta también el salto de línea final, por lo que quedan dos cadenas: el nombre y los minutos todavía como texto.",
+          "en": "linea.split() splits on whitespace and also discards the trailing newline, leaving two strings: the name and the minutes, still as text.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "int convierte los minutos a número, porque read y los bucles sobre ficheros solo entregan cadenas. Se suman a total y se imprime el registro.",
+          "en": "int converts the minutes to a number, because read and file loops only deliver strings. They are added to total and the record is printed.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Fuera del with se imprime el total (35 + 20 + 45 = 100) y f.closed, que vale True: el fichero se cerró sin llamar a close.",
+          "en": "Outside the with, the total is printed (35 + 20 + 45 = 100) along with f.closed, which is True: the file was closed without calling close.",
+          "codigo_ref": "c1"
+        }
+      ],
+      "codigo_ref": "c1"
+    },
+    {
+      "tipo": "visual",
+      "titulo_es": "Qué método elegir",
+      "titulo_en": "Which method to choose",
+      "visual": {
+        "forma": "tabla",
+        "datos": {
+          "columnas": ["Forma", "Qué entrega", "Memoria", "Cuándo usarla"],
+          "filas": [
+            ["for linea in f", "Una línea por vuelta, con su salto final", "Una línea a la vez", "Procesar el fichero entero"],
+            ["f.readline()", "Una línea; cadena vacía al llegar al final", "Una línea a la vez", "Leer una cabecera o controlar a mano el avance"],
+            ["f.read(n)", "Hasta n caracteres; sin n, todo el contenido", "Lo que pidas", "Ficheros pequeños o lectura por trozos"],
+            ["list(f) o f.readlines()", "Lista con todas las líneas", "Todo el fichero", "Necesitas acceso por posición y cabe en memoria"]
+          ]
+        }
+      },
+      "alt_es": "Tabla de cuatro filas que compara for linea in f, readline, read y list(f) según lo que entregan, la memoria que usan y cuándo conviene cada una.",
+      "alt_en": "Four-row table comparing for line in f, readline, read and list(f) by what they return, the memory they use, and when each one fits."
+    },
+    {
+      "tipo": "errores",
+      "titulo_es": "Errores frecuentes",
+      "titulo_en": "Common mistakes",
+      "items": [
+        {
+          "es": "Confundir línea en blanco con fin de fichero. En este programa, la tercera lectura devuelve solo el salto de línea (una línea vacía en el fichero) y la quinta devuelve la cadena vacía (no queda nada). La cuarta, la última línea, llega sin salto porque el fichero no acababa en uno. Un bucle que se detenga ante cualquier cadena corta se pararía demasiado pronto.",
+          "en": "Mixing up a blank line with end of file. In this program, the third read returns only the newline (an empty line in the file) and the fifth returns the empty string (nothing left). The fourth, the last line, arrives without a newline because the file did not end with one. A loop that stops at any short string would stop too early.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Usar el objeto fichero después de cerrarlo, o releer sin reposicionar. Aquí read(4) toma cuatro caracteres, el siguiente read toma el resto y el tercero devuelve la cadena vacía, porque la posición ya está al final. Al salir del with, leer de nuevo lanza ValueError con el mensaje de operación sobre un fichero cerrado.",
+          "en": "Using the file object after it is closed, or re-reading without repositioning. Here read(4) takes four characters, the next read takes the rest, and the third returns the empty string because the position is already at the end. After leaving the with, reading again raises ValueError with the message about an operation on a closed file.",
+          "codigo_ref": "c3"
+        },
+        {
+          "es": "Olvidar la traducción de saltos de línea. El fichero se escribió en binario con \\r\\n, y leído en binario esos bytes siguen ahí; leído como texto, list(f) muestra líneas terminadas en \\n. Si compruebas el final de línea buscando \\r\\n en modo texto, nunca lo encontrarás.",
+          "en": "Forgetting about newline translation. The file was written in binary with \\r\\n, and read in binary those bytes are still there; read as text, list(f) shows lines ending in \\n. If you check for \\r\\n at the end of a line in text mode, you will never find it.",
+          "codigo_ref": "c4"
+        },
+        {
+          "es": "Llamar a read o a list sobre un fichero enorme solo por comodidad. Cargan todo en memoria; si el tamaño supera la que tienes, el programa fallará. Para registros grandes recorre el fichero con for, o lee por trozos con read(tamaño).",
+          "en": "Calling read or list on a huge file just for convenience. They load everything into memory; if the size exceeds what you have, the program will fail. For large logs, loop over the file with for, or read in chunks with read(size)."
+        },
+        {
+          "es": "Olvidar convertir lo leído. Todo lo que entrega un fichero de texto es una cadena, incluso si parece un número; antes de sumar hay que pasarlo por int o float.",
+          "en": "Forgetting to convert what you read. Everything a text file hands back is a string, even if it looks like a number; run it through int or float before adding."
+        }
+      ]
+    },
+    {
+      "tipo": "mini_preguntas",
+      "ids": ["q010901011", "q010901013"]
+    },
+    {
+      "tipo": "resumen",
+      "titulo_es": "Lo esencial",
+      "titulo_en": "Key points",
+      "puntos_es": [
+        "open(nombre) abre en modo 'r' por defecto; los modos 'w', 'a' y 'r+' sirven para otros usos, y una 'b' lo pasa a binario.",
+        "Abre siempre dentro de with: el fichero se cierra al salir del bloque, incluso con excepciones, y usarlo después lanza ValueError.",
+        "for linea in f lee una línea por vuelta con poca memoria; read() y list(f) cargan todo el contenido a la vez.",
+        "readline() y la iteración conservan el salto de línea; la cadena vacía solo aparece al llegar al final del fichero.",
+        "En modo texto los finales de línea se leen como \\n y todo llega como cadena; convierte con int o float lo que sea numérico.",
+        "Fija encoding='utf-8' al abrir para que el resultado no dependa del ordenador."
+      ],
+      "puntos_en": [
+        "open(name) opens in 'r' mode by default; modes 'w', 'a' and 'r+' serve other uses, and a 'b' switches to binary.",
+        "Always open inside with: the file closes when the block ends, even with exceptions, and using it afterwards raises ValueError.",
+        "for line in f reads one line per iteration with little memory; read() and list(f) load all the contents at once.",
+        "readline() and iteration keep the newline; the empty string only appears when the end of the file is reached.",
+        "In text mode line endings are read as \\n and everything arrives as a string; convert anything numeric with int or float.",
+        "Set encoding='utf-8' when opening so the result does not depend on the computer."
+      ]
+    },
+    {
+      "tipo": "fuentes",
+      "items": [
+        {
+          "titulo": "Tutorial de Python: Reading and writing files (PSF-2.0)",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+        },
+        {
+          "titulo": "Tutorial de Python: Methods of file objects (PSF-2.0)",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects"
+        }
+      ]
+    }
+  ],
+  "codigos": [
+    {
+      "id": "c1",
+      "codigo": "import os, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    ruta = os.path.join(d, \"visitas.txt\")\n    with open(ruta, \"w\", encoding=\"utf-8\") as f:\n        f.write(\"Ana 35\\nLuis 20\\nMar 45\\n\")\n    total = 0\n    with open(ruta, encoding=\"utf-8\") as f:\n        for linea in f:\n            nombre, minutos = linea.split()\n            total += int(minutos)\n            print(nombre, minutos)\n    print(\"Total:\", total)\n    print(\"Cerrado:\", f.closed)\n",
+      "salida_esperada": "Ana 35\nLuis 20\nMar 45\nTotal: 100\nCerrado: True"
+    },
+    {
+      "id": "c2",
+      "codigo": "import os, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    ruta = os.path.join(d, \"t.txt\")\n    with open(ruta, \"w\", encoding=\"utf-8\") as f:\n        f.write(\"uno\\ndos\\n\\ntres\")\n    with open(ruta, encoding=\"utf-8\") as f:\n        for _ in range(5):\n            print(repr(f.readline()))\n",
+      "salida_esperada": "'uno\\n'\n'dos\\n'\n'\\n'\n'tres'\n''"
+    },
+    {
+      "id": "c3",
+      "codigo": "import os, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    ruta = os.path.join(d, \"t.txt\")\n    with open(ruta, \"w\", encoding=\"utf-8\") as f:\n        f.write(\"abcdef\\nxyz\\n\")\n    with open(ruta, encoding=\"utf-8\") as f:\n        print(repr(f.read(4)))\n        print(repr(f.read()))\n        print(repr(f.read()))\n    try:\n        f.read()\n    except ValueError as e:\n        print(type(e).__name__, e)\n",
+      "salida_esperada": "'abcd'\n'ef\\nxyz\\n'\n''\nValueError I/O operation on closed file."
+    },
+    {
+      "id": "c4",
+      "codigo": "import os, tempfile\nwith tempfile.TemporaryDirectory() as d:\n    ruta = os.path.join(d, \"t.txt\")\n    with open(ruta, \"wb\") as f:\n        f.write(b\"a\\r\\nb\\r\\n\")\n    with open(ruta, \"rb\") as f:\n        print(f.read())\n    with open(ruta, encoding=\"utf-8\") as f:\n        print(list(f))\n",
+      "salida_esperada": "b'a\\r\\nb\\r\\n'\n['a\\n', 'b\\n']"
+    }
+  ]
+}

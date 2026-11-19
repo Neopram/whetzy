@@ -1,0 +1,191 @@
+{
+  "id": "pl06",
+  "skill_id": "sk010701",
+  "fuente_fichero": "Doc/tutorial/errors.rst",
+  "titulo_es": "try, except, else y finally: qué se ejecuta y cuándo",
+  "titulo_en": "try, except, else and finally: what runs and when",
+  "bloques": [
+    {
+      "tipo": "escenario",
+      "titulo_es": "Un recuento de almacén que no puede romperse",
+      "titulo_en": "A warehouse count that must not break",
+      "texto_es": "Tienes 24 unidades de un producto y una lista de líneas de texto. Cada línea dice en cuántas cajas quieres repartirlas. Algunas líneas son números correctos, otras contienen letras y alguna trae un cero. Necesitas un programa que, para cada línea, calcule cuántas unidades caben por caja, avise de qué ha ido mal cuando falle, guarde solo los cálculos buenos y, pase lo que pase, anote que esa línea ya ha sido revisada. Si el programa se detuviera en la primera línea defectuosa, perderías el resto del trabajo y el contador de revisadas quedaría mal. La herramienta para esto es la sentencia try con sus cuatro cláusulas: try, except, else y finally.",
+      "texto_en": "You have 24 units of a product and a list of text lines. Each line says how many boxes you want to split them into. Some lines are valid numbers, others contain letters, and one carries a zero. You need a program that, for every line, works out how many units fit per box, reports what went wrong when something fails, keeps only the good results and, whatever happens, records that the line was reviewed. If the program stopped at the first faulty line, you would lose the rest of the work and the reviewed counter would be wrong. The tool for this is the try statement with its four clauses: try, except, else and finally."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Cómo avanza un try",
+      "titulo_en": "How a try moves forward",
+      "texto_es": "Un error que ocurre mientras el programa ya está ejecutándose se llama excepción. Se distingue de un error de sintaxis, que el intérprete detecta al leer el código antes de ejecutarlo. Una excepción no es fatal por sí misma: si nadie la trata, el programa termina con un mensaje, pero puedes interceptarla.\n\nEl bloque try contiene el código que quieres vigilar. Python lo ejecuta línea a línea. Si ninguna línea lanza una excepción, salta todas las cláusulas except y la sentencia termina. Si una línea lanza una excepción, el resto del bloque try se abandona en ese mismo punto: lo que quedaba por ejecutar dentro de él no se ejecuta. A continuación Python busca un except cuyo tipo encaje con la excepción. Si lo encuentra, ejecuta ese bloque y el programa sigue después de la sentencia completa. Si no lo encuentra, la excepción sale hacia los try exteriores; si ninguno la trata, el programa se detiene con un error.\n\nLa cláusula else es opcional, va después de todos los except y se ejecuta solo cuando el bloque try terminó sin lanzar nada. Sirve para el código que depende del éxito del try. Colocarlo ahí en lugar de dentro del try evita capturar por accidente una excepción que no venía del código que querías vigilar.",
+      "texto_en": "An error that happens while the program is already running is called an exception. It differs from a syntax error, which the interpreter detects while reading the code before running it. An exception is not fatal by itself: if nobody handles it, the program ends with a message, but you can intercept it.\n\nThe try block holds the code you want to watch. Python runs it line by line. If no line raises an exception, it skips every except clause and the statement ends. If a line raises an exception, the rest of the try block is abandoned at that exact point: whatever remained inside it does not run. Python then looks for an except whose type fits the exception. If it finds one, it runs that block and the program continues after the whole statement. If it finds none, the exception travels out to the enclosing try statements; if none of them handles it, the program stops with an error.\n\nThe else clause is optional, goes after all the except clauses, and runs only when the try block finished without raising anything. It is meant for code that depends on the try having succeeded. Putting that code there instead of inside the try avoids catching, by accident, an exception that did not come from the code you meant to watch."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Elegir qué except atrapa qué",
+      "titulo_en": "Choosing which except catches what",
+      "texto_es": "Un try puede tener varios except, uno por cada tipo de fallo que quieras tratar de forma distinta. Como máximo se ejecuta uno de ellos, y es el primero, de arriba abajo, cuyo tipo encaje. Un except también puede nombrar varias excepciones a la vez. Además, un except solo vigila el bloque try de su misma sentencia: si el propio código de un except lanza otra excepción, los demás except de esa sentencia no la atrapan.\n\nUn except que nombra una clase atrapa las excepciones de esa clase y las de sus clases derivadas, pero no las de sus clases base. Por eso el orden importa: si pones primero la clase general, la específica de debajo nunca llega a usarse. ZeroDivisionError deriva de ArithmeticError, así que un except ArithmeticError colocado antes se queda con las divisiones por cero. La regla práctica es escribir primero lo específico y después lo general.\n\nPuedes escribir except ValueError as err para que el nombre err apunte a la excepción capturada. Los tipos incorporados saben imprimir sus argumentos con print(err), y type(err) devuelve la clase.\n\nTodas las excepciones heredan de BaseException. La subclase Exception agrupa las que representan fallos corrientes; las que no la heredan, como KeyboardInterrupt (el usuario interrumpe el programa) o SystemExit (la lanza sys.exit), indican que el programa debe terminar y normalmente no se tratan. Escribir except Exception atrapa casi todo, y por eso conviene nombrar el tipo concreto que esperas y dejar que lo inesperado siga su camino.",
+      "texto_en": "A try can have several except clauses, one for each kind of failure you want to treat differently. At most one of them runs, and it is the first one, from top to bottom, whose type fits. An except can also name several exceptions at once. Also, an except only watches the try block of its own statement: if the code of an except raises another exception, the other except clauses of that same statement do not catch it.\n\nAn except that names a class catches exceptions of that class and of its derived classes, but not of its base classes. That is why order matters: if you put the general class first, the specific one below it is never used. ZeroDivisionError derives from ArithmeticError, so an except ArithmeticError placed earlier takes the divisions by zero. The practical rule is to write the specific case first and the general one after.\n\nYou can write except ValueError as err so that the name err points to the caught exception. Built-in types know how to print their arguments with print(err), and type(err) returns the class.\n\nEvery exception inherits from BaseException. The subclass Exception groups the ones that stand for ordinary failures; those that do not inherit from it, such as KeyboardInterrupt (the user interrupts the program) or SystemExit (raised by sys.exit), signal that the program should end and are normally not handled. Writing except Exception catches almost everything, which is why it is better to name the specific type you expect and let the unexpected travel on."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "finally: la limpieza que siempre llega",
+      "titulo_en": "finally: the cleanup that always arrives",
+      "texto_es": "La cláusula finally contiene acciones de limpieza que deben ocurrir en cualquier circunstancia. Es lo último que hace la sentencia antes de terminar, tanto si el try lanzó una excepción como si no. En programas reales se usa para liberar recursos, como archivos o conexiones de red, haya salido bien o mal su uso.\n\nHay cuatro situaciones que conviene distinguir. Primera: si el try lanza una excepción y ningún except la trata, finally se ejecuta y después la excepción se vuelve a lanzar. Segunda: si la excepción nace dentro de un except o de un else, ocurre lo mismo: finally corre y luego la excepción sigue su camino. Tercera: si el try llega a un return, un break o un continue, finally se ejecuta justo antes de que esa instrucción tenga efecto. Cuarta, y más peligrosa: si el propio finally ejecuta un return, un break o un continue, las excepciones pendientes no se vuelven a lanzar, y un return de finally sustituye al valor que el try iba a devolver. Eso puede esconder errores reales, por lo que se desaconseja.\n\nPara el caso concreto de archivos existe además la sentencia with, que garantiza que el archivo se cierre aunque falle el procesamiento. Es la alternativa más corta cuando el objeto ya ofrece esa limpieza predefinida.",
+      "texto_en": "The finally clause holds cleanup actions that must happen under any circumstance. It is the last thing the statement does before it ends, whether the try raised an exception or not. In real programs it is used to release resources, such as files or network connections, whether their use went well or badly.\n\nFour situations are worth telling apart. First: if the try raises an exception and no except handles it, finally runs and then the exception is raised again. Second: if the exception is born inside an except or an else, the same happens: finally runs and then the exception continues on its way. Third: if the try reaches a return, a break or a continue, finally runs right before that instruction takes effect. Fourth, and most dangerous: if finally itself executes a return, a break or a continue, pending exceptions are not raised again, and a return in finally replaces the value the try was about to return. That can hide real errors, so it is discouraged.\n\nFor the specific case of files there is also the with statement, which guarantees the file is closed even if processing fails. It is the shorter alternative when the object already offers that predefined cleanup."
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo_es": "Resolver el recuento de cajas",
+      "titulo_en": "Solving the box count",
+      "intro_es": "Este programa recorre las cuatro líneas del almacén y resuelve exactamente lo que pedía el escenario: calcula unidades por caja, avisa del tipo de fallo, guarda los cálculos buenos y cuenta todas las líneas revisadas.",
+      "intro_en": "This program walks through the four warehouse lines and solves exactly what the scenario asked for: it computes units per box, reports the kind of failure, keeps the good results and counts every reviewed line.",
+      "pasos": [
+        {
+          "es": "Se preparan la lista de líneas, la lista cajas donde se guardarán los resultados buenos y el contador revisadas, que empieza en cero.",
+          "en": "The list of lines is prepared, along with the list cajas where good results will be stored and the counter revisadas, which starts at zero.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Dentro del try, int(texto) convierte la línea y 24 / n reparte las unidades. Con \"4\" todo va bien y se obtiene 6.0.",
+          "en": "Inside the try, int(texto) converts the line and 24 / n splits the units. With \"4\" everything works and the result is 6.0.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Como no hubo excepción, se salta ambos except y se ejecuta else: el 6.0 se guarda en cajas y se imprime. Después corre finally y revisadas pasa a 1.",
+          "en": "Since there was no exception, both except clauses are skipped and else runs: 6.0 is stored in cajas and printed. Then finally runs and revisadas becomes 1.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Con \"x\", int(texto) lanza ValueError en la primera línea del try; la división ni se intenta. Encaja el primer except, que imprime el aviso. else no se ejecuta; finally sí, y revisadas vale 2.",
+          "en": "With \"x\", int(texto) raises ValueError on the first line of the try; the division is never attempted. The first except matches and prints the warning. else does not run; finally does, and revisadas is 2.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Con \"0\", la conversión funciona pero 24 / 0 lanza ZeroDivisionError. Se ignora el primer except por tipo, encaja el segundo, y finally lleva revisadas a 3.",
+          "en": "With \"0\", the conversion works but 24 / 0 raises ZeroDivisionError. The first except is ignored because of its type, the second matches, and finally takes revisadas to 3.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Con \"8\" se repite el camino del éxito y se guarda 3.0. Al terminar el bucle, revisadas vale 4, una por línea, y cajas contiene solo los dos cálculos válidos.",
+          "en": "With \"8\" the success path repeats and 3.0 is stored. When the loop ends, revisadas is 4, one per line, and cajas holds only the two valid results.",
+          "codigo_ref": "c1"
+        }
+      ],
+      "codigo_ref": "c1"
+    },
+    {
+      "tipo": "visual",
+      "titulo_es": "Qué cláusulas corren en cada caso",
+      "titulo_en": "Which clauses run in each case",
+      "visual": {
+        "forma": "tabla",
+        "datos": {
+          "columnas": ["Caso", "try", "except", "else", "finally"],
+          "filas": [
+            ["Línea \"4\" (sin error)", "termina entero", "ninguno", "se ejecuta", "se ejecuta"],
+            ["Línea \"x\" (ValueError)", "se corta en int()", "el de ValueError", "no se ejecuta", "se ejecuta"],
+            ["Línea \"0\" (ZeroDivisionError)", "se corta en la división", "el de ZeroDivisionError", "no se ejecuta", "se ejecuta"],
+            ["Excepción sin except que encaje", "se corta", "ninguno", "no se ejecuta", "se ejecuta y luego la excepción sigue"]
+          ]
+        }
+      },
+      "alt_es": "Tabla de cuatro filas que indica, para cada caso del recuento, si el bloque try termina o se corta, qué except actúa y si se ejecutan else y finally. finally se ejecuta en las cuatro filas; else solo cuando no hay error.",
+      "alt_en": "Four-row table showing, for each case of the count, whether the try block finishes or is cut short, which except acts, and whether else and finally run. finally runs in all four rows; else only when there is no error."
+    },
+    {
+      "tipo": "errores",
+      "titulo_es": "Fallos frecuentes",
+      "titulo_en": "Common mistakes",
+      "items": [
+        {
+          "es": "Poner la clase general antes que la específica. Con ArithmeticError primero, la división por cero se clasifica como ArithmeticError y el segundo except queda sin uso; en cambio, con el orden correcto cada clase obtiene su respuesta.",
+          "en": "Putting the general class before the specific one. With ArithmeticError first, the division by zero is classified as ArithmeticError and the second except is never used; with the correct order each class gets its own answer.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Creer que un return dentro del try se salta el finally. Primero se ejecuta finally y luego la función devuelve. Si el finally trae su propio return, ese valor sustituye al del try, y una excepción pendiente desaparece sin dejar rastro.",
+          "en": "Believing that a return inside the try skips the finally. finally runs first and then the function returns. If the finally has its own return, that value replaces the try's, and a pending exception disappears without a trace.",
+          "codigo_ref": "c3"
+        },
+        {
+          "es": "Suponer que finally trata el error. No lo hace: si ningún except encaja, finally limpia y la excepción continúa hacia fuera. Aquí dividir dos cadenas lanza TypeError, que ninguna cláusula trata, y aun así \"limpieza\" se imprime antes de que el try exterior lo capture.",
+          "en": "Assuming finally handles the error. It does not: if no except matches, finally cleans up and the exception continues outward. Here dividing two strings raises TypeError, which no clause handles, and still \"limpieza\" is printed before the outer try catches it.",
+          "codigo_ref": "c4"
+        },
+        {
+          "es": "Meter en el try más código del necesario. Cualquier excepción que salga de ahí, incluso de un fallo de programación que querías ver, quedará atrapada por un except demasiado amplio; mueve al else lo que solo debe ejecutarse tras el éxito."
+,
+          "en": "Putting more code in the try than necessary. Any exception coming out of there, even from a programming fault you wanted to see, will be caught by a too-broad except; move to else whatever should only run after success."
+        },
+        {
+          "es": "Olvidar que finally también acompaña a continue y break. En el bucle, el cierre de cada vuelta se ejecuta aunque la vuelta se salte con continue.",
+          "en": "Forgetting that finally also accompanies continue and break. In the loop, the closing step of each round runs even if the round is skipped with continue.",
+          "codigo_ref": "c5"
+        }
+      ]
+    },
+    {
+      "tipo": "mini_preguntas",
+      "ids": ["q010701010", "q010701013"]
+    },
+    {
+      "tipo": "resumen",
+      "titulo_es": "Lo esencial",
+      "titulo_en": "The essentials",
+      "puntos_es": [
+        "Cuando una línea del try lanza una excepción, el resto del try se abandona y se busca un except que encaje.",
+        "Se ejecuta como mucho un except: el primero, de arriba abajo, cuya clase coincida con la excepción o sea una de sus bases.",
+        "Escribe las clases específicas antes que las generales, porque una clase base atrapa también a sus derivadas.",
+        "else va tras los except y corre solo si el try terminó sin excepción; úsalo para código que depende de ese éxito.",
+        "finally se ejecuta siempre al final de la sentencia, incluso ante un return, break o continue del try.",
+        "Si ningún except trata la excepción, finally corre y después la excepción se vuelve a lanzar.",
+        "Un return, break o continue dentro de finally sustituye el resultado del try y puede esconder errores: evítalo."
+      ],
+      "puntos_en": [
+        "When a line in the try raises an exception, the rest of the try is abandoned and a matching except is looked for.",
+        "At most one except runs: the first, from top to bottom, whose class matches the exception or is one of its bases.",
+        "Write specific classes before general ones, because a base class also catches its derived classes.",
+        "else goes after the except clauses and runs only if the try ended without an exception; use it for code that depends on that success.",
+        "finally always runs at the end of the statement, even in front of a return, break or continue in the try.",
+        "If no except handles the exception, finally runs and then the exception is raised again.",
+        "A return, break or continue inside finally replaces the result of the try and can hide errors: avoid it."
+      ]
+    },
+    {
+      "tipo": "fuentes",
+      "items": [
+        {
+          "titulo": "The Python Tutorial: Errors and Exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ]
+    }
+  ],
+  "codigos": [
+    {
+      "id": "c1",
+      "codigo": "lineas = [\"4\", \"x\", \"0\", \"8\"]\ncajas = []\nrevisadas = 0\n\nfor texto in lineas:\n    try:\n        n = int(texto)\n        unidades_por_caja = 24 / n\n    except ValueError:\n        print(texto, \"-> no es un numero\")\n    except ZeroDivisionError:\n        print(texto, \"-> no se puede repartir entre 0 cajas\")\n    else:\n        cajas.append(unidades_por_caja)\n        print(texto, \"->\", unidades_por_caja)\n    finally:\n        revisadas += 1\n\nprint(\"revisadas:\", revisadas)\nprint(\"validas:\", cajas)\n",
+      "salida_esperada": "4 -> 6.0\nx -> no es un numero\n0 -> no se puede repartir entre 0 cajas\n8 -> 3.0\nrevisadas: 4\nvalidas: [6.0, 3.0]"
+    },
+    {
+      "id": "c2",
+      "codigo": "def clasificar(clase):\n    try:\n        raise clase()\n    except ArithmeticError:\n        return \"ArithmeticError\"\n    except ZeroDivisionError:\n        return \"ZeroDivisionError\"\n\nprint(clasificar(ZeroDivisionError))\n\ndef clasificar_bien(clase):\n    try:\n        raise clase()\n    except ZeroDivisionError:\n        return \"ZeroDivisionError\"\n    except ArithmeticError:\n        return \"ArithmeticError\"\n\nprint(clasificar_bien(ZeroDivisionError))\nprint(clasificar_bien(OverflowError))\n",
+      "salida_esperada": "ArithmeticError\nZeroDivisionError\nArithmeticError"
+    },
+    {
+      "id": "c3",
+      "codigo": "def con_return_en_try():\n    try:\n        return \"valor del try\"\n    finally:\n        print(\"finally se ejecuta antes de salir\")\n\nprint(con_return_en_try())\n\ndef finally_pisa():\n    try:\n        return \"valor del try\"\n    finally:\n        return \"valor del finally\"\n\nprint(finally_pisa())\n\ndef finally_traga():\n    try:\n        raise ValueError(\"fallo\")\n    finally:\n        return \"sin error visible\"\n\nprint(finally_traga())\n",
+      "salida_esperada": "finally se ejecuta antes de salir\nvalor del try\nvalor del finally\nsin error visible"
+    },
+    {
+      "id": "c4",
+      "codigo": "def dividir(x, y):\n    try:\n        resultado = x / y\n    except ZeroDivisionError:\n        print(\"division por cero\")\n    else:\n        print(\"resultado\", resultado)\n    finally:\n        print(\"limpieza\")\n\ndividir(2, 1)\ndividir(2, 0)\ntry:\n    dividir(\"2\", \"1\")\nexcept TypeError as err:\n    print(\"llego fuera:\", type(err).__name__)\n",
+      "salida_esperada": "resultado 2.0\nlimpieza\ndivision por cero\nlimpieza\nlimpieza\nllego fuera: TypeError"
+    },
+    {
+      "id": "c5",
+      "codigo": "for i in range(3):\n    try:\n        if i == 1:\n            continue\n        print(\"trabajo\", i)\n    finally:\n        print(\"cierre\", i)\n",
+      "salida_esperada": "trabajo 0\ncierre 0\ncierre 1\ntrabajo 2\ncierre 2"
+    }
+  ]
+}

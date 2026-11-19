@@ -1,0 +1,201 @@
+{
+  "id": "pl02",
+  "skill_id": "sk010204",
+  "fuente_fichero": "Doc/tutorial/controlflow.rst",
+  "titulo_es": "break, continue y else en bucles: salir, saltar y avisar de que no hubo hallazgo",
+  "titulo_en": "break, continue and else in loops: leaving, skipping and reporting that nothing was found",
+  "bloques": [
+    {
+      "tipo": "escenario",
+      "titulo_es": "El problema: la primera lectura peligrosa",
+      "titulo_en": "The problem: the first dangerous reading",
+      "texto_es": "Un horno guarda una temperatura por minuto en una lista. Algunos minutos el sensor falló y en su lugar hay un None. Quieres saber en qué posición aparece la primera lectura por encima de 200 grados y cuál es su valor. Los huecos no cuentan: no se pueden comparar con 200 y no merece la pena examinarlos. Y si ninguna lectura supera el límite, el programa debe decirlo con una frase propia, \"Sin alarma\", en vez de quedarse callado.\n\nHay tres decisiones en ese enunciado. Ignorar los huecos y seguir con el siguiente dato. Dejar de mirar en cuanto aparece la primera lectura alta, porque las demás ya no cambian la respuesta. Y detectar el caso en el que se llegó al final sin encontrar nada. Cada decisión corresponde a una pieza del lenguaje: continue, break y la cláusula else del bucle. Al final de la lección tendrás una función corta que resuelve exactamente este problema con dos listas de prueba.",
+      "texto_en": "An oven stores one temperature per minute in a list. In some minutes the sensor failed and the list holds None instead. You want the position of the first reading above 200 degrees, plus its value. Gaps do not count: they cannot be compared with 200 and are not worth examining. And if no reading exceeds the limit, the program must say so with its own message, \"Sin alarma\", rather than staying silent.\n\nThat statement hides three decisions. Ignore the gaps and move on to the next item. Stop looking as soon as the first high reading shows up, because later ones cannot change the answer. And detect the case where the end was reached without finding anything. Each decision maps to one language feature: continue, break and the loop's else clause. By the end of the lesson you will have a short function that solves exactly this problem on two test lists."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "break: abandonar el bucle más interno",
+      "titulo_en": "break: abandoning the innermost loop",
+      "texto_es": "La sentencia break termina de inmediato el bucle for o while que la contiene. Python deja de repetir, no ejecuta lo que quedaba del cuerpo y continúa con la primera línea que sigue al bucle. Sirve cuando ya tienes la respuesta y seguir iterando sería trabajo inútil: al buscar el primer valor que cumple una condición, no hace falta recorrer los restantes.\n\nLa palabra clave es innermost, el bucle más interno. Si tienes un for dentro de otro for y el break está en el de dentro, solo termina ese; el de fuera sigue con su siguiente vuelta. Para salir de varios niveles a la vez break no basta; más adelante verás que una función con return lo consigue.\n\nbreak casi siempre vive dentro de un if. Sin condición, el bucle terminaría en la primera vuelta y el resto del cuerpo nunca se ejecutaría después de él. El patrón habitual es: comprobar si el elemento actual es el buscado y, si lo es, hacer lo que corresponda y romper.",
+      "texto_en": "The break statement ends, at once, the for or while loop that contains it. Python stops repeating, skips whatever was left of the body and carries on with the first line after the loop. It is useful when you already have the answer and iterating further would be wasted work: when looking for the first value that meets a condition, there is no need to walk through the rest.\n\nThe key word is innermost. If you have a for inside another for and the break sits in the inner one, only that one ends; the outer loop goes on with its next turn. Leaving several levels at once takes more than break; later you will see that a function with return can do it.\n\nbreak almost always lives inside an if. Without a condition, the loop would end on its first turn and nothing after the break in the body would ever run. The usual pattern is: check whether the current item is the one you want and, if so, do what is needed and break."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "continue: descartar esta vuelta, no el bucle",
+      "titulo_en": "continue: discarding this turn, not the loop",
+      "texto_es": "continue actúa sobre una sola vuelta. Cuando se ejecuta, Python abandona lo que faltaba del cuerpo y pasa a la siguiente iteración: en un for toma el siguiente elemento, en un while vuelve a evaluar la condición. El bucle sigue vivo.\n\nEs la herramienta para filtrar casos que no te interesan sin anidar el resto del código dentro de un if gigante. Compara dos formas de tratar los datos válidos: envolver todo el trabajo en un if que comprueba la validez, o escribir al principio una guarda que descarte el dato inválido con continue y dejar el trabajo real sin sangría extra. La segunda mantiene el camino principal pegado al margen y los casos excepcionales resueltos arriba, en una línea cada uno.\n\nLa diferencia con break se resume así: break pregunta si hay que terminar todo; continue pregunta si hay que olvidar solo este elemento. Tras un continue el bucle puede acabar de forma natural, agotando los elementos, y eso importa para la cláusula else.",
+      "texto_en": "continue acts on a single turn. When it runs, Python drops what was left of the body and moves to the next iteration: in a for it takes the next item, in a while it evaluates the condition again. The loop stays alive.\n\nIt is the tool for filtering out cases you do not care about without nesting the rest of the code inside a huge if. Compare two ways of handling valid data: wrap all the work in an if that checks validity, or write a guard at the top that discards the invalid item with continue and leave the real work without extra indentation. The second keeps the main path against the margin and the exceptional cases settled at the top, one line each.\n\nThe difference from break comes down to this: break asks whether everything must end; continue asks whether only this item should be forgotten. After a continue the loop can still finish naturally by running out of items, and that matters for the else clause."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "else en un bucle: «no hubo break»",
+      "titulo_en": "else on a loop: \"no break happened\"",
+      "texto_es": "Python permite escribir else al final de un for o de un while, alineado con la palabra for o while. Su regla es simple: el bloque else se ejecuta si el bucle termina sin pasar por un break. Si un break lo interrumpe, el else se salta por completo.\n\n\"Termina sin break\" significa cosas distintas según el bucle. En un for, el else corre cuando se acabaron los elementos de la secuencia, es decir, tras la última iteración. En un while, corre cuando la condición pasa a ser falsa. Una lista vacía también cuenta: el for no da ninguna vuelta, no hay break y el else se ejecuta.\n\nPara no confundirlo con el else de un if, imagina el else emparejado con el if que está dentro del bucle. Ese if se evalúa en cada vuelta; si alguna vez su condición se cumple, hay un break y el else no corre; si nunca se cumple, el bucle se agota y el else avisa de ello. Por eso se lee bien como \"no se encontró\". También se parece al else de try, que se ejecuta cuando no hubo excepción: aquí se ejecuta cuando no hubo break.\n\nEl break no es la única forma de salir antes de tiempo. Un return dentro del bucle, o una excepción que se propaga, también impiden que el else se ejecute. El else solo se ejecuta si el bucle termina por agotar su iterable o por tener una condición falsa.",
+      "texto_en": "Python lets you write else at the end of a for or a while, aligned with the for or while keyword. Its rule is simple: the else block runs if the loop ends without going through a break. If a break interrupts it, the else is skipped entirely.\n\n\"Ends without break\" means different things depending on the loop. In a for, the else runs when the items of the sequence are used up, that is, after the last iteration. In a while, it runs when the condition becomes false. An empty list counts too: the for makes no turn, there is no break, and the else runs.\n\nTo avoid mixing it up with the else of an if, imagine the else paired with the if that sits inside the loop. That if is evaluated on every turn; if its condition is ever met, there is a break and the else does not run; if it never is, the loop runs dry and the else reports it. That is why it reads well as \"not found\". It also resembles the else of try, which runs when no exception occurred: here it runs when no break occurred.\n\nbreak is not the only way to leave early. A return inside the loop, or an exception that propagates, also prevents the else from running. The else runs only if the loop ends by exhausting its iterable or by having a false condition."
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo_es": "Resolviendo el problema del horno",
+      "titulo_en": "Solving the oven problem",
+      "intro_es": "La función revisar recibe una lista de lecturas y combina las tres piezas. Se prueba con dos listas: una con una lectura de 210 y otra sin ninguna por encima de 200.",
+      "intro_en": "The function revisar takes a list of readings and combines the three pieces. It is tried on two lists: one holding a reading of 210 and one with nothing above 200.",
+      "pasos": [
+        {
+          "es": "El for recorre los índices de 0 a len(lecturas) - 1, y la primera línea del cuerpo lee la lectura de esa posición. Se usan índices para poder informar de la posición del hallazgo.",
+          "en": "The for walks the indices from 0 to len(lecturas) - 1, and the first line of the body reads the reading at that position. Indices are used so the position of the finding can be reported.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Si la lectura es None, continue descarta esta vuelta: ni se compara ni se imprime nada, y el bucle pasa al índice siguiente. Así el hueco de la posición 1 desaparece sin ensuciar el resto del cuerpo.",
+          "en": "If the reading is None, continue discards this turn: nothing is compared or printed, and the loop moves to the next index. That is how the gap at position 1 vanishes without cluttering the rest of the body.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "La segunda condición compara con 200. Con 180 y 195 es falsa y el bucle simplemente sigue; con 210, en el índice 3, es verdadera.",
+          "en": "The second condition compares with 200. With 180 and 195 it is false and the loop just goes on; with 210, at index 3, it is true.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Al cumplirse, se imprime la posición y el valor. Inmediatamente después, break cierra el bucle: el 230 de la posición 4 jamás se examina, porque ya no cambiaría la respuesta.",
+          "en": "When it holds, the position and the value are printed. Right after that, break closes the loop: the 230 at position 4 is never examined, since it would not change the answer.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Como el bucle terminó por break, el else queda saltado. La primera llamada imprime solo \"Alarma en la posicion 3: 210\".",
+          "en": "Because the loop ended through break, the else is skipped. The first call prints only \"Alarma en la posicion 3: 210\".",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "La segunda lista, [180, None, 195], no tiene nada por encima de 200. El if del segundo nivel nunca se cumple, el for agota los índices sin break y se ejecuta el else, que imprime \"Sin alarma\".",
+          "en": "The second list, [180, None, 195], has nothing above 200. The inner if never holds, the for runs out of indices without a break and the else runs, printing \"Sin alarma\".",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Observa la alineación: el else está al mismo nivel que el for, no que el if. Esa sangría decide a quién pertenece, y con ella el programa distingue entre \"encontrado\" y \"no encontrado\" sin ninguna variable bandera.",
+          "en": "Notice the alignment: the else is at the same level as the for, not as the if. That indentation decides who it belongs to, and with it the program tells \"found\" from \"not found\" without any flag variable.",
+          "codigo_ref": "c1"
+        }
+      ],
+      "codigo_ref": "c1"
+    },
+    {
+      "tipo": "visual",
+      "titulo_es": "Camino de una vuelta del bucle",
+      "titulo_en": "Path of one loop turn",
+      "visual": {
+        "forma": "flujo",
+        "datos": {
+          "nodos": [
+            {"id": "n1", "texto_es": "Quedan elementos en el bucle?", "texto_en": "Are there items left in the loop?"},
+            {"id": "n2", "texto_es": "Tomar el siguiente elemento", "texto_en": "Take the next item"},
+            {"id": "n3", "texto_es": "Es None?", "texto_en": "Is it None?"},
+            {"id": "n4", "texto_es": "continue: volver a la siguiente vuelta", "texto_en": "continue: go to the next turn"},
+            {"id": "n5", "texto_es": "Supera 200?", "texto_en": "Is it above 200?"},
+            {"id": "n6", "texto_es": "Imprimir alarma y ejecutar break", "texto_en": "Print the alarm and run break"},
+            {"id": "n7", "texto_es": "Cláusula else: Sin alarma", "texto_en": "else clause: Sin alarma"},
+            {"id": "n8", "texto_es": "Fin: primera línea tras el bucle", "texto_en": "End: first line after the loop"}
+          ],
+          "aristas": [
+            ["n1", "n2", "sí"],
+            ["n2", "n3", ""],
+            ["n3", "n4", "sí"],
+            ["n4", "n1", ""],
+            ["n3", "n5", "no"],
+            ["n5", "n1", "no"],
+            ["n5", "n6", "sí"],
+            ["n6", "n8", "break salta el else"],
+            ["n1", "n7", "no (se agotaron)"],
+            ["n7", "n8", ""]
+          ]
+        }
+      },
+      "alt_es": "Diagrama de flujo de una vuelta del bucle. Si quedan elementos se toma el siguiente; si es None, continue vuelve al principio; si no supera 200 también vuelve al principio; si lo supera, se imprime la alarma y break salta directo al final, esquivando el else. Solo cuando no quedan elementos se pasa por el else antes de llegar al final.",
+      "alt_en": "Flowchart of one loop turn. If items remain, the next one is taken; if it is None, continue returns to the start; if it does not exceed 200 it also returns to the start; if it does, the alarm is printed and break jumps straight to the end, bypassing the else. Only when no items remain does the flow pass through the else before reaching the end."
+    },
+    {
+      "tipo": "errores",
+      "titulo_es": "Errores frecuentes",
+      "titulo_en": "Frequent mistakes",
+      "items": [
+        {
+          "es": "Poner el else al nivel del if. Si el else se alinea con el if interno, deja de ser del bucle y se evalúa en cada vuelta: con las lecturas 180, 195 y 210, el programa imprime \"Sin alarma 180\" y \"Sin alarma 195\" antes de la alarma. Para avisar una sola vez al final, el else debe ir alineado con el for.",
+          "en": "Putting the else at the if's level. If the else lines up with the inner if, it no longer belongs to the loop and is evaluated on every turn: with readings 180, 195 and 210, the program prints \"Sin alarma 180\" and \"Sin alarma 195\" before the alarm. To report once at the end, the else must line up with the for.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Creer que break sale de todos los bucles. Solo cierra el más interno. En el ejemplo, el break de pieza == 1 corta el bucle de piezas, pero el bucle de lotes sigue con el lote 1, y por eso aparecen dos líneas, una por lote, antes de \"fin\".",
+          "en": "Believing break leaves all the loops. It only closes the innermost one. In the example, the break at pieza == 1 cuts the pieces loop, but the lots loop goes on with lot 1, which is why two lines appear, one per lot, before \"fin\".",
+          "codigo_ref": "c3"
+        },
+        {
+          "es": "Pensar que else significa «si el bucle hizo algo». Su condición es que no haya habido break, no que hayan existido iteraciones. Un for sobre una lista vacía ejecuta el else, igual que un while cuya condición acaba siendo falsa, y un while que sale por break no lo ejecuta.",
+          "en": "Thinking else means \"if the loop did something\". Its condition is that no break happened, not that iterations existed. A for over an empty list runs the else, as does a while whose condition has become false, and a while that exits through break does not run it.",
+          "codigo_ref": "c4"
+        },
+        {
+          "es": "Esperar el else cuando se sale con return. Una función que recorre las lecturas y hace return al encontrar la alta termina ahí mismo: el else del bucle no se ejecuta. Sí se ejecuta si la lista se agota sin return, de modo que \"else dentro de la funcion\" aparece solo en la segunda llamada.",
+          "en": "Expecting the else when leaving with return. A function that scans the readings and returns on finding the high one ends right there: the loop's else does not run. It does run if the list is exhausted without a return, so \"else dentro de la funcion\" shows up only in the second call.",
+          "codigo_ref": "c5"
+        }
+      ]
+    },
+    {
+      "tipo": "mini_preguntas",
+      "ids": ["q010204005", "q010204002"]
+    },
+    {
+      "tipo": "resumen",
+      "titulo_es": "Lo esencial",
+      "titulo_en": "The essentials",
+      "puntos_es": [
+        "break termina el bucle for o while más interno y continúa en la línea posterior a él.",
+        "continue descarta el resto de la vuelta actual y pasa a la siguiente iteración; el bucle sigue.",
+        "El else de un bucle se ejecuta si el bucle acaba sin break: en un for, al agotar los elementos; en un while, cuando la condición es falsa.",
+        "Una secuencia vacía hace que el else se ejecute; un return o una excepción dentro del bucle lo evitan.",
+        "El else se alinea con el for o el while, nunca con el if interno.",
+        "El patrón de búsqueda: continue para descartar, break al encontrar y else para avisar de que no hay hallazgo."
+      ],
+      "puntos_en": [
+        "break ends the innermost for or while loop and continues at the line after it.",
+        "continue discards the rest of the current turn and moves to the next iteration; the loop stays alive.",
+        "A loop's else runs if the loop ends without break: in a for, when the items run out; in a while, when the condition is false.",
+        "An empty sequence makes the else run; a return or an exception inside the loop prevents it.",
+        "The else lines up with the for or while, never with the inner if.",
+        "The search pattern: continue to discard, break on finding, and else to report that nothing was found."
+      ]
+    },
+    {
+      "tipo": "fuentes",
+      "items": [
+        {"titulo": "Python Tutorial: More Control Flow Tools (break and continue Statements; else Clauses on Loops)", "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops"}
+      ]
+    }
+  ],
+  "codigos": [
+    {
+      "id": "c1",
+      "codigo": "def revisar(lecturas):\n    for i in range(len(lecturas)):\n        t = lecturas[i]\n        if t is None:\n            continue\n        if t > 200:\n            print(f\"Alarma en la posicion {i}: {t}\")\n            break\n    else:\n        print(\"Sin alarma\")\n\n\nrevisar([180, None, 195, 210, 230])\nrevisar([180, None, 195])\n",
+      "salida_esperada": "Alarma en la posicion 3: 210\nSin alarma"
+    },
+    {
+      "id": "c2",
+      "codigo": "lecturas = [180, 195, 210]\nfor t in lecturas:\n    if t > 200:\n        print(\"Alarma\", t)\n        break\n    else:\n        print(\"Sin alarma\", t)\n",
+      "salida_esperada": "Sin alarma 180\nSin alarma 195\nAlarma 210"
+    },
+    {
+      "id": "c3",
+      "codigo": "for lote in range(2):\n    for pieza in range(3):\n        if pieza == 1:\n            break\n        print(f\"lote {lote}, pieza {pieza}\")\nprint(\"fin\")\n",
+      "salida_esperada": "lote 0, pieza 0\nlote 1, pieza 0\nfin"
+    },
+    {
+      "id": "c4",
+      "codigo": "for t in []:\n    print(\"nunca se ejecuta\")\nelse:\n    print(\"else tras bucle vacio\")\n\nn = 0\nwhile n < 2:\n    n += 1\nelse:\n    print(\"else tras while, n =\", n)\n\nn = 0\nwhile True:\n    n += 1\n    if n == 2:\n        break\nelse:\n    print(\"no se imprime\")\nprint(\"n =\", n)\n",
+      "salida_esperada": "else tras bucle vacio\nelse tras while, n = 2\nn = 2"
+    },
+    {
+      "id": "c5",
+      "codigo": "def primera_alta(lecturas):\n    for t in lecturas:\n        if t is not None and t > 200:\n            return t\n    else:\n        print(\"else dentro de la funcion\")\n    return None\n\n\nprint(primera_alta([150, 250]))\nprint(primera_alta([150]))\n",
+      "salida_esperada": "250\nelse dentro de la funcion\nNone"
+    }
+  ]
+}

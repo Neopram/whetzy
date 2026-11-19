@@ -1,0 +1,180 @@
+{
+  "id": "pl01",
+  "skill_id": "sk010103",
+  "fuente_fichero": "Doc/tutorial/introduction.rst",
+  "titulo_es": "Strings: posiciones, rebanadas y textos que no se modifican",
+  "titulo_en": "Strings: positions, slices and text that never changes",
+  "bloques": [
+    {
+      "tipo": "escenario",
+      "titulo_es": "Un código de paquete que hay que despiezar",
+      "titulo_en": "A parcel code that has to be taken apart",
+      "texto_es": "Una tienda etiqueta cada paquete con un código como MAD-20261104-7: tres letras que identifican el almacén, la fecha de salida sin separadores (año, mes y día) y un dígito final de control. Te piden un programa que, partiendo de ese texto, saque por separado el almacén, el año, el mes, el día y el dígito de control. Además, el paquete se ha desviado a otra ciudad: hay que producir la misma etiqueta con el almacén BCN, y la original debe seguir intacta porque el registro la conserva.\nParece un encargo menor, pero obliga a tres decisiones. Primera: cómo se numera cada carácter del texto. Segunda: cómo se pide un tramo concreto. Tercera: qué pasa cuando intentas sustituir una letra de un código que ya existe. Resolverlo bien te sirve para cualquier texto de formato fijo: matrículas, referencias de pedido, números de serie, fechas en bruto.",
+      "texto_en": "A shop labels every parcel with a code such as MAD-20261104-7: three letters that identify the warehouse, the dispatch date with no separators (year, month and day) and a final check digit. You are asked for a program that, starting from that text, pulls out the warehouse, the year, the month, the day and the check digit separately. On top of that, the parcel has been rerouted to another city: the same label has to be produced with the warehouse BCN, and the original must stay untouched because the register keeps it.\nIt looks like a minor job, yet it forces three decisions. First: how each character of the text is numbered. Second: how a specific piece is requested. Third: what happens when you try to replace a letter in a code that already exists. Solving it well helps with any fixed-format text: licence plates, order references, serial numbers, raw dates."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Cada carácter ocupa una posición numerada",
+      "titulo_en": "Every character sits at a numbered position",
+      "texto_es": "Un string es una secuencia de caracteres y cada uno ocupa una posición. La primera es la 0, no la 1: en el código del paquete, la M está en la posición 0, la A en la 1 y la D en la 2. Para leer un carácter se escribe la variable seguida de la posición entre corchetes. No existe un tipo carácter aparte: lo que obtienes es otro string, de longitud uno.\nTambién se puede contar desde el final con números negativos. La posición -1 es el último carácter, la -2 el penúltimo, y así hasta llegar al primero. Como -0 vale lo mismo que 0, los negativos arrancan en -1; no hay un cero negativo que señale el final. En la etiqueta de 14 caracteres, el dígito de control está en la posición 13, pero también en la -1. La ventaja del negativo es que no depende de la longitud: -1 es siempre el último, tenga el texto 14 caracteres o 40.\nLa función len devuelve cuántos caracteres tiene un string. Si el resultado es n, las posiciones válidas van de 0 a n-1, y pedir una más allá provoca un IndexError con el mensaje string index out of range. Esa relación entre longitud y última posición está detrás de casi todos los fallos de uno de más o de uno de menos.",
+      "texto_en": "A string is a sequence of characters and each one occupies a position. The first is 0, not 1: in the parcel code, the M is at position 0, the A at 1 and the D at 2. To read one character you write the variable followed by the position in square brackets. There is no separate character type: what you get back is another string, of length one.\nYou can also count from the end with negative numbers. Position -1 is the last character, -2 the one before it, and so on until you reach the first. Since -0 equals 0, negatives start at -1; there is no negative zero that points at the end. In the 14-character label, the check digit is at position 13, but also at -1. The advantage of the negative form is that it does not depend on the length: -1 is always the last one, whether the text has 14 characters or 40.\nThe len function returns how many characters a string has. If the result is n, valid positions run from 0 to n-1, and asking for anything beyond raises an IndexError with the message string index out of range. That relationship between length and last position lies behind most off-by-one mistakes."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Rebanadas: el inicio entra, el final se queda fuera",
+      "titulo_en": "Slices: the start is in, the end stays out",
+      "texto_es": "Para obtener un tramo se escriben dos posiciones separadas por dos puntos. El tramo empieza en la primera, que sí se incluye, y termina justo antes de la segunda, que no. Por eso el año de la etiqueta es el tramo que va de la posición 4 a la 8: recoge los caracteres 4, 5, 6 y 7. Si pidieras hasta la 7 perderías el último dígito del año. Una regla de comprobación: cuando ambas posiciones están dentro del texto, la longitud del tramo es la resta entre la segunda y la primera. De 4 a 8 hay cuatro caracteres.\nResulta útil imaginar que los números señalan los bordes entre caracteres, no los caracteres mismos. El borde izquierdo de la primera letra es el 0 y el borde derecho de la última, en un texto de n caracteres, es n. Un tramo recoge lo que queda entre los dos bordes elegidos. Con esa imagen se entiende por qué cortar un texto en una posición cualquiera y volver a unir las dos mitades devuelve el texto completo: ni se solapan ni dejan hueco.\nCualquiera de los dos límites puede omitirse. Sin el primero, el tramo parte del principio; sin el segundo, llega hasta el final. Las tres primeras letras de la etiqueta se obtienen indicando solo el final, y el dígito de control se obtiene con un límite negativo de inicio y ninguno de final. Los límites negativos siguen las mismas reglas que los índices negativos.\nHay una diferencia importante con la lectura de un solo carácter. Una posición fuera de rango falla con IndexError, pero un tramo con límites fuera de rango se ajusta a lo que haya: no da error, devuelve los caracteres disponibles y, si no queda ninguno, un string vacío. Es cómodo para recortar sin comprobar la longitud, y traicionero cuando esperabas que un error te avisara de que el texto era más corto de lo previsto.",
+      "texto_en": "To get a piece of text you write two positions separated by a colon. The piece begins at the first one, which is included, and ends just before the second, which is not. That is why the year in the label is the slice running from position 4 to 8: it collects characters 4, 5, 6 and 7. If you asked for up to 7 you would lose the last digit of the year. A sanity check: when both positions lie inside the text, the length of the slice is the second minus the first. From 4 to 8 there are four characters.\nIt helps to picture the numbers as marking the edges between characters, not the characters themselves. The left edge of the first letter is 0 and the right edge of the last one, in a text of n characters, is n. A slice collects whatever lies between the two chosen edges. That picture also explains why cutting a text at any position and joining the two halves back together returns the whole text: they neither overlap nor leave a gap.\nEither limit can be left out. Without the first, the slice starts at the beginning; without the second, it runs to the end. The first three letters of the label come from giving only the end, and the check digit comes from a negative start limit and no end. Negative limits follow the same rules as negative indexes.\nThere is an important difference from reading a single character. An out-of-range position fails with IndexError, but a slice with out-of-range limits adapts to whatever exists: no error, it returns the available characters and, if none are left, an empty string. That is handy for trimming without checking the length, and treacherous when you expected an error to warn you that the text was shorter than planned."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Un string no se edita: se construye otro",
+      "titulo_en": "A string is never edited: you build another",
+      "texto_es": "Los strings son inmutables: una vez creado uno, ninguno de sus caracteres puede reemplazarse. Asignar un valor a una posición, o a un tramo, termina en un TypeError que avisa de que el objeto no admite asignación de elementos.\nCuando necesitas un texto distinto, lo construyes a partir de piezas del original. El operador de suma pega dos strings y el de multiplicación por un entero repite un string; los dos devuelven un string nuevo y dejan los operandos como estaban. Para cambiar el almacén de la etiqueta, la receta es: el texto nuevo del almacén, seguido del tramo del original que empieza donde terminaba el almacén antiguo. Después de la operación, la etiqueta original vale lo mismo que antes, justo lo que pide el registro de nuestro escenario.\nEste patrón, cortar con rebanadas y recomponer con la suma, es la forma habitual de obtener la variante de un texto. Más adelante verás métodos que hacen transformaciones concretas, pero todos obedecen la misma regla: producen un string nuevo y no tocan el que los recibe.",
+      "texto_en": "Strings are immutable: once one has been created, none of its characters can be replaced. Assigning a value to a position, or to a slice, ends in a TypeError saying the object does not support item assignment.\nWhen you need a different text, you build it from pieces of the original. The addition operator glues two strings together and multiplication by an integer repeats a string; both return a new string and leave the operands as they were. To change the warehouse in the label, the recipe is: the new warehouse text, followed by the slice of the original that starts where the old warehouse ended. After the operation the original label holds exactly what it did before, which is what the register in our scenario demands.\nThis pattern, cutting with slices and reassembling with addition, is the usual way to get a variant of a text. Later you will meet methods that perform specific transformations, but they all obey the same rule: they produce a new string and leave the one that received them alone."
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo_es": "Despiezar la etiqueta y corregir el almacén",
+      "titulo_en": "Taking the label apart and fixing the warehouse",
+      "intro_es": "El programa resuelve el encargo completo: guarda la etiqueta, extrae las cinco piezas con rebanadas, muestra la longitud y construye la etiqueta con BCN sin alterar la original.",
+      "intro_en": "The program solves the whole request: it stores the label, extracts the five pieces with slices, shows the length and builds the BCN label without altering the original.",
+      "pasos": [
+        {
+          "es": "La primera línea guarda el código en la variable label. Tiene 14 caracteres: tres de almacén, un guion, ocho de fecha, otro guion y el dígito de control.",
+          "en": "The first line stores the code in the variable label. It has 14 characters: three for the warehouse, a hyphen, eight for the date, another hyphen and the check digit.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "El almacén son las posiciones 0, 1 y 2. Basta indicar el final del tramo, 3, porque el inicio omitido equivale a 0.",
+          "en": "The warehouse is positions 0, 1 and 2. Giving the slice end, 3, is enough, because an omitted start equals 0.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "El año ocupa de la posición 4 a la 7, así que el tramo termina en 8. El mes va de 8 a 10 y el día de 10 a 12: cada tramo empieza donde acaba el anterior, sin huecos.",
+          "en": "The year occupies positions 4 to 7, so the slice ends at 8. The month runs from 8 to 10 and the day from 10 to 12: each slice starts where the previous one ends, with no gaps.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "El dígito de control se pide con la posición -1. Funcionaría igual aunque algún día el código tuviera otra longitud, siempre que el dígito siga al final.",
+          "en": "The check digit is requested with position -1. It would work the same even if the code someday had a different length, as long as the digit stays at the end.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "La salida muestra primero la longitud, 14, y después las cinco piezas separadas por espacios: MAD, 2026, 11, 04 y 7. El día conserva su cero inicial porque cada pieza sigue siendo un string, no un número.",
+          "en": "The output shows the length first, 14, then the five pieces separated by spaces: MAD, 2026, 11, 04 and 7. The day keeps its leading zero because each piece is still a string, not a number.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "La etiqueta corregida suma el texto BCN al tramo que empieza en la posición 3, es decir, al guion y todo lo que sigue. Al imprimir label de nuevo sale MAD-20261104-7: la suma creó un string nuevo y el original no cambió.",
+          "en": "The corrected label adds the text BCN to the slice starting at position 3, that is, the hyphen and everything after it. Printing label again gives MAD-20261104-7: the addition created a new string and the original did not change.",
+          "codigo_ref": "c1"
+        }
+      ],
+      "codigo_ref": "c1"
+    },
+    {
+      "tipo": "visual",
+      "titulo_es": "Qué devuelve cada rebanada de la etiqueta",
+      "titulo_en": "What each slice of the label returns",
+      "visual": {
+        "forma": "tabla",
+        "datos": {
+          "columnas": ["Pieza", "Posiciones", "Resultado", "Longitud"],
+          "filas": [
+            ["Almacén", "0 a 2 (tramo hasta 3)", "MAD", "3"],
+            ["Año", "4 a 7 (tramo 4 a 8)", "2026", "4"],
+            ["Mes", "8 a 9 (tramo 8 a 10)", "11", "2"],
+            ["Día", "10 a 11 (tramo 10 a 12)", "04", "2"],
+            ["Dígito de control", "13, o -1 contando desde el final", "7", "1"]
+          ]
+        }
+      },
+      "alt_es": "Tabla de cinco filas con las piezas de la etiqueta MAD-20261104-7: almacén MAD, año 2026, mes 11, día 04 y dígito de control 7, cada una con las posiciones que ocupa y su longitud.",
+      "alt_en": "Five-row table with the pieces of the label MAD-20261104-7: warehouse MAD, year 2026, month 11, day 04 and check digit 7, each with the positions it occupies and its length."
+    },
+    {
+      "tipo": "errores",
+      "titulo_es": "Fallos habituales con posiciones y rebanadas",
+      "titulo_en": "Common mistakes with positions and slices",
+      "items": [
+        {
+          "es": "Intentar cambiar el almacén escribiendo una letra nueva en la posición 0. Termina en un TypeError, porque el string no admite asignación. La salida es construir una etiqueta nueva con rebanadas y suma, como en el ejemplo.",
+          "en": "Trying to change the warehouse by writing a new letter at position 0. It ends in a TypeError, because the string does not accept assignment. The way out is to build a new label with slices and addition, as in the example.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Pedir una posición que no existe, como la 40 en un texto de 14 caracteres. Sale un IndexError. Con un tramo del mismo rango no hay error: devuelve solo lo que queda, aquí el guion y el dígito final.",
+          "en": "Asking for a position that does not exist, such as 40 in a 14-character text. You get an IndexError. With a slice over the same range there is no error: it returns only what is left, here the hyphen and the final digit.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Olvidar que el final queda fuera. Con el límite 7 el año sale con tres cifras, 202; con el 8 sale completo. Comprueba siempre que la resta entre límites da la longitud que esperas.",
+          "en": "Forgetting that the end is left out. With limit 7 the year comes out with three digits, 202; with 8 it comes out whole. Always check that the difference between limits gives the length you expect.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Creer que la posición -0 señala el final. Vale lo mismo que 0 y devuelve el primer carácter; el último es -1.",
+          "en": "Believing that position -0 points at the end. It equals 0 and returns the first character; the last one is -1.",
+          "codigo_ref": "c3"
+        },
+        {
+          "es": "Contar con rebanadas fuera de rango para detectar entradas cortas. El tramo que pasa del final no falla, así que si necesitas validar el tamaño, compara antes la longitud del texto.",
+          "en": "Relying on out-of-range slices to detect short inputs. A slice that runs past the end does not fail, so if you need to validate the size, compare the text length beforehand.",
+          "codigo_ref": "c3"
+        }
+      ]
+    },
+    {
+      "tipo": "mini_preguntas",
+      "ids": ["q010103002", "q010103003"]
+    },
+    {
+      "tipo": "resumen",
+      "titulo_es": "Lo que debes llevarte",
+      "titulo_en": "What to take away",
+      "puntos_es": [
+        "Las posiciones de un string empiezan en 0; las negativas cuentan desde el final y empiezan en -1.",
+        "Leer una posición inexistente produce IndexError; len da la longitud, y la última posición válida es len menos uno.",
+        "Una rebanada incluye el inicio y excluye el final; su longitud es la resta de los límites si ambos están dentro del texto.",
+        "Los límites de una rebanada pueden omitirse, y los que se pasan del texto se ajustan sin error.",
+        "Los strings son inmutables: asignar a una posición o a un tramo da TypeError.",
+        "Para obtener una variante se corta con rebanadas y se recompone con la suma; el original no cambia."
+      ],
+      "puntos_en": [
+        "String positions start at 0; negative ones count from the end and start at -1.",
+        "Reading a nonexistent position raises IndexError; len gives the length, and the last valid position is len minus one.",
+        "A slice includes the start and excludes the end; its length is the difference of the limits when both are inside the text.",
+        "Slice limits may be omitted, and those that overshoot the text are adjusted without an error.",
+        "Strings are immutable: assigning to a position or to a slice raises TypeError.",
+        "To get a variant you cut with slices and reassemble with addition; the original does not change."
+      ]
+    },
+    {
+      "tipo": "fuentes",
+      "items": [
+        {
+          "titulo": "Tutorial de Python: An Informal Introduction to Python (sección Text)",
+          "url": "https://docs.python.org/3/tutorial/introduction.html#text"
+        }
+      ]
+    }
+  ],
+  "codigos": [
+    {
+      "id": "c1",
+      "codigo": "label = \"MAD-20261104-7\"\ncity = label[:3]\nyear = label[4:8]\nmonth = label[8:10]\nday = label[10:12]\ncheck = label[-1]\nprint(len(label))\nprint(city, year, month, day, check)\ncorrected = \"BCN\" + label[3:]\nprint(corrected)\nprint(label)",
+      "salida_esperada": "14\nMAD 2026 11 04 7\nBCN-20261104-7\nMAD-20261104-7"
+    },
+    {
+      "id": "c2",
+      "codigo": "label = \"MAD-20261104-7\"\ntry:\n    label[0] = \"B\"\nexcept TypeError as e:\n    print(type(e).__name__, e)\ntry:\n    label[40]\nexcept IndexError as e:\n    print(type(e).__name__, e)\nprint(repr(label[12:40]))\nprint(label[4:8], label[4:7])",
+      "salida_esperada": "TypeError 'str' object does not support item assignment\nIndexError string index out of range\n'-7'\n2026 202"
+    },
+    {
+      "id": "c3",
+      "codigo": "word = \"Python\"\nprint(word[0], word[5], word[-1], word[-6], word[-0])\nprint(word[0:2], word[2:5])\nprint(word[:2], word[4:], word[-2:])\nprint(word[:4] + word[4:] == word)\nprint(repr(word[4:42]), repr(word[42:]))\nprint(len(word[1:3]))",
+      "salida_esperada": "P n n P P\nPy tho\nPy on on\nTrue\n'on' ''\n2"
+    }
+  ]
+}
