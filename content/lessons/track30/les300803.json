@@ -1,0 +1,20 @@
+{
+  "id": "les300803",
+  "skill_id": "sk300803",
+  "title_es": "Integración y entrega continuas",
+  "title_en": "Continuous Integration and Delivery",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://en.wikipedia.org/wiki/Continuous_integration",
+    "https://en.wikipedia.org/wiki/Continuous_delivery",
+    "https://en.wikipedia.org/wiki/DevOps"
+  ],
+  "body_es": "La integración continua consiste en que cada persona del equipo lleve sus cambios a una rama común con mucha frecuencia, al menos una vez al día, y en que un servidor compile y pruebe el resultado tras cada commit. Así, cuando algo falla, se sabe que la causa está en lo último que entró. Cuanto más tiempo vive una rama aparte, más se aleja del resto y más cuesta fusionarla; por eso conviene integrar a menudo y esconder el trabajo inacabado tras un interruptor de funcionalidad.\n\nLa entrega continua da un paso más: lo que atraviesa el pipeline queda siempre en condiciones de liberarse. El pipeline de despliegue es una cadena de validaciones que cada cambio recorre: se compila, se empaqueta, se prueba y, por fin, se marca como liberable. Debe dar visibilidad a todo el equipo, avisar pronto de los problemas y permitir desplegar cualquier versión en cualquier entorno. Si el último salto a producción también es automático, se habla de despliegue continuo.\n\nUn ejemplo ilustrativo de flujo en un fichero de configuración: on push: build, unit-tests, package, deploy-staging, acceptance-tests. Cada fase es una validación más que el cambio debe superar. Si el equipo libera cada semana y no cada trimestre, cada versión lleva pocos cambios y localizar un fallo resulta mucho más sencillo.\n\nDevOps extiende esta idea a toda la organización: propiedad compartida, automatización del flujo de trabajo y retroalimentación rápida. Para saber si funciona se miden la frecuencia de despliegue, el tiempo de entrega de los cambios y la tasa de fallos, entre otras métricas.",
+  "body_en": "Continuous integration means every team member brings their changes into a common branch very often, at least once a day, while a server builds and tests the result after each commit. When something breaks, the cause is known to lie in whatever came in last. The longer a separate branch lives, the further it drifts from the rest and the harder it is to merge, so it pays to integrate often and to hide unfinished work behind a feature toggle.\n\nContinuous delivery goes one step further: whatever passes through the pipeline is always in a state where it could be released. The deployment pipeline is a chain of validations that each change walks through: it is compiled, packaged, tested and, finally, marked as releasable. It should give visibility to the whole team, flag problems early, and allow any version to be deployed to any environment. If the last jump into production is automated as well, we speak of continuous deployment.\n\nAn illustrative example of a flow in a configuration file: on push: build, unit-tests, package, deploy-staging, acceptance-tests. Each stage is one more validation the change must pass. If the team releases weekly instead of quarterly, each version carries few changes, and locating a fault becomes much easier.\n\nDevOps stretches this idea across the whole organization: shared ownership, workflow automation and rapid feedback. To tell whether it works, teams track deployment frequency, lead time for changes and failure rate, among other metrics.",
+  "source": "https://en.wikipedia.org/wiki/Continuous_integration",
+  "language": "text",
+  "executable": false,
+  "example_code": "Given a team with a pipeline: build, test, package, release\nQuarterly plan: 1 release holds 60 changes\nWeekly plan: 1 release holds 5 changes\nWhen release 7 fails in production\nThen under the quarterly plan the fault hides among 60 changes\nAnd under the weekly plan it hides among 5 changes\nCheck: 60 / 5 = 12 times fewer suspects per release",
+  "example_output": "Searching 5 changes is 12 times less work than searching 60, so frequent small releases make faults easier to find and fix."
+}
