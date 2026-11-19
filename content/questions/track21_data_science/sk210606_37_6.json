@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210606_001",
+      "skill_id": "sk210606",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Llamas a fmean con una columna de 4 notas y una lista de pesos de 3 valores. ¿Qué ocurre?",
+      "question_en": "You call fmean on a column of 4 grades with a weights list of 3 values. What happens?",
+      "options_es": [
+        "Rellena el peso que falta con un 1 y devuelve igualmente un float",
+        "Descarta la nota sobrante y promedia solo las tres primeras",
+        "Lanza un ValueError porque las dos longitudes no son iguales",
+        "Lanza un StatisticsError porque hay pocos pesos disponibles"
+      ],
+      "options_en": [
+        "It pads the missing weight with 1 and still returns a float",
+        "It drops the extra grade and averages only the first three",
+        "It raises a ValueError because the two lengths are not equal",
+        "It raises a StatisticsError because there are too few weights"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si se pasan pesos, deben tener la misma longitud que los datos; de lo contrario se lanza un ValueError. StatisticsError es la tentación habitual, pero se reserva para casos como un conjunto vacío.",
+      "explanation_en": "When weights are supplied they must be as long as the data, otherwise a ValueError is raised. StatisticsError is the tempting answer, but it is reserved for cases such as an empty dataset.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "fmean",
+        "pesos"
+      ]
+    },
+    {
+      "id": "q210606_002",
+      "skill_id": "sk210606",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una columna de factores de crecimiento incluye un valor 0. ¿Qué hace geometric_mean con ella?",
+      "question_en": "A column of growth factors includes a value of 0. What does geometric_mean do with it?",
+      "options_es": [
+        "Sustituye el cero por un número positivo muy pequeño",
+        "Lanza un StatisticsError porque hay un cero en los datos",
+        "Omite el cero y promedia únicamente los valores restantes",
+        "Devuelve 0.0 como media geométrica de la columna completa"
+      ],
+      "options_en": [
+        "Replaces the zero with a very small positive number",
+        "Raises a StatisticsError because the data has a zero",
+        "Skips the zero and averages only the remaining values",
+        "Returns 0.0 as the geometric mean of the whole column"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "geometric_mean lanza StatisticsError si los datos están vacíos o contienen un cero o un valor negativo. Devolver 0.0 parece lógico porque el producto sería cero, pero la función no lo permite.",
+      "explanation_en": "geometric_mean raises StatisticsError when the data is empty or contains a zero or a negative value. Returning 0.0 looks logical because the product would be zero, but the function does not allow it.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "statistics",
+        "geometric_mean",
+        "errores"
+      ]
+    },
+    {
+      "id": "q210606_003",
+      "skill_id": "sk210606",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Tienes varias velocidades medidas en tramos de la misma distancia. ¿Qué estadístico se usa para promediarlas y por qué?",
+      "question_en": "You have several speeds measured over legs of the same distance. Which statistic averages them, and why?",
+      "options_es": [
+        "harmonic_mean, porque los valores son tasas, como velocidades",
+        "geometric_mean, porque las velocidades se multiplican entre sí",
+        "fmean, porque las tasas se pueden sumar y después dividir",
+        "median_grouped, porque las velocidades están en intervalos fijos"
+      ],
+      "options_en": [
+        "harmonic_mean, because the values are rates, like speeds",
+        "geometric_mean, because speeds get multiplied together",
+        "fmean, because rates can simply be added and then divided",
+        "median_grouped, because the speeds are stored in fixed bins"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La media armónica suele ser la adecuada al promediar razones o tasas, por ejemplo velocidades. fmean sumaría las tasas directamente, y eso sobrestima la velocidad media del recorrido.",
+      "explanation_en": "The harmonic mean is often the right choice when averaging ratios or rates, for example speeds. fmean would add the rates directly, which overstates the average speed of the trip.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "harmonic_mean",
+        "tasas"
+      ]
+    },
+    {
+      "id": "q210606_004",
+      "skill_id": "sk210606",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Unas edades se resumieron en grupos de 10 años representados por su punto medio. A diferencia de median, ¿qué supone median_grouped sobre las personas del grupo de 30 a 40?",
+      "question_en": "Ages were summarized in 10-year groups represented by their midpoints. Unlike median, what does median_grouped assume about the people in the 30 to 40 group?",
+      "options_es": [
+        "Siguen una campana de Gauss centrada en el punto medio",
+        "Están repartidas de manera uniforme entre 30 y 40",
+        "Se concentran cerca del límite superior de 40",
+        "Todas tienen exactamente 35 años de edad"
+      ],
+      "options_en": [
+        "They follow a bell curve centred on the midpoint",
+        "They are evenly distributed between 30 and 40",
+        "They are concentrated near the upper limit of 40",
+        "All of them are exactly 35 years old"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "median_grouped supone que los miembros del grupo se reparten de forma uniforme dentro del intervalo. Suponer que todos tienen exactamente 35 años es lo que haría median, y por eso da un resultado distinto.",
+      "explanation_en": "median_grouped assumes the members of a group are spread evenly within the interval. Assuming everyone is exactly 35 is what median would do, which is why it gives a different result.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "statistics",
+        "median_grouped",
+        "intervalos"
+      ]
+    },
+    {
+      "id": "q210606_005",
+      "skill_id": "sk210606",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: fmean devuelve 0.0 cuando el conjunto de datos de entrada está vacío.",
+      "question_en": "True or false: fmean returns 0.0 when the input dataset is empty.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Con un conjunto vacío, fmean lanza un StatisticsError en lugar de devolver un valor. Devolver 0.0 ocultaría un error en los datos de entrada.",
+      "explanation_en": "False. With an empty dataset, fmean raises a StatisticsError instead of returning a value. Returning 0.0 would hide a problem in the input data.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "statistics",
+        "fmean",
+        "errores"
+      ]
+    },
+    {
+      "id": "q210606_006",
+      "skill_id": "sk210606",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco con la función que calcula la media basada en el producto de los valores, para que el programa imprima 36.0.\n\n```python\nimport statistics\ndata = [54, 24, 36]\nprint(round(statistics.___(data), 1))\n```",
+      "question_en": "Fill in the blank with the function that computes the mean based on the product of the values, so the program prints 36.0.\n\n```python\nimport statistics\ndata = [54, 24, 36]\nprint(round(statistics.___(data), 1))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "36.0",
+      "correct_answer_en": "36.0",
+      "explanation_es": "La media geométrica usa el producto de los valores: la raíz cúbica de 54 × 24 × 36 es 36.0. La media aritmética usaría la suma y daría 38.0.",
+      "explanation_en": "The geometric mean uses the product of the values: the cube root of 54 × 24 × 36 is 36.0. The arithmetic mean would use the sum and give 38.0.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "statistics",
+        "geometric_mean",
+        "python"
+      ]
+    },
+    {
+      "id": "q210606_007",
+      "skill_id": "sk210606",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco con el nombre del parámetro que da a cada velocidad el peso de sus kilómetros, para que el programa imprima 56.0.\n\n```python\nfrom statistics import harmonic_mean\nspeeds = [40, 60]\nkm = [5, 30]\nprint(harmonic_mean(speeds, ___=km))\n```",
+      "question_en": "Fill in the blank with the name of the parameter that gives each speed the weight of its kilometres, so the program prints 56.0.\n\n```python\nfrom statistics import harmonic_mean\nspeeds = [40, 60]\nkm = [5, 30]\nprint(harmonic_mean(speeds, ___=km))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "56.0",
+      "correct_answer_en": "56.0",
+      "explanation_es": "harmonic_mean acepta el parámetro weights; con pesos 5 y 30 el tramo largo domina y el resultado es 56.0. Sin pesos se asume ponderación igual y saldría 48.0.",
+      "explanation_en": "harmonic_mean accepts the weights parameter; with weights 5 and 30 the long leg dominates and the result is 56.0. Without weights equal weighting is assumed and it would print 48.0.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "statistics",
+        "harmonic_mean",
+        "pesos"
+      ]
+    },
+    {
+      "id": "q210606_008",
+      "skill_id": "sk210606",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Las edades están agrupadas en intervalos de diez años y cada clave es el punto medio de su grupo. Completa el hueco con el ancho de cada grupo para que el programa imprima 37.5.\n\n```python\nfrom collections import Counter\nfrom statistics import median_grouped\nages = Counter({25: 172, 35: 484, 45: 387, 55: 22, 65: 6})\ndata = list(ages.elements())\nprint(round(median_grouped(data, interval=___), 1))\n```",
+      "question_en": "The ages are grouped in ten-year bins and each key is the midpoint of its group. Fill in the blank with the width of each group so the program prints 37.5.\n\n```python\nfrom collections import Counter\nfrom statistics import median_grouped\nages = Counter({25: 172, 35: 484, 45: 387, 55: 22, 65: 6})\ndata = list(ages.elements())\nprint(round(median_grouped(data, interval=___), 1))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "37.5",
+      "correct_answer_en": "37.5",
+      "explanation_es": "El parámetro interval es el ancho de cada grupo, que aquí es 10. Con el valor por defecto de 1.0 la interpolación sería incorrecta y la función no lo avisa.",
+      "explanation_en": "The interval parameter is the width of each bin, which here is 10. With the default of 1.0 the interpolation would be wrong and the function does not warn you.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 105000,
+      "tags": [
+        "statistics",
+        "median_grouped",
+        "intervalos"
+      ]
+    },
+    {
+      "id": "q210606_009",
+      "skill_id": "sk210606",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom statistics import fmean\nscores = [70, 90, 80]\nw = [1, 2, 1]\nprint(fmean(scores, w))\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom statistics import fmean\nscores = [70, 90, 80]\nw = [1, 2, 1]\nprint(fmean(scores, w))\n```",
+      "options_es": [
+        "330.0",
+        "110.0",
+        "82.5",
+        "80.0"
+      ],
+      "options_en": [
+        "330.0",
+        "110.0",
+        "82.5",
+        "80.0"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "fmean pondera cada nota: (70 + 2 × 90 + 80) / 4 = 82.5. Dividir la suma ponderada entre 3 en vez de entre la suma de pesos daría 110.0.",
+      "explanation_en": "fmean weights each score: (70 + 2 × 90 + 80) / 4 = 82.5. Dividing the weighted sum by 3 instead of by the sum of the weights would give 110.0.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "statistics",
+        "fmean",
+        "pesos"
+      ]
+    },
+    {
+      "id": "q210606_010",
+      "skill_id": "sk210606",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si uno de los valores de la columna es cero, el resultado de harmonic_mean es ___.",
+      "question_en": "If one of the values in the column is zero, the result of harmonic_mean is ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "cero",
+      "correct_answer_en": "zero",
+      "explanation_es": "El fragmento indica que, si uno de los valores es cero, el resultado es cero. Lanzar StatisticsError es la confusión habitual, pero ese error se reserva para datos vacíos, valores negativos o una suma ponderada no positiva.",
+      "explanation_en": "If one of the values is zero, the result is zero. Raising StatisticsError is the common confusion, but that error is reserved for empty data, negative values or a weighted sum that is not positive.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "statistics",
+        "harmonic_mean",
+        "ceros"
+      ]
+    }
+  ]
+}

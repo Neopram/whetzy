@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210602_001",
+      "skill_id": "sk210602",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un analista pasa a `statistics.covariance` dos columnas de un conjunto de datos con longitudes distintas. ¿Qué ocurre?",
+      "question_en": "An analyst passes two columns of a dataset with different lengths to `statistics.covariance`. What happens?",
+      "options_es": [
+        "Devuelve 0.0 porque no hay pares completos",
+        "Devuelve `nan` sin lanzar ningún error",
+        "Lanza `StatisticsError` por longitudes distintas",
+        "Recorta la columna más larga y calcula igualmente"
+      ],
+      "options_en": [
+        "It returns 0.0 because there are no complete pairs",
+        "It returns `nan` without raising any error",
+        "`StatisticsError` is raised for unequal lengths",
+        "It trims the longer column and computes anyway"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Ambas entradas deben tener la misma longitud (y al menos dos valores); si no, la función lanza `StatisticsError`. Recortar la columna larga sería inventar pares que el alumno no pidió, y la función no lo hace.",
+      "explanation_en": "Both inputs must have the same length (and at least two values); otherwise the function raises `StatisticsError`. Trimming the longer column would invent pairs nobody asked for, and the function does not do that.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "covariance",
+        "errors"
+      ]
+    },
+    {
+      "id": "q210602_002",
+      "skill_id": "sk210602",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué mide el coeficiente de correlación de Pearson entre dos columnas numéricas?",
+      "question_en": "What does Pearson's correlation coefficient measure between two numeric columns?",
+      "options_es": [
+        "El porcentaje de la columna y causado por la columna x",
+        "La diferencia media entre los valores de ambas columnas",
+        "La fuerza y la dirección de una relación lineal",
+        "El número de pares que coinciden exactamente"
+      ],
+      "options_en": [
+        "The percentage of column y caused by column x",
+        "The mean difference between the values of both columns",
+        "The strength and direction of a linear relationship",
+        "The number of pairs that match exactly"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Pearson resume cuánto se acercan los datos a una recta y si esa recta sube o baja. No habla de causas: una correlación alta no prueba que x provoque y, que es lo que sugiere el distractor más tentador.",
+      "explanation_en": "Pearson summarises how closely the data follow a line and whether that line rises or falls. It says nothing about causes: a high correlation does not prove that x produces y, which is what the most tempting distractor suggests.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "correlation",
+        "pearson"
+      ]
+    },
+    {
+      "id": "q210602_003",
+      "skill_id": "sk210602",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Con `correlation(a, b, method='ranked')`, una muestra tiene dos valores empatados en la columna `a`. ¿Cómo se tratan en los rangos?",
+      "question_en": "With `correlation(a, b, method='ranked')`, a sample has two tied values in column `a`. How are they treated in the ranks?",
+      "options_es": [
+        "Se promedian sus rangos y ambos reciben un mismo rango",
+        "Se descartan ambos valores antes de calcular el coeficiente",
+        "Ambos reciben el rango más bajo del grupo empatado",
+        "Se ordenan por posición y el primero recibe el rango menor"
+      ],
+      "options_en": [
+        "Their ranks are averaged so equal values get the same rank",
+        "Both values are dropped before computing the coefficient",
+        "Both get the lowest rank of the group of tied values",
+        "They are ordered by position and the first gets the lower rank"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `method='ranked'` los datos se sustituyen por rangos y los empates se promedian, de modo que valores iguales reciben el mismo rango. Asignar el rango más bajo del grupo es otra convención de empates, pero no es la que usa la función.",
+      "explanation_en": "With `method='ranked'` the data are replaced by ranks and ties are averaged, so equal values receive the same rank. Assigning the lowest rank of the group is another tie convention, but not the one this function uses.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "statistics",
+        "spearman",
+        "ranks"
+      ]
+    },
+    {
+      "id": "q210602_004",
+      "skill_id": "sk210602",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "¿Con qué método estima `statistics.linear_regression` la pendiente y el intercepto de la recta?",
+      "question_en": "Which method does `statistics.linear_regression` use to estimate the slope and intercept of the line?",
+      "options_es": [
+        "Mínimos cuadrados ordinarios",
+        "Descenso de gradiente iterativo",
+        "Mínima desviación absoluta",
+        "Ajuste por la mediana de cada columna"
+      ],
+      "options_en": [
+        "Ordinary least squares fit",
+        "Iterative gradient descent",
+        "Least absolute deviation",
+        "Fit through the median of each column"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La función devuelve pendiente e intercepto estimados mediante mínimos cuadrados ordinarios. El descenso de gradiente es un método común en aprendizaje automático, pero no es el que describe la función.",
+      "explanation_en": "The function returns the slope and intercept estimated using ordinary least squares. Gradient descent is common in machine learning, but it is not the method this function describes.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "statistics",
+        "regression",
+        "ols"
+      ]
+    },
+    {
+      "id": "q210602_005",
+      "skill_id": "sk210602",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: si todos los valores de la variable independiente x son iguales, `statistics.linear_regression` lanza `StatisticsError`.",
+      "question_en": "True or false: if all values of the independent variable x are equal, `statistics.linear_regression` raises `StatisticsError`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La variable independiente x no puede ser constante, pues con un único valor de x no hay una recta única que ajustar. Una columna constante no se trata como caso especial con pendiente 0.",
+      "explanation_en": "True. The independent variable x cannot be constant, since with a single x value there is no unique line to fit. A constant column is not handled as a special case with slope 0.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "statistics",
+        "regression",
+        "errors"
+      ]
+    },
+    {
+      "id": "q210602_006",
+      "skill_id": "sk210602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Dos columnas de un conjunto de datos varían en sentido contrario. Completa el hueco para que el programa imprima `-7.5`, la covarianza muestral entre `x` y `z`.\n\n```python\nimport statistics\nx = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nz = [9, 8, 7, 6, 5, 4, 3, 2, 1]\nprint(statistics.___(x, z))\n```",
+      "question_en": "Two columns of a dataset move in opposite directions. Fill in the blank so the program prints `-7.5`, the sample covariance between `x` and `z`.\n\n```python\nimport statistics\nx = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nz = [9, 8, 7, 6, 5, 4, 3, 2, 1]\nprint(statistics.___(x, z))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-7.5",
+      "correct_answer_en": "-7.5",
+      "explanation_es": "`statistics.covariance` devuelve la covarianza muestral y sale negativa cuando una columna sube mientras la otra baja. `correlation` también sería negativa, pero daría -1.0, no -7.5.",
+      "explanation_en": "`statistics.covariance` returns the sample covariance and it is negative when one column rises while the other falls. `correlation` would also be negative, but it would give -1.0, not -7.5.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "statistics",
+        "covariance",
+        "code"
+      ]
+    },
+    {
+      "id": "q210602_007",
+      "skill_id": "sk210602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Las ventas crecen siempre con el precio, pero no en línea recta. Completa el hueco con el valor de `method` para medir la relación monótona y que el programa imprima `1.0`.\n\n```python\nfrom statistics import correlation\nprecio = [1, 2, 3, 4, 5]\nventas = [1, 4, 9, 16, 100]\nprint(correlation(precio, ventas, method=___))\n```",
+      "question_en": "Sales always grow with price, but not along a straight line. Fill in the blank with the value of `method` that measures the monotonic relationship so the program prints `1.0`.\n\n```python\nfrom statistics import correlation\nprecio = [1, 2, 3, 4, 5]\nventas = [1, 4, 9, 16, 100]\nprint(correlation(precio, ventas, method=___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1.0",
+      "correct_answer_en": "1.0",
+      "explanation_es": "Con `method='ranked'` el coeficiente mide la fuerza de una relación monótona, y aquí los rangos coinciden exactamente, así que sale 1.0. El método lineal por defecto daría un valor menor que 1 porque los puntos no están alineados.",
+      "explanation_en": "With `method='ranked'` the coefficient measures the strength of a monotonic relationship, and here the ranks match exactly, so it gives 1.0. The default linear method would give a value below 1 because the points are not aligned.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "statistics",
+        "spearman",
+        "code"
+      ]
+    },
+    {
+      "id": "q210602_008",
+      "skill_id": "sk210602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Se supone que `y` es directamente proporcional a `x`, de modo que la recta pasa por el origen. Completa el hueco para que el programa imprima la pendiente redondeada y el intercepto: `2.429 0.0`.\n\n```python\nfrom statistics import linear_regression\nx = [1, 2, 3]\ny = [3, 5, 7]\nslope, intercept = linear_regression(x, y, proportional=___)\nprint(round(slope, 3), intercept)\n```",
+      "question_en": "It is assumed that `y` is directly proportional to `x`, so the line passes through the origin. Fill in the blank so the program prints the rounded slope and the intercept: `2.429 0.0`.\n\n```python\nfrom statistics import linear_regression\nx = [1, 2, 3]\ny = [3, 5, 7]\nslope, intercept = linear_regression(x, y, proportional=___)\nprint(round(slope, 3), intercept)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2.429 0.0",
+      "correct_answer_en": "2.429 0.0",
+      "explanation_es": "Con `proportional=True` los datos se ajustan a una recta que pasa por el origen y el intercepto es siempre 0.0. Sin esa opción se ajustaría un intercepto libre y saldría `2.0 1.0`.",
+      "explanation_en": "With `proportional=True` the data are fit to a line through the origin and the intercept is always 0.0. Without that option a free intercept would be fitted and the output would be `2.0 1.0`.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 85000,
+      "tags": [
+        "statistics",
+        "regression",
+        "proportional"
+      ]
+    },
+    {
+      "id": "q210602_009",
+      "skill_id": "sk210602",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Se ajusta una recta a las visitas mensuales de una web y se extrapola al mes 7. ¿Qué imprime el programa?\n\n```python\nfrom statistics import linear_regression\nmes = [1, 2, 3, 4, 5]\nvisitas = [12, 15, 21, 24, 33]\nm, b = linear_regression(mes, visitas)\nprint(round(m * 7 + b, 1))\n```",
+      "question_en": "A line is fitted to a website's monthly visits and extrapolated to month 7. What does the program print?\n\n```python\nfrom statistics import linear_regression\nmes = [1, 2, 3, 4, 5]\nvisitas = [12, 15, 21, 24, 33]\nm, b = linear_regression(mes, visitas)\nprint(round(m * 7 + b, 1))\n```",
+      "options_es": [
+        "35.7",
+        "41.4",
+        "44.8",
+        "46.2"
+      ],
+      "options_en": [
+        "35.7",
+        "41.4",
+        "44.8",
+        "46.2"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El ajuste por mínimos cuadrados da pendiente 5.1 e intercepto 5.7, así que el mes 7 predice 5.1 * 7 + 5.7 = 41.4. Olvidar el intercepto daría 35.7, el error más tentador.",
+      "explanation_en": "The least-squares fit gives slope 5.1 and intercept 5.7, so month 7 predicts 5.1 * 7 + 5.7 = 41.4. Forgetting the intercept would give 35.7, the most tempting mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "statistics",
+        "regression",
+        "prediction"
+      ]
+    },
+    {
+      "id": "q210602_010",
+      "skill_id": "sk210602",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En la ecuación `y = slope * x + intercept + ___`, ¿cómo se llama el término que representa la variabilidad de los datos que la regresión no explica? (una palabra en inglés)",
+      "question_en": "In the equation `y = slope * x + intercept + ___`, what is the term called that represents the variability of the data not explained by the regression? (one word)",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "noise",
+      "correct_answer_en": "noise",
+      "explanation_es": "El término `noise` equivale a la diferencia entre los valores predichos y los reales de la variable dependiente. No es la pendiente ni el intercepto, que son los parámetros que se estiman.",
+      "explanation_en": "The `noise` term equals the difference between predicted and actual values of the dependent variable. It is neither the slope nor the intercept, which are the parameters being estimated.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "statistics",
+        "regression",
+        "noise"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160403_001",
+      "skill_id": "sk160403",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En la clase `Heap`, un montículo tiene `heap_size = 5`. ¿Qué devuelve `left_child_idx(2)`?",
+      "question_en": "In the `Heap` class, a heap has `heap_size = 5`. What does `left_child_idx(2)` return?",
+      "options_es": [
+        "Devuelve 4, el último índice válido del heap",
+        "Devuelve 5, aunque ese índice queda fuera del heap",
+        "Lanza IndexError al intentar leer el índice 5 de la lista",
+        "Devuelve None, pues el índice 5 no es menor que 5"
+      ],
+      "options_en": [
+        "It returns 4, the last valid index in the heap",
+        "It returns 5, even though that index is outside the heap",
+        "It raises IndexError when trying to read index 5",
+        "It returns None, because index 5 is not less than 5"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El hijo izquierdo del índice 2 sería `2 * 2 + 1 = 5`, y el método solo lo devuelve si ese índice es menor que `heap_size`. Como 5 no es menor que 5, devuelve None. Lanzar IndexError sería tentador, pero el método nunca llega a leer la lista.",
+      "explanation_en": "The left child of index 2 would be `2 * 2 + 1 = 5`, and the method only returns it when that index is less than `heap_size`. Since 5 is not less than 5, it returns None. Raising IndexError is tempting, but the method never reads the list.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "heap",
+        "indices",
+        "hijos"
+      ]
+    },
+    {
+      "id": "q160403_002",
+      "skill_id": "sk160403",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Según `parent_index`, ¿cuál es el índice del padre del nodo que está en el índice 5?",
+      "question_en": "According to `parent_index`, what is the index of the parent of the node at index 5?",
+      "options_es": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "options_en": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La fórmula es `(child_idx - 1) // 2`, así que `(5 - 1) // 2 = 2`. Dividir 5 entre 2 y redondear hacia arriba daría 3, pero la fórmula resta 1 antes de dividir.",
+      "explanation_en": "The formula is `(child_idx - 1) // 2`, so `(5 - 1) // 2 = 2`. Dividing 5 by 2 and rounding up would give 3, but the formula subtracts 1 before dividing.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "heap",
+        "padre",
+        "indices"
+      ]
+    },
+    {
+      "id": "q160403_003",
+      "skill_id": "sk160403",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Según el doctest de `insert`, si se inserta dos veces el valor 10 en un montículo vacío, ¿qué muestra `h` al final?",
+      "question_en": "According to the `insert` doctest, if the value 10 is inserted twice into an empty heap, what does `h` show at the end?",
+      "options_es": [
+        "[10]: se descarta el valor repetido",
+        "[20]: ambos valores se suman en un nodo",
+        "Lanza un error por valor repetido en el montículo",
+        "[10, 10]: se conservan los dos valores"
+      ],
+      "options_en": [
+        "[10]: the repeated value is discarded",
+        "[20]: both values are added into one node",
+        "Raises an error for a repeated value in the heap",
+        "[10, 10]: both values are kept in the list"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El doctest de `insert` muestra `[10, 10]`: el método añade el valor al final y repara el montículo, sin comprobar si ya existe. Descartar o sumar el repetido sería tentador, pero ningún paso del código lo hace.",
+      "explanation_en": "The `insert` doctest shows `[10, 10]`: the method appends the value and repairs the heap, without checking whether it already exists. Discarding or adding the repeat is tempting, but no step in the code does it.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "heap",
+        "insert",
+        "duplicados"
+      ]
+    },
+    {
+      "id": "q160403_004",
+      "skill_id": "sk160403",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué propiedad se encarga de restaurar el método `max_heapify`?",
+      "question_en": "Which property does the `max_heapify` method restore?",
+      "options_es": [
+        "Que la lista entera quede ordenada de menor a mayor",
+        "Que las hojas se coloquen al final de la lista",
+        "Que el elemento máximo quede siempre en la cima",
+        "Que cada nodo sea menor que sus dos hijos"
+      ],
+      "options_en": [
+        "That the list ends up sorted from smallest to largest",
+        "That the leaves go to the end of the list",
+        "That the maximum element is always at the top",
+        "That every node is smaller than both of its children"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`max_heapify` restaura la propiedad del montículo máximo: el elemento máximo está siempre arriba, es decir, cada padre es mayor o igual que sus hijos. No ordena la lista entera; solo arregla una violación en la raíz de un subárbol.",
+      "explanation_en": "`max_heapify` restores the max heap property: the maximum element is always at the top, so each parent is at least as large as its children. It does not sort the whole list; it only fixes one violation at a subtree's root.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "heap",
+        "max-heap",
+        "propiedad"
+      ]
+    },
+    {
+      "id": "q160403_005",
+      "skill_id": "sk160403",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: llamar a `extract_max` sobre un montículo vacío devuelve `None`.",
+      "question_en": "True or false: calling `extract_max` on an empty heap returns `None`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Cuando `heap_size` no es ni 1 ni mayor o igual que 2, el método lanza `Exception(\"Empty heap\")` en lugar de devolver None.",
+      "explanation_en": "False. When `heap_size` is neither 1 nor at least 2, the method raises `Exception(\"Empty heap\")` instead of returning None.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "heap",
+        "extract_max",
+        "errores"
+      ]
+    },
+    {
+      "id": "q160403_006",
+      "skill_id": "sk160403",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `[4, 3, 1, 2, 5]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    left = 2 * i + 1\n    right = 2 * i + ___\n    if left < n and a[big] < a[left]:\n        big = left\n    if right < n and a[big] < a[right]:\n        big = right\n    if big != i:\n        a[big], a[i] = a[i], a[big]\n        heapify(a, big, n)\na = [1, 3, 4, 2, 5]\nheapify(a, 0, len(a))\nprint(a)\n```",
+      "question_en": "Fill in the blank so the program prints `[4, 3, 1, 2, 5]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    left = 2 * i + 1\n    right = 2 * i + ___\n    if left < n and a[big] < a[left]:\n        big = left\n    if right < n and a[big] < a[right]:\n        big = right\n    if big != i:\n        a[big], a[i] = a[i], a[big]\n        heapify(a, big, n)\na = [1, 3, 4, 2, 5]\nheapify(a, 0, len(a))\nprint(a)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[4, 3, 1, 2, 5]",
+      "correct_answer_en": "[4, 3, 1, 2, 5]",
+      "explanation_es": "El hijo derecho de `i` está en `2 * i + 2`, justo después del izquierdo (`2 * i + 1`). Con `+ 1` ambos hijos serían el mismo nodo y el 4 nunca subiría a la raíz.",
+      "explanation_en": "The right child of `i` sits at `2 * i + 2`, right after the left one (`2 * i + 1`). With `+ 1` both children would be the same node and the 4 would never rise to the root.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/heap_sort.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "heapify",
+        "indices",
+        "hijos"
+      ]
+    },
+    {
+      "id": "q160403_007",
+      "skill_id": "sk160403",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa construya el montículo máximo e imprima `[9, 8, 2, 3, 1]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\na = [3, 9, 2, 8, 1]\nfor i in range(len(a) // 2 - 1, ___, -1):\n    heapify(a, i, len(a))\nprint(a)\n```",
+      "question_en": "Fill in the blank so the program builds the max heap and prints `[9, 8, 2, 3, 1]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\na = [3, 9, 2, 8, 1]\nfor i in range(len(a) // 2 - 1, ___, -1):\n    heapify(a, i, len(a))\nprint(a)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[9, 8, 2, 3, 1]",
+      "correct_answer_en": "[9, 8, 2, 3, 1]",
+      "explanation_es": "El bucle baja desde `n // 2 - 1` hasta el índice 0 incluido, así que `range` debe parar en `-1`. Con `0` se saltaría la raíz y la lista quedaría `[3, 9, 2, 8, 1]`, sin el máximo arriba.",
+      "explanation_en": "The loop goes down from `n // 2 - 1` to index 0 inclusive, so `range` must stop at `-1`. With `0` the root would be skipped and the list would stay `[3, 9, 2, 8, 1]`, without the maximum on top.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/heap_sort.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "heapify",
+        "construir",
+        "bucle"
+      ]
+    },
+    {
+      "id": "q160403_008",
+      "skill_id": "sk160403",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Completa el hueco para que el programa extraiga el máximo del montículo, reponga la raíz con el último elemento, repare el montículo desde la raíz e imprima `50 [40, 20, 20, 10]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\nh = [50, 40, 20, 20, 10]\ntop = h[0]\nh[0] = h.pop(-1)\nheapify(h, ___, len(h))\nprint(top, h)\n```",
+      "question_en": "Fill in the blank so the program extracts the maximum of the heap, refills the root with the last element, repairs the heap from the root and prints `50 [40, 20, 20, 10]`.\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\nh = [50, 40, 20, 20, 10]\ntop = h[0]\nh[0] = h.pop(-1)\nheapify(h, ___, len(h))\nprint(top, h)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "50 [40, 20, 20, 10]",
+      "correct_answer_en": "50 [40, 20, 20, 10]",
+      "explanation_es": "Tras reponer la raíz con el último elemento, `extract_max` llama a `max_heapify(0)`: la reparación empieza en la raíz, el índice 0. Con `1` se empezaría en el 40, que ya cumple, y el 10 se quedaría en la raíz: `50 [10, 40, 20, 20]`.",
+      "explanation_en": "After refilling the root with the last element, `extract_max` calls `max_heapify(0)`: the repair starts at the root, index 0. With `1` it would start at the 40, which is already fine, and the 10 would stay at the root: `50 [10, 40, 20, 20]`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/heap/heap.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "extract_max",
+        "heap",
+        "pop"
+      ]
+    },
+    {
+      "id": "q160403_009",
+      "skill_id": "sk160403",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\na = [9, 8, 7, 4, 5, 6, 3, 2, 1, 0]\na[0], a[-1] = a[-1], a[0]\nheapify(a, 0, len(a) - 1)\nprint(a)\n```",
+      "question_en": "What does this program print?\n\n```python\ndef heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\na = [9, 8, 7, 4, 5, 6, 3, 2, 1, 0]\na[0], a[-1] = a[-1], a[0]\nheapify(a, 0, len(a) - 1)\nprint(a)\n```",
+      "options_es": [
+        "[8, 7, 6, 5, 4, 3, 2, 1, 0, 9]",
+        "[0, 8, 7, 4, 5, 6, 3, 2, 1, 9]",
+        "[8, 5, 7, 4, 0, 6, 3, 2, 1, 9]",
+        "[8, 0, 7, 4, 5, 6, 3, 2, 1, 9]"
+      ],
+      "options_en": [
+        "[8, 7, 6, 5, 4, 3, 2, 1, 0, 9]",
+        "[0, 8, 7, 4, 5, 6, 3, 2, 1, 9]",
+        "[8, 5, 7, 4, 0, 6, 3, 2, 1, 9]",
+        "[8, 0, 7, 4, 5, 6, 3, 2, 1, 9]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Tras el intercambio la raíz es 0 y el 9 queda fuera del heap (tamaño `len(a) - 1`). `heapify` baja el 0 por la rama del hijo mayor: 8 sube y luego el 5, y el 0 termina en el índice 4. Quedarse en un solo intercambio dejaría el 0 en el índice 1.",
+      "explanation_en": "After the swap the root is 0 and the 9 sits outside the heap (size `len(a) - 1`). `heapify` pushes the 0 down the larger-child branch: 8 moves up and then 5, and the 0 ends at index 4. Stopping after a single swap would leave the 0 at index 1.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/heap_sort.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "heap_sort",
+        "heapify",
+        "traza"
+      ]
+    },
+    {
+      "id": "q160403_010",
+      "skill_id": "sk160403",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Completa: `heap_sort` devuelve la misma colección ordenada de forma ___.",
+      "question_en": "Fill in the blank: `heap_sort` returns the same collection ordered in ___ order.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ascendente",
+      "correct_answer_en": "ascending",
+      "explanation_es": "La documentación de `heap_sort` dice que devuelve la misma colección ordenada de forma ascendente, de menor a mayor. No es descendente, aunque la raíz de un montículo máximo sea el mayor.",
+      "explanation_en": "The `heap_sort` docstring says it returns the same collection ordered ascending, from smallest to largest. It is not descending, even though the root of a max heap is the largest.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/heap_sort.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "heap_sort",
+        "orden",
+        "docstring"
+      ]
+    }
+  ]
+}

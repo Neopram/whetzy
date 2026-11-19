@@ -1,0 +1,14 @@
+{
+  "id": "l070801",
+  "skill_id": "sk070801",
+  "language": "python",
+  "title_es": "LoRA: adaptadores de bajo rango",
+  "title_en": "LoRA: low-rank adapters",
+  "body_es": "LoRA, siglas de adaptación de bajo rango, es un método de ajuste fino eficiente en parámetros. En lugar de reentrenar una matriz de pesos grande, se congela y se aprende una actualización expresada como el producto de dos matrices pequeñas, A y B. El tamaño de esas matrices depende del rango `r`: A tiene forma (r, entrada) y B tiene forma (salida, r). Por eso, para una capa cuadrada de lado d, se entrenan 2·r·d valores en vez de d·d.\n\nUn rango mayor da más capacidad de aprendizaje, pero también más parámetros. El parámetro `lora_alpha` actúa como factor de escala de la actualización. En `LoraConfig` también se elige en qué capas se aplica con `target_modules`; lo habitual es tocar las proyecciones de atención, y el valor `\"all-linear\"` cubre todas las lineales.\n\nAl empezar, B vale cero, así que el adaptador no cambia nada y el modelo arranca idéntico al original. Después, el entrenamiento solo modifica A y B. Como la base queda intacta, puedes guardar un adaptador pequeño por cada tarea y reutilizar el mismo modelo preentrenado.\n\nPara servir el modelo sin retraso extra, `merge_and_unload` suma la actualización a los pesos base y devuelve un modelo independiente. Si quieres poder deshacer la fusión, usa `merge_adapter` y luego `unmerge_adapter`.",
+  "body_en": "LoRA, short for low-rank adaptation, is a parameter-efficient fine-tuning method. Rather than retraining a large weight matrix, you freeze it and learn an update written as the product of two small matrices, A and B. The size of those matrices depends on the rank `r`: A has shape (r, inputs) and B has shape (outputs, r). So for a square layer of side d, you train 2·r·d values instead of d·d.\n\nA higher rank gives more learning capacity, but also more parameters. The `lora_alpha` parameter works as a scaling factor for the update. In `LoraConfig` you also choose which layers receive adapters with `target_modules`; the usual choice is the attention projections, and the value `\"all-linear\"` covers every linear layer.\n\nAt the start, B is zero, so the adapter changes nothing and the model begins identical to the original. From then on, training only modifies A and B. Because the base stays untouched, you can store one small adapter per task and reuse the same pretrained model.\n\nTo serve the model without extra delay, `merge_and_unload` adds the update into the base weights and returns a standalone model. If you want to be able to undo the merge, use `merge_adapter` and later `unmerge_adapter`.",
+  "example_code": "d = 1024\nr = 8\nfull = d * d\nlora = r * (d + d)\nprint(full, lora)\nprint(round(100 * lora / full, 2))",
+  "example_output": "1048576 16384\n1.56",
+  "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora",
+  "order": 30,
+  "executable": true
+}

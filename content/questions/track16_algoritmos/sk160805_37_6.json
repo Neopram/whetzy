@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160805_001",
+      "skill_id": "sk160805",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En prime_sieve, ¿desde qué valor empieza el bucle interno que marca como False los múltiplos de start?",
+      "question_en": "In prime_sieve, from which value does the inner loop that sets the multiples of start to False begin?",
+      "options_es": [
+        "start * 2",
+        "num - start",
+        "start * (start + 1)",
+        "start * start"
+      ],
+      "options_en": [
+        "start * 2",
+        "num - start",
+        "start * (start + 1)",
+        "start * start"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Empieza en start * start: los múltiplos menores de start ya los tachó algún primo anterior. Empezar en start * 2 no rompería el resultado, pero no es lo que hace el código y repetiría trabajo.",
+      "explanation_en": "It begins at start * start: the smaller multiples of start were already marked by an earlier prime. Starting at start * 2 would not break the result, but it is not what the code does and it would repeat work.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/sieve_of_eratosthenes.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "criba",
+        "primos",
+        "bucles"
+      ]
+    },
+    {
+      "id": "q160805_002",
+      "skill_id": "sk160805",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué ocurre al llamar a prime_sieve(0)?",
+      "question_en": "What happens when you call prime_sieve(0)?",
+      "options_es": [
+        "Lanza ValueError por entrada no positiva",
+        "Lanza IndexError al indexar la lista sieve",
+        "Devuelve [] igual que con prime_sieve(1)",
+        "Devuelve [2] porque 2 es el menor primo"
+      ],
+      "options_en": [
+        "Raises ValueError for non-positive input",
+        "Raises IndexError when indexing the sieve list",
+        "Returns [] just like prime_sieve(1)",
+        "Returns [2] because 2 is the smallest prime"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La función comprueba num <= 0 antes de construir la lista y lanza ValueError con un mensaje que pide un entero positivo. Con 1 sí devuelve [], pero 0 no llega tan lejos.",
+      "explanation_en": "The function checks num <= 0 before building the list and raises ValueError with a message asking for a positive integer. With 1 it does return [], but 0 never gets that far.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/sieve_of_eratosthenes.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "criba",
+        "errores",
+        "validacion"
+      ]
+    },
+    {
+      "id": "q160805_003",
+      "skill_id": "sk160805",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "En prime_sieve, tras el bucle while, ¿qué hace el bucle for j in range(end + 1, num + 1)?",
+      "question_en": "In prime_sieve, after the while loop, what does the loop for j in range(end + 1, num + 1) do?",
+      "options_es": [
+        "Tacha los múltiplos de cada primo que sea mayor que end",
+        "Vuelve a poner en True las posiciones que se habían tachado",
+        "Añade a prime todos los números mayores que end, estén o no tachados",
+        "Añade a prime los números sin tachar que sean mayores que end"
+      ],
+      "options_en": [
+        "Marks off the multiples of each prime above end",
+        "Sets back to True the positions already marked off",
+        "Appends every number greater than end to prime, marked or not",
+        "Appends the unmarked numbers greater than end to prime"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El primer bucle solo llega hasta la raíz cuadrada de num; los números mayores que end que siguen en True no tienen divisores menores y son primos, así que se recogen aquí. Añadirlos todos sin mirar la marca incluiría compuestos como 9 o 25.",
+      "explanation_en": "The first loop only goes up to the square root of num; numbers above end that are still True have no smaller divisor and are prime, so they are collected here. Adding all of them without checking the mark would include composites such as 9 or 25.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/sieve_of_eratosthenes.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "criba",
+        "raiz-cuadrada",
+        "primos"
+      ]
+    },
+    {
+      "id": "q160805_004",
+      "skill_id": "sk160805",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Con la versión recursiva, ¿qué devuelve greatest_common_divisor(0, -7)?",
+      "question_en": "With the recursive version, what does greatest_common_divisor(0, -7) return?",
+      "options_es": [
+        "0, porque a es igual a cero",
+        "7, el valor absoluto de b",
+        "-7, el mismo valor de b",
+        "1, porque 7 es un número primo"
+      ],
+      "options_en": [
+        "0, because a is equal to zero",
+        "7, the absolute value of b",
+        "-7, the same value as b",
+        "1, because 7 is a prime number"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cuando a vale 0 la función devuelve abs(b), es decir 7. Devolver -7 sería el error de olvidar el valor absoluto.",
+      "explanation_en": "When a is 0 the function returns abs(b), which is 7. Returning -7 would be the mistake of forgetting the absolute value.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/greatest_common_divisor.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "mcd",
+        "recursion",
+        "valor-absoluto"
+      ]
+    },
+    {
+      "id": "q160805_005",
+      "skill_id": "sk160805",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: según el docstring de gcd_by_iterative, esta versión gasta menos memoria que la recursiva porque no crea marcos de pila adicionales por llamadas recursivas.",
+      "question_en": "True or false: according to the docstring of gcd_by_iterative, this version uses less memory than the recursive one because it does not create additional stack frames for recursive calls.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. El bucle while reutiliza x e y en lugar de apilar una llamada por paso, que es justo lo que hace la versión recursiva. Pensar que ambas gastan lo mismo ignora esa pila.",
+      "explanation_en": "True. The while loop reuses x and y instead of stacking one call per step, which is exactly what the recursive version does. Assuming both use the same memory ignores that stack.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/greatest_common_divisor.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "mcd",
+        "memoria",
+        "iterativo"
+      ]
+    },
+    {
+      "id": "q160805_006",
+      "skill_id": "sk160805",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Completa el hueco para que el programa imprima 6 3: el máximo común divisor de 12 y 18 y el de 3 y -9, ambos positivos.\n\n```python\ndef gcd_it(x, y):\n    while y:\n        x, y = y, x % y\n    return ___(x)\nprint(gcd_it(12, 18), gcd_it(3, -9))\n```",
+      "question_en": "Fill in the blank so the program prints 6 3: the greatest common divisor of 12 and 18 and that of 3 and -9, both positive.\n\n```python\ndef gcd_it(x, y):\n    while y:\n        x, y = y, x % y\n    return ___(x)\nprint(gcd_it(12, 18), gcd_it(3, -9))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "6 3",
+      "correct_answer_en": "6 3",
+      "explanation_es": "Con (3, -9) el bucle acaba con x = -3, porque el módulo con divisor negativo da resto negativo. Por eso la función devuelve abs(x): así el resultado nunca es negativo.",
+      "explanation_en": "With (3, -9) the loop ends with x = -3, because the modulo with a negative divisor gives a negative remainder. That is why the function returns abs(x): the result is never negative.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/greatest_common_divisor.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "mcd",
+        "euclides",
+        "negativos"
+      ]
+    },
+    {
+      "id": "q160805_007",
+      "skill_id": "sk160805",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima 8, el máximo común divisor de 24 y 40.\n\n```python\ndef gcd_it(x, y):\n    while y:\n        x, y = y, ___\n    return abs(x)\nprint(gcd_it(24, 40))\n```",
+      "question_en": "Fill in the blank so the program prints 8, the greatest common divisor of 24 and 40.\n\n```python\ndef gcd_it(x, y):\n    while y:\n        x, y = y, ___\n    return abs(x)\nprint(gcd_it(24, 40))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "Cada vuelta sustituye el par (x, y) por (y, x % y): (24, 40), (40, 24), (24, 16), (16, 8), (8, 0). Al llegar y = 0, x vale 8.",
+      "explanation_en": "Each turn replaces the pair (x, y) with (y, x % y): (24, 40), (40, 24), (24, 16), (16, 8), (8, 0). When y reaches 0, x is 8.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/greatest_common_divisor.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "mcd",
+        "euclides",
+        "iterativo"
+      ]
+    },
+    {
+      "id": "q160805_008",
+      "skill_id": "sk160805",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima 10 3 (separados por un espacio).\n\n```python\ndef gcd(a, b):\n    return abs(b) if a == 0 else gcd(___, a)\nprint(gcd(20, 30), gcd(-3, 9))\n```",
+      "question_en": "Fill in the blank so the program prints 10 3 (separated by a space).\n\n```python\ndef gcd(a, b):\n    return abs(b) if a == 0 else gcd(___, a)\nprint(gcd(20, 30), gcd(-3, 9))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "10 3",
+      "correct_answer_en": "10 3",
+      "explanation_es": "La llamada recursiva pasa (b % a, a): para (20, 30) se obtiene 30 % 20 = 10, luego (0, 10) devuelve 10. Para (-3, 9), 9 % -3 = 0 y se llega a abs(-3) = 3; poner 0 no daría 10 en el primer caso.",
+      "explanation_en": "The recursive call passes (b % a, a): for (20, 30) it gets 30 % 20 = 10, then (0, 10) returns 10. For (-3, 9), 9 % -3 = 0 and it reaches abs(-3) = 3; putting 0 would not give 10 in the first case.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/greatest_common_divisor.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "mcd",
+        "recursion",
+        "modulo"
+      ]
+    },
+    {
+      "id": "q160805_009",
+      "skill_id": "sk160805",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nnum = 20\nsieve = [True] * (num + 1)\nprime = []\nend = int(num ** 0.5)\nfor s in range(2, end + 1):\n    if sieve[s]:\n        prime.append(s)\n        for i in range(s * s, num + 1, s):\n            sieve[i] = False\nprint(prime, [j for j in range(end + 1, num + 1) if sieve[j]])\n```",
+      "question_en": "What does the following code print?\n\n```python\nnum = 20\nsieve = [True] * (num + 1)\nprime = []\nend = int(num ** 0.5)\nfor s in range(2, end + 1):\n    if sieve[s]:\n        prime.append(s)\n        for i in range(s * s, num + 1, s):\n            sieve[i] = False\nprint(prime, [j for j in range(end + 1, num + 1) if sieve[j]])\n```",
+      "options_es": [
+        "[2] [3, 5, 7, 11, 13, 17, 19]",
+        "[2, 3] [5, 7, 11, 13, 17, 19]",
+        "[2, 3, 4] [5, 7, 11, 13, 17, 19]",
+        "[2, 3, 5] [7, 11, 13, 17, 19]"
+      ],
+      "options_en": [
+        "[2] [3, 5, 7, 11, 13, 17, 19]",
+        "[2, 3] [5, 7, 11, 13, 17, 19]",
+        "[2, 3, 4] [5, 7, 11, 13, 17, 19]",
+        "[2, 3, 5] [7, 11, 13, 17, 19]"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "end vale 4, así que el primer bucle solo anota 2 y 3 (el 4 ya fue tachado por el 2). Los demás primos, desde el 5, salen de la pasada final. Anotar 5 en prime sería creer que el primer bucle llega hasta 5.",
+      "explanation_en": "end is 4, so the first loop only records 2 and 3 (4 was already marked by 2). The remaining primes, from 5 on, come from the final pass. Recording 5 in prime would mean believing the first loop reaches 5.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/sieve_of_eratosthenes.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "criba",
+        "trazado",
+        "raiz-cuadrada"
+      ]
+    },
+    {
+      "id": "q160805_010",
+      "skill_id": "sk160805",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En prime_sieve, la lista sieve tiene num + ___ posiciones, para poder indexar el propio num.",
+      "question_en": "In prime_sieve, the sieve list has num + ___ positions, so that num itself can be indexed.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1",
+      "correct_answer_en": "1",
+      "explanation_es": "Hace falta una posición por cada número de 0 a num, es decir num + 1 elementos. Con solo num posiciones, el índice num quedaría fuera de la lista.",
+      "explanation_en": "One position is needed for every number from 0 to num, that is num + 1 elements. With only num positions, index num would fall outside the list.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/maths/sieve_of_eratosthenes.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "criba",
+        "indices",
+        "listas"
+      ]
+    }
+  ]
+}

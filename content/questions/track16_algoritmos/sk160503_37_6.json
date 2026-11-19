@@ -1,0 +1,281 @@
+{
+  "questions": [
+    {
+      "id": "q160503_001",
+      "skill_id": "sk160503",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En una cola circular de capacidad fija, ¿en qué posición del arreglo escribe `enqueue` el nuevo elemento?",
+      "question_en": "In a fixed-capacity circular queue, at which array position does `enqueue` write the new element?",
+      "options_es": [
+        "En la posición indicada por `front`, desplazando el resto",
+        "En la posición indicada por `rear`, que es el índice de inserción",
+        "En la posición `size`, igual al número de elementos guardados",
+        "En la primera casilla libre que encuentre, buscando desde el inicio del arreglo"
+      ],
+      "options_en": [
+        "At the position held by `front`, shifting the rest along",
+        "At the position held by `rear`, which is the insertion index",
+        "At the position `size`, equal to the stored element count",
+        "At the first free slot it finds, scanning from the start of the array"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`enqueue` escribe en `array[self.rear]` y después avanza `rear`. Usar `size` como índice parece razonable al principio, porque al inicio coincide con `rear`, pero deja de valer en cuanto se extrae un elemento.",
+      "explanation_en": "`enqueue` writes into `array[self.rear]` and then advances `rear`. Using `size` as the index looks reasonable at first, since it equals `rear` at the start, but it stops being right as soon as an element is removed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "colas",
+        "enqueue",
+        "rear"
+      ]
+    },
+    {
+      "id": "q160503_002",
+      "skill_id": "sk160503",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Se crea `CircularQueue(4)`. ¿Cuál es el estado inicial de sus atributos?",
+      "question_en": "A `CircularQueue(4)` is created. What is the initial state of its attributes?",
+      "options_es": [
+        "`array` con 4 valores `None`; `front` y `rear` valen 0 y `size` vale 4",
+        "`array` vacío `[]` que crece con cada `enqueue`; los índices en 0",
+        "`array` con 4 ceros; `front` vale 0, `rear` vale 3 y `size` vale 4",
+        "`array` con 4 valores `None`; `front`, `rear` y `size` valen todos 0"
+      ],
+      "options_en": [
+        "`array` holding 4 `None` values; `front` and `rear` are 0 and `size` is 4",
+        "`array` empty `[]`, growing with each `enqueue`; the indexes are 0",
+        "`array` holding 4 zeros; `front` is 0, `rear` is 3 and `size` is 4",
+        "`array` holding 4 `None` values; `front`, `rear` and `size` are all 0"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El constructor reserva `[None] * n` y deja `front`, `rear` y `size` en 0, porque aún no hay ningún elemento guardado. Confundir `size` con la capacidad es el error tentador: `size` cuenta lo que hay, no lo que cabe.",
+      "explanation_en": "The constructor allocates `[None] * n` and leaves `front`, `rear` and `size` at 0, since nothing is stored yet. Mixing up `size` with the capacity is the tempting mistake: `size` counts what is stored, not what fits.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "colas",
+        "constructor",
+        "estado"
+      ]
+    },
+    {
+      "id": "q160503_003",
+      "skill_id": "sk160503",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "¿Con qué condición decide `is_empty` que la cola circular está vacía?",
+      "question_en": "Which condition does `is_empty` use to decide that the circular queue is empty?",
+      "options_es": [
+        "`self.size == 0`, el contador de elementos almacenados",
+        "`self.rear == 0`, porque el siguiente hueco es el inicial",
+        "`self.front == 0`, porque aún no se ha extraído nada",
+        "`self.front == self.rear`, porque los dos índices coinciden"
+      ],
+      "options_en": [
+        "`self.size == 0`, the counter of all the elements stored",
+        "`self.rear == 0`, because the next slot is the initial one",
+        "`self.front == 0`, because nothing has been removed yet",
+        "`self.front == self.rear`, because both indexes coincide"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`is_empty` devuelve `self.size == 0`. Comparar `front` con `rear` falla porque, con la cola llena, `rear` da la vuelta y vuelve a valer lo mismo que `front`, igual que con la cola vacía.",
+      "explanation_en": "`is_empty` returns `self.size == 0`. Comparing `front` with `rear` fails because, with a full queue, `rear` wraps around and equals `front` again, just as it does for an empty queue.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "colas",
+        "is_empty",
+        "size"
+      ]
+    },
+    {
+      "id": "q160503_004",
+      "skill_id": "sk160503",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Una cola circular de capacidad 5 ya guarda 5 elementos y se llama a `enqueue` otra vez. ¿Qué ocurre?",
+      "question_en": "A circular queue of capacity 5 already holds 5 elements and `enqueue` is called once more. What happens?",
+      "options_es": [
+        "Lanza una excepción con el mensaje `QUEUE IS FULL`",
+        "Devuelve `False` y deja la cola sin modificar",
+        "Sobrescribe el elemento más antiguo y avanza `front`",
+        "Ignora el valor y devuelve la cola sin cambios"
+      ],
+      "options_en": [
+        "It raises an exception with the message `QUEUE IS FULL`",
+        "It returns `False` and leaves the queue unmodified",
+        "It overwrites the oldest element and then advances `front`",
+        "It ignores the value and returns the queue unchanged"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cuando `size >= n`, `enqueue` lanza `Exception(\"QUEUE IS FULL\")` antes de tocar el arreglo. Sobrescribir el más antiguo es el comportamiento de otros búferes circulares, pero esta implementación no lo hace.",
+      "explanation_en": "When `size >= n`, `enqueue` raises `Exception(\"QUEUE IS FULL\")` before touching the array. Overwriting the oldest is how some other ring buffers behave, but this implementation does not do that.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "colas",
+        "desbordamiento",
+        "enqueue"
+      ]
+    },
+    {
+      "id": "q160503_005",
+      "skill_id": "sk160503",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Llamar a `dequeue` sobre una cola circular vacía lanza una excepción con el mensaje `UNDERFLOW`.",
+      "question_en": "Calling `dequeue` on an empty circular queue raises an exception with the message `UNDERFLOW`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. `dequeue` comprueba primero `self.size == 0` y, si se cumple, lanza `Exception(\"UNDERFLOW\")` sin leer el arreglo. Devolver `False` en una cola vacía es lo que hace `first()`, no `dequeue`.",
+      "explanation_en": "True. `dequeue` first checks `self.size == 0` and, if so, raises `Exception(\"UNDERFLOW\")` without reading the array. Returning `False` on an empty queue is what `first()` does, not `dequeue`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "colas",
+        "dequeue",
+        "underflow"
+      ]
+    },
+    {
+      "id": "q160503_006",
+      "skill_id": "sk160503",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "El índice de una cola de 3 posiciones avanza en círculo. Completa el hueco para que el programa imprima `1`:\n\n```python\nn = 3\ni = 0\nfor _ in range(7):\n    i = (i + 1) ___ n\nprint(i)\n```",
+      "question_en": "The index of a 3-slot queue advances in a circle. Fill the blank so the program prints `1`:\n\n```python\nn = 3\ni = 0\nfor _ in range(7):\n    i = (i + 1) ___ n\nprint(i)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1",
+      "correct_answer_en": "1",
+      "explanation_es": "El operador `%` hace que el índice vuelva a 0 tras la última posición: tras 7 avances sobre 3 casillas queda en 1. Con `-` o `+` el índice se saldría del arreglo en lugar de dar la vuelta.",
+      "explanation_en": "The `%` operator sends the index back to 0 after the last slot: after 7 steps over 3 slots it lands on 1. With `-` or `+` the index would leave the array instead of wrapping.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 65000,
+      "tags": [
+        "modulo",
+        "rear",
+        "indices"
+      ]
+    },
+    {
+      "id": "q160503_007",
+      "skill_id": "sk160503",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Para encadenar llamadas, `enqueue` debe devolver la propia cola. Completa el hueco para que el programa imprima `['A', 'B']`:\n\n```python\nclass Q:\n    def __init__(self):\n        self.items = []\n\n    def enqueue(self, x):\n        self.items.append(x)\n        return ___\n\n\nprint(Q().enqueue(\"A\").enqueue(\"B\").items)\n```",
+      "question_en": "To chain calls, `enqueue` must return the queue itself. Fill the blank so the program prints `['A', 'B']`:\n\n```python\nclass Q:\n    def __init__(self):\n        self.items = []\n\n    def enqueue(self, x):\n        self.items.append(x)\n        return ___\n\n\nprint(Q().enqueue(\"A\").enqueue(\"B\").items)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['A', 'B']",
+      "correct_answer_en": "['A', 'B']",
+      "explanation_es": "Devolver `self` permite escribir `Q().enqueue(\"A\").enqueue(\"B\")`, que es lo que hace la cola del fragmento. Si devolviera `None`, la segunda llamada fallaría porque `None` no tiene método `enqueue`, y devolver `Q()` crearía una cola vacía que perdería la \"A\".",
+      "explanation_en": "Returning `self` allows writing `Q().enqueue(\"A\").enqueue(\"B\")`, which is what the queue in the fragment does. If it returned `None`, the second call would fail because `None` has no `enqueue` method, and returning `Q()` would create an empty queue that loses the \"A\".",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 65000,
+      "tags": [
+        "enqueue",
+        "encadenar",
+        "self"
+      ]
+    },
+    {
+      "id": "q160503_008",
+      "skill_id": "sk160503",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Cada extracción deja libre la casilla de `front` y avanza `front` en círculo. Completa el hueco para que el programa imprima `['A', 'B'] [None, None, 'C'] 2 1`:\n\n```python\narray = [\"A\", \"B\", \"C\"]\nfront, size, n = 0, 3, 3\nout = []\nfor _ in range(2):\n    out.append(array[front])\n    array[front] = ___\n    front = (front + 1) % n\n    size -= 1\nprint(out, array, front, size)\n```",
+      "question_en": "Each removal frees the `front` slot and advances `front` in a circle. Fill the blank so the program prints `['A', 'B'] [None, None, 'C'] 2 1`:\n\n```python\narray = [\"A\", \"B\", \"C\"]\nfront, size, n = 0, 3, 3\nout = []\nfor _ in range(2):\n    out.append(array[front])\n    array[front] = ___\n    front = (front + 1) % n\n    size -= 1\nprint(out, array, front, size)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['A', 'B'] [None, None, 'C'] 2 1",
+      "correct_answer_en": "['A', 'B'] [None, None, 'C'] 2 1",
+      "explanation_es": "`dequeue` guarda el elemento de `front`, pone esa casilla a `None`, avanza `front` con módulo y reduce `size`. Dejar el valor antiguo en la casilla no cambiaría `size`, pero el arreglo ya no reflejaría que la casilla está libre.",
+      "explanation_en": "`dequeue` keeps the element at `front`, sets that slot to `None`, advances `front` with a modulo and lowers `size`. Leaving the old value in the slot would not change `size`, but the array would no longer show that the slot is free.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "dequeue",
+        "front",
+        "casilla"
+      ]
+    },
+    {
+      "id": "q160503_009",
+      "skill_id": "sk160503",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente programa, que reproduce `enqueue` y `dequeue` de una cola circular de capacidad 3?\n\n```python\nn = 3\narray = [None] * n\nfront = rear = size = 0\nfor c in \"ABC\":\n    array[rear] = c\n    rear = (rear + 1) % n\n    size += 1\narray[front] = None\nfront = (front + 1) % n\nsize -= 1\narray[rear] = \"D\"\nprint(array, rear, front)\n```",
+      "question_en": "What does the following program print? It reproduces `enqueue` and `dequeue` of a circular queue of capacity 3:\n\n```python\nn = 3\narray = [None] * n\nfront = rear = size = 0\nfor c in \"ABC\":\n    array[rear] = c\n    rear = (rear + 1) % n\n    size += 1\narray[front] = None\nfront = (front + 1) % n\nsize -= 1\narray[rear] = \"D\"\nprint(array, rear, front)\n```",
+      "options_es": [
+        "['D', 'B', 'C'] 0 1",
+        "['A', 'B', 'D'] 3 1",
+        "[None, 'B', 'C'] 0 1",
+        "['D', 'B', 'C'] 1 1"
+      ],
+      "options_en": [
+        "['D', 'B', 'C'] 0 1",
+        "['A', 'B', 'D'] 3 1",
+        "[None, 'B', 'C'] 0 1",
+        "['D', 'B', 'C'] 1 1"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Tras llenar la cola, `rear` vuelve a 0 por el módulo; la extracción libera la casilla 0 y avanza `front` a 1, así que la nueva \"D\" cae en la casilla 0 y `rear` sigue valiendo 0 en el `print`. Pensar que `rear` pasa a 3 ignora el módulo.",
+      "explanation_en": "After filling the queue, `rear` returns to 0 through the modulo; the removal frees slot 0 and moves `front` to 1, so the new \"D\" lands in slot 0 and `rear` still equals 0 at the `print`. Thinking `rear` becomes 3 ignores the modulo.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 110000,
+      "tags": [
+        "modulo",
+        "rear",
+        "front",
+        "traza"
+      ]
+    },
+    {
+      "id": "q160503_010",
+      "skill_id": "sk160503",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Según los doctests del fragmento, `first()` devuelve ___ cuando la cola está vacía.",
+      "question_en": "According to the fragment's doctests, `first()` returns ___ when the queue is empty.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False",
+      "correct_answer_en": "False",
+      "explanation_es": "Los doctests muestran `cq.first()` con resultado `False` en una cola recién creada. No devuelve `None` ni lanza excepción, a diferencia de `dequeue`, que sí lanza `UNDERFLOW`.",
+      "explanation_en": "The doctests show `cq.first()` giving `False` on a freshly created queue. It neither returns `None` nor raises, unlike `dequeue`, which does raise `UNDERFLOW`.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/queues/circular_queue.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "first",
+        "cola-vacia",
+        "doctest"
+      ]
+    }
+  ]
+}

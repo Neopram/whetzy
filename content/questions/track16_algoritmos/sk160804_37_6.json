@@ -1,0 +1,281 @@
+{
+  "questions": [
+    {
+      "id": "q160804_001",
+      "skill_id": "sk160804",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Antes de recorrer el texto, Knuth-Morris-Pratt analiza solo el patrón. ¿Qué identifica en él?",
+      "question_en": "Before scanning the text, Knuth-Morris-Pratt analyses only the pattern. What does it identify in it?",
+      "options_es": [
+        "Las subcadenas del texto que son palíndromos del patrón",
+        "Los caracteres del patrón que aparecen más de una vez",
+        "Los sufijos del patrón que coinciden con algún prefijo suyo",
+        "Las posiciones del texto donde empieza cada letra del patrón"
+      ],
+      "options_en": [
+        "The text substrings that are palindromes of the pattern",
+        "The pattern characters that appear more than once",
+        "The pattern suffixes that are equal to some of its prefixes",
+        "The text positions where each pattern letter begins to match"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El primer paso busca sufijos del patrón idénticos a prefijos, y eso indica desde dónde seguir tras un desacierto. Contar caracteres repetidos es lo más tentador, pero repetir una letra no dice nada sobre dónde reanudar la comparación.",
+      "explanation_en": "The first step looks for pattern suffixes identical to prefixes, and that says where to continue after a mismatch. Counting repeated characters is the tempting idea, but a repeated letter says nothing about where to resume comparing.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "kmp",
+        "preprocesado",
+        "prefijo",
+        "sufijo"
+      ]
+    },
+    {
+      "id": "q160804_002",
+      "skill_id": "sk160804",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Durante la búsqueda, el carácter del patrón en la posición j no coincide con el del texto y j es mayor que 0. ¿Qué hace el algoritmo?",
+      "question_en": "During the search, the pattern character at position j differs from the text character and j is greater than 0. What does the algorithm do?",
+      "options_es": [
+        "Retrocede i hasta i - j + 1 y reinicia j a 0 para empezar de nuevo",
+        "Pone j a 0 y avanza i una posición antes de comparar de nuevo",
+        "Avanza i una posición y deja j donde estaba para seguir comparando",
+        "Asigna failure[j - 1] a j y repite la comparación con el mismo i"
+      ],
+      "options_en": [
+        "Moves i back to i - j + 1 and resets j to 0 to start over",
+        "Sets j to 0 and advances i by one before the next comparison",
+        "Advances i by one and keeps j where it was to keep on comparing",
+        "Sets j to failure[j - 1] and retries with the same text index"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con j mayor que 0 se ejecuta j = failure[j - 1] y continue, que se salta el i += 1: el mismo carácter del texto se compara otra vez. Reiniciar j a 0 y avanzar i sería la opción ingenua y desperdiciaría lo ya comparado.",
+      "explanation_en": "With j above 0 the code runs j = failure[j - 1] and continue, which skips i += 1, so the same text character is compared again. Resetting j to 0 and advancing i would be the naive move and would waste what was already matched.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "kmp",
+        "desacierto",
+        "tabla-de-fallo"
+      ]
+    },
+    {
+      "id": "q160804_003",
+      "skill_id": "sk160804",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Se llama a get_failure_array con un patrón de un solo carácter. ¿Qué devuelve?",
+      "question_en": "get_failure_array is called with a one-character pattern. What does it return?",
+      "options_es": [
+        "La lista [0, 0], una entrada por cada posición posible",
+        "Una lista vacía, porque no hay nada que comparar",
+        "La lista [1], porque el prefijo coincide consigo mismo",
+        "La lista [0], porque el bucle no llega a ejecutarse"
+      ],
+      "options_en": [
+        "The list [0, 0], one entry for each possible position",
+        "An empty list, because there is nothing to compare",
+        "The list [1], because the prefix matches itself",
+        "The list [0], because the loop never gets to run"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La lista empieza ya como [0] y j arranca en 1, así que while j < len(pattern) es falso con un solo carácter. Esperar una lista vacía falla porque la primera entrada se añade antes del bucle.",
+      "explanation_en": "The list already starts as [0] and j starts at 1, so while j < len(pattern) is false for one character. Expecting an empty list fails because the first entry is added before the loop.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "kmp",
+        "tabla-de-fallo",
+        "caso-base"
+      ]
+    },
+    {
+      "id": "q160804_004",
+      "skill_id": "sk160804",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "El doctest de la función compara su resultado con kmp.find(s) para varias cadenas s, entre ellas \"not there\". ¿Qué comprueba?",
+      "question_en": "The function's doctest compares its result with kmp.find(s) for several strings s, including \"not there\". What does it check?",
+      "options_es": [
+        "Que devuelve True cuando s aparece dentro de la cadena kmp",
+        "Que tarda menos que find con cada una de las cadenas de prueba",
+        "Que cuenta cuántas veces aparece s dentro de la cadena kmp",
+        "Que da el mismo resultado que find, también si s no aparece"
+      ],
+      "options_en": [
+        "That it returns True when s occurs inside the string kmp",
+        "That it takes less time than find for each test string used",
+        "That it counts how many times s occurs inside the string kmp",
+        "That it gives the same result as find, even if s is absent"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La comparación con == exige el mismo valor que find en cada caso, incluida la cadena que no está. Pensar que devuelve un booleano falla porque lo que se compara es un índice, no un True.",
+      "explanation_en": "The == comparison demands the same value as find in every case, the absent string included. Thinking it returns a boolean fails because what is compared is an index, not a True.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "kmp",
+        "doctest",
+        "find"
+      ]
+    },
+    {
+      "id": "q160804_005",
+      "skill_id": "sk160804",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: en knuth_morris_pratt, la tabla de fallo del patrón se construye durante el recorrido del texto, cuando aparece el primer desacierto.",
+      "question_en": "True or false: in knuth_morris_pratt, the pattern's failure table is built during the scan of the text, when the first mismatch appears.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. La tabla se construye en el paso 1, con get_failure_array(pattern), antes de empezar a recorrer el texto. Durante el recorrido solo se consulta cuando hay un desacierto.",
+      "explanation_en": "False. The table is built in step 1, with get_failure_array(pattern), before the scan of the text begins. During the scan it is only consulted when there is a mismatch.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "kmp",
+        "tabla-de-fallo",
+        "orden"
+      ]
+    },
+    {
+      "id": "q160804_006",
+      "skill_id": "sk160804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `[0, 1, 0, 1, 2, 3, 4, 5, 2]`, la tabla de fallo de \"aabaabaaa\".\n\n```python\ndef get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(___)\n    return failure\nprint(get_failure_array(\"aabaabaaa\"))\n```",
+      "question_en": "Fill in the blank so the program prints `[0, 1, 0, 1, 2, 3, 4, 5, 2]`, the failure table of \"aabaabaaa\".\n\n```python\ndef get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(___)\n    return failure\nprint(get_failure_array(\"aabaabaaa\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[0, 1, 0, 1, 2, 3, 4, 5, 2]",
+      "correct_answer_en": "[0, 1, 0, 1, 2, 3, 4, 5, 2]",
+      "explanation_es": "Cada posición j de la tabla guarda el valor que i tiene en ese momento: la longitud del prefijo más largo que también es sufijo hasta j. Añadir j u otro valor daría una tabla distinta de la que se pide.",
+      "explanation_en": "Each position j of the table stores the value that i holds at that moment: the length of the longest prefix that is also a suffix up to j. Appending j or any other value would give a different table from the one requested.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "kmp",
+        "tabla-de-fallo",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160804_007",
+      "skill_id": "sk160804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `3`, el índice donde empieza \"abab\" en el texto. El hueco decide cuándo el patrón entero ya ha coincidido.\n\n```python\ndef kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - ___:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return -1\nprint(kmp(\"abaabab\", \"abab\", [0, 0, 1, 2]))\n```",
+      "question_en": "Fill in the blank so the program prints `3`, the index where \"abab\" starts in the text. The blank decides when the whole pattern has already matched.\n\n```python\ndef kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - ___:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return -1\nprint(kmp(\"abaabab\", \"abab\", [0, 0, 1, 2]))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "La coincidencia completa se detecta cuando j llega al último índice del patrón, es decir len(pattern) - 1. Con otro valor la función devolvería una posición equivocada o no detectaría el final.",
+      "explanation_en": "A full match is detected when j reaches the last pattern index, that is len(pattern) - 1. With another value the function would return a wrong position or miss the end.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "kmp",
+        "coincidencia",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160804_008",
+      "skill_id": "sk160804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2 -1`: la posición de \"cab\" y el valor que indica que \"xyz\" no aparece.\n\n```python\ndef kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - 1:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return ___\nprint(kmp(\"abcabc\", \"cab\", [0, 0, 0]), kmp(\"abcabc\", \"xyz\", [0, 0, 0]))\n```",
+      "question_en": "Fill in the blank so the program prints `2 -1`: the position of \"cab\" and the value that signals \"xyz\" does not occur.\n\n```python\ndef kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - 1:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return ___\nprint(kmp(\"abcabc\", \"cab\", [0, 0, 0]), kmp(\"abcabc\", \"xyz\", [0, 0, 0]))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2 -1",
+      "correct_answer_en": "2 -1",
+      "explanation_es": "Si el bucle recorre todo el texto sin completar el patrón, la función termina con return -1, igual que find. Devolver 0 sería confundir la ausencia con una coincidencia al inicio del texto.",
+      "explanation_en": "If the loop scans the whole text without completing the pattern, the function ends with return -1, like find. Returning 0 would confuse absence with a match at the start of the text.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "kmp",
+        "ausencia",
+        "ejecutable"
+      ]
+    },
+    {
+      "id": "q160804_009",
+      "skill_id": "sk160804",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este programa?\n\n```python\ndef get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(i)\n    return failure\nprint(get_failure_array(\"aabaaab\"))\n```",
+      "question_en": "What does this program print?\n\n```python\ndef get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(i)\n    return failure\nprint(get_failure_array(\"aabaaab\"))\n```",
+      "options_es": [
+        "[0, 1, 0, 1, 2, 2, 0]",
+        "[0, 1, 0, 1, 2, 3, 4]",
+        "[0, 1, 0, 1, 2, 0, 1]",
+        "[0, 1, 0, 1, 2, 2, 3]"
+      ],
+      "options_en": [
+        "[0, 1, 0, 1, 2, 2, 0]",
+        "[0, 1, 0, 1, 2, 3, 4]",
+        "[0, 1, 0, 1, 2, 0, 1]",
+        "[0, 1, 0, 1, 2, 2, 3]"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En la posición 5 la a no iguala pattern[2], que es b, así que i cae de 2 a failure[1] = 1 y se compara de nuevo; entonces la a coincide y queda 2. En la posición 6 la b sí iguala pattern[2] y el valor sube a 3. Suponer que la racha sigue sin caídas daría 3 y 4.",
+      "explanation_en": "At position 5 the a does not equal pattern[2], which is b, so i falls from 2 to failure[1] = 1 and compares again; then the a matches and the value is 2. At position 6 the b does equal pattern[2] and the value rises to 3. Assuming the run continues without fallbacks would give 3 and 4.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 110000,
+      "tags": [
+        "kmp",
+        "tabla-de-fallo",
+        "traza"
+      ]
+    },
+    {
+      "id": "q160804_010",
+      "skill_id": "sk160804",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Con n la longitud del texto y m la del patrón, el coste de Knuth-Morris-Pratt es O(n + ___).",
+      "question_en": "With n the text length and m the pattern length, the cost of Knuth-Morris-Pratt is O(n + ___).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "m",
+      "correct_answer_en": "m",
+      "explanation_es": "El coste es la suma de recorrer el texto, n, y preparar el patrón, m. Un producto n * m es el coste del método ingenuo con retrocesos, justo lo que este algoritmo evita.",
+      "explanation_en": "The cost is the sum of scanning the text, n, and preparing the pattern, m. A product n * m is the cost of the naive method with backtracking, exactly what this algorithm avoids.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/strings/knuth_morris_pratt.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "kmp",
+        "coste",
+        "complejidad"
+      ]
+    }
+  ]
+}
