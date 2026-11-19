@@ -49,6 +49,7 @@ from app.services.engine import (
     FSRSScheduler,
     SkillState,
     evidence_policy,
+    ensure_params,
 )
 from app.services.engine.domain_thresholds import is_mastered
 from app.services.engine.evidence_policy import EvidenceSource
@@ -228,6 +229,11 @@ async def apply_evidence(
     """One answer with no `Response` row behind it (duels have no StudySession,
     and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`."""
     state = await _get_or_create_skill_state(db, user_id, question.skill_id)
+    # G1 (BUILD-08): make sure the engine knows this skill's own BKT
+    # parameters before the update. `ensure_params` is a dict lookup once the
+    # registry holds the skill, so the cost is one query the first time a
+    # skill is seen in this process.
+    await ensure_params(db, bkt, question.skill_id)
     _apply_engines(
         state, question, correct, response_time_ms,
         question.expected_time_ms or response_time_ms, now or _now(), source=source,
@@ -885,6 +891,8 @@ async def submit_answer(
     p_known_before = state.p_known
     elo_before = state.elo_rating
     fsrs_r_before = retrievability_before(state, now)
+    # G1 (BUILD-08): per-skill BKT parameters before the update.
+    await ensure_params(db, bkt, question.skill_id)
     grade, expected_p = _apply_engines(
         state, question, correct, req.response_time_ms, question.expected_time_ms, now,
         source="practice", declared_unknown=declared_unknown,
@@ -1093,6 +1101,8 @@ async def apply_exam_evidence(
     Returns the skill's mastery after the update.
     """
     state = await _get_or_create_skill_state(db, user.id, question.skill_id)
+    # G1 (BUILD-08): per-skill BKT parameters before the update.
+    await ensure_params(db, bkt, question.skill_id)
     _apply_engines(
         state, question, correct, response_time_ms, question.expected_time_ms, _now(),
         source="test_out",

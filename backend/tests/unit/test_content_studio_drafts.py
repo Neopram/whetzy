@@ -53,12 +53,24 @@ def _canon(payload) -> str:
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
 
+def _write_canon(path: Path, payload) -> None:
+    """Escribe el fichero en su forma canonica, byte a byte.
+
+    `Path.write_text()` traduce "\n" a "\r\n" en Windows, y el estudio de
+    contenido lee los bytes crudos a proposito: un fichero con los finales de
+    linea cambiados no es canonico y no debe producir un parche. Escribir con
+    `newline="\n"` deja el fixture igual en todas las plataformas.
+    """
+    path.write_text(_canon(payload), encoding="utf-8", newline="\n")
+
+
 @pytest.fixture
 def raiz(tmp_path, monkeypatch):
     (tmp_path / "questions" / "t1").mkdir(parents=True)
-    (tmp_path / "questions" / "t1" / "a.json").write_text(_canon([_mcq(1), _mcq(2), {"id": "x3", "type": "fill_blank_exec", "question_es": "a", "question_en": "b"}]), encoding="utf-8")
-    (tmp_path / "questions" / "t1" / "b.json").write_text(_canon({"meta": "m", "questions": [_mcq(4)]}), encoding="utf-8")
-    (tmp_path / "questions" / "t1" / "compacto.json").write_text(json.dumps([_mcq(5)]), encoding="utf-8")
+    _write_canon(tmp_path / "questions" / "t1" / "a.json", [_mcq(1), _mcq(2), {"id": "x3", "type": "fill_blank_exec", "question_es": "a", "question_en": "b"}])
+    _write_canon(tmp_path / "questions" / "t1" / "b.json", {"meta": "m", "questions": [_mcq(4)]})
+    # A proposito en formato NO canonico: este fichero debe ser rechazado.
+    (tmp_path / "questions" / "t1" / "compacto.json").write_text(json.dumps([_mcq(5)]), encoding="utf-8", newline="\n")
     monkeypatch.setenv("CONTENT_DIR", str(tmp_path))
     return tmp_path
 
@@ -68,9 +80,9 @@ def _git_apply(patch: str, relfile: str, original: str, tmp: Path) -> str:
     repo = tmp / "repo"
     f = repo / "content" / relfile
     f.parent.mkdir(parents=True)
-    f.write_text(original, encoding="utf-8")
+    f.write_text(original, encoding="utf-8", newline="\n")
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
-    (repo / "p.patch").write_text(patch, encoding="utf-8")
+    (repo / "p.patch").write_text(patch, encoding="utf-8", newline="\n")
     subprocess.run(["git", "apply", "--check", "p.patch"], cwd=repo, check=True)
     subprocess.run(["git", "apply", "p.patch"], cwd=repo, check=True)
     return f.read_text(encoding="utf-8")
@@ -248,7 +260,7 @@ async def test_diff_devuelve_parche_y_efectos_y_no_guarda_nada(client, owner2fa,
     q = await db_session.get(Question, content_seed["question_id"])
     q.content_version, q.elo_updates = 2, 7
     path = raiz / "questions" / "t1" / "a.json"
-    path.write_text(_canon([_mcq(1, id=content_seed["question_id"])]), encoding="utf-8")
+    _write_canon(path, [_mcq(1, id=content_seed["question_id"])])
     s = StudySession(user_id=owner2fa.id, mode="study")
     db_session.add(s)
     await db_session.flush()
@@ -293,7 +305,7 @@ async def test_los_errores_salen_como_422_con_codigo_y_la_ruta_fuera_de_content_
 
 @pytest.mark.asyncio
 async def test_el_fichero_trae_lo_que_la_base_sabe_de_cada_pregunta(client, owner2fa, raiz, db_session, content_seed):
-    (raiz / "questions" / "t1" / "a.json").write_text(_canon([_mcq(1, id=content_seed["question_id"]), _mcq(2)]), encoding="utf-8")
+    _write_canon(raiz / "questions" / "t1" / "a.json", [_mcq(1, id=content_seed["question_id"]), _mcq(2)])
     r = await client.get(f"{API}/file", params={"path": "questions/t1/a.json"}, headers=_bearer(owner2fa))
     rows = r.json()["items"]
     assert rows[0]["db"] == {"content_version": 1, "elo_updates": 0, "responses": 0}

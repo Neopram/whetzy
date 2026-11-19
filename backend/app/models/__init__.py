@@ -15,6 +15,7 @@ from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.antifraud import DeviceFingerprint, FraudReviewQueue
 from app.models.auth import AuditLog, LoginAttempt, RefreshToken, User2FA, UserSession
+from app.models.bkt import SkillBKTParams
 from app.models.bootcamp import Bootcamp, BootcampEnrollment, BootcampWeek
 from app.models.campaign import Campaign, CampaignClick
 from app.models.content import Domain, GlossaryTerm, Module, Question, Skill, Track
@@ -122,6 +123,7 @@ __all__ = [
     "RefreshToken",
     "Response",
     "Skill",
+    "SkillBKTParams",
     "StripeCustomer",
     "StudySession",
     "Track",

@@ -72,11 +72,41 @@ def _expired(moment: datetime | None) -> bool:
 
 
 def effective_tier(user: User) -> str:
-    """The higher of the paid subscription and the referral grant."""
+    """The higher of the paid subscription and the referral grant.
+
+    The paid tier counts only while the subscription is *live*. The two
+    columns say different things and both are needed:
+
+    - `subscription_tier` names the plan the subscription is or was;
+    - `is_premium` says whether there is paid access right now.
+
+    Every rail writes them together (Paddle, Stripe and RevenueCat all set
+    `is_premium = False` when a subscription is canceled, paused, refunded or
+    deleted, and RevenueCat deliberately leaves it alone on a *cancelling*
+    event because access continues until the paid period ends). Honouring
+    `subscription_tier` on its own let a canceled or refunded subscription
+    keep full access, because the tier label was enough to pass
+    `user_meets_tier`. The expiry timestamp cannot be the only other thing
+    that cuts access: not every revocation path writes it, and comparing it
+    against the clock races with the clock's resolution when the revocation
+    and the check land in the same tick.
+
+    A lapsed subscription still counts as free (39.31):
+    `subscription_expires_at` is only ever written by the payment
+    webhooks, and the `customer.subscription.deleted` handler clears
+    `is_premium` but never resets `subscription_tier` — so without this
+    check, a canceled or expired paid plan kept full tier access forever
+    through the stale field. `None` still means "no expiry" (grandfathered
+    accounts that predate the payment rails, or accounts an admin set up by
+    hand).
+
+    Plan time won through referrals (`granted_tier`) counts too, while in
+    date; the higher of the two wins (`effective_tier`).
+    """
     paid = user.subscription_tier
     if paid is None and user.is_premium:
         paid = "plus"
-    if _expired(user.subscription_expires_at):
+    if not user.is_premium or _expired(user.subscription_expires_at):
         paid = "free"
     granted = user.active_granted_tier
     best = max((paid, granted), key=lambda t: _TIER_RANK.get(t, 0))
