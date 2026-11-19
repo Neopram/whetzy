@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q160803_001",
+      "skill_id": "sk160803",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el problema de las N reinas sobre un tablero N × N, ¿qué significa que ninguna reina pueda atacar a otra?",
+      "question_en": "In the N-Queens problem on an N × N board, what does it mean that no queen can attack another?",
+      "options_es": [
+        "Dos reinas no comparten fila ni columna, pero sí pueden compartir diagonal",
+        "Dos reinas no pueden compartir la misma fila, columna ni diagonal",
+        "Dos reinas no comparten diagonal, pero sí pueden compartir fila",
+        "Las reinas solo se colocan en las casillas del borde del tablero"
+      ],
+      "options_en": [
+        "No two queens share a row or column, but a diagonal may be shared",
+        "No two queens may share the same row, column or diagonal line",
+        "No two queens share a diagonal, but a row may be shared",
+        "Queens must be placed only on cells along the board border"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Una reina ataca por fila, columna y diagonal, así que las tres líneas deben quedar libres de otras reinas. La opción que permite compartir diagonal falla porque olvida uno de los tres ataques, el error más común al empezar.",
+      "explanation_en": "A queen attacks along its row, column and diagonals, so all three lines must be free of other queens. The option allowing a shared diagonal fails because it forgets one of the three attacks, the most common beginner mistake.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "backtracking",
+        "nqueens",
+        "tablero"
+      ]
+    },
+    {
+      "id": "q160803_002",
+      "skill_id": "sk160803",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "`solve` coloca las reinas fila por fila desde arriba. Para una reina nueva en (row, column), ¿qué casillas revisa `is_safe`?",
+      "question_en": "`solve` places queens row by row from the top. For a new queen at (row, column), which cells does `is_safe` inspect?",
+      "options_es": [
+        "Solo las casillas a la izquierda en la misma fila de esa celda",
+        "La fila entera, la columna entera y nada más del tablero",
+        "La columna hacia arriba y las dos diagonales superiores",
+        "Las casillas justo encima, sin mirar ninguna diagonal"
+      ],
+      "options_en": [
+        "Only the cells to the left in the same row of that cell",
+        "The whole row, the whole column and nothing else on the board",
+        "The upper part of the same column and both upper diagonals",
+        "The cells directly above it, without any diagonal"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Como las filas se rellenan de arriba abajo, solo pueden existir reinas en filas anteriores: se revisan la columna superior y las diagonales superior izquierda y derecha. Mirar solo encima ignora las diagonales y dejaría pasar ataques en diagonal.",
+      "explanation_en": "Since rows are filled from top to bottom, queens can only exist in earlier rows: the upper column and the upper-left and upper-right diagonals are checked. Looking only above ignores diagonals and would let diagonal attacks through.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "backtracking",
+        "nqueens",
+        "is_safe"
+      ]
+    },
+    {
+      "id": "q160803_003",
+      "skill_id": "sk160803",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Dentro de `solve`, ¿qué ocurre en una rama cuando `is_safe` devuelve False para una columna?",
+      "question_en": "Inside `solve`, what happens in a branch when `is_safe` returns False for a column?",
+      "options_es": [
+        "Toda la búsqueda se detiene y se imprime el tablero parcial",
+        "El tablero crece una fila y la búsqueda vuelve a empezar",
+        "La reina se coloca igualmente y se retira al acabar la fila",
+        "Esa rama se descarta y el bucle prueba la siguiente columna"
+      ],
+      "options_en": [
+        "The whole search stops and the partial board is printed",
+        "The board is enlarged by one row and the search restarts",
+        "The queen is placed anyway and removed at the end of the row",
+        "That branch is discarded and the loop tries the next column"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un False corta esa rama del árbol de estados y el bucle sigue con la siguiente columna, que es la poda. Colocar la reina de todos modos obligaría a detectar el conflicto más tarde y desperdiciaría trabajo.",
+      "explanation_en": "A False cuts that branch of the state tree and the loop moves on to the next column, which is the pruning. Placing the queen anyway would force detecting the conflict later and waste work.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "backtracking",
+        "poda",
+        "nqueens"
+      ]
+    },
+    {
+      "id": "q160803_004",
+      "skill_id": "sk160803",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En `solve`, ¿qué sucede cuando el número de fila alcanza `len(board)`?",
+      "question_en": "In `solve`, what happens when the row number reaches `len(board)`?",
+      "options_es": [
+        "El tablero se descarta porque se quedó sin filas libres",
+        "El tablero terminado se guarda en solution y se imprime",
+        "La función lanza un error porque el índice de fila no es válido",
+        "Se quita la última reina y se repite la misma fila"
+      ],
+      "options_en": [
+        "The board is discarded because it ran out of free rows",
+        "The finished board is stored in solution and then printed",
+        "The function raises an error since the row index is invalid",
+        "The last queen is removed and the same row is retried"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Llegar a esa fila significa que todas las filas tienen una reina sin conflictos, así que el tablero cuenta como solución y se añade a la lista. Descartarlo sería confundir el caso base de éxito con un callejón sin salida.",
+      "explanation_en": "Reaching that row means every row holds a conflict-free queen, so the board counts as a solution and is added to the list. Discarding it would confuse the successful base case with a dead end.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "backtracking",
+        "caso-base",
+        "nqueens"
+      ]
+    },
+    {
+      "id": "q160803_005",
+      "skill_id": "sk160803",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En el árbol de estados que genera todas las subsecuencias, cada estado tiene exactamente dos hijos.",
+      "question_en": "In the state space tree that generates all subsequences, every state has exactly two children.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Cada estado decide por un elemento: se omite o se incluye, lo que da dos ramas. Pensar que hay una rama por elemento restante confunde el árbol de decisiones con uno de permutaciones.",
+      "explanation_en": "True. Each state decides on one element: it is left out or taken, giving two branches. Thinking there is one branch per remaining element confuses this decision tree with a permutation tree.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/all_subsequences.py",
+      "expected_time_ms": 20000,
+      "tags": [
+        "backtracking",
+        "subsecuencias",
+        "arbol"
+      ]
+    },
+    {
+      "id": "q160803_006",
+      "skill_id": "sk160803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa deshaga la última elección antes de volver, e imprima, una por línea y en este orden: `[]`, `['C']`, `['B']`, `['B', 'C']`, `['A']`, `['A', 'C']`, `['A', 'B']`, `['A', 'B', 'C']`.\n\n```python\ndef gen(seq, cur, i):\n    if i == len(seq):\n        print(cur)\n        return\n    gen(seq, cur, i + 1)\n    cur.append(seq[i])\n    gen(seq, cur, i + 1)\n    cur.___()\ngen([\"A\", \"B\", \"C\"], [], 0)\n```",
+      "question_en": "Fill in the blank so the program undoes the last choice before returning, and prints, one per line and in this order: `[]`, `['C']`, `['B']`, `['B', 'C']`, `['A']`, `['A', 'C']`, `['A', 'B']`, `['A', 'B', 'C']`.\n\n```python\ndef gen(seq, cur, i):\n    if i == len(seq):\n        print(cur)\n        return\n    gen(seq, cur, i + 1)\n    cur.append(seq[i])\n    gen(seq, cur, i + 1)\n    cur.___()\ngen([\"A\", \"B\", \"C\"], [], 0)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[]\n['C']\n['B']\n['B', 'C']\n['A']\n['A', 'C']\n['A', 'B']\n['A', 'B', 'C']",
+      "correct_answer_en": "[]\n['C']\n['B']\n['B', 'C']\n['A']\n['A', 'C']\n['A', 'B']\n['A', 'B', 'C']",
+      "explanation_es": "Tras explorar la rama que incluye el elemento hay que quitar precisamente ese último elemento con `pop()`. Vaciar la lista con `clear()` también borraría elementos de niveles superiores y las salidas posteriores saldrían incompletas.",
+      "explanation_en": "After exploring the branch that includes the element, `pop()` removes exactly that last element. Emptying the list with `clear()` would also erase elements from upper levels and later outputs would come out incomplete.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/all_subsequences.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "backtracking",
+        "deshacer",
+        "subsecuencias"
+      ]
+    },
+    {
+      "id": "q160803_007",
+      "skill_id": "sk160803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para recorrer la diagonal superior izquierda de la celda (2, 2), como hace `is_safe`, y detectar la reina de (0, 0). El programa debe imprimir `False`.\n```python\nboard = [[1, 0, 0], [0, 0, 0], [0, 0, 0]]\nrow, col = 2, 2\ndiag = zip(range(row - 1, -1, -1), range(col - 1, -1, ___))\nprint(all(board[i][j] != 1 for i, j in diag))\n```",
+      "question_en": "Fill in the blank to walk the upper-left diagonal of cell (2, 2), as `is_safe` does, and find the queen at (0, 0). The program must print `False`.\n```python\nboard = [[1, 0, 0], [0, 0, 0], [0, 0, 0]]\nrow, col = 2, 2\ndiag = zip(range(row - 1, -1, -1), range(col - 1, -1, ___))\nprint(all(board[i][j] != 1 for i, j in diag))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False",
+      "correct_answer_en": "False",
+      "explanation_es": "Con paso -1 el rango de columnas visita 1 y 0, y empareja (1, 1) y (0, 0), así que se halla la reina y `all` da False. Con paso -2 solo se visitaría la columna 1, se saltaría (0, 0) y el ataque pasaría inadvertido.",
+      "explanation_en": "With step -1 the column range visits 1 and 0, pairing (1, 1) and (0, 0), so the queen is found and `all` gives False. With step -2 only column 1 would be visited, (0, 0) would be skipped and the attack would go unnoticed.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "backtracking",
+        "diagonales",
+        "is_safe"
+      ]
+    },
+    {
+      "id": "q160803_008",
+      "skill_id": "sk160803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Completa el hueco con la fila por la que `solve` empieza la búsqueda para que el programa cuente las soluciones del tablero de 4 × 4 e imprima el resultado exacto.\n```python\nsolution = []\ndef is_safe(b, r, c):\n    d1 = zip(range(r - 1, -1, -1), range(c - 1, -1, -1))\n    d2 = zip(range(r - 1, -1, -1), range(c + 1, len(b)))\n    return all(b[i][c] != 1 for i in range(r)) and all(b[i][j] != 1 for i, j in d1) and all(b[i][j] != 1 for i, j in d2)\ndef solve(b, row):\n    if row >= len(b):\n        solution.append(1)\n        return\n    for i in range(len(b)):\n        if is_safe(b, row, i):\n            b[row][i] = 1; solve(b, row + 1); b[row][i] = 0\nsolve([[0] * 4 for _ in range(4)], ___)\nprint(len(solution))\n```",
+      "question_en": "Fill in the blank with the row where `solve` starts the search so that the program counts the solutions of the 4 × 4 board and prints the exact result.\n```python\nsolution = []\ndef is_safe(b, r, c):\n    d1 = zip(range(r - 1, -1, -1), range(c - 1, -1, -1))\n    d2 = zip(range(r - 1, -1, -1), range(c + 1, len(b)))\n    return all(b[i][c] != 1 for i in range(r)) and all(b[i][j] != 1 for i, j in d1) and all(b[i][j] != 1 for i, j in d2)\ndef solve(b, row):\n    if row >= len(b):\n        solution.append(1)\n        return\n    for i in range(len(b)):\n        if is_safe(b, row, i):\n            b[row][i] = 1; solve(b, row + 1); b[row][i] = 0\nsolve([[0] * 4 for _ in range(4)], ___)\nprint(len(solution))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "La búsqueda debe arrancar en la fila 0, la primera del tablero, para que cada solución complete todas las filas y se cuente. Empezar en la fila 1 dejaría la fila superior vacía y contaría tableros incompletos, con un total distinto.",
+      "explanation_en": "The search must start at row 0, the first row of the board, so each solution fills every row and is counted. Starting at row 1 would leave the top row empty and count incomplete boards, giving a different total.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "backtracking",
+        "nqueens",
+        "conteo"
+      ]
+    },
+    {
+      "id": "q160803_009",
+      "skill_id": "sk160803",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Esta variante incluye el elemento antes de omitirlo. ¿Qué imprime el código?\n```python\ndef gen(seq, cur, i, out):\n    if i == len(seq):\n        out.append(cur[:])\n        return\n    cur.append(seq[i])\n    gen(seq, cur, i + 1, out)\n    cur.pop()\n    gen(seq, cur, i + 1, out)\nout = []\ngen(\"ab\", [], 0, out)\nprint(out)\n```",
+      "question_en": "This variant takes the element before leaving it out. What does the code print?\n```python\ndef gen(seq, cur, i, out):\n    if i == len(seq):\n        out.append(cur[:])\n        return\n    cur.append(seq[i])\n    gen(seq, cur, i + 1, out)\n    cur.pop()\n    gen(seq, cur, i + 1, out)\nout = []\ngen(\"ab\", [], 0, out)\nprint(out)\n```",
+      "options_es": [
+        "[['a', 'b'], ['a'], ['b'], []]",
+        "[[], ['b'], ['a'], ['a', 'b']]",
+        "[[], ['a'], ['b'], ['a', 'b']]",
+        "[['a', 'b'], ['b'], ['a'], []]"
+      ],
+      "options_en": [
+        "[['a', 'b'], ['a'], ['b'], []]",
+        "[[], ['b'], ['a'], ['a', 'b']]",
+        "[[], ['a'], ['b'], ['a', 'b']]",
+        "[['a', 'b'], ['b'], ['a'], []]"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Se explora primero la rama que incluye, así que la primera hoja es ['a', 'b'] y la última, tras deshacer todo, es []. La salida que empieza por [] corresponde al código original, que omite primero, y no a esta variante.",
+      "explanation_en": "The including branch is explored first, so the first leaf is ['a', 'b'] and the last one, after undoing everything, is []. The output starting with [] belongs to the original code, which leaves out first, not to this variant.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/all_subsequences.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "backtracking",
+        "orden",
+        "subsecuencias"
+      ]
+    },
+    {
+      "id": "q160803_010",
+      "skill_id": "sk160803",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Con una reina en la celda (0, 1) del tablero `[[0, 1, 0], [0, 0, 0], [0, 0, 0]]`, la llamada `is_safe(board, 1, 1)` devuelve el booleano ___.",
+      "question_en": "With a queen at cell (0, 1) of the board `[[0, 1, 0], [0, 0, 0], [0, 0, 0]]`, the call `is_safe(board, 1, 1)` returns the boolean ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False",
+      "correct_answer_en": "False",
+      "explanation_es": "La reina de (0, 1) está en la misma columna que (1, 1), así que no es seguro colocar otra ahí y la función devuelve False. Pensar que solo las diagonales importan llevaría a responder True.",
+      "explanation_en": "The queen at (0, 1) is in the same column as (1, 1), so placing another there is unsafe and the function returns False. Thinking only diagonals matter would lead to answering True.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/backtracking/n_queens.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "backtracking",
+        "is_safe",
+        "columna"
+      ]
+    }
+  ]
+}

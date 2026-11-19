@@ -1,0 +1,63 @@
+{
+ "lesson": "pl09",
+ "reviewer": "r2",
+ "defectos": [
+  {
+   "severidad": "major",
+   "bloque": "concepto",
+   "cita_leccion": "Para fijar los céntimos se usa el método quantize ... usa el del contexto, que por defecto es ROUND_HALF_EVEN ... precisión ... vale 28 por defecto",
+   "motivo": "quantize, ROUND_HALF_EVEN, ROUND_HALF_UP, la precisión por defecto de 28 y el cambio de modo de redondeo no aparecen en la fuente asignada; son el núcleo del ejemplo resuelto y del resumen.",
+   "evidencia": "Fuente pl09_fuente.rst: busqueda de 'quantize', 'ROUND_HALF', '28' y 'Counter' sin resultados. Solo trae round(Decimal('0.70')*Decimal('1.05'),2)=Decimal('0.74') y getcontext().prec = 36. Mi ejecucion confirma que los hechos son ciertos (prec 28, ROUND_HALF_EVEN, 2.205 -> 2.20/2.21), pero no estan respaldados por la fuente."
+  },
+  {
+   "severidad": "major",
+   "bloque": "concepto",
+   "cita_leccion": "El módulo collections ofrece Counter ... most_common(1) devuelve una lista con la pareja más frecuente",
+   "motivo": "Counter y most_common (columna vertebral del ejemplo y de las dos mini-preguntas) no estan en la fuente; esta solo cita collections.deque.",
+   "evidencia": "La fuente solo menciona 'The :mod:`collections` module provides a :class:`~collections.deque` object'. Counter('abracadabra')['a']==5 y most_common(1)==[('b',3)] son ciertos al ejecutarlos, pero sin respaldo en la fuente."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "errores",
+   "cita_leccion": "Cambiar getcontext().prec afecta a todas las divisiones posteriores del hilo",
+   "motivo": "Afirmacion no respaldada por la fuente (alcance 'del hilo') y engañosa por incompleta: la precision afecta a todas las operaciones aritmeticas, no solo a las divisiones.",
+   "evidencia": "La fuente solo muestra getcontext().prec = 36 seguido de una division, sin hablar de alcance."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "ejemplo",
+   "cita_leccion": "Este programa resuelve el escenario: cuenta las unidades de un pedido de cinco artículos ...",
+   "motivo": "El pedido elegido (3 cafes, te, tostada) no reproduce el fallo del escenario con float: con float el mismo ticket da las mismas lineas y el mismo total. El escenario/titulo prometen 'un ticket que no cuadra por un centimo' y el ejemplo no muestra ninguna diferencia respecto a float; solo se ve la diferencia con ROUND_HALF_EVEN, que el codigo no ejecuta.",
+   "evidencia": "Ejecucion: round(0.70*1.05*3,2)=2.21; round(0.55*1.05,2)=0.58; 0.55*1.05=0.5775000000000001; 1.20*1.05 -> 1.26. Mismo resultado que Decimal+HALF_UP. El fallo de float solo aparece con un cafe suelto (0.73 vs 0.74, en c1)."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "escenario",
+   "cita_leccion": "redondea la línea al céntimo, igual que haría una persona con calculadora",
+   "motivo": "El escenario no fija la regla de redondeo (mitades hacia arriba); el ejemplo la impone despues en el intro. Ademas habla de 'un solo cafe' pero la linea del ticket es por n unidades, lo que mezcla linea y unidad.",
+   "evidencia": "Escenario no contiene 'mitad'/'half up'; c2 usa ROUND_HALF_UP y linea = precio*IVA*n."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "ejemplo",
+   "cita_leccion": "La cadena formateada alinea el nombre y la cantidad al imprimir.",
+   "motivo": "Imprecision: f\"{producto:8}{n} x -> {linea}\" rellena solo el nombre a 8 caracteres; la cantidad se pega detras sin alinear.",
+   "evidencia": "Salida real: 'cafe    3 x -> 2.21' / 'te      1 x -> 0.58' / 'tostada 1 x -> 1.26'. Para 'tostada' (7 letras) el ancho 8 deja solo un espacio."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "mini_preguntas",
+   "cita_leccion": "ids: q010802005, q010802011",
+   "motivo": "Las dos mini-preguntas son Counter y la leccion contiene literalmente ambas respuestas (Counter('abracadabra')['a'] vale 5; [('b', 3)] para 'aabbbc'): es memoria de un ejemplo, redundante entre si, y ninguna comprueba el tema central (Decimal, redondeo, float).",
+   "evidencia": "Banco: q010802005 -> opcion 5 (correct_index 1); q010802011 -> [('b', 3)] (correct_index 2). Ambas ids existen y son correctas. El banco no tiene preguntas de decimal, asi que es limite del banco, pero conviene señalarlo."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "visual",
+   "cita_leccion": "reprlib | Mostrar contenedores grandes | repr abreviado; bisect | insort inserta en su posición",
+   "motivo": "La tabla incluye reprlib y bisect que el texto de la leccion no explica ni usa; la visual muestra mas de lo que el codigo/texto trata y no ilustra el flujo del ticket.",
+   "evidencia": "Texto concepto 3 menciona logging, deque, heapq, string.Template, pero no reprlib ni bisect (si estan en la fuente)."
+  }
+ ],
+ "veredicto": "Codigo y salidas verificados: los 6 codigos ejecutan en Python 3.13 con la salida esperada, pasos y totales (2.21, 0.58, 1.26, 4.05) correctos y ES/EN coherentes y nativos; sin copia >7 palabras. Defectos principales: dos majors de respaldo en la fuente (quantize/modos/prec 28 y Counter/most_common no estan en el fragmento) y un ejemplo que no demuestra el fallo de float del escenario. No hay blockers. Aceptable tras acotar o marcar el material externo a la fuente."
+}

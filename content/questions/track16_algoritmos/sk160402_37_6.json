@@ -1,0 +1,271 @@
+{
+  "questions": [
+    {
+      "id": "q160402_001",
+      "skill_id": "sk160402",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Se ordena con `counting_sort` la lista `[3, 7, 5, 7]`. ¿Cuántas posiciones tiene el arreglo de conteos que crea el código?",
+      "question_en": "`counting_sort` sorts the list `[3, 7, 5, 7]`. How many positions does the counting array created by the code have?",
+      "options_es": [
+        "4 posiciones, máximo menos mínimo",
+        "7 posiciones, igual al máximo",
+        "5 posiciones, una por cada valor",
+        "8 posiciones, una más que el máximo"
+      ],
+      "options_en": [
+        "4 positions, maximum minus minimum",
+        "7 positions, equal to the maximum",
+        "5 positions, one per value in range",
+        "8 positions, one more than the maximum"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Son 5: la longitud es `coll_max + 1 - coll_min`, es decir 7 + 1 - 3, y cubre cada valor entre 3 y 7. Restar solo máximo menos mínimo (4) olvida que ambos extremos cuentan.",
+      "explanation_en": "It is 5: the length is `coll_max + 1 - coll_min`, that is 7 + 1 - 3, covering every value from 3 to 7. Taking just maximum minus minimum (4) forgets that both ends count.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/counting_sort.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "counting",
+        "arrays"
+      ]
+    },
+    {
+      "id": "q160402_002",
+      "skill_id": "sk160402",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En `counting_sort`, tras el bucle que suma cada posición con su predecesora, ¿qué indica `counting_arr[i]`?",
+      "question_en": "In `counting_sort`, after the loop that adds each position to its predecessor, what does `counting_arr[i]` tell you?",
+      "options_es": [
+        "Cuántos elementos de la colección son menores o iguales que i",
+        "Cuántas veces aparece en la entrada el valor que corresponde a i",
+        "Cuántos elementos de la colección son mayores que ese valor i",
+        "En qué posición de entrada está el último valor igual a i"
+      ],
+      "options_en": [
+        "How many elements of the collection are less than or equal to i",
+        "How many times the value that corresponds to i appears in the input",
+        "How many elements of the collection are greater than that value i",
+        "At which input position the last value equal to i is found"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Tras acumular, cada casilla guarda cuántos elementos son menores o iguales; por eso sirve de posición final al colocar. Antes de acumular, en cambio, la casilla solo contaba las apariciones de ese valor.",
+      "explanation_en": "After accumulating, each slot holds how many elements are less than or equal, which is why it works as a final position when placing. Before accumulating, the slot only counted the occurrences of that value.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/counting_sort.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "counting",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "q160402_003",
+      "skill_id": "sk160402",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "El bucle final de `counting_sort` recorre la entrada desde el último elemento hasta el primero. ¿Qué garantiza eso para los valores iguales?",
+      "question_en": "The final loop of `counting_sort` walks the input from the last element to the first. What does that guarantee for equal values?",
+      "options_es": [
+        "Salen en el orden inverso al que tenían dentro de la entrada original",
+        "Conservan en la salida el mismo orden relativo que tenían en la entrada",
+        "Se funden en una sola casilla y los duplicados desaparecen del resultado",
+        "Quedan siempre delante de cualquier valor menor que ellos en la salida"
+      ],
+      "options_en": [
+        "They come out in the reverse of the order they had in the original input",
+        "They keep in the output the same relative order they had in the input",
+        "They merge into a single slot and duplicates vanish from the result",
+        "They always end up ahead of any smaller value in the output"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El comentario del código dice que se respeta el orden original, o sea que el ordenamiento es estable. Pensar que recorrer al revés invierte los iguales confunde el orden de lectura con el de colocación, que decrementa la posición.",
+      "explanation_en": "The code comment says the original order is respected, meaning the sort is stable. Thinking that walking backwards reverses equal values confuses reading order with placement order, which decrements the position.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/counting_sort.py",
+      "expected_time_ms": 50000,
+      "tags": [
+        "counting",
+        "stability"
+      ]
+    },
+    {
+      "id": "q160402_004",
+      "skill_id": "sk160402",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un lote de lecturas es `[-1, 2, 3]` y se pasa a `radix_sort`. ¿Qué ocurre?",
+      "question_en": "A batch of readings is `[-1, 2, 3]` and is passed to `radix_sort`. What happens?",
+      "options_es": [
+        "Devuelve [2, 3, -1], con los negativos al final",
+        "Devuelve [2, 3] y descarta en silencio el -1",
+        "Lanza ValueError al hallar un valor negativo",
+        "Devuelve [-1, 2, 3], que ya estaba ordenada"
+      ],
+      "options_en": [
+        "It returns [2, 3, -1], with negatives at the end",
+        "It returns [2, 3] and silently drops the -1",
+        "It raises ValueError due to the negative value",
+        "It returns [-1, 2, 3], which was already sorted"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La función comprueba si algún elemento es negativo y lanza ValueError antes de repartir en cubetas. Suponer que devuelve algo ordenado ignora esa validación, que el doctest de la función también muestra.",
+      "explanation_en": "The function checks whether any element is negative and raises ValueError before distributing into buckets. Assuming it returns something sorted ignores that validation, which the function's doctest also shows.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/radix_sort.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "radix",
+        "errors"
+      ]
+    },
+    {
+      "id": "q160402_005",
+      "skill_id": "sk160402",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En `counting_sort`, la función calcula `max` y `min` de la colección antes de comprobar si esta está vacía.",
+      "question_en": "In `counting_sort`, the function computes `max` and `min` of the collection before checking whether it is empty.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Primero comprueba `collection == []` y devuelve `[]`, y solo después calcula longitud, máximo y mínimo. Si el orden fuera el contrario, `max` fallaría con una lista vacía.",
+      "explanation_en": "False. It first checks `collection == []` and returns `[]`, and only then computes length, maximum and minimum. If the order were reversed, `max` would fail on an empty list.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/counting_sort.py",
+      "expected_time_ms": 22000,
+      "tags": [
+        "counting",
+        "edge-cases"
+      ]
+    },
+    {
+      "id": "q160402_006",
+      "skill_id": "sk160402",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este código coloca elementos como el último bucle de `counting_sort`. Rellena el hueco para que imprima `[1, 2, 3, 3]`.\n\n```python\nitems = [3, 1, 3, 2]\ncounts = [1, 2, 4]\nout = [0] * 4\nfor x in reversed(items):\n    out[counts[x - 1] - 1] = x\n    counts[x - 1] ___ 1\nprint(out)\n```",
+      "question_en": "This code places elements like the last loop of `counting_sort`. Fill in the blank so that it prints `[1, 2, 3, 3]`.\n\n```python\nitems = [3, 1, 3, 2]\ncounts = [1, 2, 4]\nout = [0] * 4\nfor x in reversed(items):\n    out[counts[x - 1] - 1] = x\n    counts[x - 1] ___ 1\nprint(out)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 3, 3]",
+      "correct_answer_en": "[1, 2, 3, 3]",
+      "explanation_es": "Tras colocar un elemento hay que restar 1 a su casilla (`-=`), para que el siguiente igual ocupe la posición anterior. Con `+=` el índice crecería y el segundo 3 se saldría del arreglo.",
+      "explanation_en": "After placing an element you must subtract 1 from its slot (`-=`), so the next equal one takes the previous position. With `+=` the index would grow and the second 3 would fall outside the array.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/counting_sort.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "counting",
+        "placement"
+      ]
+    },
+    {
+      "id": "q160402_007",
+      "skill_id": "sk160402",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este bucle avanza al siguiente dígito como lo hace `radix_sort` con `placement`. Rellena el hueco para que imprima `[1, 10, 100]`.\n\n```python\nplacement = 1\nsteps = []\nwhile placement <= 250:\n    steps.append(placement)\n    placement ___ 10\nprint(steps)\n```",
+      "question_en": "This loop moves to the next digit the way `radix_sort` does with `placement`. Fill in the blank so that it prints `[1, 10, 100]`.\n\n```python\nplacement = 1\nsteps = []\nwhile placement <= 250:\n    steps.append(placement)\n    placement ___ 10\nprint(steps)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 10, 100]",
+      "correct_answer_en": "[1, 10, 100]",
+      "explanation_es": "Multiplicar (`*=`) pasa de unidades a decenas y centenas, que es lo que hace `placement *= RADIX`. Con `+=` el valor avanzaría de 10 en 10 y no aislaría un dígito por pasada.",
+      "explanation_en": "Multiplying (`*=`) goes from units to tens and hundreds, which is what `placement *= RADIX` does. With `+=` the value would advance by 10 and would not isolate one digit per pass.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/radix_sort.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "radix",
+        "placement"
+      ]
+    },
+    {
+      "id": "q160402_008",
+      "skill_id": "sk160402",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Aquí se reparten los números en cubetas por el dígito de las decenas (`placement = 10`) como en `radix_sort`. Rellena el hueco para que imprima `[2] [170, 75]`.\n\n```python\nnums = [170, 45, 75, 90, 2, 24]\nplacement = 10\nbuckets = [[] for _ in range(10)]\nfor n in nums:\n    buckets[int((n / placement) % ___)].append(n)\nprint(buckets[0], buckets[7])\n```",
+      "question_en": "Here the numbers are distributed into buckets by the tens digit (`placement = 10`) as in `radix_sort`. Fill in the blank so that it prints `[2] [170, 75]`.\n\n```python\nnums = [170, 45, 75, 90, 2, 24]\nplacement = 10\nbuckets = [[] for _ in range(10)]\nfor n in nums:\n    buckets[int((n / placement) % ___)].append(n)\nprint(buckets[0], buckets[7])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[2] [170, 75]",
+      "correct_answer_en": "[2] [170, 75]",
+      "explanation_es": "El módulo debe coincidir con el número de cubetas, 10, para que el índice caiga entre 0 y 9. Con otro valor, 170 y 75 no compartirían la cubeta 7.",
+      "explanation_en": "The modulus must match the number of buckets, 10, so the index falls between 0 and 9. With another value, 170 and 75 would not share bucket 7.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/radix_sort.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "radix",
+        "buckets"
+      ]
+    },
+    {
+      "id": "q160402_009",
+      "skill_id": "sk160402",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código, que reparte por el último dígito como el primer paso de un radix sort?\n\n```python\nnums = [31, 12, 22, 11]\nbuckets = [[] for _ in range(10)]\nfor n in nums:\n    buckets[n % 10].append(n)\nout = [n for b in buckets for n in b]\nprint(out)\n```",
+      "question_en": "What does this code print? It distributes by the last digit like the first pass of a radix sort.\n\n```python\nnums = [31, 12, 22, 11]\nbuckets = [[] for _ in range(10)]\nfor n in nums:\n    buckets[n % 10].append(n)\nout = [n for b in buckets for n in b]\nprint(out)\n```",
+      "options_es": [
+        "[12, 22, 31, 11]",
+        "[31, 11, 12, 22]",
+        "[31, 22, 12, 11]",
+        "[11, 12, 22, 31]"
+      ],
+      "options_en": [
+        "[12, 22, 31, 11]",
+        "[31, 11, 12, 22]",
+        "[31, 22, 12, 11]",
+        "[11, 12, 22, 31]"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Va primero la cubeta 1 con [31, 11] y luego la 2 con [12, 22], cada una en su orden de llegada. Una sola pasada por el último dígito no deja la lista totalmente ordenada, como sugeriría [11, 12, 22, 31].",
+      "explanation_en": "Bucket 1 comes first with [31, 11] and then bucket 2 with [12, 22], each in arrival order. A single pass on the last digit does not leave the list fully sorted, as [11, 12, 22, 31] would suggest.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/radix_sort.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "radix",
+        "buckets",
+        "stability"
+      ]
+    },
+    {
+      "id": "q160402_010",
+      "skill_id": "sk160402",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En `radix_sort`, el bucle de dígitos continúa mientras `placement <= ___(list_of_ints)`, es decir, hasta cubrir el elemento mayor. ¿Qué función completa el hueco?",
+      "question_en": "In `radix_sort`, the digit loop continues while `placement <= ___(list_of_ints)`, that is, until the largest element is covered. Which function fills the blank?",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "max",
+      "correct_answer_en": "max",
+      "explanation_es": "Se usa `max`: la última pasada es la del dígito más alto del mayor número, y más allá todos los dígitos serían cero. Con `min` el bucle pararía antes de ordenar los dígitos altos.",
+      "explanation_en": "It is `max`: the last pass is for the highest digit of the largest number, and beyond that all digits would be zero. With `min` the loop would stop before sorting the high digits.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/sorts/radix_sort.py",
+      "expected_time_ms": 35000,
+      "tags": [
+        "radix",
+        "loops"
+      ]
+    }
+  ]
+}

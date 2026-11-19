@@ -1,0 +1,676 @@
+{
+  "questions": [
+    {
+      "id": "q070801ex001",
+      "skill_id": "sk070801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `3584`.\n\n```python\nd_out, d_in, r = 64, 64, 4\nfull = d_out * d_in\nlora = ___\nprint(full - lora)\n```",
+      "question_en": "Fill in the blank so the program prints `3584`.\n\n```python\nd_out, d_in, r = 64, 64, 4\nfull = d_out * d_in\nlora = ___\nprint(full - lora)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3584",
+      "correct_answer_en": "3584",
+      "explanation_es": "La matriz A tiene forma (r, in) y B tiene forma (out, r), así que el adaptador entrena r·in + out·r = r·(out + in) valores: 4·128 = 512. La matriz completa tiene 4096, y la diferencia es 3584.",
+      "explanation_en": "Matrix A has shape (r, in) and B has shape (out, r), so the adapter trains r·in + out·r = r·(out + in) values: 4·128 = 512. The full matrix holds 4096, and the difference is 3584.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070801ex002",
+      "skill_id": "sk070801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `0.0`, es decir, que la actualización inicial del adaptador no cambie el modelo.\n\n```python\nr, d_in, d_out = 2, 3, 3\nA = [[0.5, -1.0, 2.0], [1.5, 0.0, -0.5]]\nB = [[___] * r for _ in range(d_out)]\ns = 2.0\ndelta = [[s * sum(B[i][k] * A[k][j] for k in range(r)) for j in range(d_in)] for i in range(d_out)]\nprint(sum(abs(v) for row in delta for v in row))\n```",
+      "question_en": "Fill in the blank so the program prints `0.0`, meaning the adapter starts out without changing the model.\n\n```python\nr, d_in, d_out = 2, 3, 3\nA = [[0.5, -1.0, 2.0], [1.5, 0.0, -0.5]]\nB = [[___] * r for _ in range(d_out)]\ns = 2.0\ndelta = [[s * sum(B[i][k] * A[k][j] for k in range(r)) for j in range(d_in)] for i in range(d_out)]\nprint(sum(abs(v) for row in delta for v in row))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0.0",
+      "correct_answer_en": "0.0",
+      "explanation_es": "En la inicialización por defecto, B parte de ceros, así que el producto B·A es una matriz nula y el adaptador no altera la salida del modelo base al empezar. Con cualquier otro valor la suma no sería 0.0.",
+      "explanation_en": "With the default initialization, B starts as zeros, so the product B·A is a zero matrix and the adapter leaves the base model output untouched at the start. Any other value would make the sum differ from 0.0.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070801ex003",
+      "skill_id": "sk070801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la lista de capas que leen los dos rangos.\n\n```python\nlayers = [0, 1, 2, 3, 4]\nspec = [[0, 4], [2, 5]]\nout = []\nfor a, b in spec:\n    out += layers[___]\nprint(out)\n```",
+      "question_en": "Fill in the blank so the program prints the list of layers that the two ranges read.\n\n```python\nlayers = [0, 1, 2, 3, 4]\nspec = [[0, 4], [2, 5]]\nout = []\nfor a, b in spec:\n    out += layers[___]\nprint(out)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[0, 1, 2, 3, 2, 3, 4]",
+      "correct_answer_en": "[0, 1, 2, 3, 2, 3, 4]",
+      "explanation_es": "Cada par se interpreta como inicio incluido y fin excluido, igual que un corte de lista `layers[a:b]`. Los cortes [0:4] y [2:5] se apilan y repiten las capas 2 y 3.",
+      "explanation_en": "Each pair reads as an inclusive start and an exclusive end, just like the list slice `layers[a:b]`. The slices [0:4] and [2:5] are stacked, so layers 2 and 3 appear twice.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q070801_001",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué varias tareas distintas pueden compartir un mismo modelo preentrenado cuando se ajustan con LoRA?",
+      "question_en": "Why can several different tasks share a single pretrained model when they are tuned with LoRA?",
+      "options_es": [
+        "Cada adaptador sustituye por completo los bloques de atención, así que el modelo base solo aporta embeddings",
+        "Los pesos base se reescriben en cada tarea, así que cada adaptador guarda copias completas de las capas",
+        "Los pesos base permanecen congelados, así que cada tarea solo añade su propio par pequeño de matrices nuevas",
+        "Los adaptadores se promedian con los pesos base tras cada tarea, así que todas comparten un solo ajuste final"
+      ],
+      "options_en": [
+        "Each adapter fully replaces the attention blocks, so the base model only contributes embeddings",
+        "The base weights are rewritten per task, so each adapter stores full copies of the layers",
+        "The base weights stay frozen, so each task just adds its own small pair of new low-rank matrices",
+        "Adapters are averaged into the base weights after each task, so all tasks share one single update"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Como los pesos preentrenados no se modifican, se pueden conservar muchos adaptadores ligeros y portables, uno por tarea, sobre la misma base.",
+      "explanation_en": "Because the pretrained weights are never modified, you can keep many lightweight, portable adapters, one per task, on top of the same base.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_002",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "En una configuración LoRA, ¿qué indica `modules_to_save`?",
+      "question_en": "In a LoRA configuration, what does `modules_to_save` specify?",
+      "options_es": [
+        "Los adaptadores que quedan en memoria tras fusionar para poder deshacer la fusión más adelante",
+        "Las capas que reciben las matrices de actualización, elegidas por nombre dentro del modelo base",
+        "Los módulos que se congelan y se excluyen del punto de control guardado al terminar el entrenamiento",
+        "Módulos ajenos a las capas LoRA, como una cabeza clasificadora, que también se entrenan y guardan"
+      ],
+      "options_en": [
+        "The adapters kept in memory after merging so the merge can be undone at a later point",
+        "The layers that receive the update matrices, chosen by name from inside the base model",
+        "The modules that get frozen and left out of the checkpoint saved when training finishes",
+        "Modules beyond the LoRA layers, like a classifier head, that are trained and saved too"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Es el complemento de `target_modules`: no define dónde van los adaptadores, sino qué otros módulos completos se entrenan y se guardan junto a ellos.",
+      "explanation_en": "It complements `target_modules`: it does not say where adapters go, but which other whole modules get trained and saved alongside them.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_003",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "¿Cuándo se usa `init_lora_weights=False` y qué efecto tiene?",
+      "question_en": "When is `init_lora_weights=False` meant to be used, and what does it do?",
+      "options_es": [
+        "Como ajuste habitual de entrenamiento; el adaptador arranca como identidad y converge con más rapidez",
+        "Solo para depurar o probar; el adaptador arranca con un efecto que no es identidad sobre la salida",
+        "Para fusionar en producción; deja ambas matrices en cero para evitar errores de redondeo al sumar",
+        "Solo con modelos cuantizados; desactiva el adaptador para que la salida base quede exactamente igual"
+      ],
+      "options_en": [
+        "As the usual training setting; the adapter starts as an identity and converges more quickly",
+        "Strictly for debugging or testing; the adapter begins with a non-identity effect on the output",
+        "For production merging; it leaves both matrices at zero to avoid rounding errors when adding",
+        "Only with quantized models; it disables the adapter so the base output remains exactly the same"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La documentación lo reserva para depuración y pruebas: los pesos se inicializan de modo que el adaptador ya modifica la salida desde el primer paso.",
+      "explanation_en": "The documentation reserves it for debugging and tests: the weights are set so the adapter already changes the output from the very first step.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_004",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué consigue `target_modules=\"all-linear\"` en la configuración de LoRA?",
+      "question_en": "What does `target_modules=\"all-linear\"` achieve in a LoRA configuration?",
+      "options_es": [
+        "Entrena solo la última capa lineal de clasificación y congela el resto de capas lineales",
+        "Convierte las capas lineales a una forma cuantizada antes de acoplar los adaptadores al modelo",
+        "Limita los adaptadores a las capas de consulta y valor de cada bloque de atención del modelo",
+        "Coloca adaptadores en todas las capas lineales del transformador sin nombrar módulos sueltos"
+      ],
+      "options_en": [
+        "It trains only the final linear classification layer and freezes all the other linear layers",
+        "It converts the linear layers to a quantized form before the adapters are attached to the model",
+        "It limits the adapters to the query and value projections inside every attention block",
+        "It places adapters on every linear layer of the transformer, with no module names needed"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Es el estilo de QLoRA: en vez de enumerar módulos, que cambian según el modelo, se apunta a todas las capas lineales con un solo valor.",
+      "explanation_en": "This is the QLoRA style: rather than listing modules, which differ between models, one value targets every linear layer.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_005",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "Una configuración usa `r=8` y `rank_pattern={\"^foo\": 42}`. ¿Qué rango reciben las capas LoRA que no coinciden con el patrón?",
+      "question_en": "A configuration uses `r=8` and `rank_pattern={\"^foo\": 42}`. What rank do LoRA layers that do not match the pattern receive?",
+      "options_es": [
+        "Quedan sin adaptador y se mantienen intactas en el modelo base",
+        "Heredan el rango de la capa coincidente más cercana en la jerarquía",
+        "Reciben también 42, porque el patrón se extiende a todo el modelo",
+        "Usan el valor general de la configuración, es decir, un rango de 8"
+      ],
+      "options_en": [
+        "They get no adapter and stay untouched inside the base model",
+        "They inherit the rank of the closest matching layer in the hierarchy",
+        "They also receive 42, because the pattern extends across the whole model",
+        "They use the general value from the configuration, which is 8"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El patrón solo sobrescribe las capas cuyo nombre coincide; las demás capas con LoRA conservan `r` y `lora_alpha` de la configuración.",
+      "explanation_en": "The pattern only overrides layers whose name matches; every other LoRA layer keeps the `r` and `lora_alpha` from the configuration.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_006",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "Un equipo quiere poder volver más tarde al modelo base sin adaptador tras fusionar. ¿Qué llamada encaja?",
+      "question_en": "A team wants to be able to return to the plain base model after merging. Which call fits?",
+      "options_es": [
+        "`merge_and_unload`, que mantiene el adaptador en memoria para quitarlo más adelante",
+        "`merge_adapter`, que conserva el adaptador para revertir luego con `unmerge_adapter`",
+        "`add_weighted_adapter`, que guarda una copia de seguridad de los pesos base originales",
+        "`unmerge_adapter`, que debe ejecutarse antes para preparar los pesos base de la fusión"
+      ],
+      "options_en": [
+        "`merge_and_unload`, which keeps the adapter in memory so it can be removed at a later point",
+        "`merge_adapter`, which keeps the adapter weights so `unmerge_adapter` can revert it",
+        "`add_weighted_adapter`, which stores a backup copy of the original base weights",
+        "`unmerge_adapter`, which has to run first to prepare the base weights for the merge"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`merge_and_unload` descarta los pesos del adaptador y devuelve un modelo independiente; `merge_adapter` los conserva y admite `unmerge_adapter`.",
+      "explanation_en": "`merge_and_unload` discards the adapter weights and returns a standalone model; `merge_adapter` keeps them and allows `unmerge_adapter`.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070801_007",
+      "skill_id": "sk070801",
+      "type": "multiple_choice",
+      "question_es": "Las capas `Conv1D` de la biblioteca guardan sus pesos como `(in_features, out_features)`. ¿Qué ajuste necesita LoRA con ellas?",
+      "question_en": "The library `Conv1D` layers store weights as `(in_features, out_features)`. What setting does LoRA need for them?",
+      "options_es": [
+        "`fan_in_fan_out=False`, porque el orden es el mismo que en `nn.Linear`",
+        "`fan_in_fan_out=True`, para respetar el orden de almacenamiento invertido",
+        "`bias=\"all\"`, para que parámetros extra absorban la forma traspuesta",
+        "`init_lora_weights=False`, para que el orden se detecte al cargar el modelo"
+      ],
+      "options_en": [
+        "`fan_in_fan_out=False`, because the order is the same as in `nn.Linear`",
+        "`fan_in_fan_out=True`, to respect the reversed weight storage order",
+        "`bias=\"all\"`, so extra parameters absorb the transposed shape",
+        "`init_lora_weights=False`, so the order is detected when the model loads"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Esas capas guardan la matriz traspuesta respecto a `nn.Linear`; activar `fan_in_fan_out` le indica a PEFT cómo interpretarla.",
+      "explanation_en": "Those layers store the matrix transposed relative to `nn.Linear`; enabling `fan_in_fan_out` tells PEFT how to read it.",
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+    },
+    {
+      "id": "q070802_001",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "Al abordar una tarea con un modelo de lenguaje generativo, ¿qué conviene hacer primero según la guía de métodos PEFT?",
+      "question_en": "When approaching a task with a generative language model, what does the PEFT methods guide suggest doing first?",
+      "options_es": [
+        "Ajustar todos los pesos con un conjunto de datos propio de la tarea",
+        "Entrenar adaptadores de bajo rango en todas las capas lineales",
+        "Comprobar con ejemplos en el prompt si el modelo ya sabe hacerlo",
+        "Recortar el vocabulario del tokenizador para entrenar más rápido"
+      ],
+      "options_en": [
+        "Tune all the weights on a dataset built for the task at hand",
+        "Train low-rank adapters on every linear layer of the model",
+        "Try a few prompt examples to check if it already copes well",
+        "Shrink the tokenizer vocabulary so training runs more quickly"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El primer paso es probar prompting con ejemplos: si el modelo ya resuelve la tarea, no hace falta entrenar pesos y, como mucho, se aprende un prompt. Los adaptadores y el ajuste completo vienen después si el prompt no basta.",
+      "explanation_en": "The first step is to try prompting with examples: if the model already solves the task, there is no need to train weights, and at most you learn a prompt. Adapters and full tuning come later if prompting is not enough.",
+      "source": "Parameter efficient fine-tuning methods — https://huggingface.co/docs/peft/methods/overview"
+    },
+    {
+      "id": "q070802_002",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Cuál es la principal desventaja de los prompts blandos (soft prompts) frente a los prompts escritos a mano?",
+      "question_en": "What is the main downside of soft prompts compared with handwritten prompts?",
+      "options_es": [
+        "Solo funcionan si el modelo base se reentrena desde cero antes",
+        "Obligan a guardar una copia completa del modelo por cada tarea nueva",
+        "Exigen redactar cada token a mano con muchísimo esfuerzo humano",
+        "No son legibles, pues sus tokens virtuales no son palabras reales"
+      ],
+      "options_en": [
+        "They only work if the base model is first retrained completely from scratch",
+        "They force you to store a complete copy of the model for each separate task",
+        "They require writing every token by hand with great human effort",
+        "They cannot be read as text, as their virtual tokens match no real words"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los prompts blandos son tensores aprendidos, no texto: sus tokens virtuales no se corresponden con embeddings de palabras reales, así que una persona no puede interpretarlos. El esfuerzo manual es la desventaja de los prompts duros.",
+      "explanation_en": "Soft prompts are learned tensors, not text: their virtual tokens do not correspond to embeddings of real words, so a person cannot interpret them. The manual effort is the downside of hard prompts.",
+      "source": "Parameter efficient fine-tuning methods — https://huggingface.co/docs/peft/methods/overview"
+    },
+    {
+      "id": "q070802_003",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "En prompt tuning, ¿qué fija el número de parámetros entrenables de la configuración?",
+      "question_en": "In prompt tuning, what fixes the number of trainable parameters in the setup?",
+      "options_es": [
+        "La longitud máxima de las respuestas que el modelo llega a generar",
+        "El tamaño del conjunto de ejemplos etiquetados disponible",
+        "La cantidad de tokens virtuales añadidos a la entrada del modelo",
+        "La cantidad de capas del modelo base que se descongelan"
+      ],
+      "options_en": [
+        "The maximum length of the answers the model ends up generating",
+        "The size of the labeled example set you have available",
+        "The number of virtual tokens added to the model input",
+        "The number of base-model layers that get unfrozen"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los parámetros entrenables son los vectores de los tokens virtuales, así que su número define el tamaño del prompt aprendido. El modelo base sigue congelado y los datos no cambian el recuento.",
+      "explanation_en": "The trainable parameters are the virtual-token vectors, so their number sets the size of the learned prompt. The base model stays frozen and the data does not change the count.",
+      "source": "Prompt tuning — https://huggingface.co/docs/peft/package_reference/prompt_tuning"
+    },
+    {
+      "id": "q070802_004",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué caracteriza a un método de ajuste por capas (layer tuning) como LayerNorm Tuning?",
+      "question_en": "What characterizes a layer-tuning method such as LayerNorm Tuning?",
+      "options_es": [
+        "Entrena solo un tipo concreto de capa, sin añadir matrices nuevas",
+        "Inserta vectores entrenables al principio de la entrada del modelo",
+        "Descompone cada matriz de pesos en dos factores de rango bajo",
+        "Reescribe a mano el texto del prompt para cada tarea nueva"
+      ],
+      "options_en": [
+        "It trains just one specific kind of layer, adding no new matrices",
+        "It inserts trainable vectors at the very start of the model input",
+        "It splits every weight matrix into two factors of low rank",
+        "It rewrites the prompt text by hand for each new task you face"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El ajuste por capas apunta a un único tipo de capa o aspecto de una capa, por ejemplo solo las capas de normalización. Los vectores en la entrada son prompts, y la descomposición de bajo rango es un adaptador.",
+      "explanation_en": "Layer tuning targets a single type of layer or aspect of a layer, for example only the normalization layers. Vectors on the input are prompts, and low-rank decomposition belongs to adapters.",
+      "source": "Parameter efficient fine-tuning methods — https://huggingface.co/docs/peft/methods/overview"
+    },
+    {
+      "id": "q070802_005",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué distingue a prefix tuning de prompt tuning?",
+      "question_en": "What sets prefix tuning apart from prompt tuning?",
+      "options_es": [
+        "Usa texto escrito a mano, mientras que prompt tuning aprende vectores virtuales",
+        "Coloca sus parámetros solo en los embeddings de entrada, no en cada capa del modelo",
+        "Coloca sus parámetros en cada capa del modelo, no solo en los embeddings de entrada",
+        "Descongela todo el modelo, mientras que prompt tuning mantiene los pesos fijos"
+      ],
+      "options_en": [
+        "It uses handwritten text, whereas prompt tuning learns virtual vectors instead",
+        "It places its parameters only in the input embeddings, not in every layer",
+        "It places its parameters in every layer, not just in the input embeddings",
+        "It unfreezes the entire model, whereas prompt tuning keeps the weights fixed"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Ambos aprenden vectores virtuales con el modelo congelado, pero prefix tuning los inserta en todas las capas y prompt tuning solo en la entrada.",
+      "explanation_en": "Both learn virtual vectors with the model frozen, but prefix tuning inserts them in all layers while prompt tuning adds them only at the input.",
+      "source": "Prefix tuning — https://huggingface.co/docs/peft/package_reference/prefix_tuning"
+    },
+    {
+      "id": "q070802_006",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "Si se aplica prefix tuning de PEFT a un modelo codificador-decodificador (seq2seq), ¿qué ocurre?",
+      "question_en": "If PEFT prefix tuning is applied to an encoder-decoder (seq2seq) model, what happens?",
+      "options_es": [
+        "El prefijo solo se aplica al decodificador y el rendimiento puede ser menor",
+        "El prefijo solo se aplica al codificador, donde el modelo lee la entrada",
+        "El método se rechaza con un error, pues solo admite modelos de una sola pila",
+        "El prefijo se reparte por igual entre codificador y decodificador y mejora"
+      ],
+      "options_en": [
+        "The prefix goes only to the decoder, so results may be weaker",
+        "The prefix goes only to the encoder, where the input is read",
+        "The method is rejected with an error, as it supports one-stack models only",
+        "The prefix is split evenly between encoder and decoder, so it improves"
+      ],
+      "correct_index": 0,
+      "explanation_es": "En estos modelos el prefijo se aplica solo al decodificador, lo que no coincide con el artículo original; se puede entrenar, pero conviene valorar otros métodos PEFT.",
+      "explanation_en": "In these models the prefix is applied only to the decoder, which differs from the original paper; it can be trained, but other PEFT methods are worth considering.",
+      "source": "Prefix tuning — https://huggingface.co/docs/peft/package_reference/prefix_tuning"
+    },
+    {
+      "id": "q070802_007",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja tiene inicializar a cero los vectores de un prefijo en prefix tuning?",
+      "question_en": "What advantage does initializing the prefix vectors to zero give in prefix tuning?",
+      "options_es": [
+        "Los prefijos influyen poco al inicio y el entrenamiento varía menos",
+        "Se evita tener que congelar el modelo base al entrenar el adaptador",
+        "Se vuelve innecesario decidir cuántos tokens virtuales se aprenden",
+        "Los prefijos ya contienen el contexto de la tarea desde el primer paso"
+      ],
+      "options_en": [
+        "Prefixes have little influence at first, so training varies less",
+        "You avoid having to freeze the base model while training the adapter",
+        "Deciding how many virtual tokens to learn becomes unnecessary now",
+        "Prefixes already hold the task context from the very first step"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un prefijo casi neutro apenas desplaza el modelo al empezar, lo que reduce la varianza del entrenamiento. No aporta contexto de tarea ni sustituye otras decisiones.",
+      "explanation_en": "A near-neutral prefix barely shifts the model at the start, which lowers training variance. It supplies no task context and does not replace other choices.",
+      "source": "Prefix tuning — https://huggingface.co/docs/peft/package_reference/prefix_tuning"
+    },
+    {
+      "id": "q070802_008",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué parámetros entrena IA3 mientras el resto del modelo permanece congelado?",
+      "question_en": "Which parameters does IA3 train while the rest of the model stays frozen?",
+      "options_es": [
+        "Pares de matrices de rango bajo que se suman a cada capa lineal",
+        "Solo los parámetros de las capas de normalización de cada bloque entero",
+        "Vectores que reescalan claves, valores y la activación feed-forward",
+        "Tokens virtuales concatenados con los embeddings de la entrada"
+      ],
+      "options_en": [
+        "Pairs of low-rank matrices added on top of each linear layer",
+        "Just the parameters of the normalization layers in every single block",
+        "Vectors that rescale keys, values and the feed-forward activation",
+        "Virtual tokens concatenated with the embeddings of the model input"
+      ],
+      "correct_index": 2,
+      "explanation_es": "IA3 aprende tres vectores que escalan claves, valores y la activación feed-forward. Las matrices de rango bajo son LoRA, los tokens virtuales son prompts y las capas de normalización son layer tuning.",
+      "explanation_en": "IA3 learns three vectors that scale keys, values and the feed-forward activation. Low-rank matrices are LoRA, virtual tokens are prompts and normalization layers are layer tuning.",
+      "source": "IA3 — https://huggingface.co/docs/peft/package_reference/ia3"
+    },
+    {
+      "id": "q070802_009",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué IA3 no añade latencia al hacer inferencia?",
+      "question_en": "Why does IA3 add no latency at inference time?",
+      "options_es": [
+        "Sus pesos se pueden fusionar con los del modelo base, así que no hay pasos extra",
+        "Cuantiza el modelo base a menos bits cuando se carga el adaptador",
+        "Solo está activo durante el entrenamiento y se descarta del modelo antes de inferir",
+        "Sustituye la atención por una operación más barata en cada bloque del modelo"
+      ],
+      "options_en": [
+        "Its weights can be merged into the base model's, so there are no extra steps",
+        "It quantizes the base model to fewer bits when the adapter is loaded",
+        "It is active only during training and is dropped from the model before inference",
+        "It swaps attention for a cheaper operation inside every block of the model"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Al fusionar los pesos del adaptador con los del modelo base, la inferencia usa las mismas operaciones que el modelo original. Descartar el adaptador haría perder el ajuste.",
+      "explanation_en": "Merging the adapter weights into the base model makes inference use the same operations as the original model. Dropping the adapter would lose the tuning.",
+      "source": "IA3 — https://huggingface.co/docs/peft/package_reference/ia3"
+    },
+    {
+      "id": "q070802_010",
+      "skill_id": "sk070802",
+      "type": "multiple_choice",
+      "question_es": "En una `IA3Config`, ¿para qué sirve el parámetro `feedforward_modules`?",
+      "question_en": "In an `IA3Config`, what is the `feedforward_modules` parameter for?",
+      "options_es": [
+        "Marca esos módulos como congelados para que no reciban gradientes",
+        "Indica cuáles de los módulos objetivo son capas feed-forward",
+        "Ordena fusionar esos módulos con el modelo base al terminar",
+        "Fija cuántos vectores aprendidos se crean en cada módulo objetivo"
+      ],
+      "options_en": [
+        "It marks those modules as frozen so that they receive no gradients",
+        "It tells IA3 which of the target modules are feed-forward layers",
+        "It orders those modules to be merged into the base model afterwards",
+        "It sets how many learned vectors are created per target module"
+      ],
+      "correct_index": 1,
+      "explanation_es": "IA3 escala distinto las capas feed-forward (sobre su entrada) y las de clave y valor (sobre su salida), por lo que necesita saber cuáles son feed-forward.",
+      "explanation_en": "IA3 scales feed-forward layers differently from key and value layers, so it needs to know which target modules are feed-forward.",
+      "source": "IA3 — https://huggingface.co/docs/peft/package_reference/ia3"
+    },
+    {
+      "id": "q070803_001",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "En el método TIES para fusionar modelos, ¿qué hace el último paso?",
+      "question_en": "In the TIES method for merging models, what does the final step do?",
+      "options_es": [
+        "Entrena el modelo combinado un poco más con datos de las tareas",
+        "Promedia solo los parámetros cuyo signo coincide con el agregado",
+        "Promedia todos los parámetros de los modelos sin mirar su signo",
+        "Descarta al azar parte de los parámetros y reescala los restantes"
+      ],
+      "options_en": [
+        "Trains the combined model a bit further on data from all the tasks",
+        "Averages only the parameters whose sign matches the aggregate sign",
+        "Averages every parameter across the models without checking its sign",
+        "Randomly discards some parameters and rescales the remaining ones"
+      ],
+      "correct_index": 1,
+      "explanation_es": "TIES recorta parámetros redundantes, resuelve los conflictos de signo en un vector agregado y, al final, promedia únicamente los valores que concuerdan con ese signo. El descarte aleatorio con reescalado es DARE.",
+      "explanation_en": "TIES trims redundant parameters, resolves sign conflicts into an aggregate vector, and finally averages only the values that agree with that sign. Random dropping with rescaling is DARE.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_002",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace DARE para preparar la fusión de varios modelos?",
+      "question_en": "What does DARE do to prepare several models for merging?",
+      "options_es": [
+        "Elimina parámetros al azar según una tasa y reescala el resto",
+        "Resuelve los signos en conflicto con un vector de consenso único",
+        "Reentrena cada modelo con un conjunto de datos de las tareas",
+        "Cuantiza los pesos a menos bits para que quepan en memoria"
+      ],
+      "options_en": [
+        "Removes parameters at random by a rate and rescales the others",
+        "Settles conflicting signs by building a single consensus vector",
+        "Retrains each model on a joint dataset covering all the tasks",
+        "Quantizes the weights to fewer bits so that they fit in memory"
+      ],
+      "correct_index": 0,
+      "explanation_es": "DARE (Drop And REscale) suprime parámetros aleatoriamente y reescala el resto, lo que reduce los parámetros redundantes que podrían interferir entre modelos.",
+      "explanation_en": "DARE (Drop And REscale) removes parameters randomly and rescales the rest, which cuts down redundant parameters that could interfere across models.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_003",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja tiene la fusión de modelos frente a entrenar un modelo multitarea?",
+      "question_en": "What advantage does model merging have over training a multitask model?",
+      "options_es": [
+        "Garantiza que el modelo resultante aprenda información totalmente nueva",
+        "Elimina la necesidad de haber entrenado antes cada modelo individual",
+        "Reduce a la mitad el tamaño de cada modelo antes de combinarlo",
+        "Combina las capacidades de varios modelos sin entrenamiento adicional"
+      ],
+      "options_en": [
+        "It guarantees the resulting model learns entirely new information",
+        "It removes the need to have trained each single model beforehand",
+        "It halves the size of every model before they are combined",
+        "It merges the abilities of several models with no extra training"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El aprendizaje multitarea es caro y exige diseñar un conjunto de datos difícil; fusionar parte de modelos ya entrenados y no requiere entrenar de nuevo.",
+      "explanation_en": "Multitask learning is expensive and needs a hard-to-design dataset; merging starts from already trained models and needs no further training.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_004",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "Al fusionar con TIES modelos completamente entrenados, ¿qué riesgo plantean los tokens especiales añadidos a la capa de embeddings?",
+      "question_en": "When merging fully trained models with TIES, what risk do special tokens added to the embedding layer pose?",
+      "options_es": [
+        "Varios modelos pueden poner tokens distintos en la misma posición",
+        "Cada token especial duplica el número de adaptadores por cargar",
+        "Los tokens especiales invierten el signo de los pesos del adaptador",
+        "Los tokens especiales hacen que la fusión omita la capa de embeddings"
+      ],
+      "options_en": [
+        "Several models may put different tokens at one index and mix them",
+        "Each special token doubles the number of adapters to be loaded",
+        "Special tokens flip the sign of every single weight in the adapter",
+        "Special tokens make the merge skip the embedding layer altogether"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si dos modelos añadieron su token especial en el mismo índice, la fusión los combinaría. Se evita con `resize_token_embeddings`. Con adaptadores LoRA de la misma base no ocurre.",
+      "explanation_en": "If two models added their own special token at the same index, the merge would combine them. `resize_token_embeddings` avoids this. It does not arise with LoRA adapters from the same base.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_005",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "Al combinar adaptadores LoRA con TIES mediante `add_weighted_adapter`, ¿qué valor inicial de los pesos se sugiere?",
+      "question_en": "When combining LoRA adapters with TIES through `add_weighted_adapter`, which starting value for the weights is suggested?",
+      "options_es": [
+        "Un solo peso en 1.0 y el resto fijados en 0.1 cada uno",
+        "Todos los pesos en 1.0, subiendo algunos según haga falta",
+        "Todos los pesos en 0.0, aumentándolos de forma gradual",
+        "Todos los pesos en 0.5, para promediar a la mitad cada uno"
+      ],
+      "options_en": [
+        "A single weight at 1.0 with all the others fixed at 0.1",
+        "Every weight at 1.0, raising some of them if needed",
+        "Every weight at 0.0, raising them little by little",
+        "Every weight at 0.5, so the result is averaged in half"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Valores mayores que 1.0 suelen dar mejores resultados porque conservan la escala correcta; un buen punto de partida es dejar todos en 1.0.",
+      "explanation_en": "Values above 1.0 tend to give better results because they keep the right scale; a good starting point is to leave all of them at 1.0.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_006",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿En qué se diferencia `add_weighted_adapter` de un modelo (IA)³ respecto al de `LoraModel`?",
+      "question_en": "How does `add_weighted_adapter` on an (IA)³ model differ from the one in `LoraModel`?",
+      "options_es": [
+        "Solo admite dos adaptadores a la vez en lugar de una lista",
+        "No tiene el parámetro `combination_type`, porque la fusión es lineal",
+        "Fusiona usando TIES de forma fija sin posibilidad de elegir otro método",
+        "Exige indicar `density` para decidir qué parte de los pesos conservar"
+      ],
+      "options_en": [
+        "It accepts only two adapters at a time rather than a whole list",
+        "It lacks the `combination_type` parameter, since merging is linear",
+        "It merges using TIES in a fixed way with no option to pick another",
+        "It requires `density` to decide which share of the weights to keep"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los modelos (IA)³ permiten únicamente la combinación lineal de adaptadores, por eso el método no necesita `combination_type`.",
+      "explanation_en": "(IA)³ models support only linear combination of adapters, so the method has no need for `combination_type`.",
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+    },
+    {
+      "id": "q070803_007",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto puede tener un adaptador PEFT sobre un modelo base cuantizado?",
+      "question_en": "What effect can a PEFT adapter have on a quantized base model?",
+      "options_es": [
+        "Puede compensar parte de la pérdida de calidad por cuantizar",
+        "Aumenta la pérdida de calidad porque se entrena con menos bits",
+        "Obliga a que el modelo base recupere su precisión original",
+        "Elimina por completo el ahorro de memoria de la cuantización"
+      ],
+      "options_en": [
+        "It can make up for part of the quality lost through quantization",
+        "It increases the quality loss because it trains in lower precision",
+        "It forces the base model to return to its original precision",
+        "It wipes out entirely the memory savings that quantization gave"
+      ],
+      "correct_index": 0,
+      "explanation_es": "PEFT mantiene los adaptadores en mayor precisión que la base cuantizada, y como son pocos parámetros, pueden mitigar parte de la degradación.",
+      "explanation_en": "PEFT keeps adapters at a higher precision than the quantized base, and since they are few parameters, they can soften part of the degradation.",
+      "source": "Memory Efficient Training — https://huggingface.co/docs/peft/developer_guides/memory_efficient_training"
+    },
+    {
+      "id": "q070803_008",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "En ajuste fino completo con el optimizador Adam, ¿cuánta memoria extra necesitan los parámetros entrenables además de sus propios pesos?",
+      "question_en": "In full fine-tuning with the Adam optimizer, how much extra memory do trainable parameters need beyond their own weights?",
+      "options_es": [
+        "Una copia compartida entre gradientes y estados de Adam",
+        "Dos copias para los gradientes y una para los estados de Adam",
+        "Una copia para los gradientes y dos para los estados de Adam",
+        "Una copia para los gradientes y una más para los estados de Adam"
+      ],
+      "options_en": [
+        "A single copy shared by gradients and the Adam states",
+        "Two copies for the gradients and one for the Adam states",
+        "One copy for the gradients and two for the Adam states",
+        "One copy for the gradients and one more for the Adam states"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El ajuste completo multiplica por 3 la memoria de los parámetros entrenables: 1× gradientes y 2× estados de Adam. Reducir los parámetros entrenables con PEFT ahorra mucho.",
+      "explanation_en": "Full fine-tuning triples the memory for trainable parameters: 1× gradients and 2× Adam states. Cutting trainable parameters with PEFT saves a lot.",
+      "source": "Memory Efficient Training — https://huggingface.co/docs/peft/developer_guides/memory_efficient_training"
+    },
+    {
+      "id": "q070803_009",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué compromiso ofrece el gradient checkpointing?",
+      "question_en": "What trade-off does gradient checkpointing offer?",
+      "options_es": [
+        "Menos cómputo a cambio de guardar más valores intermedios",
+        "Más precisión numérica a cambio de un modelo base más pequeño",
+        "Menos parámetros entrenables a cambio de una secuencia más corta",
+        "Menos memoria a cambio de recalcular valores sobre la marcha"
+      ],
+      "options_en": [
+        "Less computation in exchange for keeping more intermediate values stored",
+        "More numeric precision in exchange for using a smaller base model",
+        "Fewer trainable parameters in exchange for a shorter sequence",
+        "Less memory in exchange for recomputing some values on the fly"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Solo se guarda uno de cada n valores entre capas y el resto se recalcula cuando se necesita, cambiando cómputo por memoria.",
+      "explanation_en": "Only every nth value between layers is stored and the rest is recomputed when needed, swapping computation for memory.",
+      "source": "Memory Efficient Training — https://huggingface.co/docs/peft/developer_guides/memory_efficient_training"
+    },
+    {
+      "id": "q070803_010",
+      "skill_id": "sk070803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué consigue dividir la secuencia en bloques al calcular la pérdida NLL?",
+      "question_en": "What does splitting the sequence into pieces achieve when computing the NLL loss?",
+      "options_es": [
+        "Reduce el vocabulario del modelo a los términos más frecuentes",
+        "Evita tener que calcular gradientes durante el entrenamiento",
+        "Mantiene constante el consumo máximo de memoria de la pérdida",
+        "Elimina la dimensión de lote de la matriz de la pérdida"
+      ],
+      "options_en": [
+        "It shrinks the model vocabulary to the most frequent terms",
+        "It avoids having to compute gradients during training",
+        "It keeps the loss's peak memory use steady as input grows",
+        "It removes the batch dimension from the loss matrix"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La pérdida NLL reserva una matriz de lote × secuencia × vocabulario, costosa con secuencias o vocabularios largos. Procesar la secuencia por trozos fija el pico de memoria.",
+      "explanation_en": "The NLL loss allocates a batch × sequence × vocabulary matrix, which gets costly with long sequences or vocabularies. Processing the sequence in pieces fixes the memory peak.",
+      "source": "Memory Efficient Training — https://huggingface.co/docs/peft/developer_guides/memory_efficient_training"
+    }
+  ]
+}

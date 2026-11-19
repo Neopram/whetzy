@@ -69,6 +69,19 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("RAG: background index build scheduled")
     asyncio.create_task(registry.load())
     logger.info("DKT registry: background model load scheduled")
+
+    # G1 (BUILD-08): per-skill BKT parameters. They live in the database and
+    # are loaded into the engine's registry, so `get_params` returns the
+    # skill's own prior instead of the shared default.
+    from app.services.engine.bkt_params import load_registry as load_bkt_registry
+    from app.services.quiz import bkt as bkt_model
+
+    async def _load_bkt_parameters() -> None:
+        async with AsyncSessionLocal() as session:
+            await load_bkt_registry(session, bkt_model)
+
+    asyncio.create_task(_load_bkt_parameters())
+    logger.info("BKT parameters: registry load scheduled")
     asyncio.create_task(job_worker_loop(AsyncSessionLocal))
     logger.info("Job worker: background poll loop started")
     asyncio.create_task(account_purge_loop(AsyncSessionLocal))

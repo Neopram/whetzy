@@ -1,612 +1,13 @@
 {
-  "q400205ex007": {
-    "code": "servidores = [True, True, False, True]\nal_dia = sum(servidores)\ntotal = len(servidores)\ncumplimiento = al_dia / total * 100\nprint(cumplimiento)",
-    "fill": "100",
-    "kind": "exec"
-  },
-  "q400405ex007": {
-    "code": "mapa = {\"IaaS\": \"sistema operativo\", \"PaaS\": \"aplicación\", \"SaaS\": \"accesos\"}\nprint(mapa[\"PaaS\"])",
-    "fill": "PaaS",
-    "kind": "exec"
-  },
-  "q400505ex007": {
-    "code": "intentos_fallidos = 6\nes_anomalo = intentos_fallidos >= 5\nprint(es_anomalo)",
-    "fill": "5",
-    "kind": "exec"
-  },
-  "q430121ex007": {
-    "code": "import math\nv1 = [1.0, 0.0]\nv2 = [1.0, 1.0]\nproducto = sum(a*b for a, b in zip(v1, v2))\nnorma1 = math.sqrt(sum(a*a for a in v1))\nnorma2 = math.sqrt(sum(b*b for b in v2))\nsimilitud = producto / (norma1 * norma2)\nprint(round(similitud, 4))",
-    "fill": "4",
-    "kind": "exec"
-  },
-  "q430123ex007": {
-    "code": "referencia = {\"bedrock\", \"ofrece\", \"modelos\"}\ncandidata = {\"bedrock\", \"ofrece\", \"agentes\"}\ninterseccion = referencia & candidata\nprecision = len(interseccion) / len(candidata)\nrecall = len(interseccion) / len(referencia)\nf1 = 2 * precision * recall / (precision + recall)\nprint(round(f1, 4))",
-    "fill": "recall",
-    "kind": "exec"
-  },
-  "q430125ex007": {
-    "code": "def tipo_de_agente(necesita_herramienta_externa):\n    if necesita_herramienta_externa:\n        return \"hosted_agent\"\n    return \"prompt_agent\"\n\nprint(tipo_de_agente(False))",
-    "fill": "prompt_agent",
-    "kind": "exec"
-  },
-  "q430126ex007": {
-    "code": "tokens_entrada = 1000\ntokens_salida = 500\nprecio_entrada = 0.003\nprecio_salida = 0.015\ncosto = (tokens_entrada/1000)*precio_entrada + (tokens_salida/1000)*precio_salida\nprint(round(costo, 4))",
-    "fill": "precio_salida",
-    "fill_en": "output_price",
-    "kind": "exec"
-  },
-  "q430127ex007": {
-    "code": "politica = {\"tipo\": \"US_SOCIAL_SECURITY_NUMBER\", \"accion\": \"ANONYMIZE\"}\nprint(politica[\"accion\"])",
-    "fill": "ANONYMIZE",
-    "kind": "exec"
-  },
-  "q450503ex007": {
-    "code": "mensajes = [\n    {\"role\": \"___\", \"content\": \"Responde siempre en una sola frase.\"},\n    {\"role\": \"user\", \"content\": \"¿Qué es Microsoft Foundry?\"},\n]\nprint(mensajes[0][\"role\"])",
-    "fill": "system",
-    "kind": "exec"
-  },
-  "q450601ex007": {
-    "code": "respuesta = {\n    \"sentiment\": \"positive\",\n    \"confidenceScores\": {\"positive\": 0.87, \"neutral\": 0.10, \"negative\": 0.03},\n}\npuntuacion = respuesta[\"confidenceScores\"][\"___\"]\nprint(puntuacion)",
-    "fill": "positive",
-    "kind": "exec"
-  },
-  "q450303ex007": {
-    "code": "extraido = {\"fields\": {\"fecha\": \"2026-01-15\", \"total\": 125.00, \"proveedor\": \"Acme\"}}\nimporte = extraido[\"fields\"][\"___\"]\nprint(importe)",
-    "fill": "total",
-    "kind": "exec"
-  },
   "q010101ex001": {
     "code": "x = ___\nprint(x)",
     "fill": "42",
     "kind": "exec"
   },
-  "q010103ex001": {
-    "code": "s = \"Hola\" + ___\nprint(s)",
-    "fill": "\" Mundo\"",
-    "kind": "exec"
-  },
-  "q010201ex001": {
-    "code": "n = 10\nif n ___ 5:\n    print(\"mayor\")\nelse:\n    print(\"menor o igual\")",
-    "fill": ">",
-    "kind": "exec"
-  },
-  "q010202ex001": {
-    "code": "for i in range(___, 4):\n    print(i)",
-    "fill": "1",
-    "kind": "exec"
-  },
-  "q010301ex001": {
-    "code": "def doble(n):\n    return ___\n\nprint(doble(7))",
-    "fill": "n * 2",
-    "kind": "exec"
-  },
-  "q010202fb001": {
-    "fixed": "for i in range(5):\n    print(i)",
-    "kind": "fb"
-  },
-  "q010301fb001": {
-    "fixed": "def cuadrado(n):\n    resultado = n * n\n    return resultado\n\nprint(cuadrado(5))",
-    "kind": "fb"
-  },
   "q010101ex002": {
-    "kind": "exec",
     "code": "nombre = ___\nprint(nombre)",
-    "fill": "\"Python\""
-  },
-  "q010102ex001": {
-    "kind": "exec",
-    "code": "x = 7 / ___\nprint(x)",
-    "fill": "2"
-  },
-  "q010103ex002": {
-    "kind": "exec",
-    "code": "s = \"python\"\nprint(s.___())",
-    "fill": "upper"
-  },
-  "q010104ex001": {
-    "kind": "exec",
-    "code": "activo = ___\nprint(activo)",
-    "fill": "1 == 2"
-  },
-  "q010105ex001": {
-    "kind": "exec",
-    "code": "texto = \"10\"\nnumero = ___(texto)\nprint(numero + 0)",
-    "fill": "int"
-  },
-  "q010201ex002": {
-    "kind": "exec",
-    "code": "n = 8\nif n % 2 == ___:\n    print(\"par\")\nelse:\n    print(\"impar\")",
-    "fill": "0"
-  },
-  "q010202ex002": {
-    "kind": "exec",
-    "code": "total = 0\nfor i in range(5):\n    total ___ i\nprint(total)",
-    "fill": "+="
-  },
-  "q010203ex001": {
-    "kind": "exec",
-    "code": "n = 0\nwhile n ___ 3:\n    print(n)\n    n += 1",
-    "fill": "<"
-  },
-  "q010204ex001": {
-    "kind": "exec",
-    "code": "for i in range(6):\n    if i == 3:\n        ___\n    print(i)",
-    "fill": "break"
-  },
-  "q010205ex001": {
-    "kind": "exec",
-    "code": "pares = [x for x in range(10) if x % 2 ___ 0]\nprint(pares)",
-    "fill": "=="
-  },
-  "q010205ex002": {
-    "kind": "exec",
-    "code": "cuadrados = [___ for n in range(1, 6)]\nprint(cuadrados)",
-    "fill": "n ** 2"
-  },
-  "q010301ex002": {
-    "kind": "exec",
-    "code": "def saluda(nombre):\n    return ___\n\nprint(saluda(\"Ana\"))",
-    "fill": "f\"Hola, {nombre}\""
-  },
-  "q010302ex001": {
-    "kind": "exec",
-    "code": "def potencia(base, exponente=___):\n    return base ** exponente\n\nprint(potencia(2, 3))",
-    "fill": "2"
-  },
-  "q010303ex001": {
-    "kind": "exec",
-    "code": "def suma(___):\n    return sum(numeros)\n\nprint(suma(1, 2, 3, 4))",
-    "fill": "*numeros"
-  },
-  "q010304ex001": {
-    "kind": "exec",
-    "code": "x = 5\n\ndef modifica():\n    x = ___\n    print(x)\n\nmodifica()\nprint(x)",
-    "fill": "10"
-  },
-  "q010305ex001": {
-    "kind": "exec",
-    "code": "cuadrado = lambda n: ___\nprint(cuadrado(6))",
-    "fill": "n ** 2"
-  },
-  "q010305ex002": {
-    "kind": "exec",
-    "code": "pares = [(1, 2), (2, 1), (3, 3)]\npares.sort(key=___)\nprint(pares)",
-    "fill": "lambda p: p[1]"
-  },
-  "q010306ex001": {
-    "kind": "exec",
-    "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * ___\n\nprint(factorial(4))",
-    "fill": "factorial(n - 1)"
-  },
-  "q010306fb001": {
-    "kind": "fb",
-    "fixed": "def fib(n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(10))"
-  },
-  "q010401ex001": {
-    "kind": "exec",
-    "code": "frutas = [\"manzana\", \"pera\", \"uva\"]\nprint(___(frutas))",
-    "fill": "len"
-  },
-  "q010402ex001": {
-    "kind": "exec",
-    "code": "numeros = [1, 2, 3]\nnumeros.___(4)\nprint(numeros)",
-    "fill": "append"
-  },
-  "q010403ex001": {
-    "kind": "exec",
-    "code": "numeros = [1, 2, 3, 4, 5]\nprint(numeros[___])",
-    "fill": ":3"
-  },
-  "q010404ex001": {
-    "kind": "exec",
-    "code": "matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(matriz[1][___])",
-    "fill": "1"
-  },
-  "q010501ex001": {
-    "kind": "exec",
-    "code": "persona = {\"nombre\": \"Ana\", \"ciudad\": \"Madrid\"}\nprint(persona[___])",
-    "fill": "\"ciudad\""
-  },
-  "q010502ex001": {
-    "kind": "exec",
-    "code": "inventario = {\"manzanas\": 5}\nprint(inventario.get(\"peras\", ___))",
-    "fill": "0"
-  },
-  "q010503ex001": {
-    "kind": "exec",
-    "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a ___ b)",
-    "fill": "&"
-  },
-  "q010504ex001": {
-    "kind": "exec",
-    "code": "cuadrados = {n: ___ for n in [1, 2, 3]}\nprint(cuadrados)",
-    "fill": "n ** 2"
-  },
-  "q010601fb001": {
-    "kind": "fb",
-    "fixed": "punto = (1, 2, 3)\nprint(punto)"
-  },
-  "q010602ex001": {
-    "kind": "exec",
-    "code": "persona = (\"Ana\", 30)\nnombre, ___ = persona\nprint(nombre, edad)",
-    "fill": "edad"
-  },
-  "q010603ex001": {
-    "kind": "exec",
-    "code": "palabras = [\"python\", \"es\", \"genial\"]\nprint(\",\".___(palabras))",
-    "fill": "join"
-  },
-  "q010604ex001": {
-    "kind": "exec",
-    "code": "edad = 25\nprint(___\"Tengo {edad} anios\")",
-    "fill": "f"
-  },
-  "q010701ex001": {
-    "kind": "exec",
-    "code": "try:\n    resultado = 10 / 0\nexcept ___:\n    print(\"No se puede dividir entre cero\")",
-    "fill": "ZeroDivisionError",
-    "fill_en": "ZeroDivisionError"
-  },
-  "q010702ex001": {
-    "kind": "exec",
-    "code": "datos = [1, 2]\ntry:\n    print(datos[5])\nexcept ___:\n    print(\"Índice fuera de rango\")",
-    "fill": "IndexError",
-    "fill_en": "IndexError"
-  },
-  "q010703ex001": {
-    "kind": "exec",
-    "code": "class EdadInvalida(Exception):\n    pass\n\ntry:\n    raise ___(\"Edad invalida\")\nexcept EdadInvalida as e:\n    print(e)",
-    "fill": "EdadInvalida",
-    "fill_en": "InvalidAge"
-  },
-  "q010704fb001": {
-    "kind": "fb",
-    "fixed": "class MiContexto:\n    def __enter__(self):\n        print(\"entrando\")\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        return False\n\nwith MiContexto():\n    pass\nprint(\"saliendo\")"
-  },
-  "q010801ex001": {
-    "kind": "exec",
-    "code": "from math import ___\nprint(sqrt(9))",
-    "fill": "sqrt"
-  },
-  "q010802ex001": {
-    "kind": "exec",
-    "code": "import math\nprint(math.___(16))",
-    "fill": "isqrt"
-  },
-  "q010901ex001": {
-    "kind": "exec",
-    "code": "import io\narchivo = io.StringIO(\"hola mundo\")\nprint(archivo.___())",
-    "fill": "read"
-  },
-  "q010902ex001": {
-    "kind": "exec",
-    "code": "import io\narchivo = io.StringIO()\narchivo.write(\"Hola\\n\")\narchivo.___(\"Mundo\")\nprint(archivo.getvalue())",
-    "fill": "write"
-  },
-  "q010904ex001": {
-    "kind": "exec",
-    "code": "import json\ntexto = \"[1, 2, 3]\"\nlista = json.___(texto)\nprint(lista)",
-    "fill": "loads"
-  },
-  "q011001ex001": {
-    "kind": "exec",
-    "code": "pares = [(x, y) for x in [1, 2] ___ y in [\"a\", \"b\"]]\nprint(pares)",
-    "fill": "for"
-  },
-  "q011002ex001": {
-    "kind": "exec",
-    "code": "total = sum(n ** 2 ___ n in [1, 2, 3, 4])\nprint(total)",
-    "fill": "for"
-  },
-  "q011003ex001": {
-    "kind": "exec",
-    "code": "def fibonacci():\n    a, b = 1, 1\n    while True:\n        ___ a\n        a, b = b, a + b\n\ngen = fibonacci()\nfor _ in range(5):\n    print(next(gen))",
-    "fill": "yield"
-  },
-  "q011004ex001": {
-    "kind": "exec",
-    "code": "numeros = [1, 2, 3]\nit = ___(numeros)\nprint(next(it))\nprint(next(it))\nprint(next(it))",
-    "fill": "iter"
-  },
-  "q011101ex001": {
-    "kind": "exec",
-    "code": "class Animal:\n    tipo = \"Perro\"\n\nmascota = ___()\nprint(mascota.tipo)",
-    "fill": "Animal"
-  },
-  "q011102ex001": {
-    "kind": "exec",
-    "code": "class Perro:\n    def ladrar(self):\n        return \"Guau!\"\n\nmi_perro = Perro()\nprint(mi_perro.___())",
-    "fill": "ladrar"
-  },
-  "q011103ex001": {
-    "kind": "exec",
-    "code": "class Gato:\n    def __init__(self, nombre):\n        self.nombre = ___\n\ngato = Gato(\"Luna\")\nprint(gato.nombre)",
-    "fill": "nombre"
-  },
-  "q011104ex001": {
-    "kind": "exec",
-    "code": "class Animal:\n    def hacer_sonido(self):\n        return \"Animal generico\"\n\nclass Gato(___):\n    pass\n\nprint(Gato().hacer_sonido())",
-    "fill": "Animal"
-  },
-  "q011201ex001": {
-    "kind": "exec",
-    "code": "from collections import ___\nconteo = Counter(\"aabbacc\"[:-1])\nprint(conteo)",
-    "fill": "Counter"
-  },
-  "q011202ex001": {
-    "kind": "exec",
-    "code": "import datetime\nfecha = datetime.date(2024, 3, 15)\nprint(fecha.___)",
-    "fill": "year"
-  },
-  "q011203ex001": {
-    "kind": "exec",
-    "code": "import math\nprint(math.___(3.9))",
-    "fill": "floor"
-  },
-  "q011204ex001": {
-    "kind": "exec",
-    "code": "import itertools\nanidada = [[1], [2], [3]]\nplano = list(itertools.___(*anidada))\nprint(plano)",
-    "fill": "chain"
-  },
-  "q020101ex001": {
-    "kind": "exec",
-    "code": "class A:\n    def quien(self):\n        return \"A\"\n\nclass B(A):\n    def quien(self):\n        return \"B\"\n\nclass C(B):\n    def quien(self):\n        return ___\n\nprint(C().quien())",
-    "fill": "\"C\""
-  },
-  "q020102ex001": {
-    "kind": "exec",
-    "code": "class Perro:\n    def sonido(self):\n        return \"Guau\"\n\nclass Gato:\n    def sonido(self):\n        return \"Miau\"\n\nfor animal in [Perro(), ___()]:\n    print(animal.sonido())",
-    "fill": "Gato"
-  },
-  "q020103ex001": {
-    "kind": "exec",
-    "code": "class Cuenta:\n    def __init__(self, saldo):\n        self._saldo = saldo\n\n    @___\n    def saldo(self):\n        return self._saldo\n\ncuenta = Cuenta(100)\nprint(cuenta.saldo)",
-    "fill": "property"
-  },
-  "q020104ex001": {
-    "kind": "exec",
-    "code": "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def ___(self, otro):\n        return Vector(self.x + otro.x, self.y + otro.y)\n\n    def __repr__(self):\n        return f\"Vector({self.x}, {self.y})\"\n\nprint(Vector(1, 2) + Vector(3, 4))",
-    "fill": "__add__"
-  },
-  "q020105fb001": {
-    "kind": "fb",
-    "fixed": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\ntry:\n    Forma()\n    print(\"se pudo instanciar\")\nexcept TypeError:\n    print(\"no se pudo instanciar\")",
-    "fixed_en": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\ntry:\n    Shape()\n    print(\"instantiated\")\nexcept TypeError:\n    print(\"could not instantiate\")\n"
-  },
-  "q020201ex001": {
-    "kind": "exec",
-    "code": "numeros = [1, 2, 3, 4]\ncuadrados = list(___(lambda n: n ** 2, numeros))\nprint(cuadrados)",
-    "fill": "map"
-  },
-  "q020201ex002": {
-    "kind": "exec",
-    "code": "from functools import reduce\nnumeros = [1, 2, 3, 4]\nproducto = reduce(___, numeros)\nprint(producto)",
-    "fill": "lambda a, b: a * b"
-  },
-  "q020202ex001": {
-    "kind": "exec",
-    "code": "def agregar(tupla, valor):\n    return tupla ___ (valor,)\n\noriginal = (1, 2, 3)\nnueva = agregar(original, 4)\nprint(nueva)",
-    "fill": "+"
-  },
-  "q020203ex001": {
-    "kind": "exec",
-    "code": "def aplicar_dos_veces(funcion, valor):\n    return funcion(___(valor))\n\nprint(aplicar_dos_veces(lambda x: x + 3, 5))",
-    "fill": "funcion"
-  },
-  "q020204ex001": {
-    "kind": "exec",
-    "code": "from functools import partial\n\ndef saludar(saludo, nombre):\n    return f\"{saludo}, {nombre}\"\n\nsaludar_es = partial(saludar, ___)\nprint(saludar_es(\"Ana\"))",
-    "fill": "\"Hola\""
-  },
-  "q020301ex001": {
-    "kind": "exec",
-    "code": "def crear_contador():\n    n = 0\n    def contador():\n        nonlocal n\n        n += 1\n        return n\n    return ___\n\ncontador = crear_contador()\nprint(contador())\nprint(contador())",
-    "fill": "contador"
-  },
-  "q020302ex001": {
-    "kind": "exec",
-    "code": "def decorador(funcion):\n    def envoltura():\n        print(\"Antes\")\n        funcion()\n        print(\"Despues\")\n    return envoltura\n\n@___\ndef saluda():\n    print(\"Hola\")\n\nsaluda()",
-    "fill": "decorador"
-  },
-  "q020303ex001": {
-    "kind": "exec",
-    "code": "def repetir(veces):\n    def decorador(funcion):\n        def envoltura():\n            for _ in range(veces):\n                funcion()\n        return envoltura\n    return decorador\n\n@repetir(___)\ndef saluda():\n    print(\"Hola\")\n\nsaluda()",
-    "fill": "3"
-  },
-  "q020304ex001": {
-    "kind": "exec",
-    "code": "def con_version(cls):\n    cls.version = \"1.0\"\n    return cls\n\n@___\nclass Config:\n    pass\n\nprint(Config.version)",
-    "fill": "con_version"
-  },
-  "q020401ex001": {
-    "kind": "exec",
-    "code": "import pickle\ndatos = {\"a\": 1, \"b\": 2}\nserializado = pickle.dumps(datos)\nrecuperado = pickle.___(serializado)\nprint(recuperado)",
-    "fill": "loads"
-  },
-  "q020402ex001": {
-    "kind": "exec",
-    "code": "import csv, io\ntexto_csv = \"nombre,edad\\nAna,1\\nLuis,2\\n\"\narchivo = io.StringIO(texto_csv)\nlector = csv.___(archivo)\nedades = [fila[\"edad\"] for fila in lector]\nprint(edades)",
-    "fill": "DictReader"
-  },
-  "q020403ex001": {
-    "kind": "exec",
-    "code": "import struct\ndatos_binarios = struct.pack(\">H\", 256)\nvalor = struct.___(\">H\", datos_binarios)[0]\nprint(valor)",
-    "fill": "unpack"
-  },
-  "q020501ex001": {
-    "kind": "exec",
-    "code": "def suma(a, b):\n    return a + b\n\ndef test_suma():\n    assert suma(2, 3) == ___\n\ntry:\n    test_suma()\n    print(\"test_suma: PASS\")\nexcept AssertionError:\n    print(\"test_suma: FAIL\")",
-    "fill": "5"
-  },
-  "q020502ex001": {
-    "kind": "exec",
-    "code": "def fixture_conexion():\n    print(\"preparando\")\n    ___ \"conexion\"\n    print(\"cerrando\")\n\ngen = fixture_conexion()\nrecurso = next(gen)\nprint(f\"usando: {recurso}\")\ntry:\n    next(gen)\nexcept StopIteration:\n    pass",
-    "fill": "yield"
-  },
-  "q020503ex001": {
-    "kind": "exec",
-    "code": "def obtener_precio_real(producto):\n    raise ConnectionError(\"sin red en los tests\")\n\ndef calcular_total(producto, obtener_precio):\n    return obtener_precio(producto) * 1\n\ndef precio_falso(producto):\n    return ___\n\nprint(calcular_total(\"libro\", precio_falso))",
-    "fill": "10.5"
-  },
-  "q020504ex001": {
-    "kind": "exec",
-    "code": "casos = [(2, 2, 4), (3, 5, 8), (10, 0, 10)]\nfor a, b, esperado in casos:\n    assert a + b == esperado\n    print(f\"{a}+{b}={___}\")",
-    "fill": "esperado"
-  },
-  "q020505ex001": {
-    "kind": "exec",
-    "code": "def es_par(n):\n    raise NotImplementedError\n\ntry:\n    assert es_par(4) is True\nexcept (AssertionError, NotImplementedError):\n    print(\"RED\")\n\ndef es_par(n):\n    return n % 2 == ___\n\nassert es_par(4) is True\nprint(\"GREEN\")",
-    "fill": "0"
-  },
-  "q020601ex001": {
-    "kind": "exec",
-    "code": "class Contador:\n    def __init__(self, limite):\n        self.n = 0\n        self.limite = limite\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n >= self.limite:\n            raise StopIteration\n        self.n += 1\n        return self.___\n\nfor x in Contador(3):\n    print(x)",
-    "fill": "n"
-  },
-  "q020602ex001": {
-    "kind": "exec",
-    "code": "import itertools\nnumeros = [1, 2, 3]\nletras = [\"a\", \"b\", \"c\"]\nresultado = list(itertools.___(numeros, letras))\nprint(resultado)",
-    "fill": "zip_longest"
-  },
-  "q020603ex001": {
-    "kind": "exec",
-    "code": "def corrutina():\n    while True:\n        valor = yield\n        print(f\"recibido: {valor}\")\n\nco = corrutina()\nnext(co)\nco.___(\"hola\")",
-    "fill": "send"
-  },
-  "q030102ex001": {
-    "kind": "exec",
-    "code": "class Recurso:\n    def __init__(self, nombre):\n        self.nombre = nombre\n    def __del__(self):\n        print(f\"liberado: {self.nombre}\")\n\nr = Recurso(\"A\")\n___\nprint(\"fin\")",
-    "fill": "del r"
-  },
-  "q030102ex002": {
-    "kind": "exec",
-    "code": "import weakref\n\nclass Recurso:\n    pass\n\nr = Recurso()\nref = weakref.ref(r)\nprint(ref() is not None)\ndel r\nprint(ref() is ___)",
-    "fill": "None"
-  },
-  "q030102ex003": {
-    "kind": "exec",
-    "code": "import gc\n\ngc.disable()\nprint(gc.isenabled())\ngc.___()\nprint(gc.isenabled())",
-    "fill": "enable"
-  },
-  "q030103ex001": {
-    "kind": "exec",
-    "code": "a = 256\nb = 256\nprint(a is ___)",
-    "fill": "b"
-  },
-  "q030103ex002": {
-    "kind": "exec",
-    "code": "class Punto:\n    pass\n\np = Punto()\nprint(type(p) is ___)\nprint(type(Punto) is type)",
-    "fill": "Punto"
-  },
-  "q030103ex003": {
-    "kind": "exec",
-    "code": "class A:\n    pass\n\nclass B:\n    pass\n\nobj = A()\nprint(isinstance(obj, A))\nobj.__class__ = ___\nprint(isinstance(obj, B))",
-    "fill": "B"
-  },
-  "q030301ex001": {
-    "kind": "exec",
-    "code": "Persona = type(\"Persona\", (), {\"especie\": \"humano\"})\np = Persona()\nprint(p.___)",
-    "fill": "especie"
-  },
-  "q030301ex002": {
-    "kind": "exec",
-    "code": "def saludar(self):\n    return \"hola\"\n\nSaludador = type(\"Saludador\", (), {\"saludar\": ___})\nprint(Saludador().saludar())",
-    "fill": "saludar"
-  },
-  "q030301ex003": {
-    "kind": "exec",
-    "code": "Vacia = type(\"Vacia\", (), {})\nv = Vacia()\nprint(type(v) is Vacia)\nprint(type(Vacia) is ___)",
-    "fill": "type"
-  },
-  "q030302ex001": {
-    "kind": "exec",
-    "code": "class Meta(type):\n    def __new__(mcs, name, bases, ns):\n        print(f\"creando clase {name}\")\n        return super().__new__(mcs, name, bases, ns)\n\nclass Foo(metaclass=___):\n    pass",
-    "fill": "Meta"
-  },
-  "q030302ex002": {
-    "kind": "exec",
-    "code": "class MetaConVersion(type):\n    def __new__(mcs, name, bases, ns):\n        ns[\"version\"] = \"2.0\"\n        return super().__new__(mcs, name, bases, ns)\n\nclass Servicio(metaclass=MetaConVersion):\n    pass\n\nprint(Servicio.___)",
-    "fill": "version"
-  },
-  "q030302ex003": {
-    "kind": "exec",
-    "code": "class MetaSingleton(type):\n    _instancias = {}\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instancias:\n            cls._instancias[cls] = super().__call__(*args, **kwargs)\n        return cls._instancias[cls]\n\nclass Config(metaclass=MetaSingleton):\n    pass\n\na = Config()\nb = Config()\nprint(a ___ b)",
-    "fill": "is"
-  },
-  "q030303ex001": {
-    "kind": "exec",
-    "code": "class Trazado:\n    def __new__(cls):\n        print(\"__new__\")\n        return super().__new__(cls)\n    def __init__(self):\n        print(\"___\")\n\nTrazado()",
-    "fill": "__init__"
-  },
-  "q030303ex002": {
-    "kind": "exec",
-    "code": "class Otro:\n    pass\n\nclass Fabrica:\n    def __new__(cls):\n        return ___()\n    def __init__(self):\n        print(\"init llamado\")\n\nobj = Fabrica()\nprint(type(obj).__name__)",
-    "fill": "Otro"
-  },
-  "q030303ex003": {
-    "kind": "exec",
-    "code": "class Punto:\n    _cache = {}\n    def __new__(cls, x):\n        if x not in cls._cache:\n            cls._cache[x] = super().__new__(cls)\n        return cls._cache[x]\n    def __init__(self, x):\n        self.x = x\n\na = Punto(5)\nb = Punto(___)\nprint(a is b)",
-    "fill": "5"
-  },
-  "q030304ex001": {
-    "kind": "exec",
-    "code": "class Positivo:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value < 0:\n            raise ValueError(\"debe ser positivo\")\n        setattr(obj, self.name, value)\n\nclass Producto:\n    precio = Positivo()\n    def __init__(self, precio):\n        self.precio = precio\n\np = Producto(10)\nprint(p.___)",
-    "fill": "precio"
-  },
-  "q030304ex002": {
-    "kind": "exec",
-    "code": "class Positivo:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value < 0:\n            raise ValueError(\"debe ser positivo\")\n        setattr(obj, self.name, value)\n\nclass Producto:\n    precio = Positivo()\n    def __init__(self, precio):\n        self.precio = precio\n\ntry:\n    Producto(___)\nexcept ValueError:\n    print(\"rechazado\")",
-    "fill": "-5"
-  },
-  "q030304ex003": {
-    "kind": "exec",
-    "code": "class Constante:\n    def __get__(self, obj, objtype=None):\n        return 3.14\n\nclass Circulo:\n    pi = Constante()\n\nprint(Circulo().___)",
-    "fill": "pi"
-  },
-  "q030401ex001": {
-    "kind": "exec",
-    "code": "def suma(a: int, b: int) -> int:\n    return a + b\n\nprint(suma.___)",
-    "fill": "__annotations__"
-  },
-  "q030401ex002": {
-    "kind": "exec",
-    "code": "def suma(a: int, b: int) -> int:\n    return a + b\n\nprint(suma(\"2\", \"3\") ___ \"23\")",
-    "fill": "=="
-  },
-  "q030401ex003": {
-    "kind": "exec",
-    "code": "contador: int = 0\ncontador += 1\nprint(contador, type(contador).___)",
-    "fill": "__name__"
-  },
-  "q030602ex001": {
-    "kind": "exec",
-    "code": "def busqueda_lineal(lista, objetivo):\n    pasos = 0\n    for x in lista:\n        pasos += 1\n        if x == objetivo:\n            return pasos\n    return pasos\n\ndatos = list(range(100))\nprint(busqueda_lineal(datos, ___))",
-    "fill": "99"
-  },
-  "q030602ex002": {
-    "kind": "exec",
-    "code": "def busqueda_binaria(lista, objetivo):\n    pasos = 0\n    izq, der = 0, len(lista) - 1\n    while izq <= der:\n        pasos += 1\n        medio = (izq + der) // 2\n        if lista[medio] == objetivo:\n            return pasos\n        elif lista[medio] < objetivo:\n            izq = medio + 1\n        else:\n            der = medio - 1\n    return pasos\n\ndatos = list(range(1024))\nprint(busqueda_binaria(datos, ___))",
-    "fill": "0"
-  },
-  "q030602ex003": {
-    "kind": "exec",
-    "code": "def contar_pares(n):\n    contador = 0\n    for i in range(n):\n        for j in range(n):\n            contador += 1\n    return contador\n\nn = 10\nprint(contar_pares(n), contar_pares(___))",
-    "fill": "20"
-  },
-  "q030603ex001": {
-    "kind": "exec",
-    "code": "from collections import deque\ncola = deque([1, 2, 3])\ncola.___(0)\ncola.append(4)\nprint(list(cola))",
-    "fill": "appendleft"
-  },
-  "q030603ex002": {
-    "kind": "exec",
-    "code": "lista = [1, 2, 3]\nlista.___(0, 0)\nprint(lista)",
-    "fill": "insert"
-  },
-  "q030603ex003": {
-    "kind": "exec",
-    "code": "numeros_lista = list(range(1000))\nnumeros_set = set(numeros_lista)\nprint(999 in numeros_set, 999 in ___)",
-    "fill": "numeros_lista"
+    "fill": "\"Python\"",
+    "kind": "exec"
   },
   "q010101ex101": {
     "code": "a = 5\nb = ___\na, b = b, a\nprint(a, b)",
@@ -618,9 +19,29 @@
     "fill": "7",
     "kind": "exec"
   },
+  "q010102ex001": {
+    "code": "x = 7 / ___\nprint(x)",
+    "fill": "2",
+    "kind": "exec"
+  },
   "q010102ex101": {
     "code": "a = 5\nb = 2\nprint(a ___ b)",
     "fill": "**",
+    "kind": "exec"
+  },
+  "q010102ex102": {
+    "code": "a = 7\nb = 3\nprint(a ___ b)",
+    "fill": "//",
+    "kind": "exec"
+  },
+  "q010103ex001": {
+    "code": "s = \"Hola\" + ___\nprint(s)",
+    "fill": "\" Mundo\"",
+    "kind": "exec"
+  },
+  "q010103ex002": {
+    "code": "s = \"python\"\nprint(s.___())",
+    "fill": "upper",
     "kind": "exec"
   },
   "q010103ex101": {
@@ -628,9 +49,24 @@
     "fill": "3",
     "kind": "exec"
   },
+  "q010104ex001": {
+    "code": "activo = ___\nprint(activo)",
+    "fill": "1 == 2",
+    "kind": "exec"
+  },
   "q010104ex101": {
     "code": "x = None\nprint(x is ___)",
     "fill": "None",
+    "kind": "exec"
+  },
+  "q010104ex102": {
+    "code": "x = 5\nprint(bool(x) ___ bool(0))",
+    "fill": "and",
+    "kind": "exec"
+  },
+  "q010105ex001": {
+    "code": "texto = \"10\"\nnumero = ___(texto)\nprint(numero + 0)",
+    "fill": "int",
     "kind": "exec"
   },
   "q010105ex101": {
@@ -638,9 +74,29 @@
     "fill": "int",
     "kind": "exec"
   },
+  "q010201ex001": {
+    "code": "n = 10\nif n ___ 5:\n    print(\"mayor\")\nelse:\n    print(\"menor o igual\")",
+    "fill": ">",
+    "kind": "exec"
+  },
+  "q010201ex002": {
+    "code": "n = 8\nif n % 2 == ___:\n    print(\"par\")\nelse:\n    print(\"impar\")",
+    "fill": "0",
+    "kind": "exec"
+  },
   "q010201ex101": {
     "code": "n = 9\nif n % 3 == 0 and n % 5 == 0:\n    print(\"fizzbuzz\")\nelif n % 3 ___ 0:\n    print(\"fizz\")\nelse:\n    print(\"other\")",
     "fill": "==",
+    "kind": "exec"
+  },
+  "q010202ex001": {
+    "code": "for i in range(___, 4):\n    print(i)",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q010202ex002": {
+    "code": "total = 0\nfor i in range(5):\n    total ___ i\nprint(total)",
+    "fill": "+=",
     "kind": "exec"
   },
   "q010202ex101": {
@@ -653,9 +109,28 @@
     "fill": "\"abc\"",
     "kind": "exec"
   },
+  "q010202fb001": {
+    "fixed": "for i in range(5):\n    print(i)",
+    "kind": "fb"
+  },
+  "q010203ex001": {
+    "code": "n = 0\nwhile n ___ 3:\n    print(n)\n    n += 1",
+    "fill": "<",
+    "kind": "exec"
+  },
   "q010203ex101": {
     "code": "n = 1\nwhile n ___ 100:\n    n *= 2\nprint(n)",
     "fill": "<",
+    "kind": "exec"
+  },
+  "q010203ex102": {
+    "code": "n = 5\nwhile n > 0:\n    n -= ___\nprint(n)",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q010204ex001": {
+    "code": "for i in range(6):\n    if i == 3:\n        ___\n    print(i)",
+    "fill": "break",
     "kind": "exec"
   },
   "q010204ex101": {
@@ -663,9 +138,34 @@
     "fill": "else",
     "kind": "exec"
   },
+  "q010204ex102": {
+    "code": "total = 0\nfor i in range(5):\n    if i == 2:\n        ___\n    total += i\nprint(total)",
+    "fill": "continue",
+    "kind": "exec"
+  },
+  "q010205ex001": {
+    "code": "pares = [x for x in range(10) if x % 2 ___ 0]\nprint(pares)",
+    "fill": "==",
+    "kind": "exec"
+  },
+  "q010205ex002": {
+    "code": "cuadrados = [___ for n in range(1, 6)]\nprint(cuadrados)",
+    "fill": "n ** 2",
+    "kind": "exec"
+  },
   "q010205ex101": {
     "code": "nums = [1, 2, 3, 4, 5]\ncuadrados = [x**2 for x in nums if x ___ 2 == 0]\nprint(cuadrados)",
     "fill": "%",
+    "kind": "exec"
+  },
+  "q010301ex001": {
+    "code": "def doble(n):\n    return ___\n\nprint(doble(7))",
+    "fill": "n * 2",
+    "kind": "exec"
+  },
+  "q010301ex002": {
+    "code": "def saluda(nombre):\n    return ___\n\nprint(saluda(\"Ana\"))",
+    "fill": "f\"Hola, {nombre}\"",
     "kind": "exec"
   },
   "q010301ex101": {
@@ -678,9 +178,23 @@
     "fill": "5",
     "kind": "exec"
   },
+  "q010301fb001": {
+    "fixed": "def cuadrado(n):\n    resultado = n * n\n    return resultado\n\nprint(cuadrado(5))",
+    "kind": "fb"
+  },
+  "q010302ex001": {
+    "code": "def potencia(base, exponente=___):\n    return base ** exponente\n\nprint(potencia(2, 3))",
+    "fill": "2",
+    "kind": "exec"
+  },
   "q010302ex101": {
     "code": "def potencia(base, exponente=___):\n    return base ** exponente\nprint(potencia(2))",
     "fill": "10",
+    "kind": "exec"
+  },
+  "q010303ex001": {
+    "code": "def suma(___):\n    return sum(numeros)\n\nprint(suma(1, 2, 3, 4))",
+    "fill": "*numeros",
     "kind": "exec"
   },
   "q010303ex101": {
@@ -688,9 +202,24 @@
     "fill": "*",
     "kind": "exec"
   },
+  "q010304ex001": {
+    "code": "x = 5\n\ndef modifica():\n    x = ___\n    print(x)\n\nmodifica()\nprint(x)",
+    "fill": "10",
+    "kind": "exec"
+  },
   "q010304ex101": {
     "code": "x = 10\ndef f():\n    global x\n    x = ___\nf()\nprint(x)",
     "fill": "99",
+    "kind": "exec"
+  },
+  "q010305ex001": {
+    "code": "cuadrado = lambda n: ___\nprint(cuadrado(6))",
+    "fill": "n ** 2",
+    "kind": "exec"
+  },
+  "q010305ex002": {
+    "code": "pares = [(1, 2), (2, 1), (3, 3)]\npares.sort(key=___)\nprint(pares)",
+    "fill": "lambda p: p[1]",
     "kind": "exec"
   },
   "q010305ex101": {
@@ -698,14 +227,43 @@
     "fill": "*",
     "kind": "exec"
   },
+  "q010306ex001": {
+    "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * ___\n\nprint(factorial(4))",
+    "fill": "factorial(n - 1)",
+    "kind": "exec"
+  },
   "q010306ex101": {
     "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - ___)\nprint(factorial(5))",
     "fill": "1",
     "kind": "exec"
   },
+  "q010306ex102": {
+    "code": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - ___)\nprint(fib(7))",
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q010306fb001": {
+    "fixed": "def fib(n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(10))",
+    "kind": "fb"
+  },
+  "q010401ex001": {
+    "code": "frutas = [\"manzana\", \"pera\", \"uva\"]\nprint(___(frutas))",
+    "fill": "len",
+    "kind": "exec"
+  },
   "q010401ex101": {
     "code": "lista = [10, 20, 30, 40]\nprint(lista[___])",
     "fill": "-1",
+    "kind": "exec"
+  },
+  "q010401ex102": {
+    "code": "lista = [\"a\", \"b\", \"c\", \"d\"]\nprint(lista[___])",
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q010402ex001": {
+    "code": "numeros = [1, 2, 3]\nnumeros.___(4)\nprint(numeros)",
+    "fill": "append",
     "kind": "exec"
   },
   "q010402ex101": {
@@ -718,9 +276,19 @@
     "fill": "3",
     "kind": "exec"
   },
+  "q010403ex001": {
+    "code": "numeros = [1, 2, 3, 4, 5]\nprint(numeros[___])",
+    "fill": ":3",
+    "kind": "exec"
+  },
   "q010403ex101": {
     "code": "lista = [0, 1, 2, 3, 4, 5]\nprint(lista[___])",
     "fill": "1:5:2",
+    "kind": "exec"
+  },
+  "q010404ex001": {
+    "code": "matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(matriz[1][___])",
+    "fill": "1",
     "kind": "exec"
   },
   "q010404ex101": {
@@ -728,14 +296,34 @@
     "fill": "2",
     "kind": "exec"
   },
+  "q010501ex001": {
+    "code": "persona = {\"nombre\": \"Ana\", \"ciudad\": \"Madrid\"}\nprint(persona[___])",
+    "fill": "\"ciudad\"",
+    "kind": "exec"
+  },
   "q010501ex101": {
     "code": "d = {\"a\": 1, \"b\": 2}\nprint(d[___])",
     "fill": "\"b\"",
     "kind": "exec"
   },
+  "q010502ex001": {
+    "code": "inventario = {\"manzanas\": 5}\nprint(inventario.get(\"peras\", ___))",
+    "fill": "0",
+    "kind": "exec"
+  },
   "q010502ex101": {
     "code": "d = {\"x\": 1}\nd.___(\"y\", 2)\nprint(d)",
     "fill": "setdefault",
+    "kind": "exec"
+  },
+  "q010502ex102": {
+    "code": "d = {\"a\": 1}\nprint(d.get(\"z\", ___))",
+    "fill": "99",
+    "kind": "exec"
+  },
+  "q010503ex001": {
+    "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a ___ b)",
+    "fill": "&",
     "kind": "exec"
   },
   "q010503ex101": {
@@ -748,6 +336,11 @@
     "fill": "|",
     "kind": "exec"
   },
+  "q010504ex001": {
+    "code": "cuadrados = {n: ___ for n in [1, 2, 3]}\nprint(cuadrados)",
+    "fill": "n ** 2",
+    "kind": "exec"
+  },
   "q010504ex101": {
     "code": "nums = [1, 2, 3, 4]\ncuadrados = {x: x ** ___ for x in nums}\nprint(cuadrados)",
     "fill": "2",
@@ -758,9 +351,28 @@
     "fill": "+",
     "kind": "exec"
   },
+  "q010601fb001": {
+    "fixed": "punto = (1, 2, 3)\nprint(punto)",
+    "kind": "fb"
+  },
+  "q010602ex001": {
+    "code": "persona = (\"Ana\", 30)\nnombre, ___ = persona\nprint(nombre, edad)",
+    "fill": "edad",
+    "kind": "exec"
+  },
   "q010602ex101": {
     "code": "a, *b, c = [1, 2, 3, 4, ___]\nprint(a, b, c)",
     "fill": "5",
+    "kind": "exec"
+  },
+  "q010602ex102": {
+    "code": "def par():\n    return 1, 2\nx, y = par()\nprint(x ___ y)",
+    "fill": "+",
+    "kind": "exec"
+  },
+  "q010603ex001": {
+    "code": "palabras = [\"python\", \"es\", \"genial\"]\nprint(\",\".___(palabras))",
+    "fill": "join",
     "kind": "exec"
   },
   "q010603ex101": {
@@ -773,9 +385,20 @@
     "fill": "\",\"",
     "kind": "exec"
   },
+  "q010604ex001": {
+    "code": "edad = 25\nprint(___\"Tengo {edad} anios\")",
+    "fill": "f",
+    "kind": "exec"
+  },
   "q010604ex101": {
     "code": "valor = 42\nprint(f\"{valor ___ 2}\")",
     "fill": "*",
+    "kind": "exec"
+  },
+  "q010701ex001": {
+    "code": "try:\n    resultado = 10 / 0\nexcept ___:\n    print(\"No se puede dividir entre cero\")",
+    "fill": "ZeroDivisionError",
+    "fill_en": "ZeroDivisionError",
     "kind": "exec"
   },
   "q010701ex101": {
@@ -788,9 +411,21 @@
     "fill": "2",
     "kind": "exec"
   },
+  "q010702ex001": {
+    "code": "datos = [1, 2]\ntry:\n    print(datos[5])\nexcept ___:\n    print(\"Índice fuera de rango\")",
+    "fill": "IndexError",
+    "fill_en": "IndexError",
+    "kind": "exec"
+  },
   "q010702ex101": {
     "code": "lista = [1, 2, 3]\ntry:\n    print(lista[10])\nexcept ___:\n    print(\"error\")",
     "fill": "IndexError",
+    "kind": "exec"
+  },
+  "q010703ex001": {
+    "code": "class EdadInvalida(Exception):\n    pass\n\ntry:\n    raise ___(\"Edad invalida\")\nexcept EdadInvalida as e:\n    print(e)",
+    "fill": "EdadInvalida",
+    "fill_en": "InvalidAge",
     "kind": "exec"
   },
   "q010703ex101": {
@@ -798,14 +433,38 @@
     "fill": "404",
     "kind": "exec"
   },
+  "q010703ex102": {
+    "code": "try:\n    try:\n        raise ValueError(\"x\")\n    except ValueError:\n        raise RuntimeError(___)\nexcept RuntimeError as e:\n    print(e)",
+    "fill": "99",
+    "kind": "exec"
+  },
   "q010704ex101": {
     "code": "class Recurso:\n    def __enter__(self):\n        print(\"A\")\n        return self\n    def __exit__(self, *args):\n        print(\"C\")\n\nwith Recurso():\n    print(___)",
     "fill": "\"B\"",
     "kind": "exec"
   },
+  "q010704fb001": {
+    "fixed": "class MiContexto:\n    def __enter__(self):\n        print(\"entrando\")\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        return False\n\nwith MiContexto():\n    pass\nprint(\"saliendo\")",
+    "kind": "fb"
+  },
+  "q010801ex001": {
+    "code": "from math import ___\nprint(sqrt(9))",
+    "fill": "sqrt",
+    "kind": "exec"
+  },
   "q010801ex101": {
     "code": "from math import ___\nprint(sqrt(16))",
     "fill": "sqrt",
+    "kind": "exec"
+  },
+  "q010801ex102": {
+    "code": "import math as m\nprint(m.___(4))",
+    "fill": "sqrt",
+    "kind": "exec"
+  },
+  "q010802ex001": {
+    "code": "import math\nprint(math.___(16))",
+    "fill": "isqrt",
     "kind": "exec"
   },
   "q010802ex101": {
@@ -823,14 +482,14 @@
     "fill": "==",
     "kind": "exec"
   },
-  "q010804ex101": {
-    "code": "import sys\nprint(type(sys.prefix) ___ str)",
-    "fill": "is",
-    "kind": "exec"
-  },
   "q010803ex102": {
     "code": "__all__ = [\"greet\"]\n\n\ndef greet():\n    pass\n\n\ndef helper():\n    pass\n\n\nprint(\"greet\" ___ __all__)",
     "fill": "in",
+    "kind": "exec"
+  },
+  "q010804ex101": {
+    "code": "import sys\nprint(type(sys.prefix) ___ str)",
+    "fill": "is",
     "kind": "exec"
   },
   "q010804ex102": {
@@ -843,14 +502,34 @@
     "fill": ">=",
     "kind": "exec"
   },
+  "q010901ex001": {
+    "code": "import io\narchivo = io.StringIO(\"hola mundo\")\nprint(archivo.___())",
+    "fill": "read",
+    "kind": "exec"
+  },
   "q010901ex101": {
     "code": "with open(\"notas.txt\", \"w\") as f:\n    f.write(\"abc\")\nwith open(\"notas.txt\") as f:\n    contenido = f.___()\nprint(contenido)",
     "fill": "read",
     "kind": "exec"
   },
+  "q010902ex001": {
+    "code": "import io\narchivo = io.StringIO()\narchivo.write(\"Hola\\n\")\narchivo.___(\"Mundo\")\nprint(archivo.getvalue())",
+    "fill": "write",
+    "kind": "exec"
+  },
   "q010902ex101": {
     "code": "with open(\"notas.txt\", \"w\") as f:\n    f.___(\"xyz\")\nwith open(\"notas.txt\") as f:\n    print(f.read())",
     "fill": "write",
+    "kind": "exec"
+  },
+  "q010902ex102": {
+    "code": "with open(\"notas.txt\", \"w\") as f:\n    f.write(\"a\")\nwith open(\"notas.txt\", \"a\") as f:\n    f.write(___)\nwith open(\"notas.txt\") as f:\n    print(f.read())",
+    "fill": "\"b\"",
+    "kind": "exec"
+  },
+  "q010904ex001": {
+    "code": "import json\ntexto = \"[1, 2, 3]\"\nlista = json.___(texto)\nprint(lista)",
+    "fill": "loads",
     "kind": "exec"
   },
   "q010904ex101": {
@@ -863,14 +542,34 @@
     "fill": "\"b\"",
     "kind": "exec"
   },
+  "q011001ex001": {
+    "code": "pares = [(x, y) for x in [1, 2] ___ y in [\"a\", \"b\"]]\nprint(pares)",
+    "fill": "for",
+    "kind": "exec"
+  },
   "q011001ex101": {
     "code": "matriz = [[1, 2], [3, 4]]\nplano = [x for fila in matriz for x in ___]\nprint(plano)",
     "fill": "fila",
     "kind": "exec"
   },
+  "q011002ex001": {
+    "code": "total = sum(n ** 2 ___ n in [1, 2, 3, 4])\nprint(total)",
+    "fill": "for",
+    "kind": "exec"
+  },
   "q011002ex101": {
     "code": "gen = (x * 2 for x in range(___))\nprint(list(gen))",
     "fill": "4",
+    "kind": "exec"
+  },
+  "q011002ex102": {
+    "code": "total = sum(x for x in range(___) if x % 2 == 1)\nprint(total)",
+    "fill": "10",
+    "kind": "exec"
+  },
+  "q011003ex001": {
+    "code": "def fibonacci():\n    a, b = 1, 1\n    while True:\n        ___ a\n        a, b = b, a + b\n\ngen = fibonacci()\nfor _ in range(5):\n    print(next(gen))",
+    "fill": "yield",
     "kind": "exec"
   },
   "q011003ex101": {
@@ -883,9 +582,19 @@
     "fill": "i",
     "kind": "exec"
   },
+  "q011004ex001": {
+    "code": "numeros = [1, 2, 3]\nit = ___(numeros)\nprint(next(it))\nprint(next(it))\nprint(next(it))",
+    "fill": "iter",
+    "kind": "exec"
+  },
   "q011004ex101": {
     "code": "it = iter([10, 20, 30])\nprint(next(it), next(___))",
     "fill": "it",
+    "kind": "exec"
+  },
+  "q011101ex001": {
+    "code": "class Animal:\n    tipo = \"Perro\"\n\nmascota = ___()\nprint(mascota.tipo)",
+    "fill": "Animal",
     "kind": "exec"
   },
   "q011101ex101": {
@@ -893,14 +602,34 @@
     "fill": "5",
     "kind": "exec"
   },
+  "q011101ex102": {
+    "code": "class Contador:\n    cuenta = 0\n    def __init__(self):\n        Contador.cuenta += 1\na = Contador()\nb = Contador()\nprint(Contador.cuenta ___ 1)",
+    "fill": "-",
+    "kind": "exec"
+  },
+  "q011102ex001": {
+    "code": "class Perro:\n    def ladrar(self):\n        return \"Guau!\"\n\nmi_perro = Perro()\nprint(mi_perro.___())",
+    "fill": "ladrar",
+    "kind": "exec"
+  },
   "q011102ex101": {
     "code": "class Circulo:\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return 3.14 * self.r ** 2\nc = Circulo(___)\nprint(c.area())",
     "fill": "2",
     "kind": "exec"
   },
+  "q011103ex001": {
+    "code": "class Gato:\n    def __init__(self, nombre):\n        self.nombre = ___\n\ngato = Gato(\"Luna\")\nprint(gato.nombre)",
+    "fill": "nombre",
+    "kind": "exec"
+  },
   "q011103ex101": {
     "code": "class Persona:\n    def __init__(self, nombre):\n        self.nombre = nombre\np = Persona(___)\nprint(p.nombre)",
     "fill": "\"Ana\"",
+    "kind": "exec"
+  },
+  "q011104ex001": {
+    "code": "class Animal:\n    def hacer_sonido(self):\n        return \"Animal generico\"\n\nclass Gato(___):\n    pass\n\nprint(Gato().hacer_sonido())",
+    "fill": "Animal",
     "kind": "exec"
   },
   "q011104ex101": {
@@ -913,6 +642,11 @@
     "fill": "4",
     "kind": "exec"
   },
+  "q011201ex001": {
+    "code": "from collections import ___\nconteo = Counter(\"aabbacc\"[:-1])\nprint(conteo)",
+    "fill": "Counter",
+    "kind": "exec"
+  },
   "q011201ex101": {
     "code": "from collections import Counter\nc = Counter([1, 1, 2, 3, 3, 3])\nprint(c[___])",
     "fill": "3",
@@ -923,14 +657,29 @@
     "fill": "3",
     "kind": "exec"
   },
+  "q011202ex001": {
+    "code": "import datetime\nfecha = datetime.date(2024, 3, 15)\nprint(fecha.___)",
+    "fill": "year",
+    "kind": "exec"
+  },
   "q011202ex101": {
     "code": "from datetime import date\nd = date(2024, ___, 25)\nprint(d.month)",
     "fill": "12",
     "kind": "exec"
   },
+  "q011203ex001": {
+    "code": "import math\nprint(math.___(3.9))",
+    "fill": "floor",
+    "kind": "exec"
+  },
   "q011203ex101": {
     "code": "import math\nprint(math.___(16))",
     "fill": "sqrt",
+    "kind": "exec"
+  },
+  "q011204ex001": {
+    "code": "import itertools\nanidada = [[1], [2], [3]]\nplano = list(itertools.___(*anidada))\nprint(plano)",
+    "fill": "chain",
     "kind": "exec"
   },
   "q011204ex101": {
@@ -943,400 +692,699 @@
     "fill": "4",
     "kind": "exec"
   },
-  "q010102ex102": {
-    "code": "a = 7\nb = 3\nprint(a ___ b)",
-    "fill": "//",
-    "kind": "exec"
-  },
-  "q010104ex102": {
-    "code": "x = 5\nprint(bool(x) ___ bool(0))",
-    "fill": "and",
-    "kind": "exec"
-  },
-  "q010204ex102": {
-    "code": "total = 0\nfor i in range(5):\n    if i == 2:\n        ___\n    total += i\nprint(total)",
-    "fill": "continue",
-    "kind": "exec"
-  },
-  "q010306ex102": {
-    "code": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - ___)\nprint(fib(7))",
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q010401ex102": {
-    "code": "lista = [\"a\", \"b\", \"c\", \"d\"]\nprint(lista[___])",
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q010502ex102": {
-    "code": "d = {\"a\": 1}\nprint(d.get(\"z\", ___))",
-    "fill": "99",
-    "kind": "exec"
-  },
-  "q010602ex102": {
-    "code": "def par():\n    return 1, 2\nx, y = par()\nprint(x ___ y)",
-    "fill": "+",
-    "kind": "exec"
-  },
-  "q010703ex102": {
-    "code": "try:\n    try:\n        raise ValueError(\"x\")\n    except ValueError:\n        raise RuntimeError(___)\nexcept RuntimeError as e:\n    print(e)",
-    "fill": "99",
-    "kind": "exec"
-  },
-  "q010902ex102": {
-    "code": "with open(\"notas.txt\", \"w\") as f:\n    f.write(\"a\")\nwith open(\"notas.txt\", \"a\") as f:\n    f.write(___)\nwith open(\"notas.txt\") as f:\n    print(f.read())",
-    "fill": "\"b\"",
-    "kind": "exec"
-  },
-  "q011002ex102": {
-    "code": "total = sum(x for x in range(___) if x % 2 == 1)\nprint(total)",
-    "fill": "10",
-    "kind": "exec"
-  },
-  "q010203ex102": {
-    "code": "n = 5\nwhile n > 0:\n    n -= ___\nprint(n)",
-    "fill": "1",
-    "kind": "exec"
-  },
-  "q010801ex102": {
-    "code": "import math as m\nprint(m.___(4))",
-    "fill": "sqrt",
-    "kind": "exec"
-  },
-  "q011101ex102": {
-    "code": "class Contador:\n    cuenta = 0\n    def __init__(self):\n        Contador.cuenta += 1\na = Contador()\nb = Contador()\nprint(Contador.cuenta ___ 1)",
-    "fill": "-",
+  "q020101ex001": {
+    "code": "class A:\n    def quien(self):\n        return \"A\"\n\nclass B(A):\n    def quien(self):\n        return \"B\"\n\nclass C(B):\n    def quien(self):\n        return ___\n\nprint(C().quien())",
+    "fill": "\"C\"",
     "kind": "exec"
   },
   "q020101ex101": {
-    "kind": "exec",
     "code": "class A:\n    def saludo(self):\n        return \"A\"\n\nclass B(A):\n    def saludo(self):\n        return \"B->\" + super().saludo()\n\nclass C(A):\n    def saludo(self):\n        return \"C->\" + super().saludo()\n\nclass D(B, C):\n    def saludo(self):\n        return \"D->\" + super().saludo()\n\nprint(D().___())",
-    "fill": "saludo"
+    "fill": "saludo",
+    "kind": "exec"
   },
   "q020101ex102": {
-    "kind": "exec",
     "code": "class Animal: pass\nclass Volador: pass\nclass Pato(Animal, Volador): pass\n\nprint([c.__name__ for c in Pato.___()])",
-    "fill": "mro"
+    "fill": "mro",
+    "kind": "exec"
   },
   "q020101ex103": {
-    "kind": "exec",
     "code": "class Nadador: pass\nclass Volador: pass\nclass Pato(Nadador, Volador): pass\n\np = Pato()\nprint(isinstance(p, ___))",
-    "fill": "Volador"
+    "fill": "Volador",
+    "kind": "exec"
+  },
+  "q020102ex001": {
+    "code": "class Perro:\n    def sonido(self):\n        return \"Guau\"\n\nclass Gato:\n    def sonido(self):\n        return \"Miau\"\n\nfor animal in [Perro(), ___()]:\n    print(animal.sonido())",
+    "fill": "Gato",
+    "kind": "exec"
   },
   "q020102ex101": {
-    "kind": "exec",
     "code": "class Pato:\n    def sonido(self):\n        return \"Cuac\"\n\nclass Perro:\n    def sonido(self):\n        return \"Guau\"\n\nfor animal in [Pato(), Perro()]:\n    print(animal.___())",
-    "fill": "sonido"
+    "fill": "sonido",
+    "kind": "exec"
   },
   "q020102ex102": {
-    "kind": "exec",
     "code": "class Vector:\n    def __init__(self, x):\n        self.x = x\n    def __add__(self, otro):\n        return Vector(self.x + otro.x)\n    def __repr__(self):\n        return f\"Vector({self.x})\"\n\nprint(Vector(2) ___ Vector(3))",
-    "fill": "+"
+    "fill": "+",
+    "kind": "exec"
+  },
+  "q020103ex001": {
+    "code": "class Cuenta:\n    def __init__(self, saldo):\n        self._saldo = saldo\n\n    @___\n    def saldo(self):\n        return self._saldo\n\ncuenta = Cuenta(100)\nprint(cuenta.saldo)",
+    "fill": "property",
+    "kind": "exec"
   },
   "q020103ex101": {
-    "kind": "exec",
     "code": "class Cuenta:\n    def __init__(self, saldo):\n        self._saldo = saldo\n\n    @property\n    def saldo(self):\n        return self._saldo\n\n    @saldo.setter\n    def saldo(self, valor):\n        if valor < 0:\n            raise ValueError(\"saldo negativo\")\n        self._saldo = valor\n\nc = Cuenta(100)\nc.___ = 250\nprint(c.saldo)",
-    "fill": "saldo"
+    "fill": "saldo",
+    "kind": "exec"
   },
   "q020103ex102": {
-    "kind": "exec",
     "code": "class Base:\n    def __init__(self):\n        self.__secreto = 42\n\n    def revelar(self):\n        return self.__secreto\n\nprint(Base().___())",
-    "fill": "revelar"
+    "fill": "revelar",
+    "kind": "exec"
+  },
+  "q020104ex001": {
+    "code": "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def ___(self, otro):\n        return Vector(self.x + otro.x, self.y + otro.y)\n\n    def __repr__(self):\n        return f\"Vector({self.x}, {self.y})\"\n\nprint(Vector(1, 2) + Vector(3, 4))",
+    "fill": "__add__",
+    "kind": "exec"
   },
   "q020104ex101": {
-    "kind": "exec",
     "code": "class Punto:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __eq__(self, otro):\n        return self.x == otro.x and self.y == otro.y\n\nprint(Punto(1, 2) ___ Punto(1, 2))",
-    "fill": "=="
+    "fill": "==",
+    "kind": "exec"
   },
   "q020105ex101": {
-    "kind": "exec",
     "code": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        ...\n\nclass Cuadrado(Forma):\n    def __init__(self, lado):\n        self.lado = lado\n    def area(self):\n        return self.lado ___ 2\n\nprint(Cuadrado(4).area())",
-    "fill": "**"
+    "fill": "**",
+    "kind": "exec"
+  },
+  "q020105fb001": {
+    "fixed": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\ntry:\n    Forma()\n    print(\"se pudo instanciar\")\nexcept TypeError:\n    print(\"no se pudo instanciar\")",
+    "fixed_en": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\ntry:\n    Shape()\n    print(\"instantiated\")\nexcept TypeError:\n    print(\"could not instantiate\")\n",
+    "kind": "fb"
+  },
+  "q020106008": {
+    "fill": "replace",
+    "kind": "exec"
+  },
+  "q020106009": {
+    "fill": "fields",
+    "kind": "exec"
+  },
+  "q020107008": {
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q020107009": {
+    "fill": "3",
+    "kind": "exec"
+  },
+  "q020201ex001": {
+    "code": "numeros = [1, 2, 3, 4]\ncuadrados = list(___(lambda n: n ** 2, numeros))\nprint(cuadrados)",
+    "fill": "map",
+    "kind": "exec"
+  },
+  "q020201ex002": {
+    "code": "from functools import reduce\nnumeros = [1, 2, 3, 4]\nproducto = reduce(___, numeros)\nprint(producto)",
+    "fill": "lambda a, b: a * b",
+    "kind": "exec"
   },
   "q020201ex101": {
-    "kind": "exec",
     "code": "numeros = [1, 2, 3, 4]\ncuadrados = list(map(lambda n: n ___ 2, numeros))\nprint(cuadrados)",
-    "fill": "**"
+    "fill": "**",
+    "kind": "exec"
   },
   "q020201ex102": {
-    "kind": "exec",
     "code": "numeros = list(range(1, 11))\npares = list(filter(lambda n: n % ___ == 0, numeros))\nprint(pares)",
-    "fill": "2"
+    "fill": "2",
+    "kind": "exec"
   },
   "q020201ex103": {
-    "kind": "exec",
     "code": "from functools import reduce\nnumeros = [1, 2, 3, 4]\ntotal = reduce(lambda acc, n: acc ___ n, numeros)\nprint(total)",
-    "fill": "*"
+    "fill": "*",
+    "kind": "exec"
+  },
+  "q020202ex001": {
+    "code": "def agregar(tupla, valor):\n    return tupla ___ (valor,)\n\noriginal = (1, 2, 3)\nnueva = agregar(original, 4)\nprint(nueva)",
+    "fill": "+",
+    "kind": "exec"
   },
   "q020202ex101": {
-    "kind": "exec",
     "code": "def agregar_impuesto(precios):\n    return tuple(round(p * 1.1, 1) for p in precios)\n\noriginales = (100, 200)\nactualizados = agregar_impuesto(originales)\nprint(originales == ___)",
-    "fill": "(100, 200)"
+    "fill": "(100, 200)",
+    "kind": "exec"
   },
   "q020202ex102": {
-    "kind": "exec",
     "code": "permisos = frozenset([\"leer\", \"escribir\"])\nnuevos_permisos = permisos | {\"___\"}\nprint(sorted(nuevos_permisos))",
-    "fill": "borrar"
+    "fill": "borrar",
+    "kind": "exec"
+  },
+  "q020203ex001": {
+    "code": "def aplicar_dos_veces(funcion, valor):\n    return funcion(___(valor))\n\nprint(aplicar_dos_veces(lambda x: x + 3, 5))",
+    "fill": "funcion",
+    "kind": "exec"
   },
   "q020203ex101": {
-    "kind": "exec",
     "code": "def multiplicador(factor):\n    def interno(n):\n        return n * factor\n    return interno\n\ntriple = multiplicador(___)\nprint(triple(5))",
-    "fill": "3"
+    "fill": "3",
+    "kind": "exec"
+  },
+  "q020204ex001": {
+    "code": "from functools import partial\n\ndef saludar(saludo, nombre):\n    return f\"{saludo}, {nombre}\"\n\nsaludar_es = partial(saludar, ___)\nprint(saludar_es(\"Ana\"))",
+    "fill": "\"Hola\"",
+    "kind": "exec"
   },
   "q020204ex101": {
-    "kind": "exec",
     "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - ___)\n\nprint(fibonacci(10))",
-    "fill": "2"
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q020301ex001": {
+    "code": "def crear_contador():\n    n = 0\n    def contador():\n        nonlocal n\n        n += 1\n        return n\n    return ___\n\ncontador = crear_contador()\nprint(contador())\nprint(contador())",
+    "fill": "contador",
+    "kind": "exec"
   },
   "q020301ex101": {
-    "kind": "exec",
     "code": "def crear_contador():\n    cuenta = 0\n    def incrementar():\n        nonlocal cuenta\n        cuenta += ___\n        return cuenta\n    return incrementar\n\ncontador = crear_contador()\nprint(contador())\nprint(contador())",
-    "fill": "1"
+    "fill": "1",
+    "kind": "exec"
   },
   "q020301ex102": {
-    "kind": "exec",
     "code": "funciones = []\nfor i in range(3):\n    funciones.append(lambda i=i: i * ___)\n\nprint([f() for f in funciones])",
-    "fill": "10"
+    "fill": "10",
+    "kind": "exec"
   },
   "q020301ex103": {
-    "kind": "exec",
     "code": "def externa():\n    mensaje = \"hola\"\n    def interna():\n        return mensaje\n    return interna\n\nf = externa()\nprint(f.__closure__[0].___)",
-    "fill": "cell_contents"
+    "fill": "cell_contents",
+    "kind": "exec"
+  },
+  "q020302ex001": {
+    "code": "def decorador(funcion):\n    def envoltura():\n        print(\"Antes\")\n        funcion()\n        print(\"Despues\")\n    return envoltura\n\n@___\ndef saluda():\n    print(\"Hola\")\n\nsaluda()",
+    "fill": "decorador",
+    "kind": "exec"
   },
   "q020302ex101": {
-    "kind": "exec",
     "code": "def doble(func):\n    def envoltura(*args, **kwargs):\n        return func(*args, **kwargs) ___ 2\n    return envoltura\n\n@doble\ndef sumar(a, b):\n    return a + b\n\nprint(sumar(3, 4))",
-    "fill": "*"
+    "fill": "*",
+    "kind": "exec"
   },
   "q020302ex102": {
-    "kind": "exec",
     "code": "from functools import wraps\n\ndef registrar(func):\n    @wraps(func)\n    def envoltura(*args, **kwargs):\n        return func(*args, **kwargs)\n    return envoltura\n\n@registrar\ndef saludar():\n    \"\"\"Saluda.\"\"\"\n    return \"hola\"\n\nprint(saludar.___)",
-    "fill": "__name__"
+    "fill": "__name__",
+    "kind": "exec"
+  },
+  "q020303ex001": {
+    "code": "def repetir(veces):\n    def decorador(funcion):\n        def envoltura():\n            for _ in range(veces):\n                funcion()\n        return envoltura\n    return decorador\n\n@repetir(___)\ndef saluda():\n    print(\"Hola\")\n\nsaluda()",
+    "fill": "3",
+    "kind": "exec"
   },
   "q020303ex101": {
-    "kind": "exec",
     "code": "def repetir(veces):\n    def decorador(func):\n        def envoltura(*args, **kwargs):\n            resultados = []\n            for _ in range(veces):\n                resultados.append(func(*args, **kwargs))\n            return resultados\n        return envoltura\n    return decorador\n\n@repetir(___)\ndef saludo():\n    return \"hi\"\n\nprint(saludo())",
-    "fill": "3"
+    "fill": "3",
+    "kind": "exec"
+  },
+  "q020304ex001": {
+    "code": "def con_version(cls):\n    cls.version = \"1.0\"\n    return cls\n\n@___\nclass Config:\n    pass\n\nprint(Config.version)",
+    "fill": "con_version",
+    "kind": "exec"
   },
   "q020304ex101": {
-    "kind": "exec",
     "code": "def con_id(cls):\n    cls.id_clase = \"X1\"\n    return cls\n\n@con_id\nclass Producto:\n    pass\n\nprint(Producto.___)",
-    "fill": "id_clase"
+    "fill": "id_clase",
+    "kind": "exec"
+  },
+  "q020401ex001": {
+    "code": "import pickle\ndatos = {\"a\": 1, \"b\": 2}\nserializado = pickle.dumps(datos)\nrecuperado = pickle.___(serializado)\nprint(recuperado)",
+    "fill": "loads",
+    "kind": "exec"
   },
   "q020401ex101": {
-    "kind": "exec",
     "code": "import pickle, io\n\ndatos = {\"nombre\": \"Ana\", \"edad\": 30}\nbuffer = io.BytesIO()\npickle.dump(datos, buffer)\nbuffer.seek(0)\nrecuperado = pickle.___(buffer)\nprint(recuperado[\"nombre\"])",
-    "fill": "load"
+    "fill": "load",
+    "kind": "exec"
   },
   "q020401ex102": {
-    "kind": "exec",
     "code": "import json\n\ndatos = {\"b\": 2, \"a\": 1}\nprint(json.dumps(datos, sort_keys=___))",
-    "fill": "True"
+    "fill": "True",
+    "kind": "exec"
+  },
+  "q020402ex001": {
+    "code": "import csv, io\ntexto_csv = \"nombre,edad\\nAna,1\\nLuis,2\\n\"\narchivo = io.StringIO(texto_csv)\nlector = csv.___(archivo)\nedades = [fila[\"edad\"] for fila in lector]\nprint(edades)",
+    "fill": "DictReader",
+    "kind": "exec"
   },
   "q020402ex101": {
-    "kind": "exec",
     "code": "import csv, io\n\nbuffer = io.StringIO()\nescritor = csv.writer(buffer)\nescritor.writerow([\"nombre\", \"edad\"])\nescritor.writerow([\"Ana\", 30])\nbuffer.seek(0)\nlector = csv.___(buffer)\nfilas = list(lector)\nprint(filas[1])",
-    "fill": "reader"
+    "fill": "reader",
+    "kind": "exec"
+  },
+  "q020403ex001": {
+    "code": "import struct\ndatos_binarios = struct.pack(\">H\", 256)\nvalor = struct.___(\">H\", datos_binarios)[0]\nprint(valor)",
+    "fill": "unpack",
+    "kind": "exec"
   },
   "q020403ex101": {
-    "kind": "exec",
     "code": "import io\n\nbuffer = io.BytesIO()\nbuffer.write(b\"hola\")\nbuffer.___(0)\nprint(buffer.read())",
-    "fill": "seek"
+    "fill": "seek",
+    "kind": "exec"
+  },
+  "q020501ex001": {
+    "code": "def suma(a, b):\n    return a + b\n\ndef test_suma():\n    assert suma(2, 3) == ___\n\ntry:\n    test_suma()\n    print(\"test_suma: PASS\")\nexcept AssertionError:\n    print(\"test_suma: FAIL\")",
+    "fill": "5",
+    "kind": "exec"
   },
   "q020501ex101": {
-    "kind": "exec",
     "code": "def es_positivo(n):\n    return n > 0\n\ntry:\n    assert es_positivo(___), \"debe ser positivo\"\n    print(\"PASS\")\nexcept AssertionError as e:\n    print(f\"FAIL: {e}\")",
-    "fill": "5"
+    "fill": "5",
+    "kind": "exec"
   },
   "q020501ex102": {
-    "kind": "exec",
     "code": "def dividir(a, b):\n    if b == 0:\n        raise ZeroDivisionError(\"no se puede dividir por cero\")\n    return a / b\n\ntry:\n    dividir(10, ___)\nexcept ZeroDivisionError:\n    print(\"excepcion capturada correctamente\")",
-    "fill": "0"
+    "fill": "0",
+    "kind": "exec"
   },
   "q020501ex103": {
-    "kind": "exec",
     "code": "def test_operaciones():\n    assert 2 + 2 == 4\n    assert 3 * 3 == ___\n    return \"PASS\"\n\nprint(test_operaciones())",
-    "fill": "9"
+    "fill": "9",
+    "kind": "exec"
+  },
+  "q020502ex001": {
+    "code": "def fixture_conexion():\n    print(\"preparando\")\n    ___ \"conexion\"\n    print(\"cerrando\")\n\ngen = fixture_conexion()\nrecurso = next(gen)\nprint(f\"usando: {recurso}\")\ntry:\n    next(gen)\nexcept StopIteration:\n    pass",
+    "fill": "yield",
+    "kind": "exec"
   },
   "q020502ex101": {
-    "kind": "exec",
     "code": "def fixture_lista():\n    datos = [1, 2, 3]\n    yield datos\n    datos.___()\n\ngen = fixture_lista()\nvalores = next(gen)\nprint(sum(valores))\ntry:\n    next(gen)\nexcept StopIteration:\n    pass\nprint(valores)",
-    "fill": "clear"
+    "fill": "clear",
+    "kind": "exec"
+  },
+  "q020503ex001": {
+    "code": "def obtener_precio_real(producto):\n    raise ConnectionError(\"sin red en los tests\")\n\ndef calcular_total(producto, obtener_precio):\n    return obtener_precio(producto) * 1\n\ndef precio_falso(producto):\n    return ___\n\nprint(calcular_total(\"libro\", precio_falso))",
+    "fill": "10.5",
+    "kind": "exec"
   },
   "q020503ex101": {
-    "kind": "exec",
     "code": "class ServicioReal:\n    def obtener_usuario(self, uid):\n        raise ConnectionError(\"sin red\")\n\nclass ServicioFalso:\n    def obtener_usuario(self, uid):\n        return {\"id\": uid, \"nombre\": \"Test\"}\n\ndef saludar_usuario(servicio, uid):\n    usuario = servicio.obtener_usuario(uid)\n    return f\"Hola, {usuario['nombre']}\"\n\nmock = ___()\nprint(saludar_usuario(mock, 1))",
-    "fill": "ServicioFalso"
+    "fill": "ServicioFalso",
+    "kind": "exec"
+  },
+  "q020504ex001": {
+    "code": "casos = [(2, 2, 4), (3, 5, 8), (10, 0, 10)]\nfor a, b, esperado in casos:\n    assert a + b == esperado\n    print(f\"{a}+{b}={___}\")",
+    "fill": "esperado",
+    "kind": "exec"
   },
   "q020504ex101": {
-    "kind": "exec",
     "code": "casos = [(\"hola\", 4), (\"hi\", 2), (\"\", 0)]\nfor texto, esperado in casos:\n    assert len(texto) == esperado\n    print(f\"len({texto!r}) == {___}\")",
-    "fill": "esperado"
+    "fill": "esperado",
+    "kind": "exec"
+  },
+  "q020505ex001": {
+    "code": "def es_par(n):\n    raise NotImplementedError\n\ntry:\n    assert es_par(4) is True\nexcept (AssertionError, NotImplementedError):\n    print(\"RED\")\n\ndef es_par(n):\n    return n % 2 == ___\n\nassert es_par(4) is True\nprint(\"GREEN\")",
+    "fill": "0",
+    "kind": "exec"
   },
   "q020505ex101": {
-    "kind": "exec",
     "code": "def es_primo(n):\n    raise NotImplementedError\n\ntry:\n    es_primo(7)\n    print(\"no deberia llegar aqui\")\nexcept NotImplementedError:\n    print(\"RED: aun no implementado\")\n\ndef es_primo(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n\nprint(\"GREEN:\", es_primo(___))",
-    "fill": "7"
+    "fill": "7",
+    "kind": "exec"
+  },
+  "q020601ex001": {
+    "code": "class Contador:\n    def __init__(self, limite):\n        self.n = 0\n        self.limite = limite\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n >= self.limite:\n            raise StopIteration\n        self.n += 1\n        return self.___\n\nfor x in Contador(3):\n    print(x)",
+    "fill": "n",
+    "kind": "exec"
   },
   "q020601ex101": {
-    "kind": "exec",
     "code": "class Reversa:\n    def __init__(self, datos):\n        self.datos = datos\n        self.idx = len(datos)\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.idx == 0:\n            raise StopIteration\n        self.idx -= 1\n        return self.datos[___]\n\nfor x in Reversa([1, 2, 3]):\n    print(x)",
-    "fill": "self.idx"
+    "fill": "self.idx",
+    "kind": "exec"
   },
   "q020601ex102": {
-    "kind": "exec",
     "code": "def generador_valores():\n    valores = iter([1, 2, 3, -1])\n    return valores\n\nfor v in iter(generador_valores().__next__, ___):\n    print(v)",
-    "fill": "-1"
+    "fill": "-1",
+    "kind": "exec"
+  },
+  "q020602ex001": {
+    "code": "import itertools\nnumeros = [1, 2, 3]\nletras = [\"a\", \"b\", \"c\"]\nresultado = list(itertools.___(numeros, letras))\nprint(resultado)",
+    "fill": "zip_longest",
+    "kind": "exec"
   },
   "q020602ex101": {
-    "kind": "exec",
     "code": "import itertools\na = [1, 2]\nb = [3, 4]\nprint(list(itertools.___(a, b)))",
-    "fill": "chain"
+    "fill": "chain",
+    "kind": "exec"
   },
   "q020602ex102": {
-    "kind": "exec",
     "code": "import itertools\ndatos = [1, 1, 2, 2, 2, 3]\nagrupado = [(k, len(list(g))) for k, g in itertools.___(datos)]\nprint(agrupado)",
-    "fill": "groupby"
+    "fill": "groupby",
+    "kind": "exec"
+  },
+  "q020603ex001": {
+    "code": "def corrutina():\n    while True:\n        valor = yield\n        print(f\"recibido: {valor}\")\n\nco = corrutina()\nnext(co)\nco.___(\"hola\")",
+    "fill": "send",
+    "kind": "exec"
   },
   "q020603ex101": {
-    "kind": "exec",
     "code": "def corrutina():\n    try:\n        while True:\n            valor = yield\n            print(f\"recibido: {valor}\")\n    except GeneratorExit:\n        print(\"cerrada\")\n\nco = corrutina()\nnext(co)\nco.send(\"a\")\nco.___()",
-    "fill": "close"
+    "fill": "close",
+    "kind": "exec"
   },
   "q020603ex102": {
-    "kind": "exec",
     "code": "def subgenerador():\n    yield 1\n    yield 2\n\ndef principal():\n    yield from ___()\n    yield 3\n\nprint(list(principal()))",
-    "fill": "subgenerador"
+    "fill": "subgenerador",
+    "kind": "exec"
+  },
+  "q020701008": {
+    "fill": "IGNORECASE",
+    "kind": "exec"
+  },
+  "q020701009": {
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q020702008": {
+    "fill": "buf",
+    "kind": "exec"
+  },
+  "q020702009": {
+    "fill": "io.StringIO()",
+    "kind": "exec"
+  },
+  "q020703008": {
+    "fill": "\"leap!\"",
+    "kind": "exec"
+  },
+  "q020703009": {
+    "fill": "%(levelname)s",
+    "kind": "exec"
   },
   "q030101ex101": {
-    "kind": "exec",
     "code": "import sys\nsys.setswitchinterval(___)\nprint(sys.getswitchinterval())",
-    "fill": "0.005"
+    "fill": "0.005",
+    "kind": "exec"
+  },
+  "q030102ex001": {
+    "code": "class Recurso:\n    def __init__(self, nombre):\n        self.nombre = nombre\n    def __del__(self):\n        print(f\"liberado: {self.nombre}\")\n\nr = Recurso(\"A\")\n___\nprint(\"fin\")",
+    "fill": "del r",
+    "kind": "exec"
+  },
+  "q030102ex002": {
+    "code": "import weakref\n\nclass Recurso:\n    pass\n\nr = Recurso()\nref = weakref.ref(r)\nprint(ref() is not None)\ndel r\nprint(ref() is ___)",
+    "fill": "None",
+    "kind": "exec"
+  },
+  "q030102ex003": {
+    "code": "import gc\n\ngc.disable()\nprint(gc.isenabled())\ngc.___()\nprint(gc.isenabled())",
+    "fill": "enable",
+    "kind": "exec"
   },
   "q030102ex101": {
-    "kind": "exec",
     "code": "import sys\n\na = [1, 2, 3]\nb = a\nc = a\nprint(sys.getrefcount(a) - ___)",
-    "fill": "1"
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q030103ex001": {
+    "code": "a = 256\nb = 256\nprint(a is ___)",
+    "fill": "b",
+    "kind": "exec"
+  },
+  "q030103ex002": {
+    "code": "class Punto:\n    pass\n\np = Punto()\nprint(type(p) is ___)\nprint(type(Punto) is type)",
+    "fill": "Punto",
+    "kind": "exec"
+  },
+  "q030103ex003": {
+    "code": "class A:\n    pass\n\nclass B:\n    pass\n\nobj = A()\nprint(isinstance(obj, A))\nobj.__class__ = ___\nprint(isinstance(obj, B))",
+    "fill": "B",
+    "kind": "exec"
   },
   "q030103ex101": {
-    "kind": "exec",
     "code": "a = [1, 2]\nb = a\nc = [1, 2]\nprint(a is b, a is ___)",
-    "fill": "c"
+    "fill": "c",
+    "kind": "exec"
   },
   "q030103ex102": {
-    "kind": "exec",
     "code": "class Foo:\n    pass\n\nf = Foo()\nprint(type(f) is ___)",
-    "fill": "Foo"
+    "fill": "Foo",
+    "kind": "exec"
   },
   "q030104ex101": {
-    "kind": "exec",
     "code": "import dis\n\ndef suma(a, b):\n    return a + b\n\nopnames = [instr.opname for instr in dis.get_instructions(suma)]\nprint(\"RETURN_VALUE\" in ___)",
-    "fill": "opnames"
+    "fill": "opnames",
+    "kind": "exec"
+  },
+  "q030105005": {
+    "fill": "alive",
+    "kind": "exec"
+  },
+  "q030105008": {
+    "fill": "del a",
+    "kind": "exec"
+  },
+  "q030106008": {
+    "fill": "b",
+    "kind": "exec"
+  },
+  "q030106009": {
+    "fill": "__weakref__",
+    "kind": "exec"
   },
   "q030201ex101": {
-    "kind": "exec",
     "code": "async def saludar():\n    return \"hola async\"\n\ncorrutina = ___()\ntry:\n    corrutina.send(None)\nexcept StopIteration as fin:\n    print(fin.value)",
-    "fill": "saludar"
+    "fill": "saludar",
+    "kind": "exec"
   },
   "q030201ex102": {
-    "kind": "exec",
     "code": "async def doblar(n):\n    return n * 2\n\nasync def principal():\n    resultado = await ___(5)\n    return resultado\n\ncorrutina = principal()\ntry:\n    corrutina.send(None)\nexcept StopIteration as fin:\n    print(fin.value)",
-    "fill": "doblar"
+    "fill": "doblar",
+    "kind": "exec"
   },
   "q030202ex101": {
-    "kind": "exec",
     "code": "import asyncio\n\nasync def tarea(nombre):\n    print(f\"inicio {nombre}\")\n    await asyncio.sleep(0)\n    print(f\"fin {nombre}\")\n\ncola = [tarea(\"A\"), tarea(\"B\")]\nwhile cola:\n    corrutina = cola.pop(0)\n    try:\n        corrutina.send(None)\n        cola.___(corrutina)\n    except StopIteration:\n        pass",
-    "fill": "append"
+    "fill": "append",
+    "kind": "exec"
+  },
+  "q030205008": {
+    "fill": "v",
+    "kind": "exec"
+  },
+  "q030205009": {
+    "fill": "get",
+    "kind": "exec"
+  },
+  "q030301ex001": {
+    "code": "Persona = type(\"Persona\", (), {\"especie\": \"humano\"})\np = Persona()\nprint(p.___)",
+    "fill": "especie",
+    "kind": "exec"
+  },
+  "q030301ex002": {
+    "code": "def saludar(self):\n    return \"hola\"\n\nSaludador = type(\"Saludador\", (), {\"saludar\": ___})\nprint(Saludador().saludar())",
+    "fill": "saludar",
+    "kind": "exec"
+  },
+  "q030301ex003": {
+    "code": "Vacia = type(\"Vacia\", (), {})\nv = Vacia()\nprint(type(v) is Vacia)\nprint(type(Vacia) is ___)",
+    "fill": "type",
+    "kind": "exec"
   },
   "q030301ex101": {
-    "kind": "exec",
     "code": "def metodo_saludo(self):\n    return f\"Soy {self.nombre}\"\n\nPersona = type(\"Persona\", (), {\"__init__\": lambda self, nombre: setattr(self, \"nombre\", nombre), \"saludar\": metodo_saludo})\np = Persona(\"Ana\")\nprint(p.___())",
-    "fill": "saludar"
+    "fill": "saludar",
+    "kind": "exec"
+  },
+  "q030302ex001": {
+    "code": "class Meta(type):\n    def __new__(mcs, name, bases, ns):\n        print(f\"creando clase {name}\")\n        return super().__new__(mcs, name, bases, ns)\n\nclass Foo(metaclass=___):\n    pass",
+    "fill": "Meta",
+    "kind": "exec"
+  },
+  "q030302ex002": {
+    "code": "class MetaConVersion(type):\n    def __new__(mcs, name, bases, ns):\n        ns[\"version\"] = \"2.0\"\n        return super().__new__(mcs, name, bases, ns)\n\nclass Servicio(metaclass=MetaConVersion):\n    pass\n\nprint(Servicio.___)",
+    "fill": "version",
+    "kind": "exec"
+  },
+  "q030302ex003": {
+    "code": "class MetaSingleton(type):\n    _instancias = {}\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instancias:\n            cls._instancias[cls] = super().__call__(*args, **kwargs)\n        return cls._instancias[cls]\n\nclass Config(metaclass=MetaSingleton):\n    pass\n\na = Config()\nb = Config()\nprint(a ___ b)",
+    "fill": "is",
+    "kind": "exec"
   },
   "q030302ex101": {
-    "kind": "exec",
     "code": "class Meta(type):\n    def __new__(mcs, nombre, bases, atributos):\n        atributos[\"creado_por\"] = \"Meta\"\n        return super().__new__(mcs, nombre, bases, atributos)\n\nclass Widget(metaclass=Meta):\n    pass\n\nprint(Widget.___)",
-    "fill": "creado_por"
+    "fill": "creado_por",
+    "kind": "exec"
   },
   "q030302ex102": {
-    "kind": "exec",
     "code": "class RegistradorMeta(type):\n    registro = []\n    def __new__(mcs, nombre, bases, atributos):\n        cls = super().__new__(mcs, nombre, bases, atributos)\n        RegistradorMeta.registro.append(nombre)\n        return cls\n\nclass A(metaclass=RegistradorMeta):\n    pass\n\nclass B(metaclass=RegistradorMeta):\n    pass\n\nprint(RegistradorMeta.___)",
-    "fill": "registro"
+    "fill": "registro",
+    "kind": "exec"
+  },
+  "q030303ex001": {
+    "code": "class Trazado:\n    def __new__(cls):\n        print(\"__new__\")\n        return super().__new__(cls)\n    def __init__(self):\n        print(\"___\")\n\nTrazado()",
+    "fill": "__init__",
+    "kind": "exec"
+  },
+  "q030303ex002": {
+    "code": "class Otro:\n    pass\n\nclass Fabrica:\n    def __new__(cls):\n        return ___()\n    def __init__(self):\n        print(\"init llamado\")\n\nobj = Fabrica()\nprint(type(obj).__name__)",
+    "fill": "Otro",
+    "kind": "exec"
+  },
+  "q030303ex003": {
+    "code": "class Punto:\n    _cache = {}\n    def __new__(cls, x):\n        if x not in cls._cache:\n            cls._cache[x] = super().__new__(cls)\n        return cls._cache[x]\n    def __init__(self, x):\n        self.x = x\n\na = Punto(5)\nb = Punto(___)\nprint(a is b)",
+    "fill": "5",
+    "kind": "exec"
   },
   "q030303ex101": {
-    "kind": "exec",
     "code": "class Singleton:\n    _instancia = None\n    def __new__(cls):\n        if cls._instancia is None:\n            cls._instancia = super().___(cls)\n        return cls._instancia\n\na = Singleton()\nb = Singleton()\nprint(a is b)",
-    "fill": "__new__"
+    "fill": "__new__",
+    "kind": "exec"
   },
   "q030303ex102": {
-    "kind": "exec",
     "code": "class Punto:\n    def __new__(cls, x, y):\n        print(\"creando\")\n        return super().__new__(cls)\n    def __init__(self, x, y):\n        print(\"inicializando\")\n        self.x, self.y = x, y\n\np = Punto(1, ___)",
-    "fill": "2"
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q030304ex001": {
+    "code": "class Positivo:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value < 0:\n            raise ValueError(\"debe ser positivo\")\n        setattr(obj, self.name, value)\n\nclass Producto:\n    precio = Positivo()\n    def __init__(self, precio):\n        self.precio = precio\n\np = Producto(10)\nprint(p.___)",
+    "fill": "precio",
+    "kind": "exec"
+  },
+  "q030304ex002": {
+    "code": "class Positivo:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n    def __set__(self, obj, value):\n        if value < 0:\n            raise ValueError(\"debe ser positivo\")\n        setattr(obj, self.name, value)\n\nclass Producto:\n    precio = Positivo()\n    def __init__(self, precio):\n        self.precio = precio\n\ntry:\n    Producto(___)\nexcept ValueError:\n    print(\"rechazado\")",
+    "fill": "-5",
+    "kind": "exec"
+  },
+  "q030304ex003": {
+    "code": "class Constante:\n    def __get__(self, obj, objtype=None):\n        return 3.14\n\nclass Circulo:\n    pi = Constante()\n\nprint(Circulo().___)",
+    "fill": "pi",
+    "kind": "exec"
   },
   "q030304ex101": {
-    "kind": "exec",
     "code": "class Positivo:\n    def __set_name__(self, owner, nombre):\n        self.nombre = \"_\" + nombre\n    def __get__(self, obj, tipo=None):\n        return getattr(obj, self.nombre)\n    def __set__(self, obj, valor):\n        if valor < 0:\n            raise ValueError(\"negativo\")\n        setattr(obj, self.nombre, valor)\n\nclass Producto:\n    precio = Positivo()\n    def __init__(self, precio):\n        self.precio = precio\n\np = Producto(___)\nprint(p.precio)",
-    "fill": "10"
+    "fill": "10",
+    "kind": "exec"
+  },
+  "q030401ex001": {
+    "code": "def suma(a: int, b: int) -> int:\n    return a + b\n\nprint(suma.___)",
+    "fill": "__annotations__",
+    "kind": "exec"
+  },
+  "q030401ex002": {
+    "code": "def suma(a: int, b: int) -> int:\n    return a + b\n\nprint(suma(\"2\", \"3\") ___ \"23\")",
+    "fill": "==",
+    "kind": "exec"
+  },
+  "q030401ex003": {
+    "code": "contador: int = 0\ncontador += 1\nprint(contador, type(contador).___)",
+    "fill": "__name__",
+    "kind": "exec"
   },
   "q030401ex101": {
-    "kind": "exec",
     "code": "def saludar(nombre: str) -> str:\n    return f\"Hola, {nombre}\"\n\nprint(saludar.__annotations__[\"___\"])",
-    "fill": "return"
+    "fill": "return",
+    "kind": "exec"
   },
   "q030401ex102": {
-    "kind": "exec",
     "code": "from typing import get_type_hints\n\ndef sumar(a: int, b: int) -> int:\n    return a + b\n\npistas = get_type_hints(sumar)\nprint(pistas[\"___\"])",
-    "fill": "a"
+    "fill": "a",
+    "kind": "exec"
   },
   "q030402ex101": {
-    "kind": "exec",
     "code": "from typing import TypeVar, List\n\nT = TypeVar(\"T\")\n\ndef primero(elementos: List[T]) -> T:\n    return elementos[0]\n\nprint(primero(___))",
-    "fill": "[10, 20, 30]"
+    "fill": "[10, 20, 30]",
+    "kind": "exec"
   },
   "q030402ex102": {
-    "kind": "exec",
     "code": "from typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Caja(Generic[T]):\n    def __init__(self, contenido: T):\n        self.contenido = contenido\n\ncaja = Caja(___)\nprint(caja.contenido)",
-    "fill": "\"tesoro\""
+    "fill": "\"tesoro\"",
+    "kind": "exec"
   },
   "q030403ex101": {
-    "kind": "exec",
     "code": "from typing import Protocol\n\nclass TieneArea(Protocol):\n    def area(self) -> float: ...\n\nclass Circulo:\n    def __init__(self, radio):\n        self.radio = radio\n    def area(self):\n        return 3.14 * self.radio ** 2\n\ndef mostrar_area(forma: TieneArea):\n    return forma.area()\n\nprint(mostrar_area(Circulo(___)))",
-    "fill": "10"
+    "fill": "10",
+    "kind": "exec"
   },
   "q030404ex101": {
-    "kind": "exec",
     "code": "def sumar(a: int, b: int) -> int:\n    return a + b\n\n# En tiempo de ejecucion Python no valida las anotaciones (para eso existe mypy)\nprint(sumar(\"3\", ___))",
-    "fill": "\"4\""
+    "fill": "\"4\"",
+    "kind": "exec"
+  },
+  "q030405008": {
+    "fill": "__supertype__",
+    "kind": "exec"
+  },
+  "q030405009": {
+    "fill": "True",
+    "kind": "exec"
   },
   "q030601ex101": {
-    "kind": "exec",
     "code": "def contar_llamadas(func):\n    def envoltura(*args, **kwargs):\n        envoltura.llamadas += 1\n        return func(*args, **kwargs)\n    envoltura.llamadas = 0\n    return envoltura\n\n@contar_llamadas\ndef calcular(n):\n    return n * 2\n\ncalcular(1)\ncalcular(2)\ncalcular(___)\nprint(calcular.llamadas)",
-    "fill": "3"
+    "fill": "3",
+    "kind": "exec"
   },
   "q030601ex102": {
-    "kind": "exec",
     "code": "import cProfile\n\ndef trabajo():\n    return sum(range(1000))\n\nperfilador = cProfile.Profile()\nperfilador.enable()\ntrabajo()\nperfilador.___()\nperfilador.create_stats()\nprint(len(perfilador.stats) > 0)",
-    "fill": "disable"
+    "fill": "disable",
+    "kind": "exec"
+  },
+  "q030602ex001": {
+    "code": "def busqueda_lineal(lista, objetivo):\n    pasos = 0\n    for x in lista:\n        pasos += 1\n        if x == objetivo:\n            return pasos\n    return pasos\n\ndatos = list(range(100))\nprint(busqueda_lineal(datos, ___))",
+    "fill": "99",
+    "kind": "exec"
+  },
+  "q030602ex002": {
+    "code": "def busqueda_binaria(lista, objetivo):\n    pasos = 0\n    izq, der = 0, len(lista) - 1\n    while izq <= der:\n        pasos += 1\n        medio = (izq + der) // 2\n        if lista[medio] == objetivo:\n            return pasos\n        elif lista[medio] < objetivo:\n            izq = medio + 1\n        else:\n            der = medio - 1\n    return pasos\n\ndatos = list(range(1024))\nprint(busqueda_binaria(datos, ___))",
+    "fill": "0",
+    "kind": "exec"
+  },
+  "q030602ex003": {
+    "code": "def contar_pares(n):\n    contador = 0\n    for i in range(n):\n        for j in range(n):\n            contador += 1\n    return contador\n\nn = 10\nprint(contar_pares(n), contar_pares(___))",
+    "fill": "20",
+    "kind": "exec"
   },
   "q030602ex101": {
-    "kind": "exec",
     "code": "import bisect\n\nlista = list(range(0, 1000, 2))\nindice = bisect.bisect_left(lista, ___)\nprint(indice)",
-    "fill": "500"
+    "fill": "500",
+    "kind": "exec"
+  },
+  "q030603ex001": {
+    "code": "from collections import deque\ncola = deque([1, 2, 3])\ncola.___(0)\ncola.append(4)\nprint(list(cola))",
+    "fill": "appendleft",
+    "kind": "exec"
+  },
+  "q030603ex002": {
+    "code": "lista = [1, 2, 3]\nlista.___(0, 0)\nprint(lista)",
+    "fill": "insert",
+    "kind": "exec"
+  },
+  "q030603ex003": {
+    "code": "numeros_lista = list(range(1000))\nnumeros_set = set(numeros_lista)\nprint(999 in numeros_set, 999 in ___)",
+    "fill": "numeros_lista",
+    "kind": "exec"
   },
   "q030603ex101": {
-    "kind": "exec",
     "code": "import heapq\n\ndatos = [5, 1, 8, 3]\nheapq.heapify(datos)\nprint(heapq.___(datos))",
-    "fill": "heappop"
+    "fill": "heappop",
+    "kind": "exec"
   },
   "q030604ex101": {
-    "kind": "exec",
     "code": "from array import array\n\nnumeros = array('i', [1, 2, 3])\nnumeros.append(___)\nprint(list(numeros))",
-    "fill": "4"
+    "fill": "4",
+    "kind": "exec"
   },
   "q030604ex102": {
-    "kind": "exec",
     "code": "import sys\n\na = sys.intern(\"clave_repetida\")\nb = sys.intern(\"clave_repetida\")\nprint(a is ___)",
-    "fill": "b"
+    "fill": "b",
+    "kind": "exec"
+  },
+  "q030701008": {
+    "fill": "rest",
+    "kind": "exec"
+  },
+  "q030701009": {
+    "fill": "y",
+    "kind": "exec"
+  },
+  "q030702008": {
+    "fill": "exceptions",
+    "kind": "exec"
+  },
+  "q030702009": {
+    "fill": "add_note",
+    "kind": "exec"
+  },
+  "q030703008": {
+    "fill": "normalize",
+    "kind": "exec"
+  },
+  "q030703009": {
+    "fill": "quantize",
+    "kind": "exec"
+  },
+  "q030704008": {
+    "fill": "dispatch",
+    "kind": "exec"
+  },
+  "q030704009": {
+    "fill": "str",
+    "kind": "exec"
   },
   "q040101ex001": {
     "fill": "commits",
@@ -1350,232 +1398,124 @@
     "fill": "message",
     "kind": "exec"
   },
+  "q040201ex002": {
+    "fill": "area",
+    "kind": "exec"
+  },
+  "q040201ex003": {
+    "fill": "send",
+    "kind": "exec"
+  },
+  "q040202ex001": {
+    "fill": "__new__",
+    "kind": "exec"
+  },
   "q040203ex001": {
     "fill": "event_data",
+    "kind": "exec"
+  },
+  "q040203ex002": {
+    "fill": "bold",
+    "kind": "exec"
+  },
+  "q040203ex003": {
+    "fill": "descending",
+    "kind": "exec"
+  },
+  "q040204ex001": {
+    "fill": "tax",
+    "kind": "exec"
+  },
+  "q040301ex001": {
+    "fill": "idempotent",
+    "kind": "exec"
+  },
+  "q040301ex002": {
+    "fill": "cacheable_methods",
     "kind": "exec"
   },
   "q040302ex001": {
     "fill": "404",
     "kind": "exec"
   },
+  "q040302ex002": {
+    "fill": "201",
+    "kind": "exec"
+  },
   "q040303ex001": {
     "fill": "resource_type",
+    "kind": "exec"
+  },
+  "q040303ex002": {
+    "fill": "orders",
+    "kind": "exec"
+  },
+  "q040304ex001": {
+    "fill": "summary",
+    "kind": "exec"
+  },
+  "q040304ex002": {
+    "fill": "dumps",
     "kind": "exec"
   },
   "q040501ex001": {
     "fill": "token",
     "kind": "exec"
   },
+  "q040501ex002": {
+    "fill": "session_ttl",
+    "kind": "exec"
+  },
+  "q040501ex003": {
+    "fill": "'guest'",
+    "kind": "exec"
+  },
   "q040502ex001": {
     "fill": "jwt_payload",
+    "kind": "exec"
+  },
+  "q040502ex002": {
+    "fill": "split",
+    "kind": "exec"
+  },
+  "q040503ex001": {
+    "fill": "'client_credentials'",
+    "kind": "exec"
+  },
+  "q040503ex002": {
+    "fill": "granted_scopes",
     "kind": "exec"
   },
   "q040504ex001": {
     "fill": "hashed",
     "kind": "exec"
   },
+  "q040504ex002": {
+    "fill": "compare_digest",
+    "kind": "exec"
+  },
   "q040601ex001": {
     "fill": "dockerfile_instructions",
     "kind": "exec"
   },
-  "q060101ex001": {
-    "fill": "zip",
+  "q040802ex001": {
+    "fill": "apply(seats, e)",
     "kind": "exec"
   },
-  "q060201ex001": {
-    "fill": "fmean",
+  "q040802ex002": {
+    "fill": "events[version:]",
     "kind": "exec"
   },
-  "q060202ex001": {
-    "fill": "len",
+  "q040802ex003": {
+    "fill": "seq <= last",
     "kind": "exec"
   },
-  "q060203ex001": {
-    "fill": "None",
-    "kind": "exec"
-  },
-  "q060301ex001": {
-    "fill": "int",
-    "kind": "exec"
-  },
-  "q060302ex001": {
-    "fill": "lo",
-    "kind": "exec"
-  },
-  "q060401ex001": {
-    "fill": "sum",
-    "kind": "exec"
-  },
-  "q060501ex001": {
-    "fill": "dist",
-    "kind": "exec"
-  },
-  "q090101ex001": {
-    "fill": "type",
-    "kind": "exec"
-  },
-  "q090101ex002": {
-    "fill": "b",
-    "kind": "exec"
-  },
-  "q090101ex003": {
-    "fill": "list",
-    "kind": "exec"
-  },
-  "q090102ex001": {
-    "fill": "//",
-    "kind": "exec"
-  },
-  "q090102ex002": {
-    "fill": "abs",
-    "kind": "exec"
-  },
-  "q090102ex003": {
-    "fill": "float",
-    "kind": "exec"
-  },
-  "q090103ex001": {
-    "fill": "-1",
-    "kind": "exec"
-  },
-  "q090103ex002": {
-    "fill": "count",
-    "kind": "exec"
-  },
-  "q090103ex003": {
-    "fill": "\" \"",
-    "kind": "exec"
-  },
-  "q090104ex001": {
-    "fill": "<",
-    "kind": "exec"
-  },
-  "q090104ex002": {
-    "fill": "or",
-    "kind": "exec"
-  },
-  "q090104ex003": {
-    "fill": "is",
-    "kind": "exec"
-  },
-  "q090105ex001": {
-    "fill": "int",
-    "kind": "exec"
-  },
-  "q090105ex002": {
-    "fill": "str",
-    "kind": "exec"
-  },
-  "q090201ex001": {
-    "fill": "else",
-    "kind": "exec"
-  },
-  "q090201ex002": {
-    "fill": "elif",
-    "kind": "exec"
-  },
-  "q090201ex003": {
-    "fill": "and",
-    "kind": "exec"
-  },
-  "q090202ex001": {
-    "fill": "+=",
-    "kind": "exec"
-  },
-  "q090202ex002": {
-    "fill": "break",
-    "kind": "exec"
-  },
-  "q090202ex003": {
-    "fill": "continue",
-    "kind": "exec"
-  },
-  "q090203ex001": {
-    "fill": "range",
-    "kind": "exec"
-  },
-  "q090203ex002": {
-    "fill": "-2",
-    "kind": "exec"
-  },
-  "q090203ex003": {
-    "fill": "6",
-    "kind": "exec"
-  },
-  "q090204ex001": {
-    "fill": "def",
-    "kind": "exec"
-  },
-  "q090204ex002": {
+  "q040802ex004": {
     "fill": "2",
     "kind": "exec"
   },
-  "q090204ex003": {
-    "fill": "global",
-    "kind": "exec"
-  },
-  "q090205ex001": {
-    "fill": "ValueError",
-    "kind": "exec"
-  },
-  "q090205ex002": {
-    "fill": "\"N/A\"",
-    "kind": "exec"
-  },
-  "q090301ex001": {
-    "fill": "count",
-    "kind": "exec"
-  },
-  "q090301ex002": {
-    "fill": "sort",
-    "kind": "exec"
-  },
-  "q090301ex003": {
-    "fill": "::-1",
-    "kind": "exec"
-  },
-  "q090302ex001": {
-    "fill": "list",
-    "kind": "exec"
-  },
-  "q090302ex002": {
-    "fill": "count",
-    "kind": "exec"
-  },
-  "q090302ex003": {
-    "fill": "middle",
-    "kind": "exec"
-  },
-  "q090303ex001": {
-    "fill": "get",
-    "kind": "exec"
-  },
-  "q090303ex002": {
-    "fill": "update",
-    "kind": "exec"
-  },
-  "q090303ex003": {
-    "fill": "get",
-    "kind": "exec"
-  },
-  "q090304ex001": {
-    "fill": "sqrt",
-    "kind": "exec"
-  },
-  "q090304ex002": {
-    "fill": "PI",
-    "kind": "exec"
-  },
-  "q090304ex003": {
-    "fill": "randint",
-    "kind": "exec"
-  },
-  "q090305ex001": {
-    "fill": "%",
-    "kind": "exec"
-  },
-  "q090305ex002": {
-    "fill": "len",
+  "q060101ex001": {
+    "fill": "zip",
     "kind": "exec"
   },
   "q060101ex010": {
@@ -1622,6 +1562,10 @@
     "fill": "3",
     "kind": "exec"
   },
+  "q060201ex001": {
+    "fill": "fmean",
+    "kind": "exec"
+  },
   "q060201ex010": {
     "fill": "b",
     "kind": "exec"
@@ -1634,6 +1578,10 @@
     "fill": "matriz",
     "kind": "exec"
   },
+  "q060202ex001": {
+    "fill": "len",
+    "kind": "exec"
+  },
   "q060202ex010": {
     "fill": "filas",
     "kind": "exec"
@@ -1644,6 +1592,10 @@
   },
   "q060202ex012": {
     "fill": "\"monto\"",
+    "kind": "exec"
+  },
+  "q060203ex001": {
+    "fill": "None",
     "kind": "exec"
   },
   "q060203ex010": {
@@ -1666,6 +1618,14 @@
     "fill": "valor_max",
     "kind": "exec"
   },
+  "q060204ex012": {
+    "fill": "ventana",
+    "kind": "exec"
+  },
+  "q060301ex001": {
+    "fill": "int",
+    "kind": "exec"
+  },
   "q060301ex010": {
     "fill": "-1",
     "kind": "exec"
@@ -1676,6 +1636,10 @@
   },
   "q060301ex012": {
     "fill": "tam_lote",
+    "kind": "exec"
+  },
+  "q060302ex001": {
+    "fill": "lo",
     "kind": "exec"
   },
   "q060302ex010": {
@@ -1708,6 +1672,22 @@
   },
   "q060305ex011": {
     "fill": "fp",
+    "kind": "exec"
+  },
+  "q060306ex001": {
+    "fill": "split",
+    "kind": "exec"
+  },
+  "q060306ex002": {
+    "fill": "3",
+    "kind": "exec"
+  },
+  "q060306ex003": {
+    "fill": "hi",
+    "kind": "exec"
+  },
+  "q060401ex001": {
+    "fill": "sum",
     "kind": "exec"
   },
   "q060401ex010": {
@@ -1754,6 +1734,34 @@
     "fill": "0",
     "kind": "exec"
   },
+  "q060406ex001": {
+    "fill": "0.6",
+    "kind": "exec"
+  },
+  "q060406ex002": {
+    "fill": "0.5",
+    "kind": "exec"
+  },
+  "q060406ex003": {
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q060407ex001": {
+    "fill": "14",
+    "kind": "exec"
+  },
+  "q060407ex002": {
+    "fill": "22",
+    "kind": "exec"
+  },
+  "q060407ex003": {
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q060501ex001": {
+    "fill": "dist",
+    "kind": "exec"
+  },
   "q060501ex010": {
     "fill": "min",
     "kind": "exec"
@@ -1798,6 +1806,18 @@
     "fill": "desviacion",
     "kind": "exec"
   },
+  "q060505ex001": {
+    "fill": "eps",
+    "kind": "exec"
+  },
+  "q060505ex002": {
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q060505ex003": {
+    "fill": "2",
+    "kind": "exec"
+  },
   "q060601ex010": {
     "fill": "zip",
     "kind": "exec"
@@ -1816,6 +1836,10 @@
   },
   "q060602ex011": {
     "fill": "exp_z",
+    "kind": "exec"
+  },
+  "q060602ex012": {
+    "fill": "max",
     "kind": "exec"
   },
   "q060603ex010": {
@@ -1840,86 +1864,6 @@
   },
   "q060605ex011": {
     "fill": "h",
-    "kind": "exec"
-  },
-  "q060602ex012": {
-    "fill": "max",
-    "kind": "exec"
-  },
-  "q060204ex012": {
-    "fill": "ventana",
-    "kind": "exec"
-  },
-  "q040201ex002": {
-    "fill": "area",
-    "kind": "exec"
-  },
-  "q040201ex003": {
-    "fill": "send",
-    "kind": "exec"
-  },
-  "q040202ex001": {
-    "fill": "__new__",
-    "kind": "exec"
-  },
-  "q040203ex002": {
-    "fill": "bold",
-    "kind": "exec"
-  },
-  "q040203ex003": {
-    "fill": "descending",
-    "kind": "exec"
-  },
-  "q040204ex001": {
-    "fill": "tax",
-    "kind": "exec"
-  },
-  "q040301ex001": {
-    "fill": "idempotent",
-    "kind": "exec"
-  },
-  "q040301ex002": {
-    "fill": "cacheable_methods",
-    "kind": "exec"
-  },
-  "q040302ex002": {
-    "fill": "201",
-    "kind": "exec"
-  },
-  "q040303ex002": {
-    "fill": "orders",
-    "kind": "exec"
-  },
-  "q040304ex001": {
-    "fill": "summary",
-    "kind": "exec"
-  },
-  "q040304ex002": {
-    "fill": "dumps",
-    "kind": "exec"
-  },
-  "q040501ex002": {
-    "fill": "session_ttl",
-    "kind": "exec"
-  },
-  "q040501ex003": {
-    "fill": "'guest'",
-    "kind": "exec"
-  },
-  "q040502ex002": {
-    "fill": "split",
-    "kind": "exec"
-  },
-  "q040503ex001": {
-    "fill": "'client_credentials'",
-    "kind": "exec"
-  },
-  "q040503ex002": {
-    "fill": "granted_scopes",
-    "kind": "exec"
-  },
-  "q040504ex002": {
-    "fill": "compare_digest",
     "kind": "exec"
   },
   "q070101ex101": {
@@ -2234,6 +2178,275 @@
     "fill": "spans",
     "kind": "exec"
   },
+  "q070701ex001": {
+    "code": "first = {\"A\": 0.5, \"B\": 0.3, \"C\": 0.2}\nsecond = {\"A\": {\"x\": 0.4, \"y\": 0.3}, \"B\": {\"x\": 0.9, \"y\": 0.1}, \"C\": {\"x\": 0.5, \"y\": 0.5}}\nnum_beams = ___\nbeams = sorted(first.items(), key=lambda t: -t[1])[:num_beams]\npaths = [(p * q, a + b) for a, p in beams for b, q in second[a].items()]\nbest = max(paths)\nprint(best[1], round(best[0], 2), len(paths))",
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q070701ex002": {
+    "code": "probs = [0.7, 0.2, 0.1]\n\ndef decode(u, do_sample):\n    if do_sample is not True:\n        return probs.index(max(probs))\n    total = 0\n    for i, p in enumerate(probs):\n        total += p\n        if u < total:\n            return i\n\nprint([decode(u, ___) for u in (0.1, 0.8, 0.95)])",
+    "fill": "True",
+    "kind": "exec"
+  },
+  "q070701ex003": {
+    "code": "def pad(seqs, side):\n    n = max(len(s) for s in seqs)\n    out = []\n    for s in seqs:\n        fill = [0] * (n - len(s))\n        out.append(fill + s if side == \"left\" else s + fill)\n    return out\n\nprint([row[-1] for row in pad([[1, 2, 3], [7, 8, 9, 4, 5]], ___)])",
+    "fill": "\"left\"",
+    "kind": "exec"
+  },
+  "q070703ex001": {
+    "code": "sizes = {\"float32\": 4, \"bfloat16\": 2, \"float16\": 2}\nbillions = 30\nprint(billions * sizes[___], \"GB\")",
+    "fill": "\"float32\"",
+    "kind": "exec"
+  },
+  "q070703ex002": {
+    "code": "def kv_values(seq, layers, heads, dim):\n    return 2 * seq * layers * heads * dim\n\nfull = kv_values(1000, 4, 8, 64)\nshared = kv_values(1000, 4, ___, 64)\nprint(full // shared)",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q070703ex003": {
+    "code": "cached = 0\nfed = []\nfor new in [12, 5, 7]:\n    fed.append(___)\n    cached += new\nprint(fed, cached)",
+    "fill": "new",
+    "kind": "exec"
+  },
+  "q070704ex001": {
+    "code": "lo, hi = -1.8, 2.4\ns = (hi - lo) / 255\nz = -128 - round(lo / s)\nq = round(0.5 / s + ___)\nprint(z, q)",
+    "fill": "z",
+    "kind": "exec"
+  },
+  "q070704ex002": {
+    "code": "a, b = 5, 3\npacked = (b << ___) | a\nprint(packed, packed & 15, packed >> 4)",
+    "fill": "4",
+    "kind": "exec"
+  },
+  "q070704ex003": {
+    "code": "rows, cols, group = 3, 256, 128\nper_tensor = 1\nper_channel = rows\nper_group = rows * cols // ___\nprint(per_tensor, per_channel, per_group)",
+    "fill": "group",
+    "kind": "exec"
+  },
+  "q070704ex004": {
+    "code": "params = 8_000_000_000\nfor bits in (16, 8, 4):\n    print(params * bits // ___ // 10**9)",
+    "fill": "8",
+    "kind": "exec"
+  },
+  "q070801ex001": {
+    "code": "d_out, d_in, r = 64, 64, 4\nfull = d_out * d_in\nlora = ___\nprint(full - lora)",
+    "fill": "r * (d_out + d_in)",
+    "kind": "exec"
+  },
+  "q070801ex002": {
+    "code": "r, d_in, d_out = 2, 3, 3\nA = [[0.5, -1.0, 2.0], [1.5, 0.0, -0.5]]\nB = [[___] * r for _ in range(d_out)]\ns = 2.0\ndelta = [[s * sum(B[i][k] * A[k][j] for k in range(r)) for j in range(d_in)] for i in range(d_out)]\nprint(sum(abs(v) for row in delta for v in row))",
+    "fill": "0.0",
+    "kind": "exec"
+  },
+  "q070801ex003": {
+    "code": "layers = [0, 1, 2, 3, 4]\nspec = [[0, 4], [2, 5]]\nout = []\nfor a, b in spec:\n    out += layers[___]\nprint(out)",
+    "fill": "a:b",
+    "kind": "exec"
+  },
+  "q090101ex001": {
+    "fill": "type",
+    "kind": "exec"
+  },
+  "q090101ex002": {
+    "fill": "b",
+    "kind": "exec"
+  },
+  "q090101ex003": {
+    "fill": "list",
+    "kind": "exec"
+  },
+  "q090102ex001": {
+    "fill": "//",
+    "kind": "exec"
+  },
+  "q090102ex002": {
+    "fill": "abs",
+    "kind": "exec"
+  },
+  "q090102ex003": {
+    "fill": "float",
+    "kind": "exec"
+  },
+  "q090102ex004": {
+    "fill": "divmod",
+    "kind": "exec"
+  },
+  "q090103ex001": {
+    "fill": "-1",
+    "kind": "exec"
+  },
+  "q090103ex002": {
+    "fill": "count",
+    "kind": "exec"
+  },
+  "q090103ex003": {
+    "fill": "\" \"",
+    "kind": "exec"
+  },
+  "q090104ex001": {
+    "fill": "<",
+    "kind": "exec"
+  },
+  "q090104ex002": {
+    "fill": "or",
+    "kind": "exec"
+  },
+  "q090104ex003": {
+    "fill": "is",
+    "kind": "exec"
+  },
+  "q090105ex001": {
+    "fill": "int",
+    "kind": "exec"
+  },
+  "q090105ex002": {
+    "fill": "str",
+    "kind": "exec"
+  },
+  "q090201ex001": {
+    "fill": "else",
+    "kind": "exec"
+  },
+  "q090201ex002": {
+    "fill": "elif",
+    "kind": "exec"
+  },
+  "q090201ex003": {
+    "fill": "and",
+    "kind": "exec"
+  },
+  "q090201ex004": {
+    "fill": "<=",
+    "kind": "exec"
+  },
+  "q090202ex001": {
+    "fill": "+=",
+    "kind": "exec"
+  },
+  "q090202ex002": {
+    "fill": "break",
+    "kind": "exec"
+  },
+  "q090202ex003": {
+    "fill": "continue",
+    "kind": "exec"
+  },
+  "q090203ex001": {
+    "fill": "range",
+    "kind": "exec"
+  },
+  "q090203ex002": {
+    "fill": "-2",
+    "kind": "exec"
+  },
+  "q090203ex003": {
+    "fill": "6",
+    "kind": "exec"
+  },
+  "q090204ex001": {
+    "fill": "def",
+    "kind": "exec"
+  },
+  "q090204ex002": {
+    "fill": "2",
+    "kind": "exec"
+  },
+  "q090204ex003": {
+    "fill": "global",
+    "kind": "exec"
+  },
+  "q090204ex004": {
+    "fill": "double",
+    "kind": "exec"
+  },
+  "q090205ex001": {
+    "fill": "ValueError",
+    "kind": "exec"
+  },
+  "q090205ex002": {
+    "fill": "\"N/A\"",
+    "kind": "exec"
+  },
+  "q090205ex003": {
+    "fill": "ValueError",
+    "kind": "exec"
+  },
+  "q090301ex001": {
+    "fill": "count",
+    "kind": "exec"
+  },
+  "q090301ex002": {
+    "fill": "sort",
+    "kind": "exec"
+  },
+  "q090301ex003": {
+    "fill": "::-1",
+    "kind": "exec"
+  },
+  "q090302ex001": {
+    "fill": "list",
+    "kind": "exec"
+  },
+  "q090302ex002": {
+    "fill": "count",
+    "kind": "exec"
+  },
+  "q090302ex003": {
+    "fill": "middle",
+    "kind": "exec"
+  },
+  "q090303ex001": {
+    "fill": "get",
+    "kind": "exec"
+  },
+  "q090303ex002": {
+    "fill": "update",
+    "kind": "exec"
+  },
+  "q090303ex003": {
+    "fill": "get",
+    "kind": "exec"
+  },
+  "q090304ex001": {
+    "fill": "sqrt",
+    "kind": "exec"
+  },
+  "q090304ex002": {
+    "fill": "PI",
+    "kind": "exec"
+  },
+  "q090304ex003": {
+    "fill": "randint",
+    "kind": "exec"
+  },
+  "q090305ex001": {
+    "fill": "%",
+    "kind": "exec"
+  },
+  "q090305ex002": {
+    "fill": "len",
+    "kind": "exec"
+  },
+  "q090305ex003": {
+    "fill": "r",
+    "kind": "exec"
+  },
+  "q130102_fx002": {
+    "fixed": "import hashlib\nh1 = hashlib.sha256(b\"sal_usuario_1\" + b\"hunter2\").hexdigest()\nh2 = hashlib.sha256(b\"sal_usuario_2\" + b\"hunter2\").hexdigest()\nprint(\"IGUALES\" if h1 == h2 else \"DISTINTOS\")",
+    "kind": "fix_bug"
+  },
+  "q130103_fbe002": {
+    "fixed": "import re\nip_sospechosa = \"192.168.1.1.999\"\npatron = r'^192\\.168\\.1\\.1$'\nif re.match(patron, ip_sospechosa):\n    print(\"VÁLIDA\")\nelse:\n    print(\"INVÁLIDA\")",
+    "fixed_en": "import re\nsuspicious_ip = \"192.168.1.1.999\"\npattern = r'^192\\.168\\.1\\.1$'\nif re.match(pattern, suspicious_ip):\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")"
+  },
+  "q130104_fx003": {
+    "fixed": "modo = 0o600\nprint(f\"permisos={oct(modo)} otros_pueden_leer={bool(modo & 0o004)}\")",
+    "kind": "fix_bug"
+  },
+  "q130201_fx004": {
+    "fixed": "import hashlib\nfirma = hashlib.sha256(b\"pedido=42\").hexdigest()\nprint(len(firma))",
+    "kind": "fix_bug"
+  },
   "q130203_fb001": {
     "fixed": "import hashlib\nresult = hashlib.sha256(b'test')\nprint(len(result.hexdigest()))",
     "kind": "fb"
@@ -2241,6 +2454,24 @@
   "q130203_fb003": {
     "fixed": "import hashlib\nimport hmac\nkey = b'secret'\nmessage = b'hello'\ncomputed = hmac.new(key, message, hashlib.sha256).hexdigest()\nexpected = hmac.new(key, message, hashlib.sha256).hexdigest()\nif hmac.compare_digest(computed, expected):\n    print(True)\nelse:\n    print(False)",
     "kind": "fb"
+  },
+  "q130203_fx005": {
+    "fixed": "import hmac, hashlib\nclave = b\"clave_de_verdad\"\ncuerpo = b\"importe=100\"\nfirma = hmac.new(clave, cuerpo, hashlib.sha256).hexdigest()\nesperada = hmac.new(clave, cuerpo, hashlib.sha256).hexdigest()\nprint(\"VALIDA\" if hmac.compare_digest(firma, esperada) else \"INVALIDA\")",
+    "kind": "fix_bug"
+  },
+  "q130301_fx007": {
+    "fixed": "host = \"malicioso-ejemplo.com\"\nprint(\"PERMITIDO\" if host == \"ejemplo.com\" or host.endswith(\".ejemplo.com\") else \"BLOQUEADO\")",
+    "kind": "fix_bug"
+  },
+  "q130302_fbe002": {
+    "fixed": "import re\nalert_log = \"INFO: ALERT triggered at 14:30\"\nif re.search(r'ALERT', alert_log):\n    print(re.search(r'ALERT', alert_log).group())\nelse:\n    print(\"No alert found\")"
+  },
+  "q130303_fx008": {
+    "fixed": "from urllib.parse import urlparse\nurl = \"https://interno@evil.com/datos\"\nhost = urlparse(url).hostname\nprint(host)",
+    "kind": "fix_bug"
+  },
+  "q130401_fbe002": {
+    "fixed": "import html\nuser_input = '<img src=\"x\">'\nsanitized = html.escape(user_input)\nprint(len(sanitized))"
   },
   "q130403006": {
     "code": "import html\nuser_input = '<script>alert(1)</script>'\nsafe = html.___(user_input)\nprint(safe)",
@@ -2262,58 +2493,6 @@
     "fill": "quote",
     "kind": "exec"
   },
-  "q130103_fbe002": {
-    "fixed": "import re\nip_sospechosa = \"192.168.1.1.999\"\npatron = r'^192\\.168\\.1\\.1$'\nif re.match(patron, ip_sospechosa):\n    print(\"VÁLIDA\")\nelse:\n    print(\"INVÁLIDA\")",
-    "fixed_en": "import re\nsuspicious_ip = \"192.168.1.1.999\"\npattern = r'^192\\.168\\.1\\.1$'\nif re.match(pattern, suspicious_ip):\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")"
-  },
-  "q130302_fbe002": {
-    "fixed": "import re\nalert_log = \"INFO: ALERT triggered at 14:30\"\nif re.search(r'ALERT', alert_log):\n    print(re.search(r'ALERT', alert_log).group())\nelse:\n    print(\"No alert found\")"
-  },
-  "q130401_fbe002": {
-    "fixed": "import html\nuser_input = '<img src=\"x\">'\nsanitized = html.escape(user_input)\nprint(len(sanitized))"
-  },
-  "q130503_fbe002": {
-    "fixed": "import re\nlog_line = '2024-01-15 ERROR: database connection failed'\nmatches = re.findall(r'ERROR', log_line)\nprint(len(matches))"
-  },
-  "q400103_fbe003": {
-    "fixed": "pwd = '12345678A'\nif len(pwd) > 8:\n    print('Valid')\nelse:\n    print('Invalid')"
-  },
-  "q400203_fbe003": {
-    "fixed": "import re\nalert = 'INFO CRITICAL alert'\nresult = re.search(r'CRITICAL', alert)\nprint(result.group())"
-  },
-  "q400302_fbe003": {
-    "fixed": "def create_resource(owner, resource_name):\n    resource = {'name': resource_name, 'owner': owner}\n    if resource['owner'] is None:\n        print('New resource has no owner')\n    else:\n        print(f'Resource owned by {owner}')\n\ncreate_resource(None, 'config.txt')"
-  },
-  "q400402_fbe002": {
-    "fixed": "url = 'http://evil.com/phish'\nis_secure = url.startswith('https://')\nprint(is_secure)"
-  },
-  "q400404_fbe003": {
-    "fixed": "ssid = None\nis_hidden = (ssid is None)\nprint(is_hidden)"
-  },
-  "q130102_fx002": {
-    "fixed": "import hashlib\nh1 = hashlib.sha256(b\"sal_usuario_1\" + b\"hunter2\").hexdigest()\nh2 = hashlib.sha256(b\"sal_usuario_2\" + b\"hunter2\").hexdigest()\nprint(\"IGUALES\" if h1 == h2 else \"DISTINTOS\")",
-    "kind": "fix_bug"
-  },
-  "q130104_fx003": {
-    "fixed": "modo = 0o600\nprint(f\"permisos={oct(modo)} otros_pueden_leer={bool(modo & 0o004)}\")",
-    "kind": "fix_bug"
-  },
-  "q130201_fx004": {
-    "fixed": "import hashlib\nfirma = hashlib.sha256(b\"pedido=42\").hexdigest()\nprint(len(firma))",
-    "kind": "fix_bug"
-  },
-  "q130203_fx005": {
-    "fixed": "import hmac, hashlib\nclave = b\"clave_de_verdad\"\ncuerpo = b\"importe=100\"\nfirma = hmac.new(clave, cuerpo, hashlib.sha256).hexdigest()\nesperada = hmac.new(clave, cuerpo, hashlib.sha256).hexdigest()\nprint(\"VALIDA\" if hmac.compare_digest(firma, esperada) else \"INVALIDA\")",
-    "kind": "fix_bug"
-  },
-  "q130301_fx007": {
-    "fixed": "host = \"malicioso-ejemplo.com\"\nprint(\"PERMITIDO\" if host == \"ejemplo.com\" or host.endswith(\".ejemplo.com\") else \"BLOQUEADO\")",
-    "kind": "fix_bug"
-  },
-  "q130303_fx008": {
-    "fixed": "from urllib.parse import urlparse\nurl = \"https://interno@evil.com/datos\"\nhost = urlparse(url).hostname\nprint(host)",
-    "kind": "fix_bug"
-  },
   "q130403_fx010": {
     "fixed": "import html\ncomentario = \"<script>alert(1)</script>\"\nprint(f\"<p>{html.escape(comentario)}</p>\")",
     "kind": "fix_bug"
@@ -2326,129 +2505,617 @@
     "fixed": "token = \"sk_live_9f3a7b21c8d4\"\nprint(f\"auth token={'*' * (len(token) - 4)}{token[-4:]}\")",
     "kind": "fix_bug"
   },
-  "q090102ex004": {
-    "fill": "divmod",
+  "q130503_fbe002": {
+    "fixed": "import re\nlog_line = '2024-01-15 ERROR: database connection failed'\nmatches = re.findall(r'ERROR', log_line)\nprint(len(matches))"
+  },
+  "q130603010": {
+    "fixed": "capacity = 500\nwarn_at = 0.8\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break"
+  },
+  "q130604009": {
+    "fixed": "base = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if k in now and base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)"
+  },
+  "q130703009": {
+    "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
+  },
+  "q160401_006": {
+    "code": "def interp(a, item):\n    if a[0] == a[-1]:\n        return 0 if a[0] == item else ___\n    return a.index(item)\n\nprint(interp([5, 5, 5, 5, 5], 3))",
+    "fill": "None",
     "kind": "exec"
   },
-  "q090204ex004": {
-    "fill": "double",
+  "q160401_007": {
+    "code": "def linear_search(sequence, target):\n    for index, item in ___(sequence):\n        if item == target:\n            return index\n    return -1\n\nprint(linear_search([3, 8, 3, 9], 3))",
+    "fill": "enumerate",
     "kind": "exec"
   },
-  "q090205ex003": {
-    "fill": "ValueError",
+  "q160401_008": {
+    "code": "import math\ndata = [1, 3, 5, 11, 12, 13, 14, 15, 17]\nblock = int(math.sqrt(len(data)))\nstep = block\nwhile data[min(step, len(data)) - 1] < 10:\n    step += ___\nprint(step)",
+    "fill": "block",
     "kind": "exec"
   },
-  "q090201ex004": {
-    "fill": "<=",
+  "q160402_006": {
+    "code": "items = [3, 1, 3, 2]\ncounts = [1, 2, 4]\nout = [0] * 4\nfor x in reversed(items):\n    out[counts[x - 1] - 1] = x\n    counts[x - 1] ___ 1\nprint(out)",
+    "fill": "-=",
     "kind": "exec"
   },
-  "q090305ex003": {
-    "fill": "r",
+  "q160402_007": {
+    "code": "placement = 1\nsteps = []\nwhile placement <= 250:\n    steps.append(placement)\n    placement ___ 10\nprint(steps)",
+    "fill": "*=",
     "kind": "exec"
   },
-  "q020106008": {
-    "kind": "exec",
-    "fill": "replace"
+  "q160402_008": {
+    "code": "nums = [170, 45, 75, 90, 2, 24]\nplacement = 10\nbuckets = [[] for _ in range(10)]\nfor n in nums:\n    buckets[int((n / placement) % ___)].append(n)\nprint(buckets[0], buckets[7])",
+    "fill": "10",
+    "kind": "exec"
   },
-  "q020106009": {
-    "kind": "exec",
-    "fill": "fields"
+  "q160403_006": {
+    "code": "def heapify(a, i, n):\n    big = i\n    left = 2 * i + 1\n    right = 2 * i + ___\n    if left < n and a[big] < a[left]:\n        big = left\n    if right < n and a[big] < a[right]:\n        big = right\n    if big != i:\n        a[big], a[i] = a[i], a[big]\n        heapify(a, big, n)\na = [1, 3, 4, 2, 5]\nheapify(a, 0, len(a))\nprint(a)",
+    "fill": "2",
+    "kind": "exec"
   },
-  "q020107008": {
-    "kind": "exec",
-    "fill": "1"
+  "q160403_007": {
+    "code": "def heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\na = [3, 9, 2, 8, 1]\nfor i in range(len(a) // 2 - 1, ___, -1):\n    heapify(a, i, len(a))\nprint(a)",
+    "fill": "-1",
+    "kind": "exec"
   },
-  "q020107009": {
-    "kind": "exec",
-    "fill": "3"
+  "q160403_008": {
+    "code": "def heapify(a, i, n):\n    big = i\n    for c in (2 * i + 1, 2 * i + 2):\n        if c < n and a[c] > a[big]:\n            big = c\n    if big != i:\n        a[i], a[big] = a[big], a[i]\n        heapify(a, big, n)\nh = [50, 40, 20, 20, 10]\ntop = h[0]\nh[0] = h.pop(-1)\nheapify(h, ___, len(h))\nprint(top, h)",
+    "fill": "0",
+    "kind": "exec"
   },
-  "q020701008": {
-    "kind": "exec",
-    "fill": "IGNORECASE"
+  "q160404_006": {
+    "code": "data = [4, 1, 4, 7, 2]\npivot = 4\nless = [x for x in data if x < pivot]\nequal = [x for x in data if x == pivot]\ngreater = [x for x in data if x ___ pivot]\nprint(len(less), len(equal), len(greater))",
+    "fill": ">",
+    "kind": "exec"
   },
-  "q020701009": {
-    "kind": "exec",
-    "fill": "2"
+  "q160404_007": {
+    "code": "data = [2, 4, 5, 7, 899, 54, 32]\nordered = sorted(data)\nprint(ordered[___])",
+    "fill": "5",
+    "kind": "exec"
   },
-  "q020702008": {
-    "kind": "exec",
-    "fill": "buf"
+  "q160404_008": {
+    "code": "low_mid = 3\nhigh_mid = 9\nprint((low_mid ___ high_mid) / 2)",
+    "fill": "+",
+    "kind": "exec"
   },
-  "q020702009": {
-    "kind": "exec",
-    "fill": "io.StringIO()"
+  "q160501_006": {
+    "code": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\nhead = Node(2)\nnew_node = Node(1)\nhead.previous = ___\nnew_node.next = head\nhead = new_node\nprint(head.data, head.next.data, head.next.previous is head)",
+    "fill": "new_node",
+    "kind": "exec"
   },
-  "q020703008": {
-    "kind": "exec",
-    "fill": "\"leap!\""
+  "q160501_007": {
+    "code": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\ntail = Node(1)\nnew_node = Node(2)\ntail.next = new_node\nnew_node.previous = ___\ntail = new_node\nprint(tail.data, tail.previous.data, tail.previous.next is tail)",
+    "fill": "tail",
+    "kind": "exec"
   },
-  "q020703009": {
-    "kind": "exec",
-    "fill": "%(levelname)s"
+  "q160501_008": {
+    "code": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.previous = None\n        self.next = None\n\na, b, c = Node(1), Node(2), Node(3)\na.next, b.previous = b, a\nb.next, c.previous = c, b\nb.previous.next = b.next\nb.next.___ = b.previous\nprint(a.next.data, c.previous.data)",
+    "fill": "previous",
+    "kind": "exec"
   },
-  "q030105005": {
-    "kind": "exec",
-    "fill": "alive"
+  "q160502_006": {
+    "code": "queue = [10, 4, 1, 4]\ndata = ___(queue)\nqueue.remove(data)\nprint(data, queue)",
+    "fill": "min",
+    "kind": "exec"
   },
-  "q030105008": {
-    "kind": "exec",
-    "fill": "del a"
+  "q160502_007": {
+    "code": "queues = [[], [], []]\n\n\ndef enqueue(priority, data):\n    queues[___].append(data)\n\n\nenqueue(2, 5)\nenqueue(0, 9)\nprint(queues)",
+    "fill": "priority",
+    "kind": "exec"
   },
-  "q030106008": {
-    "kind": "exec",
-    "fill": "b"
+  "q160502_008": {
+    "code": "class UnderFlowError(Exception):\n    pass\n\n\nqueue = []\ntry:\n    if not queue:\n        raise ___(\"The queue is empty\")\nexcept Exception as e:\n    print(type(e).__name__, e)",
+    "fill": "UnderFlowError",
+    "kind": "exec"
   },
-  "q030106009": {
-    "kind": "exec",
-    "fill": "__weakref__"
+  "q160503_006": {
+    "code": "n = 3\ni = 0\nfor _ in range(7):\n    i = (i + 1) ___ n\nprint(i)",
+    "fill": "%",
+    "kind": "exec"
   },
-  "q030205008": {
-    "kind": "exec",
-    "fill": "v"
+  "q160503_007": {
+    "code": "class Q:\n    def __init__(self):\n        self.items = []\n\n    def enqueue(self, x):\n        self.items.append(x)\n        return ___\n\n\nprint(Q().enqueue(\"A\").enqueue(\"B\").items)",
+    "fill": "self",
+    "kind": "exec"
   },
-  "q030205009": {
-    "kind": "exec",
-    "fill": "get"
+  "q160503_008": {
+    "code": "array = [\"A\", \"B\", \"C\"]\nfront, size, n = 0, 3, 3\nout = []\nfor _ in range(2):\n    out.append(array[front])\n    array[front] = ___\n    front = (front + 1) % n\n    size -= 1\nprint(out, array, front, size)",
+    "fill": "None",
+    "kind": "exec"
   },
-  "q030405008": {
-    "kind": "exec",
-    "fill": "__supertype__"
+  "q160504_006": {
+    "code": "from collections import deque\nd = deque([3, 4])\nd.___([2, 1])\nprint(list(d))",
+    "fill": "extendleft",
+    "kind": "exec"
   },
-  "q030405009": {
-    "kind": "exec",
-    "fill": "True"
+  "q160504_007": {
+    "code": "from collections import deque\nd = deque([1, 2, 3, 4])\nx = d.___()\nd.append(x)\nprint(list(d))",
+    "fill": "popleft",
+    "kind": "exec"
   },
-  "q030701008": {
-    "kind": "exec",
-    "fill": "rest"
+  "q160504_008": {
+    "code": "from collections import deque\nd = deque('ab')\nd.___('cd')\nprint(list(d))",
+    "fill": "extend",
+    "kind": "exec"
   },
-  "q030701009": {
-    "kind": "exec",
-    "fill": "y"
+  "q160601_006": {
+    "code": "class N:\n    def __init__(self, v, l=None, r=None):\n        self.v, self.l, self.r = v, l, r\n\ndef reassign(root, parent, child):\n    if parent is None:\n        return ___\n    return root\n\ntop = N(5, None, N(9))\nprint(reassign(top, None, top.r).v)",
+    "fill": "child",
+    "kind": "exec"
   },
-  "q030702008": {
-    "kind": "exec",
-    "fill": "exceptions"
+  "q160601_007": {
+    "code": "def inorder(n):\n    if n is None:\n        return []\n    return inorder(n[0]) + [n[1]] + inorder(n[2])\n\ndef kth(arr, k):\n    return arr[___]\n\nt = (((None, 1, None), 3, (None, 4, None)), 6, (None, 8, None))\narr = inorder(t)\nprint(kth(arr, 1), kth(arr, 3), kth(arr, 5))",
+    "fill": "k - 1",
+    "kind": "exec"
   },
-  "q030702009": {
-    "kind": "exec",
-    "fill": "add_note"
+  "q160601_008": {
+    "code": "class N:\n    def __init__(self, v, l=None, r=None):\n        self.v, self.l, self.r = v, l, r\n\ndef search(node, value):\n    while node is not None and node.v != value:\n        node = node.l if value < node.v else ___\n    return node\n\nroot = N(8, N(3, N(1), N(6)), N(10))\nprint(search(root, 6) is not None, search(root, 7) is not None)",
+    "fill": "node.r",
+    "kind": "exec"
   },
-  "q030703008": {
-    "kind": "exec",
-    "fill": "normalize"
+  "q160602_006": {
+    "code": "def post(t):\n    if t is None:\n        return []\n    return post(t[1]) + post(t[2]) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(post(tree))",
+    "fill": "[t[0]]",
+    "kind": "exec"
   },
-  "q030703009": {
-    "kind": "exec",
-    "fill": "quantize"
+  "q160602_007": {
+    "code": "def height(t):\n    if t is None:\n        return 0\n    return max(height(t[1]), height(t[2])) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(height(tree))",
+    "fill": "1",
+    "kind": "exec"
   },
-  "q030704008": {
-    "kind": "exec",
-    "fill": "dispatch"
+  "q160602_008": {
+    "code": "from collections import deque\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nq = deque([tree])\nout = []\nwhile q:\n    node = q.___()\n    out.append(node[0])\n    if node[1]:\n        q.append(node[1])\n    if node[2]:\n        q.append(node[2])\nprint(out)",
+    "fill": "popleft",
+    "kind": "exec"
   },
-  "q030704009": {
-    "kind": "exec",
-    "fill": "str"
+  "q160603_006": {
+    "code": "class Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\ncurr = root\nfor ch in \"tea\":\n    curr = curr.nodes.setdefault(ch, ___())\ncurr.is_leaf = True\nprint(list(root.nodes), curr.is_leaf, len(curr.nodes))",
+    "fill": "Node",
+    "kind": "exec"
+  },
+  "q160603_007": {
+    "code": "class Node:\n    def __init__(self): self.nodes, self.is_leaf = {}, False\ndef print_words(node, word):\n    if node.is_leaf:\n        print(word, end=\" \")\n    for key, value in node.nodes.items():\n        print_words(value, word + ___)\nroot = Node()\nfor w in [\"to\", \"tea\"]:\n    cur = root\n    for ch in w: cur = cur.nodes.setdefault(ch, Node())\n    cur.is_leaf = True\nprint_words(root, \"\")",
+    "fill": "key",
+    "kind": "exec"
+  },
+  "q160603_008": {
+    "code": "class Node:\n    def __init__(self):\n        self.nodes = {}\n        self.is_leaf = False\n\nroot = Node()\nfor word in [\"to\", \"tea\", \"ten\"]:\n    curr = root\n    for ch in word:\n        curr = curr.nodes.setdefault(ch, Node())\n    curr.is_leaf = True\ncurr = root.nodes[\"t\"]\nprint(sorted(k for k, v in curr.nodes.items() if v.___))",
+    "fill": "is_leaf",
+    "kind": "exec"
+  },
+  "q160604_006": {
+    "code": "def lowbit(i):\n    return i & (-i)\n\ndef prev(index):\n    return index - ___(index)\n\nprint(prev(12))",
+    "fill": "lowbit",
+    "kind": "exec"
+  },
+  "q160604_007": {
+    "code": "class F:\n    def __init__(self, arr):\n        self.tree = list(arr)\n        for i in range(___, len(arr)):\n            j = i + (i & -i)\n            if j < len(arr):\n                self.tree[j] += self.tree[i]\n\nf = F([1, 2, 3, 4, 5])\nprint(f.tree)",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q160604_008": {
+    "code": "tree = [1, 2, 5, 4, 14]\n\ndef prefix(right):\n    if right == 0:\n        return 0\n    result = tree[0]\n    right -= 1\n    while right > 0:\n        result += tree[right]\n        right -= right & (-right)\n    return result\n\nprint(prefix(___))",
+    "fill": "4",
+    "kind": "exec"
+  },
+  "q160701_006": {
+    "code": "import heapq\ngraph = {\"A\": [(\"B\", 2), (\"C\", 5)], \"B\": [(\"C\", 1)], \"C\": []}\nheap = [(0, \"A\")]\ncosts = {\"A\": 0}\nwhile heap:\n    cost, u = heapq.___(heap)\n    for v, c in graph[u]:\n        if cost + c < costs.get(v, float(\"inf\")):\n            costs[v] = cost + c\n            heapq.heappush(heap, (cost + c, v))\nprint(costs)",
+    "fill": "heappop",
+    "kind": "exec"
+  },
+  "q160701_007": {
+    "code": "import heapq\ngraph = {\"S\": [(\"A\", 4), (\"B\", 1)], \"B\": [(\"A\", 2)], \"A\": []}\nheap = [(0, \"S\")]\ncosts = {\"S\": 0}\nwhile heap:\n    cost, u = heapq.heappop(heap)\n    for v, c in graph[u]:\n        next_cost = cost ___ c\n        if next_cost < costs.get(v, float(\"inf\")):\n            costs[v] = next_cost\n            heapq.heappush(heap, (next_cost, v))\nprint(costs[\"A\"])",
+    "fill": "+",
+    "kind": "exec"
+  },
+  "q160701_008": {
+    "code": "import heapq\ndef dijkstra(graph, start, end):\n    heap = [(0, start)]\n    while heap:\n        cost, u = heapq.heappop(heap)\n        if u == end:\n            return cost\n        for v, c in graph[u]:\n            heapq.heappush(heap, (cost + c, v))\n    return ___\nprint(dijkstra({\"A\": [(\"B\", 1)], \"B\": [], \"Z\": []}, \"A\", \"Z\"))",
+    "fill": "-1",
+    "kind": "exec"
+  },
+  "q160702_006": {
+    "code": "graph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[___] += 1\nprint(indegree)",
+    "fill": "i",
+    "kind": "exec"
+  },
+  "q160702_007": {
+    "code": "from collections import deque\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: []}\nindegree = {0: 0, 1: 1, 2: 1, 3: 2}\nqueue = deque([0])\nvertex = queue.popleft()\nfor neighbor in graph[vertex]:\n    indegree[neighbor] -= 1\n    if indegree[neighbor] == 0:\n        queue.___(neighbor)\nprint(list(queue))",
+    "fill": "append",
+    "kind": "exec"
+  },
+  "q160702_008": {
+    "code": "graph = {0: [1], 1: [2], 2: [0]}\nindegree = dict.fromkeys(graph, 0)\nfor values in graph.values():\n    for i in values:\n        indegree[i] += 1\nready = [v for v in indegree if indegree[v] == 0]\nresult = ready if len(ready) == len(graph) else ___\nprint(result)",
+    "fill": "None",
+    "kind": "exec"
+  },
+  "q160703_006": {
+    "code": "parent = list(range(4))\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\n\nfor a, b in [(0, 1), (0, 2), (2, 3)]:\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[___] = rb\nprint(parent)",
+    "fill": "ra",
+    "kind": "exec"
+  },
+  "q160703_007": {
+    "code": "parent = [0, 0, 1, 2]\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(___)\n    return parent[i]\n\nprint(find(3), parent)",
+    "fill": "parent[i]",
+    "kind": "exec"
+  },
+  "q160703_008": {
+    "code": "parent = [0, 1, 2, 3]\nrank = [0, 0, 0, 0]\n\ndef union(x, y):\n    if rank[x] > rank[y]:\n        parent[y] = x\n    else:\n        parent[x] = y\n        if rank[x] == rank[y]:\n            rank[y] += ___\n\nunion(0, 1)\nunion(1, 3)\nprint(parent, rank)",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q160801_006": {
+    "code": "wt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\nn = len(wt)\ndp = [[0] * (w + 1) for _ in range(n + 1)]\nfor i in range(1, n + 1):\n    for c in range(1, w + 1):\n        dp[i][c] = dp[i - 1][c]\n        if wt[i - 1] <= c:\n            dp[i][c] = max(dp[i][c], val[i - 1] + dp[i - 1][c - wt[i - 1]])\nprint(dp[___][w])",
+    "fill": "n",
+    "kind": "exec"
+  },
+  "q160801_007": {
+    "code": "wt, val = [2, 3], [4, 5]\nf = [[0] * 5] + [[0] + [-1] * 4 for _ in range(2)]\nn = 0\ndef mf(i, j):\n    global n\n    if f[i][j] < ___:\n        n += 1\n        if j < wt[i - 1]:\n            f[i][j] = mf(i - 1, j)\n        else:\n            f[i][j] = max(mf(i - 1, j), mf(i - 1, j - wt[i - 1]) + val[i - 1])\n    return f[i][j]\nprint(mf(2, 4), n)",
+    "fill": "0",
+    "kind": "exec"
+  },
+  "q160801_008": {
+    "code": "wt, val, w = [4, 3, 2, 3], [3, 2, 4, 4], 6\ndp = [[0] * (w + 1) for _ in range(5)]\nfor i in range(1, 5):\n    for c in range(w + 1):\n        dp[i][c] = max(dp[i - 1][c], val[i - 1] + dp[i - 1][c - wt[i - 1]] if wt[i - 1] <= c else 0)\ni, c, chosen = 4, w, []\nwhile i > 0 and c > 0:\n    if dp[i][c] != dp[i - 1][c]:\n        chosen.append(i)\n        c -= ___\n    i -= 1\nprint(sorted(chosen))",
+    "fill": "wt[i - 1]",
+    "kind": "exec"
+  },
+  "q160802_006": {
+    "code": "def lcs(x, y):\n    dp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\n    for i in range(1, len(x) + 1):\n        for j in range(1, len(y) + 1):\n            match = ___ if x[i - 1] == y[j - 1] else 0\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + match)\n    return dp[-1][-1]\n\n\nprint(lcs(\"AGGTAB\", \"GXTXAYB\"))",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q160802_007": {
+    "code": "def edit(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        for j in range(n + 1):\n            if i == 0 or j == 0:\n                dp[i][j] = i + j\n            elif a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i][j - 1], dp[i - 1][j], ___)\n    return dp[m][n]\nprint(edit(\"intention\", \"execution\"))",
+    "fill": "dp[i - 1][j - 1]",
+    "kind": "exec"
+  },
+  "q160802_008": {
+    "code": "x, y, seq = \"ABCD\", \"ACBD\", \"\"\ndp = [[0] * (len(y) + 1) for _ in range(len(x) + 1)]\nfor i, a in enumerate(x, 1):\n    for j, b in enumerate(y, 1):\n        dp[i][j] = max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (a == b))\ni, j = len(x), len(y)\nwhile i > 0 and j > 0:\n    if x[i - 1] == y[j - 1] and dp[i][j] == dp[i - 1][j - 1] + 1:\n        seq = x[i - 1] + ___\n        i, j = i - 1, j - 1\n    else:\n        i, j = (i - 1, j) if dp[i][j] == dp[i - 1][j] else (i, j - 1)\nprint(seq)",
+    "fill": "seq",
+    "kind": "exec"
+  },
+  "q160803_006": {
+    "code": "def gen(seq, cur, i):\n    if i == len(seq):\n        print(cur)\n        return\n    gen(seq, cur, i + 1)\n    cur.append(seq[i])\n    gen(seq, cur, i + 1)\n    cur.___()\ngen([\"A\", \"B\", \"C\"], [], 0)",
+    "fill": "pop",
+    "kind": "exec"
+  },
+  "q160803_007": {
+    "code": "board = [[1, 0, 0], [0, 0, 0], [0, 0, 0]]\nrow, col = 2, 2\ndiag = zip(range(row - 1, -1, -1), range(col - 1, -1, ___))\nprint(all(board[i][j] != 1 for i, j in diag))",
+    "fill": "-1",
+    "kind": "exec"
+  },
+  "q160803_008": {
+    "code": "solution = []\ndef is_safe(b, r, c):\n    d1 = zip(range(r - 1, -1, -1), range(c - 1, -1, -1))\n    d2 = zip(range(r - 1, -1, -1), range(c + 1, len(b)))\n    return all(b[i][c] != 1 for i in range(r)) and all(b[i][j] != 1 for i, j in d1) and all(b[i][j] != 1 for i, j in d2)\ndef solve(b, row):\n    if row >= len(b):\n        solution.append(1)\n        return\n    for i in range(len(b)):\n        if is_safe(b, row, i):\n            b[row][i] = 1; solve(b, row + 1); b[row][i] = 0\nsolve([[0] * 4 for _ in range(4)], ___)\nprint(len(solution))",
+    "fill": "0",
+    "kind": "exec"
+  },
+  "q160804_006": {
+    "code": "def get_failure_array(pattern):\n    failure = [0]\n    i = 0\n    j = 1\n    while j < len(pattern):\n        if pattern[i] == pattern[j]:\n            i += 1\n        elif i > 0:\n            i = failure[i - 1]\n            continue\n        j += 1\n        failure.append(___)\n    return failure\nprint(get_failure_array(\"aabaabaaa\"))",
+    "fill": "i",
+    "kind": "exec"
+  },
+  "q160804_007": {
+    "code": "def kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - ___:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return -1\nprint(kmp(\"abaabab\", \"abab\", [0, 0, 1, 2]))",
+    "fill": "1",
+    "kind": "exec"
+  },
+  "q160804_008": {
+    "code": "def kmp(text, pattern, failure):\n    i, j = 0, 0\n    while i < len(text):\n        if pattern[j] == text[i]:\n            if j == len(pattern) - 1:\n                return i - j\n            j += 1\n        elif j > 0:\n            j = failure[j - 1]\n            continue\n        i += 1\n    return ___\nprint(kmp(\"abcabc\", \"cab\", [0, 0, 0]), kmp(\"abcabc\", \"xyz\", [0, 0, 0]))",
+    "fill": "-1",
+    "kind": "exec"
+  },
+  "q160805_006": {
+    "code": "def gcd_it(x, y):\n    while y:\n        x, y = y, x % y\n    return ___(x)\nprint(gcd_it(12, 18), gcd_it(3, -9))",
+    "fill": "abs",
+    "kind": "exec"
+  },
+  "q160805_007": {
+    "code": "def gcd_it(x, y):\n    while y:\n        x, y = y, ___\n    return abs(x)\nprint(gcd_it(24, 40))",
+    "fill": "x % y",
+    "kind": "exec"
+  },
+  "q160805_008": {
+    "code": "def gcd(a, b):\n    return abs(b) if a == 0 else gcd(___, a)\nprint(gcd(20, 30), gcd(-3, 9))",
+    "fill": "b % a",
+    "kind": "exec"
+  },
+  "q200601_006": {
+    "fill": "'|'",
+    "kind": "exec"
+  },
+  "q200601_007": {
+    "fill": "rest",
+    "kind": "exec"
+  },
+  "q200601_008": {
+    "fill": "QUOTE_MINIMAL",
+    "kind": "exec"
+  },
+  "q200602_006": {
+    "fill": "default",
+    "kind": "exec"
+  },
+  "q200602_007": {
+    "fill": "HIGH",
+    "kind": "exec"
+  },
+  "q200602_008": {
+    "fill": "allow_nan",
+    "kind": "exec"
+  },
+  "q200603_006": {
+    "fill": "error",
+    "kind": "exec"
+  },
+  "q200603_007": {
+    "fill": "size",
+    "kind": "exec"
+  },
+  "q200603_008": {
+    "fill": "Error",
+    "kind": "exec"
+  },
+  "q200604_006": {
+    "fill": "total_seconds",
+    "kind": "exec"
+  },
+  "q200604_007": {
+    "fill": "30",
+    "kind": "exec"
+  },
+  "q200604_008": {
+    "fill": "astimezone",
+    "kind": "exec"
+  },
+  "q200605_006": {
+    "fill": "batched",
+    "kind": "exec"
+  },
+  "q200605_007": {
+    "fill": "subtract",
+    "kind": "exec"
+  },
+  "q200605_008": {
+    "fill": "set",
+    "kind": "exec"
+  },
+  "q200608_006": {
+    "fill": "heappushpop",
+    "kind": "exec"
+  },
+  "q200608_007": {
+    "fill": "nlargest",
+    "kind": "exec"
+  },
+  "q200608_008": {
+    "fill": "rotate",
+    "kind": "exec"
+  },
+  "q200609_006": {
+    "fill": "prepare",
+    "kind": "exec"
+  },
+  "q200609_007": {
+    "fill": "done",
+    "kind": "exec"
+  },
+  "q200609_008": {
+    "fill": "get_ready",
+    "kind": "exec"
+  },
+  "q200610_006": {
+    "fill": "multimode",
+    "kind": "exec"
+  },
+  "q200610_007": {
+    "fill": "median",
+    "kind": "exec"
+  },
+  "q200610_008": {
+    "fill": "inclusive",
+    "kind": "exec"
+  },
+  "q200611_006": {
+    "fill": "20",
+    "kind": "exec"
+  },
+  "q200611_007": {
+    "fill": "sha256",
+    "kind": "exec"
+  },
+  "q200611_008": {
+    "fill": "digest",
+    "kind": "exec"
+  },
+  "q200612_006": {
+    "fill": "crc32",
+    "kind": "exec"
+  },
+  "q200612_007": {
+    "fill": "decompress",
+    "kind": "exec"
+  },
+  "q200612_008": {
+    "fill": "sha256",
+    "kind": "exec"
+  },
+  "q210601_006": {
+    "code": "import statistics\ndata = [12, 18, 25, 40]\nprint(statistics.___(data))",
+    "fill": "median_high",
+    "kind": "exec"
+  },
+  "q210601_007": {
+    "code": "import statistics\ndata = ['b', 'a', 'a', 'b', 'c']\nprint(min(statistics.___(data)))",
+    "fill": "multimode",
+    "kind": "exec"
+  },
+  "q210601_008": {
+    "code": "import statistics\ndata = [1, 2, 3, 4, 5]\nprint(statistics.quantiles(data, n=4, method='___'))",
+    "fill": "inclusive",
+    "kind": "exec"
+  },
+  "q210602_006": {
+    "code": "import statistics\nx = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nz = [9, 8, 7, 6, 5, 4, 3, 2, 1]\nprint(statistics.___(x, z))",
+    "fill": "covariance",
+    "kind": "exec"
+  },
+  "q210602_007": {
+    "code": "from statistics import correlation\nprecio = [1, 2, 3, 4, 5]\nventas = [1, 4, 9, 16, 100]\nprint(correlation(precio, ventas, method=___))",
+    "fill": "'ranked'",
+    "kind": "exec"
+  },
+  "q210602_008": {
+    "code": "from statistics import linear_regression\nx = [1, 2, 3]\ny = [3, 5, 7]\nslope, intercept = linear_regression(x, y, proportional=___)\nprint(round(slope, 3), intercept)",
+    "fill": "True",
+    "kind": "exec"
+  },
+  "q210603_006": {
+    "code": "from statistics import NormalDist\niq = NormalDist(100, 15)\nprint(iq.___(0.5))",
+    "fill": "inv_cdf",
+    "kind": "exec"
+  },
+  "q210603_007": {
+    "code": "from statistics import NormalDist\nbase = NormalDist(10, 2)\nextra = NormalDist(5, 1.5)\ntotal = base ___ extra\nprint(total.mean, total.stdev)",
+    "fill": "+",
+    "kind": "exec"
+  },
+  "q210603_008": {
+    "code": "from statistics import NormalDist\ncol = [4, 6, 8, 10]\nd = NormalDist.___(col)\nprint(d.mean, round(d.stdev, 2))",
+    "fill": "from_samples",
+    "kind": "exec"
+  },
+  "q210604_006": {
+    "code": "import random\nrandom.seed(5)\npicked = random.sample(['red', 'blue'], ___=[4, 2], k=5)\nprint(len(picked))",
+    "fill": "counts",
+    "kind": "exec"
+  },
+  "q210604_007": {
+    "code": "import random\nrandom.seed(2)\nprint(random.choices(['low', 'mid', 'high'], ___=[0, 7, 0], k=3))",
+    "fill": "weights",
+    "kind": "exec"
+  },
+  "q210604_008": {
+    "code": "import random\nrandom.seed(\"batch-A\")\nx = random.random()\nrandom.seed(___)\ny = random.random()\nprint(x == y)",
+    "fill": "\"batch-A\"",
+    "kind": "exec"
+  },
+  "q210605_006": {
+    "code": "import math\nresiduo = 1e-12\nprint(math.isclose(residuo, 0, ___=1e-9))",
+    "fill": "abs_tol",
+    "kind": "exec"
+  },
+  "q210605_007": {
+    "code": "import math\nimport statistics\ndatos = [4.0, math.nan, 6.0, math.nan, 8.0]\nlimpios = [x for x in datos if not math.___(x)]\nprint(statistics.mean(limpios))",
+    "fill": "isnan",
+    "kind": "exec"
+  },
+  "q210605_008": {
+    "code": "import statistics\nsalarios = [1, 3, 5, 100]\nprint(statistics.___(salarios))",
+    "fill": "median",
+    "kind": "exec"
+  },
+  "q210606_006": {
+    "code": "import statistics\ndata = [54, 24, 36]\nprint(round(statistics.___(data), 1))",
+    "fill": "geometric_mean",
+    "kind": "exec"
+  },
+  "q210606_007": {
+    "code": "from statistics import harmonic_mean\nspeeds = [40, 60]\nkm = [5, 30]\nprint(harmonic_mean(speeds, ___=km))",
+    "fill": "weights",
+    "kind": "exec"
+  },
+  "q210606_008": {
+    "code": "from collections import Counter\nfrom statistics import median_grouped\nages = Counter({25: 172, 35: 484, 45: 387, 55: 22, 65: 6})\ndata = list(ages.elements())\nprint(round(median_grouped(data, interval=___), 1))",
+    "fill": "10",
+    "kind": "exec"
+  },
+  "q210607_006": {
+    "code": "from collections import Counter\nc = Counter(a=2, b=-4, d=0)\nprint(___c)",
+    "fill": "+",
+    "kind": "exec"
+  },
+  "q210607_007": {
+    "code": "from collections import Counter\nstock = Counter(manzana=5)\nstock.___(['manzana', 'manzana'])\nprint(stock['manzana'])",
+    "fill": "subtract",
+    "kind": "exec"
+  },
+  "q210607_008": {
+    "code": "from collections import Counter\nventas = Counter(a=3, b=2)\nventas.___()\nprint(ventas.total())",
+    "fill": "clear",
+    "kind": "exec"
+  },
+  "q210608_006": {
+    "code": "from collections import defaultdict\ns = [('red', 1), ('blue', 2), ('red', 3), ('blue', 4), ('red', 1)]\nd = defaultdict(___)\nfor k, v in s:\n    d[k].add(v)\nprint(sorted(d['red']))",
+    "fill": "set",
+    "kind": "exec"
+  },
+  "q210608_007": {
+    "code": "from collections import defaultdict\nd = defaultdict(list)\nprint(d.___)",
+    "fill": "default_factory",
+    "kind": "exec"
+  },
+  "q210608_008": {
+    "code": "from itertools import groupby\nrows = [('a', 1), ('a', 2), ('b', 5), ('b', 1)]\ndef city(r):\n    return r[0]\nfor k, g in groupby(rows, ___=city):\n    print(k, sum(v for _, v in g))",
+    "fill": "key",
+    "kind": "exec"
+  },
+  "q210609_006": {
+    "code": "from decimal import Decimal\nprint(Decimal((0, (3, 1, 4), ___)))",
+    "fill": "-2",
+    "kind": "exec"
+  },
+  "q210609_007": {
+    "code": "from decimal import Decimal, ROUND_DOWN\nprint(Decimal('7.325').___(Decimal('.01'), rounding=ROUND_DOWN))",
+    "fill": "quantize",
+    "kind": "exec"
+  },
+  "q210609_008": {
+    "code": "from decimal import Decimal, setcontext, ExtendedContext, BasicContext\nsetcontext(___)\nprint(Decimal(42) / Decimal(0))",
+    "fill": "ExtendedContext",
+    "kind": "exec"
+  },
+  "q210610_006": {
+    "code": "from fractions import Fraction\n\nprint(Fraction('3.1415926535897932').___(1000))",
+    "fill": "limit_denominator",
+    "kind": "exec"
+  },
+  "q210610_007": {
+    "code": "import math\nfrom fractions import Fraction\n\nprint(math.___(Fraction(-7, 2)))",
+    "fill": "floor",
+    "kind": "exec"
+  },
+  "q210610_008": {
+    "code": "from fractions import Fraction\n\nr = Fraction('4 ___ 6')\nprint(r)",
+    "fill": "/",
+    "kind": "exec"
+  },
+  "q210611_006": {
+    "code": "from itertools import accumulate\n\ndata = [4, 2, 7, 5, 9, 1]\nprint(list(accumulate(data, ___)))",
+    "fill": "max",
+    "kind": "exec"
+  },
+  "q210611_007": {
+    "code": "from itertools import accumulate\nimport operator\n\ndata = [1, 2, 3, 4]\nprint(list(accumulate(data, operator.___)))",
+    "fill": "mul",
+    "kind": "exec"
+  },
+  "q210611_008": {
+    "code": "from collections import deque\n\nd = deque([1, 2, 3, 4])\nd.appendleft(d.___())\nprint(list(d))",
+    "fill": "pop",
+    "kind": "exec"
+  },
+  "q210612_006": {
+    "code": "from statistics import NormalDist\nd = NormalDist.from_samples([1, 3, 5])\nprint(d.___)",
+    "fill": "variance",
+    "kind": "exec"
+  },
+  "q210612_007": {
+    "code": "from statistics import NormalDist\nh_a = NormalDist.from_samples([6.0, 5.9, 6.1])\nh_b = NormalDist.from_samples([5.0, 5.5, 5.2])\nprior = 0.5\npost_a = prior * h_a.___(6.0)\npost_b = prior * h_b.pdf(6.0)\nprint('A' if post_a > post_b else 'B')",
+    "fill": "pdf",
+    "kind": "exec"
+  },
+  "q210612_008": {
+    "code": "from statistics import NormalDist\nimport statistics\ntry:\n    NormalDist.from_samples([5.0])\nexcept statistics.___:\n    print('too few')",
+    "fill": "StatisticsError",
+    "kind": "exec"
   },
   "q280601ex001": {
     "fill": "etag",
@@ -2613,190 +3280,6 @@
   "q280804ex004": {
     "fill": "item[\"etag\"] != if_match",
     "kind": "exec"
-  },
-  "q040802ex001": {
-    "fill": "apply(seats, e)",
-    "kind": "exec"
-  },
-  "q040802ex002": {
-    "fill": "events[version:]",
-    "kind": "exec"
-  },
-  "q040802ex003": {
-    "fill": "seq <= last",
-    "kind": "exec"
-  },
-  "q040802ex004": {
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q060306ex001": {
-    "fill": "split",
-    "kind": "exec"
-  },
-  "q060306ex002": {
-    "fill": "3",
-    "kind": "exec"
-  },
-  "q060306ex003": {
-    "fill": "hi",
-    "kind": "exec"
-  },
-  "q060406ex001": {
-    "fill": "0.6",
-    "kind": "exec"
-  },
-  "q060406ex002": {
-    "fill": "0.5",
-    "kind": "exec"
-  },
-  "q060406ex003": {
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q060407ex001": {
-    "fill": "14",
-    "kind": "exec"
-  },
-  "q060407ex002": {
-    "fill": "22",
-    "kind": "exec"
-  },
-  "q060407ex003": {
-    "fill": "1",
-    "kind": "exec"
-  },
-  "q060505ex001": {
-    "fill": "eps",
-    "kind": "exec"
-  },
-  "q060505ex002": {
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q060505ex003": {
-    "fill": "2",
-    "kind": "exec"
-  },
-  "q200601_006": {
-    "kind": "exec",
-    "fill": "'|'"
-  },
-  "q200601_007": {
-    "kind": "exec",
-    "fill": "rest"
-  },
-  "q200601_008": {
-    "kind": "exec",
-    "fill": "QUOTE_MINIMAL"
-  },
-  "q200602_006": {
-    "kind": "exec",
-    "fill": "default"
-  },
-  "q200602_007": {
-    "kind": "exec",
-    "fill": "HIGH"
-  },
-  "q200602_008": {
-    "kind": "exec",
-    "fill": "allow_nan"
-  },
-  "q200603_006": {
-    "kind": "exec",
-    "fill": "error"
-  },
-  "q200603_007": {
-    "kind": "exec",
-    "fill": "size"
-  },
-  "q200603_008": {
-    "kind": "exec",
-    "fill": "Error"
-  },
-  "q200604_006": {
-    "kind": "exec",
-    "fill": "total_seconds"
-  },
-  "q200604_007": {
-    "kind": "exec",
-    "fill": "30"
-  },
-  "q200604_008": {
-    "kind": "exec",
-    "fill": "astimezone"
-  },
-  "q200605_006": {
-    "kind": "exec",
-    "fill": "batched"
-  },
-  "q200605_007": {
-    "kind": "exec",
-    "fill": "subtract"
-  },
-  "q200605_008": {
-    "kind": "exec",
-    "fill": "set"
-  },
-  "q200608_006": {
-    "kind": "exec",
-    "fill": "heappushpop"
-  },
-  "q200608_007": {
-    "kind": "exec",
-    "fill": "nlargest"
-  },
-  "q200608_008": {
-    "kind": "exec",
-    "fill": "rotate"
-  },
-  "q200609_006": {
-    "kind": "exec",
-    "fill": "prepare"
-  },
-  "q200609_007": {
-    "kind": "exec",
-    "fill": "done"
-  },
-  "q200609_008": {
-    "kind": "exec",
-    "fill": "get_ready"
-  },
-  "q200610_006": {
-    "kind": "exec",
-    "fill": "multimode"
-  },
-  "q200610_007": {
-    "kind": "exec",
-    "fill": "median"
-  },
-  "q200610_008": {
-    "kind": "exec",
-    "fill": "inclusive"
-  },
-  "q200611_006": {
-    "kind": "exec",
-    "fill": "20"
-  },
-  "q200611_007": {
-    "kind": "exec",
-    "fill": "sha256"
-  },
-  "q200611_008": {
-    "kind": "exec",
-    "fill": "digest"
-  },
-  "q200612_006": {
-    "kind": "exec",
-    "fill": "crc32"
-  },
-  "q200612_007": {
-    "kind": "exec",
-    "fill": "decompress"
-  },
-  "q200612_008": {
-    "kind": "exec",
-    "fill": "sha256"
   },
   "q290601ex001": {
     "fill": "seconds",
@@ -2990,13 +3473,75 @@
     "fill": "restore",
     "kind": "exec"
   },
-  "q130603010": {
-    "fixed": "capacity = 500\nwarn_at = 0.8\nused = 0\nfor day, size in enumerate([90, 120, 110, 100, 60, 40], 1):\n    used += size\n    if used >= capacity * warn_at:\n        print(\"warning on day\", day, \"at\", used)\n        break"
+  "q400103_fbe003": {
+    "fixed": "pwd = '12345678A'\nif len(pwd) > 8:\n    print('Valid')\nelse:\n    print('Invalid')"
   },
-  "q130604009": {
-    "fixed": "base = {\"ssh\": \"no-root\", \"ftp\": \"off\", \"tls\": \"1.2\"}\nnow = {\"ssh\": \"no-root\", \"ftp\": \"on\", \"telnet\": \"on\"}\nchanged = sorted(k for k in base if k in now and base[k] != now[k])\nadded = sorted(set(now) - set(base))\nmissing = sorted(set(base) - set(now))\nprint(changed, added, missing)"
+  "q400203_fbe003": {
+    "fixed": "import re\nalert = 'INFO CRITICAL alert'\nresult = re.search(r'CRITICAL', alert)\nprint(result.group())"
   },
-  "q130703009": {
-    "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
+  "q400205ex007": {
+    "code": "servidores = [True, True, False, True]\nal_dia = sum(servidores)\ntotal = len(servidores)\ncumplimiento = al_dia / total * 100\nprint(cumplimiento)",
+    "fill": "100",
+    "kind": "exec"
+  },
+  "q400302_fbe003": {
+    "fixed": "def create_resource(owner, resource_name):\n    resource = {'name': resource_name, 'owner': owner}\n    if resource['owner'] is None:\n        print('New resource has no owner')\n    else:\n        print(f'Resource owned by {owner}')\n\ncreate_resource(None, 'config.txt')"
+  },
+  "q400402_fbe002": {
+    "fixed": "url = 'http://evil.com/phish'\nis_secure = url.startswith('https://')\nprint(is_secure)"
+  },
+  "q400404_fbe003": {
+    "fixed": "ssid = None\nis_hidden = (ssid is None)\nprint(is_hidden)"
+  },
+  "q400405ex007": {
+    "code": "mapa = {\"IaaS\": \"sistema operativo\", \"PaaS\": \"aplicación\", \"SaaS\": \"accesos\"}\nprint(mapa[\"PaaS\"])",
+    "fill": "PaaS",
+    "kind": "exec"
+  },
+  "q400505ex007": {
+    "code": "intentos_fallidos = 6\nes_anomalo = intentos_fallidos >= 5\nprint(es_anomalo)",
+    "fill": "5",
+    "kind": "exec"
+  },
+  "q430121ex007": {
+    "code": "import math\nv1 = [1.0, 0.0]\nv2 = [1.0, 1.0]\nproducto = sum(a*b for a, b in zip(v1, v2))\nnorma1 = math.sqrt(sum(a*a for a in v1))\nnorma2 = math.sqrt(sum(b*b for b in v2))\nsimilitud = producto / (norma1 * norma2)\nprint(round(similitud, 4))",
+    "fill": "4",
+    "kind": "exec"
+  },
+  "q430123ex007": {
+    "code": "referencia = {\"bedrock\", \"ofrece\", \"modelos\"}\ncandidata = {\"bedrock\", \"ofrece\", \"agentes\"}\ninterseccion = referencia & candidata\nprecision = len(interseccion) / len(candidata)\nrecall = len(interseccion) / len(referencia)\nf1 = 2 * precision * recall / (precision + recall)\nprint(round(f1, 4))",
+    "fill": "recall",
+    "kind": "exec"
+  },
+  "q430125ex007": {
+    "code": "def tipo_de_agente(necesita_herramienta_externa):\n    if necesita_herramienta_externa:\n        return \"hosted_agent\"\n    return \"prompt_agent\"\n\nprint(tipo_de_agente(False))",
+    "fill": "prompt_agent",
+    "kind": "exec"
+  },
+  "q430126ex007": {
+    "code": "tokens_entrada = 1000\ntokens_salida = 500\nprecio_entrada = 0.003\nprecio_salida = 0.015\ncosto = (tokens_entrada/1000)*precio_entrada + (tokens_salida/1000)*precio_salida\nprint(round(costo, 4))",
+    "fill": "precio_salida",
+    "fill_en": "output_price",
+    "kind": "exec"
+  },
+  "q430127ex007": {
+    "code": "politica = {\"tipo\": \"US_SOCIAL_SECURITY_NUMBER\", \"accion\": \"ANONYMIZE\"}\nprint(politica[\"accion\"])",
+    "fill": "ANONYMIZE",
+    "kind": "exec"
+  },
+  "q450303ex007": {
+    "code": "extraido = {\"fields\": {\"fecha\": \"2026-01-15\", \"total\": 125.00, \"proveedor\": \"Acme\"}}\nimporte = extraido[\"fields\"][\"___\"]\nprint(importe)",
+    "fill": "total",
+    "kind": "exec"
+  },
+  "q450503ex007": {
+    "code": "mensajes = [\n    {\"role\": \"___\", \"content\": \"Responde siempre en una sola frase.\"},\n    {\"role\": \"user\", \"content\": \"¿Qué es Microsoft Foundry?\"},\n]\nprint(mensajes[0][\"role\"])",
+    "fill": "system",
+    "kind": "exec"
+  },
+  "q450601ex007": {
+    "code": "respuesta = {\n    \"sentiment\": \"positive\",\n    \"confidenceScores\": {\"positive\": 0.87, \"neutral\": 0.10, \"negative\": 0.03},\n}\npuntuacion = respuesta[\"confidenceScores\"][\"___\"]\nprint(puntuacion)",
+    "fill": "positive",
+    "kind": "exec"
   }
 }

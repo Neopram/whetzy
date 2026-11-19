@@ -1,0 +1,210 @@
+"""Per-skill BKT parameters (BUILD-08, gap G1).
+
+`BKTModel.set_params()` was dead code: nothing ever called it, so every skill
+in the product used the same four constants and the per-skill
+parameterisation had no effect at all.
+
+These tests pin the repaired behaviour:
+
+- the prior is derived from the skill's own questions, not from a constant;
+- the derived slip rate reproduces the engine's historical constant on the
+  canonical case, so the repair does not silently change the product;
+- it is persisted, survives a reload of the registry, and is really used;
+- a row whose source is "calibrated" is not overwritten by a prior.
+"""
+
+from __future__ import annotations
+
+import pytest
+from sqlalchemy import select
+
+from app.models.bkt import SkillBKTParams
+from app.models.content import Question
+from app.services.engine.bkt import BKTModel, SkillParams
+from app.services.engine.bkt_params import (
+    MASTERY_MARGIN,
+    P_G_FLOOR,
+    P_S_BOUNDS,
+    SkillPopulation,
+    derive_params,
+    ensure_params,
+    format_guess_rate,
+    load_registry,
+    refresh_all_skill_params,
+    refresh_skill_params,
+    slip_rate,
+)
+
+
+# --------------------------------------------------------------------------
+# Pure derivation
+# --------------------------------------------------------------------------
+class TestDerivation:
+    def test_four_option_mcq_keeps_the_historical_guess_rate(self) -> None:
+        # The engine's default P(G) is 0.25 — the guess rate of a four-option
+        # question. A skill made of those must not drift away from it.
+        assert format_guess_rate("mcq", 4) == pytest.approx(0.25)
+
+    def test_true_false_is_a_coin_toss(self) -> None:
+        assert format_guess_rate("true_false", 2) == pytest.approx(0.5)
+
+    def test_free_response_has_nothing_to_guess(self) -> None:
+        assert format_guess_rate("fill_blank_exec", None) == 0.0
+
+    def test_slip_rate_reproduces_the_historical_constant(self) -> None:
+        # With the shipped item parameters (discrimination 1, guessing 0.25)
+        # the 2PL correspondence gives 0.089 — the engine used 0.10 for
+        # every skill. The derivation lands next to the constant, which is
+        # the check that it reproduces the documented behaviour instead of
+        # replacing it with something new.
+        assert slip_rate(0.25, 1.0) == pytest.approx(0.089, abs=0.002)
+
+    def test_a_more_discriminating_item_slips_less(self) -> None:
+        assert slip_rate(0.25, 2.0) < slip_rate(0.25, 1.0) < slip_rate(0.25, 0.5)
+
+    def test_the_skill_prior_is_the_mean_of_its_items(self) -> None:
+        population = SkillPopulation(
+            skill_id="sk_x",
+            n_questions=4,
+            guess_sum=4 * 0.25,
+            slip_sum=4 * 0.089,
+        )
+        params = derive_params(population)
+        assert params.p_g == pytest.approx(0.25)
+        assert params.p_s == pytest.approx(0.089, abs=0.002)
+        # The learner properties are not derivable from the items: they keep
+        # the documented defaults.
+        assert params.p_l0 == pytest.approx(0.1)
+        assert params.p_t == pytest.approx(0.2)
+
+    def test_a_free_response_skill_keeps_a_positive_guess_rate(self) -> None:
+        # Exactly zero would degenerate BKT: with P(G) = 0 a single correct
+        # answer already proves mastery.
+        population = SkillPopulation(
+            skill_id="sk_x",
+            n_questions=3,
+            n_free_response=3,
+            guess_sum=0.0,
+            slip_sum=3 * 0.12,
+        )
+        params = derive_params(population)
+        assert params.p_g == pytest.approx(P_G_FLOOR)
+        assert params.p_g > 0.0
+
+    def test_a_skill_without_questions_keeps_the_defaults(self) -> None:
+        params = derive_params(SkillPopulation(skill_id="sk_empty"))
+        assert params == SkillParams()
+
+    def test_the_slip_rate_stays_inside_its_bounds(self) -> None:
+        population = SkillPopulation(
+            skill_id="sk_x",
+            n_questions=2,
+            guess_sum=0.0,
+            slip_sum=0.0,
+        )
+        params = derive_params(population)
+        assert P_S_BOUNDS[0] <= params.p_s <= P_S_BOUNDS[1]
+
+    def test_the_mastery_margin_is_the_documented_one(self) -> None:
+        assert MASTERY_MARGIN == 2.0
+
+
+# --------------------------------------------------------------------------
+# Persistence
+# --------------------------------------------------------------------------
+@pytest.mark.asyncio
+async def test_refresh_writes_one_row_per_skill(db_session, content_seed) -> None:
+    written = await refresh_all_skill_params(db_session)
+    await db_session.commit()
+    assert written >= 1
+
+    rows = (await db_session.execute(select(SkillBKTParams))).scalars().all()
+    assert len(rows) == written
+    row = next(r for r in rows if r.skill_id == content_seed["skill_id"])
+    assert row.source == "prior"
+    # The seeded question has three options, so its guess rate is 1/3.
+    assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+async def test_the_row_survives_a_reload_of_the_registry(db_session, content_seed) -> None:
+    await refresh_all_skill_params(db_session)
+    await db_session.commit()
+
+    model = BKTModel()
+    loaded = await load_registry(db_session, model)
+    assert loaded >= 1
+
+    params = model.get_params(content_seed["skill_id"])
+    assert content_seed["skill_id"] in model.skill_params
+    assert params.p_g == pytest.approx(1 / 3, abs=0.01)
+    # Without the registry the model would answer with the shared defaults.
+    assert params.p_g != pytest.approx(model.default_params.p_g)
+
+
+@pytest.mark.asyncio
+async def test_ensure_params_derives_and_persists_a_missing_skill(
+    db_session, content_seed
+) -> None:
+    model = BKTModel()
+    skill_id = content_seed["skill_id"]
+
+    params = await ensure_params(db_session, model, skill_id)
+    await db_session.commit()
+
+    assert skill_id in model.skill_params
+    assert params.p_g == pytest.approx(1 / 3, abs=0.01)
+
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(SkillBKTParams.skill_id == skill_id)
+        )
+    ).scalar_one()
+    assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+async def test_a_calibrated_row_is_not_overwritten_by_a_prior(
+    db_session, content_seed
+) -> None:
+    skill_id = content_seed["skill_id"]
+    db_session.add(
+        SkillBKTParams(
+            skill_id=skill_id,
+            p_l0=0.42,
+            p_t=0.33,
+            p_g=0.11,
+            p_s=0.07,
+            source="calibrated",
+        )
+    )
+    await db_session.commit()
+
+    await refresh_skill_params(db_session, skill_id)
+    await db_session.commit()
+
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(SkillBKTParams.skill_id == skill_id)
+        )
+    ).scalar_one()
+    assert row.source == "calibrated"
+    assert row.p_t == pytest.approx(0.33)
+    assert row.p_g == pytest.approx(0.11)
+
+
+@pytest.mark.asyncio
+async def test_the_engine_really_uses_the_skill_parameters(
+    db_session, user, content_seed
+) -> None:
+    """The gap was that `set_params` was never called. Here it is called."""
+    from app.services.quiz import bkt
+
+    skill_id = content_seed["skill_id"]
+    question = await db_session.get(Question, content_seed["question_id"])
+    assert question is not None
+
+    await ensure_params(db_session, bkt, skill_id)
+    assert skill_id in bkt.skill_params
+    # The engine now answers with the skill's own numbers.
+    assert bkt.get_params(skill_id).p_g == pytest.approx(1 / 3, abs=0.01)

@@ -1,0 +1,222 @@
+{
+ "id": "pl07",
+ "skill_id": "sk011101",
+ "fuente_fichero": "Doc/tutorial/classes.rst",
+ "titulo_es": "Clases y objetos: cada carrito con sus datos",
+ "titulo_en": "Classes and objects: every cart with its own data",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "titulo_es": "Dos carritos que no deben mezclarse",
+   "titulo_en": "Two carts that must not get mixed up",
+   "texto_es": "Estás programando el pedido de una tienda en línea. Ana y Leo compran a la vez: Ana mete pan y dos botes de leche, Leo solo café. Cada cliente necesita su propia lista de productos, con el nombre del dueño, y la tienda quiere saber cuántos carritos se han abierto en total. Con listas y variables sueltas acabarías con nombres como items_ana e items_leo, y una función distinta para cada cliente nuevo.\n\nUna clase resuelve esto con una sola definición: describe qué datos lleva un carrito y qué se puede hacer con él, y de ella salen tantos carritos como hagan falta. En esta lección construyes esa clase, compruebas que los dos carritos no se pisan y ves qué datos pertenecen a cada carrito y cuáles se comparten entre todos.",
+   "texto_en": "You are writing the order logic for an online shop. Ana and Leo shop at the same time: Ana puts in bread and two bottles of milk, Leo only coffee. Each customer needs a separate list of products plus the owner's name, and the shop wants to know how many carts have been opened overall. With loose lists and variables you would end up with names like items_ana and items_leo, and a different function for every new customer.\n\nA class solves this with a single definition: it describes what data a cart holds and what can be done with it, and as many carts as needed come out of it. In this lesson you build that class, check that the two carts do not interfere, and see which data belongs to each cart and which is shared by all of them."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "La clase es una plantilla que se ejecuta",
+   "titulo_en": "A class is a template that runs",
+   "texto_es": "Una clase agrupa datos y funciones. Definir una clase crea un tipo nuevo de objeto, y cada objeto concreto de ese tipo se llama instancia. Cada instancia guarda su propio estado en atributos, y puede tener métodos: funciones definidas en la clase que leen o cambian ese estado.\n\nLa palabra class funciona como def: no hace nada hasta que el intérprete la ejecuta. Al entrar en el bloque se abre un espacio de nombres nuevo que hace de ámbito local, así que toda asignación y todo def del bloque deja su nombre ahí. Al salir del bloque con normalidad, Python empaqueta ese espacio de nombres en un objeto clase y lo enlaza al nombre que pusiste tras class. Por eso una clase se puede definir dentro de un if o de una función, y por eso los nombres que existían en el bloque son justo los atributos válidos del objeto clase.\n\nUn objeto clase admite dos operaciones. La primera es leer o asignar atributos con la sintaxis habitual: Cart.carts_created. La segunda es instanciar: llamar a la clase como si fuera una función sin parámetros devuelve una instancia nueva y vacía. Para que cada instancia nazca ya con datos, la clase define el método especial __init__. Cuando existe, instanciar lo invoca automáticamente sobre la instancia recién creada, y los argumentos que pasaste al llamar a la clase viajan hasta él.\n\nLos atributos de datos de una instancia no se declaran: aparecen al asignarlos por primera vez, igual que las variables locales. Por eso self.owner = owner dentro de __init__ crea el atributo owner en esa instancia concreta. También se pueden añadir atributos desde fuera, con ana.vip = True, y se pueden borrar con del.",
+   "texto_en": "A class bundles data and functions together. Defining a class creates a new type of object, and each concrete object of that type is called an instance. Each instance keeps its own state in attributes, and may have methods: functions defined in the class that read or change that state.\n\nThe class keyword works like def: it does nothing until the interpreter executes it. On entering the block, a new namespace is opened and used as the local scope, so every assignment and every def in the block leaves its name there. When the block ends normally, Python wraps that namespace in a class object and binds it to the name you wrote after class. That is why a class can be defined inside an if or a function, and why the names that existed in the block are exactly the valid attributes of the class object.\n\nA class object supports two operations. The first is reading or assigning attributes with the usual syntax: Cart.carts_created. The second is instantiation: calling the class like a parameterless function returns a new, empty instance. To make each instance start out with data, the class defines the special method __init__. When it exists, instantiation calls it automatically on the freshly created instance, and the arguments you passed when calling the class travel on to it.\n\nThe data attributes of an instance are not declared: they appear the first time they are assigned, just like local variables. So self.owner = owner inside __init__ creates the attribute owner on that particular instance. You can also add attributes from outside, with ana.vip = True, and remove them with del."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Métodos y self",
+   "titulo_en": "Methods and self",
+   "texto_es": "Mira la definición de add en el ejemplo: recibe dos parámetros, self e item, pero se llama con un solo argumento. El motivo es que un método es una función de la clase con la instancia inyectada como primer argumento. La llamada ana.add('pan') equivale exactamente a Cart.add(ana, 'pan'). En general, llamar a un método con n argumentos es llamar a la función correspondiente con la instancia colocada delante de esos n argumentos.\n\nEl mecanismo funciona así. Cuando pides ana.add, Python no encuentra add en la instancia, busca en su clase y halla una función. Entonces junta la instancia y la función en un objeto método. Al llamar a ese objeto, se construye una lista de argumentos nueva, con la instancia al frente, y se invoca la función con ella. Un objeto método se puede guardar en una variable y llamarlo más tarde; recuerda a qué instancia pertenece, y se la puede consultar en su atributo __self__.\n\nEl nombre self es una convención, no una palabra reservada: Python no le da ningún significado especial. Aun así, conviene respetarla, porque los demás programadores y las herramientas de análisis la esperan. Y no hay atajo para referirse a los atributos desde dentro de un método: siempre se escribe self.items, nunca items a secas. Un items sin prefijo sería una variable local del método, y esa distinción visible evita confundir ambas cosas.\n\nPor la misma razón, un método llama a otro de la misma instancia a través de self, como hace add_twice con self.add(item). Los métodos no tienen privilegios para esto: son atributos como cualquier otro.",
+   "texto_en": "Look at the definition of add in the example: it takes two parameters, self and item, yet it is called with one argument. The reason is that a method is a class function with the instance injected as its first argument. The call ana.add('pan') is exactly equivalent to Cart.add(ana, 'pan'). In general, calling a method with n arguments means calling the matching function with the instance placed in front of those n arguments.\n\nThe mechanism works like this. When you ask for ana.add, Python does not find add on the instance, looks in its class and finds a function. It then joins the instance and the function into a method object. Calling that object builds a fresh argument list with the instance at the front and invokes the function with it. A method object can be stored in a variable and called later; it remembers which instance it belongs to, and you can read that instance from its __self__ attribute.\n\nThe name self is a convention, not a reserved word: Python gives it no special meaning. Still, it is worth following, because other programmers and analysis tools expect it. And there is no shorthand for reaching attributes from inside a method: you always write self.items, never a bare items. A bare items would be a local variable of the method, and that visible distinction keeps the two from being confused.\n\nFor the same reason, one method calls another on the same instance through self, as add_twice does with self.add(item). Methods get no special privileges here: they are attributes like any other."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Datos de cada instancia y datos compartidos",
+   "titulo_en": "Per-instance data and shared data",
+   "texto_es": "Hay dos lugares donde puede vivir un atributo. Una variable de instancia se asigna sobre self y es única de cada objeto: el owner de Ana no es el de Leo. Una variable de clase se asigna en el cuerpo de la clase y la ven todas las instancias: carts_created es un contador común que el constructor incrementa escribiendo Cart.carts_created, con el nombre de la clase delante.\n\nCuando lees ana.carts_created, Python busca primero en la instancia y, si el nombre no está, sigue con la clase. Si el mismo nombre existe en ambos sitios, gana la instancia. Esta prioridad tiene un efecto que sorprende al escribir. Una asignación como b.carts_created = 99 nunca modifica la clase: crea un atributo nuevo dentro de b que tapa al de la clase solo para b. El resto de instancias, y la propia clase, siguen con su valor.\n\nLa trampa más cara aparece con objetos mutables. Si escribes items = [] en el cuerpo de la clase, existe una única lista, y self.items.append(x) la encuentra por la clase y la modifica para todos. No es un error de sintaxis ni salta ninguna excepción: el programa simplemente mezcla los datos de los clientes. La regla práctica es que todo valor que cada objeto deba tener por separado, sobre todo listas y diccionarios, se crea dentro de __init__ asignándolo a self.\n\nLos nombres con guion bajo inicial, como _items, indican por convención que son parte interna. Python no impide el acceso desde fuera: nada en el lenguaje obliga a ocultar datos, solo la costumbre.",
+   "texto_en": "An attribute can live in two places. An instance variable is assigned on self and is unique to each object: Ana's owner is not Leo's. A class variable is assigned in the class body and is seen by every instance: carts_created is a common counter that the constructor increments by writing Cart.carts_created, with the class name in front.\n\nWhen you read ana.carts_created, Python looks in the instance first and, if the name is not there, continues with the class. If the same name exists in both places, the instance wins. This priority has an effect that surprises when writing. An assignment such as b.carts_created = 99 never modifies the class: it creates a new attribute inside b that hides the class one for b alone. The other instances, and the class itself, keep their value.\n\nThe costliest trap appears with mutable objects. If you write items = [] in the class body, a single list exists, and self.items.append(x) finds it through the class and changes it for everyone. It is not a syntax error and no exception is raised: the program simply mixes the customers' data. The practical rule is that every value each object must have separately, above all lists and dictionaries, is created inside __init__ by assigning it to self.\n\nNames with a leading underscore, such as _items, mark internal parts by convention. Python does not stop outside access: nothing in the language forces data hiding, only habit."
+  },
+  {
+   "tipo": "ejemplo",
+   "titulo_es": "Carritos de Ana y Leo",
+   "titulo_en": "Ana's and Leo's carts",
+   "intro_es": "Este programa resuelve el escenario: cada carrito tiene su dueño y su lista, y la clase cuenta cuántos se han creado. Léelo entero y luego sigue los pasos.",
+   "intro_en": "This program solves the scenario: each cart has its owner and its list, and the class counts how many have been created. Read it through, then follow the steps.",
+   "pasos": [
+    {
+     "es": "Se define Cart. Su cuerpo crea carts_created como variable de clase y tres funciones, que serán métodos. La clase se enlaza al nombre Cart.",
+     "en": "The Cart class is defined. Its body creates carts_created as a class variable and three functions, which become methods. The class is bound to the name Cart.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Cart('Ana') crea una instancia vacía y llama a __init__ con ella como self y 'Ana' como owner. Dentro, self.owner y self.items = [] nacen en esa instancia, y el contador de la clase sube a 1.",
+     "en": "Cart('Ana') creates an empty instance and calls __init__ with it as self and 'Ana' as owner. Inside, self.owner and self.items = [] are born on that instance, and the class counter rises to 1.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Cart('Leo') repite el proceso: otra instancia, con su propia lista distinta, y el contador pasa a 2.",
+     "en": "Cart('Leo') repeats the process: another instance, with its own separate list, and the counter becomes 2.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "ana.add('pan') pasa ana como self, así que la lista de Ana recibe 'pan' y la de Leo no cambia. add_twice llama a self.add dos veces y añade 'leche' dos veces.",
+     "en": "ana.add('pan') passes ana as self, so Ana's list receives 'pan' and Leo's does not change. add_twice calls self.add twice and adds 'leche' twice.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "leo.add('café') solo toca la lista de Leo. Los dos print muestran listas distintas.",
+     "en": "leo.add('café') touches only Leo's list. The two prints show different lists.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La tercera línea de salida lee Cart.carts_created y leo.carts_created: ambos dan 2, porque leo no tiene ese atributo propio y Python lo busca en la clase.",
+     "en": "The third output line reads Cart.carts_created and leo.carts_created: both give 2, because leo has no attribute of its own by that name and Python looks in the class.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La última línea confirma que type(ana).__name__ es el nombre de la clase, que leo es instancia de Cart y que ana y leo son objetos distintos.",
+     "en": "The last line confirms that type(ana).__name__ is the class name, that leo is an instance of Cart, and that ana and leo are different objects.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué valen los datos paso a paso",
+   "titulo_en": "What the data holds, step by step",
+   "visual": {
+    "forma": "estados",
+    "datos": {
+     "variables": [
+      "ana.items",
+      "leo.items",
+      "Cart.carts_created"
+     ],
+     "pasos": [
+      {
+       "linea": 16,
+       "valores": {
+        "ana.items": "[]",
+        "leo.items": "(no existe / does not exist)",
+        "Cart.carts_created": "1"
+       }
+      },
+      {
+       "linea": 17,
+       "valores": {
+        "ana.items": "[]",
+        "leo.items": "[]",
+        "Cart.carts_created": "2"
+       }
+      },
+      {
+       "linea": 18,
+       "valores": {
+        "ana.items": "['pan']",
+        "leo.items": "[]",
+        "Cart.carts_created": "2"
+       }
+      },
+      {
+       "linea": 19,
+       "valores": {
+        "ana.items": "['pan', 'leche', 'leche']",
+        "leo.items": "[]",
+        "Cart.carts_created": "2"
+       }
+      },
+      {
+       "linea": 20,
+       "valores": {
+        "ana.items": "['pan', 'leche', 'leche']",
+        "leo.items": "['café']",
+        "Cart.carts_created": "2"
+       }
+      }
+     ]
+    }
+   },
+   "alt_es": "Tabla de estados del programa de los carritos: tras cada línea, la lista de Ana y la de Leo cambian por separado mientras el contador de la clase sube a 2 y se queda ahí.",
+   "alt_en": "State table for the carts program: after each line, Ana's list and Leo's list change separately while the class counter rises to 2 and stays there."
+  },
+  {
+   "tipo": "errores",
+   "titulo_es": "Tres fallos típicos",
+   "titulo_en": "Three typical failures",
+   "items": [
+    {
+     "es": "Lista en el cuerpo de la clase. Con items = [] fuera de __init__, el programa de abajo muestra que los dos carritos ven los mismos productos y que ambas listas son el mismo objeto. La corrección es crear self.items = [] dentro de __init__.",
+     "en": "A list in the class body. With items = [] outside __init__, the program below shows that both carts see the same products and that both lists are the same object. The fix is to create self.items = [] inside __init__.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Asignar por la instancia lo que querías cambiar en la clase. Con b.carts_created = 99 el contador de la clase sigue valiendo 2 y a lo sigue leyendo; solo b guarda el 99, y vars lo delata. Para tocar el dato compartido escribe el nombre de la clase delante.",
+     "en": "Assigning through the instance what you meant to change in the class. With b.carts_created = 99 the class counter still holds 2 and a still reads it; only b stores the 99, and vars gives it away. To change the shared datum, put the class name in front.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Olvidar que el primer parámetro lo rellena Python. Cart.add(c, 'leche') funciona igual que c.add('leche'), pero Cart.add('pan') coloca 'pan' en el lugar de self y falta el argumento item, lo que lanza TypeError. Si defines un método sin self, la llamada normal falla por la misma razón: sobra un argumento.",
+     "en": "Forgetting that Python fills in the first parameter. Cart.add(c, 'leche') works the same as c.add('leche'), but Cart.add('pan') puts 'pan' in the place of self and the item argument is missing, which raises TypeError. If you define a method without self, the normal call fails for the same reason: one argument too many.",
+     "codigo_ref": "c4"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q011101012",
+    "q011101017"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "titulo_es": "Lo que te llevas",
+   "titulo_en": "Takeaways",
+   "puntos_es": [
+    "Una clase es un bloque que se ejecuta y produce un objeto clase; llamarlo crea instancias.",
+    "__init__ se invoca solo al instanciar y recibe la instancia como self más los argumentos de la llamada.",
+    "ana.add('pan') equivale a Cart.add(ana, 'pan'): el método recibe la instancia como primer argumento.",
+    "Los atributos de instancia se crean al asignarlos a self; lo que cada objeto debe tener por separado va dentro de __init__.",
+    "Las variables de clase se comparten; la lectura busca primero en la instancia y luego en la clase, y la asignación por la instancia crea un atributo propio que tapa al de la clase.",
+    "Una lista o un diccionario en el cuerpo de la clase es un único objeto compartido por todas las instancias."
+   ],
+   "puntos_en": [
+    "A class is a block that runs and produces a class object; calling it creates instances.",
+    "__init__ is invoked automatically on instantiation and receives the instance as self plus the call's arguments.",
+    "ana.add('pan') is equivalent to Cart.add(ana, 'pan'): the method receives the instance as its first argument.",
+    "Instance attributes are created by assigning to self; whatever each object must hold separately goes inside __init__.",
+    "Class variables are shared; a read looks in the instance first and then in the class, and assignment through the instance creates its own attribute that hides the class one.",
+    "A list or dictionary in the class body is a single object shared by every instance."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "class Cart:\n    carts_created = 0\n\n    def __init__(self, owner):\n        self.owner = owner\n        self.items = []\n        Cart.carts_created += 1\n\n    def add(self, item):\n        self.items.append(item)\n\n    def add_twice(self, item):\n        self.add(item)\n        self.add(item)\n\nana = Cart(\"Ana\")\nleo = Cart(\"Leo\")\nana.add(\"pan\")\nana.add_twice(\"leche\")\nleo.add(\"café\")\nprint(ana.owner, ana.items)\nprint(leo.owner, leo.items)\nprint(Cart.carts_created, leo.carts_created)\nprint(type(ana).__name__, isinstance(leo, Cart), ana is leo)\n",
+   "salida_esperada": "Ana ['pan', 'leche', 'leche']\nLeo ['café']\n2 2\nCart True False"
+  },
+  {
+   "id": "c2",
+   "codigo": "class Cart:\n    items = []\n\n    def __init__(self, owner):\n        self.owner = owner\n\n    def add(self, item):\n        self.items.append(item)\n\nana = Cart(\"Ana\")\nleo = Cart(\"Leo\")\nana.add(\"pan\")\nleo.add(\"café\")\nprint(ana.items)\nprint(leo.items)\nprint(ana.items is leo.items)\n",
+   "salida_esperada": "['pan', 'café']\n['pan', 'café']\nTrue"
+  },
+  {
+   "id": "c3",
+   "codigo": "class Cart:\n    carts_created = 0\n\n    def __init__(self):\n        Cart.carts_created += 1\n\na = Cart()\nb = Cart()\nb.carts_created = 99\nprint(Cart.carts_created, a.carts_created, b.carts_created)\nprint(\"carts_created\" in vars(a), \"carts_created\" in vars(b))\n",
+   "salida_esperada": "2 2 99\nFalse True"
+  },
+  {
+   "id": "c4",
+   "codigo": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\nc = Cart()\nc.add(\"pan\")\nCart.add(c, \"leche\")\nprint(c.items)\ntry:\n    Cart.add(\"pan\")\nexcept TypeError as e:\n    print(type(e).__name__)\nprint(c.add.__self__ is c)\n",
+   "salida_esperada": "['pan', 'leche']\nTypeError\nTrue"
+  }
+ ]
+}

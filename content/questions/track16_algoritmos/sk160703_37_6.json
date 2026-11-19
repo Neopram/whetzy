@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "q160703_001",
+      "skill_id": "sk160703",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un programa recibe las aristas (0, 1, 3), (1, 2, 5) y (2, 3, 1) de un grafo de 4 nodos y kruskal las devuelve como [(2, 3, 1), (0, 1, 3), (1, 2, 5)]. ¿Qué paso de kruskal explica ese orden?",
+      "question_en": "A program gives kruskal the edges (0, 1, 3), (1, 2, 5) and (2, 3, 1) of a 4-node graph, and kruskal returns [(2, 3, 1), (0, 1, 3), (1, 2, 5)]. Which step of kruskal explains that order?",
+      "options_es": [
+        "Se invierte la lista de entrada antes de recorrerla",
+        "Cada nodo elige su arista más barata que siga disponible",
+        "Se ordenan por peso, el tercer campo, antes de recorrer",
+        "Se ordenan por el primer extremo antes de recorrerlas"
+      ],
+      "options_en": [
+        "The input list is reversed before the edges are scanned",
+        "Each node in turn picks its cheapest available edge",
+        "They are sorted by weight (third field) before scanning",
+        "They are sorted by first endpoint before they are scanned"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "kruskal empieza con sorted(edges, key=lambda edge: edge[2]), así que procesa las aristas de menor a mayor peso: 1, 3, 5. Ordenar por el primer extremo daría (0, 1, 3) en primer lugar, que no es lo que devuelve el doctest.",
+      "explanation_en": "kruskal starts with sorted(edges, key=lambda edge: edge[2]), so it processes edges from lowest to highest weight: 1, 3, 5. Sorting by the first endpoint would put (0, 1, 3) first, which is not what the doctest returns.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "kruskal",
+        "aristas",
+        "ordenacion"
+      ]
+    },
+    {
+      "id": "q160703_002",
+      "skill_id": "sk160703",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En un conjunto disjunto con nodos, se llama a make_set(node) sobre un nodo recién creado. ¿Qué deja establecido?",
+      "question_en": "In a disjoint set built from nodes, make_set(node) is called on a freshly created node. What does it leave set?",
+      "options_es": [
+        "rank igual a 0 y parent igual al nodo de menor dato",
+        "rank igual a 1 y parent igual a None",
+        "rank igual a 0 y parent igual al propio nodo",
+        "rank igual al dato del nodo y parent igual a sí mismo"
+      ],
+      "options_en": [
+        "rank set to 0 and parent set to the lowest-data node",
+        "rank set to 1 and parent set to None",
+        "rank set to 0 and parent set to the node itself",
+        "rank set to the node's data and parent set to itself"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "make_set asigna x.rank = 0 y x.parent = x: cada nodo nace como raíz de su propio conjunto. Un rango inicial de 1 o un padre None rompería la idea de que la raíz se apunta a sí misma.",
+      "explanation_en": "make_set assigns x.rank = 0 and x.parent = x: each node starts as the root of its own set. An initial rank of 1 or a parent of None would break the idea that a root points to itself.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/disjoint_set/disjoint_set.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "union-find",
+        "make_set",
+        "rank"
+      ]
+    },
+    {
+      "id": "q160703_003",
+      "skill_id": "sk160703",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "El bloque principal de kruskal lee el grafo por teclado. ¿Qué contiene la primera línea de la entrada y qué se lee después?",
+      "question_en": "The main block of kruskal reads the graph from the keyboard. What does the first input line hold and what is read after it?",
+      "options_es": [
+        "num_nodes y num_edges; luego num_edges líneas de tres enteros",
+        "num_edges y el coste total; luego una línea por cada nodo",
+        "Solo num_nodes; luego líneas hasta que se acabe la entrada",
+        "num_nodes y num_edges; luego una única línea con todas las aristas"
+      ],
+      "options_en": [
+        "num_nodes and num_edges; then num_edges lines of three integers",
+        "num_edges and the total cost; then one line for every single node",
+        "Only num_nodes; then lines until the input runs out",
+        "num_nodes and num_edges; then one single line listing every edge"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La primera línea trae num_nodes y num_edges, y después un bucle for _ in range(num_edges) lee una línea por arista con node1, node2 y cost. Meter todas las aristas en una sola línea no encaja con ese bucle, que consume una línea por vuelta.",
+      "explanation_en": "The first line holds num_nodes and num_edges, and then a for _ in range(num_edges) loop reads one line per edge with node1, node2 and cost. Putting every edge on a single line does not fit that loop, which consumes one line per turn.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "kruskal",
+        "entrada",
+        "grafos"
+      ]
+    },
+    {
+      "id": "q160703_004",
+      "skill_id": "sk160703",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Durante el recorrido de kruskal, ¿cuándo se añade una arista al árbol resultante?",
+      "question_en": "During the scan in kruskal, when is an edge added to the resulting tree?",
+      "options_es": [
+        "Cuando las raíces de sus dos extremos son distintas",
+        "Cuando alguno de sus extremos todavía es su propia raíz",
+        "Cuando su peso es mayor que el de la arista anterior",
+        "Cuando sus dos extremos aparecen por primera vez"
+      ],
+      "options_en": [
+        "When the roots found for its two endpoints are different",
+        "When one of its endpoints is still its own root",
+        "When its weight is larger than the previous edge's weight",
+        "When both endpoints are seen for the first time"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "kruskal busca la raíz de cada extremo y solo añade la arista si parent_a != parent_b; si coinciden, el extremo ya está conectado y la arista cerraría un ciclo. Por eso en el segundo doctest quedan fuera aristas como (1, 2, 5).",
+      "explanation_en": "kruskal finds the root of each endpoint and only adds the edge if parent_a != parent_b; if they match, the endpoints are already connected and the edge would close a cycle. That is why edges such as (1, 2, 5) are left out in the second doctest.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "kruskal",
+        "ciclos",
+        "find"
+      ]
+    },
+    {
+      "id": "q160703_005",
+      "skill_id": "sk160703",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: si union_set recibe dos nodos que ya comparten raíz, termina antes de enlazar ninguna raíz bajo otra y sin tocar ningún rango.",
+      "question_en": "True or false: if union_set receives two nodes that already share a root, it ends before linking any root under another and without touching any rank.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Tras calcular find_set de ambos nodos, si las raíces son iguales la función ejecuta return de inmediato, así que no enlaza raíces ni incrementa rangos. Esos pasos solo ocurren cuando las raíces difieren.",
+      "explanation_en": "True. After computing find_set of both nodes, if the roots are equal the function returns immediately, so it links no roots and raises no ranks. Those steps only happen when the roots differ.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/disjoint_set/disjoint_set.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "union-find",
+        "union_set"
+      ]
+    },
+    {
+      "id": "q160703_006",
+      "skill_id": "sk160703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Este programa une componentes como kruskal cuando acepta una arista: la raíz de un extremo pasa a apuntar a la raíz del otro. Rellena el hueco para que imprima [1, 2, 3, 3].\n\n```python\nparent = list(range(4))\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\n\nfor a, b in [(0, 1), (0, 2), (2, 3)]:\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[___] = rb\nprint(parent)\n```",
+      "question_en": "This program merges components the way kruskal does when it accepts an edge: the root of one endpoint comes to point at the root of the other. Fill in the blank so that it prints [1, 2, 3, 3].\n\n```python\nparent = list(range(4))\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\n\nfor a, b in [(0, 1), (0, 2), (2, 3)]:\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[___] = rb\nprint(parent)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 3, 3]",
+      "correct_answer_en": "[1, 2, 3, 3]",
+      "explanation_es": "En kruskal se ejecuta parent[parent_a] = parent_b: se reasigna la raíz del primer extremo, no el nodo a. Con parent[a] la arista (0, 2) cambiaría el padre de 0 en lugar del de su raíz 1 y la salida sería otra.",
+      "explanation_en": "In kruskal parent[parent_a] = parent_b runs: the root of the first endpoint is reassigned, not the node a itself. With parent[a] the edge (0, 2) would change the parent of 0 instead of that of its root 1, and the output would differ.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "kruskal",
+        "union-find",
+        "find"
+      ]
+    },
+    {
+      "id": "q160703_007",
+      "skill_id": "sk160703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "En este árbol de padres, 0 es la raíz. Rellena el hueco para que find comprima el camino y el programa imprima 0 [0, 0, 0, 0].\n\n```python\nparent = [0, 0, 1, 2]\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(___)\n    return parent[i]\n\nprint(find(3), parent)\n```",
+      "question_en": "In this parent tree, 0 is the root. Fill in the blank so that find compresses the path and the program prints 0 [0, 0, 0, 0].\n\n```python\nparent = [0, 0, 1, 2]\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(___)\n    return parent[i]\n\nprint(find(3), parent)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "0 [0, 0, 0, 0]",
+      "correct_answer_en": "0 [0, 0, 0, 0]",
+      "explanation_es": "La compresión de caminos reasigna parent[i] al resultado de find sobre su padre actual, es decir find(parent[i]). Así cada nodo visitado queda apuntando directamente a la raíz y el recorrido siguiente es corto.",
+      "explanation_en": "Path compression reassigns parent[i] to the result of find on its current parent, that is find(parent[i]). Each visited node ends up pointing straight at the root, so the next walk is short.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "find",
+        "compresion",
+        "union-find"
+      ]
+    },
+    {
+      "id": "q160703_008",
+      "skill_id": "sk160703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Esta función union enlaza dos raíces por rango. Rellena el hueco con el incremento que aplica union al empatar los rangos para que el programa imprima [1, 1, 2, 1] [0, 1, 0, 0].\n\n```python\nparent = [0, 1, 2, 3]\nrank = [0, 0, 0, 0]\n\ndef union(x, y):\n    if rank[x] > rank[y]:\n        parent[y] = x\n    else:\n        parent[x] = y\n        if rank[x] == rank[y]:\n            rank[y] += ___\n\nunion(0, 1)\nunion(1, 3)\nprint(parent, rank)\n```",
+      "question_en": "This union function links two roots by rank. Fill in the blank with the increment union applies on a rank tie so that the program prints [1, 1, 2, 1] [0, 1, 0, 0].\n\n```python\nparent = [0, 1, 2, 3]\nrank = [0, 0, 0, 0]\n\ndef union(x, y):\n    if rank[x] > rank[y]:\n        parent[y] = x\n    else:\n        parent[x] = y\n        if rank[x] == rank[y]:\n            rank[y] += ___\n\nunion(0, 1)\nunion(1, 3)\nprint(parent, rank)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 1, 2, 1] [0, 1, 0, 0]",
+      "correct_answer_en": "[1, 1, 2, 1] [0, 1, 0, 0]",
+      "explanation_es": "Cuando los dos rangos empatan, el rango de la raíz resultante sube en una unidad: y.rank += 1. Sumar 2 inflaría el rango de la raíz 1 hasta 2 y la salida mostraría [0, 2, 0, 0].",
+      "explanation_en": "When both ranks tie, the rank of the resulting root grows by one: y.rank += 1. Adding 2 would inflate the rank of root 1 to 2 and the output would show [0, 2, 0, 0].",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/disjoint_set/disjoint_set.py",
+      "expected_time_ms": 110000,
+      "tags": [
+        "union-find",
+        "rank",
+        "union"
+      ]
+    },
+    {
+      "id": "q160703_009",
+      "skill_id": "sk160703",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa, que sigue los pasos de kruskal sobre un grafo de 4 nodos?\n\n```python\nedges = [(0, 1, 3), (1, 2, 5), (2, 3, 1), (0, 2, 1), (0, 3, 2)]\nparent = list(range(4))\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\n\ntree = []\nfor a, b, w in sorted(edges, key=lambda e: e[2]):\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[ra] = rb\n        tree.append(w)\nprint(len(tree), sum(tree))\n```",
+      "question_en": "What does this program print? It follows the steps of kruskal on a 4-node graph.\n\n```python\nedges = [(0, 1, 3), (1, 2, 5), (2, 3, 1), (0, 2, 1), (0, 3, 2)]\nparent = list(range(4))\n\ndef find(i):\n    if i != parent[i]:\n        parent[i] = find(parent[i])\n    return parent[i]\n\ntree = []\nfor a, b, w in sorted(edges, key=lambda e: e[2]):\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[ra] = rb\n        tree.append(w)\nprint(len(tree), sum(tree))\n```",
+      "options_es": [
+        "3 7",
+        "3 6",
+        "3 5",
+        "3 4"
+      ],
+      "options_en": [
+        "3 7",
+        "3 6",
+        "3 5",
+        "3 4"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Ordenadas por peso, se aceptan (2, 3, 1) y (0, 2, 1), y luego (0, 3, 2) se descarta porque 0 y 3 ya comparten raíz. Después entra (0, 1, 3) y (1, 2, 5) se descarta: 3 aristas con pesos 1 + 1 + 3 = 5. Sumar 6 o 7 exigiría aceptar (0, 3, 2) o (1, 2, 5), que cerrarían un ciclo o sobrarían.",
+      "explanation_en": "Sorted by weight, (2, 3, 1) and (0, 2, 1) are accepted, then (0, 3, 2) is dropped because 0 and 3 already share a root. Next (0, 1, 3) enters and (1, 2, 5) is dropped: 3 edges with weights 1 + 1 + 3 = 5. Reaching 6 or 7 would require accepting (0, 3, 2) or (1, 2, 5), which would close a cycle or be redundant.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/graphs/minimum_spanning_tree_kruskal.py",
+      "expected_time_ms": 85000,
+      "tags": [
+        "kruskal",
+        "arbol",
+        "ciclos"
+      ]
+    },
+    {
+      "id": "q160703_010",
+      "skill_id": "sk160703",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En union_set, la raíz con mayor atributo ___ pasa a ser el padre para que el árbol del conjunto disjunto quede más plano.",
+      "question_en": "In union_set, the root with the bigger ___ attribute becomes the parent so that the disjoint set tree ends up flatter.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "rank",
+      "correct_answer_en": "rank",
+      "explanation_es": "La docstring de union_set dice que el conjunto con mayor rank debe ser el padre para que el árbol sea más plano. Elegir el padre por el dato del nodo no controla la altura del árbol.",
+      "explanation_en": "The union_set docstring says the set with the bigger rank should be the parent so the tree is flatter. Choosing the parent by the node's data does not control the height of the tree.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/disjoint_set/disjoint_set.py",
+      "expected_time_ms": 40000,
+      "tags": [
+        "union-find",
+        "rank",
+        "union_set"
+      ]
+    }
+  ]
+}

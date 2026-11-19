@@ -1,0 +1,278 @@
+{
+  "questions": [
+    {
+      "id": "q160602_001",
+      "skill_id": "sk160602",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Se recorre un árbol binario con raíz 1, hijos 2 y 3, y los hijos 4 y 5 colgando de 2 con una función de recorrido en preorden que usa generadores. ¿Qué lista devuelve `list(preorder(root))`?",
+      "question_en": "A pre-order generator function walks a binary tree with root 1, children 2 and 3, and children 4 and 5 hanging from 2. What list does `list(preorder(root))` return?",
+      "options_es": [
+        "[4, 2, 5, 1, 3]",
+        "[4, 5, 2, 3, 1]",
+        "[1, 2, 4, 5, 3]",
+        "[1, 2, 3, 4, 5]"
+      ],
+      "options_en": [
+        "[4, 2, 5, 1, 3]",
+        "[4, 5, 2, 3, 1]",
+        "[1, 2, 4, 5, 3]",
+        "[1, 2, 3, 4, 5]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El preorden emite la raíz y luego baja entero por el subárbol izquierdo antes de tocar el derecho, de ahí 1, 2, 4, 5, 3. La lista 1, 2, 3, 4, 5 es el recorrido por niveles, que tienta porque parece natural leer de arriba abajo.",
+      "explanation_en": "Pre-order emits the root and then descends fully into the left subtree before touching the right one, hence 1, 2, 4, 5, 3. The list 1, 2, 3, 4, 5 is the level-by-level walk, which tempts because reading top to bottom feels natural.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "arboles",
+        "preorden",
+        "recorrido"
+      ]
+    },
+    {
+      "id": "q160602_002",
+      "skill_id": "sk160602",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Con un árbol binario con raíz 1, hijos 2 y 3, y los hijos 4 y 5 colgando de 2, ¿qué devuelve `list(inorder(root))` y qué regla lo explica?",
+      "question_en": "For a binary tree with root 1, children 2 and 3, and children 4 and 5 hanging from 2, what does `list(inorder(root))` return and which rule explains it?",
+      "options_es": [
+        "[1, 2, 4, 5, 3]: cada nodo sale antes que los dos subárboles que cuelgan de él",
+        "[3, 1, 5, 2, 4]: cada nodo sale tras su subárbol derecho y antes del izquierdo",
+        "[4, 5, 2, 3, 1]: cada nodo sale después de los dos subárboles que cuelgan de él",
+        "[4, 2, 5, 1, 3]: cada nodo sale tras su subárbol izquierdo y antes del derecho"
+      ],
+      "options_en": [
+        "[1, 2, 4, 5, 3]: each node comes before both of the subtrees that hang from it",
+        "[3, 1, 5, 2, 4]: each node comes after its right subtree and before its left one",
+        "[4, 5, 2, 3, 1]: each node comes after both of the subtrees that hang from it",
+        "[4, 2, 5, 1, 3]: each node comes after its left subtree and before its right one"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El inorden agota el subárbol izquierdo, emite el nodo y sigue con el derecho, y eso da 4, 2, 5, 1, 3. El orden 3, 1, 5, 2, 4 es su espejo, que cambia los lados y por eso no corresponde a esta función.",
+      "explanation_en": "In-order exhausts the left subtree, emits the node and then continues with the right one, which gives 4, 2, 5, 1, 3. The order 3, 1, 5, 2, 4 is its mirror image, which swaps the sides and so does not match this function.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 45000,
+      "tags": [
+        "arboles",
+        "inorden",
+        "recorrido"
+      ]
+    },
+    {
+      "id": "q160602_003",
+      "skill_id": "sk160602",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Una función auxiliar recibe un nivel que empieza en 1 en la raíz y recorre el árbol bajando con `level - 1` hacia el hijo izquierdo y luego el derecho, emitiendo un nodo solo cuando el nivel vale 1. Con un árbol binario con raíz 1, hijos 2 y 3, y los hijos 4 y 5 colgando de 2, ¿qué emite para el nivel 3?",
+      "question_en": "A helper receives a level that is 1 at the root and walks down with `level - 1` into the left child and then the right one, emitting a node only when the level equals 1. For a binary tree with root 1, children 2 and 3, and children 4 and 5 hanging from 2, what does it emit for level 3?",
+      "options_es": [
+        "[5, 4], porque el hijo derecho siempre se visita antes que el izquierdo",
+        "[1, 2, 3], porque también se emiten los nodos situados por encima del nivel",
+        "[2, 3], porque el contador arranca en 3 y se detiene tras un solo descenso",
+        "[4, 5], porque el contador llega a 1 tras bajar dos veces desde la raíz"
+      ],
+      "options_en": [
+        "[5, 4], because the right child is always visited before the left one",
+        "[1, 2, 3], because the nodes sitting above the level are emitted as well",
+        "[2, 3], because the counter starts at 3 and stops after a single descent",
+        "[4, 5], because the counter reaches 1 after two descents from the root"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada descenso resta uno, así que el nivel 3 se alcanza tras dos pasos y se emiten 4 y 5 en ese orden de izquierda a derecha. La opción 5, 4 vale para la variante de derecha a izquierda, no para esta.",
+      "explanation_en": "Each descent subtracts one, so level 3 is reached after two steps and 4 and 5 are emitted left to right. The answer 5, 4 belongs to the right-to-left variant, not to this one.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 70000,
+      "tags": [
+        "arboles",
+        "niveles",
+        "recursion"
+      ]
+    },
+    {
+      "id": "q160602_004",
+      "skill_id": "sk160602",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un recorrido en zigzag alterna sentidos por nivel: el nivel 1 va de izquierda a derecha, el siguiente de derecha a izquierda, y así sucesivamente. Con un árbol binario con raíz 1, hijos 2 y 3, y los hijos 4 y 5 colgando de 2, ¿qué lista produce?",
+      "question_en": "A zigzag walk alternates direction level by level: level 1 goes left to right, the next one right to left, and so on. For a binary tree with root 1, children 2 and 3, and children 4 and 5 hanging from 2, what list does it produce?",
+      "options_es": [
+        "[1, 3, 2, 5, 4]",
+        "[1, 3, 2, 4, 5]",
+        "[1, 2, 3, 5, 4]",
+        "[1, 2, 3, 4, 5]"
+      ],
+      "options_en": [
+        "[1, 3, 2, 5, 4]",
+        "[1, 3, 2, 4, 5]",
+        "[1, 2, 3, 5, 4]",
+        "[1, 2, 3, 4, 5]"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nivel 2 se lee de derecha a izquierda (3, 2) y el nivel 3 vuelve a izquierda a derecha (4, 5), lo que da 1, 3, 2, 4, 5. La lista 1, 3, 2, 5, 4 invierte también el último nivel, como si el sentido no alternara de verdad.",
+      "explanation_en": "Level 2 is read right to left (3, 2) and level 3 goes back to left to right (4, 5), giving 1, 3, 2, 4, 5. The list 1, 3, 2, 5, 4 also reverses the last level, as if the direction did not really alternate.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 75000,
+      "tags": [
+        "arboles",
+        "zigzag",
+        "niveles"
+      ]
+    },
+    {
+      "id": "q160602_005",
+      "skill_id": "sk160602",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Un recorrido en inorden inverso visita primero el subárbol izquierdo, luego el nodo y por último el subárbol derecho.",
+      "question_en": "A reverse in-order traversal visits the left subtree first, then the node, and finally the right subtree.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. El inorden inverso visita primero el subárbol derecho, después el nodo y por último el izquierdo; el orden descrito en el enunciado es el del inorden normal.",
+      "explanation_en": "False. Reverse in-order visits the right subtree first, then the node and finally the left one; the order described in the statement is that of plain in-order.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 30000,
+      "tags": [
+        "arboles",
+        "inorden-inverso"
+      ]
+    },
+    {
+      "id": "q160602_006",
+      "skill_id": "sk160602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Una función recursiva recorre el árbol (tuplas `(valor, izquierda, derecha)`) en postorden. Completa el hueco para que el programa imprima `[4, 5, 2, 3, 1]`.\n\n```python\ndef post(t):\n    if t is None:\n        return []\n    return post(t[1]) + post(t[2]) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(post(tree))\n```",
+      "question_en": "A recursive function walks the tree (tuples `(value, left, right)`) in post-order. Fill in the blank so the program prints `[4, 5, 2, 3, 1]`.\n\n```python\ndef post(t):\n    if t is None:\n        return []\n    return post(t[1]) + post(t[2]) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(post(tree))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[4, 5, 2, 3, 1]",
+      "correct_answer_en": "[4, 5, 2, 3, 1]",
+      "explanation_es": "En postorden la raíz se añade al final, tras los dos subárboles, y por eso el hueco lleva el valor del nodo envuelto en una lista. Colocarlo al principio daría el preorden, con salida distinta.",
+      "explanation_en": "In post-order the root is appended last, after both subtrees, so the blank holds the node value wrapped in a list. Placing it first would give pre-order, with a different output.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "arboles",
+        "postorden",
+        "recursion"
+      ]
+    },
+    {
+      "id": "q160602_007",
+      "skill_id": "sk160602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "La altura de un árbol vacío es 0 y la de uno no vacío se calcula con la mayor altura de sus hijos. Completa el hueco para que el programa imprima `3`.\n\n```python\ndef height(t):\n    if t is None:\n        return 0\n    return max(height(t[1]), height(t[2])) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(height(tree))\n```",
+      "question_en": "The height of an empty tree is 0 and that of a non-empty one is computed from the greater height of its children. Fill in the blank so the program prints `3`.\n\n```python\ndef height(t):\n    if t is None:\n        return 0\n    return max(height(t[1]), height(t[2])) + ___\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nprint(height(tree))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "A la mayor altura de los hijos hay que sumar uno por el propio nodo, y así el árbol de cinco nodos mide 3 niveles. Sumar 0 dejaría la altura siempre en 0.",
+      "explanation_en": "One must be added to the greater child height for the node itself, so the five-node tree measures 3 levels. Adding 0 would leave the height at 0 every time.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 60000,
+      "tags": [
+        "arboles",
+        "altura",
+        "recursion"
+      ]
+    },
+    {
+      "id": "q160602_008",
+      "skill_id": "sk160602",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un recorrido por niveles guarda los nodos pendientes en una cola y saca siempre el más antiguo. Completa el hueco con el método de `deque` adecuado para que el programa imprima `[1, 2, 3, 4, 5]`.\n\n```python\nfrom collections import deque\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nq = deque([tree])\nout = []\nwhile q:\n    node = q.___()\n    out.append(node[0])\n    if node[1]:\n        q.append(node[1])\n    if node[2]:\n        q.append(node[2])\nprint(out)\n```",
+      "question_en": "A level-by-level walk keeps the pending nodes in a queue and always takes out the oldest one. Fill in the blank with the right `deque` method so the program prints `[1, 2, 3, 4, 5]`.\n\n```python\nfrom collections import deque\n\ntree = (1, (2, (4, None, None), (5, None, None)), (3, None, None))\nq = deque([tree])\nout = []\nwhile q:\n    node = q.___()\n    out.append(node[0])\n    if node[1]:\n        q.append(node[1])\n    if node[2]:\n        q.append(node[2])\nprint(out)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 3, 4, 5]",
+      "correct_answer_en": "[1, 2, 3, 4, 5]",
+      "explanation_es": "Los hijos se añaden por la derecha y el nodo se saca por la izquierda, así cada nivel se agota antes de empezar el siguiente. Con `pop` se sacaría el último añadido y la salida sería [1, 3, 2, 5, 4].",
+      "explanation_en": "Children are added on the right and the node is taken from the left, so each level is exhausted before the next one starts. With `pop` the last added node would come out and the output would be [1, 3, 2, 5, 4].",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 80000,
+      "tags": [
+        "arboles",
+        "cola",
+        "niveles"
+      ]
+    },
+    {
+      "id": "q160602_009",
+      "skill_id": "sk160602",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Una función recoge los valores de un nivel recorriendo primero el hijo derecho y luego el izquierdo. ¿Qué imprime el siguiente código?\n\n```python\ntree = (1, (2, None, (4, None, None)), (3, (5, None, None), None))\n\ndef level(t, k):\n    if t is None:\n        return []\n    if k == 1:\n        return [t[0]]\n    return level(t[2], k - 1) + level(t[1], k - 1)\n\ndef h(t):\n    return max(h(t[1]), h(t[2])) + 1 if t else 0\n\nprint([level(tree, k) for k in range(1, h(tree) + 1)])\n```",
+      "question_en": "A function collects the values of one level, visiting the right child first and then the left one. What does the following code print?\n\n```python\ntree = (1, (2, None, (4, None, None)), (3, (5, None, None), None))\n\ndef level(t, k):\n    if t is None:\n        return []\n    if k == 1:\n        return [t[0]]\n    return level(t[2], k - 1) + level(t[1], k - 1)\n\ndef h(t):\n    return max(h(t[1]), h(t[2])) + 1 if t else 0\n\nprint([level(tree, k) for k in range(1, h(tree) + 1)])\n```",
+      "options_es": [
+        "[[1], [3, 2], [5, 4]]",
+        "[[1], [2, 3], [4, 5]]",
+        "[[1], [2, 3], [5, 4]]",
+        "[[1], [3, 2], [4, 5]]"
+      ],
+      "options_en": [
+        "[[1], [3, 2], [5, 4]]",
+        "[[1], [2, 3], [4, 5]]",
+        "[[1], [2, 3], [5, 4]]",
+        "[[1], [3, 2], [4, 5]]"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nivel 2 sale como 3, 2 y en el nivel 3 el hijo derecho de 3 no existe, así que primero va el 5 (hijo izquierdo de 3) y luego el 4, que cuelga de 2. La opción [4, 5] olvida que el orden derecha-izquierda se aplica también al último nivel.",
+      "explanation_en": "Level 2 comes out as 3, 2, and at level 3 the right child of 3 does not exist, so 5 (left child of 3) goes first and then 4, which hangs from 2. The [4, 5] option forgets that the right-to-left order also applies to the last level.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 100000,
+      "tags": [
+        "arboles",
+        "niveles",
+        "derecha-izquierda"
+      ]
+    },
+    {
+      "id": "q160602_010",
+      "skill_id": "sk160602",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "En el árbol de ejemplo, los nodos 4 y 5 cuelgan del hijo izquierdo de la raíz, cuyo valor es ___.",
+      "question_en": "In the example tree, nodes 4 and 5 hang from the left child of the root, whose value is ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "La raíz vale 1, su hijo izquierdo vale 2 y de él cuelgan el 4 y el 5. El 3 es el hijo derecho de la raíz y no tiene hijos.",
+      "explanation_en": "The root is 1, its left child is 2, and 4 and 5 hang from it. The 3 is the right child of the root and has no children.",
+      "source": "TheAlgorithms/Python (MIT) — https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py",
+      "expected_time_ms": 25000,
+      "tags": [
+        "arboles",
+        "estructura"
+      ]
+    }
+  ]
+}
