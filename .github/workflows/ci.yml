@@ -272,3 +272,26 @@ jobs:
           name: whetzy-debug-${{ github.sha }}
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+
+  # Railway already deploys the backend automatically from `master`
+  # (docs/RELEASE.md §2, verified 2026-09-16). This job does not deploy:
+  # it waits for that automatic deploy and fails the run if production
+  # never becomes ready. No secrets are read here.
+  deploy-verify:
+    needs: [backend, frontend, e2e]
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for production readiness
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS --max-time 10 https://api.whetzy.com/health/ready; then
+              echo "Production is ready"
+              exit 0
+            fi
+            echo "Attempt $attempt/20: production not ready yet; sleeping 15s"
+            sleep 15
+          done
+          echo "Production did not become ready within 5 minutes" >&2
+          exit 1

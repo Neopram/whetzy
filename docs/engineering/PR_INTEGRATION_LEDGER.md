@@ -6,6 +6,28 @@
 **Branch:** `build/bes-2026-11-16` (derived from master `58a90c6b`)
 **Generated:** 2026-11-16
 
+## Addendum 2026-11-23 — verified state (takes precedence over §§1–7)
+
+Verified against git on 2026-11-23. Where this addendum contradicts the 2026-11-16 snapshot below,
+this addendum wins.
+
+- `master` = `ea3e11b5` (2026-11-19, "Merge #480 home panel v3"), 69 commits after `58a90c6b`.
+- Already ancestors of `master` (nothing left to merge): #430, #432, #434, #450, #453, #455, #459,
+  #461, #462, #463, #464, #465, #468, #470, #472, #477, #480.
+- #473–#475: content fully integrated in `9905ebed` (track07, track21b, track16). #476: content
+  integrated in `c4f94703` (track30 mod3006–3008). All four keep only four shared files
+  (`docs/ARCHITECTURE.md`, `docs/CATALOGO_MAESTRO.md`, `frontend/src/lib/catalog.ts`,
+  `docs/AUTONOMOUS_STATE.md`) with counters that are already stale. **Do not re-merge them.**
+- #441 is the track14 backup patch (`scripts/content_qa/web_track14_wip/`), not the pilot v2 report.
+  Close with evidence; its 2 files are not master content.
+- #448 is the pilot v2 report: **3 of 10** lessons pass and 7 fail. Close with evidence, never merge.
+- The first pilot (#434) was **4 of 10**, not 3 of 10. The 3/10 figure belongs to v2 (#448).
+- #481 is an aggregate: 31 commits ahead of `master`, 28 behind, 178 files against merge-base
+  `147ff717`; it includes #448, #464, #470, #472, #474 and #480, and excludes #476. It does not
+  contain `content/lessons/track30/les300601.json`; the stated exclusion is real. Not mergeable
+  wholesale.
+- #480 was merged as `ea3e11b5` after design review (Option A): 6 files, 727 insertions.
+
 ## Legend
 
 | Symbol | Meaning |
@@ -18,22 +40,27 @@
 
 ## PR Inventory
 
-Total PRs analyzed: **12** (11 local branches + 1 GitHub PR without local branch)
+Total PRs analyzed: **17** (12 in the 2026-11-16 snapshot + 5 added on 2026-11-23)
 
 | ID | Name | Status | Disposition | Reason |
 |----|------|--------|-------------|--------|
 | `pr/430-tmp` | 2FA Sessions | ✅ MERGE | INTEGRATED_AND_VERIFIED | Security: 2FA session management, refresh token rotation. No blockers. |
 | `pr/432-tmp` | Refresh Rotado | ✅ MERGE | INTEGRATED_AND_VERIFIED | Security: refresh token rotation per use. No blockers. |
-| `pr/434-tmp` | Content Verification Batch 39.47 | ⚠️ MERGE_AFTER_TESTS | INTEGRATED_AND_VERIFIED | Full content verification suite (22 commits ahead). Must run content tests post-merge. |
-| `pr/441-tmp` | Backup lote track14 | 🟫 CLOSE_WITH_EVIDENCE | SUPERSEDED_WITH_EVIDENCE | Transient backup (deleted on integrate). Pilot v2 failed (3/10); owner decision ADR-99 #4 required. |
-| `pr/448-tmp` | Pilot v2 informe (NO SUPERADO) | ❌ DO_NOT_MERGE | CLOSE_WITH_EVIDENCE | Pilot v2 explicitly failed (3/10 lecciones superadas). Marked `[NO FUSIONAR]` in GitHub. Owner decision (ADR-99 #4) required. |
+| `pr/434-tmp` | Content Verification Batch 39.47 | ✅ MERGED | INTEGRATED_AND_VERIFIED | Ancestor of `master`; the first pilot was 4/10, not 3/10. No action. |
+| `pr/441-tmp` | Backup lote track14 | 📝 CLOSE_WITH_EVIDENCE | SUPERSEDED_WITH_EVIDENCE | Track14 backup patch (2 files). Not pilot v2; the 3/10 belongs to #448. Close with evidence. |
+| `pr/448-tmp` | Pilot v2 informe (NO SUPERADO) | 📝 CLOSE_WITH_EVIDENCE | CLOSE_WITH_EVIDENCE | Pilot v2: 3 of 10 pass, 7 fail. Never merge; close with the report as evidence. |
 | `pr/461-tmp` | UI Adversarial Review | ⚠️ MERGE_AFTER_TESTS | INTEGRATED_AND_VERIFIED | UI adversarial: AA graphics, integer-only charts, robust components. Must run axe/oxlint accessibility suite post-merge. |
 | `pr/470-tmp` | Postgres Gate Hardening | ⚠️ MERGE_AFTER_TESTS | INTEGRATED_AND_VERIFIED | Postgres gate hardening after §7 (no ?/#, timeout interno, exige preguntas>0). Verify content pipeline with Postgres. |
 | `pr/472-tmp` | Content verified tracks | ✅ MERGE | INTEGRATED_AND_VERIFIED | Track verification docs for #475 (track16), #474 (track21b), #473 (track07). No code conflicts. |
 | `pr/477-tmp` | Integration harness | ⚠️ MERGE_BOUNDARY_CHECK | INTEGRATED_AND_VERIFIED | **CRITICAL**: must verify content_loader does NOT import from engine service (boundary enforced by test_service_boundaries.py). Re-check service boundary after merge. |
 | `pr/478-tmp` | Python dep bump | ✅ MERGE | INTEGRATED_AND_VERIFIED | Minor Python patch bump (requirements.txt). Run Python compatibility tests. |
 | `pr/479-tmp` | npm dep bump | ⚠️ MERGE_AFTER_BUILD | INTEGRATED_AND_VERIFIED | Minor npm patch bump (package.json, package-lock.json). Run frontend build (tsc, oxlint, vitest) post-merge. |
-| `#480` | `feat(home): Hoy según el panel 40 v3` | ❌ DO_NOT_MERGE | REQUIRES_HUMAN_DECISION | **EXPLICITLY BLOCKED** per ABES §0.2 and T030. Mergeable on GitHub (6 files, 727 insertions) but autonomous merge PROHIBITED. Owner Neopram must explicitly authorize. |
+| `#480` | `feat(home): Hoy según el panel 40 v3` | ✅ MERGED | INTEGRATED_WITH_DESIGN_REVIEW | Merged as `ea3e11b5` (6 files, 727 insertions) after design review (Option A). |
+| `#473` | track07 content | ✅ MERGED_CONTENT | INTEGRATED_IN_9905EBED | Content and references integrated; only the four shared counter files remain. Do not re-merge. |
+| `#474` | track21b content | ✅ MERGED_CONTENT | INTEGRATED_IN_9905EBED | Content and references integrated; only the four shared counter files remain. Do not re-merge. |
+| `#475` | track16 content | ✅ MERGED_CONTENT | INTEGRATED_IN_9905EBED | Content and references integrated; only the four shared counter files remain. Do not re-merge. |
+| `#476` | track30 mod3006–3008 | 🟫 OWNER_DECISION | CONTENT_INTEGRATED_PROVENANCE_HOLD | Content in `c4f94703`; provenance of `les300601` awaits the owner. Do not re-merge. |
+| `#481` | aggregate branch | ❌ DO_NOT_MERGE | NOT_MERGEABLE_WHOLESALE | 31 exclusive commits / 28 behind / 178 files; includes #448 and excludes #476. |
 
 ## 1. PR Details and Conflict Analysis
 
@@ -54,6 +81,8 @@ Total PRs analyzed: **12** (11 local branches + 1 GitHub PR without local branch
 - **Recommendation:** **MERGE** — identical structure to #430; likely already at merge-base. Verify security tests.
 
 ### `pr/434-tmp` — Content Verification Batch 39.47
+> **Corrección 2026-11-23:** #434 ya es ancestro de `master`; su piloto v1 pasó 4/10 (no 3/10).
+
 - **Base commit:** `5220f3998c02e4f9d58d9d5a735797f9be348a01`
 - **vs master:** 22 commits ahead of merge-base
 - **Conflicts:** `.gitignore`, `CLAUDE.md`, `WHETZY_MASTER_AUDIT_REPORT.md`, migration versions, plus `admin.py`, `analytics.py`, `auth.py`, `content.py`, `moderation.py`
@@ -62,6 +91,8 @@ Total PRs analyzed: **12** (11 local branches + 1 GitHub PR without local branch
 - **Recommendation:** **MERGE after test verification** — run `pytest tests/content` (full content suite) post-merge. 22 commits indicate substantial changes; must verify no content regression.
 
 ### `pr/441-tmp` — Backup lote track14
+> **Corrección 2026-11-23:** #441 no es el piloto v2; es el parche de respaldo de track14. El 3/10 es #448.
+
 - **Base commit:** `341dc6cf643f4e61841e18bded0734ecae7049fc`
 - **vs master:** 1 commit ahead of merge-base
 - **Conflicts:** `.gitignore`, `CLAUDE.md`, `WHETZY_MASTER_AUDIT_REPORT.md`, migration versions (`20261106_session_refresh_rotation.py`, `20261113_questions_is_active.py`)
@@ -121,6 +152,8 @@ Total PRs analyzed: **12** (11 local branches + 1 GitHub PR without local branch
 - **Recommendation:** **MERGE after frontend build** — run `frontend/` build commands (`tsc -b`, `oxlint`, `vitest`) post-merge. Node dependency conflicts are possible; verify `frontend/` builds green.
 
 ### `#480` — `feat(home): Hoy según el panel 40 v3`
+> **Corrección 2026-11-23:** fusionado como `ea3e11b5` con revisión de diseño (Opción A).
+
 - **Status:** GitHub PR only (no local branch). 110 files changed, +9,723/-367 insertions.
 - **Cycle A data:** `mergeable=True`, 6 files, 727 insertions (per earlier audit)
 - **Blocker:** **REQUIRES_HUMAN_DECISION (T030)** — ABES directive 0.2 explicitly prohibits autonomous merge to master. The owner (Neopram) must make an explicit authorization decision.
@@ -189,16 +222,16 @@ For every PR, the following integration rules apply:
 |-----|----------------------|-----------------------|
 | `pr/430-tmp` | ✅ 2FA security implementation (auth.py, auth_hardening.py) | Merge — work becomes part of master |
 | `pr/432-tmp` | ✅ Refresh token rotation security implementation | Merge — work becomes part of master |
-| `pr/434-tmp` | ✅ Full content verification suite (22 commits) | Merge after tests — work becomes part of master |
-| `pr/441-tmp` | ⚠️ Transient backup data (explicitly "se borra al integrar") | Close with evidence; document pilot data before deletion |
-| `pr/448-tmp` | ⚠️ Pilot v2 data (3/10 lecciones superadas) | Close with evidence; preserve branch/history per ABES §0.2 |
+| `pr/434-tmp` | ✅ Content suite; already an ancestor of `master` | No action; pilot v1 was 4/10 |
+| `pr/441-tmp` | ✅ Track14 backup patch (2 files) | Close with evidence; not pilot v2 (3/10 is #448) |
+| `pr/448-tmp` | ✅ Pilot v2 report (3/10) | Close with evidence; never merge |
 | `pr/461-tmp` | ✅ Adversarial UI improvements (AA graphics, robust components) | Merge after tests — work becomes part of master |
 | `pr/470-tmp` | ✅ Postgres gate hardening (security/integrity) | Merge — work becomes part of master |
 | `pr/472-tmp` | ✅ Track verification documentation | Merge — docs become part of master |
 | `pr/477-tmp` | ✅ Integration harness (content_loader, Python 3.12 support) | Merge after boundary check — work becomes part of master |
 | `pr/478-tmp` | ✅ Python dependency updates | Merge — deps become part of master |
 | `pr/479-tmp` | ✅ npm dependency updates | Merge after build — deps become part of master |
-| `#480` | ✅ 110 files of feature work (home panel v3) | **DO NOT DISCARD** — preserve history per ABES §0.2. Close with evidence or merge with authorization. |
+| `#480` | ✅ Home panel v3 (6 files, 727 insertions) | Merged as `ea3e11b5` after design review (Option A) |
 
 > **Note:** ABES §0.2 principle 4 explicitly states: "Existing valid work in branches and PRs must not be discarded." This ledger documents the valid work in each PR and ensures disposition respects that principle — either by merging (work becomes master) or by closing with evidence (work preserved in git history but not merged to master).
 
@@ -221,7 +254,7 @@ git tag -a "pr-448-close" -m "PR #448: Pilot v2 close — 3/10 failed per ADR-99
 # 4. Never force-delete branches or rewrite history to "simplify" the inventory
 ```
 
-## 7. Final Recommendations
+## 7. Final Recommendations (SUPERSEDED 2026-11-23 — see the addendum at the top)
 
 ### Immediate (P0-P1):
 1. **Owner decision on #480** — this gates all other PR integration work. The autonomous system cannot proceed without explicit human authorization on this PR.
@@ -239,4 +272,4 @@ git tag -a "pr-448-close" -m "PR #448: Pilot v2 close — 3/10 failed per ADR-99
 ---
 *Ledger generated as part of Pass 17 — Final Independent Audit, under ABES v1.0 authorization.*
 *PR inventory complete as of 2026-11-16, branch `build/bes-2026-11-16`.*
-*12 PRs analyzed: 11 local branches + GitHub PR #480 (unauthorized for autonomous merge).*
+*17 PRs analyzed; the 2026-11-16 snapshot covered 12 and the 2026-11-23 addendum corrected and extended it.*

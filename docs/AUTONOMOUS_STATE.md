@@ -26,7 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261116_skill_bkt_params` (79 migraciones) |
-| Contenido | **14.021 preguntas** / 35 tracks / 912 skills / **912 lecciones (100 %)** / **1.335 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones (100 %)** / **1.405 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 

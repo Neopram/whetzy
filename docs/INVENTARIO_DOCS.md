@@ -24,10 +24,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 101 |
-| histórico | 84 |
+| histórico | 92 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **257** |
+| **Total** | **265** |
 
 ## Raíz del repo y otras carpetas
 
@@ -310,6 +310,19 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
+
+## Ingeniería (BUILD-08) y pilotos de contenido
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz de implementación de las ADR del BUILD-08 (2026-11-16); describe el estado del build, no manda sobre el código | se queda como registro fechado | 2026-11-16 |
+| `docs/engineering/BUILD_BASELINE.md` | histórico | foto del repositorio al inicio del BUILD-08 (2026-11-16); sus cifras de `master` y de PRs ya quedaron atrás | se queda como registro fechado; no se usa como estado vivo | 2026-11-16 |
+| `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación canónica del BUILD-08 (2026-11-16); el plan vivo sigue en `PLAN_CONTENIDO.md` y `DECISIONS.md` | se queda como registro fechado | 2026-11-16 |
+| `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` | histórico | índice de los artefactos del BUILD-08 (2026-11-16) | se queda como registro fechado | 2026-11-16 |
+| `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md` | histórico | informe de aceptación del BUILD-08 (2026-11-16); no sustituye a la auditoría independiente | se queda como registro fechado | 2026-11-16 |
+| `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog del BUILD-08 (2026-11-16); el estado vivo está en `AUTONOMOUS_STATE.md` | se queda como registro fechado | 2026-11-16 |
+| `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | ledger de integración de PRs del BUILD-08, actualizado con las disposiciones finales del 2026-11-23 | se queda como registro fechado | 2026-11-23 |
+| `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe fechado del piloto v1 de lecciones largas (2026-11-06): pasan 4 de 10; no se fusiona | se queda como evidencia del piloto | 2026-11-06 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 
