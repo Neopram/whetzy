@@ -619,3 +619,31 @@ La revisión adversaria de las 20 preguntas de sk300801/sk300804 no encontró er
 2. se reescriban las 12 lecciones y 120 preguntas desde fuentes con licencia compatible, conservando únicamente conocimiento factual no protegido y registrando las nuevas fuentes.
 
 Las versiones actuales se mantienen como evidencia histórica de trabajo y no deben considerarse contenido aprobado. El cierre sin merge de #476 solo certifica que el delta del PR ya estaba en master; no certifica que el contenido sea legalmente apto para el producto. No se toca master ni producción desde esta integración.
+
+
+## 32. Reconciliación de PR #481 — cierre sin merge tras absorción selectiva
+
+Se compararon los 178 paths del diff real base→head de #481 con el árbol actual de #489. Resultado del último corte: **155 blobs idénticos, 0 paths ausentes y 23 paths con versiones diferentes**. Las 23 diferencias fueron revisadas y clasificadas como versiones actuales más recientes, snapshots de métricas obsoletos o cambios de seguridad/compatibilidad ya aplicados manualmente.
+
+### Cambios útiles absorbidos en #489
+
+- Herramientas `scripts/integracion/{figuras,integrar,puertas,resolvers}.py` actualizadas; pruebas unitarias `test_integracion.py` preservadas.
+- `scripts/ci_local.sh` ahora contabiliza frontend omitido como saltado, nunca como verde.
+- Tres pruebas frontend mejoradas para rutas Windows y animación XP determinista.
+- Tests backend mejorados para rutas Windows, límites de expiración y rechazo de refresh legacy.
+- Seguridad: `/auth/refresh` rechaza tokens sin `sid`; los access tokens legacy siguen siendo válidos solo hasta su expiración. El entitlement expira en el instante exacto (`<=`).
+- Ajustes de tipado SQLAlchemy y servicios; se preservó el código más reciente de #489 en lugar de reemplazar archivos completos.
+- 46 artefactos del piloto Sonnet v2 se importaron bajo `scripts/content_qa/piloto_lecciones_sonnet_v2/` como evidencia histórica NO-GO, nunca como contenido de catálogo.
+
+### Diferencias revisadas y no copiadas
+
+- `backend/requirements.txt`: #489 ya usa versiones más recientes que #481.
+- Sidecar de soluciones: todas las claves del source están presentes; `kind/fill` coinciden y #489 conserva además campos `code` que faltan en la rama #481.
+- Sidecar SQL: se conserva `%w` para `q120804sql003`; la versión `%u` de #481 no coincide con la semántica esperada de la pregunta SQLite.
+- Manifiesto: todos los módulos y skills de #481 existen en el manifiesto actual (35 tracks, 224 módulos, 963 skills).
+- Glosarios track07/16/21: todos los términos fuente están preservados; #489 añade mappings y términos adicionales.
+- Fuentes: todas las entradas de #481 están en el índice actual.
+- Traducciones EN/ES: todas las claves de #481 existen; se conserva el wording actual.
+- Documentación y catálogo frontend: snapshots antiguos sustituidos por métricas actuales; no se copian hacia atrás.
+
+**Resultado:** #481 se cierra sin merge; sus cambios útiles se absorbieron o fueron supersedidos, sin pérdida de archivos. Su reporte local (92.302 passed/23 xfailed) pertenece al SHA de #481 y no certifica el HEAD actual de #489. No se declara CI PASS. La rama e historial de #481 se conservan.
