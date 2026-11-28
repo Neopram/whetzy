@@ -9,8 +9,9 @@ El servidor comprueba:
   2. el nonce no se ha visto en los últimos 10 min (anti-repetición);
   3. la firma HMAC coincide, y cubre método, ruta, query y cuerpo (ver `admin_signing`).
 
-Residual conocido: el registro de nonces vive en la memoria de cada proceso; con varios procesos de gunicorn una petición
-capturada puede repetirse una vez por proceso dentro de la ventana de 5 min. Cerrarlo pide un almacén compartido.
+En `staging` y `production`, el nonce se reclama con `SET NX EX` en Redis: la operación es atómica y compartida entre
+workers y réplicas. Si Redis no está disponible, la ruta falla cerrada con 503. Solo `development` y `test` usan la
+memoria local aislada.
 
 Quien firma: `scripts/admin_request.py`, con el mismo `CONTENT_ADMIN_KEY` del servidor.
 """
@@ -24,6 +25,7 @@ from fastapi import HTTPException, Request, status
 
 from app.core.admin_signing import MIN_NONCE_LENGTH, compute_signature
 from app.core.config import settings
+from app.core.shared_redis import get_shared_redis
 
 logger = logging.getLogger("whetzy.admin_key")
 
@@ -37,6 +39,36 @@ def _prune_nonces() -> None:
     expired = [k for k, t in _seen_nonces.items() if t < cutoff]
     for k in expired:
         del _seen_nonces[k]
+
+
+async def _claim_nonce(request: Request, nonce: str) -> bool:
+    """Claim a nonce atomically across workers in staging/production.
+
+    Local memory is deliberately limited to development/test. A Redis outage
+    must not silently downgrade production replay protection to per-process
+    memory.
+    """
+    if settings.ENVIRONMENT in {"staging", "production"}:
+        try:
+            claimed = await get_shared_redis().set(
+                f"whetzy:admin:nonce:{nonce}",
+                "1",
+                nx=True,
+                ex=_NONCE_WINDOW_SECONDS,
+            )
+        except Exception as exc:
+            _log(False, request, "nonce_store_unavailable")
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Admin replay protection unavailable",
+            ) from exc
+        return bool(claimed)
+
+    _prune_nonces()
+    if nonce in _seen_nonces:
+        return False
+    _seen_nonces[nonce] = time.monotonic()
+    return True
 
 
 def _log(ok: bool, request: Request, reason: str) -> None:
@@ -91,8 +123,6 @@ async def verify_signed_admin_request(
     if not hmac.compare_digest(signature.encode(), expected.encode()):
         raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Invalid signature", "bad_signature")
 
-    _prune_nonces()
-    if nonce in _seen_nonces:
+    if not await _claim_nonce(request, nonce):
         raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Nonce already used", "replay")
-    _seen_nonces[nonce] = time.monotonic()
     _log(True, request, "ok")
