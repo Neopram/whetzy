@@ -543,3 +543,19 @@ Se actuó sobre los defectos concretos señalados en el informe de #476 y en #48
 - El glosario track30 ya contiene 32 términos y 32 asociaciones skill_id, incluidas Velocity, Throughput y Stakeholder analysis.
 
 **No se cierra #476.** La revisión propia reduce defectos concretos, pero no sustituye la segunda revisión adversaria independiente que el PR declaró pendiente ni la revisión completa de las 120 preguntas y 12 lecciones. Las referencias restantes a Wikipedia en preguntas de otros skills siguen siendo citation-only y deben revisarse por cercanía textual y fuente primaria antes de aceptar el lote. El contenido de #476 sigue sin promoverse como aprobado.
+
+
+## 28. Cobertura de glosario ampliada — corte 2026-11-28
+
+La asociación skill_id se amplió desde los primeros lotes hasta **23 de 35 tracks**. Se validó cada mapping contra el manifiesto vigente: cada skill asociada existe y pertenece al mismo track; en esos 23 tracks no hay skills sin término ni referencias cruzadas.
+
+- Skills declaradas en el manifiesto: **963**.
+- Skills con al menos un término de glosario asociado en los 23 tracks: **674**.
+- Cobertura estructural actual: **674/963 (69,99%)**.
+- Tracks completos en mapping: **23/35**.
+- Tracks aún sin mapping revisado: **track01, track02, track15, track17, track19, track40, track41, track42, track43, track44, track45 y track46**.
+- Skills pendientes de mapping: **289**.
+
+Tracks completados en esta oleada: track03, track04, track05, track06, track07, track08, track09, track10, track11, track12, track13, track14, track16, track18, track20, track21, track22, track23, track26, track27, track28, track29 y track30.
+
+El mapping es una relación estructural, no un sello de calidad editorial. Los 23 tracks todavía requieren revisión de exactitud de definiciones, procedencia/licencia, coherencia pedagógica y cobertura real del contenido. El auditor mantiene separadas estas dimensiones y el modo estricto `--require-skill-glossary` no se habilita globalmente hasta completar los 12 tracks restantes.
