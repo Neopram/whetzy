@@ -97,6 +97,10 @@ jobs:
         working-directory: .
         run: python scripts/check_question_bank.py
 
+      - name: Per-skill catalog coverage and referential integrity
+        working-directory: .
+        run: python scripts/audit_catalog_skill_coverage.py --check
+
       - name: Lint (ruff)
         run: ruff check app tests
 
