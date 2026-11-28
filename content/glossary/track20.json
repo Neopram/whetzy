@@ -257,73 +257,85 @@
       "term_es": "Dialecto CSV",
       "term_en": "CSV dialect",
       "definition_es": "Conjunto de parámetros de formato (delimitador, carácter de comillas, política de entrecomillado) que describe cómo se escribe y se interpreta un CSV concreto.",
-      "definition_en": "A set of formatting parameters (delimiter, quote character, quoting policy) that describes how a particular CSV is written and parsed."
+      "definition_en": "A set of formatting parameters (delimiter, quote character, quoting policy) that describes how a particular CSV is written and parsed.",
+      "skill_id": "sk200601"
     },
     {
       "term_es": "JSON Lines",
       "term_en": "JSON Lines",
       "definition_es": "Convención para guardar muchos registros en un fichero de texto: un valor JSON completo por línea, separados por saltos de línea. Permite escribir y leer registro a registro y aislar una línea corrupta.",
-      "definition_en": "A convention for storing many records in a text file: one complete JSON value per line, separated by newlines. It lets you write and read record by record and isolate a single corrupt line."
+      "definition_en": "A convention for storing many records in a text file: one complete JSON value per line, separated by newlines. It lets you write and read record by record and isolate a single corrupt line.",
+      "skill_id": "sk200602"
     },
     {
       "term_es": "struct (empaquetado binario)",
       "term_en": "struct (binary packing)",
       "definition_es": "Módulo que convierte valores de Python a objetos bytes con un diseño fijo, descrito por un formato, y los lee de vuelta. El prefijo del formato fija orden de bytes, tamaño y alineación.",
-      "definition_en": "Module that converts Python values into bytes objects with a fixed layout described by a format string, and reads them back. The format prefix sets byte order, size and alignment."
+      "definition_en": "Module that converts Python values into bytes objects with a fixed layout described by a format string, and reads them back. The format prefix sets byte order, size and alignment.",
+      "skill_id": "sk200603"
     },
     {
       "term_es": "timedelta",
       "term_en": "timedelta",
       "definition_es": "Objeto de datetime que representa una duración, no un instante, y que se guarda internamente como días, segundos y microsegundos. Se obtiene al restar dos fechas u horas y se suma a ellas para mover una ventana de tiempo.",
-      "definition_en": "A datetime object that represents a duration, not a moment, stored internally as days, seconds and microseconds. It results from subtracting two dates or times and is added to them to shift a time window."
+      "definition_en": "A datetime object that represents a duration, not a moment, stored internally as days, seconds and microseconds. It results from subtracting two dates or times and is added to them to shift a time window.",
+      "skill_id": "sk200604"
     },
     {
       "term_es": "Counter",
       "term_en": "Counter",
       "definition_es": "Subclase de dict para contar objetos hashables: guarda cada elemento como clave y su conteo como valor, devuelve cero para lo ausente y ofrece most_common para ordenar por frecuencia.",
-      "definition_en": "A dict subclass for counting hashable objects: it stores each element as a key and its count as the value, returns zero for absent items, and offers most_common to rank by frequency."
+      "definition_en": "A dict subclass for counting hashable objects: it stores each element as a key and its count as the value, returns zero for absent items, and offers most_common to rank by frequency.",
+      "skill_id": "sk200605"
     },
     {
       "term_es": "UPSERT",
       "term_en": "UPSERT",
       "definition_es": "Cláusula ON CONFLICT añadida a un INSERT que, si la fila repetiría un valor único, la ignora o actualiza la existente. Permite repetir una carga sin duplicar filas.",
-      "definition_en": "An ON CONFLICT clause added to an INSERT that, if the row would repeat a unique value, skips it or updates the existing one. It lets you rerun a load without duplicating rows."
+      "definition_en": "An ON CONFLICT clause added to an INSERT that, if the row would repeat a unique value, skips it or updates the existing one. It lets you rerun a load without duplicating rows.",
+      "skill_id": "sk200606"
     },
     {
       "term_es": "función de ventana",
       "term_en": "window function",
       "definition_es": "Función SQL con cláusula OVER que calcula un valor para cada fila a partir de un conjunto de filas relacionadas, sin reducir el número de filas del resultado.",
-      "definition_en": "An SQL function with an OVER clause that computes a value for each row from a set of related rows, without reducing the number of rows in the result."
+      "definition_en": "An SQL function with an OVER clause that computes a value for each row from a set of related rows, without reducing the number of rows in the result.",
+      "skill_id": "sk200607"
     },
     {
       "term_es": "Cola de prioridad",
       "term_en": "Priority queue",
       "definition_es": "Estructura de datos de la que siempre se extrae primero el elemento de mayor prioridad, que en heapq es el menor valor. En Python se implementa sobre una lista con la que opera el módulo heapq.",
-      "definition_en": "A data structure from which the highest-priority item is always removed first, which in heapq means the smallest value. In Python it is built on a plain list that the heapq module operates on."
+      "definition_en": "A data structure from which the highest-priority item is always removed first, which in heapq means the smallest value. In Python it is built on a plain list that the heapq module operates on.",
+      "skill_id": "sk200608"
     },
     {
       "term_es": "orden topológico",
       "term_en": "topological order",
       "definition_es": "Ordenación lineal de las tareas de un grafo dirigido en la que cada tarea aparece después de todas aquellas de las que depende. Solo existe si el grafo no tiene ciclos.",
-      "definition_en": "A linear ordering of the tasks in a directed graph in which every task appears after all the tasks it depends on. It only exists if the graph has no cycles."
+      "definition_en": "A linear ordering of the tasks in a directed graph in which every task appears after all the tasks it depends on. It only exists if the graph has no cycles.",
+      "skill_id": "sk200609"
     },
     {
       "term_es": "Perfilado de datos",
       "term_en": "Data profiling",
       "definition_es": "Examen previo de un conjunto de datos que resume cada columna con medidas de centro, dispersión y valores ausentes para detectar problemas antes de procesarlo.",
-      "definition_en": "A preliminary examination of a dataset that summarizes each column with measures of center, spread and missing values to spot problems before processing it."
+      "definition_en": "A preliminary examination of a dataset that summarizes each column with measures of center, spread and missing values to spot problems before processing it.",
+      "skill_id": "sk200610"
     },
     {
       "term_es": "HMAC",
       "term_en": "HMAC",
       "definition_es": "Código de autenticación que combina una función hash con una clave secreta. Sirve para tokenizar o firmar datos de forma que solo quien tiene la clave puede reproducir o verificar el resultado.",
-      "definition_en": "An authentication code that combines a hash function with a secret key. It is used to tokenize or sign data so that only whoever holds the key can reproduce or verify the result."
+      "definition_en": "An authentication code that combines a hash function with a secret key. It is used to tokenize or sign data so that only whoever holds the key can reproduce or verify the result.",
+      "skill_id": "sk200611"
     },
     {
       "term_es": "Suma de comprobación (checksum)",
       "term_en": "Checksum",
       "definition_es": "Número corto calculado a partir de unos datos que sirve para detectar si cambiaron o se corrompieron por el camino. Detecta errores accidentales, pero no protege frente a un atacante.",
-      "definition_en": "A short number computed from some data that lets you detect whether it changed or got corrupted along the way. It catches accidental errors but does not protect against an attacker."
+      "definition_en": "A short number computed from some data that lets you detect whether it changed or got corrupted along the way. It catches accidental errors but does not protect against an attacker.",
+      "skill_id": "sk200612"
     }
   ]
 }
