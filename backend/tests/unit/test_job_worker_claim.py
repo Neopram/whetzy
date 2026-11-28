@@ -137,3 +137,37 @@ async def test_job_handlers_without_implementation_are_never_marked_done(
     assert stored.result is None
     assert "sin implementar" in (stored.error or "")
     assert stored.completed_at is not None
+
+
+@pytest.mark.asyncio
+async def test_failed_handler_rolls_back_partial_database_side_effects(
+    db_session: AsyncSession,
+) -> None:
+    """A handler's partial writes must not commit when the job is marked failed."""
+    user = await _user(db_session)
+    job_type = "test_partial_write_failure"
+    job = Job(id=987655, user_id=user.id, job_type=job_type, payload={})
+    db_session.add(job)
+    await db_session.commit()
+
+    async def _partial_then_fail(job: Job, db: AsyncSession) -> dict[str, Any]:
+        target = await db.get(User, job.user_id)
+        assert target is not None
+        target.display_name = "must roll back"
+        await db.flush()
+        raise RuntimeError("simulated handler failure")
+
+    job_worker._JOB_HANDLERS[job_type] = _partial_then_fail
+    try:
+        processed = await process_pending_jobs(db_session, max_jobs=1)
+    finally:
+        job_worker._JOB_HANDLERS.pop(job_type, None)
+
+    stored_job = await db_session.get(Job, job.id)
+    stored_name = await db_session.scalar(select(User.display_name).where(User.id == user.id))
+
+    assert processed == 1
+    assert stored_job is not None
+    assert stored_job.status == "failed"
+    assert stored_job.error == "simulated handler failure"
+    assert stored_name == "Jobs"

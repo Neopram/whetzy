@@ -94,6 +94,16 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 10) -> int:
             job.completed_at = datetime.utcnow()
             logger.info("Job %d completed: %s", job.id, job.job_type)
         except Exception as e:  # un job roto no puede tumbar el worker
+            job_id = job.id
+            # Un handler puede haber escrito varias filas antes de fallar.
+            # No debemos confirmar esos efectos parciales al marcar el job failed.
+            await db.rollback()
+            failed_job = await db.get(Job, job_id)
+            if failed_job is None:
+                logger.warning("Job %d disappeared while recording its failure", job_id)
+                count += 1
+                continue
+            job = failed_job
             job.status = "failed"
             job.error = str(e)
             job.completed_at = datetime.utcnow()
