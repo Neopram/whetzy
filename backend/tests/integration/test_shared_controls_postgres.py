@@ -40,6 +40,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
     environment = f"ci{uuid.uuid4().hex[:12]}"
     nonce = f"nonce-{uuid.uuid4().hex}"
     utc_day = datetime.now(UTC).date()
+    bucket_hash: str | None = None
 
     schema_ready = False
     try:
@@ -49,6 +50,9 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
             )
             await connection.run_sync(
                 lambda sync: LLMDailyBudget.__table__.create(sync, checkfirst=True)
+            )
+            await connection.run_sync(
+                lambda sync: RateLimitCounter.__table__.create(sync, checkfirst=True)
             )
         schema_ready = True
 
@@ -137,9 +141,10 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
                 await session.execute(
                     delete(LLMDailyBudget).where(LLMDailyBudget.environment == environment)
                 )
-                await session.execute(
-                    delete(RateLimitCounter).where(RateLimitCounter.bucket_hash == bucket_hash)
-                )
+                if bucket_hash is not None:
+                    await session.execute(
+                        delete(RateLimitCounter).where(RateLimitCounter.bucket_hash == bucket_hash)
+                    )
                 await session.commit()
         await engine_b.dispose()
         await engine_a.dispose()
