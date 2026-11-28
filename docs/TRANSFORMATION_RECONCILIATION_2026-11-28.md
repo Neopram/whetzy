@@ -414,3 +414,26 @@ La revisión del glosario encontró duplicidad semántica entre gl26_10 y gl26_2
 ### Resultado
 
 #450 se cerró sin merge, preservando rama e historial. El cierre certifica que no queda delta exclusivo pendiente, no que sus suites hayan pasado. La corrección del glosario queda pendiente de ejecución de validadores y revisión editorial final en #489.
+
+
+## 19. Absorción de #453 y corrección de glosario track27 — 2026-11-28
+
+### Verificación de #453
+
+Los archivos de lecciones del directorio track27 y los bancos de preguntas mod2706–mod2708 coinciden por blob SHA con master. El glosario track27 de la rama coincide con el de master; los 12 IDs sk270601–sk270804 y sus módulos están presentes. Las diferencias de tracks.json y documentación son snapshots globales antiguos y no se copian.
+
+### Corrección editorial en #489
+
+La revisión de las 53 entradas del glosario detectó formulaciones imprecisas. Se corrigieron 11 definiciones ES/EN:
+- CAP: expresa el compromiso durante una partición de red, no el simplismo incondicional de «solo dos de tres».
+- TTL: distingue expiración por clave en Redis e índices TTL en MongoDB.
+- Master-Slave se reemplaza por Primario y secundarios / Primary and secondaries.
+- Disponibilidad y consistencia fuerte: definiciones más precisas.
+- Snapshot RDB y AOF: descripciones de persistencia de Redis.
+- Rango de índices, cache stampede, escalabilidad horizontal y denormalización: precisión técnica y costes asociados.
+
+Se conserva el total de 53 términos. Estas correcciones se realizan en la rama #489; master permanece intacto.
+
+### Resultado
+
+#453 cerrado sin merge y con rama/historial preservados. La absorción de sus archivos no certifica CI PASS; las correcciones editoriales quedan pendientes de ejecución automática y revisión final.
