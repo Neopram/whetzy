@@ -41,7 +41,7 @@ const track = (over: Partial<TrackRead>): TrackRead => ({
 });
 const domain = (over: Partial<DomainReadiness>): DomainReadiness => ({
   domain_id: 'dom', name_es: 'Dominio', name_en: 'Domain', weight_pct: 50, p_known_mean: null,
-  skills_assessed: 0, skills_total: 4, ready: false, answers: 0, correct: 0, ...over,
+  skills_assessed: 0, skills_total: 4, ready: false, answers: 0, correct: 0, practice_answers: 0, ...over,
 });
 const skill = (over: Partial<CurriculumSkill>): CurriculumSkill => ({
   skill_id: 's', name_es: 'Skill', name_en: 'Skill', order: 1, p_known: 0.3, mastered: false,
