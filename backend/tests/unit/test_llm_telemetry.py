@@ -405,7 +405,7 @@ async def test_drain_espera_a_los_registros_en_vuelo_y_no_retiene_el_apagado(mon
 
 
 def test_el_lifespan_vacia_los_registros_y_cierra_recursos_en_orden():
-    """El drain necesita la DB abierta; Redis se cierra después y la DB al final."""
+    """El drain necesita PostgreSQL abierto y después se cierra el pool DB."""
     import ast
     import inspect
 
@@ -415,7 +415,7 @@ def test_el_lifespan_vacia_los_registros_y_cierra_recursos_en_orden():
     cuerpo = fn.body
     i = next(n for n, s in enumerate(cuerpo) if isinstance(s, ast.Expr) and isinstance(s.value, ast.Yield))
     esperas = [ast.unparse(s.value.value.func) for s in cuerpo[i + 1 :] if isinstance(s, ast.Expr) and isinstance(s.value, ast.Await)]
-    assert esperas == ["telemetry.drain", "close_shared_redis", "close_db"]
+    assert esperas == ["telemetry.drain", "close_db"]
 
 
 async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(monkeypatch, llm_calls, caplog):
@@ -435,30 +435,26 @@ async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(mon
 
 class _SharedDailyCounter:
     def __init__(self) -> None:
-        self.values: dict[str, int] = {}
-        self.expiries: dict[str, int] = {}
+        self.values: dict[tuple[str, object], int] = {}
 
-    async def eval(self, script: str, numkeys: int, key: str, expires_at: int, limit: int):
-        assert numkeys == 1
+    async def take(self, environment: str, utc_date, limit: int) -> bool:
+        key = (environment, utc_date)
         current = self.values.get(key, 0)
-        if current >= int(limit):
-            return 0
-        count = current + 1
-        self.values[key] = count
-        if count == 1:
-            self.expiries[key] = int(expires_at)
-        return 1
+        if current >= limit:
+            return False
+        self.values[key] = current + 1
+        return True
 
 
 async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(monkeypatch, llm_calls):
-    """Dos instancias representan dos workers: el cupo de una se consume en común."""
-    from datetime import UTC, datetime, timedelta
+    """Dos instancias representan dos workers: el cupo diario se consume en PostgreSQL compartido."""
+    from datetime import UTC, datetime
 
     import app.services.ai.provider as provider_module
 
     store = _SharedDailyCounter()
     monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
-    monkeypatch.setattr(provider_module, "get_shared_redis", lambda: store)
+    monkeypatch.setattr(provider_module, "take_daily_llm_budget", store.take)
     calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
     first = _guarded(limit=1)
     second = _guarded(limit=1)
@@ -470,24 +466,19 @@ async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(mon
     assert provider1 == "groq"
     assert provider2 == NullProvider.name
     assert len(calls) == 1
-    (key, count), = list(store.values.items())
-    reset = datetime.combine(
-        datetime.now(UTC).date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC
-    )
-    assert key == f"whetzy:production:llm:daily_calls:{datetime.now(UTC).date().isoformat()}"
+    key, count = next(iter(store.values.items()))
+    assert key == ("production", datetime.now(UTC).date())
     assert count == 1  # los rechazos no inflan el contador de llamadas permitidas
-    assert store.expiries[key] == int(reset.timestamp())
 
 
-async def test_si_redis_no_responde_el_presupuesto_llm_falla_cerrado(monkeypatch, llm_calls):
+async def test_si_postgres_no_responde_el_presupuesto_llm_falla_cerrado(monkeypatch, llm_calls):
     import app.services.ai.provider as provider_module
 
-    class _Unavailable:
-        async def eval(self, *args, **kwargs):
-            raise OSError("redis unavailable")
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
 
     monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
-    monkeypatch.setattr(provider_module, "get_shared_redis", lambda: _Unavailable())
+    monkeypatch.setattr(provider_module, "take_daily_llm_budget", unavailable)
     calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
 
     _, used_provider, _ = await _guarded(limit=1).complete_named("s", "u")
