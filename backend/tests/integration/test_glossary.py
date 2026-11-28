@@ -62,6 +62,7 @@ async def test_glossary_returns_seeded_term(client, db_session, content_seed):
     t = items[0]
     assert t["id"] == "gt_test_001"
     assert t["track_id"] == content_seed["track_id"]
+    assert t["skill_id"] is None
     assert t["term_en"] == "Integer"
     assert t["term_es"] == "Entero"
     assert "definition_es" in t
