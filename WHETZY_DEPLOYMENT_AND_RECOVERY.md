@@ -67,7 +67,7 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 - **Arranque:** **[OBLIG]** `DATABASE_URL` (`start.sh:14-17`; por defecto apunta a localhost, `config.py:53-55`), **[OBLIG]** `ENVIRONMENT` (`start.sh:20-23`), **[OBLIG]** `SECRET_KEY` (`config.py:130-154`: en producción ≥ 32 caracteres y no de ejemplo), `PORT` (`start.sh:38`), `BOOT_TASKS_IN_PREDEPLOY` (`start.sh:30`), `CONTENT_DIR` (`content_loader.py:34-40`).
 - **Propietario:** `OWNER_EMAIL` y `OWNER_PASSWORD` van juntos; con una sola falla (`bootstrap_owner.py:52-55`; `config.py:243-244`).
 - **Auth/red:** `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS`, `COOKIE_DOMAIN`, `COOKIE_SECURE`, `TRUST_PROXY_HEADERS` (`config.py:63-71`, `:48`), `TRUSTED_PROXY_HOPS`, `BACKEND_CORS_ORIGINS`, `DEFAULT_RATE_LIMIT`, `AUTH_RATE_LIMIT`, `DEBUG`, `API_V1_PREFIX`, `APP_NAME`.
-- **Base de datos y caché:** `DATABASE_ECHO`, `DATABASE_POOL_SIZE`, `DATABASE_MAX_OVERFLOW`, `REDIS_URL` (declarada; el uso real no se verificó).
+- **Base de datos y caché:** `DATABASE_ECHO`, `DATABASE_POOL_SIZE`, `DATABASE_MAX_OVERFLOW`. `REDIS_URL` sigue declarada como adaptador opt-in de desarrollo, pero los controles compartidos de producción en la rama #488 usan PostgreSQL. El valor real de `REDIS_URL` en Railway no se ha consultado.
 - **Correo:** `EMAIL_PROVIDER`, `RESEND_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_USE_TLS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `EMAIL_REPLY_TO`, `EMAIL_OUTBOX_DIR`. Producción sin proveedor se registra como error (`main.py:59-64`, `config.py:189-208`). **[OBLIG en la práctica]** `RESEND_API_KEY` o `SMTP_USER`+`SMTP_PASSWORD`.
 - **Pagos:** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PLUS|PRO|CREATOR`, `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` (`config.py:275-279`, `:352-353`). `PADDLE_WEBHOOK_SECRET` (si falta, `webhooks.py:119` lo registra como error), `PADDLE_API_KEY`, `PADDLE_ENVIRONMENT` (por defecto `sandbox`, `config.py:379`), `PADDLE_PRICE_*`, `PADDLE_CLIENT_TOKEN`, `PADDLE_VENDOR_ID`, `PADDLE_TAX_ID`, `PADDLE_PAYOUT_WEBHOOK_URL`, `PADDLE_WEBHOOK_TOLERANCE_SECONDS` (`config.py:372-400`). `REVENUECAT_WEBHOOK_AUTHORIZATION`, `REVENUECAT_ENTITLEMENT_PLUS|PRO` (`config.py:355-371`).
 - **IA:** `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_BASE_URL`, `LLM_DAILY_CALL_LIMIT`, `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL` (`config.py:176-186`).
@@ -118,7 +118,7 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 - Conexión Git de Cloudflare Pages y de Codemagic; el estado aplicado de Terraform.
 - Valores de producción (`OTEL_EXPORTER_OTLP_ENDPOINT`, `SENTRY_DSN`, `RESEND_API_KEY`…). `frontend/.env.production` no se leyó.
 - No leídos: `services/stripe_service.py` (`verify_webhook`), `services/paddle_billing.py`, `services/economy.py` (si `REFERRALS_PAUSED` se aplica dentro del bucle), `account_deletion.purge_due`, `learning_rewards.award_recently_active`, `services/email.py` (`describe_config`), `scripts/test_migration_data.py`, `docs/RUNBOOK.md` (sección de rollback).
-- Uso real de `REDIS_URL` en el código.
+- Valor real de `REDIS_URL` en Railway y estado de runtime: no consultados. La rama #488 deja de requerir Redis para el rate limit, anti-replay y cuota LLM, pero no está fusionada ni desplegada.
 - Build de la imagen Docker y ejecución de los workflows: no se corrió nada.
 - Si `/metrics` está protegido por red en producción.
 
@@ -133,3 +133,10 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 | Fuga de la clave `X-Admin-Key` | Rotar `CONTENT_ADMIN_KEY` en Railway; revisar logs `admin_key_ok/rejected` | Dueño |
 | Fuga de la clave de Groq | Rotar `GROQ_API_KEY` (H.12 del ledger) | Dueño |
 | Rama o PR cerrado que se necesita | `git fetch origin <rama>` y reabrir el PR (ver Inventario §6) | Cualquiera con acceso |
+
+
+## Addendum de despliegue — 2026-11-28 (PR #488)
+
+La rama `feat/whetzy-reconciled-transform-2026-11-28` incorpora una migración PostgreSQL `20261128_shared_controls` para anti-replay HMAC, cuota diaria LLM y rate limiting. El workflow de backend añade PostgreSQL 16 para los tests concurrentes multi-pool; `docker-compose.yml` ya no exige Redis. Esto describe exclusivamente la rama propuesta.
+
+**No es un despliegue.** No se ha leído ni cambiado el valor real de `REDIS_URL`/`DATABASE_URL` en Railway, no se ha ejecutado la migración sobre una base de producción ni se ha alterado Cloudflare. GitHub Actions no asignó runner a los jobs consultados (`steps=[]`), por lo que build, tests y migración siguen sin evidencia de ejecución.
