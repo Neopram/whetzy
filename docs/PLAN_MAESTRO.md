@@ -175,9 +175,7 @@ Comprobado sobre `master` = `4d8b533` el 2026-10-12. Las filas que dependen de u
   - `periodic_jobs_loop` y el bucle de referidos se protegen con un advisory lock [P].
   - `account_purge_loop` corre uno por proceso y es idempotente [P].
 - **Frontend:** SPA en Cloudflare Pages [V].
-- **Rate limiter:** `REDIS_URL` vale por defecto `redis://localhost:6379/0` [def] (`config.py:61`). En
-  producción el limitador cae a memoria, uno por proceso [P, según los logs que leyó S5]. Así, el límite
-  real es el doble del configurado.
+- **Rate limiter — snapshot histórico:** el texto anterior describía un limitador por proceso y el default Redis local. **Propuesta en la rama #488 (28-11-2026, no fusionada):** `PostgresRateLimiter` en staging/production con upserts por ventana y fail-closed 503; desarrollo local usa memoria o Redis opt-in. Nonces HMAC y cuota global LLM también pasan a PostgreSQL. No inferir el estado de Railway: la variable real no se consultó y master/producción no han cambiado.
 - **Cobro web:** Paddle en `production`, con token `live` y precios `plus`, `pro` y `certification`;
   sin precios anuales (`GET /api/v1/billing/paddle/config`) [V].
 
@@ -566,8 +564,13 @@ Ya está en la oleada C. El dueño la aprobó el 2026-10-04.
   real es un JWT con `jvs`.
 - **La analítica es propia** (`analytics_events`); no hay PostHog en el navegador (ADR-50j).
 - **El código de Stripe sigue en el repo**, pero el cobro es Paddle (H.29), que ya está en producción.
-- **`REDIS_URL` vale por defecto `localhost`**, y en Railway no hay Redis [P].
+- **Redis / rate limit:** el snapshot base señalaba `REDIS_URL` localhost e infraestructura Railway no verificada. La rama #488 deja `REDIS_URL` vacío por defecto y elimina Redis del `docker-compose`; los controles de producción propuestos usan PostgreSQL. No se ha leído el valor real de Railway, ni fusionado o desplegado esta solución.
 - **No hay `@capacitor/ios` ni carpeta `ios/`.**
 - **GitHub Actions no tiene runner** (H.13). Un rojo con `runner_id: 0` no es culpa del PR: se comenta
   una vez y no se relanza.
 - **Los ficheros compartidos se proponen en el PR** («Delta del ledger» / «Fuera de alcance»), no en el #89.
+
+
+### Nota de reconciliación técnica — 2026-11-28
+
+La sección 3 y los hallazgos operativos anteriores son el snapshot del plan existente; la implementación propuesta en #488 usa PostgreSQL para los controles compartidos (nonces, presupuesto LLM y rate-limit). D1 sigue vigente: no contratar/provisionar Redis ni tocar `REDIS_URL` en Railway sin nueva decisión del Owner. La nueva migración y los tests multi-pool están escritos, no ejecutados; el plan de release sigue bloqueado hasta validar CI y staging.
