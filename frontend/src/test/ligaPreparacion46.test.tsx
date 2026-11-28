@@ -48,8 +48,8 @@ beforeEach(async () => {
   readiness.mockResolvedValue({
     track_id: 'track09', overall_p_known: 0.4,
     domains: [
-      { domain_id: 'd1', name_es: 'Uno', name_en: 'One', weight_pct: 60, p_known_mean: 0.2, skills_assessed: 1, skills_total: 3, ready: false },
-      { domain_id: 'd2', name_es: 'Dos', name_en: 'Two', weight_pct: 40, p_known_mean: 0.9, skills_assessed: 3, skills_total: 3, ready: true },
+      { domain_id: 'd1', name_es: 'Uno', name_en: 'One', weight_pct: 60, p_known_mean: 0.2, skills_assessed: 1, skills_total: 3, ready: false, answers: 8, correct: 5, practice_answers: 8 },
+      { domain_id: 'd2', name_es: 'Dos', name_en: 'Two', weight_pct: 40, p_known_mean: 0.9, skills_assessed: 3, skills_total: 3, ready: true, answers: 9, correct: 9, practice_answers: 9 },
     ],
   });
   tracks.mockResolvedValue([{
