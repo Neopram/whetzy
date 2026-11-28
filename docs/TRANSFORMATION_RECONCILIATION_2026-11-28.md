@@ -754,3 +754,36 @@ Pruebas nuevas/actualizadas:
 - Se preservan las marcas de todas las fuentes.
 
 La propiedad B.11 `ready_for_simulacro` y `DomainReadiness.ready` no se modifican: expresan el umbral BKT de preparación, no la puerta de evidencia de práctica; no se cambia su semántica sin autorización explícita. Los nuevos tests están escritos, no ejecutados; el CI aún presenta jobs pre-runner sin pasos.
+
+
+## 29. Estado consolidado de la rama integradora — 2026-11-28, 15:10 (Europe/Athens)
+
+| Elemento | Valor |
+|---|---|
+| Base master | ea3e11b59f472bb0e8842dd56ab1f740af5a4855 |
+| HEAD observado al redactar este corte | b7c6382364236d3a8241428d81824bf3c22d3534 |
+| PR vehículo | #488, OPEN + DRAFT, mergeable en Git, no fusionado/no desplegado |
+| Comparación contra master | 222 commits por delante, 0 por detrás |
+| Diff | 81 archivos; +3.581 / −252 |
+| Cola | 16 PRs abiertos siguen fuera del diff, pendientes de validación individual y curación de contenido |
+
+### Trabajo agregado a esta rama desde el corte anterior
+
+- W0: plan total reconciliado con W0–W7; planes de octubre marcados históricos; índice documental y mapa de PR actualizados; benchmark oficial competitivo con fecha; limpieza del árbol y retención de artefactos WIP/QA documentadas.
+- W1: regresiones de lockout agregado entre IPs; GuardedProvider rechaza daily_limit < 0 para evitar que un error de configuración interprete un negativo como sin techo; prueba de guard añadida.
+- W2: readiness por dominio separa answers/correct de practice_answers; bandas, anillo, mapa, Hoy y marcas accesibles exigen las siete respuestas de práctica según ADR-81; actividad de duelos/placement sigue visible pero no desbloquea evidencia. B.11 ready_for_simulacro no se cambia.
+- Tests: se añadieron/ajustaron pruebas backend y frontend de los comportamientos anteriores, mocks de landing/UI Kit y fixtures tipadas.
+
+### CI sobre el HEAD observado
+
+Run [46149739319](https://github.com/Neopram/whetzy/actions/runs/46149739319), asociado a b7c6382364236d3a8241428d81824bf3c22d3534, terminó en failure en cuatro jobs: backend, frontend, android, e2e. El API devuelve steps=null en los cuatro; la duración total fue aproximadamente tres segundos. En cortes anteriores el detalle expuso runner_id=0 y nombre de runner vacío. Esto apunta a un fallo previo a ejecutar comandos, no acredita fallo funcional de pytest/Vitest/build. No hay PASS verificable.
+
+### Puertas que siguen bloqueando aceptación
+
+1. Recuperar una ejecución de GitHub Actions con runner real y logs/steps.
+2. Correr guards de docs/ledger/licencias, pip-audit/npm audit, Alembic fresh DB, Ruff/mypy/pytest (incluido slow), tsc/oxlint/Vitest/build/prerender/bundle/no-third-party/Pyodide/i18n, Playwright/E2E y build Android.
+3. Resolver los fallos funcionales que revele la primera ejecución real; reejecutar sobre un HEAD final y registrar resultados con SHA.
+4. Curar e integrar contenido/UI/deps de los 16 PR restantes tras revisar fuentes/licencias, duplicados, contratos y dependencias de rama intermedia.
+5. Completar auditoría integral de secretos/licencias, staging, backup/restore, performance/accesibilidad y revisión independiente antes de release.
+
+**Estado de olas:** W0 documental completada en la rama pero pendiente de sus guards ejecutados; W1 y W2 tienen cambios parciales con tests no ejecutados; W3–W6 parciales o por iniciar según su ledger; W7 release bloqueada. Ningún estado del ledger se fuerza a DONE. No se fusiona ni despliega.
