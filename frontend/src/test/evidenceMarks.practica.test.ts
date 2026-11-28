@@ -2,7 +2,7 @@
  * 51.1 (verificador §7): solo la práctica acerca la banda, así que una marca
  * pintada con las respuestas de una skill (`attempts={x.attempts}`) tiene que
  * llevar también sus respuestas de práctica (`practice=`). Sin ellas, la marca
- * dice «3 más y recibe banda» a quien ya no le faltan tres. Quitar la prop de
+ * dice «3 respuestas de práctica más para obtener banda» a quien ya no le faltan tres. Quitar la prop de
  * cualquiera de las pantallas no lo detectaba ningún test.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
