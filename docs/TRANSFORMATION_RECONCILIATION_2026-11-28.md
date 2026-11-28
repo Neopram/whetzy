@@ -482,3 +482,10 @@ Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track29 y la
 - Tres términos de diseño de pruebas usan una fuente cercana (pytest), no una fuente que defina directamente la técnica.
 - Una opción y un ejercicio/lección fueron corregidos manualmente; se requiere revisión independiente de esos cambios.
 Aunque el PR declara ejecución en Pyodide real para sus 48 ejercicios, eso no sustituye la validación del HEAD integrador ni cierra los pendientes editoriales. No se cierra ni se declara 100%.
+
+
+## 24. Reconciliación de #468 — Ciberseguridad — 2026-11-28
+
+Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track13, los ocho scripts `scripts/content_qa/sec_track13_wip` y las 22 claves q13* de soluciones ejecutables coinciden con master por SHA/valor semántico. Los 12 IDs sk130601–sk130804 están en el manifiesto. No hay delta exclusivo de contenido en esas rutas; las diferencias globales de catálogo/documentación no se copian.
+
+#468 permanece abierto. La evidencia de revisión guardada en comentarios deja cuestiones pendientes: referencia ATT&CK «Data Component» no contrastada tras v18; referencias CP-6/CP-7/PE-* sin verificación; varios minor editoriales no aplicados; q130703008 sigue casi trivial; y la licencia del repositorio de Sysinternals no fue leída en origen (solo se redactaron hechos en palabras propias). Aunque el comentario reporta una re-revisión con 0 blocker/0 major, no es una aprobación final del contenido actual en el integrador. No se cierra ni se declara listo.
