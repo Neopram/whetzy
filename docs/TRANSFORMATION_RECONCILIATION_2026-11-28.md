@@ -245,3 +245,46 @@ Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en 
 | W7 · Producción y lanzamiento | BLOQUEADA | staging validado, CI verde en SHA final, backups/restore, performance, seguridad, smoke post-deploy y autorización Owner |
 
 **No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecución de herramientas y W1 pendiente de pruebas y confirmación de Redis en staging. No se ha fusionado a master ni se ha desplegado. El PR #488 continúa como la única rama integradora de este trabajo; el resto de PRs solo se incorporará cuando sus cambios hayan sido clasificados y probados.
+
+
+## 12. Oleada W2 — validación defensiva del scheduler FSRS-6
+
+La revisión de W2 encontró una brecha acotada en backend/app/services/engine/fsrs.py:
+
+- El constructor usaba params or DEFAULTS, por lo que un vector vacío se sustituía silenciosamente por los pesos oficiales en vez de fallar.
+- Se aceptaban pesos no finitos y un w20 de decaimiento no positivo, que podía invalidar las fórmulas.
+- desired_retention no se validaba dentro de (0, 1), ni maximum_interval como entero positivo.
+- Los métodos aceptaban grados fuera de 1–4; especialmente grade=0 accedía a w[-1], usando el peso equivocado en vez de rechazar el dato.
+
+### Cambio de comportamiento defensivo
+
+- El vector de pesos solo usa DEFAULTS cuando params is None; un vector vacío ahora devuelve ValueError.
+- Los 21 pesos deben ser finitos y w20 debe ser positivo.
+- desired_retention debe ser finito y estrictamente estar entre 0 y 1.
+- maximum_interval debe ser un entero positivo (los booleanos no se aceptan como enteros).
+- Todos los métodos que consumen grado y la operación principal review() rechazan grados que no sean enteros del 1 al 4; los booleanos también se rechazan.
+- Los valores FSRS-6 oficiales no cambian. Las secuencias de referencia py-fsrs existentes permanecen intactas.
+
+### Pruebas añadidas
+
+En backend/tests/unit/test_engine_fsrs.py:
+- 5 valores inválidos de grado en review().
+- 5 valores inválidos de grado en los cálculos públicos de grado.
+- vector vacío;
+- peso NaN;
+- decaimiento w20 igual a cero;
+- 5 valores de retención inválidos (incluido NaN);
+- 4 valores de intervalo inválidos (cero, negativo, float y bool).
+
+Estas pruebas complementan, no sustituyen, los vectores oficiales FSRS-6 ya existentes para secuencias de repaso, olvidos, repaso el mismo día, estabilidad y retención.
+
+### Estado de W2
+
+El resto de la auditoría confirma cobertura ya existente para:
+- BKT: posterior correcto/incorrecto, adivinanza específica del tipo de pregunta, declaración explícita de ignorancia, límites, convergencia, parámetros por skill y persistencia.
+- FSRS: 21 pesos, vectores py-fsrs 6.3.2, repaso el mismo día y estados sin estabilidad.
+- Elo: K por alumno e ítem, límites y persistencia del Elo aprendido al sincronizar contenido.
+- IRT/placement: probabilidad, Fisher, EAP acotado, calibración JMLE y recuperación de parámetros; el Thompson sampling queda limitado al placement.
+- Readiness: sin datos se presenta como sin evidencia, no como dominio con 0.1 de mastery; el simulacro requiere todos los dominios listos.
+
+**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. La suite y los vectores oficiales deben ejecutarse en el SHA final antes de cerrar W2.
