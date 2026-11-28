@@ -265,3 +265,33 @@ Este addendum corrige el snapshot de §7.1, que quedó superado por commits post
 - El commit que añade este addendum es documental. Su propio SHA y cualquier run nuevo deben registrarse como un corte posterior; este texto no anticipa su resultado.
 
 No se modificaron `master`, producción, datos de alumnos ni WI. No se cerró ningún PR fuente adicional ni se fusionó o desplegó código.
+
+
+## 12. Auditoría reproducible de cobertura por skill — 2026-11-28
+
+Se añadió `scripts/audit_catalog_skill_coverage.py` como auditoría **de solo lectura**. No modifica JSON, contadores ni contenido. Produce salida humana o `--json`; `--check` devuelve error ante JSON inválido, IDs duplicados, referencias de skill huérfanas o registros bilingües incompletos.
+
+### Alcance medido
+
+- Skills declaradas y unicidad de IDs.
+- Preguntas asociadas a cada skill y presencia de pregunta/explicación ES+EN.
+- Lecciones asociadas a cada skill y presencia de título/cuerpo ES+EN.
+- Inventario de términos de glosario por track.
+- IDs duplicados y referencias de preguntas/lecciones/glosario a skills inexistentes.
+
+Los contadores de preguntas bilingües **no certifican** validez de claves, calidad pedagógica, ejecución del código ni veracidad de fuentes; esas comprobaciones siguen correspondiendo a los validadores especializados y a la revisión editorial.
+
+### Limitación de esquema que impide cerrar ADR-54
+
+La muestra real de `content/glossary/track01.json` contiene `id`, `term_es`, `term_en`, definiciones y `source`, pero no `skill_id`. El formato actual permite contar términos por track, pero no demostrar qué skill cubre cada término. Por tanto:
+
+- La cobertura del glosario por skill queda **UNVERIFIABLE** con el esquema actual.
+- El total de skills completas ADR-54 también queda **UNVERIFIABLE**, no se sustituye por cero ni se infiere de la proporción de términos/skills.
+- No se cambia todavía el ledger, ARCHITECTURE, CATALOGO_MAESTRO ni frontend.
+- La corrección de esquema debe diseñarse como migración compatible y revisarse con los consumidores del glosario antes de asignar `skill_id` a entradas existentes.
+
+### CI sobre el SHA del primer auditor
+
+El commit `6c4fdb4d6cbaf0289acc3e152d4ecb48b54d0618` activó run `46176290515`. Los cuatro jobs volvieron a terminar en failure incluso tras retry (attempt 2); GitHub devuelve `steps: null`, sin runner asignado ni logs descargables (BlobNotFound). Se registra como **fallo de infraestructura/ejecución no diagnosticable**, nunca como PASS ni como fallo funcional del script. El ajuste posterior de nomenclatura está en `a9266615d1ab25a45434ea51281d7ab844773d5d`; todavía no tiene run asociado consultable.
+
+**Siguiente gate:** ejecutar el script y los validadores del repositorio en un runner local reproducible (Windows/WSL o Linux), guardar la salida JSON y logs vinculados al SHA, y solo entonces diseñar la migración de glosario. No promover contenido ni actualizar métricas globales antes de ese gate.
