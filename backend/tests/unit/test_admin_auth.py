@@ -228,7 +228,7 @@ async def test_production_nonce_is_claimed_atomically_in_shared_redis(monkeypatc
     assert first.status_code == 200
     assert second.status_code == 401
     assert store.calls == [
-        ("whetzy:admin:nonce:shared-nonce-0001", True, 600),
+        ("whetzy:production:admin:nonce:shared-nonce-0001", True, 600),
         ("whetzy:admin:nonce:shared-nonce-0001", True, 600),
     ]
 
