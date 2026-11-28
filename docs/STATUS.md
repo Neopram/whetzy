@@ -4319,3 +4319,16 @@ Decisión del dueño que enmienda la ADR-39 (el panel sigue solo con JWT). Rotur
 clave simple: hay que comprobarlo antes de fusionar. Residual: el registro de nonces vive en la memoria de cada proceso.
 
 - **Track02 empujado y verificado por la coordinadora (PR #445).** Alcance acotado a track02, 12 `code_output` sin ejecución en navegador reproducidos por un método distinto, suite entera de `tests/content` repetida (78.024 pasan, 1 falla de SQLite del entorno, 21 xfail). Con él y track14 (#444) son dos lotes de contenido nuevo verificados y a la espera de fusión. Los dos PR suman cursos de forma distinta (175 y 176): el segundo que se fusione chocará en esa línea y su carril regenerará todas las cifras, que es lo que se busca.
+
+## 2026-11-28 — actualización de transformación en PR #488
+
+Este registro complementa las entradas históricas anteriores y describe solo la rama feat/whetzy-reconciled-transform-2026-11-28; no reescribe retroactivamente incidentes o despliegues pasados.
+
+- D1 (ADR-61) se respeta: los controles compartidos propuestos se trasladaron de Redis a PostgreSQL. REDIS_URL queda vacío por defecto en la rama, Redis no forma parte del readiness/lifecycle, y el adaptador solo queda opt-in para desarrollo local. La variable real de Railway no se leyó.
+- W1: nonce HMAC, cuota diaria LLM y rate-limit multi-worker con upserts PostgreSQL; migración 20261128_shared_controls; tests unitarios y de dos pools escritos.
+- W2/W3: Metric Registry inicial de siete KPIs; validaciones defensivas FSRS/BKT/IRT y tests añadidos sin alterar las fórmulas de aprendizaje.
+- W4/W5: guardas SPDX/índice malformado, pruebas directas de Stats/TrackExam; lotes de contenido permanecen en cuarentena y QA frontend/E2E sigue pendiente.
+- W6: CI habilita el test PostgreSQL de dos workers mediante WHETZY_TEST_POSTGRES_URL y ejecuta alembic upgrade head antes de pytest. send_email, export_csv y dkt_retrain continúan deliberadamente sin handler hasta resolver idempotencia, privacidad/artefactos y proceso de entrenamiento seguro.
+- W7: bloqueada. El workflow más reciente consultado no empezó ningún paso (steps=[]); no hay resultado funcional de CI.
+
+El único PR integrador es #488 (open/draft/mergeable, no fusionado). Los otros 16 PRs no están incluidos ni cerrados; se importarán por slices solo tras superar sus gates. No se fusionó, desplegó, modificó infraestructura ni tocó WI.
