@@ -22,10 +22,13 @@ describe('bandas de evidencia (ADR-60)', () => {
   });
 
   it('un dominio necesita evidencia además de estar listo', () => {
-    expect(bandForDomain({ answers: 3, ready: true })).toBe('insufficient');
-    expect(bandForDomain({ ready: true })).toBe('insufficient');
-    expect(bandForDomain({ answers: 9, ready: true })).toBe('strong');
-    expect(bandForDomain({ answers: 9, ready: false })).toBe('developing');
+    expect(bandForDomain({ answers: 3, practice_answers: 3, ready: true })).toBe('insufficient');
+    expect(bandForDomain({ answers: 20, practice_answers: 0, ready: true })).toBe('insufficient');
+    expect(bandForDomain({ answers: 20, practice_answers: 6, ready: true })).toBe('insufficient');
+    expect(bandForDomain({ answers: 9, practice_answers: 9, ready: true })).toBe('strong');
+    expect(bandForDomain({ answers: 9, practice_answers: 9, ready: false })).toBe('developing');
+    // Missing practice counter is treated conservatively as no qualifying evidence.
+    expect(bandForDomain({ answers: 20, ready: true })).toBe('insufficient');
   });
 
   it('el estado global solo es «Fuerte» si todo lo es', () => {
