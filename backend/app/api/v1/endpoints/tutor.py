@@ -49,12 +49,18 @@ class ExplainRequest(BaseModel):
     conversation_history: list[dict[str, Any]] | None = None
 
 
+class TutorSource(BaseModel):
+    source: str
+    kind: str
+
+
 class ExplainResponse(BaseModel):
     explanation: str
     provider: str
     grounded: bool
     times_missed: int = 0
     mode: TutorMode = "why"
+    sources: list[TutorSource] = []
 
 
 @router.post("/explain", response_model=ExplainResponse)
