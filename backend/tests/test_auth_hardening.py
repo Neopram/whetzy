@@ -320,6 +320,45 @@ class TestTwoFactorAuth:
         assert u2fa is not None
         assert u2fa.enabled == True
 
+    async def test_enabling_2fa_cuts_existing_sessions_and_rotates_jwt_version(
+        self, db_session: AsyncSession, user: User
+    ):
+        """A stolen pre-2FA session must not survive the security upgrade."""
+        try:
+            import pyotp
+        except ImportError:
+            pytest.skip("pyotp not installed")
+
+        old_version = user.jwt_version
+        old_session_id = await create_session(
+            user.id,
+            request_ip="192.0.2.12",
+            user_agent="Pre-2FA session",
+            db=db_session,
+        )
+        await setup_2fa(user.id, db=db_session)
+
+        enrollment = await db_session.execute(
+            select(User2FA).where(User2FA.user_id == user.id)
+        )
+        u2fa = enrollment.scalar_one()
+        valid_code = pyotp.TOTP(u2fa.secret_key).now()
+
+        enabled = await enable_2fa(
+            user.id, valid_code, db=db_session, cut_other_sessions=True
+        )
+        assert enabled is True
+
+        await db_session.refresh(user)
+        old_session = await db_session.get(UserSession, old_session_id)
+        refreshed_2fa = await db_session.execute(
+            select(User2FA).where(User2FA.user_id == user.id)
+        )
+
+        assert user.jwt_version == old_version + 1
+        assert old_session is not None and old_session.revoked is True
+        assert refreshed_2fa.scalar_one().enabled is True
+
     async def test_2fa_backup_codes_exist(self, db_session: AsyncSession, user: User):
         """Backup codes are generated during setup."""
         try:
