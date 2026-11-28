@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -51,7 +51,7 @@ class ExplainRequest(BaseModel):
 
 class TutorSource(BaseModel):
     source: str
-    kind: str
+    kind: Literal["question", "glossary"]
 
 
 class ExplainResponse(BaseModel):
@@ -60,7 +60,7 @@ class ExplainResponse(BaseModel):
     grounded: bool
     times_missed: int = 0
     mode: TutorMode = "why"
-    sources: list[TutorSource] = []
+    sources: list[TutorSource] = Field(default_factory=list)
 
 
 @router.post("/explain", response_model=ExplainResponse)
