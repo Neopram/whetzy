@@ -22,6 +22,8 @@ No introducir Redis como requisito de producción ni cambiar `REDIS_URL` en Rail
 
 ## Estado de referencia y fuente de verdad
 
+El mapa completo que agrupa las series históricas 37/40/42/43/49–55 en oleadas W0–W7, la matriz de PRs y los gates de consolidación vive en `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md`. Este archivo sigue siendo el índice específico de la serie 55; no lo sustituye ni duplica.
+
 El plan maestro no sustituye a `docs/AUTONOMOUS_STATE.md`: el ledger mantiene estados, dependencias, prioridades y evidencia por ítem. Las decisiones permanecen en `docs/DECISIONS.md`; el historial archivado no se trata como instrucción vigente.
 
 En la copia de `master` inspeccionada para esta actualización, la cabecera del ledger presenta la serie 55 con **0/17 DONE** y 17 ítems abiertos. Este dato es un snapshot documental, no una medición independiente de todos los diffs ni una afirmación de que no exista trabajo parcial. Antes de iniciar cada bloque hay que reconciliar ledger, código, PRs y evidencia en el SHA concreto.
