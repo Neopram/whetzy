@@ -54,6 +54,7 @@ class GlossaryTermRead(BaseModel):
 
     id: str
     track_id: str
+    skill_id: str | None = None
     term_es: str
     term_en: str
     definition_es: str
