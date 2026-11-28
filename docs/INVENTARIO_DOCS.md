@@ -1,4 +1,4 @@
-# Inventario de documentos — 2026-10-01
+# Inventario de documentos — corte 2026-11-28
 
 Paso 6 del prompt del dueño del 2026-10-01: todos los `.md` del repo fuera de `node_modules`, cada uno
 con su clase y una línea de por qué. Lo generó la sesión leyendo la cabecera de cada fichero, la fecha
@@ -16,18 +16,16 @@ está roto.
 
 ## Resumen
 
-Recontado el 2026-10-16 (Oleada 0) con las filas de las tablas de abajo. `check_docs.py` [22]
-lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes decía 128 con
-117 filas, y 19 `.md` no tenían ninguna.
+Reconciliado el 2026-11-28 sobre el master auditado `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` más el nuevo informe fechado. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. Este recuento documental no certifica que los estados técnicos de los snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 101 |
-| histórico | 84 |
+| histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **257** |
+| **Total** | **266** |
 
 ## Raíz del repo y otras carpetas
 
@@ -310,6 +308,23 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
+
+
+## Evidencias de BUILD-08 y reconciliación (cortes históricos)
+
+Los siguientes documentos se habían quedado fuera de la tabla de inventario. Se conservan porque aportan evidencia histórica; no se convierten en fuentes normativas ni se borran por antigüedad.
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | informe fechado de discrepancias, PRs y oleadas; no sustituye ledger ni ADR | se conserva como fotografía de auditoría; actualizar con cortes posteriores | 2026-11-28 |
+| `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte 58a90c6b y anterior al master auditado | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
+| `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08 de ramas, pruebas y PRs del 2026-11-16 | conservar como snapshot; no usar como HEAD actual | 2026-11-16 |
+| `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación del ciclo BUILD-08; no sustituye el ledger ni el plan de serie 55 | conservar como referencia histórica, no normativa | 2026-11-16 |
+| `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` | histórico | índice de artefactos y entregables del ciclo BUILD-08 | conservar; verificar referencias antes de reutilizar | 2026-11-16 |
+| `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md` | histórico | aceptación BUILD-08 con recuentos de tests y estado de dominios del corte 2026-11-16 | conservar como informe histórico; no equivale a aceptación de master actual | 2026-11-16 |
+| `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog de BUILD-08 con estados y responsables propios de ese corte | conservar; no sustituye AUTONOMOUS_STATE.md | 2026-11-16 |
+| `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | inventario de PRs/ramas y autorización del ciclo BUILD-08 | conservar como snapshot; el estado vigente se consulta en GitHub y ledger | 2026-11-16 |
+| `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe del primer piloto de lecciones largas; evidencia del criterio de parada | conservar; no promover las lecciones fallidas al catálogo | 2026-11-06 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 
