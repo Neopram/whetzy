@@ -7,8 +7,9 @@ import { nextLessonSkillId } from './nextStep';
  * depende de nada más que de lo que Hoy ya pide:
  *
  *  1. repasos vencidos (FSRS): lo que no se repasa hoy se olvida;
- *  2. la palanca de la certificación (el dominio que más acerca al aprobado,
- *     `readinessLever.ts`), solo con alguna respuesta en ella (46.3c);
+ *  2. la palanca de la certificación (gap BKT × peso, `readinessLever.ts`),
+ *     solo con actividad observada (46.3c). Esta sugerencia de estudio puede
+ *     usar placement; no concede banda de evidencia, que exige práctica (ADR-81);
  *  3. la siguiente lección pendiente de la ruta activa (43.5, `nextStep.ts`);
  *  4. práctica adaptativa.
  */
