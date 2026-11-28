@@ -32,7 +32,7 @@ app/
 │   ├── quiz.py           # start, answer, end, review-due
 │   ├── progress.py       # dashboard, skills, curriculum, completion estimate, churn risk
 │   ├── placement.py      # adaptive placement test
-│   ├── glossary.py       # bilingual glossary by track
+│   ├── glossary.py       # bilingual glossary by track; optional skill_id mapping
 │   ├── duels.py          # async 1v1 duels (challenge, join, answer, result)
 │   ├── exams.py          # timed certification mock exam + per-domain report
 │   ├── tutor.py          # Groq explanations + BM25 RAG context
