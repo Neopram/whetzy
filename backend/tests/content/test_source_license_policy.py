@@ -116,6 +116,18 @@ def test_malformed_source_index_returns_actionable_errors(
 
     assert any(expected_fragment in error for error in errors)
 
+def test_source_index_requires_at_least_five_entries(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps([_entry() for _ in range(4)]), encoding="utf-8")
+    monkeypatch.setattr(check_source_licenses, "INDEX", index)
+
+    errors = check_source_licenses.check_index()
+
+    assert any("only 4 entries" in error for error in errors)
+
+
 def test_source_index_requires_minimum_entries_and_complete_valid_fields(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
