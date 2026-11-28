@@ -128,16 +128,16 @@ El trabajo de Whetzy tendrá un plan único de ejecución por PR y evidencia, qu
 
 | Oleada | Resultado que debe alcanzar | Puertas mínimas |
 |---|---|---|
-| W0 · Verdad documental | ledger, decisiones, índice, inventario y PR map coherentes con el SHA actual | `check_docs.py`, `ledger.py check`, revisión de enlaces y reconciliación de discrepancias |
+| W0 · Verdad documental | ledger, decisiones, índice, inventario, mapa de PRs y dependencias coherentes con el SHA actual | `check_docs.py`, `ledger.py check`, enlaces, inventario reproducible y reconciliación de discrepancias |
 | W1 · Integridad de plataforma | estados de cuenta, permisos/admin, auditoría, pagos y migraciones confiables | pruebas negativas de autorización, concurrencia/idempotencia, migraciones PostgreSQL reversibles y revisión de seguridad |
-| W2 · Motor académico verificable | semántica BKT/FSRS/Elo, prerrequisitos, calibración y Evidence Profile | pruebas matemáticas/property, regresión, cohortes mínimas reales antes de calibrar, trazabilidad por versión |
-| W3 · Contenido pedagógico de alta confianza | cobertura completa de objetivos, preguntas justificadas y lecciones fieles a fuentes | licencia/procedencia, afirmación→fuente, pregunta→objetivo, código Python 3.12/3.13, ES/EN, revisión adversaria |
-| W4 · Experiencia de aprendizaje competitiva | onboarding/placement, Hoy, repaso, plan de estudio, simulacro/examen, progreso y certificado coherentes | E2E por recorrido, accesibilidad teclado/lector, responsive móvil/escritorio y estados vacíos/error/carga |
-| W5 · Tutor y diferenciación IA | tutor contextual, pedagógico, medible y limitado por el plan sin degradar Free | seguridad de prompt, privacidad, cuota/coste/latencia, evaluación de calidad y fallback; Pro Max ilimitado según decisión comercial |
-| W6 · Operación y negocio | Command Center, métricas con fuentes, alertas, economía y soporte consistentes | Metric Registry, permisos y auditoría, conciliación con eventos, trazabilidad, kill switches |
-| W7 · Producción y lanzamiento | web/móvil operables con observabilidad, recuperación y rendimiento | CI completa, E2E, pruebas visuales, performance budgets, backup/restore, despliegue gradual y verificación post-deploy |
+| W2 · Base operativa de datos | Metric Registry, lectura del panel desde el registro y lineage/versionado de metodología | cada métrica con definición, fórmula, fuente y límites; sin cifras duplicadas ni datos de prueba contaminando producción |
+| W3 · Motor académico verificable | semántica BKT/FSRS/Elo, prerrequisitos, calibración válida y Evidence Profile | pruebas matemáticas/property, regresión, trazabilidad por versión y cohortes reales suficientes antes de calibrar |
+| W4 · Contenido pedagógico de alta confianza | cobertura de objetivos, preguntas justificadas, lecciones fieles a fuentes y flujo editorial versionado | licencia/procedencia, afirmación→fuente, pregunta→objetivo, código Python 3.12/3.13, ES/EN y revisión adversaria |
+| W5 · Experiencia de aprendizaje competitiva | onboarding/placement, Hoy, repaso, plan de estudio, práctica, simulacro/examen, progreso y certificado coherentes | E2E por recorrido, accesibilidad teclado/lector, responsive móvil/escritorio y estados vacíos/error/carga |
+| W6 · Tutor, operaciones y negocio | tutor contextual y medible, observabilidad, economía, soporte y Command Center operables | seguridad de prompt, privacidad, cuotas/coste/latencia, fallback, Metric Registry, auditoría, conciliación con eventos y kill switches; Free conserva el motor completo y Pro Max el tutor ilimitado |
+| W7 · Producción y futuro controlado | web/móvil operables, recuperación y rendimiento; contratos futuros sin anticipar productos no aprobados | CI completa, E2E, regresión visual, performance budgets, backup/restore, despliegue gradual, smoke post-deploy y autorización Owner |
 
-La serie 55 se mapea así: W1 contiene 55.1–55.4; W6 contiene 55.5–55.10; W2 y W6 contienen 55.11–55.16 por su naturaleza académica/operativa; W0 y W7 gobiernan las puertas transversales; 55.17 permanece documental. W3–W5 completan calidad y competitividad del producto, que no se deben dar por cubiertas por el simple cierre de la serie 55.
+**Mapa de dependencias de la serie 55:** W1 agrupa 55.1–55.4; W2 agrupa 55.5–55.7; W3 agrupa 55.11–55.14 y no puede aceptarse antes de W2 porque 55.11 depende de 55.7; W4 incluye 55.16, sujeto además a ADR-70/G1; W6 contiene 55.8–55.10 y 55.15. Dentro de W6, 55.10 depende de 55.3, 55.5 y 55.9; 55.15 depende de 55.9 y 55.14. El punto 55.9 debe contrastarse con la telemetría existente en 54.1 antes de duplicar trabajo. W7 documenta 55.17 solo después de 55.13 y 55.14. W0 y W7 contienen puertas transversales. W4–W6 completan calidad pedagógica, experiencia, tutor y operación competitiva que no quedan cubiertas por cerrar la serie 55.
 
 ## 7. Condiciones para crear el PR final único
 
@@ -152,7 +152,9 @@ La intención de un PR final de consolidación se mantiene, pero no se obtiene f
 
 No se fusiona a `master` ni se despliega desde esta auditoría. En este repositorio, el push a `master` activa Railway y Cloudflare; la fusión y el despliegue requieren una puerta final verde y la decisión del Owner.
 
-## 8. Estado al cerrar esta revisión documental
+## 8. Snapshot de la revisión documental inicial (antes de añadir W1–W3)
+
+Este apartado congela el resultado de la primera lectura estática. Las secciones 9–15 registran el trabajo incorporado después a la rama #488 y actualizan ese estado; por tanto, la frase «cambios de código no hechos» de este snapshot no describe el estado posterior de la rama.
 
 - **Hecho en este corte:** lectura comparativa de los dos SHAs, identificación de la divergencia #481, contraste de estados de los PRs enumerados, lectura del ledger 55, detección de ocho documentos sin clasificar y barrido estático de residuos.
 - **Todavía no hecho:** ejecución de `check_docs.py`, `ledger.py check`, suites de backend/frontend, pruebas PostgreSQL/Pyodide, revisión completa de cada diff de PR, cambios de código, consolidación final, fusión y despliegue.
@@ -237,14 +239,15 @@ Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en 
 |---|---|---|
 | W0 · Verdad documental | PARCIAL — inventario, índice y plan reconciliados en #488 | ejecutar python scripts/check_docs.py, python scripts/ledger.py check, validar enlaces y comprobar el SHA final |
 | W1 · Integridad de plataforma | IMPLEMENTED en #488; NOT TESTED | CI real ejecutado; pytest unitario e integración con Redis real; multiworker Gunicorn; Redis staging configurado; PostgreSQL; revisión independiente |
-| W2 · Motor académico | NO INICIADA | inventario código/contratos BKT, FSRS, Elo, gates, colocación, calibración y Evidence Profile; pruebas property/regresión |
-| W3 · Contenido pedagógico | AUDITORÍA INICIADA; integración pendiente | revisión track por track, licencia/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
-| W4 · Experiencia de aprendizaje | NO INICIADA COMO OLEADA | E2E completos de onboarding, Hoy, repaso, práctica, simulacro, examen, progreso y certificado; a11y/responsive |
-| W5 · Tutor e IA | PARCIAL por W1; calidad no auditada integralmente | evaluación pedagógica, seguridad de prompt, privacidad, cuota/coste, latencia, fallback y cobertura |
-| W6 · Operaciones y negocio | NO INICIADA COMO OLEADA | 55.5–55.10, Metric Registry, panel, alertas, trazabilidad, tutor y economía contra ledger y DB |
-| W7 · Producción y lanzamiento | BLOQUEADA | staging validado, CI verde en SHA final, backups/restore, performance, seguridad, smoke post-deploy y autorización Owner |
+| W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; ejecutar guardas y verificar fuentes |
+| W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT implementadas y tests escritos en #488; NOT TESTED / NOT ACCEPTED | ejecutar suite matemática/property y regresión; verificar persistencia real, prerrequisitos, calibración y Evidence Profile |
+| W4 · Contenido pedagógico | PARCIAL — política de licencia para fuentes reutilizables implementada y test escrita en #488; lotes de contenido sin integrar | revisión track por track, licencia/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
+| W5 · Experiencia de aprendizaje | NO INICIADA COMO OLEADA | E2E completos de onboarding, Hoy, repaso, práctica, simulacro, examen, progreso y certificado; a11y/responsive |
+| W6 · Tutor, operaciones y negocio | PARCIAL por el presupuesto LLM y controles Redis de #488; calidad y operación integral no auditadas | evaluación pedagógica, seguridad de prompt, privacidad, cuota/coste, latencia, fallback, Metric Registry, soporte y economía |
 
-**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecución de herramientas y W1 pendiente de pruebas y confirmación de Redis en staging. No se ha fusionado a master ni se ha desplegado. El PR #488 continúa como la única rama integradora de este trabajo; el resto de PRs solo se incorporará cuando sus cambios hayan sido clasificados y probados.
+| W7 · Producción y futuro controlado | BLOQUEADA | staging validado, CI verde en SHA final, backups/restore, performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
+
+**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; W1 y las validaciones incorporadas en W3/W4 siguen sin pruebas ejecutadas sobre un SHA aceptado; Redis staging está sin confirmar. No se ha fusionado a master ni se ha desplegado. El PR #488 continúa como la única rama integradora de este trabajo; el resto de PRs solo se incorporará cuando sus cambios hayan sido clasificados y probados.
 
 
 ## 12. Oleada W2 — validación defensiva del scheduler FSRS-6
