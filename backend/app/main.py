@@ -99,6 +99,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     from app.services.ai import telemetry
 
     await telemetry.drain()  # antes de cerrar la base: los registros de llamadas a un LLM que aún vuelan la necesitan
+    from app.core.shared_redis import close_shared_redis
+
+    await close_shared_redis()
     await close_db()
 
 
