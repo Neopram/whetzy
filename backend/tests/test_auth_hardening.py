@@ -359,6 +359,32 @@ class TestTwoFactorAuth:
         assert old_session is not None and old_session.revoked is True
         assert refreshed_2fa.scalar_one().enabled is True
 
+    async def test_totp_step_cannot_be_replayed(self, db_session: AsyncSession, user: User):
+        """One valid TOTP step must be accepted at most once, even within its grace window."""
+        try:
+            import pyotp
+        except ImportError:
+            pytest.skip("pyotp not installed")
+        import time
+
+        from app.core.security import verify_2fa
+
+        await setup_2fa(user.id, db=db_session)
+        enrollment = await db_session.execute(
+            select(User2FA).where(User2FA.user_id == user.id)
+        )
+        u2fa = enrollment.scalar_one()
+        totp = pyotp.TOTP(u2fa.secret_key)
+        assert await enable_2fa(user.id, totp.now(), db=db_session)
+
+        # Select the next 30-second step, which remains valid at the edge of
+        # the configured ±1 acceptance window.
+        next_step = int(time.time() // totp.interval) + 1
+        next_code = totp.at(next_step * totp.interval)
+
+        assert await verify_2fa(user.id, next_code, db=db_session) is True
+        assert await verify_2fa(user.id, next_code, db=db_session) is False
+
     async def test_2fa_backup_codes_exist(self, db_session: AsyncSession, user: User):
         """Backup codes are generated during setup."""
         try:
