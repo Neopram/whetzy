@@ -447,17 +447,23 @@ class TestAccountWideLockout:
         self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
     ):
         """20 failed attempts from distinct IPs trigger the account-level backoff."""
-        for index in range(security.ACCOUNT_LOCKOUT_FAILURES):
+        for index in range(security.ACCOUNT_LOCKOUT_FAILURES - 1):
             await record_login_attempt(
                 user.email, f"198.51.100.{index + 1}", success=False, db=db_session
             )
 
+        assert not await self._account_locked_right_after_last_failure(
+            user.email, db_session, monkeypatch
+        )
+        await record_login_attempt(
+            user.email, "198.51.100.20", success=False, db=db_session
+        )
         assert await self._account_locked_right_after_last_failure(
             user.email, db_session, monkeypatch
         )
 
     async def test_successful_login_resets_account_level_failure_window(
-        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+        self, db_session: AsyncSession, user: User
     ):
         """A successful login on another IP resets the aggregate failure window."""
         for index in range(security.ACCOUNT_LOCKOUT_FAILURES):
@@ -472,7 +478,7 @@ class TestAccountWideLockout:
         assert not await check_lockout(user.email, "203.0.113.250", db=db_session)
 
     async def test_recently_successful_ip_is_exempt_from_account_wide_backoff(
-        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+        self, db_session: AsyncSession, user: User
     ):
         """The documented known-IP exception avoids locking out a previously trusted location."""
         known_ip = "192.0.2.25"
