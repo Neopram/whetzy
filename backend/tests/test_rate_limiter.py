@@ -123,11 +123,12 @@ async def test_redis_event_loop_closed_tambien_limita_en_memoria():
     resultados = [await limiter.is_allowed("login:9.9.9.9", 3, 60) for _ in range(5)]
     assert resultados == [True, True, True, False, False]
 
-def test_production_factory_uses_postgres_even_when_redis_url_is_empty(monkeypatch):
+@pytest.mark.parametrize("environment", ["staging", "production"])
+def test_deployed_factory_uses_postgres_even_when_redis_url_is_empty(monkeypatch, environment):
     from app.core.config import settings
     from app.core.rate_limiter import PostgresRateLimiter
 
-    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setattr(settings, "ENVIRONMENT", environment)
     monkeypatch.setattr(settings, "REDIS_URL", "")
     assert isinstance(get_rate_limiter(redis_url=""), PostgresRateLimiter)
 
