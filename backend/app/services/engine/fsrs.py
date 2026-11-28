@@ -72,13 +72,26 @@ class FSRSScheduler:
         desired_retention: float = 0.9,
         maximum_interval: int = MAXIMUM_INTERVAL,
     ):
-        self.w = list(params or DEFAULTS)
+        self.w = list(DEFAULTS if params is None else params)
         if len(self.w) != 21:
             raise ValueError(f"FSRS-6 expects 21 parameters, got {len(self.w)}")
+        if not all(math.isfinite(weight) for weight in self.w):
+            raise ValueError("FSRS-6 parameters must all be finite")
+        if self.w[20] <= 0:
+            raise ValueError("FSRS-6 forgetting-curve decay w20 must be greater than zero")
+        if not math.isfinite(desired_retention) or not 0.0 < desired_retention < 1.0:
+            raise ValueError("desired_retention must be strictly between 0 and 1")
+        if isinstance(maximum_interval, bool) or not isinstance(maximum_interval, int) or maximum_interval < 1:
+            raise ValueError("maximum_interval must be a positive integer")
         self.desired_retention = desired_retention
         self.maximum_interval = maximum_interval
         self._decay = -self.w[20]
         self._factor = 0.9 ** (1.0 / self._decay) - 1.0
+
+    @staticmethod
+    def _validate_grade(grade: int) -> None:
+        if isinstance(grade, bool) or not isinstance(grade, int) or grade not in (1, 2, 3, 4):
+            raise ValueError("FSRS grade must be an integer from 1 (Again) to 4 (Easy)")
 
     def _clamp(self, v: float, lo: float, hi: float) -> float:
         return max(lo, min(hi, v))
@@ -89,15 +102,18 @@ class FSRSScheduler:
         return (1.0 + self._factor * elapsed_days / stability) ** self._decay  # type: ignore[no-any-return]
 
     def initial_stability(self, grade: int) -> float:
+        self._validate_grade(grade)
         return max(STABILITY_MIN, self.w[grade - 1])
 
     def _raw_initial_difficulty(self, grade: int) -> float:
+        self._validate_grade(grade)
         return self.w[4] - math.exp(self.w[5] * (grade - 1)) + 1
 
     def initial_difficulty(self, grade: int) -> float:
         return self._clamp(self._raw_initial_difficulty(grade), 1.0, 10.0)
 
     def next_difficulty(self, d: float, grade: int) -> float:
+        self._validate_grade(grade)
         delta = -self.w[6] * (grade - 3)
         d_prime = d + delta * (10.0 - d) / 9.0
         # Mean reversion targets the *unclamped* D0(Easy), as py-fsrs does;
@@ -109,6 +125,7 @@ class FSRSScheduler:
     def next_recall_stability(
         self, d: float, s: float, r: float, grade: int,
     ) -> float:
+        self._validate_grade(grade)
         hard_penalty = self.w[15] if grade == 2 else 1.0
         easy_bonus = self.w[16] if grade == 4 else 1.0
         return s * (  # type: ignore[no-any-return]
@@ -134,6 +151,7 @@ class FSRSScheduler:
 
     def short_term_stability(self, s: float, grade: int) -> float:
         """Stability after a review less than a day after the previous one."""
+        self._validate_grade(grade)
         increase: float = math.exp(self.w[17] * (grade - 3 + self.w[18])) * pow(s, -self.w[19])
         if grade >= 2:
             # A pass on the same day never lowers S.
@@ -149,6 +167,7 @@ class FSRSScheduler:
     def review(
         self, card: Card, grade: int, now: datetime | None = None,
     ) -> tuple[Card, ReviewLog]:
+        self._validate_grade(grade)
         now = now or datetime.utcnow()
         elapsed = 0
         if card.last_review:
