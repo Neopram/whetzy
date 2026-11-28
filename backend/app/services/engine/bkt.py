@@ -12,8 +12,8 @@ increases toward 1.0 as the student demonstrates knowledge.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from .domain_thresholds import MASTERY_THRESHOLD
 
@@ -41,7 +41,12 @@ class SkillParams:
             "p_dk_unknown",
         ):
             value = getattr(self, name)
-            if isinstance(value, bool) or not math.isfinite(value) or not 0.0 <= value <= 1.0:
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or not 0.0 <= value <= 1.0
+            ):
                 raise ValueError(f"{name} must be a finite probability between 0 and 1")
 
 
@@ -77,6 +82,7 @@ class BKTModel:
         params = self.get_params(state.skill_id)
         if p_guess is not None and (
             isinstance(p_guess, bool)
+            or not isinstance(p_guess, (int, float))
             or not math.isfinite(p_guess)
             or not 0.0 <= p_guess <= 1.0
         ):
