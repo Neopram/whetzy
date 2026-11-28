@@ -16,6 +16,14 @@ Whetzy continúa siendo una plataforma bilingüe de aprendizaje y preparación t
 - **Arquitectura:** conservar PostgreSQL y la arquitectura existente; cualquier migración/servicio nuevo requiere necesidad demostrada, análisis de impacto y aprobación correspondiente.
 - **Comercial:** no presentar claims de popularidad, tracción, usuarios, retención o superioridad sin evidencia real y fechada.
 
+## Restricción de infraestructura vigente — ADR-61 D1
+
+No introducir Redis como requisito, no aprovisionarlo en Railway y no cambiar `REDIS_URL` sin una nueva decisión explícita del Owner. ADR-61 D1 mantiene esa variable vacía; ADR-19 prioriza arquitectura preparada y coste mínimo.
+
+La rama limpia de esta transformación utiliza **PostgreSQL existente** para compartir anti-replay HMAC y la cuota diaria LLM entre workers. No cambia el rate limiter HTTP ni crea un nuevo servicio gestionado; el rate limiter queda para una auditoría separada. Si PostgreSQL no responde, los controles de producción fallan cerrados. No se debe aceptar W1 sin migración real, concurrencia multi-pool, CI ejecutable y smoke de dos workers.
+
+El mapa transversal de W0–W7, los PRs reconciliados y los criterios pendientes están en `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md`. Ese informe fechado no sustituye al ledger.
+
 ## Estado de referencia y fuente de verdad
 
 El plan maestro no sustituye a `docs/AUTONOMOUS_STATE.md`: el ledger mantiene estados, dependencias, prioridades y evidencia por ítem. Las decisiones permanecen en `docs/DECISIONS.md`; el historial archivado no se trata como instrucción vigente.
