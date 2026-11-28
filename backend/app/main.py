@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -39,7 +40,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     import asyncio
 
     logger.info("Starting %s (env=%s, debug=%s)", settings.APP_NAME, settings.ENVIRONMENT, settings.DEBUG)
-    background_tasks: set[asyncio.Task[object]] = set()
+    background_tasks: set[asyncio.Task[Any]] = set()
     if settings.ENVIRONMENT == "development":
         await init_db()
         logger.info("Development mode: ensured all tables exist")
