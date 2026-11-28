@@ -1165,3 +1165,27 @@ Los cambios de métricas globales (`tracks.json`, `catalog.ts`, contadores en do
 - **W5:** tutor y límites de coste/privacidad aún sin validación de extremo a extremo.
 - **W6:** rollback de efectos parciales del worker implementado + prueba añadida; NOT TESTED. Handlers placeholder siguen deliberadamente fail-closed.
 - **W7:** bloqueada por CI pre-runner, staging, backup/restore, performance, seguridad y aprobación del Owner.
+
+
+## 35. Dependencias #485/#486 — absorción exacta comprobada — 2026-11-28
+
+Se contrastaron todos los paths de ambos PR fuente contra el HEAD integrador consultado antes de esta sección (`22a1f4243f199b765154c2ed3146aca7c1a210dd`):
+
+| PR | Path | SHA blob en fuente | SHA blob en #488 | Resultado |
+|---|---|---|---|---|
+| #485 npm | `frontend/package.json` | `616c23f16e32f5585bbeb1206b5f245cd219c2f9` | `616c23f16e32f5585bbeb1206b5f245cd219c2f9` | IDÉNTICO |
+| #485 npm | `frontend/package-lock.json` | `3f464fa87c1471315d8606ceadb5c9a4b967583a` | `3f464fa87c1471315d8606ceadb5c9a4b967583a` | IDÉNTICO |
+| #486 Python | `backend/requirements.txt` | `b821e267ff581dea0f9d384921f059315b4a4669` | `b821e267ff581dea0f9d384921f059315b4a4669` | IDÉNTICO |
+
+El inventario de patches confirma que esos son los 3 paths modificados por los dos PR (dos de npm y uno de Python). No se copiaron ni regeneraron lockfiles. Las versiones quedan descritas en §34/PR #488; la absorción no equivale a instalación limpia, auditoría de supply chain o PASS de pruebas.
+
+**Disposición:** #485 y #486 se cierran **sin merge** como ABSORBIDOS/SUSTITUIDOS por #488, una vez añadida evidencia y comentario en cada PR. Sus ramas e historiales se conservan; no se eliminan commits.
+
+### Conteo actualizado de PR fuente
+
+- #461 cerrado sin merge tras equivalencia de 24/24 paths (véase §33).
+- #485 y #486 cerrados sin merge tras equivalencia de 3/3 paths (esta sección).
+- **13 PR fuente abiertos** fuera del integrador: #481, #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476.
+- PR #488 continúa siendo el único integrador abierto; no está fusionado ni desplegado.
+
+Las dependencias siguen siendo una puerta W1/W4 por ejecutar en entorno limpio: frontend `npm ci`, comprobación del lockfile, typecheck, oxlint, Vitest, build y suites E2E; backend instalación limpia de `requirements.txt`, Ruff/mypy, suite completa y PostgreSQL. Hasta disponer de ese resultado, el código queda integrado solo en la rama propuesta y no se autoriza release.
