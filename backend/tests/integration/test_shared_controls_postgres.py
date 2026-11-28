@@ -10,7 +10,7 @@ import asyncio
 import hashlib
 import os
 import uuid
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import delete, select
@@ -39,6 +39,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
     nonce = f"nonce-{uuid.uuid4().hex}"
     utc_day = datetime.now(UTC).date()
 
+    schema_ready = False
     try:
         async with engine_a.begin() as connection:
             await connection.run_sync(
@@ -47,6 +48,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
             await connection.run_sync(
                 lambda sync: LLMDailyBudget.__table__.create(sync, checkfirst=True)
             )
+        schema_ready = True
 
         nonce_claims = await asyncio.gather(
             store_a.claim_admin_nonce(environment, nonce),
@@ -99,13 +101,14 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
         assert await store_b.claim_admin_nonce(environment, expired_nonce, now=now)
 
     finally:
-        async with factory_a() as session:
-            await session.execute(
-                delete(AdminRequestNonce).where(AdminRequestNonce.environment == environment)
-            )
-            await session.execute(
-                delete(LLMDailyBudget).where(LLMDailyBudget.environment == environment)
-            )
-            await session.commit()
+        if schema_ready:
+            async with factory_a() as session:
+                await session.execute(
+                    delete(AdminRequestNonce).where(AdminRequestNonce.environment == environment)
+                )
+                await session.execute(
+                    delete(LLMDailyBudget).where(LLMDailyBudget.environment == environment)
+                )
+                await session.commit()
         await engine_b.dispose()
         await engine_a.dispose()
