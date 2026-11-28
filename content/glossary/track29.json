@@ -6,140 +6,160 @@
       "term_en": "Type checker",
       "definition_es": "Herramienta que analiza las anotaciones de tipo sin ejecutar el código y detecta errores, como una función que podría devolver None, que una suite con cobertura total puede dejar pasar.",
       "definition_en": "A tool that analyzes type annotations without running the code and flags errors, such as a function that might return None, which even a fully covered test suite can miss.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290101"
     },
     {
       "term_es": "Preparar-Actuar-Afirmar",
       "term_en": "Arrange-Act-Assert",
       "definition_es": "Estructura de una prueba en pasos: preparar el contexto, ejecutar la única acción que cambia el estado, comprobar el resultado y, al final, limpiar para no afectar a otras pruebas.",
       "definition_en": "A way to structure a test into steps: set up the context, perform the single state-changing action, check the resulting state, and finally clean up so other tests are not affected.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290102"
     },
     {
       "term_es": "Parametrización",
       "term_en": "Parametrization",
       "definition_es": "Técnica que ejecuta una misma función de prueba varias veces con distintos conjuntos de entradas y resultados esperados, de modo que cada caso se reporta por separado.",
       "definition_en": "A technique that runs the same test function several times with different sets of inputs and expected outputs, so each case is reported on its own.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290103"
     },
     {
       "term_es": "Estructura src",
       "term_en": "Src layout",
       "definition_es": "Organización del proyecto en la que el paquete principal vive dentro de un subdirectorio src en lugar de la raíz, lo que evita muchos problemas habituales y aporta varias ventajas.",
       "definition_en": "A project organization where the main package lives inside a src subdirectory instead of the root, which avoids many common pitfalls and brings several benefits.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290104"
     },
     {
       "term_es": "Introspección de aserciones",
       "term_en": "Assertion introspection",
       "definition_es": "Mecanismo por el que pytest reescribe las sentencias assert antes de ejecutarlas para que, al fallar, el mensaje muestre los valores intermedios de la expresión. Solo afecta a los módulos de prueba que descubre la recolección.",
       "definition_en": "The mechanism by which pytest rewrites assert statements before running them so that a failure message reveals the intermediate values of the expression. It only applies to test modules found by test collection.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290201"
     },
     {
       "term_es": "Fixture con yield",
       "term_en": "Yield fixture",
       "definition_es": "Fixture que entrega su objeto con yield en lugar de return, de modo que el código de limpieza escrito después del yield se ejecuta al terminar la prueba, en orden inverso al de preparación.",
       "definition_en": "A fixture that hands over its object with yield instead of return, so the cleanup code written after the yield runs once the test finishes, in the reverse of the setup order.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290202"
     },
     {
       "term_es": "Marca de prueba",
       "term_en": "Test mark",
       "definition_es": "Etiqueta de metadatos que se añade a una prueba con pytest.mark para saltarla, esperar que falle o seleccionarla desde la línea de comandos con la opción -m. Conviene registrar las marcas personalizadas para evitar advertencias.",
       "definition_en": "A metadata label attached to a test with pytest.mark to skip it, expect it to fail, or select it from the command line with the -m option. Custom marks should be registered to avoid warnings.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290203"
     },
     {
       "term_es": "Suite de pruebas",
       "term_en": "Test suite",
       "definition_es": "En unittest, agrupación de casos de prueba, de otras suites o de ambos, pensada para ejecutar juntas las pruebas que están relacionadas entre sí.",
       "definition_en": "In unittest, a grouping of test cases, other suites, or both, meant to run related tests together.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290204"
     },
     {
       "term_es": "Contexto de petición",
       "term_en": "Request context",
       "definition_es": "Objeto que permite enviar peticiones HTTP directamente al servidor desde el código de prueba, sin abrir una página. Sirve para probar la API, preparar el estado del servidor o validar postcondiciones.",
       "definition_en": "An object that lets test code send HTTP requests straight to the server without opening a page. It is used to test the API, set up server state, or check postconditions.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290301"
     },
     {
       "term_es": "Tiempo de espera",
       "term_en": "Timeout",
       "definition_es": "Parámetro que fija cuántos segundos puede esperar una operación bloqueante, como conectarse a un servidor, antes de abandonar. Si no se indica, se usa el valor global por defecto.",
       "definition_en": "A parameter that sets how many seconds a blocking operation, such as connecting to a server, may wait before giving up. If omitted, the global default applies.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290302"
     },
     {
       "term_es": "Esquema OpenAPI",
       "term_en": "OpenAPI schema",
       "definition_es": "Descripción abstracta de una API, con sus rutas y parámetros, que no es el código que la implementa. De ella se generan la documentación interactiva y el contrato que consumen clientes y pruebas.",
       "definition_en": "An abstract description of an API, covering its paths and parameters, that is not the code implementing it. Interactive documentation and the contract used by clients and tests are generated from it.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290303"
     },
     {
       "term_es": "Cursor",
       "term_en": "Cursor",
       "definition_es": "Objeto creado a partir de una conexión a la base de datos que se usa para ejecutar sentencias SQL y recuperar los resultados de las consultas.",
       "definition_en": "An object created from a database connection and used to run SQL statements and fetch the results of queries.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290304"
     },
     {
       "term_es": "Contexto de navegador",
       "term_en": "Browser context",
       "definition_es": "Entorno aislado equivalente a un perfil de navegador nuevo que Playwright crea para cada prueba. Así ninguna prueba hereda el estado de otra, aunque compartan el mismo navegador.",
       "definition_en": "An isolated environment, like a brand-new browser profile, that Playwright creates for each test. This keeps one test from inheriting another's state even when they share a browser.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290401"
     },
     {
       "term_es": "Auto-espera",
       "term_en": "Auto-waiting",
       "definition_es": "Mecanismo por el que la herramienta comprueba que el elemento esté listo (visible, estable, habilitado, entre otras comprobaciones) antes de actuar, y la acción falla con un error de tiempo de espera agotado si esas comprobaciones no se cumplen a tiempo.",
       "definition_en": "A mechanism where the tool runs actionability checks on the element (visible, stable, enabled, among others) before acting, and the action fails with a timeout error if those checks do not pass in time.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290402"
     },
     {
       "term_es": "Objeto de página",
       "term_en": "Page object",
       "definition_es": "Clase que representa una parte de la aplicación web y concentra sus selectores y operaciones en un solo lugar. Facilita escribir pruebas y reduce el mantenimiento cuando cambia la interfaz.",
       "definition_en": "A class that models one part of a web application and keeps its selectors and operations in a single place. It makes tests easier to write and cheaper to maintain when the UI changes.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290403"
     },
     {
       "term_es": "Captura de referencia",
       "term_en": "Reference screenshot",
       "definition_es": "Imagen guardada en la primera ejecución que sirve de base para comparar las siguientes. Si la interfaz cambia a propósito, se regenera con la opción --update-snapshots.",
       "definition_en": "An image saved on the first run that serves as the baseline for later comparisons. When the UI changes on purpose, it is regenerated with the --update-snapshots flag.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290404"
     },
     {
       "term_es": "Flujo de CI",
       "term_en": "CI workflow",
       "definition_es": "Archivo de configuración del proveedor de integración continua que define los pasos que se ejecutan solos en cada cambio: obtener el código, instalar dependencias, lanzar las pruebas y guardar el informe.",
       "definition_en": "A configuration file in a continuous integration provider that defines the steps run automatically on every change: fetch the code, install dependencies, run the tests and keep the report.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290501"
     },
     {
       "term_es": "Reporter de pruebas",
       "term_en": "Test reporter",
       "definition_es": "Componente del ejecutor de pruebas que decide cómo se muestran los resultados, por ejemplo línea a línea, de forma resumida o en un archivo JSON. Se pueden combinar varios y usar uno distinto en local y en CI.",
       "definition_en": "A component of the test runner that decides how results are presented, such as line by line, in a compact form or as a JSON file. Several can be combined, with a different one locally and on CI.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290502"
     },
     {
       "term_es": "Anatomía de una prueba",
       "term_en": "Test anatomy",
       "definition_es": "Descomposición de una prueba en cuatro pasos: preparar el contexto, ejecutar la acción que cambia el estado, comprobar el resultado y limpiar para no afectar a otras pruebas.",
       "definition_en": "The breakdown of a test into four steps: set up the context, perform the state-changing action, check the outcome and clean up so other tests are not affected.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290503"
     },
     {
       "term_es": "Proceso worker",
       "term_en": "Worker process",
       "definition_es": "Proceso independiente del sistema operativo que ejecuta pruebas a la vez que otros, cada uno con su propio navegador. Limitar su número controla la paralelización; con uno solo se desactiva.",
       "definition_en": "An independent operating system process that runs tests alongside others, each with its own browser. Limiting how many exist controls parallelism; a single one turns it off.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290504"
     },
     {
       "term_es": "Reloj inyectado",
