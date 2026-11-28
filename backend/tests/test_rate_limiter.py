@@ -122,3 +122,42 @@ async def test_redis_event_loop_closed_tambien_limita_en_memoria():
 
     resultados = [await limiter.is_allowed("login:9.9.9.9", 3, 60) for _ in range(5)]
     assert resultados == [True, True, True, False, False]
+
+def test_production_factory_uses_postgres_even_when_redis_url_is_empty(monkeypatch):
+    from app.core.config import settings
+    from app.core.rate_limiter import PostgresRateLimiter
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setattr(settings, "REDIS_URL", "")
+    assert isinstance(get_rate_limiter(redis_url=""), PostgresRateLimiter)
+
+
+@pytest.mark.asyncio
+async def test_postgres_rate_limiter_fails_closed_when_shared_store_is_unavailable(monkeypatch):
+    from app.core.rate_limiter import PostgresRateLimiter, RateLimitStoreUnavailable
+
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
+
+    monkeypatch.setattr("app.core.rate_limiter.consume_rate_limit_bucket", unavailable)
+    limiter = PostgresRateLimiter()
+    with pytest.raises(RateLimitStoreUnavailable):
+        await limiter.is_allowed("203.0.113.2:auth", limit=3, window_seconds=60)
+
+
+@pytest.mark.asyncio
+async def test_postgres_rate_limiter_calls_shared_atomic_store(monkeypatch):
+    from app.core.rate_limiter import PostgresRateLimiter
+
+    calls = []
+
+    async def consume(key, limit, window_seconds, *, cleanup=False):
+        calls.append((key, limit, window_seconds, cleanup))
+        return len(calls) <= limit
+
+    monkeypatch.setattr("app.core.rate_limiter.consume_rate_limit_bucket", consume)
+    limiter = PostgresRateLimiter()
+    assert await limiter.is_allowed("203.0.113.2:auth", 2, 60)
+    assert await limiter.is_allowed("203.0.113.2:auth", 2, 60)
+    assert calls[0][:3] == ("203.0.113.2:auth", 2, 60)
+    assert calls[0][3] is True
