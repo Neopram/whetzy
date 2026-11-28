@@ -100,7 +100,7 @@ describe('ReadinessScreen v2', () => {
     expect(segments[1].querySelector('[class*="fill"]')).toHaveStyle({ height: '100%' });
     // The visible marks still include every source, as requested by H.65.
     expect(document.body).toHaveTextContent('20 respuestas · 19 aciertos');
-    expect(screen.getByRole('img', { name: '20 respuestas · 19 aciertos · 7 más y recibe banda' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '20 respuestas · 19 aciertos · 7 respuestas de práctica más para obtener banda' })).toBeInTheDocument();
   });
 
   it('ordena por peso y elige como palanca el dominio con más peso × lo que falta', async () => {
