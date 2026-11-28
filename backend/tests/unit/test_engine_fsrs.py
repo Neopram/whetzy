@@ -265,3 +265,51 @@ class TestFSRS6Reference:
     def test_rejects_wrong_parameter_count(self) -> None:
         with pytest.raises(ValueError, match="21"):
             FSRSScheduler(params=FSRS6_DEFAULTS[:19])
+
+
+@pytest.mark.parametrize("grade", [0, -1, 5, True, 2.5])
+def test_review_rejects_invalid_grade(grade) -> None:
+    with pytest.raises(ValueError, match="grade must be an integer"):
+        FSRSScheduler().review(Card(), grade, NOW)
+
+
+@pytest.mark.parametrize("grade", [0, -1, 5, True, 2.5])
+def test_public_grade_calculations_reject_invalid_grade(grade) -> None:
+    scheduler = FSRSScheduler()
+    with pytest.raises(ValueError, match="grade must be an integer"):
+        scheduler.initial_stability(grade)
+    with pytest.raises(ValueError, match="grade must be an integer"):
+        scheduler.initial_difficulty(grade)
+    with pytest.raises(ValueError, match="grade must be an integer"):
+        scheduler.short_term_stability(2.0, grade)
+
+
+def test_empty_parameter_vector_is_not_silently_replaced_by_defaults() -> None:
+    with pytest.raises(ValueError, match="21"):
+        FSRSScheduler(params=[])
+
+
+def test_rejects_non_finite_fsrs_weights() -> None:
+    weights = list(FSRS6_DEFAULTS)
+    weights[3] = float("nan")
+    with pytest.raises(ValueError, match="finite"):
+        FSRSScheduler(params=weights)
+
+
+def test_rejects_zero_forgetting_curve_decay() -> None:
+    weights = list(FSRS6_DEFAULTS)
+    weights[20] = 0.0
+    with pytest.raises(ValueError, match="w20"):
+        FSRSScheduler(params=weights)
+
+
+@pytest.mark.parametrize("retention", [0.0, 1.0, -0.1, 1.1, float("nan")])
+def test_rejects_invalid_desired_retention(retention) -> None:
+    with pytest.raises(ValueError, match="desired_retention"):
+        FSRSScheduler(desired_retention=retention)
+
+
+@pytest.mark.parametrize("maximum_interval", [0, -1, 1.5, True])
+def test_rejects_invalid_maximum_interval(maximum_interval) -> None:
+    with pytest.raises(ValueError, match="maximum_interval"):
+        FSRSScheduler(maximum_interval=maximum_interval)
