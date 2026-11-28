@@ -10,7 +10,7 @@ describe('bandas de evidencia (ADR-60)', () => {
     expect(bandForSkill({ attempts: 20, p_known: 0.6, correct_count: 14 })).toBe('developing');
   });
 
-  it('«Fuerte» no contradice los aciertos que la tarjeta enseña (e2e, 2026-10-18)', () => {
+  it('falla cerrado cuando un payload antiguo no trae el contador de práctica', () => {\n    expect(bandForSkill({ attempts: 20, p_known: 0.99, correct_count: 20 })).toBe('insufficient');\n  });\n\n  it('«Fuerte» no contradice los aciertos que la tarjeta enseña (e2e, 2026-10-18)', () => {
     // Medido en local: 10 respuestas, 4 aciertos y p_known 0,971 — BKT pesa lo
     // último y tres aciertos seguidos tras fallos lo suben de ~0,23 a ~0,97.
     expect(bandForSkill({ attempts: 10, p_known: 0.971, correct_count: 4 })).toBe('developing');
