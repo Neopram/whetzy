@@ -431,3 +431,66 @@ async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(mon
     assert {r.outcome for r in llm_calls} == {"error", "budget_exhausted"}
     assert all("SECRETO" not in str(v) for rec in llm_calls for v in dataclasses.astuple(rec))
     assert "SECRETO" not in caplog.text
+
+
+
+class _SharedDailyCounter:
+    def __init__(self) -> None:
+        self.values: dict[str, int] = {}
+        self.expiries: dict[str, int] = {}
+
+    async def eval(self, script: str, numkeys: int, key: str, expires_at: int, limit: int):
+        assert numkeys == 1
+        count = self.values.get(key, 0) + 1
+        self.values[key] = count
+        self.expiries[key] = int(expires_at)
+        return 1 if count <= int(limit) else 0
+
+
+async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(monkeypatch, llm_calls):
+    """Dos instancias representan dos workers: el cupo de una se consume en común."""
+    from datetime import UTC, datetime, timedelta
+
+    import app.services.ai.provider as provider_module
+
+    store = _SharedDailyCounter()
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(provider_module, "get_shared_redis", lambda: store)
+    calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
+    first = _guarded(limit=1)
+    second = _guarded(limit=1)
+
+    _, provider1, _ = await first.complete_named("s", "u")
+    _, provider2, _ = await second.complete_named("s", "u")
+    await telemetry.flush()
+
+    assert provider1 == "groq"
+    assert provider2 == NullProvider.name
+    assert len(calls) == 1
+    (key, count), = list(store.values.items())
+    reset = datetime.combine(
+        datetime.now(UTC).date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC
+    )
+    assert key == f"whetzy:llm:daily_calls:{datetime.now(UTC).date().isoformat()}"
+    assert count == 2  # el intento que supera el límite también queda contabilizado
+    assert store.expiries[key] == int(reset.timestamp())
+
+
+async def test_si_redis_no_responde_el_presupuesto_llm_falla_cerrado(monkeypatch, llm_calls):
+    import app.services.ai.provider as provider_module
+
+    class _Unavailable:
+        async def eval(self, *args, **kwargs):
+            raise OSError("redis unavailable")
+
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(provider_module, "get_shared_redis", lambda: _Unavailable())
+    calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
+
+    _, used_provider, _ = await _guarded(limit=1).complete_named("s", "u")
+    await telemetry.flush()
+
+    assert used_provider == NullProvider.name
+    assert calls == []
+    assert len(llm_calls) == 1
+    assert llm_calls[0].outcome == "budget_exhausted"
