@@ -23,9 +23,9 @@ async function prepare(page: Page, lang: 'es' | 'en') {
   await page.route('**/api/v1/exams/certification/*/readiness', (r) => json(r, {
     track_id: 'track09', overall_p_known: 0.4,
     domains: [
-      { domain_id: 'd1', name_es: 'Fundamentos', name_en: 'Fundamentals', weight_pct: 40, p_known_mean: 0.3, skills_assessed: 4, skills_total: 8, ready: false, answers: 12, correct: 7 },
-      { domain_id: 'd2', name_es: 'Control de flujo', name_en: 'Control flow', weight_pct: 30, p_known_mean: 0.9, skills_assessed: 6, skills_total: 6, ready: true, answers: 30, correct: 28 },
-      { domain_id: 'd3', name_es: 'Funciones', name_en: 'Functions', weight_pct: 30, p_known_mean: 0.1, skills_assessed: 1, skills_total: 6, ready: false, answers: 3, correct: 1 },
+      { domain_id: 'd1', name_es: 'Fundamentos', name_en: 'Fundamentals', weight_pct: 40, p_known_mean: 0.3, skills_assessed: 4, skills_total: 8, ready: false, answers: 12, correct: 7, practice_answers: 12 },
+      { domain_id: 'd2', name_es: 'Control de flujo', name_en: 'Control flow', weight_pct: 30, p_known_mean: 0.9, skills_assessed: 6, skills_total: 6, ready: true, answers: 30, correct: 28, practice_answers: 30 },
+      { domain_id: 'd3', name_es: 'Funciones', name_en: 'Functions', weight_pct: 30, p_known_mean: 0.1, skills_assessed: 1, skills_total: 6, ready: false, answers: 3, correct: 1, practice_answers: 3 },
     ],
   }));
   await page.evaluate((l) => {
