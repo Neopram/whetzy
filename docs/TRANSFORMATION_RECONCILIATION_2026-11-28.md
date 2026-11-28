@@ -602,3 +602,20 @@ Comprobaciones adicionales:
 - En #476 se revisaron adversarialmente las 20 preguntas de sk300801 y sk300804; no se encontró error de clave ni ambigüedad factual. La lección corregida tiene 264 palabras ES y 259 EN.
 
 Los siete PR se cerraron **sin merge**, conservando ramas e historiales. El cierre certifica absorción/reconciliación de cambios, no ejecución de CI. No se fusionó master ni se desplegó producción.
+
+
+## 31. Bloqueo de licencia de track30 — NO-GO para promoción
+
+La revisión de integración de #481 aporta una objeción de licencia que no queda resuelta por la revisión factual realizada en #489:
+
+- #476 declara que las 12 lecciones y 120 preguntas de track30 citan Wikipedia bajo CC BY-SA 4.0.
+- Su informe indica que `les300601` contiene una paráfrasis muy cercana del artículo de Wikipedia.
+- La política de contenido vigente del proyecto no permite reutilizar contenido CC BY-SA sin autorización expresa del titular y sin resolver las obligaciones de atribución/compartición aplicables.
+
+La revisión adversaria de las 20 preguntas de sk300801/sk300804 no encontró errores factuales ni de clave, pero **no constituye autorización de derechos**. La lección tiene longitud válida, pero eso tampoco resuelve la licencia.
+
+**Decisión:** track30 queda **NO-GO para promoción, release o despliegue** hasta que:
+1. se obtenga y documente autorización/licencia compatible, o
+2. se reescriban las 12 lecciones y 120 preguntas desde fuentes con licencia compatible, conservando únicamente conocimiento factual no protegido y registrando las nuevas fuentes.
+
+Las versiones actuales se mantienen como evidencia histórica de trabajo y no deben considerarse contenido aprobado. El cierre sin merge de #476 solo certifica que el delta del PR ya estaba en master; no certifica que el contenido sea legalmente apto para el producto. No se toca master ni producción desde esta integración.
