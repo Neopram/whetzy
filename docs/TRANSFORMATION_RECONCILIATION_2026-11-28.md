@@ -672,6 +672,6 @@ La oleada deja la cola de PR reducida a un único integrador, pero no declara el
 - Inventario: 35 tracks, 224 módulos, 963 skills, 963 archivos JSON de lección, 1.554 términos de glosario; 963/963 skills con mapping válido, 0 asociaciones inválidas. La asociación de cada lección con skill y su calidad siguen pendientes de ejecución del auditor.
 - Conteo de preguntas: 14.141 es el último snapshot reportado; `CATALOG_QUESTIONS` está marcado para regeneración con `scripts/project_snapshot.py` antes del release.
 - Inventario documental: 267 Markdown clasificados (27 normativos, 101 referencias, 94 históricos, 39 legales, 6 obsoletos).
-- Último CI del HEAD anterior: run `46183446411`, asociado al HEAD `0eae92a3e30a39e195786f356de1e4ba3b55e6a9`, failure inmediato en los cuatro jobs, `steps=null`, sin runner asignado. No se ejecutó ninguna suite; no se declara PASS.
+- Último CI del HEAD anterior: último run observado `46183446411` (SHA `0eae92a3e30a39e195786f356de1e4ba3b55e6a9`), failure inmediato en los cuatro jobs, `steps=null`, sin runner asignado. No se ejecutó ninguna suite; no se declara PASS.
 - Track30 NO-GO por licencia CC BY-SA 4.0; requiere autorización o reescritura original.
 - No se fusionó master, no se desplegó producción, no se modificaron datos de alumnos ni WI.
