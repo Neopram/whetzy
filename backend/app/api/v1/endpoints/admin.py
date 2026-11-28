@@ -348,15 +348,16 @@ async def get_content_gaps(
     # 47.9: el recuento era un 0 fijo. Preguntas de práctica con enunciado en el
     # idioma pedido; el banco reservado del simulacro no cuenta (ADR-53 §4).
     text_col = Question.question_es if language == "es" else Question.question_en
-    counts = dict(
-        (
+    counts: dict[str, int] = {
+        row[0]: row[1]
+        for row in (
             await db.execute(
                 select(Question.skill_id, func.count(Question.id))
                 .where(Question.pool == "practica", func.length(text_col) > 0)
                 .group_by(Question.skill_id)
             )
         ).all()
-    )
+    }
 
     return {
         "language": language,
