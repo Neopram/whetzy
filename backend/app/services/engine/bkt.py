@@ -13,6 +13,7 @@ increases toward 1.0 as the student demonstrates knowledge.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 from .domain_thresholds import MASTERY_THRESHOLD
 
@@ -29,6 +30,19 @@ class SkillParams:
     # guessing took place, so P(G) plays no part in the posterior.
     p_dk_known: float = 0.05    # declares ignorance despite knowing (momentary doubt)
     p_dk_unknown: float = 0.80  # honestly declares ignorance when not knowing
+
+    def __post_init__(self) -> None:
+        for name in (
+            "p_l0",
+            "p_t",
+            "p_g",
+            "p_s",
+            "p_dk_known",
+            "p_dk_unknown",
+        ):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not math.isfinite(value) or not 0.0 <= value <= 1.0:
+                raise ValueError(f"{name} must be a finite probability between 0 and 1")
 
 
 @dataclass
@@ -61,6 +75,12 @@ class BKTModel:
         skill's own P(G).
         """
         params = self.get_params(state.skill_id)
+        if p_guess is not None and (
+            isinstance(p_guess, bool)
+            or not math.isfinite(p_guess)
+            or not 0.0 <= p_guess <= 1.0
+        ):
+            raise ValueError("p_guess must be a finite probability between 0 and 1")
         p_g = params.p_g if p_guess is None else p_guess
         p_l = state.p_known
 
