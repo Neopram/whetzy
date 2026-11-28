@@ -6,7 +6,8 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
+from app.core.config import settings
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, RateLimitCounter
 from app.services.shared_controls import SharedControlStore
 
 
@@ -106,3 +107,39 @@ async def test_rate_limit_bucket_stores_only_a_keyed_digest_and_cleans_old_windo
     assert count is None
     assert remaining is not None
     assert remaining != row.bucket_hash
+
+
+@pytest.mark.asyncio
+async def test_negative_llm_budget_is_rejected_not_treated_as_unlimited(store: SharedControlStore) -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        await store.take_daily_llm_budget("production", date(2026, 11, 28), limit=-1)
+
+    # Zero is the documented explicit opt-out; it must not create a counter.
+    assert await store.take_daily_llm_budget("production", date(2026, 11, 28), limit=0)
+    async with store._session_factory() as session:
+        calls = await session.scalar(select(LLMDailyBudget.calls))
+    assert calls is None
+
+
+@pytest.mark.asyncio
+async def test_nonce_store_rejects_empty_or_out_of_contract_nonce(store: SharedControlStore) -> None:
+    with pytest.raises(ValueError, match="16–128"):
+        await store.claim_admin_nonce("test", "short")
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_hashes_are_isolated_by_environment(
+    store: SharedControlStore, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    key = "198.51.100.55:auth"
+    monkeypatch.setattr(settings, "ENVIRONMENT", "staging")
+    assert await store.consume_rate_limit_bucket(key, limit=1, window_seconds=60, now=now)
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    assert await store.consume_rate_limit_bucket(key, limit=1, window_seconds=60, now=now)
+
+    async with store._session_factory() as session:
+        hashes = (
+            await session.scalars(select(RateLimitCounter.bucket_hash))
+        ).all()
+    assert len(set(hashes)) == 2
