@@ -143,3 +143,27 @@ async def test_rate_limit_hashes_are_isolated_by_environment(
             await session.scalars(select(RateLimitCounter.bucket_hash))
         ).all()
     assert len(set(hashes)) == 2
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_window_start_supports_dates_after_2038(store: SharedControlStore) -> None:
+    # Unix epoch seconds exceed signed 32-bit range in 2038. Keep the
+    # bucket key representable for long-lived installations.
+    future = datetime(2040, 1, 1, 0, 0, tzinfo=UTC)
+    window_start = int(future.timestamp()) // 60 * 60
+    assert window_start > 2**31 - 1
+
+    assert await store.consume_rate_limit_bucket(
+        "203.0.113.20:future",
+        limit=1,
+        window_seconds=60,
+        now=future,
+    )
+
+    async with store._session_factory() as session:
+        stored = await session.scalar(
+            select(RateLimitCounter.window_start).where(
+                RateLimitCounter.window_start == window_start
+            )
+        )
+    assert stored == window_start
