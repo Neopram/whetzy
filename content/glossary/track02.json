@@ -7,7 +7,8 @@
       "term_en": "Decorator",
       "definition_es": "Función que recibe otra función (o clase) y devuelve una versión modificada, aplicada con la sintaxis `@deco`. `@deco` envuelve; `@deco()` primero llama a la fábrica de decoradores y aplica lo que retorna.",
       "definition_en": "A callable that takes another function (or class) and returns a modified version, applied with the `@deco` syntax. `@deco` wraps directly; `@deco()` first calls the decorator factory and applies whatever it returns.",
-      "source": "PEP 318 — Decorators for Functions and Methods; Fluent Python 2e, ch. 9"
+      "source": "PEP 318 — Decorators for Functions and Methods; Fluent Python 2e, ch. 9",
+      "skill_id": "sk020302"
     },
     {
       "id": "gl02_02",
@@ -15,7 +16,8 @@
       "term_en": "Closure",
       "definition_es": "Función anidada que recuerda variables del ámbito que la encierra aunque este ya haya terminado. En bucles cuidado con el «late binding»: la variable se lee al invocar, no al definir.",
       "definition_en": "A nested function that remembers variables from its enclosing scope even after that scope has finished. In loops beware \"late binding\": the variable is read when called, not when defined.",
-      "source": "CPython docs 3.13 — Glossary (\"closure\"); Fluent Python 2e, ch. 9"
+      "source": "CPython docs 3.13 — Glossary (\"closure\"); Fluent Python 2e, ch. 9",
+      "skill_id": "sk020301"
     },
     {
       "id": "gl02_03",
@@ -23,7 +25,8 @@
       "term_en": "MRO (Method Resolution Order)",
       "definition_es": "Orden lineal en que Python busca un atributo en una jerarquía de herencia, calculado con el algoritmo C3. `super()` sigue el MRO, no la clase padre directa, lo que hace cooperativa la herencia múltiple.",
       "definition_en": "The linear order in which Python looks up an attribute across an inheritance hierarchy, computed with the C3 algorithm. `super()` follows the MRO rather than the direct parent, making multiple inheritance cooperative.",
-      "source": "CPython docs 3.13 — The Python Standard Library § type.__mro__; \"The Python 2.3 MRO\""
+      "source": "CPython docs 3.13 — The Python Standard Library § type.__mro__; \"The Python 2.3 MRO\"",
+      "skill_id": "sk020101"
     },
     {
       "id": "gl02_04",
@@ -31,7 +34,8 @@
       "term_en": "Iterator",
       "definition_es": "Objeto que entrega elementos uno a uno con `__next__()` y se agota una sola vez. Un iterador es también iterable porque tiene `__iter__()`. Todo iterador implementa el protocolo de iteración.",
       "definition_en": "An object that yields items one by one via `__next__()` and is exhausted exactly once. An iterator is also iterable because it has `__iter__()`. Every iterator implements the iteration protocol.",
-      "source": "CPython docs 3.13 — Glossary (\"iterator\", \"iterable\")"
+      "source": "CPython docs 3.13 — Glossary (\"iterator\", \"iterable\")",
+      "skill_id": "sk020601"
     },
     {
       "id": "gl02_05",
@@ -47,7 +51,8 @@
       "term_en": "__hash__ protocol",
       "definition_es": "Si dos objetos son iguales deben tener el mismo hash. Definir `__eq__` sin `__hash__` vuelve la clase no hasheable (no usable en sets ni claves de dict), salvo que se redefina `__hash__`.",
       "definition_en": "If two objects are equal they must have the same hash. Defining `__eq__` without `__hash__` makes the class unhashable (not usable in sets or as dict keys) unless `__hash__` is redefined.",
-      "source": "CPython docs 3.13 — Data model § object.__hash__"
+      "source": "CPython docs 3.13 — Data model § object.__hash__",
+      "skill_id": "sk020104"
     },
     {
       "id": "gl02_07",
@@ -55,7 +60,8 @@
       "term_en": "Context manager",
       "definition_es": "Objeto que implementa `__enter__`/`__exit__` para gestionar recursos con `with`, garantizando la liberación aunque haya excepciones. `contextlib.contextmanager` lo crea desde un generador.",
       "definition_en": "An object implementing `__enter__`/`__exit__` to manage resources with `with`, guaranteeing release even on exceptions. `contextlib.contextmanager` builds one from a generator.",
-      "source": "PEP 343 — The \"with\" Statement; CPython docs 3.13 — contextlib"
+      "source": "PEP 343 — The \"with\" Statement; CPython docs 3.13 — contextlib",
+      "skill_id": "sk020702"
     },
     {
       "id": "gl02_08",
@@ -63,7 +69,8 @@
       "term_en": "Higher-order functions",
       "definition_es": "Funciones puras que reciben o retornan otras funciones. `map` transforma, `filter` selecciona y `functools.reduce` acumula; en Python la comprensión equivalente suele preferirse por legibilidad.",
       "definition_en": "Pure functions that take or return other functions. `map` transforms, `filter` selects and `functools.reduce` accumulates; in Python the equivalent comprehension is usually preferred for readability.",
-      "source": "CPython docs 3.13 — Functional Programming HOWTO; PEP 8"
+      "source": "CPython docs 3.13 — Functional Programming HOWTO; PEP 8",
+      "skill_id": "sk020203"
     },
     {
       "id": "gl02_09",
@@ -71,7 +78,8 @@
       "term_en": "Fixture (pytest)",
       "definition_es": "Función marcada con `@pytest.fixture` que prepara y (opcionalmente vía `yield`) limpia el estado o las dependencias que un test necesita. Se inyecta por nombre de parámetro y tiene ámbito configurable.",
       "definition_en": "A function marked with `@pytest.fixture` that sets up and (optionally via `yield`) tears down the state or dependencies a test needs. It is injected by parameter name and has a configurable scope.",
-      "source": "pytest documentation — Fixtures reference"
+      "source": "pytest documentation — Fixtures reference",
+      "skill_id": "sk020502"
     },
     {
       "id": "gl02_10",
@@ -79,7 +87,8 @@
       "term_en": "Mock",
       "definition_es": "Objeto de prueba que sustituye una dependencia y registra cómo se le llama. `unittest.mock.Mock` acepta cualquier atributo silenciosamente; `autospec`/`spec` evita falsos verdes por firmas incorrectas.",
       "definition_en": "A test double that replaces a dependency and records how it is called. `unittest.mock.Mock` accepts any attribute silently; `autospec`/`spec` prevents false passes caused by wrong signatures.",
-      "source": "CPython docs 3.13 — unittest.mock"
+      "source": "CPython docs 3.13 — unittest.mock",
+      "skill_id": "sk020503"
     },
     {
       "id": "gl02_11",
@@ -87,7 +96,8 @@
       "term_en": "Property",
       "definition_es": "Descriptor que convierte un método en un atributo accesible mediante `@property`, opcionalmente con `@setter` y `@deleter`. Permite lógica de validación sin exposición de variables privadas.",
       "definition_en": "A descriptor that exposes a method as an attribute via `@property`, optionally with `@setter` and `@deleter`. Allows validation logic without exposing private variables.",
-      "source": "CPython docs 3.13 — Data model § Implementing Descriptors; Fluent Python 2e, ch. 22"
+      "source": "CPython docs 3.13 — Data model § Implementing Descriptors; Fluent Python 2e, ch. 22",
+      "skill_id": "sk020103"
     },
     {
       "id": "gl02_12",
@@ -95,7 +105,8 @@
       "term_en": "Abstract base class",
       "definition_es": "Clase que hereda de `abc.ABC` y marca métodos con `@abstractmethod` para forzar su implementación en subclases. Impide instanciación directa y define contratos.",
       "definition_en": "A class inheriting from `abc.ABC` that marks methods with `@abstractmethod` to enforce implementation in subclasses. Prevents direct instantiation and defines contracts.",
-      "source": "CPython docs 3.13 — abc module; PEP 3119"
+      "source": "CPython docs 3.13 — abc module; PEP 3119",
+      "skill_id": "sk020105"
     },
     {
       "id": "gl02_13",
@@ -151,7 +162,8 @@
       "term_en": "__repr__ protocol",
       "definition_es": "Método especial que retorna una representación textual de un objeto para debugging, idealmente evaluable con `eval()`. Debe ser inequívoco y útil; es lo que `repr()` y el intérprete muestran.",
       "definition_en": "Special method that returns a textual representation of an object for debugging, ideally evaluable with `eval()`. Must be unambiguous and helpful; it is what `repr()` and the interpreter display.",
-      "source": "CPython docs 3.13 — Data model § object.__repr__; Fluent Python 2e, ch. 1"
+      "source": "CPython docs 3.13 — Data model § object.__repr__; Fluent Python 2e, ch. 1",
+      "skill_id": "sk020104"
     },
     {
       "id": "gl02_20",
@@ -159,7 +171,8 @@
       "term_en": "__str__ protocol",
       "definition_es": "Método especial que retorna una representación legible de un objeto para el usuario final. Si no existe Python usa `__repr__` como fallback. Se invoca con `str()` y `print()`.",
       "definition_en": "Special method that returns a readable representation of an object for the end user. Python falls back to `__repr__` if it is not defined. Invoked with `str()` and `print()`.",
-      "source": "CPython docs 3.13 — Data model § object.__str__; Fluent Python 2e, ch. 1"
+      "source": "CPython docs 3.13 — Data model § object.__str__; Fluent Python 2e, ch. 1",
+      "skill_id": "sk020104"
     },
     {
       "id": "gl02_21",
@@ -167,7 +180,8 @@
       "term_en": "Coroutine",
       "definition_es": "Función que puede suspender su ejecución y ceder control, reanudándose después. En Python `async def` define corrutinas; `await` las ejecuta y suspende. Base del I/O asincrónico.",
       "definition_en": "A function that can suspend execution and yield control, resuming later. In Python `async def` defines coroutines; `await` executes and suspends them. Foundation of async I/O.",
-      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — asyncio"
+      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — asyncio",
+      "skill_id": "sk020603"
     },
     {
       "id": "gl02_22",
@@ -175,7 +189,8 @@
       "term_en": "Async coroutine",
       "definition_es": "Función definida con `async def` que retorna un objeto corrutina. No se ejecuta inmediatamente; requiere `await` o un event loop como `asyncio.run()` para iniciarse.",
       "definition_en": "A function defined with `async def` that returns a coroutine object. It does not run immediately; it requires `await` or an event loop like `asyncio.run()` to start.",
-      "source": "PEP 492; CPython docs 3.13 — asyncio — Asynchronous I/O"
+      "source": "PEP 492; CPython docs 3.13 — asyncio — Asynchronous I/O",
+      "skill_id": "sk020603"
     },
     {
       "id": "gl02_23",
@@ -207,7 +222,8 @@
       "term_en": "functools.lru_cache",
       "definition_es": "Decorador que cachea los últimos N resultados de una función pura. Mejora rendimiento en cálculos repetidos; `@lru_cache(maxsize=128)` es típico. En Python 3.9+ usa `@cache` para tamaño ilimitado.",
       "definition_en": "A decorator that caches the last N results of a pure function. Improves performance on repeated calls; `@lru_cache(maxsize=128)` is typical. In Python 3.9+ use `@cache` for unlimited size.",
-      "source": "CPython docs 3.13 — functools.lru_cache"
+      "source": "CPython docs 3.13 — functools.lru_cache",
+      "skill_id": "sk020204"
     },
     {
       "id": "gl02_27",
@@ -215,7 +231,8 @@
       "term_en": "functools.partial",
       "definition_es": "Retorna una función parcialmente aplicada fijando algunos argumentos. Útil para adaptar firmas de funciones sin crear una lambda. `partial(func, arg1)` devuelve una nueva función.",
       "definition_en": "Returns a partially applied function with some arguments fixed. Useful for adapting function signatures without a lambda. `partial(func, arg1)` returns a new function.",
-      "source": "CPython docs 3.13 — functools.partial"
+      "source": "CPython docs 3.13 — functools.partial",
+      "skill_id": "sk020204"
     },
     {
       "id": "gl02_28",
@@ -223,7 +240,8 @@
       "term_en": "itertools",
       "definition_es": "Módulo de funciones que retornan iteradores perezosos para composición eficiente. `chain`, `islice`, `product`, `combinations` evitan crear listas intermedias y son ideales para data streams.",
       "definition_en": "A module of functions that return lazy iterators for efficient composition. `chain`, `islice`, `product`, `combinations` avoid creating intermediate lists and are ideal for data streams.",
-      "source": "CPython docs 3.13 — itertools"
+      "source": "CPython docs 3.13 — itertools",
+      "skill_id": "sk020602"
     },
     {
       "id": "gl02_29",
@@ -255,7 +273,8 @@
       "term_en": "dataclasses",
       "definition_es": "Módulo que genera automáticamente `__init__`, `__repr__`, `__eq__` desde anotaciones de tipo. `@dataclass` simplifica la creación de clases de datos. Con `frozen=True` son inmutables.",
       "definition_en": "A module that auto-generates `__init__`, `__repr__`, `__eq__` from type annotations. `@dataclass` simplifies data class creation. With `frozen=True` they are immutable.",
-      "source": "CPython docs 3.13 — dataclasses module; PEP 557"
+      "source": "CPython docs 3.13 — dataclasses module; PEP 557",
+      "skill_id": "sk020106"
     },
     {
       "id": "gl02_33",
@@ -279,7 +298,8 @@
       "term_en": "logging",
       "definition_es": "Módulo para grabar mensajes de debug, info, warning, error, critical. Mejor que `print()` en producción; soporta niveles, handlers, formatters. Configura con `logging.basicConfig()`.",
       "definition_en": "A module for recording debug, info, warning, error, critical messages. Better than `print()` in production; supports levels, handlers, formatters. Configure with `logging.basicConfig()`.",
-      "source": "CPython docs 3.13 — logging module"
+      "source": "CPython docs 3.13 — logging module",
+      "skill_id": "sk020703"
     },
     {
       "id": "gl02_36",
@@ -287,7 +307,8 @@
       "term_en": "re (regular expressions)",
       "definition_es": "Módulo para búsqueda y substitución de patrones de texto. `re.search()`, `re.findall()`, `re.sub()` son funciones clave. Compila con `re.compile()` para eficiencia en bucles.",
       "definition_en": "A module for text pattern matching and substitution. `re.search()`, `re.findall()`, `re.sub()` are key functions. Compile with `re.compile()` for efficiency in loops.",
-      "source": "CPython docs 3.13 — re module"
+      "source": "CPython docs 3.13 — re module",
+      "skill_id": "sk020701"
     },
     {
       "id": "gl02_37",
@@ -295,7 +316,8 @@
       "term_en": "json",
       "definition_es": "Módulo para serializar y deserializar JSON. `json.dumps()` convierte objetos Python a string; `json.loads()` lo invierte. Soporta parámetros como `indent` para formato legible.",
       "definition_en": "A module for serializing and deserializing JSON. `json.dumps()` converts Python objects to string; `json.loads()` reverses it. Supports parameters like `indent` for readable output.",
-      "source": "CPython docs 3.13 — json module"
+      "source": "CPython docs 3.13 — json module",
+      "skill_id": "sk020401"
     },
     {
       "id": "gl02_38",
@@ -303,7 +325,8 @@
       "term_en": "pickle",
       "definition_es": "Módulo para serializar objetos Python arbitrarios a bytes. Solo usa pickle en datos confiables; nunca en entrada de usuarios por riesgo de ejecución de código arbitrario.",
       "definition_en": "A module for serializing arbitrary Python objects to bytes. Only use pickle on trusted data; never on user input due to arbitrary code execution risk.",
-      "source": "CPython docs 3.13 — pickle module; PEP 574"
+      "source": "CPython docs 3.13 — pickle module; PEP 574",
+      "skill_id": "sk020401"
     },
     {
       "id": "gl02_39",
@@ -359,7 +382,8 @@
       "term_en": "Enumeration (Enum)",
       "definition_es": "Conjunto cerrado de nombres simbólicos ligados a valores únicos, definido como una clase que hereda de Enum. Cada nombre es un miembro con los atributos name y value.",
       "definition_en": "A closed set of symbolic names bound to unique values, defined as a class that inherits from Enum. Each name is a member with the attributes name and value.",
-      "source": "Python Docs — https://docs.python.org/3/howto/enum.html"
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "skill_id": "sk020107"
     },
     {
       "id": "gl02_46",
@@ -367,7 +391,8 @@
       "term_en": "test case (TestCase)",
       "definition_es": "Unidad individual de prueba en unittest: una subclase de TestCase cuyos métodos test* comprueban una respuesta concreta ante unas entradas dadas. Cada método se ejecuta con su propia instancia y el ejecutor recoge el resultado.",
       "definition_en": "The individual unit of testing in unittest: a TestCase subclass whose test* methods check a specific response to given inputs. Each method runs on its own instance and the runner collects the outcome.",
-      "source": "Python Docs — https://docs.python.org/3/library/unittest.html"
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "skill_id": "sk020506"
     },
     {
       "id": "gl02_47",
@@ -375,7 +400,8 @@
       "term_en": "doctest",
       "definition_es": "Módulo de la biblioteca estándar que busca en docstrings y archivos de texto los ejemplos con forma de sesión interactiva (`>>>`), los ejecuta y comprueba que la salida coincide con la escrita.",
       "definition_en": "Standard library module that searches docstrings and text files for examples shaped like an interactive session (`>>>`), runs them and checks that the output matches what is written.",
-      "source": "Python Docs — https://docs.python.org/3/library/doctest.html"
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "skill_id": "sk020507"
     },
     {
       "id": "gl02_48",
@@ -391,7 +417,8 @@
       "term_en": "Context manager",
       "definition_es": "Objeto que se usa con `with` para preparar un recurso al entrar y liberarlo al salir, incluso si el bloque falla. Con `contextlib.contextmanager` se crea a partir de una función generadora con un único `yield`.",
       "definition_en": "An object used with `with` to set up a resource on entry and release it on exit, even if the block fails. With `contextlib.contextmanager` it is built from a generator function with a single `yield`.",
-      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html"
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "skill_id": "sk020702"
     },
     {
       "id": "gl02_50",
@@ -407,7 +434,98 @@
       "term_en": "Glob pattern",
       "definition_es": "Texto con comodines como *, ? y [ ] que describe un conjunto de nombres de archivo o de ruta. Python lo expande con el módulo glob o con los métodos glob y rglob de pathlib.",
       "definition_en": "A piece of text with wildcards such as *, ? and [ ] that describes a set of file or path names. Python expands it with the glob module or with the glob and rglob methods of pathlib.",
-      "source": "Python Docs — https://docs.python.org/3/library/glob.html"
+      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
+      "skill_id": "sk020704"
+    },
+    {
+      "id": "gl02_52",
+      "track_id": "track02",
+      "skill_id": "sk020102",
+      "term_es": "Polimorfismo",
+      "term_en": "Polymorphism",
+      "definition_es": "Principio por el que objetos de tipos distintos pueden responder a una misma operación mediante interfaces compatibles. Permite escribir código que depende del comportamiento esperado y no de la clase concreta.",
+      "definition_en": "Principle whereby objects of different types can respond to the same operation through compatible interfaces. It enables code to depend on expected behavior rather than a concrete class.",
+      "source": "Python documentation — https://docs.python.org/3/tutorial/classes.html"
+    },
+    {
+      "id": "gl02_53",
+      "track_id": "track02",
+      "skill_id": "sk020201",
+      "term_es": "map, filter y reduce",
+      "term_en": "map, filter, and reduce",
+      "definition_es": "Funciones de orden superior que transforman elementos, seleccionan los que cumplen una condición o combinan una secuencia en un resultado. En Python, map y filter producen iteradores; reduce se encuentra en functools.",
+      "definition_en": "Higher-order functions that transform elements, select those matching a condition, or combine a sequence into one result. In Python, map and filter produce iterators; reduce is available in functools.",
+      "source": "Python documentation — https://docs.python.org/3/library/functions.html"
+    },
+    {
+      "id": "gl02_54",
+      "track_id": "track02",
+      "skill_id": "sk020202",
+      "term_es": "Función pura e inmutabilidad",
+      "term_en": "Pure function and immutability",
+      "definition_es": "Una función pura devuelve el mismo resultado para las mismas entradas y no produce efectos secundarios observables. La inmutabilidad evita modificar estructuras compartidas, facilitando razonamiento, pruebas y concurrencia.",
+      "definition_en": "A pure function returns the same result for the same inputs and has no observable side effects. Immutability avoids modifying shared structures, making reasoning, testing, and concurrency easier.",
+      "source": "Python documentation — https://docs.python.org/3/reference/datamodel.html"
+    },
+    {
+      "id": "gl02_55",
+      "track_id": "track02",
+      "skill_id": "sk020303",
+      "term_es": "Decorador con argumentos",
+      "term_en": "Decorator with arguments",
+      "definition_es": "Decorador que recibe configuración y devuelve otro decorador, que a su vez envuelve la función objetivo. La fábrica de decoradores separa los parámetros de configuración del comportamiento aplicado a la función.",
+      "definition_en": "Decorator that receives configuration and returns another decorator, which then wraps the target function. The decorator factory separates configuration parameters from the behavior applied to the function.",
+      "source": "Python documentation — https://docs.python.org/3/glossary.html#term-decorator"
+    },
+    {
+      "id": "gl02_56",
+      "track_id": "track02",
+      "skill_id": "sk020304",
+      "term_es": "Decorador de clase",
+      "term_en": "Class decorator",
+      "definition_es": "Función que recibe una clase y devuelve una clase modificada o un reemplazo compatible. Se aplica al definir la clase y puede añadir comportamiento, registrar metadatos o envolver su construcción.",
+      "definition_en": "Function that receives a class and returns a modified class or a compatible replacement. It is applied when the class is defined and can add behavior, register metadata, or wrap construction.",
+      "source": "Python documentation — https://docs.python.org/3/reference/compound_stmts.html#class-definitions"
+    },
+    {
+      "id": "gl02_57",
+      "track_id": "track02",
+      "skill_id": "sk020402",
+      "term_es": "Lectura y escritura CSV/Excel",
+      "term_en": "CSV and Excel I/O",
+      "definition_es": "Intercambio de datos tabulares con formatos CSV y hojas de cálculo. CSV representa filas y campos como texto; Excel añade hojas, tipos y formato. La biblioteca elegida debe ajustarse al formato y a las dependencias del proyecto.",
+      "definition_en": "Tabular data exchange using CSV files and spreadsheets. CSV represents rows and fields as text; Excel adds worksheets, types, and formatting. The chosen library should fit the format and the project's dependencies.",
+      "source": "Python documentation — https://docs.python.org/3/library/csv.html"
+    },
+    {
+      "id": "gl02_58",
+      "track_id": "track02",
+      "skill_id": "sk020403",
+      "term_es": "Archivo binario",
+      "term_en": "Binary file",
+      "definition_es": "Archivo leído o escrito como bytes en lugar de texto decodificado. Los modos binarios evitan conversiones de codificación y son necesarios para imágenes, archivos comprimidos y formatos estructurados.",
+      "definition_en": "File read or written as bytes rather than decoded text. Binary modes avoid text encoding conversions and are needed for images, compressed files, and structured binary formats.",
+      "source": "Python documentation — https://docs.python.org/3/library/functions.html#open"
+    },
+    {
+      "id": "gl02_59",
+      "track_id": "track02",
+      "skill_id": "sk020504",
+      "term_es": "Parametrización de pruebas",
+      "term_en": "Test parametrization",
+      "definition_es": "Técnica que ejecuta la misma prueba con varios conjuntos de entradas y resultados esperados. Reduce duplicación y permite comprobar sistemáticamente casos límite y combinaciones.",
+      "definition_en": "Technique that runs the same test with multiple sets of inputs and expected results. It reduces duplication and supports systematic checks of edge cases and combinations.",
+      "source": "pytest documentation — https://docs.pytest.org/en/stable/how-to/parametrize.html"
+    },
+    {
+      "id": "gl02_60",
+      "track_id": "track02",
+      "skill_id": "sk020505",
+      "term_es": "Desarrollo guiado por pruebas (TDD)",
+      "term_en": "Test-driven development (TDD)",
+      "definition_es": "Ciclo de desarrollo en el que primero se escribe una prueba que falla, después se implementa el cambio mínimo para hacerla pasar y finalmente se refactoriza manteniendo la suite en verde.",
+      "definition_en": "Development cycle in which a failing test is written first, the smallest change needed to make it pass is implemented, and the code is then refactored while keeping the suite green.",
+      "source": "Martin Fowler — Test-Driven Development: https://martinfowler.com/bliki/TestDrivenDevelopment.html"
     }
   ]
 }
