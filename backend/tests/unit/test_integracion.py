@@ -267,6 +267,9 @@ class TestPuertas:
             assert url is None and motivo
         url, motivo = puertas._url_pg_local("postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium")
         assert motivo is None and url == "postgresql+asyncpg://neurium:neurium_dev@localhost:5433/integrar_cargador"
+        names = {puertas._nombre_db_desechable() for _ in range(20)}
+        assert len(names) == 20
+        assert all(name.startswith("integrar_cargador_") and name.replace("_", "").isalnum() for name in names)
         for con_query in ("postgresql://localhost/x?host=evil.com", "postgresql://localhost/x#a"):
             assert puertas._url_pg_local(con_query)[0] is None
         assert puertas._url_pg_local("postgresql://127.0.0.1/x")[0] == "postgresql+asyncpg://127.0.0.1/integrar_cargador"

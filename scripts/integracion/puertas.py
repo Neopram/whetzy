@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -82,6 +83,11 @@ _PG_HOSTS_LOCALES = {"localhost", "127.0.0.1", "::1"}
 _PG_BASE = "integrar_cargador"
 
 
+def _nombre_db_desechable() -> str:
+    """Nombre único y SQL-safe: jamás se reutiliza ni se borra una DB local del usuario."""
+    return f"{_PG_BASE}_{os.getpid()}_{uuid.uuid4().hex[:12]}"
+
+
 def _url_pg_local(url: str | None) -> tuple[str | None, str | None]:
     """(url de la base desechable, motivo para no ejecutar). Solo Postgres local: nunca producción."""
     if not url:
@@ -113,33 +119,73 @@ def _cargador_postgres(py: str) -> Callable[[Path], tuple[bool, str]]:
         if motivo or url is None:
             return False, motivo or "sin URL"
         admin = os.environ[_PG_ENV].replace("postgresql+asyncpg://", "postgresql://", 1)
+        db_name = _nombre_db_desechable()
+        # Cada ejecución usa un nombre único: nunca borra una base de desarrollo preexistente.
+        url = re.sub(r"/[^/]+$", f"/{db_name}", url)
         crear = (
-            "import asyncio, asyncpg, sys\n"
+            "import asyncio, asyncpg, re, sys\n"
             "async def m():\n"
+            "    name = sys.argv[2]\n"
+            "    if not re.fullmatch(r'integrar_cargador_[0-9]+_[a-f0-9]{12}', name):\n"
+            "        raise ValueError('unsafe disposable database name')\n"
             "    c = await asyncpg.connect(sys.argv[1])\n"
-            f"    await c.execute('DROP DATABASE IF EXISTS {_PG_BASE} WITH (FORCE)')\n"
-            f"    await c.execute('CREATE DATABASE {_PG_BASE}')\n"
+            "    await c.execute(f'CREATE DATABASE \"{name}\"')\n"
+            "    await c.close()\n"
+            "asyncio.run(m())\n"
+        )
+        limpiar = (
+            "import asyncio, asyncpg, re, sys\n"
+            "async def m():\n"
+            "    name = sys.argv[2]\n"
+            "    if not re.fullmatch(r'integrar_cargador_[0-9]+_[a-f0-9]{12}', name):\n"
+            "        raise ValueError('unsafe disposable database name')\n"
+            "    c = await asyncpg.connect(sys.argv[1])\n"
+            "    await c.execute(f'DROP DATABASE IF EXISTS \"{name}\" WITH (FORCE)')\n"
             "    await c.close()\n"
             "asyncio.run(m())\n"
         )
         env = {**os.environ, "PYTHONPATH": ".", "DATABASE_URL": url}
-        pasos = [([py, "-c", crear, admin], "crear la base"),
+        pasos = [([py, "-c", crear, admin, db_name], "crear la base"),
                  ([py, "-m", "alembic", "upgrade", "head"], "alembic upgrade head"),
                  ([py, "-m", "app.services.content_loader"], "content_loader")]
-        for argv, nombre in pasos:
-            s = subprocess.run(
-                argv, cwd=root / "backend", env=env, capture_output=True, text=True,
-                timeout=1800, check=False,
-            )
-            if s.returncode != 0:
-                lineas = [l.strip() for l in (s.stdout + s.stderr).splitlines() if l.strip()]
-                errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
-                return False, f"{nombre} falló: {(errores or lineas or ['sin salida'])[-1][:300]}"
-        resumen = [l for l in s.stdout.splitlines() if l.startswith("Content loaded")]
-        cargadas = re.search(r"'questions': (\d+)", resumen[-1]) if resumen else None
-        if not cargadas or int(cargadas[1]) == 0:
-            return False, "content_loader terminó sin cargar preguntas (0 o sin línea «Content loaded»)"
-        return True, resumen[-1]
+        fallo = None
+        resumen_final = ""
+        try:
+            for argv, nombre in pasos:
+                try:
+                    s = subprocess.run(
+                        argv, cwd=root / "backend", env=env, capture_output=True, text=True,
+                        timeout=1800, check=False,
+                    )
+                except subprocess.TimeoutExpired:
+                    fallo = f"{nombre} excedió el límite de 1800 segundos"
+                    break
+                if s.returncode != 0:
+                    lineas = [l.strip() for l in (s.stdout + s.stderr).splitlines() if l.strip()]
+                    errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
+                    fallo = f"{nombre} falló: {(errores or lineas or ['sin salida'])[-1][:300]}"
+                    break
+            if fallo is None:
+                resumen = [l for l in s.stdout.splitlines() if l.startswith("Content loaded")]
+                cargadas = re.search(r"'questions': (\d+)", resumen[-1]) if resumen else None
+                if not cargadas or int(cargadas[1]) == 0:
+                    fallo = "content_loader terminó sin cargar preguntas (0 o sin línea «Content loaded»)"
+                else:
+                    resumen_final = resumen[-1]
+        finally:
+            try:
+                cleanup = subprocess.run(
+                    [py, "-c", limpiar, admin, db_name], cwd=root / "backend",
+                    capture_output=True, text=True, timeout=60, check=False,
+                )
+            except (subprocess.TimeoutExpired, OSError) as exc:
+                return False, f"no se pudo limpiar la base desechable {db_name}: {exc}"
+            if cleanup.returncode != 0:
+                detalle = (cleanup.stderr or cleanup.stdout or "sin salida").strip().splitlines()[-1]
+                return False, f"no se pudo limpiar la base desechable {db_name}: {detalle[:250]}"
+        if fallo:
+            return False, fallo
+        return True, resumen_final
     return correr
 
 
