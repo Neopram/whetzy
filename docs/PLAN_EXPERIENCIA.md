@@ -201,3 +201,42 @@ reportado en `COMPETENCIA.md` §A.2b.
 - **Ganar a Kodree en rutas no técnicas** (gestión de proyectos genérica,
   diseño gráfico).
 - **Una fecha.** Cada fila se cierra con evidencia, no con calendario.
+
+
+## 8. Actualización competitiva — 2026-11-28
+
+La captura vigente está en `COMPETENCIA.md` §A.5. La competencia ya anuncia tutoría visual e interactiva, lessons adaptativas, rutas de carrera, proyectos, laboratorios cloud, AI code feedback/debugger y preparación de entrevistas. Por tanto, Whetzy no ganará por añadir otro chatbot o por copiar una biblioteca más grande.
+
+### La experiencia diferenciadora: Readiness Loop
+
+El flujo del alumno debe sentirse como una misión guiada, no como una lista de cursos:
+
+1. **Diagnóstico útil:** detectar conocimientos previos sin repetir lo que domina; dejar claro qué se observó y qué todavía no se sabe.
+2. **Misión diaria:** un objetivo corto con un resultado visible (resolver, depurar, diseñar, consultar o configurar), no solo leer.
+3. **Práctica ejecutable:** usar el sandbox existente de navegador; evaluación determinista y mensajes que expliquen el error sin regalar la respuesta.
+4. **Memoria adaptativa:** registrar evidencia válida y dejar que BKT/FSRS/Elo influyan en el siguiente paso; no actualizar mastery con intentos inválidos, duplicados ni respuestas generadas automáticamente.
+5. **Simulacro de blueprint:** recrear duración, distribución de dominios y dificultad según fuentes oficiales; separar práctica y simulacro del examen final.
+6. **Pasaporte de evidencia:** vista por dominio que muestre cobertura, intentos válidos, desempeño, fecha/recencia y brechas. Cuando no hay muestra suficiente, mostrar «evidencia insuficiente». No mostrar una probabilidad de aprobar si no existe calibración externa válida.
+
+### Prioridades existentes (sin inventar IDs del ledger)
+
+| Orden | Capacidad | Filas existentes | Criterio de aceptación |
+|---|---|---|---|
+| P0 | Base de evidencia y calidad del contenido | 55.11–55.14, 55.16, 37.6 | Procedencia y licencia trazables; ES/EN equivalentes; pregunta y explicación ligadas a una skill y a una fuente; tests de esquema, duplicados, cobertura y sandbox. |
+| P1 | Misiones interactivas que alimentan el motor | 40.1–40.4, 37.11 | Widget con `render/serialize/check`, checker determinista, prueba teclado/lector de pantalla, paridad de evaluación cliente/servidor y límite de peso definido en la especificación 40.2. |
+| P1 | Tutor contextual que guía sin resolver por el alumno | 40.5–40.6, 55.15 | Acciones estructuradas tipadas; rechazo de acciones fuera de esquema; fuentes visibles; pistas graduadas; consentimiento para voz; medición de coste/latencia y respeto del presupuesto. |
+| P2 | Pasaporte de evidencia y siguiente mejor acción | 55.14, 55.17, 40.13 | Fórmula versionada y explicable; muestras, cobertura y recencia visibles; estado «insuficiente» cuando falte evidencia; no prometer aprobación. |
+| P2 | UX mobile-first y accesible | 40.2–40.4, 50.2–50.6, 52.2, 52.4–52.7, 53.9–53.18 | Tests responsive, teclado, foco, contraste y lector de pantalla; rendimiento en móvil medido; flujos completos en ES/EN. |
+| P3 | Proyectos de carrera, comunidad y grupos | 37.11, 40.7–40.8, 40.10–40.12 | Proyectos demostrables; comunidad cerrada hasta cumplir el mínimo de usuarios ya decidido; no invertir en infraestructura cloud costosa si el runtime seguro de navegador satisface la misión. |
+
+### Contratos mínimos de pruebas
+
+- **Evidencia:** un intento válido crea una sola observación; reintentos, duplicados, timeouts e inputs inválidos no alteran mastery ni calendario FSRS.
+- **Blueprint:** cada pregunta activa tiene skill, dominio, fuente, licencia, dificultad, idioma y versión del blueprint; el informe identifica cobertura faltante.
+- **Paridad:** el mismo caso ES/EN conserva intención, dificultad, checker y criterios de puntuación; comparar por IDs estables, no por texto literal.
+- **Misión:** casos de éxito, casi acierto, error, timeout, código malicioso, estado corrupto y recarga; teclado y alternativa no visual.
+- **Tutor:** solo acepta acciones del esquema; cita contenido disponible; se abstiene cuando no hay grounding; no expone PII/secretos ni cambia estado académico sin evento evaluado.
+- **Readiness:** devuelve «insuficiente» en cohortes/cobertura bajo el mínimo aprobado; fórmula, versión, timestamps y limitaciones quedan visibles y auditables.
+- **Release:** regresión de usuario de extremo a extremo desde onboarding hasta el primer aprendizaje, práctica, simulacro y certificado; pruebas ES y EN en móvil y escritorio.
+
+Estas son especificaciones de aceptación para las filas existentes, no implementaciones ya completadas ni nuevas filas `DONE`. La secuencia sigue gobernada por `AUTONOMOUS_STATE.md` y las decisiones Owner.
