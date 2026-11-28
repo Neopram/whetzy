@@ -470,3 +470,15 @@ El directorio `gcp_track23_wip` ya existe en master y su LEEME declara rutas abs
 Los 12 JSON de lecciones y los tres bancos de preguntas track22 coinciden por SHA con master; los 12 IDs y módulos están presentes. El glosario tiene 27 términos idénticos en contenido, aunque los IDs de la rama fuente usan `glos001–glos027` y master normalizó a `gl22_01–gl22_27`. El alias de `azure-compute-docs` también existe en el índice actual. Las diferencias de tracks/sources/documentación son snapshots globales antiguos.
 
 #463 permanece abierto por un bloqueo declarado: solo 27/32 términos de glosario están documentados; faltan Container Instances, Cosmos DB, Cache for Redis, Key Vault y Azure DevOps. Además, los 12 example_output de lección son ilustrativos y no se ejecutaron; 114 preguntas no recibieron segunda revisión tras el corrector. No se cierra ni se declara completo. No se copia el snapshot global.
+
+
+## 23. Reconciliación de #465 — QA y Testing — 2026-11-28
+
+Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track29 y las 48 claves q29* del sidecar de ejecución coinciden por SHA o por valor semántico con master. Los 12 IDs sk290601–sk290804 existen en el manifiesto. No queda delta de contenido exclusivo en esas rutas; no se copian snapshots de tracks ni documentación.
+
+#465 permanece abierto por gates que su propio informe reconoce:
+- Solo 12/32 skills tienen al menos tres ejercicios ejecutables; las 20 existentes siguen sin código.
+- La revisión de gemelas cubrió las 25 parejas de mayor similitud, no las 105 restantes; falta una comprobación ciega de claves tras el barajado.
+- Tres términos de diseño de pruebas usan una fuente cercana (pytest), no una fuente que defina directamente la técnica.
+- Una opción y un ejercicio/lección fueron corregidos manualmente; se requiere revisión independiente de esos cambios.
+Aunque el PR declara ejecución en Pyodide real para sus 48 ejercicios, eso no sustituye la validación del HEAD integrador ni cierra los pendientes editoriales. No se cierra ni se declara 100%.
