@@ -14,6 +14,8 @@ export interface GroupRow {
   band: EvidenceBand | null;
   answers: number;
   correct: number;
+  /** Responses that count toward the evidence-band gate (ADR-81). */
+  practice?: number;
   /** Dominios del examen: su peso y cuántas de sus skills tienen respuestas. */
   weight?: number;
   assessed?: number;
@@ -131,7 +133,7 @@ export function GroupSummary({ kind, rows, onAction, children, variant = 'row' }
                   {row.answers > 0 && (
                     <div className={styles.cardEvidence}>
                       <b>{t('bands.evidence', { answers: row.answers, correct: row.correct })}</b>
-                      <EvidenceMarks attempts={row.answers} correct={row.correct} band={row.band} size="sm" />
+                      <EvidenceMarks attempts={row.answers} correct={row.correct} practice={row.practice} band={row.band} size="sm" />
                     </div>
                   )}
                   {action}
@@ -149,7 +151,7 @@ export function GroupSummary({ kind, rows, onAction, children, variant = 'row' }
                     {row.answers > 0 && <b>{t('bands.evidence', { answers: row.answers, correct: row.correct })}</b>}
                   </p>
                   {/* ADR-80: la marca de evidencia, la misma pieza que en Preparación y Rutas. */}
-                  {row.answers > 0 && <EvidenceMarks attempts={row.answers} correct={row.correct} band={row.band} size="sm" />}
+                  {row.answers > 0 && <EvidenceMarks attempts={row.answers} correct={row.correct} practice={row.practice} band={row.band} size="sm" />}
                   {action}
                 </>
               )}
