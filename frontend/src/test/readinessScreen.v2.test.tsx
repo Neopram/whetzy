@@ -66,10 +66,10 @@ describe('ReadinessScreen v2', () => {
     });
     expect(map.closest('section')).toHaveTextContent(i18n.t('producto:readiness.domainsByBand'));
     expect(screen.queryByText(/\b(90|50|40) ?%/)).toBeNull();
-    // Faltan 5 respuestas en «Cuatro» (2 de 7) para que todos tengan banda.
+    // Faltan 5 respuestas de práctica en «Cuatro» (2 de 7) para que todos tengan banda.
     expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('5 respuestas de práctica más en los dominios sin banda');
     // 52.6a: el anillo es una cuenta (23 de 28 respuestas hacia banda), con su nombre.
-    const ring = screen.getByRole('img', { name: 'Desbloquea tu banda: 5 respuestas más en los dominios sin banda' });
+    const ring = screen.getByRole('img', { name: 'Desbloquea tu banda: 5 respuestas de práctica más en los dominios sin banda' });
     const [hecho, total] = ring.querySelectorAll('circle')[1].getAttribute('stroke-dasharray')!.split(' ').map(Number);
     expect(hecho / total).toBeCloseTo(23 / 28, 5);
     // 52.3.4: el veredicto es la única pieza de foco; el mapa queda fuera de ella.
