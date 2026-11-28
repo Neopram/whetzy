@@ -206,3 +206,15 @@ Una rama por bloque, cada una con su PR en borrador, su nivel 2 y su §7:
 - Un hallazgo propio corregido tras el §7: el que decía que S-6 no tenía test (§4).
 - Llamadas a GitHub MCP (lista de PR y de runs) de solo lectura.
 - `python scripts/check_docs.py` con Python 3.12.3 (venv del scratchpad con `backend/requirements.txt`, `PYTHONPATH=backend`): **All checks PASSED**, rc=0, sobre el árbol con este informe y su fila de inventario. La primera ejecución falló por dos errores míos (resumen del inventario sin actualizar y mención «ADR nº 99» que solo existe en una rama); se corrigieron y se repitió. La salida de la guardia no se adjunta; se puede reproducir.
+
+## Addendum de actualización — rama #488 (2026-11-28)
+
+Este informe registra la auditoría inicial; las tablas Q-*/S-* anteriores son un snapshot, no una confirmación del estado presente de la rama de trabajo.
+
+- **Q-10 / S-6:** la rama #488 sustituye el rate limiter por proceso por un contador PostgreSQL compartido, con upsert condicional y clave HMAC por ventana. No requiere Redis para controles de producción. La DB real/REDIS_URL de Railway no se ha consultado. El lockout por email+IP sigue siendo una debilidad independiente ante rotación de IP.
+- **S-1:** las 10 rutas script-admin auditadas usan HMAC en la rama y se añadió test estructural; queda pendiente ejecutar y revisar rutas admin fuera de los tres módulos identificados.
+- **S-4/S-5:** mitigaciones 2FA/TOTP y tests de regresión añadidos, aún no ejecutados.
+- **W1:** PostgreSQL almacena nonce hash, presupuesto LLM y rate-limit. Migración 20261128_shared_controls y tests concurrentes de dos pools escritos; CI tiene PostgreSQL 16 y alembic upgrade head integrado.
+- **W4/W6:** checker de licencias rechaza JSON malformado; variable de CI para tests de dos workers ahora está conectada. Los handlers genéricos de email/CSV/DKT permanecen fallando honestamente hasta contrato, idempotencia, autorización y lifecycle seguros.
+
+El último run revisado no ejecutó ningún step (steps=[]); los resultados no se pueden clasificar como PASS ni FAIL de código. Este documento no certifica producción ni cambia decisiones del Owner.
