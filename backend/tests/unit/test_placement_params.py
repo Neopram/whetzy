@@ -143,3 +143,64 @@ def test_fisher_information_no_revienta_con_discriminacion_extrema() -> None:
 
     assert math.isfinite(info)
     assert info >= 0.0
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("difficulty", float("nan")),
+        ("difficulty", float("inf")),
+        ("discrimination", 0.0),
+        ("discrimination", -1.0),
+        ("discrimination", float("nan")),
+        ("guessing", -0.01),
+        ("guessing", 1.0),
+        ("guessing", float("nan")),
+        ("guessing", True),
+        ("exposure_count", -1),
+        ("exposure_count", 1.5),
+        ("max_exposure", -1),
+        ("max_exposure", True),
+    ],
+)
+def test_irt_item_rejects_invalid_parameters(field: str, value) -> None:
+    params = {
+        "item_id": "valid-item",
+        "difficulty": 0.0,
+        "discrimination": 1.0,
+        "guessing": 0.2,
+        "exposure_count": 0,
+        "max_exposure": 50,
+    }
+    params[field] = value
+    with pytest.raises(ValueError, match=f"IRT {field}"):
+        IRTItem(**params)
+
+
+def test_irt_placement_pool_rejects_duplicate_item_ids() -> None:
+    duplicated = [IRTItem(item_id="same"), IRTItem(item_id="same")]
+    with pytest.raises(ValueError, match="duplicate item_id"):
+        PlacementEngine(duplicated)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"min_questions": 0}, "min_questions"),
+        ({"min_questions": 21, "max_questions": 20}, "max_questions"),
+        ({"max_questions": True}, "max_questions"),
+        ({"se_threshold": float("nan")}, "se_threshold"),
+        ({"se_threshold": 0.0}, "se_threshold"),
+        ({"skip_threshold": 0.0}, "skip_threshold"),
+        ({"skip_threshold": 1.1}, "skip_threshold"),
+        ({"skip_min_questions": 0}, "skip_min_questions"),
+    ],
+)
+def test_placement_engine_rejects_invalid_configuration(kwargs, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        PlacementEngine(items=[], **kwargs)
+
+
+def test_skip_evidence_requirement_cannot_exceed_exam_length() -> None:
+    with pytest.raises(ValueError, match="cannot exceed max_questions"):
+        PlacementEngine(items=[], max_questions=20, skip_min_questions=21)
