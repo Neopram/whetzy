@@ -240,3 +240,17 @@ El flujo del alumno debe sentirse como una misión guiada, no como una lista de 
 - **Release:** regresión de usuario de extremo a extremo desde onboarding hasta el primer aprendizaje, práctica, simulacro y certificado; pruebas ES y EN en móvil y escritorio.
 
 Estas son especificaciones de aceptación para las filas existentes, no implementaciones ya completadas ni nuevas filas `DONE`. La secuencia sigue gobernada por `AUTONOMOUS_STATE.md` y las decisiones Owner.
+
+
+### Corrección de evidencia por dominio — ADR-63 / ADR-81 (2026-11-28)
+
+La preparación por dominio debe separar **actividad total** de **evidencia de práctica**. Duelo, placement y test-out actualizan parte del estado del motor, y sus respuestas pueden seguir apareciendo en las marcas observables (H.65); no cuentan para el umbral de evidencia de banda, que exige al menos siete respuestas de práctica.
+
+Contrato incorporado en el PR integrador:
+- `DomainReadiness.answers` y `correct`: mantienen el total de actividad visible, sin ocultar respuestas de fuentes no prácticas.
+- `DomainReadiness.practice_answers`: contador específico para bandas y avance del mapa.
+- `bandForDomain`, anillo «Desbloquea tu banda» y relleno del mapa usan exclusivamente `practice_answers`; ausencia del campo falla de forma conservadora (cero).
+- ES/EN explican que faltan respuestas **de práctica**.
+- `ready_for_simulacro` conserva su contrato B.11 basado en el umbral BKT del dominio. No se altera esa política sin nueva decisión del Owner; la banda de evidencia informa por separado si la evidencia de práctica es insuficiente.
+
+Pruebas añadidas/actualizadas: unidad frontend para 0/6/7 respuestas de práctica y total alto de actividad; regresión de pantalla con 20 respuestas no prácticas y 0 de práctica; prueba de API que comprueba que 9 respuestas totales y 2 prácticas se devuelven separadas. **Escritas, no ejecutadas**: la puerta CI sigue sin asignar runner. No declarar esta capacidad terminada hasta ejecutar backend y frontend sobre el mismo SHA final.
