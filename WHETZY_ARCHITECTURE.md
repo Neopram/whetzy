@@ -88,7 +88,7 @@ flowchart TD
     F --> G["lifespan: rag.build_bg, registry.load,<br/>job_worker_loop, account_purge_loop,<br/>referral_program_loop, periodic_jobs_loop"]
 ```
 
-Dos workers implican **dos copias de cada bucle**; un lock consultivo de Postgres deja pasar a una por vuelta (`periodic_jobs_loop` 290304, `referral_program_loop` 290303, `account_purge_loop` 290305). Lo que **no** tiene lock compartido: los contadores de límite de tasa y el almacén de nonces HMAC (en memoria por proceso) — ver [`WHETZY_SECURITY_AUDIT.md`](WHETZY_SECURITY_AUDIT.md).
+Dos workers implican **dos copias de cada bucle**; un lock consultivo de Postgres deja pasar a una por vuelta (`periodic_jobs_loop` 290304, `referral_program_loop` 290303, `account_purge_loop` 290305). En el snapshot de `master` de 2026-11-02, los contadores de rate limit y los nonces HMAC no tenían estado compartido. **Cambio propuesto solo en PR #488 (rama actual, no fusionado ni desplegado):** rate limit, anti-replay y cuota LLM pasan a operaciones atómicas PostgreSQL; la migración `20261128_shared_controls` aún no se ha ejecutado en producción y las pruebas multi-pool no se han podido ejecutar. Ver [`WHETZY_SECURITY_AUDIT.md`](WHETZY_SECURITY_AUDIT.md) y `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md`.
 
 ## 5. Entornos y diferencias
 
@@ -107,7 +107,16 @@ La tabla completa de diferencias `ENVIRONMENT=production` frente a `development`
 
 ## 7. Límites arquitectónicos conocidos (Verificado salvo indicación)
 
-1. **Estado por proceso:** límite de tasa (`InMemoryRateLimiter`, `rate_limiter.py:60-79`) y nonces HMAC; con 2 workers el límite efectivo se duplica. Redis opcional (`REDIS_URL`); si en producción existe es **no verificado**.
+1. **Estado compartido — diferencia por revisión:** el snapshot base (2026-11-02) tenía rate limit y nonces en memoria por worker. La rama del PR #488 introduce PostgreSQL compartido para nonce HMAC, cuota diaria LLM y rate limit, y deja Redis opcional solo para desarrollo local. Esta solución aún no está fusionada, probada ni desplegada; no asumir que producción la ejecuta. El valor real de `REDIS_URL` en Railway no se ha inspeccionado.
 2. **Bucles dentro del API:** un despliegue o reinicio los interrumpe; no hay cola persistente salvo la tabla `jobs`, que ningún código del repo alimenta (ver Automatizaciones).
 3. **Despliegue = migración:** `alembic upgrade head` corre en el arranque (o pre-deploy si el dueño lo configuró); una migración lenta retrasa el servicio (ver riesgos en [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md)).
 4. **Dos «verdades» de despliegue:** Railway despliega desde `master` (documentado en `docs/RUNBOOK.md:34`, no visible en el repo) y Cloudflare publica `master` a producción; cada rama genera un preview.
+
+
+## Addendum de transformación — 2026-11-28 (rama #488)
+
+Este documento conserva como referencia histórica el snapshot generado el 2026-11-02 sobre `7b145b8f`; sus conteos, cabeza Alembic y observaciones describen aquella revisión y no deben interpretarse como estado del commit actual.
+
+La rama `feat/whetzy-reconciled-transform-2026-11-28` propone tres controles compartidos sobre PostgreSQL: anti-replay HMAC (hash SHA-256 del nonce), cuota diaria LLM y rate limit por ventanas con clave HMAC. `backend/alembic/versions/20261128_shared_controls.py` agrega las tablas. `docker-compose.yml` ya no arranca Redis y `REDIS_URL` queda vacío por defecto. El adaptador Redis solo puede activarse explícitamente en desarrollo local.
+
+**Estado de verificación:** código y tests escritos; no ejecutados de forma verificable. Los runners de GitHub Actions consultados terminaron con `steps=[]`, por lo que no existe resultado funcional. No se ha aplicado migración ni se ha consultado Railway. El `master` y la producción no han cambiado.
