@@ -92,3 +92,22 @@ def test_naive_past_expiry_still_downgrades():
     """SQLite/rows written without a zone return naive datetimes (see security._as_utc)."""
     u = _user("pro", expires_at=datetime.now(UTC).replace(tzinfo=None) - timedelta(days=1))
     assert user_meets_tier(u, "pro") is False
+
+
+def test_expiry_at_exact_period_boundary_is_already_expired(monkeypatch):
+    """The paid entitlement ends at the instant stored by the billing provider."""
+    import app.core.entitlements as entitlements
+
+    boundary = datetime(2030, 1, 1, 12, 0, tzinfo=UTC)
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return boundary if tz is None else boundary.astimezone(tz)
+
+    monkeypatch.setattr(entitlements, "datetime", FixedDateTime)
+    user = _user("pro", is_premium=True, expires_at=boundary)
+
+    assert user_meets_tier(user, "pro") is False
+    assert user_meets_tier(user, "plus") is False
+    assert user_meets_tier(user, "free") is True
