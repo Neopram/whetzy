@@ -34,7 +34,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | `README.md` | referencia-viva | presentación del repo (raíz) | se queda | 2026-09-26 |
 | `WHETZY_ACADEMIC_ENGINE.md` | referencia-viva | documentación integral del 2026-11-02: academic engine | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_API_AND_INTEGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: api and integrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_ARCHITECTURE.md` | referencia-viva | documentación integral del 2026-11-02: architecture | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_ARCHITECTURE.md` | referencia-viva | snapshot de arquitectura del 2026-11-02 con addendum fechado del PR #488; separación explícita master vs rama | se conserva junto a `docs/ARCHITECTURE.md` porque tiene diagramas y hallazgos transversales | 2026-11-28 |
 | `WHETZY_AUTOMATIONS_AND_JOBS.md` | referencia-viva | documentación integral del 2026-11-02: automations and jobs | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_BACKEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: backend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_BUSINESS_LOGIC.md` | referencia-viva | documentación integral del 2026-11-02: business logic | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
@@ -47,7 +47,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | `WHETZY_GITHUB_DEPLOYMENT_ORDER.md` | referencia-viva | orden de integración de las ramas de la auditoría, puertas, verificaciones y recuperación | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_NEXT_AI_HANDOFF.md` | referencia-viva | traspaso a la siguiente IA: qué hacer primero, qué no repetir, trampas del entorno | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_OPEN_RISKS.md` | referencia-viva | documentación integral del 2026-11-02: open risks | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_SECURITY_AUDIT.md` | referencia-viva | documentación integral del 2026-11-02: security audit | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_SECURITY_AUDIT.md` | referencia-viva | auditoría snapshot 2026-11-02 con estados de remediación de S-1/S-4/S-5/S-6 en rama #488 | se conserva como registro de hallazgos, remediaciones y riesgo residual; no sustituye ADRs ni tests | 2026-11-28 |
 | `WHETZY_SESSION_AND_BRANCH_INVENTORY.md` | referencia-viva | inventario de sesiones, 297 ramas y PR, con registro de cierre del 2026-11-02 | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `WHETZY_SCORECARD.md` | referencia-viva | inventario consolidado v2 (129 evaluables) con capas de implementación, verificación y operación | se queda; se repuntúa citando evidencia | 2026-11-02 |
 | `WHETZY_EXECUTIVE_DIAGNOSIS.md` | referencia-viva | diagnóstico técnico y operativo v2: evolución, bloqueos, prioridades | se queda | 2026-11-02 |
@@ -145,7 +145,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | `docs/STATUS.md` | histórico | registro por sesión; no se reescribe | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/STORE_LISTING.md` | referencia-viva | ficha de tienda consolidada (iOS + Android), citada por el ledger | se queda | 2026-09-30 |
 | `docs/ab-framework.md` | referencia-viva | framework A/B (24.14) | se queda [sin verificar] | 2026-09-25 |
-| `docs/capacity.md` | referencia-viva | capacidad y escalado a coste cero (22.6) | se queda [sin verificar]; ruta de AUDITORIA_EXTERNA actualizada | 2026-09-25 |
+| `docs/capacity.md` | referencia-viva | capacidad y escalado a coste cero (22.6); escenarios no medidos y diseño PostgreSQL propuesto en #488 | se queda porque explicita hipótesis de dimensionamiento; no usar cifras como métricas reales | 2026-11-28 |
 | `docs/cloudflare-config.md` | referencia-viva | configuración de Cloudflare free tier (22.5) | se queda [sin verificar] contra el panel | 2026-09-23 |
 | `docs/competitive-teardown.md` | referencia-viva | marcador competitivo con pesos fijos; §14 histórico desde #52 | se queda | 2026-09-30 |
 | `docs/restore_log.md` | referencia-viva | registro del simulacro de restauración; lo escribe scripts/db_restore_test.sh | se queda | 2026-09-26 |
@@ -310,7 +310,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
-| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | corte comparativo de master, PR #481, serie 55 e inventario; lectura estática, sin tests ni producción | se conserva como evidencia fechada; actualizar con nuevos cortes sin sustituir el ledger | 2026-11-28 |
+| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico-vivo | corte comparativo de master, PR #481, serie 55, PRs abiertos, progreso W0–W5 y validación pendiente del integrador #488 | se conserva como evidencia fechada y se amplía con cada corte; no sustituye `AUTONOMOUS_STATE.md` ni `DECISIONS.md` | 2026-11-28 |
 | `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte `58a90c6b` | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
 | `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08, ramas y estado anterior de PR #480 | conservar como snapshot de 2026-11-16; no usar como HEAD actual | 2026-11-16 |
 | `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación redactada durante BUILD-08; duplica parcialmente la serie 55 | conservar como referencia histórica; la serie 55 vigente se indexa en `docs/IMPLEMENTATION_MASTER_PLAN.md` | 2026-11-16 |
