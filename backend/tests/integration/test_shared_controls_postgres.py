@@ -103,7 +103,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
         assert sum(rate_claims) == 4
         bucket_hash = hmac.new(
             settings.SECRET_KEY.encode("utf-8"),
-            f"60:{rate_key}".encode("utf-8"),
+            f"{settings.ENVIRONMENT}:60:{rate_key}".encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()
         window_start = int(datetime.now(UTC).timestamp()) // 60 * 60
