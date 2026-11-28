@@ -39,7 +39,7 @@ def reuse_policy_error(entry: dict) -> str | None:
         return None
 
     spdx = entry.get("spdx")
-    if spdx in REUSABLE_SPDX:
+    if isinstance(spdx, str) and spdx in REUSABLE_SPDX:
         return None
 
     # MITRE ATT&CK STIX data has NOASSERTION in SPDX but its LICENSE.txt
@@ -70,6 +70,9 @@ def check_index() -> list[str]:
     if not isinstance(entries, list) or len(entries) < 5:
         errors.append(f"index.json has only {len(entries)} entries — expected at least 5")
     for i, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            errors.append(f"entry[{i}] must be an object, got {type(entry).__name__}")
+            continue
         missing = REQUIRED_FIELDS - set(entry.keys())
         if missing:
             errors.append(f"entry[{i}] ({entry.get('name','?')}) missing fields: {missing}")
