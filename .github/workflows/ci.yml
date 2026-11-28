@@ -50,6 +50,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pip-audit pytest-cov mypy==2.3.1 ruff==0.16.8 types-passlib
 
+      - name: PostgreSQL migration chain (fresh database)
+        env:
+          DATABASE_URL: ${{ env.TEST_SHARED_CONTROLS_DATABASE_URL }}
+        run: alembic upgrade head
+
       # W0: these are repository contracts, not optional documentation.
       # Run them in the same commit as the code before any build/test job accepts it.
       - name: Documentation, ledger and source-license guards
