@@ -589,3 +589,20 @@ La cobertura nueva verifica el contrato actual de siete KPIs, la inmutabilidad c
 - Se añadió `backend/tests/unit/test_admin_hmac_route_coverage.py`, que comprueba estructuralmente que las diez rutas conserven sus dependencias HMAC. Los tests unitarios HMAC siguen cubriendo alteración de query/body, nonce repetido, timestamp caducado y rechazo de clave en claro. No están ejecutados en un runner.
 - 2FA: `enable_2fa(..., cut_other_sessions=True)` incrementa `jwt_version`, revoca sesiones previas y el endpoint entrega una sesión nueva; nuevo test de regresión verifica versión y revocación. `verify_2fa` consume el paso TOTP con un UPDATE condicional; nuevo test de repetición intenta usar dos veces el mismo paso.
 - Estas mejoras están en la rama #488 y no equivalen a cambio ya desplegado. Deben ejecutarse los tests y revisar rutas admin futuras antes de cerrar S-1/S-4/S-5. S-6 aún conserva la brecha separada de lockout por cuenta frente a rotación de IP.
+
+## 21. Registro de consolidación de PRs — 2026-11-28
+
+La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integradora (#488) como vehículo de trabajo para W0/W1 y las slices W2/W3/W4/W5 identificadas. No se cierra ni fusiona ningún PR original de forma automática.
+
+| PR | Contenido | Evaluación en este corte | Decisión |
+|---|---|---|---|
+| #488 | Integrador Whetzy, documentación, controles compartidos y pruebas | Rama basada en master `ea3e11b`; 51 archivos al corte previo a este registro; draft, mergeable, no fusionado. CI no tiene evidencia funcional. | Mantener como único integrador activo; completar oleadas y pruebas antes de salir de draft. |
+| #486 | 7 actualizaciones Python (FastAPI, SQLAlchemy, Pydantic, PyJWT, multipart, pyotp, redis, Sentry) | Base `ea3e11b`; 1 archivo; mergeable. Existe comentario de preview Pages exitoso, que no valida backend ni suite. | No importar hasta ejecutar auditoría de deps, backend suite y smoke de auth/ORM. |
+| #485 | 10 actualizaciones npm/Capacitor/Monaco/sql.js/Playwright/testing/oxlint | Base `ea3e11b`; 2 archivos; mergeable. | No importar hasta `npm ci`, audit, typecheck, lint, Vitest, build y pruebas Capacitor Android/iOS. |
+| #481 | Integración histórica de lotes 1–3, 178 archivos | Base SHA `147ff717…`, distinto del master actual; GitHub lo marca no mergeable. | No fusionar en bloque. Extraer cambios útiles mediante diff y revalidación individual solo si no están ya en #488. |
+| #476 | Contenido Track30 Agile | Base antigua `bac16940…`; no mergeable; licencias/procedencia por resolver. | BLOQUEADO; corregir fuente y similitud, no importar. |
+| #475, #473, #474 | Algoritmos, Ingeniería IA, Ciencia de Datos | Base `bac16940…`, bases antiguas; revisar contenido, IDs, licencia y ejecución. | Mantener separados hasta QA individual y rebase validado. |
+| #463, #468, #465, #462, #459, #453, #455, #450 | Azure, Cybersecurity, QA, GCP, Data Engineering, NoSQL, Backend, Git | Bases `1a79ea9…` antiguas aunque algunas figuren mergeable. | No volcarlos en bloque; validar procedencia/SPDX, identidad de skills/questions, paridad ES/EN, sandbox y calidad pedagógica. |
+| #461 | Componentes UI y gráficos para `/_ui` | Base `1a79ea9…` antigua; mergeable. | Evaluar como slice visual independiente: accesibilidad, responsive, contrato visual y snapshots/tests antes de importar. |
+
+**Resultado:** a la fecha de este registro, #488 es el único PR que consolida los cambios enumerados en su cuerpo; los otros 16 siguen abiertos y no están incluidos en su diff. El objetivo “un solo PR” se conserva como destino final, no como permiso para mezclar dependencias, contenido de licencias inciertas o cambios sobre bases divergentes sin pruebas. Cuando cada slice pase revisión y pruebas, se transferirá a #488 o se cerrará por estar duplicada/supersedida; el Owner aprueba cualquier cierre o fusión final.
