@@ -1,5 +1,8 @@
 > **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
+
+> **Aviso de vigencia — 2026-11-28:** este manual es un mapa de subsistemas y una fotografía técnica redactada el 2026-11-02. No es la fuente de verdad del estado actual, de las ramas, de la CI ni del release. Antes de actuar, usa `docs/README.md` como índice, `docs/AUTONOMOUS_STATE.md` para el progreso, `docs/DECISIONS.md` para ADR y el código/tests inspeccionados sobre un SHA. La cola #488 y los PR fuente se reconcilian en `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` §31. Los recuentos y conclusiones de 2026-11-02 no se deben repetir como estado presente.
+
 # WHETZY — Manual técnico completo
 
 **Punto de entrada de la documentación integral.** Una IA que reciba solo estos documentos y el repositorio debe poder entender Whetzy y continuar sin repetir auditorías ni contradecir decisiones previas. Todo lo que sigue es específico de este repositorio (`Neopram/whetzy`); no es una guía genérica.
