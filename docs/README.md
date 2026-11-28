@@ -45,6 +45,7 @@ Frontend: React + Capacitor.
 | Quieres… | Lee |
 |---|---|
 | Entender el sistema | `ARCHITECTURE.md`, `API.md` |
+| Estado de discrepancias, PRs y oleadas de transformación (corte 2026-11-28) | `TRANSFORMATION_RECONCILIATION_2026-11-28.md` (informe fechado; no sustituye al ledger ni a las ADR) |
 | Cada pantalla, ruta y `Screen` del frontend, y dónde se especifica (`check_docs.py` [14]) | `MAPA_PRODUCTO.md` |
 | La interfaz que se construye ahora: maquetas «neón» (serie 53, ADR-86), qué manda en cada oleada y qué no se copia | **`design/neon/README.md`** (las maquetas y su guía), `DECISIONS.md` ADR-86 y `AUTONOMOUS_STATE.md` (`python scripts/ledger.py series 53`) |
 | Tokens de color, superficies y acabado neón (`--le-*`) | `design/identidad.md` |
