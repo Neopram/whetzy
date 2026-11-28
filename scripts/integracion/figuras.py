@@ -69,8 +69,10 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
         "docs/AUTONOMOUS_STATE.md": [
             (
                 "Contenido",
-                r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* / )\d+( tracks / )\d+( skills / \*\*)\d+"
-                r"( lecciones \(100 %\)\*\* / \*\*)[\d.]+( términos glosario\*\*)",
+                (
+                    r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* / )\d+( tracks / )\d+( skills / \*\*)\d+"
+                    r"( lecciones \(100 %\)\*\* / \*\*)[\d.]+( términos glosario\*\*)"
+                ),
                 (es(q), str(tr), str(sk), str(le), es(gl)),
             ),
             ("Alembic HEAD", r"(\| Alembic HEAD \| `)[^`\n]+(` \()\d+( migraciones\) \|)", (s["alembic_head"], str(s["migrations"]))),

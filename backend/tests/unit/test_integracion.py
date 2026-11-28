@@ -253,6 +253,10 @@ class TestPuertas:
         for imprescindible in ("Pyodide", "cargador del corpus real", "tests/content", "check_docs", "sin marcas",
                                "contra Postgres"):
             assert imprescindible in nombres
+        por_nombre = {p.nombre: p.argv for p in puertas.catalogo("python")}
+        sufijo = ".cmd" if sys.platform == "win32" else ""
+        assert por_nombre["frontend: tipos"][0] == f"npx{sufijo}"
+        assert por_nombre["frontend: vitest"][0] == f"npm{sufijo}"
 
     def test_cargador_postgres_solo_local_y_sin_url_queda_saltada(self, monkeypatch):
         monkeypatch.delenv(puertas._PG_ENV, raising=False)

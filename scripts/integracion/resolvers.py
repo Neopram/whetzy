@@ -22,9 +22,9 @@ _BASE = "|" * 7
 _BLOQUE = re.compile(
     rf"^{_ABRE} [^\n]*\n(?P<ours>.*?)(?:^{re.escape(_BASE)} [^\n]*\n(?P<base>.*?))?"
     rf"^{_SEP}\n(?P<theirs>.*?)^{_CIERRA} [^\n]*\n",
-    re.S | re.M,
+    re.DOTALL | re.MULTILINE,
 )
-_LINEA_MARCA = re.compile(rf"^({_ABRE}|{_CIERRA}) ", re.M)
+_LINEA_MARCA = re.compile(rf"^({_ABRE}|{_CIERRA}) ", re.MULTILINE)
 
 
 class Divergencia(Exception):

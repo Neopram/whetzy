@@ -53,6 +53,11 @@ def _sin_node_modules(root: Path) -> str | None:
     return None
 
 
+def _node_command(command: str, *args: str) -> list[str]:
+    executable = f"{command}.cmd" if os.name == "nt" else command
+    return [executable, *args]
+
+
 def _ruff_de_ci(root: Path) -> str | None:
     fijada = re.search(r"ruff==([\d.]+)", (root / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
     if not fijada:
@@ -65,7 +70,9 @@ def _ruff_de_ci(root: Path) -> str | None:
 
 
 def _alembic_una_cabeza(root: Path) -> tuple[bool, str]:
-    s = subprocess.run(["alembic", "heads"], cwd=root / "backend", capture_output=True, text=True)
+    s = subprocess.run(
+        ["alembic", "heads"], cwd=root / "backend", capture_output=True, text=True, check=False
+    )
     cabezas = [l for l in s.stdout.splitlines() if "(head)" in l]
     return len(cabezas) == 1, f"{len(cabezas)} cabezas: {' | '.join(cabezas)[:200]}"
 
@@ -120,7 +127,10 @@ def _cargador_postgres(py: str) -> Callable[[Path], tuple[bool, str]]:
                  ([py, "-m", "alembic", "upgrade", "head"], "alembic upgrade head"),
                  ([py, "-m", "app.services.content_loader"], "content_loader")]
         for argv, nombre in pasos:
-            s = subprocess.run(argv, cwd=root / "backend", env=env, capture_output=True, text=True, timeout=1800)
+            s = subprocess.run(
+                argv, cwd=root / "backend", env=env, capture_output=True, text=True,
+                timeout=1800, check=False,
+            )
             if s.returncode != 0:
                 lineas = [l.strip() for l in (s.stdout + s.stderr).splitlines() if l.strip()]
                 errores = [l for l in lineas if re.search(r"(Error|Exception)\b", l)]
@@ -175,11 +185,11 @@ def catalogo(py: str) -> list[Puerta]:
         Puerta("backend: suite entera (sin contenido)", [*pytest, "tests", "--ignore=tests/content"], cwd="backend", env=backend, timeout=3600, nivel="completa"),
         Puerta("backend: suite lenta", [*pytest, "tests", "-m", "slow"], cwd="backend", env=backend, timeout=3600, nivel="completa"),
         Puerta("backend: mypy --strict", [py, "-m", "mypy", "app", "--strict", "--ignore-missing-imports"], cwd="backend", env=backend, timeout=1800, nivel="completa"),
-        Puerta("frontend: tipos", ["npx", "tsc", "-b"], cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
-        Puerta("frontend: oxlint", ["npx", "oxlint", "--deny-warnings"], cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
-        Puerta("frontend: vitest", ["npm", "run", "-s", "test"], cwd="frontend", requiere=_sin_node_modules, timeout=1800, nivel="completa"),
-        Puerta("frontend: paridad i18n", ["npm", "run", "-s", "check:i18n"], cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
-        Puerta("frontend: build (prerender incluido)", ["npm", "run", "-s", "build"], cwd="frontend", requiere=_sin_node_modules, timeout=1800, nivel="completa"),
+        Puerta("frontend: tipos", _node_command("npx", "tsc", "-b"), cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
+        Puerta("frontend: oxlint", _node_command("npx", "oxlint", "--deny-warnings"), cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
+        Puerta("frontend: vitest", _node_command("npm", "run", "-s", "test"), cwd="frontend", requiere=_sin_node_modules, timeout=1800, nivel="completa"),
+        Puerta("frontend: paridad i18n", _node_command("npm", "run", "-s", "check:i18n"), cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
+        Puerta("frontend: build (prerender incluido)", _node_command("npm", "run", "-s", "build"), cwd="frontend", requiere=_sin_node_modules, timeout=1800, nivel="completa"),
         Puerta("frontend: check-prerender", ["node", "scripts/check-prerender.mjs"], cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
         Puerta("frontend: check-dev-only", ["node", "scripts/check-dev-only.mjs"], cwd="frontend", requiere=_sin_node_modules, nivel="completa"),
     ]
@@ -203,7 +213,7 @@ def correr(root: Path, puertas: list[Puerta], en_vivo: Callable[[Resultado], Non
             try:
                 s = subprocess.run(
                     p.argv, cwd=root / p.cwd, capture_output=True, text=True, timeout=p.timeout,
-                    env={**os.environ, **p.env},
+                    env={**os.environ, **p.env}, check=False,
                 )
                 cola = "\n".join((s.stdout + s.stderr).strip().splitlines()[-6:])
                 r = Resultado(p.nombre, OK if s.returncode == 0 else FALLA, time.time() - t0, "" if s.returncode == 0 else cola)

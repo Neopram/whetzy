@@ -33,10 +33,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import figuras as fig  # noqa: E402
-import puertas as pu  # noqa: E402
-from resolvers import (  # noqa: E402
-    Divergencia, FormatoInesperado, fusionar_fuentes, fusionar_json_dict, hay_marcas, resolver_marcas,
+import figuras as fig
+import puertas as pu
+from resolvers import (
+    Divergencia,
+    FormatoInesperado,
+    fusionar_fuentes,
+    fusionar_json_dict,
+    hay_marcas,
+    resolver_marcas,
 )
 
 UNION = {"docs/CHANGELOG.md", "docs/STATUS.md", "docs/DECISIONS.md", "docs/AUTONOMOUS_STATE.md"}
@@ -81,7 +86,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         conflictos = [l for l in mt.stdout.splitlines()[1:] if l and not l.startswith(("CONFLICT", "Auto-merging"))] if mt.returncode else []
         avisos = []
         # Si la rama ya fue fusionada y revertida en la base, volver a fusionarla suele traer solo los commits nuevos.
-        revertida = git(root, "log", base, "-F", "--grep", f'Revert "Integra', "--format=%s", check=False).stdout
+        revertida = git(root, "log", base, "-F", "--grep", 'Revert "Integra', "--format=%s", check=False).stdout
         corto = rama.split("origin/")[-1]
         if any(corto in l for l in revertida.splitlines()):
             avisos.append("fue fusionada y REVERTIDA antes en la base: tras fusionar, verifica que su contenido está entero")
