@@ -43,7 +43,7 @@ const readiness = exams.certificationReadiness as unknown as ReturnType<typeof v
 const dom = (id: string, name: string, weight: number, mean: number | null, ready = false): DomainReadiness =>
   ({
     domain_id: id, name_es: name, name_en: name, weight_pct: weight, p_known_mean: mean, ready,
-    skills_assessed: 1, skills_total: 3, answers: 0, correct: 0,
+    skills_assessed: 1, skills_total: 3, answers: 0, correct: 0, practice_answers: 0,
   }) as unknown as DomainReadiness;
 
 const curriculumOf = (trackId: string) => ({ track_id: trackId, modules: [] });
@@ -69,7 +69,7 @@ beforeEach(async () => {
   readiness.mockResolvedValue({
     track_id: 'track_cert',
     domains: [
-      { ...dom('d1', 'Pesado casi listo', 40, 0.7), answers: 12, correct: 9 } as DomainReadiness,  // 40 × 0,05 = 2
+      { ...dom('d1', 'Pesado casi listo', 40, 0.7), answers: 12, correct: 9, practice_answers: 12 } as DomainReadiness,  // 40 × 0,05 = 2
       dom('d2', 'Medio a cero', 20, 0),         // 20 × 0,75 = 15 ← palanca
       dom('d3', 'Ya listo', 40, 0.9, true),
     ],
@@ -138,7 +138,7 @@ describe('Hoy — «Tu mayor palanca» arriba (46.3c, dentro de «Hoy toca» des
 
   it('con todos los dominios listos no hay palanca que enseñar', async () => {
     readiness.mockResolvedValue({
-      track_id: 'track_cert', domains: [{ ...dom('d1', 'A', 50, 0.9, true), answers: 20 } as DomainReadiness, dom('d2', 'B', 50, 0.8, true)],
+      track_id: 'track_cert', domains: [{ ...dom('d1', 'A', 50, 0.9, true), answers: 20, practice_answers: 20 } as DomainReadiness, dom('d2', 'B', 50, 0.8, true)],
       ready_for_simulacro: true,
     } as unknown as CertificationReadiness);
     render(<HomeScreen />);
