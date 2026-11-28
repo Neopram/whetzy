@@ -471,7 +471,7 @@ async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(mon
     reset = datetime.combine(
         datetime.now(UTC).date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC
     )
-    assert key == f"whetzy:llm:daily_calls:{datetime.now(UTC).date().isoformat()}"
+    assert key == f"whetzy:production:llm:daily_calls:{datetime.now(UTC).date().isoformat()}"
     assert count == 2  # el intento que supera el límite también queda contabilizado
     assert store.expiries[key] == int(reset.timestamp())
 
