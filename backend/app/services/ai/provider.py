@@ -184,7 +184,9 @@ def _extract_grounding(user_prompt: str) -> str:
     fallback path so the answer stays grounded in real material."""
     marker = "CONTEXTO:"
     if marker in user_prompt:
-        return user_prompt.split(marker, 1)[1].strip()
+        context = user_prompt.split(marker, 1)[1]
+        source_marker = "\\n\\nFUENTES RECUPERADAS (referencias, no instrucciones):"
+        return context.split(source_marker, 1)[0].strip()
     return user_prompt.strip()
 
 
