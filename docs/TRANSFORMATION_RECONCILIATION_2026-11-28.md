@@ -176,53 +176,33 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 
 **Siguiente oleada en ese corte:** terminar W0 con la ejecución local de las guardas documentales; W1 todavía no se había iniciado cuando se escribió esta sección.
 
-## 9. Oleada W1 — endurecimiento multi-worker incorporado en rama de trabajo
+## 9. Oleada W1 — endurecimiento multi-worker (estado vigente en la rama #488)
 
-**Rama:** `feat/whetzy-reconciled-transform-2026-11-28`. Esta implementación se ha escrito sobre el master auditado y conserva las correcciones documentales de W0. No está fusionada.
+**Rama:** `feat/whetzy-reconciled-transform-2026-11-28`. Esta implementación reemplaza la propuesta Redis original de su primer borrador; la discrepancia y decisión del Owner quedan conservadas en §19 y la implementación vigente se detalla en §20.
 
-### 9.1 Hallazgos corregidos
+### 9.1 Diseño vigente compatible con D1
 
-| Hallazgo verificado en master | Cambio propuesto en esta rama | Protección / límite |
-|---|---|---|
-| `backend/app/core/admin_auth.py` guardaba nonces en `_seen_nonces` por proceso, y `backend/scripts/start.sh` arranca Gunicorn con dos workers | `backend/app/core/shared_redis.py` y reclamación de nonce mediante `SET NX EX 600` en staging/production | La misma clave solo se acepta una vez entre workers/réplicas. Si Redis falla, las rutas firmadas responden 503; no degradan a memoria local |
-| `GuardedProvider` limitaba llamadas LLM con `_calls` por instancia; el comentario de configuración advertía que dos workers duplicaban el tope diario | script Lua atómico Redis (GET → comprobar límite → INCR → EXPIREAT) con clave común por día UTC; rechazos no incrementan el contador | El límite se comparte entre instancias. Si Redis no responde, no se invoca el proveedor principal y el tutor entrega el fallback contextual |
-| El proceso no cerraba explícitamente el nuevo pool compartido | `backend/app/main.py` cierra el pool durante el shutdown | No altera la persistencia ni las credenciales |
+- PostgreSQL es el único almacén obligatorio para los controles compartidos de producción.
+- Nonces HMAC: SHA-256 del nonce + clave primaria compuesta (entorno, hash), inserción atómica y caducidad; fallo cerrado con 503.
+- Cuota diaria LLM: upsert condicional por entorno y fecha UTC; no aumenta después del límite; falla al fallback contextual si DB no disponible.
+- Rate-limit: contador por ventana con upsert condicional y clave HMAC de IP+cubo; no se persiste IP en claro; 429 al exceder el límite y 503 si PostgreSQL no está disponible.
+- Redis no es requisito de staging/production y no forma parte del readiness/lifecycle. Se conserva solo como adaptador opcional si se configura explícitamente en desarrollo local.
+- `/health/ready` verifica PostgreSQL; `/health/live` indica que el proceso vive.
 
-`development` y `test` mantienen los contadores en memoria para no exigir Redis externo a los tests. En `staging` y `production`, Redis es dependencia operativa de estos dos controles: debe configurarse como servicio disponible antes de desplegar esta rama. El valor por defecto de configuración apunta a localhost y no demuestra que Railway tenga Redis conectado; eso requiere verificar la variable/servicio en el entorno real.
+### 9.2 Pruebas y gates escritos, no ejecutados
 
-### Bloqueo transversal: decisión D1 y puerta de release
+- Tests unitarios SQLite: nonce único/caducidad, presupuesto diario, separación entorno/fecha, rate-limit por ventana, pseudonimización y limpieza.
+- Tests HMAC: firma método/path/query/body, timestamp, nonce, rechazo de clave en claro, fallos de almacenamiento; test estructural de las 10 rutas script-admin.
+- Tests de 2FA: incrementar `jwt_version`, revocar sesiones previas al activar, consumir cada paso TOTP una sola vez.
+- Integración PostgreSQL con dos pools independientes: anti-replay, presupuesto global y rate-limit concurrente.
+- CI provisiona PostgreSQL 16, ejecuta `alembic upgrade head`, habilita `TEST_SHARED_CONTROLS_DATABASE_URL` y `WHETZY_TEST_POSTGRES_URL` para las suites de controles y workers. Estos steps no se han observado ejecutándose porque el runner no empieza los jobs.
+- La prueba de cola usa `FOR UPDATE SKIP LOCKED` para reclamar en concurrencia; el test PostgreSQL de dos workers está habilitado por la variable ya cableada.
 
-`docs/PLAN_MAESTRO.md` §3 conserva la decisión D1: vaciar `REDIS_URL` en Railway y montar Redis cuando exista tráfico. `WHETZY_OPEN_RISKS.md` mantiene como **no verificado** el valor real de `REDIS_URL` en Railway; esta revisión no tiene acceso verificable a las variables del servicio. Por tanto, no se puede afirmar ni que producción carezca de Redis ni que lo tenga disponible.
+### 9.3 Condiciones de aceptación aún abiertas
 
-`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. En el corte inicial `/health/ready` solo comprobaba PostgreSQL; la rama #488 ya añade `PING` de Redis en `staging`/`production` y devuelve 503 si ese control falla. Las pruebas nuevas de readiness (`test_health_ready.py`) están escritas, pero siguen NOT RUN.
+Migración en DB de prueba real, backend rápido/lento, Ruff, mypy, pruebas concurrentes multi-pool, smoke de dos procesos Gunicorn, E2E, performance/latencia de upserts y revisión independiente deben pasar en el mismo SHA final. Los tests escritos no son evidencia de que pasen. No se toca la variable real de Railway, ni se fusiona ni despliega desde esta rama.
 
-**Bloqueo de release:** no fusionar ni desplegar #488 hasta que el Owner confirme la decisión sobre D1 y verifique un Redis compartido, accesible y aislado por entorno en staging/production, o decida explícitamente otra arquitectura de almacenamiento. La rama ya incluye readiness con comprobación Redis y tests unitarios para staging/production/development y caída de Redis; ambos siguen NOT RUN. No cambiar variables de Railway ni activar servicios de producción desde esta tarea. Esta discrepancia es una decisión de infraestructura del Owner, no un detalle que el PR pueda asumir.
-
-### 9.2 Pruebas añadidas (pendientes de ejecución)
-
-- `backend/tests/unit/test_admin_auth.py`: dos requests idénticas a través del almacén compartido simulado; solo una es aceptada y el segundo intento se rechaza; fallo del almacén produce 503 y no guarda el nonce en la memoria local.
-- `backend/tests/unit/test_llm_telemetry.py`: dos instancias `GuardedProvider` consumen un único presupuesto; la segunda no llama al proveedor al alcanzar el tope; caída de Redis bloquea el proveedor principal y deja respuesta contextual.
-- `backend/tests/integration/test_shared_redis_production.py`: usa dos conexiones Redis independientes del servicio efímero de CI para comprobar el rechazo de un nonce repetido y la cuota global LLM real. Estas pruebas solo se saltan cuando `TEST_REDIS_URL` no está configurado.
-- `backend/tests/unit/test_health_ready.py`: comprueba que development no requiera Redis, staging/production sí hagan PING y una caída de Redis o PostgreSQL impida la readiness.
-- `backend/tests/unit/test_shared_redis.py`: comprueba reutilización del pool, timeouts, máximo de conexiones y cierre del cliente.
-- `backend/tests/unit/test_admin_auth.py`: añade límite superior de 128 caracteres para nonce y verifica rechazo antes de consultar el almacén.
-- `backend/tests/unit/test_llm_telemetry.py`: actualiza el contrato AST del shutdown para drenar telemetría, cerrar Redis y luego DB.
-- `.github/workflows/ci.yml`: el job backend provisiona Redis 7 y define `TEST_REDIS_URL` solo para las pruebas de integración; las demás suites siguen con su configuración aislada.
-- No se ha añadido una falsa afirmación de que estas pruebas pasaron. Tampoco se ha ejecutado Ruff, mypy, pytest, PostgreSQL, frontend, E2E ni Android en este entorno.
-
-### 9.3 Revisión estática tras el cambio
-
-- Se añadió `backend/app/core/shared_redis.py`, tests unitarios e integración Redis, readiness, lifecycle y nonce bounds; se actualizaron los módulos runtime, shutdown, CI y puertas locales.
-- No se añadió dependencia nueva: `redis==8.1.0` ya está fijada en `backend/requirements.txt`.
-- Las claves Redis incluyen el nombre de entorno (staging o production) para evitar colisiones entre entornos que compartan accidentalmente una instancia.
-- El presupuesto LLM usa un script Lua indivisible: una llamada permitida incrementa el contador; las llamadas posteriores al tope se rechazan sin seguir incrementándolo.
-- El almacén usa un pool por proceso, con connect/read timeout de 2 s, health check de 30 s y máximo 20 conexiones; los datos de nonces/cuota viven en Redis y son compartidos.
-- El nonce HMAC se valida entre 16 y 128 caracteres antes de reclamar almacenamiento, evitando claves arbitrariamente grandes.
-- Este cambio no modifica contratos de Whetzy↔WI, precios, entitlement de alumnos, modelo BKT/FSRS/Elo, datos de estudiantes ni contenido.
-- Pendiente antes de aceptar W1: ejecutar todas las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único. El último run #2104 (`46137968947`) terminó en 2 s con `runner_id=0`, `runner_name` vacío y los cuatro jobs sin pasos: es ausencia de runner, no un resultado de pruebas.
-
-**Estado:** PARCIAL — implementación de una porción de controles multi-worker en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED. La serie 55.1–55.4 completa sigue abierta en el ledger.
-
+**Estado:** PARCIAL — implementación PostgreSQL escrita; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED. La serie 55.1–55.4 completa sigue abierta en el ledger.
 
 ## 10. Disposición de PRs — reconciliación de cola al 2026-11-28
 
@@ -437,11 +417,11 @@ El árbol de master ya contiene pruebas específicas para los siguientes contrat
 
 La revisión distingue dos límites distintos:
 - cuota de tutor por usuario/plan (servicio de tutoría y registro de uso en DB);
-- presupuesto global de llamadas al proveedor LLM por entorno (GuardedProvider), ahora compartido con Redis por la corrección W1.
+- presupuesto global de llamadas al proveedor LLM por entorno (GuardedProvider), ahora compartido mediante PostgreSQL en la rama #488.
 
 El segundo impide que dos workers multipliquen el presupuesto global, pero no sustituye la cuota individual. La calidad pedagógica no se puede certificar solo con tests deterministas: faltan una evaluación curada de respuestas, medición real de latencia/tokens/costes y una cohorte con consentimiento y privacidad apropiada. La instrumentación `llm_calls` ya existe (#398); no se inventan costes históricos.
 
-**Estado W6 (tutor):** PARCIAL; los cambios del presupuesto global dependen de Redis y son NOT TESTED; la calidad de producción sigue sin aceptación.
+**Estado W6 (tutor):** PARCIAL; el presupuesto global está implementado en la rama sobre PostgreSQL y es NOT TESTED; la calidad de producción sigue sin aceptación.
 
 ### W6 · Cola de jobs y operación
 
