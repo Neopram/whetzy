@@ -22,10 +22,10 @@ Reconciliado el 2026-11-28 sobre el master auditado `ea3e11b59f472bb0e8842dd56ab
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 101 |
-| histórico | 93 |
+| histórico | 94 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **266** |
+| **Total** | **267** |
 
 ## Raíz del repo y otras carpetas
 
