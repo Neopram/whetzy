@@ -25,7 +25,7 @@ from fastapi import HTTPException, Request, status
 
 from app.core.admin_signing import MAX_NONCE_LENGTH, MIN_NONCE_LENGTH, compute_signature
 from app.core.config import settings
-from app.core.shared_redis import get_shared_redis
+from app.services.shared_controls import claim_admin_nonce
 
 logger = logging.getLogger("whetzy.admin_key")
 
@@ -50,11 +50,10 @@ async def _claim_nonce(request: Request, nonce: str) -> bool:
     """
     if settings.ENVIRONMENT in {"staging", "production"}:
         try:
-            claimed = await get_shared_redis().set(
-                f"whetzy:{settings.ENVIRONMENT}:admin:nonce:{nonce}",
-                "1",
-                nx=True,
-                ex=_NONCE_WINDOW_SECONDS,
+            # PostgreSQL's composite primary key makes this claim atomic across
+            # independent processes without requiring Redis infrastructure.
+            return await claim_admin_nonce(
+                settings.ENVIRONMENT, nonce, ttl_seconds=_NONCE_WINDOW_SECONDS
             )
         except Exception as exc:
             _log(False, request, "nonce_store_unavailable")
@@ -62,7 +61,6 @@ async def _claim_nonce(request: Request, nonce: str) -> bool:
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Admin replay protection unavailable",
             ) from exc
-        return bool(claimed)
 
     _prune_nonces()
     if nonce in _seen_nonces:
