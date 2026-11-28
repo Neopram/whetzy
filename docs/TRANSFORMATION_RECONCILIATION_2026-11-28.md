@@ -400,3 +400,33 @@ Nuevo archivo: frontend/src/test/trackExamScreen.test.tsx
 Los tests mockean los límites HTTP y el hook de reloj porque son pruebas de presentación/contrato de la pantalla; no pretenden probar temporizador, persistencia, emisión real de certificado, seguridad del backend ni integración extremo a extremo. Esas puertas ya corresponden a suites de backend y Playwright.
 
 **Estado:** tests directos escritos en #488; NOT RUN; NOT ACCEPTED. La cobertura no sustituye un recorrido real con datos, navegador y backend integrados.
+
+
+## 17. Oleadas W5 y W6 — tutor, presupuesto y cola de jobs
+
+### W5 · Tutor e IA
+
+El árbol de master ya contiene pruebas específicas para los siguientes contratos: tutor exige autenticación; los exámenes/placement no deben acceder al tutor; el historial no puede inyectar un mensaje system; se cubren modos why/how/deep, personalización por fallos, grounding/RAG, respuesta contextual sin clave, límites por plan, cuota diaria, telemetría y precios. Estas suites no se repitieron de forma redundante.
+
+La revisión distingue dos límites distintos:
+- cuota de tutor por usuario/plan (servicio de tutoría y registro de uso en DB);
+- presupuesto global de llamadas al proveedor LLM por entorno (GuardedProvider), ahora compartido con Redis por la corrección W1.
+
+El segundo impide que dos workers multipliquen el presupuesto global, pero no sustituye la cuota individual. La calidad pedagógica no se puede certificar solo con tests deterministas: faltan una evaluación curada de respuestas, medición real de latencia/tokens/costes y una cohorte con consentimiento y privacidad apropiada. La instrumentación `llm_calls` ya existe (#398); no se inventan costes históricos.
+
+**Estado W5:** PARCIAL; las mejoras de presupuesto son NOT TESTED; la calidad de producción sigue sin aceptación.
+
+### W6 · Cola de jobs y operación
+
+La auditoría de `backend/app/services/job_worker.py` confirma:
+- `claim_pending_jobs` bloquea filas con `FOR UPDATE SKIP LOCKED` y marca todo el lote running en una transacción.
+- Hay prueba de compilación Postgres, prueba de lote no reclamable dos veces y test concurrente que solo se ejecuta con `WHETZY_TEST_POSTGRES_URL`.
+- `run_payouts` llama al proceso de liquidación mensual, pero las liquidaciones siguen sujetas al estado/decisión del Owner y no se habilitan con este PR.
+- `reactivation_check` usa el servicio periódico existente.
+- `send_email`, `export_csv` y `dkt_retrain` son handlers registrados pero intencionalmente lanzan NotImplementedError. No se declaran terminados.
+
+Existen servicios de correo, exportación RGPD JSON y entrenamiento DKT por CLI; eso no define automáticamente el contrato de un job genérico de email, CSV o reentrenamiento. Especialmente, ejecutar DKT dentro de un worker web podría consumir memoria/CPU no disponible, y exportar CSV necesita definir permisos, formato, almacenamiento/descarga y expiración. Por eso se preserva el fail-closed.
+
+Nuevo test en `backend/tests/unit/test_job_worker_claim.py`: parametrizado para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
+
+**Estado W6:** PARCIAL; cobertura escrita, NOT RUN. Metric Registry, 55.2, 55.3 (decisión Owner), 55.4, Command Center, auditoría, alertas y economía no están completados.
