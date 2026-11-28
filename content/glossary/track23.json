@@ -329,73 +329,85 @@
       "term_es": "Jerarquía de recursos",
       "term_en": "Resource hierarchy",
       "definition_es": "Estructura padre-hijo de Google Cloud formada por organización, carpetas opcionales y proyectos. Sirve de punto de anclaje para que los roles de IAM y las organization policies se hereden hacia abajo.",
-      "definition_en": "The Google Cloud parent-child structure of organization, optional folders and projects. It provides attachment points so IAM roles and organization policies are inherited downward."
+      "definition_en": "The Google Cloud parent-child structure of organization, optional folders and projects. It provides attachment points so IAM roles and organization policies are inherited downward.",
+      "skill_id": "sk230601"
     },
     {
       "term_es": "Presupuesto alerts-only",
       "term_en": "Alerts-only budget",
       "definition_es": "Presupuesto de Cloud Billing que compara el gasto real o previsto con un importe y envía alertas al cruzar umbrales. No limita el uso ni la facturación de los servicios.",
-      "definition_en": "A Cloud Billing budget that compares actual or forecasted spend with an amount and sends alerts when thresholds are crossed. It does not limit usage or billing of the services."
+      "definition_en": "A Cloud Billing budget that compares actual or forecasted spend with an amount and sends alerts when thresholds are crossed. It does not limit usage or billing of the services.",
+      "skill_id": "sk230602"
     },
     {
       "term_es": "Política de alertas",
       "term_en": "Alerting policy",
       "definition_es": "Configuración de Cloud Monitoring que describe cuándo avisar (una condición sobre métricas, logs o una consulta SQL) y cómo (uno o más canales de notificación). Cuando los datos cumplen la condición, Monitoring abre una alerta y notifica los canales configurados.",
-      "definition_en": "A Cloud Monitoring configuration that describes when to alert (a condition over metrics, logs or a SQL query) and how (one or more notification channels). When the data meets the condition, Monitoring opens an alert and notifies the configured channels."
+      "definition_en": "A Cloud Monitoring configuration that describes when to alert (a condition over metrics, logs or a SQL query) and how (one or more notification channels). When the data meets the condition, Monitoring opens an alert and notifies the configured channels.",
+      "skill_id": "sk230603"
     },
     {
       "term_es": "Sink de registros (log sink)",
       "term_en": "Log sink",
       "definition_es": "Regla de Cloud Logging con un filtro de inclusión y filtros de exclusión opcionales que decide qué entradas se enrutan a un destino como un bucket de registros, BigQuery, Cloud Storage o Pub/Sub. Solo enruta entradas que llegan después de crearlo.",
-      "definition_en": "A Cloud Logging rule with one inclusion filter and optional exclusion filters that decides which entries are routed to a destination such as a log bucket, BigQuery, Cloud Storage or Pub/Sub. It only routes entries that arrive after it is created."
+      "definition_en": "A Cloud Logging rule with one inclusion filter and optional exclusion filters that decides which entries are routed to a destination such as a log bucket, BigQuery, Cloud Storage or Pub/Sub. It only routes entries that arrive after it is created.",
+      "skill_id": "sk230604"
     },
     {
       "term_es": "Revisión (revision)",
       "term_en": "Revision",
       "definition_es": "Versión inmutable de un service de Cloud Run que se crea al desplegar. Cambiar cualquier ajuste de configuración genera una revisión nueva, aunque la imagen del contenedor no cambie.",
-      "definition_en": "An immutable version of a Cloud Run service created at deployment. Changing any configuration setting produces a new revision, even if the container image stays the same."
+      "definition_en": "An immutable version of a Cloud Run service created at deployment. Changing any configuration setting produces a new revision, even if the container image stays the same.",
+      "skill_id": "sk230701"
     },
     {
       "term_es": "Cloud Spanner",
       "term_en": "Cloud Spanner",
       "definition_es": "Base de datos de Google Cloud que escala de forma horizontal en lecturas y escrituras y reparte los datos con sharding automático.",
-      "definition_en": "Google Cloud database that scales horizontally for reads and writes and distributes data through automatic sharding."
+      "definition_en": "Google Cloud database that scales horizontally for reads and writes and distributes data through automatic sharding.",
+      "skill_id": "sk230702"
     },
     {
       "term_es": "Grupo de instancias administrado (MIG)",
       "term_en": "Managed instance group (MIG)",
       "definition_es": "Conjunto de VMs idénticas con las que se opera una app en Compute Engine. Ofrece servicios automáticos: autoscaling, autohealing, despliegue regional en varias zonas y actualizaciones automáticas.",
-      "definition_en": "A set of identical VMs on which you operate an app in Compute Engine. It offers automated services: autoscaling, autohealing, regional multi-zone deployment, and automatic updating."
+      "definition_en": "A set of identical VMs on which you operate an app in Compute Engine. It offers automated services: autoscaling, autohealing, regional multi-zone deployment, and automatic updating.",
+      "skill_id": "sk230703"
     },
     {
       "term_es": "Instantánea incremental",
       "term_en": "Incremental snapshot",
       "definition_es": "Copia de un disco que guarda solo los datos cambiados desde la instantánea anterior y referencia las previas para el resto, lo que acelera la copia y reduce el coste.",
-      "definition_en": "A disk backup that stores only the data changed since the previous snapshot and references earlier ones for the rest, making backups faster and cheaper."
+      "definition_en": "A disk backup that stores only the data changed since the previous snapshot and references earlier ones for the rest, making backups faster and cheaper.",
+      "skill_id": "sk230704"
     },
     {
       "term_es": "Regla de cortafuegos de VPC",
       "term_en": "VPC firewall rule",
       "definition_es": "Regla que permite o bloquea conexiones de entrada o salida de las instancias de una red VPC. Se define por dirección, prioridad, acción, destino, origen o destino de paquetes y protocolos y puertos.",
-      "definition_en": "A rule that allows or denies ingress or egress connections for instances in a VPC network. It is defined by direction, priority, action, target, source or destination filter, and protocols and ports."
+      "definition_en": "A rule that allows or denies ingress or egress connections for instances in a VPC network. It is defined by direction, priority, action, target, source or destination filter, and protocols and ports.",
+      "skill_id": "sk230801"
     },
     {
       "term_es": "VPC compartida (Shared VPC)",
       "term_en": "Shared VPC",
       "definition_es": "Modelo que permite a una organización conectar recursos de varios proyectos de servicio a una red VPC común alojada en un proyecto host. Así usan direcciones IP internas de esa red mientras la administración de red se mantiene centralizada.",
-      "definition_en": "A model that lets an organization connect resources from multiple service projects to a common VPC network hosted in a host project. They use internal IP addresses from that network while network administration stays centralized."
+      "definition_en": "A model that lets an organization connect resources from multiple service projects to a common VPC network hosted in a host project. They use internal IP addresses from that network while network administration stays centralized.",
+      "skill_id": "sk230802"
     },
     {
       "term_es": "Infraestructura como código (IaC)",
       "term_en": "Infrastructure as Code (IaC)",
       "definition_es": "Práctica de definir la infraestructura de forma declarativa en archivos de configuración, como Terraform, que describen el estado final deseado. Permite revisar un plan y repetir el mismo despliegue en varios entornos.",
-      "definition_en": "The practice of defining infrastructure declaratively in configuration files, such as Terraform, that describe the desired end state. It lets you review a plan and repeat the same deployment across several environments."
+      "definition_en": "The practice of defining infrastructure declaratively in configuration files, such as Terraform, that describe the desired end state. It lets you review a plan and repeat the same deployment across several environments.",
+      "skill_id": "sk230803"
     },
     {
       "term_es": "Repositorio remoto",
       "term_en": "Remote repository",
       "definition_es": "Repositorio de solo lectura de Artifact Registry que hace de proxy de un origen externo (Docker Hub, Maven Central, PyPI) y cachea cada versión la primera vez que se pide. Reduce la latencia y permite analizar los paquetes en caché.",
-      "definition_en": "A read-only Artifact Registry repository that proxies an external source (Docker Hub, Maven Central, PyPI) and caches each version the first time it is requested. It lowers latency and lets you scan cached packages."
+      "definition_en": "A read-only Artifact Registry repository that proxies an external source (Docker Hub, Maven Central, PyPI) and caches each version the first time it is requested. It lowers latency and lets you scan cached packages.",
+      "skill_id": "sk230804"
     }
   ]
 }
