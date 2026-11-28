@@ -6,7 +6,7 @@ import styles from './ExamMap.module.css';
 /**
  * El mapa del examen (ADR-80, decisión B): un tramo por dominio oficial. El
  * ancho es su peso en el examen (dato del proveedor, permitido por ADR-60); el
- * relleno sube con las respuestas hasta las siete de la banda; el color es la
+ * relleno sube con las respuestas de práctica hasta las siete de la banda; el color es la
  * banda. Es un resumen que se mira, no un control: la lista de dominios de
  * debajo es lo que se toca (un tramo del 12 % no llega a 44 px a 360 px de
  * ancho). El lector de pantalla oye cada dominio con su peso y su estado.
