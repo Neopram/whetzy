@@ -240,3 +240,33 @@ class TestRecencyOverAccuracy:
         # p_t: por mucho que falle, p_known no baja de ~0,2.
         state = self._run(model, [False] * 20)
         assert 0.2 < state.p_known < 0.25
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        (field, value)
+        for field in ("p_l0", "p_t", "p_g", "p_s", "p_dk_known", "p_dk_unknown")
+        for value in (-0.01, 1.01, float("nan"), float("inf"), float("-inf"), True)
+    ],
+)
+def test_skill_params_reject_invalid_probabilities(field: str, value: float) -> None:
+    values = {
+        "p_l0": 0.1,
+        "p_t": 0.2,
+        "p_g": 0.25,
+        "p_s": 0.1,
+        "p_dk_known": 0.05,
+        "p_dk_unknown": 0.8,
+    }
+    values[field] = value
+    with pytest.raises(ValueError, match=f"{field} must be a finite probability"):
+        SkillParams(**values)
+
+
+@pytest.mark.parametrize("p_guess", [-0.01, 1.01, float("nan"), float("inf"), True])
+def test_bkt_rejects_invalid_per_item_guess_override(p_guess: float) -> None:
+    model = BKTModel()
+    state = SkillState(skill_id="sk01", p_known=0.5)
+    with pytest.raises(ValueError, match="p_guess must be a finite probability"):
+        model.update(state, correct=True, p_guess=p_guess)
