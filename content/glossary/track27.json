@@ -6,21 +6,24 @@
       "term_en": "CAP Theorem",
       "definition_es": "Principio que describe el compromiso de un sistema distribuido cuando ocurre una partición de red: no puede garantizar simultáneamente consistencia fuerte y disponibilidad para todas las solicitudes durante esa partición.",
       "definition_en": "Principle describing the trade-off a distributed system faces during a network partition: it cannot guarantee both strong consistency and availability for every request at the same time.",
-      "category": "Fundamentals"
+      "category": "Fundamentals",
+      "skill_id": "sk270101"
     },
     {
       "term_es": "Documento",
       "term_en": "Document",
       "definition_es": "En MongoDB, la unidad básica de datos; un objeto BSON que puede contener campos anidados, arrays y múltiples tipos de datos.",
       "definition_en": "In MongoDB, the basic unit of data; a BSON object that can contain nested fields, arrays, and multiple data types.",
-      "category": "MongoDB"
+      "category": "MongoDB",
+      "skill_id": "sk270103"
     },
     {
       "term_es": "Colección",
       "term_en": "Collection",
       "definition_es": "En MongoDB, un grupo de documentos con estructura flexible, sin requerir que todos tengan la misma forma.",
       "definition_en": "In MongoDB, a group of documents with flexible structure, not requiring all to have the same shape.",
-      "category": "MongoDB"
+      "category": "MongoDB",
+      "skill_id": "sk270201"
     },
     {
       "term_es": "BSON",
@@ -34,7 +37,8 @@
       "term_en": "Embedding",
       "definition_es": "Técnica de modelado donde documentos relacionados se anidan dentro de un documento padre.",
       "definition_en": "Modeling technique where related documents are nested within a parent document.",
-      "category": "Data Modeling"
+      "category": "Data Modeling",
+      "skill_id": "sk270403"
     },
     {
       "term_es": "Referencing",
@@ -62,21 +66,24 @@
       "term_en": "Eventual Consistency",
       "definition_es": "Modelo de consistencia donde todos los nodos convergerán al mismo estado después de cierto tiempo.",
       "definition_en": "Consistency model where all nodes will converge to the same state after some time.",
-      "category": "Fundamentals"
+      "category": "Fundamentals",
+      "skill_id": "sk270503"
     },
     {
       "term_es": "BASE",
       "term_en": "BASE",
       "definition_es": "Basically Available, Soft state, Eventually consistent; modelo alternativo a ACID para sistemas distribuidos.",
       "definition_en": "Basically Available, Soft state, Eventually consistent; alternative model to ACID for distributed systems.",
-      "category": "Fundamentals"
+      "category": "Fundamentals",
+      "skill_id": "sk270102"
     },
     {
       "term_es": "Sharding",
       "term_en": "Sharding",
       "definition_es": "Técnica de escalado horizontal que divide datos entre múltiples servidores basado en una shard key.",
       "definition_en": "Horizontal scaling technique that divides data across multiple servers based on a shard key.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk270501"
     },
     {
       "term_es": "Shard Key",
@@ -90,7 +97,8 @@
       "term_en": "Replication",
       "definition_es": "Proceso de copiar datos a múltiples nodos para redundancia y disponibilidad.",
       "definition_en": "Process of copying data to multiple nodes for redundancy and availability.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk270304"
     },
     {
       "term_es": "Primario y secundarios",
@@ -104,28 +112,32 @@
       "term_en": "Index",
       "definition_es": "Estructura de datos que acelera búsquedas en campos específicos, al costo de ralentizar escrituras.",
       "definition_en": "Data structure that speeds up searches on specific fields, at the cost of slowing writes.",
-      "category": "MongoDB"
+      "category": "MongoDB",
+      "skill_id": "sk270204"
     },
     {
       "term_es": "Pipeline de Agregación",
       "term_en": "Aggregation Pipeline",
       "definition_es": "En MongoDB, mecanismo para procesar documentos a través de múltiples etapas de transformación.",
       "definition_en": "In MongoDB, mechanism for processing documents through multiple transformation stages.",
-      "category": "MongoDB"
+      "category": "MongoDB",
+      "skill_id": "sk270203"
     },
     {
       "term_es": "Cypher",
       "term_en": "Cypher",
       "definition_es": "Lenguaje de consulta para Neo4j que permite consultar grafos de forma intuitiva.",
       "definition_en": "Query language for Neo4j that allows intuitive graph querying.",
-      "category": "Neo4j"
+      "category": "Neo4j",
+      "skill_id": "sk270402"
     },
     {
       "term_es": "Nodo",
       "term_en": "Node",
       "definition_es": "En una base de datos de grafos, una entidad o cosa que se representa como un punto en el grafo.",
       "definition_en": "In a graph database, an entity or thing represented as a point in the graph.",
-      "category": "Neo4j"
+      "category": "Neo4j",
+      "skill_id": "sk270401"
     },
     {
       "term_es": "Arista",
@@ -139,21 +151,24 @@
       "term_en": "Traversal",
       "definition_es": "Recorrido de un grafo siguiendo aristas de nodo a nodo.",
       "definition_en": "Walking through a graph following edges from node to node.",
-      "category": "Neo4j"
+      "category": "Neo4j",
+      "skill_id": "sk270404"
     },
     {
       "term_es": "Operación CRUD",
       "term_en": "CRUD Operation",
       "definition_es": "Create, Read, Update, Delete; operaciones básicas sobre datos.",
       "definition_en": "Create, Read, Update, Delete; basic operations on data.",
-      "category": "MongoDB"
+      "category": "MongoDB",
+      "skill_id": "sk270202"
     },
     {
       "term_es": "Cache-Aside",
       "term_en": "Cache-Aside",
       "definition_es": "Patrón de caché donde la aplicación verifica el caché, y si no hay, consulta la fuente.",
       "definition_en": "Cache pattern where application checks cache, and if not, queries source.",
-      "category": "Caching"
+      "category": "Caching",
+      "skill_id": "sk270302"
     },
     {
       "term_es": "Write-Through",
@@ -188,21 +203,24 @@
       "term_en": "Pub/Sub",
       "definition_es": "Patrón de mensajería donde publicadores envían mensajes a canales que escuchan suscriptores.",
       "definition_en": "Messaging pattern where publishers send messages to channels listened by subscribers.",
-      "category": "Redis"
+      "category": "Redis",
+      "skill_id": "sk270303"
     },
     {
       "term_es": "Estructura de Datos",
       "term_en": "Data Structure",
       "definition_es": "En Redis, las diferentes formas de almacenar datos: Strings, Lists, Sets, Sorted Sets, Hashes.",
       "definition_en": "In Redis, different ways to store data: Strings, Lists, Sets, Sorted Sets, Hashes.",
-      "category": "Redis"
+      "category": "Redis",
+      "skill_id": "sk270301"
     },
     {
       "term_es": "Denormalización",
       "term_en": "Denormalization",
       "definition_es": "Técnica que duplica o combina datos para reducir lecturas o uniones y acelerar determinadas consultas, a cambio de más almacenamiento y mayor complejidad al mantener los datos coherentes.",
       "definition_en": "Technique that duplicates or combines data to reduce reads or joins and speed up selected queries, at the cost of more storage and greater complexity in keeping data consistent.",
-      "category": "Data Modeling"
+      "category": "Data Modeling",
+      "skill_id": "sk270504"
     },
     {
       "term_es": "Partición de Red",
@@ -258,7 +276,8 @@
       "term_en": "Failover",
       "definition_es": "Cambio automático de un nodo fallido a un nodo de respaldo en sistemas replicados.",
       "definition_en": "Automatic switch from failed node to backup node in replicated systems.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk270502"
     },
     {
       "term_es": "Snapshot",
@@ -383,6 +402,16 @@
       "definition_en": "An operator used inside `$group` to compute one value per group from the documents that make it up, such as `$sum`, `$first` or `$push`. Its result is stored in a field of the output document.",
       "category": "MongoDB",
       "skill_id": "sk270804"
+    },
+    {
+      "id": "gl27_054",
+      "track_id": "track27",
+      "skill_id": "sk270104",
+      "term_es": "Base de datos de familias de columnas",
+      "term_en": "Column-family database",
+      "definition_es": "Modelo NoSQL que organiza los datos por clave de fila y agrupa columnas relacionadas en familias. Permite filas dispersas y esquemas flexibles, y se usa en almacenes de columnas anchas como Cassandra; no es lo mismo que una base de datos relacional orientada a columnas analíticas.",
+      "definition_en": "NoSQL model that organizes data by row key and groups related columns into families. It supports sparse rows and flexible schemas and is used by wide-column stores such as Cassandra; it is not the same as a relational columnar analytics database.",
+      "source": "Apache Cassandra documentation — https://cassandra.apache.org/doc/latest/"
     }
   ]
 }
