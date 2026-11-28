@@ -1,18 +1,12 @@
-# Inventario de documentos — 2026-10-01
+# Inventario de documentos — corte 2026-11-28
 
-Paso 6 del prompt del dueño del 2026-10-01: todos los `.md` del repo fuera de `node_modules`, cada uno
-con su clase y una línea de por qué. Lo generó la sesión leyendo la cabecera de cada fichero, la fecha
-de su último commit y quién lo cita (`git ls-files '*.md'`, 127 ficheros más este). **[sin verificar]**
-marca un documento cuyo contenido no se ha contrastado frase a frase con el código: no se da por bueno
-ni se borra.
+Reconciliación efectuada sobre `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. El inventario clasifica propósito y autoridad; no certifica por sí solo que un documento siga técnicamente vigente. Los snapshots antiguos se conservan como evidencia y nunca prevalecen sobre el ledger, las ADR ni el código del SHA actual.
 
-**Clases.** *normativo-vivo*: manda sobre el trabajo. *referencia-viva*: describe el sistema o el mercado
-y se mantiene al día. *histórico*: registro fechado; no manda. *obsoleto*: describe un plan, una cifra o un
-estado sustituido y no lo dice. *legal*: texto legal; ninguna sesión lo cambia, solo señala contradicciones.
+**Clases.** *normativo-vivo*: manda sobre el trabajo. *referencia-viva*: describe el sistema o el mercado y se mantiene al día. *histórico*: registro fechado; no manda. *obsoleto*: describe un plan, cifra o estado sustituido sin marcarlo. *legal*: texto legal; ninguna sesión lo cambia, solo señala contradicciones.
 
-**Guarda.** `scripts/check_docs.py` [12]: todo `.md` de `docs/` fuera de `archive/` aparece en
-`docs/README.md` o en este inventario, y ningún enlace markdown relativo de los `.md` fuera de `archive/`
-está roto.
+**Guarda.** `scripts/check_docs.py` [12] indexa los Markdown vivos de `docs/` en `docs/README.md` o en este inventario y comprueba enlaces relativos. Su regla [22] exige que las filas de este inventario cuadren con el resumen y que los Markdown vivos rastreados tengan fila. Las fichas generadas de `docs/auditoria-tracks/**/tracks/` se indexan por su resumen; `docs/archive/` permanece histórico.
+
+**Recuento de este corte.** El árbol de master contiene 295 Markdown rastreados en total. El inventario registra 266 filas: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. Se añadieron las ocho rutas vivas que no tenían fila y este informe fechado. Las fichas de auditoría generadas se mantienen agrupadas; no se eliminan por no tener fila individual. Este recuento estructural no sustituye la ejecución local de `python scripts/check_docs.py`.
 
 ## Resumen
 
