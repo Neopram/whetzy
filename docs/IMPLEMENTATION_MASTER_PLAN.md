@@ -52,7 +52,7 @@ La finalización de la serie 55 no equivale automáticamente al lanzamiento púb
 # Plan maestro de implementación — Whetzy 2036 (serie 55)
 
 > **Índice, no segunda fuente de verdad.** El estado, el criterio y la evidencia de cada bloque viven en el
-> ledger: `python scripts/ledger.py series 54` (ADR-40). Las decisiones, en `docs/DECISIONS.md`. Aquí solo
+> ledger: `python scripts/ledger.py series 55` (ADR-40). Las decisiones, en `docs/DECISIONS.md`. Aquí solo
 > están el orden, las dependencias y la definición de DONE. Aprobado por el dueño el 2026-10-31 (plan y orden,
 > no una implementación automática de los 17 bloques).
 
