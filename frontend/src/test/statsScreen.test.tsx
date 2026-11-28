@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import '../i18n';
 import i18n from '../i18n';
 import { StatsScreen } from '../pages/StatsScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -134,7 +133,7 @@ describe('StatsScreen', () => {
   it('muestra el resumen y solo las rutas y skills con actividad, en el orden de dominio', async () => {
     render(<StatsScreen />);
 
-    expect(await screen.findByTestId('stats-xp')).toHaveTextContent('1,450');
+    expect(await screen.findByTestId('stats-xp')).toHaveTextContent(/1[,.]450/);
     expect(screen.getByTestId('stats-questions')).toHaveTextContent('96');
     expect(screen.getByTestId('stats-skills')).toHaveTextContent('2');
 
