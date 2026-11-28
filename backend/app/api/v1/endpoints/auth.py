@@ -356,8 +356,9 @@ async def refresh(
     # S.1: un refresh token emitido antes de un cambio de contraseña o de "cerrar
     # sesión en todos los dispositivos" (ambos suben jwt_version) seguía siendo
     # válido aquí y volvía a dar acceso — el mismo chequeo que ya hace /2fa/login
-    # con el mfa_token, que a este endpoint le faltaba. Activar la 2FA NO sube
-    # jwt_version (decisión del dueño pendiente: S-4); este comentario decía lo contrario.
+    # con el mfa_token, que a este endpoint le faltaba. Activar la 2FA sí
+    # sube jwt_version y revoca las sesiones anteriores (S-4, auth_hardening.py);
+    # la ruta emite una sesión nueva para quien acaba de completar el alta.
     if token_data.jvs != user.jwt_version:
         await log_audit_event(
             user.id,
