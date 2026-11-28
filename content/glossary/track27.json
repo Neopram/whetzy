@@ -4,8 +4,8 @@
     {
       "term_es": "Teorema CAP",
       "term_en": "CAP Theorem",
-      "definition_es": "Principio que establece que un sistema distribuido solo puede garantizar dos de tres propiedades: Consistencia, Disponibilidad, Tolerancia a Particiones.",
-      "definition_en": "Principle stating that a distributed system can only guarantee two of three properties: Consistency, Availability, Partition Tolerance.",
+      "definition_es": "Principio que describe el compromiso de un sistema distribuido cuando ocurre una partición de red: no puede garantizar simultáneamente consistencia fuerte y disponibilidad para todas las solicitudes durante esa partición.",
+      "definition_en": "Principle describing the trade-off a distributed system faces during a network partition: it cannot guarantee both strong consistency and availability for every request at the same time.",
       "category": "Fundamentals"
     },
     {
@@ -53,8 +53,8 @@
     {
       "term_es": "TTL",
       "term_en": "TTL",
-      "definition_es": "Time To Live; tiempo después del cual una clave se elimina automáticamente en Redis.",
-      "definition_en": "Time To Live; time after which a key is automatically deleted in Redis.",
+      "definition_es": "Time To Live; mecanismo que limita cuánto tiempo se conserva un dato. En Redis puede fijarse una expiración por clave; en MongoDB, un índice TTL permite eliminar documentos cuando vence una fecha.",
+      "definition_en": "Time To Live; a mechanism that limits how long data is retained. Redis can set an expiration per key; MongoDB TTL indexes can remove documents after a specified date.",
       "category": "Redis"
     },
     {
@@ -93,10 +93,10 @@
       "category": "Architecture"
     },
     {
-      "term_es": "Master-Slave",
-      "term_en": "Master-Slave",
-      "definition_es": "Topología de replicación donde un nodo master acepta escrituras y esclavos replican datos.",
-      "definition_en": "Replication topology where one master node accepts writes and slaves replicate data.",
+      "term_es": "Primario y secundarios",
+      "term_en": "Primary and secondaries",
+      "definition_es": "Topología de replicación con un nodo primario que acepta escrituras y nodos secundarios que replican sus datos. En MongoDB se denomina replica set con primary y secondary; la terminología varía entre productos.",
+      "definition_en": "Replication topology with a primary node that accepts writes and secondary nodes that replicate its data. MongoDB calls this a replica set with a primary and secondaries; terminology varies across products.",
       "category": "Architecture"
     },
     {
@@ -172,8 +172,8 @@
     {
       "term_es": "Cache Stampede",
       "term_en": "Cache Stampede",
-      "definition_es": "Problema donde múltiples solicitudes simultáneas golpean la BD si una clave de caché expira.",
-      "definition_en": "Problem where multiple simultaneous requests hit DB if a cache key expires.",
+      "definition_es": "Problema en el que muchas solicitudes concurrentes, al encontrar una entrada de caché ausente o vencida, consultan a la vez el sistema de origen y provocan una carga repentina.",
+      "definition_en": "Problem in which many concurrent requests, after finding a cache entry missing or expired, query the origin system at once and cause a sudden load spike.",
       "category": "Caching"
     },
     {
@@ -200,8 +200,8 @@
     {
       "term_es": "Denormalización",
       "term_en": "Denormalization",
-      "definition_es": "Técnica donde se duplican datos para optimizar lecturas, sacrificando actualización.",
-      "definition_en": "Technique where data is duplicated to optimize reads, sacrificing updates.",
+      "definition_es": "Técnica que duplica o combina datos para reducir lecturas o uniones y acelerar determinadas consultas, a cambio de más almacenamiento y mayor complejidad al mantener los datos coherentes.",
+      "definition_en": "Technique that duplicates or combines data to reduce reads or joins and speed up selected queries, at the cost of more storage and greater complexity in keeping data consistent.",
       "category": "Data Modeling"
     },
     {
@@ -214,15 +214,15 @@
     {
       "term_es": "Consistencia Fuerte",
       "term_en": "Strong Consistency",
-      "definition_es": "Garantía de que todos los clientes ven el mismo valor para un dato después de una escritura.",
-      "definition_en": "Guarantee that all clients see the same value for data after a write.",
+      "definition_es": "Garantía de que, tras completarse una escritura, las lecturas posteriores observan ese valor o uno más reciente, conforme a un orden único de operaciones.",
+      "definition_en": "Guarantee that, after a write completes, subsequent reads observe that value or a newer one, according to a single order of operations.",
       "category": "Consistency"
     },
     {
       "term_es": "Disponibilidad",
       "term_en": "Availability",
-      "definition_es": "Garantía de que el sistema responde a todas las solicitudes válidas en tiempo finito.",
-      "definition_en": "Guarantee that system responds to all valid requests in finite time.",
+      "definition_es": "Propiedad por la que cada solicitud recibida por un nodo que no ha fallado obtiene una respuesta en un tiempo finito, aunque esa respuesta no siempre sea la más reciente.",
+      "definition_en": "Property whereby every request received by a non-failing node gets a response within finite time, although that response is not necessarily the most recent.",
       "category": "Fundamentals"
     },
     {
@@ -249,8 +249,8 @@
     {
       "term_es": "Rango de Índices",
       "term_en": "Index Range",
-      "definition_es": "Técnica donde un índice se ordena, permitiendo búsquedas de rango eficientes.",
-      "definition_en": "Technique where index is ordered, allowing efficient range searches.",
+      "definition_es": "Intervalo de valores que una consulta puede recorrer usando el orden de un índice, evitando examinar todos los documentos cuando el índice y el filtro son adecuados.",
+      "definition_en": "Range of values a query can scan using an index's ordering, avoiding examination of every document when the index and filter are suitable.",
       "category": "MongoDB"
     },
     {
@@ -263,22 +263,22 @@
     {
       "term_es": "Snapshot",
       "term_en": "Snapshot",
-      "definition_es": "En RDB, una foto completa del estado de Redis guardada en disco.",
-      "definition_en": "In RDB, a complete snapshot of Redis state saved to disk.",
+      "definition_es": "En Redis, instantánea del conjunto de datos tomada en un momento concreto y guardada en formato RDB para poder restaurar el estado posteriormente.",
+      "definition_en": "In Redis, a snapshot of the dataset taken at a specific point in time and stored in RDB format so the state can be restored later.",
       "category": "Redis"
     },
     {
       "term_es": "AOF",
       "term_en": "AOF",
-      "definition_es": "Append Only File; registro de todos los comandos de Redis para persistencia durável.",
-      "definition_en": "Append Only File; log of all Redis commands for durable persistence.",
+      "definition_es": "Append Only File; mecanismo de persistencia de Redis que registra las operaciones de escritura en un archivo para reconstruir el conjunto de datos al reiniciar.",
+      "definition_en": "Append Only File; Redis persistence mechanism that records write operations in a file so the dataset can be reconstructed after a restart.",
       "category": "Redis"
     },
     {
       "term_es": "Escalabilidad Horizontal",
       "term_en": "Horizontal Scalability",
-      "definition_es": "Capacidad de aumentar rendimiento agregando más servidores.",
-      "definition_en": "Ability to increase performance by adding more servers.",
+      "definition_es": "Capacidad de aumentar la capacidad de un sistema añadiendo más nodos o servidores y distribuyendo entre ellos la carga.",
+      "definition_en": "Ability to increase a system's capacity by adding more nodes or servers and distributing the workload among them.",
       "category": "Architecture"
     },
     {
