@@ -68,7 +68,7 @@
     "term_en": "Deployment environment",
     "definition_es": "Destino general de despliegue de un repositorio (por ejemplo producción o staging) al que se asocian reglas de protección, secretos y variables que un job solo obtiene tras superar esas reglas.",
     "definition_en": "A general deployment target of a repository (such as production or staging) with protection rules, secrets and variables attached, which a job only gets after passing those rules.",
-    "skill_id": "sk190406",
+    "skill_id": "sk190303",
     "track_id": "track19"
   },
   {
@@ -84,7 +84,7 @@
     "term_en": "Artifact attestation",
     "definition_es": "Declaración firmada sobre dónde y cómo se construyó una imagen de contenedor, que permite a quien la consume comprobar su origen.",
     "definition_en": "A signed statement about where and how a container image was built, which lets whoever consumes it check its origin.",
-    "skill_id": "sk190505",
+    "skill_id": "sk190506",
     "track_id": "track19"
   },
   {
@@ -180,7 +180,7 @@
     "term_en": "Environment protection rule",
     "definition_es": "Condición configurada en un entorno de despliegue, como exigir aprobación o limitar las ramas que lo activan, que debe cumplirse antes de que un job que lo referencia se envíe a un runner.",
     "definition_en": "A condition configured on a deployment environment, such as requiring approval or restricting which branches can trigger it, that must pass before a job referencing the environment is sent to a runner.",
-    "skill_id": "sk190303",
+    "skill_id": "sk190406",
     "track_id": "track19"
   },
   {
@@ -236,7 +236,7 @@
     "term_en": "Live object configuration",
     "definition_es": "Valores de configuración de un objeto tal como los observa el clúster de Kubernetes, guardados en su almacenamiento (normalmente etcd). Es el estado real, distinto de los archivos de configuración declarados en el control de versiones.",
     "definition_en": "The configuration values of an object as observed by the Kubernetes cluster, kept in its storage (typically etcd). It is the actual state, distinct from the declared configuration files held in source control.",
-    "skill_id": "sk190502",
+    "skill_id": "sk190204",
     "track_id": "track19"
   },
   {
@@ -254,5 +254,45 @@
     "definition_en": "An attack in which untrusted input, such as an issue title or a branch name, reaches a workflow and is interpreted as code executed on the runner. It is mitigated by treating those context values as potentially dangerous data.",
     "skill_id": "sk190504",
     "track_id": "track19"
+  },
+  {
+    "id": "gl19_33",
+    "track_id": "track19",
+    "skill_id": "sk190501",
+    "term_es": "Despliegue blue-green",
+    "term_en": "Blue-green deployment",
+    "definition_es": "Estrategia que mantiene dos entornos equivalentes: uno sirve tráfico y el otro recibe la nueva versión. Tras validar el entorno nuevo, el tráfico cambia; el entorno anterior permite una reversión rápida si aparecen problemas.",
+    "definition_en": "Deployment strategy that maintains two equivalent environments: one serves traffic while the other receives the new version. After validating the new environment, traffic switches; the previous environment enables a fast rollback if problems appear.",
+    "source": "AWS Prescriptive Guidance — https://docs.aws.amazon.com/prescriptive-guidance/"
+  },
+  {
+    "id": "gl19_34",
+    "track_id": "track19",
+    "skill_id": "sk190502",
+    "term_es": "GitOps",
+    "term_en": "GitOps",
+    "definition_es": "Modelo operativo en el que el estado deseado de sistemas e infraestructura se declara en control de versiones y agentes automatizados lo reconcilian con el estado real. Los cambios se revisan mediante flujos Git y quedan auditables.",
+    "definition_en": "Operating model in which the desired state of systems and infrastructure is declared in version control and automated agents reconcile it with actual state. Changes are reviewed through Git workflows and remain auditable.",
+    "source": "OpenGitOps principles — https://opengitops.dev/"
+  },
+  {
+    "id": "gl19_35",
+    "track_id": "track19",
+    "skill_id": "sk190504",
+    "term_es": "Análisis de código y dependencias",
+    "term_en": "Code and dependency scanning",
+    "definition_es": "Controles automatizados que inspeccionan código, dependencias e imágenes para detectar vulnerabilidades, errores y problemas de cumplimiento antes de publicar artefactos. Sus resultados deben tratarse como señales que requieren triage y resolución.",
+    "definition_en": "Automated controls that inspect code, dependencies, and images to detect vulnerabilities, defects, and compliance issues before artifacts are published. Findings are signals that require triage and remediation.",
+    "source": "GitHub code security documentation — https://docs.github.com/code-security"
+  },
+  {
+    "id": "gl19_36",
+    "track_id": "track19",
+    "skill_id": "sk190505",
+    "term_es": "Construcción y publicación de imágenes",
+    "term_en": "Container image build and publish",
+    "definition_es": "Etapa de CI que construye una imagen desde un Dockerfile, etiqueta el artefacto con una versión inmutable y lo publica en un registro. Conviene escanearla y generar metadatos de procedencia antes del despliegue.",
+    "definition_en": "CI stage that builds an image from a Dockerfile, tags the artifact with an immutable version, and publishes it to a registry. It should be scanned and supplied with provenance metadata before deployment.",
+    "source": "Docker documentation — https://docs.docker.com/build/"
   }
 ]
