@@ -1,9 +1,9 @@
-"""Rate limiting abstraction with in-memory and Redis backends.
+"""Rate-limiting strategies.
 
-Series 22.6: Use Redis if REDIS_URL is set, otherwise fall back to in-memory.
-22.1: Rate-limit hit stats for admin visibility.
+Production and staging use PostgreSQL fixed-window counters shared by all
+workers. Redis remains an optional development adapter; local development
+defaults to an in-memory limiter and does not need another service.
 """
-
 from __future__ import annotations
 
 import logging
@@ -13,12 +13,15 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+from app.core.config import settings
+from app.services.shared_controls import consume_rate_limit_bucket
+
 logger = logging.getLogger("whetzy")
 
 
 @dataclass
 class RateLimitStats:
-    """In-process counters for rate-limit denials (22.1)."""
+    """In-process counters for admin visibility (not the enforcement source)."""
 
     _hits: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     _first_seen: datetime = field(default_factory=lambda: datetime.now(UTC))
@@ -38,7 +41,7 @@ class RateLimitStats:
             "total_blocked": sum(self._hits.values()),
             "since": self._first_seen.isoformat(),
             "by_bucket": dict(by_bucket),
-            "top_ips": [{"ip": ip, "hits": h} for ip, h in top_ips],
+            "top_ips": [{"ip": ip, "hits": hits} for ip, hits in top_ips],
         }
 
 
@@ -54,84 +57,89 @@ class RateLimiter(ABC):
 
     @abstractmethod
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
-        """Check if a request is allowed. Return True if allowed, False if rate limited."""
+        """Return True when the request is within the configured limit."""
+
+
+class RateLimitStoreUnavailable(RuntimeError):
+    """Raised when the mandatory shared production rate-limit store is unavailable."""
 
 
 class InMemoryRateLimiter(RateLimiter):
-    """Single-instance, in-memory fixed-window rate limiter (no persistence)."""
+    """Single-process sliding-window limiter for development and isolated tests."""
 
     def __init__(self) -> None:
         self._hits: dict[str, list[float]] = defaultdict(list)
 
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
-        """Check if request is within rate limit."""
         now = time.monotonic()
         window_start = now - window_seconds
         bucket = self._hits[key]
-
-        # Drop timestamps outside the window
-        bucket[:] = [t for t in bucket if t >= window_start]
-
+        bucket[:] = [timestamp for timestamp in bucket if timestamp >= window_start]
         if len(bucket) >= limit:
             return False
-
         bucket.append(now)
         return True
 
 
+class PostgresRateLimiter(RateLimiter):
+    """Fixed-window limiter enforced atomically by the existing PostgreSQL DB."""
+
+    def __init__(self) -> None:
+        self._last_cleanup_window: int | None = None
+
+    async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
+        if window_seconds < 1:
+            raise ValueError("window_seconds must be positive")
+        current_window = int(time.time()) // window_seconds * window_seconds
+        cleanup_due = self._last_cleanup_window != current_window
+        try:
+            allowed = await consume_rate_limit_bucket(
+                key, limit, window_seconds, cleanup=cleanup_due
+            )
+        except Exception as exc:
+            logger.error("postgres_rate_limit_store_unavailable", exc_info=True)
+            raise RateLimitStoreUnavailable(
+                "The shared rate-limit store is temporarily unavailable"
+            ) from exc
+        if cleanup_due:
+            self._last_cleanup_window = current_window
+        return allowed
+
+
 class RedisRateLimiter(RateLimiter):
-    """Redis-backed fixed-window rate limiter (horizontal scale across instances)."""
+    """Optional Redis fixed-window adapter for explicitly configured development use."""
 
     def __init__(self, redis_url: str) -> None:
         import redis.asyncio as aioredis
 
-        # Cliente asincrono: el sincrono bloquea el event loop dentro de
-        # `async def is_allowed`, que es justo lo contrario de lo que busca 22.6.
-        self._redis = aioredis.from_url(
-            redis_url, decode_responses=True
-        )
-        # Si Redis no responde se limita en memoria, no se deja pasar todo:
-        # en produccion REDIS_URL caia en localhost, que no existe, y el login
-        # quedaba sin limite (logs del 2026-09-26/27, «allowing request»).
+        self._redis = aioredis.from_url(redis_url, decode_responses=True)
         self._fallback = InMemoryRateLimiter()
         self._fallback_warned = False
-        logger.info("Rate limiter: Using Redis backend (%s)", redis_url)
+        logger.info("Rate limiter: Using optional Redis backend")
 
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
-        """Check rate limit using Redis."""
         import redis
 
-        redis_client = self._redis
         cache_key = f"rate_limit:{key}"
-
         try:
-            # Increment counter
-            count = await redis_client.incr(cache_key)
-
-            # Set expiration on first increment
+            count = await self._redis.incr(cache_key)
             if count == 1:
-                await redis_client.expire(cache_key, window_seconds)
-
+                await self._redis.expire(cache_key, window_seconds)
             return bool(count <= limit)
-        except (redis.RedisError, RuntimeError, OSError) as e:
-            # Not just redis.RedisError (2026-09-26/27 incident, see __init__):
-            # a torn-down connection can also surface as a plain RuntimeError
-            # ("Event loop is closed") or OSError from asyncio/the transport
-            # itself, underneath redis-py's own exception hierarchy. Any of
-            # them means the same thing here -- Redis is unusable right now --
-            # and the whole point of this fallback is to degrade instead of
-            # raise, so it has to catch whatever shape that unusability takes.
+        except (redis.RedisError, RuntimeError, OSError) as exc:
             if not self._fallback_warned:
-                logger.warning("Redis rate limiter error: %s; limiting in memory", e)
+                logger.warning("Redis rate limiter error: %s; limiting in memory", exc)
                 self._fallback_warned = True
             return await self._fallback.is_allowed(key, limit, window_seconds)
 
 
 def get_rate_limiter(redis_url: str | None = None) -> RateLimiter:
-    """Factory: return Redis limiter if available, else in-memory."""
+    """Use PostgreSQL in deployed environments; optional Redis is never required there."""
+    if settings.ENVIRONMENT in {"staging", "production"}:
+        return PostgresRateLimiter()
     if redis_url:
         try:
             return RedisRateLimiter(redis_url)
-        except Exception as e:  # noqa: BLE001 - cualquier fallo al abrir Redis cae al limitador en memoria
-            logger.warning("Failed to initialize Redis limiter: %s; falling back to in-memory", e)
+        except Exception as exc:  # noqa: BLE001 - optional Redis falls back locally
+            logger.warning("Failed to initialize optional Redis limiter: %s", exc)
     return InMemoryRateLimiter()
