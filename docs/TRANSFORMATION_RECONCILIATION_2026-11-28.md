@@ -357,3 +357,28 @@ Se compararon las 17 rutas cambiadas de #473 con master actual (`ea3e11b59f472bb
 - No queda delta exclusivo de contenido o código pendiente de rescatar.
 
 **Resultado:** #473 cerrado sin merge. Rama e historial conservados. El cierre certifica absorción de sus cambios, no que CI del PR haya pasado. Quedan 12 PR fuente abiertos más #481 y #489.
+
+
+## 16. Absorción de #474/#475 y bloqueo de calidad en #476 — 2026-11-28
+
+### #474 — track21
+
+Se confirmó por comparación directa de SHA que el glosario, las 12 lecciones y las 12 preguntas nuevas de track21 son idénticos en master. Los 12 IDs del PR existen en el manifiesto actual; todas sus claves de soluciones están presentes en el archivo actual de soluciones (master tiene 73 claves adicionales y ninguna exclusiva del PR). Los cambios restantes son contadores antiguos. **#474 se cerró sin merge**, con rama e historial preservados. Esto no certifica CI PASS.
+
+### #475 — track16
+
+Se confirmó por comparación de los listados SHA de los directorios que las 20 lecciones y 20 preguntas del lote son idénticas en master; el glosario también es idéntico. Los 20 IDs de skill existen en el manifiesto actual; las soluciones de la rama están incluidas en el archivo actual (master tiene 49 claves adicionales y ninguna exclusiva del PR). Los cambios restantes son snapshots antiguos. **#475 se cerró sin merge**, con rama e historial preservados. Los resultados locales descritos en el PR no se presentan como CI de GitHub.
+
+### #476 — track30: contenido presente, aceptación no demostrada
+
+La comparación SHA confirma que las 12 lecciones, los bancos de preguntas del lote y el glosario track30 son idénticos en master; los 12 IDs añadidos están presentes. Sin embargo, no se cierra ni se declara aceptado porque su propio informe registra bloqueos editoriales todavía abiertos:
+
+- Falta segunda revisión adversaria de las preguntas corregidas de sk300801 y sk300804.
+- El glosario contiene 31 términos, no 32; falta «Velocity» para sk300502 según el informe del PR.
+- El esquema actual del glosario no asocia términos a skill mediante skill_id.
+- Las fuentes de las preguntas incluyen Wikipedia CC BY-SA 4.0, clasificadas como cita; requieren la comprobación de política de reutilización y atribución aplicable.
+- El PR reconoce que la suite completa no se repitió tras la última corrección y que CI remoto no tuvo runner.
+
+El archivo actual de track30 contiene 31 términos y los objetos no exponen campo source ni skill_id (solo id, términos, definiciones y categoría). Se conserva #476 abierto como evidencia de estos defectos; no se fusiona ni se cierra por «absorción» hasta que el contenido ya presente en master tenga una corrección y revisión verificables. El trabajo de corrección deberá ir en un PR separado, sin modificar master directamente.
+
+**Cola tras estos cierres:** #473, #474 y #475 cerrados sin merge por absorción demostrada. Permanecen abiertos #489, #481, #476 y los demás PR fuente aún no reconciliados. No se fusionó ni desplegó nada.
