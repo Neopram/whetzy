@@ -12,7 +12,7 @@ Frontend: React + Capacitor.
 | Quieres… | Lee |
 |---|---|
 | Saber qué está hecho, qué está en curso y qué bloquea el humano | **`AUTONOMOUS_STATE.md`** (ledger; fuente de verdad; `python scripts/ledger.py next`) |
-| Seguir las oleadas W0–W7, mapear serie 55 y PRs abiertos, ver evidencia/CI pendiente y criterios de consolidación | **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`** (registro vivo por cortes; no sustituye al ledger ni a los ADR) |
+| Seguir las oleadas W0–W7, reconciliar las series 37/40/42/43/49–55, revisar los 17 PR abiertos, solapamientos, CI y gates de release | **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`** (mapa maestro y registro fechado; los estados siguen en el ledger y las decisiones en los ADR) |
 | Operar una sesión (rama + PR, sin `master`; ADR-45) | `ORCHESTRATOR.md`, **`PROMPT_CONTROL_TOTAL.md`** y `../CLAUDE.md` |
 | Plan ultracode del 2026-10-16: oleadas de código sin contenido (serie 42); la Oleada 0 de documentación ya se ejecutó (prompt en `archive/`) | **`PLAN_ULTRACODE.md`** |
 | Flujo del alumno listo para pruebas (serie 43, ADR-65; anexo del 2026-10-17) | **`PLAN_FLUJO_ALUMNO.md`** |
