@@ -489,3 +489,30 @@ Aunque el PR declara ejecución en Pyodide real para sus 48 ejercicios, eso no s
 Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track13, los ocho scripts `scripts/content_qa/sec_track13_wip` y las 22 claves q13* de soluciones ejecutables coinciden con master por SHA/valor semántico. Los 12 IDs sk130601–sk130804 están en el manifiesto. No hay delta exclusivo de contenido en esas rutas; las diferencias globales de catálogo/documentación no se copian.
 
 #468 permanece abierto. La evidencia de revisión guardada en comentarios deja cuestiones pendientes: referencia ATT&CK «Data Component» no contrastada tras v18; referencias CP-6/CP-7/PE-* sin verificación; varios minor editoriales no aplicados; q130703008 sigue casi trivial; y la licencia del repositorio de Sysinternals no fue leída en origen (solo se redactaron hechos en palabras propias). Aunque el comentario reporta una re-revisión con 0 blocker/0 major, no es una aprobación final del contenido actual en el integrador. No se cierra ni se declara listo.
+
+
+## 25. Migración de glosario a nivel de skill — 2026-11-28
+
+Se resolvió el bloqueo de esquema que impedía medir la cobertura de glosario por skill. La asociación es opcional y compatible hacia atrás: los términos antiguos conservan `skill_id = NULL` hasta que exista una asignación revisada.
+
+### Cambios implementados en #489
+
+- Nueva migración `20261128_glossary_skill_id`, posterior a `20261128_shared_controls`: columna nullable `glossary_terms.skill_id`, FK a `skills.id` con `ON DELETE SET NULL` e índice.
+- Modelo SQLAlchemy actualizado; `GlossaryTermRead` y la interfaz TypeScript exponen `skill_id: string | null`.
+- El content loader valida que la skill exista y pertenezca al mismo track; términos con referencias huérfanas o cruzadas se omiten y cuentan como skipped.
+- El hook del frontend mantiene los términos sin asociación como referencias de track y filtra los términos asociados a otras skills.
+- Pruebas añadidas para ingestión de mapping válido, rechazo de skill inexistente y compatibilidad de términos antiguos.
+- El auditor ahora calcula términos mapeados, skills sin término, asociaciones cruzadas y cobertura estructural preguntas+lección+glosario. Añadió `--require-skill-glossary` para activar el gate estricto cuando la migración de todos los tracks esté completa.
+- Se corrigió además un bug del resumen CLI: referenciaba una clave de métrica antigua que provocaba `KeyError`.
+
+### Asociaciones añadidas y verificadas estructuralmente
+
+Se incorporaron 199 asociaciones de glosario a skill en 12 tracks: track07 (7), track13 (12), track16 (32), track20 (12), track21 (12), track22 (12), track23 (12), track26 (32), track27 (12), track28 (12), track29 (12) y track30 (32). En estas asociaciones no hay IDs de skill inexistentes ni asociaciones a otro track.
+
+La cobertura aún no está completa: track07 conserva 39 términos sin mapping; track13 50; track20 42; track21 45; track22 15; track23 54; track27 41; track28 20; track29 20. Track16 tiene 32 términos mapeados pero solo 28 skills únicas; track26 tiene 32 términos mapeados pero 31 skills únicas. Track30 tiene 32/32 términos asociados a 32 skills únicas. Esos casos se mantienen visibles; no se inflan los totales.
+
+### Estado de validación
+
+Los cambios de código, migración y tests están escritos, pero **no se han ejecutado** en este entorno. GitHub Actions continúa fallando antes de asignar runner (H.13, `steps: null`). Por tanto, no se declara PASS para la migración, loader, API, frontend ni auditor. El siguiente gate es ejecutar la cadena Alembic upgrade/downgrade/re-upgrade, tests de loader/API y typecheck frontend en un runner funcional y guardar resultados ligados al SHA exacto.
+
+No se toca master, producción ni datos reales. El esquema nuevo solo existe en la rama revisable #489.
