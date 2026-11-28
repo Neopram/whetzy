@@ -454,3 +454,12 @@ Los 12 JSON de lecciones y 12 bancos de preguntas del lote track20 coinciden por
 Se conserva #459 abierto: el propio PR identifica que solo 12/32 skills de track20 tienen ejercicios con código y que las 20 skills antiguas requieren una parte B. Sus cifras de CI local no se tratan como validación del HEAD integrador ni como ejecución Pyodide en este entorno.
 
 No se copian snapshots de tracks, ledger ni documentación global de estos PR. No se cierran hasta completar los gates declarados.
+
+
+## 21. Reconciliación de #462 — GCP — 2026-11-28
+
+Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track23 y los ocho artefactos `scripts/content_qa/gcp_track23_wip` coinciden por SHA con master. Los 12 IDs sk230601–sk230804 están presentes en el manifiesto. El alias de `google-cloud-docs` también está en el índice actual. Las diferencias de tracks/sources/documentación son snapshots globales antiguos; no se copian.
+
+El directorio `gcp_track23_wip` ya existe en master y su LEEME declara rutas absolutas del scratchpad que deben cambiarse. Se trata como artefacto histórico de QA, no como herramienta de CI ni de producción; no se ejecuta ni se elimina sin una auditoría de consumidores y dependencias.
+
+#462 permanece abierto pese a que sus archivos ya están en master: el propio PR declara que las correcciones posteriores a su revisión §7 no tuvieron una segunda revisión; los ejemplos de comandos gcloud no se ejecutaron contra Google Cloud y los example_output de las lecciones son ilustrativos. No se cierra ni se declara aprobado hasta cerrar esas limitaciones. No se copian sus snapshots globales.
