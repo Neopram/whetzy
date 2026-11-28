@@ -9,8 +9,8 @@ Zero-cost scaling strategies and capacity planning for the learning engine.
 ```
 User → Cloudflare (Cache, Rate Limiting, WAF)
      → Railway Backend (FastAPI + Uvicorn workers)
-     → PostgreSQL Database (connection pool)
-     → Redis (optional, rate limiting + caching)
+     → PostgreSQL Database (connection pool + proposed shared security/rate-limit controls)
+     → Redis (not required by the proposed Whetzy production controls; explicit local adapter only)
 ```
 
 ### Horizontal vs. Vertical Scaling
@@ -19,7 +19,7 @@ User → Cloudflare (Cache, Rate Limiting, WAF)
 |-----------|-----------|----------|
 | API Servers | 1 process | Multi-threaded (Uvicorn workers) + Railway auto-scaling |
 | Database | Shared Postgres (512MB–5GB) | Read replicas (Railway: $7/mo per replica) or query optimization |
-| Cache | In-memory (Python dict) | Redis (free tier at [upstash.com](https://upstash.com)) or skip |
+| Cache | In-memory local-only caches | Do not provision Redis under ADR-61 D1 until real traffic requires it; no application Redis cache consumer is part of this branch |
 | CDN | Cloudflare | Free forever (100k HTTP requests/month, unlimited HTTPS) |
 
 ---
@@ -124,46 +124,24 @@ Railway Postgres: Supports 100+ connections (free tier), so we''re safe
 
 ## Rate Limiting (Backend)
 
-### In-Memory Limiter (Current)
+### PostgreSQL shared limiter — proposed in PR #488
 
-Implemented in `backend/app/core/security_middleware.py`:
+The original `master` snapshot used process-local memory or an optional Redis adapter. The branch `feat/whetzy-reconciled-transform-2026-11-28` proposes a PostgreSQL fixed-window counter shared by staging/production workers:
+- One keyed HMAC digest per IP + route class + window; no raw client IP is persisted in the counter table.
+- Atomic conditional upsert prevents the count from exceeding the configured limit across independent workers.
+- The middleware returns 429 when the limit is reached and 503 when PostgreSQL is unavailable (fail-closed).
+- Old windows are pruned on a bounded cadence; this creates additional write load on the existing database and requires load/latency measurement before acceptance.
+- Local development may use in-memory limiting; Redis remains explicit opt-in only and is not required by production controls.
 
-```python
-class RateLimitMiddleware:
-    def __init__(self, default_limit=120, auth_limit=12):
-        self._default_limit = default_limit  # 120 req/min for API
-        self._auth_limit = auth_limit        # 12 req/min for /auth
+The PostgreSQL approach is only code in an open draft PR. Its migration, concurrent multi-pool tests and production deployment have not been executed. It is not a measured capacity improvement and must not be presented as one.
+
+**Limits to Know** (unchanged defaults; verify actual runtime settings before relying on them):
 ```
-
-**Behavior**:
-- Per-IP, fixed-window (60 seconds)
-- In-process memory (Python dict)
-- No persistence (resets on restart)
-
-**Limits to Know**:
+/auth/login, /auth/register:  AUTH_RATE_LIMIT per IP / fixed window
+/tutor:                       AUTH_RATE_LIMIT per IP / fixed window
+/api/v1/*:                    DEFAULT_RATE_LIMIT per IP / fixed window
+/health:                      health exemptions as configured in middleware
 ```
-/auth/login, /auth/register:  12 req/min per IP (12 attempts per minute)
-/tutor:                        12 req/min per IP (expensive LLM calls)
-/api/v1/*:                     120 req/min per IP (general API)
-/health:                       Unlimited (health checks exempt)
-```
-
-### Redis-Backed Limiter (Optional)
-
-To scale across multiple instances or persist across restarts:
-
-```python
-# Set environment variable
-export REDIS_URL="redis://localhost:6379/0"
-
-# Backend auto-detects and uses Redis if available
-# (See backend/app/core/rate_limiter.py for implementation)
-```
-
-Free Redis options:
-- **Upstash**: [upstash.com](https://upstash.com) — free tier: 10,000 commands/day
-- **Redis Cloud**: [redis.com](https://redis.com) — free tier: 30MB
-- **Railway Redis add-on**: $0/mo (included in free tier, but limited)
 
 ---
 
@@ -477,3 +455,8 @@ COPY users FROM ''/tmp/users_backup.csv'' CSV HEADER;
 - [ ] Backup strategy documented and tested (Railway: restore from backup)
 - [ ] Database indexes optimized (no N+1 queries; see EXPLAIN ANALYZE)
 - [ ] Redis (optional) configured if horizontal scaling needed
+
+
+## Verification note — 2026-11-28
+
+Capacity figures above are planning scenarios, not measurements. The PostgreSQL rate limiter in PR #488 adds a write on each limited request and therefore needs concurrent load tests and p95/p99 database latency measurements before its throughput or cost can be judged. No Redis service has been provisioned and no production environment has been inspected or changed.
