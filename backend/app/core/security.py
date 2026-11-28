@@ -304,6 +304,9 @@ async def session_is_live(user_id: uuid.UUID, sid: str | None, db: AsyncSession)
     nombran sesión y siguen valiendo hasta caducar (30 min el access, 30 días
     el refresh; `jwt_version` los sigue cortando de golpe)."""
     if sid is None:
+        # Legacy access tokens may finish their original short lifetime.
+        # The refresh endpoint separately rejects sid-less refresh tokens so
+        # they cannot mint an endless chain outside session revocation.
         return True
     from app.models.auth import UserSession
 
