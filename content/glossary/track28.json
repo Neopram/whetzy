@@ -146,84 +146,96 @@
       "term_en": "Conditional request",
       "definition_es": "Petición cuyo resultado depende de comparar un validador (`ETag` o fecha de modificación) con el estado actual del recurso. Permite revalidar una copia con un `304` o rechazar una escritura obsoleta con un `412`.",
       "definition_en": "A request whose outcome depends on comparing a validator (an `ETag` or a modification date) with the resource's current state. It lets a client revalidate a copy with a `304` or have a stale write rejected with a `412`.",
-      "category": "Caching"
+      "category": "Caching",
+      "skill_id": "sk280601"
     },
     {
       "term_es": "Cache-aside",
       "term_en": "Cache-aside",
       "definition_es": "Patrón en el que la aplicación consulta primero la caché y, si falla, lee del almacén de datos y guarda el resultado en ella. Al escribir, actualiza el almacén e invalida la entrada cacheada.",
       "definition_en": "A pattern where the application checks the cache first and, on a miss, reads from the data store and saves the result in the cache. On writes, it updates the store and invalidates the cached entry.",
-      "category": "Caching"
+      "category": "Caching",
+      "skill_id": "sk280602"
     },
     {
       "term_es": "Throttling",
       "term_en": "Throttling",
       "definition_es": "Limitar el uso de recursos y frenar o rechazar peticiones cuando el consumo supera un umbral, para que el sistema siga funcionando y cumpliendo sus objetivos de servicio.",
       "definition_en": "Capping resource use and slowing or rejecting requests when consumption exceeds a threshold, so the system keeps working and meeting its service objectives.",
-      "category": "Caching"
+      "category": "Caching",
+      "skill_id": "sk280603"
     },
     {
       "term_es": "Circuit breaker",
       "term_en": "Circuit breaker",
       "definition_es": "Proxy en forma de máquina de estados (closed, open, half-open) que cuenta los fallos recientes y, al superar un umbral, rechaza las llamadas de inmediato para dar tiempo de recuperación al servicio.",
       "definition_en": "A proxy built as a state machine (closed, open, half-open) that counts recent failures and, once a threshold is passed, rejects calls immediately to give the service time to recover.",
-      "category": "Caching"
+      "category": "Caching",
+      "skill_id": "sk280604"
     },
     {
       "term_es": "Derivación de clave",
       "term_en": "Key derivation",
       "definition_es": "Proceso que convierte una contraseña y una sal en una clave de forma deliberadamente lenta y ajustable, para resistir ataques de fuerza bruta; en Python, `pbkdf2_hmac` o `scrypt`.",
       "definition_en": "A process that turns a password and a salt into a key in a deliberately slow, tunable way to resist brute-force attacks; in Python, `pbkdf2_hmac` or `scrypt`.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280701"
     },
     {
       "term_es": "Firma HMAC",
       "term_en": "HMAC signature",
       "definition_es": "Resumen calculado a partir de un mensaje y una clave secreta con una función hash de tamaño fijo. Quien conoce la clave puede recalcularlo para comprobar que el mensaje no cambió.",
       "definition_en": "A digest computed from a message and a secret key using a fixed-size hash function. Whoever holds the key can recompute it to check that the message was not altered.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280702"
     },
     {
       "term_es": "Autenticación Basic",
       "term_en": "Basic authentication",
       "definition_es": "Esquema de autenticación HTTP en el que el cliente envía `usuario:contraseña` codificado en base64 en la cabecera `Authorization`. La codificación es reversible, por lo que solo debe usarse sobre HTTPS.",
       "definition_en": "An HTTP authentication scheme where the client sends `user:password` encoded in base64 in the `Authorization` header. The encoding is reversible, so it should only be used over HTTPS.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280703"
     },
     {
       "term_es": "Transacción",
       "term_en": "Transaction",
       "definition_es": "Conjunto de sentencias SQL que se ejecutan como una unidad: se confirman todas con `commit()` o se descartan todas con `rollback()`. Garantiza la atomicidad de ACID.",
       "definition_en": "A set of SQL statements executed as one unit: all are saved with `commit()` or all are discarded with `rollback()`. It provides the atomicity of ACID.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280704"
     },
     {
       "term_es": "Problema N+1",
       "term_en": "N+1 problem",
       "definition_es": "Patrón en el que una consulta obtiene N registros y luego se lanza una consulta más por cada uno para cargar sus datos relacionados, multiplicando los viajes a la base de datos. Suele corregirse con un JOIN o una carga anticipada.",
       "definition_en": "A pattern where one query fetches N records and then one more query per record loads its related data, multiplying database round trips. It is usually fixed with a JOIN or eager loading.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk280801"
     },
     {
       "term_es": "Nivelación de carga",
       "term_en": "Load leveling",
       "definition_es": "Técnica que coloca una cola entre quien envía las tareas y el servicio que las procesa, para que los picos de demanda se acumulen en la cola y el servicio trabaje a un ritmo estable.",
       "definition_en": "A technique that places a queue between the code sending tasks and the service processing them, so demand spikes pile up in the queue and the service works at a steady pace.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk280802"
     },
     {
       "term_es": "Proceso sin estado",
       "term_en": "Stateless process",
       "definition_es": "Proceso que no da por hecho que la memoria o el disco local conservarán datos entre peticiones; todo lo que debe persistir se guarda en un servicio con estado.",
       "definition_en": "A process that never assumes local memory or disk will keep data between requests; anything that must persist is stored in a stateful backing service.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk280803"
     },
     {
       "term_es": "Paginación",
       "term_en": "Pagination",
       "definition_es": "Técnica que divide una colección grande en páginas pequeñas mediante parámetros como `limit` y `offset`, para que el cliente reciba solo el subconjunto que necesita.",
       "definition_en": "A technique that splits a large collection into small pages using parameters such as `limit` and `offset`, so the client receives only the subset it needs.",
-      "category": "Architecture"
+      "category": "Architecture",
+      "skill_id": "sk280804"
     }
   ]
 }
