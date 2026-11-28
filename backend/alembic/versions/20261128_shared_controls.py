@@ -56,8 +56,36 @@ def upgrade() -> None:
         ),
     )
 
+    op.create_table(
+        "shared_rate_limit_buckets",
+        sa.Column("environment", sa.String(length=16), nullable=False),
+        sa.Column("bucket_hash", sa.String(length=64), nullable=False),
+        sa.Column("window_start", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("hits", sa.Integer(), server_default="0", nullable=False),
+        sa.Column("expires_at", sa.DateTime(timezone=True), nullable=False),
+        sa.CheckConstraint(
+            "hits >= 0", name="ck_shared_rate_limit_buckets_hits_nonnegative"
+        ),
+        sa.PrimaryKeyConstraint(
+            "environment", "bucket_hash", "window_start",
+            name="pk_shared_rate_limit_buckets"
+        ),
+    )
+    op.create_index(
+        "ix_shared_rate_limit_buckets_expires_at",
+        "shared_rate_limit_buckets",
+        ["expires_at"],
+        unique=False,
+    )
+
+
 
 def downgrade() -> None:
+    op.drop_index(
+        "ix_shared_rate_limit_buckets_expires_at",
+        table_name="shared_rate_limit_buckets",
+    )
+    op.drop_table("shared_rate_limit_buckets")
     op.drop_table("llm_daily_budgets")
     op.drop_index(
         "ix_admin_request_nonces_expires_at",
