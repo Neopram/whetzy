@@ -1585,3 +1585,6 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - **1.3.0**: social login (GitHub + Google web; Sign in with Apple tras H.2), bootcamps, playground libre, TTFQ medido en prod (Serie 19 / 11.6).
 - **1.4.0**: Linux, Algoritmos y Redes (18.4, con Erickson y Peterson/Davie CC BY), certificaciones P1 (18.5).
 - **2.0.0**: proyectos multi-paso con tests en runtime (18.8), vídeos Manim + Remotion (19.10), resto del catálogo de 27 tracks.
+
+
+**Integración #481 — 2026-11-28:** se preservaron 46 artefactos de QA del piloto Sonnet v2 como evidencia NO-GO; se incorporaron los gates de integración, compatibilidad Windows, pruebas deterministas de XP y correcciones de seguridad para refresh legacy y expiración de entitlements. Las dependencias de #489 ya eran más recientes que las de #481. El reporte de pruebas de #481 no se atribuye al HEAD integrador.
