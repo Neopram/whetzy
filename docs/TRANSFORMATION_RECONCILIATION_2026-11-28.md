@@ -733,3 +733,24 @@ La inspección recursiva del árbol del HEAD de referencia `544431391d08c56fa8e4
 Se conservaron los directorios WIP y salidas `out/` de QA, incluyendo el piloto Sonnet que no superó su criterio y el lote G1 de 1.168.789 bytes. Se conservó `scripts/placeholder_known.json` porque el checker del banco lo consume para hacer cumplir la política decreciente de preguntas de relleno. No se identificó basura que fuera seguro borrar.
 
 `frontend/.env.production` contiene solo `VITE_API_URL` y `VITE_FEEDBACK_EMAIL`; el `.env.example` se inspeccionó como plantilla. Algunos scripts WIP revisados no mostraron patrones obvios de secretos. **Esto no es un escaneo integral de secretos**: antes del release hacen falta secret scanning, análisis de dependencias/licencias y revisión de binarios/archivos no inspeccionados en un runner real. No se borraron archivos.
+
+
+## 28. Corrección de evidencia por dominio — ADR-63 / ADR-81 — 2026-11-28
+
+La inspección cruzada encontró que las bandas de preparación agregadas contaban `answers` (todas las fuentes) para el umbral de siete respuestas, mientras ADR-81 #8 determina que solo práctica desbloquea la banda; las marcas pueden seguir sumando duelos y otras fuentes (H.65). La lógica por skill ya cumplía esa regla (`practice_attempts`); el contrato de readiness por dominio no exponía el contador separado.
+
+En #488 se actualizó:
+- `backend/app/schemas/exam.py`: `DomainReadiness.practice_answers`.
+- `backend/app/api/v1/endpoints/exams.py`: agrega `UserSkillState.practice_attempts` sin alterar los totales `answers/correct`.
+- `frontend/src/services/api.ts`: contrato explícito.
+- `frontend/src/lib/evidenceBand.ts`: banda de dominio exige `practice_answers >= 7`; si falta el campo, falla cerrado.
+- `ReadinessScreen.tsx` y `ExamMap.tsx`: anillo/relleno usan práctica, las marcas visibles conservan el total.
+- ES/EN de `common.json`: copy distingue respuestas de práctica.
+- `HomeScreen.tsx` comparte el helper actualizado, así no da banda por actividad no práctica.
+
+Pruebas nuevas/actualizadas:
+- Backend: contrato API con 9 respuestas totales, 6 correctas y solo 2 de práctica.
+- Frontend: bandas para 0/6/7 prácticas, actividad total de 20 respuestas no prácticas, banda insuficiente y mapa sin relleno por duelos/placement.
+- Se preservan las marcas de todas las fuentes.
+
+La propiedad B.11 `ready_for_simulacro` y `DomainReadiness.ready` no se modifican: expresan el umbral BKT de preparación, no la puerta de evidencia de práctica; no se cambia su semántica sin autorización explícita. Los nuevos tests están escritos, no ejecutados; el CI aún presenta jobs pre-runner sin pasos.
