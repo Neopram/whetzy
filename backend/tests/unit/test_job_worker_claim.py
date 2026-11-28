@@ -109,3 +109,31 @@ async def test_dos_workers_a_la_vez_no_repiten_ningun_trabajo() -> None:
             await db.execute(delete(User).where(User.email.like("jobs-%@whetzy.test")))
             await db.commit()
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("job_type", ["send_email", "export_csv", "dkt_retrain"])
+async def test_job_handlers_without_implementation_are_never_marked_done(
+    db_session: AsyncSession,
+    job_type: str,
+) -> None:
+    """Los handlers no disponibles deben fallar honestamente, nunca fingir éxito."""
+    user = await _user(db_session)
+    job = Job(
+        id=987654,
+        user_id=user.id,
+        job_type=job_type,
+        payload={},
+    )
+    db_session.add(job)
+    await db_session.commit()
+
+    processed = await process_pending_jobs(db_session, max_jobs=1)
+    stored = await db_session.get(Job, job.id)
+
+    assert processed == 1
+    assert stored is not None
+    assert stored.status == "failed"
+    assert stored.result is None
+    assert "sin implementar" in (stored.error or "")
+    assert stored.completed_at is not None
