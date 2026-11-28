@@ -164,10 +164,10 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 ## Glossary endpoints
 
 ```
-GET  /glossary/{track_id}  → [{term_es, term_en, definition_es, definition_en}]
+GET  /glossary/{track_id}  → [{id, track_id, skill_id, term_es, term_en, definition_es, definition_en, source, order}]
 ```
 
-`track_id` is a string like `"track01"`. Unauthenticated.
+`track_id` is a string like `"track01"`. Unauthenticated. `skill_id` is nullable: a value links a term to one curriculum skill; `null` preserves legacy track-wide reference terms. The endpoint still returns the track's terms; the client filters skill-linked terms for the active skill.
 
 ## Public profile endpoint
 
