@@ -167,3 +167,10 @@ Medido el 2026-11-01 con `git merge-tree` simulando cada fusión sobre `master` 
 
 No fusionar aún: #382 y #385 (rehacer tras #394), #183 (propuesta de cierre). El conflicto en un PR lo resuelve la
 sesión dueña con un merge de `master` (nunca reescribir historia); no se fusiona nada con un conflicto abierto.
+
+
+## Corte de integración vigente — 2026-11-28
+
+La sección §31 de `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` contiene el último snapshot consultado de #488 (HEAD, diff, los 16 PRs restantes, solapamientos, artefactos WIP y estado del CI). Prevalece sobre las fotografías anteriores de §§21–23 y 26–30 para el estado de GitHub observado en esta revisión. El snapshot no certifica pruebas funcionales: el run actual terminó antes de mostrar steps ejecutados. No se declara ninguna oleada DONE por la mera actualización documental.
+
+La estrategia de integración sigue siendo extraer cambios por feature/track, no fusionar ramas divergentes completas. Los PRs de contenido se mantienen pendientes de curación de licencias, IDs, ES/EN, sandbox y duplicados. Los PRs de dependencias se mantienen pendientes de instalación limpia y auditorías. #488 permanece draft y sin fusionar/desplegar; solo el Owner decide su fusión a master. WI no se modifica ni se convierte en dependencia runtime.
