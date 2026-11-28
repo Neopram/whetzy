@@ -1,6 +1,6 @@
 /**
  * ADR-80 (decisión B): Preparación con el mapa del examen (ancho = peso
- * oficial, relleno = respuestas hacia 7, color = banda), el anillo «Desbloquea
+ * oficial, relleno = respuestas de práctica hacia 7, color = banda), el anillo «Desbloquea
  * tu banda» y la marca de evidencia en cada dominio, con la palanca señalada.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -54,7 +54,7 @@ describe('Preparación con evidencia (ADR-80)', () => {
     // Ordenados por peso, como la lista.
     expect(segs.map((s) => s.style.flexGrow)).toEqual(['34', '30', '24', '12']);
     expect(segs.map((s) => s.dataset.band)).toEqual(['insufficient', 'insufficient', 'developing', 'insufficient']);
-    // 3 + 3 + 4 = 10 respuestas faltan en los tres dominios sin banda.
+    // 3 + 3 + 4 = 10 respuestas de práctica faltan en los tres dominios sin banda.
     expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('10 respuestas de práctica más en los dominios sin banda');
     // Ningún número del modelo (0,52 → «52 %») a la vista; los pesos sí.
     expect(document.body.textContent).not.toMatch(/\b(52|31|24|30) ?% del modelo|\b52 ?%/);
@@ -64,7 +64,7 @@ describe('Preparación con evidencia (ADR-80)', () => {
   it('cada dominio lleva su marca; la palanca lleva su etiqueta', async () => {
     render(<ReadinessScreen trackId="track08" onExit={() => {}} />);
     const rows = await screen.findAllByRole('listitem');
-    expect(within(rows[0]).getByRole('img', { name: '4 respuestas · 1 acierto · 3 más y recibe banda' })).toBeInTheDocument();
+    expect(within(rows[0]).getByRole('img', { name: '4 respuestas · 1 acierto · 3 respuestas de práctica más para obtener banda' })).toBeInTheDocument();
     expect(within(rows[0]).getByTestId('lever-tag')).toHaveTextContent('Palanca');
     expect(within(rows[2]).getByRole('img', { name: '43 respuestas · 17 aciertos' })).toHaveAttribute('data-band', 'developing');
     expect(screen.getAllByTestId('lever-tag')).toHaveLength(1);
