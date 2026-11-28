@@ -25,7 +25,7 @@ const tracks = content.tracks as unknown as ReturnType<typeof vi.fn>;
 
 const dom = (id: string, name: string, weight: number, p: number, ready = false) => ({
   domain_id: id, name_es: name, name_en: name, weight_pct: weight, p_known_mean: p,
-  skills_assessed: 1, skills_total: 3, ready,
+  skills_assessed: 1, skills_total: 3, ready, answers: 0, correct: 0, practice_answers: 0,
 });
 
 beforeEach(async () => {
@@ -53,10 +53,10 @@ describe('ReadinessScreen v2', () => {
     readiness.mockResolvedValue({
       track_id: 'track09', overall_p_known: 0.42,
       domains: [
-        { ...dom('d1', 'Uno', 35, 0.9, true), answers: 12, correct: 11 },
-        { ...dom('d2', 'Dos', 30, 0.5), answers: 9, correct: 5 },
-        { ...dom('d3', 'Tres', 25, 0.4), answers: 8, correct: 4 },
-        { ...dom('d4', 'Cuatro', 10, 0.0), answers: 2, correct: 1 },
+        { ...dom('d1', 'Uno', 35, 0.9, true), answers: 12, correct: 11, practice_answers: 12 },
+        { ...dom('d2', 'Dos', 30, 0.5), answers: 9, correct: 5, practice_answers: 9 },
+        { ...dom('d3', 'Tres', 25, 0.4), answers: 8, correct: 4, practice_answers: 8 },
+        { ...dom('d4', 'Cuatro', 10, 0.0), answers: 2, correct: 1, practice_answers: 2 },
       ],
     });
     render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
@@ -77,6 +77,29 @@ describe('ReadinessScreen v2', () => {
     expect(focos).toHaveLength(1);
     expect(focos[0]).toContainElement(screen.getByTestId('readiness-band'));
     expect(focos[0]).not.toContainElement(map);
+  });
+
+  it('duelos y placement no desbloquean la banda ni rellenan el mapa de práctica', async () => {
+    readiness.mockResolvedValue({
+      track_id: 'track09',
+      overall_p_known: 0.9,
+      domains: [
+        { ...dom('d1', 'Dominio con solo duelos', 60, 0.9, true), answers: 20, correct: 19, practice_answers: 0 },
+        { ...dom('d2', 'Dominio practicado', 40, 0.9, true), answers: 7, correct: 6, practice_answers: 7 },
+      ],
+    });
+    render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
+    expect(await screen.findByTestId('readiness-band')).toHaveTextContent('Evidencia insuficiente');
+    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('7 respuestas de práctica más');
+    const map = await screen.findByTestId('exam-map');
+    const segments = [...map.children] as HTMLElement[];
+    expect(segments[0].dataset.band).toBe('insufficient');
+    expect(segments[0].dataset.empty).toBe('');
+    expect(segments[0].querySelector('[class*="fill"]')).toHaveStyle({ height: '0%' });
+    expect(segments[1].dataset.band).toBe('strong');
+    expect(segments[1].querySelector('[class*="fill"]')).toHaveStyle({ height: '100%' });
+    // The visible marks still include every source, as requested by H.65.
+    expect(document.body).toHaveTextContent('20 respuestas · 19 aciertos');
   });
 
   it('ordena por peso y elige como palanca el dominio con más peso × lo que falta', async () => {
@@ -103,8 +126,8 @@ describe('ReadinessScreen v2', () => {
     readiness.mockResolvedValue({
       track_id: 'track09', overall_p_known: 0.84,
       domains: [
-        { ...dom('d1', 'Uno', 60, 0.84, true), answers: 12, correct: 10 },
-        { ...dom('d2', 'Dos', 40, 0.84, true), answers: 8, correct: 7 },
+        { ...dom('d1', 'Uno', 60, 0.84, true), answers: 12, correct: 10, practice_answers: 12 },
+        { ...dom('d2', 'Dos', 40, 0.84, true), answers: 8, correct: 7, practice_answers: 8 },
       ],
     });
     render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
