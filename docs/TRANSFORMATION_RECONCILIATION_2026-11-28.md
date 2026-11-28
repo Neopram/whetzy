@@ -587,26 +587,12 @@ La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integra
 
 **Resultado:** a la fecha de este registro, #488 es el único PR que consolida los cambios enumerados en su cuerpo; los otros 16 siguen abiertos y no están incluidos en su diff. El objetivo “un solo PR” se conserva como destino final, no como permiso para mezclar dependencias, contenido de licencias inciertas o cambios sobre bases divergentes sin pruebas. Cuando cada slice pase revisión y pruebas, se transferirá a #488 o se cerrará por estar duplicada/supersedida; el Owner aprueba cualquier cierre o fusión final.
 
-## 22. Corte de verificación del CI — 2026-11-28, head `291ba440`
+## 22. Corte de verificación del CI — 2026-11-28, head `bd9dad39`
 
-El último workflow consultado para el head `291ba4408d391af0a313ca5350306310eb4551b0` es el run `46143286066`. El API registra `frontend`, `android`, `backend` y `e2e` como `failure`, pero los cuatro jobs tienen `steps=[]`; no existe `runner_id`/pasos ni logs de comando que permitan atribuir un fallo a código. No se asigna PASS/FAIL a ninguna suite ni a la migración Alembic.
+La rama integradora se encuentra en el SHA `bd9dad39954160bde076690c3b410e53703db9c0`, basado en `master` `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. El último workflow visible para ese SHA es el run `46144091269` ([GitHub Actions](https://github.com/Neopram/whetzy/actions/runs/46144091269)).
 
-Se añadió al job backend el paso `alembic upgrade head` contra el servicio PostgreSQL 16 creado para W1, antes de ejecutar pytest. Esa verificación está pendiente porque el runner no inició los steps. La suite de integración `test_shared_controls_postgres.py` usa dos engines/pools distintos para nonce, cuota LLM y rate limit; también está pendiente de ejecución.
+El API devuelve cuatro jobs completados con conclusión `failure`: `backend`, `frontend`, `e2e` y `android`. Sin embargo, cada job devuelve `steps=[]`, sin steps ni evidencia de que se haya asignado runner. Esto no es un resultado funcional rojo y tampoco es un PASS: los comandos no se ejecutaron. No existe base para asignar resultado a Alembic, Ruff, mypy, pytest, Vitest, build, Playwright/E2E ni Android.
 
-**Estado operativo al corte:** PR #488 sigue OPEN + DRAFT, `mergeable=true`, no fusionado ni desplegado. `master` continúa en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. No se han leído ni modificado variables de Railway/Cloudflare, y no se ha aplicado migración en producción.
+El job backend del SHA incluye PostgreSQL 16, variables `TEST_SHARED_CONTROLS_DATABASE_URL` y `WHETZY_TEST_POSTGRES_URL`, el gate `alembic upgrade head` y las puertas W0 de documentación/ledger/licencias antes de la suite. Están configuradas, pero ninguna quedó ejecutada en el run observado.
 
-
-### W4 — endurecimiento del verificador de fuentes
-
-El checker `scripts/check_source_licenses.py` ahora falla de forma controlada y accionable cuando la raíz de `content/sources/index.json` no es una lista, sin llamar `len()` sobre tipos inválidos. Se añadió test para raíz objeto, número y elemento no objeto; ya existían casos para SPDX restringidos/desconocidos, marcas `cita` permitidas y excepción MITRE específica. Sigue siendo necesario ejecutar guardas en CI y verificar licencias/procedencia de cada lote; esto no autoriza a importar #476.
-
-### W6 — tests de workers y motivo para mantener handlers bloqueados
-
-El job CI de backend ahora pasa `WHETZY_TEST_POSTGRES_URL` con el mismo PostgreSQL 16 del smoke de migración, haciendo elegible la prueba real de dos workers basada en `FOR UPDATE SKIP LOCKED`; la nueva migración `alembic upgrade head` corre antes de la suite. No se pudo comprobar el comportamiento porque el runner sigue sin ejecutar steps.
-
-Los handlers `send_email`, `export_csv` y `dkt_retrain` siguen lanzando `NotImplementedError` de forma explícita y hay test que exige que los jobs queden `failed`, nunca falsamente `done`:
-- Email necesita un contrato tipado de plantilla/destinatario/idioma, deduplicación y outbox durable; el servicio actual despacha síncronamente/async-fire-and-forget y no garantiza exactamente-una-vez tras crash.
-- CSV necesita definir el alcance del export, almacenamiento privado con expiración, autorización de descarga y exclusión de secretos/PII; guardar el dump RGPD en `Job.result` no es aceptable.
-- DKT requiere PyTorch (excluido del runtime por peso), datos mínimos por cohortes, aislamiento de la extracción, storage durable versionado, evaluación y rollback humano. El pipeline CLI actual no es un handler de job seguro/portable.
-
-No se debe “completar” estos jobs simulando una entrega. Deben implementarse como contratos separados y probarse idempotencia, autorización, fallos/reintentos y lifecycle del artefacto antes de activar cualquier handler.
+**Estado al corte:** PR #488 sigue OPEN + DRAFT, `mergeable=true`, no fusionado ni desplegado. `master` no cambió. No se han leído ni modificado variables de Railway/Cloudflare, no se ha aplicado migración en producción y no se ha tocado WI.
