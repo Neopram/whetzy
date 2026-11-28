@@ -81,3 +81,16 @@ Inventario y método: [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md). Riesgos: [`W
 1. Leer `WHETZY_SCORECARD.md` §1 (método) y el registro de discrepancias.
 2. Elegir una fila `unknown` de la lista P0, ejecutar **solo comprobaciones de lectura**, registrar procedimiento, entorno, fecha, commit y resultado, y actualizar la fila **sin** usar porcentajes.
 3. No implementar herramientas de seguimiento; no abrir PR de código; no cerrar ni fusionar PR.
+
+## Addendum ejecutivo — estado de la rama Whetzy #488, 2026-11-28
+
+El diagnóstico principal es una fotografía de master 7b145b8f del 2026-11-02 y se conserva como histórico. La rama feat/whetzy-reconciled-transform-2026-11-28 contiene estas mejoras propuestas:
+
+- **Integridad:** nonce HMAC, cuota diaria LLM y rate limit multi-worker con PostgreSQL; readiness ya no necesita Redis; migración y tests añadidos.
+- **Admin/2FA:** 10 rutas script-admin protegidas con HMAC, rechazo de clave en claro, tests de cobertura; activación 2FA revoca sesiones previas e incrementa jwt_version; anti-replay TOTP y pruebas nuevas.
+- **Datos/KPIs:** primer Metric Registry tipado para 7 métricas; las definiciones de retención/referidos siguen esperando al Owner y NPS permanece null sin encuesta.
+- **Motor:** validaciones defensivas de parámetros/entradas FSRS, BKT e IRT sin cambiar fórmulas pedagógicas.
+- **Contenido:** verificador SPDX fail-closed y errores controlados para índices malformados; contenido no licenciado sigue en cuarentena.
+- **Cola:** CI habilita pruebas de dos workers sobre PostgreSQL; send_email, export_csv y dkt_retrain siguen bloqueados hasta contratos seguros.
+
+**Nada de lo anterior está aceptado todavía:** las pruebas están escritas, pero el run GitHub Actions consultado termina con todos los jobs y steps=[]. No hay PASS/FAIL funcional, migración ejecutada, smoke en staging ni mediciones de rendimiento. #488 permanece open/draft; master y producción no han cambiado. No se afirma que el producto sea competitivo hasta superar las gates y evaluar experiencia, accesibilidad, contenido y uso real.
