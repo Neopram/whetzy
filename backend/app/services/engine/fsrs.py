@@ -81,7 +81,11 @@ class FSRSScheduler:
             raise ValueError("FSRS-6 forgetting-curve decay w20 must be greater than zero")
         if not math.isfinite(desired_retention) or not 0.0 < desired_retention < 1.0:
             raise ValueError("desired_retention must be strictly between 0 and 1")
-        if isinstance(maximum_interval, bool) or not isinstance(maximum_interval, int) or maximum_interval < 1:
+        if (
+            isinstance(maximum_interval, bool)
+            or not isinstance(maximum_interval, int)
+            or maximum_interval < 1
+        ):
             raise ValueError("maximum_interval must be a positive integer")
         self.desired_retention = desired_retention
         self.maximum_interval = maximum_interval
@@ -90,7 +94,11 @@ class FSRSScheduler:
 
     @staticmethod
     def _validate_grade(grade: int) -> None:
-        if isinstance(grade, bool) or not isinstance(grade, int) or grade not in (1, 2, 3, 4):
+        if (
+            isinstance(grade, bool)
+            or not isinstance(grade, int)
+            or grade not in (1, 2, 3, 4)
+        ):
             raise ValueError("FSRS grade must be an integer from 1 (Again) to 4 (Easy)")
 
     def _clamp(self, v: float, lo: float, hi: float) -> float:
