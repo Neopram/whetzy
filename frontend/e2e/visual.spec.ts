@@ -168,10 +168,10 @@ const CERT = { id: 'track90', name_es: 'PCEP', name_en: 'PCEP', order: 90, icon:
 const READINESS = {
   track_id: 'track90', overall_p_known: 0.4,
   domains: [
-    { domain_id: 'd1', name_es: 'Fundamentos', name_en: 'Fundamentals', weight_pct: 18, p_known_mean: 0.6, skills_assessed: 4, skills_total: 6, ready: true, answers: 22, correct: 18 },
-    { domain_id: 'd2', name_es: 'Control de flujo', name_en: 'Control flow', weight_pct: 29, p_known_mean: 0.4, skills_assessed: 3, skills_total: 7, ready: false, answers: 12, correct: 7 },
-    { domain_id: 'd3', name_es: 'Colecciones', name_en: 'Collections', weight_pct: 25, p_known_mean: 0.2, skills_assessed: 1, skills_total: 6, ready: false, answers: 4, correct: 2 },
-    { domain_id: 'd4', name_es: 'Funciones y excepciones', name_en: 'Functions and exceptions', weight_pct: 28, p_known_mean: 0, skills_assessed: 0, skills_total: 8, ready: false, answers: 0, correct: 0 },
+    { domain_id: 'd1', name_es: 'Fundamentos', name_en: 'Fundamentals', weight_pct: 18, p_known_mean: 0.6, skills_assessed: 4, skills_total: 6, ready: true, answers: 22, correct: 18, practice_answers: 22 },
+    { domain_id: 'd2', name_es: 'Control de flujo', name_en: 'Control flow', weight_pct: 29, p_known_mean: 0.4, skills_assessed: 3, skills_total: 7, ready: false, answers: 12, correct: 7, practice_answers: 12 },
+    { domain_id: 'd3', name_es: 'Colecciones', name_en: 'Collections', weight_pct: 25, p_known_mean: 0.2, skills_assessed: 1, skills_total: 6, ready: false, answers: 4, correct: 2, practice_answers: 4 },
+    { domain_id: 'd4', name_es: 'Funciones y excepciones', name_en: 'Functions and exceptions', weight_pct: 28, p_known_mean: 0, skills_assessed: 0, skills_total: 8, ready: false, answers: 0, correct: 0, practice_answers: 0 },
   ],
 };
 // 53.8: el simulacro de PCEP, con tres preguntas y el resultado de sus cuatro dominios.
