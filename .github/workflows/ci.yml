@@ -35,6 +35,7 @@ jobs:
       GROQ_API_KEY: ""
       COVERAGE_FILE: /tmp/.coverage_whetzy
       TEST_SHARED_CONTROLS_DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
+      WHETZY_TEST_POSTGRES_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
 
     steps:
       - uses: actions/checkout@v7
