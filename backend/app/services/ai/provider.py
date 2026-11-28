@@ -191,10 +191,9 @@ def _extract_grounding(user_prompt: str) -> str:
 class GuardedProvider:
     """Primary LLM behind a daily call budget and an optional fallback (39.11, 39.12).
 
-    A Groq outage or an exhausted budget used to surface as a 500 from the tutor;
-    now the learner gets the next best answer: the fallback LLM if configured,
-    else the grounded context (NullProvider). The budget is per process and per
-    UTC day because Railway runs no Redis; with N workers the real ceiling is N×.
+    A Groq outage or an exhausted budget falls back to the grounded context.
+    Staging and production consume one atomic UTC-day budget in PostgreSQL so
+    every worker and replica observes the same cap.
     """
 
     def __init__(
