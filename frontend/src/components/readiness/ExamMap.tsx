@@ -33,17 +33,17 @@ export function ExamMap({
     <div className={`${styles.wrap} ${className}`}>
       <div className={styles.map} role="img" aria-label={label} data-testid="exam-map">
         {domains.map((d) => {
-          const answers = d.answers ?? 0;
+          const practiceAnswers = d.practice_answers ?? 0;
           return (
             <span
               key={d.domain_id}
               className={styles.seg}
               style={{ flexGrow: d.weight_pct }}
               data-band={bandForDomain(d)}
-              data-empty={answers === 0 ? '' : undefined}
+              data-empty={practiceAnswers === 0 ? '' : undefined}
               data-selected={selectedId === d.domain_id ? '' : undefined}
             >
-              <span className={styles.fill} style={{ height: `${(Math.min(answers, MIN_EVIDENCE_ANSWERS) / MIN_EVIDENCE_ANSWERS) * 100}%` }} />
+              <span className={styles.fill} style={{ height: `${(Math.min(practiceAnswers, MIN_EVIDENCE_ANSWERS) / MIN_EVIDENCE_ANSWERS) * 100}%` }} />
               <span className={styles.weight}><b>{d.weight_pct}%</b></span>
             </span>
           );
