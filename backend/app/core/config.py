@@ -57,8 +57,8 @@ class Settings(BaseSettings):
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
-    # --- Redis (caching, rate limiting, bandit state, etc.) ---------------
-    REDIS_URL: str = "redis://localhost:6379/0"
+    # --- Redis (optional local adapter; never required for production controls) ---
+    REDIS_URL: str = ""
 
     # --- Auth / JWT --------------------------------------------------------
     SECRET_KEY: str = _DEV_SECRET_KEY
@@ -176,9 +176,9 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str | None = None
     GROQ_MODEL: str = "qwen/qwen3.8-27b"
     GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
-    # 39.11: techo global de llamadas al LLM por día UTC y por proceso (sin Redis en
-    # Railway: con 2 workers el techo real es el doble). Al superarlo se responde con
-    # el contexto de la pregunta (NullProvider), no con un error. 0 = sin techo.
+    # 39.11: techo global de llamadas al LLM por día UTC. En staging/production
+    # el contador es un upsert atómico PostgreSQL compartido entre workers.
+    # Al superarlo se responde con contexto (NullProvider), no con error. 0 = sin techo.
     LLM_DAILY_CALL_LIMIT: int = 2000
     # 39.12 (ADR-50f): proveedor de respaldo compatible con OpenAI. Vacío = sin respaldo.
     LLM_FALLBACK_BASE_URL: str = ""
