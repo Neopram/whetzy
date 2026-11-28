@@ -184,6 +184,21 @@ async def test_short_nonce_is_rejected(_set_admin_key):
 
 
 @pytest.mark.asyncio
+async def test_oversized_nonce_is_rejected_before_claiming_storage(_set_admin_key, monkeypatch):
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="n" * 129)
+
+    async def unexpected_claim(*args, **kwargs):
+        raise AssertionError("an oversized nonce must not reach the replay store")
+
+    monkeypatch.setattr(admin_auth, "_claim_nonce", unexpected_claim)
+    async with _client() as c:
+        response = await c.get("/protected", headers=headers)
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Nonce too long"
+
+
+@pytest.mark.asyncio
 async def test_the_script_signs_what_the_server_verifies(_set_admin_key):
     """`scripts/admin_request.py` y el servidor comparten `admin_signing`: una divergencia se vería aquí."""
     path = Path(__file__).resolve().parents[3] / "scripts" / "admin_request.py"
