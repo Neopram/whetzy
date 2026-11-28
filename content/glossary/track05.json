@@ -7,7 +7,8 @@
       "term_en": "Microservice",
       "definition_es": "Servicio pequeño, desplegable de forma independiente y organizado en torno a una capacidad de negocio, con su propia base de datos (database-per-service). Evitar compartir la BD entre servicios.",
       "definition_en": "A small, independently deployable service organized around a business capability, with its own database (database-per-service). Avoid sharing a database across services.",
-      "source": "Sam Newman — Building Microservices 2e"
+      "source": "Sam Newman — Building Microservices 2e",
+      "skill_id": "sk050101"
     },
     {
       "id": "gl05_02",
@@ -23,7 +24,8 @@
       "term_en": "CAP theorem",
       "definition_es": "Ante una partición de red (P), un sistema distribuido debe elegir entre Consistencia (C) y Disponibilidad (A). No es «elige 2 de 3»: sin partición se puede tener C y A a la vez.",
       "definition_en": "Under a network partition (P), a distributed system must choose between Consistency (C) and Availability (A). It is not \"pick 2 of 3\": with no partition you can have both C and A.",
-      "source": "Gilbert & Lynch (2002); Kleppmann — DDIA, ch. 9"
+      "source": "Gilbert & Lynch (2002); Kleppmann — DDIA, ch. 9",
+      "skill_id": "sk050403"
     },
     {
       "id": "gl05_04",
@@ -31,7 +33,8 @@
       "term_en": "Event sourcing",
       "definition_es": "Persistir el estado como una secuencia inmutable de eventos en lugar del estado actual; el estado se deriva reproduciéndolos. Suele combinarse con CQRS y proyecciones de lectura.",
       "definition_en": "Persisting state as an immutable sequence of events rather than the current state; state is derived by replaying them. Often paired with CQRS and read projections.",
-      "source": "Martin Fowler — martinfowler.com (Event Sourcing, CQRS)"
+      "source": "Martin Fowler — martinfowler.com (Event Sourcing, CQRS)",
+      "skill_id": "sk050204"
     },
     {
       "id": "gl05_05",
@@ -47,7 +50,8 @@
       "term_en": "Cache-aside",
       "definition_es": "Estrategia en que la aplicación consulta primero la caché; si falla (miss), lee de la BD y puebla la caché. Requiere una política de invalidación/TTL para evitar datos obsoletos.",
       "definition_en": "A strategy where the application checks the cache first; on a miss it reads the DB and populates the cache. It needs an invalidation/TTL policy to avoid stale data.",
-      "source": "Redis documentation — Caching patterns; AWS caching guidance"
+      "source": "Redis documentation — Caching patterns; AWS caching guidance",
+      "skill_id": "sk050301"
     },
     {
       "id": "gl05_07",
@@ -55,7 +59,8 @@
       "term_en": "Circuit breaker",
       "definition_es": "Patrón de resiliencia que «abre el circuito» tras detectar fallos repetidos en una dependencia, dejando de llamarla temporalmente para no propagar la caída y permitir su recuperación.",
       "definition_en": "A resilience pattern that \"opens the circuit\" after detecting repeated failures in a dependency, temporarily stopping calls to it to avoid cascading failure and allow recovery.",
-      "source": "Michael Nygard — Release It! 2e; Martin Fowler — CircuitBreaker"
+      "source": "Michael Nygard — Release It! 2e; Martin Fowler — CircuitBreaker",
+      "skill_id": "sk050603"
     },
     {
       "id": "gl05_08",
@@ -63,7 +68,8 @@
       "term_en": "Bounded context (DDD)",
       "definition_es": "Frontera explícita dentro de la cual un modelo de dominio y su lenguaje ubicuo son consistentes. Cada contexto tiene su propio significado de los términos; se relacionan mediante un context map.",
       "definition_en": "An explicit boundary within which a domain model and its ubiquitous language are consistent. Each context has its own meaning for terms; they relate through a context map.",
-      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing DDD"
+      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing DDD",
+      "skill_id": "sk050501"
     },
     {
       "id": "gl05_09",
@@ -87,7 +93,8 @@
       "term_en": "Service mesh",
       "definition_es": "Patrón de infraestructura para gestionar comunicaciones servicio-a-servicio en microservicios, típicamente usando un plano de datos (sidecars) y un plano de control para manejar enrutamiento, seguridad y observabilidad.",
       "definition_en": "An infrastructure pattern for managing service-to-service communication in microservices, typically using a data plane (sidecars) and control plane to handle routing, security, and observability.",
-      "source": "Istio documentation; Chris Richardson — Microservices Patterns"
+      "source": "Istio documentation; Chris Richardson — Microservices Patterns",
+      "skill_id": "sk050104"
     },
     {
       "id": "gl05_12",
@@ -95,7 +102,8 @@
       "term_en": "API Gateway",
       "definition_es": "Un único punto de entrada para solicitudes de clientes que las enruta a servicios backend apropiados, manejando preocupaciones transversales como autenticación, limitación de velocidad y transformación de solicitudes.",
       "definition_en": "A single entry point for client requests that routes them to appropriate backend services, handling cross-cutting concerns like authentication, rate limiting, and request transformation.",
-      "source": "Sam Newman — Building Microservices 2e"
+      "source": "Sam Newman — Building Microservices 2e",
+      "skill_id": "sk050103"
     },
     {
       "id": "gl05_13",
@@ -103,7 +111,8 @@
       "term_en": "Message queue",
       "definition_es": "Un componente middleware que almacena asincronamente mensajes para consumo, permitiendo desacoplamiento flojo entre productor y consumidor y desacoplamiento temporal.",
       "definition_en": "A middleware component that asynchronously stores messages for consumption, enabling loose coupling between producer and consumer services and temporal decoupling.",
-      "source": "Hohpe & Woolf — Enterprise Integration Patterns; RabbitMQ documentation"
+      "source": "Hohpe & Woolf — Enterprise Integration Patterns; RabbitMQ documentation",
+      "skill_id": "sk050202"
     },
     {
       "id": "gl05_14",
@@ -111,7 +120,8 @@
       "term_en": "Pub-Sub pattern",
       "definition_es": "Un patrón de mensajería asincrónica donde publicadores envían mensajes a un tema sin conocer a los suscriptores, quienes reciben solo mensajes de temas de su interés.",
       "definition_en": "An asynchronous messaging pattern where publishers send messages to a topic without knowing subscribers, and subscribers receive only messages for topics they are interested in.",
-      "source": "Hohpe & Woolf — Enterprise Integration Patterns; Google Cloud Pub/Sub documentation"
+      "source": "Hohpe & Woolf — Enterprise Integration Patterns; Google Cloud Pub/Sub documentation",
+      "skill_id": "sk050203"
     },
     {
       "id": "gl05_15",
@@ -119,7 +129,8 @@
       "term_en": "Redis cache",
       "definition_es": "Un almacén de estructuras de datos en memoria comúnmente usado para caché, sesiones y análisis en tiempo real, gracias a sus operaciones rápidas de lectura/escritura y soporte de diversos tipos de datos.",
       "definition_en": "An in-memory data structure store commonly used for caching, sessions, and real-time analytics due to its fast read/write operations and support for various data types.",
-      "source": "Redis documentation; Kleppmann — Designing Data-Intensive Applications, ch. 11"
+      "source": "Redis documentation; Kleppmann — Designing Data-Intensive Applications, ch. 11",
+      "skill_id": "sk050302"
     },
     {
       "id": "gl05_16",
@@ -127,7 +138,8 @@
       "term_en": "CDN",
       "definition_es": "Una red geográficamente distribuida de servidores que cachea y entrega contenido a usuarios desde ubicaciones más cercanas, reduciendo latencia y costos de ancho de banda.",
       "definition_en": "A geographically distributed network of servers that caches and delivers content to users from locations closer to them, reducing latency and bandwidth costs.",
-      "source": "AWS CloudFront documentation; Akamai CDN documentation"
+      "source": "AWS CloudFront documentation; Akamai CDN documentation",
+      "skill_id": "sk050304"
     },
     {
       "id": "gl05_17",
@@ -135,7 +147,8 @@
       "term_en": "Sharding",
       "definition_es": "Una estrategia de particionamiento horizontal donde los datos se dividen y distribuyen entre múltiples instancias o servidores de BD basándose en una clave de sharding, permitiendo escalabilidad y paralelismo.",
       "definition_en": "A horizontal partitioning strategy where data is divided and distributed across multiple database instances based on a shard key, enabling scalability and parallelism.",
-      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 6; MongoDB sharding documentation"
+      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 6; MongoDB sharding documentation",
+      "skill_id": "sk050401"
     },
     {
       "id": "gl05_18",
@@ -143,7 +156,8 @@
       "term_en": "Replication",
       "definition_es": "Una técnica de mantener copias de datos en múltiples nodos o servidores para mejorar disponibilidad, tolerancia a fallos y rendimiento de lectura, al costo de consistencia eventual.",
       "definition_en": "A technique of maintaining copies of data across multiple nodes or servers to improve availability, fault tolerance, and read throughput at the cost of eventual consistency.",
-      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 5; PostgreSQL replication documentation"
+      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 5; PostgreSQL replication documentation",
+      "skill_id": "sk050601"
     },
     {
       "id": "gl05_19",
@@ -151,7 +165,8 @@
       "term_en": "Load balancer",
       "definition_es": "Un componente de sistema que distribuye solicitudes entrantes entre múltiples servidores o instancias para evitar sobrecarga, mejorar disponibilidad y permitir escalado horizontal sin fricción.",
       "definition_en": "A system component that distributes incoming requests across multiple servers or instances to avoid overload, improve availability, and enable seamless horizontal scaling.",
-      "source": "NGINX Load Balancer documentation; AWS Elastic Load Balancing"
+      "source": "NGINX Load Balancer documentation; AWS Elastic Load Balancing",
+      "skill_id": "sk050402"
     },
     {
       "id": "gl05_20",
@@ -167,7 +182,8 @@
       "term_en": "Domain (DDD)",
       "definition_es": "En Domain-Driven Design, el espacio del problema de negocio y sus reglas asociadas, procesos y conocimiento; los expertos en el dominio entienden y operan dentro de él.",
       "definition_en": "In Domain-Driven Design, the business problem space and its associated rules, processes, and knowledge; subject matter experts understand and operate within a domain.",
-      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design"
+      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design",
+      "skill_id": "sk050502"
     },
     {
       "id": "gl05_22",
@@ -175,7 +191,8 @@
       "term_en": "Aggregate (DDD)",
       "definition_es": "Un clúster de objetos (entidades y objetos de valor) tratado como una unidad única para persistencia y consistencia; la entidad raíz controla acceso a objetos internos y mantiene invariantes.",
       "definition_en": "A cluster of objects (entities and value objects) treated as a single unit for persistence and consistency; the root entity controls access to inner objects and maintains invariants.",
-      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design, ch. 5"
+      "source": "Eric Evans — Domain-Driven Design; Vaughn Vernon — Implementing Domain-Driven Design, ch. 5",
+      "skill_id": "sk050503"
     },
     {
       "id": "gl05_23",
@@ -191,7 +208,8 @@
       "term_en": "Hexagonal architecture",
       "definition_es": "Un patrón arquitectónico donde la lógica de negocio principal se aísla detrás de interfaces abstractas (puertos), permitiendo múltiples implementaciones (adaptadores) para preocupaciones de entrada/salida.",
       "definition_en": "An architectural pattern where the business logic core is isolated behind abstract interfaces (ports), allowing multiple implementations (adapters) for I/O concerns.",
-      "source": "Alistair Cockburn — Hexagonal Architecture; Freeman & Pryce — Growing Object-Oriented Software, Guided by Tests"
+      "source": "Alistair Cockburn — Hexagonal Architecture; Freeman & Pryce — Growing Object-Oriented Software, Guided by Tests",
+      "skill_id": "sk050404"
     },
     {
       "id": "gl05_25",
@@ -231,7 +249,8 @@
       "term_en": "Observability",
       "definition_es": "La capacidad de entender el estado interno de un sistema a partir de sus salidas externas (logs, métricas, trazas); crítica para depuración de sistemas distribuidos sin instrumentación invasiva.",
       "definition_en": "The ability to understand a system's internal state from its external outputs (logs, metrics, traces); critical for debugging distributed systems without invasive instrumentation.",
-      "source": "Google — Site Reliability Engineering Book, ch. 7; Charity Majors — The Three Pillars of Observability"
+      "source": "Google — Site Reliability Engineering Book, ch. 7; Charity Majors — The Three Pillars of Observability",
+      "skill_id": "sk050604"
     },
     {
       "id": "gl05_30",
@@ -271,7 +290,8 @@
       "term_en": "RTO",
       "definition_es": "Recovery Time Objective: el tiempo máximo aceptable para restaurar un sistema después de un fallo; impulsa el diseño de mecanismos de failover y recuperación ante desastres.",
       "definition_en": "Recovery Time Objective: the maximum acceptable time to restore a system after a failure; drives the design of failover and disaster recovery mechanisms.",
-      "source": "AWS disaster recovery whitepaper; NIST disaster recovery planning"
+      "source": "AWS disaster recovery whitepaper; NIST disaster recovery planning",
+      "skill_id": "sk050602"
     },
     {
       "id": "gl05_35",
@@ -295,7 +315,8 @@
       "term_en": "Request-reply pattern",
       "definition_es": "Un patrón de comunicación sincrónica donde un cliente envía una solicitud y espera una respuesta; más simple que pub/sub pero introduce acoplamiento temporal.",
       "definition_en": "A synchronous communication pattern where a client sends a request and waits for a response; simpler than pub/sub but introduces temporal coupling.",
-      "source": "Hohpe & Woolf — Enterprise Integration Patterns; gRPC documentation"
+      "source": "Hohpe & Woolf — Enterprise Integration Patterns; gRPC documentation",
+      "skill_id": "sk050102"
     },
     {
       "id": "gl05_38",
@@ -336,6 +357,46 @@
       "definition_es": "Un tipo de Saga donde servicios coordinan transacciones distribuidas respondiendo a eventos entre sí, sin un orquestador central; cada servicio sabe cuándo actuar basándose en eventos recibidos.",
       "definition_en": "A type of Saga where services coordinate distributed transactions by responding to events from each other, without a central orchestrator; each service knows when to act based on received events.",
       "source": "Chris Richardson — Microservices Patterns, ch. 4; Sam Newman — Building Microservices 2e"
+    },
+    {
+      "id": "gl05_43",
+      "track_id": "track05",
+      "skill_id": "sk050201",
+      "term_es": "Arquitectura orientada a eventos",
+      "term_en": "Event-driven architecture",
+      "definition_es": "Estilo en el que los componentes producen y consumen eventos para comunicar cambios de estado sin depender de llamadas directas entre todos los participantes. Requiere diseñar contratos, entrega, orden, idempotencia y tratamiento de fallos.",
+      "definition_en": "Style in which components produce and consume events to communicate state changes without requiring direct calls among all participants. It requires design for contracts, delivery, ordering, idempotency, and failure handling.",
+      "source": "Martin Fowler — What do you mean by Event-Driven? https://martinfowler.com/articles/201701-event-driven.html"
+    },
+    {
+      "id": "gl05_44",
+      "track_id": "track05",
+      "skill_id": "sk050303",
+      "term_es": "Invalidación de caché",
+      "term_en": "Cache invalidation",
+      "definition_es": "Proceso de retirar o marcar como obsoleta una entrada de caché cuando cambia la fuente de verdad. Es difícil porque debe evitar datos obsoletos sin provocar cargas excesivas ni ventanas de inconsistencia.",
+      "definition_en": "Process of removing or marking a cache entry stale when the source of truth changes. It is difficult because it must prevent stale data without causing excessive load or inconsistency windows.",
+      "source": "Redis documentation — https://redis.io/docs/latest/develop/use/patterns/"
+    },
+    {
+      "id": "gl05_45",
+      "track_id": "track05",
+      "skill_id": "sk050504",
+      "term_es": "Lenguaje ubicuo",
+      "term_en": "Ubiquitous language",
+      "definition_es": "Vocabulario compartido y preciso que expertos del dominio y desarrolladores usan de forma consistente en conversaciones, modelos y código. Reduce traducciones ambiguas entre el negocio y la implementación.",
+      "definition_en": "Shared, precise vocabulary that domain experts and developers use consistently in conversations, models, and code. It reduces ambiguous translation between the business and the implementation.",
+      "source": "Domain-Driven Design Reference — https://www.domainlanguage.com/ddd/reference/"
+    },
+    {
+      "id": "gl05_46",
+      "track_id": "track05",
+      "skill_id": "sk050602",
+      "term_es": "Tolerancia a fallos",
+      "term_en": "Fault tolerance",
+      "definition_es": "Capacidad de un sistema para seguir prestando un servicio aceptable cuando fallan componentes o dependencias. Se diseña con redundancia, detección, aislamiento, recuperación y objetivos explícitos como RTO y RPO.",
+      "definition_en": "Ability of a system to continue providing an acceptable service when components or dependencies fail. It is designed through redundancy, detection, isolation, recovery, and explicit objectives such as RTO and RPO.",
+      "source": "Microsoft Azure Architecture Center — https://learn.microsoft.com/azure/architecture/"
     }
   ]
 }
