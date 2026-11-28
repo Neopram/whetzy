@@ -78,14 +78,13 @@ def main() -> int:
 
     owner, skill_meta, errors = curriculum()
     question_counts: Counter[str] = Counter()
-    valid_question_counts: Counter[str] = Counter()
+    bilingual_question_counts: Counter[str] = Counter()
     question_ids: Counter[str] = Counter()
     question_files = sorted((CONTENT / "questions").rglob("*.json"))
     total_questions = 0
 
     for path in question_files:
         match = TRACK_RE.search(path.as_posix())
-        fallback_track = match.group(1).lower() if match else None
         try:
             payload = read_json(path)
         except ValueError as exc:
@@ -107,7 +106,7 @@ def main() -> int:
             bilingual = all(isinstance(question.get(k), str) and question[k].strip() for k in
                             ("question_es", "question_en", "explanation_es", "explanation_en"))
             if bilingual and isinstance(qid, str) and qid:
-                valid_question_counts[sid] += 1
+                bilingual_question_counts[sid] += 1
             else:
                 errors.append(f"{path.relative_to(ROOT)}: question {qid or '<no id>'} lacks bilingual question/explanation")
 
@@ -179,8 +178,8 @@ def main() -> int:
         by_track[tid] = {
             "declared_skills": len(ids),
             "skills_with_questions": sum(question_counts[sid] > 0 for sid in ids),
-            "skills_with_10plus_questions": sum(valid_question_counts[sid] >= 10 for sid in ids),
-            "valid_bilingual_questions": sum(valid_question_counts[sid] for sid in ids),
+            "skills_with_10plus_bilingual_questions": sum(bilingual_question_counts[sid] >= 10 for sid in ids),
+            "bilingual_questions": sum(bilingual_question_counts[sid] for sid in ids),
             "skills_with_bilingual_lessons": sum(lesson_counts[sid] > 0 for sid in ids),
             "skills_with_multiple_lessons": sum(lesson_counts[sid] > 1 for sid in ids),
             "glossary_terms_track_level": glossary_by_track.get(tid, 0),
@@ -195,8 +194,8 @@ def main() -> int:
         "question_files": len(question_files),
         "questions_total": total_questions,
         "skills_with_questions": sum(v > 0 for v in question_counts.values()),
-        "skills_with_10plus_valid_bilingual_questions": sum(v >= 10 for v in valid_question_counts.values()),
-        "valid_bilingual_questions": sum(valid_question_counts.values()),
+        "skills_with_10plus_bilingual_questions": sum(v >= 10 for v in bilingual_question_counts.values()),
+        "bilingual_questions": sum(bilingual_question_counts.values()),
         "lesson_files": len(lesson_files),
         "lesson_records": total_lessons,
         "skills_with_bilingual_lessons": sum(v > 0 for v in lesson_counts.values()),
