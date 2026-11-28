@@ -110,7 +110,20 @@ class FSRSScheduler:
         return max(lo, min(hi, v))
 
     def retrievability(self, elapsed_days: int, stability: float) -> float:
-        if stability <= 0:
+        if (
+            isinstance(elapsed_days, bool)
+            or not isinstance(elapsed_days, int)
+            or elapsed_days < 0
+        ):
+            raise ValueError("elapsed_days must be a non-negative integer")
+        if (
+            isinstance(stability, bool)
+            or not isinstance(stability, (int, float))
+            or not math.isfinite(stability)
+            or stability < 0
+        ):
+            raise ValueError("stability must be a finite non-negative number")
+        if stability == 0:
             return 0.0
         return (1.0 + self._factor * elapsed_days / stability) ** self._decay  # type: ignore[no-any-return]
 
@@ -172,6 +185,13 @@ class FSRSScheduler:
         return s * increase
 
     def next_interval(self, stability: float) -> int:
+        if (
+            isinstance(stability, bool)
+            or not isinstance(stability, (int, float))
+            or not math.isfinite(stability)
+            or stability < 0
+        ):
+            raise ValueError("stability must be a finite non-negative number")
         interval: float = (stability / self._factor) * (
             self.desired_retention ** (1.0 / self._decay) - 1.0
         )
