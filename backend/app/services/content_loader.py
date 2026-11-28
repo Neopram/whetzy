@@ -273,11 +273,18 @@ async def _upsert_glossary_term(db: AsyncSession, t: dict[str, Any], order: int)
     if track is None:
         return False
 
+    skill_id = t.get("skill_id")
+    if skill_id is not None:
+        skill = await db.get(Skill, skill_id)
+        if skill is None or skill.module.track_id != t["track_id"]:
+            return False
+
     term = await db.get(GlossaryTerm, t["id"])
     if term is None:
         term = GlossaryTerm(id=t["id"], track_id=t["track_id"])
         db.add(term)
     term.track_id = t["track_id"]
+    term.skill_id = skill_id
     term.term_es = t["term_es"]
     term.term_en = t["term_en"]
     term.definition_es = t["definition_es"]
