@@ -124,7 +124,9 @@ async def test_redis_event_loop_closed_tambien_limita_en_memoria():
     assert resultados == [True, True, True, False, False]
 
 @pytest.mark.parametrize("environment", ["staging", "production"])
-def test_deployed_factory_uses_postgres_even_when_redis_url_is_empty(monkeypatch, environment):
+def test_deployed_factory_uses_postgres_even_when_redis_url_is_empty(
+    monkeypatch, environment
+):
     from app.core.config import settings
     from app.core.rate_limiter import PostgresRateLimiter
 
@@ -201,8 +203,10 @@ async def test_rate_limit_middleware_returns_503_when_shared_postgres_store_is_d
         limiter=_Unavailable(),
     )
 
-    async def call_next(_request):
-        raise AssertionError("the request must not reach the endpoint when rate limiting is unavailable")
+    async def call_next(_request) -> Response:
+        raise AssertionError(
+            "the request must not reach the endpoint when rate limiting is unavailable"
+        )
 
     response = await middleware.dispatch(request, call_next)
 
