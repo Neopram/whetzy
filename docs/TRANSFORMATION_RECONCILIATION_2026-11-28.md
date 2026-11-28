@@ -1189,3 +1189,28 @@ El inventario de patches confirma que esos son los 3 paths modificados por los d
 - PR #488 continúa siendo el único integrador abierto; no está fusionado ni desplegado.
 
 Las dependencias siguen siendo una puerta W1/W4 por ejecutar en entorno limpio: frontend `npm ci`, comprobación del lockfile, typecheck, oxlint, Vitest, build y suites E2E; backend instalación limpia de `requirements.txt`, Ruff/mypy, suite completa y PostgreSQL. Hasta disponer de ese resultado, el código queda integrado solo en la rama propuesta y no se autoriza release.
+
+
+## 36. Seguridad de las puertas locales de integración — base PostgreSQL aislada — 2026-11-28
+
+### 36.1 Hallazgo y cambio
+
+La puerta `_cargador_postgres` de `scripts/integracion/puertas.py` usaba un nombre fijo (`integrar_cargador`) y ejecutaba `DROP DATABASE IF EXISTS ... WITH (FORCE)` antes de crearla. Aunque el guard rechazaba hosts remotos, podía borrar una base de desarrollo local preexistente con ese nombre.
+
+Se corrigió en el HEAD `8a7801841a2f14a2681d7963a3cf96ea430270f2`:
+- nombre con prefijo `integrar_cargador`, PID y sufijo aleatorio de 12 hex;
+- validación del nombre con una expresión cerrada antes de interpolarlo en SQL;
+- creación sin borrar ninguna base anterior;
+- `alembic upgrade head` y `content_loader` usan exclusivamente la URL de esa base nueva;
+- limpieza de esa base concreta en `finally`, también cuando fallan migración o carga;
+- error explícito si la limpieza no termina; ese resultado no es VERDE.
+
+### 36.2 Test añadido
+
+En `backend/tests/unit/test_integracion.py` se amplía la prueba de límites PostgreSQL para generar 20 nombres y exigir 20 únicos, con caracteres alfanuméricos y guion bajo solamente. Las comprobaciones existentes mantienen el rechazo de URLs remotas, hosts no locales, query strings y fragmentos.
+
+### 36.3 Estado
+
+El cambio y el test están escritos en la rama #488; **NOT TESTED**. El guard no se ha ejecutado localmente ni en GitHub Actions. La base efímera se crea solo al ejecutar la puerta con `INTEGRAR_PG_URL` configurada; no se ha accedido ni borrado ninguna base del Owner durante esta revisión.
+
+Este hallazgo pertenece a W0/W1 (seguridad del tooling de integración), no es una función de producto y no se marca como oleada terminada.
