@@ -344,3 +344,16 @@ No integrar ni cerrar estos PR por coincidencia de título, descripción o cifra
 5. Marcar absorbido solo cuando la comparación de contenido demuestre que no queda delta exclusivo.
 
 No se cerró ni fusionó ningún PR fuente. Esta reconciliación es por rutas; todavía no equivale a comparar el contenido semántico completo de cada archivo.
+
+
+## 15. Absorción verificada del PR #473 — 2026-11-28
+
+Se compararon las 17 rutas cambiadas de #473 con master actual (`ea3e11b59f472bb0e8842dd56ab1f740af5a4855`):
+
+- Las 7 lecciones nuevas, los 2 bancos JSON de preguntas, el glosario de track07 y el índice de fuentes son idénticos por blob SHA en master.
+- Los 7 IDs de skill añadidos por #473 están presentes en master. El manifiesto de master contiene además 44 skills posteriores; no se reemplaza por el snapshot antiguo de la rama fuente.
+- Las 13 soluciones de ejecución incorporadas por #473 existen en master; el archivo de master contiene 96 claves adicionales, ninguna clave exclusiva de #473.
+- Las diferencias restantes son snapshots documentales y contadores antiguos, sustituidos por snapshots posteriores en master.
+- No queda delta exclusivo de contenido o código pendiente de rescatar.
+
+**Resultado:** #473 cerrado sin merge. Rama e historial conservados. El cierre certifica absorción de sus cambios, no que CI del PR haya pasado. Quedan 12 PR fuente abiertos más #481 y #489.
