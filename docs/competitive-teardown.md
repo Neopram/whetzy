@@ -1,4 +1,7 @@
 # Whetzy — Competitive Teardown
+
+> **Aviso de vigencia — 2026-11-28:** este teardown fue preparado el 2026-09-08 y sus matrices/afirmaciones de §1–§5 son históricas, no un estado actual del producto. Para el análisis competitivo revalidado, precios y funciones comprobados en páginas oficiales, usar `docs/COMPETENCIA.md` §A.5. Para la estrategia de experiencia y criterios de aceptación vigentes, usar `docs/PLAN_EXPERIENCIA.md` §8. Se conserva este archivo como evidencia histórica; no duplicar sus claims antiguos en marketing ni usar su matriz como auditoría de código actual.
+
 *Prepared 2026-09-08 · Autonomous session ah*
 
 > **§1–§5 son una foto del 2026-09-08 y no se reescriben** (las secciones con fecha que
