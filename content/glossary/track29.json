@@ -146,84 +146,96 @@
       "term_en": "Injected clock",
       "definition_es": "Objeto que una función recibe como argumento para obtener la hora, en lugar de leer el reloj del sistema. En las pruebas se sustituye por uno falso con instantes fijos, y el resultado deja de depender de la hora real.",
       "definition_en": "An object a function receives as an argument to get the time, instead of reading the system clock. Tests swap in a fake one with fixed instants, so the result no longer depends on the real time.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290601"
     },
     {
       "term_es": "Copia profunda",
       "term_en": "Deep copy",
       "definition_es": "Copia que construye un objeto compuesto nuevo y, de forma recursiva, también copias de los objetos que contiene, de modo que no comparte nada mutable con el original.",
       "definition_en": "A copy that builds a new compound object and, recursively, copies of the objects inside it, so it shares nothing mutable with the original.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290602"
     },
     {
       "term_es": "Nivel efectivo",
       "term_en": "Effective level",
       "definition_es": "Nivel que realmente aplica un logger: el suyo si no es `NOTSET`; si lo es, el del primer ancestro con un nivel concreto. Se consulta con `getEffectiveLevel`.",
       "definition_en": "The level a logger actually applies: its own if it is not `NOTSET`; otherwise that of the nearest ancestor with a concrete level. It is read with `getEffectiveLevel`.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290603"
     },
     {
       "term_es": "Producto cartesiano",
       "term_en": "Cartesian product",
       "definition_es": "Conjunto de todas las tuplas que se forman tomando un elemento de cada iterable de entrada; `itertools.product` lo genera como bucles anidados, con el iterable de la derecha avanzando más rápido.",
       "definition_en": "The set of all tuples formed by taking one element from each input iterable; `itertools.product` generates it like nested loops, with the rightmost iterable advancing fastest.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290604"
     },
     {
       "term_es": "Semilla",
       "term_en": "Seed",
       "definition_es": "Valor inicial con el que se arranca un generador pseudoaleatorio. La misma semilla produce siempre la misma secuencia, lo que hace repetibles las pruebas con datos aleatorios.",
       "definition_en": "The initial value a pseudo-random generator starts from. The same seed always yields the same sequence, which makes tests with random data repeatable.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290701"
     },
     {
       "term_es": "Traceback",
       "term_en": "Traceback",
       "definition_es": "Registro de los marcos de la pila de llamadas que estaban activos cuando se lanzó una excepción; el módulo `traceback` permite extraerlo, formatearlo e imprimirlo.",
       "definition_en": "The record of the call-stack frames that were active when an exception was raised; the `traceback` module lets you extract, format and print it.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290702"
     },
     {
       "term_es": "Instantánea estable",
       "term_en": "Stable snapshot",
       "definition_es": "Texto de referencia que no cambia mientras los datos no cambien. En JSON se logra con `sort_keys=True`, que ordena las claves para que el orden de inserción no altere la comparación.",
       "definition_en": "Reference text that stays the same as long as the data does. In JSON it is achieved with `sort_keys=True`, which orders the keys so insertion order cannot affect the comparison.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290703"
     },
     {
       "term_es": "Caché LRU",
       "term_en": "LRU cache",
       "definition_es": "Caché que guarda los resultados de las llamadas más recientes y desaloja los menos usados al llegar a su tamaño máximo. En `lru_cache`, `cache_clear()` la vacía para aislar pruebas.",
       "definition_en": "A cache that stores the results of the most recent calls and evicts the least recently used ones once it reaches its maximum size. With `lru_cache`, `cache_clear()` empties it to isolate tests.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290704"
     },
     {
       "term_es": "Filtro de avisos",
       "term_en": "Warning filter",
       "definition_es": "Regla `acción:mensaje:categoría:módulo:línea` que decide si un aviso se muestra, se ignora o se convierte en excepción. Cuando hay varias, las listadas después tienen prioridad.",
       "definition_en": "A rule of the form `action:message:category:module:line` that decides whether a warning is shown, ignored or turned into an exception. When several exist, the ones listed later take precedence.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290801"
     },
     {
       "term_es": "Tolerancia de comparación",
       "term_en": "Comparison tolerance",
       "definition_es": "Margen de diferencia que se acepta entre dos flotantes para tratarlos como iguales, ya sea relativo al valor (`rel_tol`), absoluto (`abs_tol`, `delta`) o por decimales redondeados (`places`).",
       "definition_en": "The amount of difference accepted between two floats for them to count as equal, whether relative to the value (`rel_tol`), absolute (`abs_tol`, `delta`) or by rounded decimals (`places`).",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290802"
     },
     {
       "term_es": "Redirección de stdout",
       "term_en": "stdout redirection",
       "definition_es": "Técnica que sustituye temporalmente `sys.stdout` por otro objeto de archivo, como un `io.StringIO`, para capturar lo que imprime una función. Es un cambio global, por lo que no conviene en bibliotecas ni con hilos.",
       "definition_en": "A technique that temporarily swaps `sys.stdout` for another file object, such as an `io.StringIO`, to capture what a function prints. It is a global change, so it suits neither libraries nor threaded code.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290803"
     },
     {
       "term_es": "Diff unificado",
       "term_en": "Unified diff",
       "definition_es": "Formato compacto de diferencias que muestra solo las líneas cambiadas más unas pocas de contexto, con cabeceras `---`, `+++` y `@@`. En Python lo genera `difflib.unified_diff`.",
       "definition_en": "A compact difference format that shows only the changed lines plus a few lines of context, with `---`, `+++` and `@@` headers. In Python it is produced by `difflib.unified_diff`.",
-      "category": "Testing"
+      "category": "Testing",
+      "skill_id": "sk290804"
     }
   ]
 }
