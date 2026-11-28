@@ -7,7 +7,8 @@
       "term_en": "Cloud computing",
       "definition_es": "Entrega de recursos informáticos (servidores, almacenamiento, bases de datos, software) a través de Internet bajo demanda. Elimina la necesidad de comprar y mantener hardware propio, reduciendo CapEx e incrementando la flexibilidad.",
       "definition_en": "Delivery of computing resources (servers, storage, databases, software) over the Internet on demand. It eliminates the need to buy and maintain physical hardware, reducing CapEx and increasing flexibility.",
-      "source": "AWS CLF-C02 Exam Guide"
+      "source": "AWS CLF-C02 Exam Guide",
+      "skill_id": "sk080101"
     },
     {
       "id": "gl08_02",
@@ -47,7 +48,8 @@
       "term_en": "Region",
       "definition_es": "Área geográfica donde AWS tiene una o más zonas de disponibilidad con infraestructura completa. Cada región es independiente; los datos no se replican automáticamente entre regiones a menos que el usuario lo configure.",
       "definition_en": "A geographic area where AWS has one or more availability zones with complete infrastructure. Each region is independent; data is not automatically replicated between regions unless the user configures it.",
-      "source": "AWS documentation — Regions and Availability Zones"
+      "source": "AWS documentation — Regions and Availability Zones",
+      "skill_id": "sk080302"
     },
     {
       "id": "gl08_07",
@@ -71,7 +73,8 @@
       "term_en": "CapEx",
       "definition_es": "Capital Expenditure: gastos en compra de activos físicos (servidores, edificios, equipos). En cloud, se sustituye por OpEx, reduciendo inversión inicial y mejorando el flujo de caja.",
       "definition_en": "Capital Expenditure: spending on physical assets (servers, buildings, equipment). In cloud, it is replaced by OpEx, reducing upfront investment and improving cash flow.",
-      "source": "AWS CLF-C02 Exam Guide"
+      "source": "AWS CLF-C02 Exam Guide",
+      "skill_id": "sk080104"
     },
     {
       "id": "gl08_10",
@@ -111,7 +114,8 @@
       "term_en": "Shared responsibility model",
       "definition_es": "Marco que define qué seguridad es responsabilidad de AWS y qué es del cliente. AWS asegura la infraestructura; el cliente asegura datos, identidades, aplicaciones y configuración.",
       "definition_en": "A framework that defines which security responsibilities belong to AWS and which to the customer. AWS secures the infrastructure; the customer secures data, identities, applications, and configuration.",
-      "source": "AWS documentation — Shared Responsibility Model"
+      "source": "AWS documentation — Shared Responsibility Model",
+      "skill_id": "sk080201"
     },
     {
       "id": "gl08_15",
@@ -119,7 +123,8 @@
       "term_en": "IAM",
       "definition_es": "Identity and Access Management: servicio que gestiona usuarios, grupos, roles y permisos en AWS. Permite controlar quién puede acceder a qué recursos y bajo qué condiciones usando el principio de menor privilegio.",
       "definition_en": "Identity and Access Management: service that manages users, groups, roles, and permissions in AWS. It controls who can access what resources and under what conditions using the least privilege principle.",
-      "source": "AWS documentation — IAM"
+      "source": "AWS documentation — IAM",
+      "skill_id": "sk080203"
     },
     {
       "id": "gl08_16",
@@ -159,7 +164,8 @@
       "term_en": "VPC",
       "definition_es": "Virtual Private Cloud: red privada aislada dentro de AWS donde se despliegan recursos. Permite segmentar subredes, controlar tráfico con ACLs y security groups, y conectarse on-premises.",
       "definition_en": "Virtual Private Cloud: an isolated private network within AWS where resources are deployed. It allows segmenting subnets, controlling traffic with ACLs and security groups, and connecting on-premises.",
-      "source": "AWS documentation — VPC"
+      "source": "AWS documentation — VPC",
+      "skill_id": "sk080305"
     },
     {
       "id": "gl08_21",
@@ -191,7 +197,8 @@
       "term_en": "AWS WAF",
       "definition_es": "Web Application Firewall que protege aplicaciones web contra ataques comunes (inyección SQL, XSS). Se configura con reglas personalizadas para permitir o denegar tráfico según patrones.",
       "definition_en": "Web Application Firewall that protects web applications against common attacks (SQL injection, XSS). It is configured with custom rules to allow or deny traffic based on patterns.",
-      "source": "AWS documentation — AWS WAF"
+      "source": "AWS documentation — AWS WAF",
+      "skill_id": "sk080204"
     },
     {
       "id": "gl08_25",
@@ -207,7 +214,8 @@
       "term_en": "EC2",
       "definition_es": "Elastic Compute Cloud: servicio que proporciona máquinas virtuales (instancias) en la nube con capacidad configurable. Se paga por uso; se puede escalar instantáneamente según demanda.",
       "definition_en": "Elastic Compute Cloud: service that provides virtual machines (instances) in the cloud with configurable capacity. You pay for use; you can scale instantly based on demand.",
-      "source": "AWS documentation — EC2"
+      "source": "AWS documentation — EC2",
+      "skill_id": "sk080303"
     },
     {
       "id": "gl08_27",
@@ -215,7 +223,8 @@
       "term_en": "S3",
       "definition_es": "Simple Storage Service: servicio de almacenamiento de objetos sin límite de escala. Ideal para backups, archivos, sitios estáticos y análisis de datos. Ofrece clases de almacenamiento con diferentes cosos y durabilidad.",
       "definition_en": "Simple Storage Service: unlimited-scale object storage service. Ideal for backups, files, static sites, and data analytics. It offers storage classes with different costs and durability.",
-      "source": "AWS documentation — S3"
+      "source": "AWS documentation — S3",
+      "skill_id": "sk080306"
     },
     {
       "id": "gl08_28",
@@ -223,7 +232,8 @@
       "term_en": "RDS",
       "definition_es": "Relational Database Service: servicio que gestiona bases de datos relacionales (MySQL, PostgreSQL, Oracle, SQL Server). Automatiza backups, patches, replicación y failover, reduciendo carga operacional.",
       "definition_en": "Relational Database Service: service that manages relational databases (MySQL, PostgreSQL, Oracle, SQL Server). It automates backups, patches, replication, and failover, reducing operational overhead.",
-      "source": "AWS documentation — RDS"
+      "source": "AWS documentation — RDS",
+      "skill_id": "sk080304"
     },
     {
       "id": "gl08_29",
@@ -263,7 +273,8 @@
       "term_en": "Auto Scaling",
       "definition_es": "Servicio que automáticamente aumenta o disminuye el número de instancias EC2 según métricas (CPU, memoria, solicitudes). Mantiene rendimiento constante y optimiza costos eliminando instancias innecesarias.",
       "definition_en": "Service that automatically increases or decreases the number of EC2 instances based on metrics (CPU, memory, requests). It maintains constant performance and optimizes costs by removing unnecessary instances.",
-      "source": "AWS documentation — Auto Scaling"
+      "source": "AWS documentation — Auto Scaling",
+      "skill_id": "sk080301"
     },
     {
       "id": "gl08_34",
@@ -271,7 +282,8 @@
       "term_en": "CloudWatch",
       "definition_es": "Servicio de monitoreo y observabilidad que recopila métricas, logs y eventos de servicios AWS. Permite crear alarmas, dashboards y detectar problemas de rendimiento en tiempo real.",
       "definition_en": "Monitoring and observability service that collects metrics, logs, and events from AWS services. It allows creating alarms, dashboards, and detecting performance issues in real time.",
-      "source": "AWS documentation — CloudWatch"
+      "source": "AWS documentation — CloudWatch",
+      "skill_id": "sk080308"
     },
     {
       "id": "gl08_35",
@@ -287,7 +299,8 @@
       "term_en": "AWS Config",
       "definition_es": "Servicio que monitorea y registra configuraciones de recursos AWS. Detecta cambios no autorizados, evalúa cumplimiento con reglas personalizadas y proporciona remediación automática.",
       "definition_en": "Service that monitors and records AWS resource configurations. It detects unauthorized changes, evaluates compliance with custom rules, and provides automatic remediation.",
-      "source": "AWS documentation — AWS Config"
+      "source": "AWS documentation — AWS Config",
+      "skill_id": "sk080202"
     },
     {
       "id": "gl08_37",
@@ -295,7 +308,8 @@
       "term_en": "Pay-as-you-go",
       "definition_es": "Modelo de facturación donde se paga solo por recursos consumidos, sin compromisos de largo plazo. Permite escalabilidad económica: pagar menos cuando se usa menos, más cuando hay crecimiento.",
       "definition_en": "Billing model where you pay only for resources consumed, with no long-term commitments. It enables economic scalability: pay less when using less, more during growth.",
-      "source": "AWS documentation — AWS Pricing"
+      "source": "AWS documentation — AWS Pricing",
+      "skill_id": "sk080401"
     },
     {
       "id": "gl08_38",
@@ -335,7 +349,48 @@
       "term_en": "AWS Cost Explorer",
       "definition_es": "Herramienta que visualiza y analiza gastos de AWS con filtros por servicio, región, cuenta. Permite identificar patrones de gasto, optimizar costos y predecir facturas futuras.",
       "definition_en": "Tool that visualizes and analyzes AWS spending with filters by service, region, account. It helps identify spending patterns, optimize costs, and forecast future bills.",
-      "source": "AWS documentation — AWS Cost Explorer"
+      "source": "AWS documentation — AWS Cost Explorer",
+      "skill_id": "sk080402"
+    },
+    {
+      "id": "gl08_43",
+      "track_id": "track08",
+      "skill_id": "sk080102",
+      "term_es": "AWS Well-Architected Framework",
+      "term_en": "AWS Well-Architected Framework",
+      "definition_es": "Marco de AWS para evaluar arquitecturas mediante pilares y preguntas de revisión, identificar riesgos y priorizar mejoras. Es una guía de diseño y evaluación, no una certificación automática de que una carga sea segura o resiliente.",
+      "definition_en": "AWS framework for assessing architectures through pillars and review questions, identifying risks, and prioritizing improvements. It is a design and review guide, not an automatic certification that a workload is secure or resilient.",
+      "source": "AWS Well-Architected — https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+    },
+    {
+      "id": "gl08_44",
+      "track_id": "track08",
+      "skill_id": "sk080103",
+      "term_es": "AWS Cloud Adoption Framework (CAF)",
+      "term_en": "AWS Cloud Adoption Framework (CAF)",
+      "definition_es": "Marco de orientación para organizar la adopción de la nube desde perspectivas de negocio, personas, gobernanza, plataforma, seguridad y operaciones. Ayuda a identificar capacidades y brechas antes de ejecutar una migración.",
+      "definition_en": "Guidance framework for organizing cloud adoption across business, people, governance, platform, security, and operations perspectives. It helps identify capabilities and gaps before carrying out a migration.",
+      "source": "AWS Cloud Adoption Framework — https://aws.amazon.com/cloud-adoption-framework/"
+    },
+    {
+      "id": "gl08_45",
+      "track_id": "track08",
+      "skill_id": "sk080307",
+      "term_es": "Amazon SageMaker",
+      "term_en": "Amazon SageMaker",
+      "definition_es": "Servicio administrado de AWS para preparar datos, construir, entrenar, ajustar, desplegar y supervisar modelos de machine learning dentro de un flujo de trabajo gestionado.",
+      "definition_en": "AWS managed service for preparing data, building, training, tuning, deploying, and monitoring machine learning models within a managed workflow.",
+      "source": "Amazon SageMaker documentation — https://docs.aws.amazon.com/sagemaker/"
+    },
+    {
+      "id": "gl08_46",
+      "track_id": "track08",
+      "skill_id": "sk080403",
+      "term_es": "Planes de AWS Support",
+      "term_en": "AWS Support plans",
+      "definition_es": "Niveles de soporte que ofrecen distintos tiempos de respuesta, acceso a orientación técnica y servicios de asesoría. La elección debe basarse en criticidad, necesidades operativas y coste.",
+      "definition_en": "Support tiers that provide different response times, access to technical guidance, and advisory services. Selection should reflect workload criticality, operational needs, and cost.",
+      "source": "AWS Support plans — https://aws.amazon.com/premiumsupport/plans/"
     }
   ]
 }
