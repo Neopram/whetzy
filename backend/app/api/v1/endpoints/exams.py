@@ -293,6 +293,11 @@ async def get_certification_readiness(
                 for s in skills_by_domain[domain.id]
                 if s.id in state_by_skill
             ),
+            practice_answers=sum(
+                state_by_skill[s.id].practice_attempts
+                for s in skills_by_domain[domain.id]
+                if s.id in state_by_skill
+            ),
         )
         for domain, mastery in zip(domains, masteries, strict=True)
     ]
