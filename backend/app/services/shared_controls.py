@@ -6,6 +6,7 @@ and the tutor's global daily budget do not require a separate Redis service.
 from __future__ import annotations
 
 import hashlib
+import hmac
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -14,8 +15,9 @@ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.core.config import settings
 from app.core.db import AsyncSessionLocal
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, RateLimitCounter
 
 
 def _insert_for_dialect(session: Any, table: Any) -> Any:
@@ -115,6 +117,60 @@ class SharedControlStore:
                 return consumed is not None
 
 
+    async def consume_rate_limit_bucket(
+        self,
+        key: str,
+        limit: int,
+        window_seconds: int,
+        *,
+        cleanup: bool = False,
+        now: datetime | None = None,
+    ) -> bool:
+        """Atomically consume one fixed-window request slot across app workers."""
+        if limit < 1:
+            return False
+        if window_seconds < 1:
+            raise ValueError("window_seconds must be positive")
+
+        instant = now or datetime.now(UTC)
+        window_start = int(instant.timestamp()) // window_seconds * window_seconds
+        # The source key contains client IP and a route class. Store only a
+        # keyed digest so a database dump cannot be used to enumerate IPs.
+        secret = settings.SECRET_KEY.encode("utf-8")
+        material = f"{window_seconds}:{key}".encode("utf-8")
+        bucket_hash = hmac.new(secret, material, hashlib.sha256).hexdigest()
+        table = RateLimitCounter.__table__
+
+        async with self._session_factory() as session:
+            async with session.begin():
+                if cleanup:
+                    await session.execute(
+                        delete(table).where(
+                            table.c.window_start < window_start - (2 * window_seconds)
+                        )
+                    )
+                statement = (
+                    _insert_for_dialect(session, table)
+                    .values(
+                        bucket_hash=bucket_hash,
+                        window_start=window_start,
+                        hits=1,
+                        updated_at=instant,
+                    )
+                    .on_conflict_do_update(
+                        index_elements=[table.c.bucket_hash, table.c.window_start],
+                        set_={
+                            "hits": table.c.hits + 1,
+                            "updated_at": instant,
+                        },
+                        where=table.c.hits < limit,
+                    )
+                    .returning(table.c.hits)
+                )
+                consumed = (await session.execute(statement)).scalar_one_or_none()
+                return consumed is not None
+
+
 shared_control_store = SharedControlStore()
 
 
@@ -124,3 +180,11 @@ async def claim_admin_nonce(environment: str, nonce: str, *, ttl_seconds: int = 
 
 async def take_daily_llm_budget(environment: str, utc_date: date, limit: int) -> bool:
     return await shared_control_store.take_daily_llm_budget(environment, utc_date, limit)
+
+
+async def consume_rate_limit_bucket(
+    key: str, limit: int, window_seconds: int, *, cleanup: bool = False
+) -> bool:
+    return await shared_control_store.consume_rate_limit_bucket(
+        key, limit, window_seconds, cleanup=cleanup
+    )
