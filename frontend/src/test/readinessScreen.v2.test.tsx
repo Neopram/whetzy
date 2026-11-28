@@ -67,7 +67,7 @@ describe('ReadinessScreen v2', () => {
     expect(map.closest('section')).toHaveTextContent(i18n.t('producto:readiness.domainsByBand'));
     expect(screen.queryByText(/\b(90|50|40) ?%/)).toBeNull();
     // Faltan 5 respuestas en «Cuatro» (2 de 7) para que todos tengan banda.
-    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('5 respuestas más en los dominios sin banda');
+    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('5 respuestas de práctica más en los dominios sin banda');
     // 52.6a: el anillo es una cuenta (23 de 28 respuestas hacia banda), con su nombre.
     const ring = screen.getByRole('img', { name: 'Desbloquea tu banda: 5 respuestas más en los dominios sin banda' });
     const [hecho, total] = ring.querySelectorAll('circle')[1].getAttribute('stroke-dasharray')!.split(' ').map(Number);
@@ -141,8 +141,8 @@ describe('ReadinessScreen v2', () => {
     readiness.mockResolvedValue({
       track_id: 'track09', overall_p_known: 0.9,
       domains: [
-        { ...dom('d1', 'Uno', 60, 0.9, true), answers: 30, correct: 28 },
-        { ...dom('d2', 'Dos', 40, 0.9, true), answers: 6, correct: 6 },
+        { ...dom('d1', 'Uno', 60, 0.9, true), answers: 30, correct: 28, practice_answers: 30 },
+        { ...dom('d2', 'Dos', 40, 0.9, true), answers: 6, correct: 6, practice_answers: 6 },
       ],
     });
     render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
