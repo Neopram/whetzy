@@ -109,8 +109,8 @@ function renderFinal(overrides: Partial<ComponentProps<typeof TrackExamScreen>> 
   );
 }
 
-async function startSitting() {
-  fireEvent.click(screen.getByRole('button', { name: /EMPEZAR EXAMEN/i }));
+async function startSitting(startName: RegExp = /EMPEZAR EXAMEN/i) {
+  fireEvent.click(screen.getByRole('button', { name: startName }));
   await screen.findByText('¿Qué instrucción crea una lista?');
 }
 
@@ -181,7 +181,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
     expect(await screen.findByText(/NO APROBADO|Suspendido|No aprobado/i)).toBeInTheDocument();
     expect(screen.getByText('Tipos de datos')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'certificate' })).toBeNull();
-    expect(screen.getByRole('button', { name: /repetir|volver a presentar|retry/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /VOLVER A INTENTARLO|reintentar|retry/i })).toBeInTheDocument();
   });
 
   it('un test-out usa sus endpoints, mueve solo la evidencia devuelta y no emite certificado', async () => {
@@ -216,7 +216,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
     await screen.findByText('¿Qué instrucción crea una lista?');
     await answerAndSubmit();
 
-    expect(await screen.findByText(/Aprobado/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Módulo superado/i)).toBeInTheDocument();
     expect(api.startTestOut).toHaveBeenCalledWith('mod0901');
     expect(api.startTrackExam).not.toHaveBeenCalled();
     expect(screen.getByText(/2 habilidades|2 skills/i)).toBeInTheDocument();
@@ -271,7 +271,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
     await i18n.changeLanguage('en');
     api.startTrackExam.mockResolvedValue(started);
     renderFinal();
-    await startSitting();
+    await startSitting(/START EXAM/i);
     expect(screen.getByText('Which statement creates a list?')).toBeInTheDocument();
     expect(screen.queryByText('¿Qué instrucción crea una lista?')).toBeNull();
   });
