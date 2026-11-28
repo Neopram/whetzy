@@ -12,12 +12,16 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     services:
-      redis:
-        image: redis:7-alpine
+      postgres-shared-controls:
+        image: postgres:16
+        env:
+          POSTGRES_USER: whetzy
+          POSTGRES_PASSWORD: whetzy
+          POSTGRES_DB: whetzy_shared_controls_test
         ports:
-          - 6379:6379
+          - 5432:5432
         options: >-
-          --health-cmd "redis-cli ping"
+          --health-cmd "pg_isready -U whetzy -d whetzy_shared_controls_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -30,7 +34,7 @@ jobs:
       SECRET_KEY: ci-secret-key-not-for-production-0123456789abcdef
       GROQ_API_KEY: ""
       COVERAGE_FILE: /tmp/.coverage_whetzy
-      TEST_REDIS_URL: redis://localhost:6379/15
+      TEST_SHARED_CONTROLS_DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
 
     steps:
       - uses: actions/checkout@v7
