@@ -123,7 +123,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | `docs/WHETZY2036_OLEADA1.md` | normativo-vivo | registro de estado de la oleada 1 WHETZY 2036 del 2026-11-01 (Fase 0 + P0 + P1): estado por bloque con su evidencia, riesgos al desplegar y decisiones del dueño; no es plan maestro, el índice es el de #390; las filas del ledger mandan | se queda | 2026-11-01 |
 | `docs/CHANGELOG.md` | histórico | registro por versión; solo se añade | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/CIERRE_2026-09-30.md` | referencia-viva | registro de la pausa (levantada el 2026-10-01, ADR-56); §2 scorecard y §7 trampas del entorno; check_docs [11] | se queda | 2026-09-30 |
-| `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha | se queda | 2026-09-30 |
+| `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha; §A.5 revalidado con páginas oficiales el 2026-11-28 | se queda; la captura más reciente manda sobre precios anteriores | 2026-11-28 |
 | `docs/CONECTORES.md` | normativo-vivo | qué servicios externos toca una sesión y con qué permiso | se queda | 2026-09-26 |
 | `docs/DECISIONS.md` | normativo-vivo | ADR; solo se añade al final | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/DISTRIBUCION.md` | normativo-vivo | plan de distribución («manda» sobre distribución) | se queda | 2026-09-30 |
@@ -132,7 +132,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | `docs/LANZAMIENTO_PILOTO.md` | normativo-vivo | kit del piloto de 20-50 personas (fila 31.8, #50); llegó a `master` después de la primera versión de este inventario | se queda | 2026-10-01 |
 | `docs/MARKETPLACE.md` | referencia-viva | spec del marketplace (serie 28) | se queda | 2026-09-30 |
 | `docs/ORCHESTRATOR.md` | normativo-vivo | prompt operativo; check_docs [11] | se queda | 2026-09-30 |
-| `docs/PLAN_EXPERIENCIA.md` | referencia-viva | spec de la serie 40 | se queda | 2026-09-30 |
+| `docs/PLAN_EXPERIENCIA.md` | referencia-viva | spec de la serie 40; §8 Readiness Loop y pruebas de diferenciación | se queda; no sustituye al ledger | 2026-11-28 |
 | `docs/archive/PROMPT_CIERRE_2026-09-30.md` | histórico | prompt de un solo uso para cerrar el #34, ya ejecutado (#34 fusionado el 2026-10-01) | archivado el 2026-10-01 | 2026-09-30 |
 | `docs/PROMPT_CONTROL_TOTAL.md` | normativo-vivo | prompt de arranque con control total | se queda; ruta de i18n-audit actualizada | 2026-09-30 |
 | `docs/PLAN_ULTRACODE.md` | normativo-vivo | plan del dueño del 2026-10-16: Oleada 0 (documentación) y oleadas 1-9 de código, sin contenido; series 41 y 42 | se queda; las oleadas ya hechas en `master` las marca su §0 | 2026-10-16 |
