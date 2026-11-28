@@ -268,7 +268,7 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
 
 
 async def _upsert_glossary_term(db: AsyncSession, t: dict[str, Any], order: int) -> bool:
-    """Returns True if ingested, False if skipped (unknown track)."""
+    """Returns True if ingested, False for unknown track or invalid skill mapping."""
     track = await db.get(Track, t["track_id"])
     if track is None:
         return False
