@@ -51,7 +51,7 @@ const dash = (reviewsDue: number) => ({
 const dom = (id: string, name: string, weight: number, mean: number | null, ready = false, answers = 0): DomainReadiness =>
   ({
     domain_id: id, name_es: name, name_en: name, weight_pct: weight, p_known_mean: mean, ready,
-    skills_assessed: 1, skills_total: 3, answers, correct: 0,
+    skills_assessed: 1, skills_total: 3, answers, correct: 0, practice_answers: answers,
   }) as unknown as DomainReadiness;
 
 const track = (id: string, isCert: boolean) =>
