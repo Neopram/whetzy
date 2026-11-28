@@ -395,3 +395,22 @@ El archivo actual de track30 contiene 31 términos y los objetos no exponen camp
 - No se fusionó, no se desplegó, no se cambió master, no se tocó WI ni datos de alumnos.
 
 **Estado de salida:** auditoría de cobertura implementada y cableada en CI, pero pendiente de ejecución real; reconciliación de tres PR fuente completada; once PR abiertos preservados; calidad de track30 bloqueada; integración global no aprobada.
+
+
+## 18. Absorción de #450 y corrección editorial del glosario track26 — 2026-11-28
+
+### Verificación de #450
+
+- Las 120 preguntas de mod2606–mod2608 son idénticas por blob SHA en master.
+- Los 12 IDs sk260121–sk260132 y sus módulos existen en el manifiesto actual.
+- Las 12 lecciones nuevas tienen el mismo contenido ES/EN que master; la única diferencia de cada JSON era el tipo de `order` (cadena en la rama fuente frente a entero en master). Se conserva el entero del esquema actual.
+- El glosario track26 (32 términos), el índice de fuentes (incluida la entrada git-lfs) y las excepciones de acentos ya están en master.
+- Los snapshots globales de tracks, fuentes y documentación de #450 no se copian porque están obsoletos.
+
+### Corrección incorporada en #489
+
+La revisión del glosario encontró duplicidad semántica entre gl26_10 y gl26_23: ambos definían `force-with-lease`. Se sustituyó gl26_23 por **Archivo pointer de Git LFS / Git LFS pointer file**, con definición bilingüe que describe version, OID SHA-256, tamaño y sustitución del contenido al hacer checkout. Fuente primaria comprobada: `git-lfs/git-lfs/docs/spec.md`. El cambio se limita a la rama integradora; master no se modifica.
+
+### Resultado
+
+#450 se cerró sin merge, preservando rama e historial. El cierre certifica que no queda delta exclusivo pendiente, no que sus suites hayan pasado. La corrección del glosario queda pendiente de ejecución de validadores y revisión editorial final en #489.
