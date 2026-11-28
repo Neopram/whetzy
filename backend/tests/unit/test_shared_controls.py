@@ -102,11 +102,13 @@ async def test_rate_limit_bucket_stores_only_a_keyed_digest_and_cleans_old_windo
         "another-key", limit=1, window_seconds=60, cleanup=True, now=later
     )
     async with store._session_factory() as session:
-        count = await session.scalar(select(LLMDailyBudget.calls))
-        remaining = await session.scalar(select(RateLimitCounter.bucket_hash))
-    assert count is None
-    assert remaining is not None
-    assert remaining != row.bucket_hash
+        remaining_hashes = (
+            await session.scalars(select(RateLimitCounter.bucket_hash))
+        ).all()
+    # The cleanup threshold is two windows behind `later`; the original
+    # bucket must be absent, leaving only the bucket created by this request.
+    assert row.bucket_hash not in remaining_hashes
+    assert len(remaining_hashes) == 1
 
 
 @pytest.mark.asyncio

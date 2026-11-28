@@ -56,6 +56,13 @@ jobs:
           DATABASE_URL: ${{ env.TEST_SHARED_CONTROLS_DATABASE_URL }}
         run: alembic upgrade head
 
+      - name: PostgreSQL migration rollback and re-upgrade
+        env:
+          DATABASE_URL: ${{ env.TEST_SHARED_CONTROLS_DATABASE_URL }}
+        run: |
+          alembic downgrade 20261116_skill_bkt_params
+          alembic upgrade head
+
       # W0: these are repository contracts, not optional documentation.
       # Run them in the same commit as the code before any build/test job accepts it.
       - name: Documentation, ledger and source-license guards
