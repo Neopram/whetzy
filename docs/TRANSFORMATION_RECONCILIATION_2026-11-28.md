@@ -475,8 +475,8 @@ La secuencia ejecutiva válida para esta transformación queda fijada así. Las 
 | Oleada | Dominio | Incluye | Estado actual |
 |---|---|---|---|
 | W0 | Verdad documental | jerarquía, ledger, inventario, decisiones, ramas y PRs | Parcial; falta ejecutar guardas en runner real |
-| W1 | Integridad de plataforma | auth, HMAC, refresh/2FA, pagos, DB, Redis, rate limit, auditoría, migraciones y readiness | Parcial; controles nuevos escritos, D1 y tests pendientes |
-| W2 | Base operativa de datos | 55.5–55.7, Metric Registry, KPIs, panel y lineage/versionado | No iniciada como oleada; requiere resolver antes el contrato 55.3 |
+| W1 | Integridad de plataforma | auth, HMAC, refresh/2FA, pagos, DB, controles compartidos PostgreSQL, rate limit, auditoría, migraciones y readiness | Parcial; controles PostgreSQL escritos, CI/tests y validación de dos workers pendientes |
+| W2 | Base operativa de datos | 55.5–55.7, Metric Registry, KPIs, panel y lineage/versionado | Parcial; primera slice del registro KPI presente; lineage/versionado y contrato 55.3 pendientes |
 | W3 | Motor académico verificable | BKT, FSRS, Elo, IRT/placement, prerequisites, readiness y Evidence Profile | Parcial; guardas nuevas escritas, tests pendientes |
 | W4 | Contenido pedagógico y Content Studio | catálogo, procedencia/licencias, calidad, lesson/question mapping, Python/SQL, ES/EN y QA adversaria; 55.16 | Parcial; guard de licencia añadido; lotes de contenido en cuarentena y Content Studio bloqueado por ADR-70/G1 |
 | W5 | Experiencia de aprendizaje | onboarding, Hoy, repaso, práctica, simulacro, examen, estadísticas, progreso, certificado, accesibilidad y responsive | Parcial; Stats y TrackExam tienen pruebas directas nuevas, suites pendientes |
