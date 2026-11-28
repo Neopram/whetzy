@@ -724,3 +724,12 @@ En `backend/tests/test_auth_hardening.py` se añadieron tres pruebas:
 El run asociado al HEAD de referencia de esta sección es `46147711356`, sobre `0d948d038a4f450e49f6a5819105756018914ca6`. Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) terminan con `failure` y `steps=null`; no hubo comandos ejecutados ni logs funcionales recuperables. En este corte, el HEAD siguiente aún no tiene resultado CI verificable.
 
 **Consecuencia:** la nueva cobertura S-6 está escrita pero no ejecutada; W0 y W1 siguen sin aceptación. El diff continúa limpio respecto de `master` (0 commits detrás), pero la ausencia de CI funcional impide solicitar fusión, desplegar o cerrar cualquier oleada.
+
+
+## 27. Higiene del árbol Git — resultado del corte 2026-11-28
+
+La inspección recursiva del árbol del HEAD de referencia `544431391d08c56fa8e493a6666b8e2b00d52273` devolvió 5.386 entradas (4.980 blobs, 406 directorios) sin truncamiento. No encontró patrones de cachés/builds/logs/temporales comunes. Los 14 blobs de cero bytes son marcadores de paquete Python y `.gitkeep`. Los archivos grandes (especificación Command Center y vídeos entregados de marketing) tienen uso documentado.
+
+Se conservaron los directorios WIP y salidas `out/` de QA, incluyendo el piloto Sonnet que no superó su criterio y el lote G1 de 1.168.789 bytes. Se conservó `scripts/placeholder_known.json` porque el checker del banco lo consume para hacer cumplir la política decreciente de preguntas de relleno. No se identificó basura que fuera seguro borrar.
+
+`frontend/.env.production` contiene solo `VITE_API_URL` y `VITE_FEEDBACK_EMAIL`; el `.env.example` se inspeccionó como plantilla. Algunos scripts WIP revisados no mostraron patrones obvios de secretos. **Esto no es un escaneo integral de secretos**: antes del release hacen falta secret scanning, análisis de dependencias/licencias y revisión de binarios/archivos no inspeccionados en un runner real. No se borraron archivos.
