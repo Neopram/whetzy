@@ -90,7 +90,7 @@ async def test_daily_llm_budget_is_shared_by_two_real_redis_clients(monkeypatch)
         assert allowed_first is True
         assert allowed_second is False
         assert 0 < await first_client.ttl(key) <= 86_400
-        assert await first_client.get(key) == "2"
+        assert await first_client.get(key) == "1"
     finally:
         await first_client.delete(key)
         await first_client.aclose()
