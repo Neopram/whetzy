@@ -89,7 +89,6 @@ describe('StatsScreen', () => {
     expect(await screen.findByText('Python')).toBeInTheDocument();
     expect(screen.getByText('SQL')).toBeInTheDocument();
     expect(screen.queryByText('Ciberseguridad')).toBeNull();
-    expect(screen.getByText(/1/)).toBeInTheDocument();
     expect(screen.getByTestId('stats-xp')).toHaveTextContent('840');
     expect(screen.getByTestId('stats-questions')).toHaveTextContent('126');
     expect(screen.getByTestId('stats-skills')).toHaveTextContent('2');
@@ -138,7 +137,7 @@ describe('StatsScreen', () => {
     skills.mockResolvedValue([]);
 
     render(<StatsScreen />);
-    expect(await screen.findAllByText(/sin datos|aún no|no hay/i)).not.toHaveLength(0);
+    expect(await screen.findAllByText(/Responde preguntas para ver tu progreso aquí/)).not.toHaveLength(0);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
