@@ -815,3 +815,100 @@ GitHub Community reporta casos comparables de jobs privados que se rechazan ante
 ### Estado de aceptación
 
 La rama #488 sigue abierta y draft, mergeable en Git, sin fusión ni despliegue. Los tests añadidos en W1/W2 son código de prueba escrito, no evidencia ejecutada. No hay PASS/FAIL funcional atribuible a las suites. La primera acción de la siguiente sesión debe ser resolver el bloqueo de Actions y ejecutar todo sobre un SHA único; mientras no exista runner, no avanzar a release ni cambiar estados del ledger a DONE.
+
+
+## 31. Corte de reconciliación de cola y evidencia — 2026-11-28, revisión actual
+
+> Este apartado supersede los snapshots numéricos de §§21–23, 26, 29 y 30 para el estado de GitHub observado en esta revisión. Esos apartados permanecen como historial del proceso. No se modifican retrospectivamente.
+
+### 31.1 HEAD y estado real de #488
+
+| Elemento | Valor observado |
+|---|---|
+| PR integrador | #488 — `feat/whetzy-reconciled-transform-2026-11-28` → `master` |
+| Estado | OPEN + DRAFT; `mergeable=true`; no fusionado ni desplegado |
+| Base SHA | `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| HEAD SHA | `467b061ce497e13e8e6a99f4472415596a4cbc0a` |
+| Comparación | 244 commits por delante, 0 por detrás de `master` |
+| Diff | 89 archivos; +3.846 / −274 |
+| PRs adicionales | 16 PRs abiertos fuera del diff de #488 |
+
+La descripción anterior de #488 y varios snapshots anteriores conservaban HEAD `57d2911e…`, 82 archivos y cifras anteriores. Esos datos quedan obsoletos para este corte. La rama sigue siendo la única integradora; no se cambia la base ni se toca `master`.
+
+### 31.2 Estado de los 16 PRs aún no integrados
+
+| PR | Rama/base observada | Diff | Mergeabilidad observada | Disposición en este corte |
+|---|---|---:|---|---|
+| #486 | dependabot Python → master | 1 archivo; +7/−7 | Sí | Retener hasta instalación limpia, pip-audit, suites backend y smoke auth/ORM. |
+| #485 | dependabot npm → master | 2 archivos; +138/−131 | Sí | Retener hasta npm ci, audit, typecheck, lint, Vitest, build y pruebas Capacitor. |
+| #481 | integration/all-prs → master; base antigua `147ff717…` | 178; +18.607/−453 | No | Rama divergida; 31 commits ahead y 272 behind respecto a #488. No importar en bloque. |
+| #476 | claude/nube-track30 → master; base `bac16940…` | 21; +3.360/−14 | No | Bloqueado por procedencia/licencia CC BY-SA y similitud señaladas en el PR. No importar. |
+| #475 | claude/python-track16 → master; base `bac16940…` | 47; +6.397/−10 | No | Duplicado parcial de Track16 en #481; elegir una sola versión tras QA. |
+| #473 | claude/web-track07 → master; base `bac16940…` | 17; +1.840/−15 | No | Duplicado parcial de Track07 en #481; reconciliar una sola versión. |
+| #474 | claude/python-track21b → master; base `bac16940…` | 31; +3.824/−10 | No | Variante v2 que reemplaza #464; comparar con Track21 de #481 y mantener una sola. |
+| #463 | claude/nube-track22 → rama intermedia | 22; +3.371/−15 | Sí, respecto a rama intermedia | No es mergeable contra master. QA de fuente, IDs y Azure. |
+| #468 | claude/cert-track13 → rama intermedia | 30; +3.627/−15 | Sí, respecto a rama intermedia | No es mergeable contra master. WIP QA fuera de runtime; revisar scripts/fuentes. |
+| #465 | claude/web-track29 → rama intermedia | 22; +3.147/−14 | Sí, respecto a rama intermedia | No es mergeable contra master. QA de contenido y contratos. |
+| #461 | claude/practical-gates-2ojclq → rama intermedia | 24; +1.816/−1 | Sí, respecto a rama intermedia | No es mergeable contra master. UI por separado, con accesibilidad/responsive/regresión visual. |
+| #462 | claude/cert-track23 → rama intermedia | 30; +3.544/−15 | Sí, respecto a rama intermedia | No es mergeable contra master. WIP QA fuera de runtime; revisar scripts/fuentes. |
+| #459 | claude/python-track20 → rama intermedia | 32; +3.841/−11 | Sí, respecto a rama intermedia | No es mergeable contra master. Revisar ejecución, referencias y fixtures. |
+| #453 | claude/web-track27 → rama intermedia | 21; +3.111/−15 | Sí, respecto a rama intermedia | No es mergeable contra master. QA NoSQL, fuentes y catálogo. |
+| #455 | claude/web-track28 → rama intermedia | 23; +3.154/−14 | Sí, respecto a rama intermedia | No es mergeable contra master. QA Backend, SQL y fixtures. |
+| #450 | claude/web-track26 → rama intermedia | 23; +3.354/−14 | Sí, respecto a rama intermedia | No es mergeable contra master. QA Git, glosario y excepciones de acentos. |
+
+La etiqueta `mergeable=true` de los PR dirigidos a la rama intermedia solo describe el estado respecto a esa base. No significa que estén listos para integrarse a `master` o a #488.
+
+### 31.3 Solapamientos concretos y estrategia de importación
+
+La comparación de rutas de los 16 PRs muestra solapamientos, no una colección de deltas independientes:
+
+- `content/curriculum/tracks.json` aparece en #481 y en 12 PRs de contenido adicionales.
+- `frontend/src/lib/catalog.ts`, `docs/ARCHITECTURE.md`, `docs/AUTONOMOUS_STATE.md` y `docs/CATALOGO_MAESTRO.md` se repiten en la mayoría de los PRs de contenido.
+- `backend/tests/content/exec_reference_solutions.json` se modifica en #481 y en siete PRs más; `sql_exec_reference_fills.json` se modifica en #481, #459 y #455.
+- Track07 se repite entre #481 y #473; Track16 entre #481 y #475; Track21 entre #481 y #474. No se admiten ambas variantes simultáneamente sin comparación semántica y de IDs.
+- De las 178 rutas de #481, 10 también están en #488 y 168 no. Que haya 168 rutas distintas no implica que deban copiarse: la rama completa está 272 commits por detrás de #488.
+- #481 incluye 40 salidas `scripts/content_qa/piloto_lecciones_sonnet_v2/out/*.json`. #462 y #468 incluyen carpetas `*_wip` con scripts de QA. Se conservan como evidencia/harness hasta documentar su propósito, reproducibilidad y política de retención; no se incorporan al runtime por defecto ni se borran por nombre.
+- #476 continúa excluido: su propia revisión de integración identifica fuentes Wikipedia CC BY-SA y una paráfrasis muy cercana. Debe reemplazarse por material con licencia permitida antes de considerarlo para Whetzy.
+
+El cuerpo de #481 informa una ejecución local previa de suites y conteos de tests. Ese informe es una declaración de su autor para otra cabeza de código; no se considera evidencia ejecutada en el SHA de #488 ni sustituye la CI actual. Ningún test local se ha ejecutado desde esta sesión porque no hay checkout ejecutable del repositorio en este entorno.
+
+**Método de consolidación:** extraer deltas por track/feature, no fusionar ramas antiguas completas; reconstruir una sola versión de los archivos compartidos; validar procedencia, SPDX, IDs, ES/EN, lecciones, glosario, preguntas y sandbox; ejecutar toda la puerta sobre el SHA resultante. Solo entonces retirar la duplicidad de los PR fuente con trazabilidad y autorización del Owner.
+
+### 31.4 CI actual y límite de verificación
+
+El run asociado al HEAD `467b061ce497e13e8e6a99f4472415596a4cbc0a` es [46151194629](https://github.com/Neopram/whetzy/actions/runs/46151194629). Los jobs `backend`, `frontend`, `e2e` y `android` terminaron con conclusión `failure`; cada uno devuelve `steps=[]` en la consulta de jobs. No hay evidencia de comandos ejecutados.
+
+Por tanto, el estado no es ni PASS ni un fallo funcional de pytest/Vitest/build/E2E. Es **fallo de CI pre-ejecución, causa raíz aún desconocida**. El último corte verificable del código sigue sin:
+- ejecución de guards de docs, ledger y licencias;
+- instalación/auditoría de dependencias;
+- migración Alembic fresh DB y pruebas PostgreSQL multi-pool;
+- pytest/Ruff/mypy y Vitest/TypeScript/lint/build;
+- Playwright/E2E, Android/iOS, rendimiento, accesibilidad y restauración.
+
+El siguiente requisito externo es que el Owner revise las anotaciones del run y Settings → Actions / Billing & licensing; esta conexión no permite leer esos detalles ni la facturación. No atribuir el problema a cuota agotada ni modificar la configuración de Actions sin conocer la causa.
+
+### 31.5 Estado por oleada al cierre de este corte
+
+| Oleada | Estado honesto | Bloqueo para aceptación |
+|---|---|---|
+| W0 · Verdad documental y consolidación | Documentación reconciliada en rama; guards no ejecutados | Ejecutar check_docs, ledger y checker de licencias sobre SHA final; actualizar el registro de PRs tras cada slice. |
+| W1 · Integridad y seguridad | Parcial; migración, controles compartidos y pruebas escritas | CI con runner, Postgres real, dos pools/workers, pruebas anti-replay/rate-limit y smoke auth. |
+| W2 · Motor y evidencia | Parcial; correcciones defensivas y práctica separada de actividad total | Suite, contratos API/UI y pruebas de regresión; calibración solo con datos válidos. |
+| W3 · Contenido y evaluación | En curación; PRs abiertos no importados | Fuente/licencia, IDs, unicidad, completitud bilingüe, sandbox y revisión adversaria por track. |
+| W4 · Experiencia integral | Parcial; cambios de evidencia/readiness incorporados | Vitest, typecheck, build, accesibilidad, responsive y E2E. #461 se evalúa como slice aparte. |
+| W5 · Tutor | Parcial/pendiente de validación operacional | Límites y telemetría por usuario, coste/latencia, privacidad y regresiones. |
+| W6 · Operación, métricas y economía | Parcial; Metric Registry inicial y cola de jobs incompleta | Linaje, tests de integración y resolución explícita de handlers/decisiones Owner. |
+| W7 · Release | BLOQUEADA | CI real en SHA final, staging, backup/restore, seguridad, performance, smoke post-deploy y autorización Owner. |
+
+**No se ha declarado DONE para ninguna oleada por esta actualización.** La cuenta del ledger de serie 55 (0/17 DONE en el snapshot de ledger consultado) sigue siendo una cuenta de esa serie, no el porcentaje de W0–W7 ni de toda la aplicación.
+
+### 31.6 Próxima secuencia ejecutable
+
+1. Corregir metadatos/índices obsoletos y conservar las fotografías antiguas como historia.
+2. Inspección focal de W1/W2: shared controls, migración, rate limiter, admin auth y readiness; añadir pruebas de los casos que no estén cubiertos.
+3. Separar PR #481 en slices: primero cambios de seguridad/backend sin catálogo; después tracks 07/16/21 deduplicados; a continuación los tracks sin duplicados y la UI; por último dependencias.
+4. Cada slice se incorpora a #488 solo con diff revisado, gates reales y resultado reproducible en SHA.
+5. W7 no empieza como despliegue hasta cerrar CI, staging y controles de recuperación. No se cambia `master`, producción, Railway, Cloudflare ni WI.
+
+Este corte no modifica datos de alumnos, secretos, infraestructura, `master` ni el repositorio de WI. Tampoco cierra PRs fuente ni declara una fusión.
+
