@@ -159,3 +159,33 @@ No se fusiona a `master` ni se despliega desde esta auditoría. En este reposito
 - **Criterio de 100 %:** funcionalidad implementada, pruebas ejecutadas y verdes en el SHA final, documentación coherente, controles de seguridad/operación validados y evidencia conservada. «Existe el test», «mergeable» o «el workflow está escrito» no significa que la app esté terminada.
 
 **Siguiente oleada:** terminar W0 con la ejecución local de las guardas documentales y después iniciar la matriz commit-a-commit de integración.
+
+## 9. Oleada W1 — endurecimiento multi-worker incorporado en rama de trabajo
+
+**Rama:** `feat/whetzy-reconciled-transform-2026-11-28`. Esta implementación se ha escrito sobre el master auditado y conserva las correcciones documentales de W0. No está fusionada.
+
+### 9.1 Hallazgos corregidos
+
+| Hallazgo verificado en master | Cambio propuesto en esta rama | Protección / límite |
+|---|---|---|
+| `backend/app/core/admin_auth.py` guardaba nonces en `_seen_nonces` por proceso, y `backend/scripts/start.sh` arranca Gunicorn con dos workers | `backend/app/core/shared_redis.py` y reclamación de nonce mediante `SET NX EX 600` en staging/production | La misma clave solo se acepta una vez entre workers/réplicas. Si Redis falla, las rutas firmadas responden 503; no degradan a memoria local |
+| `GuardedProvider` limitaba llamadas LLM con `_calls` por instancia; el comentario de configuración advertía que dos workers duplicaban el tope diario | contador atómico Redis `INCR` + `EXPIREAT` con clave común por día UTC | El límite se comparte entre instancias. Si Redis no responde, no se invoca el proveedor principal y el tutor entrega el fallback contextual |
+| El proceso no cerraba explícitamente el nuevo pool compartido | `backend/app/main.py` cierra el pool durante el shutdown | No altera la persistencia ni las credenciales |
+
+`development` y `test` mantienen los contadores en memoria para no exigir Redis externo a los tests. En `staging` y `production`, Redis es dependencia operativa de estos dos controles: debe configurarse como servicio disponible antes de desplegar esta rama. El valor por defecto de configuración apunta a localhost y no demuestra que Railway tenga Redis conectado; eso requiere verificar la variable/servicio en el entorno real.
+
+### 9.2 Pruebas añadidas (pendientes de ejecución)
+
+- `backend/tests/unit/test_admin_auth.py`: dos requests idénticas a través del almacén compartido simulado; solo una es aceptada y el segundo intento se rechaza; fallo del almacén produce 503 y no guarda el nonce en la memoria local.
+- `backend/tests/unit/test_llm_telemetry.py`: dos instancias `GuardedProvider` consumen un único presupuesto; la segunda no llama al proveedor al alcanzar el tope; caída de Redis bloquea el proveedor principal y deja respuesta contextual.
+- No se ha añadido una falsa afirmación de que estas pruebas pasaron. Tampoco se ha ejecutado Ruff, mypy, pytest, PostgreSQL, frontend, E2E ni Android en este entorno.
+
+### 9.3 Revisión estática tras el cambio
+
+- Se añadió `backend/app/core/shared_redis.py` y se actualizaron dos módulos de runtime, el shutdown y dos suites existentes.
+- No se añadió dependencia nueva: `redis==8.1.0` ya está fijada en `backend/requirements.txt`.
+- El almacén usa una pool por proceso; los datos de nonces/cuota viven en Redis y son compartidos.
+- Este cambio no modifica contratos de Whetzy↔WI, precios, entitlement de alumnos, modelo BKT/FSRS/Elo, datos de estudiantes ni contenido.
+- Pendiente antes de aceptar W1: ejecutar las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único.
+
+**Estado:** IMPLEMENTED en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED.
