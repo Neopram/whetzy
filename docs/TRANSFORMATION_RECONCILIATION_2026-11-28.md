@@ -382,3 +382,16 @@ La comparación SHA confirma que las 12 lecciones, los bancos de preguntas del l
 El archivo actual de track30 contiene 31 términos y los objetos no exponen campo source ni skill_id (solo id, términos, definiciones y categoría). Se conserva #476 abierto como evidencia de estos defectos; no se fusiona ni se cierra por «absorción» hasta que el contenido ya presente en master tenga una corrección y revisión verificables. El trabajo de corrección deberá ir en un PR separado, sin modificar master directamente.
 
 **Cola tras estos cierres:** #473, #474 y #475 cerrados sin merge por absorción demostrada. Permanecen abiertos #489, #481, #476 y los demás PR fuente aún no reconciliados. No se fusionó ni desplegó nada.
+
+
+## 17. Snapshot final de esta continuación — 2026-11-28
+
+- PR #489 HEAD: `5f3b47f298cc29b76a6d72f683fd6f7d18c3bc5c`.
+- Comparación con master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`: 67 commits por delante, 0 por detrás, 39 archivos modificados.
+- PR #489 permanece abierto y en draft.
+- Cola abierta: **11 PR** (#489, #481, #476, #468, #465, #463, #462, #459, #455, #453, #450).
+- Cerrados sin merge por absorción demostrada en esta oleada: #473, #474 y #475. #476 no se cierra porque su contenido ya está en master pero sus bloqueos editoriales siguen pendientes.
+- CI más reciente del HEAD exacto: run `46176944023`, failure inmediato en los cuatro jobs; `steps: null`, sin runner asignado y sin logs disponibles. Ninguna suite se ha demostrado ejecutada en este corte.
+- No se fusionó, no se desplegó, no se cambió master, no se tocó WI ni datos de alumnos.
+
+**Estado de salida:** auditoría de cobertura implementada y cableada en CI, pero pendiente de ejecución real; reconciliación de tres PR fuente completada; once PR abiertos preservados; calidad de track30 bloqueada; integración global no aprobada.
