@@ -23,7 +23,7 @@ import time
 
 from fastapi import HTTPException, Request, status
 
-from app.core.admin_signing import MIN_NONCE_LENGTH, compute_signature
+from app.core.admin_signing import MAX_NONCE_LENGTH, MIN_NONCE_LENGTH, compute_signature
 from app.core.config import settings
 from app.core.shared_redis import get_shared_redis
 
@@ -113,6 +113,8 @@ async def verify_signed_admin_request(
 
     if len(nonce) < MIN_NONCE_LENGTH:
         raise _reject(request, status.HTTP_400_BAD_REQUEST, "Nonce too short", "short_nonce")
+    if len(nonce) > MAX_NONCE_LENGTH:
+        raise _reject(request, status.HTTP_400_BAD_REQUEST, "Nonce too long", "long_nonce")
 
     body = await request.body()
     expected = compute_signature(
