@@ -93,6 +93,10 @@ class TestJsonDict:
         out = rs.fusionar_json_dict(dump({"a": 1, "b": 2}), dump({"a": 1}), dump({"a": 1, "b": 2}))
         assert json.loads(out) == {"a": 1}
 
+    def test_borrado_de_ours_choca_si_theirs_modifico_la_clave(self):
+        with pytest.raises(rs.Divergencia, match="ours borra claves que theirs modificó"):
+            rs.fusionar_json_dict(dump({"a": 1}), dump({}), dump({"a": 2}))
+
     def test_formato_no_canonico_no_se_reformatea_en_silencio(self):
         with pytest.raises(rs.FormatoInesperado):
             rs.fusionar_json_dict(dump({"a": 1}), '{"a":1}\n', dump({"a": 1}))

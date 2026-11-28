@@ -72,7 +72,7 @@ def fusionar_json_dict(base: str | None, ours: str, theirs: str) -> str:
     """Fusión a tres bandas de un objeto JSON plano. Añade las claves nuevas de `theirs`.
 
     Falla (Divergencia) si una clave tiene valores distintos en las dos ramas y ninguno es el de la
-    base, o si `theirs` borra una clave que `ours` modificó. Falla (FormatoInesperado) si `ours` no está
+    base, o si un lado borra una clave que el otro modifica. Falla (FormatoInesperado) si `ours` no está
     en el formato canónico `json.dumps(indent=2, ensure_ascii=False)`: no se reformatea en silencio.
     """
     a, b = json.loads(ours), json.loads(theirs)
@@ -87,6 +87,14 @@ def fusionar_json_dict(base: str | None, ours: str, theirs: str) -> str:
     borradas_mal = [k for k in o if k not in b and k in a and a[k] != o[k]]
     if borradas_mal:
         raise Divergencia(f"theirs borra claves que ours modificó: {borradas_mal[:5]}")
+    borradas_por_ours_modificadas_por_theirs = [
+        k for k in o if k not in a and k in b and b[k] != o[k]
+    ]
+    if borradas_por_ours_modificadas_por_theirs:
+        raise Divergencia(
+            "ours borra claves que theirs modificó: "
+            f"{borradas_por_ours_modificadas_por_theirs[:5]}"
+        )
     fusion = dict(a)
     for k, v in b.items():
         if k not in a:
