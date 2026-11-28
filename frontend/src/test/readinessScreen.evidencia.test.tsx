@@ -24,7 +24,7 @@ const tracks = content.tracks as unknown as ReturnType<typeof vi.fn>;
 // CLF-C02 (pesos de tracks.json) con las respuestas de la captura del dueño.
 const dom = (id: string, name: string, weight: number, p: number, answers: number, correct: number) => ({
   domain_id: id, name_es: name, name_en: `${name} EN`, weight_pct: weight, p_known_mean: p,
-  skills_assessed: 1, skills_total: 3, ready: false, answers, correct,
+  skills_assessed: 1, skills_total: 3, ready: false, answers, correct, practice_answers: answers,
 });
 
 beforeEach(async () => {
