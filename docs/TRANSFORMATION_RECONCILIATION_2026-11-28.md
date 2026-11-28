@@ -210,3 +210,45 @@ La revisión del tutor detectó que RAG devolvía fragmentos con su campo source
 - ADR-61 D1 se respeta: no se añade Redis y no se cambia REDIS_URL.
 
 **Estado W5:** IMPLEMENTACIÓN ESCRITA; TESTS ESCRITOS; NOT TESTED; NOT ACCEPTED. Queda pendiente ejecutar pytest/Vitest y evaluar calidad de respuestas, grounding real, prompt injection, exactitud de citas, costes y latencia con una batería reproducible; esta corrección de atribución no certifica por sí sola la calidad pedagógica del tutor.
+
+
+## 10. Reconciliación de denominadores del catálogo — 2026-11-28
+
+Se verificó la discrepancia detectada entre `content/curriculum/tracks.json` y la documentación global, sin modificar todavía ninguno de los contadores autoritativos.
+
+### 10.1 Evidencia observada
+
+| Magnitud | Valor observado | Fuente / alcance |
+|---|---:|---|
+| Tracks declarados | 35 | `content/curriculum/tracks.json`, parseado desde la base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| Filas de skills declaradas | 963 | Suma de `modules[].skills[]` del JSON anterior |
+| IDs de skill distintos | 963 | Recuento de IDs únicos; 0 duplicados dentro del manifiesto |
+| Skills publicadas en el ledger | 912 | `docs/AUTONOMOUS_STATE.md`, fila «Contenido» |
+| Lecciones publicadas en el ledger | 912 | La misma fila del ledger |
+| Skills/lecciones en ARCHITECTURE | 912 / 912 | Texto descriptivo fechado 2026-10-30 |
+| Preguntas publicadas | 14.021 | Ledger y `frontend/src/lib/catalog.ts` |
+| Términos de glosario publicados | 1.335 | Ledger y documentación de catálogo |
+
+El blob de `tracks.json` inspeccionado tiene SHA `18696d39f22fbd8ed13419683ebe4e694b5642e3`. La misma versión aparece en la base `master` y en las referencias inspeccionadas de #488 y #489; por tanto, esta discrepancia ya existe en la base común y no fue introducida por los cambios selectivos de #489.
+
+### 10.2 Interpretación correcta
+
+Los 963 son **skills declaradas por el currículo**, no 963 skills con contenido completo. El número 912 del ledger tampoco debe presentarse como el total actual de skills declaradas: es el snapshot documental previo y coincide con el número publicado de lecciones. No se ha demostrado todavía qué skills declaradas tienen preguntas, lección, glosario y cumplimiento completo de ADR-54.
+
+Por tanto, quedan separadas estas métricas y no se sustituyen unas por otras:
+
+1. **Declaradas:** IDs de skill presentes en `tracks.json`.
+2. **Con preguntas:** skills que tienen preguntas válidas asociadas en el banco.
+3. **Con lección:** skills que tienen una lección válida y bilingüe asociada.
+4. **Con glosario:** skills que tienen término(s) válidos asociados, según la forma exigida.
+5. **Completas ADR-54:** skills que cumplen conjuntamente las condiciones de preguntas, lección, glosario, idioma, procedencia y calidad.
+
+### 10.3 Decisión y siguiente puerta
+
+- No cambiar todavía los 912 del ledger, ARCHITECTURE o CATALOGO_MAESTRO.md por 963.
+- No declarar 963 lecciones ni 963 skills completas.
+- No sumar los lotes de los PR fuente a los 14.021 / 1.335 hasta comprobar qué contenido está realmente presente en la base y evitar doble conteo.
+- Ejecutar una auditoría reproducible y de solo lectura que derive las cinco métricas anteriores desde los JSON reales, compruebe IDs huérfanos/duplicados y cruce preguntas, lecciones y glosario por skill.
+- Solo después de que esa auditoría y `check_docs.py` / `catalog_coverage.py --check` pasen sobre el SHA final, actualizar ledger, ARCHITECTURE, CATALOGO_MAESTRO y cualquier contador de UI en un único cambio coherente.
+
+**Estado:** discrepancia confirmada; denominadores separados; reconciliación numérica completa PENDIENTE de ejecutar los validadores del repositorio. No se ha alterado el contenido curricular ni se ha aprobado ningún PR de contenido.
