@@ -1523,13 +1523,13 @@ export interface DomainReadiness {
   name_es: string;
   name_en: string;
   weight_pct: number;
-  p_known_mean: number;
+  p_known_mean: number | null;
   skills_assessed: number;
   skills_total: number;
   ready: boolean;
   /** ADR-60 / D-17: la evidencia observable detrás del estado del dominio. */
-  answers?: number;
-  correct?: number;
+  answers: number;
+  correct: number;
   /** ADR-63 / ADR-81: only deliberate practice unlocks the evidence band. */
   practice_answers: number;
 }
@@ -1537,7 +1537,12 @@ export interface DomainReadiness {
 export interface CertificationReadiness {
   track_id: string;
   domains: DomainReadiness[];
-  overall_p_known: number;
+  overall_p_known: number | null;
+  ready_for_simulacro: boolean;
+  cert_code: string | null;
+  exam_guide: string | null;
+  exam_guide_url: string | null;
+  blueprint_version: string | null;
 }
 
 // ── Certificates (17.2) ─────────────────────────────────────────────────────
