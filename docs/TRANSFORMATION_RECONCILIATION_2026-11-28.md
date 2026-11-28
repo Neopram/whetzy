@@ -252,3 +252,16 @@ Por tanto, quedan separadas estas métricas y no se sustituyen unas por otras:
 - Solo después de que esa auditoría y `check_docs.py` / `catalog_coverage.py --check` pasen sobre el SHA final, actualizar ledger, ARCHITECTURE, CATALOGO_MAESTRO y cualquier contador de UI en un único cambio coherente.
 
 **Estado:** discrepancia confirmada; denominadores separados; reconciliación numérica completa PENDIENTE de ejecutar los validadores del repositorio. No se ha alterado el contenido curricular ni se ha aprobado ningún PR de contenido.
+
+
+## 11. Addendum de continuidad — corte posterior del 2026-11-28
+
+Este addendum corrige el snapshot de §7.1, que quedó superado por commits posteriores en la misma rama.
+
+- **HEAD inmediatamente antes de este addendum:** `7c53176ef9b0dbde8699f8be07aa823c89b4529b`.
+- **Comparación contra master** (`ea3e11b59f472bb0e8842dd56ab1f740af5a4855`): 58 commits por delante, 0 por detrás y 38 archivos modificados.
+- **CI asociado a ese HEAD:** run `46175124262`, conclusión `failure`; los cuatro jobs (backend, frontend, e2e y android) devuelven `steps: null`. No hubo comandos visibles ejecutados; no es PASS ni evidencia de fallo funcional.
+- **PR #489:** abierto y en draft. **PR #488:** cerrado sin merge. **PR #481:** abierto y preservado; no se integra en bloque.
+- El commit que añade este addendum es documental. Su propio SHA y cualquier run nuevo deben registrarse como un corte posterior; este texto no anticipa su resultado.
+
+No se modificaron `master`, producción, datos de alumnos ni WI. No se cerró ningún PR fuente adicional ni se fusionó o desplegó código.
