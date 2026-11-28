@@ -10,7 +10,7 @@ import asyncio
 import hashlib
 import os
 import uuid
-from datetime import UTC, date
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import delete, select
@@ -38,7 +38,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
     environment = f"ci{uuid.uuid4().hex[:12]}"
     nonce = f"nonce-{uuid.uuid4().hex}"
     nonce_hash = hashlib.sha256(nonce.encode("utf-8")).hexdigest()
-    utc_day = date.today()
+    utc_day = datetime.now(UTC).date()
     try:
         # Distinct SQLAlchemy engines/pools model requests handled by separate
         # Gunicorn workers, with PostgreSQL enforcing uniqueness and the cap.
