@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { todayAction } from '../lib/todayAction';
+import { bandForDomain } from '../lib/evidenceBand';
 import type { CertificationReadiness, CurriculumResponse, DomainReadiness } from '../services/api';
 
 const dom = (id: string, name: string, weight: number, mean: number | null, ready = false, answers = 0): DomainReadiness =>
@@ -50,6 +51,23 @@ describe('todayAction (ADR-75): una sola acción, en orden', () => {
       expect(action.trackId).toBe('track_cert');
       expect(action.domain.domain_id).toBe('d2');
     }
+  });
+
+  it('placement puede sugerir una palanca BKT sin desbloquear evidencia de práctica', () => {
+    const placementOnly = {
+      ...readinessWithLever,
+      domains: [
+        { ...dom('d1', 'Placement bajo', 60, 0.2, false, 20), practice_answers: 0 },
+        { ...dom('d2', 'Placement alto', 40, 0.8, false, 0), practice_answers: 0 },
+      ],
+    };
+    expect(bandForDomain(placementOnly.domains[0])).toBe('insufficient');
+    expect(todayAction({
+      reviewsDue: 0,
+      certTrackId: 'track_cert',
+      readiness: placementOnly,
+      curriculum: curriculumWithLesson,
+    })).toMatchObject({ kind: 'lever', domain: { domain_id: 'd1' } });
   });
 
   it('sin ninguna respuesta en la certificación no hay palanca: toca la lección', () => {
