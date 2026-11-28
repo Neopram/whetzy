@@ -32,6 +32,7 @@ def get_shared_redis() -> Redis:
                     socket_connect_timeout=2.0,
                     socket_timeout=2.0,
                     health_check_interval=30,
+                    max_connections=20,
                 )
     return _client
 
