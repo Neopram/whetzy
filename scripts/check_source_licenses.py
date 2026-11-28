@@ -66,7 +66,12 @@ def check_index() -> list[str]:
         entries = json.loads(INDEX.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return [f"content/sources/index.json is not valid JSON: {e}"]
-    if not isinstance(entries, list) or len(entries) < 5:
+    if not isinstance(entries, list):
+        return [
+            "content/sources/index.json root must be an array, "
+            f"got {type(entries).__name__}"
+        ]
+    if len(entries) < 5:
         errors.append(f"index.json has only {len(entries)} entries — expected at least 5")
     for i, entry in enumerate(entries):
         if not isinstance(entry, dict):
