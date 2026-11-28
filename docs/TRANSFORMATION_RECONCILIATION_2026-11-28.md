@@ -587,12 +587,12 @@ La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integra
 
 **Resultado:** a la fecha de este registro, #488 es el único PR que consolida los cambios enumerados en su cuerpo; los otros 16 siguen abiertos y no están incluidos en su diff. El objetivo “un solo PR” se conserva como destino final, no como permiso para mezclar dependencias, contenido de licencias inciertas o cambios sobre bases divergentes sin pruebas. Cuando cada slice pase revisión y pruebas, se transferirá a #488 o se cerrará por estar duplicada/supersedida; el Owner aprueba cualquier cierre o fusión final.
 
-## 22. Corte de verificación del CI — 2026-11-28, head `a16e4353`
+## 22. Corte de verificación del CI — 2026-11-28, head `00149745`
 
-En el corte realizado sobre el head `a16e4353e6d524f9b8b6d0f67ea881b6b91304cd`, el último workflow visible fue el run `46144386988` ([GitHub Actions](https://github.com/Neopram/whetzy/actions/runs/46144386988)).
+En el corte realizado sobre el head `001497453658126672369268c9ddeee5c9bdccab`, el workflow asociado es el run `46144650642` ([GitHub Actions](https://github.com/Neopram/whetzy/actions/runs/46144650642)).
 
 El API devuelve cuatro jobs completados con conclusión `failure`: `backend`, `frontend`, `e2e` y `android`. Cada job devuelve `steps=[]`, sin pasos ni evidencia de que se haya asignado runner. Esto no es un resultado funcional rojo y tampoco es un PASS: los comandos no se ejecutaron. No existe base para asignar resultado a Alembic, Ruff, mypy, pytest, Vitest, build, Playwright/E2E ni Android.
 
-El job backend del corte incluía PostgreSQL 16, variables `TEST_SHARED_CONTROLS_DATABASE_URL` y `WHETZY_TEST_POSTGRES_URL`, el gate `alembic upgrade head` y las puertas W0 de documentación/ledger/licencias antes de la suite. Estaban configuradas, pero ninguna quedó ejecutada en el run observado.
+El job backend incluía PostgreSQL 16, variables `TEST_SHARED_CONTROLS_DATABASE_URL` y `WHETZY_TEST_POSTGRES_URL`, el gate `alembic upgrade head` y las puertas W0 de documentación/ledger/licencias antes de la suite. Estaban configuradas, pero ninguna quedó ejecutada en el run observado. La prueba concurrente de rate-limit ahora captura un timestamp común para eliminar la condición de carrera del propio test al cruzar el límite de minuto; este ajuste también está escrito, no ejecutado.
 
 **Interpretación:** bloqueo pre-ejecución de CI. Causa exacta de asignación de runner no determinada; no hay evidencia funcional para clasificar el código. PR #488 permanece OPEN + DRAFT, no fusionado ni desplegado. `master` no cambió. No se han leído ni modificado variables de Railway/Cloudflare, no se ha aplicado migración en producción y no se ha tocado WI.
