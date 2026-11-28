@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.core.config import settings
-from app.core.shared_redis import get_shared_redis
+from app.services.shared_controls import take_daily_llm_budget
 from app.services.ai import telemetry
 
 logger = logging.getLogger("whetzy.llm")
@@ -188,26 +188,13 @@ def _extract_grounding(user_prompt: str) -> str:
     return user_prompt.strip()
 
 
-_DAILY_BUDGET_SCRIPT = """
-local current = tonumber(redis.call('GET', KEYS[1]) or '0')
-if current >= tonumber(ARGV[2]) then
-    return 0
-end
-local updated = redis.call('INCR', KEYS[1])
-if updated == 1 then
-    redis.call('EXPIREAT', KEYS[1], ARGV[1])
-end
-return 1
-"""
-
-
 class GuardedProvider:
     """Primary LLM behind a daily call budget and an optional fallback (39.11, 39.12).
 
-    In staging/production, Redis INCR + EXPIREAT runs atomically on one
-    environment-wide UTC-day key, so all workers and replicas share the cap.
-    Development/tests keep the lightweight per-instance counter. If the
-    production counter is unavailable, the primary provider is not called.
+    In staging/production, a PostgreSQL conditional upsert maintains one UTC-day
+    counter shared by all workers and replicas. Development/tests keep the
+    lightweight per-instance counter. If the database counter is unavailable,
+    the primary provider is not called.
     """
 
     def __init__(
@@ -224,7 +211,7 @@ class GuardedProvider:
         self.name = primary.name
 
     async def _take_budget(self) -> bool:
-        from datetime import UTC, datetime, timedelta
+        from datetime import UTC, datetime
 
         if self._daily_limit <= 0:
             return True
@@ -232,19 +219,12 @@ class GuardedProvider:
         now = datetime.now(UTC)
         today = now.date()
         if settings.ENVIRONMENT in {"staging", "production"}:
-            key = f"whetzy:{settings.ENVIRONMENT}:llm:daily_calls:{today.isoformat()}"
-            reset_at = datetime.combine(today + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
             try:
-                allowed = await get_shared_redis().eval(
-                    _DAILY_BUDGET_SCRIPT,
-                    1,
-                    key,
-                    int(reset_at.timestamp()),
-                    self._daily_limit,
+                return await take_daily_llm_budget(
+                    settings.ENVIRONMENT, today, self._daily_limit
                 )
-                return bool(allowed)
             except Exception:
-                # A local fallback would multiply the cost ceiling by workers.
+                # A per-process fallback would multiply the cost ceiling by workers.
                 logger.error("llm_daily_budget_unavailable; refusing primary provider call")
                 return False
 
