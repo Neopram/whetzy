@@ -276,7 +276,7 @@ Los runs #2093, #2104 y #2109 de #488 muestran los cuatro jobs como failure, per
 **No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2104 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
 
 
-## 12. Oleada W2 — validación defensiva del scheduler FSRS-6
+## 12. Oleada W3 — validación defensiva del scheduler FSRS-6
 
 La revisión de W3 encontró una brecha acotada en backend/app/services/engine/fsrs.py:
 
@@ -319,7 +319,7 @@ El resto de la auditoría confirma cobertura ya existente para:
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. La suite y los vectores oficiales deben ejecutarse en el SHA final antes de cerrar W3.
 
 
-## 13. Oleada W2 — validación de parámetros y observaciones BKT
+## 13. Oleada W3 — validación de parámetros y observaciones BKT
 
 La tabla skill_bkt_params no define restricciones SQL CHECK para sus seis probabilidades. El motor derivaba los valores por contenido con límites razonables, pero al cargar una fila manual, corrupta o importada, SkillParams aceptaba cualquier float y el BKT podía calcular con valores fuera del dominio probabilístico.
 
@@ -340,7 +340,7 @@ La revisión confirmó que la suite existente ya cubre respuestas correctas/inco
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W3.
 
 
-## 14. Oleada W2 — validación de parámetros IRT y del pool de placement
+## 14. Oleada W3 — validación de parámetros IRT y del pool de placement
 
 La revisión de backend/app/services/engine/placement.py confirma que el motor ya acota el exponente del 3PL/Fisher, usa EAP sobre la rejilla [-4, 4], limita la exposición por ítem y reserva Thompson Sampling al proceso de selección de placement. Se mantiene la fórmula de probabilidad, la información de Fisher y la selección.
 
@@ -429,9 +429,9 @@ Los tests mockean los límites HTTP y el hook de reloj porque son pruebas de pre
 **Estado:** tests directos escritos en #488; NOT RUN; NOT ACCEPTED. La cobertura no sustituye un recorrido real con datos, navegador y backend integrados.
 
 
-## 17. Oleadas W5–W6 — tutor, presupuesto y cola de jobs
+## 17. Oleada W6 — tutor, presupuesto y cola de jobs
 
-### W5 · Tutor e IA
+### W6 · Tutor e IA
 
 El árbol de master ya contiene pruebas específicas para los siguientes contratos: tutor exige autenticación; los exámenes/placement no deben acceder al tutor; el historial no puede inyectar un mensaje system; se cubren modos why/how/deep, personalización por fallos, grounding/RAG, respuesta contextual sin clave, límites por plan, cuota diaria, telemetría y precios. Estas suites no se repitieron de forma redundante.
 
@@ -441,7 +441,7 @@ La revisión distingue dos límites distintos:
 
 El segundo impide que dos workers multipliquen el presupuesto global, pero no sustituye la cuota individual. La calidad pedagógica no se puede certificar solo con tests deterministas: faltan una evaluación curada de respuestas, medición real de latencia/tokens/costes y una cohorte con consentimiento y privacidad apropiada. La instrumentación `llm_calls` ya existe (#398); no se inventan costes históricos.
 
-**Estado W5 (tutor):** PARCIAL; los cambios del presupuesto global dependen de Redis y son NOT TESTED; la calidad de producción sigue sin aceptación.
+**Estado W6 (tutor):** PARCIAL; los cambios del presupuesto global dependen de Redis y son NOT TESTED; la calidad de producción sigue sin aceptación.
 
 ### W6 · Cola de jobs y operación
 
@@ -462,7 +462,7 @@ El PR #488 añade un caso parametrizado a `backend/tests/unit/test_job_worker_cl
 ### W1 · Readiness y cierre de recursos
 
 - `/health/ready` comprueba `SELECT 1` y, en `staging`/`production`, ejecuta `PING` al Redis compartido. Si falta Redis, devuelve 503 y no anuncia readiness; `/health/live` sigue representando únicamente que el proceso vive.
-- #488 añade `backend/tests/unit/test_health_readiness.py`: Redis disponible en staging/production, Redis ausente en ambos entornos y ausencia de requisito Redis en development. No se han ejecutado.
+- #488 añade `backend/tests/unit/test_health_ready.py`: Redis disponible en staging/production, Redis ausente en ambos entornos y ausencia de requisito Redis en development. No se han ejecutado.
 - El shutdown cierra el pool Redis y la base mediante `try/finally`; `close_db()` se ejecuta aunque fallen telemetría o el cierre Redis.
 - **Riesgo residual no corregido en esta oleada:** `RedisRateLimiter` todavía degrada a `InMemoryRateLimiter` cuando Redis falla o no se configura. Eso evita dejar el login sin ningún límite, pero el límite vuelve a ser por proceso y se puede multiplicar con workers. `RateLimitStats` también mantiene contadores locales. Debe decidirse si el límite distribuido se vuelve dependencia obligatoria de readiness, si se cambia a fail-closed o si se acepta el fallback; no lo he cambiado porque el comportamiento actual fue una mitigación explícita de un incidente previo.
 - Por tanto, la comprobación Redis de readiness protege las rutas críticas que acabamos de migrar, pero **no convierte automáticamente todo el rate limiting de la aplicación en global**.
@@ -476,13 +476,13 @@ La secuencia ejecutiva válida para esta transformación queda fijada así. Las 
 |---|---|---|---|
 | W0 | Verdad documental | jerarquía, ledger, inventario, decisiones, ramas y PRs | Parcial; falta ejecutar guardas en runner real |
 | W1 | Integridad de plataforma | auth, HMAC, refresh/2FA, pagos, DB, Redis, rate limit, auditoría, migraciones y readiness | Parcial; controles nuevos escritos, D1 y tests pendientes |
-| W2 | Motor académico verificable | BKT, FSRS, Elo, IRT/placement, prerequisites, readiness y Evidence Profile | Parcial; guardas nuevas escritas, tests pendientes |
-| W3 | Contenido pedagógico | catálogo, procedencia/licencias, calidad, lesson/question mapping, Python/SQL, ES/EN y QA adversaria | Parcial; guard de licencia añadido; lotes de contenido aún en cuarentena |
-| W4 | Experiencia de aprendizaje | onboarding, Hoy, repaso, práctica, simulacro, examen, estadísticas, progreso, certificado, accesibilidad y responsive | Parcial; Stats y TrackExam tienen pruebas directas nuevas, suites pendientes |
-| W5 | Tutor e IA | grounding/RAG, seguridad del prompt, modos, personalización, cuotas, fallback, evaluación y costes | Parcial; presupuesto global endurecido; evaluación y medición pendientes |
-| W6 | Operaciones y negocio | Metric Registry, Command Center, jobs, payouts, auditoría, soporte, alertas, economía y reporting | Parcial; handlers genéricos siguen sin implementación, nuevas pruebas fail-closed |
+| W2 | Base operativa de datos | 55.5–55.7, Metric Registry, KPIs, panel y lineage/versionado | No iniciada como oleada; requiere resolver antes el contrato 55.3 |
+| W3 | Motor académico verificable | BKT, FSRS, Elo, IRT/placement, prerequisites, readiness y Evidence Profile | Parcial; guardas nuevas escritas, tests pendientes |
+| W4 | Contenido pedagógico y Content Studio | catálogo, procedencia/licencias, calidad, lesson/question mapping, Python/SQL, ES/EN y QA adversaria; 55.16 | Parcial; guard de licencia añadido; lotes de contenido en cuarentena y Content Studio bloqueado por ADR-70/G1 |
+| W5 | Experiencia de aprendizaje | onboarding, Hoy, repaso, práctica, simulacro, examen, estadísticas, progreso, certificado, accesibilidad y responsive | Parcial; Stats y TrackExam tienen pruebas directas nuevas, suites pendientes |
+| W6 | Tutor, operaciones y negocio | tutor/RAG, presupuesto LLM, Metric Registry, Command Center, jobs, payouts, auditoría, soporte, alertas y economía | Parcial; presupuesto global endurecido, handlers genéricos sin implementar, tests pendientes |
 | W7 | Producción y futuro controlado | staging, CI, E2E, performance, seguridad, backups/restore, despliegue, smoke y contratos 55.17 | Bloqueada hasta CI ejecutable, Redis/D1, backups y aprobación Owner |
 
-**Mapeo de la serie 55:** 55.1–55.4 pertenecen a W1; 55.5–55.10 a W6; 55.11–55.16 se reparten entre W2 (semántica/competencias/calidad/evidencia) y W6 (métricas/operación/Content Studio), de acuerdo con su contrato real y sin duplicar implementación; 55.17 es un contrato documental bajo W7. Este mapeo es un índice, no una aceptación de tareas. El ledger `docs/AUTONOMOUS_STATE.md` continúa siendo la fuente de estado de las 17 tareas.
+**Mapeo de la serie 55:** 55.1–55.4 pertenecen a W1; 55.5–55.7 a W2 (Metric Registry, panel y lineage); 55.11–55.14 a W3 (semántica, competencias, calidad y Evidence Profile); 55.16 a W4 (Content Studio), condicionado por ADR-70/G1; 55.8–55.10 y 55.15 a W6 (observabilidad, tutor, economía y analítica descriptiva); 55.17 es un contrato documental bajo W7. Este mapeo es un índice de dependencias, no una aceptación de tareas. El ledger `docs/AUTONOMOUS_STATE.md` continúa siendo la fuente de estado de las 17 tareas.
 
 **Regla de cierre:** una oleada solo cambia a ACCEPTED cuando su lista completa de capacidades está implementada, probada en el SHA final, documentada y aprobada; un test escrito, un PR mergeable o un workflow declarado no equivalen a ejecución.
