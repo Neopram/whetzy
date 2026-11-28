@@ -323,6 +323,20 @@ async def refresh(
     if not refresh_tok:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing refresh token")
     token_data = verify_token(refresh_tok, expected_type="refresh")
+    # Legacy refresh tokens without a session id cannot participate in revocation
+    # or replay detection. Letting them refresh would mint another sid-less token
+    # and keep that legacy path alive until the user signs out or changes password.
+    if not token_data.sid:
+        await log_audit_event(
+            None,
+            "refresh_failed",
+            ip=client_ip,
+            user_agent=user_agent,
+            result="failed",
+            error_message="Refresh token missing session id",
+            db=db,
+        )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
 
     try:
         user_id = uuid.UUID(token_data.sub) if token_data.sub else None
