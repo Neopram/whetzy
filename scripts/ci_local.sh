@@ -286,6 +286,12 @@ correr() {  # correr <nombre> <dir> <comando...>
 # ya tienen su propio paso; sin esto corrian dos veces. Y ojo al leer el porcentaje de
 # pytest con el contenido dentro: es el 95% de la CUENTA y una fraccion del TIEMPO, asi
 # que parece colgarse en el 96% cuando lo que pasa es que empiezan los de integracion.
+# W0: el plan, el ledger y la política de fuentes son puertas de repositorio.
+# Si falla cualquiera, no se acepta el SHA aunque los tests funcionales pasen.
+correr "repo: documentación y enlaces" "$ARBOL" "$PY" scripts/check_docs.py
+correr "repo: ledger autónomo" "$ARBOL" "$PY" scripts/ledger.py check
+correr "repo: licencias de fuentes" "$ARBOL" "$PY" scripts/check_source_licenses.py
+
 correr "backend: suite entera" "$ARBOL/backend" \
   "$PY" -m pytest tests/ --ignore=tests/content -q -p no:randomly --tb=short $CACHE_PYTEST
 # Tests marcados `slow` (pytest.ini): O(corpus) por construccion, no un
