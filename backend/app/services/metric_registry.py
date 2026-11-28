@@ -32,7 +32,7 @@ ADMIN_KPI_REGISTRY: Mapping[str, MetricDefinition] = MappingProxyType({
         source=("users.id", "users.role", "users.is_internal"),
         formula="COUNT(users.id) WHERE role != 'owner' AND is_internal = false",
         window="current snapshot at request time",
-        population="Excludes owner role and rows marked is_internal=false? No: only rows where is_internal is false are included.",
+        population="Excludes owner role and includes only rows where is_internal is false.",
         null_semantics="null when there are no eligible users; otherwise integer count",
     ),
     "paying": MetricDefinition(
