@@ -120,15 +120,15 @@ La guarda de `scripts/check_docs.py` contempla expresamente las fichas generadas
 - No se detectaron rutas o extensiones típicas de residuos temporales (`.tmp`, `.bak`, `.orig`, `.rej`, `.log`, `__pycache__`, `dist`, `build`, `coverage`) en este barrido.
 - Hay 287 archivos en rutas de salida tipo `out/`, `outputs/`, `results/` o `resultados/`. Son artefactos de QA/contenido; no se eliminan por patrón. Cada lote debe clasificarse por referencia, reproducibilidad y relación con el cargador antes de decidir si se archiva o elimina.
 
-**Resultado de limpieza:** no se borró ningún archivo en esta fase. Se detectaron y documentaron los 8 faltantes del inventario y se preservaron las pruebas históricas.
+**Resultado de limpieza en la rama #488:** los ocho Markdown detectados en el corte de `master` fueron añadidos al inventario como históricos; la comparación posterior del árbol de la rama no encuentra Markdown vivos sin índice. No se borró ningún archivo y se preservó el histórico de QA.
 
 
 ## 5.1 Auditoría estática del árbol de la rama #488
 
-Revisión de árbol Git recursivo sobre HEAD `eb5c7148356f4ec3b514ef3ada0278a4c9c79569` (no sobre un checkout local):
+Revisión de árbol Git recursivo sobre el HEAD actual de #488 `a17b90ba15f1dd2fecfb618a31e4c96cf291f355` (no sobre un checkout local):
 
-- 5.378 entradas en el árbol, de las que 4.972 son archivos.
-- 296 archivos Markdown; 266 están clasificados en `INVENTARIO_DOCS.md`: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto.
+- 5.380 entradas en el árbol, de las que 4.974 son archivos.
+- 296 archivos Markdown; 266 están clasificados en `INVENTARIO_DOCS.md`: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. La suma de clases cuadra exactamente con las 266 filas.
 - Comparación estática de rutas: no aparecieron Markdown vivos de `docs/` sin indexar ni Markdown sujetos a fila de inventario sin clasificación. Es una réplica estática de los criterios de `check_docs.py`, no una ejecución del script.
 - 14 archivos de cero bytes: 13 `__init__.py` (paquetes Python) y un `.gitkeep` que conserva una carpeta de resultados. No se clasifican como basura.
 - No se detectaron en el árbol rastreado archivos temporales típicos (`.tmp`, `.bak`, `.orig`, `.rej`, `.log`, `.swp`, `.pyc`, `.DS_Store`), cachés, `node_modules`, `dist` ni dumps.
@@ -194,27 +194,32 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 
 `docs/PLAN_MAESTRO.md` §3 conserva la decisión D1: vaciar `REDIS_URL` en Railway y montar Redis cuando exista tráfico. `WHETZY_OPEN_RISKS.md` mantiene como **no verificado** el valor real de `REDIS_URL` en Railway; esta revisión no tiene acceso verificable a las variables del servicio. Por tanto, no se puede afirmar ni que producción carezca de Redis ni que lo tenga disponible.
 
-`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. Además, `/health/ready` (`backend/app/main.py`) solo prueba PostgreSQL; podría contestar `ready` aunque Redis no sostenga esos dos controles.
+`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. En el corte inicial `/health/ready` solo comprobaba PostgreSQL; la rama #488 ya añade `PING` de Redis en `staging`/`production` y devuelve 503 si ese control falla. Las pruebas nuevas de readiness están escritas, pero todavía no se han ejecutado.
 
-**Bloqueo de release:** no fusionar ni desplegar #488 hasta que el Owner confirme la decisión sobre D1 y verifique un Redis compartido, accesible y aislado por entorno en staging/production, o decida explícitamente otra arquitectura de almacenamiento. Antes del release, readiness debe reflejar todas las dependencias críticas y tener tests. No cambiar variables de Railway ni activar servicios de producción desde esta tarea. Esta discrepancia es una decisión de infraestructura del Owner, no un detalle que el PR pueda asumir.
+**Bloqueo de release:** no fusionar ni desplegar #488 hasta que el Owner confirme la decisión sobre D1 y verifique un Redis compartido, accesible y aislado por entorno en staging/production, o decida explícitamente otra arquitectura de almacenamiento. La rama ya incluye readiness con comprobación Redis y tests unitarios para staging/production/development y caída de Redis; ambos siguen NOT RUN. No cambiar variables de Railway ni activar servicios de producción desde esta tarea. Esta discrepancia es una decisión de infraestructura del Owner, no un detalle que el PR pueda asumir.
 
 ### 9.2 Pruebas añadidas (pendientes de ejecución)
 
 - `backend/tests/unit/test_admin_auth.py`: dos requests idénticas a través del almacén compartido simulado; solo una es aceptada y el segundo intento se rechaza; fallo del almacén produce 503 y no guarda el nonce en la memoria local.
 - `backend/tests/unit/test_llm_telemetry.py`: dos instancias `GuardedProvider` consumen un único presupuesto; la segunda no llama al proveedor al alcanzar el tope; caída de Redis bloquea el proveedor principal y deja respuesta contextual.
 - `backend/tests/integration/test_shared_redis_production.py`: usa dos conexiones Redis independientes del servicio efímero de CI para comprobar el rechazo de un nonce repetido y la cuota global LLM real. Estas pruebas solo se saltan cuando `TEST_REDIS_URL` no está configurado.
+- `backend/tests/unit/test_health_ready.py`: comprueba que development no requiera Redis, staging/production sí hagan PING y una caída de Redis o PostgreSQL impida la readiness.
+- `backend/tests/unit/test_shared_redis.py`: comprueba reutilización del pool, timeouts, máximo de conexiones y cierre del cliente.
+- `backend/tests/unit/test_admin_auth.py`: añade límite superior de 128 caracteres para nonce y verifica rechazo antes de consultar el almacén.
+- `backend/tests/unit/test_llm_telemetry.py`: actualiza el contrato AST del shutdown para drenar telemetría, cerrar Redis y luego DB.
 - `.github/workflows/ci.yml`: el job backend provisiona Redis 7 y define `TEST_REDIS_URL` solo para las pruebas de integración; las demás suites siguen con su configuración aislada.
 - No se ha añadido una falsa afirmación de que estas pruebas pasaron. Tampoco se ha ejecutado Ruff, mypy, pytest, PostgreSQL, frontend, E2E ni Android en este entorno.
 
 ### 9.3 Revisión estática tras el cambio
 
-- Se añadió `backend/app/core/shared_redis.py`, la prueba de integración Redis y se actualizaron dos módulos de runtime, el shutdown, CI y dos suites unitarias.
+- Se añadió `backend/app/core/shared_redis.py`, tests unitarios e integración Redis, readiness, lifecycle y nonce bounds; se actualizaron los módulos runtime, shutdown, CI y puertas locales.
 - No se añadió dependencia nueva: `redis==8.1.0` ya está fijada en `backend/requirements.txt`.
 - Las claves Redis incluyen el nombre de entorno (staging o production) para evitar colisiones entre entornos que compartan accidentalmente una instancia.
 - El presupuesto LLM usa un script Lua indivisible: una llamada permitida incrementa el contador; las llamadas posteriores al tope se rechazan sin seguir incrementándolo.
-- El almacén usa una pool por proceso; los datos de nonces/cuota viven en Redis y son compartidos.
+- El almacén usa un pool por proceso, con connect/read timeout de 2 s, health check de 30 s y máximo 20 conexiones; los datos de nonces/cuota viven en Redis y son compartidos.
+- El nonce HMAC se valida entre 16 y 128 caracteres antes de reclamar almacenamiento, evitando claves arbitrariamente grandes.
 - Este cambio no modifica contratos de Whetzy↔WI, precios, entitlement de alumnos, modelo BKT/FSRS/Elo, datos de estudiantes ni contenido.
-- Pendiente antes de aceptar W1: ejecutar las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único.
+- Pendiente antes de aceptar W1: ejecutar todas las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único. El último run #2104 (`46137968947`) terminó en 2 s con `runner_id=0`, `runner_name` vacío y los cuatro jobs sin pasos: es ausencia de runner, no un resultado de pruebas.
 
 **Estado:** PARCIAL — implementación de una porción de controles multi-worker en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED. La serie 55.1–55.4 completa sigue abierta en el ledger.
 
@@ -260,7 +265,7 @@ Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en 
 | Oleada | Estado al corte | Lo que falta para aceptarla |
 |---|---|---|
 | W0 · Verdad documental | PARCIAL — roadmap, índice e inventario reconciliados en #488; las puertas se añadieron a CI/local pero no se ejecutaron | ejecutar `check_docs.py`, `ledger.py check`, política de licencias y enlaces en un runner real; cerrar discrepancias y registrar SHA |
-| W1 · Integridad de plataforma | PARCIAL — controles compartidos de nonce HMAC y presupuesto LLM escritos; no equivale a cerrar 55.1–55.4 | ejecutar pytest y Redis real; probar dos procesos Gunicorn, PostgreSQL, rotación de refresh, TOTP, Paddle y rate limit; resolver decisión D1 de Redis con Owner |
+| W1 · Integridad de plataforma | PARCIAL — nonce HMAC distribuido, cuota LLM compartida, pool Redis acotado, nonce 16–128 y readiness con Redis; tests escritos pero NOT RUN. No equivale a cerrar 55.1–55.4 | ejecutar pytest y Redis real; probar dos procesos Gunicorn, PostgreSQL, rotación de refresh, TOTP, Paddle y rate limit; resolver decisión D1 de Redis con Owner |
 | W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; verificar que 55.9 no duplica 54.1 |
 | W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT y tests escritos en #488; NOT RUN / NOT ACCEPTED | ejecutar suites matemáticas/property y regresión; verificar parámetros persistidos, prerrequisitos, calibración real y Evidence Profile |
 | W4 · Contenido pedagógico | PARCIAL — nueva guarda SPDX y tests escritos; NOT RUN / NOT ACCEPTED; no se integraron lotes de contenido | revisión por track, fuentes/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
@@ -268,7 +273,7 @@ Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en 
 | W6 · Tutor, operaciones y negocio | PARCIAL — presupuesto LLM/Redis añadido; telemetría existente y cola revisadas estáticamente; no hay aceptación operacional | resolver D1/Redis, medir calidad pedagógica y coste/latencia, completar Metric Registry, soporte, alertas, economía y handlers de jobs |
 | W7 · Producción y futuro controlado | BLOQUEADA | Redis/staging y backups verificados; CI verde en SHA final; performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
 
-**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2093 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
+**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2104 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
 
 
 ## 12. Oleada W3 — validación defensiva del scheduler FSRS-6
