@@ -1,4 +1,4 @@
-/** ADR-80 (decisión B): el mapa del examen, ancho = peso oficial, relleno = respuestas hacia 7, color = banda. */
+/** ADR-80 (decisión B): el mapa del examen, ancho = peso oficial, relleno = respuestas de práctica hacia 7, color = banda. */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
@@ -29,7 +29,7 @@ describe('ExamMap', () => {
     const segs = [...map.children] as HTMLElement[];
     expect(segs.map((s) => s.style.flexGrow)).toEqual(['24', '30', '34', '12']);
     expect(segs.map((s) => s.dataset.band)).toEqual(['developing', 'insufficient', 'insufficient', 'insufficient']);
-    // El relleno: 43 respuestas llenan las 7; 4 respuestas, 4/7; nunca más de 7.
+    // El relleno: 43 respuestas de práctica llenan las 7; 4 de práctica, 4/7; nunca más de 7.
     const fills = segs.map((s) => (s.firstElementChild as HTMLElement).style.height);
     expect(fills[0]).toBe('100%');
     expect(fills[1]).toBe(`${(4 / 7) * 100}%`);
