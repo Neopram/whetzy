@@ -67,6 +67,28 @@ def test_client_errors_are_not_hidden() -> None:
         _run(GuardedProvider(_Fake("groq", fail=_status(401)), _Fake("fallback-llm"), 10))
 
 
+def test_shared_budget_store_failure_fails_closed_in_production(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.core.config import settings
+    import app.services.ai.provider as provider_module
+
+    primary = _Fake("groq")
+
+    async def unavailable(*_args: Any, **_kwargs: Any) -> bool:
+        raise RuntimeError("shared budget store unavailable")
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setattr(provider_module, "take_daily_llm_budget", unavailable)
+
+    text, name, tokens = _run(GuardedProvider(primary, None, 10))
+
+    assert name == NullProvider.name
+    assert "la explicación" in text
+    assert tokens == 0
+    assert primary.calls == 0
+
+
 def test_daily_budget_stops_calling_the_llm() -> None:
     primary = _Fake("groq")
     p = GuardedProvider(primary, None, 2)
