@@ -64,3 +64,45 @@ async def test_shared_control_store_rejects_invalid_ttl_and_environment(store: S
 
     with pytest.raises(ValueError, match="environment"):
         await store.claim_admin_nonce("environment-name-too-long", "nonce-0123456789abcdef")
+
+@pytest.mark.asyncio
+async def test_rate_limit_bucket_is_shared_per_key_and_fixed_window(store: SharedControlStore) -> None:
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    key = "198.51.100.8:auth"
+
+    assert await store.consume_rate_limit_bucket(key, limit=2, window_seconds=60, now=now)
+    assert await store.consume_rate_limit_bucket(key, limit=2, window_seconds=60, now=now)
+    assert not await store.consume_rate_limit_bucket(key, limit=2, window_seconds=60, now=now)
+    assert await store.consume_rate_limit_bucket(
+        key, limit=2, window_seconds=60, now=now + timedelta(seconds=60)
+    )
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_bucket_stores_only_a_keyed_digest_and_cleans_old_windows(
+    store: SharedControlStore,
+) -> None:
+    from app.models.shared_controls import RateLimitCounter
+
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    key = "203.0.113.14:tutor"
+    assert await store.consume_rate_limit_bucket(
+        key, limit=1, window_seconds=60, cleanup=True, now=now
+    )
+
+    async with store._session_factory() as session:
+        row = await session.scalar(select(RateLimitCounter))
+    assert row is not None
+    assert row.bucket_hash != key
+    assert len(row.bucket_hash) == 64
+
+    later = now + timedelta(minutes=5)
+    assert await store.consume_rate_limit_bucket(
+        "another-key", limit=1, window_seconds=60, cleanup=True, now=later
+    )
+    async with store._session_factory() as session:
+        count = await session.scalar(select(LLMDailyBudget.calls))
+        remaining = await session.scalar(select(RateLimitCounter.bucket_hash))
+    assert count is None
+    assert remaining is not None
+    assert remaining != row.bucket_hash
