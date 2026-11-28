@@ -1,7 +1,7 @@
 # Whetzy — Inteligencia Competitiva Exhaustiva
 
 > **Documento vivo nº 14.** Análisis directo + indirecto. Última actualización:
-> **2026-10-09** (44.60: la fila Whetzy de §3, §A.3 y §A.4 contrastadas con el código de
+> **2026-11-28** (§A.5, revalidación oficial de seis plataformas); antes, **2026-10-09** (44.60: la fila Whetzy de §3, §A.3 y §A.4 contrastadas con el código de
 > `8f54083`); antes, **2026-09-30** (§A.2d, catálogos y bancos de certificación que alimentan ADR-53; §A.2c,
 > capturas de pantalla 24.0 del 2026-09-28; §A.2b, Brilliant y Kodree; resto de §A del
 > 2026-09-24). **§A manda sobre §1–§3**, que son del
@@ -697,3 +697,46 @@ Para cada competidor del §1, navegar el free tier y documentar:
 - [ ] Anotar: qué haría Whetzy diferente en esa misma pantalla
 
 Guardar en: `docs/archive/competencia-screenshots-2026-09-19/` (histórico, ADR-48; la captura vigente es §A)
+
+
+### A.5 Revalidación de competidores — 2026-11-28 (páginas oficiales)
+
+**Método y límites.** Consulta de páginas públicas oficiales, sin crear cuentas ni atravesar controles de acceso. Los precios son los mostrados por las páginas en esta fecha y pueden variar por país, moneda, impuestos, campaña y modalidad de facturación. Los descuentos de Black Friday no deben convertirse en precio de lista ni publicarse como precio universal. Esta sección es la captura más reciente y manda sobre cualquier dato anterior del mismo producto.
+
+| Plataforma | Evidencia actual comprobada | Lectura estratégica para Whetzy |
+|---|---|---|
+| **Codecademy** | Basic gratis; Plus $14,99/mes equivalente con facturación anual o $29,99 mes a mes; Pro $19,99 equivalente anual o $39,99 mensual. Lecciones adaptativas, rutas de habilidades, proyectos/prototipos, workspace de navegador; Pro añade rutas de carrera/certificación, preparación de entrevistas, simulador y verificador de empleabilidad. | Competidor directo fuerte en aprendizaje por construcción, evaluación y empleabilidad. Whetzy debe demostrar dominio y preparación por blueprint oficial, no copiar su volumen de rutas o sus builder credits. |
+| **Brilliant** | La página anual muestra promoción Black Friday del 30%: Individual $14/mes y Family $28/mes (6 plazas), con cobro anual único; precios mensuales mostrados: $20 individual y $40 familiar. Presenta tutoría visual interactiva, diagramas/bocetos, diagnóstico, plan adaptativo y seguimiento de dominio. El plan gratis tiene 2 keys/día según su ayuda; Premium elimina ese límite. | Rival de experiencia didáctica y tutor visual. Prioridad: tutor contextual que señala pasos verificables y ejercicios interactivos accesibles; no copiar un muro de uso diario al plan Free. |
+| **Sololearn** | Basic gratis con todo el contenido de cursos y certificados gratuitos; certificados no acreditados. PRO $69,99/año (o $12,99 mes a mes); MAX $119,88/año ($9,99/mes equivalente). Basic limita la práctica con 5 hearts que se recargan cada 5 horas; PRO añade práctica/playground; MAX agrega tutor IA y explicación de errores. | Demuestra que un catálogo gratis puede coexistir con límites de energía. Whetzy mantendrá el motor completo y diferenciará Free por profundidad de práctica/readiness, no por restringir preguntas o intentos con corazones. |
+| **Mimo** | Basic gratis con acceso limitado, centrado en móvil; Pro desbloquea cursos/rutas e incluye 1.000+ lecciones interactivas, certificados de finalización y sin anuncios en móvil; el acceso web completo, proyectos de escritorio, certificados profesionales, playgrounds ilimitados y tutor IA están en Max. La página muestra promoción temporal Black Friday; no se fija precio en esta captura. | Rival fuerte en móvil y onboarding. Whetzy debe cerrar paridad móvil/web, velocidad y continuidad entre lecciones, práctica, simulacro y examen; no copiar segmentación por plataforma sin un motivo de coste medido. |
+| **DataCamp** | Basic permite el primer capítulo de cada curso; Premium se muestra a $11/mes facturado anualmente en la página consultada e incluye 810+ cursos, rutas de carrera/habilidades, ejercicios, proyectos, certificados y práctica desde el navegador. El importe es promocional/variable y requiere confirmación en checkout. | Referente en volumen de datos, cursos prácticos y evaluación. Whetzy debe competir en profundidad de mastery, simulacros de certificación y amplitud técnica (no afirmar tener más contenido). |
+| **Educative** | La página actual muestra planes Standard/Premium/Premium Plus desde $13/$17/$21 al mes (el selector permite mensual/anual/dos años). Presenta 500+ cursos, 90+ proyectos, 60+ Cloud Labs, preparación de entrevistas adaptativa, mock interviews, feedback/debugger IA y roadmaps personalizados. | El rival más claro en proyectos, labs cloud y empleabilidad. Whetzy debe priorizar proyectos cortos y verificables vinculados al dominio y al motor; no construir cloud labs costosos si un sandbox de navegador cubre el objetivo. |
+
+#### Decisión de posicionamiento revisada
+
+Whetzy no debe competir por «más cursos», «más IA» o una cifra de certificados. La posición que merece inversión es:
+
+1. **Readiness con evidencia por dominio.** Cada objetivo de certificación debe mapearse a su blueprint; mostrar cobertura, desempeño observado, actualidad de la evidencia y brechas. Si la muestra no permite inferir, mostrar «evidencia insuficiente», no fabricar un porcentaje ni prometer aprobar.
+2. **Motor adaptativo como sistema operativo del aprendizaje.** BKT/FSRS/Elo y el placement deben afectar qué se estudia después; la prueba de valor es retención y mejora medida con cohortes válidas, no que aparezcan siglas en marketing.
+3. **Práctica que prueba, no solo reproduce.** Misiones y laboratorios de 5–20 minutos con evaluación determinista, proyectos y escenarios de troubleshooting en Python/SQL/JS dentro del navegador. La ejecución no se mueve al servidor.
+4. **Bilingüismo ES/EN completo.** Paridad de conceptos, hints, errores, ejemplos, referencias y evaluación; una traducción de interfaz no basta.
+5. **Tutor que enseña a razonar.** Contexto de skill débil, pistas graduadas, explicación citada y acciones estructuradas sobre el ejercicio. No revelar la respuesta antes de que el alumno intente resolver.
+6. **Free con valor académico real.** El motor adaptativo, práctica, simulacros, examen final y certificado se mantienen disponibles; Pro Max monetiza el tutor ilimitado, no una versión degradada del aprendizaje.
+
+#### Métricas que deben probarse antes de hacer claims
+
+- Retención por skill y cohortes, no solo rachas o tiempo en app.
+- Calibración del readiness frente a resultados externos solo cuando exista una muestra consentida, representativa y suficientemente grande.
+- Cobertura por dominio del exam guide y procedencia/licencia por ítem.
+- Tiempo hasta primer ejercicio ejecutado y tiempo hasta corregir un error.
+- Finalización de simulacros, errores repetidos, recuperación tras FSRS y abandono por punto del flujo.
+- Paridad ES/EN en cobertura, dificultad, validez de distractores y éxito de ejecución.
+
+**Fuentes oficiales consultadas (28-11-2026):**
+
+- Codecademy, planes y funciones: https://www.codecademy.com/pricing
+- Brilliant, precios y capacidades: https://brilliant.org/subscribe/ y https://brilliant.org/help/pricing-and-plans/what-s-the-difference-between-free-and-premium/
+- Sololearn, planes y límites: https://www.sololearn.com/en/plans
+- Mimo, planes y capacidades: https://mimo.org/pro y https://support.mimo.org/hc/en-us/articles/14951451385746-What-s-the-difference-between-Mimo-Pro-and-Mimo-Max-subscriptions
+- DataCamp, planes y acceso: https://www.datacamp.com/pricing?variant=individual
+- Educative, planes y capacidades: https://www.educative.io/unlimited
