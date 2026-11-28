@@ -158,7 +158,7 @@ No se fusiona a `master` ni se despliega desde esta auditoría. En este reposito
 - **Todavía no hecho:** ejecución de `check_docs.py`, `ledger.py check`, suites de backend/frontend, pruebas PostgreSQL/Pyodide, revisión completa de cada diff de PR, cambios de código, consolidación final, fusión y despliegue.
 - **Criterio de 100 %:** funcionalidad implementada, pruebas ejecutadas y verdes en el SHA final, documentación coherente, controles de seguridad/operación validados y evidencia conservada. «Existe el test», «mergeable» o «el workflow está escrito» no significa que la app esté terminada.
 
-**Siguiente oleada:** terminar W0 con la ejecución local de las guardas documentales y después iniciar la matriz commit-a-commit de integración.
+**Siguiente oleada en ese corte:** terminar W0 con la ejecución local de las guardas documentales; W1 todavía no se había iniciado cuando se escribió esta sección.
 
 ## 9. Oleada W1 — endurecimiento multi-worker incorporado en rama de trabajo
 
@@ -169,7 +169,7 @@ No se fusiona a `master` ni se despliega desde esta auditoría. En este reposito
 | Hallazgo verificado en master | Cambio propuesto en esta rama | Protección / límite |
 |---|---|---|
 | `backend/app/core/admin_auth.py` guardaba nonces en `_seen_nonces` por proceso, y `backend/scripts/start.sh` arranca Gunicorn con dos workers | `backend/app/core/shared_redis.py` y reclamación de nonce mediante `SET NX EX 600` en staging/production | La misma clave solo se acepta una vez entre workers/réplicas. Si Redis falla, las rutas firmadas responden 503; no degradan a memoria local |
-| `GuardedProvider` limitaba llamadas LLM con `_calls` por instancia; el comentario de configuración advertía que dos workers duplicaban el tope diario | contador atómico Redis `INCR` + `EXPIREAT` con clave común por día UTC | El límite se comparte entre instancias. Si Redis no responde, no se invoca el proveedor principal y el tutor entrega el fallback contextual |
+| `GuardedProvider` limitaba llamadas LLM con `_calls` por instancia; el comentario de configuración advertía que dos workers duplicaban el tope diario | script Lua atómico Redis (GET → comprobar límite → INCR → EXPIREAT) con clave común por día UTC; rechazos no incrementan el contador | El límite se comparte entre instancias. Si Redis no responde, no se invoca el proveedor principal y el tutor entrega el fallback contextual |
 | El proceso no cerraba explícitamente el nuevo pool compartido | `backend/app/main.py` cierra el pool durante el shutdown | No altera la persistencia ni las credenciales |
 
 `development` y `test` mantienen los contadores en memoria para no exigir Redis externo a los tests. En `staging` y `production`, Redis es dependencia operativa de estos dos controles: debe configurarse como servicio disponible antes de desplegar esta rama. El valor por defecto de configuración apunta a localhost y no demuestra que Railway tenga Redis conectado; eso requiere verificar la variable/servicio en el entorno real.
@@ -178,14 +178,70 @@ No se fusiona a `master` ni se despliega desde esta auditoría. En este reposito
 
 - `backend/tests/unit/test_admin_auth.py`: dos requests idénticas a través del almacén compartido simulado; solo una es aceptada y el segundo intento se rechaza; fallo del almacén produce 503 y no guarda el nonce en la memoria local.
 - `backend/tests/unit/test_llm_telemetry.py`: dos instancias `GuardedProvider` consumen un único presupuesto; la segunda no llama al proveedor al alcanzar el tope; caída de Redis bloquea el proveedor principal y deja respuesta contextual.
+- `backend/tests/integration/test_shared_redis_production.py`: usa dos conexiones Redis independientes del servicio efímero de CI para comprobar el rechazo de un nonce repetido y la cuota global LLM real. Estas pruebas solo se saltan cuando `TEST_REDIS_URL` no está configurado.
+- `.github/workflows/ci.yml`: el job backend provisiona Redis 7 y define `TEST_REDIS_URL` solo para las pruebas de integración; las demás suites siguen con su configuración aislada.
 - No se ha añadido una falsa afirmación de que estas pruebas pasaron. Tampoco se ha ejecutado Ruff, mypy, pytest, PostgreSQL, frontend, E2E ni Android en este entorno.
 
 ### 9.3 Revisión estática tras el cambio
 
-- Se añadió `backend/app/core/shared_redis.py` y se actualizaron dos módulos de runtime, el shutdown y dos suites existentes.
+- Se añadió `backend/app/core/shared_redis.py`, la prueba de integración Redis y se actualizaron dos módulos de runtime, el shutdown, CI y dos suites unitarias.
 - No se añadió dependencia nueva: `redis==8.1.0` ya está fijada en `backend/requirements.txt`.
+- Las claves Redis incluyen el nombre de entorno (staging o production) para evitar colisiones entre entornos que compartan accidentalmente una instancia.
+- El presupuesto LLM usa un script Lua indivisible: una llamada permitida incrementa el contador; las llamadas posteriores al tope se rechazan sin seguir incrementándolo.
 - El almacén usa una pool por proceso; los datos de nonces/cuota viven en Redis y son compartidos.
 - Este cambio no modifica contratos de Whetzy↔WI, precios, entitlement de alumnos, modelo BKT/FSRS/Elo, datos de estudiantes ni contenido.
 - Pendiente antes de aceptar W1: ejecutar las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único.
 
 **Estado:** IMPLEMENTED en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED.
+
+
+## 10. Disposición de PRs — reconciliación de cola al 2026-11-28
+
+Las decisiones siguientes son de trazabilidad. Cerrar una PR como duplicada o sustituida no borra su rama ni su historial. Ninguna de estas acciones equivale a fusionar o desplegar.
+
+| PR | Estado/decisión | Evidencia y motivo |
+|---|---|---|
+| #487 | CERRADO, no fusionado; supersedido por #488 | Su nota de plan, inventario/índice y reconciliación se incorporaron al PR integrador; se dejó comentario de cierre |
+| #430 | CERRADO, no fusionado; superado por master | auth_hardening.py, security.py, pruebas 2FA/login/sesiones y puente iOS están ya presentes en master |
+| #432 | CERRADO, no fusionado; superado por master | rotación S-3, migración 20261106_session_refresh_rotation.py, campos de sesión, OAuth y test_refresh_rotado.py ya están en master |
+| #441 | CERRADO, no fusionado; backup temporal | Conservada la rama como histórico; no reintroducir contenido temporal sin nueva revisión |
+| #448 | CERRADO, no fusionado; piloto no superado | El informe del piloto v2 registra 3/10; scripts y resultados se conservan, las lecciones no se promueven |
+| #464 | CERRADO, no fusionado; sustituido por #474 | #474 se titula v2 y declara expresamente reemplazar #464; #474 sigue abierto y en borrador |
+| #481 | ABIERTO, DRAFT, NO FUSIONAR | Rama integration/all-prs diverge del master del corte: 31 commits exclusivos y 28 que le faltan; ledgers tienen cifras y cabeza de migraciones distintas |
+| #450, #453, #455, #459, #462, #463, #465, #468 | ABIERTOS; lotes de contenido en cuarentena de integración | Comparten tracks.json, AUTONOMOUS_STATE.md, CATALOGO_MAESTRO.md, ARCHITECTURE.md y/o frontend/src/lib/catalog.ts; varios usan una base obsoleta. Requieren integración de catálogo por lote y pruebas de procedencia, IDs, carga y ejecución |
+| #461 | ABIERTO; UI pendiente de revisión | Componentes comunes, accesibilidad y tests nuevos; base antigua y checks no verificables. No asumir que está integrado ni rebasarlo sin revisar colisiones |
+| #473, #475 | ABIERTOS, DRAFT, no fusionables en este corte | Cambios de contenido sobre master con conflictos compartidos de catálogo/docs; requieren rebase/reconciliación y QA por skill |
+| #474 | ABIERTO, DRAFT, no fusionable | Reemplaza #464; conserva sus 12 skills de Data Science, pero debe resolver conflictos, verificar licencias/fuentes y pasar QA |
+| #476 | ABIERTO, DRAFT, BLOQUEADO por procedencia/licencia | No integrar material con procedencia dudosa o paráfrasis demasiado próxima; exigir atribución/licencia válida y reescritura original antes de volver a evaluar |
+| #485, #486 | ABIERTOS; dependencias en espera | Paquetes npm y Python actualizados; los runs asociados también figuran como failure sin steps/logs, así que no existe prueba verificable de compatibilidad. No actualizar lockfiles/requirements a ciegas |
+
+### 10.1 Paquetes de contenido
+
+Los PRs de contenido no son ocho PRs independientes que puedan fusionarse en cualquier orden. Muchos tocan los mismos archivos de catálogo y manifiestos. La integración correcta es:
+1. revisar cada diff y las fuentes de cada track;
+2. validar IDs únicos y enlaces track/module/skill/lesson/question/glossary;
+3. confirmar que cada skill tiene su conjunto requerido y que la carga no sobrescribe otra entrada;
+4. ejecutar validadores de lecciones, claves, explicaciones, idioma, datos personales, originalidad y ejecución Pyodide/SQL;
+5. reescribir el manifiesto consolidado desde una única base master y actualizar AUTONOMOUS_STATE.md una sola vez con evidencia.
+
+No se integraron automáticamente los lotes. La cantidad de líneas o skills declarada por una PR no prueba su calidad pedagógica. La PR #476 sigue bloqueada por procedencia/licencia; la decisión de no fusionar el piloto #448 permanece.
+
+### 10.2 CI sin evidencia ejecutable
+
+Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en failure, pero la API de GitHub devuelve steps: null, sin datos de runner y sin logs descargables (404 BlobNotFound). Una repetición de #488 reprodujo el mismo resultado. Esto no demuestra que pytest/Vitest/E2E hayan fallado; tampoco demuestra que hayan pasado. La causa raíz no está identificada y el bloqueo permanece abierto.
+
+
+## 11. Estado consolidado de oleadas
+
+| Oleada | Estado al corte | Lo que falta para aceptarla |
+|---|---|---|
+| W0 · Verdad documental | PARCIAL — inventario, índice y plan reconciliados en #488 | ejecutar python scripts/check_docs.py, python scripts/ledger.py check, validar enlaces y comprobar el SHA final |
+| W1 · Integridad de plataforma | IMPLEMENTED en #488; NOT TESTED | CI real ejecutado; pytest unitario e integración con Redis real; multiworker Gunicorn; Redis staging configurado; PostgreSQL; revisión independiente |
+| W2 · Motor académico | NO INICIADA | inventario código/contratos BKT, FSRS, Elo, gates, colocación, calibración y Evidence Profile; pruebas property/regresión |
+| W3 · Contenido pedagógico | AUDITORÍA INICIADA; integración pendiente | revisión track por track, licencia/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
+| W4 · Experiencia de aprendizaje | NO INICIADA COMO OLEADA | E2E completos de onboarding, Hoy, repaso, práctica, simulacro, examen, progreso y certificado; a11y/responsive |
+| W5 · Tutor e IA | PARCIAL por W1; calidad no auditada integralmente | evaluación pedagógica, seguridad de prompt, privacidad, cuota/coste, latencia, fallback y cobertura |
+| W6 · Operaciones y negocio | NO INICIADA COMO OLEADA | 55.5–55.10, Metric Registry, panel, alertas, trazabilidad, tutor y economía contra ledger y DB |
+| W7 · Producción y lanzamiento | BLOQUEADA | staging validado, CI verde en SHA final, backups/restore, performance, seguridad, smoke post-deploy y autorización Owner |
+
+**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecución de herramientas y W1 pendiente de pruebas y confirmación de Redis en staging. No se ha fusionado a master ni se ha desplegado. El PR #488 continúa como la única rama integradora de este trabajo; el resto de PRs solo se incorporará cuando sus cambios hayan sido clasificados y probados.
