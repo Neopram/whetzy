@@ -382,10 +382,10 @@ export function UiKitScreen() {
           <ExamMap
             lang="es"
             domains={[
-              { domain_id: 'd1', name_es: 'Conceptos de la nube', name_en: 'Cloud Concepts', weight_pct: 24, p_known_mean: 0.5, skills_assessed: 4, skills_total: 4, ready: false, answers: 43, correct: 17 },
-              { domain_id: 'd2', name_es: 'Seguridad y cumplimiento', name_en: 'Security and Compliance', weight_pct: 30, p_known_mean: 0.9, skills_assessed: 4, skills_total: 4, ready: true, answers: 9, correct: 8 },
-              { domain_id: 'd3', name_es: 'Tecnología y servicios de la nube', name_en: 'Cloud Technology and Services', weight_pct: 34, p_known_mean: 0.3, skills_assessed: 2, skills_total: 8, ready: false, answers: 4, correct: 1 },
-              { domain_id: 'd4', name_es: 'Facturación, precios y soporte', name_en: 'Billing, Pricing, and Support', weight_pct: 12, p_known_mean: 0.3, skills_assessed: 1, skills_total: 3, ready: false, answers: 0, correct: 0 },
+              { domain_id: 'd1', name_es: 'Conceptos de la nube', name_en: 'Cloud Concepts', weight_pct: 24, p_known_mean: 0.5, skills_assessed: 4, skills_total: 4, ready: false, answers: 43, correct: 17, practice_answers: 43 },
+              { domain_id: 'd2', name_es: 'Seguridad y cumplimiento', name_en: 'Security and Compliance', weight_pct: 30, p_known_mean: 0.9, skills_assessed: 4, skills_total: 4, ready: true, answers: 9, correct: 8, practice_answers: 9 },
+              { domain_id: 'd3', name_es: 'Tecnología y servicios de la nube', name_en: 'Cloud Technology and Services', weight_pct: 34, p_known_mean: 0.3, skills_assessed: 2, skills_total: 8, ready: false, answers: 4, correct: 1, practice_answers: 4 },
+              { domain_id: 'd4', name_es: 'Facturación, precios y soporte', name_en: 'Billing, Pricing, and Support', weight_pct: 12, p_known_mean: 0.3, skills_assessed: 1, skills_total: 3, ready: false, answers: 0, correct: 0, practice_answers: 0 },
             ]}
           />
         </div>
