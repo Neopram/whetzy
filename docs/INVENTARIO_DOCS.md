@@ -350,3 +350,22 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 - Los documentos marcados [sin verificar] en la tabla (API, ARCHITECTURE, RUNBOOK, RELEASE, specs de las
   series 22 y 24) no se han contrastado frase a frase con el código en esta sesión.
 
+
+
+## Higiene del árbol Git — corte 2026-11-28
+
+Revisión de nombres, tamaños y tipos de ruta sobre el árbol recursivo del commit de referencia `544431391d08c56fa8e493a6666b8e2b00d52273` (árbol completo, respuesta no truncada):
+
+- **5.386 entradas:** 4.980 blobs y 406 árboles/directorios.
+- No aparecieron artefactos reconocibles de build/cache/runtime en estas rutas: `node_modules/`, `dist/`, `build/`, `coverage/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.ruff_cache/`, `.next/`, `.gradle/`, `.venv/`, `venv/`, `*.tmp`, `*.temp`, `*.bak`, `*.orig`, `*.rej`, `*.swp`, `*.log`, `.DS_Store` y `Thumbs.db`.
+- Hay **14 blobs vacíos**, todos con una función legítima: 13 `__init__.py` (marcadores de paquetes Python) y un `.gitkeep` que mantiene el directorio de resultados de detección. Se conservan.
+- Los archivos grandes reconocidos incluyen la especificación HTML del Command Center (referenciada por el registro de espacios y `docs/COMMAND_CENTER.md`) y vídeos de marketing entregados en `marketing/reel-v3/` y `marketing/reel-v4/`. No se clasifican como basura.
+- Las carpetas `scripts/content_qa/*_wip/`, `lote_track15/out/`, pilotos y `reservadas_37_24/wip/` son artefactos de QA o trabajo en curso. Sus READMEs dicen que no deben integrarse en runtime ni tocar `content/` automáticamente. Se conservan como evidencia y quedan fuera de CI/producto salvo ejecución deliberada y revisada.
+- `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` registra un piloto **NO SUPERADO** con defectos de fuente/copia y calidad en varias lecciones. Es evidencia de un criterio de parada; no se borrará ni se promoverá el contenido del piloto al catálogo.
+- `scripts/placeholder_known.json` contiene actualmente `[]`, pero `scripts/check_question_bank.py` lo lee activamente como la lista decreciente de IDs conocidos de preguntas de relleno (test `test_sin_relleno.py`, regla 39.37). No es un archivo sobrante.
+- `scripts/db_backup.sh` es un script operativo de respaldo, no un artefacto de backup.
+- `frontend/.env.production` contiene dos claves `VITE_API_URL` y `VITE_FEEDBACK_EMAIL`; por su prefijo `VITE_` son configuración expuesta al cliente, no credenciales secretas. `.env.example` también parece ser plantilla. No se hallaron coincidencias con patrones comunes de tokens/llaves privadas en las inspecciones textuales puntuales.
+
+**Resultado de limpieza:** en este corte no se identificó un archivo que pueda eliminarse con seguridad. No se borró ningún archivo. Los resultados WIP/QA quedan conservados y segregados; los archivos grandes preservan diseño/material de marketing intencional.
+
+**Límite importante:** esto es un barrido de árbol + inspección de rutas y una pequeña muestra de contenidos, no un escaneo completo de secretos ni auditoría de cada archivo binario/textual. Antes de release todavía deben correr secret scanning (por ejemplo, el mecanismo aprobado del repositorio), licencia/supply-chain y análisis de contenido en el runner; un resultado sin coincidencias aquí no equivale a certificación de ausencia de secretos.
