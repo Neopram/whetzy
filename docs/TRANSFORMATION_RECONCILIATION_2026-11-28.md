@@ -310,3 +310,37 @@ Se conectó `scripts/audit_catalog_skill_coverage.py --check` al workflow `.gith
 No se repitió el retry: los intentos previos devolvieron el mismo patrón de fallo inmediato sin runner/steps, así que repetirlo no aporta evidencia nueva.
 
 **Bloqueo operativo:** no hay ejecución verificable en GitHub Actions en este corte. La siguiente acción válida es correr en un entorno local/runner funcional `python scripts/audit_catalog_skill_coverage.py --json`, `--check`, `python scripts/check_question_bank.py`, `python scripts/catalog_coverage.py --check` y `python scripts/check_docs.py`; guardar stdout, stderr, exit codes y SHA. Si el script informa errores, se corrigen por clase y se vuelve a medir. La discrepancia de 963/912 y el mapeo de glosario siguen abiertos; no se actualizan métricas públicas.
+
+
+## 14. Nueva reconciliación de PR fuente — corte 2026-11-28
+
+Se volvió a consultar GitHub para los PR abiertos y se descargaron sus listas completas de archivos cambiados. El HEAD/base de referencia de esta comparación es el de #489: e40b485d4d546b1cd9d8bf8a8fbfad890b5fcd0f contra master ea3e11b59f472bb0e8842dd56ab1f740af5a4855.
+
+### 14.1 Cola abierta observada
+
+Hay **14 PR abiertos** en el repositorio en este corte: #489, #481 y 12 PR fuente de contenido (#450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476). Todos los PR fuente consultados siguen en draft.
+
+### 14.2 #481 no está absorbido
+
+- #481: 178 archivos, 18.607 adiciones y 453 eliminaciones; mergeable=false, mergeable_state=dirty.
+- Comparado por ruta con #489, solo comparte 3 archivos: docs/INVENTARIO_DOCS.md, frontend/src/i18n/en/common.json y frontend/src/i18n/es/common.json.
+- **175 rutas de #481 no aparecen en #489**, incluidas 80 rutas bajo content/.
+- Por tanto, #481 conserva trabajo exclusivo sustancial y no se cierra ni se fusiona en bloque.
+
+### 14.3 PR fuente individuales
+
+- #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476 tienen **cero rutas cambiadas en común con #489** en la comparación por nombre de archivo.
+- #450/#453/#455/#459/#462/#463/#465/#468 siguen basados en la rama intermedia claude/youthful-allen-i8k7zb-integracion (base SHA 1a79ea9f458d41a9b0a2064c4ef31f06842109d4), no en master.
+- #473–#476 apuntan a master desde el snapshot antiguo bac16940e09de70eea904b69848cdf0c76ae25f7; GitHub los marca mergeable=false, dirty.
+- Los primeros ocho PR se reportan como mergeable=true, unstable, pero eso no demuestra que sus dependencias de rama base estén resueltas ni que sus suites hayan pasado.
+
+### 14.4 Decisión
+
+No integrar ni cerrar estos PR por coincidencia de título, descripción o cifras declaradas. El rescate debe hacerse por track y por delta de contenido, no por merge de ramas completas. Antes de absorber cada track hay que:
+1. Rebasar/reconstruir su delta sobre el HEAD integrador actual, sin arrastrar snapshots globales.
+2. Comparar IDs de skills, preguntas, lecciones y términos contra el catálogo ya presente.
+3. Revisar procedencia/licencia y las limitaciones de QA declaradas por cada PR.
+4. Ejecutar validadores y pruebas en runner funcional.
+5. Marcar absorbido solo cuando la comparación de contenido demuestre que no queda delta exclusivo.
+
+No se cerró ni fusionó ningún PR fuente. Esta reconciliación es por rutas; todavía no equivale a comparar el contenido semántico completo de cada archivo.
