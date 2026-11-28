@@ -127,6 +127,8 @@ class PlacementEngine:
             or skip_min_questions < 1
         ):
             raise ValueError("skip_min_questions must be a positive integer")
+        if skip_min_questions > max_questions:
+            raise ValueError("skip_min_questions cannot exceed max_questions")
         self.items = {item.item_id: item for item in items}
         self.item_list = items
         self.min_questions = min_questions
