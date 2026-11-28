@@ -88,3 +88,7 @@ def test_unknown_noassertion_license_is_not_whitelisted() -> None:
         license="No explicit reuse license",
     )
     assert check_source_licenses.reuse_policy_error(entry)
+
+def test_unknown_or_malformed_spdx_value_fails_closed() -> None:
+    entry = _entry(spdx=["MIT"])
+    assert check_source_licenses.reuse_policy_error(entry)
