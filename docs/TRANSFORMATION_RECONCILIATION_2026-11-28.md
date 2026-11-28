@@ -583,3 +583,9 @@ La cobertura nueva verifica el contrato actual de siete KPIs, la inmutabilidad c
 
 **No se ha fusionado a `master`, desplegado ni alterado infraestructura.** El estado del valor real de `REDIS_URL` en Railway no se ha consultado. El PR se mantiene en draft. Ninguna oleada está ACCEPTED.
 
+### Guardas de autenticación administrativa y 2FA (W1)
+
+- Las 5 rutas protegidas de `content.py`, 4 de `analytics.py` y 1 de `push.py` usan el wrapper HMAC de administración. La firma incluye método, ruta, query y SHA-256 del cuerpo; el helper `scripts/admin_request.py` firma los mismos componentes. El servidor rechaza `X-Admin-Key` en claro.
+- Se añadió `backend/tests/unit/test_admin_hmac_route_coverage.py`, que comprueba estructuralmente que las diez rutas conserven sus dependencias HMAC. Los tests unitarios HMAC siguen cubriendo alteración de query/body, nonce repetido, timestamp caducado y rechazo de clave en claro. No están ejecutados en un runner.
+- 2FA: `enable_2fa(..., cut_other_sessions=True)` incrementa `jwt_version`, revoca sesiones previas y el endpoint entrega una sesión nueva; nuevo test de regresión verifica versión y revocación. `verify_2fa` consume el paso TOTP con un UPDATE condicional; nuevo test de repetición intenta usar dos veces el mismo paso.
+- Estas mejoras están en la rama #488 y no equivalen a cambio ya desplegado. Deben ejecutarse los tests y revisar rutas admin futuras antes de cerrar S-1/S-4/S-5. S-6 aún conserva la brecha separada de lockout por cuenta frente a rotación de IP.
