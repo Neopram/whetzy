@@ -7,7 +7,8 @@
       "term_en": "Policy definition",
       "definition_es": "Documento JSON de Azure Policy con metadatos y una regla if/then: las condiciones que se evalúan sobre un recurso y el efecto que se aplica cuando se cumplen.",
       "definition_en": "An Azure Policy JSON document with metadata and an if/then rule: the conditions evaluated against a resource and the effect applied when they are met.",
-      "category": "Azure Governance"
+      "category": "Azure Governance",
+      "skill_id": "sk220601"
     },
     {
       "id": "gl22_02",
@@ -15,7 +16,8 @@
       "term_en": "Tag",
       "definition_es": "Par clave-valor de metadatos que se aplica a recursos, grupos de recursos y suscripciones para identificarlos según criterios de la organización, como el entorno de despliegue (por ejemplo, Environment = Production).",
       "definition_en": "A key-value metadata pair applied to resources, resource groups and subscriptions to identify them by criteria relevant to the organization, such as the deployment environment (for example, Environment = Production).",
-      "category": "Azure Governance"
+      "category": "Azure Governance",
+      "skill_id": "sk220602"
     },
     {
       "id": "gl22_03",
@@ -23,7 +25,8 @@
       "term_en": "Cost Management budget",
       "definition_es": "Límite de gasto real o previsto para un ámbito, con umbrales que envían notificaciones al superarse. No detiene recursos ni interrumpe el consumo.",
       "definition_en": "A spending limit, actual or forecasted, for a scope, with thresholds that send notifications when exceeded. It doesn't stop resources or interrupt consumption.",
-      "category": "Azure Cost Management"
+      "category": "Azure Cost Management",
+      "skill_id": "sk220603"
     },
     {
       "id": "gl22_04",
@@ -31,7 +34,8 @@
       "term_en": "Resource move",
       "definition_es": "Operación de Azure Resource Manager que cambia el resource group o la suscripción de un recurso dentro del mismo tenant; bloquea los grupos implicados mientras dura y cambia el identificador del recurso, pero no su región física.",
       "definition_en": "An Azure Resource Manager operation that changes a resource's resource group or subscription within the same tenant; it locks the groups involved while it runs and changes the resource ID, but not its physical region.",
-      "category": "Azure Resource Manager"
+      "category": "Azure Resource Manager",
+      "skill_id": "sk220604"
     },
     {
       "id": "gl22_05",
@@ -39,7 +43,8 @@
       "term_en": "Storage redundancy",
       "definition_es": "Configuración que determina cuántas copias de los datos mantiene Azure Storage y dónde: en un datacenter, entre zonas o en una región secundaria. Es única para todos los servicios de la cuenta.",
       "definition_en": "The setting that determines how many copies of your data Azure Storage keeps and where: in one datacenter, across zones, or in a secondary region. It is shared by every service in the account.",
-      "category": "Azure Storage"
+      "category": "Azure Storage",
+      "skill_id": "sk220701"
     },
     {
       "id": "gl22_06",
@@ -47,7 +52,8 @@
       "term_en": "Shared Access Signature (SAS)",
       "definition_es": "Mecanismo de Azure Storage que da acceso delegado y seguro a los recursos de una cuenta de almacenamiento, con control granular: qué recursos puede usar el cliente, con qué permisos y durante cuánto tiempo.",
       "definition_en": "An Azure Storage mechanism that provides secure delegated access to the resources in a storage account, with granular control: which resources the client may access, with what permissions and for how long.",
-      "category": "Azure Storage Security"
+      "category": "Azure Storage Security",
+      "skill_id": "sk220702"
     },
     {
       "id": "gl22_07",
@@ -55,7 +61,8 @@
       "term_en": "Blob rehydration",
       "definition_es": "Proceso que devuelve un blob del nivel archive a un nivel online (hot, cool o cold), con Set Blob Tier o con Copy Blob, para poder leerlo o modificarlo.",
       "definition_en": "The process of bringing a blob from the archive tier back to an online tier (hot, cool, or cold), using Set Blob Tier or Copy Blob, so it can be read or modified.",
-      "category": "Azure Storage"
+      "category": "Azure Storage",
+      "skill_id": "sk220703"
     },
     {
       "id": "gl22_08",
@@ -63,7 +70,8 @@
       "term_en": "Azure Files",
       "definition_es": "Servicio de recursos compartidos de archivos totalmente administrado en la nube, accesibles por SMB, NFS y la API REST, que se pueden montar desde clientes en la nube y locales.",
       "definition_en": "A fully managed cloud file share service reachable over SMB, NFS and the REST API, which can be mounted from both cloud and on-premises clients.",
-      "category": "Azure Storage"
+      "category": "Azure Storage",
+      "skill_id": "sk220704"
     },
     {
       "id": "gl22_09",
@@ -71,7 +79,8 @@
       "term_en": "Recovery Services vault",
       "definition_es": "Uno de los dos tipos de vault de Azure Backup (junto al Backup vault): entidad de almacenamiento en línea que guarda copias de seguridad, puntos de recuperación y políticas de VM de Azure y máquinas locales. Replica con GRS salvo que elijas LRS o ZRS, y su acceso se controla con Azure RBAC.",
       "definition_en": "One of the two vault types in Azure Backup (alongside the Backup vault): an online storage entity that holds backup copies, recovery points, and policies for Azure VMs and on-premises machines. It replicates with GRS unless you choose LRS or ZRS, and access is controlled with Azure RBAC.",
-      "category": "Azure Backup"
+      "category": "Azure Backup",
+      "skill_id": "sk220801"
     },
     {
       "id": "gl22_10",
@@ -79,7 +88,8 @@
       "term_en": "Revision",
       "definition_es": "Instantánea inmutable y versionada de una container app; los cambios en la sección `template` crean una revisión nueva, y se pueden ejecutar varias a la vez para repartir tráfico.",
       "definition_en": "An immutable, versioned snapshot of a container app; changes to the `template` section create a new revision, and several can run at once to split traffic.",
-      "category": "Azure Container Apps"
+      "category": "Azure Container Apps",
+      "skill_id": "sk220802"
     },
     {
       "id": "gl22_11",
@@ -87,7 +97,8 @@
       "term_en": "Gateway transit",
       "definition_es": "Propiedad del peering que permite a una red virtual usar el gateway de VPN o de ExpressRoute de la red peered. Sirve para conectividad con on-premises y entre redes.",
       "definition_en": "A peering property that lets a virtual network use a VPN or ExpressRoute gateway in a peered virtual network. It works for both cross-premises and network-to-network connectivity.",
-      "category": "Azure Networking"
+      "category": "Azure Networking",
+      "skill_id": "sk220803"
     },
     {
       "id": "gl22_12",
@@ -95,7 +106,8 @@
       "term_en": "Private endpoint",
       "definition_es": "Interfaz de red con una IP privada de tu red virtual que conecta de forma privada con un servicio con tecnología Private Link, como si el servicio estuviera dentro de la red.",
       "definition_en": "A network interface with a private IP from your virtual network that connects you privately to a service powered by Private Link, bringing the service into your network.",
-      "category": "Azure Networking"
+      "category": "Azure Networking",
+      "skill_id": "sk220804"
     },
     {
       "id": "gl22_13",
