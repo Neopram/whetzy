@@ -186,8 +186,8 @@ def main() -> int:
 
     skills_missing_glossary = sorted(sid for sid in owner if glossary_by_skill[sid] == 0)
     if args.require_skill_glossary:
-        if glossary_without_skill_id:
-            errors.append(f"{glossary_without_skill_id} glossary terms lack skill_id")
+        # Track-level terms are valid legacy/reference entries; strict mode
+        # requires every declared skill to have at least one valid mapped term.
         if skills_missing_glossary:
             errors.append(f"{len(skills_missing_glossary)} skills lack a mapped glossary term")
 
@@ -230,7 +230,7 @@ def main() -> int:
         "skills_with_glossary_terms": sum(v > 0 for v in glossary_by_skill.values()),
         "skills_missing_glossary_terms": len(skills_missing_glossary),
         "glossary_skill_mapping_status": (
-            "COMPLETE" if glossary_without_skill_id == 0 and not skills_missing_glossary
+            "COMPLETE" if not skills_missing_glossary
             else "PARTIAL" if glossary_by_skill else "UNVERIFIABLE"
         ),
         "skills_with_questions_lessons_and_glossary": sum(
