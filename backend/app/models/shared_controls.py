@@ -35,7 +35,7 @@ class LLMDailyBudget(Base):
 
     environment: Mapped[str] = mapped_column(String(16), primary_key=True)
     utc_date: Mapped[date] = mapped_column(Date, primary_key=True)
-    calls: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    calls: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
