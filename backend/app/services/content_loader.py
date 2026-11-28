@@ -276,7 +276,10 @@ async def _upsert_glossary_term(db: AsyncSession, t: dict[str, Any], order: int)
     skill_id = t.get("skill_id")
     if skill_id is not None:
         skill = await db.get(Skill, skill_id)
-        if skill is None or skill.module.track_id != t["track_id"]:
+        if skill is None:
+            return False
+        module = await db.get(Module, skill.module_id)
+        if module is None or module.track_id != t["track_id"]:
             return False
 
     term = await db.get(GlossaryTerm, t["id"])
