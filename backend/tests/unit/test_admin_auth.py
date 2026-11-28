@@ -214,26 +214,17 @@ async def test_the_script_signs_what_the_server_verifies(_set_admin_key):
     assert r.status_code == 200
 
 
-class _SharedNonceStore:
-    def __init__(self) -> None:
-        self.values: set[str] = set()
-        self.calls: list[tuple[str, bool, int]] = []
-
-    async def set(self, key: str, value: str, *, nx: bool, ex: int):
-        self.calls.append((key, nx, ex))
-        if nx and key in self.values:
-            return None
-        self.values.add(key)
-        return True
-
-
 @pytest.mark.asyncio
-async def test_production_nonce_is_claimed_atomically_in_shared_redis(monkeypatch):
-    """Dos workers simulados comparten el mismo SET NX y solo uno acepta el nonce."""
-    store = _SharedNonceStore()
+async def test_production_nonce_is_claimed_by_the_shared_postgres_store(monkeypatch):
+    claims: list[tuple[str, str, int]] = []
+
+    async def claim(environment: str, nonce: str, *, ttl_seconds: int) -> bool:
+        claims.append((environment, nonce, ttl_seconds))
+        return len(claims) == 1
+
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
-    monkeypatch.setattr(admin_auth, "get_shared_redis", lambda: store)
+    monkeypatch.setattr(admin_auth, "claim_admin_nonce", claim)
     headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0001")
 
     async with _client() as c:
@@ -242,21 +233,20 @@ async def test_production_nonce_is_claimed_atomically_in_shared_redis(monkeypatc
 
     assert first.status_code == 200
     assert second.status_code == 401
-    assert store.calls == [
-        ("whetzy:production:admin:nonce:shared-nonce-0001", True, 600),
-        ("whetzy:production:admin:nonce:shared-nonce-0001", True, 600),
+    assert claims == [
+        ("production", "shared-nonce-0001", 600),
+        ("production", "shared-nonce-0001", 600),
     ]
 
 
 @pytest.mark.asyncio
-async def test_production_admin_auth_fails_closed_when_redis_is_unavailable(monkeypatch):
-    class _Unavailable:
-        async def set(self, *args, **kwargs):
-            raise OSError("redis unavailable")
+async def test_production_admin_auth_fails_closed_when_postgres_control_store_is_unavailable(monkeypatch):
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
 
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
-    monkeypatch.setattr(admin_auth, "get_shared_redis", lambda: _Unavailable())
+    monkeypatch.setattr(admin_auth, "claim_admin_nonce", unavailable)
     headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0002")
 
     async with _client() as c:
