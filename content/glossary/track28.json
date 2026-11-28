@@ -6,140 +6,160 @@
       "term_en": "Idempotent method",
       "definition_es": "Método HTTP que, repetido varias veces con la misma petición, deja al servidor en el mismo estado que si se hubiera ejecutado una sola vez. GET, PUT y DELETE son ejemplos típicos.",
       "definition_en": "An HTTP method whose repeated execution with the same request leaves the server in the same state as running it once. GET, PUT and DELETE are typical examples.",
-      "category": "HTTP"
+      "category": "HTTP",
+      "skill_id": "sk280101"
     },
     {
       "term_es": "Clase de estado",
       "term_en": "Status class",
       "definition_es": "Agrupación de los códigos de estado HTTP según su primer dígito (1xx a 5xx), que indica de un vistazo si la respuesta es informativa, exitosa, una redirección o un error de cliente o de servidor.",
       "definition_en": "The grouping of HTTP status codes by their first digit (1xx to 5xx), showing at a glance whether a response is informational, successful, a redirect, or a client or server error.",
-      "category": "HTTP"
+      "category": "HTTP",
+      "skill_id": "sk280102"
     },
     {
       "term_es": "Cabecera de petición",
       "term_en": "Request header",
       "definition_es": "Cabecera HTTP que aporta datos sobre el recurso que se quiere obtener o sobre el cliente que lo solicita.",
       "definition_en": "An HTTP header that carries extra information about the resource being fetched or about the client making the request.",
-      "category": "HTTP"
+      "category": "HTTP",
+      "skill_id": "sk280103"
     },
     {
       "term_es": "HATEOAS",
       "term_en": "HATEOAS",
       "definition_es": "Principio REST (Hypermedia como motor del estado de la aplicación) por el que cada respuesta incluye enlaces y datos suficientes para que el cliente descubra los recursos relacionados y las operaciones disponibles, sin conocer de antemano el esquema de URI.",
       "definition_en": "A REST principle (Hypertext as the Engine of Application State) where each response carries enough links and information for the client to discover related resources and available operations without prior knowledge of the URI scheme.",
-      "category": "HTTP"
+      "category": "HTTP",
+      "skill_id": "sk280104"
     },
     {
       "term_es": "Decorador de operación de ruta",
       "term_en": "Path operation decorator",
       "definition_es": "Decorador como `@app.get(\"/\")` que se coloca sobre una función para indicar qué método HTTP y qué ruta atiende. Así la función queda enlazada a esa combinación de método y ruta.",
       "definition_en": "A decorator such as `@app.get(\"/\")` placed above a function to declare which HTTP method and path it handles. It is what binds the function to that method and route.",
-      "category": "FastAPI"
+      "category": "FastAPI",
+      "skill_id": "sk280201"
     },
     {
       "term_es": "Parámetro response_model",
       "term_en": "response_model parameter",
       "definition_es": "Parámetro del decorador que declara la forma de los datos de salida. FastAPI lo usa para validar, documentar y filtrar lo que la función devuelve antes de enviarlo al cliente.",
       "definition_en": "A decorator parameter that declares the shape of the output data. FastAPI uses it to validate, document and filter what the function returns before it reaches the client.",
-      "category": "FastAPI"
+      "category": "FastAPI",
+      "skill_id": "sk280202"
     },
     {
       "term_es": "Inyección de dependencias",
       "term_en": "Dependency injection",
       "definition_es": "Mecanismo por el que una función de ruta declara lo que necesita para trabajar y el framework se lo entrega ya resuelto. Permite reutilizar esa lógica sin llamarla a mano en cada ruta.",
       "definition_en": "A mechanism where a path function declares what it needs in order to work and the framework supplies it already resolved. It lets you reuse that logic without calling it by hand in every route.",
-      "category": "FastAPI"
+      "category": "FastAPI",
+      "skill_id": "sk280203"
     },
     {
       "term_es": "HTTPException",
       "term_en": "HTTPException",
       "definition_es": "Excepción de Python con datos pensados para APIs, como el código de estado y el detalle. Se lanza con `raise`, no se devuelve, y corta la petición en el acto enviando el error HTTP al cliente.",
       "definition_en": "A Python exception carrying API-oriented data such as the status code and detail. You `raise` it rather than return it, and it ends the request immediately, sending the HTTP error to the client.",
-      "category": "FastAPI"
+      "category": "FastAPI",
+      "skill_id": "sk280204"
     },
     {
       "term_es": "setImmediate",
       "term_en": "setImmediate",
       "definition_es": "Función de Node.js que programa una acción y devuelve un objeto Immediate. Mientras ese objeto siga activo, el bucle de eventos de Node.js no termina, salvo que se llame a immediate.unref().",
       "definition_en": "A Node.js function that schedules an action and returns an Immediate object. While that object stays active, the Node.js event loop keeps running, unless immediate.unref() is called.",
-      "category": "Node.js"
+      "category": "Node.js",
+      "skill_id": "sk280301"
     },
     {
       "term_es": "Parámetro de ruta",
       "term_en": "Route parameter",
       "definition_es": "Segmento con nombre dentro de la URL de una ruta de Express, precedido por dos puntos (por ejemplo, /:id). Su valor capturado queda disponible en req.params bajo ese nombre.",
       "definition_en": "A named segment in an Express route's URL, prefixed with a colon (for example, /:id). The value it captures is available in req.params under that name.",
-      "category": "Node.js"
+      "category": "Node.js",
+      "skill_id": "sk280302"
     },
     {
       "term_es": "Servidor HTTP",
       "term_en": "HTTP server",
       "definition_es": "Programa de Node.js creado con http.createServer que escucha peticiones en un puerto. Su función recibe el objeto de petición y el de respuesta, con los que fija estado y cabeceras y envía el cuerpo.",
       "definition_en": "A Node.js program built with http.createServer that listens for requests on a port. Its callback receives the request and response objects, which it uses to set the status and headers and to send the body.",
-      "category": "Node.js"
+      "category": "Node.js",
+      "skill_id": "sk280303"
     },
     {
       "term_es": "Flujo de eventos",
       "term_en": "Event stream",
       "definition_es": "Forma de entender los logs: una secuencia continua de eventos ordenados por tiempo que produce cada proceso. La aplicación solo escribe a stdout y el entorno de ejecución decide dónde se guarda o se analiza.",
       "definition_en": "A way of treating logs: a continuous, time-ordered sequence of events produced by each process. The app only writes to stdout, and the execution environment decides where it is stored or analyzed.",
-      "category": "Node.js"
+      "category": "Node.js",
+      "skill_id": "sk280304"
     },
     {
       "term_es": "Sesión",
       "term_en": "Session",
       "definition_es": "Objeto que mantiene en memoria los objetos cargados y registra los cambios pendientes. Para guardarlos, se apoya en el engine y se comunica con la base de datos; conviene usar una por petición.",
       "definition_en": "An object that holds loaded objects in memory and tracks pending changes. It relies on the engine to talk to the database, and it is best to use one per request.",
-      "category": "Databases"
+      "category": "Databases",
+      "skill_id": "sk280401"
     },
     {
       "term_es": "Modelo de datos",
       "term_en": "Data model",
       "definition_es": "Clase que describe la forma de lo que entra o sale de la API, sin crear tabla alguna. Permite validar y serializar datos, por ejemplo para ocultar campos secretos.",
       "definition_en": "A class that describes the shape of what goes into or out of the API without creating a table. It lets you validate and serialize data, for example to hide secret fields.",
-      "category": "Databases"
+      "category": "Databases",
+      "skill_id": "sk280402"
     },
     {
       "term_es": "Script de migración",
       "term_en": "Migration script",
       "definition_es": "Programa que aplica los cambios de esquema a la base de datos antes de arrancar la aplicación. En producción sustituye a crear las tablas al iniciar; con SQLAlchemy se usa Alembic.",
       "definition_en": "A program that applies schema changes to the database before the application starts. In production it replaces creating tables at startup; with SQLAlchemy you use Alembic.",
-      "category": "Databases"
+      "category": "Databases",
+      "skill_id": "sk280403"
     },
     {
       "term_es": "Instancia compartida",
       "term_en": "Shared instance",
       "definition_es": "Un único objeto cliente, o un conjunto reutilizable de ellos, que se crea una vez y se usa en toda la aplicación. Evita abrir conexiones nuevas en cada petición y agotar recursos como los sockets.",
       "definition_en": "A single client object, or a reusable set of them, created once and used across the whole application. It avoids opening new connections on every request and exhausting resources such as sockets.",
-      "category": "Databases"
+      "category": "Databases",
+      "skill_id": "sk280404"
     },
     {
       "term_es": "Firma del token",
       "term_en": "Token signature",
       "definition_es": "Garantía de que un token fue emitido por el servidor y no ha sido alterado. El contenido de un JWT se puede leer, pero cualquier cambio, como alargar su expiración, rompe la firma y se detecta al verificarlo.",
       "definition_en": "The guarantee that a token was issued by your server and has not been tampered with. A JWT's contents can be read, but any change, such as extending its expiry, breaks the signature and is caught on verification.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280501"
     },
     {
       "term_es": "Limitación de tasa",
       "term_en": "Rate limiting",
       "definition_es": "Técnica que controla cuántas solicitudes envía una aplicación a un servicio en un intervalo, para respetar los límites de ese servicio y evitar errores por saturación.",
       "definition_en": "A technique that controls how many requests an application sends to a service over a period, so it stays within that service's limits and avoids throttling errors.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280502"
     },
     {
       "term_es": "Esquema OpenAPI",
       "term_en": "OpenAPI schema",
       "definition_es": "Descripción abstracta y estándar de una API: sus rutas, los parámetros que aceptan y los datos que intercambian. Es lo que permite generar documentación automática sin leer el código.",
       "definition_en": "A standard, abstract description of an API: its paths, the parameters they accept and the data they exchange. It is what lets documentation be generated automatically without reading the code.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280503"
     },
     {
       "term_es": "Token Bearer",
       "term_en": "Bearer token",
       "definition_es": "Credencial que el cliente envía en la cabecera Authorization después de la palabra Bearer; quien la presenta queda autenticado ante la API sin reenviar su contraseña.",
       "definition_en": "A credential the client sends in the Authorization header after the word Bearer; whoever presents it is authenticated to the API without resending their password.",
-      "category": "Security"
+      "category": "Security",
+      "skill_id": "sk280504"
     },
     {
       "term_es": "Petición condicional",
