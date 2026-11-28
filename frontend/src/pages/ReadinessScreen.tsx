@@ -75,7 +75,7 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
   const lever = biggestLever(data.domains);
   const name = (d: DomainReadiness) => (lang === 'en' ? d.name_en : d.name_es);
   // ADR-80: lo que falta, entre todos los dominios, para que cada uno tenga
-  // banda (siete respuestas); el anillo se llena con las que ya hay.
+  // banda (siete respuestas de práctica); el anillo se llena con las que ya hay.
   const toBand = domains.reduce((sum, d) => sum + Math.max(0, MIN_EVIDENCE_ANSWERS - (d.practice_answers ?? 0)), 0);
   const toBandMax = MIN_EVIDENCE_ANSWERS * domains.length;
 
