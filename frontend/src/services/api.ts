@@ -1973,10 +1973,16 @@ export type AdminSegment = 'all' | 'es' | 'en';
 export type AdminRange = 7 | 30 | 90;
 // Sin con qué calcularlo, el backend manda null (no un 0 ni una cadena) y el
 // panel dice «sin dato» (verificador §7 de 47.9, ronda 2).
-export interface AdminKpi { value: number | null; objectives: { m3: number | null; m6: number | null; m12: number | null } }
+export type AdminKpiKey = 'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'nps' | 'k_factor' | 'referral_pct';
+export interface AdminKpi {
+  value: number | null;
+  query: string;
+  objectives: { m3: number | null; m6: number | null; m12: number | null };
+}
 export interface AdminKpiDashboard {
+  segment: AdminSegment;
   generated_at: string;
-  kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
+  kpis: Record<AdminKpiKey, AdminKpi>;
 }
 export interface AdminUsersActivity { dau: number; wau: number; mau: number; active_range: number }
 export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number | null; retention_d7: number | null }
