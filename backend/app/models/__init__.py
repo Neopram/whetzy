@@ -59,11 +59,13 @@ from app.models.project import Project, ProjectStep, ProjectSubmission
 from app.models.push_subscription import PushSubscription
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
 from app.models.tutor_usage import TutorUsage
 from app.models.user import User, UserBadge, UserSkillState
 
 __all__ = [
     "AdminActionLog",
+    "AdminRequestNonce",
     "AnalyticsEvent",
     "AuditLog",
     "Badge",
@@ -93,6 +95,7 @@ __all__ = [
     "InstructorPayoutMethod",
     "Job",
     "LLMCall",
+    "LLMDailyBudget",
     "League",
     "LeagueEntry",
     "LessonCompletion",
