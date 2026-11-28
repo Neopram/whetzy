@@ -26,6 +26,30 @@ class IRTItem:
     exposure_count: int = 0
     max_exposure: int = 50
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.item_id, str) or not self.item_id.strip():
+            raise ValueError("IRT item_id must be a non-empty string")
+        for name in ("difficulty", "discrimination", "guessing"):
+            value = getattr(self, name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+            ):
+                raise ValueError(f"IRT {name} must be a finite number")
+        if self.discrimination <= 0:
+            raise ValueError("IRT discrimination must be greater than zero")
+        if not 0.0 <= self.guessing < 1.0:
+            raise ValueError("IRT guessing must be in [0, 1)")
+        for name in ("exposure_count", "max_exposure"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError(f"IRT {name} must be a non-negative integer")
+        if not isinstance(self.skill_ids, list) or not all(
+            isinstance(skill_id, str) and skill_id.strip() for skill_id in self.skill_ids
+        ):
+            raise ValueError("IRT skill_ids must be a list of non-empty strings")
+
 
 #: Rejilla de theta para la estimacion EAP: de -4 a 4 en pasos de 0,05, el
 #: mismo rango al que antes se recortaba el resultado de Newton.
@@ -69,6 +93,40 @@ class PlacementEngine:
         # aciertos de 8 en ese modulo.
         skip_min_questions: int = 8,
     ):
+        if len({item.item_id for item in items}) != len(items):
+            raise ValueError("IRT placement pool contains duplicate item_id values")
+        if (
+            isinstance(min_questions, bool)
+            or not isinstance(min_questions, int)
+            or min_questions < 1
+        ):
+            raise ValueError("min_questions must be a positive integer")
+        if (
+            isinstance(max_questions, bool)
+            or not isinstance(max_questions, int)
+            or max_questions < min_questions
+        ):
+            raise ValueError("max_questions must be an integer >= min_questions")
+        if (
+            isinstance(se_threshold, bool)
+            or not isinstance(se_threshold, (int, float))
+            or not math.isfinite(se_threshold)
+            or se_threshold <= 0
+        ):
+            raise ValueError("se_threshold must be a finite positive number")
+        if (
+            isinstance(skip_threshold, bool)
+            or not isinstance(skip_threshold, (int, float))
+            or not math.isfinite(skip_threshold)
+            or not 0.0 < skip_threshold <= 1.0
+        ):
+            raise ValueError("skip_threshold must be in (0, 1]")
+        if (
+            isinstance(skip_min_questions, bool)
+            or not isinstance(skip_min_questions, int)
+            or skip_min_questions < 1
+        ):
+            raise ValueError("skip_min_questions must be a positive integer")
         self.items = {item.item_id: item for item in items}
         self.item_list = items
         self.min_questions = min_questions
