@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import delete
 from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
-from sqlalchemy.ext.asyncio import async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import AsyncSessionLocal
 from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
@@ -30,7 +30,7 @@ def _insert_for_dialect(session: Any, table: Any) -> Any:
 class SharedControlStore:
     """Atomic state shared by multiple application processes and replicas."""
 
-    def __init__(self, session_factory: async_sessionmaker = AsyncSessionLocal) -> None:
+    def __init__(self, session_factory: async_sessionmaker[AsyncSession] = AsyncSessionLocal) -> None:
         self._session_factory = session_factory
 
     async def claim_admin_nonce(
