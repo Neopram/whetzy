@@ -190,7 +190,7 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 
 `development` y `test` mantienen los contadores en memoria para no exigir Redis externo a los tests. En `staging` y `production`, Redis es dependencia operativa de estos dos controles: debe configurarse como servicio disponible antes de desplegar esta rama. El valor por defecto de configuración apunta a localhost y no demuestra que Railway tenga Redis conectado; eso requiere verificar la variable/servicio en el entorno real.
 
-### 9.1 Conflicto con la decisión D1 y puerta de release
+### Bloqueo transversal: decisión D1 y puerta de release
 
 `docs/PLAN_MAESTRO.md` §3 conserva la decisión D1: vaciar `REDIS_URL` en Railway y montar Redis cuando exista tráfico. `WHETZY_OPEN_RISKS.md` mantiene como **no verificado** el valor real de `REDIS_URL` en Railway; esta revisión no tiene acceso verificable a las variables del servicio. Por tanto, no se puede afirmar ni que producción carezca de Redis ni que lo tenga disponible.
 
@@ -302,7 +302,7 @@ En backend/tests/unit/test_engine_fsrs.py:
 
 Estas pruebas complementan, no sustituyen, los vectores oficiales FSRS-6 ya existentes para secuencias de repaso, olvidos, repaso el mismo día, estabilidad y retención.
 
-### Estado de W2
+### Estado de W3
 
 El resto de la auditoría confirma cobertura ya existente para:
 - BKT: posterior correcto/incorrecto, adivinanza específica del tipo de pregunta, declaración explícita de ignorancia, límites, convergencia, parámetros por skill y persistencia.
@@ -332,7 +332,7 @@ La tabla skill_bkt_params no define restricciones SQL CHECK para sus seis probab
 
 La revisión confirmó que la suite existente ya cubre respuestas correctas/incorrectas, guess-rate por tipo, "no lo sé", límites, convergencia, parámetros por skill, persistencia y lectura del registro.
 
-**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W2.
+**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W3.
 
 
 ## 14. Oleada W3 — validación de parámetros IRT y del pool de placement
@@ -448,6 +448,6 @@ La auditoría de `backend/app/services/job_worker.py` confirma:
 
 Existen servicios de correo, exportación RGPD JSON y entrenamiento DKT por CLI; eso no define automáticamente el contrato de un job genérico de email, CSV o reentrenamiento. Especialmente, ejecutar DKT dentro de un worker web podría consumir memoria/CPU no disponible, y exportar CSV necesita definir permisos, formato, almacenamiento/descarga y expiración. Por eso se preserva el fail-closed.
 
-Nuevo test en `backend/tests/unit/test_job_worker_claim.py`: parametrizado para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
+La suite existente `backend/tests/unit/test_job_worker_claim.py` (ya presente en `master`, no añadida por #488) contiene un caso parametrizado para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
 
-**Estado W6 (operaciones):** PARCIAL; la cobertura ya existente del worker no se ha vuelto a ejecutar en este SHA. `send_email`, `export_csv` y `dkt_retrain` siguen sin handler funcional. Metric Registry, 55.2, 55.3 (decisión Owner), 55.4, Command Center, auditoría, alertas y economía no están completados.
+**Estado W6 (operaciones):** PARCIAL; la cobertura ya existente del worker no se ha vuelto a ejecutar en este SHA. `send_email`, `export_csv` y `dkt_retrain` siguen sin handler funcional. Metric Registry (55.5–55.7), 55.8–55.10, Command Center, auditoría, alertas y economía no están completados. Las decisiones Owner de la serie A permanecen en W1.
