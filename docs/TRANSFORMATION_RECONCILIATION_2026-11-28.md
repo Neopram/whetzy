@@ -453,6 +453,15 @@ La auditoría de `backend/app/services/job_worker.py` confirma:
 
 Existen servicios de correo, exportación RGPD JSON y entrenamiento DKT por CLI; eso no define automáticamente el contrato de un job genérico de email, CSV o reentrenamiento. Especialmente, ejecutar DKT dentro de un worker web podría consumir memoria/CPU no disponible, y exportar CSV necesita definir permisos, formato, almacenamiento/descarga y expiración. Por eso se preserva el fail-closed.
 
-La suite existente `backend/tests/unit/test_job_worker_claim.py` (ya presente en `master`, no añadida por #488) contiene un caso parametrizado para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
+El PR #488 añade un caso parametrizado a `backend/tests/unit/test_job_worker_claim.py` para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
 
 **Estado W6 (operaciones):** PARCIAL; la cobertura ya existente del worker no se ha vuelto a ejecutar en este SHA. `send_email`, `export_csv` y `dkt_retrain` siguen sin handler funcional. Metric Registry (55.5–55.7), 55.8–55.10, Command Center, auditoría, alertas y economía no están completados. Las decisiones Owner de la serie A permanecen en W1.
+
+
+### W1 · Readiness y cierre de recursos
+
+- `/health/ready` comprueba `SELECT 1` y, en `staging`/`production`, ejecuta `PING` al Redis compartido. Si falta Redis, devuelve 503 y no anuncia readiness; `/health/live` sigue representando únicamente que el proceso vive.
+- #488 añade `backend/tests/unit/test_health_readiness.py`: Redis disponible en staging/production, Redis ausente en ambos entornos y ausencia de requisito Redis en development. No se han ejecutado.
+- El shutdown cierra el pool Redis y la base mediante `try/finally`; `close_db()` se ejecuta aunque fallen telemetría o el cierre Redis.
+- **Riesgo residual no corregido en esta oleada:** `RedisRateLimiter` todavía degrada a `InMemoryRateLimiter` cuando Redis falla o no se configura. Eso evita dejar el login sin ningún límite, pero el límite vuelve a ser por proceso y se puede multiplicar con workers. `RateLimitStats` también mantiene contadores locales. Debe decidirse si el límite distribuido se vuelve dependencia obligatoria de readiness, si se cambia a fail-closed o si se acepta el fallback; no lo he cambiado porque el comportamiento actual fue una mitigación explícita de un incidente previo.
+- Por tanto, la comprobación Redis de readiness protege las rutas críticas que acabamos de migrar, pero **no convierte automáticamente todo el rate limiting de la aplicación en global**.
