@@ -1,7 +1,5 @@
-import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import '../i18n';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { TrackExamScreen } from '../pages/TrackExamScreen';
 import { exams } from '../services/api';
