@@ -1264,7 +1264,7 @@ Consulta de GitHub sobre PR #488:
 
 Run consultado: [46164400724, CI #2278](https://github.com/Neopram/whetzy/actions/runs/46164400724), asociado al HEAD indicado arriba. Conclusión del workflow: `failure`. Los jobs `android`, `e2e`, `frontend` y `backend` terminan en failure; la consulta individual de pasos devuelve una lista vacía para los cuatro jobs.
 
-Interpretación: este run **no acredita PASS ni fallo funcional** de pytest, TypeScript, Vitest, build, Playwright o Android. No hay comandos visibles ejecutados. La causa raíz de la interrupción/provisión del runner no queda demostrada por esta respuesta y se mantiene UNKNOWN. No se contabiliza como prueba ejecutada.
+Interpretación: este run **no acredita PASS ni fallo funcional** de pytest, TypeScript, Vitest, build, Playwright o Android. No hay comandos visibles ejecutados. Se solicitó una repetición de los cuatro jobs; el segundo intento volvió a terminar en failure con las cuatro listas de pasos vacías. La repetición tampoco ejecutó comandos. La causa raíz de la interrupción/provisión del runner no queda demostrada por esta respuesta y se mantiene UNKNOWN. No se contabiliza como prueba ejecutada.
 
 ### 38.3 Preview de frontend, no producción
 
@@ -1303,3 +1303,42 @@ No se marca ninguna oleada DONE. Un preview exitoso no reemplaza estos gates. No
 4. Ejecutar localmente las suites completas en un entorno reproducible si el runner remoto sigue sin asignarse; registrar comandos, versiones, logs y SHA.
 5. Actualizar ledger e índices solo con evidencia observada. Preservar ramas fuente, resultados QA e historial hasta que cada absorción sea demostrable.
 6. Consolidar el trabajo aceptado en el PR #488. La fusión a `master` y cualquier release de producción siguen reservados al Owner.
+
+
+## 39. Preflight estático de los PR de contenido — 2026-11-28
+
+Se analizaron los patches de los 12 PR fuente de contenido (#450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476), sin copiarlos aún al integrador.
+
+### 39.1 Conteo de material propuesto
+
+| Métrica | Total estático en patches |
+|---|---:|
+| Preguntas nuevas | 1.470 |
+| Lecciones nuevas | 147 |
+| Preguntas Python ejecutables (`fill_blank_exec` / `fix_bug`) | 231 |
+| Preguntas SQL ejecutables | 13 |
+
+Los totales proceden de JSON añadidos en los patches; no son métricas del catálogo publicado ni de `master`.
+
+### 39.2 Comprobaciones estáticas realizadas
+
+- Los JSON completos de preguntas/lecciones añadidos se pudieron parsear.
+- No se detectaron IDs de pregunta repetidos dentro de cada PR.
+- En las preguntas analizadas estaban presentes ES/EN, explicación y campo de fuente.
+- Los MCQ analizados tenían opciones ES/EN no repetidas y `correct_index` dentro del rango.
+- Las lecciones añadidas tenían título y cuerpo ES/EN; las 147 caían entre 150 y 300 palabras por idioma.
+- No saltaron las heurísticas de opciones EN con español, coletillas de relleno ni firmas simples de rotación de respuestas usadas por los guards existentes.
+- Las 231 preguntas Python ejecutables y las 13 SQL ejecutables tenían claves correspondientes en los sidecars de solución/relleno de su rama fuente.
+
+**Límite:** estas comprobaciones analizan patches y estructura; no ejecutan ejemplos, respuestas, SQL, Pyodide ni el cargador. Tampoco sustituyen la revisión adversaria contra el fragmento exacto de cada fuente exigida por ADR-59 §3, ni la revisión pedagógica de distractores y exactitud técnica. Por tanto, el resultado es PRECHECK ESTÁTICO, no aprobación del contenido.
+
+### 39.3 Colisiones y procedencia
+
+- Los patches de contenido de #481 para track07, track16 y track21 coinciden en los archivos de contenido con los patches de #473, #475 y #474 respectivamente (10/11, 25/26 y 41/42 patches de contenido comparados idénticos); el fixture agregado de #481 es más amplio. Debe seleccionarse una sola versión por track y consolidar el sidecar una vez, sin duplicar registros.
+- Los PR fuente repiten rutas globales de catálogo, documentación y fixtures. No se aceptan sus copias de `tracks.json`, `catalog.ts`, contadores ni documentos globales; se regeneran desde el catálogo consolidado.
+- #463 trae una variante antigua de `content/sources/index.json` con SPDX genérico `CC-BY`; el índice actual de #488 ya contiene `CC-BY-4.0` para esa entrada. Se conserva la versión verificada del integrador, no la entrada antigua del PR.
+- La indexación de URL y SPDX no prueba por sí sola que cada pregunta esté respaldada por el fragmento exacto ni que el contenido derivado respete la política de cita/reuso.
+
+### 39.4 Decisión de promoción
+
+Ninguno de los 12 PR se cierra ni se promociona por este preflight. La siguiente puerta es revisar procedencia/fragmentos y ejecutar los guards del repositorio sobre el conjunto combinado; después, ejecutar las soluciones y las suites completas en un runner disponible. La integración se hará por track, manteniendo originales, ramas y artefactos hasta demostrar absorción completa.
