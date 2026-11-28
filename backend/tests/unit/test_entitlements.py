@@ -83,6 +83,12 @@ def test_past_expiry_downgrades_to_free():
     assert user_meets_tier(u, "free") is True
 
 
+def test_expiry_at_current_instant_is_already_expired():
+    now = datetime.now(UTC)
+    u = _user("pro", expires_at=now)
+    assert user_meets_tier(u, "pro") is False
+
+
 def test_past_expiry_downgrades_is_premium_bypass_too():
     u = _user(None, is_premium=True, expires_at=datetime.now(UTC) - timedelta(days=1))
     assert user_meets_tier(u, "plus") is False
