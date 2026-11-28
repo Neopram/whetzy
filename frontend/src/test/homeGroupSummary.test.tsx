@@ -99,6 +99,28 @@ describe('Hoy — por dominio (certificación activa)', () => {
     expect(screen.getByText('Tu estado')).toBeInTheDocument();
   });
 
+  it('no eleva la banda ni la marca con respuestas de duelos sin práctica', async () => {
+    api.readiness.mockResolvedValue({
+      track_id: 'track08',
+      overall_p_known: 0.9,
+      domains: [
+        domain({
+          domain_id: 'd-duel', name_es: 'Dominio de duelos', name_en: 'Duel domain',
+          weight_pct: 100, answers: 20, correct: 19, practice_answers: 0,
+          skills_assessed: 1, skills_total: 1, ready: true,
+        }),
+      ],
+    });
+    render(<HomeScreen />);
+    await openDetail();
+    const section = await screen.findByRole('region', { name: 'Por dominio' });
+    const row = within(section).getByRole('listitem');
+    expect(row).toHaveAttribute('data-band', 'insufficient');
+    expect(within(row).getByRole('img', {
+      name: '20 respuestas · 19 aciertos · 7 más y recibe banda',
+    })).toBeInTheDocument();
+  });
+
   it('«Practicar» acota el quiz a ese dominio', async () => {
     render(<HomeScreen />);
     await openDetail();
