@@ -2,11 +2,11 @@
 
 Reconciliación efectuada sobre `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. El inventario clasifica propósito y autoridad; no certifica por sí solo que un documento siga técnicamente vigente. Los snapshots antiguos se conservan como evidencia y nunca prevalecen sobre el ledger, las ADR ni el código del SHA actual.
 
-**Clases.** *normativo-vivo*: manda sobre el trabajo. *referencia-viva*: describe el sistema o el mercado y se mantiene al día. *histórico*: registro fechado; no manda. *obsoleto*: describe un plan, cifra o estado sustituido sin marcarlo. *legal*: texto legal; ninguna sesión lo cambia, solo señala contradicciones.
+**Clases.** *normativo-vivo*: manda sobre el trabajo. *referencia-viva*: describe el sistema o el mercado y se mantiene al día. *histórico-vivo*: corte fechado que se amplía con nueva evidencia, pero no sustituye al ledger ni a las ADR. *histórico*: registro fechado; no manda. *obsoleto*: describe un plan, cifra o estado sustituido sin marcarlo. *legal*: texto legal; ninguna sesión lo cambia, solo señala contradicciones.
 
 **Guarda.** `scripts/check_docs.py` [12] indexa los Markdown vivos de `docs/` en `docs/README.md` o en este inventario y comprueba enlaces relativos. Su regla [22] exige que las filas de este inventario cuadren con el resumen y que los Markdown vivos rastreados tengan fila. Las fichas generadas de `docs/auditoria-tracks/**/tracks/` se indexan por su resumen; `docs/archive/` permanece histórico.
 
-**Recuento de este corte.** El árbol de master contiene 295 Markdown rastreados en total. El inventario registra 266 filas: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. Se añadieron las ocho rutas vivas que no tenían fila y este informe fechado. Las fichas de auditoría generadas se mantienen agrupadas; no se eliminan por no tener fila individual. Este recuento estructural no sustituye la ejecución local de `python scripts/check_docs.py`.
+**Recuento de este corte.** El árbol de master contiene 295 Markdown rastreados en total. El inventario registra 266 filas: 27 normativo-vivo, 100 referencia-viva, 2 histórico-vivo, 92 histórico, 39 legal y 6 obsoleto. Las fichas de auditoría generadas se mantienen agrupadas; no se eliminan por no tener fila individual. Este recuento estructural no sustituye la ejecución local de `python scripts/check_docs.py`.
 
 ## Resumen
 
@@ -18,8 +18,9 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 101 |
-| histórico | 93 |
+| referencia-viva | 100 |
+| histórico-vivo | 2 |
+| histórico | 92 |
 | legal | 39 |
 | obsoleto | 6 |
 | **Total** | **266** |
