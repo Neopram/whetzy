@@ -1,5 +1,7 @@
 # Plan maestro de Whetzy
 
+> **Nota de vigencia — 2026-11-28:** este documento conserva decisiones y dirección de producto, pero sus referencias `Base`, `Comprobado sobre master`, cifras y estados fechados en octubre son snapshots históricos, no el estado actual. No deben copiarse como situación de `master` sin volver a comprobar el SHA, código y ledger. Para el mapa de transformación vigente, la reconciliación de series 37/40/42/43/49–55, la matriz de PRs y las puertas W0–W7, consulta `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md`. El ledger `docs/AUTONOMOUS_STATE.md` y las decisiones `docs/DECISIONS.md` conservan la autoridad sobre estados y decisiones.
+
 > **Normativo vivo desde el 2026-10-04.** El dueño lo aprobó esa noche y pidió llevarlo «a un detalle
 > en que ningún modelo cometa un error». Es el norte del producto y **no repite el ledger**, que sigue
 > siendo la fuente de verdad del progreso (ADR-40). **Un plan que no es fila del ledger no es un plan**
