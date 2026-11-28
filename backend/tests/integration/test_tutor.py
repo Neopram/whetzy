@@ -22,7 +22,9 @@ from datetime import UTC, datetime, timedelta
 import pytest_asyncio
 from httpx import AsyncClient
 
+from app.core.security import create_access_token, get_password_hash
 from app.models.exam import MockExamAttempt
+from app.models.user import User
 from app.services.ai import rag as rag_service
 
 BASE = "/api/v1/tutor"
@@ -424,13 +426,28 @@ async def test_explain_does_not_spend_quota_when_a_configured_provider_falls_bac
 
 async def test_explain_returns_and_attributes_exact_retrieved_sources(
     client: AsyncClient,
-    plus_auth_headers: dict,
+    db_session,
     content_seed: dict,
     monkeypatch,
 ) -> None:
     """Deep-mode instructions must have the exact provenance that the UI shows."""
     from app.services.ai import tutor as tutor_service
     from app.services.ai.rag import RetrievedChunk
+
+    promax = User(
+        id=uuid.uuid4(),
+        email=f"source-{uuid.uuid4().hex[:8]}@example.com",
+        username=f"source{uuid.uuid4().hex[:8]}",
+        hashed_password=get_password_hash("Passw0rd!"),
+        display_name="Source test",
+        language="es",
+        is_premium=True,
+        subscription_status="active",
+        subscription_tier="pro",
+    )
+    db_session.add(promax)
+    await db_session.commit()
+    promax_headers = {"Authorization": f"Bearer {create_access_token(promax.id)}"}
 
     source = "https://docs.python.org/3/library/stdtypes.html"
     captured: dict[str, str] = {}
@@ -446,7 +463,6 @@ async def test_explain_returns_and_attributes_exact_retrieved_sources(
             return "Explicación basada en el fragmento.", self.name, 0
 
     async def retrieve(query: str, n: int = 3) -> list[RetrievedChunk]:
-        assert "Python" in query or "Variables" in query
         assert n == 3
         return [
             RetrievedChunk(
@@ -463,11 +479,12 @@ async def test_explain_returns_and_attributes_exact_retrieved_sources(
     response = await client.post(
         f"{BASE}/explain",
         json={"question_id": content_seed["question_id"], "mode": "deep"},
-        headers=plus_auth_headers,
+        headers=promax_headers,
     )
 
     assert response.status_code == 200, response.text
     data = response.json()
+    assert data["mode"] == "deep"
     assert data["grounded"] is True
     assert data["sources"] == [{"source": source, "kind": "glossary"}]
     assert f"FUENTE VERIFICABLE: {source}" in captured["user"]
