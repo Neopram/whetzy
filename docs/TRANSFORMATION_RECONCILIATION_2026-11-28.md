@@ -122,12 +122,13 @@ No se modificaron las pantallas ni contratos de API. Los tests tampoco se han ej
 |---|---|
 | #481 | Mantener abierto en draft; rama de integración divergente, no fusionar |
 | #487 | Cerrado sin merge; sus cambios documentales se reintroducen selectivamente en la rama limpia |
-| #488 | Rama contaminada con commits ajenos; no fusionar. Esta rama limpia la reemplazará solo después de comprobar diff y abrir PR propio |
+| #488 | CERRADO SIN MERGE el 2026-11-28; rama contaminada con commits ajenos. El historial y la rama se conservan |
 | #430 / #432 | Cerrados como superados por código y pruebas ya presentes en master (2FA, rotación refresh/session) |
 | #441 | Cerrado sin merge; backup temporal, historial conservado |
 | #448 | Cerrado sin merge; piloto de lecciones largas no superado (3/10 en el informe v2); se conserva evidencia |
 | #464 | Cerrado como sustituido por #474; #474 sigue sin aprobar |
 | #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 | Mantener en revisión/cuarentena de integración por solapamiento de catálogo/manifiestos y QA pendiente |
+| #489 | ABIERTO, DRAFT; única rama limpia integradora de esta tanda, creada directamente desde el master auditado. No fusionar hasta CI/test real y revisión Owner |
 | #476 | Bloqueado por procedencia/licencia |
 | #485 / #486 | Dependencias pendientes de verificación completa; no actualizar a ciegas |
 
@@ -162,3 +163,10 @@ El servicio PostgreSQL de CI no implica desplegar ni provisionar una base nueva 
 | W7 | BLOQUEADA hasta CI real, staging, backups/restore, rendimiento y autorización del Owner |
 
 No se declara ninguna oleada completa. No se considera la app al 100 %. No se ha fusionado a `master`, no se ha desplegado y no se ha tocado WI. La aceptación requiere código funcional, contratos/permisos, pruebas realmente ejecutadas en el SHA final, documentación concordante y revisión independiente cuando el riesgo lo requiera.
+
+
+### 7.1 Resultado del CI del PR limpio #489
+
+El run `46171652173` (head `7d78c90481d3f056556c0f7122de49e863f119a5`) terminó en `failure` a los tres segundos de comenzar. Los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) no contienen pasos, el runner no se asignó y la descarga de logs devuelve 404 `BlobNotFound`. Se solicitó una repetición controlada; GitHub no publicó un nuevo run y el original permanece como único resultado. Por tanto, el CI no ha ejecutado ni validado los comandos del workflow. No inferir un fallo del código a partir de ese resultado, pero tampoco aceptar ninguna prueba como pasada.
+
+El PR #489 continúa abierto y en draft. Su head sigue comparado contra el mismo master de base con 29 commits por delante y cero por detrás; tiene 26 archivos modificados. #488 quedó cerrado sin merge tras comprobar la existencia de esta rama limpia. No se ha tocado master ni se ha desplegado.
