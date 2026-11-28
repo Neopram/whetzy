@@ -23,6 +23,7 @@ vi.mock('../services/api', async (importOriginal) => {
 vi.mock('../hooks/useTimedExam', () => ({ useTimedExam: vi.fn() }));
 vi.mock('../lib/screenHistory', () => ({ useBackGuard: vi.fn() }));
 vi.mock('../lib/useStillMotion', () => ({ useStillMotion: () => true }));
+vi.mock('../lib/feedbackFx', () => ({ emit: vi.fn() }));
 vi.mock('../components/certificate/CertificateCard', () => ({
   CertificateCard: () => <div data-testid="certificate-card">Whetzy certificate</div>,
 }));
