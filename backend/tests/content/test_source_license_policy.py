@@ -50,6 +50,7 @@ def test_all_existing_reusable_sources_have_approved_licenses() -> None:
 @pytest.mark.parametrize(
     ("spdx", "license"),
     [
+        ("CC-BY", "Creative Commons Attribution (version not specified)"),
         ("CC-BY-SA-4.0", "CC BY-SA 4.0"),
         ("CC-BY-NC-4.0", "CC BY-NC 4.0"),
         ("CC-BY-NC-SA-4.0", "CC BY-NC-SA 4.0"),
