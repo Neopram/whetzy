@@ -792,3 +792,26 @@ Run [46150008032](https://github.com/Neopram/whetzy/actions/runs/46150008032), a
 ### Nota de cierre del corte §29
 
 El run 46150008032 devolvió los cuatro jobs con conclusión failure y steps=null; no se ejecutó ninguna suite. El problema de asignación de runner sigue sin resolverse. La PR sigue abierta como draft; se mantiene bloqueada la fusión y cualquier despliegue. Los números de la tabla son el snapshot anterior al propio commit de este apartado.
+
+
+## 30. Diagnóstico de pre-ejecución y HEAD documental final de este corte — 2026-11-28
+
+| Elemento | Valor |
+|---|---|
+| HEAD actual de la rama #488 | 34b6c8fc45635648f46c6facbda164c043dfb217 |
+| Comparación contra master | 225 commits por delante, 0 por detrás |
+| Diff | 82 archivos; +3.638 / −252 |
+| Repo | Privado (confirmado por metadatos de GitHub) |
+| Último run con jobs consultables | 46150008032, sobre el HEAD anterior 39eebe10e23b55a78d5a859f2eb8025aa05aa9f8 |
+| Logs de los cuatro jobs | GitHub devuelve 404 BlobNotFound; no hay artefacto de log |
+| CI para HEAD 34b6c8f | No se devolvió un run asociado verificable al consultar su SHA |
+
+### Interpretación
+
+La API devuelve cuatro jobs ya concluidos como failure con steps=null; las ejecuciones anteriores registraron runner_id=0, runner_name vacío y duración de aproximadamente 2–3 segundos. Los logs de backend, frontend, Android y E2E responden BlobNotFound. Esto confirma que no se ejecutaron pasos observables del workflow; no prueba un fallo de código.
+
+GitHub Community reporta casos comparables de jobs privados que se rechazan antes de asignar runner. Entre las causas que deben verificarse están minutos de Actions/cuota y spending budget, políticas de Actions del repositorio/organización, restricciones de hosted runners y anotaciones del check. **No se ha podido obtener el texto de anotación ni inspeccionar la facturación/configuración de Actions**, así que la causa raíz queda UNKNOWN; no se debe concluir que la cuota está agotada ni que GitHub tiene una incidencia general. Procedimiento del Owner: abrir el run, revisar annotations/check summary; comprobar Settings → Actions → General y Settings → Billing and licensing → Usage/Budgets; si no aparece el motivo, escalar a GitHub Support con run 46150008032, los cuatro job IDs y el timestamp UTC.
+
+### Estado de aceptación
+
+La rama #488 sigue abierta y draft, mergeable en Git, sin fusión ni despliegue. Los tests añadidos en W1/W2 son código de prueba escrito, no evidencia ejecutada. No hay PASS/FAIL funcional atribuible a las suites. La primera acción de la siguiente sesión debe ser resolver el bloqueo de Actions y ejecutar todo sobre un SHA único; mientras no exista runner, no avanzar a release ni cambiar estados del ledger a DONE.
