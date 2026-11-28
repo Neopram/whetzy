@@ -115,3 +115,109 @@ def test_malformed_source_index_returns_actionable_errors(
     errors = check_source_licenses.check_index()
 
     assert any(expected_fragment in error for error in errors)
+
+def test_source_index_requires_minimum_entries_and_complete_valid_fields(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entries = [_entry() for _ in range(5)]
+    entries[0].pop("verified_date")
+    entries[1]["mark"] = "unknown"
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps(entries), encoding="utf-8")
+    monkeypatch.setattr(check_source_licenses, "INDEX", index)
+
+    errors = check_source_licenses.check_index()
+
+    assert any("missing fields" in error and "verified_date" in error for error in errors)
+    assert any("unknown mark" in error for error in errors)
+
+
+def test_source_index_rejects_invalid_json(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    index = tmp_path / "index.json"
+    index.write_text("{", encoding="utf-8")
+    monkeypatch.setattr(check_source_licenses, "INDEX", index)
+
+    errors = check_source_licenses.check_index()
+
+    assert len(errors) == 1
+    assert "is not valid JSON" in errors[0]
+
+
+def test_catalogue_license_gate_only_checks_rows_in_section_2_2(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    catalog = tmp_path / "CATALOGO_MAESTRO.md"
+    catalog.write_text(
+        "# Catálogo\n\n### 2.2 Fuentes\n\n"
+        "Esta nota menciona verificar una licencia, pero no es una fila.\n\n"
+        "| Fuente | Marca |\n|---|---|\n| Fuente A | verificar |\n\n"
+        "## 3. Otra sección\n| Fuente B | verificar |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_source_licenses, "CATALOG", catalog)
+
+    errors = check_source_licenses.check_no_verificar()
+
+    assert len(errors) == 1
+    assert "§2.2 table has 1 row(s)" in errors[0]
+
+
+def test_catalogue_license_gate_accepts_no_verificar_in_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    catalog = tmp_path / "CATALOGO_MAESTRO.md"
+    catalog.write_text(
+        "# Catálogo\n\n### 2.2 Fuentes\n"
+        "| Fuente | Marca |\n|---|---|\n| Fuente A | MIT / reusar |\n\n"
+        "## 3. Otra sección\n| Fuente B | verificar |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(check_source_licenses, "CATALOG", catalog)
+
+    assert check_source_licenses.check_no_verificar() == []
+
+
+def test_optional_url_check_uses_head_and_reports_http_errors(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import urllib.error
+
+    class _Response:
+        def __init__(self, status: int) -> None:
+            self.status = status
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+    calls: list[tuple[str, str, int]] = []
+
+    def fake_urlopen(request, timeout: int):
+        calls.append((request.get_method(), request.full_url, timeout))
+        if request.full_url.endswith("/ok"):
+            return _Response(200)
+        if request.full_url.endswith("/redirect"):
+            return _Response(302)
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(check_source_licenses.urllib.request, "urlopen", fake_urlopen)
+    entries = [
+        {"name": "ok", "url": "https://example.com/ok"},
+        {"name": "redirect", "url": "https://example.com/redirect"},
+        {"name": "missing", "url": "https://example.com/missing"},
+        {"name": "local", "url": ""},
+    ]
+
+    errors = check_source_licenses.check_urls(entries)
+
+    assert calls == [
+        ("HEAD", "https://example.com/ok", 10),
+        ("HEAD", "https://example.com/redirect", 10),
+        ("HEAD", "https://example.com/missing", 10),
+    ]
+    assert len(errors) == 1
+    assert "missing" in errors[0]
+    assert "https://example.com/missing" in errors[0]
+
