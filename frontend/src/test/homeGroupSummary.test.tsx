@@ -78,7 +78,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
     api.readiness.mockResolvedValue({
       track_id: 'track08', overall_p_known: 0.2,
       domains: [
-        domain({ domain_id: 'd-light', name_es: 'Facturación', name_en: 'Billing', weight_pct: 12, answers: 20, correct: 15, skills_assessed: 2, skills_total: 3 }),
+        domain({ domain_id: 'd-light', name_es: 'Facturación', name_en: 'Billing', weight_pct: 12, answers: 20, correct: 15, practice_answers: 20, skills_assessed: 2, skills_total: 3 }),
         domain({ domain_id: 'd-heavy', name_es: 'Tecnología', name_en: 'Technology', weight_pct: 34 }),
       ],
     });
