@@ -2423,6 +2423,7 @@ Decisiones que el dueño dio en el chat de la sesión del Command Center (`wonde
 **Qué NO queda decidido (y por tanto no se hace):**
 - **Los precios.** El repo no tiene ninguna tabla de precios de LLM. Los aporta el dueño con su fuente y su fecha; hasta entonces el coste se guarda como `NULL`, nunca como 0 ni como estimación. La sesión no los escribe de memoria.
 - **Retención de `llm_calls`.** No se incluye ninguna purga en 54.1; la tabla crece como mucho al ritmo de `LLM_DAILY_CALL_LIMIT` por proceso. Se revisa si el volumen lo pide.
+  - **Nota de implementación (2026-11-28, PR #489 draft):** la cuota de llamadas LLM propuesta en esa rama se comparte por entorno y fecha UTC mediante `llm_daily_budgets` en PostgreSQL; el límite no se multiplica por worker cuando el cambio llegue a producción. La decisión de no añadir purga en 54.1 sigue vigente; esta nota no añade retención por usuario ni cambia el registro sin `user_id`.
 - **Coste por persona exacto** (guardar `user_id`): rechazado por ahora (#8). Si se quisiera, es un bloque aparte con cambio en la política de privacidad y borrado en cascada.
 - **Qué fuente concreta** desbloquea cada fila 54.3–54.6 (una integración contable, Search Console, una plataforma de experimentos…): la elige el dueño.
 
@@ -2613,6 +2614,8 @@ La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorn
   En el repo no hay ninguno; **fuera del repo no se puede ver** (cron de Railway, scripts locales). Hay que comprobarlo antes de fusionar.
 - Residual conocido: el registro de nonces vive en la memoria de cada proceso (hay 2 workers de gunicorn); una petición firmada
   capturada podría repetirse una vez por proceso dentro de los 5 minutos. Cerrarlo pide un almacén compartido (tabla o Redis).
+
+  **Nota de implementación (2026-11-28, PR #489 draft):** la rama limpia añade un almacén PostgreSQL compartido `admin_request_nonces` con digest SHA-256, TTL y reclamación única transaccional entre workers. Ante un fallo del almacén, staging/production responde 503 en vez de degradar a memoria. El residual descrito arriba sigue siendo el comportamiento de `master` hasta que #489 pase CI, sea revisado, fusionado y desplegado.
 
 **Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
 un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).
