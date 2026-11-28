@@ -559,3 +559,21 @@ La asociación skill_id se amplió desde los primeros lotes hasta **23 de 35 tra
 Tracks completados en esta oleada: track03, track04, track05, track06, track07, track08, track09, track10, track11, track12, track13, track14, track16, track18, track20, track21, track22, track23, track26, track27, track28, track29 y track30.
 
 El mapping es una relación estructural, no un sello de calidad editorial. Los 23 tracks todavía requieren revisión de exactitud de definiciones, procedencia/licencia, coherencia pedagógica y cobertura real del contenido. El auditor mantiene separadas estas dimensiones y el modo estricto `--require-skill-glossary` no se habilita globalmente hasta completar los 12 tracks restantes.
+
+
+## 29. Cobertura estructural de glosario completa — corte 2026-11-28
+
+Se terminó la asociación de glosario a nivel de skill en **todos los tracks del manifiesto**. La validación independiente sobre los 35 JSON de glosario y el manifiesto actual confirma:
+
+- **35/35 tracks** con cobertura.
+- **963/963 skills** con al menos un término asociado.
+- **0 skills sin mapping**.
+- **0 referencias a skills inexistentes**.
+- **0 referencias cruzadas entre tracks**.
+- **1.554 términos de glosario** en total: 1.067 asociados a una skill y 487 conservados como términos de referencia a nivel de track (`skill_id = NULL`).
+
+Los 487 términos sin skill_id no son errores: describen conceptos transversales o referencias de track. Por eso se corrigió el significado del gate estricto: `--require-skill-glossary` exige que cada skill declarada tenga al menos un término válido y que todas las asociaciones sean referencialmente correctas; no obliga a forzar cada término transversal dentro de una skill arbitraria.
+
+**Resultado estructural:** cobertura de glosario por skill 100%. Esto no certifica por sí solo la calidad pedagógica, precisión de cada definición, validez de fuentes/licencias ni cobertura ADR-54 completa (preguntas, lección y glosario por skill).
+
+**Validación de ejecución:** todavía no se ha podido ejecutar el script completo ni las suites en CI. El run más reciente del branch debe comprobarse contra su SHA exacto; los runs previos fallaron antes de asignar runner. No se declara PASS del workflow ni de la migración.
