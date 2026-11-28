@@ -94,7 +94,10 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
         # All concurrent calls use one captured instant so a slow CI runner cannot
         # cross a fixed-window boundary while the assertions are in flight.
         rate_key = f"{environment}:auth:{uuid.uuid4().hex}"
-        rate_now = datetime.now(UTC)
+        # Exercise PostgreSQL BIGINT storage beyond the signed 32-bit Unix-time limit.
+        rate_now = datetime(2040, 1, 1, tzinfo=UTC)
+        window_start = int(rate_now.timestamp()) // 60 * 60
+        assert window_start > 2**31 - 1
         rate_claims = await asyncio.gather(
             *(
                 (store_a if index % 2 == 0 else store_b).consume_rate_limit_bucket(
