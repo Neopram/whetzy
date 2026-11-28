@@ -187,7 +187,10 @@ async def test_readiness_reports_the_observable_evidence_per_domain(
     con la que la interfaz explica su estado en lugar de un porcentaje."""
     sk_a_id, _sk_b_id, dom_a_id, dom_b_id = await _seed_cert_track(db_session)
     db_session.add(
-        UserSkillState(user_id=user.id, skill_id=sk_a_id, p_known=0.6, attempts=9, correct_count=6)
+        UserSkillState(
+            user_id=user.id, skill_id=sk_a_id, p_known=0.6,
+            attempts=9, correct_count=6, practice_attempts=2,
+        )
     )
     await db_session.commit()
 
@@ -195,6 +198,8 @@ async def test_readiness_reports_the_observable_evidence_per_domain(
     assert r.status_code == 200
     by_id = {d["domain_id"]: d for d in r.json()["domains"]}
     assert (by_id[dom_a_id]["answers"], by_id[dom_a_id]["correct"]) == (9, 6)
+    assert by_id[dom_a_id]["practice_answers"] == 2
+    assert by_id[dom_b_id]["practice_answers"] == 0
     assert (by_id[dom_b_id]["answers"], by_id[dom_b_id]["correct"]) == (0, 0)
 
 
