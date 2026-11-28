@@ -231,7 +231,7 @@ class GuardedProvider:
         now = datetime.now(UTC)
         today = now.date()
         if settings.ENVIRONMENT in {"staging", "production"}:
-            key = f"whetzy:llm:daily_calls:{today.isoformat()}"
+            key = f"whetzy:{settings.ENVIRONMENT}:llm:daily_calls:{today.isoformat()}"
             reset_at = datetime.combine(today + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
             try:
                 allowed = await get_shared_redis().eval(
