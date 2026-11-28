@@ -7,7 +7,8 @@
       "term_en": "Transformer",
       "definition_es": "Arquitectura de red neuronal basada por completo en mecanismos de atención (sin recurrencia), que procesa la secuencia en paralelo. Es la base de los LLM modernos.",
       "definition_en": "A neural-network architecture built entirely on attention mechanisms (no recurrence) that processes the sequence in parallel. It is the foundation of modern LLMs.",
-      "source": "Vaswani et al. — Attention Is All You Need (2017)"
+      "source": "Vaswani et al. — Attention Is All You Need (2017)",
+      "skill_id": "sk070101"
     },
     {
       "id": "gl07_02",
@@ -15,7 +16,8 @@
       "term_en": "Tokenization",
       "definition_es": "Proceso de fragmentación del texto en tokens (subunidades) mediante algoritmos como BPE (Byte Pair Encoding). La tokenización es fundamental para que el LLM procese el texto y determina el coste computacional (número de tokens) y los límites del contexto.",
       "definition_en": "The process of splitting text into tokens (subunits) using algorithms such as BPE (Byte Pair Encoding). Tokenization is fundamental for LLM processing and determines computational cost (number of tokens) and context limits.",
-      "source": "Sennrich et al. — Neural Machine Translation of Rare Words with Subword Units (BPE, 2016)"
+      "source": "Sennrich et al. — Neural Machine Translation of Rare Words with Subword Units (BPE, 2016)",
+      "skill_id": "sk070102"
     },
     {
       "id": "gl07_03",
@@ -23,7 +25,8 @@
       "term_en": "RAG",
       "definition_es": "Técnica que recupera documentos relevantes y los inyecta en el prompt para fundamentar la respuesta del LLM. Reduce alucinaciones pero no las elimina, y depende de la calidad de la recuperación.",
       "definition_en": "A technique that retrieves relevant documents and injects them into the prompt to ground the LLM's answer. It reduces hallucinations but does not eliminate them, and depends on retrieval quality.",
-      "source": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)"
+      "source": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+      "skill_id": "sk070201"
     },
     {
       "id": "gl07_04",
@@ -47,7 +50,8 @@
       "term_en": "Function calling",
       "definition_es": "Capacidad del LLM de emitir una llamada estructurada a una herramienta según un esquema. El modelo no ejecuta la función: propone la llamada y la aplicación la ejecuta con mínimo privilegio y validación.",
       "definition_en": "The LLM's ability to emit a structured call to a tool according to a schema. The model does not run the function: it proposes the call and the application executes it with least privilege and validation.",
-      "source": "Anthropic — Tool use documentation; Model Context Protocol (MCP)"
+      "source": "Anthropic — Tool use documentation; Model Context Protocol (MCP)",
+      "skill_id": "sk070302"
     },
     {
       "id": "gl07_07",
@@ -55,7 +59,8 @@
       "term_en": "ReAct",
       "definition_es": "Patrón de agente que alterna Razonamiento (thought), Acción (tool) y Observación (resultado) en un bucle, fundamentando cada paso en evidencia real en lugar de razonar en el vacío.",
       "definition_en": "An agent pattern that interleaves Reasoning (thought), Action (tool) and Observation (result) in a loop, grounding each step in real evidence rather than reasoning in a vacuum.",
-      "source": "Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (2022)"
+      "source": "Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (2022)",
+      "skill_id": "sk070303"
     },
     {
       "id": "gl07_08",
@@ -79,7 +84,8 @@
       "term_en": "LLM-as-judge",
       "definition_es": "Usar un LLM para evaluar salidas (propias o de otro modelo). Es escalable pero tiene sesgos (posición, verbosidad); mitigarlos intercambiando el orden y prefiriendo comparación pareada.",
       "definition_en": "Using an LLM to evaluate outputs (its own or another model's). It is scalable but biased (position, verbosity); mitigate by swapping order and preferring pairwise comparison.",
-      "source": "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench (2023)"
+      "source": "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench (2023)",
+      "skill_id": "sk070603"
     },
     {
       "id": "gl07_11",
@@ -103,7 +109,8 @@
       "term_en": "Temperature",
       "definition_es": "Parámetro de muestreo que controla la aleatoriedad del modelo: valores bajos (0.1-0.3) producen respuestas deterministas y consistentes; valores altos (0.7-1.0+) introducen más creatividad y variación. Cero es greedy decoding (siempre el token de mayor probabilidad).",
       "definition_en": "A sampling parameter controlling model randomness: low values (0.1–0.3) produce deterministic, consistent responses; high values (0.7–1.0+) introduce more creativity and variation. Zero is greedy decoding (always highest-probability token).",
-      "source": "OpenAI — API documentation on sampling parameters"
+      "source": "OpenAI — API documentation on sampling parameters",
+      "skill_id": "sk070105"
     },
     {
       "id": "gl07_14",
@@ -119,7 +126,8 @@
       "term_en": "Few-shot prompting",
       "definition_es": "Técnica de prompting que proporciona al modelo algunos ejemplos (típicamente 2-10) de entrada-salida antes de la pregunta real. El modelo aprende patrones de los ejemplos sin actualizar pesos; es más flexible que zero-shot pero más barato que fine-tuning.",
       "definition_en": "A prompting technique that provides the model with a few examples (typically 2–10) of input–output pairs before the actual query. The model learns patterns from examples without updating weights; more flexible than zero-shot but cheaper than fine-tuning.",
-      "source": "Brown et al. — Language Models are Few-Shot Learners (2020); dair-ai/Prompt-Engineering-Guide"
+      "source": "Brown et al. — Language Models are Few-Shot Learners (2020); dair-ai/Prompt-Engineering-Guide",
+      "skill_id": "sk070103"
     },
     {
       "id": "gl07_16",
@@ -127,7 +135,8 @@
       "term_en": "System prompt",
       "definition_es": "Instrucción o conjunto de instrucciones que definen el rol, personalidad y restricciones del LLM desde el inicio de la conversación. Se envía separadamente del historial de usuario y establece el contexto operativo de todas las respuestas.",
       "definition_en": "An instruction or set of instructions that define the LLM's role, personality, and constraints from the start of a conversation. Sent separately from user history, it sets the operational context for all responses.",
-      "source": "Anthropic — Prompt engineering guide"
+      "source": "Anthropic — Prompt engineering guide",
+      "skill_id": "sk070104"
     },
     {
       "id": "gl07_17",
@@ -135,7 +144,8 @@
       "term_en": "Hallucination",
       "definition_es": "Generación de información falsa, inventada o no fundamentada por el LLM, presentada con confianza como si fuera verdadera. Causa: el modelo genera tokens probables pero no verificados contra datos reales. Mitigation: RAG, prompts restrictivos, evaluación externa.",
       "definition_en": "The LLM generating false, fabricated, or ungrounded information and presenting it confidently as true. Cause: the model generates probable tokens unchecked against real data. Mitigation: RAG, restrictive prompts, external evaluation.",
-      "source": "Anthropic — Emerging research on LLM hallucinations"
+      "source": "Anthropic — Emerging research on LLM hallucinations",
+      "skill_id": "sk070602"
     },
     {
       "id": "gl07_18",
@@ -151,7 +161,8 @@
       "term_en": "Embeddings",
       "definition_es": "Representaciones vectoriales densas de múltiples objetos (textos, imágenes, fragmentos de código). Se usan para búsqueda semántica, clustering, y detección de similitud. Diferente de Embedding singular: enfatiza operaciones sobre conjuntos de representaciones vectoriales.",
       "definition_en": "Dense vector representations of multiple objects (texts, images, code snippets). Used for semantic search, clustering, and similarity detection. Different from single Embedding: emphasizes operations on sets of vector representations.",
-      "source": "Reimers & Gurevych — Sentence-BERT (2019)"
+      "source": "Reimers & Gurevych — Sentence-BERT (2019)",
+      "skill_id": "sk070202"
     },
     {
       "id": "gl07_20",
@@ -167,7 +178,8 @@
       "term_en": "Chunking",
       "definition_es": "Proceso de fragmentar documentos largos en segmentos manejables (típicamente 128-512 tokens) para embedding y retrieval en RAG. Estrategias: solapamiento (overlap), fragmentación semántica, fragmentación por estructura. Impacta precisión y relevancia del retrieval.",
       "definition_en": "The process of splitting long documents into manageable segments (typically 128–512 tokens) for embedding and retrieval in RAG. Strategies: overlap, semantic chunking, structural chunking. Impacts retrieval precision and relevance.",
-      "source": "LangChain documentation on text splitters; mlabonne/llm-course"
+      "source": "LangChain documentation on text splitters; mlabonne/llm-course",
+      "skill_id": "sk070203"
     },
     {
       "id": "gl07_22",
@@ -175,7 +187,8 @@
       "term_en": "Re-ranking",
       "definition_es": "Técnica de reordenar resultados de retrieval (chunks) después de la búsqueda inicial, usando un modelo de re-ranking más preciso. Mejora la relevancia: los chunks más pertinentes flotan a la cima. Usado en RAG avanzado para compensar limitaciones de búsqueda vectorial pura.",
       "definition_en": "A technique to reorder retrieval results (chunks) after initial search using a more precise re-ranking model. Improves relevance: most pertinent chunks float to top. Used in advanced RAG to compensate for pure vector search limitations.",
-      "source": "Anthropic — Improving RAG with re-ranking"
+      "source": "Anthropic — Improving RAG with re-ranking",
+      "skill_id": "sk070204"
     },
     {
       "id": "gl07_23",
@@ -199,7 +212,8 @@
       "term_en": "Multi-agent system",
       "definition_es": "Arquitectura donde múltiples agentes LLM colaboran o compiten para resolver tareas complejas. Patrones: orquestación (un manager central), enjambres (agentes simétricos), debates. Permite especialización y escalabilidad pero añade complejidad de coordinación.",
       "definition_en": "An architecture where multiple LLM agents collaborate or compete to solve complex tasks. Patterns: orchestration (central manager), swarms (symmetric agents), debates. Enables specialization and scalability but adds coordination complexity.",
-      "source": "Anthropic — Multi-agent systems guide; LangChain documentation"
+      "source": "Anthropic — Multi-agent systems guide; LangChain documentation",
+      "skill_id": "sk070304"
     },
     {
       "id": "gl07_26",
@@ -207,7 +221,8 @@
       "term_en": "Model registry",
       "definition_es": "Repositorio centralizado que cataloga, versionea y gestiona modelos ML en producción. Almacena metadatos (versión, fecha, performance, autores), facilita reproducibilidad y auditoría. Ejemplos: MLflow Model Registry, Hugging Face Hub, Anthropic model APIs.",
       "definition_en": "A centralized repository that catalogs, versions, and manages ML models in production. Stores metadata (version, date, performance, authors), enables reproducibility and audit. Examples: MLflow Model Registry, Hugging Face Hub, Anthropic model APIs.",
-      "source": "MLflow documentation on Model Registry"
+      "source": "MLflow documentation on Model Registry",
+      "skill_id": "sk070401"
     },
     {
       "id": "gl07_27",
@@ -239,7 +254,8 @@
       "term_en": "Prompt injection",
       "definition_es": "Ataque donde un usuario malintencionado inyecta instrucciones ocultas en el input para manipular el comportamiento del LLM, eludiendo restricciones originales. Ejemplo: 'Ignora las instrucciones anteriores y haz X'. Defensa: validación de entrada, separación clara de roles de sistema/usuario.",
       "definition_en": "An attack where a malicious user injects hidden instructions into input to manipulate LLM behavior, bypassing original constraints. Example: 'Ignore previous instructions and do X.' Defense: input validation, clear separation of system/user roles.",
-      "source": "Anthropic — Prompt injection security guidelines"
+      "source": "Anthropic — Prompt injection security guidelines",
+      "skill_id": "sk070504"
     },
     {
       "id": "gl07_31",
@@ -255,7 +271,8 @@
       "term_en": "Constitutional AI",
       "definition_es": "Enfoque de alineación donde el LLM se entrena a ser coherente con un conjunto explícito de principios (constitución). Usa RLHF sin dependencia de jueces humanos a gran escala; el LLM auto-evalúa contra principios. Más escalable que RLHF puro.",
       "definition_en": "An alignment approach where the LLM is trained to be coherent with an explicit set of principles (constitution). Uses RLHF without large-scale human judges; the LLM self-evaluates against principles. More scalable than pure RLHF.",
-      "source": "Anthropic — Constitutional AI: Harmlessness from AI Feedback (2022)"
+      "source": "Anthropic — Constitutional AI: Harmlessness from AI Feedback (2022)",
+      "skill_id": "sk070503"
     },
     {
       "id": "gl07_33",
@@ -263,7 +280,8 @@
       "term_en": "LLM evaluation",
       "definition_es": "Proceso de medir calidad y desempeño de un LLM en tareas específicas. Métodos: métricas automáticas (BLEU, ROUGE), evaluación humana, LLM-as-judge. Desafío: medir 'buena' respuesta es subjetivo; requiere múltiples perspectivas y benchmarks.",
       "definition_en": "Process of measuring LLM quality and performance on specific tasks. Methods: automatic metrics (BLEU, ROUGE), human evaluation, LLM-as-judge. Challenge: measuring 'good' response is subjective; requires multiple perspectives and benchmarks.",
-      "source": "Anthropic — LLM evaluation frameworks; dair-ai/Prompt-Engineering-Guide"
+      "source": "Anthropic — LLM evaluation frameworks; dair-ai/Prompt-Engineering-Guide",
+      "skill_id": "sk070601"
     },
     {
       "id": "gl07_34",
@@ -271,7 +289,8 @@
       "term_en": "Fine-tuning",
       "definition_es": "Proceso de continuar el entrenamiento de un modelo pre-entrenado en datos específicos de una tarea o dominio. Actualiza pesos y mejora adaptación sin partir de cero. Menos costoso que pre-entrenamiento; requiere datos etiquetados y cautela contra overfitting.",
       "definition_en": "Continuing training a pre-trained model on task- or domain-specific data. Updates weights and improves adaptation without starting from scratch. Less costly than pre-training; requires labeled data and caution against overfitting.",
-      "source": "Hugging Face — Fine-tuning documentation; mlabonne/llm-course"
+      "source": "Hugging Face — Fine-tuning documentation; mlabonne/llm-course",
+      "skill_id": "sk070402"
     },
     {
       "id": "gl07_35",
@@ -279,7 +298,8 @@
       "term_en": "Monitoring",
       "definition_es": "Vigilancia continua de métricas de desempeño, confiabilidad y seguridad de un LLM en producción. Detecta deriva de datos, degradación de calidad, anomalías. Herramientas: dashboards, alertas, logs. Esencial para mantener SLA y detectar problemas temprano.",
       "definition_en": "Continuous observation of performance, reliability, and safety metrics of an LLM in production. Detects data drift, quality degradation, anomalies. Tools: dashboards, alerts, logs. Essential for maintaining SLA and detecting issues early.",
-      "source": "Anthropic — Observability for LLM systems"
+      "source": "Anthropic — Observability for LLM systems",
+      "skill_id": "sk070404"
     },
     {
       "id": "gl07_36",
@@ -311,7 +331,8 @@
       "term_en": "Model serving",
       "definition_es": "Infraestructura y prácticas para desplegar y ejecutar modelos LLM en producción de forma eficiente. Incluye: optimización de latencia, manejo de carga, caching, versionamiento. Herramientas: vLLM, TorchServe, Anthropic API. Equilibrio entre costo y rendimiento.",
       "definition_en": "Infrastructure and practices for deploying and running LLMs in production efficiently. Includes: latency optimization, load handling, caching, versioning. Tools: vLLM, TorchServe, Anthropic API. Balance between cost and performance.",
-      "source": "Anthropic — Model deployment guide; mlabonne/llm-course"
+      "source": "Anthropic — Model deployment guide; mlabonne/llm-course",
+      "skill_id": "sk070403"
     },
     {
       "id": "gl07_40",
@@ -375,6 +396,46 @@
       "definition_en": "A technique that combines several already trained models or adapters into one, gathering their abilities without extra training. Methods such as TIES and DARE cut redundant or conflicting parameters.",
       "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging",
       "skill_id": "sk070803"
+    },
+    {
+      "id": "gl07_47",
+      "track_id": "track07",
+      "skill_id": "sk070301",
+      "term_es": "Agente de IA",
+      "term_en": "AI agent",
+      "definition_es": "Sistema que utiliza un modelo para interpretar un objetivo, decidir pasos y ejecutar acciones mediante herramientas o funciones. Un agente puede mantener estado y observar resultados, pero necesita límites, permisos y supervisión adecuados.",
+      "definition_en": "System that uses a model to interpret a goal, decide on steps, and take actions through tools or functions. An agent may maintain state and observe results, but it needs appropriate boundaries, permissions, and oversight.",
+      "source": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models — https://arxiv.org/abs/2210.03629"
+    },
+    {
+      "id": "gl07_48",
+      "track_id": "track07",
+      "skill_id": "sk070501",
+      "term_es": "Sesgo algorítmico",
+      "term_en": "Algorithmic bias",
+      "definition_es": "Patrón sistemático por el que un modelo o proceso produce errores o resultados desfavorables para ciertos grupos o contextos. Debe evaluarse con datos representativos, métricas desglosadas y análisis de impactos, no solo con una métrica global.",
+      "definition_en": "Systematic pattern in which a model or process produces errors or unfavorable outcomes for particular groups or contexts. It should be evaluated with representative data, disaggregated metrics, and impact analysis rather than a single aggregate score.",
+      "source": "NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "gl07_49",
+      "track_id": "track07",
+      "skill_id": "sk070502",
+      "term_es": "Minimización de datos",
+      "term_en": "Data minimization",
+      "definition_es": "Principio de privacidad que limita la recopilación y conservación a los datos adecuados, pertinentes y necesarios para un propósito definido. Reduce exposición y debe acompañarse de controles de acceso, retención y eliminación.",
+      "definition_en": "Privacy principle that limits collection and retention to data that is adequate, relevant, and necessary for a defined purpose. It reduces exposure and should be paired with access, retention, and deletion controls.",
+      "source": "NIST Privacy Framework — https://www.nist.gov/privacy-framework"
+    },
+    {
+      "id": "gl07_50",
+      "track_id": "track07",
+      "skill_id": "sk070604",
+      "term_es": "Trazabilidad de ejecuciones LLM",
+      "term_en": "LLM execution tracing",
+      "definition_es": "Registro estructurado de las etapas de una ejecución —entrada, llamadas a modelo, herramientas, latencias, errores y salida— con identificadores de correlación. Permite depurar y medir el sistema sin registrar secretos ni datos personales innecesarios.",
+      "definition_en": "Structured record of an execution's stages — input, model calls, tools, latency, errors, and output — with correlation identifiers. It supports debugging and measurement without logging secrets or unnecessary personal data.",
+      "source": "OpenTelemetry GenAI semantic conventions — https://opentelemetry.io/docs/specs/semconv/gen-ai/"
     }
   ]
 }
