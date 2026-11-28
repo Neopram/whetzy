@@ -34,7 +34,7 @@ export interface BandInput {
  *  respuesta no trae `band`: una caché vieja o un test que no la simula. */
 export function bandForSkill(s: BandInput): EvidenceBand {
   if (s.band) return s.band;
-  const practice = s.practice_attempts ?? s.attempts;
+  // Older payloads without the practice-only counter cannot prove the evidence gate.\n  const practice = s.practice_attempts ?? 0;
   if (practice < MIN_EVIDENCE_ANSWERS) return 'insufficient';
   const accurate = s.attempts > 0 && s.correct_count / s.attempts >= STRONG_MIN_ACCURACY;
   return s.p_known >= STRONG_P_KNOWN && accurate ? 'strong' : 'developing';
