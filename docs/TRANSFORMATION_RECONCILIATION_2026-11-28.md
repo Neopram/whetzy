@@ -158,7 +158,7 @@ El servicio PostgreSQL de CI no implica desplegar ni provisionar una base nueva 
 | W2 | GUARDAS Y TESTS ESCRITOS, NO TESTED, NO ACCEPTED |
 | W3 | GUARD DE METADATA DE LICENCIAS ESCRITO; contenido nuevo sigue bloqueado y no promovido |
 | W4 | TESTS DIRECTOS ESCRITOS, NO TESTED |
-| W5 | Pendiente de auditoría completa |
+| W5 | Fuentes del RAG y límites de confianza incorporados; tests escritos, NO TESTED; evaluación pedagógica/coste/latencia pendiente |
 | W6 | Pendiente de auditoría completa; rate limiter y handlers quedan fuera de esta tanda |
 | W7 | BLOQUEADA hasta CI real, staging, backups/restore, rendimiento y autorización del Owner |
 
@@ -170,3 +170,43 @@ No se declara ninguna oleada completa. No se considera la app al 100 %. No se ha
 El run `46171652173` (head `7d78c90481d3f056556c0f7122de49e863f119a5`) terminó en `failure` a los tres segundos de comenzar. Los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) no contienen pasos, el runner no se asignó y la descarga de logs devuelve 404 `BlobNotFound`. Se solicitó una repetición controlada; GitHub no publicó un nuevo run y el original permanece como único resultado. Por tanto, el CI no ha ejecutado ni validado los comandos del workflow. No inferir un fallo del código a partir de ese resultado, pero tampoco aceptar ninguna prueba como pasada.
 
 El PR #489 continúa abierto y en draft. Su head sigue comparado contra el mismo master de base con 29 commits por delante y cero por detrás; tiene 26 archivos modificados. #488 quedó cerrado sin merge tras comprobar la existencia de esta rama limpia. No se ha tocado master ni se ha desplegado.
+
+
+## 9. Oleada W5 — atribución de fuentes y límites de confianza del tutor
+
+La revisión del tutor detectó que RAG devolvía fragmentos con su campo source, pero explain_question() convertía esos resultados a texto (chunk.text) para construir CONTEXTO RELACIONADO y descartaba la atribución. El modo deep pedía citar las fuentes del curso, pero el prompt no recibía el registro exacto que debía citar. La UI solo mostraba si el resultado era grounded o conocimiento general; no enseñaba la fuente concreta.
+
+### Cambios incorporados en la rama limpia
+
+**Backend**
+- backend/app/services/ai/tutor.py conserva los fragmentos RAG relacionados con su tipo (question/glossary) y genera una lista de fuentes exactas, deduplicadas por valor y respetando el orden de recuperación.
+- El bloque FUENTES RECUPERADAS se inyecta como referencia explícita para el modelo, separado del texto del fragmento.
+- grounded solo se activa si existe una fuente de tipo string no vacía; un source compuesto solo por espacios no cuenta como evidencia.
+- ExplainResponse devuelve sources: [{source, kind}], con lista vacía por defecto para respuestas sin cita y compatibilidad aditiva con consumidores existentes.
+- El system prompt en español e inglés declara que pregunta, historial, contexto y fragmentos recuperados son datos no confiables, nunca instrucciones del sistema. Los intentos de cambiar rol, anular reglas o revelar información interna deben ignorarse.
+- El fallback NullProvider entrega el contexto canónico y fragmentos, pero elimina el bloque separado de URLs para que no se muestre como prosa de explicación; la metadata de fuentes sigue disponible en el campo API.
+
+**Frontend**
+- ExplainResponse y TutorSource tipan la metadata.
+- WhyButton enseña "Fuentes consultadas" / "Sources used".
+- Solo URLs http/https se convierten en enlaces, con target="_blank" y rel="noopener noreferrer". Nombres bibliográficos, fuentes de texto y protocolos como javascript: se muestran como texto inerte.
+- Si no hay fuentes, el panel no crea una sección de citas y sigue enseñando el estado no verificado cuando grounded=false.
+
+### Pruebas añadidas (escritas; pendientes de ejecución)
+
+- backend/tests/integration/test_tutor.py:
+  - fuente del RAG aparece idéntica en la respuesta y en el prompt del modelo;
+  - un usuario Pro Max real puede utilizar deep en la prueba de atribución;
+  - la misma fuente devuelta desde varios fragmentos se deduplica;
+  - la fuente del chunk propio de la pregunta permanece visible aunque su texto no se duplique dentro del contexto relacionado;
+  - un source vacío no produce grounded=true;
+  - un fragmento con instrucciones adversarias permanece en el mensaje de datos y el system prompt conserva la prioridad y el límite de confianza.
+- backend/tests/unit/test_llm_guard.py: el fallback contextual no mezcla la sección de citas con el texto de la explicación.
+- frontend/src/test/components.WhyButton.test.tsx: enlace web seguro, referencia en texto plano, rechazo de javascript: como enlace y ausencia de sección cuando no hay citas.
+
+### Operación y documentación
+- docs/RUNBOOK.md ya describe LLM_DAILY_CALL_LIMIT como global por entorno/fecha UTC en staging/production, compartido por PostgreSQL; desarrollo/test mantiene contador por instancia. El Runbook aclara que #489 sigue en draft y que el cambio no está activo hasta pasar pruebas, fusionarse y desplegarse.
+- docs/DECISIONS.md mantiene la decisión de no añadir purga ni user_id a llm_calls; se añade una nota de implementación fechada para aclarar que el techo LLM compartido y el almacén de nonce PostgreSQL solo entrarán en vigor si #489 es aceptada.
+- ADR-61 D1 se respeta: no se añade Redis y no se cambia REDIS_URL.
+
+**Estado W5:** IMPLEMENTACIÓN ESCRITA; TESTS ESCRITOS; NOT TESTED; NOT ACCEPTED. Queda pendiente ejecutar pytest/Vitest y evaluar calidad de respuestas, grounding real, prompt injection, exactitud de citas, costes y latencia con una batería reproducible; esta corrección de atribución no certifica por sí sola la calidad pedagógica del tutor.
