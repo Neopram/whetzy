@@ -417,6 +417,9 @@ class TestAuditLogging:
         entries = result.scalars().all()
         assert len(entries) >= 1
 
+
+
+class TestAccountWideLockout:
     async def _account_locked_right_after_last_failure(
         self, email: str, db: AsyncSession, monkeypatch: pytest.MonkeyPatch
     ) -> bool:
