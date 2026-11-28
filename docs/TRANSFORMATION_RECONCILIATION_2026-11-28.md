@@ -84,7 +84,7 @@ Otros estados observados:
 
 ### 3.3 CI de la rama de integración
 
-El run #481 observado (`44083941957`) figura como failure en los cuatro jobs (backend, frontend, E2E y Android), pero cada job aparece sin pasos ejecutados y los logs no están disponibles (404). En el run #2093 de #488 (`46137122140`, HEAD `eb5c7148356f4ec3b514ef3ada0278a4c9c79569`), los cuatro jobs acabaron en aproximadamente dos segundos, con `runner_id=0`, `runner_name` vacío y sin `steps` ni logs. Esto confirma que los jobs no llegaron a un runner; no es una ejecución de pruebas con resultado rojo. La causa de provisión de runners no está identificada. Por tanto no existe un veredicto remoto válido: las pruebas no se pueden clasificar ni como pasadas ni como fallidas.
+El run #481 observado (`44083941957`) figura como failure en los cuatro jobs sin pasos ejecutados. En los runs #2093 (`46137122140`), #2104 (`46137968947`) y #2109 (`46138240599`) de #488, los cuatro jobs (backend, frontend, E2E y Android) terminaron en 1–2 segundos con `runner_id=0`, `runner_name` vacío y `steps=[]`. La API no muestra ejecución en runner; estos estados `failure` no son resultados de pytest/Vitest/E2E. La causa de provisión de runners no está identificada. Por tanto no existe un veredicto remoto válido: las pruebas no se pueden clasificar ni como pasadas ni como fallidas.
 
 ## 4. Calidad de contenido: la decisión no puede ignorar el piloto
 
@@ -125,9 +125,9 @@ La guarda de `scripts/check_docs.py` contempla expresamente las fichas generadas
 
 ## 5.1 Auditoría estática del árbol de la rama #488
 
-Revisión de árbol Git recursivo sobre el HEAD actual de #488 `a17b90ba15f1dd2fecfb618a31e4c96cf291f355` (no sobre un checkout local):
+Revisión de árbol Git recursivo sobre el HEAD de #488 `9be48cf08fdfaedda5c8b79e3397a503cb038c7e` (antes de esta actualización del informe; no sobre un checkout local):
 
-- 5.380 entradas en el árbol, de las que 4.974 son archivos.
+- 5.381 entradas en el árbol, de las que 4.975 son archivos.
 - 296 archivos Markdown; 266 están clasificados en `INVENTARIO_DOCS.md`: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. La suma de clases cuadra exactamente con las 266 filas.
 - Comparación estática de rutas: no aparecieron Markdown vivos de `docs/` sin indexar ni Markdown sujetos a fila de inventario sin clasificación. Es una réplica estática de los criterios de `check_docs.py`, no una ejecución del script.
 - 14 archivos de cero bytes: 13 `__init__.py` (paquetes Python) y un `.gitkeep` que conserva una carpeta de resultados. No se clasifican como basura.
@@ -194,7 +194,7 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 
 `docs/PLAN_MAESTRO.md` §3 conserva la decisión D1: vaciar `REDIS_URL` en Railway y montar Redis cuando exista tráfico. `WHETZY_OPEN_RISKS.md` mantiene como **no verificado** el valor real de `REDIS_URL` en Railway; esta revisión no tiene acceso verificable a las variables del servicio. Por tanto, no se puede afirmar ni que producción carezca de Redis ni que lo tenga disponible.
 
-`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. En el corte inicial `/health/ready` solo comprobaba PostgreSQL; la rama #488 ya añade `PING` de Redis en `staging`/`production` y devuelve 503 si ese control falla. Las pruebas nuevas de readiness están escritas, pero todavía no se han ejecutado.
+`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. En el corte inicial `/health/ready` solo comprobaba PostgreSQL; la rama #488 ya añade `PING` de Redis en `staging`/`production` y devuelve 503 si ese control falla. Las pruebas nuevas de readiness (`test_health_ready.py`) están escritas, pero siguen NOT RUN.
 
 **Bloqueo de release:** no fusionar ni desplegar #488 hasta que el Owner confirme la decisión sobre D1 y verifique un Redis compartido, accesible y aislado por entorno en staging/production, o decida explícitamente otra arquitectura de almacenamiento. La rama ya incluye readiness con comprobación Redis y tests unitarios para staging/production/development y caída de Redis; ambos siguen NOT RUN. No cambiar variables de Railway ni activar servicios de producción desde esta tarea. Esta discrepancia es una decisión de infraestructura del Owner, no un detalle que el PR pueda asumir.
 
@@ -257,7 +257,7 @@ No se integraron automáticamente los lotes. La cantidad de líneas o skills dec
 
 ### 10.2 CI sin evidencia ejecutable
 
-Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en failure, pero la API de GitHub devuelve steps: null, sin datos de runner y sin logs descargables (404 BlobNotFound). Una repetición de #488 reprodujo el mismo resultado. Esto no demuestra que pytest/Vitest/E2E hayan fallado; tampoco demuestra que hayan pasado. La causa raíz no está identificada y el bloqueo permanece abierto.
+Los runs #2093, #2104 y #2109 de #488 muestran los cuatro jobs como failure, pero cada job tiene `runner_id=0`, nombre de runner vacío y `steps=[]`; finalizaron en 1–2 segundos. No hay evidencia de que se ejecutara un comando de build o test. Esto no demuestra que pytest/Vitest/E2E hayan fallado y tampoco demuestra que hayan pasado. No se ha identificado la causa de la no asignación de runner; el bloqueo de CI sigue abierto.
 
 
 ## 11. Estado consolidado de oleadas
@@ -377,7 +377,7 @@ La revisión del pipeline detectó una brecha en scripts/check_source_licenses.p
 
 ### Cambio implementado
 
-- La marca reusar ahora requiere un SPDX de la lista permitida: MIT, Apache-2.0, BSD-3-Clause, CC-BY, CC-BY-3.0, CC-BY-4.0, CC0-1.0, LicenseRef-Public-Domain, PSF-2.0 o PostgreSQL.
+- La marca `reusar` requiere un SPDX explícito de la lista permitida: MIT, Apache-2.0, BSD-3-Clause, CC-BY-3.0, CC-BY-4.0, CC0-1.0, LicenseRef-Public-Domain, PSF-2.0 o PostgreSQL. Se elimina el alias no versionado `CC-BY`.
 - Se preserva una excepción cerrada para attack-stix-data: SPDX NOASSERTION solo se acepta cuando el nombre, la licencia MITRE custom, el carácter royalty-free y el permiso explícito de uso comercial concuerdan.
 - Fuentes marcadas cita no se promueven a reutilizables; siguen siendo referencias que requieren redacción original y la revisión definida en PLAN_CONTENIDO.md.
 - El lector ahora informa entradas que no son objetos JSON en vez de lanzar AttributeError; los SPDX malformados también fallan cerrados.
@@ -385,7 +385,8 @@ La revisión del pipeline detectó una brecha en scripts/check_source_licenses.p
 ### Cobertura añadida
 
 backend/tests/content/test_source_license_policy.py cubre:
-- Las 43 fuentes actuales marcadas reusar.
+- Las 43 fuentes actuales marcadas `reusar`; la entrada `azure-compute-docs` se normalizó de `CC-BY` a `CC-BY-4.0` porque su nota de verificación identifica Attribution 4.0. El test rechaza el alias genérico sin versión.
+- Referencia de identificadores oficiales: https://spdx.org/licenses/.
 - Rechazo de CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND, BSL, All Rights Reserved y licencia no confirmada si se marcan reusar.
 - Aceptación de fuentes cita con licencias restrictivas sin tratarlas como reusables.
 - Excepción explícita de MITRE custom comercial y rechazo de NOASSERTION desconocido o malformado.
