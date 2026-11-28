@@ -93,6 +93,8 @@ python scripts/check_question_bank.py         # banco: ids, idiomas, opciones, s
 python scripts/check_docs.py                  # docs y /evidence coinciden con el contenido y Alembic
 python scripts/ledger.py check                # el ledger sigue siendo legible por máquina
 python scripts/catalog_coverage.py            # lo que falta para el plan ADR-54 (32 × 10 por track, práctica y simulacro de certificación)
+python scripts/audit_catalog_skill_coverage.py --json  # cobertura estructural por skill, incluido el mapping opcional de glosario
+python scripts/audit_catalog_skill_coverage.py --check # integridad referencial y paridad bilingüe
 cd backend && python -m pytest tests/content  # lecciones, ejecutables, sql_exec, tildes, blueprints
 cd backend && python -m pytest -q             # suite completa
 cd frontend && npx tsc -b --force && npx vitest run && npm run build
