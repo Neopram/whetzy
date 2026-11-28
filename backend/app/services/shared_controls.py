@@ -6,6 +6,7 @@ production store; SQLite keeps the isolated unit-test path deterministic.
 from __future__ import annotations
 
 import hashlib
+import time
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -15,7 +16,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import AsyncSessionLocal
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, SharedRateLimitBucket
 
 
 def _insert_for_dialect(session: Any, table: Any) -> Any:
@@ -35,6 +36,7 @@ class SharedControlStore:
         session_factory: async_sessionmaker[AsyncSession] = AsyncSessionLocal,
     ) -> None:
         self._session_factory = session_factory
+        self._last_rate_limit_cleanup = 0.0
 
     async def claim_admin_nonce(
         self,
@@ -126,6 +128,75 @@ class SharedControlStore:
                 return consumed is not None
 
 
+    async def consume_rate_limit_bucket(
+        self,
+        environment: str,
+        key: str,
+        limit: int,
+        window_seconds: int,
+        *,
+        now: datetime | None = None,
+    ) -> bool:
+        """Consume one privacy-preserving fixed-window bucket atomically."""
+        if not environment or len(environment) > 16:
+            raise ValueError("environment must contain 1–16 characters")
+        if not isinstance(key, str) or not key:
+            raise ValueError("rate-limit key must be a non-empty string")
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError("rate-limit limit must be a positive integer")
+        if (
+            isinstance(window_seconds, bool)
+            or not isinstance(window_seconds, int)
+            or window_seconds < 1
+        ):
+            raise ValueError("window_seconds must be a positive integer")
+
+        instant = now or datetime.now(UTC)
+        epoch = int(instant.timestamp())
+        window_start_epoch = epoch - (epoch % window_seconds)
+        window_start = datetime.fromtimestamp(window_start_epoch, tz=UTC)
+        expires_at = window_start + timedelta(seconds=window_seconds)
+        key_hash = hashlib.sha256(key.encode("utf-8")).hexdigest()
+        table = SharedRateLimitBucket.__table__
+
+        async with self._session_factory() as session:
+            async with session.begin():
+                # Opportunistic cleanup every five minutes per process keeps
+                # expired IP buckets bounded without a scheduler or Redis.
+                monotonic_now = time.monotonic()
+                if now is None and monotonic_now - self._last_rate_limit_cleanup >= 300:
+                    await session.execute(
+                        delete(table).where(
+                            table.c.environment == environment,
+                            table.c.expires_at <= instant,
+                        )
+                    )
+                    self._last_rate_limit_cleanup = monotonic_now
+
+                statement = (
+                    _insert_for_dialect(session, table)
+                    .values(
+                        environment=environment,
+                        bucket_hash=key_hash,
+                        window_start=window_start,
+                        hits=1,
+                        expires_at=expires_at,
+                    )
+                    .on_conflict_do_update(
+                        index_elements=[
+                            table.c.environment,
+                            table.c.bucket_hash,
+                            table.c.window_start,
+                        ],
+                        set_={"hits": table.c.hits + 1},
+                        where=table.c.hits < limit,
+                    )
+                    .returning(table.c.hits)
+                )
+                consumed = (await session.execute(statement)).scalar_one_or_none()
+                return consumed is not None
+
+
 shared_control_store = SharedControlStore()
 
 
@@ -146,3 +217,14 @@ async def take_daily_llm_budget(
     limit: int,
 ) -> bool:
     return await shared_control_store.take_daily_llm_budget(environment, utc_date, limit)
+
+
+async def consume_rate_limit_bucket(
+    environment: str,
+    key: str,
+    limit: int,
+    window_seconds: int,
+) -> bool:
+    return await shared_control_store.consume_rate_limit_bucket(
+        environment, key, limit, window_seconds
+    )
