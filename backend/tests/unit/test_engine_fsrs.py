@@ -289,10 +289,11 @@ def test_empty_parameter_vector_is_not_silently_replaced_by_defaults() -> None:
         FSRSScheduler(params=[])
 
 
-def test_rejects_non_finite_fsrs_weights() -> None:
+@pytest.mark.parametrize("bad_weight", [float("nan"), float("inf"), float("-inf"), True, "0.5"])
+def test_rejects_invalid_fsrs_weights(bad_weight) -> None:
     weights = list(FSRS6_DEFAULTS)
-    weights[3] = float("nan")
-    with pytest.raises(ValueError, match="finite"):
+    weights[3] = bad_weight
+    with pytest.raises(ValueError, match="finite numeric"):
         FSRSScheduler(params=weights)
 
 
