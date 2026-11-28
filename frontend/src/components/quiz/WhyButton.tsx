@@ -10,6 +10,15 @@ type Status = 'idle' | 'upsell' | 'deepUpsell' | 'loading' | 'result' | 'error' 
 
 const MODES: TutorMode[] = ['why', 'how', 'deep'];
 
+function safeSourceHref(source: string): string | null {
+  try {
+    const url = new URL(source);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 interface WhyButtonProps {
   /** The current question's id — the panel resets whenever this changes. */
   questionId: string;
@@ -214,6 +223,27 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
                   ? t('quiz.why.sourceGrounded')
                   : t('quiz.why.sourceGeneral')}
               </span>
+              {Boolean(result.sources?.length) && (
+                <div className={styles.sources} aria-label={t('quiz.why.sourcesTitle')}>
+                  <p className={styles.sourcesTitle}>{t('quiz.why.sourcesTitle')}</p>
+                  <ul className={styles.sourcesList}>
+                    {result.sources?.map((item, index) => {
+                      const href = safeSourceHref(item.source);
+                      return (
+                        <li key={`${item.kind}:${item.source}:${index}`}>
+                          {href ? (
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                              {item.source}
+                            </a>
+                          ) : (
+                            <span>{item.source}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
               {result.explanation && (aiReport === 'sent' ? (
                 <p className={styles.aiReported} role="status">{t('quiz.why.reportedAi')}</p>
               ) : (
