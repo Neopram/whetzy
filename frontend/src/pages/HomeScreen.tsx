@@ -194,6 +194,7 @@ export function HomeScreen() {
         band: (d.answers ?? 0) > 0 ? bandForDomain(d) : null,
         answers: d.answers ?? 0,
         correct: d.correct ?? 0,
+        practice: d.practice_answers ?? 0,
         weight: d.weight_pct,
         assessed: d.skills_assessed,
         total: d.skills_total,
@@ -209,6 +210,7 @@ export function HomeScreen() {
         band: practiced.length > 0 ? overallBand(practiced.map(bandForSkill)) : null,
         answers: practiced.reduce((sum, s) => sum + s.attempts, 0),
         correct: practiced.reduce((sum, s) => sum + s.correct_count, 0),
+        practice: practiced.reduce((sum, s) => sum + (s.practice_attempts ?? 0), 0),
         locked,
         lockReason: locked ? (prerequisite ? t('tracks.unlockWith', { name: name(prerequisite) }) : t('tracks.lockNote')) : undefined,
         // Sin ninguna lección vista en el módulo, lo primero sigue siendo la lección (43.5).
