@@ -169,7 +169,7 @@ No se declara ninguna oleada completa. No se considera la app al 100 %. No se ha
 
 El run `46171652173` (head `7d78c90481d3f056556c0f7122de49e863f119a5`) terminó en `failure` a los tres segundos de comenzar. Los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) no contienen pasos, el runner no se asignó y la descarga de logs devuelve 404 `BlobNotFound`. Se solicitó una repetición controlada; GitHub no publicó un nuevo run y el original permanece como único resultado. Por tanto, el CI no ha ejecutado ni validado los comandos del workflow. No inferir un fallo del código a partir de ese resultado, pero tampoco aceptar ninguna prueba como pasada.
 
-El PR #489 continúa abierto y en draft. Su head sigue comparado contra el mismo master de base con 29 commits por delante y cero por detrás; tiene 26 archivos modificados. #488 quedó cerrado sin merge tras comprobar la existencia de esta rama limpia. No se ha tocado master ni se ha desplegado.
+El snapshot anterior de 29 commits y 26 archivos ha quedado obsoleto. Tras la actualización documental del 2026-11-28, el HEAD verificado de la rama limpia es `1673be4345f9e54134af5327b0365618679b1ac5`; la comparación directa con `master` (`ea3e11b59f472bb0e8842dd56ab1f740af5a4855`) devuelve **57 commits por delante, 0 por detrás y 38 archivos modificados**. No hay un workflow run asociado al SHA `1673be4`; el run `46171652173` corresponde al HEAD anterior `7d78c90481d3f056556c0f7122de49e863f119a5` y sus cuatro jobs siguen sin steps. #489 permanece abierto y en draft; #488 consta cerrado sin merge. No se ha tocado `master` ni se ha desplegado.
 
 
 ## 9. Oleada W5 — atribución de fuentes y límites de confianza del tutor
