@@ -123,6 +123,8 @@ class DomainReadiness(BaseModel):
     # no con `p_known_mean`, hasta que el modelo esté calibrado.
     answers: int = 0
     correct: int = 0
+    # ADR-63 / ADR-81: only practice contributes to the evidence-band gate.
+    practice_answers: int = 0
 
 
 class CertificationReadiness(BaseModel):
