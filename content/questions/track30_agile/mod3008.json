@@ -21,7 +21,7 @@
       "correct_index": 3,
       "explanation_es": "En XP un fallo se interpreta como una prueba que faltaba, así que antes de tocar el código se escribe la prueba que lo reproduce. Dejarla para después rompe esa regla.",
       "explanation_en": "In XP a defect is read as a test that was missing, so the test that reproduces it is written before touching the code. Postponing it breaks that rule.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+      "source": "Agile Alliance — Extreme Programming: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801002",
@@ -44,7 +44,7 @@
       "correct_index": 2,
       "explanation_es": "El emparejamiento cuesta más horas-persona, pero reduce defectos y con ello podría rebajar gastos de soporte y de calidad más adelante. No elimina esos costes ni ahorra horas.",
       "explanation_en": "Pairing costs more person-hours but lowers defects, which may cut later support and quality-assurance expenses. It neither removes those costs nor saves hours.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+      "source": "Agile Alliance — Pair Programming / XP: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801003",
@@ -67,30 +67,30 @@
       "correct_index": 2,
       "explanation_es": "El beneficio de la pareja se concentra en tareas difíciles o poco comprendidas. En una tarea trivial y dominada solo queda el coste extra, así que la productividad baja.",
       "explanation_en": "The benefit of pairing concentrates on hard or poorly understood tasks. On a trivial, mastered task only the extra cost remains, so productivity drops.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+      "source": "Agile Alliance — Pair Programming / XP: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801004",
       "type": "multiple_choice",
       "skill_id": "sk300801",
-      "question_es": "En una pareja, la persona junior apenas toca el teclado: observa y asiente mientras la senior programa casi todo. ¿Qué riesgo describe esto?",
-      "question_en": "In a pair, the junior barely touches the keyboard, watching and nodding while the senior does almost all the coding. Which risk does this describe?",
+      "question_es": "En una pareja, la persona junior apenas toca el teclado mientras la senior programa casi todo. ¿Qué práctica ayuda a que ambas participen activamente?",
+      "question_en": "In a pair, the junior barely touches the keyboard while the senior does nearly all the coding. Which practice helps both people participate actively?",
       "options_es": [
-        "Una pareja experto–experto que no cuestiona las prácticas establecidas del equipo",
-        "El exceso de comunicación verbal, que satura el ancho de banda de la pareja",
-        "La rotación entre parejas, que dispersa el conocimiento del sistema por todo el equipo",
-        "El fenómeno «Watch the Master», que suele acabar en desconexión de quien observa"
+        "Alternar con frecuencia los roles de driver y navigator, manteniendo a ambos implicados en la tarea",
+        "Dejar al junior como observador fijo hasta que pueda programar al mismo ritmo",
+        "Separar el trabajo en dos ramas y reunir los cambios al final de la iteración",
+        "Permitir que solo la persona senior tome decisiones para evitar desacuerdos"
       ],
       "options_en": [
-        "An expert–expert pair that never questions the team's established practices",
-        "Too much verbal communication, which saturates the pair's communication bandwidth",
-        "Pair rotation, which scatters knowledge of the system across the entire team",
-        "The \"Watch the Master\" effect, which tends to end in the observer disengaging"
+        "Swap the driver and navigator roles regularly, keeping both people actively involved",
+        "Keep the junior as a permanent observer until they can code at the same pace",
+        "Split the work into two branches and combine the changes at the end of the iteration",
+        "Let only the senior make decisions to avoid disagreements"
       ],
-      "correct_index": 3,
-      "explanation_es": "Cuando el junior se limita a observar y ceder ante el senior aparece «Watch the Master», que fácilmente termina en desconexión. Las otras opciones describen otras situaciones.",
-      "explanation_en": "When the junior just observes and defers to the senior, the \"Watch the Master\" effect appears, and it easily ends in disengagement. The other options describe different situations.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+      "correct_index": 0,
+      "explanation_es": "La pareja funciona como colaboración activa: una persona conduce y la otra revisa y orienta, y los papeles se alternan. Si una persona solo mira, se pierde la revisión compartida y parte del aprendizaje.",
+      "explanation_en": "Pair programming is active collaboration: one person drives while the other reviews and guides, and the roles are switched. If one person only watches, shared review and learning are lost.",
+      "source": "Agile Alliance — Pair Programming / XP: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801005",
@@ -113,30 +113,30 @@
       "correct_index": 1,
       "explanation_es": "Subir cambios que rompen pruebas existentes y frenan a los compañeros es una falta de respeto hacia el equipo y hacia el propio trabajo. Nada indica un exceso de funciones ni falta de coraje.",
       "explanation_en": "Committing changes that break existing tests and hold up teammates shows a lack of respect for the team and for one's own work. Nothing suggests excess features or lack of courage.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+      "source": "Agile Alliance — Extreme Programming: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801006",
       "type": "multiple_choice",
       "skill_id": "sk300801",
-      "question_es": "Un programador modifica una función de facturación sin conocer el módulo de informes, que depende de ella. El equipo tiene una batería unitaria automatizada que se lanza con un solo comando. ¿Qué ocurre al ejecutarla?",
-      "question_en": "A programmer changes a billing function without knowing the reporting module that depends on it. The team has an automated unit suite that runs with a single command. What happens when it runs?",
+      "question_es": "La suite de regresión incluye una prueba del informe que recorre la función de facturación modificada. Tras el cambio, CI ejecuta la suite y esa prueba falla. ¿Qué indica el resultado?",
+      "question_en": "The regression suite includes a report test that exercises the modified billing function. After the change, CI runs the suite and that test fails. What does the result indicate?",
       "options_es": [
-        "Las pruebas de todo el software revelan al instante la incompatibilidad con informes",
-        "Solo corren las pruebas de la función modificada, así que el fallo pasa inadvertido",
-        "El cliente detecta la incompatibilidad en la revisión de la siguiente iteración",
-        "Nada, hasta la integración semanal o hasta que el fallo aparezca ya en producción real"
+        "El cambio introdujo una regresión observable en el comportamiento cubierto por esa prueba",
+        "La suite garantiza que todos los defectos posibles del sistema han sido encontrados",
+        "La prueba debe eliminarse porque el módulo de informes no pertenece a facturación",
+        "El fallo solo puede proceder de un problema de infraestructura de CI"
       ],
       "options_en": [
-        "Tests across the whole software expose the incompatibility with reporting immediately",
-        "Only the modified function's own tests run, so the failure goes completely unnoticed",
-        "The customer spots the incompatibility during the next iteration's review meeting",
-        "Nothing happens until the weekly integration run, or until the failure reaches production"
+        "The change introduced an observable regression in the behavior covered by that test",
+        "The suite guarantees that every possible defect in the system has been found",
+        "The test should be removed because reporting does not belong to billing",
+        "The failure can only come from a CI infrastructure problem"
       ],
       "correct_index": 0,
-      "explanation_es": "La batería completa se ejecuta contra todo el software, de modo que el fallo en informes sale al instante aunque el autor no conozca ese módulo. Sin ella, el problema aparecería mucho más tarde.",
-      "explanation_en": "The full suite runs against all the software, so the reporting failure shows up at once even if the author does not know that module. Without it, the problem would surface much later.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+      "explanation_es": "Una prueba de regresión puede revelar un efecto colateral cuando cubre el comportamiento dependiente. No demuestra que se hayan encontrado todos los defectos, pero sí aporta evidencia reproducible del cambio que rompió esa ruta.",
+      "explanation_en": "A regression test can reveal a side effect when it covers the dependent behavior. It does not prove that every defect has been found, but it does provide reproducible evidence of the change that broke this path.",
+      "source": "Agile Alliance — Extreme Programming: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801007",
@@ -159,30 +159,30 @@
       "correct_index": 0,
       "explanation_es": "Los críticos señalan que el representante del cliente puede convertirse en punto único de fallo, además de fuente de estrés y de microgestión técnica. El problema es de exceso de dependencia, no de falta de contacto.",
       "explanation_en": "Critics point out that the customer representative can become a single point of failure, as well as a source of stress and technical micro-management. The problem is over-dependence, not lack of contact.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+      "source": "Agile Alliance — Extreme Programming: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801008",
       "type": "multiple_choice",
       "skill_id": "sk300801",
-      "question_es": "Una líder junta a sus dos mejores programadores esperando soluciones innovadoras, pero apenas surgen ideas nuevas. ¿Qué explica la fuente?",
-      "question_en": "A lead pairs her two best programmers expecting innovative solutions, but few new ideas emerge. What does the source say explains this?",
+      "question_es": "Durante una sesión, el driver escribe código y el navigator revisa continuamente lo que se produce mientras considera el diseño y los siguientes pasos. ¿Cuál es la función principal del navigator?",
+      "question_en": "During a session, the driver writes code while the navigator continuously reviews the work and considers the design and next steps. What is the navigator's main role?",
       "options_es": [
-        "Que uno cede enseguida el teclado, de forma que el otro se desconecta pronto",
-        "Que les falta autoridad para negociar un curso de acción compartido entre ellos",
-        "Que su inexperiencia con herramientas remotas introduce retrasos de coordinación",
-        "Que ninguno suele cuestionar lo establecido, así que surgen pocas ideas nuevas"
+        "Esperar en silencio hasta que el driver termine y entonces aprobar el resultado",
+        "Revisar el código en tiempo real, detectar problemas y mantener la visión de conjunto",
+        "Tomar notas para sustituir las pruebas automatizadas al final de la sesión",
+        "Evitar que el driver cambie de enfoque aunque aparezca nueva información"
       ],
       "options_en": [
-        "That one hands over the keyboard quickly, so the other soon disengages from work",
-        "That they lack the authority to negotiate a shared course of action between them",
-        "That their inexperience with remote tools introduces coordination delays",
-        "That neither tends to question established practice, so few new ideas emerge"
+        "Wait silently until the driver finishes and then approve the result",
+        "Review the code in real time, spot problems, and maintain the broader view",
+        "Take notes to replace automated tests at the end of the session",
+        "Prevent the driver from changing direction even when new information appears"
       ],
-      "correct_index": 3,
-      "explanation_es": "Dos expertos rinden bien, pero es poco probable que cuestionen las prácticas establecidas, y por eso aportan poca visión nueva. Un novato, en cambio, suele preguntar por qué se hace así.",
-      "explanation_en": "Two experts perform well, but they are unlikely to question established practices, so they bring little fresh insight. A novice, by contrast, tends to ask why things are done that way.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+      "correct_index": 1,
+      "explanation_es": "El navigator no es un espectador: revisa el código que se está produciendo y piensa en el contexto más amplio, posibles riesgos y próximos pasos. Ambos colaboran durante la implementación.",
+      "explanation_en": "The navigator is not a spectator: they review the code being produced and consider the wider context, possible risks, and next steps. Both people collaborate throughout implementation.",
+      "source": "Agile Alliance — Pair Programming / XP: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801009",
@@ -205,7 +205,7 @@
       "correct_index": 1,
       "explanation_es": "En el emparejamiento promiscuo cada persona trabaja con todas las demás, y así el conocimiento del sistema se extiende por todo el equipo. Fijar siempre la misma pareja lo concentra.",
       "explanation_en": "In promiscuous pairing everyone works with everyone else, so knowledge of the system spreads across the whole team. Always keeping the same pair concentrates it.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Pair_programming)"
+      "source": "Agile Alliance — Pair Programming / XP: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300801010",
@@ -228,7 +228,7 @@
       "correct_index": 2,
       "explanation_es": "Las pruebas de aceptación son las que contrastan los requisitos tal como los entendieron los programadores con lo que el cliente necesita de verdad. Las unitarias solo confirman que el código hace lo que su autor quiso, así que no revelan un malentendido.",
       "explanation_en": "Acceptance tests are the ones that check the requirements as the programmers understood them against what the customer actually needs. Unit tests only confirm the code does what its author meant, so they cannot expose a misunderstanding.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Extreme_programming)"
+      "source": "Agile Alliance — Extreme Programming: https://agilealliance.org/glossary/xp/"
     },
     {
       "id": "q300802001",
@@ -711,7 +711,7 @@
       "correct_index": 2,
       "explanation_es": "El trabajo en curso es la tasa de llegada por el tiempo medio en el sistema: 6 × 3 = 18. Dividir o sumar ambos valores no sigue la ley.",
       "explanation_en": "Work in progress equals arrival rate times average time in the system: 6 × 3 = 18. Dividing or adding the two figures does not follow the law.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804002",
@@ -734,7 +734,7 @@
       "correct_index": 0,
       "explanation_es": "La ley no depende del orden de atención ni de cómo se distribuyen las llegadas o los tiempos de servicio. Cambiar la regla de prioridad no la rompe.",
       "explanation_en": "The law is insensitive to service order and to how arrivals or service times are distributed. Changing the priority rule does not break it.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804003",
@@ -757,7 +757,7 @@
       "correct_index": 2,
       "explanation_es": "El tiempo medio de respuesta sale de dividir el número medio de peticiones en el sistema entre el rendimiento: 30 / 60 = 0,5 s. Multiplicar, sumar o invertir la división no sigue la ley.",
       "explanation_en": "Mean response time comes from dividing the mean number of requests in the system by the throughput: 30 / 60 = 0.5 s. Multiplying, adding or inverting the division does not follow the law.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804004",
@@ -780,7 +780,7 @@
       "correct_index": 1,
       "explanation_es": "La ley también se aplica a una parte del sistema, así que W = L / λ = 6 / 3 = 2 semanas en la columna de revisión. No se limita al tablero entero.",
       "explanation_en": "The law also applies to a part of the system, so W = L / λ = 6 / 3 = 2 weeks for the review column. It is not limited to the whole board.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804005",
@@ -803,7 +803,7 @@
       "correct_index": 2,
       "explanation_es": "Con L fija en 8 y λ duplicada a 8, W = L / λ = 1 semana. Mantener 2 semanas exigiría 16 elementos en curso.",
       "explanation_en": "With L fixed at 8 and λ doubled to 8, W = L / λ = 1 week. Keeping 2 weeks would require 16 items in progress.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804006",
@@ -826,7 +826,7 @@
       "correct_index": 3,
       "explanation_es": "Cuando el trabajo entra más rápido de lo que sale, el sistema es inestable y la cola no deja de crecer. La ley presupone un sistema estable y no lo reequilibra.",
       "explanation_en": "When work arrives faster than it leaves, the system is unstable and the queue keeps growing. The law assumes a stable system and cannot rebalance it.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804007",
@@ -849,7 +849,7 @@
       "correct_index": 3,
       "explanation_es": "La ley usa la tasa efectiva de llegada, es decir, lo que realmente entra en el sistema: 15 − 5 = 10. Las peticiones rechazadas nunca llegan a ser trabajo en curso.",
       "explanation_en": "The law uses the effective arrival rate, meaning what actually enters the system: 15 − 5 = 10. Rejected requests never become work in progress.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804008",
@@ -872,7 +872,7 @@
       "correct_index": 1,
       "explanation_es": "En una ventana finita la ley no se aplica con exactitud, porque hay elementos que cruzan el inicio y el final del registro. No es una refutación.",
       "explanation_en": "Over a finite window the law does not apply exactly, because items straddle the start and end of the log. It is not a refutation of the law.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804009",
@@ -895,7 +895,7 @@
       "correct_index": 3,
       "explanation_es": "En pruebas de rendimiento de software se aplica la ley para verificar que los cuellos de botella proceden del sistema evaluado y no del montaje de la prueba. Las otras aplicaciones son reales, pero atienden a otros objetivos.",
       "explanation_en": "In software performance testing the law is applied to verify that bottlenecks originate in the system being evaluated rather than in the test setup. The other uses are real applications, but they serve different goals.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     },
     {
       "id": "q300804010",
@@ -918,7 +918,7 @@
       "correct_index": 0,
       "explanation_es": "Con un solo servidor, el número medio en servicio es la utilización, por lo que queda entre 0 y 1. No indica longitud de cola ni tiempo.",
       "explanation_en": "With a single server, the average number in service is the utilisation, so it must lie between 0 and 1. It says nothing about queue length or time.",
-      "source": "Wikipedia (CC BY-SA 4.0) (https://en.wikipedia.org/wiki/Little's_law)"
+      "source": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383"
     }
   ]
 }
