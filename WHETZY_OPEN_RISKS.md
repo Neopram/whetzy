@@ -108,3 +108,17 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |
+
+## Addendum de riesgos — rama #488, 2026-11-28
+
+Este informe base fue generado el 2026-11-02 sobre 7b145b8f y sus tablas reflejan ese snapshot, no el estado de la rama actual. La rama feat/whetzy-reconciled-transform-2026-11-28 incluye cambios propuestos que todavía no están fusionados:
+
+| Riesgo histórico | Estado en la rama #488 | Estado operativo |
+|---|---|---|
+| S-1: 10 rutas script-admin aceptaban clave en claro | Las 10 rutas auditadas de content/analytics/push usan HMAC y se añadió test estructural de cobertura | Implementado en rama; test no ejecutado; revisar otros routers antes de aceptación |
+| S-4: activar 2FA no cortaba sesiones previas | Se usa cut_other_sessions=True, incrementa jwt_version y revoca sesiones; test nuevo | Implementado en rama; no ejecutado |
+| S-5: repetición TOTP | Consumo condicional del paso TOTP; test de replay nuevo | Implementado en rama; no ejecutado |
+| S-6: rate limit por proceso y lockout por email+IP | En staging/production, enforcement propuesto con PostgreSQL compartido y clave HMAC por ventana; fallo de DB devuelve 503 | Código y tests no ejecutados; el lockout por cuenta sigue siendo evadible por rotación de IP |
+| CI sin resultados | Jobs observados concluyen con steps=[] | Causa de provisión de runners no identificada; no hay resultado funcional |
+
+No se inspeccionó producción, secretos, variables de Railway/Cloudflare ni backups. REDIS_URL real en Railway sigue desconocido; la propuesta de código no requiere Redis y respeta ADR-61 D1. No considerar mitigado en producción hasta fusionar/desplegar y comprobar.
