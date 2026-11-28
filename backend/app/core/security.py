@@ -300,9 +300,9 @@ async def get_current_user(
 async def session_is_live(user_id: uuid.UUID, sid: str | None, db: AsyncSession) -> bool:
     """B8: un token con `sid` vale mientras su sesión exista y no esté revocada.
 
-    Sin `sid` devuelve True: los tokens emitidos antes de este cambio no
-    nombran sesión y siguen valiendo hasta caducar (30 min el access, 30 días
-    el refresh; `jwt_version` los sigue cortando de golpe)."""
+    Sin `sid` devuelve True para conservar los access tokens emitidos antes de
+    este cambio hasta que caduquen; `/auth/refresh` rechaza los refresh tokens
+    sin `sid` para que no puedan renovarse indefinidamente."""
     if sid is None:
         return True
     from app.models.auth import UserSession
