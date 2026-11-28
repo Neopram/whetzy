@@ -51,7 +51,7 @@ async def _claim_nonce(request: Request, nonce: str) -> bool:
     if settings.ENVIRONMENT in {"staging", "production"}:
         try:
             claimed = await get_shared_redis().set(
-                f"whetzy:admin:nonce:{nonce}",
+                f"whetzy:{settings.ENVIRONMENT}:admin:nonce:{nonce}",
                 "1",
                 nx=True,
                 ex=_NONCE_WINDOW_SECONDS,
