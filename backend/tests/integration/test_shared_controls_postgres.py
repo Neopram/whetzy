@@ -91,11 +91,18 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
         assert stored_calls == 3
 
         # Rate-limit counters are also shared between independent worker pools.
+        # All concurrent calls use one captured instant so a slow CI runner cannot
+        # cross a fixed-window boundary while the assertions are in flight.
         rate_key = f"{environment}:auth:{uuid.uuid4().hex}"
+        rate_now = datetime.now(UTC)
         rate_claims = await asyncio.gather(
             *(
                 (store_a if index % 2 == 0 else store_b).consume_rate_limit_bucket(
-                    rate_key, limit=4, window_seconds=60, cleanup=index == 0
+                    rate_key,
+                    limit=4,
+                    window_seconds=60,
+                    cleanup=index == 0,
+                    now=rate_now,
                 )
                 for index in range(20)
             )
@@ -106,7 +113,7 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
             f"{settings.ENVIRONMENT}:60:{rate_key}".encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()
-        window_start = int(datetime.now(UTC).timestamp()) // 60 * 60
+        window_start = int(rate_now.timestamp()) // 60 * 60
         async with factory_a() as session:
             stored_hits = await session.scalar(
                 select(RateLimitCounter.hits).where(
