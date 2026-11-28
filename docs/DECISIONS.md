@@ -2616,3 +2616,22 @@ La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorn
 
 **Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
 un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).
+
+
+## Nota de implementación — ADR-81, evidencia por dominio — 2026-11-28
+
+Esta nota registra una implementación pendiente de validar; **no modifica ni reemplaza ADR-63/ADR-81 y no cambia su decisión**.
+
+El contrato de readiness por dominio ahora separa:
+- answers/correct: toda la actividad y aciertos observados, que siguen visibles en la marca.
+- practice_answers: únicamente respuestas de práctica elegibles; este contador gobierna la banda, el mapa y las respuestas que faltan para recibir banda.
+
+El backend agrega UserSkillState.practice_attempts por dominio. El cliente usa practice_answers >= 7 para dejar de mostrar «Evidencia insuficiente»; si un payload antiguo no incluye el campo, falla cerrado a cero. La pantalla de Preparación, el mapa del examen, el resumen de Hoy y sus marcas accesibles reciben el mismo contador. Los mocks de landing y UI Kit declaran explícitamente la práctica.
+
+Pruebas escritas/actualizadas en la rama #488:
+- API: 9 respuestas totales, 6 correctas y solo 2 de práctica se devuelven separadas.
+- Helper de banda: 0/6 prácticas siguen insuficientes aunque haya actividad total; 9 prácticas habilitan la banda según ready.
+- Preparación: 20 respuestas no prácticas y cero de práctica no pintan banda ni mapa.
+- Hoy: la fila de un dominio con 20/19 respuestas no prácticas y ready=true continúa insuficiente; la marca accesible informa siete prácticas pendientes.
+
+**No ejecutadas**: la CI asociada al SHA de esta rama continúa finalizando sus cuatro jobs sin pasos. Esta implementación no pasa a DONE hasta ejecutar backend, frontend, lint, typecheck, build y regresión end-to-end en un SHA único. La propiedad B.11 ready_for_simulacro conserva su semántica de preparación BKT; no se ha cambiado.
