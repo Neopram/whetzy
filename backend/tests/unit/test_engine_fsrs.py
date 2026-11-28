@@ -314,3 +314,20 @@ def test_rejects_invalid_desired_retention(retention) -> None:
 def test_rejects_invalid_maximum_interval(maximum_interval) -> None:
     with pytest.raises(ValueError, match="maximum_interval"):
         FSRSScheduler(maximum_interval=maximum_interval)
+
+@pytest.mark.parametrize("elapsed_days", [-1, 1.5, True])
+def test_retrievability_rejects_invalid_elapsed_days(elapsed_days) -> None:
+    with pytest.raises(ValueError, match="elapsed_days"):
+        FSRSScheduler().retrievability(elapsed_days, 2.0)
+
+
+@pytest.mark.parametrize("stability", [-1.0, float("nan"), float("inf"), True, "2"])
+def test_retrievability_rejects_invalid_stability(stability) -> None:
+    with pytest.raises(ValueError, match="stability"):
+        FSRSScheduler().retrievability(2, stability)
+
+
+@pytest.mark.parametrize("stability", [-1.0, float("nan"), float("inf"), True, "2"])
+def test_next_interval_rejects_invalid_stability(stability) -> None:
+    with pytest.raises(ValueError, match="stability"):
+        FSRSScheduler().next_interval(stability)
