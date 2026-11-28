@@ -1,0 +1,164 @@
+# Whetzy — reconciliación de transformación y oleadas
+
+> **Corte de auditoría:** 2026-11-28.  
+> **Base inspeccionada:** `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.  
+> **Rama limpia de trabajo:** `feat/whetzy-clean-transform-2026-11-28`, creada directamente desde ese SHA.  
+> **Estado del documento:** fotografía fechada de auditoría. No sustituye a `docs/AUTONOMOUS_STATE.md`, `docs/DECISIONS.md`, ni al plan de serie 55.  
+> **Límite de verificación:** los cambios y tests enumerados están escritos en la rama; no se han ejecutado localmente ni aceptado por CI. No se ha fusionado a `master`, no se ha desplegado y no se han modificado datos ni servicios de producción.
+
+## 1. Autoridad documental y discrepancias resueltas
+
+La jerarquía se conserva así:
+
+1. `docs/DECISIONS.md`: decisiones del Owner y ADR. Ningún plan o auditoría las reemplaza.
+2. `docs/AUTONOMOUS_STATE.md`: fuente operativa de estado, dependencias, prioridades, bloqueos y evidencia.
+3. `docs/IMPLEMENTATION_MASTER_PLAN.md`: índice y orden de la serie 55 (Whetzy 2036); no es un roadmap alternativo ni el inventario completo del producto.
+4. `docs/PLAN_CONTENIDO.md`: procedencia, licencias, método y gates para contenido educativo.
+5. Código, migraciones, contratos, pruebas realmente ejecutadas y CI en un SHA concreto.
+6. `docs/README.md` y `docs/INVENTARIO_DOCS.md`: navegación y clasificación documental.
+
+El ledger de la base inspeccionada presenta la serie 55 como **0/17 DONE**: 2 PARCIAL, 4 BLOCKED y 11 TODO. Este dato refleja el estado del ledger en ese SHA; no demuestra que todo el código relacionado esté ausente ni reemplaza una auditoría de cada consumidor.
+
+### 1.1 Serie 55 frente al roadmap del producto
+
+Se mantiene la serie 55 como plan técnico con cuatro capacidades: A Integrity (55.1–55.4), B Operations (55.5–55.10), C Intelligence (55.11–55.16) y D Future readiness (55.17). La transformación competitiva de la app requiere además calidad pedagógica, onboarding, experiencia diaria, tutor, rendimiento, accesibilidad, contenido y operación de lanzamiento. Por eso este informe organiza el trabajo de producto en W0–W7 y mapea la serie 55 a esas oleadas; no afirma que la serie 55 cubra por sí sola el 100 % del producto.
+
+### 1.2 PR #481 y la rama `integration/all-prs`
+
+La integración histórica #481 no es una base segura para una fusión global:
+
+| Dato observado | Valor |
+|---|---|
+| Head de `integration/all-prs` comparado | `55a78b3ce163e67c3d8855b9acb693a670f8aaed` |
+| Master de referencia | `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| Divergencia de commits | 31 exclusivos de la rama y 28 commits de master que le faltan |
+| Tamaño reportado del PR | 47 commits, 178 archivos, +18.607 / −453 |
+| Estado | abierto, draft y no mergeable |
+
+Los ledgers de esas dos ramas publican cifras diferentes: master reporta 14.021 preguntas, 912 skills/lecciones y 1.335 términos de glosario; la rama histórica reporta 14.411 preguntas, 951 skills/lecciones y 1.374 términos. También reportan distintas cabezas de Alembic. Son cifras extraídas de los documentos de cada rama, no regeneradas por el snapshot en esta auditoría. La conclusión es no copiar datos de la rama vieja a master: hay que regenerar catálogo y grafo de migraciones desde una copia limpia de la base vigente.
+
+### 1.3 PR integrador contaminado
+
+El PR #488 se detectó posteriormente como una rama contaminada: su head inspeccionado llegó a mostrar 108 archivos y más de 300 commits por delante de master, incluyendo modificaciones ajenas a esta tanda. Aunque GitHub mostraba mergeable en algún corte, el diff no era una integración mínima ni segura. **No fusionar #488.** El trabajo de esta tanda se está reubicando selectivamente en la rama limpia creada desde master; los PRs fuente conservan su propio historial hasta demostrar absorción.
+
+## 2. Integridad del inventario y limpieza de archivos
+
+En el árbol de master de referencia se encontraron 295 Markdown rastreados. El inventario tenía 257 filas. Faltaban ocho archivos Markdown vivos en la clasificación: siete documentos BUILD-08 bajo `docs/engineering/` y el informe histórico `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md`. El propio informe de transformación añade la novena fila.
+
+Se han añadido nueve entradas históricas al inventario. El recuento esperado pasa a 266: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. La comprobación de filas, categorías, total y ausencia de Markdown vivos sin clasificación debe ejecutarse con `python scripts/check_docs.py` en la rama final; todavía no está certificada por ejecución.
+
+### 2.1 Decisión sobre limpieza
+
+El barrido estático del árbol base encontró 14 archivos vacíos: eran `__init__.py` de paquetes Python o `.gitkeep`, todos estructurales. No se detectaron extensiones de residuos habituales (`.tmp`, `.bak`, `.orig`, `.rej`, `.log`) ni directorios rastreados `__pycache__`, `dist`, `build` o `coverage`. Se observaron 287 archivos en rutas `out/`, `outputs/`, `results/` o `resultados/`: son artefactos de QA/contenido y no se borran solo por su ubicación.
+
+**Resultado:** no se eliminó ningún archivo. Los informes BUILD-08 y los pilotos fallidos se mantienen como evidencia histórica, no como instrucciones actuales. La limpieza destructiva queda condicionada a revisar referencias, historial y reproductibilidad en la rama final.
+
+## 3. Decisiones de producto que siguen siendo obligatorias
+
+- **Free:** motor adaptativo completo, práctica, simulacros, examen final y certificado; no reducir artificialmente el motor ni limitar una emisión de certificado.
+- **Pro Max:** tutor ilimitado; no redefinirlo como “reportes avanzados” o “certificaciones completas”.
+- **Readiness:** informar evidencia y nivel de preparación, nunca garantizar aprobar.
+- **Ejecución:** Python, SQL y JavaScript en el navegador/sandbox adecuado; no añadir ejecución arbitraria en servidor.
+- **Contenido:** fuentes gratuitas con licencias adecuadas, atribución, trazabilidad y ES/EN coherentes.
+- **Comercial:** ninguna afirmación de popularidad, retención, tracción, usuarios o superioridad sin medición fechada.
+- **WI:** proyecto separado; sin dependencia de runtime, sin credenciales de Owner ni datos personales de alumnos. La primera integración será read-only y con datos agregados.
+- **Infraestructura:** ADR-61 D1 vacía `REDIS_URL`. Esta tanda no añade Redis ni cambia esa variable. Se reutiliza PostgreSQL existente.
+
+## 4. Oleadas W0–W7 y puertas de aceptación
+
+| Oleada | Resultado requerido | Puerta de cierre |
+|---|---|---|
+| W0 · Verdad documental | ledger, ADR, plan, inventario, PR map y evidencias coherentes con el SHA | `check_docs.py`, `ledger.py check`, revisión de enlaces y reconciliación de discrepancias ejecutadas |
+| W1 · Integridad de plataforma | autenticación administrativa segura, cuotas/costes compartidos, migraciones confiables, estados transaccionales y controles de cuenta/pago | suites unitarias, PostgreSQL real, concurrencia multi-worker, rollback/re-upgrade, seguridad negativa y smoke |
+| W2 · Motor académico | BKT, FSRS, Elo, IRT/placement, gates y Evidence Profile válidos y reproducibles | vectores de referencia, property/regresión, persistencia, calibración solo con cohortes válidas |
+| W3 · Contenido pedagógico | preguntas y lecciones fieles a fuentes, originales, correctas, bilingües y ejecutables donde corresponda | licencia/procedencia, afirmación→fuente, pregunta→objetivo, diversidad/originalidad, Pyodide/SQL, revisión adversaria |
+| W4 · Experiencia de aprendizaje | onboarding, Hoy, repaso, práctica, simulacros, examen, progreso y certificado coherentes | E2E, Vitest, accesibilidad, responsive, estados vacíos/error/carga y recorrido de alumno |
+| W5 · Tutor e IA | tutor contextual, pedagógico, seguro, medible y limitado por presupuesto | evaluación de grounding, prompt injection, privacidad, cuota/coste/latencia, fallback y cobertura |
+| W6 · Operación y negocio | Command Center, métricas con fuente, alertas, trazabilidad, soporte y economía | contratos y productores auditados, permisos, reconciliación y prueba de operaciones |
+| W7 · Producción y lanzamiento | servicio listo para beta/lanzamiento gradual | CI verde en SHA final, staging, backup/restore, performance, seguridad, smoke post-deploy y autorización Owner |
+
+Los PRs de contenido (#450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476) modifican archivos compartidos del catálogo/manifiesto. No son fusionables en cualquier orden. La integración correcta es por track y requiere IDs únicos, manifiesto calculado, claves coherentes, fuentes verificadas y gates completos. La generación de contenido sigue pausada hasta que el Owner reabra ese carril. #476 permanece bloqueado por procedencia/licencia.
+
+## 5. Cambios selectivos incorporados a la rama limpia
+
+### 5.1 W1 — PostgreSQL compartido para anti-replay HMAC y cuota diaria LLM
+
+Se añadieron:
+
+- `backend/app/models/shared_controls.py`: tablas `admin_request_nonces` y `llm_daily_budgets`.
+- `backend/app/services/shared_controls.py`: operaciones atómicas sobre PostgreSQL/SQLite, nonce digest SHA-256, aislamiento por entorno, reclamación única y presupuesto diario que no incrementa más allá del límite.
+- `backend/alembic/versions/20261128_shared_controls.py`: migración desde `20261116_skill_bkt_params`.
+- Registro de ambos modelos en `backend/app/models/__init__.py`.
+- `admin_auth.py`: staging/production usan PostgreSQL compartido para nonce HMAC; si la base no está disponible, falla cerrado con 503. Development/test conservan memoria aislada.
+- `GuardedProvider`: staging/production usan la cuota LLM UTC compartida; si PostgreSQL no responde, no llaman al proveedor y devuelven el fallback contextual. No se cambia el comportamiento de desarrollo/tests.
+
+El rate limiter HTTP existente no se modificó en esta tanda; queda para una auditoría separada de W6. No se han cambiado precios, entitlements, datos de alumnos, cuentas, pagos ni configuración de producción.
+
+### 5.2 W2 — validaciones defensivas del motor adaptativo
+
+- **FSRS-6:** vector de 21 pesos validado, sin sustitución silenciosa de un vector vacío, todos los pesos numéricos/finito, w20 positivo, retención en (0,1), intervalo positivo y grades enteros 1–4. Fórmulas y pesos oficiales no se alteran.
+- **BKT:** los seis parámetros probabilísticos deben ser numéricos, finitos y estar en [0,1]; el override de adivinanza se valida igual. No se recalibran valores de alumnos ni tasas por skill.
+- **IRT/placement:** parámetros de ítem válidos y finitos, discriminación >0, guessing en [0,1), IDs únicos, configuración alcanzable y umbrales coherentes. No se cambia EAP, Fisher ni Thompson Sampling.
+
+Se añadieron tests de fronteras en `test_engine_fsrs.py`, `test_engine_bkt.py` y `test_placement_params.py`. Son pruebas escritas; aún no se han ejecutado.
+
+### 5.3 W3 — compatibilidad entre marca de reuso y licencia
+
+`scripts/check_source_licenses.py` ahora falla de forma cerrada cuando una fuente marcada `reusar` no tiene un SPDX incluido en la lista de licencias permitidas por la política del proyecto. Se conserva la excepción estrecha de MITRE custom solo si la metadata identifica la licencia comercial royalty-free. Las fuentes `cita` siguen siendo citas y no se promueven a reutilizables.
+
+Se añadió `backend/tests/content/test_source_license_policy.py` para las licencias restringidas, la excepción MITRE, los SPDX malformados y el índice actual. Esta puerta no demuestra por sí sola que cada pregunta esté respaldada por su fragmento literal ni sustituye la revisión adversaria de contenido.
+
+### 5.4 W4 — cobertura directa de dos rutas
+
+Se añadieron:
+- `frontend/src/test/StatsScreen.test.tsx`: cifras reales del dashboard, rutas iniciadas y ordenadas, skills con intentos, navegación, error/reintento, estado vacío e idioma.
+- `frontend/src/test/TrackExamScreen.test.tsx`: blueprint, examen final aprobado/no aprobado, certificado solo cuando lo devuelve el servidor, test-out, evidencia de mastery devuelta, expiración, ausencia de cifras inventadas y cambio de idioma.
+
+No se modificaron las pantallas ni contratos de API. Los tests tampoco se han ejecutado ni verificado mediante TypeScript/Vitest todavía.
+
+## 6. PRs y decisiones de conservación
+
+| PR | Estado observado / decisión |
+|---|---|
+| #481 | Mantener abierto en draft; rama de integración divergente, no fusionar |
+| #487 | Cerrado sin merge; sus cambios documentales se reintroducen selectivamente en la rama limpia |
+| #488 | Rama contaminada con commits ajenos; no fusionar. Esta rama limpia la reemplazará solo después de comprobar diff y abrir PR propio |
+| #430 / #432 | Cerrados como superados por código y pruebas ya presentes en master (2FA, rotación refresh/session) |
+| #441 | Cerrado sin merge; backup temporal, historial conservado |
+| #448 | Cerrado sin merge; piloto de lecciones largas no superado (3/10 en el informe v2); se conserva evidencia |
+| #464 | Cerrado como sustituido por #474; #474 sigue sin aprobar |
+| #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 | Mantener en revisión/cuarentena de integración por solapamiento de catálogo/manifiestos y QA pendiente |
+| #476 | Bloqueado por procedencia/licencia |
+| #485 / #486 | Dependencias pendientes de verificación completa; no actualizar a ciegas |
+
+Cerrar una PR como duplicada o sustituida no borra su rama ni su historial. Ninguna decisión de esta tabla autoriza merge o deploy.
+
+## 7. Higiene de CI y pruebas
+
+El CI de PRs anteriores (#481, #487, #488 y Dependabot #485/#486) mostró jobs en failure con `steps: null`, sin runner asignado y sin logs descargables (404 BlobNotFound). Una repetición de #488 devolvió el mismo patrón. Esto **no demuestra** que la suite funcional fallara, pero tampoco que pasara; la causa del fallo de runner no quedó verificada.
+
+La rama limpia actualiza el job backend de CI para:
+- provisionar PostgreSQL 16 solo como servicio efímero de test;
+- ejecutar `alembic upgrade head` sobre una base vacía;
+- ejecutar `alembic downgrade 20261116_skill_bkt_params` y volver a `upgrade head`;
+- ejecutar guardas de documentación, ledger y licencias;
+- utilizar dos pools independientes en la prueba de integración PostgreSQL.
+
+El servicio PostgreSQL de CI no implica desplegar ni provisionar una base nueva de producción. No se añade Redis.
+
+**Estado de ejecución:** los tests nuevos, el lint, mypy, build, E2E, Android, migración y concurrencia no se han ejecutado localmente ni tienen un resultado verde verificable en esta rama. Un archivo de test o un workflow escrito no es una prueba pasada.
+
+## 8. Estado al cerrar este corte
+
+| Oleada | Estado |
+|---|---|
+| W0 | PARCIAL: índice e inventario actualizados; falta ejecutar las guardas y validar el SHA final |
+| W1 | IMPLEMENTACIÓN ESCRITA, NO TESTED, NO ACCEPTED |
+| W2 | GUARDAS Y TESTS ESCRITOS, NO TESTED, NO ACCEPTED |
+| W3 | GUARD DE METADATA DE LICENCIAS ESCRITO; contenido nuevo sigue bloqueado y no promovido |
+| W4 | TESTS DIRECTOS ESCRITOS, NO TESTED |
+| W5 | Pendiente de auditoría completa |
+| W6 | Pendiente de auditoría completa; rate limiter y handlers quedan fuera de esta tanda |
+| W7 | BLOQUEADA hasta CI real, staging, backups/restore, rendimiento y autorización del Owner |
+
+No se declara ninguna oleada completa. No se considera la app al 100 %. No se ha fusionado a `master`, no se ha desplegado y no se ha tocado WI. La aceptación requiere código funcional, contratos/permisos, pruebas realmente ejecutadas en el SHA final, documentación concordante y revisión independiente cuando el riesgo lo requiera.
