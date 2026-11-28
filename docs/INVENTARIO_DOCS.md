@@ -10,9 +10,10 @@ Reconciliación efectuada sobre `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a
 
 ## Resumen
 
-Recontado el 2026-10-16 (Oleada 0) con las filas de las tablas de abajo. `check_docs.py` [22]
-lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes decía 128 con
-117 filas, y 19 `.md` no tenían ninguna.
+Recontado para este corte del 2026-11-28 con las filas de las tablas de abajo. `check_docs.py` [22]
+exige que los recuentos por clase y el total cuadren con las filas, y que todo `.md` vivo tenga
+su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117 filas y dejaba
+19 `.md` sin clasificar; no debe interpretarse como el recuento actual.
 
 | Clase | Ficheros |
 |---|---|
