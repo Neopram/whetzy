@@ -21,6 +21,9 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Selected glossary definitions and duplicate entries were corrected; remaining partial mappings and QA gates are documented.
 - Migration and suites have not run because GitHub Actions fails before runner assignment. No PASS is claimed.
 
+**Actualización del mismo corte — 2026-11-28:** la cobertura de glosario se completó después del primer snapshot: 35/35 tracks y 963/963 skills tienen al menos un término asociado; 0 referencias inválidas o cruzadas. De 1.554 términos, 1.067 se vinculan a una skill y 487 permanecen intencionalmente a nivel de track. El gate estricto exige cobertura de todas las skills, no asignar artificialmente los términos transversales.
+
+
 ---
 
 ## [Unreleased] — 2026-11-08 (caja de herramientas para integrar PR en uno solo; la app no cambia)
