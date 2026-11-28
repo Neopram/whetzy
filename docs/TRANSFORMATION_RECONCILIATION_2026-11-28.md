@@ -309,3 +309,34 @@ La tabla skill_bkt_params no define restricciones SQL CHECK para sus seis probab
 La revisión confirmó que la suite existente ya cubre respuestas correctas/incorrectas, guess-rate por tipo, "no lo sé", límites, convergencia, parámetros por skill, persistencia y lectura del registro.
 
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W2.
+
+
+## 14. Oleada W2 — validación de parámetros IRT y del pool de placement
+
+La revisión de backend/app/services/engine/placement.py confirma que el motor ya acota el exponente del 3PL/Fisher, usa EAP sobre la rejilla [-4, 4], limita la exposición por ítem y reserva Thompson Sampling al proceso de selección de placement. Se mantiene la fórmula de probabilidad, la información de Fisher y la selección.
+
+Se encontró que IRTItem no validaba sus parámetros al construirse y que PlacementEngine construía su diccionario de ítems con sobrescritura silenciosa si había IDs duplicados. Eso podía hacer que item_list incluyera una pregunta que items[item_id] ya representaba con otra instancia; además, valores de discriminación no positivos podían romper la gamma de Thompson, y parámetros fuera de dominio podían invalidar las probabilidades.
+
+### Guardas incorporadas
+
+- item_id debe ser string no vacío.
+- difficulty, discrimination y guessing deben ser números finitos (no booleanos).
+- discrimination > 0; guessing debe estar en [0,1).
+- exposure_count y max_exposure deben ser enteros no negativos (bool excluido).
+- skill_ids debe ser lista de strings no vacíos.
+- El pool no admite IDs duplicados.
+- min_questions debe ser entero positivo; max_questions entero y no menor que el mínimo.
+- se_threshold debe ser finito y positivo.
+- skip_threshold debe estar en (0,1].
+- skip_min_questions debe ser entero positivo y no puede superar max_questions.
+
+### Pruebas añadidas en backend/tests/unit/test_placement_params.py
+
+- Parámetros de ítem: NaN/Inf, discriminación cero o negativa, guessing fuera de rango, bool, exposición negativa/no entera.
+- Pool duplicado.
+- Límites inválidos de min_questions, max_questions, se_threshold, skip_threshold, skip_min_questions.
+- Imposibilidad lógica de exigir más respuestas por módulo que preguntas máximas de todo el placement.
+
+La selección adaptativa y la estrategia de 20 preguntas de la API de placement no se han modificado. Siguen siendo necesarias las pruebas existentes de theta, fisher, selección, exposición, calibración offline y los E2E.
+
+**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED.
