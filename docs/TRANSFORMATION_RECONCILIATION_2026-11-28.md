@@ -516,3 +516,17 @@ La cobertura aún no está completa: track07 conserva 39 términos sin mapping; 
 Los cambios de código, migración y tests están escritos, pero **no se han ejecutado** en este entorno. GitHub Actions continúa fallando antes de asignar runner (H.13, `steps: null`). Por tanto, no se declara PASS para la migración, loader, API, frontend ni auditor. El siguiente gate es ejecutar la cadena Alembic upgrade/downgrade/re-upgrade, tests de loader/API y typecheck frontend en un runner funcional y guardar resultados ligados al SHA exacto.
 
 No se toca master, producción ni datos reales. El esquema nuevo solo existe en la rama revisable #489.
+
+
+## 26. Auditoría de #481 — comparación por árboles Git — 2026-11-28
+
+Se comparó el árbol completo de #481 (`55a78b3ce163e67c3d8855b9acb693a670f8aaed`) con master (`ea3e11b59f472bb0e8842dd56ab1f740af5a4855`) y el integrador #489. La consulta recursiva no estaba truncada.
+
+- GitHub enumera 178 rutas cambiadas en #481 frente a su base antigua; al comparar blobs contra master actual, **85 rutas ya son idénticas** y **93 tienen contenido realmente distinto**.
+- Las 80 rutas de contenido que aparecen en la PR (lecciones track07/16/21, preguntas y sidecars) ya coinciden por SHA con master. `tracks.json` es un snapshot antiguo (951 skills en la rama frente a 963 en master) y no debe copiarse.
+- Los 93 deltas reales se distribuyen en 32 backend, 4 frontend, 4 docs, 51 scripts, `.gitattributes` y el snapshot de currículo. Los scripts incluyen 40 artefactos de QA, cinco archivos `scripts/integracion` y `scripts/ci_local.sh`.
+- El conjunto `scripts/integracion` es prometedor: separa plan, ejecución en worktree, resolutores puros y puertas; se detiene ante conflictos manuales, no hace push ni fusiona a master. Sin embargo, `plan` ejecuta `git fetch`; la documentación debe reflejarlo.
+- La puerta PostgreSQL crea y elimina una base local llamada `integrar_cargador` con `DROP DATABASE ... WITH (FORCE)`. Tiene una restricción de host local, pero no se ejecutará hasta revisar la configuración local y confirmar que esa base es desechable.
+- `scripts/ci_local.sh` elimina worktrees temporales con `git worktree remove --force`; requiere revisión de sus rutas generadas y del hook antes de adoptarlo.
+
+**Decisión:** #481 continúa abierto y no mergeable (`dirty`). No se fusiona en bloque. Se preserva todo el historial y los artefactos; los 93 deltas se separan en unidades de backend, frontend, integración y QA. La próxima revisión técnica debe empezar por seguridad/entitlements, job_worker y el ciclo de vida de reservas presupuestarias, después por los resolutores y puertas de integración. No se cierra ni se declara absorbido.
