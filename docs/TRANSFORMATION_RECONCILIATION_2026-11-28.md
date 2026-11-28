@@ -761,10 +761,10 @@ La propiedad B.11 `ready_for_simulacro` y `DomainReadiness.ready` no se modifica
 | Elemento | Valor |
 |---|---|
 | Base master | ea3e11b59f472bb0e8842dd56ab1f740af5a4855 |
-| HEAD observado al redactar este corte | b7c6382364236d3a8241428d81824bf3c22d3534 |
+| HEAD previo a este corte | 39eebe10e23b55a78d5a859f2eb8025aa05aa9f8 |
 | PR vehículo | #488, OPEN + DRAFT, mergeable en Git, no fusionado/no desplegado |
-| Comparación contra master | 222 commits por delante, 0 por detrás |
-| Diff | 81 archivos; +3.581 / −252 |
+| Comparación contra master antes de este corte | 224 commits por delante, 0 por detrás |
+| Diff antes de este corte | 82 archivos; +3.633 / −252 |
 | Cola | 16 PRs abiertos siguen fuera del diff, pendientes de validación individual y curación de contenido |
 
 ### Trabajo agregado a esta rama desde el corte anterior
@@ -776,7 +776,7 @@ La propiedad B.11 `ready_for_simulacro` y `DomainReadiness.ready` no se modifica
 
 ### CI sobre el HEAD observado
 
-Run [46149739319](https://github.com/Neopram/whetzy/actions/runs/46149739319), asociado a b7c6382364236d3a8241428d81824bf3c22d3534, terminó en failure en cuatro jobs: backend, frontend, android, e2e. El API devuelve steps=null en los cuatro; la duración total fue aproximadamente tres segundos. En cortes anteriores el detalle expuso runner_id=0 y nombre de runner vacío. Esto apunta a un fallo previo a ejecutar comandos, no acredita fallo funcional de pytest/Vitest/build. No hay PASS verificable.
+Run [46150008032](https://github.com/Neopram/whetzy/actions/runs/46150008032), asociado a 39eebe10e23b55a78d5a859f2eb8025aa05aa9f8, terminó en failure en cuatro jobs: backend, frontend, android, e2e. El API devuelve steps=null en los cuatro; la duración total fue aproximadamente tres segundos. En cortes anteriores el detalle expuso runner_id=0 y nombre de runner vacío. Esto apunta a un fallo previo a ejecutar comandos, no acredita fallo funcional de pytest/Vitest/build. No hay PASS verificable.
 
 ### Puertas que siguen bloqueando aceptación
 
@@ -787,3 +787,8 @@ Run [46149739319](https://github.com/Neopram/whetzy/actions/runs/46149739319), a
 5. Completar auditoría integral de secretos/licencias, staging, backup/restore, performance/accesibilidad y revisión independiente antes de release.
 
 **Estado de olas:** W0 documental completada en la rama pero pendiente de sus guards ejecutados; W1 y W2 tienen cambios parciales con tests no ejecutados; W3–W6 parciales o por iniciar según su ledger; W7 release bloqueada. Ningún estado del ledger se fuerza a DONE. No se fusiona ni despliega.
+
+
+### Nota de cierre del corte §29
+
+El run 46150008032 devolvió los cuatro jobs con conclusión failure y steps=null; no se ejecutó ninguna suite. El problema de asignación de runner sigue sin resolverse. La PR sigue abierta como draft; se mantiene bloqueada la fusión y cualquier despliegue. Los números de la tabla son el snapshot anterior al propio commit de este apartado.
