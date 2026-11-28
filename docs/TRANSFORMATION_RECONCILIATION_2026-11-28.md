@@ -1083,3 +1083,85 @@ La aprobación de contenido sigue dependiendo de `PLAN_CONTENIDO.md` §3: fuente
 - **W7:** bloqueada por CI pre-runner, staging, backup/restore, performance, seguridad y aprobación del Owner.
 
 No se borra ni modifica ningún archivo de contenido del piloto, ningún resultado QA, ni se fusiona/cierra otro PR fuente en este corte.
+
+
+## 34. W6 — integridad transaccional del worker y límites de los handlers — 2026-11-28
+
+### 34.1 Corrección incorporada
+
+En el HEAD anterior a esta sección (`1fd5d0b31304df66c6a1315198f05ac7a96fb2d7`) se corrigió `backend/app/services/job_worker.py`:
+
+Antes, ante una excepción del handler, el worker asignaba `status="failed"` y confirmaba la sesión sin revertir las escrituras previas del handler. Si este había hecho `flush()` o modificado entidades y después fallaba, el commit del job podía confirmar también esos efectos parciales.
+
+Ahora, el camino de error:
+1. conserva el ID del job reclamado;
+2. ejecuta `await db.rollback()` para revertir los efectos no confirmados del handler;
+3. vuelve a cargar la fila previamente reclamada;
+4. la marca `failed`, registra el error y confirma únicamente ese estado.
+
+Si la fila desapareció durante el tratamiento del error, se registra el evento y se continúa. No se convierte un fallo en un éxito.
+
+### 34.2 Prueba de regresión añadida
+
+En `backend/tests/unit/test_job_worker_claim.py` se añadió `test_failed_handler_rolls_back_partial_database_side_effects`: un handler modifica y hace flush del nombre de un usuario, después lanza una excepción; la prueba exige que el nombre original siga en la base y que el job figure `failed` con el error original.
+
+La misma suite ya cubría que `send_email`, `export_csv` y `dkt_retrain` fallen honestamente como no implementados y **nunca se marquen `done`**. No se duplicó ese test ni se rellenaron stubs con respuestas ficticias.
+
+### 34.3 Por qué no se activan aún los tres handlers
+
+El árbol contiene servicios relacionados, pero no una integración de cola aprobada:
+
+| Handler placeholder | Código real ya existente | Por qué no se cablea todavía |
+|---|---|---|
+| `send_email` | `backend/app/services/email.py`: plantillas ES/EN, Resend/SMTP/log y envío síncrono despachado a hilo | No existe productor interno de jobs ni contrato versionado de destinatario/plantilla/consentimiento/dedupe/reintento. Los endpoints y bucles actuales llaman a las funciones de servicio directamente. No crear un remitente masivo genérico. |
+| `export_csv` | `backend/app/services/data_export.py` y `GET /api/v1/export/data`: exportación JSON RGPD, clasificación de tablas, exclusión de secretos y registro de solicitud | No hay contrato CSV, almacenamiento duradero, URL firmada, política de expiración ni limpieza de ficheros. La respuesta JSON actual no se reemplaza ni se simula con una ruta local efímera. |
+| `dkt_retrain` | `backend/app/ml/train_dkt.py`: CLI de entrenamiento, Torch opcional y checkpoints versionados; `registry.load()` carga modelo o fallback | No existe storage persistente compartido para checkpoints, presupuesto/aislamiento de cómputo, evaluación mínima para promover modelo, lineage ni aprobación del cambio de modelo. DKT sigue siendo offline; no entrenar automáticamente con datos reales de alumnos. |
+
+El barrido del código y el documento histórico `WHETZY_AUTOMATIONS_AND_JOBS.md` no identifican un productor interno de filas para `jobs`; el worker consume una cola que puede estar vacía. Los disparadores periódicos reales viven en `periodic_jobs_loop`, `referral_program_loop` y servicios directos. Por tanto, los placeholders quedan explícitos y fail-closed; la ausencia de jobs encolados no es una razón para inventar integraciones.
+
+**Puerta futura W6:** definir un contrato de job por tipo, productor explícito y autorizado, idempotency key, outbox, política de retries/dead-letter, límites de carga, auditoría y storage/lineage cuando corresponda; luego implementar y probar cada tipo por separado. Los payouts y operaciones financieras siguen requiriendo decisión Owner.
+
+### 34.4 Resultado de CI en el HEAD de esta oleada
+
+| Elemento | Valor |
+|---|---|
+| PR integrador antes de esta sección | #488, OPEN + DRAFT, mergeable; no fusionado ni desplegado |
+| HEAD | `1fd5d0b31304df66c6a1315198f05ac7a96fb2d7` |
+| Comparación contra master | 286 ahead, 0 behind |
+| Diff | 106 archivos; +4.642 / −457 |
+| PR #461 | cerrado sin merge tras verificar 24/24 paths absorbidos |
+| PR fuente abiertos restantes | 15 |
+| CI run | [46163449356, run #2268](https://github.com/Neopram/whetzy/actions/runs/46163449356) |
+
+Los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) terminaron con `failure`, pero todos muestran `runner_id=0`, `runner_name=""` y `steps=[]`, con duración de unos dos segundos. **Ningún comando se ejecutó.** No es PASS ni demuestra fallo funcional de pytest/Vitest/build/E2E/Android. Causa raíz de provisión del runner: UNKNOWN desde la evidencia accesible.
+
+### 34.5 Disposición de los lotes de contenido después del inventario de patches
+
+Se preservan como PR fuente, no como una sola operación de merge:
+- #450 Track26 Git/Git LFS; su nuevo registro git-lfs declara MIT.
+- #453 Track27 NoSQL/MongoDB.
+- #455 Track28 backend/cache/resiliencia y cambios a fixtures de referencias de ejecución.
+- #459 Track20 data engineering/Airflow/ingesta.
+- #462 Track23 Google Cloud; sus scripts bajo `scripts/content_qa/gcp_track23_wip/` son WIP. Su delta de `content/sources/index.json` propone `CC-BY` sin versión explícita y queda bloqueado hasta normalizar/probar procedencia, SPDX y atribución.
+- #463 Track22 Azure; el registro propuesto identifica MicrosoftDocs Azure Compute con CC-BY 4.0, pero el track completo aún requiere QA pedagógico.
+- #465 Track29 testing/QA.
+- #468 Track13 cybersecurity; sus scripts `scripts/content_qa/sec_track13_wip/` son herramientas WIP, no runtime.
+- #473 Track07 AI Engineering; los registros añadidos para Transformers/PEFT declaran Apache-2.0 y enlaces, sujetos a validación de fragmentos y preguntas.
+- #474 Track21 Data Science v2; sustituye #464, no integrar ambos por separado.
+- #475 Track16 Algorithms.
+- #476 Track30 Product Discovery/Agile: permanece bloqueado por la preocupación de proximidad a una fuente CC BY-SA señalada en §§31–33.
+- #485 npm y #486 Python: cambios de lock/dependencias pendientes de instalación limpia, auditoría de supply chain y suites.
+- #481: rama integradora antigua divergida; conservar para extraer deltas por archivo/feature, nunca mergear en bloque.
+
+Los cambios de métricas globales (`tracks.json`, `catalog.ts`, contadores en docs) se regeneran desde el catálogo consolidado después de aceptar tracks; no se copian desde ramas fuente. Los resultados del piloto y scripts WIP se mantienen como evidencia/QA, pero no se incorporan al runtime.
+
+### 34.6 Oleadas
+
+- **W0:** reconciliación e índices actualizados; guards sin ejecución real.
+- **W1:** controles compartidos y pruebas ampliadas escritas; NOT TESTED.
+- **W2:** readiness y UI #461 absorbida; NOT TESTED.
+- **W3:** auditoría de procedencia/PR iniciada; cero tracks de estos PR promovidos.
+- **W4:** UI toolkit y pruebas presentes en el integrador; NOT TESTED visual/E2E.
+- **W5:** tutor y límites de coste/privacidad aún sin validación de extremo a extremo.
+- **W6:** rollback de efectos parciales del worker implementado + prueba añadida; NOT TESTED. Handlers placeholder siguen deliberadamente fail-closed.
+- **W7:** bloqueada por CI pre-runner, staging, backup/restore, performance, seguridad y aprobación del Owner.
