@@ -319,7 +319,8 @@
       "term_en": "Decoding strategy",
       "definition_es": "Regla que decide cómo se elige el siguiente token a partir de las probabilidades que da el modelo en cada paso, por ejemplo búsqueda voraz, muestreo o beam search.",
       "definition_en": "The rule that decides how the next token is picked from the probabilities the model gives at each step, such as greedy search, sampling or beam search.",
-      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies"
+      "source": "Generation strategies — https://huggingface.co/docs/transformers/generation_strategies",
+      "skill_id": "sk070701"
     },
     {
       "id": "gl07_41",
@@ -327,7 +328,8 @@
       "term_en": "Chat template",
       "definition_es": "Plantilla Jinja asociada al tokenizador (o al procesador) que convierte una lista de mensajes con `role` y `content` en la secuencia de texto y marcas de control con la que se entrenó el modelo.",
       "definition_en": "A Jinja template attached to the tokenizer (or processor) that turns a list of messages with `role` and `content` into the text and control marks the model was trained on.",
-      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating"
+      "source": "Chat templates — https://huggingface.co/docs/transformers/chat_templating",
+      "skill_id": "sk070702"
     },
     {
       "id": "gl07_42",
@@ -335,7 +337,8 @@
       "term_en": "KV cache",
       "definition_es": "Almacén de las claves y valores de atención de los tokens ya procesados, por capa y cabeza, que se reutiliza en cada paso de generación para no recalcularlos. Acelera la inferencia a costa de memoria que crece con el contexto.",
       "definition_en": "A store of the attention keys and values of already processed tokens, per layer and head, reused at every generation step so they are not recomputed. It speeds up inference at the cost of memory that grows with context.",
-      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization"
+      "source": "Optimizing LLMs for Speed and Memory — https://huggingface.co/docs/transformers/llm_tutorial_optimization",
+      "skill_id": "sk070703"
     },
     {
       "id": "gl07_43",
@@ -343,7 +346,8 @@
       "term_en": "Affine quantization",
       "definition_es": "Mapeo de valores de alta precisión a enteros mediante una escala y un punto cero, que estira el rango entero sobre el mínimo y el máximo del tensor. Al descuantizar se recupera solo una aproximación del valor original.",
       "definition_en": "A mapping from high-precision values to integers using a scale and a zero point, stretching the integer range over the tensor's minimum and maximum. Dequantizing recovers only an approximation of the original value.",
-      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide"
+      "source": "Quantization concepts — https://huggingface.co/docs/transformers/quantization/concept_guide",
+      "skill_id": "sk070704"
     },
     {
       "id": "gl07_44",
@@ -351,7 +355,8 @@
       "term_en": "Low-rank adapter",
       "definition_es": "Par de matrices pequeñas A y B cuyo producto representa la actualización de una matriz de pesos congelada. Solo estas matrices se entrenan, lo que reduce mucho los parámetros ajustables.",
       "definition_en": "A pair of small matrices A and B whose product stands for the update to a frozen weight matrix. Only these matrices are trained, which cuts the tunable parameters sharply.",
-      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora"
+      "source": "LoRA — https://huggingface.co/docs/peft/package_reference/lora",
+      "skill_id": "sk070801"
     },
     {
       "id": "gl07_45",
@@ -359,7 +364,8 @@
       "term_en": "Soft prompt",
       "definition_es": "Conjunto de vectores de tokens virtuales, unidos a los embeddings de entrada, que se optimiza para una tarea mientras el modelo permanece congelado. No equivale a palabras reales, por lo que una persona no puede leerlo.",
       "definition_en": "A set of trainable virtual-token vectors joined to the input embeddings and optimized for a task while the model stays frozen. It matches no real words, so a person cannot read it.",
-      "source": "Parameter efficient fine-tuning methods — https://huggingface.co/docs/peft/methods/overview"
+      "source": "Parameter efficient fine-tuning methods — https://huggingface.co/docs/peft/methods/overview",
+      "skill_id": "sk070802"
     },
     {
       "id": "gl07_46",
@@ -367,7 +373,8 @@
       "term_en": "Model merging",
       "definition_es": "Técnica que combina varios modelos o adaptadores ya entrenados en uno solo, reuniendo sus capacidades sin entrenamiento adicional. Métodos como TIES y DARE reducen parámetros redundantes o en conflicto.",
       "definition_en": "A technique that combines several already trained models or adapters into one, gathering their abilities without extra training. Methods such as TIES and DARE cut redundant or conflicting parameters.",
-      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging"
+      "source": "Model merging — https://huggingface.co/docs/peft/developer_guides/model_merging",
+      "skill_id": "sk070803"
     }
   ]
 }
