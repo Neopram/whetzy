@@ -589,6 +589,8 @@ La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integra
 
 ## 22. Corte de verificación del CI — 2026-11-28, head `00149745`
 
+> **Nota de vigencia:** este corte describe un SHA anterior. El inventario actualizado de PRs, head y CI se registra en §23; si hay diferencias, prevalece §23.
+
 En el corte realizado sobre el head `001497453658126672369268c9ddeee5c9bdccab`, el workflow asociado es el run `46144650642` ([GitHub Actions](https://github.com/Neopram/whetzy/actions/runs/46144650642)).
 
 El API devuelve cuatro jobs completados con conclusión `failure`: `backend`, `frontend`, `e2e` y `android`. Cada job devuelve `steps=[]`, sin pasos ni evidencia de que se haya asignado runner. Esto no es un resultado funcional rojo y tampoco es un PASS: los comandos no se ejecutaron. No existe base para asignar resultado a Alembic, Ruff, mypy, pytest, Vitest, build, Playwright/E2E ni Android.
@@ -596,3 +598,91 @@ El API devuelve cuatro jobs completados con conclusión `failure`: `backend`, `f
 El job backend incluía PostgreSQL 16, variables `TEST_SHARED_CONTROLS_DATABASE_URL` y `WHETZY_TEST_POSTGRES_URL`, el gate `alembic upgrade head` y las puertas W0 de documentación/ledger/licencias antes de la suite. Estaban configuradas, pero ninguna quedó ejecutada en el run observado. La prueba concurrente de rate-limit ahora captura un timestamp común para eliminar la condición de carrera del propio test al cruzar el límite de minuto; este ajuste también está escrito, no ejecutado.
 
 **Interpretación:** bloqueo pre-ejecución de CI. Causa exacta de asignación de runner no determinada; no hay evidencia funcional para clasificar el código. PR #488 permanece OPEN + DRAFT, no fusionado ni desplegado. `master` no cambió. No se han leído ni modificado variables de Railway/Cloudflare, no se ha aplicado migración en producción y no se ha tocado WI.
+
+
+## 23. Snapshot actualizado de integración y CI — 2026-11-28, 14:53 (Europe/Athens)
+
+> **Este apartado supersede la fotografía de cola de §21 y el corte de CI de §22 para el estado actual.** Los apartados anteriores se conservan como historia de decisiones y auditoría; no deben usarse como lista actual de PRs.
+
+### SHA de referencia
+
+| Elemento | Valor comprobado |
+|---|---|
+| Base de integración | `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| PR integrador | [#488](https://github.com/Neopram/whetzy/pull/488), rama `feat/whetzy-reconciled-transform-2026-11-28` |
+| HEAD del PR integrador | `ef7c0020e38d5327d96842846eeaba04fb6191ba` |
+| Comparación contra master | 165 commits por delante, 0 por detrás |
+| Diff del PR #488 | 56 archivos; +3.088 / −192 |
+| Estado | OPEN, DRAFT, mergeable en Git; no fusionado ni desplegado |
+
+La condición `mergeable=true` solo indica que GitHub no detecta un conflicto de merge en ese instante. No certifica pruebas, licencia, seguridad, corrección funcional ni readiness de producción.
+
+### Cola actual observada
+
+Se observaron 17 PRs abiertos. Los 16 que no están integrados en el diff de #488 quedan clasificados así:
+
+| PR | Destino actual | Archivos / cambios observados | Evaluación y disposición |
+|---|---|---:|---|
+| #488 | `master` | 56; +3.088 / −192 | Único vehículo integrador. Mantener draft hasta que todas las puertas reales estén verdes. |
+| #486 | `master` | 1; +7 / −7 | Dependencias Python. Retener hasta pip-audit, backend completo, migraciones y smoke de auth/ORM. |
+| #485 | `master` | 2; +138 / −131 | Dependencias npm/Capacitor. Retener hasta npm audit, typecheck, lint, Vitest, build y pruebas Android/iOS. |
+| #481 | `master` | 178; +18.607 / −453 | Integración histórica divergida y no mergeable. Incluye cambios repetidos de tracks 07/16/21 y numerosos artefactos de QA. No importar en bloque. |
+| #476 | `master` | 21; +3.360 / −14 | Track30. Sigue no mergeable y bloqueado por procedencia/licencia y revisión de similitud documentadas en §4. |
+| #475 | `master` | 47; +6.397 / −10 | Track16. No mergeable; se solapa con el lote histórico de #481. Revisar una sola versión del catálogo y conservar IDs solo tras QA. |
+| #473 | `master` | 17; +1.840 / −15 | Track07. No mergeable; solapamiento con #481 y con los mismos registros compartidos del catálogo. |
+| #474 | `master` | 31; +3.824 / −10 | Track21 v2. No mergeable; reemplaza la variante anterior de #464. Comparar contra la copia de Track21 incluida en #481 y preferir una sola fuente después de validar. |
+| #463 | `claude/youthful-allen-i8k7zb-integracion` | 22; +3.371 / −15 | Track22 Azure. GitHub lo marca mergeable respecto a esa rama intermedia, no respecto al `master` final. |
+| #468 | `claude/youthful-allen-i8k7zb-integracion` | 30; +3.627 / −15 | Track13 Cybersecurity. Misma rama intermedia; contiene scripts WIP de QA que requieren inspección antes de incluirlos. |
+| #465 | `claude/youthful-allen-i8k7zb-integracion` | 22; +3.147 / −14 | Track29 QA. Depende de la rama intermedia; verificar contenido y referencias. |
+| #462 | `claude/youthful-allen-i8k7zb-integracion` | 30; +3.544 / −15 | Track23 GCP. Contiene scripts WIP de QA; revisar secretos, procedencia y necesidad antes de incluir. |
+| #459 | `claude/youthful-allen-i8k7zb-integracion` | 32; +3.841 / −11 | Track20 Data Engineering. Depende de la rama intermedia; revisar ejecución SQL y fixtures. |
+| #453 | `claude/youthful-allen-i8k7zb-integracion` | 21; +3.111 / −15 | Track27 NoSQL. Depende de la rama intermedia y toca registros compartidos del catálogo. |
+| #455 | `claude/youthful-allen-i8k7zb-integracion` | 23; +3.154 / −14 | Track28 Backend. Depende de la rama intermedia; revisar ejemplos ejecutables y fixtures. |
+| #450 | `claude/youthful-allen-i8k7zb-integracion` | 23; +3.354 / −14 | Track26 Git. Depende de la rama intermedia y modifica catálogo, glosario, lecciones y preguntas. |
+| #461 | `claude/youthful-allen-i8k7zb-integracion` | 24; +1.816 / −1 | Componentes UI y gráficos. Mergeable respecto a la rama intermedia, no aceptado en master; exige revisión de accesibilidad, responsive y regresión visual. |
+
+**Lectura de mergeabilidad:** #485 y #486 apuntan directamente a master y GitHub los marca mergeable; #481, #473, #474, #475 y #476 apuntan a master pero no son mergeables; #450/#453/#455/#459/#461/#462/#463/#465/#468 apuntan a la rama intermedia. El estado mergeable de estos últimos no permite fusionarlos a master ni trasladarlos sin reconciliar su ancestro.
+
+### Solapamientos y residuos mezclados con cambios de producto
+
+1. **Catálogo común:** los PR de contenido modifican `content/curriculum/tracks.json`, `frontend/src/lib/catalog.ts`, glosario, lecciones, preguntas y, en varios casos, `docs/ARCHITECTURE.md`, `docs/AUTONOMOUS_STATE.md` y `docs/CATALOGO_MAESTRO.md`. No se deben fusionar como ramas completas; hay que producir un único delta ordenado para cada archivo compartido.
+2. **Tracks duplicados:** #481 contiene versiones de Track07, Track16 y Track21 que también aparecen en #473, #475 y #474. Para Track21, #474 declara reemplazar #464; la variante de #481 no debe prevalecer automáticamente.
+3. **Artefactos de QA:** #481 contiene resultados `out/*.json` del piloto de lecciones; #462 y #468 contienen carpetas `*_wip`. Deben inspeccionarse y clasificarse como evidencia histórica, harness reproducible o basura; no deben copiarse a runtime por patrón ni eliminarse antes de preservar evidencia relevante.
+4. **UI:** #461 es un paquete visual distinto. No se incorpora junto al contenido hasta verificar que no rompe tokens, accesibilidad, responsive ni el diseño ya aceptado.
+5. **Dependencias:** #485 y #486 se revisan como un bloque de supply chain, con instalación limpia y suites completas. El éxito de una vista previa de Pages no valida el backend ni las dependencias.
+
+### CI sobre el head vigente de #488
+
+El workflow asociado al SHA `ef7c0020e38d5327d96842846eeaba04fb6191ba` es el run [46144725276](https://github.com/Neopram/whetzy/actions/runs/46144725276). GitHub informa cuatro jobs completados con conclusión `failure` (`backend`, `frontend`, `e2e`, `android`), pero el detalle de jobs devuelve `steps=null` y no ofrece logs de comandos. Por tanto:
+
+- no hay evidencia de que pytest, Vitest, TypeScript, lint, build, E2E, Android ni migraciones hayan comenzado;
+- no se debe registrar PASS ni fallo funcional de esas suites;
+- el estado se clasifica como **CI sin evidencia ejecutable / bloqueo pre-runner**, con causa raíz de asignación aún no determinada.
+
+No se puede validar W0/W1–W6 sobre ese run. El nuevo push deberá generar un run utilizable o se deberá resolver el acceso/disponibilidad del runner antes de continuar con la aceptación.
+
+## 24. Mapa maestro: series históricas → oleadas W0–W7
+
+Las series e IDs históricos se conservan. Esta tabla solo agrupa sus dependencias en un orden ejecutable; **no cambia estados del ledger, no crea DONE y no reemplaza ADRs ni decisiones del Owner**.
+
+| Oleada | Series/ítems existentes que ordena | Resultado para Whetzy |
+|---|---|---|
+| **W0 · Verdad y consolidación** | Serie 41 (documentación); guards `check_docs.py` y `ledger.py check`; inventario, PR map y discrepancias de los planes | Un solo mapa de ejecución, índices coherentes, estados derivados del ledger y una cola de integración sin referencias obsoletas. |
+| **W1 · Integridad y seguridad de plataforma** | 55.1–55.4; 42.13; bloqueos de auth, sesiones y admin relacionados con 30/39; 50.3 cuando afecte permisos/visibilidad de proyectos | Estados de cuenta, sesiones/2FA, acciones admin auditadas, pagos con idempotencia, controles multi-worker y autorización consistente. |
+| **W2 · Motor académico y evidencia** | 42.1, 42.7, 42.8; 43.6; 49.4 cuando dependa del estado del alumno; 51.4; 52.6; 55.11–55.14 | BKT/FSRS/Elo/placement verificables, calibración solo con muestras válidas, prerrequisitos, progreso persistente y perfil de evidencia que distingue observación de estimación. |
+| **W3 · Contenido y evaluación** | Serie 37.6; 40.10; 55.12–55.13 y 55.16; PRs de tracks de §23 | Catálogo coherente, contenido fiel a fuentes y licencias permitidas, ejercicios ejecutables cuando corresponda, ES/EN completos y evaluación pedagógica adversaria. |
+| **W4 · Experiencia integral del alumno** | 40.2–40.4; 49.4; 50.2, 50.3, 50.5, 50.6; 52.2, 52.4–52.7; 53.9–53.18 | Landing, onboarding, Hoy, rutas, lección, quiz, simulacro/examen, progreso, perfil, catálogo, social y diseño adaptativo accesible en móvil/escritorio. |
+| **W5 · Tutor y ayuda contextual** | 40.5–40.6; 50.4; partes pedagógicas de 55.9/55.15 | Tutor con contexto verificable, acciones dentro de esquema, privacidad, cuota/coste/latencia medibles y experiencia ES/EN; Pro Max conserva tutor ilimitado según la decisión comercial. |
+| **W6 · Operación, métricas y economía** | 54.1–54.6; 55.5–55.10; 40.7–40.9; partes de 50.6 | Command Center alimentado por métricas definidas y eventos, alertas, coste tutor, referidos/economía y comunidad/grupos solo con evidencia y decisiones pendientes resueltas. |
+| **W7 · Release, rendimiento y expansión controlada** | 42.3, 42.10; 40.11–40.13; 55.17; gates de seguridad, accesibilidad, performance, backup/restore y post-deploy | Release reproducible, runtime browser-only, Android/iOS probados, medición frente a competidores con datos demostrables y contratos futuros sin construir productos no autorizados. |
+
+### Interpretación y límites del mapa
+
+- Los ítems pueden cruzar oleadas cuando una función depende de otra; la aceptación de una oleada no implica que todos sus ítems queden DONE.
+- 40.13 es la puerta de comparación competitiva: cualquier «mejor que» requiere evidencia ejecutable o fuente pública fechada, nunca copy de marketing no probado.
+- 54.3–54.6 están HUMAN-BLOCKED en el ledger por falta de fuentes/decisiones; esta tabla no las desbloquea.
+- 55.3, 55.8, 55.10, 55.13, 55.15 y 55.16 mantienen sus dependencias y decisiones Owner; no se sustituyen por implementación técnica unilateral.
+- El cierre de W7 exige CI ejecutada en SHA final, revisión independiente, staging y pruebas de recuperación; mergeable, previews y tests escritos no son release gates.
+- Los estados actuales siguen viviendo en `docs/AUTONOMOUS_STATE.md`; el detalle histórico en `docs/STATUS.md` no se reescribe hacia atrás.
+
+**Siguiente orden:** cerrar W0 con ejecución real de guards y revisar el runner; después avanzar por W1/W2/W3 en bloques pequeños sobre #488, sin arrastrar PRs de contenido ni dependencias hasta su validación.
