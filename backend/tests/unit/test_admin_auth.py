@@ -17,6 +17,7 @@ import pytest
 from fastapi import Depends, FastAPI, Header, Request
 from httpx import ASGITransport, AsyncClient
 
+from app.core import admin_auth
 from app.core.admin_auth import _seen_nonces, verify_signed_admin_request
 from app.core.admin_signing import sign_request
 from tests.admin_signer import AdminSigner
@@ -196,3 +197,56 @@ async def test_the_script_signs_what_the_server_verifies(_set_admin_key):
     async with _client() as c:
         r = await c.post("/protected?x=1", content=raw, headers=headers)
     assert r.status_code == 200
+
+
+class _SharedNonceStore:
+    def __init__(self) -> None:
+        self.values: set[str] = set()
+        self.calls: list[tuple[str, bool, int]] = []
+
+    async def set(self, key: str, value: str, *, nx: bool, ex: int):
+        self.calls.append((key, nx, ex))
+        if nx and key in self.values:
+            return None
+        self.values.add(key)
+        return True
+
+
+@pytest.mark.asyncio
+async def test_production_nonce_is_claimed_atomically_in_shared_redis(monkeypatch):
+    """Dos workers simulados comparten el mismo SET NX y solo uno acepta el nonce."""
+    store = _SharedNonceStore()
+    monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(admin_auth, "get_shared_redis", lambda: store)
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0001")
+
+    async with _client() as c:
+        first = await c.get("/protected", headers=headers)
+        second = await c.get("/protected", headers=headers)
+
+    assert first.status_code == 200
+    assert second.status_code == 401
+    assert store.calls == [
+        ("whetzy:admin:nonce:shared-nonce-0001", True, 600),
+        ("whetzy:admin:nonce:shared-nonce-0001", True, 600),
+    ]
+
+
+@pytest.mark.asyncio
+async def test_production_admin_auth_fails_closed_when_redis_is_unavailable(monkeypatch):
+    class _Unavailable:
+        async def set(self, *args, **kwargs):
+            raise OSError("redis unavailable")
+
+    monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(admin_auth, "get_shared_redis", lambda: _Unavailable())
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0002")
+
+    async with _client() as c:
+        response = await c.get("/protected", headers=headers)
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Admin replay protection unavailable"
+    assert "shared-nonce-0002" not in _seen_nonces
