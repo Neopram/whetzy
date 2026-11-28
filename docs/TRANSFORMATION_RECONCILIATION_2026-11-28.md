@@ -714,13 +714,13 @@ En `backend/tests/test_auth_hardening.py` se añadieron tres pruebas:
 
 | Elemento | Valor |
 |---|---|
-| HEAD actual de la rama #488 | `3a4001ac510b15fc4efd10d6ed5d2517f4f3a4da` |
+| HEAD de referencia antes de añadir este corte | `3a4001ac510b15fc4efd10d6ed5d2517f4f3a4da` (el HEAD posterior queda registrado en los metadatos de #488) |
 | Base `master` | `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
-| Comparación | 174 commits por delante, 0 por detrás |
-| Diff actual | 56 archivos; +3.275 / −192 |
+| Comparación en ese corte | 174 commits por delante, 0 por detrás |
+| Diff en ese corte | 56 archivos; +3.275 / −192 |
 | Cambios recientes | §23–§26 de esta reconciliación, avisos de vigencia en índices/planes, 3 pruebas nuevas de bloqueo de cuenta y corrección de S-6 |
 | Estado | OPEN, DRAFT, mergeable en Git; no fusionado ni desplegado |
 
-El último run consultado con evidencia de jobs sigue siendo `46147338579`, asociado al commit `03415931a29760ccc44796685645e83ddecf3656`, anterior a las tres pruebas S-6 y a su documentación. Se reintentaron sus jobs fallidos una vez; el último intento vuelve a mostrar los cuatro jobs con conclusión `failure` y `steps=[]`. No hubo comandos ejecutados ni logs funcionales recuperables. La consulta de runs para el HEAD actual no devolvió un run asociado verificable.
+El run asociado al HEAD de referencia de esta sección es `46147711356`, sobre `0d948d038a4f450e49f6a5819105756018914ca6`. Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) terminan con `failure` y `steps=null`; no hubo comandos ejecutados ni logs funcionales recuperables. En este corte, el HEAD siguiente aún no tiene resultado CI verificable.
 
 **Consecuencia:** la nueva cobertura S-6 está escrita pero no ejecutada; W0 y W1 siguen sin aceptación. El diff continúa limpio respecto de `master` (0 commits detrás), pero la ausencia de CI funcional impide solicitar fusión, desplegar o cerrar cualquier oleada.
