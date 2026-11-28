@@ -166,7 +166,7 @@ Tiene que existir `dist/landing/index.html` con `data-lcp="hero"`. Un `node_modu
 
 ## LLM: techo diario y respaldo (39.11, 39.12)
 
-- `LLM_DAILY_CALL_LIMIT` (por defecto 2000): llamadas al LLM por día UTC **y por proceso** (Railway corre 2 workers de gunicorn y no hay Redis: el techo real es el doble). Al superarlo el tutor responde con el contexto de la pregunta y el log dice `llm_daily_budget_exhausted`. `0` = sin techo.
+- `LLM_DAILY_CALL_LIMIT` (por defecto 2000): en staging/production limita llamadas al LLM por día UTC **de forma global por entorno**, con contador atómico en PostgreSQL compartido entre workers y réplicas. Si PostgreSQL no responde, se rechaza la llamada primaria y el tutor devuelve el fallback contextual; no degrada a contadores por proceso. En development/test el contador es por instancia para mantener las suites aisladas. `0` = sin techo. Esta implementación está en PR #489 (draft) y no estará activa hasta que se pruebe, fusione y despliegue.
 - `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL`: proveedor compatible con OpenAI que entra si Groq da timeout, error de red, 5xx o 429. Vacíos = sin respaldo; entonces se responde con el contexto. Un 4xx distinto de 429 (clave mala, petición mal formada) **no** se esconde.
 - El campo `provider` de `POST /tutor/explain` dice quién respondió: `groq`, `fallback-llm` o `fallback` (contexto).
 
