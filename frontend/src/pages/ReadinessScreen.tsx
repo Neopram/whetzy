@@ -161,7 +161,7 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             {/* ADR-80: la marca de evidencia y, en la palanca, su etiqueta. */}
             {((d.answers ?? 0) > 0 || lever?.domain_id === d.domain_id) && (
               <div className={styles.domainMarks}>
-                {(d.answers ?? 0) > 0 && <EvidenceMarks attempts={d.answers ?? 0} correct={d.correct ?? 0} band={bandForDomain(d)} />}
+                {(d.answers ?? 0) > 0 && <EvidenceMarks attempts={d.answers ?? 0} correct={d.correct ?? 0} practice={d.practice_answers ?? 0} band={bandForDomain(d)} />}
                 {lever?.domain_id === d.domain_id && <span className={styles.leverTag} data-testid="lever-tag">{t('readiness.leverTag')}</span>}
               </div>
             )}
