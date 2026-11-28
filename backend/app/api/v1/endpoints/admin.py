@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.db import get_db
+from app.core.prices import PRICES
 from app.core.security import (
     LOCKOUT_MIN_FAILURES,
     LOCKOUT_WINDOW_MINUTES,
@@ -30,6 +31,7 @@ from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
 from app.services import account_lifecycle, admin_log
+from app.services.metric_registry import ADMIN_KPI_REGISTRY
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -604,11 +606,14 @@ def _real_users() -> Any:
 
 
 def _price_for(tier: str | None) -> float:
-    return {
-        "plus": settings.PLAN_PRICE_PLUS_USD,
-        "pro": settings.PLAN_PRICE_PRO_USD,
-        "creator": settings.PLAN_PRICE_CREATOR_USD,
-    }.get(tier or "", 0.0)
+    """Resolve legacy subscription-tier IDs through the canonical ADR-41 price map."""
+    price_key = {
+        "plus": "pro",
+        "pro": "pro_max",
+        "creator": "creator",
+    }.get(tier or "")
+    price = PRICES.get(price_key) if price_key else None
+    return float(price) if price is not None else 0.0
 
 
 def _segment_filter(query: Any, segment: str) -> Any:
@@ -1267,13 +1272,13 @@ async def get_kpi_dashboard(
         return None if total == 0 else v
 
     kpis = {
-        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users WHERE role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["registered"]},
-        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["paying"]},
-        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
-        "retention_d30": {"value": d30, "query": "users created>=30d ago with session in last 7d / total eligible", "objectives": _KPI_OBJECTIVES["retention_d30"]},
-        "nps":           {"value": None, "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
-        "k_factor":      {"value": k_factor, "query": "completed_referrals / total_users", "objectives": _KPI_OBJECTIVES["k_factor"]},
-        "referral_pct":  {"value": referral_pct, "query": "completed_referrals / total_users * 100", "objectives": _KPI_OBJECTIVES["referral_pct"]},
+        "registered":    {"value": _val_or_none(total), "query": ADMIN_KPI_REGISTRY["registered"].formula, "objectives": _KPI_OBJECTIVES["registered"]},
+        "paying":        {"value": _val_or_none(paying), "query": ADMIN_KPI_REGISTRY["paying"].formula, "objectives": _KPI_OBJECTIVES["paying"]},
+        "mrr_usd":       {"value": _val_or_none(mrr), "query": ADMIN_KPI_REGISTRY["mrr_usd"].formula, "objectives": _KPI_OBJECTIVES["mrr_usd"]},
+        "retention_d30": {"value": d30, "query": ADMIN_KPI_REGISTRY["retention_d30"].formula, "objectives": _KPI_OBJECTIVES["retention_d30"]},
+        "nps":           {"value": None, "query": ADMIN_KPI_REGISTRY["nps"].formula, "objectives": _KPI_OBJECTIVES["nps"]},
+        "k_factor":      {"value": k_factor, "query": ADMIN_KPI_REGISTRY["k_factor"].formula, "objectives": _KPI_OBJECTIVES["k_factor"]},
+        "referral_pct":  {"value": referral_pct, "query": ADMIN_KPI_REGISTRY["referral_pct"].formula, "objectives": _KPI_OBJECTIVES["referral_pct"]},
     }
 
     return {"segment": segment, "generated_at": now.isoformat(), "kpis": kpis}
