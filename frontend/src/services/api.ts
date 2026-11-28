@@ -979,12 +979,18 @@ export interface UserBadgeWithDetail {
 /** Ola 2: «¿Por qué?», «¿Cómo?» y «A fondo» (este, solo Pro Max). */
 export type TutorMode = 'why' | 'how' | 'deep';
 
+export interface TutorSource {
+  source: string;
+  kind: 'question' | 'glossary';
+}
+
 export interface ExplainResponse {
   explanation: string;
   provider: string;
   grounded: boolean;
   times_missed: number;
   mode?: TutorMode;
+  sources?: TutorSource[];
 }
 
 export const tutor = {
