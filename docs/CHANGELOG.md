@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-28 (auditoría de catálogo y glosario por skill)
+
+**ES**
+- El glosario admite una asociación opcional `skill_id`; la migración es compatible con los términos históricos por track (`skill_id = NULL`).
+- El loader valida que la skill exista y pertenezca al mismo track; el API y el cliente exponen la asociación sin romper términos legacy.
+- `scripts/audit_catalog_skill_coverage.py` mide preguntas bilingües, lecciones y mapping de glosario por skill; `--require-skill-glossary` activa el gate estricto cuando todos los tracks estén migrados.
+- Se añadieron asociaciones revisadas en 12 tracks y se corrigieron duplicados/definiciones de glosario; el informe de reconciliación registra el mapping parcial y los gates pendientes.
+- La migración y las suites todavía no se han ejecutado porque GitHub Actions falla antes de asignar runner. No es un PASS ni un fallo funcional.
+
+**EN**
+- Glossary terms now support an optional `skill_id`; historical track-wide entries remain compatible with `skill_id = NULL`.
+- The loader validates that a mapped skill exists and belongs to the same track; API and frontend expose the optional association.
+- The per-skill catalog auditor measures bilingual questions, lessons, and glossary mappings. Strict enforcement is available once every track has been mapped.
+- Selected glossary definitions and duplicate entries were corrected; remaining partial mappings and QA gates are documented.
+- Migration and suites have not run because GitHub Actions fails before runner assignment. No PASS is claimed.
+
+---
+
 ## [Unreleased] — 2026-11-08 (caja de herramientas para integrar PR en uno solo; la app no cambia)
 
 **ES**
@@ -30,6 +48,8 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `puertas` añade «cargador real contra Postgres»: crea una base desechable en el Postgres local de
   `INTEGRAR_PG_URL`, corre `alembic upgrade head` y `content_loader`, y se niega con cualquier host que no sea local.
   Es la puerta que habría parado el despliegue roto de #460.
+
+**Estado de entrega al 2026-11-28:** los scripts `scripts/integracion/` y su suite de tests están actualmente en el PR draft #481, no en master. Este bloque describe esa herramienta propuesta; no debe interpretarse como capacidad ya entregada en producción.
 
 **EN**
 
