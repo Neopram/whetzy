@@ -431,3 +431,66 @@ async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(mon
     assert {r.outcome for r in llm_calls} == {"error", "budget_exhausted"}
     assert all("SECRETO" not in str(v) for rec in llm_calls for v in dataclasses.astuple(rec))
     assert "SECRETO" not in caplog.text
+
+
+
+class _SharedDailyBudget:
+    def __init__(self) -> None:
+        self.values: dict[tuple[str, object], int] = {}
+
+    async def take(self, environment: str, utc_date, limit: int) -> bool:
+        key = (environment, utc_date)
+        current = self.values.get(key, 0)
+        if current >= limit:
+            return False
+        self.values[key] = current + 1
+        return True
+
+
+async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(monkeypatch, llm_calls):
+    """Dos instancias representan dos workers y comparten el mismo presupuesto diario."""
+    from datetime import UTC, datetime
+
+    import app.services.ai.provider as provider_module
+
+    store = _SharedDailyBudget()
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(provider_module, "take_daily_llm_budget", store.take)
+    calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
+    first = _guarded(limit=1)
+    second = _guarded(limit=1)
+
+    _, provider1, _ = await first.complete_named("s", "u")
+    _, provider2, _ = await second.complete_named("s", "u")
+    await telemetry.flush()
+
+    assert provider1 == "groq"
+    assert provider2 == NullProvider.name
+    assert len(calls) == 1
+    key, count = next(iter(store.values.items()))
+    assert key == ("production", datetime.now(UTC).date())
+    assert count == 1  # los rechazos no inflan el contador de llamadas permitidas
+
+
+async def test_si_postgres_no_responde_el_presupuesto_llm_falla_cerrado(monkeypatch, llm_calls):
+    import app.services.ai.provider as provider_module
+
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
+
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(provider_module, "take_daily_llm_budget", unavailable)
+    calls = _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
+
+    _, used_provider, _ = await _guarded(limit=1).complete_named("s", "u")
+    await telemetry.flush()
+
+    assert used_provider == NullProvider.name
+    assert calls == []
+    assert len(llm_calls) == 1
+    assert llm_calls[0].outcome == "budget_exhausted"
+
+
+def test_negative_daily_llm_limit_is_rejected() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        _guarded(limit=-1)
