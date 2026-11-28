@@ -117,7 +117,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
     const row = within(section).getByRole('listitem');
     expect(row).toHaveAttribute('data-band', 'insufficient');
     expect(within(row).getByRole('img', {
-      name: '20 respuestas · 19 aciertos · 7 más y recibe banda',
+      name: '20 respuestas · 19 aciertos · 7 respuestas de práctica más para obtener banda',
     })).toBeInTheDocument();
   });
 
