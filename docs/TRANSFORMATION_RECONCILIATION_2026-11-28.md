@@ -565,12 +565,21 @@ El workflow CI del commit consultado (`8567f3565dea89e2b5046c8dd063827d9332e061`
 |---|---|
 | W0 | DOCUMENTACIÓN RECONCILIADA ESTÁTICAMENTE; gates aún sin ejecución verificable. |
 | W1 | IMPLEMENTACIÓN PARCIAL ESCRITA SOBRE POSTGRESQL; tests unitarios y concurrentes escritos; NOT TESTED / NOT ACCEPTED / NOT DEPLOYED. Pendiente runner real, ejecución completa, migración Postgres, dos procesos Gunicorn, auditoría de seguridad y medición de latencia/impacto de los upserts. |
-| W2 | NO INICIADA COMO OLEADA; Metric Registry/Command Center y lineage/versionado requieren reconciliación de definiciones y datos. |
+| W2 | PARCIAL — primera slice de Metric Registry | `metric_registry.py` define siete KPIs actuales; `admin.py` consume las fórmulas registradas y precio canónico; `test_metric_registry.py` cubre contrato, campos y decisiones Owner pendientes. Falta lineage/versionado, migrar el resto de métricas/panel, validar fórmulas con datos reales anonimizados y resolver ADR-55.3. |
 | W3 | PARCIAL; validaciones defensivas FSRS/BKT/IRT y tests escritos, no ejecutados. |
 | W4 | PARCIAL; política de licencias mejorada, lotes en cuarentena y Content Studio bloqueado por decisiones existentes. |
 | W5 | PARCIAL; tests directos Stats/TrackExam escritos, Vitest/E2E aún sin ejecución verificable. |
 | W6 | PARCIAL; presupuesto global ahora Postgres, pero handlers de jobs genéricos siguen sin implementar y faltan observabilidad/alertas/economía. |
 | W7 | BLOQUEADA; CI ejecutable, staging, backup/restore medidos, performance, seguridad, smoke y autorización de release pendientes. |
+
+
+### W2 — Primera slice del registro de métricas
+
+La rama ya incluye `backend/app/services/metric_registry.py` y `backend/tests/unit/test_metric_registry.py` como primera slice del registro de KPIs del panel Owner. El registro es inmutable, tipa fuente, unidad, fórmula, ventana, población, semántica de `null`, limitaciones y decisiones Owner necesarias. El endpoint del panel reutiliza sus fórmulas y el cálculo de MRR consulta `core.prices.PRICES` en lugar de duplicar importes legacy.
+
+La cobertura nueva verifica el contrato actual de siete KPIs, la inmutabilidad conceptual del registro vía dataclass/mapa, la declaración explícita de las poblaciones pendientes y el mapeo legacy de niveles a precios canónicos. No demuestra todavía que cada fórmula coincide con un libro contable ni que la población esté aprobada. Retención D30 y referidos conservan la marca `owner_decision_required=True`; NPS permanece `null` porque no hay encuesta/modelo. No se debe mostrar ningún KPI como métrica de negocio validada hasta conciliar ADR-55.3 y contrastar las consultas con fuentes de datos.
+
+**Estado W2:** PARCIAL / NOT TESTED. Faltan lineage/versionado, catálogo completo, definición del Metric Registry para todos los endpoints, lectura del Command Center, auditoría de cambios y pruebas de integración sobre datos sintéticos/anónimos y casos límite.
 
 **No se ha fusionado a `master`, desplegado ni alterado infraestructura.** El estado del valor real de `REDIS_URL` en Railway no se ha consultado. El PR se mantiene en draft. Ninguna oleada está ACCEPTED.
 
