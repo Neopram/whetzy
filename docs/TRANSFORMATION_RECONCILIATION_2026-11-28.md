@@ -1238,3 +1238,68 @@ HEAD donde se añadió: `4a6d97b1e480ea1cf2133b404a12e81135032107`. **NOT TESTED
 ### 37.3 Prioridad y efecto sobre la cola
 
 El resolvedor sigue permitiendo solo auto-unión de documentos explícitamente clasificados, JSON plano en formato canónico y fuentes por URL. Un conflicto semántico no se auto-resuelve. Los conflictos en código, tests, SQL, i18n y demás rutas manuales siguen parando la herramienta. No se usa este guard como permiso para fusionar en bloque #481 ni PRs de contenido.
+
+
+## 38. Corte de continuidad verificado — 2026-11-28 19:06 EET
+
+Este corte sustituye las cifras de HEAD/CI anteriores de §§32–37 para el estado actual de #488. Los cortes previos se conservan como historia, no se reescriben.
+
+### 38.1 Estado del integrador
+
+Consulta de GitHub sobre PR #488:
+
+| Campo | Valor observado |
+|---|---|
+| Estado | OPEN + DRAFT; no fusionado |
+| Base | `master`, SHA `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| HEAD | `b1a4573ed870ebce7511efe51f7701638bffee6e` |
+| Comparación | 296 commits ahead, 0 behind |
+| Diff | 106 archivos; +4.873 / −472 |
+| Mergeability | GitHub informa `mergeable=true`; no equivale a aprobación |
+| PR fuente abiertos fuera de #488 | 13: #481, #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475, #476 |
+
+#461, #485 y #486 permanecen cerrados sin merge según los cortes de absorción de §§33 y 35. No se cierra ni elimina ninguna otra rama fuente en este corte.
+
+### 38.2 CI: no hay evidencia de ejecución de tests
+
+Run consultado: [46164400724, CI #2278](https://github.com/Neopram/whetzy/actions/runs/46164400724), asociado al HEAD indicado arriba. Conclusión del workflow: `failure`. Los jobs `android`, `e2e`, `frontend` y `backend` terminan en failure; la consulta individual de pasos devuelve una lista vacía para los cuatro jobs.
+
+Interpretación: este run **no acredita PASS ni fallo funcional** de pytest, TypeScript, Vitest, build, Playwright o Android. No hay comandos visibles ejecutados. La causa raíz de la interrupción/provisión del runner no queda demostrada por esta respuesta y se mantiene UNKNOWN. No se contabiliza como prueba ejecutada.
+
+### 38.3 Preview de frontend, no producción
+
+El comentario automático de Cloudflare Pages en #488 confirma un deploy exitoso del preview para el commit `b1a4573`:
+- Preview de commit: https://b265d83a.whetzy.pages.dev
+- Preview de rama: https://feat-whetzy-reconciled-trans.whetzy.pages.dev
+
+Esto es un **preview de Cloudflare Pages**, no un despliegue de producción. No acredita que Railway/backend, migraciones, autenticación, pagos ni integraciones estén operativos. No se modificó `master`, Railway, secretos ni datos de producción.
+
+### 38.4 Documentación e higiene
+
+Se corrigen los punteros del índice para que el corte vigente sea §38. Se mantienen separadas las fuentes con distinta autoridad: ledger para estados, ADR para decisiones, plan de serie 55 para su alcance y este documento para reconciliación transversal/snapshots.
+
+El barrido de higiene documentado en §37 se refiere al árbol del commit que allí se identifica; no debe interpretarse como una certificación de ausencia de basura, secretos o archivos ignorados en todos los entornos. La revisión de archivos debe repetirse sobre el HEAD final y distinguir runtime, fixtures, artefactos QA, material de marketing y archivos vacíos estructurales. No se autoriza borrar artefactos por extensión o tamaño sin verificar referencias y procedencia.
+
+### 38.5 Estado de oleadas
+
+| Oleada | Estado honesto en este corte | Puerta pendiente principal |
+|---|---|---|
+| W0 · Verdad documental | PARCIAL | Ejecutar ledger/docs/links/licencias y reconciliar fuentes de autoridad en SHA final |
+| W1 · Integridad | IMPLEMENTACIÓN PRESENTE, NO TESTED | Instalación limpia, migración reversible, concurrencia multi-pool PostgreSQL, HMAC/replay, rate limits, cuota y smoke multi-worker |
+| W2 · Motor y evidencia | IMPLEMENTACIÓN PRESENTE, NO TESTED | Suite backend/API/UI; calibración separada con datos válidos y revisión metodológica |
+| W3 · Contenido | BLOQUEADA / SIN PROMOCIONES | Procedencia, licencias SPDX, atribución, originalidad, IDs, ES/EN, cobertura y QA por track |
+| W4 · Experiencia integral | IMPLEMENTACIÓN PRESENTE, NO TESTED | typecheck, lint, Vitest, build, accesibilidad, responsive y E2E |
+| W5 · Tutor | PENDIENTE DE VALIDACIÓN | Grounding, privacidad, cuota/coste, latencia, fallback y E2E |
+| W6 · Operaciones | PARCIAL, NO TESTED | Ejecutar rollback del worker y guards; contratos y productores seguros para handlers pendientes |
+| W7 · Release | BLOQUEADA | CI ejecutable, revisión independiente, staging, backup/restore, seguridad, performance, smoke y autorización Owner |
+
+No se marca ninguna oleada DONE. Un preview exitoso no reemplaza estos gates. No se declara “app terminada” hasta que las capacidades acordadas estén implementadas, conectadas, probadas sobre el SHA final y documentadas.
+
+### 38.6 Próxima secuencia sin pérdida
+
+1. Reconciliar cada PR fuente por commits y paths; extraer cambios selectivos, nunca mergear en bloque ramas divergentes.
+2. Priorizar discrepancias de infraestructura/seguridad y dependencias antes de contenido y UI.
+3. Promover contenido únicamente tras gates de procedencia, licencia, calidad y paridad ES/EN.
+4. Ejecutar localmente las suites completas en un entorno reproducible si el runner remoto sigue sin asignarse; registrar comandos, versiones, logs y SHA.
+5. Actualizar ledger e índices solo con evidencia observada. Preservar ramas fuente, resultados QA e historial hasta que cada absorción sea demostrable.
+6. Consolidar el trabajo aceptado en el PR #488. La fusión a `master` y cualquier release de producción siguen reservados al Owner.
