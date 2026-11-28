@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.core.config import settings
+from app.services.shared_controls import take_daily_llm_budget
 from app.services.ai import telemetry
 
 logger = logging.getLogger("whetzy.llm")
@@ -202,6 +203,8 @@ class GuardedProvider:
         fallback: LLMProvider | None,
         daily_limit: int,
     ) -> None:
+        if daily_limit < 0:
+            raise ValueError("daily_limit must be non-negative; use 0 for no ceiling")
         self._primary = primary
         self._fallback = fallback
         self._daily_limit = daily_limit
@@ -209,13 +212,27 @@ class GuardedProvider:
         self._calls = 0
         self.name = primary.name
 
-    def _take_budget(self) -> bool:
+    async def _take_budget(self) -> bool:
         from datetime import UTC, datetime
 
-        today = datetime.now(UTC).date().isoformat()
-        if today != self._day:
-            self._day, self._calls = today, 0
-        if self._daily_limit and self._calls >= self._daily_limit:
+        if self._daily_limit <= 0:
+            return True
+
+        today = datetime.now(UTC).date()
+        if settings.ENVIRONMENT in {"staging", "production"}:
+            try:
+                return await take_daily_llm_budget(
+                    settings.ENVIRONMENT, today, self._daily_limit
+                )
+            except Exception:
+                # A per-process fallback would multiply the cost ceiling by workers.
+                logger.error("llm_daily_budget_unavailable; refusing primary provider call")
+                return False
+
+        day = today.isoformat()
+        if day != self._day:
+            self._day, self._calls = day, 0
+        if self._calls >= self._daily_limit:
             return False
         self._calls += 1
         return True
@@ -230,7 +247,7 @@ class GuardedProvider:
     ) -> tuple[str, str, int]:
         import httpx
 
-        if not self._take_budget():
+        if not await self._take_budget():
             logger.warning("llm_daily_budget_exhausted limit=%s", self._daily_limit)
             telemetry.note(
                 provider=self._primary.name,
