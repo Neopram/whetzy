@@ -93,3 +93,25 @@ def test_unknown_noassertion_license_is_not_whitelisted() -> None:
 def test_unknown_or_malformed_spdx_value_fails_closed() -> None:
     entry = _entry(spdx=["MIT"])
     assert check_source_licenses.reuse_policy_error(entry)
+
+@pytest.mark.parametrize(
+    ("payload", "expected_fragment"),
+    [
+        ('{"not":"an array"}', "root must be an array"),
+        ("42", "root must be an array"),
+        ('["not-an-object"]', "must be an object"),
+    ],
+)
+def test_malformed_source_index_returns_actionable_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    payload: str,
+    expected_fragment: str,
+) -> None:
+    index = tmp_path / "index.json"
+    index.write_text(payload, encoding="utf-8")
+    monkeypatch.setattr(check_source_licenses, "INDEX", index)
+
+    errors = check_source_licenses.check_index()
+
+    assert any(expected_fragment in error for error in errors)
