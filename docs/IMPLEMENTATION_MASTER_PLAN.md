@@ -1,3 +1,54 @@
+# Actualización del plan maestro — 2026-11-28
+
+> **Estado de esta actualización:** documental, sobre rama revisable. No modifica código, datos, despliegues ni autoriza fusiones.
+>
+> **Alcance:** este archivo sigue siendo el índice de implementación de la serie 55 (Whetzy 2036); no sustituye el ledger autónomo ni representa por sí solo todo el roadmap histórico de Whetzy.
+
+## Dirección de producto que permanece vigente
+
+Whetzy continúa siendo una plataforma bilingüe de aprendizaje y preparación técnica basada en evidencia, no un LMS genérico ni una promesa de aprobar certificaciones. La transformación debe evolucionar el producto existente sin reescritura ni servicios nuevos por defecto.
+
+- **Free:** motor adaptativo completo, práctica, simulacros, examen final y certificado; no degradar artificialmente el motor ni limitar el certificado a una sola emisión.
+- **Pro Max:** tutor ilimitado. No redefinir el plan como acceso a “reportes avanzados” o “certificaciones completas”.
+- **Evidencia:** preparación/readiness y dominio medido; nunca garantizar aprobación.
+- **Ejecución:** Python, SQL y JavaScript se ejecutan en el navegador/sandbox correspondiente; no añadir ejecución arbitraria en servidor.
+- **Contenido:** fuentes gratuitas y licencias permitidas, procedencia verificable, ES/EN coherentes y revisión de calidad.
+- **Arquitectura:** conservar PostgreSQL y la arquitectura existente; cualquier migración/servicio nuevo requiere necesidad demostrada, análisis de impacto y aprobación correspondiente.
+- **Comercial:** no presentar claims de popularidad, tracción, usuarios, retención o superioridad sin evidencia real y fechada.
+
+## Estado de referencia y fuente de verdad
+
+El plan maestro no sustituye a `docs/AUTONOMOUS_STATE.md`: el ledger mantiene estados, dependencias, prioridades y evidencia por ítem. Las decisiones permanecen en `docs/DECISIONS.md`; el historial archivado no se trata como instrucción vigente.
+
+En la copia de `master` inspeccionada para esta actualización, la cabecera del ledger presenta la serie 55 con **0/17 DONE** y 17 ítems abiertos. Este dato es un snapshot documental, no una medición independiente de todos los diffs ni una afirmación de que no exista trabajo parcial. Antes de iniciar cada bloque hay que reconciliar ledger, código, PRs y evidencia en el SHA concreto.
+
+La serie 55 se mantiene organizada en cuatro capacidades:
+- **A · Integrity (55.1–55.4):** cuentas, auditoría, métricas limpias y pagos coherentes.
+- **B · Operations (55.5–55.10):** Metric Registry, panel, trazabilidad, alertas, tutor y economía.
+- **C · Intelligence (55.11–55.16):** semántica, competencias, calidad, evidencia y Content Studio.
+- **D · Future readiness (55.17):** contratos para credenciales, organizaciones y API; no implica construir esos productos.
+
+## Secuencia de trabajo vigente
+
+1. Leer el ledger y las decisiones aplicables en el SHA actual; comprobar dependencias, HUMAN-BLOCKED y autorizaciones.
+2. Trabajar un bloque por vez, en una rama propia desde el master vigente, con PR revisable.
+3. Antes de editar, inspeccionar código, migraciones, contratos, callers y pruebas relacionados; definir el test que falla antes.
+4. Implementar el alcance mínimo que resuelve el problema, sin ampliar arquitectura por anticipado.
+5. Ejecutar las pruebas disponibles y registrar comandos, SHA, resultados y límites de ejecución. No convertir una prueba escrita o un workflow sin runner en prueba pasada.
+6. Obtener revisión independiente cuando el criterio del bloque lo exija.
+7. Actualizar ledger, changelog, documentación y criterios únicamente con evidencia del resultado real.
+8. Informar al Owner antes de comenzar el siguiente bloque. Solo el Owner fusiona `master`.
+
+Los párrafos de “órdenes de cierre”, reparto de modelos y orden de fusión fechados **2026-11-01** que aparecen más abajo se conservan como registro histórico de aquella sesión. No son órdenes operativas para el 2026-11-28; PRs, ramas, hashes y estado de CI deben volver a consultarse antes de actuar.
+
+## Relación con WI
+
+WI es una institución separada y un multiplicador interno de investigación/operaciones, no una dependencia de runtime de Whetzy. El contrato de integración se define en el repositorio de WI. La conexión comienza read-only, con datos agregados y privacidad por diseño. Ningún agente recibe credenciales de Owner, datos personales de alumnos, secretos de producción ni permisos de despliegue por defecto. Los cambios en Whetzy siguen el proceso de PR, pruebas, revisión y aprobación del Owner.
+
+La finalización de la serie 55 no equivale automáticamente al lanzamiento público, validación con usuarios, certificación del motor ni alineación total con WI. Esas metas requieren sus propios gates y evidencia.
+
+---
+
 # Plan maestro de implementación — Whetzy 2036 (serie 55)
 
 > **Índice, no segunda fuente de verdad.** El estado, el criterio y la evidencia de cada bloque viven en el
