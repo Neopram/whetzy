@@ -97,13 +97,8 @@ def test_malformed_spdx_value_fails_closed() -> None:
 
 
 def test_non_object_index_entry_is_reported_as_error(tmp_path, monkeypatch) -> None:
-    import check_source_licenses as module
-
     index = tmp_path / "index.json"
-    catalog = tmp_path / "CATALOGO_MAESTRO.md"
     index.write_text(json.dumps(["not-an-object"]), encoding="utf-8")
-    catalog.write_text("### 2.2 fuentes\n| no verificar |\n", encoding="utf-8")
-    monkeypatch.setattr(module, "INDEX", index)
-    monkeypatch.setattr(module, "CATALOG", catalog)
-    errors = module.check_index()
+    monkeypatch.setattr(check_source_licenses, "INDEX", index)
+    errors = check_source_licenses.check_index()
     assert any("must be an object" in error for error in errors)
