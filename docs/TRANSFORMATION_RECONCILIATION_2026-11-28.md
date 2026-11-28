@@ -708,3 +708,19 @@ En `backend/tests/test_auth_hardening.py` se añadieron tres pruebas:
 3. Una IP que tuvo un login correcto reciente queda exenta del bloqueo agregado, según el contrato deliberado.
 
 **Estado:** tests escritos en el HEAD de la rama; no ejecutados de forma verificable. La CI no ha proporcionado aún pasos/logs reales. No se cambia el estado S-6 del ledger ni se declara cerrado hasta que las pruebas pasen en un runner y se revise el riesgo residual de concurrencia y abuso distribuido.
+
+
+## 26. Estado del HEAD después de corregir S-6 — 2026-11-28
+
+| Elemento | Valor |
+|---|---|
+| HEAD actual de la rama #488 | `3a4001ac510b15fc4efd10d6ed5d2517f4f3a4da` |
+| Base `master` | `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| Comparación | 174 commits por delante, 0 por detrás |
+| Diff actual | 56 archivos; +3.275 / −192 |
+| Cambios recientes | §23–§26 de esta reconciliación, avisos de vigencia en índices/planes, 3 pruebas nuevas de bloqueo de cuenta y corrección de S-6 |
+| Estado | OPEN, DRAFT, mergeable en Git; no fusionado ni desplegado |
+
+El último run consultado con evidencia de jobs sigue siendo `46147338579`, asociado al commit `03415931a29760ccc44796685645e83ddecf3656`, anterior a las tres pruebas S-6 y a su documentación. Se reintentaron sus jobs fallidos una vez; el último intento vuelve a mostrar los cuatro jobs con conclusión `failure` y `steps=[]`. No hubo comandos ejecutados ni logs funcionales recuperables. La consulta de runs para el HEAD actual no devolvió un run asociado verificable.
+
+**Consecuencia:** la nueva cobertura S-6 está escrita pero no ejecutada; W0 y W1 siguen sin aceptación. El diff continúa limpio respecto de `master` (0 commits detrás), pero la ausencia de CI funcional impide solicitar fusión, desplegar o cerrar cualquier oleada.
