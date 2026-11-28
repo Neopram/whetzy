@@ -568,7 +568,7 @@ La cobertura nueva verifica el contrato actual de siete KPIs, la inmutabilidad c
 - Las 5 rutas protegidas de `content.py`, 4 de `analytics.py` y 1 de `push.py` usan el wrapper HMAC de administración. La firma incluye método, ruta, query y SHA-256 del cuerpo; el helper `scripts/admin_request.py` firma los mismos componentes. El servidor rechaza `X-Admin-Key` en claro.
 - Se añadió `backend/tests/unit/test_admin_hmac_route_coverage.py`, que comprueba estructuralmente que las diez rutas conserven sus dependencias HMAC. Los tests unitarios HMAC siguen cubriendo alteración de query/body, nonce repetido, timestamp caducado y rechazo de clave en claro. No están ejecutados en un runner.
 - 2FA: `enable_2fa(..., cut_other_sessions=True)` incrementa `jwt_version`, revoca sesiones previas y el endpoint entrega una sesión nueva; nuevo test de regresión verifica versión y revocación. `verify_2fa` consume el paso TOTP con un UPDATE condicional; nuevo test de repetición intenta usar dos veces el mismo paso.
-- Estas mejoras están en la rama #488 y no equivalen a cambio ya desplegado. Deben ejecutarse los tests y revisar rutas admin futuras antes de cerrar S-1/S-4/S-5. S-6 aún conserva la brecha separada de lockout por cuenta frente a rotación de IP.
+- Las mejoras de HMAC admin y 2FA descritas arriba están en la rama #488 y no equivalen a cambio ya desplegado. Deben ejecutarse los tests y revisar rutas admin futuras antes de cerrar S-1/S-4/S-5. Para S-6, el código de `security.py` en el `master` de referencia ya agrega fallos de cuenta entre IPs desde el último acceso correcto, con umbral 20, backoff exponencial y excepción deliberada para IPs exitosas en los últimos 30 días; el hallazgo de «evadible rotando IP» era una descripción obsoleta. La rama #488 añade cobertura específica para esa lógica, aún no ejecutada (véase §25).
 
 ## 21. Registro de consolidación de PRs — 2026-11-28
 
@@ -686,3 +686,25 @@ Las series e IDs históricos se conservan. Esta tabla solo agrupa sus dependenci
 - Los estados actuales siguen viviendo en `docs/AUTONOMOUS_STATE.md`; el detalle histórico en `docs/STATUS.md` no se reescribe hacia atrás.
 
 **Siguiente orden:** cerrar W0 con ejecución real de guards y revisar el runner; después avanzar por W1/W2/W3 en bloques pequeños sobre #488, sin arrastrar PRs de contenido ni dependencias hasta su validación.
+
+
+## 25. Corrección del diagnóstico S-6 y cobertura de bloqueo por cuenta — 2026-11-28
+
+La inspección comparativa del archivo `backend/app/core/security.py` encontró que el blob SHA en `master` y en la rama #488 es idéntico: `b09b70b6572e6399b194a9c7e36468d63b5c0226`. Por ello, no se debe atribuir esta lógica como una implementación nueva de #488 ni mantener el diagnóstico anterior de que el bloqueo solo existe por pareja email/IP.
+
+### Comportamiento real del código de referencia
+
+- Conserva el umbral por pareja correo+IP: 5 fallos en 15 minutos, con backoff exponencial.
+- Además, `_account_locked` cuenta fallos de la cuenta en conjunto desde su último acceso correcto, incluso si se distribuyen entre IPs diferentes.
+- El umbral agregado es 20 fallos; el backoff crece exponencialmente con tope de 60 segundos.
+- Una IP con acceso correcto dentro de los últimos 30 días queda exenta del bloqueo agregado, para reducir el riesgo de que un tercero bloquee a una víctima desde una red conocida/compartida. El bloqueo por pareja correo+IP sigue aplicando.
+- Es un mecanismo de ralentización progresiva, no un bloqueo permanente ni una defensa completa contra todo abuso. No se debe presentar como protección absoluta.
+
+### Cobertura de regresión añadida a la rama #488
+
+En `backend/tests/test_auth_hardening.py` se añadieron tres pruebas:
+1. 19 fallos desde IP distintas no activan el umbral agregado; el vigésimo sí activa el backoff.
+2. Un login correcto desde otra IP reinicia la ventana agregada.
+3. Una IP que tuvo un login correcto reciente queda exenta del bloqueo agregado, según el contrato deliberado.
+
+**Estado:** tests escritos en el HEAD de la rama; no ejecutados de forma verificable. La CI no ha proporcionado aún pasos/logs reales. No se cambia el estado S-6 del ledger ni se declara cerrado hasta que las pruebas pasen en un runner y se revise el riesgo residual de concurrencia y abuso distribuido.
