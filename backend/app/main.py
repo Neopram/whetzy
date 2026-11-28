@@ -14,6 +14,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.router import api_router
+from app.core.background import cancel_background_tasks, track_background_task
 from app.core.config import settings
 from app.core.csrf import CSRFOriginMiddleware
 from app.core.db import close_db, get_db, init_db
@@ -38,6 +39,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     import asyncio
 
     logger.info("Starting %s (env=%s, debug=%s)", settings.APP_NAME, settings.ENVIRONMENT, settings.DEBUG)
+    background_tasks: set[asyncio.Task[object]] = set()
     if settings.ENVIRONMENT == "development":
         await init_db()
         logger.info("Development mode: ensured all tables exist")
@@ -65,9 +67,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     else:
         logger.info("Email: sin proveedor, los mensajes van al log (entorno %s)", settings.ENVIRONMENT)
 
-    asyncio.create_task(rag.build_bg(AsyncSessionLocal))
+    track_background_task(background_tasks, rag.build_bg(AsyncSessionLocal), name="rag-index-build")
     logger.info("RAG: background index build scheduled")
-    asyncio.create_task(registry.load())
+    track_background_task(background_tasks, registry.load(), name="dkt-registry-load")
     logger.info("DKT registry: background model load scheduled")
 
     # G1 (BUILD-08): per-skill BKT parameters. They live in the database and
@@ -80,30 +82,36 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         async with AsyncSessionLocal() as session:
             await load_bkt_registry(session, bkt_model)
 
-    asyncio.create_task(_load_bkt_parameters())
+    track_background_task(background_tasks, _load_bkt_parameters(), name="bkt-parameters-load")
     logger.info("BKT parameters: registry load scheduled")
-    asyncio.create_task(job_worker_loop(AsyncSessionLocal))
+    track_background_task(background_tasks, job_worker_loop(AsyncSessionLocal), name="job-worker")
     logger.info("Job worker: background poll loop started")
-    asyncio.create_task(account_purge_loop(AsyncSessionLocal))
+    track_background_task(background_tasks, account_purge_loop(AsyncSessionLocal), name="account-purge")
     logger.info("Account purge: background loop started (19.12, every 6 h)")
-    asyncio.create_task(referral_program_loop(AsyncSessionLocal))
+    track_background_task(background_tasks, referral_program_loop(AsyncSessionLocal), name="referral-program")
     logger.info("Referrals: background loop started (ADR-35, every 6 h)")
 
     # Recordatorio de renovación, reactivación y liquidación del día 15. Antes la
     # liquidación iba con APScheduler, que no está instalado: nunca se programó.
-    asyncio.create_task(periodic_jobs_loop(AsyncSessionLocal))
+    track_background_task(background_tasks, periodic_jobs_loop(AsyncSessionLocal), name="periodic-jobs")
     logger.info("Periodic jobs: background loop started (every hour)")
 
-    yield
-    logger.info("Shutting down %s", settings.APP_NAME)
-    from app.services.ai import telemetry
-
     try:
-        await telemetry.drain()  # antes de cerrar la base: las llamadas LLM en vuelo la necesitan
+        yield
     finally:
-        # PostgreSQL es el único almacén obligatorio de coordinación; no se
-        # abre ni se cierra un servicio externo de Redis en el lifecycle.
-        await close_db()
+        logger.info("Shutting down %s", settings.APP_NAME)
+        try:
+            # Stop producers/workers before flushing telemetry and closing their DB pool.
+            await cancel_background_tasks(background_tasks)
+        finally:
+            from app.services.ai import telemetry
+
+            try:
+                await telemetry.drain()  # las llamadas LLM en vuelo aún necesitan la base
+            finally:
+                # PostgreSQL es el único almacén obligatorio de coordinación; no se
+                # abre ni se cierra un servicio externo de Redis en el lifecycle.
+                await close_db()
 
 
 app = FastAPI(
