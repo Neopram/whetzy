@@ -7,7 +7,8 @@
       "term_en": "Variable",
       "definition_es": "Un nombre enlazado a un objeto. En Python la variable no «contiene» el valor: es una etiqueta que referencia un objeto en memoria, por lo que varios nombres pueden apuntar al mismo objeto.",
       "definition_en": "A name bound to an object. In Python a variable does not \"contain\" the value: it is a label referencing an object in memory, so several names can point to the same object.",
-      "source": "CPython docs 3.13 — The Python Tutorial §3 / Language Reference §4.2 (Naming and binding)"
+      "source": "CPython docs 3.13 — The Python Tutorial §3 / Language Reference §4.2 (Naming and binding)",
+      "skill_id": "sk010101"
     },
     {
       "id": "gl01_02",
@@ -47,7 +48,8 @@
       "term_en": "f-string",
       "definition_es": "Literal de cadena con prefijo `f` que interpola expresiones entre llaves en tiempo de ejecución, p. ej. `f\"{x + 1}\"`. Admite especificadores de formato y, desde 3.8, `=` para depuración.",
       "definition_en": "A string literal prefixed with `f` that interpolates expressions inside braces at run time, e.g. `f\"{x + 1}\"`. It supports format specifiers and, since 3.8, the `=` debugging suffix.",
-      "source": "PEP 498 — Literal String Interpolation"
+      "source": "PEP 498 — Literal String Interpolation",
+      "skill_id": "sk010604"
     },
     {
       "id": "gl01_07",
@@ -55,7 +57,8 @@
       "term_en": "List comprehension",
       "definition_es": "Sintaxis concisa para construir una lista a partir de un iterable en una sola expresión: `[expr for x in iterable if cond]`. Más legible y a menudo más rápida que un bucle con `append`.",
       "definition_en": "Concise syntax to build a list from an iterable in a single expression: `[expr for x in iterable if cond]`. More readable and often faster than a loop with `append`.",
-      "source": "CPython docs 3.13 — The Python Tutorial §5.1.4 (List Comprehensions)"
+      "source": "CPython docs 3.13 — The Python Tutorial §5.1.4 (List Comprehensions)",
+      "skill_id": "sk010205"
     },
     {
       "id": "gl01_08",
@@ -63,7 +66,8 @@
       "term_en": "Mutable default argument",
       "definition_es": "Trampa clásica: un valor por defecto como `def f(x, acc=[])` se evalúa una sola vez al definir la función y se comparte entre llamadas. La convención es usar `None` y crear el contenedor dentro.",
       "definition_en": "A classic pitfall: a default value like `def f(x, acc=[])` is evaluated once at function-definition time and shared across calls. The convention is to use `None` and create the container inside.",
-      "source": "CPython docs 3.13 — The Python Tutorial §4.8.1 (Default Argument Values)"
+      "source": "CPython docs 3.13 — The Python Tutorial §4.8.1 (Default Argument Values)",
+      "skill_id": "sk010302"
     },
     {
       "id": "gl01_09",
@@ -79,7 +83,8 @@
       "term_en": "Exception",
       "definition_es": "Objeto que señala un error o condición anómala interrumpiendo el flujo normal. Se captura con `try/except` y Python favorece el estilo EAFP («pide perdón, no permiso»).",
       "definition_en": "An object that signals an error or anomalous condition by interrupting normal flow. It is caught with `try/except`, and Python favours the EAFP style (\"easier to ask forgiveness than permission\").",
-      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions); Glossary (\"EAFP\")"
+      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions); Glossary (\"EAFP\")",
+      "skill_id": "sk010702"
     },
     {
       "id": "gl01_11",
@@ -87,7 +92,8 @@
       "term_en": "Integer",
       "definition_es": "Tipo numérico para números enteros sin límite de magnitud. En Python 3, `int` es el único tipo entero (en Python 2 existía `long`). Soporta operaciones aritméticas, bit a bit y conversión directa de strings.",
       "definition_en": "Numeric type for whole numbers with no magnitude limit. In Python 3, `int` is the only integer type (Python 2 had `long`). It supports arithmetic, bitwise operations, and direct string conversion.",
-      "source": "CPython docs 3.13 — Built-in Types § Numeric Types — int, float, complex"
+      "source": "CPython docs 3.13 — Built-in Types § Numeric Types — int, float, complex",
+      "skill_id": "sk010102"
     },
     {
       "id": "gl01_12",
@@ -95,7 +101,8 @@
       "term_en": "Float",
       "definition_es": "Tipo numérico para números con punto decimal, representados en precisión doble (64 bits, estándar IEEE 754). Puede contener infinito (`inf`) y no-número (`nan`), con comportamientos especiales en comparaciones.",
       "definition_en": "Numeric type for decimal numbers, represented in double precision (64 bits, IEEE 754 standard). Can contain infinity (`inf`) and not-a-number (`nan`), with special behavior in comparisons.",
-      "source": "CPython docs 3.13 — Built-in Types § Numeric Types — int, float, complex"
+      "source": "CPython docs 3.13 — Built-in Types § Numeric Types — int, float, complex",
+      "skill_id": "sk010102"
     },
     {
       "id": "gl01_13",
@@ -103,7 +110,8 @@
       "term_en": "String",
       "definition_es": "Secuencia inmutable de caracteres Unicode. Se define con comillas simples, dobles o triples. Admite muchos métodos (`upper()`, `split()`, `replace()`) y operaciones como concatenación y repetición con `+` y `*`.",
       "definition_en": "An immutable sequence of Unicode characters. Defined with single, double or triple quotes. Supports many methods (`upper()`, `split()`, `replace()`) and operations like concatenation and repetition with `+` and `*`.",
-      "source": "CPython docs 3.13 — Built-in Types § Text Sequence Type — str"
+      "source": "CPython docs 3.13 — Built-in Types § Text Sequence Type — str",
+      "skill_id": "sk010103"
     },
     {
       "id": "gl01_14",
@@ -111,7 +119,8 @@
       "term_en": "Boolean",
       "definition_es": "Tipo lógico con dos valores: `True` y `False`. Resulta de comparaciones y operaciones lógicas (`and`, `or`, `not`). En contextos booleanos, cualquier valor se convierte a verdadero o falso según sus reglas de truthiness.",
       "definition_en": "Logical type with two values: `True` and `False`. Result of comparisons and logical operations (`and`, `or`, `not`). In boolean contexts, any value converts to true or false by truthiness rules.",
-      "source": "CPython docs 3.13 — Built-in Types § Boolean Type"
+      "source": "CPython docs 3.13 — Built-in Types § Boolean Type",
+      "skill_id": "sk010104"
     },
     {
       "id": "gl01_15",
@@ -119,7 +128,8 @@
       "term_en": "None",
       "definition_es": "Singleton que representa la ausencia de valor. Toda función sin `return` explícito devuelve `None`. Se compara con `is None` (no `== None`), y su valor de verdad es falso.",
       "definition_en": "Singleton representing the absence of a value. Any function without an explicit `return` returns `None`. It is compared with `is None` (not `== None`), and its truth value is false.",
-      "source": "CPython docs 3.13 — Built-in Types § The None Type"
+      "source": "CPython docs 3.13 — Built-in Types § The None Type",
+      "skill_id": "sk010104"
     },
     {
       "id": "gl01_16",
@@ -127,7 +137,8 @@
       "term_en": "Tuple",
       "definition_es": "Secuencia inmutable e indexable de objetos heterogéneos, creada con paréntesis `(a, b, c)` o coma `a, b, c`. No se puede modificar pero es más rápida que una lista y puede ser clave de dict.",
       "definition_en": "An immutable and indexable sequence of heterogeneous objects, created with parentheses `(a, b, c)` or comma `a, b, c`. Cannot be modified but is faster than a list and can be a dict key.",
-      "source": "CPython docs 3.13 — Built-in Types § Sequence Types — list, tuple, range"
+      "source": "CPython docs 3.13 — Built-in Types § Sequence Types — list, tuple, range",
+      "skill_id": "sk010601"
     },
     {
       "id": "gl01_17",
@@ -135,7 +146,8 @@
       "term_en": "Dictionary",
       "definition_es": "Colección mutable de pares clave-valor, creada con llaves `{\"clave\": valor}`. Las claves deben ser inmutables y únicas. El acceso es O(1) en promedio. Desde Python 3.7 preserva orden de inserción.",
       "definition_en": "A mutable collection of key-value pairs, created with braces `{\"key\": value}`. Keys must be immutable and unique. Access is O(1) on average. Since Python 3.7 it preserves insertion order.",
-      "source": "CPython docs 3.13 — Built-in Types § Mapping Types — dict"
+      "source": "CPython docs 3.13 — Built-in Types § Mapping Types — dict",
+      "skill_id": "sk010501"
     },
     {
       "id": "gl01_18",
@@ -143,7 +155,8 @@
       "term_en": "Set",
       "definition_es": "Colección mutable de elementos únicos e inmutables, creada con llaves `{a, b, c}` (vacía: `set()`). Sin orden ni índice. Soporta operaciones matemáticas de conjunto: unión, intersección, diferencia.",
       "definition_en": "A mutable collection of unique and immutable elements, created with braces `{a, b, c}` (empty: `set()`). No order or indexing. Supports mathematical set operations: union, intersection, difference.",
-      "source": "CPython docs 3.13 — Built-in Types § Set Types — set, frozenset"
+      "source": "CPython docs 3.13 — Built-in Types § Set Types — set, frozenset",
+      "skill_id": "sk010503"
     },
     {
       "id": "gl01_19",
@@ -151,7 +164,8 @@
       "term_en": "Slice",
       "definition_es": "Notación `[inicio:fin:paso]` para extraer una subsecuencia de un iterable. Los índices pueden ser negativos. Devuelve una nueva secuencia sin modificar el original. Se utiliza en strings, listas y tuplas.",
       "definition_en": "Notation `[start:stop:step]` to extract a subsequence from an iterable. Indices can be negative. Returns a new sequence without modifying the original. Used on strings, lists and tuples.",
-      "source": "CPython docs 3.13 — The Python Tutorial §3.2 (Strings) / Built-in Types § Common Sequence Operations"
+      "source": "CPython docs 3.13 — The Python Tutorial §3.2 (Strings) / Built-in Types § Common Sequence Operations",
+      "skill_id": "sk010403"
     },
     {
       "id": "gl01_20",
@@ -159,7 +173,8 @@
       "term_en": "Try-except block",
       "definition_es": "Estructura para capturar y manejar excepciones: `try: ... except TipoError: ...`. Permite continuar el programa tras un error. Puede haber múltiples `except`, `else` y `finally`.",
       "definition_en": "Structure to catch and handle exceptions: `try: ... except ErrorType: ...`. Allows the program to continue after an error. Can have multiple `except`, `else` and `finally` blocks.",
-      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions)"
+      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions)",
+      "skill_id": "sk010701"
     },
     {
       "id": "gl01_21",
@@ -167,7 +182,8 @@
       "term_en": "Raise",
       "definition_es": "Sentencia que lanza una excepción explícitamente: `raise ValueError(\"mensaje\")`. Interrumpe el flujo normal e inicia la búsqueda de un manejador `except`. Puede re-lanzar con `raise` sin argumentos.",
       "definition_en": "Statement that raises an exception explicitly: `raise ValueError(\"message\")`. Interrupts normal flow and starts searching for an `except` handler. Can re-raise with bare `raise`.",
-      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions)"
+      "source": "CPython docs 3.13 — The Python Tutorial §8 (Errors and Exceptions)",
+      "skill_id": "sk010703"
     },
     {
       "id": "gl01_22",
@@ -175,7 +191,8 @@
       "term_en": "Pass",
       "definition_es": "Sentencia nula que no hace nada. Se usa como relleno cuando la sintaxis requiere al menos un bloque (p. ej. en funciones vacías, clases o condiciones mientras se desarrolla el código).",
       "definition_en": "A null statement that does nothing. Used as a placeholder when syntax requires at least one block (e.g. in empty functions, classes, or conditions while developing code).",
-      "source": "CPython docs 3.13 — The Python Tutorial §4 (More on Control Flow)"
+      "source": "CPython docs 3.13 — The Python Tutorial §4 (More on Control Flow)",
+      "skill_id": "sk010204"
     },
     {
       "id": "gl01_23",
@@ -183,7 +200,8 @@
       "term_en": "Lambda",
       "definition_es": "Función anónima definida en una línea: `lambda x: x * 2`. No requiere `def` ni `return`. Se usa principalmente con `map()`, `filter()` y `sorted()` para pasar lógica simple.",
       "definition_en": "Anonymous function defined in one line: `lambda x: x * 2`. Requires no `def` or `return`. Mainly used with `map()`, `filter()` and `sorted()` to pass simple logic.",
-      "source": "CPython docs 3.13 — The Python Tutorial §4.7 (Lambda Expressions)"
+      "source": "CPython docs 3.13 — The Python Tutorial §4.7 (Lambda Expressions)",
+      "skill_id": "sk010305"
     },
     {
       "id": "gl01_24",
@@ -191,7 +209,8 @@
       "term_en": "Scope",
       "definition_es": "Región del código donde una variable es accesible. Python sigue la regla LEGB: Local, Enclosing, Global, Built-in. Una variable se busca primero localmente, luego en funciones envolventes, luego global, y finalmente en built-ins.",
       "definition_en": "Region of code where a variable is accessible. Python follows the LEGB rule: Local, Enclosing, Global, Built-in. A variable is searched first locally, then in enclosing functions, then globally, and finally in built-ins.",
-      "source": "CPython docs 3.13 — The Python Tutorial §9.2 (Python Scopes and Namespaces)"
+      "source": "CPython docs 3.13 — The Python Tutorial §9.2 (Python Scopes and Namespaces)",
+      "skill_id": "sk010304"
     },
     {
       "id": "gl01_25",
@@ -199,7 +218,8 @@
       "term_en": "Parameter",
       "definition_es": "Variable declarada en la definición de una función. Diferente del argumento (valor pasado al llamarla). Los parámetros pueden tener valores por defecto y se pueden capturar con `*args` o `**kwargs`.",
       "definition_en": "Variable declared in a function definition. Different from an argument (value passed when calling it). Parameters can have default values and can be captured with `*args` or `**kwargs`.",
-      "source": "CPython docs 3.13 — Glossary (parameter / argument)"
+      "source": "CPython docs 3.13 — Glossary (parameter / argument)",
+      "skill_id": "sk010302"
     },
     {
       "id": "gl01_26",
@@ -207,7 +227,8 @@
       "term_en": "Variadic arguments",
       "definition_es": "Capacidad de aceptar un número variable de argumentos: `*args` para una tupla de posicionales, `**kwargs` para un diccionario de nombrados. Permiten funciones con aridad variable.",
       "definition_en": "Ability to accept a variable number of arguments: `*args` for a tuple of positional ones, `**kwargs` for a dict of named ones. Allow functions with variable arity.",
-      "source": "CPython docs 3.13 — The Python Tutorial §4.7 (More on Defining Functions) / PEP 448 (Additional Unpacking Generalizations)"
+      "source": "CPython docs 3.13 — The Python Tutorial §4.7 (More on Defining Functions) / PEP 448 (Additional Unpacking Generalizations)",
+      "skill_id": "sk010303"
     },
     {
       "id": "gl01_27",
@@ -215,7 +236,8 @@
       "term_en": "Recursion",
       "definition_es": "Técnica en que una función se llama a sí misma para resolver un problema dividiéndolo en subproblemas. Requiere un caso base para evitar loop infinito. Python limita la profundidad de recursión por defecto a ~1000.",
       "definition_en": "Technique where a function calls itself to solve a problem by dividing it into subproblems. Requires a base case to avoid infinite loop. Python limits recursion depth to ~1000 by default.",
-      "source": "CPython docs 3.13 — The Python Tutorial §4.5 (Defining Functions)"
+      "source": "CPython docs 3.13 — The Python Tutorial §4.5 (Defining Functions)",
+      "skill_id": "sk010306"
     },
     {
       "id": "gl01_28",
@@ -223,7 +245,8 @@
       "term_en": "Module",
       "definition_es": "Archivo `.py` que contiene código Python reutilizable. Al importar un módulo con `import`, se ejecuta su código y se accede a sus funciones, clases y variables con el prefijo del nombre del módulo.",
       "definition_en": "A `.py` file containing reusable Python code. When importing a module with `import`, its code is executed and its functions, classes and variables are accessed with the module name prefix.",
-      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules)"
+      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules)",
+      "skill_id": "sk010801"
     },
     {
       "id": "gl01_29",
@@ -231,7 +254,8 @@
       "term_en": "Package",
       "definition_es": "Directorio que contiene un archivo `__init__.py` y módulos `.py`. Permite organizar código jerárquicamente y facilita importaciones como `from paquete.submódulo import función`.",
       "definition_en": "Directory containing an `__init__.py` file and `.py` modules. Allows code to be organized hierarchically and facilitates imports like `from package.submodule import function`.",
-      "source": "CPython docs 3.13 — The Python Tutorial §6.4 (Packages)"
+      "source": "CPython docs 3.13 — The Python Tutorial §6.4 (Packages)",
+      "skill_id": "sk010803"
     },
     {
       "id": "gl01_30",
@@ -239,7 +263,8 @@
       "term_en": "Import",
       "definition_es": "Mecanismo para cargar módulos y paquetes en el programa. `import módulo` carga el módulo completo; `from módulo import nombre` importa solo un elemento. Python busca en `sys.path` y cachea en `sys.modules`.",
       "definition_en": "Mechanism to load modules and packages into the program. `import module` loads the whole module; `from module import name` imports only one element. Python searches `sys.path` and caches in `sys.modules`.",
-      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules) / Language Reference §5.10 (Import system)"
+      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules) / Language Reference §5.10 (Import system)",
+      "skill_id": "sk010801"
     },
     {
       "id": "gl01_31",
@@ -247,7 +272,8 @@
       "term_en": "Built-in functions",
       "definition_es": "Funciones disponibles sin importación, parte del namespace global. Incluyen `len()`, `range()`, `print()`, `type()`, `int()`, `str()`, etc. Python define 71+ funciones built-in en la versión 3.13.",
       "definition_en": "Functions available without import, part of the global namespace. Include `len()`, `range()`, `print()`, `type()`, `int()`, `str()`, etc. Python defines 71+ built-in functions in version 3.13.",
-      "source": "CPython docs 3.13 — Built-in Functions"
+      "source": "CPython docs 3.13 — Built-in Functions",
+      "skill_id": "sk010802"
     },
     {
       "id": "gl01_32",
@@ -255,7 +281,8 @@
       "term_en": "__name__ == \"__main__\"",
       "definition_es": "Patrón idiomático que detecta si un script se ejecuta directamente (no como módulo importado). Permite escribir código de prueba que no se ejecuta al importar: `if __name__ == \"__main__\": ...`",
       "definition_en": "Idiomatic pattern to detect if a script is run directly (not imported as a module). Allows writing test code that doesn't run on import: `if __name__ == \"__main__\": ...`",
-      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules) / Glossary (\"__main__\")"
+      "source": "CPython docs 3.13 — The Python Tutorial §6 (Modules) / Glossary (\"__main__\")",
+      "skill_id": "sk010801"
     },
     {
       "id": "gl01_33",
@@ -263,7 +290,8 @@
       "term_en": "Walrus operator",
       "definition_es": "Operador `:=` que asigna y devuelve el valor en una expresión, reduciendo líneas de código. Permite asignaciones dentro de condiciones: `if (n := len(lista)) > 10: ...`. Introducido en Python 3.8.",
       "definition_en": "Operator `:=` that assigns and returns a value in an expression, reducing code lines. Allows assignments inside conditions: `if (n := len(list)) > 10: ...`. Introduced in Python 3.8.",
-      "source": "PEP 572 — Assignment Expressions"
+      "source": "PEP 572 — Assignment Expressions",
+      "skill_id": "sk011001"
     },
     {
       "id": "gl01_34",
@@ -271,7 +299,8 @@
       "term_en": "Type annotation",
       "definition_es": "Declaración opcional del tipo esperado de variables, parámetros y retornos: `def f(x: int) -> str: ...`. No se ejecuta en tiempo de ejecución pero es útil para herramientas como `mypy`. Desde 3.5 con PEP 484.",
       "definition_en": "Optional declaration of expected type for variables, parameters and returns: `def f(x: int) -> str: ...`. Not executed at runtime but useful for tools like `mypy`. Since 3.5 with PEP 484.",
-      "source": "PEP 484 — Type Hints"
+      "source": "PEP 484 — Type Hints",
+      "skill_id": "sk010301"
     },
     {
       "id": "gl01_35",
@@ -279,7 +308,8 @@
       "term_en": "Dataclass",
       "definition_es": "Clase generada automáticamente con `@dataclass` que define `__init__`, `__repr__` y `__eq__` basados en atributos anotados. Reduce boilerplate al definir clases simples que almacenan datos.",
       "definition_en": "Class automatically generated with `@dataclass` that defines `__init__`, `__repr__` and `__eq__` based on annotated attributes. Reduces boilerplate when defining simple data-holding classes.",
-      "source": "PEP 557 — Data Classes"
+      "source": "PEP 557 — Data Classes",
+      "skill_id": "sk011101"
     },
     {
       "id": "gl01_36",
@@ -287,7 +317,8 @@
       "term_en": "enumerate",
       "definition_es": "Función built-in que devuelve un iterador de tuplas `(índice, elemento)` a partir de un iterable. Útil para bucles que necesitan tanto el valor como su posición: `for i, v in enumerate(lista): ...`",
       "definition_en": "Built-in function that returns an iterator of tuples `(index, element)` from an iterable. Useful for loops that need both the value and its position: `for i, v in enumerate(list): ...`",
-      "source": "CPython docs 3.13 — Built-in Functions § enumerate()"
+      "source": "CPython docs 3.13 — Built-in Functions § enumerate()",
+      "skill_id": "sk010202"
     },
     {
       "id": "gl01_37",
@@ -295,7 +326,8 @@
       "term_en": "zip",
       "definition_es": "Función built-in que combina múltiples iterables en tuplas paralelas: `list(zip([1,2], ['a','b']))` → `[(1, 'a'), (2, 'b')]`. Se detiene en el iterable más corto. Útil para iterar sobre múltiples secuencias simultáneamente.",
       "definition_en": "Built-in function that combines multiple iterables into parallel tuples: `list(zip([1,2], ['a','b']))` → `[(1, 'a'), (2, 'b')]`. Stops at the shortest iterable. Useful to iterate over multiple sequences simultaneously.",
-      "source": "CPython docs 3.13 — Built-in Functions § zip()"
+      "source": "CPython docs 3.13 — Built-in Functions § zip()",
+      "skill_id": "sk011204"
     },
     {
       "id": "gl01_38",
@@ -303,7 +335,8 @@
       "term_en": "isinstance",
       "definition_es": "Función built-in que verifica si un objeto es instancia de una clase o tupla de clases: `isinstance(x, int)`. Respeta herencia: si `B` hereda de `A`, entonces `isinstance(b, A)` es verdadero. Preferible a `type(x) == ...`.",
       "definition_en": "Built-in function that checks if an object is an instance of a class or tuple of classes: `isinstance(x, int)`. Respects inheritance: if `B` inherits from `A`, then `isinstance(b, A)` is true. Preferable to `type(x) == ...`.",
-      "source": "CPython docs 3.13 — Built-in Functions § isinstance()"
+      "source": "CPython docs 3.13 — Built-in Functions § isinstance()",
+      "skill_id": "sk010105"
     },
     {
       "id": "gl01_39",
@@ -311,7 +344,8 @@
       "term_en": "Generator function (yield)",
       "definition_es": "Función que usa `yield` en lugar de (o además de) `return` y produce un iterador perezoso: cada llamada a `next()` ejecuta el cuerpo hasta el siguiente `yield`, conservando su estado entre llamadas. Evita construir listas completas en memoria para secuencias grandes.",
       "definition_en": "A function that uses `yield` instead of (or alongside) `return` and produces a lazy iterator: each call to `next()` runs the body up to the next `yield`, keeping its state between calls. Avoids building whole lists in memory for large sequences.",
-      "source": "CPython docs 3.13 — The Python Tutorial §6.2.9 (Generators)"
+      "source": "CPython docs 3.13 — The Python Tutorial §6.2.9 (Generators)",
+      "skill_id": "sk011003"
     },
     {
       "id": "gl01_40",
@@ -319,7 +353,8 @@
       "term_en": "Generator expression",
       "definition_es": "Sintaxis parecida a una comprensión de listas pero entre paréntesis, `(x**2 for x in nums)`, que produce un generador en vez de una lista completa. Se evalúa perezosamente: no calcula ningún valor hasta que se itera.",
       "definition_en": "Syntax similar to a list comprehension but with parentheses, `(x**2 for x in nums)`, which produces a generator instead of a full list. It is evaluated lazily: no value is computed until it is iterated over.",
-      "source": "CPython docs 3.13 — Expressions: Generator expressions"
+      "source": "CPython docs 3.13 — Expressions: Generator expressions",
+      "skill_id": "sk011002"
     },
     {
       "id": "gl01_41",
@@ -327,7 +362,8 @@
       "term_en": "Iterable and iterator",
       "definition_es": "Un iterable implementa `__iter__` y puede recorrerse con `for` (listas, strings, dicts...); un iterador es el objeto que `__iter__` devuelve, con un método `__next__` que avanza un elemento a la vez y lanza `StopIteration` al agotarse. Todo iterador es iterable, pero no al revés.",
       "definition_en": "An iterable implements `__iter__` and can be walked with `for` (lists, strings, dicts...); an iterator is the object `__iter__` returns, with a `__next__` method that advances one element at a time and raises `StopIteration` when exhausted. Every iterator is iterable, but not the other way around.",
-      "source": "CPython docs 3.13 — Glossary: iterable, iterator"
+      "source": "CPython docs 3.13 — Glossary: iterable, iterator",
+      "skill_id": "sk011004"
     },
     {
       "id": "gl01_42",
@@ -335,7 +371,8 @@
       "term_en": "Context manager (with)",
       "definition_es": "Objeto que define `__enter__` y `__exit__`, usado con la sentencia `with` para garantizar que un recurso (archivo, conexión) se libera siempre al salir del bloque, incluso si ocurre una excepción. `open()` devuelve uno.",
       "definition_en": "An object that defines `__enter__` and `__exit__`, used with the `with` statement to guarantee a resource (file, connection) is always released on leaving the block, even if an exception occurs. `open()` returns one.",
-      "source": "CPython docs 3.13 — Compound statements: The with statement"
+      "source": "CPython docs 3.13 — Compound statements: The with statement",
+      "skill_id": "sk010704"
     },
     {
       "id": "gl01_43",
@@ -343,7 +380,8 @@
       "term_en": "pathlib",
       "definition_es": "Módulo de la librería estándar que representa rutas de archivo como objetos `Path` en vez de cadenas, con operadores (`/` para unir rutas) y métodos (`.exists()`, `.suffix`, `.read_text()`) portables entre sistemas operativos.",
       "definition_en": "Standard-library module that represents filesystem paths as `Path` objects instead of strings, with operators (`/` to join paths) and methods (`.exists()`, `.suffix`, `.read_text()`) that are portable across operating systems.",
-      "source": "CPython docs 3.13 — pathlib: Object-oriented filesystem paths"
+      "source": "CPython docs 3.13 — pathlib: Object-oriented filesystem paths",
+      "skill_id": "sk010903"
     },
     {
       "id": "gl01_44",
@@ -351,7 +389,8 @@
       "term_en": "JSON serialization",
       "definition_es": "Proceso de convertir estructuras de Python (dicts, listas, strings, números) a texto en formato JSON con `json.dumps()` (serializar) y de vuelta con `json.loads()` (deserializar), para guardar datos o enviarlos por red.",
       "definition_en": "The process of converting Python structures (dicts, lists, strings, numbers) to JSON-formatted text with `json.dumps()` (serializing) and back with `json.loads()` (deserializing), used to persist data or send it over a network.",
-      "source": "CPython docs 3.13 — json: JSON encoder and decoder"
+      "source": "CPython docs 3.13 — json: JSON encoder and decoder",
+      "skill_id": "sk010904"
     },
     {
       "id": "gl01_45",
@@ -359,7 +398,8 @@
       "term_en": "Class and object",
       "definition_es": "Una clase es la plantilla que define atributos y métodos compartidos (`class Perro:`); un objeto (o instancia) es cada valor concreto creado a partir de ella (`mi_perro = Perro()`). Varias instancias de la misma clase tienen la misma estructura pero datos propios.",
       "definition_en": "A class is the template that defines shared attributes and methods (`class Dog:`); an object (or instance) is each concrete value created from it (`my_dog = Dog()`). Several instances of the same class share structure but hold their own data.",
-      "source": "CPython docs 3.13 — The Python Tutorial §9 (Classes)"
+      "source": "CPython docs 3.13 — The Python Tutorial §9 (Classes)",
+      "skill_id": "sk011101"
     },
     {
       "id": "gl01_46",
@@ -367,7 +407,8 @@
       "term_en": "__init__ constructor",
       "definition_es": "Método especial que Python llama automáticamente al crear una instancia, usado para inicializar sus atributos: `def __init__(self, nombre): self.nombre = nombre`. El primer parámetro, `self`, referencia la instancia que se está creando.",
       "definition_en": "Special method Python calls automatically when an instance is created, used to initialize its attributes: `def __init__(self, name): self.name = name`. The first parameter, `self`, refers to the instance being created.",
-      "source": "CPython docs 3.13 — The Python Tutorial §9.3.3 (Instance Objects)"
+      "source": "CPython docs 3.13 — The Python Tutorial §9.3.3 (Instance Objects)",
+      "skill_id": "sk011103"
     },
     {
       "id": "gl01_47",
@@ -375,7 +416,8 @@
       "term_en": "Basic inheritance",
       "definition_es": "Mecanismo por el que una clase (`class Perro(Animal):`) reutiliza y extiende los atributos y métodos de otra. La subclase puede sobreescribir métodos del padre o llamar a ellos con `super()`.",
       "definition_en": "Mechanism by which a class (`class Dog(Animal):`) reuses and extends another class's attributes and methods. The subclass can override the parent's methods or call them with `super()`.",
-      "source": "CPython docs 3.13 — The Python Tutorial §9.5 (Inheritance)"
+      "source": "CPython docs 3.13 — The Python Tutorial §9.5 (Inheritance)",
+      "skill_id": "sk011104"
     },
     {
       "id": "gl01_48",
@@ -383,7 +425,8 @@
       "term_en": "Instance attribute vs. class attribute",
       "definition_es": "Un atributo de instancia (asignado con `self.x = ...` en `__init__`) tiene un valor propio por cada objeto; un atributo de clase (definido directamente en el cuerpo de la clase) se comparte entre todas las instancias que no lo sobreescriban.",
       "definition_en": "An instance attribute (assigned with `self.x = ...` inside `__init__`) has its own value per object; a class attribute (defined directly in the class body) is shared by every instance that does not override it.",
-      "source": "CPython docs 3.13 — The Python Tutorial §9.3.5 (Class and Instance Variables)"
+      "source": "CPython docs 3.13 — The Python Tutorial §9.3.5 (Class and Instance Variables)",
+      "skill_id": "sk011102"
     },
     {
       "id": "gl01_49",
@@ -391,7 +434,8 @@
       "term_en": "Counter and defaultdict",
       "definition_es": "Dos tipos del módulo `collections`: `Counter` cuenta ocurrencias de elementos (`Counter(\"abracadabra\")`), y `defaultdict` crea automáticamente un valor por defecto para una clave ausente en vez de lanzar `KeyError`.",
       "definition_en": "Two types from the `collections` module: `Counter` counts occurrences of elements (`Counter(\"abracadabra\")`), and `defaultdict` automatically creates a default value for a missing key instead of raising `KeyError`.",
-      "source": "CPython docs 3.13 — collections: Counter and defaultdict objects"
+      "source": "CPython docs 3.13 — collections: Counter and defaultdict objects",
+      "skill_id": "sk011201"
     },
     {
       "id": "gl01_50",
@@ -399,7 +443,8 @@
       "term_en": "datetime",
       "definition_es": "Módulo de la librería estándar para representar y operar con fechas y horas: `datetime.now()` da el instante actual, y los objetos `datetime` soportan resta (produce un `timedelta`), comparación y formateo con `strftime()`.",
       "definition_en": "Standard-library module for representing and working with dates and times: `datetime.now()` gives the current instant, and `datetime` objects support subtraction (producing a `timedelta`), comparison, and formatting with `strftime()`.",
-      "source": "CPython docs 3.13 — datetime: Basic date and time types"
+      "source": "CPython docs 3.13 — datetime: Basic date and time types",
+      "skill_id": "sk011202"
     },
     {
       "id": "gl01_51",
@@ -407,7 +452,8 @@
       "term_en": "itertools and functools",
       "definition_es": "Dos módulos de la librería estándar para programación funcional: `itertools` ofrece iteradores eficientes (`chain`, `combinations`, `count`); `functools` ofrece herramientas sobre funciones, como `reduce()` y el decorador `lru_cache` para memoizar resultados.",
       "definition_en": "Two standard-library modules for functional-style programming: `itertools` provides efficient iterators (`chain`, `combinations`, `count`); `functools` provides tools around functions, such as `reduce()` and the `lru_cache` decorator for memoizing results.",
-      "source": "CPython docs 3.13 — itertools / functools: Functional programming modules"
+      "source": "CPython docs 3.13 — itertools / functools: Functional programming modules",
+      "skill_id": "sk011204"
     },
     {
       "id": "gl01_52",
@@ -415,7 +461,148 @@
       "term_en": "Virtual environment (venv)",
       "definition_es": "Instalación aislada de Python con su propio `sys.path` y sus propios paquetes, creada con `python -m venv .venv`, que evita que las dependencias de un proyecto choquen con las de otro o con el intérprete del sistema. `pip install` instala dentro del entorno activo.",
       "definition_en": "An isolated Python install with its own `sys.path` and its own packages, created with `python -m venv .venv`, which keeps one project's dependencies from clashing with another's or with the system interpreter. `pip install` installs into the currently active environment.",
-      "source": "CPython docs 3.13 — venv: Creation of virtual environments"
+      "source": "CPython docs 3.13 — venv: Creation of virtual environments",
+      "skill_id": "sk010804"
+    },
+    {
+      "id": "gl01_53",
+      "track_id": "track01",
+      "skill_id": "sk010105",
+      "term_es": "Conversión de tipos",
+      "term_en": "Type casting",
+      "definition_es": "Conversión explícita de un valor a otro tipo mediante constructores como int(), float(), str() o bool(). La conversión puede perder información o fallar si el valor de origen no es compatible.",
+      "definition_en": "Explicit conversion of a value to another type using constructors such as int(), float(), str(), or bool(). Conversion may lose information or fail when the source value is incompatible.",
+      "source": "Python documentation — https://docs.python.org/3/library/functions.html"
+    },
+    {
+      "id": "gl01_54",
+      "track_id": "track01",
+      "skill_id": "sk010201",
+      "term_es": "Sentencia condicional",
+      "term_en": "Conditional statement",
+      "definition_es": "Estructura if/elif/else que ejecuta una rama según el resultado de una expresión booleana. Las condiciones se evalúan en orden y solo se ejecuta la primera rama verdadera.",
+      "definition_en": "if/elif/else structure that executes a branch according to the result of a Boolean expression. Conditions are evaluated in order and only the first true branch runs.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "id": "gl01_55",
+      "track_id": "track01",
+      "skill_id": "sk010203",
+      "term_es": "Bucle while",
+      "term_en": "While loop",
+      "definition_es": "Bucle que repite un bloque mientras una condición siga siendo verdadera. Debe existir una ruta que modifique el estado de la condición o termine el bucle para evitar iteraciones infinitas no deseadas.",
+      "definition_en": "Loop that repeats a block while a condition remains true. There should be a path that changes the condition's state or exits the loop to avoid unintended infinite iteration.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "id": "gl01_56",
+      "track_id": "track01",
+      "skill_id": "sk010204",
+      "term_es": "break y continue",
+      "term_en": "break and continue",
+      "definition_es": "break termina el bucle más interno; continue omite el resto de la iteración actual y pasa a la siguiente. En Python, el else de un bucle se ejecuta si este termina sin break.",
+      "definition_en": "break terminates the innermost loop; continue skips the rest of the current iteration and proceeds to the next. In Python, a loop's else clause runs when the loop finishes without break.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "id": "gl01_57",
+      "track_id": "track01",
+      "skill_id": "sk010301",
+      "term_es": "Definición de función",
+      "term_en": "Function definition",
+      "definition_es": "Declaración mediante def que asocia un nombre con un bloque reutilizable. Puede recibir parámetros, ejecutar instrucciones y devolver un resultado con return; sin return explícito, devuelve None.",
+      "definition_en": "Declaration using def that binds a name to a reusable block. It can receive parameters, execute statements, and return a result with return; without an explicit return, it returns None.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "id": "gl01_58",
+      "track_id": "track01",
+      "skill_id": "sk010401",
+      "term_es": "Lista",
+      "term_en": "List",
+      "definition_es": "Secuencia mutable y ordenada que permite almacenar elementos de distintos tipos. Se crea con corchetes o list() y admite acceso por índice, slicing y modificación de elementos.",
+      "definition_en": "Mutable, ordered sequence that can store elements of different types. It is created with brackets or list() and supports indexed access, slicing, and item updates.",
+      "source": "Python documentation — https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "gl01_59",
+      "track_id": "track01",
+      "skill_id": "sk010404",
+      "term_es": "Lista anidada",
+      "term_en": "Nested list",
+      "definition_es": "Lista que contiene otras listas como elementos. Se utiliza para representar estructuras bidimensionales o jerárquicas; el acceso requiere encadenar índices y las copias superficiales pueden compartir listas internas.",
+      "definition_en": "List containing other lists as elements. It can represent two-dimensional or hierarchical structures; access chains indices, and shallow copies may share inner lists.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "gl01_60",
+      "track_id": "track01",
+      "skill_id": "sk010502",
+      "term_es": "Métodos de diccionarios",
+      "term_en": "Dictionary methods",
+      "definition_es": "Operaciones como get, keys, values, items, update y pop para consultar o modificar pares clave-valor. get permite proporcionar un valor predeterminado sin provocar KeyError cuando falta una clave.",
+      "definition_en": "Operations such as get, keys, values, items, update, and pop for reading or changing key-value pairs. get can provide a default without raising KeyError when a key is absent.",
+      "source": "Python documentation — https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"
+    },
+    {
+      "id": "gl01_61",
+      "track_id": "track01",
+      "skill_id": "sk010504",
+      "term_es": "Comprensión de diccionarios y sets",
+      "term_en": "Dictionary and set comprehension",
+      "definition_es": "Expresiones concisas para construir diccionarios o conjuntos a partir de un iterable, con transformación y filtro opcionales. La comprensión debe mantenerse legible y no sustituir un bucle cuando la lógica tiene efectos secundarios complejos.",
+      "definition_en": "Concise expressions for building dictionaries or sets from an iterable, with optional transformation and filtering. Comprehensions should remain readable and should not replace a loop when the logic has complex side effects.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "gl01_62",
+      "track_id": "track01",
+      "skill_id": "sk010602",
+      "term_es": "Desempaquetado",
+      "term_en": "Unpacking",
+      "definition_es": "Asignación de elementos de un iterable a varias variables en una sola operación. El operador * captura una cantidad variable de elementos y permite desempaquetar secuencias en llamadas y asignaciones.",
+      "definition_en": "Assignment of iterable elements to multiple variables in one operation. The * operator captures a variable number of items and supports unpacking in calls and assignments.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/controlflow.html#unpacking-argument-lists"
+    },
+    {
+      "id": "gl01_63",
+      "track_id": "track01",
+      "skill_id": "sk010603",
+      "term_es": "Métodos de strings",
+      "term_en": "String methods",
+      "definition_es": "Operaciones de cadenas como strip, split, join, replace, startswith y lower. Las cadenas son inmutables: estos métodos devuelven un nuevo valor y no modifican el objeto original.",
+      "definition_en": "String operations such as strip, split, join, replace, startswith, and lower. Strings are immutable: these methods return a new value and do not modify the original object.",
+      "source": "Python documentation — https://docs.python.org/3/library/stdtypes.html#string-methods"
+    },
+    {
+      "id": "gl01_64",
+      "track_id": "track01",
+      "skill_id": "sk010901",
+      "term_es": "Lectura de archivos",
+      "term_en": "File reading",
+      "definition_es": "Acceso al contenido de un archivo mediante open() y métodos como read, readline o iteración por líneas. El uso de with garantiza que el archivo se cierre incluso si ocurre una excepción.",
+      "definition_en": "Accessing file contents through open() and methods such as read, readline, or line iteration. Using with ensures the file is closed even if an exception occurs.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+    },
+    {
+      "id": "gl01_65",
+      "track_id": "track01",
+      "skill_id": "sk010902",
+      "term_es": "Escritura de archivos",
+      "term_en": "File writing",
+      "definition_es": "Persistencia de texto o bytes mediante open() en modos como w o a y métodos como write. El modo w trunca el archivo existente; el modo a añade contenido al final.",
+      "definition_en": "Persisting text or bytes through open() in modes such as w or a and methods such as write. Mode w truncates an existing file; mode a appends content at the end.",
+      "source": "Python tutorial — https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+    },
+    {
+      "id": "gl01_66",
+      "track_id": "track01",
+      "skill_id": "sk011203",
+      "term_es": "Módulos math y random",
+      "term_en": "math and random modules",
+      "definition_es": "Módulos de la biblioteca estándar para operaciones matemáticas y generación de valores pseudoaleatorios. random no debe utilizarse para claves, tokens ni otros secretos; para ello se usa el módulo secrets.",
+      "definition_en": "Standard-library modules for mathematical operations and pseudo-random value generation. random should not be used for keys, tokens, or other secrets; use the secrets module for those purposes.",
+      "source": "Python documentation — https://docs.python.org/3/library/math.html"
     }
   ]
 }
