@@ -9,9 +9,9 @@ El servidor comprueba:
   2. el nonce no se ha visto en los últimos 10 min (anti-repetición);
   3. la firma HMAC coincide, y cubre método, ruta, query y cuerpo (ver `admin_signing`).
 
-En `staging` y `production`, el nonce se reclama con `SET NX EX` en Redis: la operación es atómica y compartida entre
-workers y réplicas. Si Redis no está disponible, la ruta falla cerrada con 503. Solo `development` y `test` usan la
-memoria local aislada.
+En `staging` y `production`, el nonce se reclama mediante un INSERT atómico en PostgreSQL, compartido entre
+workers y réplicas. Si PostgreSQL no está disponible, la ruta falla cerrada con 503. Solo `development` y `test`
+usan la memoria local aislada.
 
 Quien firma: `scripts/admin_request.py`, con el mismo `CONTENT_ADMIN_KEY` del servidor.
 """
@@ -44,7 +44,7 @@ def _prune_nonces() -> None:
 async def _claim_nonce(request: Request, nonce: str) -> bool:
     """Claim a nonce atomically across workers in staging/production.
 
-    Local memory is deliberately limited to development/test. A Redis outage
+    Local memory is deliberately limited to development/test. A PostgreSQL outage
     must not silently downgrade production replay protection to per-process
     memory.
     """
