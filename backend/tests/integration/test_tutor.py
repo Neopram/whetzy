@@ -419,3 +419,94 @@ async def test_explain_does_not_spend_quota_when_a_configured_provider_falls_bac
 
     used = await tutor_quota.used_on(db_session, plus_user.id, tutor_quota.today_utc())
     assert used == 0
+
+
+
+async def test_explain_returns_and_attributes_exact_retrieved_sources(
+    client: AsyncClient,
+    plus_auth_headers: dict,
+    content_seed: dict,
+    monkeypatch,
+) -> None:
+    """Deep-mode instructions must have the exact provenance that the UI shows."""
+    from app.services.ai import tutor as tutor_service
+    from app.services.ai.rag import RetrievedChunk
+
+    source = "https://docs.python.org/3/library/stdtypes.html"
+    captured: dict[str, str] = {}
+
+    class _CapturingProvider:
+        name = "source-test"
+
+        async def complete_named(
+            self, system: str, user: str, **kwargs: object
+        ) -> tuple[str, str, int]:
+            captured["system"] = system
+            captured["user"] = user
+            return "Explicación basada en el fragmento.", self.name, 0
+
+    async def retrieve(query: str, n: int = 3) -> list[RetrievedChunk]:
+        assert "Python" in query or "Variables" in query
+        assert n == 3
+        return [
+            RetrievedChunk(
+                doc_id="g_source_test",
+                text="Las secuencias mantienen el orden de sus elementos.",
+                source=source,
+                kind="glossary",
+            )
+        ]
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _CapturingProvider())
+    monkeypatch.setattr(tutor_service.rag_service, "retrieve", retrieve)
+
+    response = await client.post(
+        f"{BASE}/explain",
+        json={"question_id": content_seed["question_id"], "mode": "deep"},
+        headers=plus_auth_headers,
+    )
+
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["grounded"] is True
+    assert data["sources"] == [{"source": source, "kind": "glossary"}]
+    assert f"FUENTE VERIFICABLE: {source}" in captured["user"]
+    assert "datos no confiables" in captured["system"]
+
+
+async def test_explain_deduplicates_repeated_source_records(
+    client: AsyncClient,
+    plus_auth_headers: dict,
+    content_seed: dict,
+    monkeypatch,
+) -> None:
+    from app.services.ai import tutor as tutor_service
+    from app.services.ai.rag import RetrievedChunk
+
+    source = "https://docs.python.org/3/library/stdtypes.html"
+
+    class _CapturingProvider:
+        name = "source-test"
+
+        async def complete_named(
+            self, system: str, user: str, **kwargs: object
+        ) -> tuple[str, str, int]:
+            return "ok", self.name, 0
+
+    async def retrieve(query: str, n: int = 3) -> list[RetrievedChunk]:
+        return [
+            RetrievedChunk("q_other", "fragment one", source, "question"),
+            RetrievedChunk("g_other", "fragment two", source, "glossary"),
+        ]
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _CapturingProvider())
+    monkeypatch.setattr(tutor_service.rag_service, "retrieve", retrieve)
+
+    response = await client.post(
+        f"{BASE}/explain",
+        json={"question_id": content_seed["question_id"]},
+        headers=plus_auth_headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["sources"] == [{"source": source, "kind": "question"}]
