@@ -1530,6 +1530,8 @@ export interface DomainReadiness {
   /** ADR-60 / D-17: la evidencia observable detrás del estado del dominio. */
   answers?: number;
   correct?: number;
+  /** ADR-63 / ADR-81: only deliberate practice unlocks the evidence band. */
+  practice_answers: number;
 }
 
 export interface CertificationReadiness {
