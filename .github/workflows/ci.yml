@@ -25,6 +25,15 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+      redis-shared-controls:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: backend
@@ -35,6 +44,7 @@ jobs:
       GROQ_API_KEY: ""
       COVERAGE_FILE: /tmp/.coverage_whetzy
       TEST_SHARED_CONTROLS_DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
+      TEST_REDIS_URL: redis://localhost:6379/15
       WHETZY_TEST_POSTGRES_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
 
     steps:
