@@ -2,9 +2,8 @@
 """Read-only, per-skill catalog audit.
 
 Separates curriculum declarations, question coverage, bilingual lessons and
-track-level glossary inventory. Glossary entries currently have no skill_id,
-so ADR-54 per-skill glossary completeness is reported as unverifiable rather
-than inferred from a track-wide term count.
+track-level and skill-level glossary inventory. Legacy terms may omit skill_id;
+strict mapping can be required once all tracks have been migrated.
 
 Usage:
     python scripts/audit_catalog_skill_coverage.py
@@ -74,6 +73,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
     parser.add_argument("--check", action="store_true", help="exit non-zero on structural errors")
+    parser.add_argument(
+        "--require-skill-glossary",
+        action="store_true",
+        help="treat unmapped glossary terms and skills without terms as errors",
+    )
     args = parser.parse_args()
 
     owner, skill_meta, errors = curriculum()
@@ -145,6 +149,7 @@ def main() -> int:
 
     glossary_by_track: dict[str, int] = {}
     glossary_ids: Counter[str] = Counter()
+    glossary_by_skill: Counter[str] = Counter()
     glossary_without_skill_id = 0
     glossary_total = 0
     for path in sorted((CONTENT / "glossary").rglob("*.json")):
@@ -168,9 +173,23 @@ def main() -> int:
                 glossary_without_skill_id += 1
             elif sid not in owner:
                 errors.append(f"{path.relative_to(ROOT)}: glossary term {gid or '<no id>'} references unknown skill {sid}")
+            elif tid and owner[sid] != tid:
+                errors.append(
+                    f"{path.relative_to(ROOT)}: glossary term {gid or '<no id>'} "
+                    f"belongs to {tid} but references skill {sid} in {owner[sid]}"
+                )
+            else:
+                glossary_by_skill[sid] += 1
     for gid, count in glossary_ids.items():
         if count > 1:
             errors.append(f"Duplicate glossary id: {gid} ({count} occurrences)")
+
+    skills_missing_glossary = sorted(sid for sid in owner if glossary_by_skill[sid] == 0)
+    if args.require_skill_glossary:
+        if glossary_without_skill_id:
+            errors.append(f"{glossary_without_skill_id} glossary terms lack skill_id")
+        if skills_missing_glossary:
+            errors.append(f"{len(skills_missing_glossary)} skills lack a mapped glossary term")
 
     by_track: dict[str, dict[str, int]] = {}
     for tid in sorted(set(owner.values())):
@@ -182,6 +201,11 @@ def main() -> int:
             "bilingual_questions": sum(bilingual_question_counts[sid] for sid in ids),
             "skills_with_bilingual_lessons": sum(lesson_counts[sid] > 0 for sid in ids),
             "skills_with_multiple_lessons": sum(lesson_counts[sid] > 1 for sid in ids),
+            "skills_with_glossary_terms": sum(glossary_by_skill[sid] > 0 for sid in ids),
+            "skills_with_questions_lessons_and_glossary": sum(
+                bilingual_question_counts[sid] >= 10 and lesson_counts[sid] > 0 and glossary_by_skill[sid] > 0
+                for sid in ids
+            ),
             "glossary_terms_track_level": glossary_by_track.get(tid, 0),
         }
 
@@ -201,9 +225,19 @@ def main() -> int:
         "skills_with_bilingual_lessons": sum(v > 0 for v in lesson_counts.values()),
         "skills_with_multiple_lessons": sum(v > 1 for v in lesson_counts.values()),
         "glossary_terms": glossary_total,
+        "glossary_terms_with_skill_id": sum(glossary_by_skill.values()),
         "glossary_terms_without_skill_id": glossary_without_skill_id,
-        "glossary_skill_mapping": "UNVERIFIABLE: glossary entries do not carry skill_id",
-        "adr54_complete_skills": "UNVERIFIABLE until glossary terms are mapped to skills and source/quality checks are evaluated",
+        "skills_with_glossary_terms": sum(v > 0 for v in glossary_by_skill.values()),
+        "skills_missing_glossary_terms": len(skills_missing_glossary),
+        "glossary_skill_mapping_status": (
+            "COMPLETE" if glossary_without_skill_id == 0 and not skills_missing_glossary
+            else "PARTIAL" if glossary_by_skill else "UNVERIFIABLE"
+        ),
+        "skills_with_questions_lessons_and_glossary": sum(
+            bilingual_question_counts[sid] >= 10 and lesson_counts[sid] > 0 and glossary_by_skill[sid] > 0
+            for sid in owner
+        ),
+        "adr54_complete_skills": "NOT_CERTIFIED: this structural audit does not certify source provenance or editorial quality",
         "orphan_question_skills": sorted(set(question_counts) - set(owner)),
         "orphan_lesson_skills": sorted(set(lesson_counts) - set(owner)),
         "structural_errors": errors,
@@ -215,10 +249,18 @@ def main() -> int:
         print("Whetzy catalog per-skill coverage (read-only)")
         print(f"Tracks: {result['tracks']} | declared skill IDs: {declared}")
         print(f"Questions: {total_questions} | skills with questions: {result['skills_with_questions']}")
-        print(f"Skills with >=10 valid bilingual questions: {result['skills_with_10plus_valid_bilingual_questions']}")
+        print(f"Skills with >=10 bilingual questions: {result['skills_with_10plus_bilingual_questions']}")
         print(f"Lesson records: {total_lessons} | skills with bilingual lessons: {result['skills_with_bilingual_lessons']}")
-        print(f"Glossary terms: {glossary_total} | without skill_id: {glossary_without_skill_id}")
-        print("ADR-54 complete skills: UNVERIFIABLE (glossary-to-skill mapping absent)")
+        print(
+            f"Glossary terms: {glossary_total} | mapped: {result['glossary_terms_with_skill_id']} "
+            f"| without skill_id: {glossary_without_skill_id}"
+        )
+        print(
+            f"Skills with questions + lesson + glossary: "
+            f"{result['skills_with_questions_lessons_and_glossary']} / {declared}"
+        )
+        print(f"Glossary mapping status: {result['glossary_skill_mapping_status']}")
+        print("ADR-54 complete skills: NOT CERTIFIED (source and editorial gates are separate)")
         print(f"Structural errors: {len(errors)}")
         for tid, row in by_track.items():
             print(f"  {tid}: {row}")
