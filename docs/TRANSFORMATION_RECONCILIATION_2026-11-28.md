@@ -245,15 +245,15 @@ Los runs #2093, #2104 y #2109 de #488 muestran los cuatro jobs como failure, per
 | Oleada | Estado al corte | Lo que falta para aceptarla |
 |---|---|---|
 | W0 · Verdad documental | PARCIAL — roadmap, índice e inventario reconciliados en #488; las puertas se añadieron a CI/local pero no se ejecutaron | ejecutar `check_docs.py`, `ledger.py check`, política de licencias y enlaces en un runner real; cerrar discrepancias y registrar SHA |
-| W1 · Integridad de plataforma | PARCIAL — nonce HMAC distribuido, cuota LLM compartida, pool Redis acotado, nonce 16–128 y readiness con Redis; tests escritos pero NOT RUN. No equivale a cerrar 55.1–55.4 | ejecutar pytest y Redis real; probar dos procesos Gunicorn, PostgreSQL, rotación de refresh, TOTP, Paddle y rate limit; resolver decisión D1 de Redis con Owner |
-| W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; verificar que 55.9 no duplica 54.1 |
+| W1 · Integridad de plataforma | PARCIAL — nonce HMAC, cuota LLM y rate limit compartidos por PostgreSQL; Redis eliminado de readiness/lifecycle; tests/migración escritos, NOT RUN. No equivale a cerrar 55.1–55.4 | ejecutar pytest y migración PostgreSQL real; probar dos procesos Gunicorn, rotación de refresh, TOTP, Paddle y rate limit; medir latencia/concurrencia; respetar D1 sin Redis de producción |
+| W2 · Base operativa de datos | PARCIAL — primera slice de Metric Registry tipado para 7 KPIs | 55.5–55.7, lectura completa del panel desde el registro, lineage/versionado y validación de fuentes; verificar que 55.9 no duplica 54.1 |
 | W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT y tests escritos en #488; NOT RUN / NOT ACCEPTED | ejecutar suites matemáticas/property y regresión; verificar parámetros persistidos, prerrequisitos, calibración real y Evidence Profile |
 | W4 · Contenido pedagógico | PARCIAL — guarda SPDX versionada, `azure-compute-docs` normalizado a `CC-BY-4.0`, alias genérico `CC-BY` rechazado y test añadido; NOT RUN / NOT ACCEPTED; no se integraron lotes | ejecutar guarda/tests; revisar cada track, procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
 | W5 · Experiencia de aprendizaje | PARCIAL — tests directos de StatsScreen y TrackExamScreen escritos; NOT RUN / NOT ACCEPTED | ejecutar Vitest/E2E reales; completar onboarding, Hoy, repaso, práctica, simulacro, examen, progreso, certificado, a11y y responsive |
-| W6 · Tutor, operaciones y negocio | PARCIAL — presupuesto LLM/Redis revisado y cola auditada; no se añadieron tests nuevos específicos del worker; faltan observabilidad/alertas, reconciliación y handlers funcionales | resolver D1/Redis; completar 55.8–55.10 y 55.15 según sus dependencias; contrato de jobs, permisos, recuperación, economía, CI y PostgreSQL |
-| W7 · Producción y futuro controlado | BLOQUEADA | Redis/staging y backups verificados; CI verde en SHA final; performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
+| W6 · Tutor, operaciones y negocio | PARCIAL — presupuesto LLM en PostgreSQL; CI cablea el test multi-worker de cola al servicio Postgres y migra DB fresca; handlers permanecen fail-closed | completar 55.8–55.10 y 55.15 según dependencias; contratos de jobs, permisos, idempotencia, retención/artefactos, recuperación, economía y validación CI real |
+| W7 · Producción y futuro controlado | BLOQUEADA | CI ejecutable y verde en SHA final; staging, backups/restore medidos; performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
 
-**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2104 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
+**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable. W1 ya respeta D1 mediante controles PostgreSQL, pero necesita pruebas reales, migración, smoke multiworker y mediciones. Los últimos runs de #488 siguen sin asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
 
 
 ## 12. Oleada W3 — validación defensiva del scheduler FSRS-6
@@ -441,11 +441,11 @@ Existen servicios de correo, exportación RGPD JSON y entrenamiento DKT por CLI;
 
 ### W1 · Readiness y cierre de recursos
 
-- `/health/ready` comprueba `SELECT 1` y, en `staging`/`production`, ejecuta `PING` al Redis compartido. Si falta Redis, devuelve 503 y no anuncia readiness; `/health/live` sigue representando únicamente que el proceso vive.
-- #488 añade `backend/tests/unit/test_health_ready.py`: Redis disponible en staging/production, Redis ausente en ambos entornos y ausencia de requisito Redis en development. No se han ejecutado.
-- El shutdown cierra el pool Redis y la base mediante `try/finally`; `close_db()` se ejecuta aunque fallen telemetría o el cierre Redis.
-- **Riesgo residual no corregido en esta oleada:** `RedisRateLimiter` todavía degrada a `InMemoryRateLimiter` cuando Redis falla o no se configura. Eso evita dejar el login sin ningún límite, pero el límite vuelve a ser por proceso y se puede multiplicar con workers. `RateLimitStats` también mantiene contadores locales. Debe decidirse si el límite distribuido se vuelve dependencia obligatoria de readiness, si se cambia a fail-closed o si se acepta el fallback; no lo he cambiado porque el comportamiento actual fue una mitigación explícita de un incidente previo.
-- Por tanto, la comprobación Redis de readiness protege las rutas críticas que acabamos de migrar, pero **no convierte automáticamente todo el rate limiting de la aplicación en global**.
+- `/health/ready` comprueba `SELECT 1` en PostgreSQL; no ejecuta `PING` a Redis. Si PostgreSQL no está disponible, devuelve 503 y no anuncia readiness; `/health/live` sigue representando únicamente que el proceso vive.
+- #488 añade `backend/tests/unit/test_health_ready.py`: readiness no depende de Redis y falla cerrado cuando PostgreSQL no está disponible. No se ha ejecutado.
+- El shutdown drena telemetría y cierra la DB; los controles compartidos no abren ni cierran pool Redis.
+- **Riesgo residual:** `RateLimitStats` permanece por proceso solo para observabilidad de bloqueos; enforcement en staging/production usa PostgreSQL compartido. La nueva capa añade una escritura por request limitado y requiere medir p95/p99 y throughput antes de aceptación.
+- La cobertura de rate limit global se define en el middleware vigente; faltan carga con tráfico concurrente y prueba de dos procesos Gunicorn.
 
 
 ## 18. Única secuencia canónica de oleadas (reconciliada)
