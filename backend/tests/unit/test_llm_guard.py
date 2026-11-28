@@ -76,6 +76,11 @@ def test_daily_budget_stops_calling_the_llm() -> None:
     assert primary.calls == 2
 
 
+def test_negative_daily_budget_is_rejected() -> None:
+    with pytest.raises(ValueError, match="daily_limit must be non-negative"):
+        GuardedProvider(_Fake("groq"), None, -1)
+
+
 def test_zero_means_no_ceiling() -> None:
     primary = _Fake("groq")
     p = GuardedProvider(primary, None, 0)
