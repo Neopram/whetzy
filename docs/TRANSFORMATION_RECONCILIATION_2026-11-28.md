@@ -577,3 +577,28 @@ Los 487 términos sin skill_id no son errores: describen conceptos transversales
 **Resultado estructural:** cobertura de glosario por skill 100%. Esto no certifica por sí solo la calidad pedagógica, precisión de cada definición, validez de fuentes/licencias ni cobertura ADR-54 completa (preguntas, lección y glosario por skill).
 
 **Validación de ejecución:** todavía no se ha podido ejecutar el script completo ni las suites en CI. El run más reciente del branch debe comprobarse contra su SHA exacto; los runs previos fallaron antes de asignar runner. No se declara PASS del workflow ni de la migración.
+
+
+## 30. Absorción verificada de siete PR fuente — 2026-11-28
+
+Se cerraron sin merge #455, #459, #462, #463, #465, #468 y #476 tras comparar sus diffs reales (base→head), sus árboles de Git y los blobs actuales de master/#489.
+
+| PR | Track | Lecciones/preguntas del delta | Resultado |
+|---|---|---:|---|
+| #455 | 28 | 15/15 idénticos | Absorbido |
+| #459 | 20 | 24/24 idénticos | Absorbido |
+| #462 | 23 | 15/15 idénticos | Absorbido |
+| #463 | 22 | 15/15 idénticos | Absorbido |
+| #465 | 29 | 15/15 idénticos | Absorbido |
+| #468 | 13 | 15/15 idénticos | Absorbido |
+| #476 | 30 | 13/15 idénticos; 2 corregidos en #489 | Absorbido y corregido |
+
+Comprobaciones adicionales:
+- Todos los IDs de módulos y skills de las ramas fuente existen en el manifiesto actual.
+- Todos los nombres de términos originales de los glosarios fuente están preservados; las versiones del integrador añaden las asociaciones skill_id y términos de cobertura sin borrar los originales.
+- Todas las entradas de fuentes de los siete PR están en el índice actual.
+- Las claves de soluciones ejecutables por track están en el sidecar actual. Se resolvió una discrepancia heredada en `q120804sql003`: la rama fuente proponía `%u`, pero la pregunta y la semántica compatible de SQLite requieren `%w`; se conserva `%w`.
+- Las diferencias restantes de documentación y frontend eran snapshots de métricas antiguos (810/13.001 o 924/14.141) y fueron sustituidos por el estado actual verificado: 35 tracks, 224 módulos, 963 skills, 963 archivos de lección y 1.554 términos de glosario. El conteo de preguntas 14.141 procede del último snapshot de #476; queda pendiente repetir el contador local sobre el SHA final.
+- En #476 se revisaron adversarialmente las 20 preguntas de sk300801 y sk300804; no se encontró error de clave ni ambigüedad factual. La lección corregida tiene 264 palabras ES y 259 EN.
+
+Los siete PR se cerraron **sin merge**, conservando ramas e historiales. El cierre certifica absorción/reconciliación de cambios, no ejecución de CI. No se fusionó master ni se desplegó producción.
