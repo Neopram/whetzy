@@ -532,3 +532,45 @@ La estrategia PostgreSQL es una **dirección técnica por validar**, no un cambi
 En el SHA de #488 consultado, los cuatro jobs de CI aparecen como `failure`, pero el API devuelve `steps=[]`, `runner_id=0` y `runner_name` vacío; los logs no están disponibles (404 `BlobNotFound`). Esto acredita que el run no ofrece evidencia de ejecución, no que la suite funcional haya fallado ni que haya pasado. No se asignará PASS/FAIL a esas suites hasta tener comandos y logs de un runner real.
 
 **Regla de cierre:** ningún estado de la tabla anterior cambia a ACCEPTED por crear tests, escribir un workflow o conseguir `mergeable=true`. La aceptación exige pruebas efectivamente ejecutadas en el SHA final, revisión independiente y documentación coincidente. No se ha modificado `master`, Railway, Cloudflare ni ningún repositorio de WI.
+
+## 20. Estado de W1 tras eliminar Redis como dependencia de controles — 2026-11-28
+
+Esta sección supersede la propuesta técnica de §19 donde decía que el diseño PostgreSQL aún no estaba implementado. §19 se conserva como registro de la decisión y del criterio de diseño.
+
+### Implementación escrita en la rama #488
+
+- `backend/app/models/shared_controls.py`: tres tablas de coordinación: `admin_request_nonces`, `llm_daily_budgets` y `rate_limit_counters`.
+- `backend/app/services/shared_controls.py`: operaciones atómicas dialect-aware PostgreSQL/SQLite. El nonce solo se persiste como SHA-256; el límite LLM usa upsert condicional por entorno/día UTC; los buckets HTTP usan upsert condicional por ventana y HMAC de la clave IP+categoría.
+- `backend/alembic/versions/20261128_shared_controls.py`: migración enlazada a `20261116_skill_bkt_params`, con índices, PK y checks. Debe confirmarse en PostgreSQL mediante la tarea E2E/migraciones.
+- HMAC admin, presupuesto LLM y rate limit de staging/production usan PostgreSQL compartido. Los límites de producción fallan cerrados ante indisponibilidad de DB: HMAC responde 503, el rate limiter responde 503 y el proveedor LLM no invoca el primario.
+- `/health/ready` verifica PostgreSQL; el lifecycle ya no abre/cierra un pool Redis para estos controles.
+- `REDIS_URL` tiene default vacío. El adaptador Redis queda opcional para desarrollo local; no es una dependencia de Railway ni del runtime de producción.
+- El backend CI provisiona PostgreSQL 16 para las pruebas multi-pool; no provisiona Redis.
+
+### Pruebas añadidas o actualizadas (aún no ejecutadas)
+
+- Pruebas unitarias SQLite para anti-replay, caducidad del nonce, límites diarios LLM, separación por entorno/fecha, ventanas del rate limit, pseudonimización HMAC y limpieza.
+- Contratos HMAC y tutor actualizados para PostgreSQL y fallo seguro; readiness ya no exige Redis.
+- Tests para selección de `PostgresRateLimiter` en producción, excepción por DB no disponible y respuesta HTTP 503.
+- Integración PostgreSQL con dos motores/pools independientes: concurrencia de nonce (una aceptación), presupuesto LLM con límite exacto y rate limit de 20 peticiones concurrentes con tope exacto. El test no sustituye un smoke con Gunicorn real de dos procesos.
+- La migración completa se ejecutará también en el job E2E de CI al hacer `alembic upgrade head`, pero el run disponible no llegó a ejecutarse.
+
+### Validación observada al corte
+
+El workflow CI del commit consultado (`8567f3565dea89e2b5046c8dd063827d9332e061`, run `46142145144`) muestra los cuatro jobs `backend`, `frontend`, `e2e` y `android` como `failure`, pero todos devuelven `steps=[]`: no hay comandos ejecutados ni resultados funcionales. No se asigna PASS/FAIL a suites, migraciones, build o E2E. El conector tampoco pudo recuperar los check-runs directamente (403); la inspección de la colección workflow jobs sí confirma cero pasos.
+
+### Estado actualizado de las oleadas
+
+| Oleada | Estado |
+|---|---|
+| W0 | DOCUMENTACIÓN RECONCILIADA ESTÁTICAMENTE; gates aún sin ejecución verificable. |
+| W1 | IMPLEMENTACIÓN PARCIAL ESCRITA SOBRE POSTGRESQL; tests unitarios y concurrentes escritos; NOT TESTED / NOT ACCEPTED / NOT DEPLOYED. Pendiente runner real, ejecución completa, migración Postgres, dos procesos Gunicorn, auditoría de seguridad y medición de latencia/impacto de los upserts. |
+| W2 | NO INICIADA COMO OLEADA; Metric Registry/Command Center y lineage/versionado requieren reconciliación de definiciones y datos. |
+| W3 | PARCIAL; validaciones defensivas FSRS/BKT/IRT y tests escritos, no ejecutados. |
+| W4 | PARCIAL; política de licencias mejorada, lotes en cuarentena y Content Studio bloqueado por decisiones existentes. |
+| W5 | PARCIAL; tests directos Stats/TrackExam escritos, Vitest/E2E aún sin ejecución verificable. |
+| W6 | PARCIAL; presupuesto global ahora Postgres, pero handlers de jobs genéricos siguen sin implementar y faltan observabilidad/alertas/economía. |
+| W7 | BLOQUEADA; CI ejecutable, staging, backup/restore medidos, performance, seguridad, smoke y autorización de release pendientes. |
+
+**No se ha fusionado a `master`, desplegado ni alterado infraestructura.** El estado del valor real de `REDIS_URL` en Railway no se ha consultado. El PR se mantiene en draft. Ninguna oleada está ACCEPTED.
+
