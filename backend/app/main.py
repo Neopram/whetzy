@@ -186,7 +186,7 @@ async def health_live() -> dict[str, str]:
 
 @app.get("/health/ready", tags=["health"])
 async def health_ready(db: AsyncSession = Depends(get_db)) -> dict[str, str]:
-    """Readiness probe — verifies the DB connection before accepting traffic."""
+    """Readiness probe — checks every mandatory shared dependency before traffic."""
     try:
         await db.execute(text("SELECT 1"))
     except Exception as exc:
@@ -194,6 +194,20 @@ async def health_ready(db: AsyncSession = Depends(get_db)) -> dict[str, str]:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database not ready",
         ) from exc
+
+    # Admin HMAC replay protection and the global LLM budget both fail closed
+    # without shared Redis. Never report ready while either control is offline.
+    if settings.ENVIRONMENT in {"staging", "production"}:
+        try:
+            from app.core.shared_redis import get_shared_redis
+
+            await get_shared_redis().ping()
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Shared control store not ready",
+            ) from exc
+
     return {"status": "ready"}
 
 
