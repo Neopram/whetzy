@@ -1,7 +1,7 @@
-"""Shared security and cost controls stored transactionally in PostgreSQL.
+"""Shared security, cost and rate-limit controls stored transactionally in PostgreSQL.
 
-Redis remains an optional adapter for other subsystems; production anti-replay
-and the tutor's global daily budget do not require a separate Redis service.
+Redis is an optional adapter for explicitly configured local development.
+Deployed anti-replay, tutor budget and HTTP rate limiting all use this store.
 """
 from __future__ import annotations
 
