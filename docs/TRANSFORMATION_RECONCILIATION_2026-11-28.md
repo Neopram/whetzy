@@ -647,3 +647,18 @@ Se compararon los 178 paths del diff real base→head de #481 con el árbol actu
 - Documentación y catálogo frontend: snapshots antiguos sustituidos por métricas actuales; no se copian hacia atrás.
 
 **Resultado:** #481 se cierra sin merge; sus cambios útiles se absorbieron o fueron supersedidos, sin pérdida de archivos. Su reporte local (92.302 passed/23 xfailed) pertenece al SHA de #481 y no certifica el HEAD actual de #489. No se declara CI PASS. La rama e historial de #481 se conservan.
+
+
+## 33. Estado de salida de la oleada — 2026-11-28
+
+- Único PR abierto: **#489** (draft). #481 y los PR fuente anteriores se cerraron sin merge después de absorción/reconciliación documentada.
+- HEAD #489: `51ce44936d20ec743ffe75ceefd40b163976e271`.
+- Comparación con master: **199 commits por delante, 0 por detrás, 167 archivos**.
+- Inventario estructural: 35 tracks, 224 módulos, 963 skills, 963 archivos de lección, 1.554 términos de glosario; 963/963 skills cubiertas por al menos un término. 14.141 preguntas es el último snapshot reportado por #476 y queda pendiente de recuento local exacto.
+- 46 artefactos del piloto Sonnet v2 preservados como QA histórico NO-GO.
+- Integración de scripts de reconciliación, gates locales, mejoras Windows, tests y correcciones de seguridad de #481.
+- **CI no ejecutado:** run más reciente `46183013041`, cuatro jobs en failure inmediato, `steps=null`, sin runner asignado. No se cuenta como PASS ni como fallo funcional.
+- **Bloqueo de promoción:** track30 sigue NO-GO por CC BY-SA 4.0 hasta autorización o reescritura. También queda pendiente la ejecución real de ejercicios Pyodide/SQL y la revisión editorial completa de los tracks.
+- No se fusionó master, no se desplegó producción, no se modificaron datos de alumnos ni WI.
+
+La oleada deja la cola de PR reducida a un único integrador, pero no declara el release listo. Los gates de runtime, licencia y ejecución real siguen siendo obligatorios.
