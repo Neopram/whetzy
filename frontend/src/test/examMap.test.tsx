@@ -8,7 +8,7 @@ import type { DomainReadiness } from '../services/api';
 
 const dom = (id: string, name: string, weight: number, answers: number, correct: number, ready = false): DomainReadiness => ({
   domain_id: id, name_es: name, name_en: `${name} EN`, weight_pct: weight, p_known_mean: 0.5,
-  skills_assessed: 1, skills_total: 3, ready, answers, correct,
+  skills_assessed: 1, skills_total: 3, ready, answers, correct, practice_answers: answers,
 });
 
 // Los pesos de CLF-C02 (tracks.json) y las respuestas de la captura del dueño.
