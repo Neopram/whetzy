@@ -26,7 +26,13 @@ def get_shared_redis() -> Redis:
     if _client is None:
         with _lock:
             if _client is None:
-                _client = Redis.from_url(settings.REDIS_URL, decode_responses=True)
+                _client = Redis.from_url(
+                    settings.REDIS_URL,
+                    decode_responses=True,
+                    socket_connect_timeout=2.0,
+                    socket_timeout=2.0,
+                    health_check_interval=30,
+                )
     return _client
 
 
