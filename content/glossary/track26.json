@@ -198,11 +198,11 @@
     "id": "gl26_22"
   },
   {
-    "term_es": "force-with-lease",
-    "term_en": "force-with-lease",
-    "definition_es": "Forma de forzar un push que solo se aplica si la rama remota sigue en el commit esperado, de modo que no pisa lo que otras personas hayan subido mientras reescribías.",
-    "definition_en": "A way of forcing a push that goes through only if the remote branch still sits at the expected commit, so it does not overwrite what others pushed while you were rewriting.",
-    "source": "git-push — https://git-scm.com/docs/git-push",
+    "term_es": "Archivo pointer de Git LFS",
+    "term_en": "Git LFS pointer file",
+    "definition_es": "Archivo de texto pequeño que Git guarda en el repositorio en lugar del objeto grande administrado por Git LFS. Incluye la versión del formato, el identificador del objeto (OID, normalmente SHA-256) y su tamaño en bytes; el filtro smudge lo sustituye por el contenido descargado al hacer checkout.",
+    "definition_en": "A small text file Git stores in the repository instead of the large object managed by Git LFS. It contains the format version, the object's identifier (OID, normally SHA-256), and its size in bytes; the smudge filter replaces it with the downloaded content during checkout.",
+    "source": "Git LFS Specification — https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md",
     "track_id": "track26",
     "id": "gl26_23"
   },
