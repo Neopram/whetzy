@@ -1214,3 +1214,27 @@ En `backend/tests/unit/test_integracion.py` se amplía la prueba de límites Pos
 El cambio y el test están escritos en la rama #488; **NOT TESTED**. El guard no se ha ejecutado localmente ni en GitHub Actions. La base efímera se crea solo al ejecutar la puerta con `INTEGRAR_PG_URL` configurada; no se ha accedido ni borrado ninguna base del Owner durante esta revisión.
 
 Este hallazgo pertenece a W0/W1 (seguridad del tooling de integración), no es una función de producto y no se marca como oleada terminada.
+
+
+## 37. Integridad del resolvedor JSON — conflicto borrado contra modificación — 2026-11-28
+
+### 37.1 Hallazgo
+
+La fusión a tres bandas de objetos JSON ya detenía el caso en que `theirs` borraba una clave modificada por `ours`. El caso inverso no era simétrico: si `ours` borraba una clave que existía en la base y `theirs` cambiaba su valor, el resolvedor podía elegir silenciosamente el borrado.
+
+### 37.2 Corrección y regresión
+
+En `scripts/integracion/resolvers.py` el resolvedor ahora detecta también las claves que:
+- existían en la base;
+- no están en `ours`;
+- siguen en `theirs`, con un valor distinto del valor de base.
+
+Ese caso lanza `Divergencia` y exige revisión humana. Si `theirs` conserva el valor original sin modificarlo, se mantiene el comportamiento previo: se respeta el borrado de `ours`. La regla queda simétrica.
+
+Se amplió `backend/tests/unit/test_integracion.py` con `test_borrado_de_ours_choca_si_theirs_modifico_la_clave`, que reproduce base `{"a":1}`, ours `{}` y theirs `{"a":2}`, y exige una `Divergencia`.
+
+HEAD donde se añadió: `4a6d97b1e480ea1cf2133b404a12e81135032107`. **NOT TESTED**: el test está escrito, pero no se ha ejecutado. Este guard previene pérdida silenciosa en la herramienta de integración; no cambia el runtime de Whetzy.
+
+### 37.3 Prioridad y efecto sobre la cola
+
+El resolvedor sigue permitiendo solo auto-unión de documentos explícitamente clasificados, JSON plano en formato canónico y fuentes por URL. Un conflicto semántico no se auto-resuelve. Los conflictos en código, tests, SQL, i18n y demás rutas manuales siguen parando la herramienta. No se usa este guard como permiso para fusionar en bloque #481 ni PRs de contenido.
