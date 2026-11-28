@@ -340,3 +340,29 @@ Se encontró que IRTItem no validaba sus parámetros al construirse y que Placem
 La selección adaptativa y la estrategia de 20 preguntas de la API de placement no se han modificado. Siguen siendo necesarias las pruebas existentes de theta, fisher, selección, exposición, calibración offline y los E2E.
 
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED.
+
+
+## 15. Oleada W3 — integridad de licencias de fuentes para contenido
+
+La revisión del pipeline detectó una brecha en scripts/check_source_licenses.py: se validaba que mark fuera uno de los valores permitidos (reusar, H.LIC o cita), pero no se validaba que el SPDX asociado a una fuente marcada reusar fuera compatible con la política de reutilización comercial descrita en docs/PLAN_CONTENIDO.md §3.
+
+### Cambio implementado
+
+- La marca reusar ahora requiere un SPDX de la lista permitida: MIT, Apache-2.0, BSD-3-Clause, CC-BY, CC-BY-3.0, CC-BY-4.0, CC0-1.0, LicenseRef-Public-Domain, PSF-2.0 o PostgreSQL.
+- Se preserva una excepción cerrada para attack-stix-data: SPDX NOASSERTION solo se acepta cuando el nombre, la licencia MITRE custom, el carácter royalty-free y el permiso explícito de uso comercial concuerdan.
+- Fuentes marcadas cita no se promueven a reutilizables; siguen siendo referencias que requieren redacción original y la revisión definida en PLAN_CONTENIDO.md.
+- El lector ahora informa entradas que no son objetos JSON en vez de lanzar AttributeError; los SPDX malformados también fallan cerrados.
+
+### Cobertura añadida
+
+backend/tests/content/test_source_license_policy.py cubre:
+- Las 43 fuentes actuales marcadas reusar.
+- Rechazo de CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND, BSL, All Rights Reserved y licencia no confirmada si se marcan reusar.
+- Aceptación de fuentes cita con licencias restrictivas sin tratarlas como reusables.
+- Excepción explícita de MITRE custom comercial y rechazo de NOASSERTION desconocido o malformado.
+
+### Límite deliberado
+
+Esta guarda es sobre el registro de licencias, no una prueba automática de que cada pregunta fue redactada independientemente de un fragmento fuente. Esa verificación sigue necesitando corpus accesible, comprobación literal/inversa según la marca, revisión adversaria de blocker/major/minor y aprobación del lote. No se toca scripts/content_qa/*, cuyo README prohíbe modificar esas herramientas.
+
+**Estado:** guard implementado y test escrito en #488; NOT TESTED; NOT ACCEPTED. La actualización del banco de preguntas permanece bloqueada hasta integrar los tracks con el proceso seguro descrito en scripts/integracion/README.md.
