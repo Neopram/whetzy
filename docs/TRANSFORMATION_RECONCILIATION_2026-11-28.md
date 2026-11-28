@@ -369,3 +369,34 @@ backend/tests/content/test_source_license_policy.py cubre:
 Esta guarda es sobre el registro de licencias, no una prueba automática de que cada pregunta fue redactada independientemente de un fragmento fuente. Esa verificación sigue necesitando corpus accesible, comprobación literal/inversa según la marca, revisión adversaria de blocker/major/minor y aprobación del lote. No se toca scripts/content_qa/*, cuyo README prohíbe modificar esas herramientas.
 
 **Estado:** guard implementado y test escrito en #488; NOT TESTED; NOT ACCEPTED. La actualización del banco de preguntas permanece bloqueada hasta integrar los tracks con el proceso seguro descrito en scripts/integracion/README.md.
+
+
+## 16. Oleada W4 — cobertura de pantallas Stats y TrackExam
+
+El inventario estático del frontend encontró 38 páginas, 291 ficheros de pruebas Vitest y 65 specs Playwright E2E en el corte consultado. El cotejo de nombres no es una prueba de cobertura semántica, pero identificó dos pantallas sin suite directa: StatsScreen y TrackExamScreen. Había pruebas relacionadas en componentes de mastery/readiness y MockExam, pero no de esas dos rutas.
+
+### Prueba directa de StatsScreen
+
+Nuevo archivo: frontend/src/test/statsScreen.test.tsx
+
+- resumen de XP, preguntas y habilidades practicadas;
+- solo aparecen tracks iniciados; orden por dominio/mastery;
+- solo aparecen skills con intentos, ordenadas por evidencia;
+- acción de navegación a la ruta correcta;
+- estados vacíos separados de estado de error;
+- reintento de la consulta del dashboard.
+
+### Prueba directa de TrackExamScreen
+
+Nuevo archivo: frontend/src/test/trackExamScreen.test.tsx
+
+- cifras de blueprint explícitas y llamada al endpoint correcto para iniciar el examen final;
+- fetch del blueprint cuando la pantalla no recibe cifras, con la ruta test-out;
+- entrega de respuestas mediante el endpoint de submit;
+- resultado aprobado con certificado del examen final;
+- test-out fallido con progreso sin cambio y sin certificado;
+- resultado marcado fuera de plazo.
+
+Los tests mockean los límites HTTP y el hook de reloj porque son pruebas de presentación/contrato de la pantalla; no pretenden probar temporizador, persistencia, emisión real de certificado, seguridad del backend ni integración extremo a extremo. Esas puertas ya corresponden a suites de backend y Playwright.
+
+**Estado:** tests directos escritos en #488; NOT RUN; NOT ACCEPTED. La cobertura no sustituye un recorrido real con datos, navegador y backend integrados.
