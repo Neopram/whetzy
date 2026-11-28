@@ -1,5 +1,8 @@
 > **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
+
+> **Aviso de uso — 2026-11-28:** este inventario fue revisado el 2026-11-02 contra otro SHA. Sus candidatos de código muerto, dependencias y duplicaciones no son instrucciones de borrado vigentes. Antes de retirar algo, repetir búsqueda estática y dinámica en el SHA actual (imports directos/dinámicos, rutas, jobs, scripts, tests, configuración y carga reflejada), comprobar referencias externas y añadir pruebas de no regresión. Si la evidencia no es concluyente, conservarlo y clasificarlo como candidato.
+
 # WHETZY — Duplicación y código muerto
 
 **Regla de esta misión: no se borra nada.** Cada fila indica ubicación, evidencia, función, impacto, riesgo de retirada y recomendación. «Muerto» solo se afirma cuando busqué **importaciones estáticas y dinámicas, scripts, tests y configuración** (búsqueda anotada en la columna Evidencia); si no, el término es *candidato*.
