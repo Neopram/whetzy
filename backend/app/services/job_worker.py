@@ -45,7 +45,7 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
         raise
 
 
-def claim_query(max_jobs: int) -> Select[Job]:
+def claim_query(max_jobs: int) -> Select[tuple[Job]]:
     """Los `max_jobs` trabajos en cola más antiguos, bloqueados para este worker.
 
     `FOR UPDATE SKIP LOCKED`: con `--workers 2` en `start.sh` hay dos bucles
