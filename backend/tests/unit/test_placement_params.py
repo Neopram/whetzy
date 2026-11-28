@@ -199,3 +199,8 @@ def test_irt_placement_pool_rejects_duplicate_item_ids() -> None:
 def test_placement_engine_rejects_invalid_configuration(kwargs, message: str) -> None:
     with pytest.raises(ValueError, match=message):
         PlacementEngine(items=[], **kwargs)
+
+
+def test_skip_evidence_requirement_cannot_exceed_exam_length() -> None:
+    with pytest.raises(ValueError, match="cannot exceed max_questions"):
+        PlacementEngine(items=[], max_questions=20, skip_min_questions=21)
