@@ -144,11 +144,11 @@ El trabajo de Whetzy tendrá un plan único de ejecución por PR y evidencia, qu
 |---|---|---|
 | W0 · Verdad documental | ledger, decisiones, índice, inventario, mapa de PRs y dependencias coherentes con el SHA actual | `check_docs.py`, `ledger.py check`, enlaces, inventario reproducible y reconciliación de discrepancias |
 | W1 · Integridad de plataforma | estados de cuenta, permisos/admin, auditoría, pagos y migraciones confiables | pruebas negativas de autorización, concurrencia/idempotencia, migraciones PostgreSQL reversibles y revisión de seguridad |
-| W2 · Motor académico verificable | BKT/FSRS/Elo, prerrequisitos, colocación IRT/EAP, calibración y Evidence Profile | pruebas matemáticas/property, regresión, trazabilidad por versión y cohortes reales suficientes antes de calibrar |
-| W3 · Contenido pedagógico de alta confianza | cobertura de objetivos, preguntas justificadas, lecciones fieles a fuentes y flujo editorial versionado | licencia/procedencia, afirmación→fuente, pregunta→objetivo, código Python 3.12/3.13, ES/EN y revisión adversaria |
-| W4 · Experiencia de aprendizaje competitiva | onboarding/placement, Hoy, repaso, plan de estudio, práctica, simulacro/examen, progreso y certificado coherentes | E2E por recorrido, accesibilidad teclado/lector, responsive móvil/escritorio y estados vacíos/error/carga |
-| W5 · Tutor e IA | tutor contextual, pedagógico, seguro y medible con cuotas individuales y presupuesto global | evaluación de grounding, prompt safety, privacidad, latencia, coste, fallback y cobertura real |
-| W6 · Operaciones y negocio | Metric Registry, Command Center, auditoría, payouts, alertas, trazabilidad, soporte y economía operables | métricas con fuente y definición; ledger conciliado; permisos, auditoría, presupuestos y kill switches; Free conserva el motor completo y Pro Max el tutor ilimitado |
+| W2 · Base operativa de datos | Metric Registry, definición de KPI, lectura del panel desde el registro y lineage/versionado de metodología | cada métrica con fórmula, fuente, ventana, límites y owner; no duplicar señales existentes ni inferir causalidad |
+| W3 · Motor académico verificable | BKT/FSRS/Elo, prerrequisitos, colocación IRT/EAP, calibración y Evidence Profile | pruebas matemáticas/property, regresión, trazabilidad por versión y cohortes reales suficientes antes de calibrar |
+| W4 · Contenido pedagógico y Content Studio | cobertura de objetivos, preguntas justificadas, lecciones fieles a fuentes y flujo editorial versionado | licencia/procedencia, afirmación→fuente, pregunta→objetivo, código Python 3.12/3.13, ES/EN y revisión adversaria; 55.16 sigue condicionado por ADR-70/G1 |
+| W5 · Experiencia de aprendizaje competitiva | onboarding/placement, Hoy, repaso, plan de estudio, práctica, simulacro/examen, progreso y certificado coherentes | E2E por recorrido, accesibilidad teclado/lector, responsive móvil/escritorio y estados vacíos/error/carga |
+| W6 · Tutor, operaciones y negocio | tutor contextual, presupuesto global, Metric Registry, Command Center, auditoría, payouts, alertas, soporte y economía operables | calidad/grounding, privacidad, coste/latencia, fallback, métricas con fuente, ledger conciliado, permisos, auditoría y kill switches; Free conserva el motor completo y Pro Max el tutor ilimitado |
 | W7 · Producción y futuro controlado | web/móvil operables, recuperación y rendimiento; contratos futuros sin anticipar productos no aprobados | CI completa, E2E, regresión visual, performance budgets, backup/restore, despliegue gradual, smoke post-deploy y autorización Owner |
 
 **Mapa de dependencias de la serie 55:** W1 agrupa 55.1–55.4; W2 agrupa 55.5–55.7; W3 agrupa 55.11–55.14 y no puede aceptarse antes de W2 porque 55.11 depende de 55.7; W4 incluye 55.16, sujeto además a ADR-70/G1; W6 contiene 55.8–55.10 y 55.15. Dentro de W6, 55.10 depende de 55.3, 55.5 y 55.9; 55.15 depende de 55.9 y 55.14. El punto 55.9 debe contrastarse con la telemetría existente en 54.1 antes de duplicar trabajo. W7 documenta 55.17 solo después de 55.13 y 55.14. W0 y W7 contienen puertas transversales. W4–W6 completan calidad pedagógica, experiencia, tutor y operación competitiva que no quedan cubiertas por cerrar la serie 55.
@@ -266,11 +266,11 @@ Los runs #2093, #2104 y #2109 de #488 muestran los cuatro jobs como failure, per
 |---|---|---|
 | W0 · Verdad documental | PARCIAL — roadmap, índice e inventario reconciliados en #488; las puertas se añadieron a CI/local pero no se ejecutaron | ejecutar `check_docs.py`, `ledger.py check`, política de licencias y enlaces en un runner real; cerrar discrepancias y registrar SHA |
 | W1 · Integridad de plataforma | PARCIAL — nonce HMAC distribuido, cuota LLM compartida, pool Redis acotado, nonce 16–128 y readiness con Redis; tests escritos pero NOT RUN. No equivale a cerrar 55.1–55.4 | ejecutar pytest y Redis real; probar dos procesos Gunicorn, PostgreSQL, rotación de refresh, TOTP, Paddle y rate limit; resolver decisión D1 de Redis con Owner |
-| W2 · Motor académico verificable | PARCIAL — validaciones defensivas BKT/FSRS/IRT y tests escritos en #488; NOT RUN / NOT ACCEPTED | ejecutar suites matemáticas/property y regresión; verificar parámetros persistidos, prerrequisitos, calibración real y Evidence Profile |
-| W3 · Contenido pedagógico | PARCIAL — nueva guarda SPDX y tests escritos; NOT RUN / NOT ACCEPTED; no se integraron lotes de contenido | revisión por track, fuentes/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
-| W4 · Experiencia de aprendizaje | PARCIAL — pruebas directas de StatsScreen y TrackExamScreen añadidas; NOT RUN / NOT ACCEPTED | ejecutar Vitest y E2E reales; completar onboarding, Hoy, repaso, práctica, simulacro, examen, progreso, certificado, a11y y responsive |
-| W5 · Tutor e IA | PARCIAL — presupuesto LLM/Redis añadido y tests escritos; NOT RUN / NOT ACCEPTED | resolver D1/Redis, medir grounding, calidad pedagógica, coste/latencia, privacidad, fallback y límites por plan |
-| W6 · Operaciones y negocio | PARCIAL — auditoría de cola y test fail-closed añadidos; falta Metric Registry, Command Center, reconciliación financiera, alertas y handlers funcionales con contrato aprobado | 55.5–55.10 contra ledger/DB; completar contratos de jobs con permisos y recuperación; decisiones Owner; CI y PostgreSQL |
+| W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; verificar que 55.9 no duplica 54.1 |
+| W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT y tests escritos en #488; NOT RUN / NOT ACCEPTED | ejecutar suites matemáticas/property y regresión; verificar parámetros persistidos, prerrequisitos, calibración real y Evidence Profile |
+| W4 · Contenido pedagógico | PARCIAL — guarda SPDX versionada, `azure-compute-docs` normalizado a `CC-BY-4.0`, alias genérico `CC-BY` rechazado y test añadido; NOT RUN / NOT ACCEPTED; no se integraron lotes | ejecutar guarda/tests; revisar cada track, procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
+| W5 · Experiencia de aprendizaje | PARCIAL — tests directos de StatsScreen y TrackExamScreen escritos; NOT RUN / NOT ACCEPTED | ejecutar Vitest/E2E reales; completar onboarding, Hoy, repaso, práctica, simulacro, examen, progreso, certificado, a11y y responsive |
+| W6 · Tutor, operaciones y negocio | PARCIAL — presupuesto LLM/Redis y auditoría de cola revisados; tests añadidos pero NOT RUN; faltan Metric Registry, Command Center, alertas, reconciliación y handlers funcionales | resolver D1/Redis; completar 55.5–55.10 según sus dependencias; contrato de jobs, permisos, recuperación, economía, CI y PostgreSQL |
 | W7 · Producción y futuro controlado | BLOQUEADA | Redis/staging y backups verificados; CI verde en SHA final; performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
 
 **No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2104 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
@@ -371,7 +371,7 @@ La selección adaptativa y la estrategia de 20 preguntas de la API de placement 
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED.
 
 
-## 15. Oleada W3 — integridad de licencias de fuentes para contenido
+## 15. Oleada W4 — integridad de licencias de fuentes para contenido
 
 La revisión del pipeline detectó una brecha en scripts/check_source_licenses.py: se validaba que mark fuera uno de los valores permitidos (reusar, H.LIC o cita), pero no se validaba que el SPDX asociado a una fuente marcada reusar fuera compatible con la política de reutilización comercial descrita en docs/PLAN_CONTENIDO.md §3.
 
@@ -398,7 +398,7 @@ Esta guarda es sobre el registro de licencias, no una prueba automática de que 
 **Estado:** guard implementado y test escrito en #488; NOT TESTED; NOT ACCEPTED. La actualización del banco de preguntas permanece bloqueada hasta integrar los tracks con el proceso seguro descrito en scripts/integracion/README.md.
 
 
-## 16. Oleada W4 — cobertura de pantallas Stats y TrackExam
+## 16. Oleada W5 — cobertura de pantallas Stats y TrackExam
 
 El inventario estático del frontend encontró 38 páginas, 291 ficheros de pruebas Vitest y 65 specs Playwright E2E en el corte consultado. El cotejo de nombres no es una prueba de cobertura semántica, pero identificó dos pantallas sin suite directa: StatsScreen y TrackExamScreen. Había pruebas relacionadas en componentes de mastery/readiness y MockExam, pero no de esas dos rutas.
 
