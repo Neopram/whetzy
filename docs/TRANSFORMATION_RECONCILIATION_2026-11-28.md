@@ -437,3 +437,20 @@ Se conserva el total de 53 términos. Estas correcciones se realizan en la rama 
 ### Resultado
 
 #453 cerrado sin merge y con rama/historial preservados. La absorción de sus archivos no certifica CI PASS; las correcciones editoriales quedan pendientes de ejecución automática y revisión final.
+
+
+## 20. Reconciliación de #455 (Backend) y #459 (Data Engineering) — 2026-11-28
+
+### #455 — archivos absorbidos, gate de calidad abierto
+
+Los 12 JSON de lecciones, los tres bancos de preguntas y el glosario track28 son idénticos por blob SHA en master. Los 12 IDs y módulos existen en el manifiesto. Las 41 claves de soluciones ejecutables q28* y las 7 claves SQL q28* están presentes y sus valores semánticos coinciden; las diferencias globales de los sidecars proceden de otros lotes, no se sustituyen por la instantánea antigua del PR.
+
+No se cierra #455 todavía. El PR declara que solo 12/32 skills tienen ejercicios con código (las 20 preexistentes siguen en 0), los ejecutables se probaron en CPython bajo una guarda que emula Pyodide pero no en Pyodide real, no hubo segunda revisión adversaria después de la corrección y los 32 términos no tuvieron pasada completa de corrector. Esas limitaciones son gates pendientes, aunque el delta de archivos ya esté en master.
+
+### #459 — parte A presente, parte B pendiente
+
+Los 12 JSON de lecciones y 12 bancos de preguntas del lote track20 coinciden por SHA con master; el glosario también. Los 12 IDs sk200601–sk200612 existen en el manifiesto. Las 30 claves q20* de soluciones ejecutables y las 6 claves SQL q20* del PR están presentes; tras normalizar el orden de propiedades JSON, sus valores semánticos coinciden.
+
+Se conserva #459 abierto: el propio PR identifica que solo 12/32 skills de track20 tienen ejercicios con código y que las 20 skills antiguas requieren una parte B. Sus cifras de CI local no se tratan como validación del HEAD integrador ni como ejecución Pyodide en este entorno.
+
+No se copian snapshots de tracks, ledger ni documentación global de estos PR. No se cierran hasta completar los gates declarados.
