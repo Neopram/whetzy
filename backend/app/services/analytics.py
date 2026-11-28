@@ -100,7 +100,7 @@ async def _sessions_by_user(
 
 
 def _count_returned_in_window(
-    eligible: Sequence[Row[uuid.UUID, datetime]],
+    eligible: Sequence[Row[tuple[uuid.UUID, datetime]]],
     sessions_by_user: dict[uuid.UUID, list[datetime]],
     window_start_offset: timedelta,
     window_end_offset: timedelta,
