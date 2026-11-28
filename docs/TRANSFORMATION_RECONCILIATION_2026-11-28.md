@@ -606,3 +606,11 @@ La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integra
 | #461 | Componentes UI y gráficos para `/_ui` | Base `1a79ea9…` antigua; mergeable. | Evaluar como slice visual independiente: accesibilidad, responsive, contrato visual y snapshots/tests antes de importar. |
 
 **Resultado:** a la fecha de este registro, #488 es el único PR que consolida los cambios enumerados en su cuerpo; los otros 16 siguen abiertos y no están incluidos en su diff. El objetivo “un solo PR” se conserva como destino final, no como permiso para mezclar dependencias, contenido de licencias inciertas o cambios sobre bases divergentes sin pruebas. Cuando cada slice pase revisión y pruebas, se transferirá a #488 o se cerrará por estar duplicada/supersedida; el Owner aprueba cualquier cierre o fusión final.
+
+## 22. Corte de verificación del CI — 2026-11-28, head `7dcd7689`
+
+El último workflow consultado para el head `7dcd7689d89923a9eb54eec67f1b598cdff7156b` es el run `46143201136`. El API registra `frontend`, `android`, `backend` y `e2e` como `failure`, pero los cuatro jobs tienen `steps=[]`; no existe `runner_id`/pasos ni logs de comando que permitan atribuir un fallo a código. No se asigna PASS/FAIL a ninguna suite ni a la migración Alembic.
+
+Se añadió al job backend el paso `alembic upgrade head` contra el servicio PostgreSQL 16 creado para W1, antes de ejecutar pytest. Esa verificación está pendiente porque el runner no inició los steps. La suite de integración `test_shared_controls_postgres.py` usa dos engines/pools distintos para nonce, cuota LLM y rate limit; también está pendiente de ejecución.
+
+**Estado operativo al corte:** PR #488 sigue OPEN + DRAFT, `mergeable=true`, no fusionado ni desplegado. `master` continúa en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. No se han leído ni modificado variables de Railway/Cloudflare, y no se ha aplicado migración en producción.
