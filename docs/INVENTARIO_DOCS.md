@@ -325,6 +325,7 @@ Los siguientes documentos se habían quedado fuera de la tabla de inventario. Se
 | `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog de BUILD-08 con estados y responsables propios de ese corte | conservar; no sustituye AUTONOMOUS_STATE.md | 2026-11-16 |
 | `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | inventario de PRs/ramas y autorización del ciclo BUILD-08 | conservar como snapshot; el estado vigente se consulta en GitHub y ledger | 2026-11-16 |
 | `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe del primer piloto de lecciones largas; evidencia del criterio de parada | conservar; no promover las lecciones fallidas al catálogo | 2026-11-06 |
+| `scripts/content_qa/piloto_lecciones_sonnet_v2/INFORME.md` | histórico | informe del segundo piloto de lecciones largas con Sonnet; 10 muestras, 7 con defectos graves y 4 bloqueos críticos | conservar como evidencia NO-GO; no promover al catálogo | 2026-11-06 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 
