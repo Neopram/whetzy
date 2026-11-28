@@ -912,3 +912,105 @@ El siguiente requisito externo es que el Owner revise las anotaciones del run y 
 
 Este corte no modifica datos de alumnos, secretos, infraestructura, `master` ni el repositorio de WI. Tampoco cierra PRs fuente ni declara una fusión.
 
+
+
+## 32. Corte actualizado de preservación, PRs y árbol — 2026-11-28
+
+> **Este apartado supersede los valores numéricos de §§31.1, 31.3, 31.4 y 31.5 para el snapshot consultado a las 14:35:42 UTC.** Las secciones anteriores se mantienen como registro de auditoría. El corte describe el HEAD anterior a este commit documental; no es una declaración sobre el HEAD que resulte después de guardarlo.
+
+### 32.1 Estado comprobado de #488 antes de este corte documental
+
+| Elemento | Valor |
+|---|---|
+| PR integrador | #488 — `feat/whetzy-reconciled-transform-2026-11-28` → `master` |
+| Estado | OPEN + DRAFT; `mergeable=true`; no fusionado ni desplegado |
+| Base SHA | `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` |
+| HEAD SHA | `80fc9dabca9cecd8727a47a14b47882f507f5f93` |
+| Comparación contra master | **280 commits por delante, 0 por detrás** |
+| Diff | **105 archivos; +4.416 / −457** |
+| PRs adicionales | **16 PRs abiertos fuera del diff de #488** |
+
+El cuerpo del PR y los cortes 31.1/31.3 aún mostraban el estado anterior (HEAD `467b061c…`, 244 commits ahead y 89 archivos). Esos valores quedan históricos. No se toca `master`, no se cambia la base del PR y no se cierra ningún PR fuente.
+
+### 32.2 Estado real de CI para ese HEAD
+
+Run [46155292316](https://github.com/Neopram/whetzy/actions/runs/46155292316), CI run **#2262**, asociado exactamente al HEAD `80fc9dabca9cecd8727a47a14b47882f507f5f93`.
+
+| Job | Conclusión | Runner | Pasos |
+|---|---|---:|---:|
+| backend | failure pre-ejecución | `runner_id=0`, sin nombre | 0 |
+| frontend | failure pre-ejecución | `runner_id=0`, sin nombre | 0 |
+| e2e | failure pre-ejecución | `runner_id=0`, sin nombre | 0 |
+| android | failure pre-ejecución | `runner_id=0`, sin nombre | 0 |
+
+Los cuatro jobs comenzaron y terminaron en aproximadamente 1–2 segundos y devuelven `steps=[]`. Esto no demuestra un fallo de pytest, Vitest, TypeScript, Playwright, build ni Android: los comandos no llegaron a ejecutarse. Tampoco es PASS. La causa raíz de asignación de runner sigue UNKNOWN; esta conexión no permite inspeccionar billing/spending budget ni las anotaciones administrativas necesarias para atribuirla.
+
+### 32.3 Reconciliación actual de la rama #481
+
+La comparación directa entre el HEAD de #488 (`80fc9dab…`) y #481 (`55a78b3c…`) devuelve:
+
+- #481: 178 archivos, +18.607 / −453; 47 commits desde su base registrada.
+- Comparación #488 → #481: **31 commits exclusivos de #481 y 308 commits de #488 que faltan en #481**; estado divergido.
+- GitHub mantiene `mergeable=false` para #481.
+- **22 rutas** aparecen en ambos diffs; las otras 156 rutas de #481 no figuran en el diff de 105 archivos de #488.
+
+La intersección de rutas no demuestra que las modificaciones sean equivalentes: los hunks y su contexto pueden divergir. Tampoco los 156 paths exclusivos son automáticamente importables. #481 sigue siendo material fuente para extraer por slices, no una rama que deba fusionarse completa.
+
+### 32.4 Estado de los 16 PR fuente
+
+La consulta actual confirma los mismos 16 PR abiertos fuera de #488:
+
+| Grupo | PRs | Estado y tratamiento |
+|---|---|---|
+| Dependencias desde master | #485 npm; #486 Python | Ambos abiertos y mergeable respecto a master. No validados: mantener separados hasta instalación limpia, auditoría de supply chain y suites frontend/backend. |
+| Integración antigua | #481 | Abierto, draft, no mergeable; extraer cambios selectivos, nunca mergear en bloque. |
+| Contenido sobre base antigua `bac16940…` | #473 Track07; #474 Track21 v2; #475 Track16; #476 Track30 | No mergeables en su estado actual. #473/#475/#474 se solapan con tracks presentes en #481; elegir una versión por track mediante comparación semántica y de IDs. #474 reemplaza #464. #476 permanece bloqueado por la alerta de procedencia/licencia registrada en el PR y §31; no importar hasta resolverla. |
+| Contenido/UI sobre rama intermedia `claude/youthful-allen-i8k7zb-integracion` | #450, #453, #455, #459, #461, #462, #463, #465, #468 | Su mergeabilidad positiva se refiere a esa rama intermedia, no a master ni a #488. Extraer por archivos funcionales; recalcular cifras y metadatos compartidos desde la rama integradora. #461 es un slice UI con puertas de accesibilidad y regresión visual. #462/#468 contienen herramientas WIP de QA que deben mantenerse fuera del runtime. |
+
+La inspección de los patches confirma que varios PR editan `content/curriculum/tracks.json`, `frontend/src/lib/catalog.ts`, `docs/ARCHITECTURE.md`, `docs/AUTONOMOUS_STATE.md`, `docs/CATALOGO_MAESTRO.md` y fixtures compartidas. #450, #453, #455, #459, #462, #463, #465, #468, #473, #474, #475 y #476 no se incorporan por simple merge de rama. Los archivos compartidos se regeneran una sola vez tras elegir y validar cada slice. No se considera que «aparecer en el inventario de PR» equivalga a estar incluido en #488.
+
+### 32.5 Auditoría estática del árbol actual de #488
+
+Lectura recursiva del árbol Git del SHA `80fc9dab…` (`truncated=false`):
+
+| Comprobación | Resultado |
+|---|---:|
+| Entradas del árbol | 5.388 |
+| Archivos rastreados | 4.982 |
+| Markdown en todo el repo | 296 |
+| Markdown bajo `docs/` | 246 |
+| Markdown vivo elegible para índice, según la regla de `check_docs.py` | 155 |
+| Markdown vivo elegible no indexado en README o inventario | **0** |
+| Archivos de cero bytes | 14 |
+| Residuos por patrón temporal/cache (`.tmp`, `.bak`, `.orig`, `.rej`, `.log`, `.swp`, `.pyc`, `__pycache__`, `node_modules`, `dist`, `coverage`) | **0 detectados** |
+| Archivos en rutas `out/`, `outputs/`, `results/`, `resultados/` | 287 |
+
+Los 14 archivos vacíos son 13 `__init__.py` de paquetes Python y un `.gitkeep` que conserva una carpeta. Ninguno se elimina. Las 287 salidas son datos/resultados de QA y contenido; se preservan hasta comprobar referencias, reproducibilidad y política de retención. La búsqueda por patrones no prueba que cada resultado sea necesario, pero el nombre de una carpeta tampoco prueba que sea basura.
+
+**Límites:** la lectura cubre objetos rastreados por Git en ese SHA; no ve cambios sin commit del PC del Owner, ficheros ignorados, cachés locales, artefactos externos ni referencias fuera del repositorio. La ausencia de Markdown sin índice se calculó replicando la regla de descubrimiento; no equivale a haber ejecutado `python scripts/check_docs.py`. No se eliminó ningún archivo.
+
+### 32.6 Estado de las oleadas tras este corte
+
+| Oleada | Estado honesto | Próxima puerta pendiente |
+|---|---|---|
+| W0 · Verdad documental | Reconciliación estática e índices alineados para los archivos inspeccionados; **guards aún no ejecutados** | Ejecutar `check_docs.py`, `ledger.py check`, guards de licencias/enlaces y regenerar snapshot contra el SHA final. |
+| W1 · Integridad y seguridad | Código, migración y tests añadidos en #488; **sin ejecución verificable** | Runner real; Postgres fresh DB; migración up/down/up; pruebas anti-replay, multi-pool, cuotas, rate-limit y auth. |
+| W2 · Motor y evidencia | Cambios parciales y pruebas añadidas; **sin suite ejecutada ni calibración** | Suite backend/frontend completa, contratos API/UI y pruebas de regresión; calibración solo con cohorte válida. |
+| W3 · Contenido | PRs fuente en cuarentena de curación | Procedencia/licencia, unicidad de IDs, duplicados, ES/EN, cobertura objetivo-pregunta-lección, pruebas de código y revisión adversaria por track. |
+| W4 · Experiencia integral | Mejoras de readiness en #488; UI #461 aún separada | Typecheck, lint, Vitest, build, accesibilidad, responsive, Playwright y comparación visual. |
+| W5 · Tutor | Pendiente de validación operacional integral | Privacidad, límites por usuario, cuota/coste, latencia, fallback y pruebas de regresión. |
+| W6 · Operación, métricas y economía | Registry inicial y cambios parciales; handlers/lineage no aceptados | Integración de jobs, idempotencia, trazabilidad, métricas con definición y pruebas; resolver bloqueos/decisiones Owner. |
+| W7 · Release | **BLOQUEADA** | CI real sobre SHA definitivo, staging, backup/restore, seguridad, performance, smoke post-deploy y autorización explícita. |
+
+La serie 55 mantiene su propio ledger y sus 17 criterios. Su recuento no sustituye W0–W7 ni mide por sí solo el producto completo. Ninguna oleada se marca DONE en este corte.
+
+### 32.7 Orden de continuación sin pérdida de trabajo
+
+1. Recuperar la asignación de runners o ejecutar el protocolo local completo en un checkout limpio del SHA integrador.
+2. Cerrar W0 con los guards ejecutados y un snapshot regenerado; mantener `AUTONOMOUS_STATE.md` sin transiciones DONE no demostradas.
+3. Inspeccionar W1/W2 contra código, migraciones, callers y tests; añadir únicamente pruebas de huecos concretos.
+4. Extraer de #481 y los PR de contenido/UI slices independientes, preservando branches, resultados y documentos fuente. Una sola variante aceptada por track; ninguna ruta compartida se sobrescribe sin reconciliar el contenido.
+5. Actualizar #488 como único PR de integración tras cada slice validado. Los PR fuente no se cierran ni se borran hasta verificar equivalencia del delta y registrar su destino.
+6. No fusionar a master ni desplegar a Railway/Cloudflare mientras el CI no ejecute pruebas reales y no exista aprobación del Owner.
+
+Este corte no modifica datos de alumnos, secretos, infraestructura, producción, master ni el repositorio de WI.
