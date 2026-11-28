@@ -530,3 +530,16 @@ Se comparó el árbol completo de #481 (`55a78b3ce163e67c3d8855b9acb693a670f8aae
 - `scripts/ci_local.sh` elimina worktrees temporales con `git worktree remove --force`; requiere revisión de sus rutas generadas y del hook antes de adoptarlo.
 
 **Decisión:** #481 continúa abierto y no mergeable (`dirty`). No se fusiona en bloque. Se preserva todo el historial y los artefactos; los 93 deltas se separan en unidades de backend, frontend, integración y QA. La próxima revisión técnica debe empezar por seguridad/entitlements, job_worker y el ciclo de vida de reservas presupuestarias, después por los resolutores y puertas de integración. No se cierra ni se declara absorbido.
+
+
+## 27. Revisión adversaria adicional de track30 (#476) — 2026-11-28
+
+Se actuó sobre los defectos concretos señalados en el informe de #476 y en #481:
+
+- `les300601` se reescribió íntegramente en ES/EN con una explicación original del proceso Customer Development, retirando Wikipedia de `source` y `resources`; ahora cita la explicación primaria de Steve Blank. La lección conserva un ejemplo propio de prueba de demanda.
+- Se corrigió `q300801006`: ahora el caso indica explícitamente que la suite incluye una prueba de regresión del módulo dependiente; la respuesta se limita a la regresión observable que cubre esa prueba, sin afirmar que una suite unitaria detecta cualquier incompatibilidad.
+- Se reformularon `q300801004`, `q300801008` y `q300801009` para que describan la participación activa del navigator, la revisión continua y la colaboración real, evitando la afirmación no sustentada de «Watch the Master» y una rotación de parejas no respaldada por la fuente citada.
+- Las preguntas de sk300801 ahora citan Agile Alliance XP; las de sk300804 citan el artículo original de Little (1961), DOI 10.1287/opre.9.3.383. Se añadieron fuentes citation-only al índice; no se reutiliza texto.
+- El glosario track30 ya contiene 32 términos y 32 asociaciones skill_id, incluidas Velocity, Throughput y Stakeholder analysis.
+
+**No se cierra #476.** La revisión propia reduce defectos concretos, pero no sustituye la segunda revisión adversaria independiente que el PR declaró pendiente ni la revisión completa de las 120 preguntas y 12 lecciones. Las referencias restantes a Wikipedia en preguntas de otros skills siguen siendo citation-only y deben revisarse por cercanía textual y fuente primaria antes de aceptar el lote. El contenido de #476 sigue sin promoverse como aprobado.
