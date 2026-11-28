@@ -441,10 +441,14 @@ class _SharedDailyCounter:
 
     async def eval(self, script: str, numkeys: int, key: str, expires_at: int, limit: int):
         assert numkeys == 1
-        count = self.values.get(key, 0) + 1
+        current = self.values.get(key, 0)
+        if current >= int(limit):
+            return 0
+        count = current + 1
         self.values[key] = count
-        self.expiries[key] = int(expires_at)
-        return 1 if count <= int(limit) else 0
+        if count == 1:
+            self.expiries[key] = int(expires_at)
+        return 1
 
 
 async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(monkeypatch, llm_calls):
@@ -472,7 +476,7 @@ async def test_el_presupuesto_llm_de_produccion_se_comparte_entre_instancias(mon
         datetime.now(UTC).date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC
     )
     assert key == f"whetzy:production:llm:daily_calls:{datetime.now(UTC).date().isoformat()}"
-    assert count == 2  # el intento que supera el límite también queda contabilizado
+    assert count == 1  # los rechazos no inflan el contador de llamadas permitidas
     assert store.expiries[key] == int(reset.timestamp())
 
 
