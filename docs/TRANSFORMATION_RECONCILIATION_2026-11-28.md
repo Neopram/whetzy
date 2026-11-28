@@ -607,9 +607,9 @@ La consulta inicial encontró 17 PRs abiertos. Se mantiene una sola rama integra
 
 **Resultado:** a la fecha de este registro, #488 es el único PR que consolida los cambios enumerados en su cuerpo; los otros 16 siguen abiertos y no están incluidos en su diff. El objetivo “un solo PR” se conserva como destino final, no como permiso para mezclar dependencias, contenido de licencias inciertas o cambios sobre bases divergentes sin pruebas. Cuando cada slice pase revisión y pruebas, se transferirá a #488 o se cerrará por estar duplicada/supersedida; el Owner aprueba cualquier cierre o fusión final.
 
-## 22. Corte de verificación del CI — 2026-11-28, head `7dcd7689`
+## 22. Corte de verificación del CI — 2026-11-28, head `291ba440`
 
-El último workflow consultado para el head `7dcd7689d89923a9eb54eec67f1b598cdff7156b` es el run `46143201136`. El API registra `frontend`, `android`, `backend` y `e2e` como `failure`, pero los cuatro jobs tienen `steps=[]`; no existe `runner_id`/pasos ni logs de comando que permitan atribuir un fallo a código. No se asigna PASS/FAIL a ninguna suite ni a la migración Alembic.
+El último workflow consultado para el head `291ba4408d391af0a313ca5350306310eb4551b0` es el run `46143286066`. El API registra `frontend`, `android`, `backend` y `e2e` como `failure`, pero los cuatro jobs tienen `steps=[]`; no existe `runner_id`/pasos ni logs de comando que permitan atribuir un fallo a código. No se asigna PASS/FAIL a ninguna suite ni a la migración Alembic.
 
 Se añadió al job backend el paso `alembic upgrade head` contra el servicio PostgreSQL 16 creado para W1, antes de ejecutar pytest. Esa verificación está pendiente porque el runner no inició los steps. La suite de integración `test_shared_controls_postgres.py` usa dos engines/pools distintos para nonce, cuota LLM y rate limit; también está pendiente de ejecución.
 
