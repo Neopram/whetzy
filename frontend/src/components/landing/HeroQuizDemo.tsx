@@ -24,6 +24,7 @@ function demoDomains(correct: boolean): DomainReadiness[] {
       ready: false,
       answers: mine ? 1 : 0,
       correct: mine && correct ? 1 : 0,
+      practice_answers: mine ? 1 : 0,
     };
   });
 }
