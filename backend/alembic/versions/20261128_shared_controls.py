@@ -42,7 +42,7 @@ def upgrade() -> None:
     op.create_table(
         "rate_limit_counters",
         sa.Column("bucket_hash", sa.String(length=64), nullable=False),
-        sa.Column("window_start", sa.Integer(), nullable=False),
+        sa.Column("window_start", sa.BigInteger(), nullable=False),
         sa.Column("hits", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint("hits >= 0", name="ck_rate_limit_counters_hits_nonnegative"),
