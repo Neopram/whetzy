@@ -824,6 +824,7 @@ export const progress = {
 export interface GlossaryTerm {
   id: string;
   track_id: string;
+  skill_id: string | null;
   term_es: string;
   term_en: string;
   definition_es: string;
