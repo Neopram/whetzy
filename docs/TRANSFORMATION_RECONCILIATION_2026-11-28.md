@@ -463,3 +463,10 @@ Los 12 JSON de lecciones, los tres bancos de preguntas, el glosario track23 y lo
 El directorio `gcp_track23_wip` ya existe en master y su LEEME declara rutas absolutas del scratchpad que deben cambiarse. Se trata como artefacto histórico de QA, no como herramienta de CI ni de producción; no se ejecuta ni se elimina sin una auditoría de consumidores y dependencias.
 
 #462 permanece abierto pese a que sus archivos ya están en master: el propio PR declara que las correcciones posteriores a su revisión §7 no tuvieron una segunda revisión; los ejemplos de comandos gcloud no se ejecutaron contra Google Cloud y los example_output de las lecciones son ilustrativos. No se cierra ni se declara aprobado hasta cerrar esas limitaciones. No se copian sus snapshots globales.
+
+
+## 22. Reconciliación de #463 — Azure — 2026-11-28
+
+Los 12 JSON de lecciones y los tres bancos de preguntas track22 coinciden por SHA con master; los 12 IDs y módulos están presentes. El glosario tiene 27 términos idénticos en contenido, aunque los IDs de la rama fuente usan `glos001–glos027` y master normalizó a `gl22_01–gl22_27`. El alias de `azure-compute-docs` también existe en el índice actual. Las diferencias de tracks/sources/documentación son snapshots globales antiguos.
+
+#463 permanece abierto por un bloqueo declarado: solo 27/32 términos de glosario están documentados; faltan Container Instances, Cosmos DB, Cache for Redis, Key Vault y Azure DevOps. Además, los 12 example_output de lección son ilustrativos y no se ejecutaron; 114 preguntas no recibieron segunda revisión tras el corrector. No se cierra ni se declara completo. No se copia el snapshot global.
