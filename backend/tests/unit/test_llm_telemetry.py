@@ -404,9 +404,8 @@ async def test_drain_espera_a_los_registros_en_vuelo_y_no_retiene_el_apagado(mon
         await asyncio.gather(*list(telemetry._pending), return_exceptions=True)
 
 
-def test_el_lifespan_vacia_los_registros_antes_de_cerrar_la_base():
-    """Los tests corren sin `lifespan`, así que se comprueba el orden en su código: tras el `yield`,
-    `telemetry.drain()` antes de `close_db()` (el sumidero necesita la base)."""
+def test_el_lifespan_vacia_los_registros_y_cierra_recursos_en_orden():
+    """El drain necesita la DB abierta; Redis se cierra después y la DB al final."""
     import ast
     import inspect
 
@@ -416,7 +415,7 @@ def test_el_lifespan_vacia_los_registros_antes_de_cerrar_la_base():
     cuerpo = fn.body
     i = next(n for n, s in enumerate(cuerpo) if isinstance(s, ast.Expr) and isinstance(s.value, ast.Yield))
     esperas = [ast.unparse(s.value.value.func) for s in cuerpo[i + 1 :] if isinstance(s, ast.Expr) and isinstance(s.value, ast.Await)]
-    assert esperas == ["telemetry.drain", "close_db"]
+    assert esperas == ["telemetry.drain", "close_shared_redis", "close_db"]
 
 
 async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(monkeypatch, llm_calls, caplog):
