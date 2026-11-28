@@ -295,3 +295,18 @@ La muestra real de `content/glossary/track01.json` contiene `id`, `term_es`, `te
 El commit `6c4fdb4d6cbaf0289acc3e152d4ecb48b54d0618` activó run `46176290515`. Los cuatro jobs volvieron a terminar en failure incluso tras retry (attempt 2); GitHub devuelve `steps: null`, sin runner asignado ni logs descargables (BlobNotFound). Se registra como **fallo de infraestructura/ejecución no diagnosticable**, nunca como PASS ni como fallo funcional del script. El ajuste posterior de nomenclatura está en `a9266615d1ab25a45434ea51281d7ab844773d5d`; todavía no tiene run asociado consultable.
 
 **Siguiente gate:** ejecutar el script y los validadores del repositorio en un runner local reproducible (Windows/WSL o Linux), guardar la salida JSON y logs vinculados al SHA, y solo entonces diseñar la migración de glosario. No promover contenido ni actualizar métricas globales antes de ese gate.
+
+
+## 13. Integración del auditor en CI y resultado del corte — 2026-11-28
+
+Se conectó `scripts/audit_catalog_skill_coverage.py --check` al workflow `.github/workflows/ci.yml`, inmediatamente después del chequeo estructural del banco de preguntas. Así, cuando los runners funcionen, la integridad referencial y la paridad bilingüe por skill formarán parte del gate automático de backend.
+
+- HEAD verificado: `f45950d9c81523ad5fb335a334b06c80cf750bef`.
+- Comparación con master: 63 commits por delante, 0 por detrás, 39 archivos modificados.
+- Run CI: `46176399430`, asociado exactamente a ese SHA.
+- Conclusión: `failure`; los cuatro jobs (backend, frontend, e2e y android) devuelven `steps: null`; no se asignó runner ni hay logs descargables.
+- Por tanto, el nuevo paso del auditor **no llegó a ejecutarse**. No se conoce todavía si el banco pasa el chequeo.
+
+No se repitió el retry: los intentos previos devolvieron el mismo patrón de fallo inmediato sin runner/steps, así que repetirlo no aporta evidencia nueva.
+
+**Bloqueo operativo:** no hay ejecución verificable en GitHub Actions en este corte. La siguiente acción válida es correr en un entorno local/runner funcional `python scripts/audit_catalog_skill_coverage.py --json`, `--check`, `python scripts/check_question_bank.py`, `python scripts/catalog_coverage.py --check` y `python scripts/check_docs.py`; guardar stdout, stderr, exit codes y SHA. Si el script informa errores, se corrigen por clase y se vuelve a medir. La discrepancia de 963/912 y el mapeo de glosario siguen abiertos; no se actualizan métricas públicas.
