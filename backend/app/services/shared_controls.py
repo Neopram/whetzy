@@ -48,6 +48,8 @@ class SharedControlStore:
             raise ValueError("ttl_seconds must be positive")
         if not environment or len(environment) > 16:
             raise ValueError("environment must contain 1–16 characters")
+        if not isinstance(nonce, str) or not 16 <= len(nonce) <= 128:
+            raise ValueError("nonce must contain 16–128 characters")
 
         instant = now or datetime.now(UTC)
         expires_at = instant + timedelta(seconds=ttl_seconds)
@@ -86,7 +88,9 @@ class SharedControlStore:
         now: datetime | None = None,
     ) -> bool:
         """Consume one daily call atomically, never incrementing beyond the cap."""
-        if limit <= 0:
+        if limit < 0:
+            raise ValueError("limit must be non-negative")
+        if limit == 0:
             return True
         if not environment or len(environment) > 16:
             raise ValueError("environment must contain 1–16 characters")
@@ -137,7 +141,7 @@ class SharedControlStore:
         # The source key contains client IP and a route class. Store only a
         # keyed digest so a database dump cannot be used to enumerate IPs.
         secret = settings.SECRET_KEY.encode("utf-8")
-        material = f"{window_seconds}:{key}".encode("utf-8")
+        material = f"{settings.ENVIRONMENT}:{window_seconds}:{key}".encode("utf-8")
         bucket_hash = hmac.new(secret, material, hashlib.sha256).hexdigest()
         table = RateLimitCounter.__table__
 
