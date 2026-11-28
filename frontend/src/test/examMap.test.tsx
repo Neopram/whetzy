@@ -57,7 +57,7 @@ describe('ExamMap', () => {
 describe('EvidenceMarks', () => {
   it('siete celdas: aciertos llenos, fallos en anillo; lo que falta se dice en el nombre accesible', () => {
     render(<EvidenceMarks attempts={5} correct={3} band="insufficient" />);
-    const el = screen.getByRole('img', { name: '5 respuestas · 3 aciertos · 2 más y recibe banda' });
+    const el = screen.getByRole('img', { name: '5 respuestas · 3 aciertos · 2 respuestas de práctica más para obtener banda' });
     const cells = [...el.querySelectorAll('i')].map((c) => (c as HTMLElement).dataset.cell);
     expect(cells).toEqual(['ok', 'ok', 'ok', 'ko', 'ko', 'empty', 'empty']);
     expect(el.querySelector('[data-gate]')).not.toBeNull();
@@ -99,6 +99,6 @@ describe('EvidenceMarks', () => {
 describe('EvidenceMarks con práctica (51.1)', () => {
   it('el lector oye lo que falta de práctica, no de respuestas', () => {
     render(<EvidenceMarks attempts={9} correct={9} practice={3} />);
-    expect(screen.getByRole('img', { name: '9 respuestas · 9 aciertos · 4 más y recibe banda' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '9 respuestas · 9 aciertos · 4 respuestas de práctica más para obtener banda' })).toBeInTheDocument();
   });
 });
