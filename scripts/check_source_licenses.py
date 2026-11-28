@@ -19,6 +19,45 @@ INDEX = ROOT / "content" / "sources" / "index.json"
 
 REQUIRED_FIELDS = {"url", "name", "license", "mark", "verified_date"}
 VALID_MARKS = {"reusar", "H.LIC", "cita"}
+REUSABLE_SPDX = {
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CC-BY",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+    "CC0-1.0",
+    "LicenseRef-Public-Domain",
+    "PSF-2.0",
+    "PostgreSQL",
+}
+
+
+def reuse_policy_error(entry: dict) -> str | None:
+    """Fail closed when a source marked reusar lacks a reuse-compatible license."""
+    if entry.get("mark") != "reusar":
+        return None
+
+    spdx = entry.get("spdx")
+    if isinstance(spdx, str) and spdx in REUSABLE_SPDX:
+        return None
+
+    # MITRE ATT&CK STIX data uses NOASSERTION in SPDX, but its LICENSE.txt
+    # explicitly grants a non-exclusive royalty-free license for commercial use.
+    license_text = str(entry.get("license", ""))
+    if (
+        entry.get("name") == "attack-stix-data"
+        and spdx == "NOASSERTION"
+        and "MITRE custom" in license_text
+        and "commercial use" in license_text
+        and "royalty-free" in license_text
+    ):
+        return None
+
+    return (
+        "source marked reusar has no approved reuse SPDX/license: "
+        f"{spdx!r} / {license_text!r}; use cita or verify the license first"
+    )
 
 
 def check_index() -> list[str]:
@@ -32,12 +71,18 @@ def check_index() -> list[str]:
     if not isinstance(entries, list) or len(entries) < 5:
         errors.append(f"index.json has only {len(entries)} entries — expected at least 5")
     for i, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            errors.append(f"entry[{i}] must be an object, got {type(entry).__name__}")
+            continue
         missing = REQUIRED_FIELDS - set(entry.keys())
         if missing:
             errors.append(f"entry[{i}] ({entry.get('name','?')}) missing fields: {missing}")
         mark = entry.get("mark", "")
         if mark not in VALID_MARKS:
             errors.append(f"entry[{i}] ({entry.get('name','?')}) has unknown mark: {mark!r}")
+        policy_error = reuse_policy_error(entry)
+        if policy_error:
+            errors.append(f"entry[{i}] ({entry.get('name','?')}): {policy_error}")
     return errors
 
 
