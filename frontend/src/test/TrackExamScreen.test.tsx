@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ComponentProps } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '../i18n';
 import i18n from '../i18n';
@@ -32,7 +33,12 @@ vi.mock('../lib/feedbackFx', () => ({ emit: vi.fn() }));
 const api = exams as unknown as Record<string, ReturnType<typeof vi.fn>>;
 const question = {
   id: 'q1',
-  type: 'mcq',
+  skill_id: 'sk090101',
+  type: 'mcq' as const,
+  difficulty_tier: 'easy' as const,
+  correct_answer_es: null,
+  correct_answer_en: null,
+  expected_time_ms: 30000,
   question_es: '¿Qué instrucción crea una lista?',
   question_en: 'Which statement creates a list?',
   options_es: ['list()', 'dict()', 'set()'],
@@ -89,7 +95,7 @@ const report = (passed: boolean) => ({
   scoring_note_en: 'The score reflects recorded answers.',
 });
 
-function renderFinal(overrides: Partial<React.ComponentProps<typeof TrackExamScreen>> = {}) {
+function renderFinal(overrides: Partial<ComponentProps<typeof TrackExamScreen>> = {}) {
   return render(
     <TrackExamScreen
       kind="track_final"
@@ -104,7 +110,7 @@ function renderFinal(overrides: Partial<React.ComponentProps<typeof TrackExamScr
 }
 
 async function startSitting() {
-  fireEvent.click(screen.getAllByRole('button')[0]);
+  fireEvent.click(screen.getByRole('button', { name: /EMPEZAR EXAMEN/i }));
   await screen.findByText('¿Qué instrucción crea una lista?');
 }
 
@@ -128,7 +134,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
 
     renderFinal({ questionCount: null, durationMinutes: null, passPct: null });
     await waitFor(() => expect(api.trackBlueprint).toHaveBeenCalledWith('track09'));
-    fireEvent.click(screen.getAllByRole('button')[0]);
+    fireEvent.click(screen.getByRole('button', { name: /EMPEZAR EXAMEN/i }));
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(api.startTrackExam).toHaveBeenCalledWith('track09');
   });
@@ -206,7 +212,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
       />,
     );
     await waitFor(() => expect(api.testOutBlueprint).toHaveBeenCalledWith('mod0901'));
-    fireEvent.click(screen.getAllByRole('button')[0]);
+    fireEvent.click(screen.getByRole('button', { name: /INTENTAR LA PRUEBA/i }));
     await screen.findByText('¿Qué instrucción crea una lista?');
     await answerAndSubmit();
 
@@ -217,7 +223,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
     expect(screen.queryByRole('region', { name: 'certificate' })).toBeNull();
   });
 
-  it('un test-out no disponible puede enseñar la justificación al suspender, sin certificar', async () => {
+  it('un test-out expirado muestra el estado de plazo y no emite certificado', async () => {
     api.startTestOut.mockResolvedValue({ ...started, kind: 'test_out', module_id: 'mod0901' });
     api.submitTrackExam.mockResolvedValue({
       attempt_id: 'attempt-123',
@@ -237,7 +243,7 @@ describe('TrackExamScreen — examen final y test-out', () => {
         passPct={80}
       />,
     );
-    fireEvent.click(screen.getAllByRole('button')[0]);
+    fireEvent.click(screen.getByRole('button', { name: /INTENTAR LA PRUEBA/i }));
     await screen.findByText('¿Qué instrucción crea una lista?');
     await answerAndSubmit();
 
