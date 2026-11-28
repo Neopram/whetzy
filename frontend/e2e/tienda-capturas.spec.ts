@@ -106,6 +106,7 @@ const READINESS = {
     domain_id: d.id, name_es: d.name_es, name_en: d.name_en, weight_pct: d.weight_pct,
     p_known_mean: [0.93, 0.7, 0.55, 0.71, 0.3][i] ?? 0.4, skills_assessed: [6, 7, 4, 8, 1][i] ?? 1, skills_total: 8,
     ready: i === 0, answers: EVIDENCE[i]?.[0] ?? 0, correct: EVIDENCE[i]?.[1] ?? 0,
+    practice_answers: EVIDENCE[i]?.[0] ?? 0,
   })),
 };
 
