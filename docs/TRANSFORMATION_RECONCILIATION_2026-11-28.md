@@ -84,7 +84,7 @@ Otros estados observados:
 
 ### 3.3 CI de la rama de integración
 
-El run #481 observado (`44083941957`) figura como failure en los cuatro jobs (backend, frontend, E2E y Android), pero cada job aparece sin pasos ejecutados y los logs no están disponibles (404). Esto **no demuestra** que la suite funcional fallara; sí demuestra que no hay un resultado verde utilizable para aceptar la rama. La causa exacta de la ausencia de pasos no quedó verificada. El endpoint de estado combinado tampoco permitió obtener un estado utilizable en esta revisión.
+El run #481 observado (`44083941957`) figura como failure en los cuatro jobs (backend, frontend, E2E y Android), pero cada job aparece sin pasos ejecutados y los logs no están disponibles (404). En el run #2093 de #488 (`46137122140`, HEAD `eb5c7148356f4ec3b514ef3ada0278a4c9c79569`), los cuatro jobs acabaron en aproximadamente dos segundos, con `runner_id=0`, `runner_name` vacío y sin `steps` ni logs. Esto confirma que los jobs no llegaron a un runner; no es una ejecución de pruebas con resultado rojo. La causa de provisión de runners no está identificada. Por tanto no existe un veredicto remoto válido: las pruebas no se pueden clasificar ni como pasadas ni como fallidas.
 
 ## 4. Calidad de contenido: la decisión no puede ignorar el piloto
 
@@ -121,6 +121,20 @@ La guarda de `scripts/check_docs.py` contempla expresamente las fichas generadas
 - Hay 287 archivos en rutas de salida tipo `out/`, `outputs/`, `results/` o `resultados/`. Son artefactos de QA/contenido; no se eliminan por patrón. Cada lote debe clasificarse por referencia, reproducibilidad y relación con el cargador antes de decidir si se archiva o elimina.
 
 **Resultado de limpieza:** no se borró ningún archivo en esta fase. Se detectaron y documentaron los 8 faltantes del inventario y se preservaron las pruebas históricas.
+
+
+## 5.1 Auditoría estática del árbol de la rama #488
+
+Revisión de árbol Git recursivo sobre HEAD `eb5c7148356f4ec3b514ef3ada0278a4c9c79569` (no sobre un checkout local):
+
+- 5.378 entradas en el árbol, de las que 4.972 son archivos.
+- 296 archivos Markdown; 266 están clasificados en `INVENTARIO_DOCS.md`: 27 normativo-vivo, 101 referencia-viva, 93 histórico, 39 legal y 6 obsoleto.
+- Comparación estática de rutas: no aparecieron Markdown vivos de `docs/` sin indexar ni Markdown sujetos a fila de inventario sin clasificación. Es una réplica estática de los criterios de `check_docs.py`, no una ejecución del script.
+- 14 archivos de cero bytes: 13 `__init__.py` (paquetes Python) y un `.gitkeep` que conserva una carpeta de resultados. No se clasifican como basura.
+- No se detectaron en el árbol rastreado archivos temporales típicos (`.tmp`, `.bak`, `.orig`, `.rej`, `.log`, `.swp`, `.pyc`, `.DS_Store`), cachés, `node_modules`, `dist` ni dumps.
+- 287 rutas viven bajo carpetas `out/outputs/results/resultados`; son artefactos de QA/detección y se conservan hasta revisar retención y referencias. El nombre de carpeta por sí solo no prueba que sean basura.
+
+**Límite:** este análisis cubre archivos rastreados por Git en el SHA de la rama; no ve cambios sin commit del PC del Owner, caches locales ignoradas o archivos externos. No se borró ningún archivo. La limpieza destructiva exige revisión de referencias/imports/workflows y una decisión separada.
 
 ## 6. Plan de transformación por oleadas
 
@@ -176,6 +190,14 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 
 `development` y `test` mantienen los contadores en memoria para no exigir Redis externo a los tests. En `staging` y `production`, Redis es dependencia operativa de estos dos controles: debe configurarse como servicio disponible antes de desplegar esta rama. El valor por defecto de configuración apunta a localhost y no demuestra que Railway tenga Redis conectado; eso requiere verificar la variable/servicio en el entorno real.
 
+### 9.1 Conflicto con la decisión D1 y puerta de release
+
+`docs/PLAN_MAESTRO.md` §3 conserva la decisión D1: vaciar `REDIS_URL` en Railway y montar Redis cuando exista tráfico. `WHETZY_OPEN_RISKS.md` mantiene como **no verificado** el valor real de `REDIS_URL` en Railway; esta revisión no tiene acceso verificable a las variables del servicio. Por tanto, no se puede afirmar ni que producción carezca de Redis ni que lo tenga disponible.
+
+`#488` introduce una dependencia obligatoria de Redis en `staging` y `production`: sin Redis, la protección anti-replay de rutas HMAC responde 503 y el presupuesto LLM impide llamar al proveedor principal, degradando el tutor a `NullProvider`. Además, `/health/ready` (`backend/app/main.py`) solo prueba PostgreSQL; podría contestar `ready` aunque Redis no sostenga esos dos controles.
+
+**Bloqueo de release:** no fusionar ni desplegar #488 hasta que el Owner confirme la decisión sobre D1 y verifique un Redis compartido, accesible y aislado por entorno en staging/production, o decida explícitamente otra arquitectura de almacenamiento. Antes del release, readiness debe reflejar todas las dependencias críticas y tener tests. No cambiar variables de Railway ni activar servicios de producción desde esta tarea. Esta discrepancia es una decisión de infraestructura del Owner, no un detalle que el PR pueda asumir.
+
 ### 9.2 Pruebas añadidas (pendientes de ejecución)
 
 - `backend/tests/unit/test_admin_auth.py`: dos requests idénticas a través del almacén compartido simulado; solo una es aceptada y el segundo intento se rechaza; fallo del almacén produce 503 y no guarda el nonce en la memoria local.
@@ -194,7 +216,7 @@ Este apartado congela el resultado de la primera lectura estática. Las seccione
 - Este cambio no modifica contratos de Whetzy↔WI, precios, entitlement de alumnos, modelo BKT/FSRS/Elo, datos de estudiantes ni contenido.
 - Pendiente antes de aceptar W1: ejecutar las pruebas añadidas; ejecutar el conjunto backend con Redis real; probar dos procesos Gunicorn concurrentes contra el mismo Redis; confirmar que Redis está configurado y disponible en staging; verificar las pruebas de rotación de refresh, TOTP, Paddle/PostgreSQL y rate limiting; pasar toda la suite CI y E2E en un SHA único.
 
-**Estado:** IMPLEMENTED en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED.
+**Estado:** PARCIAL — implementación de una porción de controles multi-worker en la rama de trabajo; NOT TESTED; NOT ACCEPTED; NOT DEPLOYED. La serie 55.1–55.4 completa sigue abierta en el ledger.
 
 
 ## 10. Disposición de PRs — reconciliación de cola al 2026-11-28
@@ -237,22 +259,21 @@ Los runs observados en #481, #487, #488 y Dependabot #485/#486 muestran jobs en 
 
 | Oleada | Estado al corte | Lo que falta para aceptarla |
 |---|---|---|
-| W0 · Verdad documental | PARCIAL — inventario, índice y plan reconciliados en #488 | ejecutar python scripts/check_docs.py, python scripts/ledger.py check, validar enlaces y comprobar el SHA final |
-| W1 · Integridad de plataforma | IMPLEMENTED en #488; NOT TESTED | CI real ejecutado; pytest unitario e integración con Redis real; multiworker Gunicorn; Redis staging configurado; PostgreSQL; revisión independiente |
-| W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; ejecutar guardas y verificar fuentes |
-| W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT implementadas y tests escritos en #488; NOT TESTED / NOT ACCEPTED | ejecutar suite matemática/property y regresión; verificar persistencia real, prerrequisitos, calibración y Evidence Profile |
-| W4 · Contenido pedagógico | PARCIAL — política de licencia para fuentes reutilizables implementada y test escrita en #488; lotes de contenido sin integrar | revisión track por track, licencia/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
-| W5 · Experiencia de aprendizaje | NO INICIADA COMO OLEADA | E2E completos de onboarding, Hoy, repaso, práctica, simulacro, examen, progreso y certificado; a11y/responsive |
-| W6 · Tutor, operaciones y negocio | PARCIAL por el presupuesto LLM y controles Redis de #488; calidad y operación integral no auditadas | evaluación pedagógica, seguridad de prompt, privacidad, cuota/coste, latencia, fallback, Metric Registry, soporte y economía |
+| W0 · Verdad documental | PARCIAL — roadmap, índice e inventario reconciliados en #488; las puertas se añadieron a CI/local pero no se ejecutaron | ejecutar `check_docs.py`, `ledger.py check`, política de licencias y enlaces en un runner real; cerrar discrepancias y registrar SHA |
+| W1 · Integridad de plataforma | PARCIAL — controles compartidos de nonce HMAC y presupuesto LLM escritos; no equivale a cerrar 55.1–55.4 | ejecutar pytest y Redis real; probar dos procesos Gunicorn, PostgreSQL, rotación de refresh, TOTP, Paddle y rate limit; resolver decisión D1 de Redis con Owner |
+| W2 · Base operativa de datos | NO INICIADA COMO OLEADA | 55.5–55.7, Metric Registry, lectura del panel desde el registro y lineage/versionado; verificar que 55.9 no duplica 54.1 |
+| W3 · Motor académico | PARCIAL — validaciones defensivas BKT/FSRS/IRT y tests escritos en #488; NOT RUN / NOT ACCEPTED | ejecutar suites matemáticas/property y regresión; verificar parámetros persistidos, prerrequisitos, calibración real y Evidence Profile |
+| W4 · Contenido pedagógico | PARCIAL — nueva guarda SPDX y tests escritos; NOT RUN / NOT ACCEPTED; no se integraron lotes de contenido | revisión por track, fuentes/procedencia, afirmación→fuente, pregunta→objetivo, ES/EN, Pyodide/SQL y QA adversaria |
+| W5 · Experiencia de aprendizaje | PARCIAL — pruebas directas de StatsScreen y TrackExamScreen añadidas; NOT RUN / NOT ACCEPTED | ejecutar Vitest y E2E reales; completar onboarding, Hoy, repaso, práctica, simulacro, examen, progreso, certificado, a11y y responsive |
+| W6 · Tutor, operaciones y negocio | PARCIAL — presupuesto LLM/Redis añadido; telemetría existente y cola revisadas estáticamente; no hay aceptación operacional | resolver D1/Redis, medir calidad pedagógica y coste/latencia, completar Metric Registry, soporte, alertas, economía y handlers de jobs |
+| W7 · Producción y futuro controlado | BLOQUEADA | Redis/staging y backups verificados; CI verde en SHA final; performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
 
-| W7 · Producción y futuro controlado | BLOQUEADA | staging validado, CI verde en SHA final, backups/restore, performance, seguridad, smoke post-deploy, contratos 55.17 y autorización Owner |
-
-**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; W1 y las validaciones incorporadas en W3/W4 siguen sin pruebas ejecutadas sobre un SHA aceptado; Redis staging está sin confirmar. No se ha fusionado a master ni se ha desplegado. El PR #488 continúa como la única rama integradora de este trabajo; el resto de PRs solo se incorporará cuando sus cambios hayan sido clasificados y probados.
+**No se ha declarado ninguna oleada completa.** W0 está pendiente de ejecutar sus guardas; los tests añadidos en W1, W3, W4 y W5 siguen sin ejecución verificable en este SHA. W1 además depende de resolver la decisión D1 sobre Redis y comprobar el entorno real. El run #2093 no llegó a asignar runner. No se ha fusionado a master ni se ha desplegado. El PR #488 sigue como rama integradora documental/técnica; los demás PRs solo se incorporarán tras clasificación, resolución de conflictos y pruebas.
 
 
-## 12. Oleada W2 — validación defensiva del scheduler FSRS-6
+## 12. Oleada W3 — validación defensiva del scheduler FSRS-6
 
-La revisión de W2 encontró una brecha acotada en backend/app/services/engine/fsrs.py:
+La revisión de W3 encontró una brecha acotada en backend/app/services/engine/fsrs.py:
 
 - El constructor usaba params or DEFAULTS, por lo que un vector vacío se sustituía silenciosamente por los pesos oficiales en vez de fallar.
 - Se aceptaban pesos no finitos y un w20 de decaimiento no positivo, que podía invalidar las fórmulas.
@@ -290,10 +311,10 @@ El resto de la auditoría confirma cobertura ya existente para:
 - IRT/placement: probabilidad, Fisher, EAP acotado, calibración JMLE y recuperación de parámetros; el Thompson sampling queda limitado al placement.
 - Readiness: sin datos se presenta como sin evidencia, no como dominio con 0.1 de mastery; el simulacro requiere todos los dominios listos.
 
-**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. La suite y los vectores oficiales deben ejecutarse en el SHA final antes de cerrar W2.
+**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. La suite y los vectores oficiales deben ejecutarse en el SHA final antes de cerrar W3.
 
 
-## 13. Oleada W2 — validación de parámetros y observaciones BKT
+## 13. Oleada W3 — validación de parámetros y observaciones BKT
 
 La tabla skill_bkt_params no define restricciones SQL CHECK para sus seis probabilidades. El motor derivaba los valores por contenido con límites razonables, pero al cargar una fila manual, corrupta o importada, SkillParams aceptaba cualquier float y el BKT podía calcular con valores fuera del dominio probabilístico.
 
@@ -314,7 +335,7 @@ La revisión confirmó que la suite existente ya cubre respuestas correctas/inco
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W2.
 
 
-## 14. Oleada W2 — validación de parámetros IRT y del pool de placement
+## 14. Oleada W3 — validación de parámetros IRT y del pool de placement
 
 La revisión de backend/app/services/engine/placement.py confirma que el motor ya acota el exponente del 3PL/Fisher, usa EAP sobre la rejilla [-4, 4], limita la exposición por ítem y reserva Thompson Sampling al proceso de selección de placement. Se mantiene la fórmula de probabilidad, la información de Fisher y la selección.
 
@@ -345,7 +366,7 @@ La selección adaptativa y la estrategia de 20 preguntas de la API de placement 
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED.
 
 
-## 15. Oleada W3 — integridad de licencias de fuentes para contenido
+## 15. Oleada W4 — integridad de licencias de fuentes para contenido
 
 La revisión del pipeline detectó una brecha en scripts/check_source_licenses.py: se validaba que mark fuera uno de los valores permitidos (reusar, H.LIC o cita), pero no se validaba que el SPDX asociado a una fuente marcada reusar fuera compatible con la política de reutilización comercial descrita en docs/PLAN_CONTENIDO.md §3.
 
@@ -371,7 +392,7 @@ Esta guarda es sobre el registro de licencias, no una prueba automática de que 
 **Estado:** guard implementado y test escrito en #488; NOT TESTED; NOT ACCEPTED. La actualización del banco de preguntas permanece bloqueada hasta integrar los tracks con el proceso seguro descrito en scripts/integracion/README.md.
 
 
-## 16. Oleada W4 — cobertura de pantallas Stats y TrackExam
+## 16. Oleada W5 — cobertura de pantallas Stats y TrackExam
 
 El inventario estático del frontend encontró 38 páginas, 291 ficheros de pruebas Vitest y 65 specs Playwright E2E en el corte consultado. El cotejo de nombres no es una prueba de cobertura semántica, pero identificó dos pantallas sin suite directa: StatsScreen y TrackExamScreen. Había pruebas relacionadas en componentes de mastery/readiness y MockExam, pero no de esas dos rutas.
 
@@ -402,9 +423,9 @@ Los tests mockean los límites HTTP y el hook de reloj porque son pruebas de pre
 **Estado:** tests directos escritos en #488; NOT RUN; NOT ACCEPTED. La cobertura no sustituye un recorrido real con datos, navegador y backend integrados.
 
 
-## 17. Oleadas W5 y W6 — tutor, presupuesto y cola de jobs
+## 17. Oleada W6 — tutor, presupuesto y cola de jobs
 
-### W5 · Tutor e IA
+### W6 · Tutor e IA
 
 El árbol de master ya contiene pruebas específicas para los siguientes contratos: tutor exige autenticación; los exámenes/placement no deben acceder al tutor; el historial no puede inyectar un mensaje system; se cubren modos why/how/deep, personalización por fallos, grounding/RAG, respuesta contextual sin clave, límites por plan, cuota diaria, telemetría y precios. Estas suites no se repitieron de forma redundante.
 
@@ -414,7 +435,7 @@ La revisión distingue dos límites distintos:
 
 El segundo impide que dos workers multipliquen el presupuesto global, pero no sustituye la cuota individual. La calidad pedagógica no se puede certificar solo con tests deterministas: faltan una evaluación curada de respuestas, medición real de latencia/tokens/costes y una cohorte con consentimiento y privacidad apropiada. La instrumentación `llm_calls` ya existe (#398); no se inventan costes históricos.
 
-**Estado W5:** PARCIAL; las mejoras de presupuesto son NOT TESTED; la calidad de producción sigue sin aceptación.
+**Estado W6 (tutor):** PARCIAL; los cambios del presupuesto global dependen de Redis y son NOT TESTED; la calidad de producción sigue sin aceptación.
 
 ### W6 · Cola de jobs y operación
 
@@ -429,4 +450,4 @@ Existen servicios de correo, exportación RGPD JSON y entrenamiento DKT por CLI;
 
 Nuevo test en `backend/tests/unit/test_job_worker_claim.py`: parametrizado para los tres handlers no disponibles. Verifica que `process_pending_jobs` los marca `failed`, deja `result=None`, guarda error explícito y `completed_at`; ningún job sin implementación puede fingir `done`.
 
-**Estado W6:** PARCIAL; cobertura escrita, NOT RUN. Metric Registry, 55.2, 55.3 (decisión Owner), 55.4, Command Center, auditoría, alertas y economía no están completados.
+**Estado W6 (operaciones):** PARCIAL; la cobertura ya existente del worker no se ha vuelto a ejecutar en este SHA. `send_email`, `export_csv` y `dkt_retrain` siguen sin handler funcional. Metric Registry, 55.2, 55.3 (decisión Owner), 55.4, Command Center, auditoría, alertas y economía no están completados.
