@@ -24,10 +24,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 101 |
-| histórico | 84 |
+| histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **257** |
+| **Total** | **266** |
 
 ## Raíz del repo y otras carpetas
 
@@ -310,6 +310,20 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
+
+## Evidencias de BUILD-08 y reconciliación (cortes históricos)
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | corte comparativo de master, PR #481, serie 55 e inventario; lectura estática, sin tests ni producción | se conserva como evidencia fechada; actualizar con nuevos cortes sin sustituir el ledger | 2026-11-28 |
+| `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte `58a90c6b` | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
+| `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08, ramas y estado anterior de PR #480 | conservar como snapshot de 2026-11-16; no usar como HEAD actual | 2026-11-16 |
+| `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación redactada durante BUILD-08; duplica parcialmente la serie 55 | conservar como referencia histórica; la serie 55 vigente se indexa en `docs/IMPLEMENTATION_MASTER_PLAN.md` | 2026-11-16 |
+| `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` | histórico | índice de artefactos y entregables del ciclo BUILD-08 | conservar; sus referencias se deben comprobar antes de usarlas | 2026-11-16 |
+| `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md` | histórico | aceptación BUILD-08 con recuentos de tests y estado de dominios del corte 2026-11-16 | conservar como informe histórico; no equivale a aceptación del master actual | 2026-11-16 |
+| `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog del ciclo BUILD-08, con estados y responsables propios de ese corte | conservar; no sustituye `AUTONOMOUS_STATE.md` | 2026-11-16 |
+| `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | inventario de PRs/ramas y autorización del ciclo BUILD-08 | conservar como snapshot; el estado vigente se comprueba en GitHub y en el ledger | 2026-11-16 |
+| `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe del primer piloto de lecciones largas, no superado | conservar como evidencia del criterio de parada; no incorporar las lecciones al catálogo | 2026-11-06 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 
