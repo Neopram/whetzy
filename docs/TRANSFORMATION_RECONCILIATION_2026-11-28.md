@@ -475,13 +475,13 @@ La secuencia ejecutiva válida para esta transformación queda fijada así. Las 
 | Oleada | Dominio | Incluye | Estado actual |
 |---|---|---|---|
 | W0 | Verdad documental | jerarquía, ledger, inventario, decisiones, ramas y PRs | Parcial; falta ejecutar guardas en runner real |
-| W1 | Integridad de plataforma | auth, HMAC, refresh/2FA, pagos, DB, controles compartidos PostgreSQL, rate limit, auditoría, migraciones y readiness | Parcial; controles PostgreSQL escritos, CI/tests y validación de dos workers pendientes |
+| W1 | Integridad de plataforma | auth, HMAC, refresh/2FA, pagos, DB, controles compartidos PostgreSQL, rate limit, auditoría, migraciones y readiness | Parcial; código y tests escritos, migración/CI/concurrencia pendientes de ejecución |
 | W2 | Base operativa de datos | 55.5–55.7, Metric Registry, KPIs, panel y lineage/versionado | Parcial; primera slice del registro KPI presente; lineage/versionado y contrato 55.3 pendientes |
 | W3 | Motor académico verificable | BKT, FSRS, Elo, IRT/placement, prerequisites, readiness y Evidence Profile | Parcial; guardas nuevas escritas, tests pendientes |
-| W4 | Contenido pedagógico y Content Studio | catálogo, procedencia/licencias, calidad, lesson/question mapping, Python/SQL, ES/EN y QA adversaria; 55.16 | Parcial; guard de licencia añadido; lotes de contenido en cuarentena y Content Studio bloqueado por ADR-70/G1 |
+| W4 | Contenido pedagógico y Content Studio | catálogo, procedencia/licencias, calidad, lesson/question mapping, Python/SQL, ES/EN y QA adversaria; 55.16 | Parcial; SPDX fail-closed y validación robusta de índice con tests escritos; lotes en cuarentena y Content Studio sujeto a ADR-70/G1 |
 | W5 | Experiencia de aprendizaje | onboarding, Hoy, repaso, práctica, simulacro, examen, estadísticas, progreso, certificado, accesibilidad y responsive | Parcial; Stats y TrackExam tienen pruebas directas nuevas, suites pendientes |
-| W6 | Tutor, operaciones y negocio | tutor/RAG, presupuesto LLM, Metric Registry, Command Center, jobs, payouts, auditoría, soporte, alertas y economía | Parcial; presupuesto global endurecido, handlers genéricos sin implementar, tests pendientes |
-| W7 | Producción y futuro controlado | staging, CI, E2E, performance, seguridad, backups/restore, despliegue, smoke y contratos 55.17 | Bloqueada hasta CI ejecutable, Redis/D1, backups y aprobación Owner |
+| W6 | Tutor, operaciones y negocio | tutor/RAG, presupuesto LLM, Metric Registry, Command Center, jobs, payouts, auditoría, soporte, alertas y economía | Parcial; cuota Postgres + test multiworker de cola ahora cableado en CI; handlers genéricos siguen bloqueados por contrato/idempotencia/artefactos |
+| W7 | Producción y futuro controlado | staging, CI, E2E, performance, seguridad, backups/restore, despliegue, smoke y contratos 55.17 | Bloqueada por CI ejecutable, staging, backups/restore, pruebas de seguridad/performance y aprobación Owner; Redis no es requisito según D1 |
 
 **Mapeo de la serie 55:** 55.1–55.4 pertenecen a W1; 55.5–55.7 a W2 (Metric Registry, panel y lineage); 55.11–55.14 a W3 (semántica, competencias, calidad y Evidence Profile); 55.16 a W4 (Content Studio), condicionado por ADR-70/G1; 55.8–55.10 y 55.15 a W6 (observabilidad, tutor, economía y analítica descriptiva); 55.17 es un contrato documental bajo W7. Este mapeo es un índice de dependencias, no una aceptación de tareas. El ledger `docs/AUTONOMOUS_STATE.md` continúa siendo la fuente de estado de las 17 tareas.
 
@@ -519,12 +519,12 @@ La estrategia PostgreSQL es una **dirección técnica por validar**, no un cambi
 | Oleada | Estado documental a este corte | Evidencia y condición pendiente |
 |---|---|---|
 | W0 | DOCUMENTACIÓN RECONCILIADA (estática), gates NO EJECUTADOS | Jerarquía, ocho entradas faltantes del inventario y discrepancias de PR identificadas en #488. Falta ejecutar `check_docs.py`, `ledger.py check` y la política de licencias en un runner real. |
-| W1 | PARCIAL, NO ACEPTADA; diseño Redis de #488 INCOMPATIBLE CON D1 | La solución global de nonce/cuota debe migrarse a PostgreSQL o mantenerse bloqueada. Pruebas existentes están escritas, no ejecutadas; falta concurrencia con dos procesos y DB real. |
-| W2 | NO INICIADA COMO OLEADA | Respetar dependencias 55.3 → 55.5–55.7 y resolver definiciones de cuenta/KPI antes del panel. |
+| W1 | PARCIAL, NO ACEPTADA; propuesta Redis original sustituida por PostgreSQL | Nonce HMAC, cuota LLM y rate limit usan tablas/upserts PostgreSQL en la rama; migración y pruebas de concurrencia escritas, sin ejecución verificable. |
+| W2 | PARCIAL — primera slice de Metric Registry | Siete KPIs tipados; lineage/versionado, catálogo completo y ADR-55.3 siguen pendientes. |
 | W3 | PARCIAL, NO ACEPTADA | Validaciones defensivas escritas para FSRS/BKT/IRT; sin resultado de ejecución sobre SHA final. |
 | W4 | PARCIAL, NO ACEPTADA | Guarda de licencias escrita; lotes de contenido en cuarentena; #476 bloqueado por procedencia; Content Studio sujeto a ADR-70/G1. |
 | W5 | PARCIAL, NO ACEPTADA | Tests directos Stats/TrackExam escritos; aún sin Vitest/E2E ejecutados. |
-| W6 | PARCIAL, NO ACEPTADA | La cuota LLM actual depende del rediseño de W1; handlers `send_email`, `export_csv`, `dkt_retrain` siguen sin handler funcional y necesitan contratos idempotentes/tests. |
+| W6 | PARCIAL, NO ACEPTADA | Cuota LLM en PostgreSQL y test de concurrencia de jobs cableado a PostgreSQL CI; handlers `send_email`, `export_csv`, `dkt_retrain` siguen intencionalmente desactivados hasta contratos idempotentes, artefactos protegidos y modelo operacional DKT. |
 | W7 | BLOQUEADA | CI ejecutable, staging, backup/restore medidos, seguridad, performance, smoke test y aprobación del Owner pendientes. |
 
 ### Qué prueba realmente la CI disponible
@@ -567,9 +567,9 @@ El workflow CI del commit consultado (`8567f3565dea89e2b5046c8dd063827d9332e061`
 | W1 | IMPLEMENTACIÓN PARCIAL ESCRITA SOBRE POSTGRESQL; tests unitarios y concurrentes escritos; NOT TESTED / NOT ACCEPTED / NOT DEPLOYED. Pendiente runner real, ejecución completa, migración Postgres, dos procesos Gunicorn, auditoría de seguridad y medición de latencia/impacto de los upserts. |
 | W2 | PARCIAL — primera slice de Metric Registry | `metric_registry.py` define siete KPIs actuales; `admin.py` consume las fórmulas registradas y precio canónico; `test_metric_registry.py` cubre contrato, campos y decisiones Owner pendientes. Falta lineage/versionado, migrar el resto de métricas/panel, validar fórmulas con datos reales anonimizados y resolver ADR-55.3. |
 | W3 | PARCIAL; validaciones defensivas FSRS/BKT/IRT y tests escritos, no ejecutados. |
-| W4 | PARCIAL; política de licencias mejorada, lotes en cuarentena y Content Studio bloqueado por decisiones existentes. |
+| W4 | PARCIAL; licencia SPDX fail-closed; índice malformado se rechaza con error accionable y tests nuevos; lotes en cuarentena y Content Studio bloqueado por decisiones existentes. |
 | W5 | PARCIAL; tests directos Stats/TrackExam escritos, Vitest/E2E aún sin ejecución verificable. |
-| W6 | PARCIAL; presupuesto global ahora Postgres, pero handlers de jobs genéricos siguen sin implementar y faltan observabilidad/alertas/economía. |
+| W6 | PARCIAL; presupuesto global PostgreSQL; CI enlaza el test de dos workers mediante `WHETZY_TEST_POSTGRES_URL` y migra DB fresca; handlers permanecen bloqueados por idempotencia/retención/entrenamiento seguro; observabilidad/alertas/economía pendientes. |
 | W7 | BLOQUEADA; CI ejecutable, staging, backup/restore medidos, performance, seguridad, smoke y autorización de release pendientes. |
 
 
@@ -614,3 +614,19 @@ El último workflow consultado para el head `291ba4408d391af0a313ca5350306310eb4
 Se añadió al job backend el paso `alembic upgrade head` contra el servicio PostgreSQL 16 creado para W1, antes de ejecutar pytest. Esa verificación está pendiente porque el runner no inició los steps. La suite de integración `test_shared_controls_postgres.py` usa dos engines/pools distintos para nonce, cuota LLM y rate limit; también está pendiente de ejecución.
 
 **Estado operativo al corte:** PR #488 sigue OPEN + DRAFT, `mergeable=true`, no fusionado ni desplegado. `master` continúa en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. No se han leído ni modificado variables de Railway/Cloudflare, y no se ha aplicado migración en producción.
+
+
+### W4 — endurecimiento del verificador de fuentes
+
+El checker `scripts/check_source_licenses.py` ahora falla de forma controlada y accionable cuando la raíz de `content/sources/index.json` no es una lista, sin llamar `len()` sobre tipos inválidos. Se añadió test para raíz objeto, número y elemento no objeto; ya existían casos para SPDX restringidos/desconocidos, marcas `cita` permitidas y excepción MITRE específica. Sigue siendo necesario ejecutar guardas en CI y verificar licencias/procedencia de cada lote; esto no autoriza a importar #476.
+
+### W6 — tests de workers y motivo para mantener handlers bloqueados
+
+El job CI de backend ahora pasa `WHETZY_TEST_POSTGRES_URL` con el mismo PostgreSQL 16 del smoke de migración, haciendo elegible la prueba real de dos workers basada en `FOR UPDATE SKIP LOCKED`; la nueva migración `alembic upgrade head` corre antes de la suite. No se pudo comprobar el comportamiento porque el runner sigue sin ejecutar steps.
+
+Los handlers `send_email`, `export_csv` y `dkt_retrain` siguen lanzando `NotImplementedError` de forma explícita y hay test que exige que los jobs queden `failed`, nunca falsamente `done`:
+- Email necesita un contrato tipado de plantilla/destinatario/idioma, deduplicación y outbox durable; el servicio actual despacha síncronamente/async-fire-and-forget y no garantiza exactamente-una-vez tras crash.
+- CSV necesita definir el alcance del export, almacenamiento privado con expiración, autorización de descarga y exclusión de secretos/PII; guardar el dump RGPD en `Job.result` no es aceptable.
+- DKT requiere PyTorch (excluido del runtime por peso), datos mínimos por cohortes, aislamiento de la extracción, storage durable versionado, evaluación y rollback humano. El pipeline CLI actual no es un handler de job seguro/portable.
+
+No se debe “completar” estos jobs simulando una entrega. Deben implementarse como contratos separados y probarse idempotencia, autorización, fallos/reintentos y lifecycle del artefacto antes de activar cualquier handler.
