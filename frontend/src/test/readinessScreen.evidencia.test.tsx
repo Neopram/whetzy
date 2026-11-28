@@ -55,7 +55,7 @@ describe('Preparación con evidencia (ADR-80)', () => {
     expect(segs.map((s) => s.style.flexGrow)).toEqual(['34', '30', '24', '12']);
     expect(segs.map((s) => s.dataset.band)).toEqual(['insufficient', 'insufficient', 'developing', 'insufficient']);
     // 3 + 3 + 4 = 10 respuestas faltan en los tres dominios sin banda.
-    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('10 respuestas más en los dominios sin banda');
+    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('10 respuestas de práctica más en los dominios sin banda');
     // Ningún número del modelo (0,52 → «52 %») a la vista; los pesos sí.
     expect(document.body.textContent).not.toMatch(/\b(52|31|24|30) ?% del modelo|\b52 ?%/);
     expect(screen.getByText('34 % del examen')).toBeInTheDocument();
