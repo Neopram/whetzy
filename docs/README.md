@@ -12,7 +12,7 @@ Frontend: React + Capacitor.
 | Quieres… | Lee |
 |---|---|
 | Saber qué está hecho, qué está en curso y qué bloquea el humano | **`AUTONOMOUS_STATE.md`** (ledger; fuente de verdad; `python scripts/ledger.py next`) |
-| Seguir las oleadas W0–W7, revisar #488 y los 13 PR fuente pendientes, solapamientos, CI y gates de release | **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`** (mapa maestro y registro fechado; el corte vigente está en §35 y el estado por ítem sigue en el ledger) |
+| Seguir las oleadas W0–W7, revisar #488 y los 13 PR fuente pendientes, solapamientos, CI y gates de release | **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`** (mapa maestro y registro fechado; el corte vigente está en §36 y el estado por ítem sigue en el ledger) |
 | Operar una sesión (rama + PR, sin `master`; ADR-45) | `ORCHESTRATOR.md`, **`PROMPT_CONTROL_TOTAL.md`** y `../CLAUDE.md` |
 | Plan ultracode del 2026-10-16: oleadas de código sin contenido (serie 42); la Oleada 0 de documentación ya se ejecutó (prompt en `archive/`) | **`PLAN_ULTRACODE.md`** |
 | Flujo del alumno listo para pruebas (serie 43, ADR-65; anexo del 2026-10-17) | **`PLAN_FLUJO_ALUMNO.md`** |
@@ -31,7 +31,7 @@ Frontend: React + Capacitor.
 - **Código + pruebas ejecutadas sobre un SHA**: describen comportamiento observado; una prueba escrita no es evidencia de ejecución.
 - **`AUTONOMOUS_STATE.md`**: autoridad del progreso, dependencias y estado por ítem.
 - **`DECISIONS.md`**: decisiones y límites aprobados por el Owner.
-- **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`**: mapa W0–W7, dependencias, cola de PR y snapshots fechados; su §35 es el corte vigente de integración, no una fuente alternativa de estados DONE.
+- **`TRANSFORMATION_RECONCILIATION_2026-11-28.md`**: mapa W0–W7, dependencias, cola de PR y snapshots fechados; su §36 es el corte vigente de integración, no una fuente alternativa de estados DONE.
 - **`IMPLEMENTATION_MASTER_PLAN.md`**: índice de la serie 55, no el roadmap completo.
 - **`INVENTARIO_DOCS.md`**: clasificación y disposición documental. Los manuales `WHETZY_*.md` conservan diagramas y mapas de subsistemas, pero sus snapshots fechados no sustituyen al código/ledger/ADR actuales. `STATUS.md` y los artefactos de `archive/` son historia.
 

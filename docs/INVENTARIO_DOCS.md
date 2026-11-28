@@ -311,7 +311,7 @@ su entrada. El recuento previo del 2026-10-16 era histórico: decía 128 con 117
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
-| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico-vivo | mapa W0–W7, reconciliación de series históricas, revisión de #488 y 13 PR fuente, solapamientos, higiene y gates de aceptación; §35 es el corte vigente de esta revisión | se amplía con snapshots fechados; no sustituye el ledger ni las ADR. Los apartados antiguos se conservan como historia, no como estado actual | 2026-11-28 |
+| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico-vivo | mapa W0–W7, reconciliación de series históricas, revisión de #488 y 13 PR fuente, solapamientos, higiene y gates de aceptación; §36 es el corte vigente de esta revisión | se amplía con snapshots fechados; no sustituye el ledger ni las ADR. Los apartados antiguos se conservan como historia, no como estado actual | 2026-11-28 |
 | `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte `58a90c6b` | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
 | `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08, ramas y estado anterior de PR #480 | conservar como snapshot de 2026-11-16; no usar como HEAD actual | 2026-11-16 |
 | `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación redactada durante BUILD-08; duplica parcialmente la serie 55 | conservar como referencia histórica; la serie 55 vigente se indexa en `docs/IMPLEMENTATION_MASTER_PLAN.md` | 2026-11-16 |
