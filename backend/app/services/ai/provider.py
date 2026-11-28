@@ -189,14 +189,15 @@ def _extract_grounding(user_prompt: str) -> str:
 
 
 _DAILY_BUDGET_SCRIPT = """
-local current = redis.call('INCR', KEYS[1])
-if current == 1 then
+local current = tonumber(redis.call('GET', KEYS[1]) or '0')
+if current >= tonumber(ARGV[2]) then
+    return 0
+end
+local updated = redis.call('INCR', KEYS[1])
+if updated == 1 then
     redis.call('EXPIREAT', KEYS[1], ARGV[1])
 end
-if current <= tonumber(ARGV[2]) then
-    return 1
-end
-return 0
+return 1
 """
 
 
