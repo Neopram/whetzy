@@ -19,6 +19,44 @@ INDEX = ROOT / "content" / "sources" / "index.json"
 
 REQUIRED_FIELDS = {"url", "name", "license", "mark", "verified_date"}
 VALID_MARKS = {"reusar", "H.LIC", "cita"}
+REUSABLE_SPDX = {
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CC-BY",
+    "CC-BY-3.0",
+    "CC-BY-4.0",
+    "CC0-1.0",
+    "LicenseRef-Public-Domain",
+    "PSF-2.0",
+    "PostgreSQL",
+}
+
+
+def reuse_policy_error(entry: dict) -> str | None:
+    """Fail closed when a source marked reusar has no verified reuse-compatible license."""
+    if entry.get("mark") != "reusar":
+        return None
+
+    spdx = entry.get("spdx")
+    if spdx in REUSABLE_SPDX:
+        return None
+
+    # MITRE ATT&CK STIX data has NOASSERTION in SPDX but its LICENSE.txt
+    # explicitly grants a non-exclusive royalty-free license for commercial use.
+    if (
+        entry.get("name") == "attack-stix-data"
+        and spdx == "NOASSERTION"
+        and "MITRE custom" in str(entry.get("license", ""))
+        and "commercial use" in str(entry.get("license", ""))
+        and "royalty-free" in str(entry.get("license", ""))
+    ):
+        return None
+
+    return (
+        f"source marked reusar has no approved reuse SPDX/license: "
+        f"{spdx!r} / {entry.get('license')!r}; use cita or verify the license first"
+    )
 
 
 def check_index() -> list[str]:
@@ -38,6 +76,9 @@ def check_index() -> list[str]:
         mark = entry.get("mark", "")
         if mark not in VALID_MARKS:
             errors.append(f"entry[{i}] ({entry.get('name','?')}) has unknown mark: {mark!r}")
+        policy_error = reuse_policy_error(entry)
+        if policy_error:
+            errors.append(f"entry[{i}] ({entry.get('name','?')}): {policy_error}")
     return errors
 
 
