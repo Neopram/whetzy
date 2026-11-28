@@ -18,6 +18,7 @@ import i18n from '../i18n';
 import type { Tab } from '../components/admin/AdminTabs';
 import { openAdminTab, renderAdmin } from './adminDesk';
 import { adminData, adminEconomy, adminModeration, adminUsers } from '../services/api';
+import type { AdminKpiDashboard } from '../services/api';
 import adminBodies from './fixtures/adminBodies.json';
 
 const CONTRACT: Record<string, Record<string, string>> = JSON.parse(
@@ -72,6 +73,15 @@ function check(node: unknown, parts: string[], spec: string, path: string, empty
 }
 
 describe('contrato del panel del dueño (47.9)', () => {
+  it('el tipo de KPI representa el payload completo, incluido NPS sin dato', () => {
+    const dashboard = BODIES['/admin/kpi/dashboard'] as AdminKpiDashboard;
+    expect(dashboard.segment).toBe('all');
+    expect(dashboard.kpis.nps.value).toBeNull();
+    expect(Object.keys(dashboard.kpis).sort()).toEqual([
+      'k_factor', 'mrr_usd', 'nps', 'paying', 'referral_pct', 'registered', 'retention_d30',
+    ]);
+  });
+
   it('cada lectura del cliente es un endpoint del contrato, y cada endpoint se lee', async () => {
     const urls: string[] = [];
     stubFetch(urls, false);
