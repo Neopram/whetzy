@@ -31,8 +31,8 @@ export interface GroupRow {
 /**
  * Hoy por dominios (2026-10-26). Sustituye a «Tu territorio», que pintaba las 8
  * skills con más dominio en tarjetas iguales. Una skill es un epígrafe (en una
- * certificación) o un tema fino (en aprendizaje), y con menos de 7 respuestas
- * no dice nada: la altura a la que el alumno decide es el dominio del examen o
+ * certificación) o un tema fino (en aprendizaje), y con menos de 7 respuestas de práctica
+ * la evidencia todavía es insuficiente: la altura a la que el alumno decide es el dominio del examen o
  * el módulo. Una fila por grupo, con su banda en palabras (ADR-60), su
  * evidencia y una sola acción. El detalle por skill sigue en Rutas.
  *
