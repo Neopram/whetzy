@@ -29,7 +29,7 @@ TEST_DATABASE_URL = os.getenv("TEST_SHARED_CONTROLS_DATABASE_URL")
     reason="TEST_SHARED_CONTROLS_DATABASE_URL is set by the backend CI PostgreSQL service",
 )
 @pytest.mark.asyncio
-async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_pools() -> None:
+async def test_nonce_daily_budget_and_rate_limit_are_atomic_across_independent_postgres_pools() -> None:
     assert TEST_DATABASE_URL is not None
     engine_a = create_async_engine(TEST_DATABASE_URL, pool_size=2, max_overflow=0)
     engine_b = create_async_engine(TEST_DATABASE_URL, pool_size=2, max_overflow=0)
@@ -94,6 +94,13 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
         # All concurrent calls use one captured instant so a slow CI runner cannot
         # cross a fixed-window boundary while the assertions are in flight.
         rate_key = f"{environment}:auth:{uuid.uuid4().hex}"
+        # Compute the cleanup key before the first insert so finally can remove
+        # partially-created test data even when a concurrency assertion fails.
+        bucket_hash = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            f"{settings.ENVIRONMENT}:60:{rate_key}".encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
         # Exercise PostgreSQL BIGINT storage beyond the signed 32-bit Unix-time limit.
         rate_now = datetime(2040, 1, 1, tzinfo=UTC)
         window_start = int(rate_now.timestamp()) // 60 * 60
@@ -111,11 +118,6 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
             )
         )
         assert sum(rate_claims) == 4
-        bucket_hash = hmac.new(
-            settings.SECRET_KEY.encode("utf-8"),
-            f"{settings.ENVIRONMENT}:60:{rate_key}".encode("utf-8"),
-            hashlib.sha256,
-        ).hexdigest()
         window_start = int(rate_now.timestamp()) // 60 * 60
         async with factory_a() as session:
             stored_hits = await session.scalar(
