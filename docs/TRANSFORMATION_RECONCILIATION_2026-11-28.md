@@ -288,3 +288,24 @@ El resto de la auditoría confirma cobertura ya existente para:
 - Readiness: sin datos se presenta como sin evidencia, no como dominio con 0.1 de mastery; el simulacro requiere todos los dominios listos.
 
 **Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. La suite y los vectores oficiales deben ejecutarse en el SHA final antes de cerrar W2.
+
+
+## 13. Oleada W2 — validación de parámetros y observaciones BKT
+
+La tabla skill_bkt_params no define restricciones SQL CHECK para sus seis probabilidades. El motor derivaba los valores por contenido con límites razonables, pero al cargar una fila manual, corrupta o importada, SkillParams aceptaba cualquier float y el BKT podía calcular con valores fuera del dominio probabilístico.
+
+### Cambios en backend/app/services/engine/bkt.py
+
+- SkillParams valida los seis valores en construcción: numéricos (no bool), finitos y dentro de [0,1].
+- BKTModel.update valida también el override p_guess usado para la probabilidad de acierto por tipo de pregunta.
+- Los valores inválidos producen ValueError explícito y no se convierten silenciosamente en mastery.
+- No se cambia la fórmula posterior, las tasas por defecto, el cálculo de p_g/p_s ni el umbral de mastery.
+
+### Pruebas añadidas en backend/tests/unit/test_engine_bkt.py
+
+- Para cada uno de los seis campos: valores negativos, mayores que uno, NaN, +inf, -inf y bool.
+- Override p_guess: negativo, mayor que uno, NaN, infinito y bool.
+
+La revisión confirmó que la suite existente ya cubre respuestas correctas/incorrectas, guess-rate por tipo, "no lo sé", límites, convergencia, parámetros por skill, persistencia y lectura del registro.
+
+**Estado:** validación implementada y tests escritos en #488; NOT TESTED; NOT ACCEPTED. Falta ejecutar el conjunto del motor y validar los valores reales persistidos antes de cerrar W2.
