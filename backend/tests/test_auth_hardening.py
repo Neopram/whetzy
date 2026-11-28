@@ -417,4 +417,68 @@ class TestAuditLogging:
         entries = result.scalars().all()
         assert len(entries) >= 1
 
+    async def _account_locked_right_after_last_failure(
+        self, email: str, db: AsyncSession, monkeypatch: pytest.MonkeyPatch
+    ) -> bool:
+        """Evalúa el bloqueo global justo después del último fallo, evitando esperas reales."""
+        last = (
+            await db.execute(
+                select(func.max(LoginAttempt.created_at)).where(
+                    LoginAttempt.email == email, LoginAttempt.success == False
+                )
+            )
+        ).scalar_one()
+        assert last is not None
+        instant = security._as_utc(last) + timedelta(milliseconds=500)
+
+        class _Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):  # type: ignore[override]
+                return instant
+
+        with monkeypatch.context() as m:
+            m.setattr(security, "datetime", _Clock)
+            return await check_lockout(email, "203.0.113.250", db=db)
+
+    async def test_account_lockout_aggregates_failures_across_rotating_ips(
+        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+    ):
+        """20 failed attempts from distinct IPs trigger the account-level backoff."""
+        for index in range(security.ACCOUNT_LOCKOUT_FAILURES):
+            await record_login_attempt(
+                user.email, f"198.51.100.{index + 1}", success=False, db=db_session
+            )
+
+        assert await self._account_locked_right_after_last_failure(
+            user.email, db_session, monkeypatch
+        )
+
+    async def test_successful_login_resets_account_level_failure_window(
+        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+    ):
+        """A successful login on another IP resets the aggregate failure window."""
+        for index in range(security.ACCOUNT_LOCKOUT_FAILURES):
+            await record_login_attempt(
+                user.email, f"198.51.100.{index + 1}", success=False, db=db_session
+            )
+
+        await record_login_attempt(
+            user.email, "192.0.2.10", success=True, db=db_session
+        )
+
+        assert not await check_lockout(user.email, "203.0.113.250", db=db_session)
+
+    async def test_recently_successful_ip_is_exempt_from_account_wide_backoff(
+        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+    ):
+        """The documented known-IP exception avoids locking out a previously trusted location."""
+        known_ip = "192.0.2.25"
+        await record_login_attempt(user.email, known_ip, success=True, db=db_session)
+
+        for index in range(security.ACCOUNT_LOCKOUT_FAILURES):
+            await record_login_attempt(
+                user.email, f"198.51.100.{index + 1}", success=False, db=db_session
+            )
+
+        assert not await check_lockout(user.email, known_ip, db=db_session)
 
