@@ -75,8 +75,13 @@ class FSRSScheduler:
         self.w = list(DEFAULTS if params is None else params)
         if len(self.w) != 21:
             raise ValueError(f"FSRS-6 expects 21 parameters, got {len(self.w)}")
-        if not all(math.isfinite(weight) for weight in self.w):
-            raise ValueError("FSRS-6 parameters must all be finite")
+        if not all(
+            isinstance(weight, (int, float))
+            and not isinstance(weight, bool)
+            and math.isfinite(weight)
+            for weight in self.w
+        ):
+            raise ValueError("FSRS-6 parameters must be finite numeric values")
         if self.w[20] <= 0:
             raise ValueError("FSRS-6 forgetting-curve decay w20 must be greater than zero")
         if not math.isfinite(desired_retention) or not 0.0 < desired_retention < 1.0:
