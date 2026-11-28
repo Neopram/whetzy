@@ -6,7 +6,10 @@ export const READY_THRESHOLD = 0.75;
 
 /** El dominio que más acerca al aprobado: peso × lo que le falta hasta el
  *  umbral. Un dominio pesado a medias gana a uno ligero a cero. Lo usan
- *  Preparación y Hoy (46.3c), así que las dos dicen la misma palanca. */
+ *  Preparación y Hoy (46.3c), así que las dos dicen la misma palanca. Esto es
+ *  una recomendación BKT de estudio, no una banda de evidencia ni una
+ *  probabilidad de aprobar; placement puede informar el gap, ADR-81 no lo
+ *  considera práctica para desbloquear la banda. */
 export function biggestLever(domains: DomainReadiness[]): DomainReadiness | undefined {
   return [...domains]
     .filter((d) => !d.ready)
