@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import hmac
 import os
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -16,7 +17,8 @@ import pytest
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
+from app.core.config import settings
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, RateLimitCounter
 from app.services.shared_controls import SharedControlStore
 
 TEST_DATABASE_URL = os.getenv("TEST_SHARED_CONTROLS_DATABASE_URL")
@@ -84,6 +86,32 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
             )
         assert stored_calls == 3
 
+        # Rate-limit counters are also shared between independent worker pools.
+        rate_key = f"{environment}:auth:{uuid.uuid4().hex}"
+        rate_claims = await asyncio.gather(
+            *(
+                (store_a if index % 2 == 0 else store_b).consume_rate_limit_bucket(
+                    rate_key, limit=4, window_seconds=60, cleanup=index == 0
+                )
+                for index in range(20)
+            )
+        )
+        assert sum(rate_claims) == 4
+        bucket_hash = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            f"60:{rate_key}".encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
+        window_start = int(datetime.now(UTC).timestamp()) // 60 * 60
+        async with factory_a() as session:
+            stored_hits = await session.scalar(
+                select(RateLimitCounter.hits).where(
+                    RateLimitCounter.bucket_hash == bucket_hash,
+                    RateLimitCounter.window_start == window_start,
+                )
+            )
+        assert stored_hits == 4
+
         # The nonce can be reused only after the replay window expires. The
         # expired claim is deleted before a new unique insert is attempted.
         expired_nonce = f"expired-{uuid.uuid4().hex}"
@@ -108,6 +136,9 @@ async def test_nonce_and_daily_budget_are_atomic_across_independent_postgres_poo
                 )
                 await session.execute(
                     delete(LLMDailyBudget).where(LLMDailyBudget.environment == environment)
+                )
+                await session.execute(
+                    delete(RateLimitCounter).where(RateLimitCounter.bucket_hash == bucket_hash)
                 )
                 await session.commit()
         await engine_b.dispose()
