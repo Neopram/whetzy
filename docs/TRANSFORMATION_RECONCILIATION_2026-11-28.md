@@ -1014,3 +1014,72 @@ La serie 55 mantiene su propio ledger y sus 17 criterios. Su recuento no sustitu
 6. No fusionar a master ni desplegar a Railway/Cloudflare mientras el CI no ejecute pruebas reales y no exista aprobación del Owner.
 
 Este corte no modifica datos de alumnos, secretos, infraestructura, producción, master ni el repositorio de WI.
+
+
+## 33. Extracción comprobada de la UI de #461 y actualización de gates — 2026-11-28
+
+### 33.1 PR #461 — delta íntegramente absorbido, sin merge de rama
+
+Se compararon los **24 archivos** modificados por #461 (`claude/practical-gates-2ojclq`, HEAD `0402bedceea2fe339b6a17bad44c601ca986878e`) contra los mismos paths en el HEAD integrador #488 `a25aceff1cf3e602a13ebb559ad59a52d43c5e3c`:
+
+| Resultado | Archivos |
+|---|---:|
+| Contenido byte a byte idéntico | 21 |
+| Contenido en #488 más reciente/superset | 3 |
+| Paths de #461 ausentes en #488 | **0** |
+| Cambios exclusivos de #461 pendientes | **0** |
+
+Los tres paths que no son idénticos no representan trabajo perdido:
+- `frontend/src/i18n/en/common.json` y `frontend/src/i18n/es/common.json`: #488 incluye 22 claves adicionales de seguimiento/progreso de Home y mejora los textos de «respuestas de práctica» frente a la versión anterior de #461.
+- `frontend/src/pages/UiKitScreen.tsx`: #488 añade `practice_answers` a los cuatro dominios del ejemplo de readiness; la prueba de UI kit y los 7 tests asociados están idénticos.
+
+Los otros 21 archivos —componentes `AvatarGroup`, `BarChart`, `DonutChart`, `LineChart`, `Pagination`, `Select`, `StatusChip`, estilos, `chartData` y sus suites— coinciden por SHA blob. No se realizó merge de la rama intermedia ni copia de archivos.
+
+**Disposición:** #461 se considera **ABSORBIDO/SUSTITUIDO por #488**; su PR se cierra sin merge, con comentario de evidencia. Se conserva la rama y el historial de origen. Cerrar el PR fuente no elimina commits, ficheros ni revisiones, y no significa que la suite UI haya pasado: la ejecución sigue bloqueada por la asignación de runner.
+
+### 33.2 Ajustes de pruebas W1 en el integrador
+
+Sobre la revisión de §32 se añadieron:
+- En `backend/tests/unit/test_shared_controls.py`, aserciones explícitas de que el bucket de rate limit expirado no queda almacenado y que solo queda el bucket vigente.
+- En `.github/workflows/ci.yml`, un round-trip de Alembic sobre el PostgreSQL efímero de CI: `upgrade head → downgrade 20261116_skill_bkt_params → upgrade head`.
+- En `backend/tests/integration/test_shared_controls_postgres.py`, cálculo del hash del bucket antes de las inserciones para que el bloque `finally` pueda limpiar datos incluso si falla una aserción a mitad de la prueba.
+
+Estos cambios amplían las comprobaciones; **no tienen PASS ejecutado** en el HEAD que se describe debajo.
+
+### 33.3 Snapshot tras las ampliaciones de tests
+
+| Elemento | Valor |
+|---|---|
+| PR integrador | #488, OPEN + DRAFT, mergeable; no fusionado ni desplegado |
+| HEAD | `a25aceff1cf3e602a13ebb559ad59a52d43c5e3c` |
+| Comparación contra master | 284 commits ahead, 0 behind |
+| Diff | 105 archivos, +4.529 / −457 |
+| PRs fuente abiertos antes de resolver #461 | 16 |
+| PR fuente absorbido y cerrado sin merge | #461 |
+| PRs fuente abiertos restantes | 15 |
+
+Run #2266 `46162764096` correspondía a ese HEAD. Los cuatro jobs terminan en failure con `runner_id=0`, runner sin nombre y `steps=[]` en 1–2 segundos. No hay evidencia de comandos ejecutados, y no es ni PASS ni fallo funcional de las suites.
+
+### 33.4 Cola de PR fuente pendiente tras #461
+
+Se mantienen abiertos, sin pérdida de historial:
+- **Dependencias:** #485, #486.
+- **Integración divergida:** #481.
+- **Contenido en ramas antiguas:** #473, #474, #475, #476.
+- **Contenido/UI sobre rama intermedia:** #450, #453, #455, #459, #462, #463, #465, #468.
+
+#462 requiere además normalizar la declaración SPDX de `azure-compute-docs`: su delta propone `CC-BY` sin versión bajo marca `reusar`, mientras el guard actual exige el SPDX explícito `CC-BY-4.0` confirmado por la nota de licencia. No se modifica la rama fuente ni se importa esa entrada. #476 sigue bloqueado por la evidencia de procedencia/licencia de §31–§32.
+
+La aprobación de contenido sigue dependiendo de `PLAN_CONTENIDO.md` §3: fuente/fragmento, licencia, redacción original, revisión adversaria, tests de contenido y recalcular cifras con `project_snapshot.py`. Los cambios de contadores globales de los PR fuente no se copian.
+
+### 33.5 Oleadas actualizadas
+
+- **W0:** snapshot, mapa de PR y punteros documentales reconciliados; guards aún no ejecutados en un runner.
+- **W1:** ampliación de tests y round-trip PostgreSQL escritos; NOT TESTED.
+- **W2:** UI #461 absorbida por equivalencia, con mejoras de strings y ejemplos en #488; tests existentes, NOT TESTED.
+- **W3:** ningún lote de contenido promovido. #462 con SPDX genérico bloqueado; #476 bloqueado por procedencia; resto pendiente de QA por track.
+- **W4:** slice visual de #461 ya está en #488; falta ejecutar Vitest/typecheck/build/accesibilidad/E2E.
+- **W5–W6:** quedan pendientes los controles operativos y tutor descritos en §32; no declarar completados los handlers/job workflows sin rastrear callers y probarlos.
+- **W7:** bloqueada por CI pre-runner, staging, backup/restore, performance, seguridad y aprobación del Owner.
+
+No se borra ni modifica ningún archivo de contenido del piloto, ningún resultado QA, ni se fusiona/cierra otro PR fuente en este corte.
