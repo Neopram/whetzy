@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.core.config import settings
+from app.core.shared_redis import get_shared_redis
 from app.services.ai import telemetry
 
 logger = logging.getLogger("whetzy.llm")
@@ -187,13 +188,25 @@ def _extract_grounding(user_prompt: str) -> str:
     return user_prompt.strip()
 
 
+_DAILY_BUDGET_SCRIPT = """
+local current = redis.call('INCR', KEYS[1])
+if current == 1 then
+    redis.call('EXPIREAT', KEYS[1], ARGV[1])
+end
+if current <= tonumber(ARGV[2]) then
+    return 1
+end
+return 0
+"""
+
+
 class GuardedProvider:
     """Primary LLM behind a daily call budget and an optional fallback (39.11, 39.12).
 
-    A Groq outage or an exhausted budget used to surface as a 500 from the tutor;
-    now the learner gets the next best answer: the fallback LLM if configured,
-    else the grounded context (NullProvider). The budget is per process and per
-    UTC day because Railway runs no Redis; with N workers the real ceiling is N×.
+    In staging/production, Redis INCR + EXPIREAT runs atomically on one
+    environment-wide UTC-day key, so all workers and replicas share the cap.
+    Development/tests keep the lightweight per-instance counter. If the
+    production counter is unavailable, the primary provider is not called.
     """
 
     def __init__(
@@ -209,13 +222,35 @@ class GuardedProvider:
         self._calls = 0
         self.name = primary.name
 
-    def _take_budget(self) -> bool:
-        from datetime import UTC, datetime
+    async def _take_budget(self) -> bool:
+        from datetime import UTC, datetime, timedelta
 
-        today = datetime.now(UTC).date().isoformat()
-        if today != self._day:
-            self._day, self._calls = today, 0
-        if self._daily_limit and self._calls >= self._daily_limit:
+        if self._daily_limit <= 0:
+            return True
+
+        now = datetime.now(UTC)
+        today = now.date()
+        if settings.ENVIRONMENT in {"staging", "production"}:
+            key = f"whetzy:llm:daily_calls:{today.isoformat()}"
+            reset_at = datetime.combine(today + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
+            try:
+                allowed = await get_shared_redis().eval(
+                    _DAILY_BUDGET_SCRIPT,
+                    1,
+                    key,
+                    int(reset_at.timestamp()),
+                    self._daily_limit,
+                )
+                return bool(allowed)
+            except Exception:
+                # A local fallback would multiply the cost ceiling by workers.
+                logger.error("llm_daily_budget_unavailable; refusing primary provider call")
+                return False
+
+        day = today.isoformat()
+        if day != self._day:
+            self._day, self._calls = day, 0
+        if self._calls >= self._daily_limit:
             return False
         self._calls += 1
         return True
@@ -230,7 +265,7 @@ class GuardedProvider:
     ) -> tuple[str, str, int]:
         import httpx
 
-        if not self._take_budget():
+        if not await self._take_budget():
             logger.warning("llm_daily_budget_exhausted limit=%s", self._daily_limit)
             telemetry.note(
                 provider=self._primary.name,
