@@ -161,3 +161,49 @@ async def test_postgres_rate_limiter_calls_shared_atomic_store(monkeypatch):
     assert await limiter.is_allowed("203.0.113.2:auth", 2, 60)
     assert calls[0][:3] == ("203.0.113.2:auth", 2, 60)
     assert calls[0][3] is True
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_middleware_returns_503_when_shared_postgres_store_is_down():
+    """Production must fail closed instead of bypassing a shared rate limit."""
+    from starlette.requests import Request
+    from starlette.responses import Response
+
+    from app.core.rate_limiter import RateLimitStoreUnavailable
+    from app.core.security_middleware import RateLimitMiddleware
+
+    class _Unavailable:
+        async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
+            raise RateLimitStoreUnavailable("database unavailable")
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0", "spec_version": "2.3"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "http",
+        "path": "/api/v1/auth/login",
+        "raw_path": b"/api/v1/auth/login",
+        "query_string": b"",
+        "root_path": "",
+        "headers": [],
+        "client": ("203.0.113.8", 12345),
+        "server": ("testserver", 80),
+    }
+    request = Request(scope, receive=receive)
+    middleware = RateLimitMiddleware(
+        app=lambda *_args, **_kwargs: None,
+        window_seconds=75,
+        limiter=_Unavailable(),
+    )
+
+    async def call_next(_request):
+        raise AssertionError("the request must not reach the endpoint when rate limiting is unavailable")
+
+    response = await middleware.dispatch(request, call_next)
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"] == "75"
