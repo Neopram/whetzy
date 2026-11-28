@@ -283,7 +283,7 @@ async def test_admin_referrals_rejects_bad_status_lists(
         f"/api/v1/admin/economy/referrals?status={bad}",
         headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
-    assert res.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT, bad
+    assert res.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY, bad
 
 
 @pytest.mark.asyncio
