@@ -40,9 +40,10 @@ export function bandForSkill(s: BandInput): EvidenceBand {
   return s.p_known >= STRONG_P_KNOWN && accurate ? 'strong' : 'developing';
 }
 
-/** Un dominio del examen: el backend ya decide `ready`; aquí solo se exige evidencia. */
-export function bandForDomain(d: { answers?: number; ready: boolean }): EvidenceBand {
-  if ((d.answers ?? 0) < MIN_EVIDENCE_ANSWERS) return 'insufficient';
+/** Un dominio del examen: el backend decide `ready`, pero la banda exige práctica (ADR-81). */
+export function bandForDomain(d: { practice_answers?: number; ready: boolean }): EvidenceBand {
+  // Fail closed when older/malformed API payloads omit this explicit counter.
+  if ((d.practice_answers ?? 0) < MIN_EVIDENCE_ANSWERS) return 'insufficient';
   return d.ready ? 'strong' : 'developing';
 }
 
