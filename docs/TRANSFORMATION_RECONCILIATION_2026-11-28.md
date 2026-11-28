@@ -486,3 +486,49 @@ La secuencia ejecutiva válida para esta transformación queda fijada así. Las 
 **Mapeo de la serie 55:** 55.1–55.4 pertenecen a W1; 55.5–55.7 a W2 (Metric Registry, panel y lineage); 55.11–55.14 a W3 (semántica, competencias, calidad y Evidence Profile); 55.16 a W4 (Content Studio), condicionado por ADR-70/G1; 55.8–55.10 y 55.15 a W6 (observabilidad, tutor, economía y analítica descriptiva); 55.17 es un contrato documental bajo W7. Este mapeo es un índice de dependencias, no una aceptación de tareas. El ledger `docs/AUTONOMOUS_STATE.md` continúa siendo la fuente de estado de las 17 tareas.
 
 **Regla de cierre:** una oleada solo cambia a ACCEPTED cuando su lista completa de capacidades está implementada, probada en el SHA final, documentada y aprobada; un test escrito, un PR mergeable o un workflow declarado no equivalen a ejecución.
+
+
+## 19. Reconciliación vinculante de D1 y corrección de W1 — 2026-11-28
+
+Esta enmienda prevalece sobre cualquier propuesta técnica anterior de este informe que la contradiga.
+
+### Decisiones que mandan
+
+- **ADR-61, punto 17 (confirmado por el Owner el 2026-10-22):** vaciar `REDIS_URL` en Railway.
+- **ADR-19:** preparar escala mediante interfaces y abstracciones; Redis queda detrás de configuración y no se contrata infraestructura compartida antes de que exista la necesidad operativa.
+- **docs/PLAN_MAESTRO.md §3, D1:** montar Redis real cuando exista tráfico. No hay autorización en esta sesión para modificar variables, contratar Redis ni sustituir D1.
+- Estas decisiones prevalecen frente al código o descripción de #488. El valor real de `REDIS_URL` en Railway no ha sido leído en esta revisión; no se afirma que esté vacío ni que el despliegue actual esté sano.
+
+### Corrección necesaria en la implementación #488
+
+La variante W1 actualmente escrita en #488 usa Redis obligatorio en `staging`/`production` para anti-replay HMAC y cuotas LLM, y hace que `/health/ready` devuelva 503 cuando Redis no responde. Aunque el patrón `SET NX EX` y Lua es atómico cuando Redis está disponible, esa dependencia **no está autorizada por D1** y no se debe fusionar ni desplegar tal cual.
+
+Hasta que una enmienda del Owner cambie D1:
+
+1. No provisionar Redis ni configurar `REDIS_URL` en Railway.
+2. No aceptar una readiness que convierta Redis en requisito de producción.
+3. No degradar en producción la protección HMAC ni el límite de gasto a una memoria distinta por worker.
+4. Rediseñar los controles globales usando PostgreSQL, que ya es una dependencia obligatoria: reclamación de nonce mediante clave única/operación atómica y cuota diaria mediante upsert condicional transaccional. No guardar nonces en claro; mantener una política de caducidad/limpieza; fallar de forma segura ante caída de PostgreSQL.
+5. Añadir migraciones posteriores a la cabeza Alembic real de la rama y pruebas concurrentes sobre PostgreSQL real. SQLite puede cubrir contratos unitarios, pero no sustituye la prueba de concurrencia PostgreSQL.
+6. Retirar Redis del readiness, del ciclo de vida y del job CI únicamente cuando el código haya dejado de depender de él. No borrar la abstracción genérica de rate limit/caché si sigue teniendo un uso opcional documentado.
+
+La estrategia PostgreSQL es una **dirección técnica por validar**, no un cambio ya implementado ni una autorización para alterar datos de producción. Si la revisión de carga, latencia, seguridad o esquema muestra que no es aceptable, se mantiene W1 bloqueada y se presenta la decisión al Owner, sin reactivar Redis unilateralmente.
+
+### Estado corregido de las oleadas
+
+| Oleada | Estado documental a este corte | Evidencia y condición pendiente |
+|---|---|---|
+| W0 | DOCUMENTACIÓN RECONCILIADA (estática), gates NO EJECUTADOS | Jerarquía, ocho entradas faltantes del inventario y discrepancias de PR identificadas en #488. Falta ejecutar `check_docs.py`, `ledger.py check` y la política de licencias en un runner real. |
+| W1 | PARCIAL, NO ACEPTADA; diseño Redis de #488 INCOMPATIBLE CON D1 | La solución global de nonce/cuota debe migrarse a PostgreSQL o mantenerse bloqueada. Pruebas existentes están escritas, no ejecutadas; falta concurrencia con dos procesos y DB real. |
+| W2 | NO INICIADA COMO OLEADA | Respetar dependencias 55.3 → 55.5–55.7 y resolver definiciones de cuenta/KPI antes del panel. |
+| W3 | PARCIAL, NO ACEPTADA | Validaciones defensivas escritas para FSRS/BKT/IRT; sin resultado de ejecución sobre SHA final. |
+| W4 | PARCIAL, NO ACEPTADA | Guarda de licencias escrita; lotes de contenido en cuarentena; #476 bloqueado por procedencia; Content Studio sujeto a ADR-70/G1. |
+| W5 | PARCIAL, NO ACEPTADA | Tests directos Stats/TrackExam escritos; aún sin Vitest/E2E ejecutados. |
+| W6 | PARCIAL, NO ACEPTADA | La cuota LLM actual depende del rediseño de W1; handlers `send_email`, `export_csv`, `dkt_retrain` siguen sin handler funcional y necesitan contratos idempotentes/tests. |
+| W7 | BLOQUEADA | CI ejecutable, staging, backup/restore medidos, seguridad, performance, smoke test y aprobación del Owner pendientes. |
+
+### Qué prueba realmente la CI disponible
+
+En el SHA de #488 consultado, los cuatro jobs de CI aparecen como `failure`, pero el API devuelve `steps=[]`, `runner_id=0` y `runner_name` vacío; los logs no están disponibles (404 `BlobNotFound`). Esto acredita que el run no ofrece evidencia de ejecución, no que la suite funcional haya fallado ni que haya pasado. No se asignará PASS/FAIL a esas suites hasta tener comandos y logs de un runner real.
+
+**Regla de cierre:** ningún estado de la tabla anterior cambia a ACCEPTED por crear tests, escribir un workflow o conseguir `mergeable=true`. La aceptación exige pruebas efectivamente ejecutadas en el SHA final, revisión independiente y documentación coincidente. No se ha modificado `master`, Railway, Cloudflare ni ningún repositorio de WI.
