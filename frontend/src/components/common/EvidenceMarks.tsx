@@ -5,8 +5,9 @@ import styles from './EvidenceMarks.module.css';
 
 /**
  * La marca de evidencia (ADR-80): siete celdas, una por respuesta hasta la
- * banda. Es la misma pieza en Hoy, Preparación, Rutas y el resumen del quiz,
- * y solo pinta lo observable (respuestas y aciertos; ADR-60). El lector de
+ * banda. Es la misma pieza en Hoy, Preparación, Rutas y el resumen del quiz.
+ * Las celdas y el recuento muestran toda la actividad (ADR-60); `practice`
+ * controla exclusivamente cuánto falta para la banda (ADR-81). El lector de
  * pantalla oye la evidencia y lo que falta; con `since`, las celdas de las
  * respuestas posteriores entran animadas (`data-fx`: con el dial a 0 o 1,
  * quietas; global.css).
