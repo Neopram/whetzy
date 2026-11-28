@@ -203,6 +203,8 @@ class GuardedProvider:
         fallback: LLMProvider | None,
         daily_limit: int,
     ) -> None:
+        if daily_limit < 0:
+            raise ValueError("daily_limit must be non-negative; use 0 for no ceiling")
         self._primary = primary
         self._fallback = fallback
         self._daily_limit = daily_limit
