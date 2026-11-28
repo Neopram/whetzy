@@ -32,6 +32,7 @@ def test_shared_redis_pool_is_reused_and_has_bounded_socket_timeouts(monkeypatch
                 "socket_connect_timeout": 2.0,
                 "socket_timeout": 2.0,
                 "health_check_interval": 30,
+                "max_connections": 20,
             },
         )
     ]
