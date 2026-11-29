@@ -1147,7 +1147,7 @@ Aceptación:
 
 Prioridades:
 - contrato de skill y plantillas de lección;
-- auditoría de profundidad por skill;
+- auditoría de profundidad por skill mediante `scripts/audit_lesson_depth.py` (solo señales estructurales; no aprobación);
 - variedad cognitiva;
 - ejemplos y errores frecuentes;
 - ejercicios guiados y transfer;
