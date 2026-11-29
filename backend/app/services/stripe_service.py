@@ -71,6 +71,7 @@ def create_checkout_session(user: User, price_id: str) -> str:
         success_url=settings.STRIPE_SUCCESS_URL + "?session_id={CHECKOUT_SESSION_ID}",
         cancel_url=settings.STRIPE_CANCEL_URL,
         metadata={"user_id": str(user.id)},
+        subscription_data={"metadata": {"user_id": str(user.id)}},
     )
     # Persist customer_id even before checkout completes; idempotent on retry
     user.stripe_customer_id = customer_id

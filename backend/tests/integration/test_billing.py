@@ -19,6 +19,7 @@ import hmac
 import itertools
 import json
 import time
+import uuid
 from unittest.mock import MagicMock
 
 import stripe
@@ -71,8 +72,16 @@ def _fake_sub(status: str = "active", price_id: str = FAKE_PRICE_PLUS) -> dict:
     }
 
 
-def _fake_stripe_event(event_type: str, data_object: dict) -> dict:
+def _fake_stripe_event(
+    event_type: str,
+    data_object: dict,
+    *,
+    event_id: str | None = None,
+    created: int | None = None,
+) -> dict:
     return {
+        "id": event_id or f"evt_{uuid.uuid4().hex}",
+        "created": created or int(time.time()),
         "type": event_type,
         "data": {"object": data_object},
     }
@@ -158,6 +167,14 @@ async def test_webhook_checkout_completed_activates_subscription(
     )
     assert r.status_code == 200, r.text
     assert r.json()["received"] is True
+
+    duplicate = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": sig, "Content-Type": "application/json"},
+    )
+    assert duplicate.status_code == 200
+    assert duplicate.json().get("duplicate") is True
 
     await db_session.refresh(user)
     assert user.is_premium is True
@@ -277,6 +294,54 @@ async def test_webhook_unknown_customer_returns_200(client, monkeypatch):
     )
     assert r.status_code == 200
     assert r.json()["received"] is True
+
+
+async def test_late_old_stripe_subscription_delete_cannot_cancel_new_subscription(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    mock_stripe = _make_stripe_mock()
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock_stripe)
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    now = int(time.time())
+    new_sub = _fake_sub(status="active")
+    new_sub["id"] = "sub_new_current"
+    new_sub["customer"] = FAKE_CUSTOMER_ID
+    created = _fake_stripe_event(
+        "customer.subscription.created", new_sub, event_id="evt_new_current", created=now + 10
+    )
+    late_delete = _fake_stripe_event(
+        "customer.subscription.deleted",
+        {"id": "sub_old", "customer": FAKE_CUSTOMER_ID, "status": "canceled"},
+        event_id="evt_old_delete",
+        created=now + 20,
+    )
+
+    for event in (created, late_delete):
+        payload = json.dumps(event).encode()
+        response = await client.post(
+            f"{BILLING}/webhook",
+            content=payload,
+            headers={**_h(), "stripe-signature": "t=1,v1=fake", "Content-Type": "application/json"},
+        )
+        assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.stripe_subscription_id == "sub_new_current"
+    assert user.is_premium is True
+    late_row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == "evt_old_delete",
+        )
+    )
+    assert late_row is not None and late_row.status == "ignored_old_entity"
 
 
 async def test_webhook_subscription_updated(client, user, db_session, monkeypatch):

@@ -100,11 +100,7 @@ async def stripe_webhook(
     db: AsyncSession = Depends(get_db),
     stripe_signature: str | None = Header(None, alias="stripe-signature"),
 ) -> dict[str, Any]:
-    """Receive and process Stripe webhook events.
-
-    Stripe calls this endpoint directly; authentication is by signature
-    verification (STRIPE_WEBHOOK_SECRET), not by JWT.
-    """
+    """Receive Stripe events with durable event deduplication and ordering."""
     payload = await request.body()
     if not stripe_signature:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing Stripe-Signature header")
@@ -117,40 +113,139 @@ async def stripe_webhook(
         logger.warning("Stripe webhook signature invalid: %s", exc)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid signature") from exc
 
-    event_type: str = event["type"]
-    logger.info("Stripe webhook received: %s", event_type)
+    raw_event_id = event.get("id")
+    raw_event_type = event.get("type")
+    raw_created = event.get("created")
+    if (
+        not isinstance(raw_event_id, str)
+        or not raw_event_id.strip()
+        or len(raw_event_id) > 100
+        or not isinstance(raw_event_type, str)
+        or not raw_event_type
+        or len(raw_event_type) > 64
+        or not isinstance(raw_created, int)
+        or isinstance(raw_created, bool)
+        or raw_created <= 0
+    ):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid Stripe event identity or timestamp")
 
-    if event_type in (
+    event_id = raw_event_id.strip()
+    event_type = raw_event_type
+    handled_types = {
         "checkout.session.completed",
         "customer.subscription.created",
         "customer.subscription.updated",
         "customer.subscription.deleted",
-    ):
-        data_obj = event["data"]["object"]
-        customer_id: str | None = data_obj.get("customer")
-        if not customer_id:
-            return {"received": True}
+    }
+    if event_type not in handled_types:
+        return {"received": True}
 
-        result = await db.execute(
-            select(User).where(User.stripe_customer_id == customer_id)
+    event_data = event.get("data")
+    data_obj = event_data.get("object") if isinstance(event_data, dict) else None
+    if not isinstance(data_obj, dict):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid Stripe event object")
+
+    raw_customer = data_obj.get("customer")
+    customer_id = raw_customer.get("id") if isinstance(raw_customer, dict) else raw_customer
+    metadata = data_obj.get("metadata") if isinstance(data_obj.get("metadata"), dict) else {}
+    raw_user_id = metadata.get("user_id") or data_obj.get("client_reference_id")
+    user_id = None
+    if isinstance(raw_user_id, str):
+        try:
+            user_id = uuid.UUID(raw_user_id)
+        except ValueError:
+            user_id = None
+
+    identity_filters = []
+    if isinstance(customer_id, str) and customer_id:
+        identity_filters.append(User.stripe_customer_id == customer_id)
+    if user_id is not None:
+        identity_filters.append(User.id == user_id)
+    if not identity_filters:
+        logger.warning("Stripe webhook has no resolvable customer/user identity event=%s", event_id)
+        return {"received": True}
+
+    from sqlalchemy import or_
+
+    users = (
+        await db.execute(
+            select(User)
+            .where(or_(*identity_filters))
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
-        user = result.scalars().first()
-        if not user:
-            logger.warning("Stripe webhook: no user found for customer %s", customer_id)
-            return {"received": True}
+    ).scalars().all()
+    if not users:
+        logger.warning("Stripe webhook: no user found event=%s", event_id)
+        return {"received": True}
+    if len(users) != 1:
+        logger.error("Stripe webhook identity resolves to multiple users event=%s", event_id)
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ambiguous Stripe customer identity")
+    user = users[0]
 
-        # 37.20 (ADR-53 §8): conversion-to-paid rate needs the moment a user
-        # first becomes premium, and current state alone can't reconstruct
-        # that (a later churn erases it). Comparing before/after here, not
-        # inside apply_subscription_event, catches only the real transition —
-        # a renewal or tier change while already premium must not re-fire it.
-        was_premium = user.is_premium
+    existing = await db.scalar(
+        select(BillingProviderEvent.id).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    if existing is not None:
+        return {"received": True, "duplicate": True}
+
+    try:
+        occurred_at = datetime.fromtimestamp(raw_created, tz=UTC)
+    except (OverflowError, OSError, ValueError) as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid Stripe event timestamp") from exc
+
+    if event_type == "checkout.session.completed":
+        raw_entity_id = data_obj.get("subscription")
+    else:
+        raw_entity_id = data_obj.get("id")
+    if isinstance(raw_entity_id, dict):
+        raw_entity_id = raw_entity_id.get("id")
+    entity_id = raw_entity_id if isinstance(raw_entity_id, str) and raw_entity_id and len(raw_entity_id) <= 128 else None
+
+    latest = await db.scalar(
+        select(BillingProviderEvent)
+        .where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.user_id == user.id,
+        )
+        .order_by(BillingProviderEvent.occurred_at.desc(), BillingProviderEvent.processed_at.desc())
+        .limit(1)
+    )
+    status_label = "processed"
+    was_premium = user.is_premium
+    if latest is not None and occurred_at < latest.occurred_at:
+        status_label = "ignored_stale"
+    elif (
+        latest is not None
+        and latest.entity_id is not None
+        and entity_id is not None
+        and entity_id != latest.entity_id
+        and event_type not in ("checkout.session.completed", "customer.subscription.created")
+    ):
+        # A late update/delete for an older Stripe subscription must not
+        # override the subscription that most recently became current.
+        status_label = "ignored_old_entity"
+    else:
         stripe_service.apply_subscription_event(user, event)
-        if user.is_premium and not was_premium:
-            await analytics.track(db, "subscription_started", user_id=user.id)
-        await db.commit()
 
-    return {"received": True}
+    db.add(
+        BillingProviderEvent(
+            provider="stripe",
+            event_id=event_id,
+            event_type=event_type,
+            user_id=user.id,
+            entity_id=entity_id,
+            occurred_at=occurred_at,
+            status=status_label,
+        )
+    )
+    if status_label == "processed" and user.is_premium and not was_premium:
+        await analytics.track(db, "subscription_started", user_id=user.id)
+    await db.commit()
+    return {"received": True, "status": status_label}
 
 
 @router.post("/revenuecat/webhook", status_code=status.HTTP_200_OK)
