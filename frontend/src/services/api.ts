@@ -66,17 +66,6 @@ function timeoutForPath(path: string): number {
   return DEFAULT_API_TIMEOUT_MS;
 }
 
-function isAbortError(error: unknown): boolean {
-  return (
-    error instanceof Error && error.name === 'AbortError'
-  ) || (
-    typeof error === 'object' &&
-    error !== null &&
-    'name' in error &&
-    (error as { name?: unknown }).name === 'AbortError'
-  );
-}
-
 function createAbortError(reason?: unknown): Error {
   if (reason instanceof Error) return reason;
   return new DOMException('The operation was aborted by the caller.', 'AbortError');
@@ -116,7 +105,12 @@ async function withRequestTimeout<T>(
   try {
     // Race the deadline as well as aborting fetch. This bounds callers even if
     // a mocked/custom transport or a body reader fails to observe AbortSignal.
-    const operationPromise = Promise.resolve().then(() => operation(controller.signal));
+    const operationPromise = Promise.resolve().then(() => {
+      if (controller.signal.aborted) {
+        throw createAbortError(externalSignal?.reason);
+      }
+      return operation(controller.signal);
+    });
     return await Promise.race([operationPromise, timeoutPromise, callerAbortPromise]);
   } catch (error) {
     if (timedOut) {
