@@ -7,8 +7,8 @@ part of the delivery contract.
 """
 from __future__ import annotations
 
+import hashlib
 import math
-import random
 from typing import Any
 
 from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
@@ -21,6 +21,25 @@ SUPPORTED_VERSION = "cat-eap-grid-v1"
 
 class PlacementReplayError(ValueError):
     """Raised when a placement event lacks a supported frozen replay contract."""
+
+
+def cat_rng_index(seed: int, candidate_count: int) -> int:
+    """Stable unbiased index from a cryptographically generated 128-bit seed."""
+    if not isinstance(seed, int) or seed < 0 or seed >= 2**128:
+        raise PlacementReplayError("CAT RNG seed is invalid")
+    if not isinstance(candidate_count, int) or candidate_count < 1:
+        raise PlacementReplayError("CAT RNG candidate count is invalid")
+    limit = 2**64 - (2**64 % candidate_count)
+    seed_bytes = seed.to_bytes(16, "big")
+    counter = 0
+    while True:
+        digest = hashlib.sha256(
+            b"whetzy-cat-selection-v1" + seed_bytes + counter.to_bytes(8, "big")
+        ).digest()
+        value = int.from_bytes(digest[:8], "big")
+        if value < limit:
+            return value % candidate_count
+        counter += 1
 
 
 def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
@@ -193,7 +212,7 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             raise PlacementReplayError("CAT RNG seed is invalid")
         if not isinstance(index, int) or not 0 <= index < len(candidates):
             raise PlacementReplayError("CAT RNG index is invalid")
-        expected_index = random.Random(seed).randrange(len(candidates))
+        expected_index = cat_rng_index(seed, len(candidates))
         if index != expected_index:
             raise PlacementReplayError("CAT RNG draw does not match frozen seed")
         selected = candidates[index]["item_id"]
