@@ -679,8 +679,11 @@ async def handle_reactivation_check(job: Job, db: AsyncSession) -> dict[str, Any
 
 @register_job_handler("run_payouts", timeout_seconds=120)
 async def handle_run_payouts(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Liquidación (28.7), encolable a mano para cualquier día; lo normal es
-    el día 15 desde `periodic_jobs_loop`."""
+    """Prepare eligible payout rows on UTC day 15; never transfers funds.
+
+    The service enforces the calendar day and minimum threshold. A later manual
+    payout/transfer remains a separately authorized owner action.
+    """
     from app.services.periodic import process_monthly_payouts
 
     today = datetime.now(UTC)
