@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -10,8 +11,10 @@ import pytest
 import sqlalchemy
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.security import get_password_hash
 from app.models.auth import AuditLog, LoginAttempt
+from app.models.email_verification import EmailVerificationToken
 from app.models.password_reset import PasswordResetToken
 from app.models.user import User
 
@@ -307,5 +310,85 @@ async def test_reset_password_atomically_consumes_token_and_invalidates_siblings
     replay = await client.post(
         "/api/v1/auth/reset-password",
         json={"token": second_raw, "new_password": "AnotherPassword789!"},
+    )
+    assert replay.status_code == 400
+
+
+
+@pytest.mark.asyncio
+async def test_register_fails_closed_when_production_email_is_unavailable(
+    client, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Never create an unverified account when its verification email cannot be sent."""
+    email = f"no-mail-{uuid.uuid4().hex[:8]}@test.whetzy"
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setattr("app.services.email.resolve_provider", lambda: "log")
+
+    response = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": email,
+            "username": f"nomail{uuid.uuid4().hex[:8]}",
+            "display_name": "No Mail",
+            "language": "en",
+            "password": "StrongPassword123!",
+            "age_confirmed": True,
+        },
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"] == "email_not_configured"
+    created = await db_session.scalar(sqlalchemy.select(User).where(User.email == email))
+    assert created is None
+
+
+@pytest.mark.asyncio
+async def test_email_verification_consumes_sibling_links(
+    client, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verifying one link invalidates all other links for that account."""
+    user = User(
+        id=uuid.uuid4(),
+        email=f"verify-siblings-{uuid.uuid4().hex[:8]}@test.whetzy",
+        username=f"verifysiblings{uuid.uuid4().hex[:8]}",
+        hashed_password=get_password_hash("OldPassword123!"),
+        display_name="Verify Siblings",
+        language="en",
+    )
+    now = datetime.now(UTC)
+    first_raw = secrets.token_urlsafe(32)
+    second_raw = secrets.token_urlsafe(32)
+    first = EmailVerificationToken(
+        user_id=user.id,
+        token_hash=hashlib.sha256(first_raw.encode()).hexdigest(),
+        expires_at=now + timedelta(hours=24),
+    )
+    second = EmailVerificationToken(
+        user_id=user.id,
+        token_hash=hashlib.sha256(second_raw.encode()).hexdigest(),
+        expires_at=now + timedelta(hours=24),
+    )
+    db_session.add_all([user, first, second])
+    await db_session.commit()
+
+    welcome_emails: list[str] = []
+    monkeypatch.setattr(
+        "app.services.email.send_welcome",
+        lambda **kwargs: welcome_emails.append(kwargs["to"]),
+    )
+    response = await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": first_raw},
+    )
+    assert response.status_code == 200
+    await db_session.refresh(user)
+    await db_session.refresh(first)
+    await db_session.refresh(second)
+    assert user.email_verified is True
+    assert first.used is True and second.used is True
+    assert welcome_emails == [user.email]
+
+    replay = await client.post(
+        "/api/v1/auth/verify-email",
+        json={"token": second_raw},
     )
     assert replay.status_code == 400

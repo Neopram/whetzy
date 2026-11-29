@@ -121,6 +121,10 @@ async def register(
             detail="Age confirmation is required (must be 16 or older)",
         )
 
+    # Do not create an account that can never receive its verification link.
+    # In production the helper rejects the log-only fallback with a 503.
+    require_outbound_email()
+
     # 43.2: el 409 dice qué campo choca (la UI lo traduce), y el email se
     # compara sin caja: las cuentas de antes guardaban la caja original.
     if await _user_by_email(db, payload.email) is not None:
@@ -604,17 +608,26 @@ async def verify_email(
             detail="Invalid or expired verification link",
         )
 
-    result2 = await db.execute(select(User).where(User.id == evt.user_id))
+    # Lock the account before claiming a token. This gives verification and
+    # resend the same lock order (user first, token rows second), preventing two
+    # different links from racing each other or a concurrent resend.
+    result2 = await db.execute(
+        select(User).where(User.id == evt.user_id).with_for_update()
+    )
     user = result2.scalar_one_or_none()
     if user is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token")
 
-    # 45.4: dos clics a la vez con el mismo enlace leían los dos «sin usar» y
-    # «sin verificar» antes de que el otro guardara, y salían dos bienvenidas.
-    # Los dos UPDATE condicionales son atómicos: solo uno gana cada fila.
+    # Claim only if the token is still unused and unexpired after acquiring the
+    # account lock. A link that expires while waiting cannot be redeemed.
     claimed = await db.execute(
         update(EmailVerificationToken)
-        .where(EmailVerificationToken.id == evt.id, EmailVerificationToken.used.is_(False))
+        .where(
+            EmailVerificationToken.id == evt.id,
+            EmailVerificationToken.user_id == user.id,
+            EmailVerificationToken.used.is_(False),
+            EmailVerificationToken.expires_at > now,
+        )
         .values(used=True)
     )
     if claimed.rowcount != 1:  # type: ignore[attr-defined]
@@ -629,6 +642,16 @@ async def verify_email(
         .values(email_verified=True)
     )
     first_time = verified_now.rowcount == 1  # type: ignore[attr-defined]
+    # The first successful verification consumes every sibling link. The user
+    # row lock makes this safe against concurrent verification/resend requests.
+    await db.execute(
+        update(EmailVerificationToken)
+        .where(
+            EmailVerificationToken.user_id == user.id,
+            EmailVerificationToken.used.is_(False),
+        )
+        .values(used=True)
+    )
     await db.commit()
     await db.refresh(user)
     if first_time:
@@ -675,16 +698,19 @@ async def resend_verification(
 async def send_verification_link(db: AsyncSession, user: User) -> None:
     """Invalida los enlaces sin usar y manda uno nuevo de 24 h.
 
-    La usan «reenviar» del alumno y la acción del back-office (44.2).
+    La usan «reenviar» del alumno y la acción del back-office (44.2). El bloqueo
+    por usuario serializa reenvíos concurrentes en PostgreSQL: solo queda vigente
+    el último token emitido.
     """
-    existing = await db.execute(
-        select(EmailVerificationToken).where(
+    await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+    await db.execute(
+        update(EmailVerificationToken)
+        .where(
             EmailVerificationToken.user_id == user.id,
-            EmailVerificationToken.used == False,
+            EmailVerificationToken.used.is_(False),
         )
+        .values(used=True)
     )
-    for tok in existing.scalars().all():
-        tok.used = True
 
     raw_token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
