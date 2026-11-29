@@ -936,3 +936,14 @@ Las etiquetas son avisos para priorizar revisión. No determinan calidad, veraci
 - Se retiró la clave de i18n `contentPsf` y se añadieron textos ES/EN explícitos.
 
 **Pendiente:** generar el snapshot de catálogo con `scripts/project_snapshot.py` / `scripts/integracion/figuras.py`, comprobarlo con `scripts/check_docs.py` y validar render ES/EN antes del release. No se declaran cifras ni fecha de snapshot regeneradas en esta tanda.
+
+
+### Revisión adicional — concurrencia en progreso de proyectos y tutor
+
+- `submit-step` bloquea la fila de `ProjectSubmission` con `SELECT FOR UPDATE` para serializar envíos simultáneos. Un reintento de un paso SQL ya procesado debe recibir 409 al quedar obsoleto el número de paso; no puede reaplicar avance sobre una lectura antigua.
+- El tutor reconoce también `python_exec` como runtime explícito.
+- Se corrigió el docstring que todavía describía el antiguo ejemplo Python obligatorio después de tres fallos.
+- Se añadió una prueba de integración para tres fallos en SQL: el tutor debe cambiar el enfoque y conservar SQL, no insertar código Python.
+- Se añadió una prueba del reenvío de un paso SQL tras el primer procesamiento.
+
+Las pruebas siguen pendientes de ejecución.
