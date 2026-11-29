@@ -173,8 +173,17 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             and isinstance(provenance.get("validation_user_count"), int)
             and provenance["validation_user_count"] >= 5
             and provenance["train_user_count"] + provenance["validation_user_count"] == user_count
-            and isinstance(validation.get("improvement_per_response"), (int, float))
-            and validation["improvement_per_response"] >= 0.005
+            and _is_finite_parameter(validation.get("improvement_per_response"))
+            and float(validation["improvement_per_response"]) >= 0.005
+            and isinstance(validation.get("response_count"), int)
+            and not isinstance(validation.get("response_count"), bool)
+            and validation["response_count"] >= 15
+            and _is_finite_parameter(validation.get("baseline_log_likelihood"))
+            and _is_finite_parameter(validation.get("fitted_log_likelihood"))
+            and isinstance(provenance.get("sequence_count"), int)
+            and not isinstance(provenance.get("sequence_count"), bool)
+            and provenance["sequence_count"] >= user_count
+            and sample_size >= user_count * 3
             and sample_size == row.calibration_sample_size
             and user_count == row.calibration_user_count
             and row.calibrated_at is not None
