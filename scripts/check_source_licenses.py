@@ -140,6 +140,19 @@ def check_track30_blocked_sources() -> list[str]:
     primary sources, then this check will pass without weakening the policy.
     """
     errors: list[str] = []
+    gate_path = ROOT / "content" / "release_gates.json"
+    if not gate_path.exists():
+        errors.append("content/release_gates.json missing; release status must fail closed")
+    else:
+        try:
+            gates = json.loads(gate_path.read_text(encoding="utf-8"))
+            track_gate = gates.get("track30", {})
+            if track_gate.get("status") != "APPROVED":
+                reason = track_gate.get("reason", "independent review is not approved")
+                errors.append(f"track30 release status is {track_gate.get('status', 'UNSPECIFIED')}: {reason}")
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"content/release_gates.json cannot be read: {exc}")
+
     candidates = list((ROOT / "content" / "lessons" / "track30").rglob("*.json"))
     candidates.extend(
         path for path in (ROOT / "content" / "questions").rglob("*.json")
@@ -162,11 +175,17 @@ def check_track30_blocked_sources() -> list[str]:
         for row in rows:
             if not isinstance(row, dict):
                 continue
-            source = str(row.get("source") or "")
+            source_values = [row.get("source") or ""]
+            resources = row.get("resources") or []
+            if isinstance(resources, str):
+                source_values.append(resources)
+            elif isinstance(resources, list):
+                source_values.extend(str(item) for item in resources)
+            source = " ".join(str(value) for value in source_values)
             if "wikipedia.org" in source.lower() or "cc by-sa" in source.lower():
                 errors.append(
                     f"{path.relative_to(ROOT)} [{row.get('id', '<no id>')}]: "
-                    "track30 CC BY-SA source requires independent rewrite/legal review"
+                    "track30 CC BY-SA source/resource requires independent rewrite/legal review"
                 )
     return errors
 
