@@ -202,13 +202,8 @@ function Catalogue({
                   </span>
                   <span className={styles.trackMeta}>
                     {tr.total_questions === null
-                      ? (tr.is_certification && tr.exam_question_count && tr.exam_duration_minutes
-                          ? t('tracks.certMetaNoFigures', {
-                              count: tr.exam_question_count,
-                              minutes: tr.exam_duration_minutes,
-                              provider: tr.cert_provider ?? '',
-                            })
-                          : '')
+                      // The API retains exam metadata for the mock-exam flow, but the catalog list does not publish bank sizes.
+                      ? (tr.is_certification && tr.cert_provider ? t('tracks.certMetaNoFigures', { provider: tr.cert_provider }) : '')
                       : tr.is_certification && tr.exam_question_count && tr.exam_duration_minutes
                         ? t('tracks.certMeta', {
                             count: tr.exam_question_count,
