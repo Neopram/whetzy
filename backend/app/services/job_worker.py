@@ -196,6 +196,7 @@ async def _persist_terminal_job_state(
     job.result = result
     job.error = error
     job.completed_at = completed_at
+    job.claim_token = None
     return True
 
 
@@ -269,12 +270,12 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 )
             except Exception:
                 await db.rollback()
-                logger.exception("Could not persist rejected job %d", job.id)
+                logger.exception("Could not persist rejected job %d", job_id)
                 raise
         except Exception as exc:
             # A handler can perform an external side effect and then raise. Do
             # not label it as a safely retryable failure.
-            logger.exception("Job %d (%s) execution outcome is uncertain", job.id, job.job_type)
+            logger.exception("Job %d (%s) execution outcome is uncertain", job_id, job.job_type)
             try:
                 await _record_unknown_job_outcome(
                     db,
@@ -286,7 +287,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 )
             except Exception:
                 await db.rollback()
-                logger.exception("Could not persist unknown outcome for job %d", job.id)
+                logger.exception("Could not persist unknown outcome for job %d", job_id)
         else:
             try:
                 await _persist_terminal_job_state(
