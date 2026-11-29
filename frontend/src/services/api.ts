@@ -603,7 +603,8 @@ export interface QuizAnswerResponse {
 }
 
 export interface QuizEndResponse {
-  total_questions: number;
+  /** Catalog bank size; null when the user is not entitled to see catalog figures (ADR-98). */
+  total_questions: number | null;
   correct: number;
   accuracy: number;
   max_combo: number;
