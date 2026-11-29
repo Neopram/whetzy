@@ -209,3 +209,25 @@ def test_transition_replay_rejects_malformed_parameter_provenance_metadata():
     replay = replay_engine_transition(transition)
     assert replay["replay_status"] == "mismatch"
     assert replay["checks"]["bkt_parameter_metadata"] is False
+
+
+def test_transition_marks_only_explicit_unassisted_practice_as_calibration_eligible():
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=0, stability=0.0, last_review=None),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+        assistance_context={
+            "hints_used": False,
+            "tutor_used": False,
+            "solution_seen": False,
+        },
+    )
+    assert transition["calibration_eligible"] is True
+    assert replay_engine_transition(transition)["replay_status"] == "verified"
