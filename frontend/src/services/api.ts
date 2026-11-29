@@ -117,6 +117,31 @@ export function isRequestTimeout(err: unknown): err is ApiError {
  *  (incidente de login 2026-09-24); `test/api.baseUrl.test.ts` lo vigila. */
 export const API_BASE_URL = BASE_URL;
 
+/** A bounded JSON request for product surfaces that need a non-standard route.
+ *  The deadline covers both response headers and JSON body parsing. For a
+ *  mutation timeout, callers must reconcile state before attempting another
+ *  submission because the server may already have committed it.
+ */
+export interface TimedJsonResponse<T> {
+  response: Response;
+  data: T | null;
+}
+
+export async function fetchJsonWithTimeout<T = unknown>(
+  input: RequestInfo | URL,
+  init: RequestInit = {},
+  timeoutMs = DEFAULT_API_TIMEOUT_MS,
+): Promise<TimedJsonResponse<T>> {
+  const { signal: externalSignal, ...requestInit } = init;
+  return withRequestTimeout(async (signal) => {
+    const response = await fetch(input, { ...requestInit, signal });
+    const data = response.status === 204
+      ? null
+      : await response.json().catch(() => null);
+    return { response, data: data as T | null };
+  }, timeoutMs, externalSignal);
+}
+
 // Migration cleanup: remove legacy localStorage tokens from pre-cookie auth.
 // The backend now sets HttpOnly cookies; these keys are no longer written.
 (function clearLegacyTokens() {
