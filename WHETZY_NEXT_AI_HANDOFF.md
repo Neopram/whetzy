@@ -182,3 +182,27 @@ Se incorporan cuatro documentos nuevos y se actualiza `docs/INVENTARIO_DOCS.md` 
 
 ### Siguiente dependencia
 Owner: resolver el runner de Actions o autorizar uno aislado. Agente: ejecutar suites exactas en SHA vigente; no presentar los tests de timeout, privacidad o jobs como aprobados hasta ver logs/artefactos reales. Después, auditar lease/recovery e idempotencia de cada job activo, probar PostgreSQL SKIP LOCKED y crash/restart. Ningún merge, deploy, migración productiva o pago queda autorizado por esta oleada.
+
+## Corte exacto de continuidad — PR #489 / HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830` (2026-11-29)
+
+### GitHub
+- PR #489: OPEN / DRAFT / unmerged / mergeable.
+- Rama: `feat/whetzy-clean-transform-2026-11-28`; base/master SHA: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- HEAD: `101f453bcd4bbc4d35bea583f1f92b17b06f2830`.
+- 1.185 commits ahead, 0 behind; 382 archivos; +31.094 / −2.797.
+- Run automático exacto `46272384695`: backend, frontend, Android y E2E completados con failure; los cuatro jobs exponen `steps=null`. No se acredita checkout ni ejecución de pruebas. No es PASS ni fallo funcional confirmado. La causa raíz externa continúa sin demostrar.
+
+### Código y criterios nuevos de esta continuación
+- API frontend común y rutas no estándar con deadlines: 30 s default, 45 s tutor, 60 s export; flags 8 s; Web Push read 8 s / mutations 12 s; browser push 12 s y prompt 60 s; newsletter 12 s; campaign telemetry 1,5 s; health status 5 s.
+- El deadline cubre JSON body parsing. Caller AbortError se preserva; timeout da outcome unknown. Quiz no se encola offline ni se reenvía automáticamente.
+- Newsletter usa estado uncertain; Perfil confirma DELETE remoto/local de Push antes de apagar la preferencia. Si falla, mantiene preferencia y endpoint local para reintento.
+- PushManager.subscribe no puede abortarse: si resuelve después del deadline, el hook elimina la suscripción local tardía y no envía POST al backend.
+- Tests escritos para services API, flags, newsletter, Push, Profile y health. No ejecutados.
+- Worker: tipos legacy sin productor salen del registry y fallan con job_type_disabled; unknown type con unknown_job_type. Batch default=1. Cancelación en handler hace rollback de DB no confirmada, deja failed/outcome_unknown y no reintenta; cancelación de claim antes del handler libera solo si el timestamp sigue siendo el del claim original, sin pisar successor. Tests escritos, no ejecutados.
+- Continúa pendiente lease/token/heartbeat/fencing para recuperar filas running tras crash, timeouts por tipo, retry persistente y dead-letter. La protección de timestamp no es lease recovery.
+
+### Documentación actualizada
+FINAL_EXECUTION_PROTOCOL.md, PRODUCT_INVARIANTS.md, UX_ACCEPTANCE_GATES.md, TECHNICAL_DEBT_REGISTER_2026-11-29.md y los registros canónicos/operativos se han reconciliado. El ledger no crea series nuevas ni marca 42.3/INV-16 como DONE. La serie 55 continúa 0/17 DONE. No hay porcentaje global válido.
+
+### Próximo gate
+Owner: resolver Actions Settings/Billing o autorizar runner aislado. Agente: ejecutar suites y migraciones en SHA exacto con logs/totales. Después: revisar server-side timeouts, payment sandbox, E2E, lease recovery, WCAG manual, SLO performance, backups/restore. No merge, deploy, migración productiva o pago desde esta PR.
