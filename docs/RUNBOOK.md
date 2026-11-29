@@ -882,3 +882,12 @@ Un timeout del propio scope del worker se distingue de un TimeoutError del prove
 ### Lease ausente o inválido
 
 Un job `running` con claim UUID pero `lease_expires_at` nulo se considera inválido: el reaper lo marca `failed / job_lease_expired_outcome_unknown` para reconciliación manual. Una transición a `done` requiere expiración no nula y estrictamente futura. No se acepta un UUID por sí solo como autorización de éxito.
+
+
+### Calibración BKT — enmienda de integridad 2026-11-29
+
+El collector admite únicamente sesiones con `assistance_audit_version=1`; los snapshots legacy se excluyen aunque declaren asistencia ausente. Recalcula cada transición congelada a partir de outcome, `p_known_before`, `p_guess_override`, `p_s` y `p_t`, y descarta posterior incoherente. El loader/registry marca `unverified` cualquier calibración con conteos booleanos/inconsistentes, muestra/holdout incongruentes, mejora que no se derive de las log-verosimilitudes o parámetros fuera de los límites del grid. La promoción inicial se serializa bloqueando la fila Skill. Estos controles tienen regresiones escritas; aún no ejecutadas.
+
+### Replay Placement — enmienda CAT/EAP
+
+El replay combinado compara la configuración EAP con la configuración CAT y los parámetros exactos (dificultad, discriminación, guessing y skills) del candidato seleccionado. No declarar un sitting verified solo con dos replays independientes. El límite de exhaustividad del pool vivo y la posibilidad de modificación privilegiada de la misma base siguen aplicando.
