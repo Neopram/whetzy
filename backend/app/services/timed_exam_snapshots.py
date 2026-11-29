@@ -55,6 +55,7 @@ async def build_attempt_snapshot(
         skill = skill_by_id.get(q.skill_id)
         domain = domain_by_id.get(skill.domain_id) if skill and skill.domain_id else None
         frozen_questions.append({
+            "snapshot_version": SNAPSHOT_VERSION,
             "id": q.id,
             "public": QuestionPublic.model_validate(q).model_dump(mode="json"),
             "grader": {
