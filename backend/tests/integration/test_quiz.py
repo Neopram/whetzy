@@ -1486,3 +1486,71 @@ async def test_tutor_assistance_is_attached_to_the_answer_snapshot(
         "solution_seen": False,
     }
     assert response.engine_transition_snapshot["calibration_eligible"] is False
+
+
+
+async def test_tutor_assistance_before_practice_session_excludes_later_answer(
+    client, plus_auth_headers, plus_user, db_session, content_seed, monkeypatch
+):
+    """A delivered explanation before session creation must still be attributed."""
+    from sqlalchemy import select
+
+    from app.models.learning_assistance import LearningAssistanceEvent
+    from app.models.session import Response
+    from app.services.ai import tutor as tutor_service
+
+    class _DeliveredProvider:
+        name = "delivered-test-provider"
+
+        async def complete_named(
+            self, system: str, user_prompt: str, **kwargs: object
+        ) -> tuple[str, str, int]:
+            return "A grounded explanation.", self.name, 12
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _DeliveredProvider())
+
+    tutor_response = await client.post(
+        "/api/v1/tutor/explain",
+        json={"question_id": content_seed["question_id"]},
+        headers=_h(plus_auth_headers),
+    )
+    assert tutor_response.status_code == 200, tutor_response.text
+
+    event = await db_session.scalar(
+        select(LearningAssistanceEvent).where(
+            LearningAssistanceEvent.user_id == plus_user.id,
+            LearningAssistanceEvent.question_id == content_seed["question_id"],
+            LearningAssistanceEvent.kind == "tutor",
+        )
+    )
+    assert event is not None
+    assert event.session_id is None
+
+    session_id, question_id = await _start_quiz(
+        client, plus_auth_headers, content_seed["skill_id"], db_session, plus_user
+    )
+    assert question_id == content_seed["question_id"]
+
+    answer = await client.post(
+        f"{QUIZ}/answer",
+        json={
+            "session_id": session_id,
+            "question_id": question_id,
+            "selected_index": 0,
+            "response_time_ms": 1500,
+        },
+        headers=_h(plus_auth_headers),
+    )
+    assert answer.status_code == 200, answer.text
+
+    response = await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+    )
+    assert response is not None
+    assistance = response.engine_transition_snapshot["assistance_context"]
+    assert assistance == {
+        "hints_used": False,
+        "tutor_used": True,
+        "solution_seen": False,
+    }
+    assert response.engine_transition_snapshot["calibration_eligible"] is False
