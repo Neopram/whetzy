@@ -150,11 +150,13 @@ export function MarketplaceScreen() {
                   )}
                 </div>
 
-                {tr.total_questions !== null && (
+                {(tr.total_questions !== null || (tr.is_certification && tr.exam_question_count)) && (
                   <p className={styles.mktCardMeta}>
-                    {t('marketplace.questions_count', { count: tr.total_questions })}
+                    {tr.total_questions !== null
+                      ? t('marketplace.questions_count', { count: tr.total_questions })
+                      : ''}
                     {tr.is_certification && tr.exam_question_count
-                      ? ` · ${t('marketplace.exam_meta', {
+                      ? `${tr.total_questions !== null ? ' · ' : ''}${t('marketplace.exam_meta', {
                           count: tr.exam_question_count,
                           minutes: tr.exam_duration_minutes ?? 0,
                         })}`
