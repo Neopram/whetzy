@@ -189,3 +189,17 @@ Se añadieron dos pruebas más en `frontend/src/test/services.api.test.ts`:
 - Reader del body JSON que ignora AbortSignal: el wrapper igualmente finaliza al deadline, aborta la señal y devuelve `request_timeout/outcome=unknown`.
 
 Con esto, las pruebas escritas cubren fetch colgado, JSON body colgado (también un reader que ignora abort), body no-2xx, refresh 200 colgado, cancelación previa y en vuelo, y no reintento de la mutación. Siguen sin ejecutarse debido a la indisponibilidad de runner remoto.
+
+
+### Concurrencia: liberación de claim con fencing por estado/timestamp
+
+Una revisión adversarial detectó que un rollback libera los row locks; otro worker podría reclamar la fila antes de que el worker cancelado intente restaurarla. Una actualización ORM incondicional podría entonces pisar la nueva reclamación.
+
+La liberación fue endurecida con un UPDATE condicional: `id IN (claimed_ids) AND status='running' AND started_at=claim_timestamp`. Solo se libera el claim que todavía coincide exactamente con nuestra marca; si otro worker ya lo sustituyó, la fila no se toca. El UPDATE usa una escritura SQL condicional, no reasigna objetos ORM caducados tras rollback.
+
+Tests escritos:
+- claim commit cancelado libera fila no iniciada;
+- el UPDATE de liberación contiene status + started_at;
+- una reclamación sucesora con timestamp distinto permanece running.
+
+No es un fencing token criptográfico ni un lease distribuido completo; es protección de la ventana concreta de rollback/reclaim. Aún faltan owner token persistente, lease renovable/heartbeat y reconciliación por tipo. Pruebas no ejecutadas.
