@@ -799,3 +799,17 @@ La auditoría del endpoint `answer_placement()` detectó que, a diferencia de `s
 Se añadieron pruebas de integración para inyección de una pregunta real de otro track y replay de la pregunta ya consumida. Las pruebas están escritas, no ejecutadas.
 
 **Límite residual:** este guard demuestra qué ID se sirvió, pero no congela los parámetros IRT ni la clave de corrección. `answer_placement()` todavía lee la fila mutable al responder, y `_rebuild_state()`/ `get_placement_result()` reconstruyen con el pool y parámetros actuales. La revisión inmutable por sesión y los snapshots a/b/c siguen pendientes. Las sesiones placement creadas antes de este cambio pueden tener `current_question_id=NULL`; fallan cerradas con 409 al intentar contestar, igual que el contrato histórico de migración de la columna en quiz. C0 permanece abierto.
+
+
+## 39. C0 — pool activo de placement y replay de ítems retirados (2026-11-29)
+
+La inspección de `_track_pool()` encontró otra discrepancia respecto a práctica: placement excluía `pool="simulacro"` y tipos no respondibles, pero no filtraba `Question.is_active` ni `Track.is_active`. Podía iniciar una prueba en una ruta retirada o seguir seleccionando preguntas desactivadas.
+
+**Corregido en esta oleada:**
+- El pool seleccionable por defecto exige track activo, pregunta activa, tipo respondible, `correct_index` presente y `pool != "simulacro"`.
+- `start_placement()` rechaza tracks retirados con 404.
+- El replay usa un pool histórico ampliado (`include_historical=True`) que incluye ítems inactivos, reservados o de un track retirado para no omitir silenciosamente respuestas ya registradas.
+- En `answer_placement()`, el motor reconstruye con el pool histórico, pero el siguiente ítem se elige exclusivamente del pool activo. `get_placement_result()` también usa el pool histórico.
+- Tests añadidos: pregunta inactiva no seleccionable pero presente en lookup histórico, track retirado sin nuevos ítems, y rechazo de inicio en track retirado.
+
+**Límite:** el pool histórico sigue leyendo los parámetros IRT actuales y enlaza por el `skill_id` actual. Si una pregunta se mueve a otra skill/track, el historial puede no encontrarla en el pool original. Los snapshots IRT por respuesta y la revisión servida siguen pendientes. Tests escritos, no ejecutados.
