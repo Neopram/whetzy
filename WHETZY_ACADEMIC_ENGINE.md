@@ -230,9 +230,9 @@ En la rama de transformación, `BKTModel.predict_correct` acepta ahora un `p_gue
 
 The next implementation step is deliberately gated by three persistence findings:
 
-1. **The served item is not currently snapshotted.** StudySession stores only current_question_id and current_selection. start_session() and placement start return a QuestionPublic built from the live Question row. submit_answer() then reloads that mutable row and uses its current grader, skill mapping, expected time, and item Elo values. A later content edit between delivery and submission can therefore change the meaning of the pending question.
+1. **Historical finding — superseded by the delivery-snapshot implementation.** At the time of this audit, StudySession stored only current_question_id/current_selection and submit_answer() graded from the live Question row. The branch now freezes a delivery snapshot and grades from that frozen payload; the regression edits content after delivery and verifies the original grader remains authoritative. Tests are written but not executed.
 2. **Response history is coupled to the live content row.** Response.question_id is non-null. The session-delivery migration changes its FK from ON DELETE CASCADE to ON DELETE RESTRICT: a physical Question deletion now fails while a Response exists. The loader's logical retirement remains the supported content-removal path; account purge explicitly deletes Responses before sessions.
-3. **Alembic graph verification is incomplete.** The observed recent chain is 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. The complete graph across all 84 files and the deployed database's alembic_version remain unverified; do not claim a single repository/deployed head until checked.
+3. **Alembic graph — source audit complete, runtime/deployed state pending.** The branch contains 89 migration files. A source-level audit of revision/down_revision metadata found one linear chain ending at 20261130_bkt_parameter_provenance. A static AST graph test now rejects duplicate revisions, missing parents, cycles and multiple heads, and a ScriptDirectory test asserts this revision is Alembic's current head. Neither test has run because Actions has no runner; the deployed database's alembic_version and PostgreSQL upgrade/downgrade remain unverified.
 
 ### Required design before schema changes
 
@@ -247,7 +247,7 @@ The next implementation step is deliberately gated by three persistence findings
 
 ### Implementation status
 
-This is an audit/contract update only. No snapshot columns, migration, grading behavior, FK behavior, or API response contract changed in this step. C0 remains open until the migration graph is reconciled, all delivery paths are covered, and tests prove edit-between-delivery-and-submit, idempotency, placement replay, export, purge, and legacy-session behavior.
+**Current branch status (supersedes the historical audit-only statement):** delivery/question snapshots, snapshot-based grading, immutable BKT/Elo/FSRS transition capture, test-out and duel ledgers, export/purge coverage, and linked CAT+EAP replay have been implemented with migrations and regression tests. C0 is not release-verified: tests have not executed, PostgreSQL migration behavior is unverified, live candidate-pool exhaustiveness cannot be proven from a frozen pool, and legacy sessions without delivery snapshots remain explicitly unverifiable.
 ### Additional paths covered by the snapshot audit (2026-11-29)
 
 - Mock exams are also mutable at scoring time: MockExamAttempt stores question IDs and blueprint timing, while score_attempt() reloads current Question and Skill rows to grade and group the report. A change to answer key, skill mapping, or domain during an active sitting can change its score.
@@ -335,7 +335,7 @@ Added pure service `app.services.engine_transition_replay.replay_engine_transiti
 
 The replay does not query Question, Skill, UserSkillState, the live BKT registry or current model defaults. It validates algorithm identifiers and nested snapshot shape; unsupported versions or missing inputs fail closed with `TransitionReplayError`. Its result is `verified` only if all component checks match; a modified result returns `mismatch` with individual checks. It independently derives the base FSRS grade from captured correctness, response time and expected time, and verifies the same-day cap rather than trusting the stored grade alone.
 
-Regression tests now cover exact replay for normal practice, declared-unknown duel evidence, the same-day grade cap, the day-boundary behavior, tampered snapshot mismatch, unsupported versions and incomplete FSRS pre-state. Tests are written, not executed. This replay service is not yet exposed as an API endpoint or scheduled historical audit job. Existing non-quiz `apply_evidence()` paths still do not persist a Response transition ledger; production validation and Actions runner availability remain blockers.
+Regression tests now cover exact replay for normal practice, declared-unknown duel evidence, the same-day grade cap, the day-boundary behavior, tampered snapshot mismatch, unsupported versions and incomplete FSRS pre-state. Tests are written, not executed. This replay service is not yet exposed as an API endpoint or scheduled historical audit job. The production non-Quiz callers are now covered: duel answers persist the transition beside the answer in Duel JSON, and approved test-outs persist a private per-question ledger on MockExamAttempt. Export includes each user's own duel answers and the test-out ledger; account purge redacts only the deleted participant's duel answers while preserving the other player's data. Production validation and Actions runner availability remain blockers.
 
 
 ### Non-Quiz transition ledger — duel answers (2026-11-29)
@@ -347,16 +347,16 @@ This closes the duel path only. Do not mark the non-Quiz ledger complete until t
 
 ## Non-Quiz evidence ledger — test-outs
 
-For an on-time passed test-out, `apply_exam_evidence()` now captures the same versioned BKT/Elo/FSRS transition snapshot as practice/duel. The submit endpoint persists one event per applied question under `MockExamAttempt.report.engine_transitions`; it does not fabricate `Response` rows. The integration regression reads the persisted report and requires every event to replay as `verified`. Failed/expired attempts do not update the engines and therefore emit no engine-transition events.
+For an on-time passed test-out, `apply_exam_evidence()` now captures the same versioned BKT/Elo/FSRS transition snapshot as practice/duel. The submit endpoint persists one event per applied question under the private `MockExamAttempt.engine_transition_ledger` column; it does not fabricate `Response` rows or expose internal transitions in the learner-facing report. The integration regression reads the persisted report and requires every event to replay as `verified`. Failed/expired attempts do not update the engines and therefore emit no engine-transition events.
 
 ## Placement EAP replay
 
 Placement deliveries now freeze the supported EAP replay version/configuration. Each persisted response has a stable ordinal (`placement:v1:step:NNN`) and `result_snapshot.placement_replay` records the frozen IRT item parameters, outcome, config, and posterior θ/SE. `engine/placement_replay.py` independently reconstructs the posterior sequence and reports verified/mismatch per check. Tests cover exact sequence replay, tampering, unsupported versions, and sequence gaps. Server reconstruction orders by the stable ordinal rather than potentially tied timestamps.
 
-**Scope boundary:** this verifies the EAP ability-update sequence, not the complete CAT item-selection process. The eligible candidate universe and random-selection state/seed/decision are not frozen yet. Do not claim full CAT replay until those are captured and replayed. All tests are written but remain unexecuted while GitHub Actions has no runner; no migration, merge, or deployment is claimed.
+**Current replay scope:** CAT selection and EAP are now linked by `replay_placement_sitting()`. Each delivery freezes the band-filtered candidate pool, IRT parameters, nearest-band fallback, module counts, Fisher scores, selected item and deterministic SHA-256 seed/index for stratified steps. Full sitting replay checks the selected item against the answered item, administered history, module usage, frontier outcomes and preceding EAP ability. It proves consistency with the frozen pool, not that the live eligibility query was exhaustive. Tests are written but remain unexecuted while GitHub Actions has no runner.
 
 
-The test-out engine ledger is stored in a dedicated private `MockExamAttempt.engine_transition_ledger` JSON column, not in the learner-facing score report. Migration `20261130_test_out_engine_ledger` follows `20261130_engine_transition_snapshots` and refuses downgrade while non-null evidence exists. Export/retention/purge integration and PostgreSQL migration execution remain required before promotion.
+The test-out engine ledger is stored in a dedicated private `MockExamAttempt.engine_transition_ledger` JSON column, not in the learner-facing score report. Migration `20261130_test_out_engine_ledger` follows `20261130_engine_transition_snapshots` and refuses downgrade while non-null evidence exists. Export and account-purge regression fixtures now cover non-empty ledgers; runtime and PostgreSQL migration execution remain required before promotion.
 
 
 The shared engine snapshot now explicitly freezes `bkt.p_guess_override`, required to replay MCQ guessing likelihood exactly. This was discovered while wiring the test-out replay regression and corrected in the capture path. CI run `46252802340` on HEAD `0ba79373` had all four jobs at `runner_id=0` with empty steps; no tests ran.
@@ -366,7 +366,7 @@ The shared engine snapshot now explicitly freezes `bkt.p_guess_override`, requir
 
 `SkillBKTParams` now stores `parameter_version`, `provenance`, calibration sample size, calibration user count, and calibration timestamp. The `bkt-content-prior-v1` derivation records every active practice item ID and its format/options/discrimination inputs, derived guess/slip values, stable ordering, aggregate values, and formula constants. Migration `20261130_bkt_parameter_provenance` labels pre-existing rows `legacy_unverified` and deliberately does not fabricate sample counts or calibration timestamps.
 
-No production calibration/promotion pipeline is implemented yet. Offline Brier/ECE/AUC evaluation is not parameter fitting. Rows carrying `source=calibrated` without `bkt-calibrated-v1` plus provenance/sample/user/timestamp evidence are logged as legacy/unverified, while remaining loadable for compatibility. Do not describe them as verified calibration.
+A dry-run-first calibration pipeline is implemented. It fits only p_l0/p_t from contiguous, explicitly assistance-free practice sequences, uses a deterministic user-level holdout, requires minimum sample/user counts and measurable holdout log-likelihood improvement, and stores a SHA-256 sample digest plus calibration provenance. The normal answer path does not yet supply assistance context, so current practice events remain ineligible and no real skill has been promoted. Offline Brier/ECE/AUC evaluation remains separate from parameter fitting. Rows carrying `source=calibrated` without `bkt-calibrated-v1` plus provenance/sample/user/timestamp evidence are logged as legacy/unverified, while remaining loadable for compatibility. Do not describe them as verified calibration.
 
 
 The current CI run `46253263996` on HEAD `c546afde` had all four jobs at `runner_id=0` with empty steps; no tests executed. The snapshot migration chain now continues through `20261130_test_out_engine_ledger` and `20261130_bkt_parameter_provenance`. Alembic graph, SQLite/PostgreSQL upgrade-downgrade, and production database version checks remain unexecuted.
@@ -403,3 +403,12 @@ A practice transition is calibration-eligible only when the server explicitly re
 
 
 **Operational commands:** refresh content priors with `cd backend && python ../scripts/refresh_bkt_params.py --dry-run`; evaluate calibration with `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. Both are read-only by default. Calibration `--promote` is permitted only after the service's minimum-sample, user-holdout, provenance and explicit assistance-free gates pass. Current normal answer events lack assistance telemetry and are therefore ineligible; no real calibration is claimed.
+
+
+## Cross-path evidence and privacy reconciliation — 2026-11-29
+
+The production writers that do not create a Response row are now explicitly covered: duel answers persist engine_transition_snapshot in the appropriate participant answer array; approved test-outs persist engine_transition_ledger in MockExamAttempt. The data export includes only the requesting learner's own duel answers and includes the private test-out ledger. Account deletion retains the shared duel for the other learner but clears the deleted learner's answer array, completion timestamp and winner reference; it preserves the opponent's answers and transition snapshots. Regression tests cover persistence, export and both participant deletion roles.
+
+Calibration is fail-closed. A practice event is eligible only when server-owned assistance_context explicitly records hints_used=false, tutor_used=false and solution_seen=false, and the frozen BKT parameter metadata is versioned with a valid provenance digest. The standard answer endpoint currently supplies no assistance context, so those events are excluded. Do not promote production parameters until the assistance telemetry is wired from server-side records.
+
+Static source audit found 89 Alembic revisions forming one chain ending at 20261130_bkt_parameter_provenance. Automated AST graph and Alembic ScriptDirectory-head assertions were added. They have not run; PostgreSQL migration execution and deployed alembic_version remain unverified.
