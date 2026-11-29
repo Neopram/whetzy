@@ -666,3 +666,31 @@ La calibración JMLE de `backend/app/ml/irt_calibration.py` es un proceso offlin
 - diferenciar pruebas de recuperación simulada, calibración real, validación independiente y promoción.
 
 No se habilitó JMLE en producción ni se alteró el serving. La implementación actual sigue siendo útil para estimación adaptativa en tiempo real, pero no permite afirmar reconstrucción histórica exacta bajo mutación del banco. Tests no ejecutados por el bloqueo de Actions.
+
+
+## 34. C0 — replay de BKT, Elo y FSRS; semántica del guessing (2026-11-29)
+
+La revisión estática de `quiz.py`, `engine/bkt.py`, `engine/bkt_params.py`, `engine/elo.py`, `engine/fsrs.py`, `models/session.py`, `models/user.py` y `ml/offline_eval.py` precisa el contrato de replay:
+
+**BKT**
+- La ruta productiva sí carga/deriva parámetros por skill (`load_registry()` + `ensure_params()`). El prior deriva `p_g` y `p_s` desde el formato/opciones y discriminación del banco; `p_l0`, `p_t` y los parámetros de declaración de ignorancia conservan defaults salvo que se persistan valores explícitos.
+- `quiz.guess_rate()` sobrescribe `p_g` para true/false y MCQ. Para free-response devuelve `None`, por lo que BKT usa el `p_g` agregado de la skill. Si una skill mezcla tipos, ese promedio puede incluir guessing de MCQ al procesar una respuesta libre. Esto es una **inconsistencia de semántica que requiere decisión**, no se corrige sin especificar la política por ítem.
+- `bkt_params.py` no lee `Question.guessing` para derivar BKT; usa formato/opciones y `Question.discrimination`. `Question.guessing` sí participa en el camino IRT de placement. Se corrigió el docstring de `models/bkt.py` para no afirmar lo contrario.
+- `Response` guarda `p_known_before/after`, pero no los seis parámetros BKT efectivos ni el `p_guess` aplicado. El evaluador histórico usa defaults y está correctamente marcado como aproximado.
+
+**Elo**
+- `Response.expected_p` conserva la probabilidad Elo anterior al resultado y permite evaluar esa predicción sin reconstruir el modelo. `elo_before/after` conserva la habilidad del alumno, pero no el rating del ítem previo/posterior ni los K efectivos/configuración/contador exactos usados. La dificultad actual del ítem es mutable. Por tanto, evaluación de predicción guardada sí; replay exacto del ajuste de ambos lados, no.
+- El evento explícito `declared_unknown` actualiza la habilidad Elo del alumno pero no mueve `Question.elo_rating` ni incrementa `elo_updates`; cualquier replay debe conservar esa distinción de origen.
+
+**FSRS**
+- `UserSkillState` conserva estabilidad, dificultad y vencimiento actuales. No conserva un ledger de cada transición FSRS ni snapshots del estado anterior/posterior por respuesta, pesos FSRS, desired retention o versión del scheduler.
+- `Response.grade` conserva la nota base usada para XP, no necesariamente la nota efectiva enviada a FSRS: dentro del mismo día, `_apply_engines()` limita la nota de FSRS a Good (3), pero persiste/retorna la nota base (que puede ser Easy=4). No se persiste el grade efectivo FSRS ni `expected_time_ms` usado para derivarlo.
+- El número de repeticiones se reconstruye desde el contador general de intentos BKT; no es un contador FSRS independiente. La fecha anterior se toma de `UserSkillState.updated_at`, no de un evento FSRS autónomo. Los tests cubren comportamiento matemático, no replay histórico de DB.
+
+**Decisión de arquitectura**
+- No se añaden columnas sueltas para “completar” replay. Antes debe definirse un evento de evidencia versionado, con origen, instante efectivo, versión de contenido/grader, predicción y parámetros efectivos, entrada de tiempo con procedencia, estado de modelo antes/después y configuración/versión del motor.
+- Separar snapshot de decisión, evento observado y transición del estado; modelar las tres familias (BKT/Elo/FSRS) sin asumir que una respuesta implica que todos los motores recibieron exactamente la misma observación.
+- La evaluación de predicciones ya guardadas (p. ej. `expected_p`) debe permanecer separada de la reconstrucción contrafactual del algoritmo.
+- Definir el tratamiento de respuestas libres en skills mixtas antes de cambiar `p_g`; añadir pruebas de integración que distingan MCQ, true/false, free-response y skill mixta.
+
+No se alteraron fórmulas, scoring, selección ni schema. C0 continúa abierto; CI/runtime no están verificados.
