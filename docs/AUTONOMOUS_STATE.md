@@ -708,3 +708,9 @@ Esto no cierra el gate de resiliencia: faltan lease/recuperación para filas que
 En la rama, un claim cancelado antes del handler usa una liberación condicionada: solo devuelve a queued filas que siguen running y mantienen el started_at del claim original. Si otro worker las ha reclamado y actualizado el timestamp, no se modifica su estado. Durante ejecución, el worker hace rollback de cambios DB no confirmados y registra failed/outcome_unknown antes de propagar cancelación.
 
 Esto es protección de carrera puntual, no lease recovery de crashes. El test de cancelación de claim simula un worker sucesor. Tests escritos, no ejecutados; el gate DEBT-OPS-01 sigue abierto.
+
+### Snapshot de continuidad — HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830` / run 46272384695 (2026-11-29)
+
+PR #489 sigue OPEN / DRAFT / unmerged / mergeable. HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830`; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1.185 commits ahead, 0 behind; 382 archivos (+31.094/−2.797). CI run 46272384695: los cuatro jobs terminan en failure con steps=null; ninguna prueba se acredita como ejecutada.
+
+La oleada añade deadlines a rutas HTTP directas, estados de resultado incierto, baja Push segura y tests de regresión; también corrige fail-closed de jobs legacy y su ruta de cancelación/claim. Código en rama; tests escritos/no ejecutados. No inferir aceptación, seguridad completa, WCAG, SLO, migraciones PostgreSQL, staging ni producción.
