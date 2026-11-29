@@ -97,3 +97,8 @@ Pruebas escritas:
 - hooks.usePushNotifications.test.tsx — VAPID timeout y DELETE fallido sin limpiar local;
 - profileScreen.pushPreferences.test.tsx — secuencia segura y fallo de DELETE.
 No ejecutadas. El gate DEBT-API-01 sigue abierto hasta Vitest, typecheck, E2E y revisión de mutaciones server-side.
+
+
+### Addendum DEBT-OPS-01 — shutdown seguro
+
+Se redujo el claim batch por defecto a 1 y el camino de cancelación intenta convertir el job actual a `failed` con outcome desconocido, sin requeue. Test de cancelación escrito/no ejecutado. Quedan leases/heartbeat/fencing, stale-running triage, retry por handler, dead-letter y pruebas Postgres con crash/restart. El estado permanece PARCIAL; no cerrar la deuda.
