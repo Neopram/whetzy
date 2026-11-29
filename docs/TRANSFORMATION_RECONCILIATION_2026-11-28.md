@@ -1516,3 +1516,6 @@ Se añade `parameter_version`, `provenance`, `calibration_sample_size`, `calibra
 La derivación `bkt-content-prior-v1` ahora guarda el ID y formato de cada pregunta activa de práctica, número de opciones, discriminación, guess/slip derivados, sumas, límites y fórmula aplicada. El orden de entradas queda estable por `question_id`. `load_registry()` advierte si encuentra una fila `source=calibrated` sin versión, provenance, tamaño de muestra, número de usuarios y fecha verificados.
 
 **Límite:** no existe todavía un pipeline de calibración/promoción que escriba evidencia `bkt-calibrated-v1`. La evaluación offline (Brier/ECE/AUC) no equivale a ajustar parámetros. Las filas antiguas con `source=calibrated` siguen cargándose por compatibilidad, pero quedan explícitamente no verificadas. No se declaran parámetros calibrados en producción. Tests y migración escritos, pendientes de ejecución.
+
+
+**CI posterior a BKT provenance — run `46253263996` sobre HEAD `c546afde`:** REST confirma los cuatro jobs con `runner_id=0` y `steps=[]`; ninguno ejecutó checkout, instalación ni pruebas. No se contabiliza como PASS ni como fallo funcional. El grafo de migraciones ahora añade `20261130_test_out_engine_ledger` y `20261130_bkt_parameter_provenance` después de `20261130_engine_transition_snapshots`. La cadena sigue sin ejecutarse en SQLite/PostgreSQL desde esta sesión.
