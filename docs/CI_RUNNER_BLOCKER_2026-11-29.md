@@ -208,3 +208,11 @@ El run automático `46266477358` está asociado al HEAD `834e00e6e681235d7571038
 El workflow en el HEAD inspeccionado declara `runs-on: ubuntu-latest` para los cuatro jobs y contiene steps explícitos. No usa un selector `self-hosted` que pueda corregirse en el YAML de la PR. No se ha demostrado una causa raíz de servicio, cuota, facturación, permisos o política; no atribuirla sin evidencia de Settings/Actions o del resumen de GitHub.
 
 **Decisión:** no lanzar retries idénticos, no usar commits vacíos, no fusionar, no desplegar y no aplicar migraciones. PR #489 permanece OPEN/DRAFT. Se necesita que el Owner compruebe Settings → Actions → General y Billing and licensing → Actions, o autorice un runner aislado alternativo. Toda ejecución futura debe conservar los logs y asociarse al SHA exacto.
+
+## Revalidación final — run 46269858022 / HEAD `de0b26bb75008c423495117bd796250be774dd73` (2026-11-29)
+
+El run automático `46269858022` corresponde al HEAD indicado de la PR #489. Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) finalizaron `failure` y la API devuelve `steps=null` en todos. No hay evidencia de checkout, instalación, migraciones, lint, typecheck, Pytest, Vitest, build ni E2E.
+
+El workflow en el SHA inspeccionado declara `ubuntu-latest` y contiene steps explícitos; el problema continúa antes de la ejecución visible. La causa raíz (servicio, cuota, facturación, permisos, política u otra condición externa) no está demostrada. No lanzar retries idénticos ni cambiar el selector del runner sin evidencia.
+
+**Estado:** BLOCKED — sin steps. PR #489 permanece Draft. No merge, deploy, aplicación de migraciones ni aceptación de release.
