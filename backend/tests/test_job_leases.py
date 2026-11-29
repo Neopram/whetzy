@@ -205,3 +205,93 @@ async def test_lost_lease_cancels_handler_and_surfaces_unknown_outcome(monkeypat
     assert handler_started.is_set()
     assert handler_cancelled.is_set()
     assert heartbeat_session.rollback.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_claim_assigns_uuid_heartbeat_and_initial_lease(monkeypatch) -> None:
+    from app.services.job_worker import JOB_LEASE_SECONDS, claim_pending_jobs
+
+    job = Job(
+        id=1205,
+        user_id=uuid4(),
+        job_type="claim_test",
+        status="queued",
+        payload={},
+    )
+
+    class _Rows:
+        def all(self):
+            return [job]
+
+    db = SimpleNamespace(
+        scalars=AsyncMock(return_value=_Rows()),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+
+    before = datetime.utcnow()
+    claimed = await claim_pending_jobs(db, max_jobs=1)
+    after = datetime.utcnow()
+
+    assert claimed == [job]
+    assert job.status == "running"
+    assert job.claim_token is not None
+    assert job.heartbeat_at is not None
+    assert before <= job.heartbeat_at <= after
+    assert job.lease_expires_at is not None
+    assert timedelta(seconds=JOB_LEASE_SECONDS - 1) <= job.lease_expires_at - job.heartbeat_at
+    assert db.commit.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_heartbeat_timeout_cancels_handler_and_fences_worker(monkeypatch) -> None:
+    monkeypatch.setattr(job_worker, "JOB_HEARTBEAT_SECONDS", 0.001)
+    monkeypatch.setattr(job_worker, "JOB_HEARTBEAT_TIMEOUT_SECONDS", 0.01)
+    claim_token = uuid4()
+    handler_started = asyncio.Event()
+    handler_cancelled = asyncio.Event()
+    job = Job(
+        id=1206,
+        user_id=uuid4(),
+        job_type="heartbeat_timeout_test",
+        status="running",
+        payload={},
+        claim_token=claim_token,
+        lease_expires_at=datetime.utcnow() + timedelta(minutes=2),
+    )
+
+    async def handler(_job, _db):
+        handler_started.set()
+        try:
+            await asyncio.Event().wait()
+        except asyncio.CancelledError:
+            handler_cancelled.set()
+            raise
+
+    async def stalled_execute(_statement):
+        await asyncio.sleep(1)
+        return SimpleNamespace(rowcount=1)
+
+    heartbeat_session = SimpleNamespace(
+        execute=AsyncMock(side_effect=stalled_execute),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+    job_worker._JOB_HANDLERS["heartbeat_timeout_test"] = handler
+    try:
+        with pytest.raises(job_worker.JobLeaseLostError):
+            await asyncio.wait_for(
+                job_worker._execute_job_with_lease(
+                    job,
+                    db=None,  # type: ignore[arg-type]
+                    db_factory=_factory(heartbeat_session),
+                    claim_token=claim_token,
+                ),
+                timeout=1,
+            )
+    finally:
+        job_worker._JOB_HANDLERS.pop("heartbeat_timeout_test", None)
+
+    assert handler_started.is_set()
+    assert handler_cancelled.is_set()
+    assert heartbeat_session.commit.await_count == 0
