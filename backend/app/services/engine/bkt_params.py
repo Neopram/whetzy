@@ -102,10 +102,13 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             count = population.get("question_count")
             guess_sum = population.get("guess_sum")
             slip_sum = population.get("slip_sum")
+            source_items = population.get("items")
             floor = derivation.get("p_g_floor")
             bounds = derivation.get("p_s_bounds")
             if (
                 isinstance(count, int) and not isinstance(count, bool) and count >= 0
+                and isinstance(source_items, list) and len(source_items) == count
+                and population.get("source") == "active_practice_questions"
                 and _same_parameter(guess_sum, guess_sum)
                 and _same_parameter(slip_sum, slip_sum)
                 and _same_parameter(floor, floor)
