@@ -39,6 +39,10 @@ def revision_views(question: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "type": "mcq",
         "difficulty_tier": "medium",
         "expected_time_ms": 15000,
+        "discrimination": 1.0,
+        "guessing": 0.2,
+        "explanation_es": "",
+        "explanation_en": "",
         "pool": "practica",
     }
     # is_active is intentionally not defaulted: content_loader currently does
