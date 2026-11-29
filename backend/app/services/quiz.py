@@ -1239,6 +1239,7 @@ async def apply_exam_evidence(
     *,
     response_time_ms: int,
     frozen: dict[str, Any] | None = None,
+    transition_out: dict[str, Any] | None = None,
 ) -> float:
     """Feeds one exam answer to the engine exactly as a quiz answer is fed (17.2).
 
@@ -1302,5 +1303,6 @@ async def apply_exam_evidence(
     _apply_engines(
         state, question_for_engine, correct, response_time_ms,
         question_for_engine.expected_time_ms, _now(), source="test_out",
+        transition_out=transition_out,
     )
     return state.p_known
