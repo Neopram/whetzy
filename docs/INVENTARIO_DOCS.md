@@ -21,11 +21,11 @@ Reconciliado el 2026-11-29 sobre la rama de integración `feat/whetzy-clean-tran
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 101 |
+| referencia-viva | 102 |
 | histórico | 95 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **268** |
+| **Total** | **269** |
 
 ## Raíz del repo y otras carpetas
 
@@ -358,3 +358,10 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 - Los documentos marcados [sin verificar] en la tabla (API, ARCHITECTURE, RUNBOOK, RELEASE, specs de las
   series 22 y 24) no se han contrastado frase a frase con el código en esta sesión.
 
+
+
+## Nuevo plan integral de producto — 2026-11-29
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md` | referencia-viva | plan estratégico integral para elevar Whetzy: pedagogía, experiencia, datos, gamificación, IDE, negocio, seguridad, legal, accesibilidad y 12 oleadas; el estado de ejecución sigue en el ledger | mantener sincronizado con auditoría y series; no usarlo como fuente de estados ni como aceptación de release | 2026-11-29 |
