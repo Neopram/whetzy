@@ -367,3 +367,42 @@ def test_cat_selection_replays_equidistant_basic_and_advanced_fallback() -> None
         "ability_estimate_before": 0.0,
     }
     assert verify_cat_selection(decision)["replay_status"] == "verified"
+
+
+def test_cat_fisher_replay_preserves_stable_first_candidate_tie_break() -> None:
+    available = [
+        {"item_id": item_id, "band": "advanced", "module_id": "m1",
+         "difficulty": 0.0, "discrimination": 1.0, "guessing": 0.25, "skill_ids": []}
+        for item_id in ("q-a", "q-b")
+    ]
+    from app.services.engine.placement import IRTItem, PlacementEngine
+
+    items = [
+        IRTItem(
+            item_id=row["item_id"], difficulty=row["difficulty"],
+            discrimination=row["discrimination"], guessing=row["guessing"],
+        )
+        for row in available
+    ]
+    score = PlacementEngine(items=items, **CONFIG).fisher_information(0.0, items[0])
+    decision = {
+        "version": "cat-selection-v1", "rng_algorithm": "sha256-rejection-v1",
+        "step": 16, "engine_config": dict(CONFIG),
+        "policy": "fisher-information", "requested_band": "advanced",
+        "available": available, "available_band_counts": {"advanced": 2},
+        "module_usage": {"m1": 15},
+        "administered_ids": [f"q-{i:02d}" for i in range(1, 16)],
+        "frontier_evidence": [
+            {"question_id": f"q-{i:02d}", "band": "advanced", "correct": True}
+            for i in range(1, 16)
+        ],
+        "ability_estimate_before": 0.0,
+        "candidate_scores": [
+            {"item_id": "q-a", "fisher_information": score},
+            {"item_id": "q-b", "fisher_information": score},
+        ],
+        "selected_item_id": "q-a",
+    }
+    assert verify_cat_selection(decision)["replay_status"] == "verified"
+    decision["selected_item_id"] = "q-b"
+    assert verify_cat_selection(decision)["replay_status"] == "mismatch"
