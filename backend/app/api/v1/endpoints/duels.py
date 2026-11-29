@@ -459,8 +459,10 @@ async def answer_duel(
 
     # 42.9: un duelo mueve el dominio, pero no lo lleva a «dominada» ni cuenta
     # para la puerta de evidencia (ADR-63 §3-4).
+    transition_snapshot: dict[str, Any] = {}
     await apply_evidence(
-        db, current_user.id, question, correct, payload.response_time_ms, source="duel"
+        db, current_user.id, question, correct, payload.response_time_ms,
+        source="duel", now=_now(), transition_out=transition_snapshot,
     )
 
     now = _now()
@@ -470,6 +472,9 @@ async def answer_duel(
         "response_time_ms": payload.response_time_ms,
         "correct": correct,
         "answered_at": now.isoformat(),
+        # Duels have no Response row; keep the exact engine transition beside
+        # the answer in the duel JSON event log rather than dropping provenance.
+        "engine_transition_snapshot": transition_snapshot,
     })
 
     if is_challenger:
