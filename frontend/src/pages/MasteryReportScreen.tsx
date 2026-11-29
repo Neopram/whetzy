@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { masteryReports, type MasteryReport } from '../services/api';
+import { ApiError, masteryReports, type MasteryReport } from '../services/api';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MasteryReportScreen.module.css';
 import { GameIcon, TrackIcon } from '../components/common/AppIcon';
@@ -16,13 +16,14 @@ import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
-type State = { status: 'loading' } | { status: 'found'; report: MasteryReport } | { status: 'missing' };
+type State = { status: 'loading' } | { status: 'found'; report: MasteryReport } | { status: 'missing' } | { status: 'unavailable' };
 
 const pct = (x: number) => Math.round(x * 100);
 
 export function MasteryReportScreen({ code }: { code: string }) {
   const { t, i18n } = useTranslation();
   const [state, setState] = useState<State>({ status: 'loading' });
+  const [retryCount, setRetryCount] = useState(0);
   const es = i18n.language.startsWith('es');
 
   useEffect(() => {
@@ -30,14 +31,36 @@ export function MasteryReportScreen({ code }: { code: string }) {
     masteryReports
       .get(code)
       .then((report) => { if (!cancelled) setState({ status: 'found', report }); })
-      // Cualquier fallo se lee como «no existe», igual que el certificado:
-      // distinguir 404 de 500 le diría a quien prueba códigos cuáles existen.
-      .catch(() => { if (!cancelled) setState({ status: 'missing' }); });
+      // Keep anti-enumeration for 404. Operational failures are not evidence
+      // that the report is absent, so surface a neutral temporary-unavailable
+      // state without disclosing whether a code exists.
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setState(error instanceof ApiError && error.status === 404
+            ? { status: 'missing' }
+            : { status: 'unavailable' });
+        }
+      });
     return () => { cancelled = true; };
-  }, [code]);
+  }, [code, retryCount]);
 
   if (state.status === 'loading') {
     return <div className={styles.screen}><Loading label={t('loading')} shape="card" /></div>;
+  }
+  if (state.status === 'unavailable') {
+    return (
+      <div className={styles.screen}>
+        <div className={styles.emptyState}>
+          <DecorPiece name="candado_medalla" size={120} />
+          <h1 className={styles.title}>{t('report.title')}</h1>
+          <p className={styles.muted} role="alert">{t('report.temporarilyUnavailable')}</p>
+          <Button type="button" variant="ghost" onClick={() => {
+            setState({ status: 'loading' });
+            setRetryCount((count) => count + 1);
+          }}>{t('report.retry')}</Button>
+        </div>
+      </div>
+    );
   }
   if (state.status === 'missing') {
     return (
