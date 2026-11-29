@@ -245,6 +245,13 @@ def test_transition_marks_only_explicit_unassisted_practice_as_calibration_eligi
         (("captured_at",), "2026-11-29T12:00:00", "snapshot datetime must include a timezone"),
         (("fsrs", "same_day_cap_applied"), "false", "same_day_cap_applied must be a boolean"),
         (("fsrs", "grade_effective"), True, "grade_effective must be an integer from 1 to 4"),
+        (("bkt", "p_known_before"), "0.5", "BKT p_known_before must be a finite number"),
+        (("bkt", "attempts_before"), True, "BKT attempts_before must be an integer"),
+        (("elo", "user", "rating_before"), "1500", "Elo user rating_before must be a finite number"),
+        (("fsrs", "before", "reps"), True, "FSRS pre-state reps must be an integer"),
+        (("fsrs", "before", "stability"), "10", "FSRS pre-state stability must be a finite number"),
+        (("fsrs", "desired_retention"), "0.9", "FSRS desired_retention must be a finite number"),
+        (("fsrs", "maximum_interval"), True, "FSRS maximum_interval must be an integer"),
     ],
 )
 def test_transition_replay_rejects_malformed_core_json_types(path, value, message):
@@ -260,10 +267,10 @@ def test_transition_replay_rejects_malformed_core_json_types(path, value, messag
         source="practice",
         transition_out=transition,
     )
-    if len(path) == 1:
-        transition[path[0]] = value
-    else:
-        transition[path[0]][path[1]] = value
+    target = transition
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
 
     with pytest.raises(TransitionReplayError, match=message):
         replay_engine_transition(transition)
