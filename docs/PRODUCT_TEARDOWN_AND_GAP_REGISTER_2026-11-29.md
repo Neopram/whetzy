@@ -812,3 +812,68 @@ El árbol contiene además 103 componentes React TSX; 80 tienen un `.module.css`
 - No se ha renderizado cada ruta ni ejecutado Playwright/Vitest/Pytest/pentest; no hay runner asignado y el entorno local no se ha usado en este corte.
 
 La conclusión y el plan de las secciones 10–22 son una auditoría profunda de producto y código con evidencia estática, no una certificación exhaustiva de todas las líneas ni una aceptación de release.
+
+
+---
+
+## 24. Ampliación estratégica y corrección del snapshot vivo — 2026-11-29
+
+### 24.1 Snapshot vivo corregido
+
+La sección 23 conserva el corte anterior 603778a…. Después de ese corte, GitHub muestra un HEAD posterior. Para evitar que el informe histórico se interprete como estado actual, el corte vigente al añadir esta sección queda corregido así:
+
+| Dato | Valor consultado |
+|---|---|
+| PR | #489 |
+| Estado | abierta, draft, no fusionada |
+| Rama | feat/whetzy-clean-transform-2026-11-28 |
+| HEAD | 8916acd102f73ad62ccc844940f724eed7de9f38 |
+| Base/master | ea3e11b59f472bb0e8842dd56ab1f740af5a4855 |
+| Divergencia | 231 commits delante, 0 detrás |
+| Archivos del diff | 182 |
+| Adiciones / eliminaciones | +14.976 / −1.474 |
+| Último run inspeccionado para el HEAD | 46218283116 |
+| Jobs | backend, frontend, e2e, android |
+| Resultado | los cuatro terminaron failure antes de ejecutar steps; el campo steps no trae pasos ejecutados |
+
+La evidencia confirma una interrupción de infraestructura/runner anterior a las suites. No demuestra que el código pase ni que falle. No se repite un retry idéntico sin diagnóstico. master y producción permanecen fuera del alcance.
+
+### 24.2 Nuevo plan integral de transformación
+
+Se creó docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md. Es la especificación estratégica completa de 12 oleadas y amplía este informe con:
+- experiencia de usuario de principio a fin;
+- modelo de enseñanza centrado en explicación, ejemplos y transferencia;
+- pasaporte de procedencia por pregunta, lección, ejemplo, imagen y dataset;
+- Whetzy Atlas, misiones adaptativas, gremios voluntarios y recompensas no destructivas;
+- tutor contextual por disciplina y runtime;
+- evolución browser-first del playground;
+- planes, billing, créditos, marketplace y operación;
+- seguridad, observabilidad, privacidad, derechos, accesibilidad y soporte;
+- análisis por las 38 entradas de página;
+- definición de DONE, rúbrica 10/10 y gates de release.
+
+El documento no crea una fuente paralela de estado: las filas, los IDs y la evidencia continúan en docs/AUTONOMOUS_STATE.md. No se asignaron identificadores nuevos ni se cambió el estado de ninguna serie. La transformación estratégica no marca trabajo como implementado.
+
+### 24.3 Investigación externa añadida
+
+La revisión de competidores se actualizó con páginas oficiales consultadas el 2026-11-29:
+- Boot.dev documenta escritura de código, debugging, entrevistas, práctica personalizada y spaced repetition.
+- DataCamp muestra proyectos completos, portfolios y certificaciones basadas en competencias.
+- Exercism documenta análisis automatizado y mentoría humana.
+- Brilliant describe Koji como tutor contextual que guía sin entregar directamente la respuesta.
+- Khan Academy muestra un dashboard con mastery, misiones y learning queue.
+- Duolingo permite optar por no participar en determinadas funciones sociales.
+
+La conclusión no es copiar un competidor: Whetzy debe combinar clase técnica profunda, proyecto verificable, evidencia de dominio y adaptación explicable.
+
+### 24.4 Actualización normativa sobre regulación
+
+El plan usa el calendario del AI Act consultado el 2026-11-29: la mayor parte del Reglamento aplica desde el 2026-08-02; las disposiciones para sistemas de alto riesgo de Annex III tienen la fecha revisada del 2027-12-02. El uso educativo debe clasificarse por finalidad prevista; no todo tutor IA es automáticamente alto riesgo.
+
+La European Accessibility Act contempla servicios de e-commerce y determinadas categorías; la Directiva contiene una exención para microempresas que prestan servicios. La aplicabilidad de Whetzy depende de entidad, tamaño, servicio, canal y transposición nacional. Se establece WCAG 2.2 AA como objetivo de calidad, sin presentarlo como sustituto de una evaluación legal.
+
+La excepción al desistimiento de contenido digital requiere revisar conjuntamente consentimiento expreso previo, reconocimiento de pérdida del derecho y confirmación durable. La redacción actual debe revisarse por profesional.
+
+### 24.5 Alcance y honestidad
+
+Esta actualización es documental y de investigación. No se renderizaron las 38 páginas, no se ejecutaron tests, no se hizo pentest, no se validó todo el contenido y no hubo revisión jurídica profesional. El plan transforma esos huecos en requisitos y criterios de aceptación; no los convierte en resultados ya obtenidos.
