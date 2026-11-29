@@ -170,6 +170,14 @@ class PushPreferencesRequest(BaseModel):
     streak_enabled: bool
 
 
+@router.get("/preferences", status_code=status.HTTP_200_OK)
+async def read_preferences(
+    user: User = Depends(get_current_user),
+) -> dict[str, bool]:
+    """Return the persisted streak-reminder preference for the current user."""
+    return {"push_streak_enabled": bool(user.push_streak_enabled)}
+
+
 @router.patch("/preferences", status_code=status.HTTP_200_OK)
 async def update_preferences(
     body: PushPreferencesRequest,
