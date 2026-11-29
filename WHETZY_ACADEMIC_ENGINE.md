@@ -360,3 +360,10 @@ The test-out engine ledger is stored in a dedicated private `MockExamAttempt.eng
 
 
 The shared engine snapshot now explicitly freezes `bkt.p_guess_override`, required to replay MCQ guessing likelihood exactly. This was discovered while wiring the test-out replay regression and corrected in the capture path. CI run `46252802340` on HEAD `0ba79373` had all four jobs at `runner_id=0` with empty steps; no tests ran.
+
+
+## BKT parameter provenance and calibration boundary
+
+`SkillBKTParams` now stores `parameter_version`, `provenance`, calibration sample size, calibration user count, and calibration timestamp. The `bkt-content-prior-v1` derivation records every active practice item ID and its format/options/discrimination inputs, derived guess/slip values, stable ordering, aggregate values, and formula constants. Migration `20261130_bkt_parameter_provenance` labels pre-existing rows `legacy_unverified` and deliberately does not fabricate sample counts or calibration timestamps.
+
+No production calibration/promotion pipeline is implemented yet. Offline Brier/ECE/AUC evaluation is not parameter fitting. Rows carrying `source=calibrated` without `bkt-calibrated-v1` plus provenance/sample/user/timestamp evidence are logged as legacy/unverified, while remaining loadable for compatibility. Do not describe them as verified calibration.
