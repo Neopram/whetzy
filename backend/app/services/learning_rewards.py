@@ -122,7 +122,14 @@ async def _skipped_skills(db: AsyncSession, user_id: uuid.UUID) -> list[str]:
             )
         )
     ).all()
-    modules = {a.module_id for a in attempts if a.module_id and (a.report or {}).get("passed") is True}
+    modules = {
+        a.module_id
+        for a in attempts
+        if a.module_id
+        and (a.report or {}).get("passed") is True
+        and (a.report or {}).get("evidence_eligible") is True
+        and (a.report or {}).get("snapshot_status") == "frozen_v1"
+    }
     if not modules:
         return []
     rows = await db.execute(
