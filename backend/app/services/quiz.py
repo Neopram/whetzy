@@ -977,7 +977,7 @@ async def submit_answer(
     # respondida sin lección vista (§7 de 43.5, 2026-10-17).
     if not quota_reached and pool != "needs_lesson":
         next_skill_id, strategy = await _select_skill(db, user, candidate_skill_ids)
-        next_skill_id = next_skill_id or question.skill_id
+        next_skill_id = next_skill_id or evidence["skill_id"]
         served = set(
             (await db.execute(select(Response.question_id).where(Response.session_id == session.id)))
             .scalars()
