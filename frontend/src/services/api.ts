@@ -66,26 +66,58 @@ function timeoutForPath(path: string): number {
   return DEFAULT_API_TIMEOUT_MS;
 }
 
+function isAbortError(error: unknown): boolean {
+  return (
+    error instanceof Error && error.name === 'AbortError'
+  ) || (
+    typeof error === 'object' &&
+    error !== null &&
+    'name' in error &&
+    (error as { name?: unknown }).name === 'AbortError'
+  );
+}
+
+function createAbortError(reason?: unknown): Error {
+  if (reason instanceof Error) return reason;
+  return new DOMException('The operation was aborted by the caller.', 'AbortError');
+}
+
 async function withRequestTimeout<T>(
   operation: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
   externalSignal?: AbortSignal | null,
 ): Promise<T> {
+  if (externalSignal?.aborted) throw createAbortError(externalSignal.reason);
+
   const controller = new AbortController();
   let timedOut = false;
-  const abortFromCaller = () => controller.abort(externalSignal?.reason);
+  let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+  let rejectTimeout: ((reason: unknown) => void) | undefined;
+  let rejectCallerAbort: ((reason: unknown) => void) | undefined;
 
-  if (externalSignal?.aborted) abortFromCaller();
-  else externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+  const timeoutPromise = new Promise<never>((_resolve, reject) => {
+    rejectTimeout = reject;
+  });
+  const callerAbortPromise = new Promise<never>((_resolve, reject) => {
+    rejectCallerAbort = reject;
+  });
+  const abortFromCaller = () => {
+    controller.abort(externalSignal?.reason);
+    rejectCallerAbort?.(createAbortError(externalSignal?.reason));
+  };
 
-  const timer = setTimeout(() => {
+  externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+  timeoutHandle = setTimeout(() => {
     timedOut = true;
     controller.abort();
+    rejectTimeout?.(new Error('request_deadline_exceeded'));
   }, timeoutMs);
 
   try {
-    // The operation includes response-body parsing, not just receipt of headers.
-    return await operation(controller.signal);
+    // Race the deadline as well as aborting fetch. This bounds callers even if
+    // a mocked/custom transport or a body reader fails to observe AbortSignal.
+    const operationPromise = Promise.resolve().then(() => operation(controller.signal));
+    return await Promise.race([operationPromise, timeoutPromise, callerAbortPromise]);
   } catch (error) {
     if (timedOut) {
       throw new ApiError(
@@ -96,7 +128,7 @@ async function withRequestTimeout<T>(
     }
     throw error;
   } finally {
-    clearTimeout(timer);
+    if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
     externalSignal?.removeEventListener('abort', abortFromCaller);
   }
 }
