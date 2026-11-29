@@ -249,29 +249,41 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         {"rating_before", "rating_after", "interactions_before", "interactions_after", "k_init", "k_stable", "k_decay_n", "k_effective"},
         "Elo item state",
     )
+    for label, entity in (("Elo user", user_data), ("Elo item", item_data)):
+        for field in ("rating_before", "rating_after"):
+            _finite_number(entity[field], f"{label} {field}")
+        for field in ("k_init", "k_stable", "k_effective"):
+            _finite_number(entity[field], f"{label} {field}", minimum=0.0)
+        _integer(entity["interactions_before"], f"{label} interactions_before")
+        _integer(entity["k_decay_n"], f"{label} k_decay_n", minimum=1)
+    _integer(item_data["interactions_after"], "Elo item interactions_after")
     user_entity = EloEntity(
-        rating=float(user_data["rating_before"]),
-        interactions=int(user_data["interactions_before"]),
-        k_init=float(user_data["k_init"]),
-        k_stable=float(user_data["k_stable"]),
-        k_decay_n=int(user_data["k_decay_n"]),
+        rating=user_data["rating_before"],
+        interactions=user_data["interactions_before"],
+        k_init=user_data["k_init"],
+        k_stable=user_data["k_stable"],
+        k_decay_n=user_data["k_decay_n"],
     )
     item_entity = EloEntity(
-        rating=float(item_data["rating_before"]),
-        interactions=int(item_data["interactions_before"]),
-        k_init=float(item_data["k_init"]),
-        k_stable=float(item_data["k_stable"]),
-        k_decay_n=int(item_data["k_decay_n"]),
+        rating=item_data["rating_before"],
+        interactions=item_data["interactions_before"],
+        k_init=item_data["k_init"],
+        k_stable=item_data["k_stable"],
+        k_decay_n=item_data["k_decay_n"],
     )
-    scale = float(elo_data["scale"])
-    rating_min = float(elo_data["rating_min"])
-    rating_max = float(elo_data["rating_max"])
+    scale = _finite_number(elo_data["scale"], "Elo scale", minimum=1e-12)
+    rating_min = _finite_number(elo_data["rating_min"], "Elo rating_min")
+    rating_max = _finite_number(elo_data["rating_max"], "Elo rating_max")
     if not math.isfinite(scale) or scale <= 0 or not (
         math.isfinite(rating_min) and math.isfinite(rating_max) and rating_min < rating_max
     ):
         raise TransitionReplayError("invalid frozen Elo scale or rating bounds")
     expected_probability = 1.0 / (
         1.0 + math.pow(10, (item_entity.rating - user_entity.rating) / scale)
+    )
+    recorded_probability = _finite_number(
+        elo_data["expected_probability"], "Elo expected_probability",
+        minimum=0.0, maximum=1.0,
     )
     delta = (1.0 if correct else 0.0) - expected_probability
     user_entity.rating = max(
@@ -390,7 +402,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
             + int(source == "practice")
             == int(bkt_data["practice_attempts_after"])
         ),
-        "elo_expected_probability": _close(expected_probability, elo_data["expected_probability"]),
+        "elo_expected_probability": _close(expected_probability, recorded_probability),
         "elo_dynamic_user_k": _close(user_data["k_effective"], _expected_k(user_data)),
         "elo_dynamic_item_k": _close(item_data["k_effective"], _expected_k(item_data)),
         "elo_user_interactions": user_entity.interactions == int(user_data["interactions_before"]) + 1,
