@@ -14,6 +14,8 @@ import importlib.util
 from pathlib import Path
 
 import sqlalchemy as sa
+
+from app.models.bkt import SkillBKTParams
 from alembic.operations import Operations
 from alembic.runtime.migration import MigrationContext
 
