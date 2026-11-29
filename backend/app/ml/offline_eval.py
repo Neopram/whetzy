@@ -1,9 +1,10 @@
 """Evaluación del motor fuera de línea (51.5): lo que creía frente a lo que pasó.
 
 Toma pares (probabilidad de acierto que daba el motor antes de la respuesta,
-acierto real) y devuelve AUC, ECE y Brier. La misma función sirve para la
-traza del simulador (`engine_metrics`) y, el día que haya datos, para las
-filas de `responses` (`p_known_before` y `correct`, guardadas desde 32.0).
+acierto real) y devuelve AUC, ECE y Brier. La traza del simulador usa parámetros
+sintéticos explícitos. El camino histórico de `responses` es aproximado: la
+tabla no conserva los parámetros BKT efectivos ni el `p_guess` por pregunta
+que se usaron al responder, por lo que no representa exactamente producción.
 
 Una cifra con pocos datos no dice nada: `enough` solo es verdadero con
 `CALIBRATION_MIN_RESPONSES` respuestas de `CALIBRATION_MIN_USERS` alumnos
