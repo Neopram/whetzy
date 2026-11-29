@@ -675,3 +675,28 @@ La oleada deja la cola de PR reducida a un único integrador, pero no declara el
 - Último CI del HEAD anterior: último run observado `46183446411` (SHA `0eae92a3e30a39e195786f356de1e4ba3b55e6a9`), failure inmediato en los cuatro jobs, `steps=null`, sin runner asignado. No se ejecutó ninguna suite; no se declara PASS.
 - Track30 NO-GO por licencia CC BY-SA 4.0; requiere autorización o reescritura original.
 - No se fusionó master, no se desplegó producción, no se modificaron datos de alumnos ni WI.
+
+
+## 35. Regresión de carga de glosarios legacy — 2026-11-29
+
+La inspección directa de los 35 archivos de glosario encontró un caso que el resumen de cobertura no reflejaba: varios archivos con payload de lista no incluyen `track_id` en cada término. El cargador anterior solo heredaba `track_id` desde el sobre JSON de objeto; para listas dejaba el valor en `None` y omitía esas filas aunque el nombre del archivo identificara el track.
+
+### Corrección aplicada en #489
+
+- `backend/app/services/content_loader.py`: si el término no declara `track_id`, el loader usa primero el `track_id` del sobre y después el nombre canónico del archivo (`trackNN.json`). Un `track_id` explícito por término sigue teniendo prioridad.
+- `backend/tests/integration/test_content_loader.py`: nueva regresión para payload de lista sin `track_id` en el término; exige que `trackX.json` cargue el término dentro de `trackX`.
+- El loader sigue generando un ID estable por posición para términos legacy que no tienen `id`.
+
+### Recuento estructural independiente de los JSON del HEAD inspeccionado
+
+- 35 tracks y 963 skills declaradas en `tracks.json`.
+- 1.555 términos de glosario; 1.068 con `skill_id` y 487 términos transversales sin asociación.
+- 963/963 skills cubiertas por al menos un término; 0 referencias a skills inexistentes y 0 asociaciones cruzadas entre tracks.
+- El recuento previo de 1.554/1.067 estaba desactualizado por una entrada añadida a track30. Track30 contiene ahora 33 términos, con 33 asociaciones de término y 32 skills únicas; una skill tiene más de un término relacionado.
+- La validación de mappings se hizo contra el manifiesto actual, track por track. Es una comprobación estructural de los archivos, no una ejecución del loader ni una aprobación editorial/licencias.
+
+### CI y límites
+
+El commit de la regresión generó el run `46214752484` para SHA `956f28bc477a35466547a562ffae63977f6ec800`. Los cuatro jobs (backend, frontend, e2e y Android) terminaron en failure en unos segundos, con `steps=null` y sin evidencia de runner. No se ejecutó la prueba nueva ni ninguna suite. No se declara PASS.
+
+Siguiente gate: ejecutar la prueba nueva y `TestRealCorpus` en un runner funcional; después correr cadena Alembic upgrade/downgrade/re-upgrade, suite backend, typecheck/tests/build frontend, E2E y compilación Android. Track30 permanece NO-GO por licencia hasta completar la reescritura o acreditar autorización compatible. No se toca master, producción, datos de alumnos ni WI.
