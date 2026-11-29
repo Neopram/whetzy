@@ -1436,7 +1436,7 @@ Segundo bloque funcional incorporado sobre la misma rama:
 - La migración 20261130_session_delivery_snapshots añade current_question_snapshot, question_snapshot y result_snapshot, y cambia la FK responses.question_id de CASCADE a RESTRICT. Con historial de respuesta, borrar físicamente la pregunta falla; el loader mantiene retirada lógica. La purga de cuenta borra respuestas antes de sesiones.
 - Pruebas añadidas para mutación de clave/skill en quiz y placement, replay completo por event_id, rechazo de sesión legacy, bloqueo de borrado físico, y export/purga de los snapshots.
 
-**Privacidad y evidencia:** build_export incluye las nuevas columnas mapeadas de StudySession/Response; _purge_user elimina Response y StudySession explícitamente. Se ampliaron las regresiones de exportación y purga para los tres tipos de snapshot (timed exam, quiz, placement). No se afirma ejecución.
+**Privacidad y evidencia:** build_export incluye las nuevas columnas mapeadas de StudySession/Response; _purge_user elimina Response y StudySession explícitamente. Se ampliaron las regresiones de exportación y purga para los tres tipos de snapshot (timed exam, quiz, placement). EXPORT_VERSION pasa a 3 para reflejar los nuevos campos exportados. Quiz/Placement serializan respuestas concurrentes mediante lock de StudySession en PostgreSQL. No se afirma ejecución.
 
 **Verificación:** todos los cambios están en la rama del PR #489. GitHub Actions continúa devolviendo runner_id=0 y steps=0 para backend/frontend/android/e2e; los tests no se han ejecutado. La migración nueva sigue sin aplicarse en una base. El grafo completo de las 84 migraciones y alembic_version desplegado siguen sin verificarse; la nueva cadena extiende el padre reciente observado.
 
