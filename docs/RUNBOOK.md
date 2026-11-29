@@ -710,7 +710,7 @@ El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina c
 - A successful promotion writes the fitted p_l0/p_t while preserving content-derived p_g/p_s and explicit-unknown parameters, plus a SHA-256 sample digest and validation report. No production calibration is claimed until eligible real data exists and the command has been reviewed.
 
 
-## Estado vigente de migraciones — 2026-11-29
+## Snapshot histórico de migraciones — 2026-11-29 (superado por la reconciliación de PR #489)
 
 Última revisión añadida: `20261130_bkt_parameter_provenance` (89 archivos). La inspección estática de todos los encabezados revision/down_revision encontró una sola cadena, que termina en esa revisión. Se añadieron dos guardas: un test AST que detecta IDs duplicados, padres ausentes, ciclos y múltiples heads, y un test Alembic `ScriptDirectory.get_current_head()`. No se han ejecutado por el bloqueo de runners. El estado de `alembic_version` desplegado y las migraciones PostgreSQL siguen sin verificar.
 
@@ -743,3 +743,16 @@ La punta de la cadena en la rama #489 se actualizó después de las notas histó
 `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context`.
 
 El inventario documental de la rama contiene 91 revisiones. El test `backend/tests/test_alembic_revision_graph.py` ahora espera `20261130_admin_action_log_context` como head. Esta reconciliación corrige expectativas/documentación; **no significa que se haya ejecutado** `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`. Tampoco prueba el estado de PostgreSQL desplegado. No promover hasta verificar con base desechable y respaldo aprobado.
+
+
+## Estado fuente esperado de migraciones en PR #489 — corte actualizado 2026-11-29
+
+La cadena documentada en la rama contiene 91 revisiones y termina en 20261130_admin_action_log_context, después de 20261130_learning_assistance_events. El test estático del grafo y ScriptDirectory.get_current_head() espera esta revisión.
+
+Esto es metadato/código fuente de la rama, no evidencia del estado de una base: no se ha ejecutado Alembic heads, upgrade, downgrade ni re-upgrade en SQLite/PostgreSQL desde esta oleada. No se ha leído ni certificado la versión de Alembic desplegada. Ejecutar primero con base desechable y conservar el reporte; no aplicar a producción como parte de esta PR.
+
+## Timeouts del cliente y recuperación de operaciones inciertas
+
+El frontend limita requests a 30 s por defecto, 45 s para tutor y 60 s para exportación, también durante el parseo del body JSON. Si el cliente agota el tiempo tras enviar una mutación, el resultado se considera desconocido: actualizar/reconciliar antes de repetir. No interpretar un timeout como evento offline guardado. Para respuestas de Quiz se aplica esta regla; no se envía un segundo POST automáticamente.
+
+Los timeouts del cliente no sustituyen statement/query timeout de PostgreSQL, timeout de worker/job, límite del proveedor AI ni idempotencia server-side. Esos controles deben probarse por separado. Las pruebas del cliente están escritas y pendientes de ejecución.
