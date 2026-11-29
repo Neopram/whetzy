@@ -273,3 +273,106 @@ async def test_non_practice_items_do_not_change_bkt_prior(
 
     params = await refresh_skill_params(db_session, skill_id)
     assert params.p_g == pytest.approx(1 / 3)
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_recomputes_each_frozen_item_rate(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    assert _parameter_metadata(row)["status"] == "derived"
+
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"][0]["guess_rate"] = 0.99
+    row.provenance = corrupted
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_changed_discrimination_or_slip(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"][0]["discrimination"] = 2.0
+    assert _parameter_metadata(
+        SkillBKTParams(
+            skill_id=row.skill_id,
+            p_l0=row.p_l0,
+            p_t=row.p_t,
+            p_g=row.p_g,
+            p_s=row.p_s,
+            p_dk_known=row.p_dk_known,
+            p_dk_unknown=row.p_dk_unknown,
+            source=row.source,
+            parameter_version=row.parameter_version,
+            provenance=corrupted,
+        )
+    )["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_formula_mutation_and_unsorted_items(
+    db_session, content_seed
+) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    corrupted = deepcopy(row.provenance)
+    corrupted["derivation"]["guess_formula"] = "client supplied"
+    row.provenance = corrupted
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_empty_prior_is_not_cached_before_practice_content_is_activated(
+    db_session, content_seed
+) -> None:
+    model = BKTModel()
+    question = await db_session.get(Question, content_seed["question_id"])
+    assert question is not None
+    question.is_active = False
+    await db_session.flush()
+
+    skill_id = content_seed["skill_id"]
+    initial = await ensure_params(db_session, model, skill_id)
+    assert initial == SkillParams()
+    assert skill_id not in model.skill_params
+
+    question.is_active = True
+    await db_session.flush()
+    refreshed = await ensure_params(db_session, model, skill_id)
+    await db_session.commit()
+
+    assert skill_id in model.skill_params
+    assert refreshed.p_g == pytest.approx(1 / 3, abs=0.01)
