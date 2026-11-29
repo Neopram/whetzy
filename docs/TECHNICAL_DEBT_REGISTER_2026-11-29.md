@@ -146,3 +146,34 @@ La lectura del código de `job_worker.py` confirma que el worker ejecuta `recove
 - **Fixed:** the test-out endpoint computed private BKT/Elo/FSRS transition records but did not persist them to `MockExamAttempt.engine_transition_ledger`. The stray write had been placed in the unrelated mock-submit endpoint, where it referenced an undefined variable. The write now occurs in `submit_track_exam`; the existing integration test `test_passed_test_out_routes_frozen_evidence_to_original_skill_after_reassignment` verifies ledger length and deterministic replay for every item.
 
 - **Fixed:** ADR-98 hides the practice-bank size from Free, but the first UI pass also hid certification mock format (question count and duration). A shared `catalogMetaVisible` contract now preserves the certification exam format while keeping bank counts private; `TrackRead.total_questions` is correctly nullable, while `PlacementResult.total_questions` remains a numeric sitting count. A frontend regression covers Free certification vs. learning-track metadata.
+
+
+## 38. Revalidación de auditoría administrativa y worker — 2026-11-29
+
+### DEBT-PRIV-01 — registro de intentos fallidos
+
+Revisión directa de `backend/app/services/admin_log.py`, `backend/app/models/admin.py`, `backend/app/api/v1/endpoints/admin.py` y `backend/tests/test_admin_audit_coverage.py`:
+
+- `AdminActionLog` ya dispone de `result` (default `success`) y `request_id`; el request ID se obtiene del contexto validado de `RequestIDMiddleware` en el INSERT. No corresponde añadir columnas duplicadas.
+- `admin_log.record()` crea la fila en la sesión/transaction que proporciona el endpoint y no hace commit. Esto mantiene atomicidad entre mutación confirmada y su auditoría.
+- La cobertura AST comprueba que las rutas admin mutables llegan a `admin_log.record` o `AdminActionLog`, pero no demuestra auditoría de intentos que terminan en excepción antes del INSERT ni de transacciones revertidas.
+- No se añadió un `except` genérico que intente escribir el fallo en la misma sesión: tras rollback puede no haber actor/contexto fiable y esa fila volvería a perderse. Tampoco se abrió una segunda sesión sin resolver primero el contrato de identidad, clasificación de resultado, sanitización de error, correlación y aislamiento de commit.
+
+**Decisión:** conservar el comportamiento actual de atomicidad para acciones exitosas y mantener explícita la brecha de intentos fallidos. Para cerrarla hace falta un servicio de auditoría independiente con sesión/fábrica dedicada, actor autenticado resuelto antes de la acción, códigos de resultado allowlisted, payload/error estrictamente redactado, request_id validado y pruebas de rollback/commit-failure; la escritura de auditoría no debe convertir una acción fallida en exitosa ni ocultar la excepción original. Requiere revisión de privacidad y pruebas PostgreSQL. Estado: FOUNDER_DECISION / IMPLEMENTED_UNVERIFIED; no resuelto.
+
+### DEBT-OPS-01 — cola de trabajos
+
+Revisión directa de `backend/app/services/job_worker.py` y del arranque en `backend/app/main.py`:
+
+- El worker reclama un solo job con `FOR UPDATE SKIP LOCKED`, token UUID, lease de 120 s y heartbeat con sesión DB separada cada 30 s; los handlers tienen timeout positivo validado (900 s por defecto).
+- La expiración se registra como `failed/outcome_unknown`; no se reencola automáticamente un trabajo cuyo efecto externo pudo haberse producido. El fencing impide que un worker antiguo confirme el estado terminal tras perder ownership.
+- `send_email`, `export_csv`, `dkt_retrain`, `reactivation_check` y tipos desconocidos se rechazan explícitamente. No hay productor interno aprobado ni contrato durable para esos tipos; no deben activarse por quitar el fail-closed.
+- El loop se inicia en el lifespan de FastAPI. No se encontró evidencia de un productor autorizado para estas filas ni de una política completa de retry/DLQ/alertas.
+
+**Decisión:** mantener handlers no soportados deshabilitados y no habilitar retries, DLQ o productores por defecto. Antes de activar cualquier tipo: definir productor, esquema/versionado de payload, autorización, idempotency key, límites, reconciliación de side effects, política de retry/DLQ y alertas; ejecutar pruebas de caída/lease/fencing/concurrencia en PostgreSQL desechable. Estado: IMPLEMENTED_UNVERIFIED para lease/fencing/fail-closed; retry/DLQ/productores siguen pendientes.
+
+### Evidencia y límites de esta revalidación
+
+- Auditoría estática de los archivos anteriores; no se ejecutó pytest, PostgreSQL, CI ni pruebas de recuperación en runtime.
+- No se modificaron workers, handlers, productores, wallets, pagos ni integraciones externas.
+- No se declara resuelto DEBT-PRIV-01 ni DEBT-OPS-01. No se cambia el estado NO-GO de Track30.
