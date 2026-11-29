@@ -35,7 +35,7 @@ BASE = "/api/v1/placement"
 
 
 @pytest.mark.asyncio
-async def test_start_ok(client, user, auth_headers, content_seed):
+async def test_start_ok(client, user, auth_headers, content_seed, db_session):
     resp = await client.post(
         f"{BASE}/start",
         json={"track_id": content_seed["track_id"]},
@@ -54,6 +54,11 @@ async def test_start_ok(client, user, auth_headers, content_seed):
     assert "difficulty_tier" in q
     # correct_index must NOT be present in QuestionPublic (client-facing payload)
     assert "correct_index" not in q
+    pending_audit = await replay_placement_session(
+        db_session, uuid.UUID(data["session_id"])
+    )
+    assert pending_audit["replay_status"] == "partial_verified"
+    assert pending_audit["pending_selection"]["replay_status"] == "verified"
 
 
 @pytest.mark.asyncio
