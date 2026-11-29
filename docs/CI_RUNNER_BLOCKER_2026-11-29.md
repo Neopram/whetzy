@@ -245,3 +245,14 @@ Consulta de job steps y logs:
 - `fetch_workflow_job_logs` devuelve HTTP 404 `BlobNotFound` para los cuatro.
 - No hay checkout ni comando verificable, por lo que este run no demuestra que tests o build fallen. La causa de la no creación/retención del blob de logs no queda expuesta por la API disponible. Escalar al Owner: revisar Actions settings/billing/runner availability y confirmar que GitHub-hosted runners estén habilitados; no cambiar el selector de runner a ciegas.
 - No repetir el mismo retry sin cambio de disponibilidad/causa; no modificar el código para maquillar el estado.
+
+
+## Revalidación 2026-11-29 — run 46279569776 / HEAD 609b567f
+
+El run automático `46279569776` está asociado al HEAD `609b567f8070ba70d94eb4a02cd304fca92ce8b8` de la PR #489. Los cuatro jobs —backend, frontend, Android y E2E— terminaron en failure en aproximadamente 1–2 segundos. La consulta directa devuelve `runner_id=0`, `runner_name` vacío, `steps=[]` y sin logs para los cuatro.
+
+No hubo checkout, instalación, migración, lint, typecheck, Pytest, Vitest, build ni E2E. Este resultado no es un fallo funcional confirmado ni PASS.
+
+La lectura del repositorio confirma que el workflow usa `ubuntu-latest` y define steps reales para las cuatro suites. La conexión GitHub informa permisos admin del repositorio, pero no expone endpoint de configuración Actions ni administración de runners; no se ha podido comprobar billing, Actions policy ni disponibilidad de runners hosted. No atribuir una causa raíz sin evidencia de Settings/Actions o respuesta de GitHub.
+
+**Estado:** BLOCKED — CI sin runner asignado. No repetir retries idénticos, no cambiar `runs-on` a ciegas, no hacer merge ni deploy. La resolución requiere una comprobación del Owner en Settings → Actions → General / Billing and licensing → Actions, o autorización explícita de un runner aislado. Después, ejecutar smoke y matriz completa en el SHA vigente y conservar logs.
