@@ -22,6 +22,8 @@ from app.models.economy import CreditLedger
 from app.models.moderation import UserBlock, UserReport
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
+from app.models.content import Track
+from app.models.exam import MockExamAttempt
 from app.services import account_lifecycle, data_export
 
 URL = "/api/v1/export/data"
@@ -159,3 +161,39 @@ async def test_the_newsletter_subscription_is_exported_by_email(client, auth_hea
     await db_session.commit()
     rows = (await client.get(URL, headers=auth_headers)).json()["tables"]["newsletter_subscribers"]
     assert [r["language"] for r in rows] == ["es"]
+
+
+@pytest.mark.asyncio
+async def test_export_includes_the_immutable_timed_exam_snapshot(
+    db_session, user: User,
+) -> None:
+    now = datetime.now(UTC)
+    db_session.add(Track(
+        id="trk_snapshot_export", name_es="Pista", name_en="Track", order=97,
+    ))
+    snapshot = {
+        "version": 1,
+        "track": {"id": "trk_snapshot_export"},
+        "domains": [],
+        "questions": [{
+            "id": "q_snapshot_export",
+            "public": {"id": "q_snapshot_export", "question_en": "Frozen"},
+            "grader": {"correct_index": 2},
+            "evidence": {"skill_id": "sk_snapshot_export"},
+        }],
+    }
+    db_session.add(MockExamAttempt(
+        user_id=user.id,
+        track_id="trk_snapshot_export",
+        kind="track_final",
+        question_ids=["q_snapshot_export"],
+        question_snapshots=snapshot,
+        duration_minutes=15,
+        started_at=now,
+        expires_at=now,
+    ))
+    await db_session.commit()
+
+    exported = await data_export.build_export(db_session, user)
+    [attempt] = exported["tables"]["mock_exam_attempts"]
+    assert attempt["question_snapshots"] == snapshot
