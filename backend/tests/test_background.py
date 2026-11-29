@@ -271,8 +271,8 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
 
 @pytest.mark.asyncio
 async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> None:
-    """The cleanup UPDATE is fenced by this claim's timestamp."""
-    from datetime import datetime, timedelta
+    """The cleanup UPDATE is fenced by this claim's random UUID token."""
+    from datetime import timedelta
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from uuid import UUID, uuid4
