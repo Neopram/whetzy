@@ -148,6 +148,88 @@ async def test_answer_ok(client, user, auth_headers, content_seed):
 
 
 @pytest.mark.asyncio
+async def test_answer_rejects_existing_question_outside_requested_track(
+    client, user, auth_headers, db_session, content_seed
+):
+    from app.models.content import Module, Skill, Track
+
+    start = await _start_session(client, auth_headers, content_seed["track_id"])
+    other_track = Track(
+        id="track_outside_placement",
+        name_es="Otro",
+        name_en="Other",
+        order=98,
+        icon="x",
+        color="#000",
+        total_questions=1,
+    )
+    other_module = Module(
+        id="module_outside_placement",
+        track_id=other_track.id,
+        name_es="M",
+        name_en="M",
+        order=1,
+        description_es="",
+        description_en="",
+    )
+    other_skill = Skill(
+        id="skill_outside_placement",
+        module_id=other_module.id,
+        name_es="S",
+        name_en="S",
+        order=1,
+    )
+    other_question = Question(
+        id="question_outside_placement",
+        skill_id=other_skill.id,
+        type="mcq",
+        question_es="¿Otra?",
+        question_en="Another?",
+        options_es=["A", "B"],
+        options_en=["A", "B"],
+        correct_index=0,
+        explanation_es="",
+        explanation_en="",
+    )
+    db_session.add_all([other_track, other_module, other_skill, other_question])
+    await db_session.commit()
+
+    response = await client.post(
+        f"{BASE}/answer",
+        json={
+            "session_id": start["session_id"],
+            "question_id": other_question.id,
+            "selected_index": 0,
+            "response_time_ms": 1000,
+        },
+        headers=auth_headers,
+    )
+    assert response.status_code == 409
+    assert await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+    ) is None
+
+
+@pytest.mark.asyncio
+async def test_answer_cannot_be_replayed_after_consumption(client, user, auth_headers, content_seed):
+    start = await _start_session(client, auth_headers, content_seed["track_id"])
+    payload = {
+        "session_id": start["session_id"],
+        "question_id": start["question"]["id"],
+        "selected_index": 0,
+        "response_time_ms": 1000,
+    }
+    first = await client.post(f"{BASE}/answer", json=payload, headers=auth_headers)
+    assert first.status_code == 200
+    second = await client.post(f"{BASE}/answer", json=payload, headers=auth_headers)
+    assert second.status_code == 409
+    count = await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+    )
+    assert count is not None
+
+
+@pytest.mark.asyncio
 async def test_answer_correct_flag(client, user, auth_headers, content_seed):
     """correct_index=0 in conftest seed; selecting index 0 should mark correct=True."""
     start = await _start_session(client, auth_headers, content_seed["track_id"])
