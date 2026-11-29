@@ -325,14 +325,18 @@ async def collect_practice_sequences(
         user_key = hashlib.sha256(str(user_id).encode()).hexdigest()
         row: dict[str, Any] = {
             "user_key": user_key,
+            "response_id": str(response.id),
+            "question_id": str(response.question_id),
             "attempts_before": attempts_before,
+            "attempts_after": attempts_after,
+            "calibration_eligible": True,
+            "assistance_context": assistance,
             "p_known_before": p_known_before,
             "p_known_after": p_known_after,
             "p_l0": p_l0,
             "p_t": p_t,
             "parameter_metadata": parameter_metadata,
             "observation": Observation(correct, p_guess, p_slip),
-            "response_id": str(response.id),
         }
         by_user.setdefault(user_key, []).append(row)
 
