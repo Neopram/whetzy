@@ -1422,3 +1422,22 @@ Privacidad: build_export() incluye columnas mapeadas de mock_exam_attempts, por 
 Verificación: los tests nuevos están escritos, pero no ejecutados. El bloqueo actual de GitHub Actions continúa sin runner/steps reales. No se declara CI verde ni migración aplicada.
 
 Estado: C0 parcialmente implementado. Pendientes: validación de upgrade/downgrade, verificación total de heads/deployed, y snapshots separados para Quiz/Placement e idempotencia exacta. La política física de borrado de Question y la FK Response→Question siguen abiertas.
+
+
+### C0 — implementación parcial: Quiz, Placement y retención del evento (2026-11-30)
+
+Segundo bloque funcional incorporado sobre la misma rama:
+
+- StudySession.current_question_snapshot congela el ítem pendiente en quiz y placement; se reemplaza solo cuando se entrega el siguiente ítem.
+- Response.question_snapshot conserva el contrato de entrega al responder. question_version pasa a ser la versión capturada, no la fila viva al submit.
+- Quiz corrige con la clave/answer text/widget target congelados y actualiza BKT/Elo/FSRS sobre la skill y parámetros entregados. La actualización del Elo global del ítem se copia a Question solo si la revisión editorial, mapping, parámetros y prior Elo siguen exactamente iguales.
+- Response.result_snapshot conserva el QuizAnswerResponse completo. event_id reentregado al mismo dueño devuelve ese payload exacto; un evento histórico sin payload devuelve 409 y no reconstruye feedback con contenido mutable. Sesiones abiertas antiguas sin snapshot también fallan 409, sin inventar una captura tardía.
+- Placement guarda snapshots de cada entrega y respuesta; el CAT reconstruye su estado con IRT parameters y skill IDs capturados. La banda y el módulo del ítem servido también se congelan; el resultado y la siembra usan mapping histórico. Los resultados placement antiguos se marcan legacy_unverifiable/evidence_eligible=false.
+- La migración 20261130_session_delivery_snapshots añade current_question_snapshot, question_snapshot y result_snapshot, y cambia la FK responses.question_id de CASCADE a RESTRICT. Con historial de respuesta, borrar físicamente la pregunta falla; el loader mantiene retirada lógica. La purga de cuenta borra respuestas antes de sesiones.
+- Pruebas añadidas para mutación de clave/skill en quiz y placement, replay completo por event_id, rechazo de sesión legacy, bloqueo de borrado físico, y export/purga de los snapshots.
+
+**Privacidad y evidencia:** build_export incluye las nuevas columnas mapeadas de StudySession/Response; _purge_user elimina Response y StudySession explícitamente. Se ampliaron las regresiones de exportación y purga para los tres tipos de snapshot (timed exam, quiz, placement). No se afirma ejecución.
+
+**Verificación:** todos los cambios están en la rama del PR #489. GitHub Actions continúa devolviendo runner_id=0 y steps=0 para backend/frontend/android/e2e; los tests no se han ejecutado. La migración nueva sigue sin aplicarse en una base. El grafo completo de las 84 migraciones y alembic_version desplegado siguen sin verificarse; la nueva cadena extiende el padre reciente observado.
+
+**Estado:** C0 parcialmente implementado. Pendientes: ejecutar tests al recuperar runner, validar upgrade/downgrade y esquema real, comprobar todos los heads, probar replay/concurrencia de placement, y revisar de forma integral las rutas administrativas/loader que podrían intentar eliminar Skill/Question con respuestas existentes. El comportamiento actual bloquea el borrado en BD, pero un proceso de borrado de contenido podría recibir IntegrityError y debe tratarlo explícitamente.
