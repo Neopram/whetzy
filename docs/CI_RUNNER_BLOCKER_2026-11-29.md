@@ -198,3 +198,13 @@ Run `46262837629`, asociado al SHA `d131439ab4df4184330de1e4e21595ca1c5faccd`:
 La evidencia no permite atribuir la causa raíz a cuota, permisos o indisponibilidad de GitHub. Sí demuestra que no hay pasos disponibles y, por tanto, no acredita checkout, instalación, migraciones, lint, typecheck ni tests. No se repiten retries idénticos.
 
 **Decisión:** PR #489 sigue OPEN/DRAFT. No merge ni deploy. La validación en runner real es un gate externo y bloqueante; el código no se declara aprobado.
+
+
+## 12. Revalidación de CI — HEAD 834e00e6e681 / run 46266477358
+
+El run automático `46266477358` está asociado al HEAD `834e00e6e681235d75710384e545fb919f541020` de la PR #489. Los cuatro jobs finalizaron en `failure`:
+`backend`, `frontend`, `android` y `e2e`; la lectura de GitHub devuelve `steps=null` para los cuatro. No hay evidencia de checkout, instalación, migraciones, lint, typecheck, tests, build ni E2E ejecutados.
+
+El workflow en el HEAD inspeccionado declara `runs-on: ubuntu-latest` para los cuatro jobs y contiene steps explícitos. No usa un selector `self-hosted` que pueda corregirse en el YAML de la PR. No se ha demostrado una causa raíz de servicio, cuota, facturación, permisos o política; no atribuirla sin evidencia de Settings/Actions o del resumen de GitHub.
+
+**Decisión:** no lanzar retries idénticos, no usar commits vacíos, no fusionar, no desplegar y no aplicar migraciones. PR #489 permanece OPEN/DRAFT. Se necesita que el Owner compruebe Settings → Actions → General y Billing and licensing → Actions, o autorice un runner aislado alternativo. Toda ejecución futura debe conservar los logs y asociarse al SHA exacto.
