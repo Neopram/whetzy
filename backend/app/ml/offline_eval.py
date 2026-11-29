@@ -39,6 +39,12 @@ class Evaluation:
     enough: bool
 
 
+def _check_bins(bins: int) -> None:
+    """Reject invalid bucket counts before allocating or dividing by them."""
+    if isinstance(bins, bool) or not isinstance(bins, int) or bins < 1:
+        raise ValueError("bins must be a positive integer")
+
+
 def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
     """Una p fuera de [0, 1] o NaN es un fallo de quien la calculó: mejor
     pararse que dar una cifra. Con NaN, `auc` no terminaba (§7 de 51.5) y
@@ -51,6 +57,7 @@ def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
 def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
     """Error de calibración esperado: la distancia media, pesada por tramo,
     entre lo que se predijo y la frecuencia real de aciertos."""
+    _check_bins(bins)
     _check_probabilities(pairs)
     buckets: list[list[tuple[float, bool]]] = [[] for _ in range(bins)]
     for p, c in pairs:
