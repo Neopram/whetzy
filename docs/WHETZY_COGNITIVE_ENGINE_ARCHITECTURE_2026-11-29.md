@@ -354,3 +354,19 @@ Implicaciones:
 
 Este hallazgo completa parcialmente el mapa de estructura académica, no la validación pedagógica de todas las 963 skills.
 
+## 21. C0 — privacidad, exportación y borrado de datos cognitivos
+
+La inspección de data_export.py y account_deletion.py confirma que:
+- La exportación RGPD incluye user_skill_states y study_sessions/responses; existe una regla de clasificación EXPORTED/EXCLUDED para tablas personales.
+- La purga de cuenta elimina explícitamente responses, study_sessions y las tablas enumeradas en _OWNED_TABLES; conserva/desvincula otras trazas según clasificación.
+- Los tests exigen que cada tabla vinculada a users se clasifique para exportación y borrado/retención.
+
+Regla obligatoria para cualquier entidad WCE nueva:
+1. Clasificarla explícitamente en EXPORTED o EXCLUDED con justificación.
+2. Clasificarla en _OWNED_TABLES, _HANDLED_IN_PURGE, _DETACHED_TABLES o _KEPT_TABLES con motivo.
+3. Definir retención, borrado, exportación, acceso y minimización antes de crear migración.
+4. Añadir tests que comprueben que no se filtran datos de otros usuarios y que cada tabla nueva está clasificada.
+5. Evitar snapshots cognitivos irreversibles o inferencias que sobrevivan a una solicitud de borrado sin base jurídica documentada.
+
+No se inspeccionó en esta pasada cada proveedor externo ni la totalidad de la política legal; la conclusión se limita a estos servicios de exportación/purga.
+

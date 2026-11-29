@@ -203,3 +203,7 @@ Además, el modelo actual Track→Module→Skill no tiene relaciones explícitas
 
 No se crea un ID nuevo del ledger en este addendum. Reconciliar con las series 32, 51, 55 y Evidence antes de registrar trabajo, evitando duplicación.
 
+## Requisito transversal WCE — ciclo de vida de datos
+
+Antes de crear cualquier tabla/evento cognitivo, integrar su clasificación en exportación RGPD y purga de cuenta. Las nuevas tablas deben aparecer explícitamente en EXPORTED/EXCLUDED de data_export.py y en _OWNED_TABLES/_HANDLED_IN_PURGE/_DETACHED_TABLES/_KEPT_TABLES de account_deletion.py, con tests de cobertura y aislamiento por usuario. Retención y borrado forman parte del contrato de datos, no son trabajo de limpieza posterior.
+
