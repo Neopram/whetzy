@@ -206,7 +206,11 @@ async def collect_practice_sequences(
         await db.execute(
             select(Response, StudySession.user_id)
             .join(StudySession, StudySession.id == Response.session_id)
-            .where(Response.engine_transition_snapshot.is_not(None))
+            .where(
+                Response.engine_transition_snapshot.is_not(None),
+                Response.engine_transition_snapshot["source"].as_string() == "practice",
+                Response.engine_transition_snapshot["question"]["skill_id"].as_string() == skill_id,
+            )
             .order_by(StudySession.user_id, Response.created_at, Response.id)
         )
     ).all()
