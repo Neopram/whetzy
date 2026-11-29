@@ -59,6 +59,17 @@ Frontend: React + Capacitor.
 | Qué tan a la altura está cada track frente a su referencia (forma ADR-54, ejecutables, lecciones, glosario) | `auditoria-tracks/2026-10-22/resumen.md` (lo genera `scripts/audit_tracks.py`); piloto de referencias y defectos verificados: `auditoria-tracks/2026-10-22/piloto.md` |
 | Profundidad estructural de las lecciones bilingües por skill (palabras, párrafos, fuentes, ejemplos, paridad y densidad de preguntas) | `scripts/audit_lesson_depth.py` — diagnóstico estructural de solo lectura; no aprueba la calidad editorial ni pedagógica |
 
+**Gobernanza, calidad y aceptación**
+
+| Quieres… | Lee |
+|---|---|
+| Ejecutar las órdenes del Founder sin destruir historial ni acoplar Whetzy a WI | FINAL_EXECUTION_PROTOCOL.md |
+| Localizar reglas no negociables y la evidencia de código/pruebas | PRODUCT_INVARIANTS.md |
+| Aceptar UX, responsive, WCAG 2.2 AA, journeys y rendimiento | UX_ACCEPTANCE_GATES.md |
+| Consultar deuda con severidad, owner, dependencias y aceptación | TECHNICAL_DEBT_REGISTER_2026-11-29.md |
+
+Estos documentos son criterios y registros de referencia; el ledger sigue siendo la única fuente de estados y los ADR la fuente de decisiones.
+
 **Legal y tiendas**
 
 | Quieres… | Lee |
