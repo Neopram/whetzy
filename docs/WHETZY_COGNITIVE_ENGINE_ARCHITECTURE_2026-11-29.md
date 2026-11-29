@@ -412,3 +412,12 @@ Los estados de cada fila siguen siendo los del ledger consultado el 2026-11-29: 
 
 **Orden recomendado:** primero terminar la auditoría C0 y corregir la integridad del baseline de medición; después ejecutar 55.11/55.12/55.7 y 55.14 en su orden de dependencias. No abrir una migración WCE antes de cerrar los contratos y la privacidad.
 
+
+
+## 24. Relación con el catálogo integral de capacidades
+
+WCE no es la totalidad de la estrategia de Whetzy. Se integra con el catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` y cubre principalmente D01 (Cognitive Digital Twin), D05 (Evidence & Competency Passport), D06 (Scientific Learning Intelligence) y parte de D02/D04/D08/D09. Los dominios de IDE, comunidad, interoperabilidad, economía, resiliencia, antiabuso, accesibilidad e inteligencia de producto mantienen sus propios requisitos y no deben forzarse dentro del motor cognitivo.
+
+La relación es de coordinación, no de duplicación: WCE produce estimaciones y decisiones pedagógicas versionadas; Evidence Passport consume evidencias con reglas de emisión independientes; Scenario Engine y proyectos pueden aportar evidencia solo si existe evaluación confiable; Career Intelligence consume competencias demostradas sin convertir estimaciones inciertas en hechos; Scientific Learning Intelligence evalúa intervenciones sin confundir correlación con causalidad.
+
+Antes de implementar nuevos contratos WCE, cerrar C0/C1, verificar baseline y reconstrucción histórica, resolver privacidad/exportación/borrado y reconciliar cada fila con `AUTONOMOUS_STATE.md`. No introducir migraciones por el mero hecho de que aparezca un dominio en el catálogo.
