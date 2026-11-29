@@ -236,8 +236,8 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
         table = tables[name]
         await db.execute(update(table).where(table.c.user_id == uid).values(user_id=None))
 
-    # Keep the append-only audit event and its action/time, but detach both
-    # identity links and erase free-text/payload/IP that may contain personal
+    # Keep the append-only audit event and its action/result/time, but detach
+    # both identity links and erase free-text/payload/IP/request ID that may contain personal
     # data. FK ondelete=SET NULL alone is insufficient because account purge
     # pseudonymizes users instead of physically deleting the row.
     await db.execute(
