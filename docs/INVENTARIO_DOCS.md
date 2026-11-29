@@ -11,8 +11,8 @@ y se mantiene al día. *histórico*: registro fechado; no manda. *obsoleto*: des
 estado sustituido y no lo dice. *legal*: texto legal; ninguna sesión lo cambia, solo señala contradicciones.
 
 **Guarda.** `scripts/check_docs.py` [12]: todo `.md` de `docs/` fuera de `archive/` aparece en
-`docs/README.md` o en este inventario, y ningún enlace markdown relativo de los `.md` fuera de `archive/`
-está roto.
+`docs/README.md` o en este inventario, no hay rutas duplicadas en la tabla, y ningún enlace markdown relativo
+de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
