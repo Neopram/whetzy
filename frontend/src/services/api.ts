@@ -1972,6 +1972,8 @@ export interface AdminLogItem {
   id: number;
   created_at: string;
   action: string;
+  result: string;
+  request_id: string | null;
   reason: string | null;
   data: Record<string, unknown> | null;
   actor_username: string | null;
