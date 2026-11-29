@@ -20,6 +20,8 @@ from __future__ import annotations
 import logging
 import random
 import uuid
+from datetime import UTC, datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import select
@@ -97,9 +99,15 @@ async def purchase_for(
             select(CertificationPurchase).where(
                 CertificationPurchase.user_id == user_id,
                 CertificationPurchase.track_id == track_id,
+                CertificationPurchase.revoked_at.is_(None),
             )
         )
     ).first()
+
+
+def _money(value: Decimal | float | str) -> Decimal:
+    """Normalize money to cents without retaining binary-float representation noise."""
+    return Decimal(str(value)).quantize(Decimal("0.01"))
 
 
 def _staff(user: User) -> bool:
@@ -129,7 +137,7 @@ async def grant(
     track_id: str,
     *,
     source: str,
-    price_usd: float | None = None,
+    price_usd: Decimal | float | str | None = None,
     external_ref: str | None = None,
 ) -> CertificationPurchase:
     """Registra la compra. Idempotente: comprar dos veces no crea dos derechos.
@@ -143,11 +151,25 @@ async def grant(
     existing = await purchase_for(db, user_id, track_id)
     if existing is not None:
         return existing
+
+    # A webhook may be redelivered with a different event_id after a refund.
+    # Never turn the same provider transaction back into an active purchase.
+    if external_ref is not None:
+        previous_transaction = (
+            await db.scalars(
+                select(CertificationPurchase).where(
+                    CertificationPurchase.external_ref == external_ref
+                )
+            )
+        ).first()
+        if previous_transaction is not None:
+            return previous_transaction
+
     purchase = CertificationPurchase(
         id=uuid.uuid4(),
         user_id=user_id,
         track_id=track_id,
-        price_usd=settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd,
+        price_usd=_money(settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd),
         source=source,
         external_ref=external_ref,
     )
@@ -229,6 +251,20 @@ async def grant_paddle(
     `certification_double_payment` en el log para reembolsarla en Paddle.
     """
     await _lock_user(db, user_id)
+
+    # Transaction IDs are the financial idempotency key, not Paddle event IDs.
+    # A second event for an already refunded transaction must return the
+    # historical revoked row even if another active entitlement now exists.
+    previous_transaction = (
+        await db.scalars(
+            select(CertificationPurchase).where(
+                CertificationPurchase.external_ref == txn_id
+            )
+        )
+    ).first()
+    if previous_transaction is not None:
+        return previous_transaction
+
     existing = await purchase_for(db, user_id, track_id)
     if existing is None:
         # Si un desbloqueo con créditos confirma antes de este INSERT, `grant()`
@@ -247,7 +283,7 @@ async def grant_paddle(
         )
         existing.source = "paddle"
         existing.external_ref = txn_id
-        existing.price_usd = settings.CERTIFICATION_PRICE_USD
+        existing.price_usd = _money(settings.CERTIFICATION_PRICE_USD)
         await db.flush()
         logger.info("certification_credits_refunded user=%s track=%s txn=%s", user_id, track_id, txn_id)
         return existing
@@ -285,14 +321,11 @@ async def _credits_spent_on(
 async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -> bool:
     """Retira el derecho de examen que ese cargo de Paddle concedió (reembolso).
 
-    Por `external_ref` (el id de la transacción), no por (user_id, track_id):
-    así un reembolso solo toca la compra que de verdad pagó esa transacción,
-    nunca una compra posterior y distinta del mismo usuario/track. Sin fila
-    de "revocado" en `certification_purchases` (sería otra migración; la 54
-    ya está en curso, una a la vez) se borra: sin ella, `purchase_for` ya
-    vuelve a dar None, que es justo lo que pasaba antes de pagar.
-    Idempotente: si no hay ninguna compra con ese external_ref (ya revocada,
-    o un reembolso repetido), no hace nada y devuelve False.
+    Por `external_ref` (el id de la transacción), no por (user_id, track_id),
+    así un reembolso solo revoca el cargo correspondiente y nunca una compra
+    posterior. La fila se conserva con `revoked_at` para auditoría financiera;
+    `purchase_for` ignora las filas revocadas. Idempotente: devuelve False
+    cuando no existe la compra o ya estaba revocada.
     """
     existing = (
         await db.scalars(
@@ -301,9 +334,9 @@ async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -
             )
         )
     ).first()
-    if existing is None:
+    if existing is None or existing.revoked_at is not None:
         return False
-    await db.delete(existing)
+    existing.revoked_at = datetime.now(UTC)
     await db.flush()
     return True
 
