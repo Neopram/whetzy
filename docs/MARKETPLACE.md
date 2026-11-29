@@ -177,3 +177,8 @@ Objetivo: 20 instructores activos con al menos 1 curso publicado en mes 3.
 
 **Fase 3 (año 1):** 50+ instructores, 100+ cursos en marketplace, generando
 $2,000-5,000/mes en revenue share total (= $600-1,500/mes para Whetzy).
+
+
+## Relación con D02/D07 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade inteligencia curricular y aprendizaje comunitario. El marketplace de instructores debe mantener revisión de fuentes/licencias, control editorial, evaluación de calidad y moderación; no publicar contenido generado ni aportado automáticamente. La comunidad y el marketplace requieren reglas de visibilidad, denuncia, bloqueo y apelación antes de escalar.
