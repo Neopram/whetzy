@@ -1210,3 +1210,42 @@ Se amplió el rastreo a `academic.py`, `engine_metrics.py`, `simulator.py`, `scr
 ### BKT prior refresh versus empirical calibration
 
 Se inspeccionó también `scripts/refresh_bkt_params.py`: deriva priors por skill desde el banco de preguntas y conserva filas marcadas `source="calibrated"`, pero no ajusta parámetros con respuestas observadas. La tabla admite `source="calibrated"`; no se encontró un job/command de calibración/promoción en la búsqueda de consumidores. No asumir que `source="calibrated"` significa que exista un pipeline productivo activo.
+
+
+## Reconciliación documental — estado consolidado tras revisión de alcance — 2026-11-29
+
+### Inventario y tratamiento por clase
+
+El inventario actual contiene **267 rutas únicas** (27 normativos-vivos, 104 referencias-vivas, 91 históricos, 39 legales y 6 obsoletos). Se corrigieron cuatro duplicados históricos y `scripts/check_docs.py` ahora falla si reaparece una ruta duplicada. El workflow CI invoca ese checker, pero la ejecución remota sigue pendiente de un runner que ejecute pasos.
+
+**Tratamiento aplicado:**
+- **Normativos-vivos:** se revisaron las entradas y los puntos de autoridad. Se actualizaron los documentos que gobiernan producto, orquestación, contenido, experiencia, negocio, verificación, release y operaciones. `AUTONOMOUS_STATE.md` y `DECISIONS.md` se preservaron como fuentes de verdad; no se modificaron estados ni ADRs por inferencia. Los documentos específicos de una serie y los registros de sesión no se reescribieron para evitar alterar su contexto.
+- **Referencias-vivas:** se actualizaron las referencias técnicas, de arquitectura, seguridad, modelos, aprendizaje, experiencia, marketplace, distribución, economía, API, capacidad y operación que reciben impacto directo de D01–D15. Los snapshots fechados mantienen su corte explícito; no se reescriben métricas históricas como si fueran actuales.
+- **Históricos:** se conservan sin reescritura para mantener trazabilidad de decisiones y evidencias.
+- **Legales:** no se modifican de forma automática. Requieren revisión de hechos actuales, proveedores, jurisdicción, contratos y asesoría profesional.
+- **Obsoletos/cuarentena:** se conservan señalados como tales; no se borran ni se reactivan por este trabajo.
+
+Esta pasada es una reconciliación de alcance y referencias, no una lectura línea por línea ni una revalidación técnica de cada una de las 267 rutas. Los documentos de código/operación con snapshots antiguos aún requieren verificación contra el HEAD actual cuando sus afirmaciones sean usadas para una decisión.
+
+### Documentos y guardas modificados en esta fase
+
+Además del catálogo, se sincronizaron los índices, inventario, plan maestro, transformación, gap register, WCE, arquitectura, mapas backend/frontend, academic engine, API/integraciones, automatizaciones, base de datos, negocio/economía, experiencia, producto, contenido, marketplace, distribución, seguridad/threat model, accesibilidad, operaciones/recovery/release, CI/calidad, scorecard/assurance, ML (IRT, BKT-vs-DKT, beta-binomial, simulación, domain report, RAG), handoff, prompts de ejecución e integración. La lista detallada de archivos modificados se conserva en el historial de commits de la rama y en la PR #489.
+
+### Snapshot GitHub más reciente
+
+- PR #489: OPEN, DRAFT, unmerged; rama `feat/whetzy-clean-transform-2026-11-28` → `master`.
+- HEAD actual observado: `23311341f9f2a094ff160e33d46ccd459332c438`.
+- Comparación con master: **493 commits ahead / 0 behind**; merge base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- PR: 300 archivos cambiados, +20.986 / −1.991.
+- Run más reciente consultado: `46230887230`, conclusión `failure`; jobs Android, frontend, E2E y backend devuelven `steps=null`. No hay evidencia de tests ejecutados. No clasificar como PASS ni como fallo funcional del código.
+- No se fusionó la PR ni se desplegó. El estado `mergeable=true` no sustituye los gates.
+
+### Pendientes para cerrar documentación al 100%
+
+1. Ejecutar `scripts/check_docs.py` y `scripts/ledger.py check` en runner real sobre el HEAD final.
+2. Verificar los documentos operativos con snapshots de producción/URLs/servicios contra la infraestructura actual; no reutilizar sus estados de noviembre 2/28/29 sin comprobación.
+3. Revisar todas las referencias-vivas y normativas-vivas línea por línea en sus afirmaciones materiales, priorizando seguridad, datos, contenido, pagos, contratos y release.
+4. Resolver contradicciones detectadas y actualizar ADR/ledger solo con evidencia y aprobación; nunca reescribir fuentes de verdad por conveniencia.
+5. Obtener revisión legal de los 39 documentos legales y confirmar proveedores/transferencias/retención actuales.
+
+**Estado global de documentación: PARCIAL — índice y alcance reconciliados; validación exhaustiva de cada documento y checker remoto pendientes.**
