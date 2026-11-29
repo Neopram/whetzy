@@ -380,3 +380,16 @@ This proves internal consistency with the recorded pool, not that the live eligi
 
 
 Latest CAT code CI evidence: run 46253953205 on SHA f5c716f. All four jobs ended with runner_id=0 and empty steps; no code or tests ran. CAT replay and export/purge regression tests remain unexecuted.
+
+
+
+## BKT calibration pipeline — 2026-11-29
+
+- Added `app.services.engine.bkt_calibration`: fits only learner-level `p_l0` and `p_t`; keeps item/content-derived `p_g` and `p_s` fixed, including per-item guessing overrides frozen on each event.
+- Uses contiguous practice-only Response transition snapshots that begin at attempt zero, have no gaps, preserve the prior-state chain, and keep the same historical `p_l0/p_t` regime. Users are split deterministically into train/holdout by a SHA-256 user-key bucket; responses from one user never cross the split.
+- Requires at least 200 observations, 30 users, 25 train users and 5 holdout users. Promotion requires at least 0.005 nats/response holdout log-likelihood improvement and an interior solution. A deterministic coarse/refinement grid search fits parameters.
+- Added `scripts/calibrate_bkt_params.py`; dry-run is default. `--promote` is explicit and writes only when all gates pass. Existing calibrated rows are not overwritten.
+- Calibration provenance stores sample/user counts, sequence counts, train/holdout counts, baseline/fitted values, holdout metrics, timestamp and a SHA-256 digest of the exact selected event sample. No user IDs or raw answers are copied into provenance.
+- BKT registry now carries parameter version/source/status/provenance digest; every new engine transition snapshot freezes that metadata alongside the numeric parameters.
+- Important limitation: Response currently does not fully snapshot tutor/hint/solution assistance. The pipeline uses only source=practice and contiguous snapshots, but this is not proof that answers were unassisted. Do not promote production parameters until the assistance-eligibility contract is instrumented and independently reviewed.
+- Synthetic unit tests cover forward likelihood, user-level split, recovery of known parameters, holdout improvement and insufficient-data rejection. Tests are written, not executed; Actions still has no assigned runners.
