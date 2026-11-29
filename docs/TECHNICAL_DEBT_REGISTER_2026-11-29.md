@@ -78,3 +78,8 @@ Al cerrar un finding, conservar la fila y añadir evidencia: SHA, test/comando, 
 - `DEBT-OPS-01`: los tipos legacy y desconocidos fallan cerrados; pruebas escritas/no ejecutadas. Lease recovery, timeout por job, retry persistente, dead-letter y reconciliación de side effects siguen abiertos.
 - CI del SHA `32aec4556cf6d2cbffa9ab53849ca1514d399881`: run `46270465241`, cuatro jobs en failure sin steps/logs; no se ejecutó código. Los commits posteriores necesitan evidencia de CI asociada a sus SHA.
 - Evidencia detallada y criterios de aceptación: `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Actualización de DEBT-API-01 — propagación de abort
+
+La revisión de todos los caminos `response.json()` amplió la corrección: fetchJsonWithTimeout, refresh, respuesta no-2xx y login propagan aborts al wrapper. Se añadieron pruebas para body JSON bloqueado, body no-2xx y refresh 200 bloqueado. Estado: IMPLEMENTED / TESTS_WRITTEN; no ejecutar suites sin runner. No cambia la clasificación global de la deuda ni el gate de release.
