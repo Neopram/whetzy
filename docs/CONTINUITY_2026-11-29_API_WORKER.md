@@ -1,0 +1,72 @@
+# Continuidad técnica — 2026-11-29 — timeout de body y jobs fail-closed
+
+**Rama:** `feat/whetzy-clean-transform-2026-11-28`  
+**SHA de implementación al redactar:** `546ca0237f30bf9fcd8e0d35cea85013740e0f9f`  
+**PR:** #489 — abierta, Draft  
+**Base:** `master`  
+**Estado de esta nota:** evidencia de código y pruebas escritas; ejecución pendiente.
+
+## 1. Corrección incremental del timeout JSON
+
+La revisión de `frontend/src/services/api.ts` encontró que `fetchJsonWithTimeout()` capturaba cualquier excepción de `response.json()` y la convertía en `data = null`. Si el AbortSignal se disparaba mientras se leía el body, el `AbortError` podía quedar absorbido y el wrapper exterior no recibía el timeout.
+
+Corrección aplicada:
+- Los errores de parseo no relacionados con cancelación siguen tolerándose como body vacío/no JSON.
+- Si el signal de la operación ya está abortado, se propaga el error.
+- `withRequestTimeout()` puede convertir entonces el timeout de deadline en `ApiError(408)` con `outcome=unknown`.
+- Una cancelación iniciada por el caller sigue siendo cancelación; no se presenta como timeout de servidor.
+- No se reintenta automáticamente ninguna mutación con resultado ambiguo.
+
+Prueba añadida en `frontend/src/test/services.api.test.ts`: body JSON que queda pendiente, deadline de 8 segundos, signal abortado, error 408 `request_timeout` y una sola llamada fetch.
+
+Commits:
+- `b4810e22e63b4c9245890be7c2bfb510d3e1e44a` — corrección de propagación AbortError.
+- `546ca0237f30bf9fcd8e0d35cea85013740e0f9f` — regresión del body JSON bloqueado.
+
+**No afirmar TESTED:** la prueba está escrita, pero no se ha ejecutado en runner.
+
+## 2. Estado de jobs
+
+En `backend/app/services/job_worker.py`:
+- `send_email`, `export_csv` y `dkt_retrain` se mantienen fuera del registry ejecutable.
+- Las filas legacy de esos tipos fallan con `job_type_disabled`, motivo explícito y estado terminal `failed`.
+- Los tipos desconocidos fallan con `unknown_job_type`.
+- Los nombres legacy conservan wrappers importables para no romper imports antiguos, pero no se registran como handlers activos.
+- Los handlers activos observados son `reactivation_check` y `run_payouts`.
+- La reclamación por lote usa `FOR UPDATE SKIP LOCKED` y marca `running` antes de liberar la transacción.
+
+Tests escritos en `backend/tests/test_background.py` cubren el ciclo de vida de tareas, logging de errores, tipos legacy y tipo desconocido. No se han ejecutado.
+
+Pendiente, sin ocultarlo:
+- lease/visibility timeout y recuperación de filas `running` tras caída;
+- límites de ejecución por tipo de job;
+- retry/backoff persistente solo para operaciones con idempotencia demostrada;
+- dead-letter y observabilidad de terminal states;
+- reconciliación de side effects externos antes de reintentar;
+- pruebas PostgreSQL multi-worker, crash/restart y shutdown.
+
+No se inventan productores ni contratos para reactivar handlers deshabilitados.
+
+## 3. CI — evidencia y límite
+
+El commit `32aec4556cf6d2cbffa9ab53849ca1514d399881` tuvo el run `46270465241`. Los jobs backend, frontend, E2E y Android terminaron en `failure`; la consulta de jobs devuelve `steps=null` y no expone ejecución de comandos. Esto no es PASS ni demuestra un defecto funcional.
+
+Los commits de corrección posteriores aún requieren un run asociado a su SHA exacto y jobs con steps/logs reales. No se repiten retries idénticos sin causa nueva.
+
+## 4. Invariantes preservadas
+
+- No se modificó `master`, no hubo merge ni despliegue.
+- No se aplicaron migraciones ni se tocaron datos de alumnos.
+- No se activaron feature flags, pagos, proveedores ni jobs nuevos.
+- No se cambió el contrato comercial, las reglas académicas ni la política de privacidad.
+- El timeout en una mutación se representa como resultado incierto; el usuario debe reconciliar estado antes de repetir.
+- La ausencia de pruebas ejecutadas permanece explícita.
+
+## 5. Aceptación siguiente
+
+1. Ejecutar Vitest para `services.api.test.ts` y `hooks.useExperiment.test.tsx` en el SHA final.
+2. Ejecutar typecheck, lint y build del frontend.
+3. Ejecutar `backend/tests/test_background.py` y suite backend.
+4. Probar PostgreSQL con dos workers, bloqueo `SKIP LOCKED`, caída tras claim y recuperación controlada.
+5. Definir política de lease y reintentos por tipo, con Owner approval cuando existan side effects.
+6. Asociar logs y resultados a SHA, entorno y comando; actualizar el ledger sin alterar estados DONE no demostrados.
