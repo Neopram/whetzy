@@ -508,3 +508,20 @@ Cada criterio amplía la fila indicada; la capa es I (implementación), V (verif
 ## Addendum — catálogo D01–D15 — 2026-11-29
 
 Los quince dominios de `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` son un mapa de capacidades de producto, no quince dimensiones nuevas ni porcentajes que deban sumarse al scorecard. Antes de ampliar las dimensiones 1–160, realizar crosswalk contra criterios existentes, eliminar duplicaciones y mantener `unknown` cuando no exista evidencia. Las cifras de esta versión siguen siendo el snapshot documental del 2026-11-02 y no deben presentarse como estado actual.
+
+
+## Snapshot de evidencia por dimensión — 2026-11-29
+
+Este corte no altera las métricas históricas de este documento. No existe una media global válida ni debe calcularse promediando dimensiones incomparables. Evaluar cada dimensión por separado y asociarla al SHA exacto.
+
+| Dimensión | Implementación | Integración | Pruebas ejecutadas | Seguridad | Operación | Despliegue |
+|---|---|---|---|---|---|---|
+| Adaptive engine / replay | Ampliado en rama #489 | Quiz, duelo, test-out y Placement conectados en rutas específicas | Escritas; no ejecutadas | límites conocidos: pool CAT no demuestra exhaustividad; replay no es no-repudio | calibración real no verificada | no verificado |
+| Auditoría admin / privacidad | result/request_id, export v4, purga, retención 90 días | API y panel Owner ES/EN | Escritas; no ejecutadas | TTL evento mínimo y auditoría de intentos fallidos pendientes | no verificado | no verificado |
+| API client stability | deadlines 30/45/60 s; body timeout; outcome unknown | API común + Quiz | Escritas; no ejecutadas | mutación no se reintenta automáticamente | timeouts DB/worker/provider requieren auditoría separada | no desplegado |
+| Academic content | catálogo/checkers/source index disponibles | loaders/rutas existentes | QA estructural disponible; ejecución del SHA pendiente | licencia y precisión por lote requieren revisión | revisión pedagógica completa pendiente | no verificado |
+| UX / accessibility | sistema visual y controles existentes | journeys parciales | visual/axe y E2E no validados en SHA actual | WCAG 2.2 AA no acreditado | research H.10 pendiente | no verificado |
+| Payments / commercial | reglas y ledgers aprobados; cambios de rama | flujos conectados | sandbox/concurrency sin ejecución | revisión de firma/idempotencia pendiente | reconciliación real pendiente | payouts/producción no autorizados |
+| CI / release | workflows configurados | cuatro jobs definidos | runner sin steps en runs previos; reconsultar el SHA actual | supply chain pendiente | staging/backup/restore pendiente | release bloqueado |
+
+No derivar un total o porcentaje global. La matriz de estado por tarea está en AUTONOMOUS_STATE.md y la evidencia detallada en TECHNICAL_DEBT_REGISTER_2026-11-29.md.
