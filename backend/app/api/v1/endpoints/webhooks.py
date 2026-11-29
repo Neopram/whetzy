@@ -122,11 +122,40 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         logger.warning("Paddle webhook rechazado: %s", exc)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid signature") from exc
 
-    event_type = str(event.get("event_type", ""))
+    # event_id is mandatory for the idempotency ledger. Never apply a
+    # signed-but-incomplete envelope through the path that skips deduplication.
+    raw_event_id = event.get("event_id")
+    raw_event_type = event.get("event_type")
+    if (
+        not isinstance(raw_event_id, str)
+        or not raw_event_id.strip()
+        or len(raw_event_id) > 64
+        or not isinstance(raw_event_type, str)
+        or not raw_event_type.strip()
+        or len(raw_event_type) > 64
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Paddle event envelope",
+        )
+    event_id = raw_event_id.strip()
+    event_type = raw_event_type.strip()
     data: dict[str, Any] = event["data"]
-    event_id = str(event.get("event_id") or "")
     occurred_at = paddle_billing.parse_ts(event.get("occurred_at"))
-    entity_id = str(data["id"]) if data.get("id") else None
+    if occurred_at is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Paddle event timestamp",
+        )
+    raw_entity_id = data.get("id")
+    if raw_entity_id is not None and (
+        not isinstance(raw_entity_id, str) or not raw_entity_id or len(raw_entity_id) > 64
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Paddle entity ID",
+        )
+    entity_id = raw_entity_id
     logger.info("Paddle webhook: type=%s id=%s", event_type, event_id)
 
     if event_id:

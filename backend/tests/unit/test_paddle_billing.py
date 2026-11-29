@@ -203,6 +203,33 @@ def test_an_unknown_price_leaves_the_user_alone(user) -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "missing_field,bad_value",
+    [
+        ("event_id", None),
+        ("event_id", ""),
+        ("event_type", None),
+        ("occurred_at", None),
+        ("occurred_at", "not-a-timestamp"),
+    ],
+)
+async def test_webhook_rejects_an_incomplete_event_envelope(
+    client, db_session, user, missing_field: str, bad_value
+) -> None:
+    """No webhook may bypass the event ledger or subscription ordering guard."""
+    payload = json.loads(_event("subscription.created", _sub(user.id)))
+    if bad_value is None:
+        payload.pop(missing_field, None)
+    else:
+        payload[missing_field] = bad_value
+    response = await _post(client, json.dumps(payload).encode())
+    assert response.status_code == 400
+    assert (await db_session.scalar(select(func.count()).select_from(PaddleEvent))) == 0
+    await db_session.refresh(user)
+    assert user.is_premium is False
+
+
+@pytest.mark.asyncio
 async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_session, user) -> None:
     body = _event("subscription.created", _sub(user.id))
     r = await client.post(WEBHOOK, content=body, headers={"Paddle-Signature": _sign(body)})

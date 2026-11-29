@@ -218,3 +218,12 @@ La relectura de account_deletion.py, paddle_billing.py, webhooks.py y GDPRReques
 - Se añadió backend/tests/test_billing_contracts.py con regresiones para falta de consentimiento, ID arbitrario (ninguna llamada al proveedor) y uso del único precio configurado.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Tests añadidos, aún no ejecutados en CI ni localmente. La ruta Stripe es un raíl legado; la allowlist impide IDs arbitrarios si se configura, pero no sustituye sandbox, idempotencia de webhook ni conciliación financiera antes de habilitarlo.
+ 
+## 42. Webhook Paddle — envelope obligatorio para idempotencia — 2026-11-29
+
+- El receptor ahora rechaza antes de aplicar efectos cualquier envelope firmado sin event_id válido, event_type válido o occurred_at parseable. También valida el límite de longitud de event_id/event_type/entity_id para no dejar eventos imposibles de persistir en las columnas del ledger.
+- Antes, event_id vacío saltaba silenciosamente la tabla PaddleEvent y ejecutaba el handler sin deduplicación. Para eventos de suscripción también quedaba deshabilitada la protección de orden al no tener occurred_at.
+- Se añadieron cinco regresiones de integración: event_id ausente/vacío, event_type ausente y occurred_at ausente/ilegible; verifican 400 y ausencia de modificación del plan o inserción del evento.
+- Los eventos bien formados siguen usando el ledger transaccional y su clave de evento. No se han ejecutado pagos ni APIs externas.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Tests no ejecutados; requiere pytest y PostgreSQL real para validar el claim concurrente/unique-key y el orden de suscripción.
