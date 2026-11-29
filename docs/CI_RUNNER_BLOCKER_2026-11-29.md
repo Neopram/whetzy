@@ -216,3 +216,11 @@ El run automático `46269858022` corresponde al HEAD indicado de la PR #489. Los
 El workflow en el SHA inspeccionado declara `ubuntu-latest` y contiene steps explícitos; el problema continúa antes de la ejecución visible. La causa raíz (servicio, cuota, facturación, permisos, política u otra condición externa) no está demostrada. No lanzar retries idénticos ni cambiar el selector del runner sin evidencia.
 
 **Estado:** BLOCKED — sin steps. PR #489 permanece Draft. No merge, deploy, aplicación de migraciones ni aceptación de release.
+
+## Revalidación final del corte — run 46272384695 / HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830`
+
+El último run automático consultado para el HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830` terminó con los cuatro jobs (backend, frontend, Android y E2E) en `failure`; la API devuelve `steps=null` en los cuatro. No hay evidencia de checkout, install, migraciones, lint, typecheck, Pytest, Vitest, build ni E2E ejecutados.
+
+El workflow en el SHA consultado declara `ubuntu-latest` y steps explícitos. El fallo ocurre antes de exponerlos; no se ha demostrado una causa raíz de servicio, cuota, facturación, permisos, política o disponibilidad. No reintentar idénticamente ni modificar el selector de runner a ciegas.
+
+PR #489 sigue OPEN/DRAFT/mergeable/unmerged. No merge, deploy, aplicación de migraciones ni aceptación de release. Esperar una acción del Owner sobre Settings → Actions → General / Billing and licensing → Actions o autorización de runner aislado; entonces ejecutar contra el SHA vigente y conservar logs.
