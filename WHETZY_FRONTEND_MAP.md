@@ -185,3 +185,8 @@ Fuera del alcance pedido, pero visto en el mismo recuento:
 - **Verificado:** `frontend/src/**/*.test.ts(x)` son 283 ficheros en `7b145b8f` (284 en las ramas con un test nuevo); `frontend/e2e/` tiene decenas de `*.spec.ts` (Playwright) y las capturas visuales (288 PNG según `CLAUDE.md`) solo corren en el nivel 2 y con la plataforma de referencia.
 - **Verificado:** la regresión visual **no es reproducible** en el contenedor de esta sesión (líneas base de otro entorno). Las ramas #407/#410 y `hoy-estado` cambian pantallas con captura: hay que regenerar en el entorno de referencia.
 - **Contraste (parcialmente verificado):** el agente marca `react-router-dom` y `@tanstack/react-query` como declaradas y sin uso en `src/`; ver [`WHETZY_DUPLICATION_AND_DEAD_CODE.md`](WHETZY_DUPLICATION_AND_DEAD_CODE.md).
+
+
+## Capability UX coverage — 2026-11-29
+
+The product-wide capability scope is in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Frontend audit should map actual user journeys for D03/D04 (simulator/scenarios), D05 (competency evidence), D07 (opt-in community), D08 (career routes), D10 (locales/interoperability), D14 (accessibility) and D15 (product feedback/analytics controls). A route or component existing does not prove a complete journey. Include loading, empty, error, permission, mobile, keyboard, screen-reader and recovery states.
