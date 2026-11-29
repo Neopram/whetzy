@@ -230,3 +230,8 @@ PR #489 sigue OPEN/DRAFT/mergeable/unmerged. No merge, deploy, aplicación de mi
 El run 46272537127 está asociado al SHA citado. Backend, frontend, Android y E2E terminan failure y los cuatro jobs exponen steps=null. No hay evidencia de checkout, install ni pruebas ejecutadas. Causa externa no demostrada; no repetir retries idénticos ni modificar runs-on a ciegas.
 
 PR #489 continúa abierta, Draft, sin merge. No autoriza producción. La siguiente dependencia es resolver Actions en Settings/Billing o autorizar runner aislado, y ejecutar en el SHA vigente con logs y artefactos.
+
+
+## Comprobación 2026-11-29 — run 46273380932
+
+Head observado: `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`, PR #489. La API de jobs devuelve backend, frontend, Android y E2E en `failure`, pero los cuatro con `steps=null` y `logs_url=null`. No hay evidencia de checkout, instalación, migraciones, lint, typecheck, Pytest, Vitest, build ni E2E. No es fallo de código ni PASS. No se repiten retries idénticos y no se cambia `runs-on` sin causa demostrada.
