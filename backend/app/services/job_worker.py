@@ -104,20 +104,15 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
         raise
 
 
-def claim_query(max_jobs: int) -> Select[tuple[Job]]:
-    """Los `max_jobs` trabajos en cola más antiguos, bloqueados para este worker.
-
-    `FOR UPDATE SKIP LOCKED`: con `--workers 2` en `start.sh` hay dos bucles
-    `job_worker_loop`, uno por proceso, y sin bloqueo los dos leían la misma
-    cola y ejecutaban cada trabajo dos veces (`run_payouts` es una liquidación
-    a instructores). Con `SKIP LOCKED` el segundo salta las filas que el
-    primero ya tiene y no espera. SQLite no tiene `FOR UPDATE` y lo omite.
-    """
+def claim_query(max_jobs: int = 1) -> Select[tuple[Job]]:
+    """Build the single-job claim query with row-level skip-locked ownership."""
+    if max_jobs != 1:
+        raise ValueError("job worker leases require a single-job claim")
     return (
         select(Job)
         .where(Job.status == "queued")
         .order_by(Job.created_at, Job.id)
-        .limit(max_jobs)
+        .limit(1)
         .with_for_update(skip_locked=True)
     )
 
@@ -309,6 +304,44 @@ async def recover_expired_job_leases(
     return recovered
 
 
+async def _fail_claim_missing_token(db: AsyncSession, job: Job) -> bool:
+    """Fail closed if a claimed running row somehow has no ownership UUID."""
+    completed_at = _utcnow_naive()
+    result = await db.execute(
+        update(Job)
+        .where(
+            Job.id == job.id,
+            Job.status == "running",
+            Job.claim_token.is_(None),
+        )
+        .values(
+            status="failed",
+            result=None,
+            error="job_claim_token_missing: refusing to execute an unowned job claim",
+            completed_at=completed_at,
+            heartbeat_at=None,
+            lease_expires_at=None,
+        )
+        .execution_options(synchronize_session=False)
+    )
+    if result.rowcount != 1:
+        await db.rollback()
+        logger.warning(
+            "Job %d missing claim token but row ownership/state changed; no mutation applied",
+            job.id,
+        )
+        return False
+    await db.commit()
+    job.status = "failed"
+    job.result = None
+    job.error = "job_claim_token_missing"
+    job.completed_at = completed_at
+    job.heartbeat_at = None
+    job.lease_expires_at = None
+    logger.error("Job %d failed closed because its claim token was absent", job.id)
+    return True
+
+
 async def _persist_terminal_job_state(
     db: AsyncSession,
     job: Job,
@@ -406,7 +439,7 @@ async def process_pending_jobs(
         job_id = job.id
         claim_token = job.claim_token
         if claim_token is None:
-            logger.error("Job %d has no claim token; refusing execution", job_id)
+            await _fail_claim_missing_token(db, job)
             count += 1
             continue
 
