@@ -89,10 +89,10 @@ class UnknownJobTypeError(RuntimeError):
 
 
 # These names existed in the original queue model/handler examples but have no
-# producer in the application. Email uses app.services.email directly; CSV has
-# no approved export contract/producer; DKT retraining is offline-only.
-# Keep the names explicit so old rows fail terminally and visibly, never as
-# successful no-ops and never through an automatic retry.
+# approved durable queue producer/contract. Email delivery uses fire-and-forget
+# dispatch; CSV has no approved export schema; DKT retraining is offline-only.
+# Keep them explicit so old rows fail terminally, never as successful no-ops
+# and never through an automatic retry.
 _DISABLED_JOB_TYPES: dict[str, str] = {
     "send_email": "use the existing transactional email service; queued delivery has no producer",
     "export_csv": "no approved CSV schema, authorization contract or producer",
