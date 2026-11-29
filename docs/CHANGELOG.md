@@ -1593,7 +1593,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 ### 2026-11-29 — remediación de confianza y rescate selectivo de PRs cerradas
 
 - **#407:** accesibilidad de inputs de respuesta y foco visible en el buscador de Rutas; se elimina el claim “sin límite/unlimited” del plan Free sin cambiar sus derechos.
-- **#410 / ADR-98:** el tamaño del banco deja de ser un claim público para Free/anónimos; `total_questions` nullable en la API; el blueprint/cantidad y duración del examen se mantienen visibles.
+- **#410 / ADR-98:** el tamaño del banco deja de ser un claim público para Free/anónimos; `total_questions` nullable en la API; el API conserva la cantidad y duración del examen para el flujo del simulacro; no se muestran como cifras en las listas del catálogo Free.
 - **#408/#409:** precios de compra como Decimal, índice parcial del ledger y revocación auditable de compras con protección frente a webhook repetido tras reembolso.
 - Integridad de progreso en proyectos, duelos, preferencias push, estados públicos de verificación, tutor contextual, transparencia de Evidence/Status y primera adaptación de misiones.
 
