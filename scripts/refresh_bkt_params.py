@@ -27,6 +27,8 @@ import os
 import sys
 from pathlib import Path
 
+os.environ.setdefault("ENVIRONMENT", "development")
+
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
@@ -93,8 +95,6 @@ def main() -> int:
         help="print what would change without writing anything",
     )
     args = parser.parse_args()
-
-    os.environ.setdefault("ENVIRONMENT", "development")
 
     try:
         written = asyncio.run(_run(args.dry_run))
