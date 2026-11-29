@@ -53,6 +53,65 @@ export function isQuotaError(err: unknown): err is ApiError & { detail: QuotaErr
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
+// Requests are bounded so a provider/network/database stall cannot leave a
+// screen loading forever. A timeout is deliberately NOT retried: for POSTs,
+// the server may have committed the operation even when the response was lost.
+const DEFAULT_API_TIMEOUT_MS = 30_000;
+const TUTOR_API_TIMEOUT_MS = 45_000;
+const EXPORT_API_TIMEOUT_MS = 60_000;
+
+function timeoutForPath(path: string): number {
+  if (path.startsWith('/tutor/')) return TUTOR_API_TIMEOUT_MS;
+  if (path === '/export/data') return EXPORT_API_TIMEOUT_MS;
+  return DEFAULT_API_TIMEOUT_MS;
+}
+
+async function fetchWithTimeout(
+  input: RequestInfo | URL,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const controller = new AbortController();
+  const externalSignal = init.signal;
+  let timedOut = false;
+  const abortFromCaller = () => controller.abort(externalSignal?.reason);
+
+  if (externalSignal?.aborted) abortFromCaller();
+  else externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (timedOut) {
+      throw new ApiError(
+        'Request timed out. Refresh to confirm the latest state before retrying.',
+        408,
+        { code: 'request_timeout', outcome: 'unknown', timeout_ms: timeoutMs },
+      );
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', abortFromCaller);
+  }
+}
+
+/** Detects a client timeout where the server-side outcome may be unknown. */
+export function isRequestTimeout(err: unknown): err is ApiError {
+  return (
+    err instanceof ApiError &&
+    err.status === 408 &&
+    typeof err.detail === 'object' &&
+    err.detail !== null &&
+    (err.detail as { code?: unknown }).code === 'request_timeout'
+  );
+}
+
 /** Origen de la API para cualquier `fetch` fuera de este modulo. Una ruta
  *  relativa ('/api/v1/...') en produccion va a Cloudflare, no al backend
  *  (incidente de login 2026-09-24); `test/api.baseUrl.test.ts` lo vigila. */
@@ -179,10 +238,10 @@ async function bridgeIfCookiesBlocked(body: unknown): Promise<void> {
   if (!t) return;
   forgetTokens();
   try {
-    const probe = await fetch(`${BASE_URL}/auth/me`, {
+    const probe = await fetchWithTimeout(`${BASE_URL}/auth/me`, {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-    });
+    }, DEFAULT_API_TIMEOUT_MS);
     if (probe.status === 401) storeBridge(t);
   } catch {
     /* sin red: no se sabe; la cookie sigue siendo la vía */
@@ -215,60 +274,66 @@ export function setOnSessionExpired(cb: (() => void) | null): void {
  *  segundo llega con uno gastado, da 401 y `forgetTokens()` tira la sesión que
  *  el primero acababa de renovar. Ahora todas esperan al mismo, y se suelta al
  *  terminar (bien o mal) para que el próximo 401 vuelva a intentarlo. */
-let refreshInFlight: Promise<boolean> | null = null;
+type RefreshResult = 'refreshed' | 'unauthorized' | 'unavailable';
+let refreshInFlight: Promise<RefreshResult> | null = null;
 
-function tryRefresh(): Promise<boolean> {
+function tryRefresh(): Promise<RefreshResult> {
   refreshInFlight ??= doRefresh().finally(() => {
     refreshInFlight = null;
   });
   return refreshInFlight;
 }
 
-async function doRefresh(): Promise<boolean> {
+async function doRefresh(): Promise<RefreshResult> {
   try {
     // Sin cookie de refresh (Safari, 43.1) el refresh va en el cuerpo; el
     // backend acepta las dos vías (`auth.py`, `POST /auth/refresh`).
-    const res = await fetch(`${BASE_URL}/auth/refresh`, {
+    const res = await fetchWithTimeout(`${BASE_URL}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
-    });
-    if (!res.ok) {
+    }, DEFAULT_API_TIMEOUT_MS);
+    if (res.status === 401 || res.status === 403) {
       forgetTokens();
-      return false;
+      return 'unauthorized';
     }
+    // A transient server/transport failure does not prove that the refresh
+    // token is invalid. Preserve the session and let the caller retry later.
+    if (!res.ok) return 'unavailable';
+
     const fresh = tokensOf(await res.json().catch(() => null));
     if (fresh && refreshToken) storeBridge(fresh); // solo si el puente estaba activo
-    return true;
+    return 'refreshed';
   } catch {
-    return false;
+    return 'unavailable';
   }
 }
 
 async function request<T>(path: string, options: RequestInit = {}, retry = true): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${BASE_URL}${path}`, {
+    res = await fetchWithTimeout(`${BASE_URL}${path}`, {
       ...options,
       headers: { ...getHeaders(), ...options.headers },
       credentials: 'include',
-    });
-  } catch {
-    // `fetch` rechaza sin respuesta cuando no hay red (sin wifi, DNS caído…),
-    // no cuando el servidor responde con un error — eso es la rama de abajo.
-    // Dejar escapar ese TypeError en bruto significaba que todo `err
-    // instanceof ApiError` del resto de la app (incluido el de App.tsx que
-    // decide si perder la red debe cerrar la sesión) daba `false`, así que
-    // `esTransitorio` — que existe justo para distinguir "no hay red" de "la
-    // sesión ya no vale" — nunca se llegaba a mirar: un wifi que se cae un
-    // segundo se trataba como un 401 de verdad y tiraba la sesión (0.13).
+    }, timeoutForPath(path));
+  } catch (error) {
+    // Preserve a bounded-request timeout as a distinct 408. Its server-side
+    // outcome may be unknown, so mutations must be reconciled, never retried.
+    if (error instanceof ApiError) throw error;
+    // `fetch` rejects without a response when the network is unavailable.
+    // Keep that distinct from an HTTP 401 so transient loss does not sign out.
     throw new ApiError('Network error', null);
   }
 
   if (res.status === 401 && retry && path !== '/auth/refresh') {
-    if (await tryRefresh()) {
+    const refreshResult = await tryRefresh();
+    if (refreshResult === 'refreshed') {
       return request<T>(path, options, false);
+    }
+    if (refreshResult === 'unavailable') {
+      throw new ApiError('Network error', null);
     }
     onSessionExpired?.();
     throw new ApiError('Unauthorized', 401);
@@ -399,12 +464,12 @@ export const auth = {
     const form = new URLSearchParams();
     form.set('username', email);
     form.set('password', password);
-    const res = await fetch(`${BASE_URL}/auth/login`, {
+    const res = await fetchWithTimeout(`${BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
       credentials: 'include',
-    });
+    }, DEFAULT_API_TIMEOUT_MS);
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new ApiError(typeof body.detail === 'string' ? body.detail : 'Incorrect email or password', res.status, body.detail);
