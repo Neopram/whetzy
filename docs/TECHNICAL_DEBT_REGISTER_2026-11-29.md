@@ -102,3 +102,8 @@ No ejecutadas. El gate DEBT-API-01 sigue abierto hasta Vitest, typecheck, E2E y 
 ### Addendum DEBT-OPS-01 — shutdown seguro
 
 Se redujo el claim batch por defecto a 1 y el camino de cancelación intenta convertir el job actual a `failed` con outcome desconocido, sin requeue. Test de cancelación escrito/no ejecutado. Quedan leases/heartbeat/fencing, stale-running triage, retry por handler, dead-letter y pruebas Postgres con crash/restart. El estado permanece PARCIAL; no cerrar la deuda.
+
+
+### Addendum DEBT-OPS-01 — cancelación durante claim
+
+Se cubre también la ventana anterior al handler: ante cancelación/fallo del commit de claim, se hace rollback y se intenta restaurar a `queued` las filas no iniciadas. Test escrito/no ejecutado. La rama de cancelación durante el handler sigue marcando outcome desconocido y requiere reconciliación. No hay lease heartbeat ni recuperación automática de jobs stale.
