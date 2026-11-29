@@ -383,7 +383,7 @@ async def test_handler_exception_is_recorded_as_unknown_without_raw_error_text(m
 @pytest.mark.asyncio
 async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_state(monkeypatch) -> None:
     """A commit that persisted but lost its acknowledgement must not be changed to failed."""
-    from datetime import datetime
+    from datetime import datetime, timedelta
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from uuid import uuid4
@@ -403,6 +403,8 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
         job.status = "running"
         job.started_at = datetime.utcnow()
         job.claim_token = uuid4()
+        job.heartbeat_at = job.started_at
+        job.lease_expires_at = job.started_at + timedelta(minutes=2)
         return [job]
 
     async def handler(_job, _db):
@@ -452,7 +454,7 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
 @pytest.mark.asyncio
 async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(monkeypatch) -> None:
     """When the terminal commit did not persist, retain a manual-reconciliation state."""
-    from datetime import datetime
+    from datetime import datetime, timedelta
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from uuid import uuid4
@@ -472,6 +474,8 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
         job.status = "running"
         job.started_at = datetime.utcnow()
         job.claim_token = uuid4()
+        job.heartbeat_at = job.started_at
+        job.lease_expires_at = job.started_at + timedelta(minutes=2)
         return [job]
 
     async def handler(_job, _db):
@@ -518,7 +522,7 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
 @pytest.mark.asyncio
 async def test_terminal_job_transition_is_conditioned_on_claim_uuid() -> None:
     """A stale worker cannot complete a row after ownership moved elsewhere."""
-    from datetime import datetime
+    from datetime import datetime, timedelta
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from uuid import uuid4
@@ -535,6 +539,7 @@ async def test_terminal_job_transition_is_conditioned_on_claim_uuid() -> None:
         payload={},
         started_at=datetime.utcnow(),
         claim_token=claim_token,
+        lease_expires_at=datetime.utcnow() + timedelta(minutes=2),
     )
     statements = []
 
