@@ -12,8 +12,9 @@ Qué no sale nunca, aunque esté en una tabla exportada:
 
 - secretos: el hash de la contraseña, el secreto TOTP y los códigos de
   respaldo, el hash de cada token, las claves de los avisos push;
-- datos de otra persona: quién reportó o bloqueó al alumno, y el id y la IP
-  del titular en el registro de administración (art. 15.4).
+- datos de terceros: quién reportó o bloqueó al alumno; en `admin_action_log`
+  se omiten IDs, IP, request ID y payload JSON de terceros, y también la nota
+  actor-side que pudiera describir a otra persona (art. 15.4).
 """
 
 from __future__ import annotations
