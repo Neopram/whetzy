@@ -150,3 +150,23 @@ Estos riesgos se registran para auditoría; no implican que exista ya una vulner
 - **Product Intelligence:** captura de texto/código sensible, retención excesiva y optimización de engagement a costa del aprendizaje.
 
 La severidad, probabilidad, controles existentes y owner deben determinarse en la auditoría técnica de cada dominio. No elevar ni cerrar riesgos sin evidencia.
+
+
+## Revalidación de riesgos y orden del Founder — corte 2026-11-29
+
+Los hallazgos heredados de este registro siguen conservados como historia. El corte actual usa TECHNICAL_DEBT_REGISTER_2026-11-29.md para diferenciar lo confirmado de lo que necesita revalidación. No trasladar automáticamente el severity/state antiguo al SHA actual.
+
+Confirmado/reconciliado en la rama:
+- PR #489 sigue siendo la PR de integración abierta; se trabaja en rama y no se fusiona ni despliega.
+- GitHub Actions ha producido runs en commits anteriores con cuatro jobs sin steps; el YAML declara ubuntu-latest y pasos reales. La causa raíz externa (servicio, cuota, facturación, permisos o política) no se ha demostrado.
+- La rama contiene una secuencia fuente de 91 migraciones, que espera terminar en 20261130_admin_action_log_context. No se han ejecutado Alembic heads, upgrade, downgrade ni re-upgrade en PostgreSQL.
+- El registro admin/export/purge y su migración tienen código y tests escritos; el evento mínimo requiere decisión de retención y los intentos fallidos no tienen registro independiente completo.
+- El cliente API acota requests (30/45/60 s), cubre lectura del body y distingue outcome unknown; Quiz no encola un timeout como offline. Tests escritos, sin ejecución acreditada.
+- La paginación del inventario de branches devolvió 373 nombres. No se han borrado ramas. Los hotfix Alembic históricos no justifican integración duplicada, pues su corrección relevante está ya en master.
+
+No verificado:
+- Tests de backend/frontend/Android/E2E en el HEAD vigente; CI de ese SHA debe consultarse de nuevo.
+- Migraciones runtime SQLite/PostgreSQL, restore/rollback, pagos sandbox/concurrencia, WCAG manual, SLO performance, cohort beta y estado desplegado.
+- Las filas de riesgo de seguridad/pagos/infraestructura fechadas 2026-11-02 o antes requieren retest sobre el candidate SHA; no son hallazgos automáticamente vigentes.
+
+Norma: usar FINAL_EXECUTION_PROTOCOL.md y clasificar cada hallazgo; la ausencia de logs o steps no demuestra PASS ni defecto funcional.
