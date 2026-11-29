@@ -901,3 +901,6 @@ El pipeline de derivación `SkillPopulation`/`collect_populations`/`derive_param
 ### Concurrencia de refresh de priors BKT
 
 El refresh bulk descubre las skills, bloquea las filas Skill ordenadas y solo entonces vuelve a consultar/derivar la población. Las filas Question de la población se leen con `FOR UPDATE`. Si cambia el conjunto de skills entre la detección y la lectura protegida, el refresh aborta para reintento; no persiste un conjunto parcial. El orden de locks es Skill padre → `skill_bkt_params`, compartido con la promoción inicial de calibración.
+
+
+El parámetro `lock_rows` del collector es opt-in: solo los servicios que escriben priors lo activan tras bloquear la Skill. Las evaluaciones/dry-run no bloquean las filas de preguntas durante el cálculo.
