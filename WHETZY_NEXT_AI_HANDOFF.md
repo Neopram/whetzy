@@ -72,3 +72,8 @@ Alcance corregido por el dueño: **solo análisis y documentación**; no se cons
 5. Si encuentras una afirmación contradictoria, añade una fila a [`WHETZY_HISTORICAL_DISCREPANCIES.md`](WHETZY_HISTORICAL_DISCREPANCIES.md); no borres filas.
 6. No implementes dashboard, endpoints, modelos, migraciones ni automatizaciones, no cierres ni fusiones PR, y no crees ADR para aprobar una implementación futura.
 7. Usa el intérprete correcto para `check_docs.py`: el entorno del proyecto con Python 3.12 y `PYTHONPATH=backend` (con el Python 3.11 del sistema falla el chequeo de OpenAPI).
+
+
+## Handoff update — 2026-11-29
+
+Before continuing implementation, read `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` with the transformation plan, gap register, WCE architecture, `AUTONOMOUS_STATE.md` and `DECISIONS.md`. The catalog adds D01–D15 as audit domains, not as confirmed missing features. Reconcile each domain with actual modules and existing ledger rows before creating IDs, migrations or services. Preserve branch/PR workflow; no merge or deploy before executable CI and release gates.
