@@ -33,6 +33,7 @@ from app.core.config import settings
 from app.models.content import Domain, Module, Question, Skill, Track
 from app.models.exam import MockExamAttempt
 from app.models.user import User
+from app.services.timed_exam_snapshots import build_attempt_snapshot, snapshot_by_id
 
 # Below this many questions in a domain, a percentage says more about the draw
 # than about the learner, so the report says so instead of implying precision.
@@ -191,6 +192,7 @@ async def start_attempt(
 
     picker.shuffle(selected)
     now = datetime.now(UTC)
+    question_snapshots = await build_attempt_snapshot(db, track_id, selected)
     attempt = MockExamAttempt(
         id=uuid.uuid4(),
         user_id=user.id,
@@ -198,6 +200,7 @@ async def start_attempt(
         kind=kind,
         pass_pct=pass_pct,
         question_ids=selected,
+        question_snapshots=question_snapshots,
         duration_minutes=track.exam_duration_minutes,
         started_at=now,
         expires_at=now + timedelta(minutes=track.exam_duration_minutes),
@@ -222,54 +225,72 @@ async def score_attempt(
     guessing." Leaving them out of the denominator would flatter the learner.
     """
     moment = now or datetime.now(UTC)
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    by_id = {q.id: q for q in questions}
+    frozen = snapshot_by_id(attempt.question_snapshots)
+    legacy_unverifiable = frozen is None
+    if frozen is None:
+        questions = (
+            await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
+        ).all()
+        by_id = {q.id: q for q in questions}
+        skill_ids = {q.skill_id for q in questions}
+        skill_rows = (
+            await db.execute(select(Skill.id, Skill.domain_id).where(Skill.id.in_(skill_ids)))
+        ).all()
+        domain_of_skill = {str(s): (str(d) if d else None) for s, d in skill_rows}
+        domains = (
+            await db.scalars(
+                select(Domain).where(Domain.track_id == attempt.track_id).order_by(Domain.order)
+            )
+        ).all()
+        domain_rows = [
+            {"id": d.id, "name_es": d.name_es, "name_en": d.name_en, "weight_pct": d.weight_pct}
+            for d in domains
+        ]
+        provider_track = await db.get(Track, attempt.track_id)
+        provider_key = (provider_track.cert_provider or "").lower() if provider_track else ""
+    else:
+        by_id = frozen
+        domain_of_skill = {
+            str(item["evidence"]["skill_id"]): item["evidence"].get("domain_id")
+            for item in frozen.values()
+        }
+        domain_rows = attempt.question_snapshots.get("domains", [])
+        provider_key = str(attempt.question_snapshots.get("track", {}).get("cert_provider") or "").lower()
 
-    skill_ids = {q.skill_id for q in questions}
-    skill_rows = (
-        await db.execute(select(Skill.id, Skill.domain_id).where(Skill.id.in_(skill_ids)))
-    ).all()
-    domain_of_skill = {str(s): (str(d) if d else None) for s, d in skill_rows}
-
-    domains = (
-        await db.scalars(
-            select(Domain).where(Domain.track_id == attempt.track_id).order_by(Domain.order)
-        )
-    ).all()
-
-    tally: dict[str, list[int]] = {d.id: [0, 0] for d in domains}
+    domain_by_id = {str(d["id"]): d for d in domain_rows}
+    tally: dict[str, list[int]] = {str(d["id"]): [0, 0] for d in domain_rows}
     correct_total = 0
     answered = 0
     for question_id in attempt.question_ids:
-        question = by_id.get(question_id)
-        if question is None:
+        item = by_id.get(question_id)
+        if item is None:
             continue
-        domain_id = domain_of_skill.get(question.skill_id)
+        grader = item["grader"] if not legacy_unverifiable else None
+        correct_index = grader["correct_index"] if grader else item.correct_index
+        skill_id = item["evidence"]["skill_id"] if not legacy_unverifiable else item.skill_id
+        domain_id = domain_of_skill.get(skill_id)
         chosen = answers.get(question_id)
         if chosen is not None:
             answered += 1
-        is_correct = chosen is not None and chosen == question.correct_index
+        is_correct = chosen is not None and chosen == correct_index
         correct_total += int(is_correct)
         if domain_id in tally:
             tally[domain_id][0] += int(is_correct)
             tally[domain_id][1] += 1
 
-    track = await db.get(Track, attempt.track_id)
-    provider_key = (track.cert_provider or "").lower() if track else ""
     note_es, note_en = _SCORING_NOTES.get(provider_key, _SCORING_NOTES["_generic"])
 
     total = len(attempt.question_ids)
     per_domain = []
-    for domain in domains:
-        got, asked = tally[domain.id]
+    for domain in domain_rows:
+        domain_id = str(domain["id"])
+        got, asked = tally[domain_id]
         per_domain.append(
             {
-                "domain_id": domain.id,
-                "name_es": domain.name_es,
-                "name_en": domain.name_en,
-                "weight_pct": domain.weight_pct,
+                "domain_id": domain_id,
+                "name_es": domain["name_es"],
+                "name_en": domain["name_en"],
+                "weight_pct": domain["weight_pct"],
                 "correct": got,
                 "total": asked,
                 "pct": round(100 * got / asked, 1) if asked else None,
@@ -281,6 +302,8 @@ async def score_attempt(
 
     return {
         "track_id": attempt.track_id,
+        "snapshot_status": "legacy_unverifiable" if legacy_unverifiable else "frozen_v1",
+        "evidence_eligible": not legacy_unverifiable,
         "questions": total,
         "answered": answered,
         "unanswered": total - answered,
