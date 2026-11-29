@@ -35,7 +35,7 @@ _REQUEST_ID_PATTERN = re.compile(r"[A-Za-z0-9._:-]{1,64}")
 
 
 def _validated_request_id(value: str | None) -> str:
-    """Accept only short opaque ASCII correlation tokens from trusted proxies."""
+    """Accept a short opaque ASCII token; this value is correlation metadata, never authorization."""
     if value and _REQUEST_ID_PATTERN.fullmatch(value):
         return value
     return str(uuid.uuid4())
