@@ -2,9 +2,9 @@
 
 Toma pares (probabilidad de acierto que daba el motor antes de la respuesta,
 acierto real) y devuelve AUC, ECE y Brier. La traza del simulador usa parámetros
-sintéticos explícitos. El camino histórico de `responses` es aproximado: la
-tabla no conserva los parámetros BKT efectivos ni el `p_guess` por pregunta
-que se usaron al responder, por lo que no representa exactamente producción.
+sintéticos explícitos. El camino de respuestas reales usa únicamente snapshots
+inmutables con parámetros efectivos y override de guessing; las filas legacy sin
+esa evidencia se excluyen y nunca se reconstruyen con defaults actuales.
 
 Una cifra con pocos datos no dice nada: `enough` solo es verdadero con
 `CALIBRATION_MIN_RESPONSES` respuestas de `CALIBRATION_MIN_USERS` alumnos
@@ -199,7 +199,7 @@ def _bkt_pair_from_snapshot(
     try:
         params = SkillParams(**params_data)
         probability = bkt_prediction(
-            str(bkt_data.get("skill_id") or snapshot.get("question", {}).get("skill_id") or "snapshot"),
+            "snapshot",
             float(p_known),
             params=params,
             p_guess=None if p_guess is None else float(p_guess),
