@@ -5,6 +5,7 @@ import pytest
 from app.services.engine.placement_replay import (
     PlacementReplayError,
     replay_placement_sequence,
+    replay_placement_sitting,
     verify_cat_selection,
     cat_rng_index,
 )
@@ -235,3 +236,98 @@ def test_cat_selection_replays_frontier_from_frozen_band_outcomes() -> None:
     decision["requested_band"] = "advanced"
     with pytest.raises(PlacementReplayError, match="frontier evidence"):
         verify_cat_selection(decision)
+
+
+def test_full_placement_sitting_replays_stratified_cat_frontier_and_eap() -> None:
+    from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
+
+    items = []
+    for step in range(1, 17):
+        band = ("basic" if step <= 5 else "intermediate" if step <= 10 else "advanced")
+        difficulty = -1.0 if band == "basic" else 0.0 if band == "intermediate" else 1.0
+        items.append(IRTItem(
+            item_id=f"q-{step:02d}",
+            difficulty=difficulty,
+            discrimination=1.1,
+            guessing=0.25,
+            skill_ids=["skill-a"],
+        ))
+    engine = PlacementEngine(items=items, **CONFIG)
+    state = PlacementState()
+    sitting = []
+    frontier = []
+    administered = []
+
+    for step, item in enumerate(items, start=1):
+        band = "basic" if step <= 5 else "intermediate" if step <= 10 else "advanced"
+        selection = {
+            "version": "cat-selection-v1",
+            "rng_algorithm": "sha256-rejection-v1",
+            "step": step,
+            "engine_config": dict(CONFIG),
+            "module_usage": {"module-a": step - 1} if step > 1 else {},
+            "administered_ids": sorted(administered),
+            "available_band_counts": {band: 1},
+            "ability_estimate_before": state.ability_estimate,
+            "frontier_evidence": list(frontier[:15]),
+            "available": [{
+                "item_id": item.item_id,
+                "band": band,
+                "module_id": "module-a",
+                "difficulty": item.difficulty,
+                "discrimination": item.discrimination,
+                "guessing": item.guessing,
+                "skill_ids": list(item.skill_ids),
+            }],
+            "requested_band": band,
+            "selected_item_id": item.item_id,
+        }
+        if step <= 15:
+            seed = 1000 + step
+            selection.update({
+                "policy": "stratified-module-balance",
+                "minimum_module_usage": step - 1,
+                "candidates": [item.item_id],
+                "rng_seed": seed,
+                "chosen_index": cat_rng_index(seed, 1),
+            })
+        else:
+            score = engine.fisher_information(state.ability_estimate, item)
+            selection.update({
+                "policy": "fisher-information",
+                "candidate_scores": [{
+                    "item_id": item.item_id,
+                    "fisher_information": score,
+                }],
+            })
+
+        engine.update_ability(state, item, True)
+        posterior = {
+            "version": "cat-eap-grid-v1",
+            "config": dict(CONFIG),
+            "step": step,
+            "item": {
+                "item_id": item.item_id,
+                "difficulty": item.difficulty,
+                "discrimination": item.discrimination,
+                "guessing": item.guessing,
+                "skill_ids": list(item.skill_ids),
+            },
+            "correct": True,
+            "expected": {
+                "ability_estimate_after": state.ability_estimate,
+                "ability_se_after": state.ability_se,
+                "responses_after": step,
+            },
+        }
+        sitting.append({"selection": selection, "posterior": posterior})
+        frontier.append({
+            "question_id": item.item_id,
+            "band": band,
+            "correct": True,
+        })
+        administered.append(item.item_id)
+
+    replay = replay_placement_sitting(sitting)
+    assert replay["replay_status"] == "verified"
+    assert replay["passed_checks"] == replay["total_checks"]
