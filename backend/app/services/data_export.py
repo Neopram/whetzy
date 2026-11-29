@@ -89,8 +89,8 @@ EXPORTED |= {
     "admin_action_log": Rule(
         match=("actor_id", "target_user_id"),
         drop={
-            "actor_id": frozenset({"target_user_id", "ip"}),
-            "target_user_id": frozenset({"actor_id", "ip"}),
+            "actor_id": frozenset({"actor_id", "target_user_id", "ip"}),
+            "target_user_id": frozenset({"actor_id", "target_user_id", "ip"}),
         },
     ),
 }
