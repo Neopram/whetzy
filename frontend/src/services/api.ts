@@ -66,13 +66,12 @@ function timeoutForPath(path: string): number {
   return DEFAULT_API_TIMEOUT_MS;
 }
 
-async function fetchWithTimeout(
-  input: RequestInfo | URL,
-  init: RequestInit,
+async function withRequestTimeout<T>(
+  operation: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
-): Promise<Response> {
+  externalSignal?: AbortSignal | null,
+): Promise<T> {
   const controller = new AbortController();
-  const externalSignal = init.signal;
   let timedOut = false;
   const abortFromCaller = () => controller.abort(externalSignal?.reason);
 
@@ -85,7 +84,8 @@ async function fetchWithTimeout(
   }, timeoutMs);
 
   try {
-    return await fetch(input, { ...init, signal: controller.signal });
+    // The operation includes response-body parsing, not just receipt of headers.
+    return await operation(controller.signal);
   } catch (error) {
     if (timedOut) {
       throw new ApiError(
@@ -238,10 +238,14 @@ async function bridgeIfCookiesBlocked(body: unknown): Promise<void> {
   if (!t) return;
   forgetTokens();
   try {
-    const probe = await fetchWithTimeout(`${BASE_URL}/auth/me`, {
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-    }, DEFAULT_API_TIMEOUT_MS);
+    const probe = await withRequestTimeout(
+      (signal) => fetch(`${BASE_URL}/auth/me`, {
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        signal,
+      }),
+      DEFAULT_API_TIMEOUT_MS,
+    );
     if (probe.status === 401) storeBridge(t);
   } catch {
     /* sin red: no se sabe; la cookie sigue siendo la vía */
@@ -288,21 +292,24 @@ async function doRefresh(): Promise<RefreshResult> {
   try {
     // Sin cookie de refresh (Safari, 43.1) el refresh va en el cuerpo; el
     // backend acepta las dos vías (`auth.py`, `POST /auth/refresh`).
-    const res = await fetchWithTimeout(`${BASE_URL}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
+    const { response: res, body } = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
+        signal,
+      });
+      const body = await response.json().catch(() => null);
+      return { response, body };
     }, DEFAULT_API_TIMEOUT_MS);
-    if (res.status === 401 || res.status === 403) {
+    if (res.status === 408 || res.status === 429 || res.status >= 500) return 'unavailable';
+    if (!res.ok) {
       forgetTokens();
       return 'unauthorized';
     }
-    // A transient server/transport failure does not prove that the refresh
-    // token is invalid. Preserve the session and let the caller retry later.
-    if (!res.ok) return 'unavailable';
 
-    const fresh = tokensOf(await res.json().catch(() => null));
+    const fresh = tokensOf(body);
     if (fresh && refreshToken) storeBridge(fresh); // solo si el puente estaba activo
     return 'refreshed';
   } catch {
@@ -312,16 +319,28 @@ async function doRefresh(): Promise<RefreshResult> {
 
 async function request<T>(path: string, options: RequestInit = {}, retry = true): Promise<T> {
   let res: Response;
+  let responseBody: unknown;
   try {
-    res = await fetchWithTimeout(`${BASE_URL}${path}`, {
-      ...options,
-      headers: { ...getHeaders(), ...options.headers },
-      credentials: 'include',
-    }, timeoutForPath(path));
+    const result = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}${path}`, {
+        ...options,
+        headers: { ...getHeaders(), ...options.headers },
+        credentials: 'include',
+        signal,
+      });
+      const body = response.status === 204
+        ? undefined
+        : response.ok
+          ? await response.json()
+          : await response.json().catch(() => ({}));
+      return { response, body };
+    }, timeoutForPath(path), options.signal);
+    res = result.response;
+    responseBody = result.body;
   } catch (error) {
     // Preserve a bounded-request timeout as a distinct 408. Its server-side
     // outcome may be unknown, so mutations must be reconciled, never retried.
-    if (error instanceof ApiError) throw error;
+    if (error instanceof ApiError || error instanceof SyntaxError) throw error;
     // `fetch` rejects without a response when the network is unavailable.
     // Keep that distinct from an HTTP 401 so transient loss does not sign out.
     throw new ApiError('Network error', null);
@@ -340,7 +359,7 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
   }
 
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
+    const body = (responseBody ?? {}) as { detail?: unknown };
     const detail: unknown = body.detail;
     // `detail` es casi siempre un string (FastAPI HTTPException), pero
     // content_quota.py (39.4) lo manda como objeto {code, kind, limit,
@@ -367,7 +386,7 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
   // 204 sin cuerpo (desbloquear, App Store 1.2): `res.json()` rechazaba y una
   // acción que había salido bien en el servidor se pintaba como fallo.
   if (res.status === 204) return undefined as T;
-  return res.json();
+  return responseBody as T;
 }
 
 export interface UserRead {
@@ -464,18 +483,29 @@ export const auth = {
     const form = new URLSearchParams();
     form.set('username', email);
     form.set('password', password);
-    const res = await fetchWithTimeout(`${BASE_URL}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: form.toString(),
-      credentials: 'include',
+    const { response: res, body: responseBody } = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: form.toString(),
+        credentials: 'include',
+        signal,
+      });
+      const body = response.ok
+        ? await response.json()
+        : await response.json().catch(() => ({}));
+      return { response, body };
     }, DEFAULT_API_TIMEOUT_MS);
     if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new ApiError(typeof body.detail === 'string' ? body.detail : 'Incorrect email or password', res.status, body.detail);
+      const body = responseBody as { detail?: unknown };
+      throw new ApiError(
+        typeof body.detail === 'string' ? body.detail : 'Incorrect email or password',
+        res.status,
+        body.detail,
+      );
     }
     // Con 2FA la contraseña sola no abre sesión: llega el reto del segundo paso.
-    const body = (await res.json()) as { access_token: string; refresh_token: string } | MfaChallenge;
+    const body = responseBody as { access_token: string; refresh_token: string } | MfaChallenge;
     await bridgeIfCookiesBlocked(body);
     return body;
   },
