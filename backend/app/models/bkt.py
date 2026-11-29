@@ -12,15 +12,23 @@ estimate learner-level parameters. `source="calibrated"` is supported by the
 schema and protected from prior refreshes. The new dry-run-first calibration
 pipeline fits p_l0 and p_t from explicitly assistance-free contiguous practice
 sequences, uses a user-level holdout, and promotes only after a measurable
-holdout gain. The ordinary answer path currently does not supply assistance
-context, so its events remain ineligible until that telemetry is connected. Legacy
-calibrated markers remain unverified until their provenance fields are present.
+holdout gain. New study/review sessions set `assistance_audit_version=1`.
+The answer path reads server-owned `LearningAssistanceEvent` records for the
+learner/question up to the answer-request receipt time and freezes the result
+in `Response.engine_transition_snapshot`. Tutor deliveries are recorded only
+after a real, non-degraded explanation is returned. The current UI has no
+separate hint/solution delivery routes; any future such surface must write its
+own server event before it can be used in a session claiming complete
+assistance coverage. Only explicitly captured all-false assistance context is
+eligible. Legacy calibrated markers remain unverified until their provenance
+fields are present.
 
 For fixed-choice questions, `quiz.guess_rate()` supplies item-specific
 probability (true/false: 0.5; multiple choice: 1 / option count), overriding
-the skill-level `p_g`. Free-response items use the skill-level value. Current
-`Response` rows do not retain the full effective parameter snapshot or the
-item-level guessing value, so exact historical replay is not possible.
+the skill-level `p_g`. Free-response items use the skill-level value. New
+`Response.engine_transition_snapshot` records the effective BKT parameters,
+parameter provenance, and per-item guess override needed for replay; legacy
+responses without those snapshots remain unreplayable for exact BKT calibration.
 
 - `source="prior"` — derived from the skill's own question population. The
   guess rate (`p_g`) and the slip rate (`p_s`) are item properties, and the
