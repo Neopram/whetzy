@@ -356,3 +356,21 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 
 **Validación:** IMPLEMENTED_UNVERIFIED. Código, migración y tests están en la rama; todavía no se han ejecutado. Se requiere CI real, upgrade/downgrade PostgreSQL y prueba de integración que provoque un 5xx tras rollback y verifique que la fila independiente permanece.
 
+
+
+## 50. Paddle — persistencia del estado `past_due` sin alterar entitlements — 2026-11-30
+
+**Hallazgo confirmado por lectura cruzada de implementación y regresión existente:**
+- `backend/app/services/paddle_billing.py::apply_subscription_event` solo aplicaba estados de suscripción `active`/`trialing` (además de los estados terminales); `past_due` salía por `return False`.
+- El test `test_past_due_keeps_access_while_paddle_retries` exigía actualizar el estado y conservar el acceso, pero originalmente intentaba aplicar `past_due` sobre un usuario recién creado sin una suscripción Paddle actual. El test no modelaba la precondición de propiedad.
+- Si el webhook llegaba a una suscripción Paddle ya existente, el evento se podía registrar en `PaddleEvent` sin actualizar `subscription_status`; el usuario podía conservar un estado antiguo.
+
+**Corrección en esta rama:**
+- `past_due` solo se acepta cuando `subscription_provider == "paddle"`, `paddle_subscription_id` coincide exactamente y el evento incluye un precio Paddle conocido.
+- La transición actualiza únicamente `subscription_status = "past_due"`; no concede premium, no cambia tier ni proveedor y no extiende/modifica expiración.
+- El test principal ahora crea primero una suscripción Paddle válida y después aplica `past_due`; se añadieron regresiones para impedir que otro proveedor o una suscripción Paddle distinta sea alterada.
+
+**Diferencia entre rails:** el test legado de Stripe conserva su política separada (su flujo `past_due` revoca `is_premium`). No se ha unificado artificialmente el comportamiento de proveedores distintos.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Cambio y tests están en el HEAD de PR #489; no se han ejecutado. Se requiere pytest focalizado, suite completa y prueba de webhook PostgreSQL antes de considerar cerrado el hallazgo. No se modificó master ni se activó ningún rail real.
+
