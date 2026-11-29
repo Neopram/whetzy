@@ -123,6 +123,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [testResult, setTestResult] = useState<'pass' | 'fail' | null>(null);
+  const [testNotice, setTestNotice] = useState('');
   const [isRunning, setIsRunning] = useState(false);
   const reduce = useStillMotion();
   // 43.6 (ADR-65 D8): el progreso es el del servidor. Antes vivía solo aquí y
@@ -184,6 +185,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     setOutput('');
     setError('');
     setTestResult(null);
+    setTestNotice('');
 
     const code = getCode(currentStep);
     const result = await runCode(code, 10000);
@@ -206,6 +208,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     setOutput('');
     setError('');
     setTestResult(null);
+    setTestNotice('');
 
     const userCode = getCode(currentStep);
     const testCode = step.test_code;
@@ -224,8 +227,8 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     }
 
     if (submission && !submission.completed && step.step_number === submission.current_step) {
-      // El paso actual cuenta solo si el servidor lo acepta: en SQL ejecuta él
-      // los tests; en Python/JS guarda el código y el resultado del navegador.
+      // El paso actual cuenta solo si el servidor lo acepta. SQL se ejecuta
+      // en el servidor; Python/JS son pruebas locales no autoritativas.
       try {
         const res = await projectsApi.submitStep(slug, step.step_number, userCode, clientPassed);
         setSubmission(res);
@@ -234,15 +237,16 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
           setTestResult('pass');
           // 46.15 B: el acierto lo da el servidor, nunca el navegador solo.
           emitFx({ type: 'correct' });
+        } else if (runtime !== 'sql' && res.error === 'server_verification_unavailable') {
+          // La salida local puede ser correcta, pero no se presenta como paso
+          // completado: solo el servidor puede confirmar progreso autoritativo.
+          setTestResult(clientPassed ? 'pass' : 'fail');
+          if (clientPassed) setTestNotice(t('project.localTestsUnverified'));
         } else {
           setTestResult('fail');
           if (res.timed_out) setError(t('playground.timedOut'));
           else if (res.error) setError(res.error);
-          else if (clientPassed) {
-            // En SQL el servidor ejecutó los tests; en Python/JS no los ejecuta y
-            // solo rechaza el código de partida sin tocar.
-            setError(t(runtime === 'sql' ? 'project.serverFailed' : 'project.starterUnchanged'));
-          }
+          else if (clientPassed) setError(t('project.serverFailed'));
         }
       } catch {
         setSyncFailed(true);
@@ -321,6 +325,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
       )}
       {syncFailed && <p role="alert" className={styles.errorOutput}>{t('project.syncFailed')}</p>}
       {!projectCompleted && submission && <p className={styles.note}>{t('project.saved')}</p>}
+      {runtime !== 'sql' && !projectCompleted && <p className={styles.note}>{t('project.runtimeUnverified')}</p>}
 
       <div className={styles.stepTabs}>
         {project.data.steps.map((s, idx) => (
@@ -335,6 +340,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
               setOutput('');
               setError('');
               setTestResult(null);
+              setTestNotice('');
             }}
           >
             <span aria-hidden="true">{isDone(s) ? '✓' : idx + 1}</span>
@@ -391,9 +397,10 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: DUR.response / 2 }}
                 >
-                  {t('project.testsPassed')}
+                  {testNotice ? t('project.localTestsPassed') : t('project.testsPassed')}
                 </motion.p>
               )}
+              {testNotice && <p role="status" className={styles.note}>{testNotice}</p>}
               {error && <pre className={styles.errorOutput}>{error}</pre>}
               {output && <pre className={styles.stdOutput}>{output}</pre>}
             </div>
