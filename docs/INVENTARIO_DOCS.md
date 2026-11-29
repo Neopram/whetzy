@@ -16,16 +16,16 @@ está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 269 filas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 270 filas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 102 |
+| referencia-viva | 103 |
 | histórico | 95 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **269** |
+| **Total** | **270** |
 
 ## Raíz del repo y otras carpetas
 
@@ -365,10 +365,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md` | referencia-viva | plan estratégico integral para elevar Whetzy: pedagogía, experiencia, datos, gamificación, IDE, negocio, seguridad, legal, accesibilidad y 12 oleadas; el estado de ejecución sigue en el ledger | mantener sincronizado con auditoría y series; no usarlo como fuente de estados ni como aceptación de release | 2026-11-29 |
-
-## Alta documental — 2026-11-29
-
-| Ruta | Clase | Contenido / autoridad | Estado |
-|---|---|---|---|
-| docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md | referencia-viva | Especificación de arquitectura objetivo WCE: estado cognitivo, memoria, psicometría, grafo, decisiones, experimentación y readiness. No sustituye ADR ni ledger. | nuevo; diseño documental, implementación no acreditada |
+| `docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md` | referencia-viva | arquitectura objetivo del motor cognitivo longitudinal; diseño, contratos, fases C0–C10 y gates; no es implementación ni fuente de estados | mantener junto al plan integral; reconciliar fases con ledger antes de crear IDs | 2026-11-29 |
 
