@@ -201,3 +201,8 @@ reportado en `COMPETENCIA.md` §A.2b.
 - **Ganar a Kodree en rutas no técnicas** (gestión de proyectos genérica,
   diseño gráfico).
 - **Una fecha.** Cada fila se cierra con evidencia, no con calendario.
+
+
+## Addendum D07/D14/D15 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora aprendizaje social opt-in, accesibilidad WCAG 2.2 AA como objetivo y product intelligence con privacidad. Cualquier nueva experiencia social requiere moderación, bloqueo, denuncia y controles de visibilidad; cada journey principal requiere pruebas de teclado/lector de pantalla/móvil; la analítica no debe optimizar engagement a costa de retención o transferencia. No se altera el orden de la serie 40 sin reconciliación con ledger.
