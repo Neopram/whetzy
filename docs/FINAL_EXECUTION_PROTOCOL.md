@@ -119,7 +119,7 @@ El objetivo es que una espera termine en resultado, cancelación o error acciona
 - Cada llamada de red, proveedor, consulta, job y operación de larga duración debe tener un límite derivado de mediciones y del contrato del servicio.
 - La cancelación iniciada por el usuario se propaga con `AbortSignal`; el cleanup de timers, listeners, tasks y conexiones ocurre también ante excepción.
 - El frontend muestra error y recuperación accionables. Ningún loading queda abierto sin un límite o ruta de salida.
-- Los límites temporales actuales del cliente API en esta rama son 30 s por defecto, 45 s para `/tutor/*` y 60 s para `/export/data`. Son configuración implementada en la rama, no SLO medido ni comportamiento desplegado.
+- Los límites temporales actuales de las superficies de producto en esta rama son: API común 30 s por defecto, 45 s para `/tutor/*` y 60 s para `/export/data`; flags de experimentos 8 s; API de Web Push 8 s de lectura y 12 s de mutación; operaciones del navegador Push 12 s (prompt de permiso 60 s); newsletter 12 s; telemetría de clic de campaña 1,5 s best-effort; health status 5 s. Son deadlines configurados en el código de la rama, no SLO medidos ni comportamiento desplegado. El API common helper mantiene el timer durante `response.json()`; un AbortError por deadline se propaga, mientras que un body vacío/no-JSON sin abort se trata como `data=null`.
 
 ### 6.2 Operaciones con resultado incierto
 Un timeout después de enviar un POST no prueba que el servidor no haya confirmado la operación. Por tanto:
@@ -139,10 +139,11 @@ Un timeout después de enviar un POST no prueba que el servidor no haya confirma
 ### 6.4 Estado actual del cliente API
 En PR #489 se añadió:
 - timeouts para llamadas API (30/45/60 s según ruta);
-- timeout que cubre recepción de headers y lectura del cuerpo JSON;
+- timeout que cubre recepción de headers y lectura del cuerpo JSON, incluidos cuerpos de error HTTP y refresh/login;
 - `isRequestTimeout` con `outcome: unknown`;
 - refresh de sesión que conserva la sesión ante fallos transitorios;
 - respuesta de quiz con timeout que no se encola offline y pide actualizar/reconciliar;
+- flags, push, newsletter, telemetría y health status con budgets específicos; newsletter distingue `uncertain`, push conserva la suscripción local si el DELETE remoto no confirma, y analytics no bloquea la navegación más de 1,5 s;
 - tests de fetch colgado, cuerpo colgado y refresh que expira.
 
 **Estado:** IMPLEMENTED en la rama + TESTS_WRITTEN. No hay ejecución de Vitest/typecheck ni despliegue acreditados para el SHA actual. La idempotencia server-side y la reconciliación completa deben verificarse por cada mutación crítica.
