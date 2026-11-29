@@ -431,7 +431,7 @@ Esta sección registra hallazgos de lectura estática de la rama; no declara pru
 ### 25.1 BKT de producción frente a evaluación offline
 
 - Producción usa el singleton BKT de `backend/app/services/quiz.py`, llama a `ensure_params(db, bkt, question.skill_id)` y aplica `guess_rate(question)` por observación.
-- `backend/app/services/engine/bkt_params.py` carga `SkillBKTParams` por skill. La tabla guarda `p_l0`, `p_t`, `p_g`, `p_s`, `p_dk_known`, `p_dk_unknown`, `source` y `updated_at`; no contiene un identificador inmutable de versión ni historial de parámetros.
+- `backend/app/services/engine/bkt_params.py` carga `SkillBKTParams` por skill. `scripts/refresh_bkt_params.py` recalcula únicamente priors derivados de contenido (formato de pregunta, opciones y discriminación); no ajusta parámetros a respuestas observadas. El código protege filas `source="calibrated"`, pero la búsqueda de consumidores no encontró un job/command que las calibre y promueva. La tabla guarda `p_l0`, `p_t`, `p_g`, `p_s`, `p_dk_known`, `p_dk_unknown`, `source` y `updated_at`; no contiene un identificador inmutable de versión ni historial de parámetros.
 - `backend/app/models/session.py::Response` guarda `p_known_before/after`, `expected_p`, `question_version`, `selection_policy` y `fsrs_r_before`; no guarda snapshot de los seis parámetros BKT, el `p_guess` efectivo, versión del modelo ni predicción BKT.
 - `backend/app/ml/offline_eval.py::bkt_prediction` construye `BKTModel()` con defaults y no restaura el registro por skill ni el `p_guess` de la pregunta. `Response.expected_p` es el expected score del Elo usuario–ítem, no la predicción BKT.
 
