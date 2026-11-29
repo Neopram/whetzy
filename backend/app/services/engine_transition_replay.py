@@ -81,6 +81,11 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     source = snapshot["source"]
     if source not in {"practice", "duel", "test_out", "placement"}:
         raise TransitionReplayError("unsupported evidence source")
+    if (
+        "declared_unknown" in snapshot
+        and not isinstance(snapshot.get("declared_unknown"), bool)
+    ):
+        raise TransitionReplayError("declared_unknown must be a boolean")
     calibration_eligibility_ok = True
     if "calibration_eligible" in snapshot:
         assistance = snapshot.get("assistance_context")
