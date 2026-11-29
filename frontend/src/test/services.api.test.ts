@@ -277,7 +277,7 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     vi.stubGlobal('fetch', mockFetch);
 
     const { quiz } = await import('../services/api');
-    const pending = quiz.start('study', { signal: controller.signal });
+    const pending = quiz.start('study', undefined, undefined, {}, { signal: controller.signal });
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     expect(mockFetch).toHaveBeenCalledTimes(1);
