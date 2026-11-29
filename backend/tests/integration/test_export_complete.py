@@ -146,11 +146,25 @@ async def test_a_duel_exports_my_answers_not_my_opponents(client, auth_headers, 
     from app.models.duel import Duel
 
     other = await _stranger(db_session)
-    db_session.add(Duel(challenger_id=user.id, opponent_id=other.id, skill_id="sk",
-                        challenger_answers=[1], opponent_answers=[2]))
+    transition = {
+        "snapshot_version": 1,
+        "source": "duel",
+        "bkt": {"p_known_before": 0.1, "p_known_after_unbounded": 0.2},
+    }
+    db_session.add(Duel(
+        challenger_id=user.id,
+        opponent_id=other.id,
+        skill_id="sk",
+        challenger_answers=[{
+            "question_id": "q1",
+            "correct": True,
+            "engine_transition_snapshot": transition,
+        }],
+        opponent_answers=[{"question_id": "q2", "correct": False}],
+    ))
     await db_session.commit()
     [duel] = (await client.get(URL, headers=auth_headers)).json()["tables"]["duels"]
-    assert duel["challenger_answers"] == [1]
+    assert duel["challenger_answers"][0]["engine_transition_snapshot"] == transition
     assert "opponent_answers" not in duel
 
 
