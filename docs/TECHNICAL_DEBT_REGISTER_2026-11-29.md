@@ -266,3 +266,22 @@ Fuentes técnicas de referencia:
 - Se añadieron tests unitarios para jwt_version idempotente, restauración de filas duplicadas, cancelación Owner de filas duplicadas y bloqueo de sesión después de vencer la gracia. Se añadió test file PostgreSQL opcional con conexiones independientes para doble solicitud y carrera restore/purge.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Las pruebas nuevas no han sido ejecutadas. El test PostgreSQL solo corre con WHETZY_PG_TEST_URL apuntando a una base desechable ya migrada; SQLite no demuestra FOR UPDATE. Antes de liberar se debe ejecutar pytest completo y las dos carreras en PostgreSQL. No se declaran resueltos los DEBT-PAY-02/03 de Paddle.
+
+ 
+## 45. Ledger mínimo de eventos Stripe / RevenueCat — deduplicación, orden y privacidad — 2026-11-29
+
+### Implementación en la rama
+
+- Nueva tabla `billing_provider_events`, con restricción única `(provider, event_id)`; índice para consultar el último evento por proveedor/cuenta y `occurred_at`.
+- Solo guarda `provider`, `event_id`, `event_type`, `user_id`, `entity_id`, `occurred_at`, `status` y `processed_at`. **No guarda el payload completo, correos, direcciones, datos de tarjeta ni tokens**.
+- Stripe y RevenueCat validan identidad y timestamp antes de aplicar. El bloqueo de la fila `users` serializa los eventos de una cuenta; la comprobación de unicidad impide reaplicar entregas duplicadas.
+- Eventos temporalmente antiguos se registran como `ignored_stale`; avisos de una suscripción/transacción reemplazada como `ignored_old_entity`; conflictos con un rail distinto vigente o con el catálogo como `ignored_policy`.
+- RevenueCat resuelve UUID de `app_user_id`, `original_app_user_id` y `aliases`; solo una compra nueva o un cambio explícito de producto pueden establecer una entidad distinta. Renovación/expiración/cancelación de una transacción anterior no revoca la actual.
+- Stripe solo concede nivel a un `price_id` configurado. No reemplaza una suscripción Paddle/RevenueCat vigente y un `subscription.deleted` de un ID antiguo no cancela la suscripción actual.
+- La purga GDPR elimina los registros `billing_provider_events` del usuario. Hay regresión añadida para comprobarlo. No se retienen bodies de webhook para reconciliación; los fallos externos Paddle quedan en DEBT-PAY-02/03.
+
+**Migración:** `20261130_provider_event_log` cuelga de la única cabeza inspeccionada `20261130_job_claim_token`; no se ha aplicado en una base PostgreSQL. Requiere upgrade/re-upgrade, unicidad bajo dos conexiones y downgrade seguro en DB desechable.
+
+**Retención:** para cuentas activas, la tabla no tiene un TTL independiente implementado. En el borrado de cuenta se purga al completar la gracia operativa de 30 días. Esto describe código, no fija el plazo legal de retención. El Owner debe aprobar el TTL de los registros para cuentas activas (RET-10), el acceso administrativo y la base jurídica con asesoría.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Tests y migración no ejecutados; Actions no ha asignado runner. No activar los rails financieros por este cambio ni asumir que resuelve reconciliación de cargos/cancelaciones.

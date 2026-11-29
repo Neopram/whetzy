@@ -53,6 +53,7 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 | RET-07 | Añadir pruebas para fuentes sin FK directa y datos retenidos | PENDIENTE |
 | RET-08 | Aprobar matriz y textos públicos con asesoría legal | PENDIENTE |
 | RET-09 | Minimizar y desvincular eventos de admin_action_log durante purga y exportar ambos roles sin datos de terceros | IMPLEMENTACIÓN Y TESTS ESCRITOS EN RAMA; EJECUCIÓN PENDIENTE |
+| RET-10 | Fijar plazo, acceso y base jurídica del ledger mínimo `billing_provider_events`; comprobar borrado al purgar cuenta | PURGA Y TEST ESCRITOS EN RAMA; TTL PARA CUENTAS ACTIVAS PENDIENTE DE OWNER/REVISIÓN LEGAL |
 
 ## 5. Criterio de cierre
 
@@ -74,3 +75,8 @@ El CAT reconstruye el estado desde respuestas, pero consulta los parámetros act
 ### Actualización 2026-11-29 — telemetría de asistencia pedagógica
 
 `learning_assistance_events` registra únicamente entregas de tutor confirmadas por el servidor (y reserva tipos `hint`/`solution` para futuras superficies). Se exporta bajo `tables.learning_assistance_events` y se elimina en la purga de cuenta; eventos vinculados a una sesión también desaparecen al borrar la sesión. La migración se niega a hacer downgrade si existen eventos o sesiones con `assistance_audit_version`. No se ha definido TTL independiente: hereda la gracia de cuenta y el ciclo de vida de las tablas de aprendizaje; backups, réplicas y copias siguen sin verificación. Sesiones legacy no reciben cobertura retroactiva.
+
+
+### Actualización 2026-11-29 — ledger de eventos de proveedores de billing
+
+La tabla `billing_provider_events` es un ledger operacional mínimo de Stripe/RevenueCat: guarda proveedor, ID/event_type, user_id, ID de transacción/suscripción, timestamp, estado y processed_at; no guarda el body del webhook. La purga de cuenta elimina las filas del usuario después de la gracia GDPR de 30 días. Las cuentas activas no tienen TTL individual configurado todavía; el Owner debe aprobarlo (RET-10), con revisión jurídica de base/retención y control de acceso. La migración no se ha ejecutado en PostgreSQL y el test de purga no se ha ejecutado.
