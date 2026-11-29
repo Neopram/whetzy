@@ -162,6 +162,7 @@ def _bkt_pair_from_snapshot(
     snapshot: object,
     response_correct: object,
     response_p_known_before: object,
+    response_question_id: object,
 ) -> tuple[float, bool] | None:
     """Return the exact pre-answer BKT prediction when its immutable event is valid.
 
@@ -190,6 +191,21 @@ def _bkt_pair_from_snapshot(
         return None
     source = snapshot.get("source")
     if source != "practice" or snapshot.get("calibration_eligible") is not True:
+        return None
+    assistance_context = snapshot.get("assistance_context")
+    if (
+        not isinstance(assistance_context, dict)
+        or set(assistance_context) != {"hints_used", "tutor_used", "solution_seen"}
+        or any(value is not False for value in assistance_context.values())
+    ):
+        return None
+    question = snapshot.get("question")
+    if (
+        not isinstance(question, dict)
+        or question.get("id") != str(response_question_id)
+        or not isinstance(question.get("skill_id"), str)
+        or not question["skill_id"]
+    ):
         return None
     params_data = bkt_data.get("params")
     expected_keys = {
@@ -246,21 +262,31 @@ async def bkt_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]],
                 Response.engine_transition_snapshot,
                 Response.correct,
                 Response.p_known_before,
+                Response.question_id,
                 StudySession.user_id,
+                StudySession.assistance_audit_version,
             )
             .join(StudySession, StudySession.id == Response.session_id)
             .where(
                 Response.engine_transition_snapshot.is_not(None),
                 Response.declared_unknown.is_(False),
                 StudySession.mode != "placement",
+                StudySession.assistance_audit_version == 1,
             )
             .order_by(Response.created_at, Response.id)
         )
     ).all()
     pairs: list[tuple[float, bool]] = []
     users: set[uuid.UUID] = set()
-    for snapshot, correct, p_known_before, user_id in rows:
-        pair = _bkt_pair_from_snapshot(snapshot, correct, p_known_before)
+    for snapshot, correct, p_known_before, question_id, user_id, assistance_audit_version in rows:
+        if assistance_audit_version != 1:
+            continue
+        pair = _bkt_pair_from_snapshot(
+            snapshot,
+            correct,
+            p_known_before,
+            question_id,
+        )
         if pair is None:
             continue
         pairs.append(pair)
