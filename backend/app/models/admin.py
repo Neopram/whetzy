@@ -35,6 +35,14 @@ class GDPRRequest(Base):
     )
 
 
+def _current_request_id() -> str | None:
+    """Capture the validated HTTP correlation id; none outside a request."""
+    from app.core.logging import get_request_id
+
+    value = get_request_id()
+    return value if value != "-" else None
+
+
 class AdminActionLog(Base):
     """Registro de administración (44.1, `docs/PLAN_BACKOFFICE.md` B6).
 
@@ -53,6 +61,14 @@ class AdminActionLog(Base):
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
     )
     action: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    # A row is written in the same transaction as the committed admin action.
+    result: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="success", server_default="success"
+    )
+    # Captured automatically at INSERT from the validated RequestIDMiddleware context.
+    request_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, default=_current_request_id, index=True
+    )
     # Obligatorio en las acciones (44.2); `view` no lo lleva.
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True), nullable=True)
