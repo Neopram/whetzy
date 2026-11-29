@@ -642,3 +642,9 @@ La inspección de `backend/app/main.py`, `backend/app/services/quiz.py`, `backen
 6. Revisar la anonimización de identificadores conservados y evitar describir como anónimo cualquier dato que siga siendo enlazable por claves persistentes.
 
 **Estado:** auditoría estática de rutas y tests existentes completada parcialmente. No se cambió comportamiento, schema, migraciones, algoritmo, ni política legal. La exportación y purga tienen mecanismos y tests estructurales existentes; la equivalencia histórica y la retención completa multi-sistema siguen sin demostrar. CI/runtime siguen pendientes. C0 continúa abierto.
+
+## 32. C0 — matriz técnica de retención, exportación y borrado (2026-11-29)
+
+La auditoría se amplía en [`WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md`](WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md). Hallazgo concreto: `newsletter_subscribers` se exporta por email pero no aparece en las listas de purga; una suscripción puede sobrevivir a la purga de la cuenta. También se conserva `admin_action_log` y parte de la economía/antifraude, mientras que los TTL de logs, proveedores y backups no están demostrados.
+
+**Estado:** matriz técnica creada, sin fijar plazos legales ni modificar comportamiento. RET-01 a RET-08 permanecen abiertos; C0 no se cierra. La sustitución de identificadores de `users` no prueba anonimización irreversible de filas correlacionables. Tests y runtime siguen sin ejecución verificable por el bloqueo de Actions.
