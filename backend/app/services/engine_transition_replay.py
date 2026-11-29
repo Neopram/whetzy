@@ -108,6 +108,24 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     before = fsrs_data.get("before")
     if not isinstance(before, dict):
         raise TransitionReplayError("FSRS pre-state is missing")
+    required_before = {
+        "stability", "difficulty", "due", "last_review",
+        "reps", "lapses", "elapsed_days", "scheduled_days", "state",
+    }
+    missing_before = required_before - before.keys()
+    if missing_before:
+        raise TransitionReplayError(
+            f"incomplete FSRS pre-state: {sorted(missing_before)}"
+        )
+    required_after = {
+        "stability", "difficulty", "due", "review_grade",
+        "elapsed_days", "scheduled_days", "retrievability",
+    }
+    missing_after = required_after - fsrs_data.get("after", {}).keys()
+    if missing_after:
+        raise TransitionReplayError(
+            f"incomplete FSRS result: {sorted(missing_after)}"
+        )
     weights = fsrs_data.get("weights")
     if not isinstance(weights, list) or len(weights) != 21:
         raise TransitionReplayError("FSRS-6 weights are incomplete")
@@ -135,6 +153,15 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "bkt_policy_bounded_mastery": _close(bkt_bounded, bkt_data["p_known_after_policy_bound"]),
         "bkt_attempts": bkt_state.attempts == bkt_data["attempts_after"],
         "bkt_correct_count": bkt_state.correct == bkt_data["correct_after"],
+        "bkt_unknown_count": (
+            int(bkt_data["unknown_before"]) + int(declared_unknown)
+            == int(bkt_data["unknown_after"])
+        ),
+        "bkt_practice_attempts": (
+            int(bkt_data["practice_attempts_before"])
+            + int(source == "practice")
+            == int(bkt_data["practice_attempts_after"])
+        ),
         "elo_expected_probability": _close(expected_probability, elo_data["expected_probability"]),
         "elo_user_rating": _close(user_entity.rating, user_data["rating_after"]),
         "elo_item_rating": _close(persisted_item_rating, item_data["rating_after"]),
