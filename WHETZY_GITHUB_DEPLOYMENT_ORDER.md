@@ -87,3 +87,8 @@ Las PR #407–#410 se cerraron administrativamente sin merge. Sus mejoras rescat
 `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
 
 La carpeta contiene 84 migraciones en esta rama. Esta es una cadena de código planificada, no una prueba de Alembic ejecutado. La verificación de una sola cabeza, upgrade de base vacía, upgrade desde esquema previo, downgrade/re-upgrade, protección de datos existentes y ensayo de refund/replay queda para el cierre global. **No se debe desplegar ni fusionar una rama #408/#409 antigua en paralelo**: crearía una cadena histórica divergente. El vehículo de integración es #489, todavía draft.
+
+
+## Capability catalog release constraint — 2026-11-29
+
+The D01–D15 catalog in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` does not authorize deployment or relax existing gates. Any capability touching migrations, student data, model behavior, credentials, billing, security or external integrations requires its own test evidence, rollback path and approval. Do not merge or deploy because documentation is complete or GitHub reports mergeable=true. Require actual CI steps/logs, runtime validation and Owner release approval.
