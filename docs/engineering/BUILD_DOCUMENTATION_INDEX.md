@@ -100,3 +100,7 @@ changes. No document may be created without an entry in this index.
 ---
 Generated from `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` on 2026-11-16
 as part of Pass 17 — Final Independent Audit.
+
+## Product-wide capability scope
+
+See [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](../WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md) for the D01–D15 scope, cross-wave mapping, candidate standards, risk controls and acceptance evidence. The catalog is not a BUILD acceptance report and must not be used to mark implementation complete.
