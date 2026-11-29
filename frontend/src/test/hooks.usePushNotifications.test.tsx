@@ -303,16 +303,20 @@ describe('usePushNotifications', () => {
       expect(del).toBeFalsy();
     });
 
-    it('swallows a failing server delete without throwing', async () => {
+    it('preserves local subscription state when the server delete fails', async () => {
       const sub = fakeSubscription();
       const h = install({ permission: 'granted', existingSub: sub });
       h.fetchMock.mockRejectedValue(new Error('offline'));
       const { result } = renderHook(() => usePushNotifications());
+      await waitFor(() => expect(result.current.subscribed).toBe(true));
+
       await expect(
         act(async () => {
           await result.current.unsubscribe();
         }),
-      ).resolves.not.toThrow();
+      ).rejects.toThrow('offline');
+      expect(sub.unsubscribe).not.toHaveBeenCalled();
+      expect(result.current.subscribed).toBe(true);
     });
   });
 });
