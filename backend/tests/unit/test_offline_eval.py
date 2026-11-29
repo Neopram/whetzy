@@ -13,6 +13,14 @@ from app.services.engine.bkt import SkillParams
 from app.ml.simulator import simulate
 
 
+@pytest.mark.parametrize("bins", [0, -1, 1.5, True])
+def test_metricas_rechazan_un_numero_de_tramos_invalido(bins: int) -> None:
+    with pytest.raises(ValueError, match="bins must be a positive integer"):
+        ece([(0.5, True)], bins=bins)
+    with pytest.raises(ValueError, match="bins must be a positive integer"):
+        engine_metrics.reliability_table([(0.5, True)], bins=bins)
+
+
 def test_auc_ordena_aciertos_por_encima_de_fallos() -> None:
     assert auc([(0.9, True), (0.8, True), (0.2, False), (0.1, False)]) == 1.0
     assert auc([(0.1, True), (0.9, False)]) == 0.0
