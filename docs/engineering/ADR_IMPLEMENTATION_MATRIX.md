@@ -143,3 +143,8 @@ No ADR was rewritten to justify code that already existed.
   a test or an executable reproduction. It is not a claim that the behaviour is
   verified in production: that requires the infrastructure access recorded in
   `PRODUCTION_READINESS_MATRIX.md`, which this environment cannot reach.
+
+
+## Capability catalog relationship — 2026-11-29
+
+The D01–D15 catalog (`docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`) is subordinate to existing ADRs. It does not override architectural decisions, authorize new infrastructure, or change deployment policy. Where a capability conflicts with an ADR, the ADR prevails until the Owner records a superseding decision. Record the ADR, affected contracts, migration/rollback and evidence in the implementation matrix before adoption.
