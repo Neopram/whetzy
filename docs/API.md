@@ -242,7 +242,8 @@ GET  /reports/question/{question_id}        → get reports for a question (admi
 GET    /push/vapid-key            → {public_key} — VAPID public key for ServiceWorker
 POST   /push/subscribe            → subscribe to web push 🔒
 DELETE /push/subscribe            → unsubscribe 🔒
-PATCH  /push/preferences          → update notification preferences 🔒
+GET    /push/preferences          → {push_streak_enabled} 🔒
+PATCH  /push/preferences          → {push_streak_enabled} 🔒  body: {streak_enabled}
 POST   /push/streak-reminder      → trigger a streak reminder; requires a request signed with HMAC (`X-Admin-Timestamp`, `X-Admin-Nonce`, `X-Admin-Signature`; `scripts/admin_request.py`), not a plain `X-Admin-Key`; not a user session
 ```
 
