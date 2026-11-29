@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.admin_auth import verify_signed_admin_request
 from app.core.db import get_db
+from app.core.entitlements import user_meets_tier
 from app.core.security import get_current_user
 from app.core.security_middleware import client_ip
 from app.models.content import Question, Track
@@ -36,9 +37,9 @@ async def _require_admin_key(
 
 @router.get("/tracks", response_model=list[TrackRead])
 async def list_tracks(
-    _current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
-) -> list[Track]:
+) -> list[TrackRead]:
     """The tracks the app should offer, from the content that is actually loaded.
 
     This exists because the client used to hardcode the list, so adding a track
@@ -49,9 +50,17 @@ async def list_tracks(
     """
     # Un track retirado de `tracks.json` sigue en la base de datos con el
     # historial de sus alumnos (S.12), pero ya no se ofrece.
-    return list(
+    tracks = list(
         await db.scalars(select(Track).where(Track.is_active.is_(True)).order_by(Track.order))
     )
+    out = [TrackRead.model_validate(track) for track in tracks]
+    # ADR-98: catalogue bank size is not a public claim and is hidden from Free.
+    # Certification exam format remains visible because learners need it to
+    # decide whether to take the mock exam.
+    if not user_meets_tier(current_user, "plus"):
+        for track in out:
+            track.total_questions = None
+    return out
 
 
 @router.patch(
