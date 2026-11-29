@@ -66,3 +66,14 @@ Code: proprietary, all rights reserved. Original educational content in `content
 ## Product capability roadmap
 
 The detailed scope for Whetzy's world-class transformation is maintained in [docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md), alongside the [transformation plan](docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md). These are strategic references, not implementation or release claims. The execution ledger remains authoritative.
+
+
+## Engineering governance
+
+The Founder execution protocol and acceptance maps are maintained in:
+- [Non-destructive execution protocol](docs/FINAL_EXECUTION_PROTOCOL.md)
+- [Product invariants](docs/PRODUCT_INVARIANTS.md)
+- [UX acceptance gates](docs/UX_ACCEPTANCE_GATES.md)
+- [Evidence-based technical debt register](docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md)
+
+These are criteria and traceability references, not release claims. The ledger remains the source of progress and ADRs remain the source of approved decisions.
