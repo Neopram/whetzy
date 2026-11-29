@@ -804,3 +804,19 @@ La nueva salida `result`/`request_id` ya está conectada en todo el recorrido:
 - `EXPORT_VERSION` y su test se actualizaron a v4 porque el esquema de exportación cambia.
 
 **CI en el HEAD de continuación:** run `46266477358`, cuatro jobs en failure con `steps=null`; no se ejecutó código. La causa raíz externa sigue sin demostrarse. Gate 55.2 permanece parcial: faltan la ejecución real, el registro transaccional de intentos fallidos y la decisión de retención total del evento mínimo.
+
+
+## Reconciliación World-Class y resiliencia del cliente — 2026-11-29
+
+### Gobierno, invariantes y UX
+Se incorporan cuatro documentos de aceptación/reconciliación sin sustituir el backlog: FINAL_EXECUTION_PROTOCOL.md, PRODUCT_INVARIANTS.md, UX_ACCEPTANCE_GATES.md y TECHNICAL_DEBT_REGISTER_2026-11-29.md. El catálogo D01–D15 sigue siendo un mapa de dominios propuestos, no una prueba de funcionalidades ausentes. Las tareas se asignan a filas existentes; no se crean IDs duplicados ni se altera la autoridad de ADRs.
+
+### Branches y PR
+La paginación completa del listado de ramas devuelve 373 nombres; solo se detecta una PR abierta, #489. Se preservan las ramas. Las ramas históricas s1-hotfix-alembic-double-head y claude/fix-alembic-heads llevan un commit antiguo de hotfix; el contenido de la revisión 20261010_tutor_tokens y el test del tutor ya coincide con master, por lo que no se cherry-pickea. La rama claude/youthful-allen-i8k7zb-hotfix-alembic está detrás. backup/whetzy-489-before-content-import-2026-11-28 conserva una snapshot de 87 archivos y se mantiene intacta.
+
+El inventario de nombres no equivale a auditoría diff-by-diff de las 373 ramas. La comparación profunda se prioriza por commits exclusivos recientes, PR y archivos sensibles.
+
+### Estabilidad del cliente API
+PR #489 acota fetch y lectura del body: 30 s general, 45 s tutor y 60 s exportación. El refresh clasifica refreshed/unauthorized/unavailable; un fallo transitorio no cierra sesión. Un timeout de respuesta de Quiz se interpreta como resultado incierto, no se mete en offlineQueue y pide refresh/reconciliación. Se añadieron tests para fetch colgado, body JSON colgado y refresh timeout.
+
+**Estado:** código implementado en la rama; tests escritos; no ejecutados. No afirmar que las pantallas, endpoints, base de datos, workers o providers tengan todos los timeouts validados. Quedan por revisar timeouts server-side y los flujos de idempotencia/reconciliación por mutación.
