@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
 import sqlalchemy as sa
 from alembic.operations import Operations
 from alembic.runtime.migration import MigrationContext
@@ -44,6 +45,6 @@ def test_upgrade_preserves_existing_attempts_and_downgrade_refuses_snapshot_loss
         conn.execute(sa.text(
             "UPDATE mock_exam_attempts SET question_snapshots = '{\"version\":1}' WHERE id=1"
         ))
-        with __import__("pytest").raises(RuntimeError):
+        with pytest.raises(RuntimeError):
             _run(conn, migration.downgrade)
         assert conn.execute(sa.text("SELECT question_snapshots FROM mock_exam_attempts")).scalar_one() is not None
