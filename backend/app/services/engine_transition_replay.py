@@ -331,6 +331,23 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
             or not 1 <= grade_value <= 4
         ):
             raise TransitionReplayError(f"FSRS {grade_field} must be an integer from 1 to 4")
+    for field in ("stability", "difficulty"):
+        _finite_number(before[field], f"FSRS pre-state {field}", minimum=0.0)
+    for field in ("reps", "lapses", "elapsed_days", "scheduled_days"):
+        _integer(before[field], f"FSRS pre-state {field}")
+    if before["state"] not in {"new", "learning", "review", "relearning"}:
+        raise TransitionReplayError("FSRS pre-state has an unsupported card state")
+    for field in ("stability", "difficulty", "retrievability"):
+        _finite_number(after[field], f"FSRS result {field}", minimum=0.0)
+    if after["retrievability"] > 1.0:
+        raise TransitionReplayError("FSRS result retrievability must not exceed 1")
+    if not isinstance(after["due"], str):
+        raise TransitionReplayError("FSRS result due must be an ISO datetime string")
+    _integer(after["review_grade"], "FSRS result review_grade", minimum=1)
+    if after["review_grade"] > 4:
+        raise TransitionReplayError("FSRS result review_grade must be from 1 to 4")
+    _integer(after["elapsed_days"], "FSRS result elapsed_days")
+    _integer(after["scheduled_days"], "FSRS result scheduled_days")
     weights = fsrs_data.get("weights")
     if not isinstance(weights, list) or len(weights) != 21:
         raise TransitionReplayError("FSRS-6 weights are incomplete")
@@ -339,18 +356,27 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         and math.isfinite(value) for value in weights
     ):
         raise TransitionReplayError("FSRS-6 weights must be finite numbers")
+    desired_retention = _finite_number(
+        fsrs_data["desired_retention"], "FSRS desired_retention",
+        minimum=0.0, maximum=1.0,
+    )
+    if not 0.0 < desired_retention < 1.0:
+        raise TransitionReplayError("FSRS desired_retention must be strictly between 0 and 1")
+    maximum_interval = _integer(
+        fsrs_data["maximum_interval"], "FSRS maximum_interval", minimum=1
+    )
     scheduler = FSRSScheduler(
         params=[float(value) for value in weights],
-        desired_retention=float(fsrs_data["desired_retention"]),
-        maximum_interval=int(fsrs_data["maximum_interval"]),
+        desired_retention=desired_retention,
+        maximum_interval=maximum_interval,
     )
     card = Card(
-        stability=float(before["stability"] or 0.0),
-        difficulty=float(before["difficulty"] or 0.0),
-        elapsed_days=int(before["elapsed_days"]),
-        scheduled_days=int(before["scheduled_days"]),
-        reps=int(before["reps"]),
-        lapses=int(before["lapses"]),
+        stability=float(before["stability"]),
+        difficulty=float(before["difficulty"]),
+        elapsed_days=before["elapsed_days"],
+        scheduled_days=before["scheduled_days"],
+        reps=before["reps"],
+        lapses=before["lapses"],
         state=str(before["state"]),
         due=_datetime(before.get("due")),
         last_review=_datetime(before.get("last_review")),
