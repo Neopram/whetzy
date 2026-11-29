@@ -181,6 +181,18 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     effective_grade = int(fsrs_data["grade_effective"])
     replayed_card, replay_log = scheduler.review(card, effective_grade, now)
 
+    def _expected_k(entity: dict[str, Any]) -> float:
+        interactions = int(entity["interactions_before"])
+        decay_n = int(entity["k_decay_n"])
+        if decay_n < 1:
+            raise TransitionReplayError("Elo k_decay_n must be positive")
+        if interactions >= decay_n:
+            return float(entity["k_stable"])
+        ratio = interactions / decay_n
+        return float(entity["k_init"]) + (
+            float(entity["k_stable"]) - float(entity["k_init"])
+        ) * ratio
+
     checks = {
         "bkt_unbounded_mastery": _close(bkt_unbounded, bkt_data["p_known_unbounded_after"]),
         "bkt_policy_bounded_mastery": _close(bkt_bounded, bkt_data["p_known_after_policy_bound"]),
@@ -196,7 +208,9 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
             == int(bkt_data["practice_attempts_after"])
         ),
         "elo_expected_probability": _close(expected_probability, elo_data["expected_probability"]),
-        "elo_dynamic_user_k": _close(user_data["k_effective"], float(user_data["k_init"]) + (float(user_data["k_stable"]) - float(user_data["k_init"])) * min(1.0, int(user_data["interactions_before"]) / int(user_data["k_decay_n"]))),
+        "elo_dynamic_user_k": _close(user_data["k_effective"], _expected_k(user_data)),
+        "elo_dynamic_item_k": _close(item_data["k_effective"], _expected_k(item_data)),
+        "elo_user_interactions": user_entity.interactions == int(user_data["interactions_before"]) + 1,
         "fsrs_base_grade": expected_base_grade == int(fsrs_data["grade_base"]),
         "fsrs_same_day_cap": (
             expected_effective_grade == effective_grade
