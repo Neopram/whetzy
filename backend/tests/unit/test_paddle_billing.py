@@ -306,7 +306,11 @@ async def test_an_approved_refund_revokes_the_certification_purchase(client, db_
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01refund")
     )).scalars().all()
-    assert rows == []
+    # The refunded purchase remains as an audit record but no longer grants access.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
+    from app.services import certification as certification_service
+
+    assert await certification_service.purchase_for(db_session, user.id, "trkCERT3") is None
 
 
 @pytest.mark.asyncio
@@ -759,7 +763,8 @@ async def test_a_redelivered_purchase_after_its_refund_does_not_grant_again(
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01redo")
     )).scalars().all()
-    assert rows == []
+    # A redelivery of the refunded transaction cannot restore the certificate.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
 
 
 # ── Doble pago de la certificación (dueño, 2026-10-29) ─────────────────────────
