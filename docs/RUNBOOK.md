@@ -877,3 +877,8 @@ Los handlers se registran con timeout positivo. Valores actuales de la rama #489
 | run_payouts | 120 s | failed / job_handler_timeout_outcome_unknown |
 
 Un timeout del propio scope del worker se distingue de un TimeoutError del proveedor. Los dos requieren reconciliación, pero conservan códigos/causas distintos. No reencolar automáticamente. Todo handler debe propagar CancelledError; si suprime cancelaciones, el worker no puede garantizar la detención inmediata. Ningún timeout revierte una operación externa ya aceptada.
+
+
+### Lease ausente o inválido
+
+Un job `running` con claim UUID pero `lease_expires_at` nulo se considera inválido: el reaper lo marca `failed / job_lease_expired_outcome_unknown` para reconciliación manual. Una transición a `done` requiere expiración no nula y estrictamente futura. No se acepta un UUID por sí solo como autorización de éxito.
