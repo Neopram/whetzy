@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 import uuid
 from collections.abc import Awaitable, Callable
@@ -30,6 +31,14 @@ from starlette.responses import Response
 
 _request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 _user_id_var: ContextVar[str] = ContextVar("user_id", default="-")
+_REQUEST_ID_PATTERN = re.compile(r"[A-Za-z0-9._:-]{1,64}\\Z")
+
+
+def _validated_request_id(value: str | None) -> str:
+    """Accept only short opaque ASCII correlation tokens from trusted proxies."""
+    if value and _REQUEST_ID_PATTERN.fullmatch(value):
+        return value
+    return str(uuid.uuid4())
 
 
 def get_request_id() -> str:
@@ -87,36 +96,38 @@ class RequestIDMiddleware(BaseHTTPMiddleware):
     """
 
     async def dispatch(self, request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        req_id = request.headers.get("x-request-id") or str(uuid.uuid4())
+        req_id = _validated_request_id(request.headers.get("x-request-id"))
         token_rid = _request_id_var.set(req_id)
         token_uid = _user_id_var.set("-")
+        request.state.request_id = req_id
 
-        start = time.monotonic()
-        response = await call_next(request)
-        latency_ms = round((time.monotonic() - start) * 1000)
+        try:
+            start = time.monotonic()
+            response = await call_next(request)
+            latency_ms = round((time.monotonic() - start) * 1000)
 
-        # Propagate authenticated user to Sentry (no-op when Sentry is absent).
-        uid = _user_id_var.get()
-        if uid and uid != "-":
-            try:
-                from app.core.error_tracking import set_user_context
-                set_user_context(uid)
-            except Exception:
-                logging.getLogger("whetzy.access").debug(
-                    "set_user_context failed", exc_info=True,
-                )
+            # Propagate authenticated user to Sentry (no-op when Sentry is absent).
+            uid = _user_id_var.get()
+            if uid and uid != "-":
+                try:
+                    from app.core.error_tracking import set_user_context
+                    set_user_context(uid)
+                except Exception:
+                    logging.getLogger("whetzy.access").debug(
+                        "set_user_context failed", exc_info=True,
+                    )
 
-        response.headers["X-Request-ID"] = req_id
-        logging.getLogger("whetzy.access").info(
-            "%s %s %s %sms",
-            request.method,
-            request.url.path,
-            response.status_code,
-            latency_ms,
-            extra={},
-        )
-
-        _request_id_var.reset(token_rid)
-        _user_id_var.reset(token_uid)
-
-        return response
+            response.headers["X-Request-ID"] = req_id
+            logging.getLogger("whetzy.access").info(
+                "%s %s %s %sms",
+                request.method,
+                request.url.path,
+                response.status_code,
+                latency_ms,
+                extra={},
+            )
+            return response
+        finally:
+            # Do not leak request identity/correlation context after an exception.
+            _request_id_var.reset(token_rid)
+            _user_id_var.reset(token_uid)
