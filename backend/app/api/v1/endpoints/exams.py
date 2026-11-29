@@ -35,6 +35,7 @@ from app.services import learning_rewards
 from app.services import mock_exam as mock_exam_service
 from app.services import quiz as quiz_service
 from app.services import track_exam as track_exam_service
+from app.services.timed_exam_snapshots import snapshot_by_id
 from app.services.domain_mastery import (
     compute_domain_mastery,
     compute_weighted_overall_mastery,
@@ -78,12 +79,12 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
     # use, so this is a difference that only shows up in production.
     await db.commit()
 
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    # Return them in the drawn order, not whatever order the database chose.
-    by_id = {q.id: q for q in questions}
-    ordered = [by_id[qid] for qid in attempt.question_ids if qid in by_id]
+    frozen = snapshot_by_id(attempt.question_snapshots)
+    if frozen is None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "new timed exam attempt is missing its delivery snapshot",
+        )
 
     return MockExamStartResponse(
         attempt_id=attempt.id,
@@ -91,7 +92,7 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
         duration_minutes=attempt.duration_minutes,
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
-        questions=[QuestionPublic.model_validate(q) for q in ordered],
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
     )
 
 
@@ -164,11 +165,12 @@ async def _start_and_serialise(
     # an uncommitted attempt is gone by the time the learner answers.
     await db.commit()
 
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    by_id = {q.id: q for q in questions}
-    ordered = [by_id[qid] for qid in attempt.question_ids if qid in by_id]
+    frozen = snapshot_by_id(attempt.question_snapshots)
+    if frozen is None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "new timed exam attempt is missing its delivery snapshot",
+        )
 
     return TrackExamStartResponse(
         attempt_id=attempt.id,
@@ -179,7 +181,7 @@ async def _start_and_serialise(
         pass_pct=attempt.pass_pct or track_exam_service.DEFAULT_PASS_PCT,
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
-        questions=[QuestionPublic.model_validate(q) for q in ordered],
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
     )
 
 
@@ -387,27 +389,28 @@ async def submit_track_exam(
         # sitting the learner did, but letting it push mastery *down* would
         # punish trying to skip ahead - and an expired one says nothing about
         # what they know, only about the clock.
-        questions = (
-            await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-        ).all()
-        by_id = {q.id: q for q in questions}
-        for question_id in attempt.question_ids:
-            question = by_id.get(question_id)
-            if question is None:
-                continue
-            chosen = answers.get(question_id)
-            correct = chosen is not None and chosen == question.correct_index
-            mastery_updated[question.skill_id] = await quiz_service.apply_exam_evidence(
-                db,
-                current_user,
-                question,
-                correct,
-                # The exam clock is per-sitting, not per-question, so there is no
-                # honest per-question timing to hand FSRS. The expected time is
-                # the neutral choice: it grades the answer on correctness alone
-                # instead of inventing a speed the learner never demonstrated.
-                response_time_ms=question.expected_time_ms,
-            )
+        frozen = snapshot_by_id(attempt.question_snapshots)
+        if frozen is not None:
+            questions = (
+                await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
+            ).all()
+            live_by_id = {q.id: q for q in questions}
+            for question_id in attempt.question_ids:
+                item = frozen[question_id]
+                question = live_by_id.get(question_id)
+                if question is None:
+                    continue
+                chosen = answers.get(question_id)
+                evidence = item["evidence"]
+                correct = chosen is not None and chosen == item["grader"]["correct_index"]
+                mastery_updated[evidence["skill_id"]] = await quiz_service.apply_exam_evidence(
+                    db,
+                    current_user,
+                    question,
+                    correct,
+                    response_time_ms=evidence["expected_time_ms"],
+                    frozen=item,
+                )
 
     certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
     certificate_public = await _certificate_public(db, certificate) if certificate else None
