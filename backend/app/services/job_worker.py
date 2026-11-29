@@ -55,8 +55,12 @@ def register_job_handler(
     timeout_seconds: int = JOB_HANDLER_DEFAULT_TIMEOUT_SECONDS,
 ) -> Callable[..., Any]:
     """Register a job handler with an explicit positive execution deadline."""
-    if timeout_seconds <= 0:
-        raise ValueError("job handler timeout must be a positive number of seconds")
+    if (
+        isinstance(timeout_seconds, bool)
+        or not isinstance(timeout_seconds, int)
+        or timeout_seconds <= 0
+    ):
+        raise ValueError("job handler timeout must be a positive integer number of seconds")
 
     def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         _JOB_HANDLERS[job_type] = func
