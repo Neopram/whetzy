@@ -694,3 +694,13 @@ El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina c
 
 
 Última evidencia CI para el código CAT: run 46253953205 / SHA f5c716f. Los cuatro jobs finalizaron sin runner (runner_id=0, steps=[]); no se ejecutó código. No registrar PASS.
+
+
+
+## BKT parameter maintenance and calibration
+
+- Refresh content-derived priors (dry run): `cd backend && python ../scripts/refresh_bkt_params.py --dry-run`. The write form uses `refresh_all_skill_params()`, which records the parameter version and exact content provenance; it never overwrites rows marked calibrated.
+- Evaluate one skill without writing: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. The CLI is dry-run by default and reports sample counts, train/holdout split, fitted p_l0/p_t and validation log-likelihood.
+- Promotion is explicit: add `--promote` only after review. The service requires ≥200 eligible responses, ≥30 users, ≥25 training users, ≥5 holdout users, and ≥0.005 nats/response holdout gain. It refuses to overwrite an existing calibrated row.
+- Eligibility is fail-closed: every event must have an immutable transition snapshot, verified parameter provenance, a contiguous first-attempt practice sequence, and server-owned assistance context explicitly recording hints_used=false, tutor_used=false and solution_seen=false. The ordinary answer endpoint does not yet supply assistance context; its events are ineligible. Do not bypass this gate or manually set source=calibrated.
+- A successful promotion writes the fitted p_l0/p_t while preserving content-derived p_g/p_s and explicit-unknown parameters, plus a SHA-256 sample digest and validation report. No production calibration is claimed until eligible real data exists and the command has been reviewed.
