@@ -534,3 +534,15 @@ El tiempo de cliente seguirá identificado como tal. Para nuevas observaciones, 
 ### 26.4 Gate C0
 
 Antes de C1/C2: terminar inventario de todos los callers y pantallas; acordar semántica de exact/approximate/unknown; definir retención/export/delete; decidir si el evento de asistencia requiere consentimiento/aviso adicional; diseñar tests de replay y equivalencia; actualizar ADR y ledger solo tras la decisión del Owner. No abrir todavía migración ni cambiar la evaluación actual en producción.
+
+
+## 27. C0 — confirmación de los callsites frontend
+
+La inspección de la interfaz confirma la procedencia cliente de las señales:
+
+- `frontend/src/pages/QuizScreen.tsx` inicia `questionStart.current = Date.now()` al recibir la pregunta y calcula la duración al responder; `frontend/src/services/api.ts::quiz.answer` envía `response_time_ms` en el JSON. No existe en este flujo un timestamp de servidor que delimite la exposición de la pregunta.
+- `frontend/src/services/api.ts::tutor.explain` envía únicamente `question_id` y `mode`; no envía `session_id` ni `response_id`. La interfaz de tutor por sí sola no genera una asociación persistente entre una interacción y la respuesta posterior.
+- `frontend/src/pages/ProjectScreen.tsx` muestra resultados locales de Python/JS, pero los etiqueta como no verificados cuando el servidor no puede verificar; el endpoint `backend/app/api/v1/endpoints/project.py` acepta evidencia autoritativa de SQL mediante `check_sql_async` y solo marca `submission.verified` para runtime SQL.
+- `frontend/e2e/tutor.spec.ts` intercepta la red con mocks; prueba el flujo de interfaz y los estados de entitlement, no la persistencia ni el vínculo tutor→respuesta en backend.
+
+**Conclusión adicional:** los hallazgos de §25/§26 no son solo limitaciones del schema; también se confirman en los callsites de UI. El diseño de eventos de ayuda requerirá cambiar frontend y backend coordinadamente, con idempotencia/offline handling y sin almacenar transcript por defecto. Los proyectos SQL actuales sí tienen un camino server-authoritative, pero no se deben generalizar sus garantías a Python/JS ni a todos los proyectos.
