@@ -513,3 +513,31 @@ async def test_purge_redacts_only_deleted_users_duel_engine_ledger(
         assert account_deletion._aware(duel.challenger_completed_at) == now
     assert duel.winner_id is None
     assert duel.question_ids == ["q1"]
+
+
+@pytest.mark.asyncio
+async def test_purge_removes_learning_assistance_events(db_session, user, content_seed) -> None:
+    from app.models.learning_assistance import LearningAssistanceEvent
+    from app.models.session import StudySession
+
+    session = StudySession(
+        user_id=user.id,
+        mode="study",
+        assistance_audit_version=1,
+    )
+    db_session.add(session)
+    await db_session.flush()
+    event = LearningAssistanceEvent(
+        user_id=user.id,
+        session_id=session.id,
+        question_id=content_seed["question_id"],
+        kind="tutor",
+    )
+    db_session.add(event)
+    await db_session.commit()
+    event_id = event.id
+
+    await account_deletion._purge_user(db_session, user, datetime.now(UTC))
+    await db_session.commit()
+
+    assert await db_session.get(LearningAssistanceEvent, event_id) is None
