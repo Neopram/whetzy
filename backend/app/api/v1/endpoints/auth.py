@@ -711,6 +711,18 @@ async def forgot_password(
     user = await _user_by_email(db, payload.email)
 
     if user and user.is_active:
+        # A reset link supersedes every older outstanding link for this account.
+        # Locking the user serializes two simultaneous forgot-password requests
+        # on PostgreSQL, so only the newest issued token remains usable.
+        await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+        await db.execute(
+            update(PasswordResetToken)
+            .where(
+                PasswordResetToken.user_id == user.id,
+                PasswordResetToken.used.is_(False),
+            )
+            .values(used=True)
+        )
         raw_token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
         expires_at = datetime.now(UTC) + timedelta(hours=1)
@@ -759,7 +771,11 @@ async def reset_password(
             detail="Invalid or expired reset token",
         )
 
-    result2 = await db.execute(select(User).where(User.id == prt.user_id))
+    # Serialize every reset for one account. On PostgreSQL this prevents two
+    # different still-valid links from being redeemed concurrently.
+    result2 = await db.execute(
+        select(User).where(User.id == prt.user_id).with_for_update()
+    )
     user = result2.scalar_one_or_none()
     if user is None or not user.is_active:
         raise HTTPException(
@@ -767,10 +783,37 @@ async def reset_password(
             detail="Invalid or expired reset token",
         )
 
+    # Claim the token with a conditional UPDATE instead of relying on the
+    # earlier SELECT. A concurrent/replayed request can only win once.
+    claimed = await db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.id == prt.id,
+            PasswordResetToken.user_id == user.id,
+            PasswordResetToken.used.is_(False),
+        )
+        .values(used=True)
+    )
+    if claimed.rowcount != 1:  # type: ignore[attr-defined]
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset token",
+        )
+
+    # A successful reset invalidates every other outstanding link as well.
+    await db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.id,
+            PasswordResetToken.id != prt.id,
+            PasswordResetToken.used.is_(False),
+        )
+        .values(used=True)
+    )
     user.hashed_password = get_password_hash(payload.new_password)
-    # Invalidate all existing tokens (ASVS V3.3).
+    # Invalidate all existing sessions and refresh tokens (ASVS V3.3).
     user.jwt_version = user.jwt_version + 1
-    prt.used = True
     await db.commit()
     from app.services import email as email_svc
 
