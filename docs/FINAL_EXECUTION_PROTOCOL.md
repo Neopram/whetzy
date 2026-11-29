@@ -233,3 +233,9 @@ Las superficies que necesitan rutas no estándar usan fetchJsonWithTimeout(), qu
 Para Push, una baja solo actualiza el estado local tras confirmar el DELETE remoto (o 404 idempotente) y la baja local del navegador. Si el DELETE remoto falla, la preferencia del perfil no se apaga, para conservar una ruta de reintento. Los errores de cancelación causados por el caller no se convierten en timeouts artificiales.
 
 Estos valores son presupuestos iniciales de la rama; deben medirse en dispositivos, redes y regiones reales antes de fijar SLO. No prueban timeouts de DB, worker, AI provider o CDN.
+
+### Cancelled claim vs. successor worker
+
+When a claim commit is interrupted before any handler starts, the worker may release the unstarted rows back to queued. The update must be conditional on the row still being running with the exact original started_at claim timestamp. If a successor worker has already claimed the row and changed that timestamp, the cancelled worker must not overwrite it. This timestamp guard is a race safeguard, not a fencing token, lease, heartbeat or crash-recovery mechanism.
+
+When cancellation happens during handler execution, roll back uncommitted database work first, persist failed/outcome_unknown, and never retry automatically. External side effects still require manual reconciliation.
