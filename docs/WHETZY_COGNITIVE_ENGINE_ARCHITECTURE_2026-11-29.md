@@ -244,3 +244,45 @@ Run 46228641451 está asociado a ese HEAD. Los cuatro jobs (android, backend, fr
 
 La PR mergeable=true no es autorización de merge: permanece draft y faltan gates de CI ejecutable, revisión y aceptación. Master y producción no se han modificado por esta tarea.
 
+## 15. C0 — consumidores y dependencias downstream (segunda pasada)
+
+Se rastrearon referencias de UserSkillState/Response y usos de p_known en estos módulos:
+
+| Consumidor | Uso observado | Implicación para WCE |
+|---|---|---|
+| services/progress.py | dashboard, detalle de skill, media por módulo/track, desbloqueo de currículo y repasos FSRS vencidos | El contrato actual expone un score escalar; cambios deben preservar API y separar “sin datos” de 0 |
+| core/mastery.py | umbral BKT + mínimo de respuestas de práctica para dominio | La elegibilidad no puede depender de una nueva probabilidad aislada |
+| services/placement.py | replay de respuestas CAT y siembra de p_known; placement no cuenta como práctica | Mantener fuente y regla de evidencia en cada observación |
+| services/domain_mastery.py | promedios p_known por dominio de certificación | Readiness multidimensional requiere contrato versionado y no debe cambiar gates sin revisión |
+| services/ai/tutor.py | inyecta skills débiles por p_known | El tutor debe recibir contexto de incertidumbre, objetivos y señales válidas, no etiquetas absolutas |
+| ml/offline_eval.py | evalúa BKT con p_known_before y respuestas no declaradas unknown | Confirmar que replay/evaluación usa parámetros correctos por skill y versiones históricas |
+| services/academic.py | agrega expected_p, tiempos y respuestas por versión de pregunta; excluye placement | Base para calibración por versión, pero no mide transferencia ni asistencia |
+| services/analytics.py | promedios p_known por skill y métricas longitudinales derivadas de respuestas | Separar promedios descriptivos de medición de aprendizaje; p_known no es outcome observado |
+| services/domain_report.py | reporta N/M skills con p_known, explícitamente como estimación | Conservar el lenguaje de estimación y reforzar evidencia/intervalos |
+| services/lesson_gate.py | gate basado en intentos/estado de skill | No romper desbloqueos ni asumir que placement equivale a práctica |
+
+### Riesgos de compatibilidad que requieren pruebas dedicadas
+
+- Los promedios actuales de p_known se usan en dashboards, currículo, dominios y tutor; una nueva dimensión no puede sustituirlos silenciosamente.
+- Placement escribe estado de BKT, pero no cuenta para el mínimo de práctica. Esta regla debe sobrevivir a replay y shadow mode.
+- Offline evaluation debe comprobar que usa la versión de parámetros BKT correcta y no una instancia con defaults genéricos cuando existen parámetros por skill.
+- La selección del tutor se basa hoy en skills débiles según p_known; la política futura debe explicar incertidumbre y evitar recomendaciones por una estimación poco observada.
+- La analítica contiene métricas descriptivas y estimaciones; no deben presentarse como causalidad ni como dominio demostrado.
+
+Esta pasada amplía C0, pero no lo cierra: falta rastrear todos los consumidores en API/frontend, los eventos de proyectos/playground, la retención/exportación/borrado y la reconstrucción exacta de estados históricos.
+
+## 16. Semántica matemática pendiente de resolución
+
+La implementación de placement declara 2PL en el docstring de clase, pero probability_correct usa el término guessing de 3PL. fisher_information calcula información 2PL e ignora guessing. Es una aproximación intencional en la selección, pero debe evaluarse si introduce sesgo en CAT y en el error estándar. No corregirlo por intuición: crear casos de referencia, simulación y comparación antes de modificarlo.
+
+BKTModel.predict_correct usa los parámetros de la skill cuando están cargados en el registry. El evaluador offline debe demostrar que reconstruye ese registry con el mismo snapshot de SkillBKTParams y la misma versión de contenido. Esta comprobación queda abierta.
+
+## 17. Estado de validación C0
+
+- Módulos críticos de motor, persistencia, orquestación, placement y consumidores principales inspeccionados estáticamente: parcial, con paths enumerados en §§13–15.
+- Lectura exhaustiva de todos los callers/API/frontend: pendiente.
+- Replay de datos reales o sintéticos: no ejecutado.
+- Tests: no ejecutados en esta sesión.
+- CI de PR #489: run 46228641451, cuatro jobs con steps=null; ninguna suite ejecutada.
+- Fórmulas, parámetros, migraciones y datos de alumnos: sin cambios.
+
