@@ -1264,3 +1264,11 @@ Se verificaron `QuizScreen.tsx`, `frontend/src/services/api.ts`, `ProjectScreen.
 ### Primera implementación segura de C0 — BKT prediction
 
 En la rama se amplió `BKTModel.predict_correct` para aceptar el `p_guess` efectivo por pregunta, se amplió `offline_eval.bkt_prediction` para recibir parámetros explícitos y se añadieron tests de valores válidos/invalidos. El evaluador DB histórico conserva etiqueta de aproximado por falta de snapshot versionado. No se añadieron migraciones ni se tocó producción. Los tests aún no se han ejecutado; el CI del SHA inspeccionado devuelve jobs sin steps. La implementación no se acepta hasta ejecutar los tests y revisar el diff.
+
+
+### Snapshot más reciente antes de este addendum — 2026-11-29 05:56 UTC
+
+- HEAD: `5210648a917a05a88872c7a7bc8a0cd246e3c5cf`; PR #489 abierta, draft, unmerged.
+- Comparación: 513 ahead / 0 behind; 304 archivos (+21.229 / −2.065).
+- Run `46231263592`: failure en frontend/backend/Android/E2E; todos devuelven `steps=null`. No hay evidencia de test execution.
+- El cambio BKT en `bkt.py` y `offline_eval.py` tiene tests añadidos, aún no ejecutados. No merge ni deploy.
