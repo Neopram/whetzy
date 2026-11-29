@@ -450,6 +450,18 @@
     },
     "logActions": {
       "resolve_report": "Report resolved"
+    },
+    "billingReview": {
+      "title": "Billing provider conflicts",
+      "note": "Events requiring manual review. Marking them reviewed does not refund or cancel subscriptions; those actions remain in the provider and must be documented.",
+      "provider": "Provider",
+      "event": "Event",
+      "review": "Review",
+      "confirm": "Save review",
+      "reasonLabel": "Reason / review outcome",
+      "noFinancialAction": "This only records that a person inspected the event. It does not send operations to Stripe, Paddle or RevenueCat.",
+      "saved": "Review recorded in the admin audit log.",
+      "failed": "The review could not be recorded."
     }
   },
   "moderation": {
