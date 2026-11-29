@@ -702,3 +702,9 @@ La auditoría de productores confirma que no hay código de la aplicación que c
 Tests añadidos en `backend/tests/test_background.py`: las tres filas legacy y un tipo desconocido deben terminar en `failed`, con `completed_at`, error explícito y sin `result`. Están escritos, no ejecutados.
 
 Esto no cierra el gate de resiliencia: faltan lease/recuperación para filas que quedan `running` tras caída de proceso, timeout por job, política de idempotencia/reconciliación y dead-letter. No reintentar filas con efectos externos sin conocer su resultado.
+
+### Worker — claim cancellation y carrera entre workers (2026-11-29)
+
+En la rama, un claim cancelado antes del handler usa una liberación condicionada: solo devuelve a queued filas que siguen running y mantienen el started_at del claim original. Si otro worker las ha reclamado y actualizado el timestamp, no se modifica su estado. Durante ejecución, el worker hace rollback de cambios DB no confirmados y registra failed/outcome_unknown antes de propagar cancelación.
+
+Esto es protección de carrera puntual, no lease recovery de crashes. El test de cancelación de claim simula un worker sucesor. Tests escritos, no ejecutados; el gate DEBT-OPS-01 sigue abierto.
