@@ -104,6 +104,7 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
     async def claim_one(_db, max_jobs: int = 1):
         job.status = "running"
         job.started_at = datetime.utcnow()
+        job.claim_token = uuid4()
         return [job]
 
     monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
@@ -178,6 +179,7 @@ async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -
         requested_batch_sizes.append(max_jobs)
         job.status = "running"
         job.started_at = datetime.utcnow()
+        job.claim_token = uuid4()
         return [job]
 
     async def blocking_handler(_job, _db):
@@ -237,11 +239,12 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
     async def release_owned_claim(statement):
         sql = str(statement)
         assert "jobs.status" in sql
-        assert "jobs.started_at" in sql
+        assert "jobs.claim_token" in sql
         params = statement.compile().params
-        assert job.started_at in params.values()
+        assert job.claim_token in params.values()
         job.status = "queued"
         job.started_at = None
+        job.claim_token = None
         job.completed_at = None
         job.error = None
         return SimpleNamespace(rowcount=1)
@@ -259,6 +262,7 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
     assert db.execute.await_count == 1
     assert job.status == "queued"
     assert job.started_at is None
+    assert job.claim_token is None
     assert job.completed_at is None
     assert job.error is None
     assert db.rollback.await_count == 1
@@ -271,7 +275,7 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
     from datetime import datetime, timedelta
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
-    from uuid import uuid4
+    from uuid import UUID, uuid4
 
     from app.models.job import Job
     from app.services.job_worker import claim_pending_jobs
@@ -288,15 +292,17 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
         payload={},
     )
 
-    successor_claim: list[datetime] = []
+    successor_claim: list[UUID] = []
 
     async def simulate_successor_claim(statement):
         params = statement.compile().params
-        original_claim = next(value for value in params.values() if isinstance(value, datetime))
+        original_claim = next(value for value in params.values() if isinstance(value, UUID))
         # Simulate another worker having reclaimed the row after our rollback.
         job.status = "running"
-        job.started_at = original_claim + timedelta(microseconds=1)
-        successor_claim.append(job.started_at)
+        job.claim_token = uuid4()
+        job.started_at = job.started_at + timedelta(microseconds=1)
+        successor_claim.append(job.claim_token)
+        assert job.claim_token != original_claim
         return SimpleNamespace(rowcount=0)
 
     db = SimpleNamespace(
@@ -311,7 +317,8 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
 
     assert job.status == "running"
     assert job.started_at is not None
-    assert successor_claim == [job.started_at]
+    assert job.claim_token is not None
+    assert successor_claim == [job.claim_token]
     assert db.execute.await_count == 1
 
 
@@ -337,6 +344,7 @@ async def test_handler_exception_is_recorded_as_unknown_not_retryable_failure(mo
     async def claim_one(_db, max_jobs: int = 1):
         job.status = "running"
         job.started_at = datetime.utcnow()
+        job.claim_token = uuid4()
         return [job]
 
     async def handler(_job, _db):
@@ -388,6 +396,7 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
     async def claim_one(_db, max_jobs: int = 1):
         job.status = "running"
         job.started_at = datetime.utcnow()
+        job.claim_token = uuid4()
         return [job]
 
     async def handler(_job, _db):
@@ -427,6 +436,7 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
     assert job.status == "done"
     assert job.error is None
     assert job.result == {"external_reference": "provider-accepted"}
+    assert job.claim_token is None
     assert db.execute.await_count == 2
     assert db.rollback.await_count == 2
     assert db.commit.await_count == 1
@@ -454,6 +464,7 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
     async def claim_one(_db, max_jobs: int = 1):
         job.status = "running"
         job.started_at = datetime.utcnow()
+        job.claim_token = uuid4()
         return [job]
 
     async def handler(_job, _db):
