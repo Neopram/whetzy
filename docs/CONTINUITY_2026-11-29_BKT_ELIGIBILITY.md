@@ -87,3 +87,14 @@ The GitHub Jobs API confirms `steps=[]` and no runner name for every job. All fo
 This is an infrastructure/account/workflow-dispatch blocker, not evidence of a source-level test failure. Do not retry the same run without a changed runner/account condition. The repository Owner must inspect Actions availability/billing/usage and any organization/repository runner restrictions in GitHub Settings. If the account is unable to provide GitHub-hosted runners, configure a controlled ephemeral runner with least privilege and no production secrets.
 
 Run: https://github.com/Neopram/whetzy/actions/runs/46292544710
+
+
+## Calibration metric input validation — 2026-11-29
+
+A second defensive gap was found in the same offline-evaluation module: ECE and the reliability table accepted a caller-supplied bucket count without validating it. Zero caused division/index errors; negative and non-integer values failed inconsistently. Added a shared guard requiring a positive integer (explicitly rejecting booleans) before bucket allocation. Added parametrized regression coverage for zero, negative, fractional and boolean values against both ECE and reliability-table APIs.
+
+Changed:
+- `backend/app/ml/offline_eval.py` — `_check_bins()`, called by `ece()` and `reliability_table()`.
+- `backend/tests/unit/test_offline_eval.py` — invalid-bin regression cases.
+
+Validation status: tests remain **not executed** because the repository's latest Actions jobs were not allocated a runner. This is a source change plus test coverage, not a PASS claim.
