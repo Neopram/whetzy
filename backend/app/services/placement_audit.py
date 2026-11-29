@@ -139,6 +139,21 @@ async def replay_placement_session(
         posterior = result_snapshot.get("placement_replay")
         if not isinstance(selection, dict) or not isinstance(posterior, dict):
             return _unreplayable("response is missing CAT selection or EAP posterior", str(response.id))
+        if question_snapshot.get("id") != response.question_id:
+            return _unreplayable("frozen question identity differs from persisted response", str(response.id))
+        selected_pool_item = next(
+            (
+                item for item in selection.get("available", [])
+                if isinstance(item, dict) and item.get("item_id") == response.question_id
+            ),
+            None,
+        )
+        if (
+            not isinstance(selected_pool_item, dict)
+            or placement.get("band") != selected_pool_item.get("band")
+            or placement.get("module_id") != selected_pool_item.get("module_id")
+        ):
+            return _unreplayable("frozen Placement band/module differs from CAT candidate evidence", str(response.id))
         expected_policy = f"placement:v1:step:{index:03d}"
         if response.selection_policy != expected_policy:
             return _unreplayable("response selection ordinal is missing or out of order", str(response.id))
@@ -177,6 +192,20 @@ async def replay_placement_session(
         selection = placement.get("selection") if isinstance(placement, dict) else None
         if not isinstance(selection, dict):
             return _unreplayable("pending delivery has no frozen CAT selection")
+        selected_pool_item = next(
+            (
+                item for item in selection.get("available", [])
+                if isinstance(item, dict) and item.get("item_id") == session.current_question_id
+            ),
+            None,
+        )
+        if (
+            not isinstance(selected_pool_item, dict)
+            or snapshot.get("id") != session.current_question_id
+            or placement.get("band") != selected_pool_item.get("band")
+            or placement.get("module_id") != selected_pool_item.get("module_id")
+        ):
+            return _unreplayable("pending question differs from frozen CAT delivery evidence")
         try:
             pending_replay = _pending_selection_check(
                 selection, events, session.current_question_id
