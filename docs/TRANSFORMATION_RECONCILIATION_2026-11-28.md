@@ -1451,3 +1451,6 @@ Se añadió la migración `20261130_engine_transition_snapshots` (parent `202611
 
 
 **CI después de esta oleada:** run 46249373012 sobre commit 49b91617173c0507a194d8a8e7687dbf574e5cb9; los cuatro jobs tienen `runner_id=0` y `steps=0`. Ninguna suite se ejecutó. No se afirma PASS/FAIL de tests.
+
+
+Se agregan dos tests unitarios puros para la transición FSRS: cap same-day (grade base 4, grade efectivo 3) y límite de un día (grade efectivo 4). Son pruebas escritas; siguen pendientes de ejecución.
