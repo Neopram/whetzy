@@ -75,3 +75,10 @@ Después de registrar este diagnóstico, GitHub generó el run **46231595334** p
 Los jobs finalizaron aproximadamente un segundo después de iniciarse, sin runner ni steps. El run intermedio **46231593180**, asociado al commit del inventario `8125c6ecac0500ab666dd8a440a74366e5f71614`, también terminó en failure. No se repitió manualmente: fueron ejecuciones automáticas asociadas a nuevos commits de la PR.
 
 **Estado confirmado en HEAD `4423ee5d5ec82347e02e747156108d55517b40ec`: BLOCKED — sin runner/steps.** La documentación de diagnóstico, el índice y el inventario están presentes en la rama; el checker documental sigue pendiente de ejecución real.
+
+
+## 6. Revalidación tras la corrección documental BKT
+
+Los commits `fea77277395f4dcf3ab1640feb813ffc6a922124` y `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` generaron los runs `46231892005` y `46231894422`. Ambos terminaron con los cuatro jobs en `failure`, `runner_id=0` y `steps=[]`. Por tanto, ni siquiera el job backend llegó a ejecutar el checkout o las pruebas del cambio documental/modelo. El bloqueo sigue idéntico en el HEAD actual `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3`.
+
+No se lanza retry manual: estos fueron disparos automáticos por commit y repitieron el mismo fallo pre-runner. Causa raíz no identificada; requiere comprobación de configuración/plan de Actions por Owner.
