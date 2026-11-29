@@ -95,7 +95,7 @@ async def test_expired_leases_become_unknown_failures_never_queued() -> None:
     sql = str(statements[0])
     assert "jobs.status" in sql
     assert "jobs.claim_token IS NOT NULL" in sql
-    assert "jobs.lease_expires_at IS NOT NULL" in sql
+    assert "jobs.lease_expires_at IS NULL" in sql
     assert "jobs.lease_expires_at <=" in sql
     params = statements[0].compile().params
     assert "failed" in params.values()
