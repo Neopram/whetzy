@@ -1071,3 +1071,11 @@ Se incorpora el test de fuente `frontend/src/test/a11y.camposYCopy.test.ts` para
 ### Aclaración de ADR-98 — metadatos de examen y pantallas de catálogo
 
 Se conserva `exam_question_count` y `exam_duration_minutes` en la respuesta del API para que el flujo de simulacro pueda mostrar el formato del examen antes de iniciarlo. En las listas de Rutas y tarjetas de Marketplace, Free no ve ni el tamaño del banco general ni el tamaño del examen; se muestra únicamente el proveedor/etiqueta. No se elimina ni cambia el examen, y el dato vuelve a estar disponible dentro del flujo del simulacro.
+
+
+### Hardening complementario del rescate #408/#409
+
+- `_money` aplica redondeo explícito `ROUND_HALF_UP` y rechaza valores negativos, no finitos o fuera del rango de `Numeric(10,2)`; se añadieron tests para los límites.
+- El reembolso ahora selecciona la compra por `external_ref` con `SELECT FOR UPDATE`, de modo que dos operaciones de refund concurrentes no reescriban la fecha de revocación ni procesen la misma fila como vigente a la vez.
+- Se corrigió el docstring de `grant()` para referirse al índice único parcial de compras activas y no a la antigua restricción única total.
+- Se reconciliaron los documentos de base de datos, negocio y despliegue: el corte antiguo de master queda separado del estado de la rama #489. Las tres migraciones no se han ejecutado.
