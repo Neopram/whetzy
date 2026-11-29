@@ -5,8 +5,11 @@ import random
 
 import pytest
 
+from app.models.session import Response, StudySession
+from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 from app.services.engine.bkt_calibration import (
     MIN_RESPONSES,
+    collect_practice_sequences,
     Observation,
     Sequence,
     _predictive_log_likelihood,
@@ -78,3 +81,59 @@ def test_bkt_calibration_refuses_insufficient_samples() -> None:
     )
     assert result["status"] == "insufficient_data"
     assert result["sample_size"] < MIN_RESPONSES
+
+
+@pytest.mark.asyncio
+async def test_collection_uses_only_contiguous_frozen_practice_sequences(
+    db_session, user, content_seed
+) -> None:
+    session = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=content_seed["track_id"],
+    )
+    db_session.add(session)
+    await db_session.flush()
+
+    params = SkillParams(p_l0=0.1, p_t=0.2, p_g=0.25, p_s=0.1)
+    model = BKTModel(params)
+    state = SkillState(skill_id=content_seed["skill_id"], p_known=params.p_l0)
+    responses = []
+    for correct in (True, False, True):
+        attempts_before = state.attempts
+        p_known_before = state.p_known
+        model.update(state, correct, p_guess=0.25)
+        responses.append(Response(
+            session_id=session.id,
+            question_id=content_seed["question_id"],
+            correct=correct,
+            grade=4 if correct else 1,
+            response_time_ms=1000,
+            engine_transition_snapshot={
+                "snapshot_version": 1,
+                "source": "practice",
+                "declared_unknown": False,
+                "outcome": {"correct": correct, "response_time_ms": 1000},
+                "question": {"id": content_seed["question_id"], "skill_id": content_seed["skill_id"]},
+                "bkt": {
+                    "params": {
+                        "p_l0": params.p_l0, "p_t": params.p_t,
+                        "p_g": params.p_g, "p_s": params.p_s,
+                        "p_dk_known": params.p_dk_known,
+                        "p_dk_unknown": params.p_dk_unknown,
+                    },
+                    "p_known_before": p_known_before,
+                    "p_known_after_policy_bound": state.p_known,
+                    "p_guess_override": 0.25,
+                    "attempts_before": attempts_before,
+                    "attempts_after": state.attempts,
+                },
+            },
+        ))
+    db_session.add_all(responses)
+    await db_session.commit()
+
+    sequences, digest = await collect_practice_sequences(db_session, content_seed["skill_id"])
+    assert len(sequences) == 1
+    assert len(sequences[0].observations) == 3
+    assert len(digest) == 64
