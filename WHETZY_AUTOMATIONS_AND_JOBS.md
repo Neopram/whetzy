@@ -157,3 +157,10 @@ Sigue abierta la recuperación de filas `running` después de crash, timeouts po
 El worker reclama un trabajo por iteración por defecto, no un lote anticipado de diez. Al recibir cancelación durante la ejecución o antes de persistir su estado terminal, intenta registrar `failed` con `job_execution_cancelled_outcome_unknown`, `result=null` y timestamp terminal; luego propaga la cancelación para permitir el apagado. No se reencola ni reintenta automáticamente: el efecto externo podría haber ocurrido.
 
 Esto reduce trabajos abandonados que todavía no habían empezado y hace visibles los resultados inciertos. No implementa leases, heartbeats ni recuperación automática de filas `running`; hacerlo sin fencing token e idempotencia específica por handler sería inseguro. Pruebas escritas/no ejecutadas: `backend/tests/test_background.py`. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Cancelación durante claim vs. ejecución
+
+- **Antes de entrar al handler:** rollback + liberación a `queued`, porque todavía no hubo side effect.
+- **Durante el handler o commit terminal:** `failed` + `job_execution_cancelled_outcome_unknown`; no reencolar, porque el resultado externo puede ser incierto.
+- Si la persistencia de cualquiera de esos caminos falla, el log deja la incidencia para revisión manual; no se afirma que la fila quedó recuperada.
