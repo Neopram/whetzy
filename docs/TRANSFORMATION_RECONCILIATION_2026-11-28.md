@@ -1502,3 +1502,8 @@ Pruebas escritas, no ejecutadas. Sin runner funcional no se declara PASS. No se 
 ### Corrección de privacidad y persistencia del ledger test-out
 
 La primera versión colocaba los snapshots dentro de `report`, que es el informe devuelto al alumno. Se corrigió antes de cerrar la oleada: el ledger queda en una columna privada independiente `MockExamAttempt.engine_transition_ledger`, fuera del contrato público del informe. Se añadió el modelo y la migración `20261130_test_out_engine_ledger` (down_revision `20261130_engine_transition_snapshots`). El downgrade se niega a eliminar evidencia no nula. La prueba ahora lee el ledger privado. Migración aún no aplicada ni ejecutada; export/purge y pruebas de migración siguen pendientes de validación.
+
+
+**Revisión adversaria del snapshot:** el contrato de replay exige `bkt.p_guess_override`; el capturador no lo estaba incluyendo. Se añadió el valor congelado al snapshot común, necesario para reproducir preguntas MCQ y test-out. Esto corrige una incompatibilidad real detectada al conectar la prueba de test-out con el replay existente. Sigue pendiente ejecutar la regresión.
+
+**CI HEAD `0ba79373` — run `46252802340`:** REST muestra los cuatro jobs con `runner_id=0` y `steps=[]`; backend/frontend/Android fallaron inmediatamente y E2E también acabó sin steps. No se ejecutó código. No es PASS ni diagnóstico de fallo funcional.
