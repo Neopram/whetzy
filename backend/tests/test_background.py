@@ -144,3 +144,57 @@ async def test_disabled_job_type_fails_before_handler_lookup() -> None:
     job = Job(id=988, user_id=uuid4(), job_type="dkt_retrain", payload={})
     with pytest.raises(DisabledJobTypeError, match="job_type_disabled:dkt_retrain"):
         await execute_job(job, db=None)  # type: ignore[arg-type]
+
+
+@pytest.mark.asyncio
+async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -> None:
+    """A shutdown during a side effect must not silently retry the job."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=991,
+        user_id=uuid4(),
+        job_type="blocking_test",
+        status="queued",
+        payload={},
+    )
+    started = asyncio.Event()
+    requested_batch_sizes: list[int] = []
+
+    async def claim_one(_db, max_jobs: int = 1):
+        requested_batch_sizes.append(max_jobs)
+        job.status = "running"
+        job.started_at = datetime.utcnow()
+        return [job]
+
+    async def blocking_handler(_job, _db):
+        started.set()
+        await asyncio.Event().wait()
+        return {"should_not_be_recorded": True}
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    db = SimpleNamespace(commit=AsyncMock(), rollback=AsyncMock())
+    job_worker._JOB_HANDLERS["blocking_test"] = blocking_handler
+    task = asyncio.create_task(job_worker.process_pending_jobs(db))
+    try:
+        await started.wait()
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    finally:
+        job_worker._JOB_HANDLERS.pop("blocking_test", None)
+
+    assert requested_batch_sizes == [1]
+    assert job.status == "failed"
+    assert job.completed_at is not None
+    assert job.result is None
+    assert job.error is not None
+    assert job.error.startswith("job_execution_cancelled_outcome_unknown:")
+    assert "reconcile side effects" in job.error
+    assert db.commit.await_count == 1
