@@ -1360,3 +1360,8 @@ Implementado `backend/app/services/question_revisions.py`: vistas y hashes SHA-2
 ### C0 — fijación de entrega en placement (2026-11-29)
 
 Corrección funcional: placement ahora guarda el track solicitado y la pregunta actualmente servida en las columnas existentes de `StudySession`. El endpoint de respuesta exige que el ID coincida con esa pregunta pendiente, y avanza/limpia el ID al servir el siguiente ítem o terminar. Antes aceptaba cualquier pregunta existente y no impedía repetir un ítem consumido; ahora esos casos reciben 409. Se mantiene fallback de track por respuestas para sesiones legacy. Se añadieron tests para pregunta real de otro track y replay; pendientes de ejecución. Sin schema/migración. Esto no congela la clave de corrección ni parámetros IRT: el submit y replay placement aún leen parámetros actuales, documentado en WCE §38.
+
+
+### C0 — pool activo e histórico de placement (2026-11-29)
+
+Se corrigió `_track_pool()`: el pool seleccionable ahora exige track y pregunta activos, tipo respondible, índice de corrección y pool no reservado. El inicio rechaza tracks retirados. Para no perder respuestas históricas al reconstruir la prueba, `include_historical=True` mantiene un lookup ampliado de ítems retirados/reservados; la selección del siguiente ítem sigue limitada al pool activo. `answer_placement()` usa el pool histórico para reconstruir y el activo para seleccionar; `get_placement_result()` usa el histórico. Tests añadidos para inactivas, track retirado y preservación de lookup histórico. Sin schema/migración. El replay todavía usa parámetros IRT y skill mapping actuales; los snapshots siguen pendientes. Tests no ejecutados.
