@@ -1,4 +1,4 @@
-"""Billing endpoints: Stripe checkout + webhook + subscription status (7.2, 21.4)."""
+"""Billing endpoints: Paddle web checkout, RevenueCat mobile hooks, and disabled legacy Stripe rails."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
 from app.models.payment_provider_event import BillingProviderEvent
@@ -72,7 +73,12 @@ async def create_checkout(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> CheckoutResponse:
-    """Create a Stripe checkout session and return the hosted checkout URL."""
+    """Legacy Stripe checkout. Disabled by the current H.29 Paddle decision."""
+    if not settings.STRIPE_LEGACY_BILLING_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_410_GONE,
+            detail="stripe_legacy_billing_disabled",
+        )
     if not body.eu_withdrawal_waiver:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -101,7 +107,12 @@ async def stripe_webhook(
     db: AsyncSession = Depends(get_db),
     stripe_signature: str | None = Header(None, alias="stripe-signature"),
 ) -> dict[str, Any]:
-    """Receive Stripe events with durable event deduplication and ordering."""
+    """Receive legacy Stripe events only after an explicit Owner re-authorization."""
+    if not settings.STRIPE_LEGACY_BILLING_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_410_GONE,
+            detail="stripe_legacy_billing_disabled",
+        )
     payload = await request.body()
     if not stripe_signature:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing Stripe-Signature header")

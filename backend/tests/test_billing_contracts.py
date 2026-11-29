@@ -14,7 +14,10 @@ from app.services import stripe_service
 
 
 @pytest.mark.asyncio
-async def test_stripe_checkout_requires_withdrawal_waiver(client, auth_headers) -> None:
+async def test_stripe_checkout_requires_withdrawal_waiver(
+    client, auth_headers, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "STRIPE_LEGACY_BILLING_ENABLED", True)
     response = await client.post(
         "/api/v1/billing/checkout",
         json={"price_id": "price_plus_test"},
@@ -22,6 +25,26 @@ async def test_stripe_checkout_requires_withdrawal_waiver(client, auth_headers) 
     )
     assert response.status_code == 422
     assert response.json()["detail"] == "eu_withdrawal_waiver_required"
+
+
+@pytest.mark.asyncio
+async def test_legacy_stripe_rail_is_closed_by_default(client, auth_headers, monkeypatch):
+    monkeypatch.setattr(settings, "STRIPE_LEGACY_BILLING_ENABLED", False)
+
+    checkout = await client.post(
+        "/api/v1/billing/checkout",
+        json={"price_id": "price_plus_test", "eu_withdrawal_waiver": True},
+        headers=auth_headers,
+    )
+    webhook = await client.post(
+        "/api/v1/billing/webhook",
+        content=b"{}",
+        headers={"stripe-signature": "not-checked-while-disabled"},
+    )
+    assert checkout.status_code == 410
+    assert checkout.json()["detail"] == "stripe_legacy_billing_disabled"
+    assert webhook.status_code == 410
+    assert webhook.json()["detail"] == "stripe_legacy_billing_disabled"
 
 
 def test_stripe_checkout_rejects_arbitrary_price_before_provider_call(

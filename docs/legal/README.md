@@ -60,6 +60,12 @@ código los carga):
 | Sentry | errores del servidor, `send_default_pii=False`, región UE | log de producción «Sentry initialised (env=production…)» |
 | Paddle | pagos web (Merchant of Record) | `backend/app/services/paddle_billing.py`, webhook en 200 |
 
+Stripe aparece solo como código heredado; `STRIPE_LEGACY_BILLING_ENABLED=false` por defecto
+cierra checkout y webhook (410 Gone). No es el rail autorizado por H.29. Solo se puede
+habilitar tras una decisión expresa del titular y actualización de las divulgaciones
+legales, contratos y pruebas del proveedor. Los tests del código legado lo activan
+explícitamente en fixtures de test; esto no activa Stripe en producción.
+
 RevenueCat (compras en las apps) tiene código pero no está activo: no hay apps en las
 tiendas (17.14). Se nombra en la política el día que se encienda.
 

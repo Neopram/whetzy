@@ -271,7 +271,10 @@ class Settings(BaseSettings):
     # Base URL used to build OAuth callback URIs (should be the backend origin).
     OAUTH_REDIRECT_BASE_URL: str = "https://api-production-9751.up.railway.app"
 
-    # --- Stripe (7.2) -------------------------------------------------------
+    # --- Stripe legacy rail -------------------------------------------------
+    # H.29 owner decision: Paddle is the web MoR; legacy Stripe routes must stay
+    # closed unless the Owner explicitly re-authorizes this provider.
+    STRIPE_LEGACY_BILLING_ENABLED: bool = False
     STRIPE_SECRET_KEY: str = ""         # sk_test_... or sk_live_...
     STRIPE_WEBHOOK_SECRET: str = ""     # whsec_...
     STRIPE_PRICE_PLUS: str = ""         # price_... for the Plus plan

@@ -18,12 +18,15 @@ import hashlib
 import hmac
 import itertools
 import json
+import pytest
 import time
 import uuid
 from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock
 
 import stripe
+
+from app.core.config import settings
 from sqlalchemy import select
 
 from app.core.security import create_access_token
@@ -32,6 +35,11 @@ from app.models.user import User
 
 BILLING = "/api/v1/billing"
 _ip_counter = itertools.count(400)
+
+
+@pytest.fixture(autouse=True)
+def enable_legacy_stripe_for_legacy_contract_tests(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(settings, "STRIPE_LEGACY_BILLING_ENABLED", True)
 
 FAKE_CUSTOMER_ID = "cus_test_abc123"
 FAKE_SUB_ID = "sub_test_xyz789"
