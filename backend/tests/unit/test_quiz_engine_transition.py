@@ -182,3 +182,30 @@ def test_transition_replay_rejects_v1_snapshot_missing_new_fsrs_pre_state():
 
     with pytest.raises(TransitionReplayError, match="incomplete FSRS pre-state"):
         replay_engine_transition(transition)
+
+
+def test_transition_replay_rejects_malformed_parameter_provenance_metadata():
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=1, stability=10.0, last_review=now - timedelta(hours=2)),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+    transition["bkt"]["parameter_metadata"] = {
+        "parameter_version": "bkt-calibrated-v1",
+        "source": "calibrated",
+        "status": "verified",
+        "provenance_sha256": "not-a-sha256-digest",
+        "calibration_sample_size": 500,
+        "calibration_user_count": 40,
+        "calibrated_at": now.isoformat(),
+    }
+    replay = replay_engine_transition(transition)
+    assert replay["replay_status"] == "mismatch"
+    assert replay["checks"]["bkt_parameter_metadata"] is False
