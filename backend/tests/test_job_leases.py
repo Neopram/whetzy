@@ -365,3 +365,99 @@ async def test_worker_loop_reaps_expired_leases_before_claiming(monkeypatch) -> 
     await job_worker.job_worker_loop(factory)
 
     assert calls == ["reaper", "process"]
+
+
+@pytest.mark.asyncio
+async def test_registered_handler_deadline_cancels_the_handler(monkeypatch) -> None:
+    from app.services.job_worker import JobHandlerTimeoutError
+
+    cancelled = asyncio.Event()
+    job = Job(
+        id=1210,
+        user_id=uuid4(),
+        job_type="deadline_test",
+        status="running",
+        payload={},
+    )
+
+    async def slow_handler(_job, _db):
+        try:
+            await asyncio.Event().wait()
+        except asyncio.CancelledError:
+            cancelled.set()
+            raise
+
+    monkeypatch.setitem(job_worker._JOB_HANDLERS, "deadline_test", slow_handler)
+    monkeypatch.setitem(job_worker._JOB_HANDLER_TIMEOUT_SECONDS, "deadline_test", 0.01)
+
+    with pytest.raises(JobHandlerTimeoutError, match="job_handler_timeout_outcome_unknown"):
+        await job_worker.execute_job(job, db=None)  # type: ignore[arg-type]
+
+    assert cancelled.is_set()
+
+
+@pytest.mark.asyncio
+async def test_provider_timeout_is_not_misclassified_as_worker_deadline(monkeypatch) -> None:
+    job = Job(
+        id=1211,
+        user_id=uuid4(),
+        job_type="provider_timeout_test",
+        status="running",
+        payload={},
+    )
+
+    async def provider_timeout(_job, _db):
+        raise TimeoutError("provider request timed out")
+
+    monkeypatch.setitem(job_worker._JOB_HANDLERS, "provider_timeout_test", provider_timeout)
+    monkeypatch.setitem(job_worker._JOB_HANDLER_TIMEOUT_SECONDS, "provider_timeout_test", 60)
+
+    with pytest.raises(TimeoutError, match="provider request timed out") as exc_info:
+        await job_worker.execute_job(job, db=None)  # type: ignore[arg-type]
+
+    assert not isinstance(exc_info.value, job_worker.JobHandlerTimeoutError)
+
+
+@pytest.mark.asyncio
+async def test_handler_deadline_is_persisted_as_unknown_outcome_without_requeue(monkeypatch) -> None:
+    job = Job(
+        id=1212,
+        user_id=uuid4(),
+        job_type="process_deadline_test",
+        status="queued",
+        payload={},
+    )
+    claim_token = uuid4()
+
+    async def claim_one(_db, max_jobs=1):
+        assert max_jobs == 1
+        job.status = "running"
+        job.claim_token = claim_token
+        job.heartbeat_at = datetime.utcnow()
+        job.lease_expires_at = datetime.utcnow() + timedelta(minutes=2)
+        return [job]
+
+    async def slow_handler(_job, _db):
+        await asyncio.Event().wait()
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    monkeypatch.setitem(job_worker._JOB_HANDLERS, "process_deadline_test", slow_handler)
+    monkeypatch.setitem(job_worker._JOB_HANDLER_TIMEOUT_SECONDS, "process_deadline_test", 0.01)
+
+    session = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+
+    processed = await job_worker.process_pending_jobs(session)
+
+    assert processed == 1
+    assert job.status == "failed"
+    assert job.result is None
+    assert job.error is not None
+    assert job.error.startswith("job_handler_timeout_outcome_unknown:")
+    assert "reconcile side effects" in job.error
+    assert session.rollback.await_count == 1
+    assert session.execute.await_count == 1
+    assert session.commit.await_count == 1
