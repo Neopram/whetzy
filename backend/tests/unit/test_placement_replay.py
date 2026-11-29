@@ -418,3 +418,44 @@ def test_cat_fisher_replay_preserves_stable_first_candidate_tie_break() -> None:
     assert verify_cat_selection(decision)["replay_status"] == "verified"
     decision["selected_item_id"] = "q-b"
     assert verify_cat_selection(decision)["replay_status"] == "mismatch"
+
+
+def test_placement_sitting_rejects_eap_parameters_that_differ_from_selected_cat_item() -> None:
+    """Independent CAT and EAP replays are not enough unless item params are linked."""
+    seed = 123
+    selected_item = {
+        "item_id": "q1",
+        "band": "basic",
+        "module_id": "m1",
+        "difficulty": -0.5,
+        "discrimination": 1.2,
+        "guessing": 0.25,
+        "skill_ids": ["s1"],
+    }
+    selection = {
+        "version": "cat-selection-v1",
+        "rng_algorithm": "sha256-rejection-v1",
+        "step": 1,
+        "engine_config": dict(CONFIG),
+        "policy": "stratified-module-balance",
+        "requested_band": "basic",
+        "available": [selected_item],
+        "available_band_counts": {"basic": 1},
+        "module_usage": {},
+        "administered_ids": [],
+        "frontier_evidence": [],
+        "minimum_module_usage": 0,
+        "candidates": ["q1"],
+        "rng_seed": seed,
+        "chosen_index": cat_rng_index(seed, 1),
+        "selected_item_id": "q1",
+        "ability_estimate_before": 0.0,
+    }
+    # _event builds a self-consistent EAP replay using difficulty=0.1 for step 1,
+    # intentionally different from the selected CAT pool's difficulty=-0.5.
+    posterior = _event(1, "q1", True)
+    assert replay_placement_sequence([posterior])["replay_status"] == "verified"
+    assert verify_cat_selection(selection)["replay_status"] == "verified"
+
+    with pytest.raises(PlacementReplayError, match="posterior IRT difficulty differs"):
+        replay_placement_sitting([{"selection": selection, "posterior": posterior}])
