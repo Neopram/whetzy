@@ -761,3 +761,8 @@ Los timeouts del cliente no sustituyen statement/query timeout de PostgreSQL, ti
 ## Addendum 2026-11-29 — timeout de lectura JSON
 
 Se corrigió `fetchJsonWithTimeout()`: el catch del parseo JSON ya no absorbe AbortError cuando el AbortSignal está cancelado. Un timeout durante la lectura del body puede alcanzar `withRequestTimeout()` y convertirse en `ApiError(408)` con `outcome=unknown`. Un body vacío/no JSON no causado por abort sigue siendo tolerado. La regresión está en `frontend/src/test/services.api.test.ts`; está escrita y pendiente de ejecución. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Revisión adicional — refresh y cuerpos de error
+
+La misma regla de propagación de AbortError se aplica también al JSON de refresh de sesión, a los cuerpos de respuestas HTTP no exitosas y al login. Un refresh con body bloqueado no puede clasificarse como renovado; un body de error bloqueado no debe ocultar un timeout como HTTP ordinario. Las regresiones están escritas en `frontend/src/test/services.api.test.ts`; ejecución pendiente. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
