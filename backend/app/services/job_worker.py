@@ -31,11 +31,43 @@ def register_job_handler(job_type: str) -> Callable[..., Any]:
     return decorator
 
 
+class DisabledJobTypeError(RuntimeError):
+    """A legacy job type has no approved producer/contract and cannot run online."""
+
+    code = "job_type_disabled"
+
+    def __init__(self, job_type: str, reason: str) -> None:
+        self.job_type = job_type
+        super().__init__(f"{self.code}:{job_type}:{reason}")
+
+
+class UnknownJobTypeError(RuntimeError):
+    """A queued job has no registered implementation."""
+
+    code = "unknown_job_type"
+
+
+# These names existed in the original queue model/handler examples but have no
+# producer in the application. Email uses app.services.email directly; CSV has
+# no approved export contract/producer; DKT retraining is offline-only.
+# Keep the names explicit so old rows fail terminally and visibly, never as
+# successful no-ops and never through an automatic retry.
+_DISABLED_JOB_TYPES: dict[str, str] = {
+    "send_email": "use the existing transactional email service; queued delivery has no producer",
+    "export_csv": "no approved CSV schema, authorization contract or producer",
+    "dkt_retrain": "DKT is offline-only; model retraining is not an online worker capability",
+}
+
+
 async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Execute a single job. Update job status in DB."""
+    """Execute one approved job type; unsupported/unknown types fail closed."""
+    reason = _DISABLED_JOB_TYPES.get(job.job_type)
+    if reason is not None:
+        raise DisabledJobTypeError(job.job_type, reason)
+
     handler = _JOB_HANDLERS.get(job.job_type)
-    if not handler:
-        raise ValueError(f"No handler for job type: {job.job_type}")
+    if handler is None:
+        raise UnknownJobTypeError(f"{UnknownJobTypeError.code}:{job.job_type}")
 
     try:
         result = await handler(job, db)
@@ -126,33 +158,19 @@ async def job_worker_loop(db_factory: Callable[..., Any], poll_interval: int = 5
             await asyncio.sleep(poll_interval * 2)  # Back off on error
 
 
-# Example job handlers (register more as needed)
-
-@register_job_handler("send_email")
+# Legacy callable names remain import-compatible, but are deliberately not
+# registered as executable worker handlers. execute_job classifies their job
+# types as disabled and the worker records a terminal failure for any legacy row.
 async def handle_send_email(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Handler for email job type."""
-    # Sin implementar: devolver {"sent": True} marcaria el job como hecho sin
-    # haber enviado nada, y eso es exactamente la clase de mentira que prohibe
-    # la linea roja 1. Falla, y `process_pending_jobs` lo deja en `failed`.
-    raise NotImplementedError(
-        "handler 'send_email' sin implementar (22.6): falta conectar app.services.email"
-    )
+    raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["send_email"])
 
 
-@register_job_handler("export_csv")
 async def handle_export_csv(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Handler for CSV export job type."""
-    raise NotImplementedError(
-        "handler 'export_csv' sin implementar (22.6): falta app.services.export"
-    )
+    raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["export_csv"])
 
 
-@register_job_handler("dkt_retrain")
 async def handle_dkt_retrain(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Handler for DKT model retraining."""
-    raise NotImplementedError(
-        "handler 'dkt_retrain' sin implementar (22.6): falta app.ml.train_dkt"
-    )
+    raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["dkt_retrain"])
 
 
 @register_job_handler("reactivation_check")
