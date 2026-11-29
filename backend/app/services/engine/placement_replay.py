@@ -86,15 +86,21 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
         item_id = item_data.get("item_id")
         if not isinstance(item_id, str) or not item_id:
             raise PlacementReplayError(f"step {index}: invalid item id")
-        item = IRTItem(
-            item_id=item_id,
-            difficulty=item_data["difficulty"],
-            discrimination=item_data["discrimination"],
-            guessing=item_data["guessing"],
-            skill_ids=list(item_data.get("skill_ids", [])),
-        )
+        try:
+            item = IRTItem(
+                item_id=item_id,
+                difficulty=item_data["difficulty"],
+                discrimination=item_data["discrimination"],
+                guessing=item_data["guessing"],
+                skill_ids=list(item_data.get("skill_ids", [])),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PlacementReplayError(f"step {index}: frozen IRT item is malformed") from exc
         if engine is None:
-            engine = PlacementEngine(items=[item], **config)
+            try:
+                engine = PlacementEngine(items=[item], **config)
+            except (TypeError, ValueError) as exc:
+                raise PlacementReplayError("placement EAP engine config is invalid") from exc
             state = PlacementState()
         else:
             if item_id in item_by_id:
@@ -191,7 +197,7 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             for row in available_data
         ]
         engine = PlacementEngine(items=items, **config)
-    except (TypeError, ValueError) as exc:
+    except (KeyError, TypeError, ValueError) as exc:
         raise PlacementReplayError("CAT item or engine configuration is invalid") from exc
     step = decision.get("step")
     if isinstance(step, bool) or not isinstance(step, int) or not 1 <= step <= 20:
