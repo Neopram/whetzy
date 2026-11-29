@@ -227,15 +227,15 @@
     "todayReview": "Review {{count}}",
     "todayPractice": "Practise {{name}}",
     "activity": {
-          "title": "Your activity",
-          "today": "Today",
-          "week": "7 days",
-          "month": "30 days",
-          "answers_one": "{{count}} answer",
-          "answers_other": "{{count}} answers",
-          "accuracy": "{{pct}}% correct",
-          "noAccuracy": "No answers",
-          "note": "Time answering: how long you take to respond. Reading lessons isn't counted."
+      "title": "Your activity",
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days",
+      "answers_one": "{{count}} answer",
+      "answers_other": "{{count}} answers",
+      "accuracy": "{{pct}}% correct",
+      "noAccuracy": "No answers",
+      "note": "Time answering: how long you take to respond. Reading lessons isn't counted."
     },
     "stateMore": "Show detail",
     "stateLess": "Hide detail",
@@ -369,7 +369,11 @@
     "changeTrack": "Change",
     "chooseTrack": "Choose",
     "weeklyTime": "Time per week",
-    "weeklyTimeOptions": { "0": "<3 h", "1": "3-10 h", "2": ">10 h" },
+    "weeklyTimeOptions": {
+      "0": "<3 h",
+      "1": "3-10 h",
+      "2": ">10 h"
+    },
     "darkMode": "Dark mode",
     "streakReminders": "Streak reminders",
     "signOut": "Sign out",
@@ -577,6 +581,8 @@
     "status_expired": "Expired",
     "youGotIt": "Correct!",
     "youMissedIt": "Wrong: the right one is marked.",
+    "savingAnswer": "Saving your answer…",
+    "answerNotSaved": "We couldn't confirm that your answer was saved. Your choice is still selected: press the same option to retry. Don't move on until the explanation appears.",
     "completed": "Duel complete!",
     "waitingResult": "Once your opponent finishes, you'll see the result in the list.",
     "viewMyDuels": "View my duels",
@@ -1514,13 +1520,34 @@
       "routes_other": "{{count}} tracks"
     },
     "areas": {
-      "dev": { "name": "Development and programming", "desc": "Python, JavaScript, algorithms, backend and Git." },
-      "cloud": { "name": "Cloud infrastructure", "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes and infrastructure as code." },
-      "security": { "name": "Cybersecurity", "desc": "Cybersecurity from the fundamentals." },
-      "aiData": { "name": "AI and data", "desc": "AI fundamentals and engineering, data engineering and data science." },
-      "management": { "name": "Management and methods", "desc": "Software engineering and architecture, QA and Agile." },
-      "databases": { "name": "Databases", "desc": "SQL and NoSQL databases." },
-      "systems": { "name": "Systems and networks", "desc": "Linux, shell, networks and protocols." }
+      "dev": {
+        "name": "Development and programming",
+        "desc": "Python, JavaScript, algorithms, backend and Git."
+      },
+      "cloud": {
+        "name": "Cloud infrastructure",
+        "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes and infrastructure as code."
+      },
+      "security": {
+        "name": "Cybersecurity",
+        "desc": "Cybersecurity from the fundamentals."
+      },
+      "aiData": {
+        "name": "AI and data",
+        "desc": "AI fundamentals and engineering, data engineering and data science."
+      },
+      "management": {
+        "name": "Management and methods",
+        "desc": "Software engineering and architecture, QA and Agile."
+      },
+      "databases": {
+        "name": "Databases",
+        "desc": "SQL and NoSQL databases."
+      },
+      "systems": {
+        "name": "Systems and networks",
+        "desc": "Linux, shell, networks and protocols."
+      }
     },
     "heroPoints": {
       "p1": "Mock exams in the official format",
@@ -1842,7 +1869,11 @@
       "noFiles": "No file matches.",
       "unreadable": "{{count}} files could not be read.",
       "itemsCount": "{{count}} items",
-      "section": { "questions": "Questions", "lessons": "Lessons", "glossary": "Glossary" },
+      "section": {
+        "questions": "Questions",
+        "lessons": "Lessons",
+        "glossary": "Glossary"
+      },
       "pickFile": "Pick a file to see its items.",
       "pickItem": "Pick an item to inspect it.",
       "itemsTitle": "Items in {{path}}",
@@ -1905,7 +1936,10 @@
     "academic": {
       "calibrationTitle": "Engine calibration",
       "calibrationNote": "What the engine expected against what happened, over every real response. “I don't know” answers and the placement test are left out.",
-      "model": { "bkt": "BKT (skill mastery)", "elo": "Elo (learner-question difficulty)" },
+      "model": {
+        "bkt": "BKT (skill mastery)",
+        "elo": "Elo (learner-question difficulty)"
+      },
       "insufficient": "Insufficient sample: {{n}} of {{minN}} responses and {{users}} of {{minUsers}} learners. These figures are not conclusive.",
       "sufficient": "Sufficient sample: {{n}} responses from {{users}} learners.",
       "brier": "Brier (0 = perfect)",
