@@ -367,3 +367,6 @@ The shared engine snapshot now explicitly freezes `bkt.p_guess_override`, requir
 `SkillBKTParams` now stores `parameter_version`, `provenance`, calibration sample size, calibration user count, and calibration timestamp. The `bkt-content-prior-v1` derivation records every active practice item ID and its format/options/discrimination inputs, derived guess/slip values, stable ordering, aggregate values, and formula constants. Migration `20261130_bkt_parameter_provenance` labels pre-existing rows `legacy_unverified` and deliberately does not fabricate sample counts or calibration timestamps.
 
 No production calibration/promotion pipeline is implemented yet. Offline Brier/ECE/AUC evaluation is not parameter fitting. Rows carrying `source=calibrated` without `bkt-calibrated-v1` plus provenance/sample/user/timestamp evidence are logged as legacy/unverified, while remaining loadable for compatibility. Do not describe them as verified calibration.
+
+
+The current CI run `46253263996` on HEAD `c546afde` had all four jobs at `runner_id=0` with empty steps; no tests executed. The snapshot migration chain now continues through `20261130_test_out_engine_ledger` and `20261130_bkt_parameter_provenance`. Alembic graph, SQLite/PostgreSQL upgrade-downgrade, and production database version checks remain unexecuted.
