@@ -278,6 +278,11 @@ erDiagram
 | 84 | `20261129_cert_purchase_revoked` | certification_purchases.revoked_at y unique parcial para conservar compras reembolsadas. |
 | 85 | `20261130_exam_question_snapshots` | mock_exam_attempts.question_snapshots: captura inmutable de los cuatro flujos de examen cronometrado. |
 | 86 | `20261130_session_delivery_snapshots` | study_sessions.current_question_snapshot; responses.question_snapshot/result_snapshot; FK responses.question_id pasa a RESTRICT. |
+| 87 | `20261130_engine_transition_snapshots` | responses.engine_transition_snapshot para reconstrucción BKT/Elo/FSRS. |
+| 88 | `20261130_test_out_engine_ledger` | mock_exam_attempts.engine_transition_ledger, privado y separado del informe del alumno. |
+| 89 | `20261130_bkt_parameter_provenance` | Versionado y procedencia verificable de parámetros BKT. |
+| 90 | `20261130_learning_assistance_events` | Evidencia server-confirmed de tutor/hint/solution y cobertura de sesión. |
+| 91 | `20261130_admin_action_log_context` | admin_action_log.result y request_id, con minimización y downgrade protector. |
 
 ## 5. Hallazgos de base de datos
 
