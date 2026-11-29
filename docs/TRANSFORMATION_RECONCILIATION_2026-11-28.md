@@ -1536,3 +1536,7 @@ La cobertura de pruebas añadida incluye selección estratificada, reproducción
 
 - 2026-11-29 · BKT calibration pipeline added as dry-run-first service + CLI. It fits only p_l0/p_t from contiguous source=practice snapshots, splits by user, requires 200 responses/30 users and ≥0.005 nats per response holdout gain, and records hashed sample provenance. Existing calibrated rows are not overwritten. Production promotion remains blocked pending explicit instrumentation of tutor/hint/solution assistance; the response model does not yet prove answers were unassisted.
 - BKT registry and new engine snapshots now carry parameter version, source, verification status and provenance digest. Legacy markers remain unverified. Synthetic tests added but not executed due runnerless Actions.
+
+
+
+- 2026-11-29 correction: calibration now fails closed on assistance provenance. The transition snapshot records calibration_eligible only when a server-supplied assistance_context explicitly says hints_used=false, tutor_used=false and solution_seen=false. The ordinary answer path currently supplies no such context, so those events are excluded; do not promote BKT parameters until assistance telemetry is wired and reviewed. Synthetic fit tests do not represent production calibration evidence.
