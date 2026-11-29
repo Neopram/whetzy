@@ -253,15 +253,16 @@ async def _get_track_or_404(db: AsyncSession, track_id: str) -> Track:
 
 
 async def _get_session_or_404(
-    db: AsyncSession, user: User, session_id: uuid.UUID
+    db: AsyncSession, user: User, session_id: uuid.UUID, *, lock: bool = False
 ) -> StudySession:
-    result = await db.execute(
-        select(StudySession).where(
-            StudySession.id == session_id,
-            StudySession.user_id == user.id,
-            StudySession.mode == "placement",
-        )
+    query = select(StudySession).where(
+        StudySession.id == session_id,
+        StudySession.user_id == user.id,
+        StudySession.mode == "placement",
     )
+    if lock:
+        query = query.with_for_update()
+    result = await db.execute(query)
     session = result.scalar_one_or_none()
     if session is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Placement session not found")
@@ -457,7 +458,7 @@ async def answer_placement(
     selected_index: int | None,
     response_time_ms: int,
 ) -> PlacementAnswerResponse:
-    session = await _get_session_or_404(db, user, session_id)
+    session = await _get_session_or_404(db, user, session_id, lock=True)
     track_id = await _session_track_id(db, session)
 
     # Accept only the item this placement session most recently delivered.
