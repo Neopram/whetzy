@@ -9,7 +9,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
-import { CATALOG_TRACKS } from '../lib/catalog';
 import { EvidenceScreen } from '../pages/EvidenceScreen';
 
 afterEach(cleanup);
@@ -47,9 +46,10 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(limites).toHaveTextContent(/evidencia insuficiente/);
   });
 
-  it('el catálogo se cuenta con las cifras reales', () => {
+  it('el catálogo se describe sin publicar contadores', () => {
     render(<EvidenceScreen />);
-    expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} rutas`))).toBeInTheDocument();
+    expect(screen.getByText(/Es nuestra dimensión más débil/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\\d+ rutas|\\d+ cursos/);
   });
 
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {
