@@ -60,6 +60,7 @@ _OWNED_TABLES: tuple[str, ...] = (
     "league_entries",
     "lesson_completions",
     "lesson_views",
+    "learning_assistance_events",
     "experiment_assignments",
     "project_submissions",
     "bootcamp_enrollments",
