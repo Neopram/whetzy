@@ -356,7 +356,7 @@ async def test_purge_removes_reports_blocks_and_instructor_profile(db_session, u
 
 
 @pytest.mark.asyncio
-async def test_account_purge_removes_timed_exam_snapshot_with_attempt(db_session, user) -> None:
+async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_session, user) -> None:
     now = datetime.now(UTC)
     db_session.add(Track(
         id="trk_snapshot_purge", name_es="Pista", name_en="Track", order=96,
