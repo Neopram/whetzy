@@ -249,3 +249,50 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
     assert job.error is None
     assert db.rollback.await_count == 1
     assert db.commit.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> None:
+    """The cleanup UPDATE is fenced by this claim's timestamp."""
+    from datetime import datetime, timedelta
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import claim_pending_jobs
+
+    class ScalarRows:
+        def all(self):
+            return [job]
+
+    job = Job(
+        id=993,
+        user_id=uuid4(),
+        job_type="known_job",
+        status="queued",
+        payload={},
+    )
+
+    async def simulate_successor_claim(statement):
+        params = statement.compile().params
+        original_claim = next(value for value in params.values() if isinstance(value, datetime))
+        # Simulate another worker having reclaimed the row after our rollback.
+        job.status = "running"
+        job.started_at = original_claim + timedelta(microseconds=1)
+        return SimpleNamespace(rowcount=0)
+
+    db = SimpleNamespace(
+        scalars=AsyncMock(return_value=ScalarRows()),
+        execute=AsyncMock(side_effect=simulate_successor_claim),
+        commit=AsyncMock(side_effect=[asyncio.CancelledError(), None]),
+        rollback=AsyncMock(),
+    )
+
+    with pytest.raises(asyncio.CancelledError):
+        await claim_pending_jobs(db)
+
+    assert job.status == "running"
+    assert job.started_at is not None
+    assert job.started_at.microsecond != 0
+    assert db.execute.await_count == 1
