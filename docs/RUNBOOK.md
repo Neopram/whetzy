@@ -812,3 +812,8 @@ LIMIT 50;
 ```
 
 Los 15 minutos son solo un filtro de triage, no un timeout contractual. Ajustarlo a la duración real del handler. No reencolar ni cambiar el estado con esta consulta: revisar logs y reconciliar efectos externos antes de decidir.
+
+
+### Minimización de mensajes de error del worker
+
+Los errores de ejecución y confirmación de job almacenan el código de resultado y el tipo de excepción, no el texto libre de proveedor/DB. Los logs siguen la misma regla: nunca añadir `str(exc)`, tokens o payloads de usuario al error del job. Para depurar, usar el ID del job y la correlación restringida de proveedor/infraestructura; no ampliar el mensaje persistido con datos secretos.
