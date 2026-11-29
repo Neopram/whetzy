@@ -659,3 +659,10 @@ El servicio interno `app.services.engine_transition_replay.replay_engine_transit
 Los duelos no tienen `Response` porque `responses.session_id` es obligatorio. El endpoint persiste el evento en el JSON de `Duel`; ahora ese evento incluye `engine_transition_snapshot` con la captura inmutable BKT/Elo/FSRS. La prueba `test_duel_answer_updates_skill_state` valida el retry idempotente, el único incremento de intentos y el replay independiente del snapshot persistido.
 
 No tratar esto como cobertura completa de evidencia no-Quiz: verificar test-outs y otros caminos antes de cerrar el ledger. Placement requiere una captura/reconstrucción IRT versionada por paso; el replay de BKT/Elo/FSRS no sustituye el replay de CAT/IRT. Pruebas escritas, no ejecutadas; CI no asigna runners. No ejecutar migraciones ni promover hasta validar en PostgreSQL desechable y CI funcional.
+
+
+### Ledger test-out y replay de Placement
+
+Los test-outs aprobados y en plazo no tienen filas `Response`; sus transiciones BKT/Elo/FSRS se guardan por pregunta en `MockExamAttempt.report.engine_transitions`. El test de integración debe recuperar el informe persistido y ejecutar el replay de cada snapshot.
+
+Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:NNN` y `result_snapshot.placement_replay` con configuración EAP congelada, parámetros del ítem, outcome y posterior θ/SE. `replay_placement_sequence` comprueba la reconstrucción posterior por paso. Esto no reproduce la selección CAT aleatoria ni sus candidatos: no declarar replay CAT completo hasta congelar pool elegible, reglas de selección y RNG/decisiones. Antes de promover, ejecutar pruebas, probar snapshots legacy y verificar que las sesiones nuevas y reanudadas conservan el orden.
