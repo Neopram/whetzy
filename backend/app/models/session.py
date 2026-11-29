@@ -96,6 +96,8 @@ class Response(Base):
     question_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
     # Complete API result for exact event_id retries; NULL on legacy responses.
     result_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    # Exact BKT/Elo/FSRS parameters and pre/post transition for reproducible audit.
+    engine_transition_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
     # True when the learner pressed "I don't know" instead of answering. Kept
     # apart from `correct=False` so accuracy can be reported honestly and so
