@@ -1742,8 +1742,9 @@ export const projects = {
     return request<ProjectSubmissionRead>(`/projects/${slug}/progress`);
   },
 
-  /** 43.6: en SQL el servidor ejecuta `code` y no mira `passed`; en Python/JS
-   *  `passed` es el resultado del navegador. Solo vale el paso actual (409). */
+  /** Legacy compatibility: the server ignores client `passed` as evidence.
+   *  SQL is verified server-side; Python/JS remain exploratory until a trusted
+   *  verifier is available. The submitted code is still persisted. */
   async submitStep(slug: string, stepNumber: number, code: string, passed: boolean) {
     return request<StepSubmitResult>(`/projects/${slug}/submit-step`, {
       method: 'POST',
