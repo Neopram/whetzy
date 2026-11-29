@@ -101,3 +101,8 @@ El run no llegó a ejecutar checkout, lint, migraciones ni pruebas. Los tests nu
 ### Actualización 2026-11-30 — run 46249238956
 
 Tras los commits de snapshots de transición BKT/Elo/FSRS, el workflow 46249238956 terminó en failure. Los cuatro jobs (backend, frontend, android, e2e) reportan runner_id=0 y steps=0. Es una falla de asignación/ejecución del runner; no demuestra que los tests hayan fallado ni que hayan pasado. Los tests del nuevo snapshot de transición permanecen escritos y sin ejecución. No marcar CI verde.
+
+
+### Actualización 2026-11-30 — run 46249373012
+
+El commit 49b91617173c0507a194d8a8e7687dbf574e5cb9 volvió a disparar el workflow 46249373012. Backend, frontend, Android y E2E terminaron con `runner_id=0`, `steps=0`; por tanto, no hubo ejecución de tests. El bloqueo persiste.
