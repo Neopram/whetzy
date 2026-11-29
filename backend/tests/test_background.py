@@ -220,8 +220,21 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
         status="queued",
         payload={},
     )
+    async def release_owned_claim(statement):
+        sql = str(statement)
+        assert "jobs.status" in sql
+        assert "jobs.started_at" in sql
+        params = statement.compile().params
+        assert job.started_at in params.values()
+        job.status = "queued"
+        job.started_at = None
+        job.completed_at = None
+        job.error = None
+        return SimpleNamespace(rowcount=1)
+
     db = SimpleNamespace(
         scalars=AsyncMock(return_value=ScalarRows()),
+        execute=AsyncMock(side_effect=release_owned_claim),
         commit=AsyncMock(side_effect=[asyncio.CancelledError(), None]),
         rollback=AsyncMock(),
     )
@@ -229,6 +242,7 @@ async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
     with pytest.raises(asyncio.CancelledError):
         await claim_pending_jobs(db)
 
+    assert db.execute.await_count == 1
     assert job.status == "queued"
     assert job.started_at is None
     assert job.completed_at is None
