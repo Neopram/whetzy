@@ -467,3 +467,8 @@ Las cifras del Command Center (MRR, pagadores, K-factor) son **estimaciones**: M
 ## Estado del rescate de reembolsos en la rama #489 — 2026-11-29
 
 El diagrama y las notas anteriores describen el corte histórico de `master`. En #489, el servicio ya conserva cada compra reembolsada con `revoked_at`, `purchase_for()` solo devuelve compras vigentes, el índice parcial permite recomprar sin perder el historial y un replay de la misma transaction ID devuelve el registro revocado en vez de conceder un derecho nuevo. El endpoint de administración incluye el timestamp de revocación. Esta mejora sigue pendiente de ejecutar migraciones y validar en PostgreSQL; no se ha fusionado ni desplegado.
+
+
+## Business capability scope — 2026-11-29
+
+See `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`, especially D08 Career Intelligence, D11 Unit Economics and D15 Product Intelligence. Preserve the existing Free/Pro Max positioning and pricing decisions. New metrics must distinguish gross/net revenue, taxes, payment fees, AI/infrastructure/support costs, refunds and chargebacks. No entitlement or pricing change is authorized by this catalog.
