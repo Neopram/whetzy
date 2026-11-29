@@ -16,22 +16,26 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 269 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora cuatro documentos de gobierno, invariantes, UX y deuda técnica, y actualiza el resumen a 273 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
-| normativo-vivo | 27 |
-| referencia-viva | 106 |
+| normativo-vivo | 28 |
+| referencia-viva | 109 |
 | histórico | 91 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **269** |
+| **Total** | **273** |
 
 ## Raíz del repo y otras carpetas
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `CLAUDE.md` | normativo-vivo | instrucciones del proyecto; check_docs vigila HEAD de Alembic y la pausa | se queda; ruta de AUDITORIA_EXTERNA actualizada | 2026-11-29 |
+| `docs/FINAL_EXECUTION_PROTOCOL.md` | normativo-vivo | orden de ejecución no destructiva, estados de evidencia, release gates y boundary Whetzy–WI | se queda; norma de ejecución en la rama #489 | 2026-11-29 |
+| `docs/PRODUCT_INVARIANTS.md` | referencia-viva | reglas no negociables de producto, academia, pagos, seguridad y privacidad mapeadas a código/evidencia | se queda; actualizar por invariant ID y SHA | 2026-11-29 |
+| `docs/UX_ACCEPTANCE_GATES.md` | referencia-viva | journeys, estados, responsive, WCAG 2.2 AA, rendimiento e investigación de usuario | se queda; criterios de aceptación, no pruebas pasadas | 2026-11-29 |
+| `docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md` | referencia-viva | deuda priorizada con severidad, evidencia, responsable, dependencia y criterio de cierre | se queda; actualizar con evidencia de resolución | 2026-11-29 |
 | `docs/archive/COMPETITIVE_RESEARCH.md` | obsoleto | investigación de 8 plataformas del 2026-09-23, sin referencias; la sustituye docs/COMPETENCIA.md (URL y fecha) | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/EVALUACION_COMPLETA_WHETZY.md` | histórico | evaluación fechada con notas «Superado»; no manda | archivado el 2026-10-01 (histórico, sin referencias vivas) | 2026-09-30 |
 | `README.md` | referencia-viva | presentación del repo (raíz) | se queda | 2026-11-29 |
