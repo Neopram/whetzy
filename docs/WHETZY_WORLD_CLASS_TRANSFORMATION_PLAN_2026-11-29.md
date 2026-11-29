@@ -3,7 +3,7 @@
 > **Corte documental:** 2026-11-29.  
 > **Rama de trabajo:** feat/whetzy-clean-transform-2026-11-28.  
 > **PR de integración:** #489.  
-> **HEAD verificado al redactar:** 8916acd102f73ad62ccc844940f724eed7de9f38.  
+> **HEAD de referencia al redactar (snapshot histórico, no HEAD actual):** `8916acd102f73ad62ccc844940f724eed7de9f38`.  
 > **Base de master:** ea3e11b59f472bb0e8842dd56ab1f740af5a4855.  
 > **Estado:** plan estratégico y especificación de aceptación; no es una declaración de implementación, de calidad certificada ni de release.  
 > **Límite:** no modifica master, no fusiona, no despliega y no autoriza cambios en producción.
