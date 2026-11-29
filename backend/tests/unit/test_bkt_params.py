@@ -125,6 +125,10 @@ async def test_refresh_writes_one_row_per_skill(db_session, content_seed) -> Non
     assert row.source == "prior"
     # The seeded question has three options, so its guess rate is 1/3.
     assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+    assert row.parameter_version == "bkt-content-prior-v1"
+    assert row.provenance["status"] == "derived"
+    assert row.provenance["population"]["question_count"] == 1
+    assert row.provenance["population"]["source"] == "active_practice_questions"
 
 
 @pytest.mark.asyncio
