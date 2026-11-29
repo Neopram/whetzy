@@ -9,6 +9,7 @@ import asyncio
 import logging
 from collections.abc import Callable
 from datetime import UTC, datetime
+from uuid import UUID, uuid4
 from typing import Any
 
 from sqlalchemy import Select, select, update
@@ -97,53 +98,55 @@ def claim_query(max_jobs: int) -> Select[tuple[Job]]:
 
 async def _release_unstarted_claims(
     db: AsyncSession,
-    job_ids: list[int],
-    claim_started_at: datetime,
+    claim_tokens: dict[int, UUID],
 ) -> None:
-    """Release only rows still carrying this claim, never a successor's claim."""
+    """Release only rows still carrying this exact UUID claim."""
     await db.rollback()
-    await db.execute(
-        update(Job)
-        .where(
-            Job.id.in_(job_ids),
-            Job.status == "running",
-            Job.started_at == claim_started_at,
+    for job_id, claim_token in claim_tokens.items():
+        await db.execute(
+            update(Job)
+            .where(
+                Job.id == job_id,
+                Job.status == "running",
+                Job.claim_token == claim_token,
+            )
+            .values(
+                status="queued",
+                started_at=None,
+                claim_token=None,
+                completed_at=None,
+                error=None,
+            )
+            .execution_options(synchronize_session=False)
         )
-        .values(
-            status="queued",
-            started_at=None,
-            completed_at=None,
-            error=None,
-        )
-        .execution_options(synchronize_session=False)
-    )
     await db.commit()
 
 
 async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
-    """Claim a small batch under row locks and commit the running state."""
+    """Claim a small batch under row locks and commit per-claim UUID ownership."""
     jobs = list((await db.scalars(claim_query(max_jobs))).all())
     now = datetime.utcnow()
-    job_ids = [job.id for job in jobs]
+    claim_tokens = {job.id: uuid4() for job in jobs}
     for job in jobs:
         job.status = "running"
         job.started_at = now
+        job.claim_token = claim_tokens[job.id]
     try:
         await db.commit()
     except asyncio.CancelledError:
-        # No handler has run yet. Release only this exact claim: after rollback,
-        # another worker may already have claimed the same queued row.
+        # No handler has run yet. The random token prevents cleanup from
+        # overwriting a successor worker's claim after rollback releases locks.
         try:
-            await _release_unstarted_claims(db, job_ids, now)
+            await asyncio.shield(_release_unstarted_claims(db, claim_tokens))
         except Exception:
             await db.rollback()
             logger.exception("Could not release unstarted job claims during shutdown")
         raise
     except Exception:
-        # A lost commit response is uncertain, but no handler has run. The
-        # timestamp guard prevents overwriting a successor worker's claim.
+        # The claim commit acknowledgement may be lost. Conditional UUID updates
+        # release only rows still owned by this exact claim.
         try:
-            await _release_unstarted_claims(db, job_ids, now)
+            await _release_unstarted_claims(db, claim_tokens)
         except Exception:
             await db.rollback()
             logger.exception("Could not release unstarted job claims after commit failure")
@@ -155,7 +158,7 @@ async def _persist_terminal_job_state(
     db: AsyncSession,
     job: Job,
     job_id: int,
-    claim_started_at: datetime,
+    claim_token: UUID,
     *,
     status: str,
     result: dict[str, Any] | None,
@@ -168,13 +171,14 @@ async def _persist_terminal_job_state(
         .where(
             Job.id == job_id,
             Job.status == "running",
-            Job.started_at == claim_started_at,
+            Job.claim_token == claim_token,
         )
         .values(
             status=status,
             result=result,
             error=error,
             completed_at=completed_at,
+            claim_token=None,
         )
         .execution_options(synchronize_session=False)
     )
@@ -199,7 +203,7 @@ async def _record_unknown_job_outcome(
     db: AsyncSession,
     job: Job,
     job_id: int,
-    claim_started_at: datetime,
+    claim_token: UUID,
     *,
     reason_code: str,
     detail: str,
@@ -211,7 +215,7 @@ async def _record_unknown_job_outcome(
         db,
         job,
         job_id,
-        claim_started_at,
+        claim_token,
         status="failed",
         result=None,
         error=message,
@@ -227,9 +231,9 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
     count = 0
     for job in jobs:
         job_id = job.id
-        claim_started_at = job.started_at
-        if claim_started_at is None:
-            logger.error("Job %d has no claim timestamp; refusing execution", job_id)
+        claim_token = job.claim_token
+        if claim_token is None:
+            logger.error("Job %d has no claim token; refusing execution", job_id)
             count += 1
             continue
 
@@ -242,7 +246,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         db,
                         job,
                         job_id,
-                        claim_started_at,
+                        claim_token,
                         reason_code="job_execution_cancelled_outcome_unknown",
                         detail="worker interrupted the handler",
                     )
@@ -258,7 +262,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     db,
                     job,
                     job_id,
-                    claim_started_at,
+                    claim_token,
                     status="failed",
                     result=None,
                     error=str(exc),
@@ -276,7 +280,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     db,
                     job,
                     job_id,
-                    claim_started_at,
+                    claim_token,
                     reason_code="job_execution_outcome_unknown",
                     detail=f"{type(exc).__name__}: {exc}",
                 )
@@ -289,7 +293,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     db,
                     job,
                     job_id,
-                    claim_started_at,
+                    claim_token,
                     status="done",
                     result=result or {},
                     error=None,
@@ -303,7 +307,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                             db,
                             job,
                             job_id,
-                            claim_started_at,
+                            claim_token,
                             reason_code="job_terminal_commit_cancelled_outcome_unknown",
                             detail="handler returned but terminal commit was interrupted",
                         )
@@ -324,7 +328,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         db,
                         job,
                         job_id,
-                        claim_started_at,
+                        claim_token,
                         reason_code="job_terminal_commit_outcome_unknown",
                         detail=f"{type(exc).__name__}: {exc}",
                     )
