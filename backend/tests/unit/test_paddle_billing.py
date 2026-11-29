@@ -171,6 +171,55 @@ def test_past_due_keeps_access_while_paddle_retries(user) -> None:
     assert user.subscription_status == "past_due" and user_meets_tier(user, "plus")
 
 
+def test_past_due_for_another_provider_does_not_grant_or_replace_entitlement(user) -> None:
+    user.subscription_provider = "revenuecat"
+    user.paddle_subscription_id = None
+    user.subscription_tier = "pro"
+    user.subscription_status = "active"
+    user.is_premium = True
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+
+    before = (
+        user.subscription_provider,
+        user.subscription_tier,
+        user.subscription_status,
+        user.is_premium,
+        user.subscription_expires_at,
+    )
+    applied = paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
+
+    assert applied is False
+    assert (
+        user.subscription_provider,
+        user.subscription_tier,
+        user.subscription_status,
+        user.is_premium,
+        user.subscription_expires_at,
+    ) == before
+
+
+def test_past_due_for_different_paddle_subscription_is_ignored(user) -> None:
+    user.subscription_provider = "paddle"
+    user.paddle_subscription_id = "sub_01current"
+    user.subscription_tier = "plus"
+    user.subscription_status = "active"
+    user.is_premium = True
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+
+    applied = paddle_billing.apply_subscription_event(
+        user,
+        "subscription.updated",
+        _sub(user.id, status="past_due", sub_id="sub_02other"),
+    )
+
+    assert applied is False
+    assert user.paddle_subscription_id == "sub_01current"
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+
+
 def test_paused_subscription_removes_access(user) -> None:
     paddle_billing.apply_subscription_event(user, "subscription.created", _sub(user.id))
     paddle_billing.apply_subscription_event(user, "subscription.paused", _sub(user.id, status="paused"))
