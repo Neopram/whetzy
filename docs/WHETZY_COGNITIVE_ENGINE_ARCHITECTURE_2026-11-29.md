@@ -784,3 +784,18 @@ Se incorporó `backend/app/services/question_revisions.py` como contrato sombra,
 Content Studio `/diff` devuelve ahora `revision_impact` por dimensión en modo solo lectura, junto al `bumps_version` legado. No modifica la semántica del contador actual, no escribe contenido/DB y no pretende que los snapshots estén persistidos. Se añadieron tests unitarios de estabilidad de hashes, aislamiento de dimensiones, entradas de grader, defaults del loader y exposición del impacto por API.
 
 **Límite deliberado:** todavía no hay una revisión inmutable en DB, no se captura la pregunta servida en la sesión, y `submit_answer()` sigue corrigiendo con la fila mutable actual. Tampoco se corrige aún el replay CAT/IRT de placement. El clasificador es la base verificable para la fase de lectura sombra; no cierra por sí solo el riesgo de sesiones activas. Tests escritos, no ejecutados en CI.
+
+
+## 38. C0 — placement: fijación del alcance y de la pregunta servida (2026-11-29)
+
+La auditoría del endpoint `answer_placement()` detectó que, a diferencia de `submit_answer()`, placement no comprobaba que el `question_id` enviado coincidiera con el ítem que el servidor había entregado. El endpoint cargaba cualquier pregunta existente, derivaba el track inicial desde su skill y añadía una respuesta. Esto permitía intentar inyectar una pregunta de otro track o repetir una pregunta ya consumida; no había una prueba server-side de entrega.
+
+**Corregido en esta oleada, reutilizando columnas existentes (sin migración):**
+- `start_placement()` persiste `StudySession.track_id` y `current_question_id` con el alcance y la primera pregunta seleccionada.
+- `_session_track_id()` prioriza el track fijado en la sesión; mantiene la consulta histórica por respuestas como fallback para sesiones antiguas.
+- `answer_placement()` exige que el ID recibido sea exactamente el pendiente de la sesión; los IDs de otro track, los ítems no servidos y los reenvíos de una pregunta consumida reciben HTTP 409.
+- Tras responder, se actualiza `current_question_id` al siguiente ítem servido o a `NULL` cuando placement termina.
+
+Se añadieron pruebas de integración para inyección de una pregunta real de otro track y replay de la pregunta ya consumida. Las pruebas están escritas, no ejecutadas.
+
+**Límite residual:** este guard demuestra qué ID se sirvió, pero no congela los parámetros IRT ni la clave de corrección. `answer_placement()` todavía lee la fila mutable al responder, y `_rebuild_state()`/ `get_placement_result()` reconstruyen con el pool y parámetros actuales. La revisión inmutable por sesión y los snapshots a/b/c siguen pendientes. Las sesiones placement creadas antes de este cambio pueden tener `current_question_id=NULL`; fallan cerradas con 409 al intentar contestar, igual que el contrato histórico de migración de la columna en quiz. C0 permanece abierto.
