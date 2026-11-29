@@ -17,8 +17,6 @@ import sqlalchemy as sa
 from alembic.operations import Operations
 from alembic.runtime.migration import MigrationContext
 
-from app.models.bkt import SkillBKTParams
-
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
