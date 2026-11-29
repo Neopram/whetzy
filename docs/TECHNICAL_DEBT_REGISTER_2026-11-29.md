@@ -250,3 +250,18 @@ Fuentes técnicas de referencia:
 **Impacto:** P0 antes de declarar fiable el ciclo de borrar/restaurar una cuenta con Paddle. La gracia de 30 días restaura el acceso a Whetzy, pero hoy no garantiza restaurar la renovación de la suscripción.
 
 **Estado:** OPEN / FOUNDER_DECISION. No se han enviado PATCH/POST a Paddle, no se han usado credenciales reales y no se ha cambiado ningún estado de suscripción.
+
+ 
+## 44. Ciclo GDPR — serialización de baja, restauración y purga — 2026-11-29
+
+### Contrato aplicado en la rama
+
+- Todas las escrituras de ciclo de vida adquieren primero el bloqueo de la fila users y después el de gdpr_requests: solicitud de baja, restauración tras login, cancelación Owner y purga. Se evita el orden inverso que podía crear deadlocks y se serializan sobre el mismo usuario.
+- La solicitud repetida reutiliza la fila pending y no vuelve a incrementar jwt_version, revocar sesiones ni solicitar a Paddle una segunda cancelación.
+- La restauración vuelve a consultar y bloquear todas las solicitudes pending después de adquirir el bloqueo del usuario; revalida el límite de 30 días bajo bloqueo y cancela las solicitudes pendientes duplicadas en una sola transacción.
+- La purga no confía en la lista inicial de candidatos: después del bloqueo reconsulta las filas pendientes, comprueba el plazo, purga una sola vez y mueve todas las filas históricas pending a completed.
+- El login comprueba el resultado de la restauración antes de emitir sesión. Si la gracia venció, la cuenta está suspendida o la purga ya ganó la carrera, no registra login exitoso ni crea sesión.
+- La cancelación administrativa usa el mismo orden de bloqueo y cancela todas las filas pendientes duplicadas.
+- Se añadieron tests unitarios para jwt_version idempotente, restauración de filas duplicadas, cancelación Owner de filas duplicadas y bloqueo de sesión después de vencer la gracia. Se añadió test file PostgreSQL opcional con conexiones independientes para doble solicitud y carrera restore/purge.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Las pruebas nuevas no han sido ejecutadas. El test PostgreSQL solo corre con WHETZY_PG_TEST_URL apuntando a una base desechable ya migrada; SQLite no demuestra FOR UPDATE. Antes de liberar se debe ejecutar pytest completo y las dos carreras en PostgreSQL. No se declaran resueltos los DEBT-PAY-02/03 de Paddle.
