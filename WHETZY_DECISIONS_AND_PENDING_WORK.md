@@ -206,3 +206,8 @@ Documentadas para que no se pierdan. **No se crea ningún ADR** ni se solicita a
 8. Ubicación futura de cualquier fichero de evidencias, si algún día existiera: fuera de alcance mientras no haya un encargo de implementación.
 
 El **marco de aseguramiento** (`WHETZY_ASSURANCE_FRAMEWORK.md`) queda como material de referencia del método; sus secciones de integración y fases **no están autorizadas ni en curso**.
+
+
+## Referencia transversal de alcance — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora quince dominios D01–D15 y sus criterios de auditoría/aceptación. Es una referencia de alcance, no un estado de implementación. Antes de crear trabajo, reconciliar con `docs/AUTONOMOUS_STATE.md`, decisiones ADR, código, contratos, pruebas ejecutadas y riesgos. Las doce oleadas existentes se conservan; no crear una serie paralela ni cambiar estados por documentación.
