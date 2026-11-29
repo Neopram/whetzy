@@ -124,3 +124,8 @@ Continúa abierta la deuda: leases/heartbeat, stale-running triage/recuperación
 ### Addendum DEBT-OPS-01 — filas legacy sin token
 
 Las filas `running` heredadas con `claim_token IS NULL` no se auto-recuperan. El Runbook incluye consulta SELECT de triage sin datos de usuario/payload. El intervalo de 15 min es solo filtro de inspección, no timeout. Requeue/retorno a queued requiere reconciliar previamente side effects externos y decisión operativa; no está automatizado.
+
+
+### Addendum DEBT-OPS-01 — redacción de errores
+
+Los paths de handler, commit ambiguo y worker loop ya no persisten ni registran `str(exc)`; usan códigos de outcome y tipo de excepción. Test de que el mensaje de proveedor no entra en `Job.error` ni log añadido; ejecución pendiente. Mantener revisión de redacción para nuevos handlers/worker logs.
