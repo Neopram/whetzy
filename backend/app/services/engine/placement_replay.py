@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from app.services.engine.placement import IRTItem, PlacementEngine
+from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
 
 SUPPORTED_VERSION = "cat-eap-grid-v1"
 
@@ -60,8 +60,6 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
         )
         if engine is None:
             engine = PlacementEngine(items=[item], **config)
-            state = engine.__class__.__module__  # replaced below; keep construction explicit
-            from app.services.engine.placement import PlacementState
             state = PlacementState()
         else:
             if item_id in item_by_id:
