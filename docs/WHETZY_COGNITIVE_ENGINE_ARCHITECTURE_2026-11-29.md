@@ -482,3 +482,55 @@ Esta sección registra hallazgos de lectura estática de la rama; no declara pru
 ### 25.7 Estado C0
 
 C0 ha confirmado hallazgos estáticos y dependencias, pero sigue abierto. Falta el inventario completo de consumidores frontend/proyectos, replay histórico, política de retención/backups, revisión de todos los callers de modelos, contrato de tiempo autoritativo, diseño de asistencia/autonomía y equivalencia BKT. No se ha ejecutado ningún test en esta inspección. No se cambian fórmulas, parámetros, migraciones, datos de alumnos, master ni producción.
+
+
+## 26. C0 — consumidores secundarios y límites de privacidad
+
+La inspección de consumidores amplía el mapa de §25:
+
+| Consumidor | Campo/flujo | Interpretación válida | Límite |
+|---|---|---|---|
+| `backend/app/services/academic.py` | `Response.expected_p` | diagnóstico agregado por pregunta: Elo expected score frente a acierto real y versión de contenido | no es predicción BKT ni calibración IRT por sí sola |
+| `backend/app/ml/offline_eval.py` | `p_known_before` + `bkt_prediction` | evaluación BKT retrospectiva | hoy predice con defaults, no con parámetros efectivos/versionados de producción |
+| `backend/app/ml/engine_metrics.py` | `bkt_prediction` | evaluación sintética del motor | no sustituye evaluación de datos reales ni baseline productivo |
+| `backend/app/ml/simulator.py`, `scripts/calibration_curve.py` | estados y respuestas sintéticos | simulación controlada y demostración de comportamiento | los resultados sintéticos no son evidencia de calibración con alumnos reales |
+| `backend/app/services/activity.py` | `response_time_ms` | tiempo de respuesta agregado, con tope de 300.000 ms | dato cliente; no equivale a tiempo total de estudio ni es una señal antifraude |
+| `backend/app/services/data_export.py` | exportación | tablas vinculadas a user clasificadas como exportadas/excluidas | toda tabla WCE nueva debe entrar en clasificación y pruebas |
+| `backend/app/services/account_deletion.py` | purga y anonimización | tablas propias, detached y kept explícitas; gracia 30 días | integrar cualquier evento nuevo en la política; revisar backups/retención separadamente |
+| `backend/app/models/llm_call.py` | telemetría LLM | proveedor/modelo/tokens/coste/latencia sin user_id ni texto, por decisión de privacidad | no permite correlacionar una llamada con una respuesta |
+| `backend/app/models/tutor_usage.py` | uso de tutor | contador por usuario/día de explicaciones y tokens | agregación de cuota/coste, no evento de ayuda por pregunta |
+
+### 26.1 Contrato mínimo propuesto para evidencia cognitiva
+
+No es una migración autorizada todavía. Antes de diseñar DDL, el contrato lógico debe cubrir:
+
+- `evidence_schema_version`, `question_version`, `model_name`, `model_version`, `parameter_source` y referencia/hash inmutable de los parámetros usados;
+- `bkt_prediction_before`, parámetros BKT efectivos y `p_guess_effective`, separados de `elo_expected_p`;
+- `fsrs_scheduler_version`, R previa y la fuente de grade/tiempo;
+- `response_time_source` (legacy_client_reported, client_reported, server_measured, unknown) y timestamps de servidor cuando puedan medirse de forma fiable;
+- procedencia del evento (practice, review, placement, duel, test-out, project) y política de evidencia aplicada;
+- clase de calidad del dato (exact, approximate, unknown) para no mezclar históricos que no se pueden reconstruir con eventos nuevos.
+
+La versión de parámetros debe ser reproducible incluso después de recalibrar o desplegar otra versión. Guardar solo `updated_at` no garantiza replay si una fila se sobrescribe.
+
+### 26.2 Contrato mínimo propuesto para asistencia/autonomía
+
+Diseñar un evento separado, minimizado y auditable, con:
+
+- identificadores opacos de sesión, pregunta, petición de tutor y respuesta (cuando ya exista);
+- evento enum: assistance_available, assistance_requested, assistance_served, hint_opened, solution_revealed, independent_attempt;
+- nivel/categoría de ayuda, timestamp server-side, actor/system y versión de política;
+- sin texto libre, código del alumno ni transcript del tutor por defecto;
+- relación temporal explícita: la ayuda se produce antes/después de la respuesta y no se presume autonomía si el vínculo es desconocido;
+- exportación, borrado, retención, control de acceso y protección de grupos pequeños;
+- semántica neutral: solicitar ayuda es parte del aprendizaje y nunca resta mastery ni XP por sí mismo.
+
+Para datos históricos sin vínculo, clasificar autonomy como `unknown`, no como `independent`. Para nuevos eventos, autonomía requiere evidencia de intento independiente bajo una ventana y política documentadas; la ausencia de evento no basta si el tracking puede fallar.
+
+### 26.3 Tiempo y FSRS
+
+El tiempo de cliente seguirá identificado como tal. Para nuevas observaciones, evaluar un timestamp de servidor al servir la pregunta y al recibir la respuesta, con límites para offline, suspensión de pestaña, latencia, reintentos y accesibilidad. No usar reloj del cliente como fuente autoritativa ni penalizar tiempos atípicos sin análisis. La política de grade debe poder distinguir tiempo medido, estimado y desconocido.
+
+### 26.4 Gate C0
+
+Antes de C1/C2: terminar inventario de todos los callers y pantallas; acordar semántica de exact/approximate/unknown; definir retención/export/delete; decidir si el evento de asistencia requiere consentimiento/aviso adicional; diseñar tests de replay y equivalencia; actualizar ADR y ledger solo tras la decisión del Owner. No abrir todavía migración ni cambiar la evaluación actual en producción.
