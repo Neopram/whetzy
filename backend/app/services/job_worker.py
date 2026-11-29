@@ -106,7 +106,39 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     for job in jobs:
         job.status = "running"
         job.started_at = now
-    await db.commit()
+    try:
+        await db.commit()
+    except asyncio.CancelledError:
+        # A claim is not an execution. If shutdown interrupts the claim commit,
+        # release every unstarted row back to queued before propagating shutdown.
+        await db.rollback()
+        for job in jobs:
+            job.status = "queued"
+            job.started_at = None
+            job.completed_at = None
+            job.error = None
+        try:
+            await asyncio.shield(db.commit())
+        except Exception:
+            await db.rollback()
+            logger.exception("Could not release unstarted job claims during shutdown")
+        raise
+    except Exception:
+        # A lost commit response can leave the claim outcome uncertain. Since
+        # no handler has run yet, restoring queued is safe; if persistence is
+        # unavailable, leave the failure visible for operator reconciliation.
+        await db.rollback()
+        for job in jobs:
+            job.status = "queued"
+            job.started_at = None
+            job.completed_at = None
+            job.error = None
+        try:
+            await asyncio.shield(db.commit())
+        except Exception:
+            await db.rollback()
+            logger.exception("Could not release unstarted job claims after commit failure")
+        raise
     return jobs
 
 
