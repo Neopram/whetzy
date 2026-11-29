@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
+from app.core.config import settings
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, SharedRateLimitBucket
 from app.services.shared_controls import SharedControlStore
 
 
@@ -123,3 +125,50 @@ async def test_nonce_contract_rejects_invalid_ttl_and_values(
         )
     with pytest.raises(ValueError, match="16–128"):
         await store.claim_admin_nonce("test", "short")
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_bucket_is_atomic_per_environment_and_fixed_window(
+    store: SharedControlStore,
+) -> None:
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    key = "203.0.113.8:auth"
+
+    assert await store.consume_rate_limit_bucket("staging", key, 1, 60, now=now)
+    assert not await store.consume_rate_limit_bucket("staging", key, 1, 60, now=now)
+    assert await store.consume_rate_limit_bucket("production", key, 1, 60, now=now)
+    assert await store.consume_rate_limit_bucket(
+        "staging", key, 1, 60, now=now + timedelta(seconds=60)
+    )
+
+    async with store._session_factory() as session:
+        rows = list((await session.scalars(select(SharedRateLimitBucket))).all())
+
+    assert len(rows) == 3
+    assert {row.environment for row in rows} == {"staging", "production"}
+    assert all(row.hits == 1 for row in rows)
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_bucket_stores_hmac_not_raw_or_plain_ip_hash(
+    store: SharedControlStore,
+) -> None:
+    environment = "production"
+    key = "203.0.113.44:auth"
+    window_seconds = 60
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+
+    assert await store.consume_rate_limit_bucket(
+        environment, key, 5, window_seconds, now=now
+    )
+
+    async with store._session_factory() as session:
+        row = (await session.scalars(select(SharedRateLimitBucket))).one()
+
+    material = f"{environment}:{window_seconds}:{key}".encode("utf-8")
+    expected = hmac.new(
+        settings.SECRET_KEY.encode("utf-8"), material, hashlib.sha256
+    ).hexdigest()
+    assert row.bucket_hash == expected
+    assert row.bucket_hash != hashlib.sha256(key.encode("utf-8")).hexdigest()
+    assert key not in row.bucket_hash
