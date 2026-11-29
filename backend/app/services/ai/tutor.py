@@ -11,7 +11,7 @@ and three memory layers:
   Episodic    — times_missed for this specific question:
                   0–1: neutral explanation
                   2  : simpler, targets the misunderstanding
-                  ≥3 : mandatory executable code example added
+                  ≥3 : change explanation approach and use a task-appropriate representation
 """
 
 from __future__ import annotations
@@ -206,6 +206,11 @@ async def explain_question(
             module_name = curriculum["module_es"] if lang == "es" else curriculum["module_en"]
 
     runtime_rules = {
+        "python_exec": (
+            "El ejercicio usa Python. Si incluyes código, usa Python y conserva el contexto del problema."
+            if lang == "es"
+            else "This exercise uses Python. If you include code, use Python and preserve the problem context."
+        ),
         "sql_exec": (
             "El ejercicio usa SQL. Si incluyes una consulta, usa SQL y un bloque de código SQL; "
             "no lo sustituyas por Python."
