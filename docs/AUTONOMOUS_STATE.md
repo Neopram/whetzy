@@ -646,3 +646,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - CI run 46253953205 sobre el código CAT (SHA f5c716f): cuatro jobs, runner_id=0, steps=[]; sin ejecución. Replay de selección CAT y regresiones export/purge quedan implementados en la rama, pero sin validación runtime.
+
+
+
+- BKT calibration code exists as dry-run-first, user-holdout fitting of p_l0/p_t. Production promotion is intentionally blocked for ordinary answer events because assistance telemetry is not yet supplied; no real skill has been promoted by this change. The CLI must not be used to bypass that gate.
