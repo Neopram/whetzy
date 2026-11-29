@@ -25,7 +25,7 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic (punta añadida) | `20261130_engine_transition_snapshots` (87 ficheros en rama #489; no declarar single head hasta verificar grafo completo y alembic_version PostgreSQL; migraciones aún no ejecutadas) |
+| Alembic (punta fuente esperada) | `20261130_admin_action_log_context` (91 revisiones documentadas en rama #489; test de grafo y ScriptDirectory esperan esta punta; ejecución de heads/upgrade/downgrade/re-upgrade y alembic_version PostgreSQL pendientes) |
 | Contenido | **14.141 preguntas** / 35 tracks / 963 skills / **963 archivos de lección (asociación por skill pendiente)** / **1.555 términos de glosario (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término)**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
@@ -442,7 +442,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 42.1 | **0** | Prueba de nivel: estimador EAP con prior | PARCIAL (EAP hecho, #219; la siembra pasa a 43.3) | test rojo antes y verde después; simulación de la parada por SE adjunta |
-| 42.3 | **1** | E2E: specs desfasados y `/auth` colgado | PARCIAL: 0 saltados en CI `8435112` | traza de los colgados (no probada) |
+| 42.3 | **1** | E2E: specs desfasados y `/auth` colgado | PARCIAL — PR #489 añade límites de tiempo del cliente (30 s general, 45 s tutor, 60 s exportación), timeout también durante lectura del body y timeout ambiguo sin reintento de Quiz; pruebas escritas, no ejecutadas. No cubre aún timeout de DB/worker ni diagnóstico E2E completo | probar fetch y body colgados, refresh transitorio sin cerrar sesión, journeys E2E y traza/recovery de los cuelgues históricos |
 | 42.7 | **1** | `exam_pass_predictor`: retirar o conectar tras bandera | TODO (tras H.53) | sin importadores en `backend/app`, o endpoint con test |
 | 42.8 | **1** | Prior del onboarding y siembra con encogimiento | BLOCKED (sustituida por 43.3: siembra por módulo, ADR-65 D4) | 1/1 deja de dar 0,94; prior por experiencia con test |
 | 42.10 | **2** | Historial de pantallas; atrás de Android | PARCIAL (`pushState`, #218; Android sin probar) | prueba en dispositivo Android (cola humana) |
@@ -684,3 +684,13 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
   - La matriz de retención se actualizó: el evento mínimo de auditoría sigue sujeto a decisión aprobada de plazo/acceso; no se declara anonimización legal ni se inventan plazos.
   - CI observado en el HEAD previo `d131439ab4df4184330de1e4e21595ca1c5faccd`: run `46262837629`; los cuatro jobs backend/frontend/Android/E2E concluyeron failure con `steps=null`, sin logs accesibles. No hubo evidencia de checkout ni ejecución de código. No registrar PASS.
   - PR #489 permanece OPEN/DRAFT, sin merge ni deploy; master y producción sin cambios. PostgreSQL, upgrade/downgrade/re-upgrade, suites, calibración real y release siguen pendientes.
+
+### Continuidad no destructiva y timeout de cliente — 2026-11-29
+
+- Se preservan PR #489, master, producción y las ramas históricas. No se fusiona ni borra ninguna rama por antigüedad o nombre.
+- PR #489 incorpora límites de 30 s por defecto, 45 s para tutor y 60 s para exportación. El timeout cubre también la lectura del body JSON.
+- Un timeout de una mutación se representa como resultado incierto: no se reintenta automáticamente ni se registra como respuesta guardada offline. Quiz pide actualizar/reconciliar antes de repetir.
+- Fallos transitorios del refresh no invalidan la sesión. Solo una respuesta no transitoria que demuestra credencial inválida puede cerrar sesión.
+- Tests añadidos para fetch colgado, body colgado y refresh que se agota; escritos, no ejecutados.
+- Los nuevos documentos de gobierno/UX/invariantes/deuda son referencias de aceptación; el ledger y los ADR siguen siendo las fuentes de estado y decisión.
+- No se cambia el recuento DONE de ninguna serie. La serie 55 sigue 0/17 DONE; un cambio implementado con pruebas pendientes sigue PARCIAL/abierto.
