@@ -154,6 +154,7 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
 async def _persist_terminal_job_state(
     db: AsyncSession,
     job: Job,
+    job_id: int,
     claim_started_at: datetime,
     *,
     status: str,
@@ -165,7 +166,7 @@ async def _persist_terminal_job_state(
     update_result = await db.execute(
         update(Job)
         .where(
-            Job.id == job.id,
+            Job.id == job_id,
             Job.status == "running",
             Job.started_at == claim_started_at,
         )
@@ -180,7 +181,7 @@ async def _persist_terminal_job_state(
     if update_result.rowcount != 1:
         await db.rollback()
         logger.warning(
-            "Job %d terminal transition skipped: claim ownership changed", job.id
+            "Job %d terminal transition skipped: claim ownership changed", job_id
         )
         return False
 
@@ -197,6 +198,7 @@ async def _persist_terminal_job_state(
 async def _record_unknown_job_outcome(
     db: AsyncSession,
     job: Job,
+    job_id: int,
     claim_started_at: datetime,
     *,
     reason_code: str,
@@ -208,6 +210,7 @@ async def _record_unknown_job_outcome(
     return await _persist_terminal_job_state(
         db,
         job,
+        job_id,
         claim_started_at,
         status="failed",
         result=None,
@@ -223,6 +226,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
 
     count = 0
     for job in jobs:
+        job_id = job.id
         claim_started_at = job.started_at
         if claim_started_at is None:
             logger.error("Job %d has no claim timestamp; refusing execution", job.id)
@@ -237,6 +241,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     _record_unknown_job_outcome(
                         db,
                         job,
+                        job_id,
                         claim_started_at,
                         reason_code="job_execution_cancelled_outcome_unknown",
                         detail="worker interrupted the handler",
@@ -252,6 +257,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 await _persist_terminal_job_state(
                     db,
                     job,
+                    job_id,
                     claim_started_at,
                     status="failed",
                     result=None,
@@ -269,6 +275,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 await _record_unknown_job_outcome(
                     db,
                     job,
+                    job_id,
                     claim_started_at,
                     reason_code="job_execution_outcome_unknown",
                     detail=f"{type(exc).__name__}: {exc}",
@@ -281,6 +288,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 await _persist_terminal_job_state(
                     db,
                     job,
+                    job_id,
                     claim_started_at,
                     status="done",
                     result=result or {},
@@ -314,6 +322,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     await _record_unknown_job_outcome(
                         db,
                         job,
+                        job_id,
                         claim_started_at,
                         reason_code="job_terminal_commit_outcome_unknown",
                         detail=f"{type(exc).__name__}: {exc}",
