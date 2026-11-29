@@ -58,10 +58,12 @@ def test_downgrade_refuses_to_discard_transition_evidence():
     with sa.create_engine("sqlite://").begin() as conn:
         _base(conn)
         _run(conn, migration.upgrade)
-        conn.execute(sa.text(
-            "UPDATE responses SET engine_transition_snapshot = "
-            "'{""snapshot_version"":1}' WHERE id=1"
-        ))
+        conn.execute(
+            sa.text(
+                "UPDATE responses SET engine_transition_snapshot = :payload WHERE id=1"
+            ),
+            {"payload": '{"snapshot_version":1}'},
+        )
         with pytest.raises(RuntimeError, match="refusing to discard adaptive evidence"):
             _run(conn, migration.downgrade)
 
