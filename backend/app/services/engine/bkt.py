@@ -149,10 +149,21 @@ class BKTModel:
     def is_mastered(self, state: SkillState, threshold: float = MASTERY_THRESHOLD) -> bool:
         return state.p_known >= threshold
 
-    def predict_correct(self, state: SkillState) -> float:
+    def predict_correct(
+        self, state: SkillState, p_guess: float | None = None,
+    ) -> float:
+        """Predict correctness with the same per-item guess override as update()."""
         params = self.get_params(state.skill_id)
+        if p_guess is not None and (
+            isinstance(p_guess, bool)
+            or not isinstance(p_guess, (int, float))
+            or not math.isfinite(p_guess)
+            or not 0.0 <= p_guess <= 1.0
+        ):
+            raise ValueError("p_guess must be a finite probability between 0 and 1")
+        p_g = params.p_g if p_guess is None else p_guess
         p_l = state.p_known
-        return p_l * (1.0 - params.p_s) + (1.0 - p_l) * params.p_g
+        return p_l * (1.0 - params.p_s) + (1.0 - p_l) * p_g
 
     def init_state(self, skill_id: str) -> SkillState:
         params = self.get_params(skill_id)
