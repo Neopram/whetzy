@@ -128,3 +128,25 @@ Los registros Pg-11 y Pg-12 describían correctamente el estado histórico de ma
 - **Rate limit distribuido:** el código de #489 ahora usa PostgreSQL en staging/production y fail-closed 503 si el store falla; HMAC del bucket evita guardar IP en claro. Estado: implementado en la rama, NOT TESTED. Riesgo abierto hasta ejecutar concurrencia multi-worker, outage/recovery y ventana/limpieza en PostgreSQL.
 - **Background lifecycle:** #489 retiene y cancela las siete tareas de startup antes del drain/close DB; tests preparados para cancelación y excepción. Estado: implementado en la rama, NOT TESTED. Falta validar que todos los loops atienden cancelación y que el shutdown no se bloquea.
 - **Estado de master:** conserva el rate limiter histórico (Redis/memoria por proceso) y asyncio.create_task sin retención/espera explícita; la remediación solo existe en la rama #489 hasta su aceptación/fusión futura.
+
+
+## Riesgos transversales del catálogo de capacidades — 2026-11-29
+
+Estos riesgos se registran para auditoría; no implican que exista ya una vulnerabilidad o que todas las capacidades estén implementadas.
+
+- **Cognitive Digital Twin:** inferencias inciertas presentadas como hechos, perfilado excesivo, retención indefinida o imposibilidad de corregir/exportar/borrar.
+- **Curriculum Intelligence:** fuentes sin licencia, versiones obsoletas, contenido incorrecto o publicación automática sin revisión.
+- **Professional Simulator / Scenario Engine:** escape del sandbox, acceso de red/secretos, consumo abusivo de recursos o grading no reproducible.
+- **Competency Passport:** credenciales sin rúbrica, emisión fraudulenta, falta de revocación o divulgación excesiva.
+- **Learning Science:** métricas no calibradas, sesgo de selección, falsos claims causales y promoción prematura de modelos.
+- **Community:** acoso, spam, colusión, moderación insuficiente y filtración de datos personales.
+- **Career Intelligence:** recomendaciones engañosas, sesgo geográfico o claims de empleabilidad no sustentados.
+- **AI Governance:** drift, proveedor/modelo no trazable, coste descontrolado y ausencia de rollback.
+- **Interoperability:** semántica incorrecta, incompatibilidad de versiones y exposición de datos por integraciones.
+- **Unit Economics:** ingresos brutos confundidos con netos, costes de IA/soporte omitidos y decisiones basadas en métricas incompletas.
+- **Reliability:** backups no restaurables, objetivos RPO/RTO inexistentes y migraciones sin rollback.
+- **Anti-Abuse:** falsos positivos, sanciones automáticas injustas y controles basados en fingerprinting invasivo.
+- **Accessibility:** conformidad declarada solo por tests automáticos o componentes inaccesibles en journeys reales.
+- **Product Intelligence:** captura de texto/código sensible, retención excesiva y optimización de engagement a costa del aprendizaje.
+
+La severidad, probabilidad, controles existentes y owner deben determinarse en la auditoría técnica de cada dominio. No elevar ni cerrar riesgos sin evidencia.
