@@ -68,3 +68,8 @@ El CAT reconstruye el estado desde respuestas, pero consulta los parámetros act
 ### Actualización 2026-11-30 — snapshots adaptativos
 
 `Response.engine_transition_snapshot` es dato de aprendizaje asociado a la respuesta: exportación incluida por el serializador ORM y purga mediante borrado de `responses`. Se añadieron assertions a las pruebas de exportación y purga. No se asigna un TTL nuevo ni se inventa una retención distinta; se mantiene la política de la fila Response y las limitaciones de backups/replicas ya descritas.
+
+
+### Actualización 2026-11-29 — telemetría de asistencia pedagógica
+
+`learning_assistance_events` registra únicamente entregas de tutor confirmadas por el servidor (y reserva tipos `hint`/`solution` para futuras superficies). Se exporta bajo `tables.learning_assistance_events` y se elimina en la purga de cuenta; eventos vinculados a una sesión también desaparecen al borrar la sesión. La migración se niega a hacer downgrade si existen eventos o sesiones con `assistance_audit_version`. No se ha definido TTL independiente: hereda la gracia de cuenta y el ciclo de vida de las tablas de aprendizaje; backups, réplicas y copias siguen sin verificación. Sesiones legacy no reciben cobertura retroactiva.
