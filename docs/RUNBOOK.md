@@ -1,7 +1,7 @@
 Latest added revision: `20261130_job_claim_token` (92 revisions in the branch inventory; source graph/test expectation updated, but the graph test has not executed; deployed PostgreSQL state unverified).
 Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context` → `20261130_job_claim_token`.
 The expected head is a source-level expectation only. Do not treat it as runtime validation: CI still has no executed job steps, PostgreSQL `alembic_version` remains unknown, and no migration has been applied.
-The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. Static audit of all 89 revision headers found one source-level head; a graph AST test and Alembic ScriptDirectory head assertion now guard this. They are not yet executed. The deployed PostgreSQL `alembic_version` and runtime upgrade/downgrade remain unverified. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
+The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto #489. The 89-revision static audit described in older entries is a historical checkpoint, not the current inventory. The current #489 source inventory has 92 revisions and the expected source head is `20261130_job_claim_token` (after `20261130_admin_action_log_context`). The graph AST and Alembic ScriptDirectory expectations were updated but are not executed. The deployed PostgreSQL `alembic_version` and runtime upgrade/downgrade remain unverified. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
 Historical chain below remains a snapshot of the earlier `20261113_questions_is_active` cut:
 which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
@@ -742,12 +742,12 @@ Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session
 La punta de la cadena en la rama #489 se actualizó después de las notas históricas de este runbook:
 `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context`.
 
-El inventario documental de la rama contiene 91 revisiones. El test `backend/tests/test_alembic_revision_graph.py` ahora espera `20261130_admin_action_log_context` como head. Esta reconciliación corrige expectativas/documentación; **no significa que se haya ejecutado** `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`. Tampoco prueba el estado de PostgreSQL desplegado. No promover hasta verificar con base desechable y respaldo aprobado.
+**Fotografía histórica anterior a la revisión 92:** el inventario contenía 91 revisiones y el head fuente esperado era `20261130_admin_action_log_context`. Posteriormente se añadió `20261130_job_claim_token`; el head fuente esperado actual es esa revisión, según la prueba estática actualizada. Este cambio de expectativa no significa que se haya ejecutado `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`; tampoco prueba el estado de PostgreSQL desplegado. No promover hasta verificar con base desechable y respaldo aprobado.
 
 
 ## Estado fuente esperado de migraciones en PR #489 — corte actualizado 2026-11-29
 
-La cadena documentada en la rama contiene 91 revisiones y termina en 20261130_admin_action_log_context, después de 20261130_learning_assistance_events. El test estático del grafo y ScriptDirectory.get_current_head() espera esta revisión.
+**Corte histórico:** la cadena contenía 91 revisiones y terminaba en `20261130_admin_action_log_context`. La revisión 92 `20261130_job_claim_token` se añadió después; el test actual espera ese head. La ejecución sigue pendiente.
 
 Esto es metadato/código fuente de la rama, no evidencia del estado de una base: no se ha ejecutado Alembic heads, upgrade, downgrade ni re-upgrade en SQLite/PostgreSQL desde esta oleada. No se ha leído ni certificado la versión de Alembic desplegada. Ejecutar primero con base desechable y conservar el reporte; no aplicar a producción como parte de esta PR.
 
