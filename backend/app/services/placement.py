@@ -200,6 +200,7 @@ def _next_item(
     }
     decision: dict[str, Any] = {
         "version": "cat-selection-v1",
+        "rng_algorithm": "sha256-rejection-v1",
         "step": n + 1,
         "engine_config": dict(PLACEMENT_ENGINE_CONFIG),
         "available": [item_data(p) for p in available],
