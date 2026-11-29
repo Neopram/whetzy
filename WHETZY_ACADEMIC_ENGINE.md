@@ -343,3 +343,14 @@ Regression tests now cover exact replay for normal practice, declared-unknown du
 Duel answers do not have a `Response` row (`responses.session_id` is required), so the immutable BKT/Elo/FSRS transition is now stored beside each answer in the persisted duel JSON event (`engine_transition_snapshot`). `apply_evidence()` accepts an optional transition output and passes it through the shared engine update function. The duel regression test checks idempotent retry, one-time evidence application, and deterministic replay of the persisted snapshot to `verified`.
 
 This closes the duel path only. Do not mark the non-Quiz ledger complete until test-out and every other Response-less evidence caller are inventoried and covered. Placement CAT/IRT is a separate replay contract: current `PlacementState` rebuilding from Response history and frozen delivery/item data is not yet a versioned historical sequence replay. Code/tests are committed but unexecuted; no runner-backed CI, PostgreSQL migration validation, merge, or deployment is claimed.
+
+
+## Non-Quiz evidence ledger — test-outs
+
+For an on-time passed test-out, `apply_exam_evidence()` now captures the same versioned BKT/Elo/FSRS transition snapshot as practice/duel. The submit endpoint persists one event per applied question under `MockExamAttempt.report.engine_transitions`; it does not fabricate `Response` rows. The integration regression reads the persisted report and requires every event to replay as `verified`. Failed/expired attempts do not update the engines and therefore emit no engine-transition events.
+
+## Placement EAP replay
+
+Placement deliveries now freeze the supported EAP replay version/configuration. Each persisted response has a stable ordinal (`placement:v1:step:NNN`) and `result_snapshot.placement_replay` records the frozen IRT item parameters, outcome, config, and posterior θ/SE. `engine/placement_replay.py` independently reconstructs the posterior sequence and reports verified/mismatch per check. Tests cover exact sequence replay, tampering, unsupported versions, and sequence gaps. Server reconstruction orders by the stable ordinal rather than potentially tied timestamps.
+
+**Scope boundary:** this verifies the EAP ability-update sequence, not the complete CAT item-selection process. The eligible candidate universe and random-selection state/seed/decision are not frozen yet. Do not claim full CAT replay until those are captured and replayed. All tests are written but remain unexecuted while GitHub Actions has no runner; no migration, merge, or deployment is claimed.
