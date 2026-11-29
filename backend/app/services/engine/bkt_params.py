@@ -43,6 +43,7 @@ import logging
 import math
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -54,7 +55,7 @@ from app.services.engine.bkt import BKTModel, SkillParams
 logger = logging.getLogger("whetzy.bkt_params")
 
 
-def _parameter_metadata(row: SkillBKTParams) -> dict[str, object]:
+def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
     provenance = row.provenance
     canonical = json.dumps(provenance, sort_keys=True, separators=(",", ":"), default=str) if provenance is not None else ""
     if row.source == "calibrated":
