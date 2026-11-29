@@ -146,6 +146,11 @@ async def test_the_row_survives_a_reload_of_the_registry(db_session, content_see
     assert params.p_g == pytest.approx(1 / 3, abs=0.01)
     # Without the registry the model would answer with the shared defaults.
     assert params.p_g != pytest.approx(model.default_params.p_g)
+    metadata = model.get_param_metadata(content_seed["skill_id"])
+    assert metadata["source"] == "prior"
+    assert metadata["status"] == "derived"
+    assert metadata["parameter_version"] == "bkt-content-prior-v1"
+    assert metadata["provenance_sha256"]
 
 
 @pytest.mark.asyncio
@@ -167,6 +172,9 @@ async def test_ensure_params_derives_and_persists_a_missing_skill(
         )
     ).scalar_one()
     assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+    metadata = model.get_param_metadata(skill_id)
+    assert metadata["status"] == "derived"
+    assert metadata["parameter_version"] == "bkt-content-prior-v1"
 
 
 @pytest.mark.asyncio
@@ -203,6 +211,9 @@ async def test_a_calibrated_row_is_not_overwritten_by_a_prior(
     assert row.calibration_sample_size is None
     assert row.calibration_user_count is None
     assert row.calibrated_at is None
+    model = BKTModel()
+    await load_registry(db_session, model)
+    assert model.get_param_metadata(skill_id)["status"] == "unverified"
 
 
 @pytest.mark.asyncio
