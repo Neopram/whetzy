@@ -302,3 +302,13 @@ Run `46273380932` para el HEAD `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`: backe
 - Los errores deterministas pre-handler (tipo legacy deshabilitado o desconocido) conservan su código estático; no se reactivan los handlers.
 
 Test adicional en `frontend/src/test/services.api.test.ts`: timeout durante la lectura de un cuerpo de error de login 401; debe devolver 408/outcome unknown, abortar y realizar una sola llamada. Escrito/no ejecutado.
+
+
+## Corte de continuidad posterior — PR #489 / HEAD 53b83dd
+
+- PR #489: OPEN / DRAFT / unmerged; branch `feat/whetzy-clean-transform-2026-11-28`; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- HEAD: `53b83dd42fb90a8e43291068036ec61df2b585f1`; 1.236 commits ahead, 0 behind, 300 paths en compare. La API de PR reporta 384 changed files en el metadata de PR; compare_commits devuelve un máximo/paginado de 300 paths. No confundir ambos contadores.
+- Run `46274242112`: backend, Android, frontend y E2E en failure; steps vacíos y logs 404 BlobNotFound. No hubo evidencia de ejecución.
+- La revisión estática confirma token UUID en modelo/migración/worker, una cabeza fuente esperada en `20261130_job_claim_token`, guards condicionales en release y terminal state, pruebas de carrera y minimización de mensajes. La revisión estática no sustituye pytest/ruff/mypy ni migraciones ejecutadas.
+- La nueva prueba de login error-body timeout está escrita, no ejecutada.
+- La PR sigue en Draft; no merge, deploy, migraciones productivas, cambios en master ni cambios en WI.
