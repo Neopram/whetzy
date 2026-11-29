@@ -115,7 +115,7 @@ def resolve_user_id(event: dict[str, Any]) -> uuid.UUID | None:
     return candidates[0] if candidates else None
 
 
-def _other_rail_is_live(user: User) -> bool:
+def other_rail_is_live(user: User) -> bool:
     """¿Paga hoy este usuario por otro raíl (Paddle, Stripe)?
 
     Cada raíl solo gobierna lo suyo. Antes ningún manejador miraba
@@ -139,7 +139,7 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
 
     Devuelve False si el evento se ignoró porque el usuario paga por otro raíl."""
     event_type: str = event.get("type", "")
-    if _other_rail_is_live(user):
+    if other_rail_is_live(user):
         logger.warning(
             "revenuecat_%s ignorado: user=%s paga por %s (no se pisa)",
             event_type.lower() or "evento", user.id, user.subscription_provider,

@@ -231,14 +231,16 @@ async def stripe_webhook(
         status_label = "ignored_old_entity"
     elif stripe_service.other_rail_is_live(user):
         # The legacy Stripe rail must not take over a live Paddle/RevenueCat
-        # entitlement. Record the event so provider retries do not spin forever.
-        logger.warning(
-            "stripe_%s ignored: user=%s has live provider=%s",
+        # entitlement. A checkout/subscription event can still mean money moved,
+        # so surface it as manual review instead of silently calling it ignored.
+        logger.error(
+            "stripe_%s requires manual billing review: user=%s provider=%s event=%s",
             event_type,
             user.id,
             user.subscription_provider,
+            event_id,
         )
-        status_label = "ignored_policy"
+        status_label = "manual_review"
     else:
         if not stripe_service.apply_subscription_event(user, event):
             status_label = "ignored_policy"
@@ -362,6 +364,17 @@ async def revenuecat_webhook(
         # entitlement now owned by a different original transaction. Only an
         # explicit new purchase/product change may establish a new entity.
         status_label = "ignored_old_entity"
+    elif revenuecat_service.other_rail_is_live(user):
+        # Do not let a mobile rail overwrite a still-live web subscription.
+        # It may nevertheless represent an external purchase/billing obligation.
+        logger.error(
+            "revenuecat_%s requires manual billing review: user=%s provider=%s event=%s",
+            event_type,
+            user.id,
+            user.subscription_provider,
+            raw_event_id,
+        )
+        status_label = "manual_review"
     else:
         applied = revenuecat_service.apply_subscription_event(user, event)
         if not applied:

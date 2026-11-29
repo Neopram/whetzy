@@ -456,6 +456,14 @@ async def test_revenuecat_cancellation_does_not_touch_a_live_paddle_plan(client,
 
     await db_session.refresh(user)
     assert (user.subscription_status, user.subscription_provider) == ("active", "paddle")
+    from app.models.payment_provider_event import BillingProviderEvent
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == json.loads(payload)["event"]["id"],
+        )
+    )
+    assert row is not None and row.status == "manual_review"
 
 
 async def test_revenuecat_purchase_does_not_take_over_a_live_paddle_plan(client, user, db_session, monkeypatch):
