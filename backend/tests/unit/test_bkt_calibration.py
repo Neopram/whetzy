@@ -147,7 +147,9 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
     db_session.add_all(responses)
     await db_session.commit()
 
-    sequences, digest = await collect_practice_sequences(db_session, content_seed["skill_id"])
+    sequences, digest = await collect_practice_sequences(
+        db_session, content_seed["skill_id"], baseline_p_l0=0.1, baseline_p_t=0.2
+    )
     assert len(sequences) == 1
     assert len(sequences[0].observations) == 3
     assert len(digest) == 64
@@ -157,7 +159,7 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
 async def test_calibration_promotion_preserves_content_guess_and_slip_priors(
     db_session, content_seed, monkeypatch
 ) -> None:
-    async def fake_collect(_db, _skill_id):
+    async def fake_collect(_db, _skill_id, *, baseline_p_l0, baseline_p_t):
         return _synthetic_sequences(), "a" * 64
 
     def fake_fit(_sequences, *, baseline_p_l0, baseline_p_t):
@@ -231,6 +233,6 @@ async def test_collection_fails_closed_when_assistance_context_is_not_recorded(
     await db_session.commit()
 
     sequences, _digest = await collect_practice_sequences(
-        db_session, content_seed["skill_id"]
+        db_session, content_seed["skill_id"], baseline_p_l0=0.1, baseline_p_t=0.2
     )
     assert sequences == []
