@@ -130,6 +130,28 @@ async def _release_unstarted_claims(
     await db.commit()
 
 
+async def _release_unstarted_batch_tail(db: AsyncSession, jobs: list[Job], start_index: int) -> None:
+    """Release jobs claimed in this batch whose handlers never started."""
+    claim_tokens = {
+        job.id: job.claim_token
+        for job in jobs[start_index:]
+        if job.claim_token is not None
+    }
+    if not claim_tokens:
+        return
+    try:
+        # Cancellation has already been delivered to the worker. Shield the
+        # conditional UUID-fenced cleanup so later rows are not stranded as
+        # running merely because an earlier handler was interrupted.
+        await asyncio.shield(_release_unstarted_claims(db, claim_tokens))
+    except Exception as exc:
+        await db.rollback()
+        logger.error(
+            "Could not release unstarted tail of cancelled job batch (error_type=%s)",
+            type(exc).__name__,
+        )
+
+
 async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     """Claim a small batch under row locks and commit per-claim UUID ownership."""
     jobs = list((await db.scalars(claim_query(max_jobs))).all())
@@ -244,7 +266,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
         return 0
 
     count = 0
-    for job in jobs:
+    for job_index, job in enumerate(jobs):
         job_id = job.id
         claim_token = job.claim_token
         if claim_token is None:
@@ -273,6 +295,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     job_id,
                     type(persist_exc).__name__,
                 )
+            await _release_unstarted_batch_tail(db, jobs, job_index + 1)
             raise
         except (DisabledJobTypeError, UnknownJobTypeError) as exc:
             # These guards run before any handler, so no side effect was started.
@@ -351,6 +374,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         job_id,
                         type(persist_exc).__name__,
                     )
+                await _release_unstarted_batch_tail(db, jobs, job_index + 1)
                 raise
             except Exception as exc:
                 # The COMMIT may have succeeded even if its acknowledgement was
