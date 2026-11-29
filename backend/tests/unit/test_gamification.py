@@ -611,6 +611,74 @@ class TestGetTodayMissions:
         assert "questions_answered" in types
         assert "correct_answers" in types
 
+
+
+    async def test_daily_missions_use_due_reviews_and_weak_skill_signals(
+        self, db_session: AsyncSession, user: User, monkeypatch
+    ) -> None:
+        db_session.add_all([
+            _mission("questions_answered", 10),
+            _mission("correct_answers", 8),
+            _mission("xp_earned", 100),
+            _mission("perfect_combo", 5),
+            _mission("reviews_completed", 1),
+            _mission("reviews_completed", 3),
+            _mission("reviews_completed", 5),
+        ])
+        await db_session.commit()
+
+        async def due_and_weak(_db, _user):
+            return 3, 2, 0.31
+
+        monkeypatch.setattr(service_module, "_adaptive_mission_context", due_and_weak)
+        result = await get_today_missions(db_session, user)
+
+        assert len(result) == 3
+        types = {row.mission.type for row in result}
+        assert types == {"reviews_completed", "questions_answered", "correct_answers"}
+        review = next(row.mission for row in result if row.mission.type == "reviews_completed")
+        assert review.target_value == 3
+
+    async def test_weak_skills_do_not_receive_combo_challenge(
+        self, db_session: AsyncSession, user: User, monkeypatch
+    ) -> None:
+        db_session.add_all([
+            _mission("questions_answered", 10),
+            _mission("correct_answers", 8),
+            _mission("xp_earned", 100),
+            _mission("perfect_combo", 5),
+        ])
+        await db_session.commit()
+
+        async def weak(_db, _user):
+            return 0, 2, 0.28
+
+        monkeypatch.setattr(service_module, "_adaptive_mission_context", weak)
+        result = await get_today_missions(db_session, user)
+        assert {row.mission.type for row in result} == {
+            "questions_answered", "correct_answers", "xp_earned"
+        }
+
+    async def test_mastered_skills_can_receive_optional_combo_challenge(
+        self, db_session: AsyncSession, user: User, monkeypatch
+    ) -> None:
+        db_session.add_all([
+            _mission("questions_answered", 10),
+            _mission("correct_answers", 8),
+            _mission("xp_earned", 100),
+            _mission("perfect_combo", 5),
+        ])
+        await db_session.commit()
+
+        async def mastered(_db, _user):
+            return 0, 0, 0.91
+
+        monkeypatch.setattr(service_module, "_adaptive_mission_context", mastered)
+        result = await get_today_missions(db_session, user)
+        assert {row.mission.type for row in result} == {
+            "questions_answered", "perfect_combo", "xp_earned"
+        }
+
     async def test_second_call_is_idempotent(self, db_session: AsyncSession, user: User):
         db_session.add(_mission("questions_answered", 5))
         await db_session.commit()
@@ -691,6 +759,21 @@ class TestGetTodayMissions:
 
 
 class TestApplyQuizEvent:
+    async def test_review_mission_only_counts_due_review_questions(self, db_session: AsyncSession, user: User):
+        db_session.add(_mission("reviews_completed", 1))
+        await db_session.commit()
+
+        await apply_quiz_event(db_session, user, correct=True, xp_earned=10, combo=1, review_due=False)
+        await db_session.commit()
+        result = await get_today_missions(db_session, user)
+        assert result[0].progress == 0
+
+        await apply_quiz_event(db_session, user, correct=True, xp_earned=10, combo=1, review_due=True)
+        await db_session.commit()
+        result = await get_today_missions(db_session, user)
+        assert result[0].progress == 1
+        assert result[0].completed is True
+
     async def test_questions_answered_increments(self, db_session: AsyncSession, user: User):
         db_session.add(_mission("questions_answered", 10))
         await db_session.commit()
