@@ -15,13 +15,13 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.router import api_router
+from app.core.admin_failure_audit import AdminFailureAuditMiddleware
 from app.core.background import cancel_background_tasks, track_background_task
 from app.core.config import settings
 from app.core.csrf import CSRFOriginMiddleware
 from app.core.db import close_db, get_db, init_db
 from app.core.error_tracking import configure_sentry
 from app.core.logging import RequestIDMiddleware, configure_logging
-from app.core.admin_failure_audit import AdminFailureAuditMiddleware
 from app.core.metrics import MetricsMiddleware, metrics_endpoint
 from app.core.security_middleware import RateLimitMiddleware, SecurityHeadersMiddleware
 from app.core.telemetry import configure_telemetry
