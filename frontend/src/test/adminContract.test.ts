@@ -123,6 +123,10 @@ describe('contrato del panel del dueño (47.9)', () => {
       openAdminTab(tab as Tab);
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));
+      if (tab === 'log') {
+        expect(await screen.findByText('Resultado: Confirmada')).toBeInTheDocument();
+        expect(await screen.findByText('ID de solicitud: admin-req-20261129-001')).toBeInTheDocument();
+      }
     }
     // El Studio lee el árbol al abrirse y el fichero al elegirlo.
     openAdminTab('studio');
