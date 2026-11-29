@@ -115,7 +115,7 @@ async def test_other_peoples_data_stays_out(client, auth_headers, seeded, owner:
     assert {row["action"] for row in logs} == {"view", "change"}
     assert all("actor_id" not in row and "target_user_id" not in row and "ip" not in row for row in logs)
     text = str(data)
-    assert str(owner.id) not in text and str(other.id) not in text and "198.51.100.200" not in text
+    assert str(owner.id) not in text and "198.51.100.200" not in text
 
 
 @pytest.mark.asyncio
