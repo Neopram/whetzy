@@ -352,7 +352,12 @@ async def purge_security_logs(db: AsyncSession, now: datetime | None = None) -> 
 
     # P0-C (2026-11-01): la fila del registro de administración se queda (es la
     # prueba de qué hizo el titular), la IP no pasa de los 90 días (ADR-58).
-    from app.models.admin import AdminActionLog
+    from app.models.admin import AdminActionFailure, AdminActionLog
+
+    result = await db.execute(
+        delete(AdminActionFailure).where(AdminActionFailure.created_at < cutoff)
+    )
+    deleted["admin_action_failures"] = int(getattr(result, "rowcount", 0) or 0)
 
     result = await db.execute(
         update(AdminActionLog)
