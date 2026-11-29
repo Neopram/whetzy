@@ -231,3 +231,36 @@ def test_transition_marks_only_explicit_unassisted_practice_as_calibration_eligi
     )
     assert transition["calibration_eligible"] is True
     assert replay_engine_transition(transition)["replay_status"] == "verified"
+
+
+@pytest.mark.parametrize(
+    ("path", "value", "message"),
+    [
+        (("outcome", "correct"), "false", "outcome.correct must be a boolean"),
+        (("outcome", "response_time_ms"), True, "response_time_ms must be a non-negative integer"),
+        (("question", "expected_time_ms"), "1000", "expected_time_ms must be a positive integer"),
+        (("question", "expected_time_ms"), 1000.5, "expected_time_ms must be a positive integer"),
+        (("snapshot_version",), True, "unsupported engine transition snapshot version"),
+        (("source",), [], "unsupported evidence source"),
+    ],
+)
+def test_transition_replay_rejects_malformed_core_json_types(path, value, message):
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=1, stability=10.0, last_review=now - timedelta(hours=2)),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+    if len(path) == 1:
+        transition[path[0]] = value
+    else:
+        transition[path[0]][path[1]] = value
+
+    with pytest.raises(TransitionReplayError, match=message):
+        replay_engine_transition(transition)
