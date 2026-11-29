@@ -118,3 +118,8 @@ La tabla completa de diferencias `ENVIRONMENT=production` frente a `development`
 
 Whetzy Cognitive Engine (WCE) se define como evolución futura en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Este documento sigue describiendo arquitectura observada en su corte original. WCE no está implementado ni activo; BKT/FSRS/Elo/IRT existentes permanecen como baseline y cualquier transición requiere modo sombra, evaluación y aprobación.
 
+
+
+## Product-wide architecture scope — 2026-11-29
+
+The fifteen-domain capability catalog is maintained in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. It is a logical capability map, not an instruction to create fifteen services. Keep the existing modular architecture as baseline; introduce a new bounded context, datastore, queue or provider only after a documented need, ADR, security/privacy review, migration/rollback plan and operating-cost analysis.
