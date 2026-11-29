@@ -637,3 +637,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - 2026-11-29 · BKT: nueva migración `20261130_bkt_parameter_provenance` y campos de versión/provenance/muestra/usuarios/fecha. Los priors `bkt-content-prior-v1` registran los ítems fuente y la fórmula exacta. Las filas legacy `calibrated` quedan `legacy_unverified`; no hay pipeline de calibración/promotion, por lo que no se afirma calibración productiva. Tests escritos/no ejecutados.
+
+
+- Último CI consultado: run `46253263996` en HEAD `c546afde`; 4/4 jobs `runner_id=0`, `steps=[]`. No ejecutó suites. Migraciones nuevas de test-out y provenance BKT sin ejecutar.
