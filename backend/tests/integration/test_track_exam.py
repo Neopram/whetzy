@@ -821,3 +821,50 @@ async def test_a_certification_mock_cannot_be_submitted_to_the_track_route(
     )
     assert res.status_code == 400
     assert "certification mock" in res.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_track_final_grades_and_attributes_evidence_from_delivery_snapshot(
+    client: AsyncClient, auth_headers: dict[str, str], track_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    """Edits after delivery cannot rewrite the paper or move evidence to another skill."""
+    started = await client.post(f"{BASE}/track/{track_seed['track_id']}/start", headers=auth_headers)
+    assert started.status_code == 201, started.text
+    attempt_id = uuid.UUID(started.json()["attempt_id"])
+    attempt = await db_session.get(MockExamAttempt, attempt_id)
+    assert attempt is not None and attempt.question_snapshots is not None
+    frozen = {item["id"]: item for item in attempt.question_snapshots["questions"]}
+    first_id = attempt.question_ids[0]
+    first = await db_session.get(Question, first_id)
+    assert first is not None
+    original_skill = frozen[first_id]["evidence"]["skill_id"]
+    replacement_skill = next(s for s in track_seed["skill_ids"] if s != original_skill)
+    original_text = frozen[first_id]["public"]["question_en"]
+
+    first.correct_index = (frozen[first_id]["grader"]["correct_index"] + 1) % 4
+    first.question_en = "Edited after delivery"
+    first.skill_id = replacement_skill
+    await db_session.flush()
+
+    answers = [
+        {"question_id": qid, "selected_index": frozen[qid]["grader"]["correct_index"]}
+        for qid in attempt.question_ids
+    ]
+    submitted = await client.post(
+        f"{BASE}/track/{attempt_id}/submit",
+        json={"answers": answers},
+        headers=auth_headers,
+    )
+    assert submitted.status_code == 200, submitted.text
+    report = submitted.json()["report"]
+    assert report["raw_pct"] == 100.0
+    assert report["snapshot_status"] == "frozen_v1"
+    assert report["evidence_eligible"] is True
+    assert original_text != "Edited after delivery"
+    counts: dict[str, int] = {}
+    for qid in attempt.question_ids:
+        skill_id = frozen[qid]["evidence"]["skill_id"]
+        counts[skill_id] = counts.get(skill_id, 0) + 1
+    reported = {row["skill_id"]: row["total"] for row in report["per_skill"]}
+    assert reported == counts
