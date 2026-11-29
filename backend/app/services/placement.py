@@ -210,6 +210,7 @@ def _next_item(
     if n < _STRATIFIED:
         requested_band = BANDS[n // PER_BAND]
         candidates = _by_band_distance(available, requested_band)
+        decision["available"] = [item_data(p) for p in candidates]
         fewest = min(used[p.module_id] for p in candidates)
         candidates = [p for p in candidates if used[p.module_id] == fewest]
         seed = secrets.randbits(128)
