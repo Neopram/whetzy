@@ -225,7 +225,7 @@ async def score_attempt(
     guessing." Leaving them out of the denominator would flatter the learner.
     """
     moment = now or datetime.now(UTC)
-    frozen = snapshot_by_id(attempt.question_snapshots)
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
     legacy_unverifiable = frozen is None
     if frozen is None:
         questions = (
