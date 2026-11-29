@@ -64,6 +64,7 @@ Frontend: React + Capacitor.
 | Quieres… | Lee |
 |---|---|
 | Ejecutar las órdenes del Founder sin destruir historial ni acoplar Whetzy a WI | FINAL_EXECUTION_PROTOCOL.md |
+| Última corrección de timeout JSON y estado fail-closed de jobs (2026-11-29) | CONTINUITY_2026-11-29_API_WORKER.md |
 | Localizar reglas no negociables y la evidencia de código/pruebas | PRODUCT_INVARIANTS.md |
 | Aceptar UX, responsive, WCAG 2.2 AA, journeys y rendimiento | UX_ACCEPTANCE_GATES.md |
 | Consultar deuda con severidad, owner, dependencias y aceptación | TECHNICAL_DEBT_REGISTER_2026-11-29.md |
