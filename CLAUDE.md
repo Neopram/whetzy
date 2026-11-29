@@ -67,7 +67,7 @@
 - Fuentes de contenido: **solo gratuitas y legales** (ADR-11) — reutilizar MIT/Apache/BSD/CC BY/CC0/PSF/dominio público; CC BY-SA **no** se reutiliza (ADR-47, valor por defecto de H.LIC); CC BY-NC y propietario se cita, nunca se copia. Biblioteca: `docs/CATALOGO_MAESTRO.md` §2.1
 - Social login: si existe cualquier OAuth, **Sign in with Apple es obligatorio** antes de enviar a App Store (4.8, ADR-13)
 - DB local: Docker `:5433`, `neurium` / `neurium_dev` / db `neurium`
-- Alembic: nunca `create_all`. Toda migración por `alembic revision`. Última revisión añadida: `20261130_session_delivery_snapshots` (86 ficheros en la rama; grafo completo/single head y estado PostgreSQL aún sin verificar; migraciones no ejecutadas).
+- Alembic: nunca `create_all`. Toda migración por `alembic revision`. Última revisión añadida: `20261130_engine_transition_snapshots` (87 ficheros en la rama; grafo completo/single head y estado PostgreSQL aún sin verificar; migraciones no ejecutadas).
 - LLM: `qwen/qwen3.8-27b` en Groq
 - OpenAPI en `/api/v1/openapi.json`; `POST /quiz/start` devuelve el id en `.question.id`
 
