@@ -368,8 +368,12 @@ async def collect_practice_sequences(
             ))
             digest_rows.extend({
                 "response_id": item["response_id"],
+                "question_id": item["question_id"],
                 "user_key": item["user_key"],
                 "attempts_before": item["attempts_before"],
+                "attempts_after": item["attempts_after"],
+                "calibration_eligible": item["calibration_eligible"],
+                "assistance_context": item["assistance_context"],
                 "correct": item["observation"].correct,
                 "p_guess": item["observation"].p_guess,
                 "p_slip": item["observation"].p_slip,
