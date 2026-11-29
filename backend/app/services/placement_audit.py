@@ -124,6 +124,13 @@ async def replay_placement_session(
             .order_by(Response.selection_policy, Response.created_at, Response.id)
         )
     ).scalars().all()
+    if session.questions_answered != len(rows):
+        return {
+            "replay_status": "mismatch",
+            "reason": "session answer count differs from persisted response ledger",
+            "session_answer_count": session.questions_answered,
+            "response_count": len(rows),
+        }
 
     events: list[dict[str, Any]] = []
     for index, response in enumerate(rows, start=1):
