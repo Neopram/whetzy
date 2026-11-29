@@ -27,6 +27,23 @@ def test_metricas_rechazan_un_numero_de_tramos_invalido(bins: int) -> None:
     with pytest.raises(ValueError, match="bins must be a positive integer"):
         reliability_table([(0.5, True)], bins=bins)
 
+@pytest.mark.parametrize("probability", [True, False, "0.5"])
+def test_metricas_rechazan_probabilidades_booleanas_o_no_numericas(probability) -> None:
+    for metric in (auc, ece, reliability_table):
+        with pytest.raises(ValueError, match="probabilidad"):
+            metric([(probability, True)])
+    with pytest.raises(ValueError, match="probabilidad"):
+        evaluate([(probability, True)], users=1)
+
+
+@pytest.mark.parametrize("observed", [0, 1, None, "true"])
+def test_metricas_rechazan_resultados_observados_que_no_son_booleanos(observed) -> None:
+    for metric in (auc, ece, reliability_table):
+        with pytest.raises(ValueError, match="booleano"):
+            metric([(0.5, observed)])
+    with pytest.raises(ValueError, match="booleano"):
+        evaluate([(0.5, observed)], users=1)
+
 
 def test_auc_ordena_aciertos_por_encima_de_fallos() -> None:
     assert auc([(0.9, True), (0.8, True), (0.2, False), (0.1, False)]) == 1.0
@@ -103,7 +120,13 @@ def test_exact_bkt_snapshot_uses_frozen_params_and_item_guess_override() -> None
     assert pair[1] is True
 
 
-@pytest.mark.parametrize("mutation", ["missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess", "legacy", "assisted", "non_practice"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess",
+        "legacy", "assisted", "non_practice", "boolean_snapshot_version",
+    ],
+)
 def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation: str) -> None:
     snapshot = _valid_bkt_snapshot()
     response_correct = True
@@ -122,4 +145,6 @@ def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation
         snapshot["calibration_eligible"] = False
     elif mutation == "non_practice":
         snapshot["source"] = "duel"
+    elif mutation == "boolean_snapshot_version":
+        snapshot["snapshot_version"] = True
     assert _bkt_pair_from_snapshot(snapshot, response_correct, response_state) is None
