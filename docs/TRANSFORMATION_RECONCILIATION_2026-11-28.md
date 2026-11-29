@@ -1105,3 +1105,14 @@ Se conserva `exam_question_count` y `exam_duration_minutes` en la respuesta del 
 - No se importaron docs de auditoría duplicados, paquete/lockfiles ni capturas E2E de esa rama histórica.
 
 **Pendiente de release:** ejecutar pruebas SQLite/PostgreSQL, dos workers concurrentes, outage real de DB, expiración y limpieza de buckets, Redis opcional en dev, restart y shutdown de todos los loops. Los tests están escritos, no ejecutados.
+
+---
+
+## Continuidad 2026-11-29 — arquitectura Whetzy Cognitive Engine
+
+Se incorporó [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md) y se enlazó desde el plan integral, auditoría de brechas, plan maestro, README e inventario documental.
+
+Decisión: desarrollar WCE como capa coordinadora sobre el motor actual, no como sustitución inmediata. C0 es auditoría de solo lectura. Las fases C0–C10 son una descomposición estratégica y no se reflejan aún como IDs/estados de ledger. Debe reconciliarse el alcance con las series 32, 51, 55 y Evidence antes de crear filas.
+
+No se han creado tablas/migraciones WCE, no se ha hecho backfill, no se ha activado shadow mode ni se han alterado fórmulas, parámetros, alumnos o producción. La arquitectura no demuestra novedad científica ni superioridad. CI/tests, merge y deploy siguen siendo gates independientes.
+
