@@ -61,3 +61,8 @@ competitive position (fixed weights, latest recalculation in §14) is
 
 ## License
 Code: proprietary, all rights reserved. Original educational content in `content/`: CC BY-NC-ND 4.0 (`LICENSE` §2). Third-party material keeps its own licence (`content/sources/index.json`). Details in [`LICENSE`](LICENSE).
+
+
+## Product capability roadmap
+
+The detailed scope for Whetzy's world-class transformation is maintained in [docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md), alongside the [transformation plan](docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md). These are strategic references, not implementation or release claims. The execution ledger remains authoritative.
