@@ -411,3 +411,40 @@ async def test_collection_rejects_a_frozen_transition_with_a_tampered_bkt_poster
     # The invalid middle transition breaks the contiguous chain; the later
     # row cannot bridge across the rejected evidence.
     assert sequences == []
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("sample_size", True),
+        ("user_count", True),
+        ("train_user_count", True),
+        ("validation_user_count", True),
+        ("sequence_count", True),
+    ],
+)
+def test_calibrated_registry_rejects_boolean_population_counts(field, value) -> None:
+    row = _valid_calibrated_parameter_row()
+    row.provenance = {**row.provenance, field: value}
+
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+def test_calibrated_registry_rejects_gain_that_does_not_match_log_likelihoods() -> None:
+    row = _valid_calibrated_parameter_row()
+    row.provenance = {
+        **row.provenance,
+        "validation": {
+            **row.provenance["validation"],
+            "improvement_per_response": 0.25,
+        },
+    }
+
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+def test_calibrated_registry_rejects_multiple_or_missing_user_sequences() -> None:
+    row = _valid_calibrated_parameter_row()
+    row.provenance = {**row.provenance, "sequence_count": 301}
+
+    assert _parameter_metadata(row)["status"] == "unverified"
