@@ -13,6 +13,7 @@ Una cifra con pocos datos no dice nada: `enough` solo es verdadero con
 
 from __future__ import annotations
 
+import math
 import statistics
 import uuid
 from collections.abc import Iterable
@@ -22,7 +23,6 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.models.content import Question
 from app.models.session import Response, StudySession
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 
@@ -144,29 +144,111 @@ def bkt_prediction(
     )
 
 
+def _bkt_pair_from_snapshot(
+    snapshot: object,
+    response_correct: object,
+    response_p_known_before: object,
+) -> tuple[float, bool] | None:
+    """Return the exact pre-answer BKT prediction when its immutable event is valid.
+
+    Legacy rows are deliberately excluded: they cannot be reconstructed with
+    current defaults without misrepresenting the production model.
+    """
+    if not isinstance(snapshot, dict) or snapshot.get("snapshot_version") != 1:
+        return None
+    if snapshot.get("declared_unknown") is not False or not isinstance(response_correct, bool):
+        return None
+    outcome = snapshot.get("outcome")
+    bkt_data = snapshot.get("bkt")
+    if (
+        not isinstance(outcome, dict)
+        or outcome.get("correct") is not response_correct
+        or not isinstance(bkt_data, dict)
+        or bkt_data.get("version") != "bkt-hmm-v1"
+    ):
+        return None
+    source = snapshot.get("source")
+    if not isinstance(source, str) or not source or source == "placement":
+        return None
+    params_data = bkt_data.get("params")
+    expected_keys = {
+        "p_l0", "p_t", "p_g", "p_s", "p_dk_known", "p_dk_unknown"
+    }
+    if not isinstance(params_data, dict) or set(params_data) != expected_keys:
+        return None
+    p_known = bkt_data.get("p_known_before")
+    if (
+        isinstance(p_known, bool)
+        or not isinstance(p_known, (int, float))
+        or not math.isfinite(float(p_known))
+        or not 0.0 <= float(p_known) <= 1.0
+        or isinstance(response_p_known_before, bool)
+        or not isinstance(response_p_known_before, (int, float))
+        or not math.isfinite(float(response_p_known_before))
+        or not math.isclose(float(p_known), float(response_p_known_before), rel_tol=1e-9, abs_tol=1e-9)
+    ):
+        return None
+    p_guess = bkt_data.get("p_guess_override")
+    if p_guess is not None and (
+        isinstance(p_guess, bool)
+        or not isinstance(p_guess, (int, float))
+        or not math.isfinite(float(p_guess))
+        or not 0.0 <= float(p_guess) <= 1.0
+    ):
+        return None
+    try:
+        params = SkillParams(**params_data)
+        probability = bkt_prediction(
+            str(bkt_data.get("skill_id") or snapshot.get("question", {}).get("skill_id") or "snapshot"),
+            float(p_known),
+            params=params,
+            p_guess=None if p_guess is None else float(p_guess),
+        )
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
+        return None
+    return probability, response_correct
+
+
 async def bkt_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]], int]:
-    """(predicción BKT aproximada, acierto real) y cuántos alumnos las dieron.
-    La fila histórica no conserva parámetros/versiones ni p_guess efectivos;
-    este camino usa defaults y NO es baseline exacto de producción."""
+    """Exact BKT predictions from frozen transition snapshots only.
+
+    Legacy rows without the effective parameters and per-item guess override
+    are excluded rather than evaluated with today's defaults. The returned
+    sample size therefore measures replayable evidence, not all historical
+    responses.
+    """
     rows = (
         await db.execute(
-            select(Question.skill_id, Response.p_known_before, Response.correct, StudySession.user_id)
-            .join(Response, Response.question_id == Question.id)
+            select(
+                Response.engine_transition_snapshot,
+                Response.correct,
+                Response.p_known_before,
+                StudySession.user_id,
+            )
             .join(StudySession, StudySession.id == Response.session_id)
             .where(
-                Response.p_known_before.is_not(None),
+                Response.engine_transition_snapshot.is_not(None),
                 Response.declared_unknown.is_(False),
                 StudySession.mode != "placement",
             )
+            .order_by(Response.created_at, Response.id)
         )
     ).all()
-    users: set[uuid.UUID] = {r[3] for r in rows}
-    pairs = [(bkt_prediction(r[0], r[1]), bool(r[2])) for r in rows if r[1] is not None]
+    pairs: list[tuple[float, bool]] = []
+    users: set[uuid.UUID] = set()
+    for snapshot, correct, p_known_before, user_id in rows:
+        pair = _bkt_pair_from_snapshot(snapshot, correct, p_known_before)
+        if pair is None:
+            continue
+        pairs.append(pair)
+        users.add(user_id)
     return pairs, len(users)
 
 
 async def evaluate_bkt_from_db(db: AsyncSession) -> Evaluation:
-    """Evaluación histórica aproximada; no equivale al BKT productivo versionado."""
+    """Evaluate exact, snapshot-backed BKT predictions; legacy rows are excluded."""
     pairs, users = await bkt_pairs_from_db(db)
     return evaluate(pairs, users=users)
 
