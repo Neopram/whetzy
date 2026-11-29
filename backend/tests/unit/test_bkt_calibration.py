@@ -455,3 +455,38 @@ def test_calibrated_registry_rejects_multiple_or_missing_user_sequences() -> Non
     row.provenance = {**row.provenance, "sequence_count": 301}
 
     assert _parameter_metadata(row)["status"] == "unverified"
+
+
+@pytest.mark.parametrize(
+    ("parameter", "value"),
+    [
+        ("p_l0", 0.02),
+        ("p_l0", 0.60),
+        ("p_t", 0.01),
+        ("p_t", 0.50),
+        ("p_l0", float("nan")),
+        ("p_t", float("inf")),
+    ],
+    ids=[
+        "p_l0-at-lower-bound",
+        "p_l0-at-upper-bound",
+        "p_t-at-lower-bound",
+        "p_t-at-upper-bound",
+        "p_l0-nan",
+        "p_t-infinity",
+    ],
+)
+def test_calibrated_registry_rejects_parameters_outside_fit_acceptance_range(
+    parameter, value
+) -> None:
+    row = _valid_calibrated_parameter_row()
+    row.provenance = {
+        **row.provenance,
+        "fitted": {
+            **row.provenance["fitted"],
+            parameter: value,
+        },
+    }
+    setattr(row, parameter, value)
+
+    assert _parameter_metadata(row)["status"] == "unverified"
