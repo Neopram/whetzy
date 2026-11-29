@@ -165,8 +165,15 @@ def _apply_engines(
     elo_item_before = question.elo_rating
     elo_user_interactions_before = state.attempts
     elo_item_interactions_before = question.elo_updates
-    elo_user_entity = EloEntity(rating=state.elo_rating, interactions=state.attempts)
-    elo_item_entity = EloEntity(rating=question.elo_rating, interactions=question.elo_updates)
+    elo_user_entity = EloEntity(
+        rating=state.elo_rating, interactions=state.attempts
+    )
+    elo_item_entity = EloEntity(
+        rating=question.elo_rating, interactions=question.elo_updates
+    )
+    bkt_correct_before = state.correct_count
+    bkt_unknown_before = state.unknown_count
+    bkt_practice_before = state.practice_attempts
     elo_user_k = elo_user_entity.k
     elo_item_k = elo_item_entity.k
     bkt_params = bkt.get_params(question.skill_id)
@@ -258,6 +265,12 @@ def _apply_engines(
                 "p_known_after_policy_bound": state.p_known,
                 "attempts_before": elo_user_interactions_before,
                 "attempts_after": state.attempts,
+                "correct_before": bkt_correct_before,
+                "correct_after": state.correct_count,
+                "unknown_before": bkt_unknown_before,
+                "unknown_after": state.unknown_count,
+                "practice_attempts_before": bkt_practice_before,
+                "practice_attempts_after": state.practice_attempts,
             },
             "elo": {
                 "version": "two-sided-dynamic-k-v1",
@@ -265,6 +278,9 @@ def _apply_engines(
                 "user": {
                     "rating_before": elo_user_before, "rating_after": state.elo_rating,
                     "interactions_before": elo_user_interactions_before,
+                    "k_init": elo_user_entity.k_init,
+                    "k_stable": elo_user_entity.k_stable,
+                    "k_decay_n": elo_user_entity.k_decay_n,
                     "k_effective": elo_user_k,
                 },
                 "item": {
@@ -272,6 +288,9 @@ def _apply_engines(
                     "rating_after": question.elo_rating if not declared_unknown else elo_item_before,
                     "interactions_before": elo_item_interactions_before,
                     "interactions_after": question.elo_updates,
+                    "k_init": elo_item_entity.k_init,
+                    "k_stable": elo_item_entity.k_stable,
+                    "k_decay_n": elo_item_entity.k_decay_n,
                     "k_effective": elo_item_k,
                 },
                 "expected_probability": expected_p,
