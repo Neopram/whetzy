@@ -266,8 +266,15 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             raise PlacementReplayError("stratified requested band does not match fixed step schedule")
         candidates = available_data
         usage = decision.get("module_usage")
-        if not isinstance(usage, dict):
-            raise PlacementReplayError("CAT module usage evidence is missing")
+        if not isinstance(usage, dict) or any(
+            not isinstance(module_id, str)
+            or not module_id
+            or isinstance(value, bool)
+            or not isinstance(value, int)
+            or value < 0
+            for module_id, value in usage.items()
+        ):
+            raise PlacementReplayError("CAT module usage evidence is missing or invalid")
         try:
             usage_values = []
             for row in candidates:
@@ -282,7 +289,12 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             row for row in candidates
             if usage.get(row["module_id"], 0) == fewest
         ]
-        if decision.get("minimum_module_usage") != fewest:
+        minimum_usage = decision.get("minimum_module_usage")
+        if (
+            isinstance(minimum_usage, bool)
+            or not isinstance(minimum_usage, int)
+            or minimum_usage != fewest
+        ):
             raise PlacementReplayError("CAT minimum module usage does not match candidates")
         if decision.get("candidates") != [row["item_id"] for row in candidates]:
             raise PlacementReplayError("CAT stratified candidate list does not match frozen pool")
