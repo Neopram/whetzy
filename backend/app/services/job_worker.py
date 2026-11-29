@@ -353,7 +353,7 @@ async def _persist_terminal_job_state(
     error: str | None,
 ) -> bool:
     """Persist a terminal state only while this worker still owns the claim."""
-    completed_at = datetime.utcnow()
+    completed_at = _utcnow_naive()
     ownership_conditions = [
         Job.id == job_id,
         Job.status == "running",
