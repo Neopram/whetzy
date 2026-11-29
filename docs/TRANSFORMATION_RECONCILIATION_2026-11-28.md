@@ -1178,3 +1178,20 @@ La sincronización consiste en alcance, enlaces, límites y criterios de reconci
 5. Mantener sin cambios los documentos históricos/legales cuando no haya una corrección justificada; registrar su estado en el inventario.
 
 **Resultado:** se incorporó el catálogo y se sincronizaron los principales puntos de entrada y documentos transversales. La reconciliación de los 271 documentos queda ABIERTA hasta ejecutar los cinco puntos anteriores con evidencia.
+
+
+
+## C0 — segunda auditoría de código: hallazgos adicionales — 2026-11-29
+
+Se inspeccionaron los modelos y servicios de respuestas, BKT, IRT, tutor, proyectos y privacidad en la rama de trabajo. Los hallazgos detallados y rutas están en `docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md` §25 y en el gap register.
+
+Confirmaciones clave:
+- BKT de producción carga parámetros persistidos por skill y usa guessing por pregunta; `offline_eval.bkt_prediction` usa `BKTModel()` con defaults. `Response.expected_p` corresponde a Elo, no a BKT.
+- `SkillBKTParams` conserva `source` y `updated_at`, pero no una versión inmutable ni snapshot completo de parámetros por respuesta.
+- JMLE de `backend/app/ml/irt_calibration.py` retorna parámetros en memoria; no se encontró llamada productiva ni escritura de resultados a Question. Placement utiliza dificultad derivada de Elo y parámetros Question; Fisher ignora guessing para selección.
+- QuizAnswerRequest/Response no asocian ayudas del tutor a respuestas. ExplainRequest no lleva session_id/response_id; la telemetría LLM tampoco tiene esa asociación.
+- response_time_ms llega desde el cliente y afecta el grade FSRS.
+- Skill no tiene aristas skill-to-skill; unlock de módulos es secuencial por promedio. Project y ProjectStep no mapean directamente a skills; Python/JS de navegador no son evidencia server-verified.
+- Hay exportación y borrado de cuenta implementados con clasificación de tablas y periodo de gracia; cualquier nuevo evento WCE debe añadirse a esos ciclos y sus pruebas.
+
+No se ejecutaron tests ni se cambiaron contratos, fórmulas, migraciones o datos. C0 sigue abierto. La próxima implementación debe empezar por cerrar equivalencia BKT offline/producción y el contrato de evidencia/ayuda, una vez definidos versionado y privacidad.
