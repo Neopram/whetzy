@@ -191,3 +191,6 @@ No se ha añadido lease expiry, heartbeat, DLQ ni idempotencia externa por prove
 ### Jobs legacy en estado running
 
 Las filas antiguas con `status='running'` y `claim_token IS NULL` permanecen para triage manual; no se reencolan automáticamente. El Runbook contiene una consulta SELECT que muestra ID, tipo, inicio y presencia del UUID, sin user_id ni payload. Un filtro temporal (15 minutos en el ejemplo) no es un timeout contractual y no autoriza requeue. Primero se correlacionan logs y efectos externos.
+
+
+Los errores de handler/DB no se copian literalmente a `Job.error` ni a logs; se registra el código de resultado y el nombre de la clase de excepción. No añadir payloads, tokens, emails ni mensajes crudos de proveedor a los logs de worker.
