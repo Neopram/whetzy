@@ -10,7 +10,6 @@ horizontally scalable (no in-memory session affinity required).
 from __future__ import annotations
 
 import math
-import random
 import secrets
 import uuid
 from collections import Counter
@@ -34,6 +33,7 @@ from app.schemas.placement import (
     PlacementStartResponse,
 )
 from app.services.engine import IRTItem, PlacementEngine, PlacementState
+from app.services.engine.placement_replay import cat_rng_index
 from app.services.timed_exam_snapshots import build_question_snapshot
 
 ELO_TO_LOGIT_SCALE = 400.0 / 2.302585093  # 400 / ln(10), matches Elo<->IRT equivalence
@@ -213,8 +213,7 @@ def _next_item(
         fewest = min(used[p.module_id] for p in candidates)
         candidates = [p for p in candidates if used[p.module_id] == fewest]
         seed = secrets.randbits(128)
-        rng = random.Random(seed)
-        chosen_index = rng.randrange(len(candidates))
+        chosen_index = cat_rng_index(seed, len(candidates))
         chosen = candidates[chosen_index]
         decision.update({
             "policy": "stratified-module-balance",
