@@ -22,8 +22,9 @@ from app.models.economy import CreditLedger
 from app.models.moderation import UserBlock, UserReport
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
-from app.models.content import Track
+from app.models.content import Module, Question, Skill, Track
 from app.models.exam import MockExamAttempt
+from app.models.session import Response, StudySession
 from app.services import account_lifecycle, data_export
 
 URL = "/api/v1/export/data"
@@ -171,6 +172,22 @@ async def test_export_includes_the_immutable_timed_exam_snapshot(
     db_session.add(Track(
         id="trk_snapshot_export", name_es="Pista", name_en="Track", order=97,
     ))
+    db_session.add(Module(
+        id="mod_snapshot_export", track_id="trk_snapshot_export",
+        name_es="Módulo", name_en="Module", order=1,
+        description_es="", description_en="",
+    ))
+    db_session.add(Skill(
+        id="sk_snapshot_export", module_id="mod_snapshot_export",
+        name_es="Skill", name_en="Skill", order=1,
+    ))
+    db_session.add(Question(
+        id="q_snapshot_export", skill_id="sk_snapshot_export",
+        type="mcq", difficulty_tier="easy",
+        question_es="Pregunta", question_en="Question",
+        options_es=["a", "b"], options_en=["a", "b"],
+        correct_index=1, explanation_es="", explanation_en="",
+    ))
     snapshot = {
         "version": 1,
         "track": {"id": "trk_snapshot_export"},
@@ -182,6 +199,30 @@ async def test_export_includes_the_immutable_timed_exam_snapshot(
             "evidence": {"skill_id": "sk_snapshot_export"},
         }],
     }
+    session_snapshot = {
+        "snapshot_version": 1,
+        "id": "q_snapshot_export",
+        "public": {"id": "q_snapshot_export", "question_en": "Frozen"},
+        "grader": {"correct_index": 1},
+        "evidence": {"skill_id": "sk_snapshot_export"},
+    }
+    study_session = StudySession(
+        user_id=user.id, mode="study", track_id="trk_snapshot_export",
+        current_question_id="q_snapshot_export",
+        current_question_snapshot=session_snapshot,
+    )
+    db_session.add(study_session)
+    await db_session.flush()
+    db_session.add(Response(
+        session_id=study_session.id,
+        question_id="q_snapshot_export",
+        correct=True,
+        grade=3,
+        response_time_ms=1500,
+        question_version=1,
+        question_snapshot=session_snapshot,
+        result_snapshot={"correct": True, "correct_index": 1},
+    ))
     db_session.add(MockExamAttempt(
         user_id=user.id,
         track_id="trk_snapshot_export",
@@ -197,3 +238,8 @@ async def test_export_includes_the_immutable_timed_exam_snapshot(
     exported = await data_export.build_export(db_session, user)
     [attempt] = exported["tables"]["mock_exam_attempts"]
     assert attempt["question_snapshots"] == snapshot
+    [session_row] = exported["study_sessions"]
+    assert session_row["current_question_snapshot"] == session_snapshot
+    [response_row] = exported["responses"]
+    assert response_row["question_snapshot"] == session_snapshot
+    assert response_row["result_snapshot"] == {"correct": True, "correct_index": 1}
