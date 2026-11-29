@@ -667,3 +667,56 @@ async def test_running_claim_without_uuid_fails_closed_instead_of_stranding(monk
     assert db.commit.await_count == 1
     assert db.rollback.await_count == 0
     assert "must_not_execute_without_token" not in job_worker._JOB_HANDLERS
+
+
+@pytest.mark.asyncio
+async def test_terminal_success_is_rejected_when_lease_expiry_is_missing() -> None:
+    """A UUID alone cannot authorize success without a live, non-null lease."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import _persist_terminal_job_state
+
+    claim_token = uuid4()
+    job = Job(
+        id=1098,
+        user_id=uuid4(),
+        job_type="missing_lease_terminal_guard",
+        status="running",
+        payload={},
+        started_at=datetime.utcnow(),
+        claim_token=claim_token,
+        lease_expires_at=None,
+    )
+    statement_holder = []
+
+    async def execute(statement):
+        statement_holder.append(statement)
+        return SimpleNamespace(rowcount=0)
+
+    db = SimpleNamespace(
+        execute=AsyncMock(side_effect=execute),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+
+    persisted = await _persist_terminal_job_state(
+        db,
+        job,
+        job.id,
+        claim_token,
+        status="done",
+        result={"must_not_complete": True},
+        error=None,
+    )
+
+    assert persisted is False
+    assert "jobs.lease_expires_at >" in str(statement_holder[0])
+    assert job.status == "running"
+    assert job.claim_token == claim_token
+    assert job.result is None
+    assert db.commit.await_count == 0
+    assert db.rollback.await_count == 1
