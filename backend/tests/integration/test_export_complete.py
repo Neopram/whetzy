@@ -73,8 +73,16 @@ async def seeded(db_session, user: User, owner: User):
         UserReport(reporter_id=other.id, reported_id=user.id, reason="spam", context="duel"),
         UserBlock(blocker_id=other.id, blocked_id=user.id),
         UserBlock(blocker_id=user.id, blocked_id=other.id),
-        AdminActionLog(actor_id=owner.id, target_user_id=user.id, action="view", ip="198.51.100.200"),
-        AdminActionLog(actor_id=user.id, target_user_id=other.id, action="change", reason="my action"),
+        AdminActionLog(
+            actor_id=owner.id, target_user_id=user.id, action="view",
+            reason="support action for this learner", data={"other_user_id": str(owner.id)},
+            ip="198.51.100.200", request_id="request-owned-by-owner",
+        ),
+        AdminActionLog(
+            actor_id=user.id, target_user_id=other.id, action="change",
+            reason="internal note about another learner", data={"other_user_id": str(other.id)},
+            ip="198.51.100.201", request_id="request-owned-by-learner",
+        ),
     ])
     await db_session.commit()
     return other
@@ -113,9 +121,13 @@ async def test_other_peoples_data_stays_out(client, auth_headers, seeded, owner:
     assert [b["blocked_id"] for b in data["tables"]["user_blocks"]] == [str(other.id)]
     logs = data["tables"]["admin_action_log"]
     assert {row["action"] for row in logs} == {"view", "change"}
+    by_action = {row["action"]: row for row in logs}
+    assert by_action["view"]["reason"] == "support action for this learner"
+    assert "reason" not in by_action["change"]  # actor-side notes may refer to another learner
     assert all("actor_id" not in row and "target_user_id" not in row and "ip" not in row for row in logs)
+    assert all("request_id" not in row and "data" not in row for row in logs)
     text = str(data)
-    assert str(owner.id) not in text and "198.51.100.200" not in text
+    assert str(owner.id) not in text and "198.51.100.200" not in text and "198.51.100.201" not in text
 
 
 @pytest.mark.asyncio
@@ -139,7 +151,9 @@ async def test_nulls_and_json_columns_keep_their_type(client, auth_headers, db_s
     await db_session.commit()
     data = (await client.get(URL, headers=auth_headers)).json()
     [log] = data["tables"]["admin_action_log"]
-    assert log["data"] == {"status": "suspended"}  # antes salía como texto repr
+    assert log["result"] == "success"
+    assert log["reason"] == "r"  # the subject's own action reason remains exportable
+    assert "data" not in log and "request_id" not in log
     assert data["profile"]["suspended_at"] is None  # antes salía "None"
 
 
