@@ -451,3 +451,11 @@ Este hallazgo confirma que el CI real es imprescindible: los jobs no llegaron a 
 ### Alembic graph test — independencia del directorio actual
 
 `backend/tests/test_alembic_revision_graph.py` ahora fija `script_location` a la ruta absoluta `backend/alembic` a partir de `__file__`. La prueba ya no depende de que pytest arranque desde `backend/`; el contrato de un head se verifica igual al ejecutar localmente desde la raíz. Sigue sin ejecutarse por falta de runner.
+
+
+### BKT bulk refresh — serialización de población y locks de preguntas (2026-11-29)
+
+- `refresh_all_skill_params()` ya no calcula toda la población antes de bloquear las skills. Primero descubre el conjunto candidato, bloquea las filas `Skill` en orden estable, vuelve a leer la población y aborta si el conjunto cambió durante la operación.
+- `collect_populations()` añade `FOR UPDATE` a las preguntas activas/práctica que alimentan el prior. Así la fotografía de tipo, opciones y discriminación no cambia mientras se calcula y persiste el prior.
+- Los refresh individuales y la promoción de calibración mantienen el mismo orden de lock (Skill padre antes de fila `skill_bkt_params`), reduciendo la posibilidad de sobrescrituras o deadlocks entre refresh/promoción.
+- Test añadido para verificar que el collector usa row locks; no ejecutado.
