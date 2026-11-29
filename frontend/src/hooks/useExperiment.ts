@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_BASE_URL } from '../services/api'
+import { API_BASE_URL, fetchJsonWithTimeout } from '../services/api'
 
 interface ExperimentFlags {
   [experimentName: string]: 'A' | 'B'
@@ -10,23 +10,28 @@ export function useExperimentFlags() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const controller = new AbortController();
     const fetchFlags = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/experiments/flags`, {
-          credentials: 'include',
-        })
-        if (response.ok) {
-          const data = await response.json()
-          setFlags(data.flags || {})
+        const { response, data } = await fetchJsonWithTimeout<{ flags?: ExperimentFlags }>(
+          `${API_BASE_URL}/experiments/flags`,
+          { credentials: 'include', signal: controller.signal },
+          8_000,
+        );
+        if (!controller.signal.aborted && response.ok) {
+          setFlags(data?.flags || {});
         }
       } catch (error) {
-        console.error('Failed to fetch experiment flags:', error)
+        if (!controller.signal.aborted) {
+          console.error('Failed to fetch experiment flags:', error);
+        }
       } finally {
-        setLoading(false)
+        if (!controller.signal.aborted) setLoading(false);
       }
-    }
+    };
 
-    fetchFlags()
+    void fetchFlags();
+    return () => controller.abort();
   }, [])
 
   return { flags, loading }
