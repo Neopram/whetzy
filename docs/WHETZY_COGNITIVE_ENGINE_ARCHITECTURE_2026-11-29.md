@@ -558,3 +558,26 @@ Se realizó un cambio acotado y compatible:
 - Se añadieron tests unitarios para el override válido, los límites inválidos y la función offline con parámetros explícitos.
 
 **Límite:** no se modificó el evaluador histórico para fingir exactitud; no se añadieron columnas, eventos ni migraciones; no se cambió la ruta de respuesta en producción. Los tests están escritos, pero no ejecutados: el último CI devuelve jobs sin steps y no hay entorno local con acceso al repo/dependencias. Estado de esta corrección: IMPLEMENTACIÓN EN RAMA / VALIDACIÓN PENDIENTE.
+
+
+## 29. C0 — precisión del camino BKT de producción (2026-11-29)
+
+La inspección de `backend/app/main.py`, `backend/app/services/quiz.py`, `backend/app/services/engine/bkt_params.py`, `backend/app/models/bkt.py` y `backend/app/models/session.py` corrige una formulación demasiado amplia de auditorías previas: **la parametrización BKT por skill sí está conectada a producción en esta rama**.
+
+### Hechos confirmados en código
+
+1. `main.py` programa `_load_bkt_parameters()` como tarea de startup y llama a `load_registry()` para cargar `SkillBKTParams` en el `BKTModel` compartido.
+2. `submit_answer()` y `apply_evidence()` llaman a `ensure_params()` antes de actualizar BKT. Si la skill no está en el registro del proceso, se carga de la fila persistida o se deriva y persiste bajo demanda.
+3. `source="prior"` deriva `p_g` y `p_s` de la población de preguntas. `p_l0` y `p_t` permanecen en defaults porque el contenido no permite estimar parámetros del alumno.
+4. Para true/false y opción múltiple, `quiz.guess_rate()` pasa un `p_guess` por ítem (0,5 o 1/n), que prevalece sobre el `p_g` de la skill. En respuestas libres devuelve `None` y se usa el `p_g` de skill.
+5. `Response` conserva `p_known_before/after`, Elo antes/después, `expected_p`, `selection_policy`, `fsrs_r_before`, `question_version` y `declared_unknown`; no conserva snapshot de los seis parámetros BKT ni el `p_guess` efectivo. Por ello la evaluación histórica de `responses` no puede reconstruir exactamente cada predicción, aunque el motor productivo sí use parámetros por skill.
+6. `source="calibrated"` está contemplado por el modelo y protegido frente a sobrescritura por los refreshers. En los callsites revisados no se ha demostrado una ruta completa que calibre con respuestas reales y promueva de forma reproducible esos valores a producción. No afirmar calibración empírica activa sin localizar y validar ese pipeline.
+
+### Consecuencias para C0
+
+- Retirar como diagnóstico vigente la afirmación de que todas las skills usan siempre los cuatro defaults o que `set_params()` nunca se llama: era una descripción histórica del gap G1, ya resuelto en la rama.
+- Mantener abierto el problema de replay/calibración offline: los snapshots de respuesta no identifican el conjunto exacto de parámetros ni la probabilidad de guessing efectiva.
+- El siguiente contrato debe distinguir `skill_parameter_source`, versión/hash del conjunto de parámetros y `p_guess_effective`; no debe confundir `expected_p` de Elo con predicción BKT.
+- Antes de migrar, rastrear todos los caminos que llaman a `_apply_engines`/`apply_evidence`, la carga de registry en workers múltiples, y el pipeline real de promoción `calibrated`; definir consistencia ante actualización de parámetros durante la vida de un worker.
+
+**Estado:** auditoría estática parcial completada; no hay ejecución runtime ni prueba de equivalencia de predicciones. No se cambia fórmula, parámetro, tabla, migración ni comportamiento de producción. C0 sigue abierto.
