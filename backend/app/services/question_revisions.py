@@ -13,11 +13,12 @@ from typing import Any
 REVISION_FIELDS: dict[str, tuple[str, ...]] = {
     "presentation": (
         "type", "question_es", "question_en", "options_es", "options_en",
-        "code_es", "code_en", "explanation_es", "explanation_en",
+        "code_es", "code_en", "interactive", "explanation_es", "explanation_en",
     ),
     "grader": (
-        "type", "correct_index", "correct_answer_es", "correct_answer_en",
-        "interactive",
+        "type", "question_es", "question_en", "options_es", "options_en",
+        "code_es", "code_en", "correct_index", "correct_answer_es",
+        "correct_answer_en", "interactive",
     ),
     "model": (
         "skill_id", "difficulty_tier", "difficulty", "discrimination",
@@ -39,8 +40,10 @@ def revision_views(question: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "difficulty_tier": "medium",
         "expected_time_ms": 15000,
         "pool": "practica",
-        "is_active": True,
     }
+    # is_active is intentionally not defaulted: content_loader currently does
+    # not synchronize it from source JSON, so absence means "not represented"
+    # rather than "active". A later DB-aware revision builder must supply it.
     normalized = {**defaults, **question}
     return {
         dimension: {field: normalized.get(field) for field in fields}
