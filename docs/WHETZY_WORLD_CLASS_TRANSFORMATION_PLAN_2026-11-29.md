@@ -1585,3 +1585,34 @@ PR #489 abierta, draft, no fusionada, mergeable=true. Head branch feat/whetzy-cl
 
 WCE es una línea técnica transversal, no un programa independiente que duplique trabajo. Su implementación queda subordinada a las dependencias de las series existentes: 55.7/55.11 (semántica y versionado), 55.12 (competencias), 55.13 (calidad psicométrica), 55.14 (Evidence Profile), 55.15 (aprendizaje/tutor y causalidad), además de 14.10, 32.2, 32.5, 32.6 y 51.4. Las fases C0–C10 se mapean en WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §23. El ledger conserva la autoridad; no se crean IDs ni se alteran estados con este plan.
 
+
+
+## Ampliación integral del alcance: catálogo D01–D15 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza quince dominios transversales y sus criterios de aceptación. No añade oleadas a las doce ya definidas ni supone que cada capacidad esté ausente. Su función es impedir puntos ciegos y hacer que cada área reciba auditoría, decisión y evidencia.
+
+### Dominios incorporados
+
+1. Cognitive Digital Twin / Knowledge Intelligence.
+2. Autonomous Curriculum Intelligence.
+3. Professional Engineering Simulator.
+4. Real-World Scenario Engine.
+5. Evidence & Competency Passport.
+6. Scientific Learning Intelligence.
+7. Social Learning & Community Intelligence.
+8. Career & Workforce Intelligence.
+9. AI Governance & Model Intelligence.
+10. Global Platform & Interoperability.
+11. Business Intelligence & Unit Economics.
+12. Reliability & Resilience Engineering.
+13. Trust, Integrity & Anti-Abuse.
+14. Universal Learning Accessibility.
+15. Product Intelligence & Continuous Discovery.
+
+### Condición de integración
+
+Cada dominio debe clasificarse tras inspección como existente, parcial, ausente, bloqueado, diferido o no aplicable. Una página o una especificación no prueba un flujo terminado; un test escrito no prueba ejecución; un run de CI sin runner/steps no prueba PASS. Los criterios de aceptación detallados están en el catálogo, que además define evidencias para seguridad, pedagogía, accesibilidad, calibración, release y claims de superioridad.
+
+La integración se distribuye así: oleada 1 (D10–D12, D15); oleada 2 (D09, D12, D13); oleada 3 (D01, D05, D06); oleada 4 (D02, D04, D06); oleada 5 (D01, D05, D08); oleada 6 (D07, D10, D14, D15); oleada 7 (D03, D04, D14); oleada 8 (D07, D13, D15); oleada 9 (D01, D06, D09); oleada 10 (D08, D09, D11, D13, D15); oleada 11 (D05, D08, D10, D13, D14, D15); oleada 12 (gates de los quince dominios).
+
+**No se declara completitud por documentación.** Se requiere reconciliación dominio por dominio con código, ledger, contratos, privacidad, licencias, pruebas ejecutadas y aceptación. Se preservan las restricciones de no merge/no deploy hasta cerrar gates y revisión del Owner.
