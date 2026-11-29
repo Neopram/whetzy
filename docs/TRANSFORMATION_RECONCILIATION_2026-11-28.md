@@ -1374,7 +1374,7 @@ Se siguió el flujo desde la entrega hasta la respuesta y se inspeccionaron mode
 - Placement: start_placement() y answer_placement() también sirven QuestionPublic desde la fila actual. El guard de ID evita inyección/replay, pero no congela grader ni IRT; _rebuild_state() sigue leyendo el pool/parámetros actuales.
 - Response: question_version es el content_version leído al responder, no un identificador de la versión entregada. La FK question_id es no-null y el modelo declara ON DELETE CASCADE; almacenar JSON en Response sin corregir la política de borrado podría seguir perdiendo el evento cuando se elimine físicamente la pregunta.
 - Export/purga: build_export() serializa todas las columnas ORM de Response y StudySession; _purge_user() elimina primero responses y después study_sessions. Es compatible en principio con futuras columnas snapshot, pero exige regresiones específicas.
-- Alembic: el árbol contiene dos puntas de migración distintas: 20261129_cert_purchase_revoked → 20261129_credit_ledger_lot_idx y 20261128_glossary_skill_id → 20261128_shared_controls. Antes de crear una migración nueva se debe comprobar el estado de heads del entorno y reconciliar la topología mediante una merge revision segura; no se ha supuesto que el árbol tenga una única cabeza.
+- Alembic: la cadena reciente observada es 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. El grafo completo y el estado deployed de alembic_version siguen sin verificarse.
 
 Decisión de seguridad: no se añadieron columnas ni se generó una migración en esta pasada. Un snapshot creado al responder sería una falsificación temporal de la revisión servida. La siguiente implementación debe capturar el payload exacto en cada endpoint de entrega, consumirlo al responder, separar los parámetros editoriales de Elo aprendido, preservar el evento ante eliminación de contenido, y tratar sesiones preexistentes sin snapshot como legacy_unverifiable. WCE §40 recoge el contrato y las pruebas obligatorias.
 
@@ -1403,3 +1403,22 @@ Se inspeccionó además `track_exam.py` y los endpoints de `exams.py`:
 - El reporte final sí se guarda en `attempt.report` y el GET de resultado lo devuelve sin recalcular. Eso protege el informe una vez enviado, pero no protege la experiencia ni el grading mientras la sesión está en curso.
 
 Conclusión ampliada: los tres tipos de examen que comparten MockExamAttempt (certification/mock, track_final y test_out) deben migrarse conjuntamente. La captura debe servir tanto a serialización como a grading y evidencia de skill; no es correcto implementar snapshots solo en mock_exam.py.
+
+### C0 — implementación parcial: snapshots de exámenes cronometrados (2026-11-30)
+
+Se implementó en la rama de revisión el primer bloque funcional de snapshots en la frontera común MockExamAttempt:
+
+- Nuevo question_snapshots JSON nullable en MockExamAttempt, con migración 20261130_exam_question_snapshots encadenada al último padre reciente inspeccionado (20261129_cert_purchase_revoked). El downgrade se niega a borrar snapshots existentes.
+- Nuevo services/timed_exam_snapshots.py: construye snapshot versionado en el momento de inicio, en el orden del sorteo. Guarda payload público exacto, clave privada de corrección, explicación/target interactivo, parámetros de evidencia, skill/domain IDs y etiquetas, peso de dominio, proveedor y versión de blueprint.
+- mock_exam.start_attempt() captura certificación mock y examen certificador pagado. track_exam._persist_attempt() captura final de track y test-out.
+- _serialise_mock_start() y _start_and_serialise() sirven desde snapshot y fallan 409 si un intento nuevo carece de captura; ya no vuelven a consultar la pregunta mutable para la respuesta inicial.
+- mock_exam.score_attempt() corrige y agrupa por dominio con los datos congelados. track_exam.score_attempt() corrige y agrupa por skill con los datos congelados.
+- El test-out pasa skill_id y parámetros capturados al motor mediante proxy separado del ORM; no escribe Elo viejo sobre la fila Question actual y no necesita que esa fila sobreviva para aplicar evidencia.
+- Los intentos históricos sin snapshot no se reconstruyen a posteriori: quedan marcados legacy_unverifiable, evidence_eligible=false; el test-out histórico no aplica evidencia nueva. Los schemas declaran valores por defecto para poder leer informes históricos.
+- Añadidas regresiones de integración para mutación de correct_index y reasignación de skill/domain después de servir, en final de track y mock certificador.
+
+Privacidad: build_export() incluye columnas mapeadas de mock_exam_attempts, por lo que incluye el JSON; _purge_user() ya elimina esa tabla. Aún faltan pruebas explícitas de exportación/purga con snapshot. El grafo completo de las 84 migraciones y alembic_version desplegado no se verificaron; la migración nueva extiende la cadena reciente observada, no demuestra que no existan otras cabezas. No se ha ejecutado Alembic contra una base real.
+
+Verificación: los tests nuevos están escritos, pero no ejecutados. El bloqueo actual de GitHub Actions continúa sin runner/steps reales. No se declara CI verde ni migración aplicada.
+
+Estado: C0 parcialmente implementado. Pendientes: prueba test-out que demuestre evidencia en la skill original tras reasignación, pruebas export/purge, validación de upgrade/downgrade, verificación total de heads/deployed, y snapshots separados para Quiz/Placement e idempotencia exacta. La política física de borrado de Question y la FK Response→Question siguen abiertas.
