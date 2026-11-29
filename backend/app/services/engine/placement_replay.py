@@ -432,7 +432,7 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
         if selection.get("module_usage") != dict(sorted(expected_module_usage.items())):
             raise PlacementReplayError(f"step {index}: CAT module usage differs from administered history")
 
-        frontier_expected = []
+        frontier_expected: list[dict[str, Any]] = []
         for prior in ordered[: min(index - 1, 15)]:
             prior_selection = prior.get("selection")
             prior_posterior = prior.get("posterior")
