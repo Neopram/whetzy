@@ -227,3 +227,12 @@ Las fases C0–C10 se ejecutarán sobre las filas existentes, no mediante IDs pa
 
 Estados al consultar el ledger el 2026-11-29: 55.11 TODO; 55.12 TODO; 55.13 PARCIAL, calibración bloqueada por H.10; 55.14 TODO; 55.15 BLOCKED por H.10; 14.10 BLOCKED por datos; 32.2 BLOCKED por H.10; 32.5 PARCIAL; 32.6 TODO; 51.4 DOING. No cambiar estados por la creación de esta arquitectura. AUTONOMOUS_STATE.md sigue siendo la única fuente de estados.
 
+
+
+## Catálogo integral de capacidades transversales — 2026-11-29
+
+Se incorpora `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` como referencia de alcance para quince dominios D01–D15: Cognitive Digital Twin; curriculum intelligence; simulador profesional; escenarios reales; Evidence Passport; investigación científica del aprendizaje; aprendizaje social; career/workforce intelligence; gobernanza de IA; interoperabilidad global; unit economics; resiliencia; antiabuso; accesibilidad; e inteligencia de producto.
+
+Este catálogo no crea una serie adicional ni altera las doce oleadas. El mapa de dominios se distribuye sobre las oleadas existentes y debe reconciliarse con las series y dependencias ya presentes. Antes de abrir tareas o migraciones, se debe identificar el módulo/código existente, el contrato, el consumidor, la prueba y la fila de ledger aplicable. Si ya está resuelto, se conserva; si está parcial, se completa; si no es viable o no aporta valor, se difiere o descarta con decisión registrada.
+
+**Prioridad de ejecución:** primero integridad de datos, baseline, seguridad, privacidad, contenido y CI ejecutable; después WCE y evidencia de competencias; luego simulación profesional y capacidades de expansión. El ledger `AUTONOMOUS_STATE.md` sigue siendo la única fuente de estados. El catálogo no cambia Free/Pro Max, precios, producción ni autoriza despliegues.
