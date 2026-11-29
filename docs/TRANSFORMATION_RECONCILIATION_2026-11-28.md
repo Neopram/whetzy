@@ -769,3 +769,25 @@ Nota de reconciliación de metadatos GitHub: una lectura resumida de PR informó
 - Comprobación estática: `learning_assistance_events` figura en el registro de tablas exportadas y en la purga; el modelo está importado por `app.models` y la migración tiene downgrade protector. No se ejecutó el runtime de esas rutas.
 - HEAD de código observado al introducir el límite temporal: `19981df31fc796e5499045a51800f58122c45f69`. Run `46261435050`: cuatro jobs con `steps=null`; ninguna suite se acredita como ejecutada. Los commits documentales posteriores no convierten esa ejecución en evidencia del HEAD más nuevo.
 - PR #489 sigue OPEN/DRAFT, sin merge. PostgreSQL/SQLite upgrade-downgrade, exportación/purga con DB real, suites completas, calibración productiva y revisión independiente continúan como gates abiertos.
+
+## 12. Auditoría administrativa correlacionada y reconciliación Alembic — 2026-11-29
+
+### Implementación incorporada en PR #489
+- AdminActionLog añade result (los eventos insertados en la misma transacción de una mutación completada se clasifican como success) y request_id.
+- RequestIDMiddleware valida X-Request-ID contra un token ASCII acotado a 64 caracteres; entradas inválidas o excesivas se sustituyen por UUID. El contexto se limpia mediante finally, también ante excepciones.
+- El modelo captura automáticamente el request ID validado, por lo que también cubre los escritores que crean AdminActionLog directamente.
+- El endpoint de lectura del registro expone resultado y correlación al Owner con 2FA.
+- Exportación: para filas donde el titular fue actor se omiten reason y data; donde fue el afectado se conserva el motivo relativo a su caso, pero se omiten payload JSON, IDs, IP y request ID. La purga de cuenta desvincula actor/afectado y limpia motivo, payload, IP y correlación.
+- El worker minimiza IP y request ID a los 90 días. El TTL de la fila de auditoría continúa sin decisión; no se inventa una retención total.
+- Migración nueva 20261130_admin_action_log_context, encadenada después de 20261130_learning_assistance_events. El downgrade se niega a descartar filas con request IDs o resultados distintos de success.
+- Se corrigió una expectativa obsoleta en test_alembic_revision_graph.py: el head fuente ya no es 20261130_bkt_parameter_provenance; la cadena pasa por 20261130_learning_assistance_events y termina en la nueva revisión de contexto administrativo.
+
+### Pruebas añadidas o ampliadas
+- Request ID válido persistido y visible en el registro admin.
+- Request ID excesivo sustituido antes de persistir.
+- Exportación por rol, resultado, omisión de texto libre/payload y no exposición de terceros.
+- Purga conserva acción/resultado/fecha y elimina todos los vínculos/contexto.
+- Retención de IP y request ID a 90 días.
+- Grafo estático y ScriptDirectory.get_current_head() reconciliados con la cadena nueva.
+
+Límite de validación: las pruebas están escritas, no ejecutadas. La migración no se ha aplicado en SQLite ni PostgreSQL. GitHub Actions sigue sin asignar runner; no se declara PASS ni cierre del gate 55.2. Los errores de acciones administrativas no generan todavía eventos de fallo independientes: el registro actual refleja mutaciones/lecturas que sí quedaron confirmadas en su transacción.
