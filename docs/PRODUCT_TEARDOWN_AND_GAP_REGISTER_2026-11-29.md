@@ -945,3 +945,7 @@ El modelo SQL observado organiza Track → Module → Skill → Question. Skill 
 
 La evidencia de proyectos tampoco se vincula hoy directamente a skills ni a rúbricas de transferencia. Estas dos capacidades son brechas reales, no funcionalidades que deban darse por implementadas.
 
+## Brecha de medición de autonomía y asistencia — 2026-11-29
+
+Response no registra pistas, ayuda solicitada, solution reveal ni vínculo con una explicación del tutor. ExplainRequest usa question_id, mode e historial, pero no session_id/response_id. El uso del tutor puede observarse de forma agregada, no atribuirse de manera autoritativa a una respuesta concreta. response_time_ms llega desde el cliente y no debe tratarse como señal fiable por sí sola. WCE necesita un contrato mínimo de eventos de asistencia/autonomía con privacidad, minimización y exportación/borrado, sin penalizar el uso pedagógico del tutor.
+

@@ -211,3 +211,7 @@ La evaluación BKT de offline_eval usa actualmente BKTModel() con defaults, sin 
 
 Placement es un CAT con probabilidad 3PL/EAP y Thompson/Fisher, pero la dificultad se deriva de Elo y la calibración JMLE disponible es offline; no hay evidencia de parámetros JMLE persistidos y activos en producción. Véase docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §19.
 
+### Límite de evidencia de autonomía — 2026-11-29
+
+El evento Response no registra ayuda/pistas ni un enlace con una explicación del tutor. El endpoint tutor recibe question_id, mode e historial, pero no session_id/response_id. Por tanto, el sistema actual no puede afirmar que una respuesta fue autónoma solo porque fue correcta o porque no aparece un uso del tutor asociado. Este límite queda recogido en WCE §22.
+

@@ -370,3 +370,23 @@ Regla obligatoria para cualquier entidad WCE nueva:
 
 No se inspeccionó en esta pasada cada proveedor externo ni la totalidad de la política legal; la conclusión se limita a estos servicios de exportación/purga.
 
+## 22. C0 — observabilidad de ayudas y autonomía
+
+La inspección de QuizAnswerRequest, Response, frontend api y tutor endpoint confirma:
+- QuizAnswerRequest registra declared_unknown, selected_index, response_time_ms y evidencia de ejecución/widget; no declara hint_count, help_level, solution_revealed ni tutor_interaction_id.
+- Response persiste declared_unknown y response_time_ms, pero el tiempo viene en la petición del cliente y no debe tratarse como señal inviolable.
+- ExplainRequest del tutor recibe question_id, mode y conversation_history; no recibe session_id ni response_id.
+- El endpoint tutor sí tiene límites/registro de uso, pero los artefactos inspeccionados no permiten asociar de forma autoritativa cada explicación a la respuesta posterior de esa misma sesión/pregunta.
+
+Conclusión: hoy se puede distinguir una declaración explícita “no lo sé” de una respuesta incorrecta y se puede observar uso agregado del tutor; no se puede medir de forma fiable la autonomía de una respuesta individual después de recibir ayuda.
+
+Diseño futuro:
+1. Introducir un contexto de aprendizaje efímero/identificador de sesión para enlazar pregunta, tutor, pista, ejemplo y respuesta sin guardar conversaciones completas innecesarias.
+2. Registrar eventos mínimos: tipo de ayuda, timestamp, question/session, nivel de ayuda y si la respuesta ocurrió después; no persistir contenido privado del chat salvo necesidad justificada.
+3. Separar “asistencia disponible”, “asistencia solicitada”, “asistencia consumida” y “respuesta autónoma”.
+4. No penalizar a quien usa el tutor para aprender; usar la señal para interpretar la evidencia y recomendar práctica independiente posterior.
+5. Tratar response_time_ms como dato informativo no autoritativo hasta verificar su origen y límites.
+6. Incluir la asociación de tutor y ayuda en exportación, borrado, retención y privacidad.
+
+C0 no autoriza crear eventos ni vincular historial de tutor con respuestas todavía.
+

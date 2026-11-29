@@ -207,3 +207,7 @@ No se crea un ID nuevo del ledger en este addendum. Reconciliar con las series 3
 
 Antes de crear cualquier tabla/evento cognitivo, integrar su clasificación en exportación RGPD y purga de cuenta. Las nuevas tablas deben aparecer explícitamente en EXPORTED/EXCLUDED de data_export.py y en _OWNED_TABLES/_HANDLED_IN_PURGE/_DETACHED_TABLES/_KEPT_TABLES de account_deletion.py, con tests de cobertura y aislamiento por usuario. Retención y borrado forman parte del contrato de datos, no son trabajo de limpieza posterior.
 
+## Requisito WCE — señales de autonomía y asistencia
+
+Antes de estimar autonomía/transferencia, diseñar eventos mínimos que enlacen pregunta/sesión, tutor/pistas y respuesta. El endpoint de tutor actual no recibe session_id/response_id y Response no almacena help_level/hint_count/solution_revealed; el tiempo de respuesta es client-reported. No inferir independencia a partir de ausencia de una fila de tutor ni castigar al alumno por solicitar ayuda. La instrumentación debe incluir privacidad, exportación, borrado, retención y tests de aislamiento.
+
