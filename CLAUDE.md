@@ -100,3 +100,8 @@ ejecutable o no pasó. Documentación en español; contenido y UI en ES y EN nat
 El schema de `tracks.json` es `name_es/name_en/order/color/icon` (nunca `title_*`):
 el loader hace `data["name_es"]` y revienta con otra forma.
 
+
+
+## Product capability catalog guardrail (2026-11-29)
+
+Before expanding Whetzy scope, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Treat D01–D15 as audit domains, not as proof that features are missing. Reconcile against code, existing tasks, contracts, tests and `docs/AUTONOMOUS_STATE.md`; do not create duplicate ledger IDs or new infrastructure without an ADR. Never mark a capability complete from documentation alone. Preserve the branch/PR workflow and do not merge/deploy before executable validation and release approval.
