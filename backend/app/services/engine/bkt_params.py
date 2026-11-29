@@ -166,23 +166,34 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             and isinstance(preserved, dict)
             and isinstance(validation, dict)
             and provenance.get("method") == "bkt-user-holdout-grid-v1"
-            and isinstance(sample_size, int) and sample_size >= 200
-            and isinstance(user_count, int) and user_count >= 30
+            and isinstance(sample_size, int) and not isinstance(sample_size, bool) and sample_size >= 200
+            and isinstance(user_count, int) and not isinstance(user_count, bool) and user_count >= 30
             and isinstance(provenance.get("train_user_count"), int)
+            and not isinstance(provenance.get("train_user_count"), bool)
             and provenance["train_user_count"] >= 25
             and isinstance(provenance.get("validation_user_count"), int)
+            and not isinstance(provenance.get("validation_user_count"), bool)
             and provenance["validation_user_count"] >= 5
             and provenance["train_user_count"] + provenance["validation_user_count"] == user_count
             and _is_finite_parameter(validation.get("improvement_per_response"))
             and float(validation["improvement_per_response"]) >= 0.005
             and isinstance(validation.get("response_count"), int)
             and not isinstance(validation.get("response_count"), bool)
-            and validation["response_count"] >= 15
+            and 15 <= validation["response_count"] <= sample_size
             and _is_finite_parameter(validation.get("baseline_log_likelihood"))
             and _is_finite_parameter(validation.get("fitted_log_likelihood"))
+            and math.isclose(
+                float(validation["improvement_per_response"]),
+                (
+                    float(validation["fitted_log_likelihood"])
+                    - float(validation["baseline_log_likelihood"])
+                ) / validation["response_count"],
+                rel_tol=1e-9,
+                abs_tol=1e-12,
+            )
             and isinstance(provenance.get("sequence_count"), int)
             and not isinstance(provenance.get("sequence_count"), bool)
-            and provenance["sequence_count"] >= user_count
+            and provenance["sequence_count"] == user_count
             and sample_size >= user_count * 3
             and sample_size == row.calibration_sample_size
             and user_count == row.calibration_user_count
