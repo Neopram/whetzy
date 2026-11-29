@@ -531,7 +531,7 @@ async def answer_placement(
     history_pool = await _session_history_pool(db, track_id, session.id)
     available_pool = await _track_pool(db, track_id)
     replay_meta = (snapshot.get("placement") or {}).get("replay") or {}
-    if replay_meta.get("version") != PLACEMENT_REPLAY_VERSION or replay_meta.get("config") != PLACEMENT_ENGINE_CONFIG:
+    if replay_meta.get("version") != PLACEMENT_REPLAY_VERSION or not isinstance(replay_meta.get("config"), dict):
         raise HTTPException(
             status.HTTP_409_CONFLICT,
             "placement replay version/config is unsupported; start a new placement session",
