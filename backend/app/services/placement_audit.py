@@ -144,6 +144,8 @@ async def replay_placement_session(
             return _unreplayable("response selection ordinal is missing or out of order", str(response.id))
         if response.question_id != selection.get("selected_item_id"):
             return _unreplayable("CAT-selected question differs from persisted response", str(response.id))
+        if posterior.get("correct") is not response.correct:
+            return _unreplayable("EAP outcome differs from persisted response grade", str(response.id))
         events.append({"selection": selection, "posterior": posterior})
 
     if events:
@@ -187,7 +189,7 @@ async def replay_placement_session(
                 "answered_replay": answered_replay,
             }
 
-    complete = session.current_question_id is None
+    complete = session.current_question_id is None and session.ended_at is not None
     return {
         "replay_status": "verified" if complete else "partial_verified",
         "session_id": str(session_id),
