@@ -24,6 +24,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import create_access_token, get_password_hash
 from app.models.content import Module, Question, Skill, Track
+from app.models.duel import Duel
 from app.models.lesson_completion import LessonCompletion
 from app.models.user import User
 
@@ -436,6 +437,7 @@ async def test_answer_success_increments_count(
     client: AsyncClient,
     auth_headers: dict,
     duel_seed: dict,
+    db_session: AsyncSession,
 ) -> None:
     challenge = await client.post(
         f"{BASE}/challenge",
@@ -457,6 +459,12 @@ async def test_answer_success_increments_count(
     assert data["answers_so_far"] == 1
     assert data["completed"] is False
     assert data["opponent_completed"] is False
+    stored = await db_session.get(Duel, uuid.UUID(duel_id))
+    assert stored is not None
+    transition = stored.challenger_answers[0]["engine_transition_snapshot"]
+    assert transition["source"] == "duel"
+    assert transition["snapshot_version"] == 1
+    assert "parameter_metadata" in transition["bkt"]
 
 
 async def test_answer_wrong_question_id(
