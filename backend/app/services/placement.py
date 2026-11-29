@@ -31,6 +31,7 @@ from app.schemas.placement import (
     PlacementStartResponse,
 )
 from app.services.engine import IRTItem, PlacementEngine, PlacementState
+from app.services.timed_exam_snapshots import build_question_snapshot
 
 ELO_TO_LOGIT_SCALE = 400.0 / 2.302585093  # 400 / ln(10), matches Elo<->IRT equivalence
 
@@ -187,6 +188,42 @@ async def _questions_by_id(db: AsyncSession, question_ids: list[str]) -> dict[st
     return {q.id: q for q in result.scalars().all()}
 
 
+async def _session_history_pool(
+    db: AsyncSession, track_id: str, session_id: uuid.UUID
+) -> list[PoolItem]:
+    """Current historical pool with delivered items replaced by their frozen CAT parameters."""
+    by_id = {
+        item.item.item_id: item
+        for item in await _track_pool(db, track_id, include_historical=True)
+    }
+    responses = (
+        await db.scalars(
+            select(Response).where(Response.session_id == session_id).order_by(Response.created_at)
+        )
+    ).all()
+    for response in responses:
+        snapshot = response.question_snapshot
+        if not snapshot or snapshot.get("snapshot_version") != 1:
+            continue
+        evidence = snapshot["evidence"]
+        placement = snapshot.get("placement") or {}
+        if not evidence.get("module_id") or not placement.get("band"):
+            continue
+        frozen_item = IRTItem(
+            item_id=response.question_id,
+            difficulty=_elo_to_irt_difficulty(evidence["elo_rating"]),
+            discrimination=evidence["discrimination"],
+            guessing=evidence["guessing"],
+            skill_ids=[evidence["skill_id"]],
+        )
+        by_id[response.question_id] = PoolItem(
+            item=frozen_item,
+            band=placement["band"],
+            module_id=evidence["module_id"],
+        )
+    return list(by_id.values())
+
+
 async def _rebuild_state(
     db: AsyncSession, engine: PlacementEngine, session_id: uuid.UUID
 ) -> PlacementState:
@@ -278,7 +315,19 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
         if q:
             question_public = QuestionPublic.model_validate(q)
 
+    first_pool_item = next(
+        (p for p in pool if first_item is not None and p.item.item_id == first_item.item_id),
+        None,
+    )
     session.current_question_id = question_public.id if question_public else None
+    session.current_question_snapshot = (
+        await build_question_snapshot(db, question_public.id) if question_public else None
+    )
+    if session.current_question_snapshot is not None and first_pool_item is not None:
+        session.current_question_snapshot["placement"] = {
+            "band": first_pool_item.band,
+            "module_id": first_pool_item.module_id,
+        }
     await db.commit()
 
     return PlacementStartResponse(
@@ -415,6 +464,16 @@ async def answer_placement(
             "question_id is not the one this placement session served (or it was already answered)",
         )
 
+    snapshot = session.current_question_snapshot
+    if (
+        not snapshot
+        or snapshot.get("snapshot_version") != 1
+        or snapshot.get("id") != question_id
+    ):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "this legacy placement session has no verifiable delivery snapshot; start a new test",
+        )
     question_result = await db.execute(select(Question).where(Question.id == question_id))
     question = question_result.scalar_one_or_none()
     if question is None:
@@ -429,7 +488,7 @@ async def answer_placement(
         )
         track_id = module_result.scalar_one()
 
-    correct = selected_index is not None and selected_index == question.correct_index
+    correct = selected_index is not None and selected_index == snapshot["grader"].get("correct_index")
 
     db.add(
         Response(
@@ -438,14 +497,15 @@ async def answer_placement(
             correct=correct,
             grade=4 if correct else 1,
             response_time_ms=response_time_ms,
-            question_version=question.content_version,
+            question_version=snapshot["evidence"]["content_version"],
+            question_snapshot=snapshot,
         )
     )
     await db.flush()
 
     # Rebuild from every item that may have appeared historically, while only
     # selecting the next item from the currently eligible active practice pool.
-    history_pool = await _track_pool(db, track_id, include_historical=True)
+    history_pool = await _session_history_pool(db, track_id, session.id)
     available_pool = await _track_pool(db, track_id)
     engine = PlacementEngine(items=[p.item for p in history_pool])
     state = await _rebuild_state(db, engine, session.id)
@@ -455,12 +515,21 @@ async def answer_placement(
     )
     finished = next_item is None
     next_question_public = None
+    next_question_snapshot = None
     if next_item is not None:
         q = (await _questions_by_id(db, [next_item.item_id])).get(next_item.item_id)
         if q:
             next_question_public = QuestionPublic.model_validate(q)
+            next_question_snapshot = await build_question_snapshot(db, q.id)
+            selected_pool_item = next((p for p in available_pool if p.item.item_id == q.id), None)
+            if selected_pool_item is not None:
+                next_question_snapshot["placement"] = {
+                    "band": selected_pool_item.band,
+                    "module_id": selected_pool_item.module_id,
+                }
 
     session.current_question_id = next_question_public.id if next_question_public else None
+    session.current_question_snapshot = next_question_snapshot
     session.questions_answered = len(state.responses)
     session.correct_count = sum(1 for _, c in state.responses if c)
     if finished and session.ended_at is None:
@@ -495,7 +564,7 @@ async def get_placement_result(
     if track_id is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
 
-    pool = await _track_pool(db, track_id, include_historical=True)
+    pool = await _session_history_pool(db, track_id, session.id)
     engine = PlacementEngine(items=[p.item for p in pool])
     state = await _rebuild_state(db, engine, session.id)
     result = engine.get_placement_result(state)
