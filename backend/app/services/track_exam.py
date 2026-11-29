@@ -47,6 +47,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.content import Module, Question, Skill, Track
 from app.models.exam import Certificate, MockExamAttempt
 from app.models.user import User
+from app.services.timed_exam_snapshots import build_attempt_snapshot, snapshot_by_id
 
 # One question per skill, bounded at both ends. The floor keeps a small module's
 # test-out from being decided by four questions; the ceiling keeps track01's 52
@@ -333,6 +334,7 @@ async def _persist_attempt(
 ) -> MockExamAttempt:
     duration = duration_minutes_for(len(question_ids))
     now = datetime.now(UTC)
+    question_snapshots = await build_attempt_snapshot(db, track_id, question_ids)
     attempt = MockExamAttempt(
         id=uuid.uuid4(),
         user_id=user.id,
@@ -340,6 +342,7 @@ async def _persist_attempt(
         module_id=module_id,
         kind=kind,
         question_ids=question_ids,
+        question_snapshots=question_snapshots,
         duration_minutes=duration,
         pass_pct=pass_pct,
         started_at=now,
@@ -365,29 +368,47 @@ async def score_attempt(
     a learner is per skill, which is also the unit the engine reasons in.
     """
     moment = now or datetime.now(UTC)
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    by_id = {q.id: q for q in questions}
-
-    skill_ids = sorted({q.skill_id for q in questions})
-    skills = (await db.scalars(select(Skill).where(Skill.id.in_(skill_ids)))).all()
-    skill_by_id = {s.id: s for s in skills}
-
+    frozen = snapshot_by_id(attempt.question_snapshots)
+    legacy_unverifiable = frozen is None
+    if frozen is None:
+        questions = (
+            await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
+        ).all()
+        by_id = {q.id: q for q in questions}
+        skill_ids = sorted({q.skill_id for q in questions})
+        skills = (await db.scalars(select(Skill).where(Skill.id.in_(skill_ids)))).all()
+        skill_by_id = {s.id: s for s in skills}
+        skill_rows = {
+            s.id: {"id": s.id, "name_es": s.name_es, "name_en": s.name_en}
+            for s in skills
+        }
+    else:
+        by_id = frozen
+        skill_rows = {
+            str(item["evidence"]["skill_id"]): item.get("skill")
+            for item in frozen.values() if item.get("skill")
+        }
+    skill_ids = sorted(skill_rows)
     tally: dict[str, list[int]] = {skill_id: [0, 0] for skill_id in skill_ids}
     correct_total = 0
     answered = 0
     for question_id in attempt.question_ids:
-        question = by_id.get(question_id)
-        if question is None:
+        item = by_id.get(question_id)
+        if item is None:
             continue
+        if legacy_unverifiable:
+            correct_index = item.correct_index
+            skill_id = item.skill_id
+        else:
+            correct_index = item["grader"]["correct_index"]
+            skill_id = str(item["evidence"]["skill_id"])
         chosen = answers.get(question_id)
         if chosen is not None:
             answered += 1
-        is_correct = chosen is not None and chosen == question.correct_index
+        is_correct = chosen is not None and chosen == correct_index
         correct_total += int(is_correct)
-        tally[question.skill_id][0] += int(is_correct)
-        tally[question.skill_id][1] += 1
+        tally[skill_id][0] += int(is_correct)
+        tally[skill_id][1] += 1
 
     total = len(attempt.question_ids)
     raw_pct = round(100 * correct_total / total, 1) if total else 0.0
@@ -402,12 +423,12 @@ async def score_attempt(
     per_skill = []
     for skill_id in skill_ids:
         got, asked = tally[skill_id]
-        skill = skill_by_id.get(skill_id)
+        skill = skill_rows.get(skill_id)
         per_skill.append(
             {
                 "skill_id": skill_id,
-                "name_es": skill.name_es if skill else skill_id,
-                "name_en": skill.name_en if skill else skill_id,
+                "name_es": skill["name_es"] if skill else skill_id,
+                "name_en": skill["name_en"] if skill else skill_id,
                 "correct": got,
                 "total": asked,
                 "pct": round(100 * got / asked, 1) if asked else None,
@@ -416,6 +437,8 @@ async def score_attempt(
 
     return {
         "track_id": attempt.track_id,
+        "snapshot_status": "legacy_unverifiable" if legacy_unverifiable else "frozen_v1",
+        "evidence_eligible": not legacy_unverifiable,
         "module_id": attempt.module_id,
         "kind": attempt.kind,
         "questions": total,
