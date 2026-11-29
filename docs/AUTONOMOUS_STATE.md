@@ -714,3 +714,11 @@ Esto es protección de carrera puntual, no lease recovery de crashes. El test de
 PR #489 sigue OPEN / DRAFT / unmerged / mergeable. HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830`; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1.185 commits ahead, 0 behind; 382 archivos (+31.094/−2.797). CI run 46272384695: los cuatro jobs terminan en failure con steps=null; ninguna prueba se acredita como ejecutada.
 
 La oleada añade deadlines a rutas HTTP directas, estados de resultado incierto, baja Push segura y tests de regresión; también corrige fail-closed de jobs legacy y su ruta de cancelación/claim. Código en rama; tests escritos/no ejecutados. No inferir aceptación, seguridad completa, WCAG, SLO, migraciones PostgreSQL, staging ni producción.
+
+### Snapshot de cierre de esta oleada — PR #489 / HEAD `294d33aa1f7b09dc9eec1709aac18c01e5466805` (2026-11-29)
+
+PR #489 OPEN / DRAFT / unmerged / mergeable. Rama feat/whetzy-clean-transform-2026-11-28; base ea3e11b59f472bb0e8842dd56ab1f740af5a4855; 1.190 commits ahead, 0 behind; 382 archivos (+31.164/−2.797).
+
+Run 46272537127: backend/frontend/Android/E2E failure con steps=null; ninguna suite se acredita ejecutada. Sin cambios en master ni producción, sin migraciones productivas.
+
+La oleada añade protocolos de aceptación no destructivos, invariantes, gates UX, deuda priorizada, deadlines en rutas HTTP, estado incierto para POST, baja Push segura, y worker fail-closed con cancelación/claim release. Los tests están escritos, no ejecutados. Serie 55 sigue 0/17 DONE; no hay porcentaje global.
