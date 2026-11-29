@@ -207,9 +207,14 @@ async def collect_practice_sequences(
     """Build only contiguous, first-attempt practice sequences from frozen events."""
     rows = (
         await db.execute(
-            select(Response, StudySession.user_id)
+            select(
+                Response,
+                StudySession.user_id,
+                StudySession.assistance_audit_version,
+            )
             .join(StudySession, StudySession.id == Response.session_id)
             .where(
+                StudySession.assistance_audit_version == 1,
                 Response.engine_transition_snapshot.is_not(None),
                 Response.engine_transition_snapshot["source"].as_string() == "practice",
                 Response.engine_transition_snapshot["question"]["skill_id"].as_string() == skill_id,
@@ -220,7 +225,9 @@ async def collect_practice_sequences(
 
     by_user: dict[str, list[dict[str, Any]]] = {}
     digest_rows: list[dict[str, Any]] = []
-    for response, user_id in rows:
+    for response, user_id, assistance_audit_version in rows:
+        if assistance_audit_version != 1:
+            continue
         event = response.engine_transition_snapshot
         if not isinstance(event, dict) or event.get("source") != "practice":
             continue
@@ -276,8 +283,10 @@ async def collect_practice_sequences(
                 parameter_status != "verified"
                 or parameter_version != CALIBRATION_VERSION
                 or not isinstance(parameter_metadata.get("calibration_sample_size"), int)
+                or isinstance(parameter_metadata.get("calibration_sample_size"), bool)
                 or parameter_metadata["calibration_sample_size"] <= 0
                 or not isinstance(parameter_metadata.get("calibration_user_count"), int)
+                or isinstance(parameter_metadata.get("calibration_user_count"), bool)
                 or parameter_metadata["calibration_user_count"] <= 0
                 or not isinstance(parameter_metadata.get("calibrated_at"), str)
             ):
