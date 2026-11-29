@@ -57,6 +57,7 @@ Frontend: React + Capacitor.
 | Qué servicios externos toca una sesión y qué hace sin preguntar | **`CONECTORES.md`** |
 | Capacidad, Cloudflare, cadena de suministro, A/B, diseño | `capacity.md`, `cloudflare-config.md`, `supply-chain.md`, `ab-framework.md`, `design/` |
 | Qué tan a la altura está cada track frente a su referencia (forma ADR-54, ejecutables, lecciones, glosario) | `auditoria-tracks/2026-10-22/resumen.md` (lo genera `scripts/audit_tracks.py`); piloto de referencias y defectos verificados: `auditoria-tracks/2026-10-22/piloto.md` |
+| Profundidad estructural de las lecciones bilingües por skill (palabras, párrafos, fuentes, ejemplos, paridad y densidad de preguntas) | `scripts/audit_lesson_depth.py` — diagnóstico estructural de solo lectura; no aprueba la calidad editorial ni pedagógica |
 
 **Legal y tiendas**
 
@@ -96,6 +97,7 @@ python scripts/ledger.py check                # el ledger sigue siendo legible p
 python scripts/catalog_coverage.py            # lo que falta para el plan ADR-54 (32 × 10 por track, práctica y simulacro de certificación)
 python scripts/audit_catalog_skill_coverage.py --json  # cobertura estructural por skill, incluido el mapping opcional de glosario
 python scripts/audit_catalog_skill_coverage.py --check # integridad referencial y paridad bilingüe
+python scripts/audit_lesson_depth.py --markdown # inventario de profundidad estructural, sin aprobación editorial
 cd backend && python -m pytest tests/content  # lecciones, ejecutables, sql_exec, tildes, blueprints
 cd backend && python -m pytest -q             # suite completa
 cd frontend && npx tsc -b --force && npx vitest run && npm run build
