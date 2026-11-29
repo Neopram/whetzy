@@ -965,3 +965,11 @@ Las pruebas siguen pendientes de ejecución.
 ### Ajuste de precisión — misiones de repaso
 
 Se retiraron los umbrales de 3 y 5 repasos de los templates iniciales. La señal disponible cuenta skills con FSRS vencido, no la cantidad real de preguntas elegibles en la cola. Mientras no se calcule esa cola con el mismo alcance, exclusiones y gates del selector de quiz, se ofrece una misión de un repaso confirmado. Así no se promete una carga de trabajo que el motor no ha medido.
+
+
+### Oleada 1 — Status: alcance de health check explícito
+
+- La página ahora se titula “Estado de API y base de datos”, y el estado verde expresa solo esos dos componentes.
+- Se añadió una nota ES/EN que declara qué comprueba `/health/ready` (respuesta de API y consulta básica a DB) y qué no comprueba (tutor IA, pagos, correo, workers, notificaciones ni runtime del navegador).
+- Los estados 503 y sin respuesta se describen con alcance específico, evitando el claim general “todos los sistemas operativos”.
+- Los tests del helper ya cubren 200, 503 y ausencia de respuesta; no se han ejecutado.
