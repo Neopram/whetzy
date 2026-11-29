@@ -66,6 +66,7 @@ def _valid_bkt_snapshot(*, correct: bool = True) -> dict:
         "snapshot_version": 1,
         "source": "practice",
         "declared_unknown": False,
+        "calibration_eligible": True,
         "outcome": {"correct": correct},
         "question": {"skill_id": "skill-1"},
         "bkt": {
@@ -87,7 +88,7 @@ def test_exact_bkt_snapshot_uses_frozen_params_and_item_guess_override() -> None
     assert pair[1] is True
 
 
-@pytest.mark.parametrize("mutation", ["missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess", "legacy"])
+@pytest.mark.parametrize("mutation", ["missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess", "legacy", "assisted", "non_practice"])
 def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation: str) -> None:
     snapshot = _valid_bkt_snapshot()
     response_correct = True
@@ -102,4 +103,8 @@ def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation
         snapshot["bkt"]["p_guess_override"] = float("nan")
     elif mutation == "legacy":
         snapshot.pop("snapshot_version")
+    elif mutation == "assisted":
+        snapshot["calibration_eligible"] = False
+    elif mutation == "non_practice":
+        snapshot["source"] = "duel"
     assert _bkt_pair_from_snapshot(snapshot, response_correct, response_state) is None
