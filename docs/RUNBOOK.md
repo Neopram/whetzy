@@ -638,3 +638,8 @@ What was done to fix it. Link to the PR/commit.
 |------|----------|-------|----------|------------|
 | 2026-09-18 | SEV-1 | Backend 502 for 2h30m (22.0) | 2h 30m | Recovery: redeployed with correct Alembic head |
 | 2026-09-24 | SEV-1 | Login broken in production (30.0) | ~4h | Root cause: Cloudflare Pages dashboard variable overrode .env.production API URL |
+
+
+## D12 — Resilience and capability operations — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza D12. Para cada nuevo dominio que afecte producción, actualizar runbook, owner operativo, alertas, SLO/SLI, límites de coste, backup/restore, RPO/RTO y rollback. Un backup no está verificado hasta restaurarlo; una alerta sin acción y responsable no es un control operativo. No se crean servicios adicionales sin ADR y coste justificado.
