@@ -141,9 +141,12 @@ async def replay_placement_session(
             return _unreplayable("response is missing CAT selection or EAP posterior", str(response.id))
         if question_snapshot.get("id") != response.question_id:
             return _unreplayable("frozen question identity differs from persisted response", str(response.id))
+        candidate_pool = selection.get("available")
+        if not isinstance(candidate_pool, list):
+            return _unreplayable("CAT candidate pool is missing", str(response.id))
         selected_pool_item = next(
             (
-                item for item in selection.get("available", [])
+                item for item in candidate_pool
                 if isinstance(item, dict) and item.get("item_id") == response.question_id
             ),
             None,
@@ -192,9 +195,12 @@ async def replay_placement_session(
         selection = placement.get("selection") if isinstance(placement, dict) else None
         if not isinstance(selection, dict):
             return _unreplayable("pending delivery has no frozen CAT selection")
+        candidate_pool = selection.get("available")
+        if not isinstance(candidate_pool, list):
+            return _unreplayable("pending CAT candidate pool is missing")
         selected_pool_item = next(
             (
-                item for item in selection.get("available", [])
+                item for item in candidate_pool
                 if isinstance(item, dict) and item.get("item_id") == session.current_question_id
             ),
             None,
