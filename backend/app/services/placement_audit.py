@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-from collections import Counter
 from typing import Any
 from uuid import UUID
 
@@ -78,7 +77,7 @@ def _pending_selection_check(
     if selection.get("frontier_evidence") != frontier:
         raise PlacementReplayError("pending CAT frontier differs from prior responses")
 
-    expected_ability = 0.0
+    expected_ability: Any = 0.0
     if answered_events:
         expected = answered_events[-1]["posterior"].get("expected")
         if not isinstance(expected, dict):
@@ -191,8 +190,12 @@ async def replay_placement_session(
     pending_replay: dict[str, Any] | None = None
     if session.current_question_id is not None:
         snapshot = session.current_question_snapshot
-        placement = snapshot.get("placement") if isinstance(snapshot, dict) else None
-        selection = placement.get("selection") if isinstance(placement, dict) else None
+        if not isinstance(snapshot, dict):
+            return _unreplayable("pending delivery has no frozen question snapshot")
+        placement = snapshot.get("placement")
+        if not isinstance(placement, dict):
+            return _unreplayable("pending delivery has no Placement evidence")
+        selection = placement.get("selection")
         if not isinstance(selection, dict):
             return _unreplayable("pending delivery has no frozen CAT selection")
         candidate_pool = selection.get("available")
