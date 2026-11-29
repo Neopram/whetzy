@@ -248,3 +248,12 @@ The next implementation step is deliberately gated by three persistence findings
 ### Implementation status
 
 This is an audit/contract update only. No snapshot columns, migration, grading behavior, FK behavior, or API response contract changed in this step. C0 remains open until the migration graph is reconciled, all delivery paths are covered, and tests prove edit-between-delivery-and-submit, idempotency, placement replay, export, purge, and legacy-session behavior.
+### Additional paths covered by the snapshot audit (2026-11-29)
+
+- Mock exams are also mutable at scoring time: MockExamAttempt stores question IDs and blueprint timing, while score_attempt() reloads current Question and Skill rows to grade and group the report. A change to answer key, skill mapping, or domain during an active sitting can change its score.
+- Quiz event_id retries are not fully immutable: the service checks session ownership, then reloads the current Question to rebuild correct_index, explanations, source, widget target and skill mastery. A retry can therefore differ from the original response presentation after an editorial update.
+- Placement's delivery-ID guard is valuable but does not freeze the answer key or effective IRT parameters. Response.question_version is currently read at answer time, not copied from a delivery snapshot.
+
+### Alembic chain clarification (2026-11-29)
+
+The recent migrations form this observed chain: 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. These two recent branches are therefore connected, not independent tips. The complete graph across all 84 migration files and the deployed database's alembic_version have not yet been verified; do not infer a single head from this partial chain.
