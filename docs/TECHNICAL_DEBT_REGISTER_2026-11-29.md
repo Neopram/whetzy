@@ -83,3 +83,17 @@ Al cerrar un finding, conservar la fila y añadir evidencia: SHA, test/comando, 
 ### Actualización de DEBT-API-01 — propagación de abort
 
 La revisión de todos los caminos `response.json()` amplió la corrección: fetchJsonWithTimeout, refresh, respuesta no-2xx y login propagan aborts al wrapper. Se añadieron pruebas para body JSON bloqueado, body no-2xx y refresh 200 bloqueado. Estado: IMPLEMENTED / TESTS_WRITTEN; no ejecutar suites sin runner. No cambia la clasificación global de la deuda ni el gate de release.
+
+### Addendum de UX/timeout — rutas HTTP no estándar y baja Push (2026-11-29)
+
+El cliente compartido no es el único consumidor de red. PR #489 incorpora deadlines explícitos a flags, push, newsletter, analytics de campaña y health status. Newsletter presenta un estado uncertain después de timeout para no pedir un segundo POST a ciegas. El helper deja que AbortError de lectura JSON llegue al wrapper de deadline; JSON vacío/no-JSON sin cancelación sigue siendo tolerado.
+
+En Perfil, la secuencia de baja push ahora es: confirmar eliminación remota/local de la suscripción → actualizar preferencia remota → reflejar el nuevo estado. Si DELETE falla, la preferencia sigue activa y el toggle muestra error, dejando reintento en lugar de ocultar una suscripción posiblemente activa.
+
+Pruebas escritas:
+- hooks.useExperiment.test.tsx — flags timeout;
+- statusPage.checkHealth.test.ts — health timeout;
+- landing.newsletter.test.tsx — incertidumbre y ausencia de reenvío;
+- hooks.usePushNotifications.test.tsx — VAPID timeout y DELETE fallido sin limpiar local;
+- profileScreen.pushPreferences.test.tsx — secuencia segura y fallo de DELETE.
+No ejecutadas. El gate DEBT-API-01 sigue abierto hasta Vitest, typecheck, E2E y revisión de mutaciones server-side.
