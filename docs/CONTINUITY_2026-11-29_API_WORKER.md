@@ -140,3 +140,31 @@ Perfil desactiva en este orden: push.unsubscribe() (DELETE backend confirmado + 
 
 ### Límite
 Los tests no están ejecutados. Estos budgets de frontend no demuestran timeout de DB, proveedor AI, workers, service worker ni CDN. El run del SHA final debe ser consultado después de los commits; no contar steps=null como PASS ni como fallo funcional.
+
+
+## Fiabilidad adicional — deadline duro y shutdown de jobs
+
+### Cliente API
+
+El wrapper `withRequestTimeout()` ahora combina:
+- abortar el `AbortController` interno al vencer el deadline;
+- competir explícitamente la operación con la promesa de deadline, de modo que un transporte que no observe AbortSignal no deje esperando al consumidor;
+- una ruta independiente de cancelación del caller, propagada como `AbortError`;
+- mapeo de timeout a `ApiError(408)` con `outcome=unknown`, sin reintento automático de mutaciones.
+
+Se añadieron dos regresiones:
+1. transporte que ignora deliberadamente AbortSignal y debe terminar al deadline;
+2. cancelación del caller que debe terminar sin ser reclasificada como fallo de red.
+
+### Background worker
+
+- El tamaño por defecto del lote se redujo a un trabajo por reclamación. Evita marcar muchos trabajos como `running` antes de empezar a ejecutarlos y reduce filas abandonadas por caída entre elementos del lote.
+- La persistencia del estado terminal quedó dentro del bloque protegido.
+- Si la task se cancela durante la ejecución o antes de persistir su resultado, el job queda `failed` con `job_execution_cancelled_outcome_unknown`; se intenta persistir esa clasificación de forma protegida y se vuelve a propagar la cancelación para detener el worker.
+- No se reencola automáticamente, porque el handler puede haber completado un efecto externo antes de la cancelación. Requiere reconciliación manual antes de cualquier reintento.
+
+Test añadido en `backend/tests/test_background.py`: cancela un handler bloqueado, verifica el lote de tamaño 1, estado terminal failed, resultado nulo y código outcome-unknown.
+
+**Límites:** no se añadió lease recovery ni stale-running requeue. Sin owner token/heartbeat/idempotency por handler sería inseguro recuperar automáticamente un trabajo cuyo side effect es incierto. La solución futura requiere lease renovable, fencing token, contrato de idempotencia y reconciliación por tipo.
+
+Todas las pruebas de esta extensión están escritas; no han sido ejecutadas. El run `46271233191` para el SHA anterior `624b068995bdcadb89c9c5f084d86a740a420d2f` devuelve cuatro jobs en failure y `steps=null`; los commits posteriores aún requieren evidencia de ejecución.
