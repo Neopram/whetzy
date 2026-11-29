@@ -1,13 +1,22 @@
 """Per-skill BKT parameters (BUILD-08, gap G1).
 
-`BKTModel.set_params()` has existed since the adaptive engine was written, but
-nothing ever called it: every skill used the same defaults
-(`p_l0=0.1, p_t=0.2, p_g=0.25, p_s=0.1`), so the per-skill parameterisation
-was dead code and `get_params()` always fell through to `default_params`.
+The table persists the parameter set used by the BKT engine. At application
+startup, `main.py` schedules `load_registry()` to populate the process-wide
+`BKTModel`; quiz/evidence paths also call `ensure_params()` before applying an
+update, so a skill absent from the startup snapshot is loaded or derived on
+demand.
 
-This table persists the parameters so the engine reads them from the database
-instead of from a constant in the code. `app/services/engine/bkt_params.py`
-fills it:
+`source="prior"` derives `p_g` and `p_s` from the skill's question population;
+`p_l0` and `p_t` remain documented defaults because content metadata cannot
+estimate learner-level parameters. `source="calibrated"` is supported by the
+schema and protected from prior refreshes, but that marker alone does not
+prove a production calibration/promotion pipeline has run.
+
+For fixed-choice questions, `quiz.guess_rate()` supplies item-specific
+probability (true/false: 0.5; multiple choice: 1 / option count), overriding
+the skill-level `p_g`. Free-response items use the skill-level value. Current
+`Response` rows do not retain the full effective parameter snapshot or the
+item-level guessing value, so exact historical replay is not possible.
 
 - `source="prior"` — derived from the skill's own question population. The
   guess rate (`p_g`) and the slip rate (`p_s`) are item properties, and the
