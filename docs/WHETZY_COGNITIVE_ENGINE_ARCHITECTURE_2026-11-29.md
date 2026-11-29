@@ -694,3 +694,22 @@ La revisión estática de `quiz.py`, `engine/bkt.py`, `engine/bkt_params.py`, `e
 - Definir el tratamiento de respuestas libres en skills mixtas antes de cambiar `p_g`; añadir pruebas de integración que distingan MCQ, true/false, free-response y skill mixta.
 
 No se alteraron fórmulas, scoring, selección ni schema. C0 continúa abierto; CI/runtime no están verificados.
+
+## 35. C0 — cobertura de `content_version` frente a inputs del motor (2026-11-29)
+
+La corrección de §33 hace que placement guarde la versión de contenido que conoce, pero la auditoría de `content_loader.student_view()` y `_upsert_question()` detecta que el contador no cubre todos los campos que cambian el comportamiento del motor. El loader incrementa `content_version` al cambiar el conjunto de campos de `student_view` (enunciado, opciones, respuesta, código, explicación e interactivo), pero asigna por separado `skill_id`, `difficulty_tier`, `source`, `pool`, `expected_time_ms`, `discrimination` y `guessing`.
+
+**Impacto observado**
+- Cambiar `expected_time_ms` altera `_grade_from_response()` y por tanto la nota que alimenta FSRS, sin subir `content_version`.
+- Cambiar `discrimination` o `guessing` cambia parámetros IRT del CAT; `discrimination` también participa en el prior BKT derivado. Esos cambios no suben `content_version`.
+- Cambiar `skill_id` reasigna la pregunta a otra unidad de conocimiento y cambia el estado BKT/Elo al que se aplica la evidencia, sin subir `content_version`.
+- Cambiar `pool` modifica si el ítem puede aparecer en práctica o queda reservado para simulacro; cambiar `difficulty_tier`/la dificultad editorial puede cambiar el Elo sembrado si `elo_updates == 0`. Ninguno de estos cambios está representado de forma completa por el contador actual.
+- `QuestionPatch` incrementa `content_version` para cualquier campo que permita editar, pero el esquema PATCH no expone todos los parámetros anteriores; loader y PATCH no comparten hoy un único contrato de versionado.
+
+**Decisión requerida**
+- No ampliar a ciegas `student_view`: el loader asigna cada clave de ese mapping directamente a atributos ORM, mientras que la dificultad IRT de origen puede ser un campo transitorio usado para sembrar Elo. Se necesita separar `learner_content_view`, `grading_view` y `model_parameter_view` o definir un `question_revision` inmutable que abarque todos los inputs relevantes.
+- Mantener `content_version` como revisión del contenido visible/corregible, o formalizar que representa también inputs del motor; no mezclar semánticas sin migración/contrato y sin ajustar Content Studio.
+- Añadir tests de regresión para mutaciones de `skill_id`, `expected_time_ms`, `discrimination`, `guessing`, `pool` y dificultad, verificando qué versión debe incrementarse y cómo se preserva el rating Elo aprendido.
+- El snapshot de parámetros efectivos por respuesta/sesión sigue siendo necesario: un contador de revisión no sustituye los valores históricos `a/b/c`, `p_g/p_s`, `expected_time_ms`, grader ni versiones del algoritmo.
+
+No se modificó el loader ni el esquema en esta pasada porque el cambio puede provocar una subida masiva de versiones en el próximo arranque y afecta al contrato del Content Studio. C0 permanece abierto.
