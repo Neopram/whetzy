@@ -80,3 +80,8 @@ El CAT reconstruye el estado desde respuestas, pero consulta los parámetros act
 ### Actualización 2026-11-29 — ledger de eventos de proveedores de billing
 
 La tabla `billing_provider_events` es un ledger operacional mínimo de Stripe/RevenueCat: guarda proveedor, ID/event_type, user_id, ID de transacción/suscripción, timestamp, estado y processed_at; no guarda el body del webhook. La purga de cuenta elimina las filas del usuario después de la gracia GDPR de 30 días. Las cuentas activas no tienen TTL individual configurado todavía; el Owner debe aprobarlo (RET-10), con revisión jurídica de base/retención y control de acceso. La migración no se ha ejecutado en PostgreSQL y el test de purga no se ha ejecutado.
+
+ 
+### Actualización 2026-11-29 — exportación del ledger y conflictos de rails
+
+billing_provider_events se clasifica como dato exportable bajo tables.billing_provider_events; la exportación incluye proveedor, ID/event_type, referencia de suscripción/transacción, timestamp y estado, pero omite la FK interna user_id. La purga elimina filas asociadas al usuario. Cuando el evento puede implicar un cargo en un rail distinto del vigente, queda marcado manual_review; todavía no hay bandeja Owner ni alerta duradera (DEBT-PAY-04). El registro no es contabilidad de pagos ni evidencia de que se haya resuelto el cargo.

@@ -278,6 +278,7 @@ Fuentes técnicas de referencia:
 - Eventos temporalmente antiguos se registran como `ignored_stale`; avisos de una suscripción/transacción reemplazada como `ignored_old_entity`; conflictos con un rail distinto vigente o con el catálogo como `ignored_policy`.
 - RevenueCat resuelve UUID de `app_user_id`, `original_app_user_id` y `aliases`; solo una compra nueva o un cambio explícito de producto pueden establecer una entidad distinta. Renovación/expiración/cancelación de una transacción anterior no revoca la actual.
 - Stripe solo concede nivel a un `price_id` configurado. No reemplaza una suscripción Paddle/RevenueCat vigente y un `subscription.deleted` de un ID antiguo no cancela la suscripción actual.
+- Cuando llega un evento de compra/suscripción de un rail que choca con otro rail todavía vigente, el evento queda como `manual_review` y se emite log de error en lugar de pisar el entitlement. El ledger no es aún una cola con UI/alertas ni permite reembolsar/cancelar; esa operación sigue siendo Owner/manual.
 - La purga GDPR elimina los registros `billing_provider_events` del usuario. Hay regresión añadida para comprobarlo. No se retienen bodies de webhook para reconciliación; los fallos externos Paddle quedan en DEBT-PAY-02/03.
 
 **Migración:** `20261130_provider_event_log` cuelga de la única cabeza inspeccionada `20261130_job_claim_token`; no se ha aplicado en una base PostgreSQL. Requiere upgrade/re-upgrade, unicidad bajo dos conexiones y downgrade seguro en DB desechable.
@@ -285,3 +286,17 @@ Fuentes técnicas de referencia:
 **Retención:** para cuentas activas, la tabla no tiene un TTL independiente implementado. En el borrado de cuenta se purga al completar la gracia operativa de 30 días. Esto describe código, no fija el plazo legal de retención. El Owner debe aprobar el TTL de los registros para cuentas activas (RET-10), el acceso administrativo y la base jurídica con asesoría.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Tests y migración no ejecutados; Actions no ha asignado runner. No activar los rails financieros por este cambio ni asumir que resuelve reconciliación de cargos/cancelaciones.
+
+ 
+## 46. DEBT-PAY-04 — eventos billing en manual_review sin bandeja Owner
+
+El ledger de eventos de Stripe/RevenueCat conserva ahora status=manual_review cuando un evento llega desde otro proveedor mientras el usuario mantiene un plan vigente por un rail distinto. La protección evita que un webhook cambie el entitlement activo, pero no resuelve el cargo externo que pudiera haber ocurrido antes de que llegue la notificación.
+
+Estado actual:
+- El evento queda persistido con identificador externo y contexto mínimo en billing_provider_events.
+- Se emite un log ERROR con proveedor, tipo, user_id y event_id; no se guarda payload ni datos de tarjeta.
+- No existe todavía bandeja Admin/Owner, alarma duradera, asignación, resolución ni acción de reconciliación. El log puede pasar inadvertido y no debe considerarse un proceso manual operativo ya implantado.
+
+**Prioridad:** P0 antes de habilitar simultáneamente más de un rail de cobro. Añadir bandeja Owner autenticada, paginación/orden, mínimo privilegio, redacción de identificadores y audit log; estados manual_review → reviewed con actor/fecha/motivo allowlisted; el acto externo (reembolso/cancelación) debe permanecer fuera del endpoint de revisión y exigir su propia autorización/idempotencia. Crear alertas con deduplicación y SLA. No crear un botón que ejecute movimientos financieros sin el flujo específico de aprobación.
+
+**Estado:** OPEN. No se han ejecutado reembolsos, cancelaciones ni operaciones externas.
