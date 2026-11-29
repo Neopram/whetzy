@@ -29,15 +29,15 @@ def upgrade() -> None:
     )
     # A Response is an evidence event. Physical content deletion must not
     # cascade-delete the event; content retirement remains the supported path.
-    op.drop_constraint("responses_question_id_fkey", "responses", type_="foreignkey")
-    op.create_foreign_key(
-        "responses_question_id_fkey",
-        "responses",
-        "questions",
-        ["question_id"],
-        ["id"],
-        ondelete="RESTRICT",
-    )
+    with op.batch_alter_table("responses") as batch:
+        batch.drop_constraint("responses_question_id_fkey", type_="foreignkey")
+        batch.create_foreign_key(
+            "responses_question_id_fkey",
+            "questions",
+            ["question_id"],
+            ["id"],
+            ondelete="RESTRICT",
+        )
 
 
 def downgrade() -> None:
@@ -56,15 +56,15 @@ def downgrade() -> None:
             f"{snapshots} response snapshot(s) and {pending} pending session snapshot(s) exist; "
             "refusing to discard immutable delivery evidence"
         )
-    op.drop_constraint("responses_question_id_fkey", "responses", type_="foreignkey")
-    op.create_foreign_key(
-        "responses_question_id_fkey",
-        "responses",
-        "questions",
-        ["question_id"],
-        ["id"],
-        ondelete="CASCADE",
-    )
+    with op.batch_alter_table("responses") as batch:
+        batch.drop_constraint("responses_question_id_fkey", type_="foreignkey")
+        batch.create_foreign_key(
+            "responses_question_id_fkey",
+            "questions",
+            ["question_id"],
+            ["id"],
+            ondelete="CASCADE",
+        )
     op.drop_column("responses", "result_snapshot")
     op.drop_column("responses", "question_snapshot")
     op.drop_column("study_sessions", "current_question_snapshot")
