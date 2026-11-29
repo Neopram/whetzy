@@ -46,6 +46,27 @@ def _require_keys(value: Any, required: set[str], label: str) -> dict[str, Any]:
     return value
 
 
+
+
+def _finite_number(value: Any, label: str, *, minimum: float | None = None,
+                   maximum: float | None = None) -> float:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or (minimum is not None and value < minimum)
+        or (maximum is not None and value > maximum)
+    ):
+        raise TransitionReplayError(f"{label} must be a finite number in the supported range")
+    return float(value)
+
+
+def _integer(value: Any, label: str, *, minimum: int = 0) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+        raise TransitionReplayError(f"{label} must be an integer >= {minimum}")
+    return value
+
+
 def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     """Recompute a captured transition without reading mutable live state."""
     if (
@@ -182,20 +203,38 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         {"p_l0", "p_t", "p_g", "p_s", "p_dk_known", "p_dk_unknown"},
         "BKT parameters",
     )
+    # Validate raw JSON types before any float()/int() conversion can normalize
+    # a malformed historical event into a different transition.
+    p_known_before = _finite_number(
+        bkt_data["p_known_before"], "BKT p_known_before", minimum=0.0, maximum=1.0
+    )
+    for field in (
+        "attempts_before", "attempts_after", "correct_before", "correct_after",
+        "unknown_before", "unknown_after", "practice_attempts_before",
+        "practice_attempts_after",
+    ):
+        _integer(bkt_data[field], f"BKT {field}")
+    if bkt_data["correct_before"] > bkt_data["attempts_before"]:
+        raise TransitionReplayError("BKT correct_before exceeds attempts_before")
+    if bkt_data["correct_after"] > bkt_data["attempts_after"]:
+        raise TransitionReplayError("BKT correct_after exceeds attempts_after")
+    guess_override = bkt_data.get("p_guess_override")
+    if guess_override is not None:
+        _finite_number(guess_override, "BKT p_guess_override", minimum=0.0, maximum=1.0)
     bkt_model = BKTModel(SkillParams(**bkt_params))
     skill_id = question.get("skill_id")
     if not skill_id:
         raise TransitionReplayError("question skill_id is missing")
     bkt_state = SkillState(
         skill_id=str(skill_id),
-        p_known=float(bkt_data["p_known_before"]),
-        attempts=int(bkt_data["attempts_before"]),
-        correct=int(bkt_data["correct_before"]),
+        p_known=p_known_before,
+        attempts=bkt_data["attempts_before"],
+        correct=bkt_data["correct_before"],
     )
     if declared_unknown:
         bkt_model.update_unknown(bkt_state)
     else:
-        bkt_model.update(bkt_state, correct, p_guess=bkt_data.get("p_guess_override"))
+        bkt_model.update(bkt_state, correct, p_guess=guess_override)
     bkt_unbounded = bkt_state.p_known
     bkt_bounded = bound_evidence(source, float(bkt_data["p_known_before"]), bkt_unbounded)
 
