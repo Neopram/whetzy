@@ -1200,3 +1200,8 @@ No se ejecutaron tests ni se cambiaron contratos, fórmulas, migraciones o datos
 ### Control preventivo de duplicados del inventario
 
 La auditoría detectó cuatro rutas históricas duplicadas en el inventario. Se conservaron las entradas más descriptivas, se corrigieron los totales y se añadió a `scripts/check_docs.py` una comprobación explícita de rutas duplicadas en `INVENTARIO_DOCS.md`. El workflow `.github/workflows/ci.yml` ya invoca `python scripts/check_docs.py`; la nueva comprobación está conectada al gate existente, pero todavía no se ha ejecutado en un runner funcional.
+
+
+### C0 — consumidores secundarios y diseño lógico
+
+Se amplió el rastreo a `academic.py`, `engine_metrics.py`, `simulator.py`, `scripts/calibration_curve.py`, `activity.py`, `llm_call.py` y `tutor_usage.py`. El detalle está en WCE §26. La conclusión es que `expected_p` alimenta diagnósticos Elo agregados, no BKT; las curvas sintéticas no son evidencia de calibración real; actividad usa tiempo cliente capado; y telemetría LLM deliberadamente no identifica usuarios ni texto. El diseño lógico propuesto separa snapshots de modelos y eventos minimizados de asistencia, con retención/export/delete. Todavía no se abre migración.
