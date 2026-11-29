@@ -953,7 +953,7 @@ Las pruebas siguen pendientes de ejecución.
 
 - La asignación diaria dejó de elegir simplemente las primeras tres plantillas por ID.
 - El planificador consulta el estado de skills del track elegido cuando existe; solo considera evidencia de práctica para debilidad/media de mastery.
-- Si existen repasos FSRS vencidos y la skill supera la puerta de práctica, asigna una misión dedicada de repasos vencidos (umbral de 1, 3 o 5 según la cantidad de skills elegibles), más práctica y aciertos; evita el reto de combo en ese contexto.
+- Si existen repasos FSRS vencidos y la skill supera la puerta de práctica, asigna una misión dedicada de un repaso vencido confirmado, más práctica y aciertos; evita el reto de combo en ese contexto. Se mantiene target 1 hasta calcular la cola exacta de preguntas elegibles.
 - Si hay skills débiles o no existe aún evidencia, prioriza preguntas, aciertos y XP; no introduce combo como desafío de entrada.
 - Si el dominio medio practicado es sólido (>= 0,72) y no hay debilidad ni repaso vencido, puede ofrecer un reto de precisión/combo.
 - La misión de repaso solo suma cuando la pregunta respondida fue servida por la cola real `spaced_repetition_due`, no por práctica normal. Se conserva el motivo previo a que el selector de siguiente pregunta sobrescriba el estado de la sesión.
@@ -973,3 +973,44 @@ Se retiraron los umbrales de 3 y 5 repasos de los templates iniciales. La señal
 - Se añadió una nota ES/EN que declara qué comprueba `/health/ready` (respuesta de API y consulta básica a DB) y qué no comprueba (tutor IA, pagos, correo, workers, notificaciones ni runtime del navegador).
 - Los estados 503 y sin respuesta se describen con alcance específico, evitando el claim general “todos los sistemas operativos”.
 - Los tests del helper ya cubren 200, 503 y ausencia de respuesta; no se han ejecutado.
+
+
+---
+
+## 41. Estado acumulado de implementación — corte 2026-11-29
+
+### Cambios de integridad / confianza incorporados en la rama
+
+| Área | Archivos principales | Cambio de comportamiento | Estado verificable |
+|---|---|---|---|
+| Proyectos Python/JS | backend project endpoint, ProjectScreen y contratos | El servidor ignora passed del cliente, conserva el código, bloquea progreso y completion no verificados; UI distingue tests locales de evidencia | Código y regresiones escritos; ejecución pendiente |
+| Concurrencia de proyectos | endpoint y tests | SELECT FOR UPDATE para serializar mutaciones; replay del paso anterior no vuelve a avanzar | Código y regresión escritos; ejecución pendiente |
+| Duelos | duel endpoint y DuelScreen | Repetir misma pregunta/opción devuelve resultado almacenado; opción distinta 409; no se avanza sin ACK | Código y regresiones escritos; ejecución pendiente |
+| Preferencias Push | push endpoint, ProfileScreen y hook | Leer preferencia persistida; switch espera ACK; registro Push comprueba HTTP y reutiliza suscripción existente | Código y tests escritos; ejecución pendiente |
+| Certificado / informe | CertificateScreen y MasteryReportScreen | 404 sigue neutro para anti-enumeración; fallo operativo muestra indisponibilidad temporal y reintento | Código escrito; ejecución/render pendiente |
+| Tutor IA | tutor service | Contexto track/módulo/skill/tipo y reglas por runtime; se elimina ejemplo Python obligatorio tras errores | Código y tests escritos; ejecución y evaluación de respuestas pendientes |
+| Evidencia pública | EvidenceScreen e i18n | Retirada fecha fija 2026-11-01; licencia de contenido corregida; snapshot no se presenta como regenerado | Código escrito; regeneración de cifras y render pendiente |
+| Status | StatusPage e i18n | El estado verde se limita explícitamente a API + DB; se enumeran checks que no se ejecutan | Código escrito; render pendiente |
+
+### Cambios de aprendizaje / adaptación incorporados
+
+- Nuevo script audit_lesson_depth.py: inventario read-only de profundidad estructural, bilingüismo, ejemplos, referencias, duración declarada y densidad de preguntas por skill. No califica factualidad ni pedagogía.
+- Las misiones diarias ya no eligen ciegamente las primeras tres plantillas por ID. La composición usa FSRS due reviews, estado BKT de práctica y el track objetivo.
+- En esta primera versión, una misión de repaso se completa solo cuando la respuesta viene realmente de la cola spaced_repetition_due; una respuesta de práctica normal no incrementa esa misión.
+- El umbral inicial de dominio medio (<0,72) es una heurística de composición, no un corte validado para declarar dominio ni readiness.
+- Se limita la misión de repaso a un único repaso confirmado hasta disponer de un recuento exacto de preguntas elegibles. No se asignan cargas de 3/5 a partir de un simple recuento de skills vencidas.
+
+### Aún no implementado en esta tanda
+
+- Persistencia de focus_skill_id, motivo de selección y duración estimada por misión/usuario/fecha.
+- Texto visible “por qué te recomendamos esta misión” y alternativa equivalente.
+- Inventario editorial completo de cada lección/pregunta en el repositorio y revisión humana independiente.
+- Capturas reales de las 38 páginas, comparación visual, revisión WCAG y prueba de lectores de pantalla.
+- Threat model y pruebas adversarias del sandbox.
+- Canonical plan registry, reconciliación end-to-end de billing, y revisión de flags de producción.
+- Revisión jurídica profesional, clasificación de IA por finalidad y derechos por artefacto.
+- Ejecución de tests, CI real con runner, pentest, beta y release.
+
+### Regla de aceptación
+
+Estos cambios son implementación parcial en la rama, no DONE. El cierre requiere pruebas en el SHA final, revisión independiente donde corresponda y actualización del ledger con evidencia. No se alteró manualmente AUTONOMOUS_STATE.md ni se crearon IDs de ledger paralelos.
