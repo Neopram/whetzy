@@ -302,3 +302,8 @@ erDiagram
 ## Actualización 2026-11-29 — rescate de #408/#409 en #489
 
 Las dos PRs se cerraron sin merge por una limpieza administrativa, no porque sus mejoras estuvieran ya en master. Sus cambios se portaron selectivamente a la rama limpia #489 y las tres migraciones se reencadenaron después de `20261128_glossary_skill_id`. La secuencia de la rama llega a `20261129_cert_purchase_revoked` (84 archivos de migración), pero aún no se ha ejecutado. La verificación de una sola cabeza, upgrade/downgrade, precisión sobre datos históricos y reembolso real queda pendiente de la fase final.
+
+
+## Capability data governance — 2026-11-29
+
+Before adding storage for any D01–D15 capability, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` and classify the data: purpose, sensitivity, source, owner, retention, export, deletion, access policy, indexes, migration and rollback. New learning/analytics/AI events must be incorporated into export/delete/retention tests. Prefer existing PostgreSQL structures until a measured need justifies a new store. Do not persist inferred cognitive attributes without an explicit data contract and privacy review.
