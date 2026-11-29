@@ -906,7 +906,7 @@ async def test_passed_test_out_routes_frozen_evidence_to_original_skill_after_re
 
     persisted_attempt = await db_session.get(MockExamAttempt, attempt.id)
     assert persisted_attempt is not None and persisted_attempt.report is not None
-    transitions = persisted_attempt.report["engine_transitions"]
+    transitions = persisted_attempt.engine_transition_ledger
     assert len(transitions) == len(attempt.question_ids)
     by_question = {event["question_id"]: event for event in transitions}
     for question_id in attempt.question_ids:
