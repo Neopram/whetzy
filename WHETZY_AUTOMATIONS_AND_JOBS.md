@@ -194,3 +194,17 @@ Las filas antiguas con `status='running'` y `claim_token IS NULL` permanecen par
 
 
 Los errores de handler/DB no se copian literalmente a `Job.error` ni a logs; se registra el código de resultado y el nombre de la clase de excepción. No añadir payloads, tokens, emails ni mensajes crudos de proveedor a los logs de worker.
+
+
+## Actualización 2026-11-29 — job leases en PR #489
+
+La implementación más reciente de la rama #489 ya no debe describirse como carente de lease/heartbeat para los jobs nuevos:
+
+- Cada claim recibe UUID de propiedad, `heartbeat_at` y `lease_expires_at`.
+- Lease 120 s; heartbeat cada 30 s en sesión separada; timeout de renovación 15 s.
+- El worker cancela el handler al perder ownership o no poder renovar; su resultado se considera incierto.
+- Un lease vencido se marca `failed` y requiere reconciliación manual. No se reencola automáticamente, porque el handler podría haber completado un efecto externo.
+- Las filas legacy `running` sin token/lease no se recuperan solas.
+- Nuevos índices cubren expiración y selección de jobs queued.
+
+**Estado de verificación:** código, migración y regresiones añadidos a la PR #489; no hay ejecución acreditada de suites ni migración PostgreSQL. Este addendum describe el estado de la rama, no lo desplegado en producción. La PR sigue en draft y sin merge.
