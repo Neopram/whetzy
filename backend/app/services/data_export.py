@@ -60,7 +60,7 @@ EXPORTED: dict[str, Rule] = {
         "analytics_events", "audit_log", "bootcamp_enrollments", "campaign_clicks",
         "certificates", "certification_purchases", "credit_expense_caps", "credit_ledger",
         "email_verification_tokens", "experiment_assignments", "gdpr_requests",
-        "instructor_enrollments", "instructors", "jobs", "league_entries",
+        "instructor_enrollments", "instructors", "jobs", "learning_assistance_events", "league_entries",
         "lesson_completions", "lesson_views", "mastery_reports", "mock_exam_attempts",
         "oauth_accounts", "paddle_subscriptions", "password_reset_tokens",
         "project_submissions", "promo_code_redemptions", "push_subscriptions",
