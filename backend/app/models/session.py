@@ -78,7 +78,7 @@ class Response(Base):
         ForeignKey("study_sessions.id", ondelete="CASCADE"), nullable=False, index=True
     )
     question_id: Mapped[str] = mapped_column(
-        ForeignKey("questions.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("questions.id", ondelete="RESTRICT", name="responses_question_id_fkey"), nullable=False, index=True
     )
     correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     grade: Mapped[int] = mapped_column(Integer, nullable=False)  # FSRS grade 1-4
