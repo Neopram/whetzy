@@ -197,6 +197,12 @@ async def test_a_calibrated_row_is_not_overwritten_by_a_prior(
     assert row.source == "calibrated"
     assert row.p_t == pytest.approx(0.33)
     assert row.p_g == pytest.approx(0.11)
+    # A legacy/manual calibrated marker is not evidence of a completed fit.
+    assert row.parameter_version == "bkt-params-unverified"
+    assert row.provenance is None
+    assert row.calibration_sample_size is None
+    assert row.calibration_user_count is None
+    assert row.calibrated_at is None
 
 
 @pytest.mark.asyncio
