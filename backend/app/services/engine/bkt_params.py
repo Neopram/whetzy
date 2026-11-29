@@ -55,12 +55,18 @@ from app.services.engine.bkt import BKTModel, SkillParams
 logger = logging.getLogger("whetzy.bkt_params")
 
 
+def _is_finite_parameter(value: object) -> bool:
+    return (
+        not isinstance(value, bool)
+        and isinstance(value, (int, float))
+        and math.isfinite(float(value))
+    )
+
+
 def _same_parameter(actual: object, expected: object) -> bool:
     return (
-        not isinstance(actual, bool)
-        and isinstance(actual, (int, float))
-        and not isinstance(expected, bool)
-        and isinstance(expected, (int, float))
+        _is_finite_parameter(actual)
+        and _is_finite_parameter(expected)
         and math.isclose(float(actual), float(expected), rel_tol=1e-9, abs_tol=1e-9)
     )
 
@@ -109,12 +115,12 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
                 isinstance(count, int) and not isinstance(count, bool) and count >= 0
                 and isinstance(source_items, list) and len(source_items) == count
                 and population.get("source") == "active_practice_questions"
-                and _same_parameter(guess_sum, guess_sum)
-                and _same_parameter(slip_sum, slip_sum)
-                and _same_parameter(floor, floor)
+                and _is_finite_parameter(guess_sum)
+                and _is_finite_parameter(slip_sum)
+                and _is_finite_parameter(floor)
                 and isinstance(bounds, list) and len(bounds) == 2
-                and _same_parameter(bounds[0], bounds[0])
-                and _same_parameter(bounds[1], bounds[1])
+                and _is_finite_parameter(bounds[0])
+                and _is_finite_parameter(bounds[1])
             ):
                 if count == 0:
                     expected_p_g, expected_p_s = defaults.p_g, defaults.p_s
