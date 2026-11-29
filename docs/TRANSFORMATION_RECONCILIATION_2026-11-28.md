@@ -1497,3 +1497,8 @@ La migración `20261130_engine_transition_snapshots` solo añade la columna null
 **Límite explícito:** este replay verifica la secuencia histórica de actualización EAP/θ/SE con los ítems entregados. No afirma reproducir la selección CAT aleatoria: todavía no se congela el universo completo de candidatos elegibles ni el estado/semilla RNG por decisión, ni la decisión de selección paso a paso. La selección aleatoria inicial y las reglas de frontera deben tener un contrato separado antes de afirmar replay CAT completo.
 
 Pruebas escritas, no ejecutadas. Sin runner funcional no se declara PASS. No se aplicaron migraciones, no se desplegó ni se fusionó.
+
+
+### Corrección de privacidad y persistencia del ledger test-out
+
+La primera versión colocaba los snapshots dentro de `report`, que es el informe devuelto al alumno. Se corrigió antes de cerrar la oleada: el ledger queda en una columna privada independiente `MockExamAttempt.engine_transition_ledger`, fuera del contrato público del informe. Se añadió el modelo y la migración `20261130_test_out_engine_ledger` (down_revision `20261130_engine_transition_snapshots`). El downgrade se niega a eliminar evidencia no nula. La prueba ahora lee el ledger privado. Migración aún no aplicada ni ejecutada; export/purge y pruebas de migración siguen pendientes de validación.
