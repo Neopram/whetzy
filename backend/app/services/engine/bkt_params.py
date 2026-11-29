@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import logging
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 from sqlalchemy import select
@@ -111,11 +111,7 @@ class SkillPopulation:
     n_free_response: int = 0
     guess_sum: float = 0.0
     slip_sum: float = 0.0
-    source_items: list[dict[str, object]] = None  # type: ignore[assignment]
-
-    def __post_init__(self) -> None:
-        if self.source_items is None:
-            self.source_items = []
+    source_items: list[dict[str, object]] = field(default_factory=list)
 
     @property
     def mean_guess(self) -> float:
