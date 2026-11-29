@@ -203,6 +203,7 @@ async def explain(
                     session_id=active_session_id,
                     question_id=question.id,
                     kind="tutor",
+                    created_at=datetime.now(UTC),
                 )
             )
     else:
