@@ -528,31 +528,37 @@ async def cancel_gdpr_deletion(
     suspendida sigue suspendida: cancelar el borrado no levanta la suspensión
     (P0-A, regla del dueño del 2026-11-01).
     """
-    result = await db.execute(
-        select(GDPRRequest).where(
+    # Keep the same lock order as account deletion, login restoration and purge:
+    # users first, then GDPR requests.
+    user = await account_deletion.lock_user_for_lifecycle(db, user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    pending_result = await db.execute(
+        select(GDPRRequest)
+        .where(
             GDPRRequest.user_id == user_id,
             GDPRRequest.request_type == "deletion",
             GDPRRequest.status == "pending",
         )
+        .order_by(desc(GDPRRequest.created_at), desc(GDPRRequest.id))
+        .with_for_update()
     )
-    pending = result.scalar_one_or_none()
-
-    if not pending:
+    pending_rows = list(pending_result.scalars().all())
+    if not pending_rows:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No pending deletion request found",
         )
 
-    pending.status = "cancelled"
-    pending.completed_at = datetime.now(UTC)
+    pending = pending_rows[0]
+    cancelled_at = datetime.now(UTC)
+    for row in pending_rows:
+        row.status = "cancelled"
+        row.completed_at = cancelled_at
     # Cancelar la baja devuelve la cuenta, salvo que además esté suspendida:
     # una suspensión solo la levanta «Reactivar» (account_lifecycle decide).
-    user = await db.get(User, user_id)
-    state_label = None
-    reactivated = False
-    if user is not None:
-        state = await account_lifecycle.after_deletion_cancelled(db, user)
-        state_label, reactivated = state.label, state.active
+    state = await account_lifecycle.after_deletion_cancelled(db, user)
+    state_label, reactivated = state.label, state.active
     await admin_log.record(
         db, actor_id=owner.id, action="cancel_deletion", target_user_id=user_id,
         reason=payload.reason,

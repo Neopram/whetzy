@@ -198,6 +198,10 @@ async def complete_login(
     Si la cuenta estaba en la gracia de un borrado, se recupera aquí, con el
     login ya completo (B2); `restore_if_pending` no hace nada con una activa."""
     await account_deletion.restore_if_pending(db, user)
+    if not user.is_active:
+        # The account may have crossed the purge boundary while login/2FA was
+        # in progress. Never mint a session when the locked re-check refused it.
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user")
     await record_login_attempt(email, client_ip, True, db)
     # B8: los tokens llevan la sesión; revocarla en Ajustes los corta.
     sid = await create_session(user.id, client_ip, user_agent, db)
