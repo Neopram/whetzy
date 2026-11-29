@@ -70,3 +70,20 @@ No retry of the same no-step run was issued. No migration was applied to any liv
 7. Validate RGPD export/purge and full product journeys.
 
 The PR remains OPEN / DRAFT. Merge and production release are not authorized by this checkpoint.
+
+
+## Workflow result for the recorded HEAD
+
+GitHub created run `46292544710` for the exact final commit `24f25b55666b298713d5fcfd3b41b6797df50fe9` (event: `pull_request`, workflow: `.github/workflows/ci.yml`).
+
+All four jobs were created and completed in approximately 1–2 seconds:
+- backend — `runner_id=0`, empty steps;
+- frontend — `runner_id=0`, empty steps;
+- E2E — `runner_id=0`, empty steps;
+- Android — `runner_id=0`, empty steps.
+
+The GitHub Jobs API confirms `steps=[]` and no runner name for every job. All four job-log downloads return `BlobNotFound`. Therefore the workflow failed before a runner executed a step. No checkout, dependency installation, test, lint, typecheck, build, migration, or E2E command ran.
+
+This is an infrastructure/account/workflow-dispatch blocker, not evidence of a source-level test failure. Do not retry the same run without a changed runner/account condition. The repository Owner must inspect Actions availability/billing/usage and any organization/repository runner restrictions in GitHub Settings. If the account is unable to provide GitHub-hosted runners, configure a controlled ephemeral runner with least privilege and no production secrets.
+
+Run: https://github.com/Neopram/whetzy/actions/runs/46292544710
