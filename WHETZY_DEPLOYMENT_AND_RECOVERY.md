@@ -133,3 +133,8 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 | Fuga de la clave `X-Admin-Key` | Rotar `CONTENT_ADMIN_KEY` en Railway; revisar logs `admin_key_ok/rejected` | Dueño |
 | Fuga de la clave de Groq | Rotar `GROQ_API_KEY` (H.12 del ledger) | Dueño |
 | Rama o PR cerrado que se necesita | `git fetch origin <rama>` y reabrir el PR (ver Inventario §6) | Cualquiera con acceso |
+
+
+## D12 — resiliencia de nuevas capacidades
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` establece D12 como dominio transversal. Los servicios actuales siguen siendo el baseline; una nueva capacidad no justifica por sí sola una cola, base de datos o proveedor. Exigir ADR, coste, backup/restore probado, RPO/RTO, monitorización, degradación segura y rollback. Este documento sigue siendo un snapshot del entorno observado en 2026-11-02, no un estado de despliegue actual.
