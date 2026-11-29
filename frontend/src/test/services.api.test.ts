@@ -431,3 +431,64 @@ describe('API timeout propagation for non-success and refresh bodies', () => {
     expect(onExpired).not.toHaveBeenCalled();
   });
 });
+
+
+describe('request deadline race and caller cancellation', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('settles at the deadline even when the transport ignores AbortSignal', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) => {
+      signal = init.signal as AbortSignal;
+      return new Promise<Response>(() => {
+        // Deliberately ignore AbortSignal: the wrapper itself must bound time.
+      });
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { quiz, isRequestTimeout } = await import('../services/api');
+    const pending = quiz.start('study');
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await pending.then(
+      () => { throw new Error('Expected the request deadline to settle'); },
+      (reason: unknown) => reason,
+    );
+
+    expect(isRequestTimeout(error)).toBe(true);
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves caller cancellation separately from a network failure', async () => {
+    const caller = new AbortController();
+    let internalSignal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: RequestInfo | URL, init: RequestInit) => {
+      internalSignal = init.signal as AbortSignal;
+      return new Promise<Response>(() => {
+        // Deliberately ignore AbortSignal; caller cancellation must still settle.
+      });
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { fetchJsonWithTimeout } = await import('../services/api');
+    const pending = fetchJsonWithTimeout('/experiments/flags', { signal: caller.signal }, 30_000);
+    caller.abort();
+
+    const error = await pending.then(
+      () => { throw new Error('Expected caller cancellation'); },
+      (reason: unknown) => reason,
+    );
+    expect(error).toMatchObject({ name: 'AbortError' });
+    expect(internalSignal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+});
