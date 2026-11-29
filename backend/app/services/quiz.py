@@ -898,6 +898,10 @@ async def submit_answer(
         source="practice", declared_unknown=declared_unknown,
     )
 
+    # Keep the reason for the question being answered before the next-question
+    # selector overwrites the session field below.
+    answered_selection = session.current_selection
+
     # --- Persist the raw response event ---
     response = Response(
         session_id=session.id,
@@ -913,7 +917,7 @@ async def submit_answer(
         elo_before=elo_before,
         elo_after=state.elo_rating,
         expected_p=expected_p,
-        selection_policy=session.current_selection,
+        selection_policy=answered_selection,
         fsrs_r_before=fsrs_r_before,
     )
     db.add(response)
@@ -996,7 +1000,14 @@ async def submit_answer(
 
     session.current_question_id = next_question.id if next_question else None
     session.current_selection = selection_label(next_reason) if next_reason else None
-    missions_done, badges_new = await apply_quiz_event(db, user, correct, xp, combo)
+    was_due_review = (
+        session.mode == "review"
+        and bool(answered_selection)
+        and answered_selection.startswith("spaced_repetition_due")
+    )
+    missions_done, badges_new = await apply_quiz_event(
+        db, user, correct, xp, combo, review_due=was_due_review
+    )
     events = _fx_events(
         combo=combo,
         level_before=level_before,
