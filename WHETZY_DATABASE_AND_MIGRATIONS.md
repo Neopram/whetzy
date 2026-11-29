@@ -329,7 +329,7 @@ Se añade `responses.engine_transition_snapshot` JSON nullable mediante `2026113
 
 ## Snapshot actual de la PR #489 — 2026-11-29
 
-El inventario de esta rama contiene 91 entradas de migración, de `20261130_exam_question_snapshots` a `20261130_admin_action_log_context` en la secuencia reciente documentada. El número es el inventario del repositorio/PR, no el estado de una base de datos. El test del grafo ahora comprueba la última revisión esperada; la prueba sigue pendiente de ejecución. No ejecutar esta cadena contra producción como parte de esta PR.
+**Corte histórico anterior a `20261130_job_claim_token`:** el inventario entonces contenía 91 entradas y terminaba en `20261130_admin_action_log_context`. Ese párrafo es una fotografía del corte previo, no el inventario actual. La rama #489 incorpora ahora la revisión 92 `20261130_job_claim_token`; el head fuente esperado es esa revisión, y el test del grafo/ScriptDirectory se actualizó, pero no se ha ejecutado. Ninguna de estas cifras acredita una base de datos ni el `alembic_version` desplegado. No ejecutar la cadena contra producción desde esta PR.
 
 
 ## Continuidad 2026-11-29 — ownership de jobs
