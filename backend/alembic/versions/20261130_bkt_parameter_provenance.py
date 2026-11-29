@@ -54,7 +54,7 @@ def downgrade() -> None:
             "OR calibrated_at IS NOT NULL "
             "OR parameter_version NOT IN "
             "('bkt-prior-legacy-unverified', 'bkt-calibrated-legacy-unverified') "
-            "OR provenance IS NULL OR provenance <> :legacy_marker"
+            "OR provenance IS NULL OR CAST(provenance AS TEXT) <> :legacy_marker"
         ),
         {"legacy_marker": legacy_marker},
     ).scalar_one()
