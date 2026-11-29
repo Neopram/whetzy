@@ -109,3 +109,17 @@ Before continuing implementation, read `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATAL
 6. Revisión independiente de seguridad, académica y legal; solo entonces preparar aceptación del Owner.
 
 No inventar porcentaje global: `WHETZY_SCORECARD.md` declara que no calcula media global; diferenciar implementación, verificación y operación.
+
+
+## 9. Delta de continuidad tras reconciliar CI — 2026-11-29
+
+La última lectura de GitHub después de los cambios de documentación de esta continuación informa:
+- HEAD `0ed99b1b14258e54222129eba05259c4ab1b6fd1`; PR #489 OPEN / DRAFT / unmerged / mergeable.
+- 1.059 commits ahead, 0 behind, 370 archivos, +28.515 / −2.633; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- Run automático `46266639102`: backend, frontend, Android y E2E completados con `failure`; los cuatro exponen `steps=null`. No hubo evidencia de ejecución y no debe contarse como fallo funcional ni como PASS.
+- El YAML de CI declara `ubuntu-latest` para los cuatro jobs. La causa raíz externa continúa sin identificarse.
+- No se ha aplicado migración, fusionado PR ni desplegado producción.
+
+El avance cuantificable de la oleada de auditoría administrativa se estima en **~80% de implementación**: modelo, middleware, API, exportación v4, purga, minimización de 90 días, UI ES/EN, contratos, pruebas escritas y documentación están incorporados. La verificación ejecutable de esta oleada permanece en **0%** hasta que haya runner con steps y resultados. Faltan, además, auditoría de intentos fallidos en una transacción independiente y decisión de retención del evento mínimo.
+
+No extrapolar este 80% al producto Whetzy ni a la PR completa. El scorecard no define ni calcula un porcentaje global ponderado.
