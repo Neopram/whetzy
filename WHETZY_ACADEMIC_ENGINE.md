@@ -215,3 +215,8 @@ Placement es un CAT con probabilidad 3PL/EAP y Thompson/Fisher, pero la dificult
 
 El evento Response no registra ayuda/pistas ni un enlace con una explicación del tutor. El endpoint tutor recibe question_id, mode e historial, pero no session_id/response_id. Por tanto, el sistema actual no puede afirmar que una respuesta fue autónoma solo porque fue correcta o porque no aparece un uso del tutor asociado. Este límite queda recogido en WCE §22.
 
+
+
+## Product-wide capability boundary — 2026-11-29
+
+The learning engine is one part of the product scope. See `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` for the fifteen cross-cutting domains. For this academic subsystem, the relevant domains are D01 Cognitive Digital Twin, D02 Curriculum Intelligence, D04 Scenario Engine, D05 Competency Passport, D06 Learning Science and D08 Career Intelligence. These consume academic evidence but must not be collapsed into one score or treated as implemented by the presence of BKT/FSRS/Elo/IRT. Preserve uncertainty, provenance, autonomy context and explicit validation gates.
