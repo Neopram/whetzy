@@ -511,3 +511,8 @@ Verified locally on `claude/ultracode-0-docs-sync` (base `0de27ad`):
 
 
 
+
+
+## Addendum — API inventory and D01–D15 — 2026-11-29
+
+The path/method counts above are a historical snapshot from branch `claude/ultracode-0-docs-sync` at commit `0de27ad`; they are not a current route count for PR #489. Regenerate OpenAPI and compare router files on the candidate SHA before using the totals operationally. The D01–D15 catalog in `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` does not add endpoints. Evidence snapshots, assistance events, credentials, experiments or LMS integrations require versioned API contracts, authorization, privacy/export/delete and backward-compatibility review before implementation.
