@@ -1195,3 +1195,8 @@ Confirmaciones clave:
 - Hay exportación y borrado de cuenta implementados con clasificación de tablas y periodo de gracia; cualquier nuevo evento WCE debe añadirse a esos ciclos y sus pruebas.
 
 No se ejecutaron tests ni se cambiaron contratos, fórmulas, migraciones o datos. C0 sigue abierto. La próxima implementación debe empezar por cerrar equivalencia BKT offline/producción y el contrato de evidencia/ayuda, una vez definidos versionado y privacidad.
+
+
+### Control preventivo de duplicados del inventario
+
+La auditoría detectó cuatro rutas históricas duplicadas en el inventario. Se conservaron las entradas más descriptivas, se corrigieron los totales y se añadió a `scripts/check_docs.py` una comprobación explícita de rutas duplicadas en `INVENTARIO_DOCS.md`. El workflow `.github/workflows/ci.yml` ya invoca `python scripts/check_docs.py`; la nueva comprobación está conectada al gate existente, pero todavía no se ha ejecutado en un runner funcional.
