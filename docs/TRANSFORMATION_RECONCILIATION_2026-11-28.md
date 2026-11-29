@@ -901,3 +901,14 @@ No se concede aprobación editorial ni de licencia, no se declara CI PASS y no s
 - El hook Push ahora comprueba el estado HTTP al registrar la suscripción y reutiliza una suscripción del navegador existente antes de intentar crear otra.
 - Se añadieron tests del hook para un rechazo HTTP del backend y para registrar una suscripción ya existente.
 - Las pruebas están escritas; no se han ejecutado en esta fase.
+
+
+### Oleada 1 — tutor contextual por disciplina
+
+- El prompt general dejó de presentar al tutor como experto exclusivamente en Python/IA y pasó a describir la cobertura técnica completa.
+- Se incorpora la jerarquía curricular consultando track y módulo a partir de la skill asociada a la pregunta.
+- Las instrucciones de ejemplo se condicionan al tipo de ejercicio: SQL, JavaScript, código que debe conservar su lenguaje, depuración, interactivos o pregunta conceptual.
+- La escalada tras tres errores ya no impone un bloque Python; exige cambiar de enfoque y escoger una representación apropiada al dominio.
+- Se añadió un test de integración que captura el prompt y verifica que una pregunta SQL recibe contexto curricular y reglas SQL, no una exigencia de Python.
+
+**Pendiente:** ejecutar tests con proveedor controlado y ejemplos de distintas disciplinas; el test por tipo no sustituye una revisión de contenido ni una evaluación de calidad de respuestas reales.
