@@ -20,9 +20,13 @@ item-level guessing value, so exact historical replay is not possible.
 
 - `source="prior"` — derived from the skill's own question population. The
   guess rate (`p_g`) and the slip rate (`p_s`) are item properties, and the
-  database already holds calibrated item parameters (`questions.guessing`,
-  `questions.discrimination`), so the prior is computed from real data rather
-  than assumed. The learning rate (`p_t`) and the prior knowledge (`p_l0`) are
+  current implementation computes guessing from question format/options and
+  uses `questions.discrimination` to derive slip. It does not read
+  `questions.guessing` for BKT derivation (that field is used by IRT placement).
+  Fixed-choice answers override skill-level `p_g`; free-response answers use
+  the skill-level aggregate. In mixed-format skills, a free-response item can
+  therefore inherit a non-zero guessing prior influenced by MCQ items. See
+  WCE §34 before changing this policy. The learning rate (`p_t`) and the prior knowledge (`p_l0`) are
   learner properties with no item-level analogue: they stay at the documented
   defaults until response data supports fitting them.
 - `source="calibrated"` — fitted from observed responses, once there is
