@@ -119,3 +119,12 @@ Los registros Pg-11 y Pg-12 describían correctamente el estado histórico de ma
 - Pg-12: el importe histórico se representa con `Numeric(10,2)`/`Decimal`; la migración se niega a convertir datos históricos cuyo importe cambie al redondearse; el índice parcial de lotes se crea con `CREATE INDEX CONCURRENTLY`.
 
 **Estado de riesgo:** remediación implementada en la rama, todavía no validada para release. Falta ejecutar la cadena Alembic en PostgreSQL desechable y revisar una sola cabeza, datos históricos, upgrade/downgrade/re-upgrade, idempotencia bajo concurrencia y reembolso/reentrega en sandbox. Master sigue conservando el comportamiento histórico hasta que se apruebe y fusione #489.
+
+
+---
+
+## Rescate #488 en #489 — riesgos aún abiertos (2026-11-29)
+
+- **Rate limit distribuido:** el código de #489 ahora usa PostgreSQL en staging/production y fail-closed 503 si el store falla; HMAC del bucket evita guardar IP en claro. Estado: implementado en la rama, NOT TESTED. Riesgo abierto hasta ejecutar concurrencia multi-worker, outage/recovery y ventana/limpieza en PostgreSQL.
+- **Background lifecycle:** #489 retiene y cancela las siete tareas de startup antes del drain/close DB; tests preparados para cancelación y excepción. Estado: implementado en la rama, NOT TESTED. Falta validar que todos los loops atienden cancelación y que el shutdown no se bloquea.
+- **Estado de master:** conserva el rate limiter histórico (Redis/memoria por proceso) y asyncio.create_task sin retención/espera explícita; la remediación solo existe en la rama #489 hasta su aceptación/fusión futura.
