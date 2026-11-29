@@ -225,3 +225,26 @@ The learning engine is one part of the product scope. See `docs/WHETZY_WORLD_CLA
 ## Addendum técnico BKT — predicción por ítem — 2026-11-29
 
 En la rama de transformación, `BKTModel.predict_correct` acepta ahora un `p_guess` opcional con validación equivalente a `update`; `offline_eval.bkt_prediction` acepta parámetros de skill y guessing explícitos. Esto permite predicciones coherentes con el tipo de ítem cuando se dispone de snapshots. El evaluador histórico de DB sigue siendo aproximado porque las respuestas antiguas no conservan parámetros/versiones ni guessing efectivo. Tests añadidos, aún no ejecutados por falta de CI con steps reales.
+
+## C0 — prerequisites for immutable served-question snapshots (2026-11-29)
+
+The next implementation step is deliberately gated by three persistence findings:
+
+1. **The served item is not currently snapshotted.** StudySession stores only current_question_id and current_selection. start_session() and placement start return a QuestionPublic built from the live Question row. submit_answer() then reloads that mutable row and uses its current grader, skill mapping, expected time, and item Elo values. A later content edit between delivery and submission can therefore change the meaning of the pending question.
+2. **Response history is coupled to the live content row.** Response.question_id is non-null and has ON DELETE CASCADE in the ORM model. An immutable JSON snapshot on Response alone would not preserve evidence if a Question row were physically deleted: the FK cascade can delete the Response too. Content retirement is safer than physical deletion, but the persistence contract must not rely on that convention without enforcing it.
+3. **Alembic currently has divergent migration tips.** The 2026-11-29 certification-purchase chain descends through 20261129_credit_ledger_lot_idx; the glossary chain descends through 20261128_glossary_skill_id → 20261128_shared_controls. The current tree therefore needs a migration-head audit/merge before adding a new snapshot migration. Do not assume a single linear head or generate a migration against an arbitrary parent.
+
+### Required design before schema changes
+
+- Freeze a canonical delivery payload at the exact moment the API selects and returns a question. It must include learner-facing content, grader inputs, model inputs, skill/track identity, delivery eligibility/pool, source revision/hash, and engine/config versions needed by the relevant path.
+- Store the pending delivery snapshot on the session (or a normalized delivery table) and copy the exact snapshot into the Response event when accepted. A submit-time snapshot is not evidence of what was served and must be marked legacy/unverifiable.
+- Grade from the frozen payload, not from mutable answer keys or widget targets. Keep learned item state (Elo rating/update count) separate from frozen authored parameters; never write stale snapshot values back to the Question ORM row.
+- Placement additionally needs effective IRT a/b/c values and CAT/EAP configuration/state required for replay, not merely the content snapshot.
+- Idempotent retries must return the original response result from its immutable snapshot/event, without leaking another account's data.
+- Export must include snapshot fields; account purge must remove them with the user's sessions/responses. The current generic table export serializes mapped columns and _purge_user() explicitly deletes responses before sessions, but both must be regression-tested after adding columns.
+- Preserve legacy sessions with an explicit legacy_unverifiable state. Do not fabricate a delivery snapshot for an already-open session whose exact served revision was never stored.
+- Change the Question→Response deletion relationship only after auditing all physical question-deletion paths and the deployed FK constraint. The present ORM ondelete=CASCADE makes a snapshot-only patch insufficient.
+
+### Implementation status
+
+This is an audit/contract update only. No snapshot columns, migration, grading behavior, FK behavior, or API response contract changed in this step. C0 remains open until the migration graph is reconciled, all delivery paths are covered, and tests prove edit-between-delivery-and-submit, idempotency, placement replay, export, purge, and legacy-session behavior.
