@@ -656,3 +656,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 - 2026-11-29 · #489: BKT dry-run calibration pipeline fits p_l0/p_t with user-level holdout and provenance digest. Promotion is fail-closed until server-owned assistance telemetry explicitly confirms no hints/tutor/solution exposure; current ordinary practice events are ineligible. Parameter version/source/provenance digest now travel in engine transition snapshots.
 - 2026-11-29 · #489: non-Quiz coverage reconciled: duel JSON stores each participant's transition; test-out uses private MockExamAttempt.engine_transition_ledger. Export includes own duel answers/test-out ledger; purge redacts only the deleted participant's duel answers and preserves the opponent. Regression tests added, not executed.
 - 2026-11-29 · #489: source-level Alembic audit covers 89 revision files and one head (20261130_bkt_parameter_provenance); AST graph and ScriptDirectory head tests added. Runtime and PostgreSQL validation not executed.
+
+
+- 2026-11-29 · #489: se añadió `placement_audit.replay_placement_session()` y CLI read-only para reconstruir CAT+EAP directamente desde StudySession/Response persistidos, incluyendo validación de la selección pendiente en sesiones abiertas. Estados: verified, partial_verified, mismatch, unreplayable. No escribe ni repara registros.
