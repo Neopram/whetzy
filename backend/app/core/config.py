@@ -57,8 +57,8 @@ class Settings(BaseSettings):
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
-    # --- Redis (caching, rate limiting, bandit state, etc.) ---------------
-    REDIS_URL: str = "redis://localhost:6379/0"
+    # --- Redis (optional local adapter; never required for production controls) ---
+    REDIS_URL: str = ""
 
     # --- Auth / JWT --------------------------------------------------------
     SECRET_KEY: str = _DEV_SECRET_KEY
