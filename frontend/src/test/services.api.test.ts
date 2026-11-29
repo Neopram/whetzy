@@ -495,3 +495,56 @@ describe('request deadline race and caller cancellation', () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });
+
+
+describe('pre-cancelled and unresponsive body requests', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('does not start a request when the caller signal was already aborted', async () => {
+    const caller = new AbortController();
+    caller.abort();
+    const mockFetch = vi.fn();
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { fetchJsonWithTimeout } = await import('../services/api');
+    await expect(
+      fetchJsonWithTimeout('/mutating-endpoint', { method: 'POST', signal: caller.signal }, 8_000),
+    ).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('settles a stalled JSON body even when the body reader ignores AbortSignal', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: RequestInfo | URL, init: RequestInit) => {
+      signal = init.signal as AbortSignal;
+      return Promise.resolve({
+        status: 200,
+        json: () => new Promise<unknown>(() => {
+          // Deliberately ignore the signal to verify the wrapper's hard race.
+        }),
+      } as Response);
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { fetchJsonWithTimeout, isRequestTimeout } = await import('../services/api');
+    const pending = fetchJsonWithTimeout('/slow-body', {}, 8_000);
+    await vi.advanceTimersByTimeAsync(8_000);
+    const error = await pending.then(
+      () => { throw new Error('Expected the body deadline to settle'); },
+      (reason: unknown) => reason,
+    );
+
+    expect(isRequestTimeout(error)).toBe(true);
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+});
