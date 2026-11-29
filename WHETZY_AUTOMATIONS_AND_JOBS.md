@@ -123,3 +123,8 @@ Todas son bucles en proceso, arrancados desde `lifespan` (`backend/app/main.py:6
 - Dice que `hmac.compare_digest` está en `content.py` y `push.py` (`:72-81`). La comparación vive ahora en `admin_auth.py:44-57`.
 - Confirma que el HMAC no lo usa ninguna ruta (`:79-81`) y que las acciones de la lista de Fase 0 ya escriben fila (`:72`), salvo lo indicado en §2.
 
+
+
+## D02/D09/D12 — nuevos requisitos de automatización
+
+El catálogo D01–D15 en `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incluye inteligencia curricular, gobernanza de IA y resiliencia. Cualquier monitor de fuentes o job nuevo debe tener fuente/licencia, idempotencia, locks, límites, backoff explícito, dead-letter/recuperación cuando aplique, observabilidad, presupuesto, owner y rollback. No publicar contenido ni promover modelos automáticamente sin revisión/aceptación.
