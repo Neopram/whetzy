@@ -9,8 +9,10 @@ demand.
 `source="prior"` derives `p_g` and `p_s` from the skill's question population;
 `p_l0` and `p_t` remain documented defaults because content metadata cannot
 estimate learner-level parameters. `source="calibrated"` is supported by the
-schema and protected from prior refreshes, but that marker alone does not
-prove a production calibration/promotion pipeline has run.
+schema and protected from prior refreshes. The new dry-run-first calibration
+pipeline fits p_l0 and p_t from contiguous practice sequences, uses a
+user-level holdout, and promotes only after a measurable holdout gain. Legacy
+calibrated markers remain unverified until their provenance fields are present.
 
 For fixed-choice questions, `quiz.guess_rate()` supplies item-specific
 probability (true/false: 0.5; multiple choice: 1 / option count), overriding
