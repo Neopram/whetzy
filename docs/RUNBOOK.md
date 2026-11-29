@@ -648,3 +648,7 @@ El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza D12
 ### Estado de migraciones de transformación (2026-11-30)
 
 La cadena reciente observada en la rama incluye `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` (87 ficheros Alembic). No se ha ejecutado `alembic heads`, no se ha validado PostgreSQL `alembic_version` y no se ha aplicado ninguna de estas migraciones. Antes de promover: comprobar todos los heads, ejecutar upgrade/downgrade en DB desechable y validar upgrade real con backup y rollback aprobado.
+
+### Replay determinista de una transición adaptativa (rama #489)
+
+El servicio interno `app.services.engine_transition_replay.replay_engine_transition(snapshot)` recibe el JSON `Response.engine_transition_snapshot` y devuelve `replay_status=verified` solo cuando coinciden todas las comprobaciones BKT/Elo/FSRS; `mismatch` incluye checks individuales. No consulta parámetros actuales. No ejecutar replay de snapshots históricos incompletos ni rellenarlos con defaults: debe fallar cerrado. El helper todavía no es endpoint ni job operativo. Antes de promoverlo, ejecutar sus tests unitarios/integración y validar con respuestas reales de entorno no productivo.
