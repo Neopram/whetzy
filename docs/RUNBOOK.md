@@ -682,7 +682,7 @@ CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E termina
 
 ### Provenance BKT
 
-`skill_bkt_params` conserva ahora versión y provenance. `bkt-content-prior-v1` registra cada pregunta activa de práctica y sus entradas (tipo, opciones, discriminación, guess/slip), agregados y fórmula. La migración `20261130_bkt_parameter_provenance` marca filas antiguas como `legacy_unverified` sin inventar muestra ni fecha. No hay pipeline de calibración/promoción: `offline_eval` evalúa predicciones, no ajusta parámetros. Antes de declarar calibración, exigir versión `bkt-calibrated-v1`, provenance, tamaño de muestra, usuarios y timestamp verificables.
+`skill_bkt_params` conserva versión y provenance. `bkt-content-prior-v1` registra preguntas activas, entradas y fórmula; filas legacy se marcan `legacy_unverified` sin inventar muestra/fecha. En la rama #489 ya existe un pipeline dry-run-first en `app.services.engine.bkt_calibration`: ajusta solo `p_l0/p_t`, separa usuarios mediante SHA-256, exige 200 respuestas, 30 usuarios, 25 train, 5 holdout y mejora mínima 0,005 nats/respuesta. La promoción es explícita y no sobrescribe una calibración existente. El loader revalida provenance y el collector reproduce cada posterior BKT contra outcome, guess override, slip y learning rate antes de admitir una observación.
 
 
 ### Último CI y cadena de migraciones
@@ -706,7 +706,7 @@ El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina c
 - Refresh content-derived priors (dry run): `cd backend && python ../scripts/refresh_bkt_params.py --dry-run`. The write form uses `refresh_all_skill_params()`, which records the parameter version and exact content provenance; it never overwrites rows marked calibrated.
 - Evaluate one skill without writing: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. The CLI is dry-run by default and reports sample counts, train/holdout split, fitted p_l0/p_t and validation log-likelihood.
 - Promotion is explicit: add `--promote` only after review. The service requires ≥200 eligible responses, ≥30 users, ≥25 training users, ≥5 holdout users, and ≥0.005 nats/response holdout gain. It refuses to overwrite an existing calibrated row.
-- Eligibility is fail-closed: every event must have an immutable transition snapshot, verified parameter provenance, a contiguous first-attempt practice sequence, and server-owned assistance context explicitly recording hints_used=false, tutor_used=false and solution_seen=false. The ordinary answer endpoint does not yet supply assistance context; its events are ineligible. Do not bypass this gate or manually set source=calibrated.
+- Eligibility is fail-closed: each event needs an immutable transition snapshot, verified parameter provenance, a contiguous first-attempt practice sequence, and server-owned assistance context captured for a study/review session with `assistance_audit_version=1`. `submit_answer()` reads `LearningAssistanceEvent` by learner/question with the cutoff `answer_received_at`; the tutor endpoint writes an event only after a real non-degraded explanation is delivered. A tutor event, missing context, declared-unknown answer, or any future hint/solution event excludes that observation. No client-supplied flags are trusted. Never bypass this gate or manually set source=calibrated.
 - A successful promotion writes the fitted p_l0/p_t while preserving content-derived p_g/p_s and explicit-unknown parameters, plus a SHA-256 sample digest and validation report. No production calibration is claimed until eligible real data exists and the command has been reviewed.
 
 
@@ -723,7 +723,7 @@ El ledger de cada respuesta de duelo se guarda en el JSON privado de la respuest
 
 ### Calibración BKT: gate operativo
 
-CLI dry-run: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. La promoción `--promote` requiere muestra mínima, split por usuario, mejora de holdout, versión y digest de provenance, y asistencia explícitamente ausente. El endpoint normal aún no suministra contexto de hints/tutor/solution; por eso sus respuestas no entran en la muestra y no existe calibración productiva promovida. No manipular source manualmente.
+CLI dry-run: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. La promoción `--promote` requiere muestra mínima, split por usuario, mejora holdout, versión/digest de provenance y contexto server-owned explícitamente ausente. Las sesiones study/review nuevas se marcan con `assistance_audit_version=1`; los eventos tutor entregados antes de responder excluyen la respuesta. Aún no se declara calibración productiva: hay que obtener suficientes respuestas reales elegibles, revisar el dry-run, ejecutar promoción en un entorno autorizado y comprobar métricas independientes. No manipular source manualmente.
 
 
 Static graph status: the 89 revision headers were inspected; source metadata forms one linear chain ending at 20261130_bkt_parameter_provenance. Tests now assert a single acyclic head and Alembic ScriptDirectory.get_current_head(); not executed. PostgreSQL upgrade/downgrade and deployed alembic_version remain unverified.
