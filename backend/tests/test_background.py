@@ -197,3 +197,41 @@ async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -
     assert job.error.startswith("job_execution_cancelled_outcome_unknown:")
     assert "reconcile side effects" in job.error
     assert db.commit.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_cancelled_claim_releases_unstarted_job_back_to_queue() -> None:
+    """A cancelled claim commit must not strand work that never began executing."""
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import claim_pending_jobs
+
+    class ScalarRows:
+        def all(self):
+            return [job]
+
+    job = Job(
+        id=992,
+        user_id=uuid4(),
+        job_type="known_job",
+        status="queued",
+        payload={},
+    )
+    db = SimpleNamespace(
+        scalars=AsyncMock(return_value=ScalarRows()),
+        commit=AsyncMock(side_effect=[asyncio.CancelledError(), None]),
+        rollback=AsyncMock(),
+    )
+
+    with pytest.raises(asyncio.CancelledError):
+        await claim_pending_jobs(db)
+
+    assert job.status == "queued"
+    assert job.started_at is None
+    assert job.completed_at is None
+    assert job.error is None
+    assert db.rollback.await_count == 1
+    assert db.commit.await_count == 2
