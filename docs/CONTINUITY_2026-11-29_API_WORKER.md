@@ -403,3 +403,27 @@ Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `
 - Una transición terminal a `done` exige `lease_expires_at > completed_at`; un UUID sin expiración vigente no autoriza éxito.
 - Los terminal states limpian claim token, heartbeat y expiración. Si una fila con claim inválido se repara, queda `failed` con resultado incierto; no se reencola.
 - Regresión añadida: `test_terminal_success_is_rejected_when_lease_expiry_is_missing`; pendiente de ejecución real.
+
+
+## Addendum final — calibración auditable y CAT/EAP enlazado (2026-11-29)
+
+### BKT collector y registry
+
+- El collector ahora exige `StudySession.assistance_audit_version == 1` además de `snapshot_version == 1`, `calibration_eligible is True`, outcome coherente y las tres banderas server-owned de asistencia explícitamente `false`. Las sesiones legacy quedan excluidas aunque su JSON contenga banderas aparentemente válidas.
+- Para cada evento el collector recalcula la transición BKT desde `p_known_before`, resultado, `p_guess_override`/`p_g`, `p_s` y `p_t`. El posterior grabado debe coincidir; una transición manipulada rompe la cadena y no se usa como muestra.
+- El registry rechaza conteos booleanos, muestra y usuarios incoherentes, número de secuencias distinto de usuarios, holdout con menos de 15 respuestas o mayor que la muestra, y ganancias que no coincidan con `(fitted_log_likelihood - baseline_log_likelihood) / response_count`.
+- El registry también exige que los parámetros ajustados estén estrictamente dentro de los rangos que acepta el grid (`0.02 < p_l0 < 0.60`, `0.01 < p_t < 0.50`), además de validar parámetros preservados, versión, timestamps, digest y valores persistidos.
+- La promoción inicial de la misma skill se serializa con `SELECT Skill.id FOR UPDATE`; también se bloquea la fila de parámetros cuando existe. No se reemplaza una calibración ya promovida mediante el flujo ordinario.
+- Se añadieron tests para sesión legacy excluida, posterior congelado alterado, conteos booleanos, métrica de mejora fabricada, secuencia-count inconsistente y parámetros fuera de rango. Están escritos, no ejecutados por el bloqueo de runners.
+
+### Placement CAT + EAP
+
+- El replay combinado requiere que configuración, identidad, dificultad, discriminación, guessing y skill mapping del ítem CAT elegido sean exactamente los congelados en el posterior EAP. Dos replays independientes ya no bastan si divergen sus entradas.
+- La prueba unitaria de divergencia CAT/EAP está añadida y la prueba de integración sobre un placement persistido comprueba el replay de selección, sitting y sesión.
+- Límite conservado: la prueba demuestra consistencia con el pool congelado; no demuestra que la consulta viva incluyera todos los ítems elegibles ni impide que un administrador privilegiado reescriba la misma base y sus hashes.
+
+### Estado de ejecución
+
+- Estos cambios son código y tests de la PR #489, no producción. No se ha aplicado calibración real ni se ha promovido ningún conjunto de parámetros como resultado de estas pruebas sintéticas.
+- El run `46281090739` para HEAD `6d83936a670bc44d52f19d9b41311622a905589f` tuvo cuatro jobs sin runner (`runner_id=0`, `steps=[]`, sin logs). No ejecutó pytest, frontend, E2E, Android ni migraciones. No se declara PASS.
+- La validación runtime de Alembic y PostgreSQL desechable sigue pendiente; no se ejecutó `alembic heads`, upgrade, downgrade ni re-upgrade.
