@@ -105,3 +105,14 @@ Consulta del 2026-11-29:
 - El comentario automático de Cloudflare indicaba build de preview en progreso para el commit `5b93c64`; no se inició un despliegue de producción desde esta sesión.
 
 La PR #490 sigue separada, OPEN / DRAFT, en la rama documental `docs/horas-trabajo-2026-11-29`. No se fusiona ni se rebasea dentro de #489 sin reconciliación explícita.
+
+
+### Reconciliación final del snapshot — 2026-11-29
+
+Una nueva lectura de GitHub después de los commits documentales devuelve:
+- HEAD pre-snapshot: `9c1dc525d70d39982b6fbe68aa9a32f9e4039aca`.
+- 1.131 commits ahead, 0 behind, 300 paths respecto a master.
+- PR #489 sigue OPEN / DRAFT. El campo `mergeable` alternó entre true y false en lecturas sucesivas; no se usa como prueba de conflicto resuelto ni como autorización. Revisar la respuesta de GitHub de nuevo antes de cualquier operación de integración.
+- No hay workflow run asociado a este SHA en la consulta realizada.
+
+Este addendum es documental; no altera la clasificación de las pruebas ni la preparación de release.
