@@ -138,3 +138,20 @@ La respuesta de GitHub no expone pasos ejecutados (`steps=null`) ni logs de job 
 La implementación de `LearningAssistanceEvent` y la integración del tutor con el snapshot de respuesta están presentes en el HEAD consultado. La prueba de regresión que cubre tutor entregado **antes de crear la sesión de práctica** se añade en un commit posterior; queda pendiente de ejecución en runner funcional.
 
 **Estado:** BLOCKED — validación ejecutable pendiente. La causa raíz de la falta de steps no está demostrada. No repetir retries idénticos ni fusionar por este resultado.
+
+## 9. Revalidación tras la corrección del límite temporal — run 46261435050
+
+HEAD `19981df31fc796e5499045a51800f58122c45f69` (PR #489):
+
+| Job | Estado | Conclusión | Steps disponibles |
+|---|---|---|---|
+| backend | completed | failure | null |
+| frontend | completed | failure | null |
+| e2e | completed | failure | null |
+| android | completed | failure | null |
+
+Los cuatro jobs vuelven a terminar sin pasos disponibles. No hay logs de job accesibles en esta lectura. No se acredita ejecución de pruebas unitarias, integración, lint, tipos, migraciones, frontend, E2E ni Android.
+
+El HEAD contiene el cambio que fija el límite de asistencia a la hora de recepción de la respuesta, más regresiones para asistencia previa a sesión y posterior a respuesta. Su comportamiento está implementado, pero permanece **sin validación ejecutable**.
+
+**Estado:** BLOCKED. No convertir la ausencia de runner/steps en PASS o en fallo funcional. Mantener Draft; no merge ni deploy.
