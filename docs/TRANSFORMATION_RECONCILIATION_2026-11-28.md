@@ -1486,3 +1486,14 @@ Archivos: `backend/app/services/quiz.py`, `backend/app/api/v1/endpoints/duels.py
 **Estado honesto:** el código y la prueba están incorporados, pero no ejecutados. No se afirma todavía ledger completo de todos los caminos no-Quiz: hay que inventariar explícitamente test-outs y cualquier otro caller sin `Response`, comprobar que cada evento guarda snapshot y añadir pruebas de replay por origen. Placement sigue siendo un carril distinto: su CAT reconstruye `PlacementState` desde `Response` y snapshots de entrega, pero aún falta un contrato histórico versionado de la secuencia IRT (configuración, parámetros de ítem, orden/respuestas y estado posterior por paso) y su replay independiente.
 
 La migración `20261130_engine_transition_snapshots` solo añade la columna nullable a `responses`; el snapshot de duelo queda en el JSON del agregado `Duel` y no requiere migración adicional. No se han ejecutado suites, migraciones ni PostgreSQL; CI continúa bloqueado por ausencia de runner. PR #489 permanece draft, sin merge ni deploy.
+
+
+### Continuidad — test-out y replay CAT/IRT de Placement (2026-11-29)
+
+**Test-out:** `apply_exam_evidence()` ahora puede emitir el mismo snapshot BKT/Elo/FSRS que práctica/duelo. En un test-out aprobado y en plazo, el endpoint acumula un evento por pregunta efectivamente aplicado y lo persiste dentro de `MockExamAttempt.report.engine_transitions`. No se crean filas `Response` artificiales: el agregado del examen es el ledger natural. Se añadió una regresión de integración que recupera el informe persistido y exige replay `verified` para cada transición. Los intentos fallidos o expirados no aplican evidencia y por tanto no generan eventos de actualización de motor.
+
+**Placement CAT/EAP:** se congela la versión/configuración del estimador en cada entrega; las respuestas llevan un ordinal estable `placement:v1:step:NNN` y `result_snapshot.placement_replay` conserva el ítem IRT entregado, resultado, configuración y posterior EAP/SE posterior. Se añadió `engine/placement_replay.py` para reconstruir y comparar cada paso con los parámetros congelados, además de pruebas de replay exacto, manipulación y rechazo de versión/secuencia incompatibles. La reconstrucción del servidor ordena ahora por ordinal, no por timestamps que pueden empatar.
+
+**Límite explícito:** este replay verifica la secuencia histórica de actualización EAP/θ/SE con los ítems entregados. No afirma reproducir la selección CAT aleatoria: todavía no se congela el universo completo de candidatos elegibles ni el estado/semilla RNG por decisión, ni la decisión de selección paso a paso. La selección aleatoria inicial y las reglas de frontera deben tener un contrato separado antes de afirmar replay CAT completo.
+
+Pruebas escritas, no ejecutadas. Sin runner funcional no se declara PASS. No se aplicaron migraciones, no se desplegó ni se fusionó.
