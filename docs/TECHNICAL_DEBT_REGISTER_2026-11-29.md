@@ -112,3 +112,10 @@ Se cubre también la ventana anterior al handler: ante cancelación/fallo del co
 ### Addendum DEBT-OPS-01 — protección frente a sucesor de claim
 
 La liberación de una reclamación interrumpida ahora está condicionada a IDs + `status=running` + timestamp exacto del claim; no pisa una reclamación sucesora. Tests para liberación normal y carrera con sucesor escritos/no ejecutados. Sigue sin haber token de fencing persistente, lease heartbeat, dead-letter ni recuperación automática segura.
+
+
+### Addendum DEBT-OPS-01 — ownership UUID persistido
+
+Se añadió `jobs.claim_token UUID NULL` mediante `20261130_job_claim_token`. El worker compara este UUID junto a ID y estado para liberar claims o cerrar jobs; el downgrade bloquea la pérdida de tokens no nulos. Se añadió test de carrera con claim sucesor y tests de COMMIT terminal ambiguo. Estado: IMPLEMENTED / TESTS_WRITTEN / MIGRATION_WRITTEN, no TESTED ni VERIFIED.
+
+Continúa abierta la deuda: leases/heartbeat, stale-running triage/recuperación controlada, retries persistentes solo con idempotencia, dead-letter, alertas, y tratamiento manual de filas legacy `running` sin token. No se debe declarar resiliencia completa por disponer del UUID.
