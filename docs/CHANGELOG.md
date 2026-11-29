@@ -1588,3 +1588,13 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 
 **Integración #481 — 2026-11-28:** se preservaron 46 artefactos de QA del piloto Sonnet v2 como evidencia NO-GO; se incorporaron los gates de integración, compatibilidad Windows, pruebas deterministas de XP y correcciones de seguridad para refresh legacy y expiración de entitlements. Las dependencias de #489 ya eran más recientes que las de #481. El reporte de pruebas de #481 no se atribuye al HEAD integrador.
+
+
+### 2026-11-29 — remediación de confianza y rescate selectivo de PRs cerradas
+
+- **#407:** accesibilidad de inputs de respuesta y foco visible en el buscador de Rutas; se elimina el claim “sin límite/unlimited” del plan Free sin cambiar sus derechos.
+- **#410 / ADR-98:** el tamaño del banco deja de ser un claim público para Free/anónimos; `total_questions` nullable en la API; el blueprint/cantidad y duración del examen se mantienen visibles.
+- **#408/#409:** precios de compra como Decimal, índice parcial del ledger y revocación auditable de compras con protección frente a webhook repetido tras reembolso.
+- Integridad de progreso en proyectos, duelos, preferencias push, estados públicos de verificación, tutor contextual, transparencia de Evidence/Status y primera adaptación de misiones.
+
+Todo está en la rama #489 y pendiente de ejecución de suites, migraciones y revisión final. No equivale a aceptación ni release.
