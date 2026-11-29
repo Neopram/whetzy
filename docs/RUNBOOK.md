@@ -896,3 +896,8 @@ El replay combinado compara la configuración EAP con la configuración CAT y lo
 ### BKT prior por skill — restauración del pipeline y gates de contenido
 
 El pipeline de derivación `SkillPopulation`/`collect_populations`/`derive_params` está restaurado en la rama #489 después de detectarse que sus nombres seguían exportados pero sus definiciones faltaban. Colecta solo preguntas activas `pool=practica`, congela por item tipo/opciones/discriminación/P(G)/P(S), y revalida esas entradas y sus agregados al cargar el registry. Los refresh bloquean la Skill y la fila de parámetros en orden estable; el bulk comprueba que todos los IDs de skill existen. `ensure_params` no cachea defaults cuando no hay población activa. Tests de import/export y manipulación de provenance añadidos; pendientes de ejecución real.
+
+
+### Concurrencia de refresh de priors BKT
+
+El refresh bulk descubre las skills, bloquea las filas Skill ordenadas y solo entonces vuelve a consultar/derivar la población. Las filas Question de la población se leen con `FOR UPDATE`. Si cambia el conjunto de skills entre la detección y la lectura protegida, el refresh aborta para reintento; no persiste un conjunto parcial. El orden de locks es Skill padre → `skill_bkt_params`, compartido con la promoción inicial de calibración.
