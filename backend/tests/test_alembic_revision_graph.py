@@ -1,0 +1,102 @@
+"""Static integrity checks for the complete Alembic revision graph.
+
+This test deliberately parses migration metadata instead of importing migration
+modules, so it has no database, environment-variable, or migration side effects.
+"""
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
+
+
+def _literal_assignment(tree: ast.Module, name: str):
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == name
+            for target in node.targets
+        ):
+            return ast.literal_eval(node.value)
+        if (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == name
+        ):
+            return ast.literal_eval(node.value)
+    raise AssertionError(f"migration is missing literal {name!r}")
+
+
+def _revision_graph() -> tuple[dict[str, tuple[str, ...]], dict[str, Path]]:
+    graph: dict[str, tuple[str, ...]] = {}
+    files: dict[str, Path] = {}
+    for path in sorted(VERSIONS.glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        revision = _literal_assignment(tree, "revision")
+        down_revision = _literal_assignment(tree, "down_revision")
+        assert isinstance(revision, str) and revision, f"{path.name}: invalid revision"
+        assert revision not in graph, f"duplicate Alembic revision {revision!r}"
+        if down_revision is None:
+            parents: tuple[str, ...] = ()
+        elif isinstance(down_revision, str):
+            parents = (down_revision,)
+        elif isinstance(down_revision, (tuple, list)) and all(
+            isinstance(value, str) and value for value in down_revision
+        ):
+            parents = tuple(down_revision)
+        else:
+            raise AssertionError(f"{path.name}: invalid down_revision {down_revision!r}")
+        graph[revision] = parents
+        files[revision] = path
+
+    assert graph, "no Alembic revisions found"
+    for revision, parents in graph.items():
+        for parent in parents:
+            assert parent in graph, (
+                f"{files[revision].name}: missing parent revision {parent!r}"
+            )
+
+    referenced = {parent for parents in graph.values() for parent in parents}
+    heads = set(graph) - referenced
+    assert len(heads) == 1, (
+        f"Alembic graph must have exactly one head; found {sorted(heads)!r}"
+    )
+
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(revision: str) -> None:
+        if revision in visiting:
+            raise AssertionError(f"Alembic revision cycle includes {revision!r}")
+        if revision in visited:
+            return
+        visiting.add(revision)
+        for parent in graph[revision]:
+            visit(parent)
+        visiting.remove(revision)
+        visited.add(revision)
+
+    for revision in graph:
+        visit(revision)
+    return graph, files
+
+
+def test_all_migrations_form_one_complete_acyclic_revision_chain() -> None:
+    graph, _ = _revision_graph()
+    assert len(graph) >= 1
+
+
+def test_adaptive_evidence_migrations_extend_the_canonical_head_in_order() -> None:
+    graph, _ = _revision_graph()
+    assert graph["20261130_session_delivery_snapshots"] == (
+        "20261130_exam_question_snapshots",
+    )
+    assert graph["20261130_engine_transition_snapshots"] == (
+        "20261130_session_delivery_snapshots",
+    )
+    assert graph["20261130_test_out_engine_ledger"] == (
+        "20261130_engine_transition_snapshots",
+    )
+    assert graph["20261130_bkt_parameter_provenance"] == (
+        "20261130_test_out_engine_ledger",
+    )
