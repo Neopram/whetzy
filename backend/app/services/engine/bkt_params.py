@@ -163,7 +163,6 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
         select(
             Question.id,
             Question.skill_id,
-            Question.id,
             Question.type,
             Question.options_es,
             Question.discrimination,
@@ -227,6 +226,7 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
     """Recompute and persist the prior from active practice items of one skill."""
     rows = await db.execute(
         select(
+            Question.id,
             Question.type,
             Question.options_es,
             Question.discrimination,
