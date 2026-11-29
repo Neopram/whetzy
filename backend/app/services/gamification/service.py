@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 
 from sqlalchemy import ColumnElement, func, select
@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.mastery import mastered_clause
+from app.models.content import Module, Skill
 from app.models.economy import Referral
 from app.models.gamification import Badge, League, LeagueEntry, Mission, UserMission
 from app.models.session import Response, StudySession
@@ -24,6 +25,7 @@ from app.schemas.gamification import (
     UserBadgeWithDetail,
     UserMissionRead,
 )
+from app.services import lesson_gate
 from app.services.blocklist import blocked_user_ids
 
 PROMOTION_ZONE_SIZE = 5
@@ -282,20 +284,130 @@ async def _todays_missions(
     return list(result.tuples().all())
 
 
-async def _ensure_today_missions(db: AsyncSession, user: User) -> list[tuple[UserMission, Mission]]:
-    """Return today's (UserMission, Mission) pairs for the user, lazily
-    auto-assigning a default set of missions the first time they're needed
-    on a given day — whether that's a GET /missions call or the very first
-    quiz answer of the day."""
+async def _adaptive_mission_context(
+    db: AsyncSession, user: User
+) -> tuple[int, int, float | None]:
+    """Return (eligible FSRS due skills, weak practiced skills, mean practiced mastery).
+
+    Signals are scoped to the learner's selected track when one exists. A skill
+    counts as reviewable only if it has practice evidence and the lesson/practice
+    gate currently allows it; placement/duel-only states are not turned into
+    misleading review missions.
+    """
+    query = select(UserSkillState)
+    if user.target_track_id:
+        query = (
+            query.join(Skill, Skill.id == UserSkillState.skill_id)
+            .join(Module, Module.id == Skill.module_id)
+            .where(Module.track_id == user.target_track_id)
+        )
+    query = query.where(UserSkillState.user_id == user.id)
+    states = list((await db.execute(query)).scalars().all())
+
+    practiced = [state for state in states if state.practice_attempts > 0]
+    weak_count = sum(1 for state in practiced if state.p_known < 0.45)
+    mean_mastery = (
+        sum(state.p_known for state in practiced) / len(practiced) if practiced else None
+    )
+
+    now = datetime.now(UTC)
+    due_ids: list[str] = []
+    for state in practiced:
+        due = state.fsrs_due
+        if due is None:
+            continue
+        if due.tzinfo is None:
+            due = due.replace(tzinfo=UTC)
+        if due <= now:
+            due_ids.append(state.skill_id)
+
+    unlocked_due = await lesson_gate.practice_unlocked_skill_ids(db, user.id, due_ids)
+    return len(unlocked_due), weak_count, mean_mastery
+
+
+def _select_daily_mission_templates(
+    templates: list[Mission],
+    *,
+    due_review_count: int,
+    weak_skill_count: int,
+    mean_mastery: float | None,
+) -> list[Mission]:
+    """Choose a balanced daily set from available templates using learner evidence."""
+    by_type: dict[str, list[Mission]] = {}
+    for template in templates:
+        by_type.setdefault(template.type, []).append(template)
+
+    selected: list[Mission] = []
+    selected_ids: set[str] = set()
+
+    def choose(kind: str) -> Mission | None:
+        candidates = sorted(by_type.get(kind, []), key=lambda item: (item.target_value, item.id))
+        if not candidates:
+            return None
+        if kind == "reviews_completed" and due_review_count > 0:
+            # Select the largest threshold that does not exceed the number of
+            # eligible due skills; otherwise use the smallest available target.
+            fitting = [item for item in candidates if item.target_value <= due_review_count]
+            return fitting[-1] if fitting else candidates[0]
+        return candidates[0]
+
+    if due_review_count > 0:
+        preferred = ("reviews_completed", "questions_answered", "correct_answers")
+    elif weak_skill_count > 0 or mean_mastery is None or mean_mastery < 0.72:
+        # Learners with uncertain/weak evidence get foundational practice,
+        # not a streak-like combo challenge.
+        preferred = ("questions_answered", "correct_answers", "xp_earned")
+    else:
+        # Stronger evidence can opt into a precision challenge while retaining
+        # a practice and XP objective.
+        preferred = ("questions_answered", "perfect_combo", "xp_earned")
+
+    for kind in preferred:
+        template = choose(kind)
+        if template is not None and template.id not in selected_ids:
+            selected.append(template)
+            selected_ids.add(template.id)
+
+    # Legacy/custom databases may have fewer or different mission types. Keep
+    # their existing missions usable rather than making the endpoint empty.
+    for template in sorted(templates, key=lambda item: (item.target_value, item.id)):
+        if len(selected) >= DEFAULT_DAILY_MISSION_COUNT:
+            break
+        if template.id not in selected_ids:
+            selected.append(template)
+            selected_ids.add(template.id)
+
+    return selected[:DEFAULT_DAILY_MISSION_COUNT]
+
+
+async def _ensure_today_missions(
+    db: AsyncSession, user: User, *, review_due_available: bool = False
+) -> list[tuple[UserMission, Mission]]:
+    """Return today's missions, lazily assigning a learner-specific composition.
+
+    Review answers can force a due-review mission when the first event of the
+    day is the first endpoint to touch the planner and FSRS has already moved
+    the just-reviewed skill's due date forward in the same transaction.
+    """
     today = date.today()
     rows = await _todays_missions(db, user, today)
     if rows:
         return rows
 
-    templates_result = await db.execute(
-        select(Mission).order_by(Mission.id).limit(DEFAULT_DAILY_MISSION_COUNT)
+    templates_result = await db.execute(select(Mission).order_by(Mission.id))
+    templates = list(templates_result.scalars().all())
+    if not templates:
+        return []
+
+    due_count, weak_count, mean_mastery = await _adaptive_mission_context(db, user)
+    if review_due_available and due_count == 0:
+        due_count = 1
+    templates = _select_daily_mission_templates(
+        templates,
+        due_review_count=due_count,
+        weak_skill_count=weak_count,
+        mean_mastery=mean_mastery,
     )
-    templates = templates_result.scalars().all()
     if not templates:
         return []
 
@@ -427,7 +539,13 @@ async def award_badges(db: AsyncSession, user: User) -> list[str]:
 
 
 async def apply_quiz_event(
-    db: AsyncSession, user: User, correct: bool, xp_earned: int, combo: int
+    db: AsyncSession,
+    user: User,
+    correct: bool,
+    xp_earned: int,
+    combo: int,
+    *,
+    review_due: bool = False,
 ) -> tuple[list[str], list[str]]:
     """Advance today's mission progress after a quiz answer, auto-assigning
     today's missions first if this is the user's first event of the day.
@@ -435,7 +553,7 @@ async def apply_quiz_event(
     Devuelve (misiones completadas ahora, insignias concedidas ahora): los
     hitos de `QuizAnswerResponse.events` (46.1b)."""
     completed_now: list[str] = []
-    rows = await _ensure_today_missions(db, user)
+    rows = await _ensure_today_missions(db, user, review_due_available=review_due)
     for um, mission in rows:
         if um.completed:
             continue
@@ -445,6 +563,8 @@ async def apply_quiz_event(
             um.progress += xp_earned
         elif mission.type == "perfect_combo":
             um.progress = max(um.progress, combo)
+        elif mission.type == "reviews_completed" and review_due:
+            um.progress += 1
         else:
             continue
 
