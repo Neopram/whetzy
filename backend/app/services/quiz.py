@@ -267,6 +267,7 @@ def _apply_engines(
                 "p_known_before": p_known_before,
                 "p_known_unbounded_after": bkt_state.p_known,
                 "p_known_after_policy_bound": state.p_known,
+                "p_guess_override": bkt_p_guess_override,
                 "attempts_before": elo_user_interactions_before,
                 "attempts_after": state.attempts,
                 "correct_before": bkt_correct_before,
