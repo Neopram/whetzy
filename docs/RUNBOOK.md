@@ -1,6 +1,6 @@
 Latest added revision: `20261130_session_delivery_snapshots` (86 migration files in branch #489; complete graph/single head and PostgreSQL state not verified; migrations not executed).
 Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots`.
-The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. The full graph and deployed heads are not verified; do not call this a single chain until `alembic heads` and PostgreSQL `alembic_version` are checked. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
+The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. Static audit of all 89 revision headers found one source-level head; a graph AST test and Alembic ScriptDirectory head assertion now guard this. They are not yet executed. The deployed PostgreSQL `alembic_version` and runtime upgrade/downgrade remain unverified. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
 Historical chain below remains a snapshot of the earlier `20261113_questions_is_active` cut:
 which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
@@ -704,3 +704,19 @@ El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina c
 - Promotion is explicit: add `--promote` only after review. The service requires ≥200 eligible responses, ≥30 users, ≥25 training users, ≥5 holdout users, and ≥0.005 nats/response holdout gain. It refuses to overwrite an existing calibrated row.
 - Eligibility is fail-closed: every event must have an immutable transition snapshot, verified parameter provenance, a contiguous first-attempt practice sequence, and server-owned assistance context explicitly recording hints_used=false, tutor_used=false and solution_seen=false. The ordinary answer endpoint does not yet supply assistance context; its events are ineligible. Do not bypass this gate or manually set source=calibrated.
 - A successful promotion writes the fitted p_l0/p_t while preserving content-derived p_g/p_s and explicit-unknown parameters, plus a SHA-256 sample digest and validation report. No production calibration is claimed until eligible real data exists and the command has been reviewed.
+
+
+## Estado vigente de migraciones — 2026-11-29
+
+Última revisión añadida: `20261130_bkt_parameter_provenance` (89 archivos). La inspección estática de todos los encabezados revision/down_revision encontró una sola cadena, que termina en esa revisión. Se añadieron dos guardas: un test AST que detecta IDs duplicados, padres ausentes, ciclos y múltiples heads, y un test Alembic `ScriptDirectory.get_current_head()`. No se han ejecutado por el bloqueo de runners. El estado de `alembic_version` desplegado y las migraciones PostgreSQL siguen sin verificar.
+
+Cadena final: `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`.
+
+
+### Privacidad de duelos compartidos
+
+El ledger de cada respuesta de duelo se guarda en el JSON privado de la respuesta del participante. La exportación devuelve solo el lado del titular. Al purgar una cuenta, se conserva el duelo para el otro alumno, pero se limpia únicamente el array de respuestas del eliminado, su timestamp de finalización y winner_id si era suyo; el ledger y los tiempos del oponente permanecen. Hay pruebas de ambos roles y de exportación; aún no ejecutadas.
+
+### Calibración BKT: gate operativo
+
+CLI dry-run: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. La promoción `--promote` requiere muestra mínima, split por usuario, mejora de holdout, versión y digest de provenance, y asistencia explícitamente ausente. El endpoint normal aún no suministra contexto de hints/tutor/solution; por eso sus respuestas no entran en la muestra y no existe calibración productiva promovida. No manipular source manualmente.
