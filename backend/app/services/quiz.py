@@ -54,6 +54,7 @@ from app.services.engine import (
 )
 from app.services.engine.domain_thresholds import is_mastered
 from app.services.engine.evidence_policy import EvidenceSource
+from app.services.engine.elo import MAX_RATING, MIN_RATING
 from app.services.gamification import apply_quiz_event, get_or_create_current_entry
 from app.services.widgets import checkers as widget_checkers
 from app.services.timed_exam_snapshots import build_question_snapshot
@@ -278,6 +279,8 @@ def _apply_engines(
             "elo": {
                 "version": "two-sided-dynamic-k-v1",
                 "scale": elo.scale,
+                "rating_min": MIN_RATING,
+                "rating_max": MAX_RATING,
                 "user": {
                     "rating_before": elo_user_before, "rating_after": state.elo_rating,
                     "interactions_before": elo_user_interactions_before,
