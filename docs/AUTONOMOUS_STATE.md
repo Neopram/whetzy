@@ -634,3 +634,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - Corrección del contrato de replay: se incluye `bkt.p_guess_override` en snapshots; es entrada necesaria para reproducir la observación BKT de preguntas MCQ/test-out. CI HEAD `0ba79373`, run `46252802340`: 4 jobs, `runner_id=0`, `steps=[]`; suites no ejecutadas.
+
+
+- 2026-11-29 · BKT: nueva migración `20261130_bkt_parameter_provenance` y campos de versión/provenance/muestra/usuarios/fecha. Los priors `bkt-content-prior-v1` registran los ítems fuente y la fórmula exacta. Las filas legacy `calibrated` quedan `legacy_unverified`; no hay pipeline de calibración/promotion, por lo que no se afirma calibración productiva. Tests escritos/no ejecutados.
