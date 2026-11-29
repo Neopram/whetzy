@@ -455,6 +455,12 @@ async def calibrate_skill(
             "p_dk_known": "unchanged",
             "p_dk_unknown": "unchanged",
         },
+        "preserved_parameters": {
+            "p_g": baseline.p_g,
+            "p_s": baseline.p_s,
+            "p_dk_known": baseline.p_dk_known,
+            "p_dk_unknown": baseline.p_dk_unknown,
+        },
         "calibrated_at": now.isoformat(),
     }
     if row is None:
