@@ -413,6 +413,10 @@ async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_
             "domains": [],
             "questions": [{"id": "q_snapshot_purge", "grader": {"correct_index": 1}}],
         },
+        engine_transition_ledger=[{
+            "question_id": "q_snapshot_purge",
+            "transition": {"snapshot_version": 1, "source": "test_out"},
+        }],
         duration_minutes=15,
         started_at=now,
         expires_at=now,
