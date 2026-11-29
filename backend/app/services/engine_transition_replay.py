@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any
 
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
-from app.services.engine.elo import EloEntity, EloRating
+from app.services.engine.elo import EloEntity
 from app.services.engine.evidence_policy import bound as bound_evidence
 from app.services.engine.fsrs import Card, FSRSScheduler
 
@@ -50,6 +50,14 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     elo_data = snapshot["elo"]
     fsrs_data = snapshot["fsrs"]
     source = snapshot["source"]
+    if source not in {"practice", "duel", "test_out", "placement"}:
+        raise TransitionReplayError("unsupported evidence source")
+    if (
+        bkt_data.get("version") != "bkt-hmm-v1"
+        or elo_data.get("version") != "two-sided-dynamic-k-v1"
+        or fsrs_data.get("version") != "fsrs-6-local-v1"
+    ):
+        raise TransitionReplayError("unsupported adaptive engine algorithm version")
     declared_unknown = bool(snapshot["declared_unknown"])
     correct = bool(outcome["correct"])
     now = _datetime(snapshot["captured_at"])
@@ -94,10 +102,21 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         k_stable=float(item_data["k_stable"]),
         k_decay_n=int(item_data["k_decay_n"]),
     )
-    elo_model = EloRating(scale=float(elo_data["scale"]))
-    user_entity, item_entity, expected_probability = elo_model.update(
-        user_entity, item_entity, correct
+    scale = float(elo_data["scale"])
+    rating_min = float(elo_data["rating_min"])
+    rating_max = float(elo_data["rating_max"])
+    expected_probability = 1.0 / (
+        1.0 + math.pow(10, (item_entity.rating - user_entity.rating) / scale)
     )
+    delta = (1.0 if correct else 0.0) - expected_probability
+    user_entity.rating = max(
+        rating_min, min(rating_max, user_entity.rating + user_entity.k * delta)
+    )
+    item_entity.rating = max(
+        rating_min, min(rating_max, item_entity.rating - item_entity.k * delta)
+    )
+    user_entity.interactions += 1
+    item_entity.interactions += 1
     persisted_item_rating = float(item_data["rating_before"]) if declared_unknown else item_entity.rating
     persisted_item_interactions = (
         int(item_data["interactions_before"])
@@ -145,6 +164,20 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         due=_datetime(before.get("due")),
         last_review=_datetime(before.get("last_review")),
     )
+    response_time_ms = int(outcome["response_time_ms"])
+    expected_time_ms = max(1, int(question["expected_time_ms"]))
+    expected_base_grade = (
+        1 if not correct
+        else 4 if response_time_ms / expected_time_ms < 0.3
+        else 3 if response_time_ms / expected_time_ms < 1.0
+        else 2
+    )
+    same_day_cap = (
+        card.state == "review"
+        and card.last_review is not None
+        and (now - card.last_review).days < 1
+    )
+    expected_effective_grade = min(expected_base_grade, 3) if same_day_cap else expected_base_grade
     effective_grade = int(fsrs_data["grade_effective"])
     replayed_card, replay_log = scheduler.review(card, effective_grade, now)
 
@@ -163,6 +196,12 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
             == int(bkt_data["practice_attempts_after"])
         ),
         "elo_expected_probability": _close(expected_probability, elo_data["expected_probability"]),
+        "elo_dynamic_user_k": _close(user_data["k_effective"], float(user_data["k_init"]) + (float(user_data["k_stable"]) - float(user_data["k_init"])) * min(1.0, int(user_data["interactions_before"]) / int(user_data["k_decay_n"]))),
+        "fsrs_base_grade": expected_base_grade == int(fsrs_data["grade_base"]),
+        "fsrs_same_day_cap": (
+            expected_effective_grade == effective_grade
+            and bool(fsrs_data["same_day_cap_applied"]) == (expected_base_grade != expected_effective_grade)
+        ),
         "elo_user_rating": _close(user_entity.rating, user_data["rating_after"]),
         "elo_item_rating": _close(persisted_item_rating, item_data["rating_after"]),
         "elo_item_interactions": persisted_item_interactions == item_data["interactions_after"],
