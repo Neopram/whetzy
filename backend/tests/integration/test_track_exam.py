@@ -36,6 +36,7 @@ from app.models.content import Module, Question, Skill, Track
 from app.models.exam import Certificate, MockExamAttempt
 from app.models.user import User, UserSkillState
 from app.services import track_exam as track_exam_service
+from app.services.engine_transition_replay import replay_engine_transition
 
 BASE = "/api/v1/exams"
 
@@ -902,3 +903,13 @@ async def test_passed_test_out_routes_frozen_evidence_to_original_skill_after_re
     assert body["report"]["passed"] is True
     assert body["report"]["snapshot_status"] == "frozen_v1"
     assert original_skill in body["mastery_updated"]
+
+    persisted_attempt = await db_session.get(MockExamAttempt, attempt.id)
+    assert persisted_attempt is not None and persisted_attempt.report is not None
+    transitions = persisted_attempt.report["engine_transitions"]
+    assert len(transitions) == len(attempt.question_ids)
+    by_question = {event["question_id"]: event for event in transitions}
+    for question_id in attempt.question_ids:
+        replay = replay_engine_transition(by_question[question_id]["transition"])
+        assert replay["replay_status"] == "verified"
+        assert replay["passed_checks"] == replay["total_checks"]
