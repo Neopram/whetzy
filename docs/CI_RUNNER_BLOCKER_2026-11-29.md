@@ -155,3 +155,25 @@ Los cuatro jobs vuelven a terminar sin pasos disponibles. No hay logs de job acc
 El HEAD contiene el cambio que fija el límite de asistencia a la hora de recepción de la respuesta, más regresiones para asistencia previa a sesión y posterior a respuesta. Su comportamiento está implementado, pero permanece **sin validación ejecutable**.
 
 **Estado:** BLOCKED. No convertir la ausencia de runner/steps en PASS o en fallo funcional. Mantener Draft; no merge ni deploy.
+## 10. Revalidación de runner y endurecimiento del replay — 2026-11-29
+
+### CI observado
+El run `46261618127`, asociado al HEAD previo `8ad3d05ce75426b807fe039949889a3ba05f0415`, terminó con los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) en `failure`; la consulta de jobs devuelve `steps=null` y no expone logs. No acredita ejecución de checkout, migraciones ni pruebas. La causa raíz de la falta de runner continúa sin demostrarse.
+
+### Hallazgo de integridad corregido en la rama
+La revisión estática del replay BKT/Elo/FSRS encontró coerciones permisivas en campos JSON esenciales: por ejemplo, un valor textual en `outcome.correct` podía convertirse mediante `bool(...)`, y valores no enteros podían normalizarse mediante `int(...)`. Eso permitía que un snapshot malformado se interpretara como otro evento en lugar de rechazarse.
+
+En el HEAD nuevo se endureció `backend/app/services/engine_transition_replay.py` para rechazar:
+- `snapshot_version` booleano (Python considera `True == 1`);
+- `source` que no sea string;
+- `declared_unknown` y `outcome.correct` que no sean booleanos;
+- `response_time_ms` no entero, booleano o negativo;
+- identidad de pregunta/skill vacía o no textual;
+- `expected_time_ms` no entero, booleano o no positivo.
+
+Se añadieron seis casos parametrizados de regresión en `backend/tests/unit/test_quiz_engine_transition.py`. Los cambios están incorporados en los commits `53c33c268ed26b8139643ae999af6b2407df0589` y `fc4ba928de7ecd6ecd72d9916d21911081bd14f2`.
+
+### Estado del nuevo HEAD
+El HEAD de la PR consultado después de los commits es `fc4ba928de7ecd6ecd72d9916d21911081bd14f2`; PR #489 sigue abierta, en draft, mergeable según GitHub y sin fusionar. En la consulta posterior no apareció todavía un workflow asociado a ese SHA. Por tanto, los seis tests están **escritos, no ejecutados**. No se declara PASS.
+
+**Decisión:** mantener el bloqueo CI; no repetir retries idénticos, no fusionar y no desplegar. La validación del cambio requiere un runner real y logs asociados al SHA `fc4ba928de7ecd6ecd72d9916d21911081bd14f2`.
