@@ -516,3 +516,12 @@ Verified locally on `claude/ultracode-0-docs-sync` (base `0de27ad`):
 ## Addendum — API inventory and D01–D15 — 2026-11-29
 
 The path/method counts above are a historical snapshot from branch `claude/ultracode-0-docs-sync` at commit `0de27ad`; they are not a current route count for PR #489. Regenerate OpenAPI and compare router files on the candidate SHA before using the totals operationally. The D01–D15 catalog in `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` does not add endpoints. Evidence snapshots, assistance events, credentials, experiments or LMS integrations require versioned API contracts, authorization, privacy/export/delete and backward-compatibility review before implementation.
+
+
+## Timeout del cliente API — contrato operativo de frontend
+
+El cliente impone deadlines de 30 s por defecto, 45 s para rutas de tutor y 60 s para exportación. El tiempo cubre recepción de respuesta y parseo del body. El timeout genera una señal local de resultado incierto (outcome unknown), no prueba que el servidor cancelara o revirtiera la operación.
+
+Para POST de Quiz, un timeout no se encola como respuesta offline y no se reenvía automáticamente. El frontend pide actualizar/reconciliar estado antes de otro intento. Los consumidores de pagos, certificados, duelos y demás mutaciones necesitan sus propias claves de idempotencia server-side y pruebas de reconciliación.
+
+Este contrato no reemplaza timeouts de DB/provider/worker ni confirma ejecución. Tests de fetch colgado, body colgado y refresh transitorio están escritos, no ejecutados en CI.
