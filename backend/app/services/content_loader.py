@@ -376,11 +376,19 @@ async def load_content(db: AsyncSession) -> dict[str, Any]:
             payload = json.loads(gfile.read_text(encoding="utf-8"))
             is_list = isinstance(payload, list)
             terms = payload if is_list else payload.get("terms", [])
-            file_track_id = None if is_list else payload.get("track_id")
+            # Legacy list-shaped files often omit a file-level track_id. Their
+            # filename is the stable namespace (trackNN.json), so infer it as
+            # the final fallback while preserving an explicit per-term value.
+            declared_file_track_id = None if is_list else payload.get("track_id")
+            filename_track_id = (
+                gfile.stem if gfile.stem.startswith("track") else None
+            )
+            file_track_id = declared_file_track_id or filename_track_id
             stats["files"] += 1
             for order, t in enumerate(terms, start=1):
-                # track_id may be declared once at file level or per term.
-                t = {**t, "track_id": t.get("track_id", file_track_id)}
+                # Per-term mapping wins; otherwise inherit the JSON envelope
+                # or infer the track from the canonical filename.
+                t = {**t, "track_id": t.get("track_id") or file_track_id}
                 # Generate id if missing (for glossaries that lack it, e.g., track14/15/16)
                 if "id" not in t:
                     track_num = t["track_id"].replace("track", "") if t["track_id"] else "00"
