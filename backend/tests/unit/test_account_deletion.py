@@ -15,7 +15,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.core.cookies import OAUTH_STATE_COOKIE
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.auth import LoginAttempt, RefreshToken
 from app.models.duel import Duel
@@ -339,6 +339,8 @@ async def test_purge_removes_reports_blocks_and_instructor_profile(db_session, u
         UserReport(reporter_id=user.id, reported_id=other.id, reason="spam", context="duel"),
         UserReport(reporter_id=other.id, reported_id=user.id, reason="spam", context="duel"),
         Instructor(user_id=user.id, display_name="Ana Real", bio="Mi bio", website="https://ana.example"),
+        AdminActionLog(actor_id=user.id, target_user_id=other.id, action="suspend", reason="audit note", data={"marker": "redact"}, ip="203.0.113.8"),
+        AdminActionLog(actor_id=other.id, target_user_id=user.id, action="view", reason="audit note", data={"marker": "redact"}, ip="203.0.113.9"),
     ])
     await db_session.commit()
     await account_deletion.request_deletion(db_session, user)
