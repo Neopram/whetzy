@@ -862,3 +862,17 @@ No se concede aprobación editorial ni de licencia, no se declara CI PASS y no s
 **Efecto de producto:** el progreso Python/JS puede detenerse en el paso actual hasta que exista un verificador confiable. Es una limitación explícita preferible a conceder una finalización falsificable. La ejecución local sigue siendo útil para explorar y guardar código; no se presenta como evidencia de dominio, certificado, recompensa o portfolio.
 
 **Pendiente:** ejecutar pytest, typecheck/Vitest/E2E, comprobar persistencia y revisar si conviene introducir un estado separado de “exploración local” antes de diseñar el verificador de browser-first. No se afirma que los tests pasen.
+
+
+---
+
+## 39. Oleada 1 — duelos: persistencia confirmada e idempotencia
+
+**Cambio implementado en la rama de trabajo (pendiente de ejecución):**
+- \`backend/app/api/v1/endpoints/duels.py\`: el endpoint de respuesta adquiere bloqueo de fila al modificar el duelo; la repetición de la misma pregunta y opción devuelve el veredicto ya almacenado sin ejecutar otra vez \`apply_evidence\`. Una opción distinta para la misma pregunta devuelve 409.
+- \`DuelScreen.tsx\`: ya no silencia errores ni muestra “Siguiente/Finalizar” antes de recibir respuesta confirmada. Conserva la opción seleccionada y permite reintentar esa misma opción.
+- i18n ES/EN añade estados de guardado y error de confirmación.
+- \`backend/tests/unit/test_duel_e1.py\` verifica replay idéntico, rechazo de opción distinta y que el contador de intentos aumente solo una vez.
+- \`docs/API.md\` describe la idempotencia.
+
+**Criterio de aceptación pendiente:** probar pérdida real de respuesta después del commit, concurrencia de dos requests iguales, expiración del duelo y navegación/retorno en el cliente. No se declaran tests ejecutados.
