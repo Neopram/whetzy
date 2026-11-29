@@ -206,3 +206,16 @@ Una rama por bloque, cada una con su PR en borrador, su nivel 2 y su §7:
 - Un hallazgo propio corregido tras el §7: el que decía que S-6 no tenía test (§4).
 - Llamadas a GitHub MCP (lista de PR y de runs) de solo lectura.
 - `python scripts/check_docs.py` con Python 3.12.3 (venv del scratchpad con `backend/requirements.txt`, `PYTHONPATH=backend`): **All checks PASSED**, rc=0, sobre el árbol con este informe y su fila de inventario. La primera ejecución falló por dos errores míos (resumen del inventario sin actualizar y mención «ADR nº 99» que solo existe en una rama); se corrigieron y se repitió. La salida de la guardia no se adjunta; se puede reproducir.
+
+
+---
+
+## Actualización de rescate — 2026-11-29
+
+La recomendación de integración histórica de este informe ya no se debe aplicar literalmente sobre las ramas antiguas. #407–#410 fueron cerradas sin merge durante una operación de limpieza; sus cambios relevantes se portaron selectivamente a la rama #489. El rescate actual incluye accesibilidad/copy Free (#407), dinero e índice del ledger (#408), revocación auditable (#409) y ocultación de cifras del catálogo a Free/anónimos (#410).
+
+La cadena antigua de #408/#409 se reencadenó al final de las migraciones existentes en #489:
+
+`20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
+
+La secuencia contiene 84 ficheros Alembic en la rama. No se ha ejecutado. #489 está abierta y en draft; master no se ha modificado. No fusionar ni desplegar las antiguas ramas #408/#409 por separado, ya que introduciría una cadena divergente. La recomendación correcta es completar la validación del árbol integrado en #489 y decidir su merge al final.
