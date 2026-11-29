@@ -41,7 +41,7 @@ class _Bind:
         return _ScalarResult(self.active_claims)
 
 
-def test_downgrade_refuses_to_drop_live_claim_ownership(monkeypatch) -> None:
+def test_downgrade_refuses_to_drop_live_claim_ownership() -> None:
     migration = _load_migration()
     bind = _Bind(active_claims=2)
     dropped: list[tuple[str, str]] = []
@@ -57,7 +57,7 @@ def test_downgrade_refuses_to_drop_live_claim_ownership(monkeypatch) -> None:
     assert "claim_token IS NOT NULL" in bind.statements[0]
 
 
-def test_downgrade_can_remove_empty_claim_token_column(monkeypatch) -> None:
+def test_downgrade_can_remove_empty_claim_token_column() -> None:
     migration = _load_migration()
     bind = _Bind(active_claims=0)
     dropped: list[tuple[str, str]] = []
