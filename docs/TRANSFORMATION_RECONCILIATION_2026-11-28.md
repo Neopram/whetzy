@@ -1471,3 +1471,18 @@ Tests escritos: replay de práctica, declared-unknown de duelo, cap same-day, l�
 
 
 **Último run de esta tanda — 46250496140:** el commit `5a508bd08b3964e380a8f94e8b056eb512596110` volvió a terminar sin asignación: backend, frontend, Android y E2E reportaron `runner_id=0`, `steps=0`. Las suites siguen sin ejecutarse.
+
+
+### Continuidad — ledger de evidencia no-Quiz (duelos)
+
+La auditoría del camino real encontró que `apply_evidence()` aceptaba una transición de auditoría opcional, pero no la propagaba a `_apply_engines()`; el endpoint de duelos guardaba el veredicto en `Duel.challenger_answers` / `Duel.opponent_answers` sin conservar el snapshot BKT/Elo/FSRS. Se cerró esa brecha en esta rama:
+
+- `apply_evidence(..., transition_out=...)` ahora propaga el snapshot determinista común.
+- Cada respuesta de duelo incorpora `engine_transition_snapshot` en el evento JSON persistido del duelo. No se crea una fila `Response` artificial ni se altera el contrato de sesiones.
+- La prueba de regresión de duelo recupera el evento persistido y ejecuta `replay_engine_transition()`; exige `verified` y todas las comprobaciones superadas, además de conservar la idempotencia del retry y el incremento único de intentos.
+
+Archivos: `backend/app/services/quiz.py`, `backend/app/api/v1/endpoints/duels.py` y `backend/tests/unit/test_duel_e1.py`. Commits de implementación/prueba: `6dab92a`, `db0bdd8`, `1dcead9`.
+
+**Estado honesto:** el código y la prueba están incorporados, pero no ejecutados. No se afirma todavía ledger completo de todos los caminos no-Quiz: hay que inventariar explícitamente test-outs y cualquier otro caller sin `Response`, comprobar que cada evento guarda snapshot y añadir pruebas de replay por origen. Placement sigue siendo un carril distinto: su CAT reconstruye `PlacementState` desde `Response` y snapshots de entrega, pero aún falta un contrato histórico versionado de la secuencia IRT (configuración, parámetros de ítem, orden/respuestas y estado posterior por paso) y su replay independiente.
+
+La migración `20261130_engine_transition_snapshots` solo añade la columna nullable a `responses`; el snapshot de duelo queda en el JSON del agregado `Duel` y no requiere migración adicional. No se han ejecutado suites, migraciones ni PostgreSQL; CI continúa bloqueado por ausencia de runner. PR #489 permanece draft, sin merge ni deploy.
