@@ -1079,3 +1079,29 @@ Se conserva `exam_question_count` y `exam_duration_minutes` en la respuesta del 
 - El reembolso ahora selecciona la compra por `external_ref` con `SELECT FOR UPDATE`, de modo que dos operaciones de refund concurrentes no reescriban la fecha de revocación ni procesen la misma fila como vigente a la vez.
 - Se corrigió el docstring de `grant()` para referirse al índice único parcial de compras activas y no a la antigua restricción única total.
 - Se reconciliaron los documentos de base de datos, negocio y despliegue: el corte antiguo de master queda separado del estado de la rama #489. Las tres migraciones no se han ejecutado.
+
+
+### Rescate selectivo de #488 — W1 seguridad operacional y ciclo de vida (2026-11-29)
+
+#488 se cerró sin merge porque la rama contenía una mezcla de trabajo ajeno; no se fusiona ni se copia su diff entero. Se inspeccionaron sus parches de autenticación/rate limit, health, exámenes, métricas y lifecycle. Se han portado solo dos mejoras que encajan con los componentes y las tablas ya existentes en #489:
+
+**Rate limiting compartido**
+- PostgresRateLimiter se utiliza en staging y production, con upsert atómico sobre la tabla ya presente shared_rate_limit_buckets.
+- El contrato se adaptó al método de #489 (environment, key, limit, window_seconds); no se importó el modelo alternativo RateLimitCounter ni la migración rate_limit_counters de #488.
+- Redis se deja como adaptador local opcional y REDIS_URL ya no apunta por defecto a localhost.
+- El bucket se identifica con HMAC-SHA256 usando SECRET_KEY, entorno y ventana; la BD no conserva la IP ni un SHA-256 enumerable.
+- El fallo del almacén compartido provoca 503 con Retry-After. No existe bypass a tráfico ilimitado.
+- Añadidas regresiones unitarias de entorno/ventana/HMAC y de factory, y middleware 503.
+
+**Lifecycle**
+- Incorporado backend/app/core/background.py para retener referencias, registrar fallos y cancelar/esperar tareas.
+- main.py aplica el helper a RAG, DKT, BKT, worker de jobs, purga, referidos y jobs periódicos.
+- En shutdown se cancelan primero los productores/consumidores, luego se drena telemetría y finalmente se cierra el pool DB incluso si falla el drain.
+- Tests añadidos para completion, cancelación y logging de fallo.
+
+**No portado de #488**
+- exams.py añadía practice_answers a la respuesta readiness. Se deja en evaluación: requiere revisar contrato/schema/frontend/semántica y no es necesario para rate limiting.
+- metric_registry.py era una primera porción parcial del Owner KPI registry, marcaba políticas de población como decisión Owner y NPS como no medido; no se integra como si fuera el registro completo.
+- No se importaron docs de auditoría duplicados, paquete/lockfiles ni capturas E2E de esa rama histórica.
+
+**Pendiente de release:** ejecutar pruebas SQLite/PostgreSQL, dos workers concurrentes, outage real de DB, expiración y limpieza de buckets, Redis opcional en dev, restart y shutdown de todos los loops. Los tests están escritos, no ejecutados.
