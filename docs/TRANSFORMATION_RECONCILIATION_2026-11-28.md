@@ -1345,3 +1345,8 @@ No se cambió `student_view`/loader: el mismo mapping se usa para asignación OR
 ### C0 — población efectiva del prior BKT (2026-11-29)
 
 Corrección funcional acotada: `collect_populations()` y `refresh_skill_params()` ahora derivan los priors únicamente de preguntas activas del pool `practica`. Antes incluían preguntas inactivas y reservadas de simulacro, que podían alterar los parámetros agregados de la skill aunque esos ítems no estuvieran disponibles en práctica. Se añadieron pruebas unitarias parametrizadas para ambos casos y se documentó la limitación residual de skills mixtas: las respuestas free-response aún heredan el `p_g` agregado de la skill. No se cambiaron fórmulas BKT, overrides por ítem, parámetros calibrados ni schema/migraciones. Tests escritos, no ejecutados; el bloqueo de CI sigue impidiendo verificar runtime.
+
+
+### C0 — contrato de revisiones inmutables (2026-11-29)
+
+Se añadió WCE §36 como contrato de diseño para separar cuatro dimensiones: presentación, grader, parámetros de modelo y elegibilidad/entrega. Define revisiones inmutables con snapshots/hashes canónicos, la diferencia entre decisión de entrega, observación y transición por motor, compatibilidad de Response.question_version y un despliegue en fases A–E con backfill marcado como histórico no verificable. No se creó schema ni migración: antes deben validarse sesiones activas, Content Studio, exportación/purga y todos los caminos de entrega/respuesta. La corrección funcional independiente de BKT filtra ya los priors a preguntas activas del pool practica; las pruebas permanecen pendientes de ejecución.
