@@ -21,11 +21,11 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 104 |
+| referencia-viva | 105 |
 | histórico | 91 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **267** |
+| **Total** | **268** |
 
 ## Raíz del repo y otras carpetas
 
@@ -364,3 +364,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md` | referencia-viva | arquitectura objetivo del motor cognitivo longitudinal; diseño, contratos, fases C0–C10 y gates; no es implementación ni fuente de estados | mantener junto al plan integral; reconciliar fases con ledger antes de crear IDs | 2026-11-29 |
 | `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` | referencia-viva | catálogo de 15 dominios de capacidad, estándares candidatos, mapa de oleadas, prioridades y criterios de aceptación; no declara gaps ni implementación sin auditoría | reconciliar cada dominio con código, ledger, privacidad, licencias y pruebas; mantener enlazado desde README | 2026-11-29 |
 
+
+| `docs/CI_RUNNER_BLOCKER_2026-11-29.md` | referencia-viva | diagnóstico fechado del bloqueo de CI; registra evidencia de runner/steps y el gate de desbloqueo, sin inferir causa raíz | se mantiene hasta que exista ejecución verificable | 2026-11-29 |
