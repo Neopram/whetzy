@@ -316,6 +316,44 @@ async def test_reset_password_atomically_consumes_token_and_invalidates_siblings
 
 
 @pytest.mark.asyncio
+async def test_verification_resend_does_not_issue_a_link_after_account_is_verified(
+    client, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A resend that waited behind a successful verification must re-check account state."""
+    from app.api.v1.endpoints.auth import send_verification_link
+
+    user = User(
+        id=uuid.uuid4(),
+        email=f"already-verified-{uuid.uuid4().hex[:8]}@test.whetzy",
+        username=f"alreadyverified{uuid.uuid4().hex[:8]}",
+        hashed_password=get_password_hash("OldPassword123!"),
+        display_name="Already Verified",
+        language="en",
+        email_verified=True,
+    )
+    db_session.add(user)
+    await db_session.commit()
+    issued: list[str] = []
+    monkeypatch.setattr(
+        "app.services.email.send_email_verification",
+        lambda **kwargs: issued.append(kwargs["token"]),
+    )
+
+    result = await send_verification_link(db_session, user)
+
+    assert result is False
+    assert issued == []
+    tokens = (
+        await db_session.execute(
+            sqlalchemy.select(EmailVerificationToken).where(
+                EmailVerificationToken.user_id == user.id
+            )
+        )
+    ).scalars().all()
+    assert tokens == []
+
+
+@pytest.mark.asyncio
 async def test_register_fails_closed_when_production_email_is_unavailable(
     client, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:

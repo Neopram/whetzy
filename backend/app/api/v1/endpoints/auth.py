@@ -696,14 +696,23 @@ async def resend_verification(
     return {"message": "If that email is registered and unverified, a new link has been sent."}
 
 
-async def send_verification_link(db: AsyncSession, user: User) -> None:
+async def send_verification_link(db: AsyncSession, user: User) -> bool:
     """Invalida los enlaces sin usar y manda uno nuevo de 24 h.
 
     La usan «reenviar» del alumno y la acción del back-office (44.2). El bloqueo
     por usuario serializa reenvíos concurrentes en PostgreSQL: solo queda vigente
-    el último token emitido.
+    el último token emitido. El estado se refresca tras el lock para no emitir
+    un enlace si una verificación concurrente ya completó la cuenta.
     """
-    await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+    locked = await db.scalar(
+        select(User)
+        .where(User.id == user.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+    if locked is None or not locked.is_active or locked.email_verified:
+        return False
+    user = locked
     await db.execute(
         update(EmailVerificationToken)
         .where(
@@ -726,6 +735,7 @@ async def send_verification_link(db: AsyncSession, user: User) -> None:
     email_svc.send_email_verification(
         to=user.email, name=user.display_name, token=raw_token, lang=user.language
     )
+    return True
 
 
 @router.post("/forgot-password", status_code=status.HTTP_200_OK)
