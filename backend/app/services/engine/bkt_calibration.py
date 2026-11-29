@@ -228,7 +228,17 @@ async def collect_practice_sequences(
         if not isinstance(bkt, dict) or not isinstance(outcome, dict):
             continue
         params = bkt.get("params")
-        if not isinstance(params, dict):
+        parameter_metadata = bkt.get("parameter_metadata")
+        if not isinstance(params, dict) or not isinstance(parameter_metadata, dict):
+            continue
+        parameter_source = parameter_metadata.get("source")
+        parameter_status = parameter_metadata.get("status")
+        if not (
+            (parameter_source == "prior" and parameter_status == "derived")
+            or (parameter_source == "calibrated" and parameter_status == "verified")
+        ):
+            continue
+        if not isinstance(parameter_metadata.get("parameter_version"), str):
             continue
         correct = outcome.get("correct")
         if not isinstance(correct, bool) or correct != response.correct:
@@ -262,6 +272,9 @@ async def collect_practice_sequences(
             "p_known_after": p_known_after,
             "p_l0": p_l0,
             "p_t": p_t,
+            "p_known_before": p_known_before,
+            "p_known_after": p_known_after,
+            "parameter_metadata": parameter_metadata,
             "observation": Observation(correct, p_guess, p_slip),
             "response_id": str(response.id),
         }
@@ -306,6 +319,9 @@ async def collect_practice_sequences(
                 "p_slip": item["observation"].p_slip,
                 "p_l0": item["p_l0"],
                 "p_t": item["p_t"],
+                "p_known_before": item["p_known_before"],
+                "p_known_after": item["p_known_after"],
+                "parameter_metadata": item["parameter_metadata"],
             } for item in chain)
 
     canonical = json.dumps(sorted(digest_rows, key=lambda row: row["response_id"]), sort_keys=True, separators=(",", ":"))
