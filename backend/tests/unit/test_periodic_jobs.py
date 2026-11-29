@@ -485,3 +485,22 @@ def test_privacy_policy_states_the_retention_the_code_applies():
     for lang in ("es", "en"):
         legal = json.loads((root / "frontend" / "src" / "i18n" / lang / "common.json").read_text(encoding="utf-8"))["legal"]
         assert str(SECURITY_LOG_RETENTION_DAYS) in legal["privacyRetentionSecurity"], lang
+
+
+@pytest.mark.asyncio
+async def test_payout_selection_uses_skip_locked_for_multi_worker_safety() -> None:
+    """A job worker cannot claim payout rows already locked by another payout run."""
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    class _Rows:
+        def scalars(self):
+            return SimpleNamespace(all=lambda: [])
+
+    db = SimpleNamespace(execute=AsyncMock(return_value=_Rows()), flush=AsyncMock())
+    result = await process_monthly_payouts(db, datetime(2026, 11, 15, 3, tzinfo=UTC))
+
+    statement = db.execute.await_args.args[0]
+    assert statement._for_update_arg is not None
+    assert statement._for_update_arg.skip_locked is True
+    assert result["processed_count"] == 0
