@@ -12,8 +12,8 @@
 
 | Rama / PR | Migraciones | Encadena sobre |
 |---|---|---|
-| `…-db-integridad` (#408) | `20261102_cert_price_numeric`, `20261102_credit_ledger_lot_idx` | `20261101_llm_calls` |
-| `…-reembolso-revocado` (#409) | `20261102_cert_purchase_revoked` | `20261102_credit_ledger_lot_idx` (apilada sobre #408) |
+| Rescate selectivo #408 (PR cerrada sin merge) | `20261129_cert_price_numeric`, `20261129_credit_ledger_lot_idx` | `20261128_glossary_skill_id` (rama #489) |
+| Rescate selectivo #409 (PR cerrada sin merge) | `20261129_cert_purchase_revoked` | `20261129_credit_ledger_lot_idx` (apilada sobre el rescate #408) |
 
 Otras ramas no añaden migraciones (H7, H8–H10, `admin-hmac`, `hoy-estado`, `salida-tiendas` no tocan el esquema).
 
@@ -274,8 +274,8 @@ erDiagram
 |---|---|---|---|
 | D-1 | **Deriva modelo/BD**: `alembic check` sobre una BD migrada muestra tablas de pago sin migración (`payment_rail_config`, `payment_webhooks`, `paddle_subscriptions`, `stripe_customers`) y FK con `ON DELETE CASCADE` reales que los modelos no declaran (`credit_ledger.user_id`, `referrals`, `referral_codes`, `promo_code_redemptions`, `credit_expense_caps`) | Salida de `alembic check` en la rama #408 (documentada en el cuerpo del PR) | **Verificado** que existe la deriva; **no verificado** su causa (¿tablas creadas por `create_all` en algún momento?) ni su efecto en producción |
 | D-2 | `models/*` declara 70 `ondelete`, mientras 19 ficheros de migración contienen `CASCADE`: no hay una sola política coherente de borrado en cascada; el borrado de cuentas **no** depende de la cascada sino de `_OWNED_TABLES`/`_KEPT_TABLES` en `services/account_deletion.py:51-99` | Conteo con `grep` en esta misión; lectura de `account_deletion.py` por el agente de seguridad | **Verificado** (conteos); la interacción con la BD real, **no verificado** |
-| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Corregido en la rama #408 (`Numeric(10,2)`), **no integrado** |
-| D-4 | `credit_ledger.lot_id` sin índice | Migraciones de `master` | Corregido en #408, **no integrado**; `CREATE INDEX CONCURRENTLY` no probado con volumen real |
+| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Rescatado en #489 (`Numeric(10,2)`), **implementado en código; migración y pruebas pendientes** |
+| D-4 | `credit_ledger.lot_id` sin índice | Migraciones de `master` | Rescatado en #489; índice parcial `CREATE INDEX CONCURRENTLY` añadido, **pendiente de ejecución PostgreSQL y validación de volumen** |
 | D-5 | Reembolso borraba la fila de compra de certificación | `services/certification.py` en `master` | Corregido en #409 (`revoked_at`), **no integrado** |
 | D-6 | Dos columnas `DateTime` sin zona horaria: `billing_cycle_start/end` en `models/payment.py:96-97` (modelo heredado); 100 columnas con `DateTime(timezone=True)` en el resto | `grep` en esta misión | **Verificado**; impacto bajo si ese modelo no se usa (ver duplicación) |
 | D-7 | 5 usos de `datetime.utcnow()` (naive): `services/engine/fsrs.py:152,212` y `services/job_worker.py:73,94,99` | `grep` | **Verificado**; riesgo de comparar naive con aware en FSRS/jobs; no se probó un fallo concreto |
@@ -288,3 +288,8 @@ erDiagram
 2. El hook `pre-push` exige que la rama contenga `origin/master` si toca migraciones (`.githooks/pre-push:168-176`).
 3. Actualizar cabeza y recuento en `CLAUDE.md`, `docs/AUTONOMOUS_STATE.md` y `docs/RUNBOOK.md` (lo comprueba `scripts/check_docs.py`).
 4. Probar subida/bajada en una base desechable (patrón usado en #408/#409).
+
+
+## Actualización 2026-11-29 — rescate de #408/#409 en #489
+
+Las dos PRs se cerraron sin merge por una limpieza administrativa, no porque sus mejoras estuvieran ya en master. Sus cambios se portaron selectivamente a la rama limpia #489 y las tres migraciones se reencadenaron después de `20261128_glossary_skill_id`. La secuencia de la rama llega a `20261129_cert_purchase_revoked` (84 archivos de migración), pero aún no se ha ejecutado. La verificación de una sola cabeza, upgrade/downgrade, precisión sobre datos históricos y reembolso real queda pendiente de la fase final.
