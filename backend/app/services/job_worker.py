@@ -8,7 +8,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 from typing import Any
 
@@ -18,6 +18,23 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.job import Job
 
 logger = logging.getLogger("whetzy")
+
+# A running job must prove continued ownership. If the lease expires, the
+# reaper marks the outcome unknown; it never requeues a possibly side-effecting job.
+JOB_LEASE_SECONDS = 120
+JOB_HEARTBEAT_SECONDS = 30
+
+
+def _utcnow_naive() -> datetime:
+    """Return UTC in the naive convention used by the existing TIMESTAMP schema."""
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+class JobLeaseLostError(RuntimeError):
+    """The worker could no longer renew the lease for its current job."""
+
+    code = "job_lease_lost_outcome_unknown"
+
 
 # Registry of job handlers: job_type -> handler function
 _JOB_HANDLERS: dict[str, Callable[[Job, AsyncSession], Any]] = {}
@@ -122,6 +139,8 @@ async def _release_unstarted_claims(
                 status="queued",
                 started_at=None,
                 claim_token=None,
+                heartbeat_at=None,
+                lease_expires_at=None,
                 completed_at=None,
                 error=None,
             )
@@ -155,12 +174,15 @@ async def _release_unstarted_batch_tail(db: AsyncSession, jobs: list[Job], start
 async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     """Claim a small batch under row locks and commit per-claim UUID ownership."""
     jobs = list((await db.scalars(claim_query(max_jobs))).all())
-    now = datetime.utcnow()
+    now = _utcnow_naive()
+    lease_expires_at = now + timedelta(seconds=JOB_LEASE_SECONDS)
     claim_tokens = {job.id: uuid4() for job in jobs}
     for job in jobs:
         job.status = "running"
         job.started_at = now
         job.claim_token = claim_tokens[job.id]
+        job.heartbeat_at = now
+        job.lease_expires_at = lease_expires_at
     try:
         await db.commit()
     except asyncio.CancelledError:
@@ -190,6 +212,121 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     return jobs
 
 
+
+async def renew_job_lease(
+    db_factory: Callable[..., Any],
+    job_id: int,
+    claim_token: UUID,
+) -> None:
+    """Extend one job lease only while its UUID claim is still authoritative."""
+    now = _utcnow_naive()
+    async with db_factory() as heartbeat_db:
+        result = await heartbeat_db.execute(
+            update(Job)
+            .where(
+                Job.id == job_id,
+                Job.status == "running",
+                Job.claim_token == claim_token,
+                Job.lease_expires_at > now,
+            )
+            .values(
+                heartbeat_at=now,
+                lease_expires_at=now + timedelta(seconds=JOB_LEASE_SECONDS),
+            )
+            .execution_options(synchronize_session=False)
+        )
+        if result.rowcount != 1:
+            await heartbeat_db.rollback()
+            raise JobLeaseLostError(JobLeaseLostError.code)
+        await heartbeat_db.commit()
+
+
+async def _job_lease_heartbeat_loop(
+    db_factory: Callable[..., Any],
+    job_id: int,
+    claim_token: UUID,
+) -> None:
+    """Renew a job lease on an independent DB session while its handler runs."""
+    while True:
+        await asyncio.sleep(JOB_HEARTBEAT_SECONDS)
+        await renew_job_lease(db_factory, job_id, claim_token)
+
+
+async def _execute_job_with_lease(
+    job: Job,
+    db: AsyncSession,
+    db_factory: Callable[..., Any] | None,
+    claim_token: UUID,
+) -> dict[str, Any]:
+    """Run a handler with a separate-session heartbeat, fencing lost owners."""
+    if db_factory is None:
+        return await execute_job(job, db)
+
+    handler_task = asyncio.create_task(execute_job(job, db), name=f"job-handler-{job.id}")
+    heartbeat_task = asyncio.create_task(
+        _job_lease_heartbeat_loop(db_factory, job.id, claim_token),
+        name=f"job-heartbeat-{job.id}",
+    )
+    try:
+        done, _ = await asyncio.wait(
+            {handler_task, heartbeat_task},
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+        if heartbeat_task in done:
+            heartbeat_error = heartbeat_task.exception()
+            handler_task.cancel()
+            await asyncio.gather(handler_task, return_exceptions=True)
+            if heartbeat_error is not None:
+                raise JobLeaseLostError(JobLeaseLostError.code) from heartbeat_error
+            raise JobLeaseLostError(JobLeaseLostError.code)
+        return await handler_task
+    except BaseException:
+        if not handler_task.done():
+            handler_task.cancel()
+        await asyncio.gather(handler_task, return_exceptions=True)
+        raise
+    finally:
+        if not heartbeat_task.done():
+            heartbeat_task.cancel()
+        await asyncio.gather(heartbeat_task, return_exceptions=True)
+
+
+async def recover_expired_job_leases(
+    db: AsyncSession,
+    *,
+    now: datetime | None = None,
+) -> int:
+    """Fail expired claims as unknown; never requeue work with possible side effects."""
+    cutoff = now or _utcnow_naive()
+    result = await db.execute(
+        update(Job)
+        .where(
+            Job.status == "running",
+            Job.claim_token.is_not(None),
+            Job.lease_expires_at.is_not(None),
+            Job.lease_expires_at <= cutoff,
+        )
+        .values(
+            status="failed",
+            result=None,
+            error="job_lease_expired_outcome_unknown: reconcile external effects before manual retry",
+            completed_at=cutoff,
+            claim_token=None,
+            heartbeat_at=None,
+            lease_expires_at=None,
+        )
+        .execution_options(synchronize_session=False)
+    )
+    recovered = int(result.rowcount or 0)
+    await db.commit()
+    if recovered:
+        logger.warning(
+            "Marked %d expired job lease(s) failed for manual side-effect reconciliation",
+            recovered,
+        )
+    return recovered
+
+
 async def _persist_terminal_job_state(
     db: AsyncSession,
     job: Job,
@@ -215,6 +352,8 @@ async def _persist_terminal_job_state(
             error=error,
             completed_at=completed_at,
             claim_token=None,
+            heartbeat_at=None,
+            lease_expires_at=None,
         )
         .execution_options(synchronize_session=False)
     )
@@ -233,6 +372,8 @@ async def _persist_terminal_job_state(
     job.error = error
     job.completed_at = completed_at
     job.claim_token = None
+    job.heartbeat_at = None
+    job.lease_expires_at = None
     return True
 
 
@@ -259,7 +400,12 @@ async def _record_unknown_job_outcome(
     )
 
 
-async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
+async def process_pending_jobs(
+    db: AsyncSession,
+    max_jobs: int = 1,
+    *,
+    db_factory: Callable[..., Any] | None = None,
+) -> int:
     """Claim and execute approved jobs without retrying uncertain side effects."""
     jobs = await claim_pending_jobs(db, max_jobs)
     if not jobs:
@@ -275,7 +421,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
             continue
 
         try:
-            result = await execute_job(job, db)
+            result = await _execute_job_with_lease(job, db, db_factory, claim_token)
         except asyncio.CancelledError:
             try:
                 await asyncio.shield(
@@ -332,7 +478,11 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     job,
                     job_id,
                     claim_token,
-                    reason_code="job_execution_outcome_unknown",
+                    reason_code=(
+                        JobLeaseLostError.code
+                        if isinstance(exc, JobLeaseLostError)
+                        else "job_execution_outcome_unknown"
+                    ),
                     detail=type(exc).__name__,
                 )
             except Exception as persist_exc:
@@ -417,7 +567,8 @@ async def job_worker_loop(db_factory: Callable[..., Any], poll_interval: int = 5
     while True:
         try:
             async with db_factory() as db:
-                await process_pending_jobs(db)
+                await recover_expired_job_leases(db)
+                await process_pending_jobs(db, db_factory=db_factory)
             await asyncio.sleep(poll_interval)
         except asyncio.CancelledError:
             logger.info("Job worker shutting down")
