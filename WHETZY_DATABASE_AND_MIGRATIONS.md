@@ -276,6 +276,8 @@ erDiagram
 | 82 | `20261129_cert_price_numeric` | certification_purchases.price_usd: conversión protegida a Numeric(10,2). |
 | 83 | `20261129_credit_ledger_lot_idx` | Índice parcial concurrente sobre credit_ledger.lot_id no nulo. |
 | 84 | `20261129_cert_purchase_revoked` | certification_purchases.revoked_at y unique parcial para conservar compras reembolsadas. |
+| 85 | `20261130_exam_question_snapshots` | mock_exam_attempts.question_snapshots: captura inmutable de los cuatro flujos de examen cronometrado. |
+| 86 | `20261130_session_delivery_snapshots` | study_sessions.current_question_snapshot; responses.question_snapshot/result_snapshot; FK responses.question_id pasa a RESTRICT. |
 
 ## 5. Hallazgos de base de datos
 
@@ -307,3 +309,8 @@ Las dos PRs se cerraron sin merge por una limpieza administrativa, no porque sus
 ## Capability data governance — 2026-11-29
 
 Before adding storage for any D01–D15 capability, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` and classify the data: purpose, sensitivity, source, owner, retention, export, deletion, access policy, indexes, migration and rollback. New learning/analytics/AI events must be incorporated into export/delete/retention tests. Prefer existing PostgreSQL structures until a measured need justifies a new store. Do not persist inferred cognitive attributes without an explicit data contract and privacy review.
+
+
+## Actualización 2026-11-30 — snapshots de aprendizaje y exámenes
+
+Se añadieron dos migraciones después del último eslabón reciente inspeccionado: 20261130_exam_question_snapshots y 20261130_session_delivery_snapshots. El inventario de la rama pasa a 86 ficheros. La punta de cadena añadida es 20261130_session_delivery_snapshots, pero no se declara HEAD único: falta recorrer el grafo completo y verificar alembic_version en PostgreSQL. Las migraciones no se han ejecutado. La segunda migración cambia responses.question_id de ON DELETE CASCADE a RESTRICT; la política de contenido sigue siendo retirar lógicamente, no borrar preguntas con respuestas.
