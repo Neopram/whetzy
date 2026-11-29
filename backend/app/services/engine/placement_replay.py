@@ -171,16 +171,20 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
                 raise PlacementReplayError(f"CAT candidate {field} is invalid")
 
-    items = [
-        IRTItem(
-            item_id=row["item_id"],
-            difficulty=row["difficulty"],
-            discrimination=row["discrimination"],
-            guessing=row["guessing"],
-            skill_ids=list(row.get("skill_ids", [])),
-        )
-        for row in available_data
-    ]
+    try:
+        items = [
+            IRTItem(
+                item_id=row["item_id"],
+                difficulty=row["difficulty"],
+                discrimination=row["discrimination"],
+                guessing=row["guessing"],
+                skill_ids=list(row.get("skill_ids", [])),
+            )
+            for row in available_data
+        ]
+        engine = PlacementEngine(items=items, **config)
+    except (TypeError, ValueError) as exc:
+        raise PlacementReplayError("CAT item or engine configuration is invalid") from exc
     step = decision.get("step")
     if isinstance(step, bool) or not isinstance(step, int) or not 1 <= step <= 20:
         raise PlacementReplayError("CAT selection step is invalid")
@@ -300,7 +304,6 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             or not math.isfinite(ability)
         ):
             raise PlacementReplayError("CAT pre-selection ability estimate is invalid")
-        engine = PlacementEngine(items=items, **config)
         item_by_id = {item.item_id: item for item in items}
         scores = [
             {
