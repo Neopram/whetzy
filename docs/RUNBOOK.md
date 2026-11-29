@@ -652,3 +652,10 @@ La cadena reciente observada en la rama incluye `20261130_exam_question_snapshot
 ### Replay determinista de una transición adaptativa (rama #489)
 
 El servicio interno `app.services.engine_transition_replay.replay_engine_transition(snapshot)` recibe el JSON `Response.engine_transition_snapshot` y devuelve `replay_status=verified` solo cuando coinciden todas las comprobaciones BKT/Elo/FSRS; `mismatch` incluye checks individuales. No consulta parámetros actuales. No ejecutar replay de snapshots históricos incompletos ni rellenarlos con defaults: debe fallar cerrado. El helper todavía no es endpoint ni job operativo. Antes de promoverlo, ejecutar sus tests unitarios/integración y validar con respuestas reales de entorno no productivo.
+
+
+### Ledger de transición para duelos (2026-11-29)
+
+Los duelos no tienen `Response` porque `responses.session_id` es obligatorio. El endpoint persiste el evento en el JSON de `Duel`; ahora ese evento incluye `engine_transition_snapshot` con la captura inmutable BKT/Elo/FSRS. La prueba `test_duel_answer_updates_skill_state` valida el retry idempotente, el único incremento de intentos y el replay independiente del snapshot persistido.
+
+No tratar esto como cobertura completa de evidencia no-Quiz: verificar test-outs y otros caminos antes de cerrar el ledger. Placement requiere una captura/reconstrucción IRT versionada por paso; el replay de BKT/Elo/FSRS no sustituye el replay de CAT/IRT. Pruebas escritas, no ejecutadas; CI no asigna runners. No ejecutar migraciones ni promover hasta validar en PostgreSQL desechable y CI funcional.
