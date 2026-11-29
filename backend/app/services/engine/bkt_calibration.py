@@ -318,8 +318,6 @@ async def collect_practice_sequences(
             "p_known_after": p_known_after,
             "p_l0": p_l0,
             "p_t": p_t,
-            "p_known_before": p_known_before,
-            "p_known_after": p_known_after,
             "parameter_metadata": parameter_metadata,
             "observation": Observation(correct, p_guess, p_slip),
             "response_id": str(response.id),
