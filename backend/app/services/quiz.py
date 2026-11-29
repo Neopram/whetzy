@@ -149,6 +149,7 @@ def _apply_engines(
     *,
     source: EvidenceSource,
     declared_unknown: bool = False,
+    transition_out: dict[str, Any] | None = None,
 ) -> tuple[int, float]:
     """THE Elo/BKT/FSRS update for one answer, whatever its source (42.9).
 
@@ -160,11 +161,19 @@ def _apply_engines(
     its own (ADR-63 §3-4). Returns the FSRS grade and Elo's expected score.
     """
     p_known_before = state.p_known
+    elo_user_before = state.elo_rating
+    elo_item_before = question.elo_rating
+    elo_user_interactions_before = state.attempts
+    elo_item_interactions_before = question.elo_updates
+    elo_user_entity = EloEntity(rating=state.elo_rating, interactions=state.attempts)
+    elo_item_entity = EloEntity(rating=question.elo_rating, interactions=question.elo_updates)
+    elo_user_k = elo_user_entity.k
+    elo_item_k = elo_item_entity.k
+    bkt_params = bkt.get_params(question.skill_id)
+    bkt_p_guess_override = None if declared_unknown else guess_rate(question)
 
     # --- Elo: two-sided update between user's per-skill ability and item difficulty ---
-    user_entity = EloEntity(rating=state.elo_rating, interactions=state.attempts)
-    item_entity = EloEntity(rating=question.elo_rating, interactions=question.elo_updates)
-    user_entity, item_entity, expected_p = elo.update(user_entity, item_entity, correct)
+    user_entity, item_entity, expected_p = elo.update(elo_user_entity, elo_item_entity, correct)
     state.elo_rating = user_entity.rating
     if not declared_unknown:
         question.elo_rating = item_entity.rating
@@ -184,7 +193,7 @@ def _apply_engines(
         bkt.update_unknown(bkt_state)
         state.unknown_count += 1
     else:
-        bkt.update(bkt_state, correct, p_guess=guess_rate(question))
+        bkt.update(bkt_state, correct, p_guess=bkt_p_guess_override)
     state.p_known = evidence_policy.bound(source, p_known_before, bkt_state.p_known)
     state.attempts = bkt_state.attempts
     state.correct_count = bkt_state.correct
@@ -211,10 +220,82 @@ def _apply_engines(
     fsrs_grade = grade
     if card.state == "review" and card.last_review is not None and (now - card.last_review).days < 1:
         fsrs_grade = min(grade, 3)
-    card, _log = fsrs.review(card, fsrs_grade, now)
-    state.fsrs_stability = card.stability
-    state.fsrs_difficulty = card.difficulty
-    state.fsrs_due = card.due
+    fsrs_before = {
+        "stability": state.fsrs_stability,
+        "difficulty": state.fsrs_difficulty,
+        "due": _ensure_aware(state.fsrs_due).isoformat() if state.fsrs_due else None,
+        "last_review": _ensure_aware(state.updated_at).isoformat() if state.updated_at else None,
+        "reps": card.reps,
+        "state": card.state,
+    }
+    fsrs, _log = fsrs.review(card, fsrs_grade, now)
+    state.fsrs_stability = fsrs.stability
+    state.fsrs_difficulty = fsrs.difficulty
+    state.fsrs_due = fsrs.due
+    if transition_out is not None:
+        transition_out.update({
+            "snapshot_version": 1,
+            "captured_at": now.isoformat(),
+            "source": source,
+            "declared_unknown": declared_unknown,
+            "outcome": {"correct": correct, "response_time_ms": response_time_ms},
+            "question": {
+                "id": question.id,
+                "skill_id": question.skill_id,
+                "expected_time_ms": expected_time_ms,
+                "guess_rate_override": bkt_p_guess_override,
+            },
+            "bkt": {
+                "version": "bkt-hmm-v1",
+                "params": {
+                    "p_l0": bkt_params.p_l0, "p_t": bkt_params.p_t,
+                    "p_g": bkt_params.p_g, "p_s": bkt_params.p_s,
+                    "p_dk_known": bkt_params.p_dk_known,
+                    "p_dk_unknown": bkt_params.p_dk_unknown,
+                },
+                "p_known_before": p_known_before,
+                "p_known_unbounded_after": bkt_state.p_known,
+                "p_known_after_policy_bound": state.p_known,
+                "attempts_before": elo_user_interactions_before,
+                "attempts_after": state.attempts,
+            },
+            "elo": {
+                "version": "two-sided-dynamic-k-v1",
+                "scale": elo.scale,
+                "user": {
+                    "rating_before": elo_user_before, "rating_after": state.elo_rating,
+                    "interactions_before": elo_user_interactions_before,
+                    "k_effective": elo_user_k,
+                },
+                "item": {
+                    "rating_before": elo_item_before,
+                    "rating_after": question.elo_rating if not declared_unknown else elo_item_before,
+                    "interactions_before": elo_item_interactions_before,
+                    "interactions_after": question.elo_updates,
+                    "k_effective": elo_item_k,
+                },
+                "expected_probability": expected_p,
+            },
+            "fsrs": {
+                "version": "fsrs-6-local-v1",
+                "weights": list(fsrs.w),
+                "desired_retention": fsrs.desired_retention,
+                "maximum_interval": fsrs.maximum_interval,
+                "grade_base": grade,
+                "grade_effective": fsrs_grade,
+                "same_day_cap_applied": fsrs_grade != grade,
+                "before": fsrs_before,
+                "after": {
+                    "stability": fsrs.stability,
+                    "difficulty": fsrs.difficulty,
+                    "due": fsrs.due.isoformat() if fsrs.due else None,
+                    "review_grade": _log.grade,
+                    "elapsed_days": _log.elapsed_days,
+                    "scheduled_days": _log.scheduled_days,
+                    "retrievability": _log.retrievability,
+                },
+            },
+        })
     return grade, expected_p
 
 
@@ -917,9 +998,11 @@ async def submit_answer(
     fsrs_r_before = retrievability_before(state, now)
     # G1 (BUILD-08): per-skill BKT parameters before the update.
     await ensure_params(db, bkt, evidence["skill_id"])
+    engine_transition: dict[str, Any] = {}
     grade, expected_p = _apply_engines(
         state, question_for_engine, correct, req.response_time_ms, evidence["expected_time_ms"], now,
         source="practice", declared_unknown=declared_unknown,
+        transition_out=engine_transition,
     )
 
     # Keep the reason for the question being answered before the next-question
@@ -944,6 +1027,7 @@ async def submit_answer(
         expected_p=expected_p,
         selection_policy=answered_selection,
         fsrs_r_before=fsrs_r_before,
+        engine_transition_snapshot=engine_transition,
     )
     db.add(response)
     await db.flush()
