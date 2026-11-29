@@ -135,10 +135,16 @@ export async function fetchJsonWithTimeout<T = unknown>(
   const { signal: externalSignal, ...requestInit } = init;
   return withRequestTimeout(async (signal) => {
     const response = await fetch(input, { ...requestInit, signal });
-    const data = response.status === 204
-      ? null
-      : await response.json().catch(() => null);
-    return { response, data: data as T | null };
+    let data: T | null = null;
+    if (response.status !== 204) {
+      try {
+        data = await response.json() as T;
+      } catch {
+        // Empty or non-JSON bodies are valid for some side-effect endpoints.
+        data = null;
+      }
+    }
+    return { response, data };
   }, timeoutMs, externalSignal);
 }
 
