@@ -123,3 +123,40 @@ La última lectura de GitHub después de los cambios de documentación de esta c
 El avance cuantificable de la oleada de auditoría administrativa se estima en **~80% de implementación**: modelo, middleware, API, exportación v4, purga, minimización de 90 días, UI ES/EN, contratos, pruebas escritas y documentación están incorporados. La verificación ejecutable de esta oleada permanece en **0%** hasta que haya runner con steps y resultados. Faltan, además, auditoría de intentos fallidos en una transacción independiente y decisión de retención del evento mínimo.
 
 No extrapolar este 80% al producto Whetzy ni a la PR completa. El scorecard no define ni calcula un porcentaje global ponderado.
+
+## Continuidad vigente — orden World-Class no destructiva (2026-11-29)
+
+### Punto de partida confirmado
+- Repo: Neopram/whetzy.
+- PR #489, rama feat/whetzy-clean-transform-2026-11-28.
+- HEAD de código antes de la expansión documental: 14250e0e35fda35baf65682b2d47e3e189724a57.
+- Base PR observada: ea3e11b59f472bb0e8842dd56ab1f740af5a4855.
+- PR abierta, Draft, no fusionada, mergeable en la lectura consultada.
+- Inventario paginado de branches: 373 nombres; una PR abierta detectada. No se eliminó ni fusionó ninguna rama.
+- La rama backup/whetzy-489-before-content-import-2026-11-28 se conserva como snapshot de 87 archivos; no usarla como release.
+
+### Cambios de código de esta continuación
+- API frontend: timeout 30 s por defecto, 45 s tutor, 60 s exportación, también durante el body JSON.
+- Timeout devuelve resultado incierto. Quiz no lo convierte en offline saved ni reenvía automáticamente.
+- Refresh transitorio no invalida sesión.
+- Tests para fetch colgado, body colgado y refresh timeout añadidos a services.api.test.ts.
+- Estado: IMPLEMENTED + TESTS_WRITTEN. No hay evidencia de Vitest/typecheck ejecutados.
+
+### Documentación viva añadida
+- FINAL_EXECUTION_PROTOCOL.md
+- PRODUCT_INVARIANTS.md
+- UX_ACCEPTANCE_GATES.md
+- TECHNICAL_DEBT_REGISTER_2026-11-29.md
+- Se actualizan README/índice, CLAUDE, ledger, plan maestro, arquitectura, transformación, gap register, capability catalog, riesgos, scorecard, changelog, runbook, API y despliegue/recuperación.
+- Los documentos son criterios y registros; no significan que los gates estén pasados.
+- Ledger: fila 42.3 permanece PARCIAL (el cliente tiene deadlines, pero E2E/server-side timeouts y pruebas siguen pendientes). Serie 55 permanece 0/17 DONE.
+
+### Siguiente ejecución obligatoria
+1. Consultar el HEAD final de PR y workflow runs de ese SHA exacto.
+2. Resolver el runner (Owner: Settings → Actions → General / Billing and licensing → Actions) o autorizar runner aislado.
+3. Ejecutar Vitest/typecheck/i18n/build, backend completo y suite lenta, tests de contenido, PostgreSQL migration fresh/upgrade/downgrade/re-upgrade, E2E y Android; guardar logs/totales.
+4. Revisar idempotencia/reconciliación de cada mutación crítica, timeouts DB/provider/worker, pagos sandbox, export/purge, seguridad y WCAG.
+5. Presentar resultados por dimensión y solicitar aprobación del Owner; nunca merge/deploy automáticamente.
+
+### Límite de alcance
+No crear otra serie ni duplicar IDs. No cambiar precio/planes, ADR, permisos del Owner, catálogo o runtime para elevar el progreso. WI permanece independiente y read-only/aggregate cuando se autorice. No se calcula porcentaje global.
