@@ -22,7 +22,7 @@ from app.models.bkt import SkillBKTParams
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
-CURRENT_ADDED_TIP = "20261130_session_delivery_snapshots"
+CURRENT_ADDED_TIP = "20261130_bkt_parameter_provenance"
 
 
 def _migracion():
@@ -63,7 +63,7 @@ def test_la_revision_bkt_sigue_en_el_grafo_y_la_punta_anadida_resuelve() -> None
     assert script.get_revision(NEW_REVISION) is not None
     latest = script.get_revision(CURRENT_ADDED_TIP)
     assert latest is not None
-    assert latest.down_revision == "20261130_exam_question_snapshots"
+    assert latest.down_revision == "20261130_test_out_engine_ledger"
 
 
 def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
@@ -111,3 +111,37 @@ def test_downgrade_borra_la_tabla_y_no_toca_las_demas() -> None:
         insp = sa.inspect(conn)
         assert "skill_bkt_params" not in insp.get_table_names()
         assert conn.execute(sa.text("SELECT id FROM otra")).scalar_one() == 1
+
+
+def _migracion_provenance():
+    spec = importlib.util.spec_from_file_location(
+        "bkt_parameter_provenance_mig", VERSIONS / "20261130_bkt_parameter_provenance.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_provenance_migration_marks_legacy_rows_without_inventing_calibration() -> None:
+    mod = _migracion_provenance()
+    with sa.create_engine("sqlite://").begin() as conn:
+        conn.execute(sa.text(
+            "CREATE TABLE skill_bkt_params (skill_id VARCHAR(64) PRIMARY KEY, source VARCHAR(16) NOT NULL)"
+        ))
+        conn.execute(sa.text(
+            "INSERT INTO skill_bkt_params (skill_id, source) VALUES "
+            "('prior-skill', 'prior'), ('calibrated-skill', 'calibrated')"
+        ))
+        _correr(conn, mod.upgrade)
+        rows = conn.execute(sa.text(
+            "SELECT skill_id, parameter_version, provenance, calibration_sample_size, "
+            "calibration_user_count, calibrated_at FROM skill_bkt_params ORDER BY skill_id"
+        )).all()
+        assert rows[0][1] == "bkt-calibrated-legacy-unverified"
+        assert rows[1][1] == "bkt-prior-legacy-unverified"
+        assert all(row[3] is None and row[4] is None and row[5] is None for row in rows)
+        assert all("legacy_unverified" in row[2] for row in rows)
+        _correr(conn, mod.downgrade)
+        cols = {column["name"] for column in sa.inspect(conn).get_columns("skill_bkt_params")}
+        assert cols == {"skill_id", "source"}
