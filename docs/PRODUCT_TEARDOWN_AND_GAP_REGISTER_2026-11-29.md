@@ -900,3 +900,25 @@ Se ha empezado a corregir varios problemas P0/P1 detectados por la auditoría. E
 La documentación conserva los hallazgos originales como evidencia del estado auditado. Esta tabla registra remediación parcial posterior; no elimina el riesgo hasta completar validación.
 
 **Sin ejecución de pruebas en esta tanda.** No se ha renderizado el producto, no se ha hecho pentest, no se ha validado todo el contenido ni se ha revisado legalmente con profesional.
+
+---
+
+## Addendum 2026-11-29 — evolución cognitiva del motor
+
+Se añade Whetzy Cognitive Engine como arquitectura objetivo, documentada en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md).
+
+La oportunidad es diferenciar conocimiento conceptual, retención, recuperación autónoma, aplicación y transferencia, incorporando incertidumbre explícita y explicaciones por recomendación. La arquitectura coordina siete responsabilidades: Cognitive State, Memory & Forgetting, Psychometric Intelligence, Skill Graph & Transfer, Adaptive Decision Intelligence, Learning Experimentation y Explainability & Readiness.
+
+**Estado honesto:** diseño documental; no hay implementación WCE acreditada, shadow mode activo, experimentos causales ni superioridad demostrada. BKT/FSRS/Elo/IRT continúan como baseline. No se debe reemplazar ni alterar el motor actual hasta completar C0–C10 y los gates correspondientes.
+
+### Riesgos adicionales que pasan al registro de diseño
+- Doble contabilización entre conocimiento, memoria y rendimiento si se fusionan scores sin un modelo explícito.
+- Calibración IRT/Elo insuficiente o sesgo diferencial ES/EN.
+- Inferencias de transferencia sin tareas nuevas.
+- Recomendaciones adaptativas no explicables o que optimicen engagement en vez de aprendizaje.
+- Afirmaciones causales basadas en datos observacionales.
+- Uso de señales personales sin base jurídica, minimización, retención y gobernanza adecuadas.
+
+### Próximo paso
+C0: auditoría de solo lectura del motor actual, contratos, parámetros, persistencia, observaciones, callers, tests y vectores de referencia. No se crean migraciones ni filas nuevas del ledger hasta reconciliar el solapamiento con las series 32, 51, 55 y el sistema Evidence.
+
