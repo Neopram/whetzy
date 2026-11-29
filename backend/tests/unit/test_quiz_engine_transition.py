@@ -1,8 +1,8 @@
 """Pure regression tests for the adaptive transition audit payload."""
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
