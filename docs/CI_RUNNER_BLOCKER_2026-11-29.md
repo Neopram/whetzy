@@ -177,3 +177,24 @@ Se añadieron seis casos parametrizados de regresión en `backend/tests/unit/tes
 El HEAD de la PR consultado después de los commits es `fc4ba928de7ecd6ecd72d9916d21911081bd14f2`; PR #489 sigue abierta, en draft, mergeable según GitHub y sin fusionar. En la consulta posterior no apareció todavía un workflow asociado a ese SHA. Por tanto, los seis tests están **escritos, no ejecutados**. No se declara PASS.
 
 **Decisión:** mantener el bloqueo CI; no repetir retries idénticos, no fusionar y no desplegar. La validación del cambio requiere un runner real y logs asociados al SHA `fc4ba928de7ecd6ecd72d9916d21911081bd14f2`.
+
+
+## 11. Oleada de replay estricto y privacidad RGPD — 2026-11-29
+
+### Cambios de código y pruebas incorporadas
+- El replay BKT/Elo/FSRS valida tipos originales de snapshots antes de coerciones numéricas, incluidos contadores, parámetros, probabilidades, ratings, estado de tarjeta FSRS, retención y fechas.
+- Se añadieron ocho casos parametrizados adicionales para datos malformados; el bloque de regresión cubre 17 escenarios.
+- La prueba de integridad Alembic contrasta el grafo estático con `ScriptDirectory` y el head canónico.
+- La purga de cuenta conserva acción/fecha del registro administrativo, pero desvincula actor/afectado y limpia texto libre, JSON e IP cuando cualquiera de esos roles corresponde a la cuenta purgada.
+- La exportación RGPD incluye las acciones donde la persona fue actor o afectado sin revelar identificadores de terceros ni IP.
+- Las pruebas de privacidad y replay están escritas; no se han ejecutado.
+
+### Último run disponible en el corte
+Run `46262837629`, asociado al SHA `d131439ab4df4184330de1e4e21595ca1c5faccd`:
+- backend, frontend, Android y E2E: `failure`;
+- `steps=null` en los cuatro jobs;
+- logs de job no accesibles (la descarga devuelve recurso inexistente).
+
+La evidencia no permite atribuir la causa raíz a cuota, permisos o indisponibilidad de GitHub. Sí demuestra que no hay pasos disponibles y, por tanto, no acredita checkout, instalación, migraciones, lint, typecheck ni tests. No se repiten retries idénticos.
+
+**Decisión:** PR #489 sigue OPEN/DRAFT. No merge ni deploy. La validación en runner real es un gate externo y bloqueante; el código no se declara aprobado.
