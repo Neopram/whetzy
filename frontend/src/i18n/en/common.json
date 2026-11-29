@@ -1672,10 +1672,10 @@
       "more_other": "and {{count}} more people"
     }
   },
-  "statusTitle": "System Status",
-  "statusOperational": "All systems operational",
-  "statusDegraded": "Degraded performance",
-  "statusDown": "System unavailable",
+  "statusTitle": "API and database status",
+  "statusOperational": "API and database operational",
+  "statusDegraded": "Database unavailable",
+  "statusDown": "API unavailable",
   "statusApi": "API",
   "statusDb": "Database",
   "statusLastChecked": "Last checked",
@@ -1995,5 +1995,6 @@
       "discard": "Close without saving",
       "keep": "Keep editing"
     }
-  }
+  },
+  "statusScopeNote": "This check only verifies that the API responds and the database accepts a basic query. It does not check the AI tutor, payments, email, workers, notifications or code runtime."
 }
