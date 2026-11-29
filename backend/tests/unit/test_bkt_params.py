@@ -447,3 +447,19 @@ def test_prior_pipeline_module_exports_are_complete() -> None:
     }
     assert required.issubset(set(bkt_params.__all__))
     assert all(callable(getattr(bkt_params, name, None)) for name in required)
+
+
+@pytest.mark.asyncio
+async def test_collect_populations_locks_the_question_rows_used_for_prior_derivation() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(all=lambda: []))
+    )
+
+    populations = await collect_populations(db)
+
+    assert populations == {}
+    statement = db.execute.await_args.args[0]
+    assert statement._for_update_arg is not None
