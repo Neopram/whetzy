@@ -21,8 +21,8 @@ import uuid
 import pytest
 from sqlalchemy import func, select
 
-from app.models.content import Question
-from app.models.session import Response
+from app.models.content import Question, Skill
+from app.models.session import Response, StudySession
 from app.models.user import UserSkillState
 from app.services.placement import SEED_PRIOR
 
@@ -497,3 +497,61 @@ async def test_placement_wrong_answer_seeds_low_p_known(
     assert 0.0 < state.p_known < SEED_PRIOR
     assert state.attempts == 1
     assert state.correct_count == 0
+
+
+@pytest.mark.asyncio
+async def test_placement_grades_and_replays_from_delivered_snapshot_after_content_edit(
+    client, user, auth_headers, content_seed, db_session,
+):
+    db_session.add(Skill(
+        id="sk010102", module_id=content_seed["module_id"],
+        name_es="Otra skill", name_en="Other skill", order=2,
+    ))
+    await db_session.commit()
+    started = await client.post(
+        f"{BASE}/start",
+        json={"track_id": content_seed["track_id"]},
+        headers=auth_headers,
+    )
+    assert started.status_code == 200, started.text
+    session_id = started.json()["session_id"]
+    question_id = started.json()["question"]["id"]
+    session = await db_session.get(StudySession, uuid.UUID(session_id))
+    question = await db_session.get(Question, question_id)
+    assert session is not None and session.current_question_snapshot is not None
+    assert question is not None
+    snapshot = session.current_question_snapshot
+    original_skill = snapshot["evidence"]["skill_id"]
+    original_key = snapshot["grader"]["correct_index"]
+
+    question.correct_index = (original_key + 1) % len(snapshot["public"]["options_es"])
+    question.skill_id = "sk010102"
+    question.question_en = "Edited after placement delivery"
+    await db_session.flush()
+
+    answered = await client.post(
+        f"{BASE}/answer",
+        json={
+            "session_id": session_id,
+            "question_id": question_id,
+            "selected_index": original_key,
+            "response_time_ms": 1500,
+        },
+        headers=auth_headers,
+    )
+    assert answered.status_code == 200, answered.text
+    assert answered.json()["correct"] is True
+    assert answered.json()["finished"] is True
+
+    [event] = (await db_session.execute(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+    )).scalars().all()
+    assert event.question_snapshot["evidence"]["skill_id"] == original_skill
+    assert event.question_snapshot["grader"]["correct_index"] == original_key
+
+    result = await client.get(f"{BASE}/result?session_id={session_id}", headers=auth_headers)
+    assert result.status_code == 200, result.text
+    body = result.json()
+    assert body["snapshot_status"] == "frozen_v1"
+    assert body["evidence_eligible"] is True
+    assert original_skill in body["skill_mastery"]
