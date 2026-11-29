@@ -26,7 +26,7 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 | Antifraude (`fraud_review_queue`) | Prevención de fraude | Excluida explícitamente | Se conserva | Sin plazo demostrado | Justificación por caso, acceso restringido, revisión y plazo pendientes |
 | Economía y pagos | Contabilidad, suscripción y reconciliación | Tablas clasificadas se exportan | Varias tablas se conservan; se limpian IDs de proveedor en `users`, no necesariamente filas relacionadas | No fijada en el código inspeccionado | Asesoría debe determinar obligaciones por jurisdicción; claves persistentes pueden correlacionar |
 | Duelos, referrals y moderación | Funciones compartidas e integridad | Reglas filtran campos de terceros | Algunos registros se conservan por participación de terceros | Sin plazo demostrado | Revisar texto libre, IDs de participantes y reidentificación |
-| Newsletter (`newsletter_subscribers`) | Doble opt-in y comunicaciones | Sí, por email | **No está en listas de purga/desvinculación/conservación; no se observó borrado por email** | Sin TTL de fila; el docstring menciona token de baja de 400 días, no TTL de suscripción | **Brecha concreta:** una cuenta purgada puede dejar la suscripción con email |
+| Newsletter (`newsletter_subscribers`) | Doble opt-in y comunicaciones | Sí, por email | **Ahora se elimina por coincidencia de email sin distinción de mayúsculas/minúsculas durante la purga** | Sin TTL de fila; el docstring menciona token de baja de 400 días, no TTL de suscripción | **Brecha concreta:** una cuenta purgada puede dejar la suscripción con email |
 | Solicitudes RGPD (`gdpr_requests`) | Evidencia de solicitudes | Sí | Se conserva deliberadamente | Sin plazo demostrado | Minimización, pseudonimización y periodo aprobado pendientes |
 | OpenTelemetry, stdout y logs | Diagnóstico y operación | Sin exportación específica observada | Sin purga por usuario demostrada | Depende de exporter/plataforma; no verificado | Inventariar OTLP/console/Railway/Cloudflare, acceso, región y TTL |
 | Proveedores (Paddle, Stripe, Resend, Groq, hosting) | Pagos, correo, IA e infraestructura | No hay exportación consolidada demostrada | No hay propagación de borrado demostrada en todos | Depende de contratos/configuración no inspeccionados | Inventario de procesadores, DPA, subprocesadores, datos enviados y borrado |
@@ -34,7 +34,7 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 
 ## 3. Hallazgos críticos
 
-1. **Newsletter fuera del ciclo de purga.** `NewsletterSubscriber` no tiene FK a `users`; exportación la busca por email, pero `_purge_user()` solo borra `LoginAttempt` por email. No se observó eliminación de la suscripción. No prometer borrado total asociado a la cuenta hasta resolver si debe eliminarse o conservarse como consentimiento independiente.
+1. **Newsletter — corrección incorporada en esta rama.** `NewsletterSubscriber` no tiene FK a `users`; exportación la localiza por email. `_purge_user()` ahora elimina por coincidencia case-insensitive la suscripción que corresponda al email de la cuenta. Se añadió una aserción de regresión con email en mayúsculas. Es un cambio reversible por re-suscripción, pero debe validarse en CI y revisarse si una suscripción independiente con el mismo email debía sobrevivir.
 2. **Identificadores persistentes.** Una fila `users` con email sintético conserva su ID. Filas económicas, antifraude, solicitudes o duelos que retienen ese ID pueden ser correlacionables; eso es seudonimización potencial, no anonimización demostrada.
 3. **Auditoría administrativa.** `admin_action_log` tiene actor, target, IP, `reason` y JSON `data`. La exportación filtra algunas columnas según el vínculo; la purga no la desvincula expresamente. Revisar la diferencia entre el docstring que habla de SET NULL al borrar físicamente y la purga que anonimiza la fila de usuario.
 4. **Terceros y copias.** El worker de base de datos no prueba borrado en proveedores, logs, colas, backups ni copias descargadas.
@@ -44,7 +44,7 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 
 | ID | Decisión requerida | Estado |
 |---|---|---|
-| RET-01 | Resolver tratamiento de `newsletter_subscribers` en la purga | BLOQUEANTE |
+| RET-01 | Eliminar `newsletter_subscribers` por email al purgar cuenta | IMPLEMENTADO EN RAMA; TEST PENDIENTE |
 | RET-02 | Mapear tablas conservadas a finalidad, base jurídica, acceso y plazo aprobado | PENDIENTE |
 | RET-03 | Evaluar anonimización frente a seudonimización y claves correlacionables | PENDIENTE |
 | RET-04 | Definir TTL y minimización de logs, analítica, auditoría y antifraude | PENDIENTE |
