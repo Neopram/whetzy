@@ -382,4 +382,7 @@ async def test_account_purge_removes_timed_exam_snapshot_with_attempt(db_session
     await account_deletion.request_deletion(db_session, user)
     await _age_request(db_session, user.id, days=31)
     assert await account_deletion.purge_due(db_session) == 1
-    assert await db_session.get(MockExamAttempt, attempt_id) is None
+    remaining = await db_session.scalar(
+        select(func.count()).select_from(MockExamAttempt).where(MockExamAttempt.id == attempt_id)
+    )
+    assert remaining == 0
