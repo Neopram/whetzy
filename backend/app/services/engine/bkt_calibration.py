@@ -233,12 +233,30 @@ async def collect_practice_sequences(
             continue
         parameter_source = parameter_metadata.get("source")
         parameter_status = parameter_metadata.get("status")
-        if not (
-            (parameter_source == "prior" and parameter_status == "derived")
-            or (parameter_source == "calibrated" and parameter_status == "verified")
-        ):
+        parameter_version = parameter_metadata.get("parameter_version")
+        provenance_digest = parameter_metadata.get("provenance_sha256")
+        digest_valid = (
+            isinstance(provenance_digest, str)
+            and len(provenance_digest) == 64
+            and all(char in "0123456789abcdef" for char in provenance_digest)
+        )
+        if not digest_valid:
             continue
-        if not isinstance(parameter_metadata.get("parameter_version"), str):
+        if parameter_source == "prior":
+            if parameter_status != "derived" or parameter_version != "bkt-content-prior-v1":
+                continue
+        elif parameter_source == "calibrated":
+            if (
+                parameter_status != "verified"
+                or parameter_version != CALIBRATION_VERSION
+                or not isinstance(parameter_metadata.get("calibration_sample_size"), int)
+                or parameter_metadata["calibration_sample_size"] <= 0
+                or not isinstance(parameter_metadata.get("calibration_user_count"), int)
+                or parameter_metadata["calibration_user_count"] <= 0
+                or not isinstance(parameter_metadata.get("calibrated_at"), str)
+            ):
+                continue
+        else:
             continue
         correct = outcome.get("correct")
         if not isinstance(correct, bool) or correct != response.correct:
