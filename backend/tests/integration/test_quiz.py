@@ -1125,6 +1125,7 @@ async def test_answer_idempotency_same_event_id_returns_cached(client, auth_head
     assert d1["correct"] == d2["correct"]
     assert d1["grade"] == d2["grade"]
     assert d1["correct_index"] == d2["correct_index"]
+    assert d1 == d2, "idempotent replay must return the original complete response payload"
 
 
 async def test_answer_without_event_id_still_works(client, auth_headers, user, db_session, content_seed):
@@ -1338,3 +1339,82 @@ async def test_51_5_cada_respuesta_guarda_su_politica_y_la_r_de_fsrs(
     assert all(r.selection_policy and r.selection_policy != "" for r in rows), [r.selection_policy for r in rows]
     assert rows[0].fsrs_r_before is None
     assert rows[1].fsrs_r_before is not None and 0.0 < rows[1].fsrs_r_before <= 1.0
+
+
+@pytest.mark.asyncio
+async def test_quiz_grades_from_delivered_snapshot_after_key_and_skill_edit(
+    client, auth_headers, user, db_session, content_seed,
+):
+    from sqlalchemy import select as _select
+    from app.models.content import Question, Skill
+    from app.models.session import Response, StudySession
+
+    db_session.add(Skill(
+        id="sk010102", module_id=content_seed["module_id"],
+        name_es="Otra skill", name_en="Other skill", order=2,
+    ))
+    await db_session.commit()
+    session_id, question_id = await _start_quiz(
+        client, auth_headers, content_seed["skill_id"], db_session, user
+    )
+    session = await db_session.get(StudySession, uuid.UUID(session_id))
+    question = await db_session.get(Question, question_id)
+    assert session is not None and session.current_question_snapshot is not None
+    assert question is not None
+    snapshot = session.current_question_snapshot
+    original_skill = snapshot["evidence"]["skill_id"]
+    original_key = snapshot["grader"]["correct_index"]
+    original_version = snapshot["evidence"]["content_version"]
+
+    question.correct_index = (original_key + 1) % len(snapshot["public"]["options_es"])
+    question.question_en = "Edited after delivery"
+    question.skill_id = "sk010102"
+    await db_session.flush()
+
+    answer = {
+        "session_id": session_id,
+        "question_id": question_id,
+        "selected_index": original_key,
+        "response_time_ms": 1500,
+        "event_id": str(uuid.uuid4()),
+    }
+    submitted = await client.post(f"{QUIZ}/answer", json=answer, headers=_h(auth_headers))
+    assert submitted.status_code == 200, submitted.text
+    body = submitted.json()
+    assert body["correct"] is True
+    assert body["correct_index"] == original_key
+    assert set(body["skill_mastery"]) == {original_skill}
+
+    [event] = (await db_session.execute(
+        _select(Response).where(Response.event_id == answer["event_id"])
+    )).scalars().all()
+    assert event.question_version == original_version
+    assert event.question_snapshot["evidence"]["skill_id"] == original_skill
+    assert event.question_snapshot["grader"]["correct_index"] == original_key
+    assert event.result_snapshot == body
+
+
+@pytest.mark.asyncio
+async def test_legacy_open_quiz_session_without_snapshot_fails_closed(
+    client, auth_headers, user, db_session, content_seed,
+):
+    from app.models.session import StudySession
+
+    session = StudySession(
+        user_id=user.id, mode="study", track_id=content_seed["track_id"],
+        skill_id=content_seed["skill_id"], current_question_id=content_seed["question_id"],
+        current_question_snapshot=None,
+    )
+    db_session.add(session)
+    await db_session.commit()
+    response = await client.post(
+        f"{QUIZ}/answer",
+        json={
+            "session_id": str(session.id),
+            "question_id": content_seed["question_id"],
+            "selected_index": 0,
+            "response_time_ms": 1500,
+        },
+        headers=_h(auth_headers),
+    )
+    assert response.status_code == 409
