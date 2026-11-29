@@ -298,6 +298,11 @@ async def test_diff_devuelve_parche_y_efectos_y_no_guarda_nada(client, owner2fa,
     body = r.json()
     assert body["patch"].startswith("--- a/content/questions/t1/a.json")
     eff = body["changes"][0]["effects"]
+    dimensions = body["changes"][0]["revision_impact"]
+    assert dimensions["grader"]["changed"] is True
+    assert dimensions["presentation"]["changed"] is False
+    assert dimensions["model"]["changed"] is False
+    assert dimensions["delivery"]["changed"] is False
     assert (eff["from_version"], eff["to_version"], eff["responses"], eff["elo_updates"]) == (2, 3, 3, 7)
     assert eff["notes"] == ["version_bump", "old_responses_keep_old_version", "calibration_not_reseeded", "answer_key_changed"]
 
