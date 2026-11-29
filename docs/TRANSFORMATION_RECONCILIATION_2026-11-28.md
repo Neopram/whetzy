@@ -820,3 +820,15 @@ El inventario de nombres no equivale a auditoría diff-by-diff de las 373 ramas.
 PR #489 acota fetch y lectura del body: 30 s general, 45 s tutor y 60 s exportación. El refresh clasifica refreshed/unauthorized/unavailable; un fallo transitorio no cierra sesión. Un timeout de respuesta de Quiz se interpreta como resultado incierto, no se mete en offlineQueue y pide refresh/reconciliación. Se añadieron tests para fetch colgado, body JSON colgado y refresh timeout.
 
 **Estado:** código implementado en la rama; tests escritos; no ejecutados. No afirmar que las pantallas, endpoints, base de datos, workers o providers tengan todos los timeouts validados. Quedan por revisar timeouts server-side y los flujos de idempotencia/reconciliación por mutación.
+
+
+## Continuidad 2026-11-29 — API deadlines y propiedad de jobs por UUID
+
+Rama #489 añade:
+- Deadline hard para requests JSON: Promise.race entre operación, deadline y cancelación del caller; aborts de parseo JSON en fetchJsonWithTimeout, cliente API, login y refresh no se convierten en body vacío.
+- Cliente mutating request conserva outcome desconocido al agotar deadline; no reintenta automáticamente.
+- Worker persiste `jobs.claim_token UUID NULL` por claim. Las liberaciones previas al handler y transiciones terminales se condicionan a ID + estado + UUID aleatorio. Downgrade bloquea pérdida de tokens.
+- Handler exception y COMMIT terminal ambiguo se clasifican como outcome desconocido, sin requeue; disabled/unknown job type se falla antes del handler.
+- Tests de timeout, cancelación, carrera de claims, resultado externo incierto, commit con ACK perdido, downgrade y grafo Alembic escritos/no ejecutados.
+
+Head observado al corte de CI: `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`; PR #489 OPEN/DRAFT, base master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`, 1.215 commits ahead, 0 behind, 300 paths. Run `46273380932`: cuatro jobs en failure con `steps=null`; ninguna suite se acredita ejecutada. La punta de migración fuente pasa a `20261130_job_claim_token` (92 revisiones en el inventario de la rama). No se aplicaron migraciones, no se fusionó, no hubo producción ni master.
