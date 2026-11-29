@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Any
 
 from .domain_thresholds import MASTERY_THRESHOLD
 
@@ -62,12 +63,29 @@ class BKTModel:
     def __init__(self, default_params: SkillParams | None = None):
         self.default_params = default_params or SkillParams()
         self.skill_params: dict[str, SkillParams] = {}
+        self.skill_param_metadata: dict[str, dict[str, Any]] = {}
 
-    def set_params(self, skill_id: str, params: SkillParams) -> None:
+    def set_params(
+        self,
+        skill_id: str,
+        params: SkillParams,
+        metadata: dict[str, Any] | None = None,
+    ) -> None:
         self.skill_params[skill_id] = params
+        if metadata is None:
+            self.skill_param_metadata.pop(skill_id, None)
+        else:
+            self.skill_param_metadata[skill_id] = dict(metadata)
 
     def get_params(self, skill_id: str) -> SkillParams:
         return self.skill_params.get(skill_id, self.default_params)
+
+    def get_param_metadata(self, skill_id: str) -> dict[str, Any]:
+        return self.skill_param_metadata.get(skill_id, {
+            "parameter_version": "bkt-params-unverified",
+            "source": "default",
+            "status": "unverified",
+        })
 
     def update(
         self, state: SkillState, correct: bool, p_guess: float | None = None,
