@@ -165,7 +165,7 @@ async def test_the_newsletter_subscription_is_exported_by_email(client, auth_hea
 
 
 @pytest.mark.asyncio
-async def test_export_includes_the_immutable_timed_exam_snapshot(
+async def test_export_includes_immutable_quiz_placement_and_timed_exam_snapshots(
     db_session, user: User,
 ) -> None:
     now = datetime.now(UTC)
