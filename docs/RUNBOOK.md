@@ -1,4 +1,4 @@
-Current Alembic HEAD: `20261129_cert_purchase_revoked` (84 migrations in branch #489; planned chain, not yet runtime-verified).
+Latest added revision: `20261130_session_delivery_snapshots` (86 migration files in branch #489; complete graph/single head and PostgreSQL state not verified; migrations not executed).
 Added chain: `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
 The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. This is a planned single chain; verify with `alembic heads`, fresh upgrade, downgrade/re-upgrade and PostgreSQL before release.
 
