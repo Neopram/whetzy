@@ -741,3 +741,30 @@ Snapshot antes de este apunte:
 - Comparación con master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`: 213 commits ahead, 0 behind, 167 paths.
 - No había run asociado a ese HEAD en la consulta realizada; el run 46214752484 corresponde al SHA anterior.
 - PR #489 sigue draft. No merge, deploy ni cambio en master/producción/WI.
+
+
+## 38. Reescritura y revisión de contenido track30 — 2026-11-29
+
+### Lecciones
+
+Se reescribieron de forma independiente las 11 lecciones que todavía citaban Wikipedia: `les300602`–`les300604`, `les300701`–`les300704` y `les300801`–`les300804`. Se conservaron IDs, skills y títulos; los cuerpos ES/EN fueron sustituidos por explicaciones originales y los ejemplos se ajustaron cuando una afirmación era demasiado absoluta o no estaba respaldada. Las 11 lecciones cumplen el rango editorial de 150–300 palabras por idioma en el recuento aplicado al contenido nuevo.
+
+Las fuentes ahora apuntan a referencias especializadas o primarias: Steve Blank, el artículo original de Kano et al., Microsoft Research sobre experimentación controlada, What Matters sobre OKR, Mike Cohn/Mountain Goat sobre Planning Poker, Cunningham/Fowler sobre deuda técnica, TOC Institute, Dan North, Martin Fowler y el artículo original de Little. El índice de fuentes tiene 116 entradas; las nuevas referencias son citation-only, no licencias de reutilización.
+
+### Preguntas
+
+Los tres bancos `mod3006`, `mod3007` y `mod3008` contienen 40 preguntas cada uno (120 preguntas). Las 100 preguntas de esos bancos que tenían referencia Wikipedia recibieron fuentes especializadas/primarias por skill. Se corrigieron ocho preguntas con problemas de precisión o generalización: scoring universal 0,7 en OKR, estimación de elementos demasiado grandes, calibración de rangos, supuesto de automatización total de escenarios BDD y atribución simplista de fallos/despliegues CI. Se conservaron IDs y claves de respuesta salvo donde la corrección requería ajustar la pregunta y la opción correcta.
+
+**Aclaración de alcance:** track30 completo tiene 420 preguntas en ocho bancos y 32 lecciones. Las 100 preguntas re-sourced son el subconjunto que antes citaba Wikipedia; las otras 320 ya tenían fuentes no-Wikipedia. No se afirma que las 420 preguntas hayan sido reescritas desde cero.
+
+### Gate de promoción reforzado
+
+Se añadió `content/release_gates.json` y se extendió `scripts/check_source_licenses.py` para:
+- fallar si una lección o pregunta de track30 conserva Wikipedia/CC BY-SA en `source` o `resources`;
+- fallar en modo cerrado mientras `track30.status` no sea `APPROVED`.
+
+El estado permanece **NO_GO** porque falta una segunda revisión independiente de similitud/originalidad, exactitud de claves y ambigüedad de las 420 preguntas, y revisión pedagógica de las 32 lecciones. Sustituir citas no demuestra originalidad por sí solo. La promoción no se habilita hasta registrar los sign-offs y ejecutar los gates en un runner real.
+
+### Validación
+
+El commit de contenido es `72d84e30bc43060e6b3fb400eebe4efbd0a423b7`; el gate reforzado quedó en `ecd5d0e1aac1db1636aec14cf4262db8d0471aeb`. Ninguno cuenta como test ejecutado. GitHub Actions mantiene el bloqueo de runner documentado en §37; no se declara PASS. No se toca master, producción, datos de alumnos ni WI.
