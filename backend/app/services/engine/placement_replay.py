@@ -130,6 +130,8 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
     """
     if not isinstance(decision, dict) or decision.get("version") != CAT_SELECTION_VERSION:
         raise PlacementReplayError("unsupported CAT selection evidence version")
+    if decision.get("rng_algorithm") != "sha256-rejection-v1":
+        raise PlacementReplayError("unsupported CAT RNG algorithm")
     config = decision.get("engine_config")
     if not isinstance(config, dict) or set(config) != {
         "min_questions", "max_questions", "se_threshold",
