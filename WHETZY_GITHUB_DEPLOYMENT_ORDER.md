@@ -78,3 +78,12 @@ Las ramas **no se borran** y los commits se conservan. Para retomar cada una: `g
 | `admin-hmac` antes de migrar los llamadores | 401 en `content/*`, `analytics/*`, `push/streak-reminder` |
 | #410 sin regenerar capturas | La regresión visual (nivel 2) queda roja en Evidencia/Rutas/Marketplace |
 | Todo a la vez en un solo merge | Conflictos de `CHANGELOG.md`/`common.json` y despliegue con 3 migraciones simultáneas: no recomendado |
+
+
+## Addendum — estado de integración actualizado al 2026-11-29
+
+Las PR #407–#410 se cerraron administrativamente sin merge. Sus mejoras rescatadas no se deben integrar reabriendo aquellas ramas una por una: se portaron selectivamente a la rama única de transformación #489. En particular, #408/#409 están reencadenadas sobre la cabeza de #489:
+
+`20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
+
+La carpeta contiene 84 migraciones en esta rama. Esta es una cadena de código planificada, no una prueba de Alembic ejecutado. La verificación de una sola cabeza, upgrade de base vacía, upgrade desde esquema previo, downgrade/re-upgrade, protección de datos existentes y ensayo de refund/replay queda para el cierre global. **No se debe desplegar ni fusionar una rama #408/#409 antigua en paralelo**: crearía una cadena histórica divergente. El vehículo de integración es #489, todavía draft.
