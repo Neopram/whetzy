@@ -1577,3 +1577,7 @@ WCE amplía la dimensión de aprendizaje y adaptación: estado cognitivo probabi
 
 El plan integral conserva sus doce oleadas de producto. WCE es un programa técnico transversal que se integra en las oleadas de integridad, motor académico, tutor, evidencia y aceptación; no crea una secuencia paralela que duplique tareas. El ledger y las ADR mantienen su autoridad.
 
+## Último corte de GitHub — 2026-11-29 (antes de este addendum)
+
+PR #489 abierta, draft, no fusionada, mergeable=true. Head branch feat/whetzy-clean-transform-2026-11-28; HEAD observado 93c367c1c1d8ff91b525facbf09f2ff9985aa472; 401 commits ahead / 0 behind; 252 archivos, +19.831 / -1.981. Run 46229082910 terminó con los cuatro jobs (android, frontend, e2e, backend) en failure y steps=null; ninguna suite se ejecutó. No PASS ni fallo funcional confirmado. Este corte es histórico al momento de consulta; el commit de este addendum hará avanzar la rama. Consultar GitHub antes de cualquier integración.
+

@@ -1130,3 +1130,17 @@ Consulta directa de GitHub tras la documentación WCE:
 
 La descripción de PR y los snapshots anteriores contienen cifras históricas. Este bloque es el snapshot vigente en esta consulta. No se fusiona ni despliega: mergeable no sustituye los gates y la PR sigue en draft.
 
+---
+
+## Última consulta de PR/CI — 2026-11-29 (antes de este addendum)
+
+- PR #489: open, draft=true, merged=false, mergeable=true.
+- Head branch: feat/whetzy-clean-transform-2026-11-28.
+- HEAD observado: 93c367c1c1d8ff91b525facbf09f2ff9985aa472.
+- Base: master, ea3e11b59f472bb0e8842dd56ab1f740af5a4855.
+- 401 commits ahead, 0 behind; 252 archivos; +19.831 / -1.981.
+- Run 46229082910: android, frontend, e2e y backend terminaron failure con steps=null. Ninguna suite se ejecutó; no es PASS ni fallo funcional demostrado.
+- No se fusiona ni despliega. La condición mergeable=true no reemplaza CI ejecutable, revisión independiente ni aceptación del Owner.
+
+Este corte precede al commit documental que añade esta sección; las cifras de HEAD/commits/diff son una fotografía, no un estado vivo.
+

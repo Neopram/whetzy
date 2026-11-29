@@ -922,3 +922,7 @@ La oportunidad es diferenciar conocimiento conceptual, retención, recuperación
 ### Próximo paso
 C0: auditoría de solo lectura del motor actual, contratos, parámetros, persistencia, observaciones, callers, tests y vectores de referencia. No se crean migraciones ni filas nuevas del ledger hasta reconciliar el solapamiento con las series 32, 51, 55 y el sistema Evidence.
 
+## Último corte de GitHub — 2026-11-29 (antes de este addendum)
+
+PR #489 abierta, draft, no fusionada, mergeable=true. HEAD observado 93c367c1c1d8ff91b525facbf09f2ff9985aa472; 401 commits ahead / 0 behind; 252 archivos, +19.831 / -1.981. Run 46229082910: android, frontend, e2e y backend terminaron con steps=null; no se ejecutó código de pruebas. No se cuenta como PASS ni como fallo funcional. El commit documental siguiente avanzará el HEAD; este bloque conserva el corte exacto de consulta.
+
