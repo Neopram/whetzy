@@ -47,8 +47,9 @@ class AdminActionLog(Base):
     """Registro de administración (44.1, `docs/PLAN_BACKOFFICE.md` B6).
 
     Una fila por cada vez que el dueño abre la ficha de alguien (`view`) o actúa
-    sobre su cuenta (44.2). Solo se añade: ninguna ruta lo edita ni lo borra. Si
-    se borra el actor o el afectado, la fila queda con el id a NULL y su rastro.
+    sobre su cuenta (44.2). Solo se añade: ninguna ruta la edita ni la borra. Si
+    se purga el actor o el afectado, la acción mínima queda sin identidades, payload
+    ni metadatos de red/correlación.
     """
 
     __tablename__ = "admin_action_log"
