@@ -89,8 +89,14 @@ EXPORTED |= {
     "admin_action_log": Rule(
         match=("actor_id", "target_user_id"),
         drop={
-            "actor_id": frozenset({"actor_id", "target_user_id", "ip"}),
-            "target_user_id": frozenset({"actor_id", "target_user_id", "ip"}),
+            # Actor-side notes may describe another learner or contain internal support context.
+            "actor_id": frozenset({
+                "actor_id", "target_user_id", "ip", "request_id", "reason", "data",
+            }),
+            # For the affected learner, keep the reason about their own case only.
+            "target_user_id": frozenset({
+                "actor_id", "target_user_id", "ip", "request_id", "data",
+            }),
         },
     ),
 }
