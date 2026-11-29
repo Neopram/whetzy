@@ -379,7 +379,7 @@ Placement delivery snapshots now include placement.selection: the sorted frozen 
 This proves internal consistency with the recorded pool, not that the live eligibility query was exhaustive at delivery time. Regression tests cover stratified replay, seed/index tampering, and adaptive Fisher selection; they are written but not executed because GitHub Actions has no assigned runners. Test-out ledgers are included through the generic mock_exam_attempts export classification and removed when the owned attempt row is purged; export and deletion regression fixtures now carry non-empty ledger data.
 
 
-Latest CAT code CI evidence: run 46253953205 on SHA f5c716f. All four jobs ended with runner_id=0 and empty steps; no code or tests ran. CAT replay and export/purge regression tests remain unexecuted.
+Latest CI evidence on current HEAD cadf459: run 46259305144, attempt 2. All four jobs (backend/frontend/Android/E2E) ended with runner_id=0 and steps=[]; no runner was assigned and no code/tests ran. Do not register PASS.
 
 
 
