@@ -167,8 +167,20 @@ def test_canceled_subscription_removes_access(user) -> None:
 
 
 def test_past_due_keeps_access_while_paddle_retries(user) -> None:
-    paddle_billing.apply_subscription_event(user, "subscription.updated", _sub(user.id, status="past_due"))
-    assert user.subscription_status == "past_due" and user_meets_tier(user, "plus")
+    # A past_due event may update only a subscription that was already granted.
+    assert paddle_billing.apply_subscription_event(
+        user, "subscription.created", _sub(user.id)
+    )
+    expires_at = user.subscription_expires_at
+
+    applied = paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
+
+    assert applied is True
+    assert user.subscription_status == "past_due"
+    assert user.is_premium is True and user_meets_tier(user, "plus")
+    assert user.subscription_expires_at == expires_at
 
 
 def test_past_due_for_another_provider_does_not_grant_or_replace_entitlement(user) -> None:
