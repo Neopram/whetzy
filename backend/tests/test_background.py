@@ -506,3 +506,101 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
     assert db.execute.await_count == 2
     assert db.rollback.await_count == 1
     assert db.commit.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_terminal_job_transition_is_conditioned_on_claim_uuid() -> None:
+    """A stale worker cannot complete a row after ownership moved elsewhere."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import _persist_terminal_job_state
+
+    claim_token = uuid4()
+    job = Job(
+        id=997,
+        user_id=uuid4(),
+        job_type="terminal_guard",
+        status="running",
+        payload={},
+        started_at=datetime.utcnow(),
+        claim_token=claim_token,
+    )
+    statements = []
+
+    async def execute(statement):
+        statements.append(statement)
+        sql = str(statement)
+        params = statement.compile().params
+        assert "jobs.status" in sql
+        assert "jobs.claim_token" in sql
+        assert claim_token in params.values()
+        assert "claim_token" in statement.compile().params
+        return SimpleNamespace(rowcount=1)
+
+    db = SimpleNamespace(execute=AsyncMock(side_effect=execute), commit=AsyncMock(), rollback=AsyncMock())
+    persisted = await _persist_terminal_job_state(
+        db,
+        job,
+        job.id,
+        claim_token,
+        status="done",
+        result={"ok": True},
+        error=None,
+    )
+
+    assert persisted is True
+    assert len(statements) == 1
+    assert db.commit.await_count == 1
+    assert job.status == "done"
+    assert job.result == {"ok": True}
+    assert job.claim_token is None
+
+
+@pytest.mark.asyncio
+async def test_terminal_job_transition_skips_a_changed_claim_without_overwriting_it() -> None:
+    """A terminal update with a stale UUID must not mutate the ORM state or commit."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import _persist_terminal_job_state
+
+    claim_token = uuid4()
+    successor_token = uuid4()
+    job = Job(
+        id=998,
+        user_id=uuid4(),
+        job_type="terminal_guard_stale",
+        status="running",
+        payload={},
+        started_at=datetime.utcnow(),
+        claim_token=successor_token,
+    )
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=0)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+
+    persisted = await _persist_terminal_job_state(
+        db,
+        job,
+        job.id,
+        claim_token,
+        status="done",
+        result={"must_not_apply": True},
+        error=None,
+    )
+
+    assert persisted is False
+    assert job.status == "running"
+    assert job.claim_token == successor_token
+    assert job.result is None
+    assert db.commit.await_count == 0
+    assert db.rollback.await_count == 1
