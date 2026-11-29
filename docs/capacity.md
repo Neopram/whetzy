@@ -477,3 +477,8 @@ COPY users FROM ''/tmp/users_backup.csv'' CSV HEADER;
 - [ ] Backup strategy documented and tested (Railway: restore from backup)
 - [ ] Database indexes optimized (no N+1 queries; see EXPLAIN ANALYZE)
 - [ ] Redis (optional) configured if horizontal scaling needed
+
+
+## D12 — capacidad y resiliencia para la expansión — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` define D12. Los escenarios de capacidad de este documento son modelos, no mediciones actuales. Antes de escalar o introducir Redis/colas/servicios, medir carga real, coste, latencia y límites; definir SLO, backup/restore probado, RPO/RTO y degradación controlada. Mantener el enfoque free-first y no introducir infraestructura por anticipación.
