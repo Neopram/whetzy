@@ -274,12 +274,15 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
         payload={},
     )
 
+    successor_claim: list[datetime] = []
+
     async def simulate_successor_claim(statement):
         params = statement.compile().params
         original_claim = next(value for value in params.values() if isinstance(value, datetime))
         # Simulate another worker having reclaimed the row after our rollback.
         job.status = "running"
         job.started_at = original_claim + timedelta(microseconds=1)
+        successor_claim.append(job.started_at)
         return SimpleNamespace(rowcount=0)
 
     db = SimpleNamespace(
@@ -294,5 +297,5 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
 
     assert job.status == "running"
     assert job.started_at is not None
-    assert job.started_at.microsecond != 0
+    assert successor_claim == [job.started_at]
     assert db.execute.await_count == 1
