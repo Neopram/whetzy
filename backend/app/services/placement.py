@@ -408,6 +408,7 @@ async def answer_placement(
             correct=correct,
             grade=4 if correct else 1,
             response_time_ms=response_time_ms,
+            question_version=question.content_version,
         )
     )
     await db.flush()
