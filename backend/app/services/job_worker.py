@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import Select, select
+from sqlalchemy import Select, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.job import Job
@@ -95,46 +95,55 @@ def claim_query(max_jobs: int) -> Select[tuple[Job]]:
     )
 
 
-async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
-    """Reclama un lote: lo marca `running` en la misma transacción que lo bloquea.
+async def _release_unstarted_claims(
+    db: AsyncSession,
+    job_ids: list[int],
+    claim_started_at: datetime,
+) -> None:
+    """Release only rows still carrying this claim, never a successor's claim."""
+    await db.rollback()
+    await db.execute(
+        update(Job)
+        .where(
+            Job.id.in_(job_ids),
+            Job.status == "running",
+            Job.started_at == claim_started_at,
+        )
+        .values(
+            status="queued",
+            started_at=None,
+            completed_at=None,
+            error=None,
+        )
+        .execution_options(synchronize_session=False)
+    )
+    await db.commit()
 
-    Marcarlos de uno en uno (como antes) soltaba el bloqueo de todo el lote en
-    el primer `commit`, y el resto volvía a quedar a la vista de otro worker.
-    """
+
+async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
+    """Claim a small batch under row locks and commit the running state."""
     jobs = list((await db.scalars(claim_query(max_jobs))).all())
     now = datetime.utcnow()
+    job_ids = [job.id for job in jobs]
     for job in jobs:
         job.status = "running"
         job.started_at = now
     try:
         await db.commit()
     except asyncio.CancelledError:
-        # A claim is not an execution. If shutdown interrupts the claim commit,
-        # release every unstarted row back to queued before propagating shutdown.
-        await db.rollback()
-        for job in jobs:
-            job.status = "queued"
-            job.started_at = None
-            job.completed_at = None
-            job.error = None
+        # No handler has run yet. Release only this exact claim: after rollback,
+        # another worker may already have claimed the same queued row.
         try:
-            await asyncio.shield(db.commit())
+            await _release_unstarted_claims(db, job_ids, now)
         except Exception:
             await db.rollback()
             logger.exception("Could not release unstarted job claims during shutdown")
         raise
     except Exception:
-        # A lost commit response can leave the claim outcome uncertain. Since
-        # no handler has run yet, restoring queued is safe; if persistence is
-        # unavailable, leave the failure visible for operator reconciliation.
-        await db.rollback()
-        for job in jobs:
-            job.status = "queued"
-            job.started_at = None
-            job.completed_at = None
-            job.error = None
+        # A lost commit response is uncertain, but no handler has run. The
+        # timestamp guard prevents overwriting a successor worker's claim.
         try:
-            await asyncio.shield(db.commit())
+            await _release_unstarted_claims(db, job_ids, now)
         except Exception:
             await db.rollback()
             logger.exception("Could not release unstarted job claims after commit failure")
