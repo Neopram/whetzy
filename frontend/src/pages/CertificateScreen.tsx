@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { CertificateCard } from '../components/certificate/CertificateCard';
 import { DecorPiece } from '../components/common/NeonArt';
 import { DrawnCheck } from '../components/common/DrawnCheck';
+import { Button } from '../components/common/Button';
 import { ApiError, certificates, type CertificatePublic } from '../services/api';
 import styles from './CertificateScreen.module.css';
 import { Loading } from '../components/common/Loading';
@@ -68,10 +69,10 @@ export function CertificateScreen({ code }: Props) {
         <DecorPiece name="candado_medalla" size={120} className={styles.art} />
         <h1 className={styles.title}>{t('certificate.verifyTitle')}</h1>
         <p className={styles.muted} role="alert">{t('certificate.temporarilyUnavailable')}</p>
-        <button type="button" className={styles.retry} onClick={() => {
+        <Button type="button" variant="ghost" onClick={() => {
           setState({ status: 'loading' });
           setRetryCount((count) => count + 1);
-        }}>{t('certificate.retry')}</button>
+        }}>{t('certificate.retry')}</Button>
       </div>
     );
   }
