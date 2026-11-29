@@ -459,6 +459,7 @@ async def test_answer_success_increments_count(
     assert data["answers_so_far"] == 1
     assert data["completed"] is False
     assert data["opponent_completed"] is False
+    assert "engine_transition_snapshot" not in data
     stored = await db_session.get(Duel, uuid.UUID(duel_id))
     assert stored is not None
     transition = stored.challenger_answers[0]["engine_transition_snapshot"]
