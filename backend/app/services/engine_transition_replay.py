@@ -144,6 +144,10 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     scale = float(elo_data["scale"])
     rating_min = float(elo_data["rating_min"])
     rating_max = float(elo_data["rating_max"])
+    if not math.isfinite(scale) or scale <= 0 or not (
+        math.isfinite(rating_min) and math.isfinite(rating_max) and rating_min < rating_max
+    ):
+        raise TransitionReplayError("invalid frozen Elo scale or rating bounds")
     expected_probability = 1.0 / (
         1.0 + math.pow(10, (item_entity.rating - user_entity.rating) / scale)
     )
@@ -163,7 +167,6 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     )
 
     # FSRS: reconstruct the complete card state and exact scheduler configuration.
-    before = fsrs_data.get("before")
     before = _require_keys(
         fsrs_data.get("before"),
         {"stability", "difficulty", "due", "last_review", "reps", "lapses", "elapsed_days", "scheduled_days", "state"},
@@ -186,6 +189,11 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     weights = fsrs_data.get("weights")
     if not isinstance(weights, list) or len(weights) != 21:
         raise TransitionReplayError("FSRS-6 weights are incomplete")
+    if not all(
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+        and math.isfinite(value) for value in weights
+    ):
+        raise TransitionReplayError("FSRS-6 weights must be finite numbers")
     scheduler = FSRSScheduler(
         params=[float(value) for value in weights],
         desired_retention=float(fsrs_data["desired_retention"]),
