@@ -648,3 +648,19 @@ La inspección de `backend/app/main.py`, `backend/app/services/quiz.py`, `backen
 La auditoría se amplía en [`WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md`](WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md). Hallazgo y corrección: `newsletter_subscribers` se exportaba por email pero no aparecía en las listas de purga. Se añadió borrado case-insensitive por email en `_purge_user()` y test de regresión. También se conserva `admin_action_log` y parte de la economía/antifraude, mientras que los TTL de logs, proveedores y backups no están demostrados.
 
 **Estado:** matriz técnica creada, sin fijar plazos legales ni modificar comportamiento. RET-01 queda implementado en la rama, pendiente de ejecutar su test; RET-02 a RET-08 permanecen abiertos. C0 no se cierra. La sustitución de identificadores de `users` no prueba anonimización irreversible de filas correlacionables. Tests y runtime siguen sin ejecución verificable por el bloqueo de Actions.
+
+
+## 33. C0 — replay de placement IRT y trazabilidad de parámetros (2026-11-29)
+
+La calibración JMLE de `backend/app/ml/irt_calibration.py` es un proceso offline puro: recibe respuestas ya preparadas, no consulta la base de datos ni promueve parámetros al banco. La propia documentación de 14.10 la declara validada con simulación, no calibrada con respuestas reales. El serving CAT sí está activo: `services/placement.py` construye `IRTItem` desde los valores actuales de `Question.elo_rating`, `discrimination` y `guessing`, y el motor EAP actualiza theta.
+
+**Brecha de replay reproducible:** `_rebuild_state()` vuelve a cargar el pool y reproduce las respuestas históricas con los parámetros actuales de cada pregunta. `Response` guarda `question_version`, pero no se observó snapshot de dificultad IRT efectiva, discriminación, guessing, versión del algoritmo, prior/grid ni configuración CAT por respuesta/sesión. Si se modifica el banco o los parámetros entre respuestas, el resultado reconstruido puede diferir del resultado calculado en el momento original. La versión de contenido por sí sola no conserva el vector de parámetros IRT.
+
+**Contrato recomendado antes de llamar a esto replay exacto:**
+- congelar por sesión un `placement_engine_version`, `irt_model_version`, prior/grid, límites y configuración CAT;
+- guardar por ítem administrado el trío efectivo `a/b/c` y la versión de contenido utilizada;
+- persistir el estado EAP previo/posterior o una secuencia determinista con todos los inputs;
+- mantener un identificador de calibración y aprobación explícita para promover parámetros offline a producción;
+- diferenciar pruebas de recuperación simulada, calibración real, validación independiente y promoción.
+
+No se habilitó JMLE en producción ni se alteró el serving. La implementación actual sigue siendo útil para estimación adaptativa en tiempo real, pero no permite afirmar reconstrucción histórica exacta bajo mutación del banco. Tests no ejecutados por el bloqueo de Actions.
