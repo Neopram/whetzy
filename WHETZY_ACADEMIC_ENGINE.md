@@ -315,7 +315,7 @@ Migration 20261130_session_delivery_snapshots adds StudySession.current_question
 
 Regression coverage now includes quiz grading after key/skill mutation, exact full-payload event_id replay, legacy session fail-closed, CAT grading/replay after key/skill mutation, physical question-delete rejection with response history, and export/purge of quiz/placement snapshots. These tests are committed but not executed because Actions jobs still have no runner/steps.
 
-C0 remains partially implemented. SQLite migration upgrade/downgrade tests now cover both new revisions, including protected downgrade and FK RESTRICT behavior. Remaining work includes executing those tests, validating against PostgreSQL, complete migration graph/deployed alembic_version verification, exact replay tests for placement concurrency/retries, and end-to-end execution of the full suite. Legacy completed placement result reconstruction is still marked unverifiable rather than treated as calibration-grade evidence.
+C0 remains partially implemented. SQLite migration upgrade/downgrade tests now cover both new revisions, including protected downgrade and FK RESTRICT behavior. Remaining work includes executing those tests, validating against PostgreSQL, complete migration graph/deployed alembic_version verification, exact replay tests for placement concurrency/retries, runner-backed end-to-end execution, and extending transition ledgers to non-Quiz evidence paths. The deterministic Quiz transition replay helper is now implemented and covered by tests that remain unexecuted. Legacy completed placement result reconstruction is still marked unverifiable rather than treated as calibration-grade evidence.
 
 
 ## C0 — immutable adaptive-engine transition snapshots (2026-11-30)
