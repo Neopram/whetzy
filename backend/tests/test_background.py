@@ -86,7 +86,6 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
 ) -> None:
     """Legacy rows cannot turn missing implementations into fake successful jobs."""
     from types import SimpleNamespace
-    from unittest.mock import AsyncMock
     from uuid import uuid4
 
     from app.models.job import Job
