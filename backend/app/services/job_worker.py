@@ -171,6 +171,10 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
             await db.commit()
             logger.info("Job %d completed: %s", job.id, job.job_type)
         except asyncio.CancelledError:
+            # Roll back uncommitted handler DB work before persisting the terminal
+            # outcome. A provider/payment side effect may already have committed
+            # externally, so that part remains outcome-unknown and is never retried.
+            await db.rollback()
             # Shutdown/cancellation may arrive after an external side effect but
             # before its result is durably recorded. Never put such a job back
             # in queued automatically: mark it for human reconciliation.
