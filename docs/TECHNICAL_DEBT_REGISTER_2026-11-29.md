@@ -260,7 +260,8 @@ Fuentes técnicas de referencia:
 - La solicitud repetida reutiliza la fila pending y no vuelve a incrementar jwt_version, revocar sesiones ni solicitar a Paddle una segunda cancelación.
 - La restauración vuelve a consultar y bloquear todas las solicitudes pending después de adquirir el bloqueo del usuario; revalida el límite de 30 días bajo bloqueo y cancela las solicitudes pendientes duplicadas en una sola transacción.
 - La purga no confía en la lista inicial de candidatos: después del bloqueo reconsulta las filas pendientes, comprueba el plazo, purga una sola vez y mueve todas las filas históricas pending a completed.
-- El login comprueba el resultado de la restauración antes de emitir sesión. Si la gracia venció, la cuenta está suspendida o la purga ya ganó la carrera, no registra login exitoso ni crea sesión.
+- El login con contraseña comprueba el resultado de la restauración antes de emitir sesión. OAuth hace la misma comprobación después del bloqueo; si el preflight quedó obsoleto, redirige a account_inactive sin emitir cookies ni crear sesión. Si la gracia venció, la cuenta está suspendida o la purga ya ganó la carrera, no registra login exitoso ni crea sesión.
+- Se añadió regresión de callback OAuth: preflight positivo simulado seguido de restauración fallida debe devolver account_inactive y crear cero sesiones.
 - La cancelación administrativa usa el mismo orden de bloqueo y cancela todas las filas pendientes duplicadas.
 - Se añadieron tests unitarios para jwt_version idempotente, restauración de filas duplicadas, cancelación Owner de filas duplicadas y bloqueo de sesión después de vencer la gracia. Se añadió test file PostgreSQL opcional con conexiones independientes para doble solicitud y carrera restore/purge.
 
