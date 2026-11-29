@@ -196,3 +196,12 @@ Por nombre y, cuando lo había, por el comentario de fuente. El contenido de los
 ## Estado de las pruebas del motor
 
 Existen pruebas unitarias del motor y de integración del flujo (rutas listadas en la sección 6 del informe de arriba). En esta misión **no se ejecutó** la suite entera de `master`; las cifras que cito (2958–2963 backend, 2131–2135 vitest) son de **ramas** de esta sesión y se recogen en [`WHETZY_TESTING_AND_QUALITY.md`](WHETZY_TESTING_AND_QUALITY.md).
+
+---
+
+## Addendum 2026-11-29 — Cognitive Engine (propuesta, no implementación)
+
+La arquitectura objetivo Whetzy Cognitive Engine se especifica en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. El motor actual sigue siendo el baseline: BKT por skill, FSRS-6 por skill, Elo por alumno/ítem, IRT/EAP y Thompson Sampling en placement, calibración IRT JMLE offline.
+
+La primera inspección confirma que el estado de usuario no es todavía multidimensional: UserSkillState persiste p_known, Elo, FSRS y contadores; Response conserva snapshots y señales de respuesta. No se acreditan todavía eventos normalizados suficientes de asistencia, tutor, autonomía y transferencia. C0 continúa en curso; no se han cambiado fórmulas ni datos.
+
