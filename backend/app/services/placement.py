@@ -606,6 +606,11 @@ async def get_placement_result(
             select(Response).where(Response.session_id == session.id)
         )
     ).all()
+    snapshot_complete = bool(delivered_responses) and all(
+        response.question_snapshot is not None
+        and response.question_snapshot.get("snapshot_version") == 1
+        for response in delivered_responses
+    )
     for response in delivered_responses:
         delivered = response.question_snapshot
         if not delivered or delivered.get("snapshot_version") != 1:
@@ -652,6 +657,8 @@ async def get_placement_result(
     return PlacementResultResponse(
         session_id=session.id,
         track_id=track_id,
+        snapshot_status="frozen_v1" if snapshot_complete else "legacy_unverifiable",
+        evidence_eligible=snapshot_complete,
         ability_estimate=result["ability_estimate"],
         ability_se=result["ability_se"],
         total_questions=result["total_questions"],
