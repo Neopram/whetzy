@@ -7,7 +7,7 @@ import pytest
 
 from app.models.bkt import SkillBKTParams
 from app.models.session import Response, StudySession
-from app.services.engine import bkt_calibration
+import app.services.engine.bkt_calibration as bkt_calibration
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 from app.services.engine.bkt_calibration import (
     MIN_RESPONSES,
