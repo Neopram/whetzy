@@ -8,6 +8,7 @@ part of the delivery contract.
 from __future__ import annotations
 
 import math
+import random
 from typing import Any
 
 from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
@@ -180,7 +181,7 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             raise PlacementReplayError("CAT RNG seed is invalid")
         if not isinstance(index, int) or not 0 <= index < len(candidates):
             raise PlacementReplayError("CAT RNG index is invalid")
-        expected_index = __import__("random").Random(seed).randrange(len(candidates))
+        expected_index = random.Random(seed).randrange(len(candidates))
         if index != expected_index:
             raise PlacementReplayError("CAT RNG draw does not match frozen seed")
         selected = candidates[index]["item_id"]
