@@ -122,6 +122,7 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
                 "outcome": {"correct": correct, "response_time_ms": 1000},
                 "question": {"id": content_seed["question_id"], "skill_id": content_seed["skill_id"]},
                 "bkt": {
+                    "version": "bkt-hmm-v1",
                     "params": {
                         "p_l0": params.p_l0, "p_t": params.p_t,
                         "p_g": params.p_g, "p_s": params.p_s,
@@ -130,6 +131,7 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
                     },
                     "p_known_before": p_known_before,
                     "p_known_after_policy_bound": state.p_known,
+                    "p_known_unbounded_after": state.p_known,
                     "parameter_metadata": {
                         "parameter_version": "bkt-content-prior-v1",
                         "source": "prior",
