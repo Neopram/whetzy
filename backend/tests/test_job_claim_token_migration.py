@@ -50,7 +50,7 @@ def test_downgrade_refuses_to_drop_live_claim_and_lease_evidence() -> None:
         drop_column=lambda table, column: dropped.append((table, column)),
     )
 
-    with pytest.raises(RuntimeError, match="2 job row(s) retain claim/lease evidence"):
+    with pytest.raises(RuntimeError, match="2 job rows retain claim/lease evidence"):
         migration.downgrade()
 
     assert dropped == []
