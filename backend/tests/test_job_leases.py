@@ -329,3 +329,39 @@ async def test_run_payouts_handler_does_not_forge_the_15th(monkeypatch) -> None:
     assert observed["now"].day == 14
     assert result["processed_count"] == 0
     assert db.commit.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_worker_loop_reaps_expired_leases_before_claiming(monkeypatch) -> None:
+    calls: list[str] = []
+    session = SimpleNamespace()
+
+    class _Context:
+        async def __aenter__(self):
+            return session
+
+        async def __aexit__(self, *_args):
+            return False
+
+    def factory():
+        return _Context()
+
+    async def reaper(_db):
+        calls.append("reaper")
+        return 0
+
+    async def process(_db, *, db_factory=None):
+        assert db_factory is factory
+        calls.append("process")
+        return 0
+
+    async def stop_after_one_cycle(_delay):
+        raise asyncio.CancelledError
+
+    monkeypatch.setattr(job_worker, "recover_expired_job_leases", reaper)
+    monkeypatch.setattr(job_worker, "process_pending_jobs", process)
+    monkeypatch.setattr(job_worker.asyncio, "sleep", stop_after_one_cycle)
+
+    await job_worker.job_worker_loop(factory)
+
+    assert calls == ["reaper", "process"]
