@@ -186,3 +186,8 @@ La revisión final de concurrencia introduce `jobs.claim_token` nullable. Cada c
 - Migración `20261130_job_claim_token`; downgrade protegido si hay tokens activos o residuales.
 
 No se ha añadido lease expiry, heartbeat, DLQ ni idempotencia externa por proveedor. Las filas `running` antiguas sin token precisan triage; no se recuperan automáticamente. Pruebas escritas, no ejecutadas.
+
+
+### Jobs legacy en estado running
+
+Las filas antiguas con `status='running'` y `claim_token IS NULL` permanecen para triage manual; no se reencolan automáticamente. El Runbook contiene una consulta SELECT que muestra ID, tipo, inicio y presencia del UUID, sin user_id ni payload. Un filtro temporal (15 minutos en el ejemplo) no es un timeout contractual y no autoriza requeue. Primero se correlacionan logs y efectos externos.
