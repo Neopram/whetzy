@@ -111,3 +111,10 @@ La tabla completa de diferencias `ENVIRONMENT=production` frente a `development`
 2. **Bucles dentro del API:** un despliegue o reinicio los interrumpe; no hay cola persistente salvo la tabla `jobs`, que ningún código del repo alimenta (ver Automatizaciones).
 3. **Despliegue = migración:** `alembic upgrade head` corre en el arranque (o pre-deploy si el dueño lo configuró); una migración lenta retrasa el servicio (ver riesgos en [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md)).
 4. **Dos «verdades» de despliegue:** Railway despliega desde `master` (documentado en `docs/RUNBOOK.md:34`, no visible en el repo) y Cloudflare publica `master` a producción; cada rama genera un preview.
+
+---
+
+## Addendum 2026-11-29 — arquitectura cognitiva objetivo
+
+Whetzy Cognitive Engine (WCE) se define como evolución futura en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Este documento sigue describiendo arquitectura observada en su corte original. WCE no está implementado ni activo; BKT/FSRS/Elo/IRT existentes permanecen como baseline y cualquier transición requiere modo sombra, evaluación y aprobación.
+
