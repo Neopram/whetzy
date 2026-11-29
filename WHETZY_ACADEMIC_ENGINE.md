@@ -328,3 +328,11 @@ Regression assertions cover presence and shape of BKT/Elo/FSRS transition fields
 
 
 A pure regression pair now verifies the previously missing edge case directly: a fast correct same-day review keeps `Response.grade=4` for XP while the effective FSRS grade is capped to 3; after the one-day boundary, the effective grade remains 4. These tests are written but not executed.
+
+## C0 — deterministic replay of adaptive transitions (2026-11-30)
+
+Added pure service `app.services.engine_transition_replay.replay_engine_transition(snapshot)`. It reconstructs BKT from the six frozen skill parameters and item-level guess override, applies the frozen evidence-source cap/floor, recomputes two-sided Elo using captured ratings, interaction counts, dynamic-K schedules, scale and rating bounds, and runs FSRS-6 from the complete captured card pre-state (stability, difficulty, due, last review, reps, lapses, elapsed/scheduled days, state) and the frozen 21 weights, retention and interval configuration.
+
+The replay does not query Question, Skill, UserSkillState, the live BKT registry or current model defaults. It validates algorithm identifiers and nested snapshot shape; unsupported versions or missing inputs fail closed with `TransitionReplayError`. Its result is `verified` only if all component checks match; a modified result returns `mismatch` with individual checks. It independently derives the base FSRS grade from captured correctness, response time and expected time, and verifies the same-day cap rather than trusting the stored grade alone.
+
+Regression tests now cover exact replay for normal practice, declared-unknown duel evidence, the same-day grade cap, the day-boundary behavior, tampered snapshot mismatch, unsupported versions and incomplete FSRS pre-state. Tests are written, not executed. This replay service is not yet exposed as an API endpoint or scheduled historical audit job. Existing non-quiz `apply_evidence()` paths still do not persist a Response transition ledger; production validation and Actions runner availability remain blockers.
