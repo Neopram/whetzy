@@ -778,3 +778,8 @@ The job worker now claims one job per default iteration. If shutdown/cancellatio
 ### Claim interrumpido antes del handler
 
 Si el commit de claim falla o se cancela antes de ejecutar el handler, el worker hace rollback e intenta devolver las filas no iniciadas a `queued`. Esto es seguro porque todavía no se han producido efectos del handler. Es distinto de una cancelación durante la ejecución: en ese caso se guarda `failed` / `job_execution_cancelled_outcome_unknown` y nunca se reencola automáticamente. Ambos caminos tienen tests escritos/no ejecutados.
+
+
+### Liberación de claim con concurrencia
+
+Si se interrumpe el commit del claim, la limpieza posterior usa `UPDATE ... WHERE id IN (...) AND status='running' AND started_at=<timestamp del claim>`. No sustituir por asignaciones ORM incondicionales tras `rollback()`: otro worker podría haber obtenido la fila entre el rollback y la limpieza. Si la actualización condicional no encuentra la marca original, no debe tocar la fila sucesora. Las pruebas de ambas rutas están escritas; ejecución pendiente.
