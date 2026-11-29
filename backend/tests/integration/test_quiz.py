@@ -1554,3 +1554,61 @@ async def test_tutor_assistance_before_practice_session_excludes_later_answer(
         "solution_seen": False,
     }
     assert response.engine_transition_snapshot["calibration_eligible"] is False
+
+
+
+async def test_tutor_delivery_after_answer_does_not_rewrite_historical_assistance_snapshot(
+    client, plus_auth_headers, plus_user, db_session, content_seed, monkeypatch
+):
+    """Assistance delivered after submission must not contaminate a prior response."""
+    from sqlalchemy import select
+
+    from app.models.session import Response
+    from app.services.ai import tutor as tutor_service
+
+    session_id, question_id = await _start_quiz(
+        client, plus_auth_headers, content_seed["skill_id"], db_session, plus_user
+    )
+    answer = await client.post(
+        f"{QUIZ}/answer",
+        json={
+            "session_id": session_id,
+            "question_id": question_id,
+            "selected_index": 0,
+            "response_time_ms": 1500,
+        },
+        headers=_h(plus_auth_headers),
+    )
+    assert answer.status_code == 200, answer.text
+
+    response_before = await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+    )
+    assert response_before is not None
+    original_snapshot = response_before.engine_transition_snapshot
+    assert original_snapshot["assistance_context"] == {
+        "hints_used": False,
+        "tutor_used": False,
+        "solution_seen": False,
+    }
+    assert original_snapshot["calibration_eligible"] is True
+
+    class _DeliveredProvider:
+        name = "delivered-test-provider"
+
+        async def complete_named(
+            self, system: str, user_prompt: str, **kwargs: object
+        ) -> tuple[str, str, int]:
+            return "A grounded explanation.", self.name, 12
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _DeliveredProvider())
+    tutor_response = await client.post(
+        "/api/v1/tutor/explain",
+        json={"question_id": question_id},
+        headers=_h(plus_auth_headers),
+    )
+    assert tutor_response.status_code == 200, tutor_response.text
+
+    await db_session.refresh(response_before)
+    assert response_before.engine_transition_snapshot == original_snapshot
+    assert response_before.engine_transition_snapshot["calibration_eligible"] is True
