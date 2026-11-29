@@ -77,3 +77,8 @@ flowchart LR
 El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` requiere pruebas por riesgo: replay/equivalencia de modelos, contratos de evidencia, aislamiento del simulador, rúbricas, credenciales, experimentación, seguridad, privacidad/export/delete, accesibilidad manual y restore operativo. Los tests sintéticos no validan aprendizaje real; los E2E no sustituyen revisión de contenido; axe no certifica por sí solo WCAG; un workflow sin steps no es PASS.
 
 Se añadió a `scripts/check_docs.py` una comprobación de rutas duplicadas en `INVENTARIO_DOCS.md`; el workflow `.github/workflows/ci.yml` invoca este script. La comprobación está conectada al pipeline, pero no se debe declarar ejecutada hasta que GitHub Actions devuelva logs/steps reales. Las cifras de esta ficha son el snapshot del 2026-11-02; consultar GitHub para el estado actual de PR, HEAD y runs.
+
+
+## Snapshot de CI de PR #489 — 2026-11-29
+
+En el HEAD observado `23311341f9f2a094ff160e33d46ccd459332c438`, el run `46230887230` terminó con conclusión `failure`; los jobs Android, frontend, E2E y backend devolvieron `steps=null`. Por tanto, este run no demuestra que las suites se hayan ejecutado y no puede etiquetarse como PASS ni como fallo funcional del código. La siguiente aceptación requiere un run con pasos y logs reales sobre el SHA candidato. El branch comparison consultado fue 493 ahead / 0 behind; PR #489 permanecía draft y sin merge.
