@@ -29,7 +29,7 @@ flowchart TD
 
 | ID | Hallazgo | Evidencia |
 |---|---|---|
-| A-1 | **Ninguna fila de `jobs` la crea el código del repo**: el worker consume una cola sin productor interno. Implementados: `reactivation_check`, `run_payouts`; los tipos legacy `send_email`, `export_csv` y `dkt_retrain` están deshabilitados explícitamente y no se registran como handlers. Una fila legacy se marca `failed` con `job_type_disabled`; no hay falso `done` ni retry automático. | `services/job_worker.py` (registro, clasificación de tipo deshabilitado y transición terminal); `backend/tests/test_background.py` (tests escritos, no ejecutados) |
+| A-1 | **Ninguna fila de `jobs` la crea el código del repo**: el worker consume una cola sin productor interno. Implementado: `run_payouts`. `reactivation_check` está ahora deshabilitado en la cola porque el envío de correo es fire-and-forget y no ofrece acuse de entrega; el scheduler periódico sigue ejecutando el servicio fuera de la cola. Los tipos legacy `send_email`, `export_csv` y `dkt_retrain` también están deshabilitados. Una fila legacy se marca `failed` con `job_type_disabled`; no hay falso `done` ni retry automático. | `services/job_worker.py` (registro, clasificación de tipo deshabilitado y transición terminal); `backend/tests/test_background.py` (tests escritos, no ejecutados) |
 | A-2 | **El recordatorio de racha por push depende de un llamador externo** que no está en el repo (`POST /push/streak-reminder` con `X-Admin-Key`); y el service worker no tiene manejador `push` (ver S-9). Dos eslabones rotos para la función completa | `push.py:186-226`; `frontend/public/sw.js` (3 listeners) |
 | A-3 | Sin cron propio: el único disparador programado del repo es el cron de CI (`ci.yml:9`), que además falla (ver Testing) | `ci.yml:3-9` |
 | A-4 | `job_worker.py` usa `datetime.utcnow()` (naive) en 3 sitios | `job_worker.py:73,94,99` |
@@ -46,7 +46,7 @@ Todas son bucles en proceso, arrancados desde `lifespan` (`backend/app/main.py:6
 |---|---|---|---|
 | `rag.build_bg` | Una vez al arrancar | Indexa contenido para el tutor | `services/ai/rag.py:216-227` |
 | `registry.load` | Una vez al arrancar | Carga checkpoint DKT; sin checkpoint, heurística | `ml/registry.py:128-135` |
-| `job_worker_loop` | Cada 5 s (x2 si error) | Reclama 10 filas con `FOR UPDATE SKIP LOCKED`. Implementados: `reactivation_check`, `run_payouts`. `send_email`, `export_csv`, `dkt_retrain` figuran en `DISABLED_JOB_TYPES`: filas legacy fallan terminalmente, sin éxito falso ni retry. No hay productor interno de jobs. | `services/job_worker.py`; `backend/tests/test_background.py` (pendiente de ejecución) |
+| `job_worker_loop` | Cada 5 s (x2 si error) | Reclama 10 filas con `FOR UPDATE SKIP LOCKED`. Implementado: `run_payouts`. `reactivation_check`, `send_email`, `export_csv` y `dkt_retrain` figuran en `DISABLED_JOB_TYPES`: filas legacy fallan terminalmente, sin éxito falso ni retry. No hay productor interno de jobs. | `services/job_worker.py`; `backend/tests/test_background.py` (pendiente de ejecución) |
 | `account_purge_loop` | Cada 6 h, lock 290305 | Purga cuentas vencidas (`purge_due`) | `services/account_deletion.py:44-46`, `:304-333` |
 | `referral_program_loop` | Cada 6 h, lock 290303 | Activa y abona referidos maduros | `services/economy.py:33`, `:758-799` |
 | `periodic_jobs_loop` | Cada hora, advisory lock 290304 | Ejecuta en orden: recordatorio de renovación (solo Paddle/Stripe, 7 días), reactivación (flag apagado), newsletter (flag apagado), liquidaciones (solo día 15), caducidad de créditos, aviso de caducidad, retención de logs (90 días; huellas 30), `learning_credits` | `services/periodic.py:35-36`, `:94-134`, `:185-255`, `:312-408`, `:432-477` |
@@ -147,7 +147,7 @@ Pendiente del worker: no existe aún lease/token con recuperación segura de fil
 
 `backend/app/services/job_worker.py` ya no contiene `NotImplementedError` para los handlers de ejemplo. `send_email`, `export_csv` y `dkt_retrain` no se registran como ejecutables; se clasifican en `_DISABLED_JOB_TYPES` y generan `DisabledJobTypeError`. `UnknownJobTypeError` cubre cualquier otro tipo sin handler. El worker existente registra esas filas como `failed`, con error explícito y timestamp terminal, sin marcarlas `done` ni reintentarlas.
 
-Los dos handlers registrados son `reactivation_check` y `run_payouts`. No hay productor interno de filas Job. Se añadieron cuatro casos de test (tres tipos legacy parametrizados, uno desconocido y verificación previa de disabled); tests escritos, no ejecutados.
+El único handler de negocio actualmente registrado es `run_payouts`. `reactivation_check` se bloquea por falta de confirmación durable del email. No hay productor interno de filas Job. Se añadieron cuatro casos de test (tres tipos legacy parametrizados, uno desconocido y verificación previa de disabled); tests escritos, no ejecutados.
 
 Sigue abierta la recuperación de filas `running` después de crash, timeouts por tipo, idempotencia/reconciliación de side effects y dead-letter. No confundir la desactivación segura de tipos sin contrato con implementación de email/CSV/DKT en cola.
 
@@ -220,4 +220,4 @@ La implementación más reciente de la rama #489 ya no debe describirse como car
 
 ### Deadlines de ejecución por handler — 2026-11-29
 
-El registro de handlers admite límites de tiempo explícitos. Defaults de la rama #489: 900 s general, 1.800 s reactivation_check, 120 s run_payouts. El agotamiento del deadline deja el job en failed con job_handler_timeout_outcome_unknown; no hay retry automático. Un timeout de proveedor se conserva separado del timeout del worker. Todo handler debe propagar cancelación cooperativa y documentar cómo reconciliar efectos externos parciales.
+El registro de handlers admite límites de tiempo explícitos. Defaults de la rama #489: 900 s general y 120 s run_payouts. `reactivation_check` está deshabilitado en la cola hasta que exista acuse durable de entrega. El agotamiento del deadline deja el job en failed con job_handler_timeout_outcome_unknown; no hay retry automático. Un timeout de proveedor se conserva separado del timeout del worker. Todo handler debe propagar cancelación cooperativa y documentar cómo reconciliar efectos externos parciales.
