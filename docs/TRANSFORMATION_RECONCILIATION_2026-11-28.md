@@ -1,4 +1,4 @@
-Latest added revision: `20261130_session_delivery_snapshots` (86 migration files in branch #489; complete graph/single head and PostgreSQL state not verified; migrations not executed).
+Latest added revision: `20261130_bkt_parameter_provenance` (89 migration files; static source audit found one head; graph/head tests added but not executed; deployed PostgreSQL state unverified).
 Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots`.
 The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. The full graph and deployed heads are not verified; do not call this a single chain until `alembic heads` and PostgreSQL `alembic_version` are checked. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
@@ -663,9 +663,9 @@ No tratar esto como cobertura completa de evidencia no-Quiz: verificar test-outs
 
 ### Ledger test-out y replay de Placement
 
-Los test-outs aprobados y en plazo no tienen filas `Response`; sus transiciones BKT/Elo/FSRS se guardan por pregunta en `MockExamAttempt.report.engine_transitions`. El test de integración debe recuperar el informe persistido y ejecutar el replay de cada snapshot.
+Los test-outs aprobados y en plazo no tienen filas `Response`; sus transiciones BKT/Elo/FSRS se guardan por pregunta en la columna privada `MockExamAttempt.engine_transition_ledger`, separada del informe visible al alumno. Export y purga de este ledger tienen regresiones escritas; aún no ejecutadas.
 
-Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:NNN` y `result_snapshot.placement_replay` con configuración EAP congelada, parámetros del ítem, outcome y posterior θ/SE. `replay_placement_sequence` comprueba la reconstrucción posterior por paso. Esto no reproduce la selección CAT aleatoria ni sus candidatos: no declarar replay CAT completo hasta congelar pool elegible, reglas de selección y RNG/decisiones. Antes de promover, ejecutar pruebas, probar snapshots legacy y verificar que las sesiones nuevas y reanudadas conservan el orden.
+Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:NNN`, un snapshot de selección CAT y `result_snapshot.placement_replay` con EAP congelado. `replay_placement_sitting` verifica la selección frente al ítem respondido, historial, módulos, frontera y posterior EAP previo. El pool almacenado es el filtrado por banda y su replay no demuestra que la consulta viva fuese exhaustiva. Antes de promover, ejecutar pruebas, probar snapshots legacy y verificar que las sesiones nuevas y reanudadas conservan el orden.
 
 
 ### Ledger privado de test-out — migración pendiente
@@ -715,3 +715,6 @@ Placement: replay_placement_sitting enlaza CAT y EAP por paso. Verifica selecci�
 BKT: servicio y CLI dry-run-first añadidos; ajustan solo p_l0/p_t sobre secuencias de práctica contiguas, con holdout por usuario y digest del dataset. Cada muestra exige asistencia explícitamente ausente (hints/tutor/solution=false) y provenance BKT verificable. El endpoint normal aún no suministra ese contexto, por lo que las respuestas actuales no son elegibles y no hay calibración productiva promovida.
 
 Alembic: revisión estática de 89 archivos, un único head de origen en 20261130_bkt_parameter_provenance; se añadieron tests AST del grafo y ScriptDirectory.get_current_head(). No ejecutados. PostgreSQL y alembic_version desplegado siguen sin validación.
+
+
+Static graph status: the 89 revision headers were inspected; source metadata forms one linear chain ending at 20261130_bkt_parameter_provenance. Tests now assert a single acyclic head and Alembic ScriptDirectory.get_current_head(); not executed. PostgreSQL upgrade/downgrade and deployed alembic_version remain unverified.
