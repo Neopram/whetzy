@@ -210,16 +210,31 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
     ):
         raise PlacementReplayError("CAT available-band counts contain invalid values")
 
-    candidate_band = available_data[0]["band"]
-    if any(row["band"] != candidate_band for row in available_data):
-        raise PlacementReplayError("CAT candidate pool mixes difficulty bands")
-    if band_counts.get(candidate_band, 0) != len(available_data):
-        raise PlacementReplayError("CAT candidate pool size does not match frozen band count")
-
+    candidate_counts: dict[str, int] = {}
+    for row in available_data:
+        candidate_counts[row["band"]] = candidate_counts.get(row["band"], 0) + 1
+    nonempty_bands = [
+        band for band in _BANDS if band_counts.get(band, 0) > 0
+    ]
+    if not nonempty_bands:
+        raise PlacementReplayError("CAT frozen available-band counts are empty")
     policy = decision.get("policy")
     requested_band = decision.get("requested_band")
     if requested_band not in _BANDS:
         raise PlacementReplayError("CAT requested band is invalid")
+    nearest_distance = min(
+        abs(_BANDS.index(band) - _BANDS.index(requested_band))
+        for band in nonempty_bands
+    )
+    expected_bands = {
+        band for band in nonempty_bands
+        if abs(_BANDS.index(band) - _BANDS.index(requested_band)) == nearest_distance
+    }
+    if set(candidate_counts) != expected_bands or any(
+        candidate_counts.get(band, 0) != band_counts.get(band, 0)
+        for band in expected_bands
+    ):
+        raise PlacementReplayError("CAT candidate pool does not match nearest-band fallback")
     frontier = decision.get("frontier_evidence")
     if not isinstance(frontier, list) or len(frontier) != min(step - 1, 15):
         raise PlacementReplayError("CAT frontier evidence length does not match the administered history")
@@ -237,18 +252,6 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
         ):
             raise PlacementReplayError("CAT frontier evidence contains invalid values")
         frontier_ids.add(question_id)
-    nearest_band = next(
-        (
-            band
-            for distance in range(len(_BANDS))
-            for band in _BANDS
-            if abs(_BANDS.index(band) - _BANDS.index(requested_band)) == distance
-            and band_counts.get(band, 0) > 0
-        ),
-        None,
-    )
-    if nearest_band != candidate_band:
-        raise PlacementReplayError("CAT candidate band does not follow nearest-band policy")
 
     if policy == "stratified-module-balance":
         if step > 15:
