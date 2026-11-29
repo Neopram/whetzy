@@ -399,3 +399,7 @@ Latest CAT code CI evidence: run 46253953205 on SHA f5c716f. All four jobs ended
 ### Calibration eligibility hard gate — 2026-11-29
 
 A practice transition is calibration-eligible only when the server explicitly records all three assistance facts as false: `hints_used`, `tutor_used`, and `solution_seen`. Missing assistance context is recorded as `not_captured` and is ineligible. The current standard answer path does not yet supply those facts, so existing and newly captured default-path events are excluded from calibration until the assistance instrumentation is connected. The CLI's `--promote` cannot turn unverified/assisted events into eligible samples. This is intentional fail-closed behavior, not a calibration success claim.
+
+
+
+**Operational commands:** refresh content priors with `cd backend && python ../scripts/refresh_bkt_params.py --dry-run`; evaluate calibration with `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. Both are read-only by default. Calibration `--promote` is permitted only after the service's minimum-sample, user-holdout, provenance and explicit assistance-free gates pass. Current normal answer events lack assistance telemetry and are therefore ineligible; no real calibration is claimed.
