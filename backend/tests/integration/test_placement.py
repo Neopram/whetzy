@@ -211,7 +211,7 @@ async def test_answer_rejects_existing_question_outside_requested_track(
 
 
 @pytest.mark.asyncio
-async def test_answer_cannot_be_replayed_after_consumption(client, user, auth_headers, content_seed):
+async def test_answer_cannot_be_replayed_after_consumption(client, user, auth_headers, db_session, content_seed):
     start = await _start_session(client, auth_headers, content_seed["track_id"])
     payload = {
         "session_id": start["session_id"],
