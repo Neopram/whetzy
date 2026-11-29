@@ -49,12 +49,10 @@ class StudySession(Base):
     module_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     domain_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
-    # La pregunta que /quiz/start o el `next_question` de /quiz/answer acaban
-    # de servir — la única que /quiz/answer debe aceptar ahora (S.4, 2026-10-04).
-    # None cuando no queda ninguna por responder (cupo agotado, sin más en el
-    # alcance). Se actualiza a la siguiente tras cada respuesta, así que un
-    # `question_id` ya respondido deja de coincidir sin una columna aparte
-    # para "una vez": sirve para las dos partes del mismo hueco.
+    # La pregunta que quiz o placement acaba de servir — la única que sus
+    # endpoints de respuesta deben aceptar. None cuando no queda ninguna por
+    # responder. Se actualiza al siguiente ítem tras cada respuesta, así que
+    # una pregunta consumida deja de coincidir sin un contador aparte.
     current_question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
     # «forced»…); pasa a `Response.selection_policy` al responderla.
