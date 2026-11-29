@@ -671,3 +671,6 @@ Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:
 ### Ledger privado de test-out — migración pendiente
 
 Los snapshots de motor del test-out se guardan en `mock_exam_attempts.engine_transition_ledger`, separado del informe público. Migración `20261130_test_out_engine_ledger` enlazada después de `20261130_engine_transition_snapshots`; downgrade bloquea la pérdida de filas con evidencia. Antes de promover, incluir esta columna en exportación/retención/purga y ejecutar upgrade/downgrade/re-upgrade en PostgreSQL desechable.
+
+
+CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E terminaron sin runner (`runner_id=0`, `steps=[]`). No se ejecutó ninguna suite. Además, el snapshot BKT ahora congela `p_guess_override` para que replay de MCQ/test-out tenga todas sus entradas. No declarar PASS.
