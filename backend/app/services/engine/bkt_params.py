@@ -64,9 +64,16 @@ def _is_finite_parameter(value: object) -> bool:
 
 
 def _same_parameter(actual: object, expected: object) -> bool:
+    if (
+        isinstance(actual, bool)
+        or not isinstance(actual, (int, float))
+        or isinstance(expected, bool)
+        or not isinstance(expected, (int, float))
+    ):
+        return False
     return (
-        _is_finite_parameter(actual)
-        and _is_finite_parameter(expected)
+        math.isfinite(float(actual))
+        and math.isfinite(float(expected))
         and math.isclose(float(actual), float(expected), rel_tol=1e-9, abs_tol=1e-9)
     )
 
