@@ -60,6 +60,8 @@ class Job(Base):
     # Per-claim ownership token: unlike timestamps, random UUIDs do not collide
     # when a cancelled worker and its successor claim the same row concurrently.
     claim_token: Mapped[uuid.UUID | None] = mapped_column(Uuid(as_uuid=True), nullable=True)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
+    lease_expires_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
 
     def __repr__(self) -> str:
