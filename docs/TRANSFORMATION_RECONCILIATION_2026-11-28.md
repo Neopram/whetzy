@@ -1115,4 +1115,18 @@ Se incorporó [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNIT
 Decisión: desarrollar WCE como capa coordinadora sobre el motor actual, no como sustitución inmediata. C0 es auditoría de solo lectura. Las fases C0–C10 son una descomposición estratégica y no se reflejan aún como IDs/estados de ledger. Debe reconciliarse el alcance con las series 32, 51, 55 y Evidence antes de crear filas.
 
 No se han creado tablas/migraciones WCE, no se ha hecho backfill, no se ha activado shadow mode ni se han alterado fórmulas, parámetros, alumnos o producción. La arquitectura no demuestra novedad científica ni superioridad. CI/tests, merge y deploy siguen siendo gates independientes.
+ 
+---
+
+## Snapshot de integración actualizado — 2026-11-29, HEAD 2124b073
+
+Consulta directa de GitHub tras la documentación WCE:
+- PR #489: abierta, draft, no fusionada; GitHub indica mergeable=true.
+- Head branch: feat/whetzy-clean-transform-2026-11-28.
+- HEAD: 2124b073f4458ec443e5ab8eb8d3141ad40d5250.
+- Base: master en ea3e11b59f472bb0e8842dd56ab1f740af5a4855.
+- 389 commits ahead, 0 behind; 245 archivos, +19.666 / -1.977.
+- Run 46228641451: android, backend, frontend y e2e fallaron con steps=null; ninguna suite se ejecutó. No PASS ni fallo funcional confirmado.
+
+La descripción de PR y los snapshots anteriores contienen cifras históricas. Este bloque es el snapshot vigente en esta consulta. No se fusiona ni despliega: mergeable no sustituye los gates y la PR sigue en draft.
 
