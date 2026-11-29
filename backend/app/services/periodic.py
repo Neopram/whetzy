@@ -362,6 +362,16 @@ async def purge_security_logs(db: AsyncSession, now: datetime | None = None) -> 
     )
     deleted["admin_action_log_ip"] = int(getattr(result, "rowcount", 0) or 0)
 
+    # Request correlation IDs are operational metadata, not permanent audit content.
+    # Apply the same 90-day minimization window as the admin-action IP.
+    result = await db.execute(
+        update(AdminActionLog)
+        .where(AdminActionLog.created_at < cutoff, AdminActionLog.request_id.is_not(None))
+        .values(request_id=None)
+        .execution_options(synchronize_session="fetch")
+    )
+    deleted["admin_action_log_request_id"] = int(getattr(result, "rowcount", 0) or 0)
+
     # La analítica de producto no tiene plazo publicado: lo fija el titular en
     # ANALYTICS_EVENTS_RETENTION_DAYS (0 = se conserva, como hasta ahora).
     deleted["analytics_events"] = 0
