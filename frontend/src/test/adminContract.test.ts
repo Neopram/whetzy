@@ -85,6 +85,7 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminData.database(), adminData.tutorUsage(30), adminData.deployInfo(),
       adminData.authEvents(), adminData.lockouts(), adminData.deletions(),
       adminEconomy.referrals(['activated', 'credited']), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
+      adminData.providerEvents(),
       adminModeration.reports(),
       adminData.studioTree(), adminData.studioFile(STUDIO_FILE),
       adminData.academicCalibration(), adminData.academicQuestions(),
@@ -93,7 +94,7 @@ describe('contrato del panel del dueño (47.9)', () => {
   });
 
   it('el cliente no expone lecturas sin contrato', () => {
-    const reads = Object.keys(adminData).filter((k) => k !== 'cancelDeletion');
+    const reads = Object.keys(adminData).filter((k) => !['cancelDeletion', 'reviewProviderEvent'].includes(k));
     // + referidos (adminEconomy.referrals), búsqueda, ficha y registro (adminUsers) y
     // la bandeja de reportes (adminModeration.reports; `resolve` escribe, no lee).
     expect(reads.length + 5).toBe(Object.keys(CONTRACT).length);
