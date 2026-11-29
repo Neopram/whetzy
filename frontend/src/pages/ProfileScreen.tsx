@@ -14,7 +14,7 @@ import { HelpContact } from '../components/profile/HelpContact';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { useApi } from '../hooks/useApi';
 import { usePushNotifications } from '../hooks/usePushNotifications';
-import { API_BASE_URL, auth, billing, content, gamification } from '../services/api';
+import { auth, billing, content, gamification, pushPreferences } from '../services/api';
 import { getStoredTheme, toggleTheme, type Theme } from '../theme';
 import { canSell, purchaseHref } from '../lib/billing';
 import { preview } from '../lib/feedbackFx';
@@ -123,22 +123,51 @@ export function ProfileScreen() {
   }
   const earnedIds = new Set((badges.data ?? []).map((b) => b.badge.id));
   const push = usePushNotifications();
-  const [streakPushOn, setStreakPushOn] = useState(true);
+  const [streakPushOn, setStreakPushOn] = useState(false);
+  const [streakPushLoading, setStreakPushLoading] = useState(true);
+  const [streakPushSaving, setStreakPushSaving] = useState(false);
+  const [streakPushError, setStreakPushError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setStreakPushLoading(true);
+    pushPreferences.get()
+      .then((preferences) => {
+        if (!cancelled) {
+          setStreakPushOn(preferences.push_streak_enabled);
+          setStreakPushError(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setStreakPushError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setStreakPushLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   async function handleStreakPushToggle() {
+    if (streakPushLoading || streakPushSaving || streakPushError) return;
     const next = !streakPushOn;
-    setStreakPushOn(next);
-    if (next) {
-      await push.subscribe();
-    }
+    setStreakPushSaving(true);
     try {
-      await fetch(`${API_BASE_URL}/push/preferences`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ streak_enabled: next }),
-      });
-    } catch { /* ignore */ }
+      if (next) {
+        const subscribed = await push.subscribe();
+        if (!subscribed) throw new Error('push_subscription_failed');
+      }
+      const saved = await pushPreferences.update(next);
+      setStreakPushOn(saved.push_streak_enabled);
+      setStreakPushError(false);
+      if (!next) await push.unsubscribe();
+    } catch {
+      // The visible preference changes only after the backend confirms it.
+      // If enabling failed after browser subscription, clean up best-effort.
+      if (next) await push.unsubscribe();
+      setStreakPushError(true);
+    } finally {
+      setStreakPushSaving(false);
+    }
   }
 
   function handleLangChange(lang: 'es' | 'en') {
@@ -464,9 +493,13 @@ export function ProfileScreen() {
                 role="switch"
                 aria-checked={streakPushOn}
                 aria-label={t('profile.streakReminders')}
+                aria-busy={streakPushLoading || streakPushSaving}
+                disabled={streakPushLoading || streakPushSaving || streakPushError}
               >
                 <span className={styles.track}><span className={styles.toggleThumb} /></span>
               </button>
+              {streakPushLoading && <p className={styles.settingHint}>{t('profile.pushPrefsLoading')}</p>}
+              {streakPushError && <p className={styles.settingHint} role="alert">{t('profile.pushPrefsError')}</p>}
             </div>
           )}
           <TwoFactorSettings />
