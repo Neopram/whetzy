@@ -25,7 +25,7 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic (punta fuente esperada) | `20261130_admin_action_log_context` (91 revisiones documentadas en rama #489; test de grafo y ScriptDirectory esperan esta punta; ejecución de heads/upgrade/downgrade/re-upgrade y alembic_version PostgreSQL pendientes) |
+| Alembic (punta fuente esperada) | `20261130_job_claim_token` (92 revisiones documentadas en rama #489; grafo y ScriptDirectory esperan esta punta; ejecución de heads/upgrade/downgrade/re-upgrade y alembic_version PostgreSQL pendientes) |
 | Contenido | **14.141 preguntas** / 35 tracks / 963 skills / **963 archivos de lección (asociación por skill pendiente)** / **1.555 términos de glosario (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término)**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
@@ -722,3 +722,13 @@ PR #489 OPEN / DRAFT / unmerged / mergeable. Rama feat/whetzy-clean-transform-20
 Run 46272537127: backend/frontend/Android/E2E failure con steps=null; ninguna suite se acredita ejecutada. Sin cambios en master ni producción, sin migraciones productivas.
 
 La oleada añade protocolos de aceptación no destructivos, invariantes, gates UX, deuda priorizada, deadlines en rutas HTTP, estado incierto para POST, baja Push segura, y worker fail-closed con cancelación/claim release. Los tests están escritos, no ejecutados. Serie 55 sigue 0/17 DONE; no hay porcentaje global.
+
+
+### Continuidad 2026-11-29 — worker UUID claim ownership / API deadlines
+
+- #489: API deadline ahora compite explícitamente operación, timeout y cancelación del caller; cubre fetch + lectura JSON incluso si un transporte/test reader ignora AbortSignal. Cancelación del caller no se reclasifica como caída de red. Las mutaciones con timeout conservan `outcome=unknown` y no se reintentan.
+- #489: `jobs.claim_token UUID NULL` se añade en `20261130_job_claim_token` después de `20261130_admin_action_log_context`. El worker asigna token aleatorio por claim y exige ID + status + UUID para release/terminal transition. El downgrade se protege contra descarte de tokens presentes.
+- #489: excepciones del handler y COMMIT terminal ambiguo pasan a estado manual-reconciliation/outcome-unknown; si el COMMIT de done sí persistió, el UPDATE condicional no sobrescribe done. El tipo disabled/unknown sigue fallo determinista previo al handler.
+- Tests frontend/backend/migración y grafo añadidos; **escritos, no ejecutados**. No subir DONE de la serie ni claim de release verificado.
+- CI run `46273380932` para HEAD `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`: los cuatro jobs en failure con `steps=null`; no se acredita checkout ni ejecución de comandos. La causa raíz de asignación de runner no queda expuesta por esta lectura.
+- Nueva revisión source head: `20261130_job_claim_token`; migración no aplicada en ninguna base desde esta oleada. Sin master/producción/WI modificados.
