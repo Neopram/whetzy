@@ -213,7 +213,7 @@ async def _session_history_pool(
     }
     responses = (
         await db.scalars(
-            select(Response).where(Response.session_id == session_id).order_by(Response.created_at)
+            select(Response).where(Response.session_id == session_id).order_by(Response.selection_policy, Response.created_at, Response.id)
         )
     ).all()
     for response in responses:
@@ -541,11 +541,21 @@ async def answer_placement(
     response.result_snapshot = {
         "placement_replay": {
             "version": PLACEMENT_REPLAY_VERSION,
+            "config": dict(replay_meta["config"]),
             "step": session.questions_answered + 1,
+            "item": {
+                "item_id": question.id,
+                "difficulty": _elo_to_irt_difficulty(snapshot["evidence"]["elo_rating"]),
+                "discrimination": snapshot["evidence"]["discrimination"],
+                "guessing": snapshot["evidence"]["guessing"],
+                "skill_ids": [snapshot["evidence"]["skill_id"]],
+            },
             "correct": correct,
-            "ability_estimate_after": state.ability_estimate,
-            "ability_se_after": state.ability_se,
-            "responses_after": len(state.responses),
+            "expected": {
+                "ability_estimate_after": state.ability_estimate,
+                "ability_se_after": state.ability_se,
+                "responses_after": len(state.responses),
+            },
         }
     }
 
