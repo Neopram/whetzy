@@ -25,6 +25,7 @@ import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 from sqlalchemy import event, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.db import Base
@@ -218,3 +219,23 @@ async def test_practica_y_repaso_no_sirven_preguntas_de_un_track_retirado(
 
     question, _ = await _select_question(db_session, user, "sk010101")
     assert question is None
+
+
+@pytest.mark.asyncio
+async def test_question_with_response_history_cannot_be_physically_deleted(
+    fk_session: tuple[AsyncSession, list[str]], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    db, _statements = fk_session
+    monkeypatch.setenv("CONTENT_DIR", str(tmp_path))
+    _write_content(tmp_path, ["track99"])
+    await load_content(db)
+    await _student_history(db, "track99", "q990101_001")
+
+    question = await db.get(Question, "q990101_001")
+    assert question is not None
+    with pytest.raises(IntegrityError):
+        await db.delete(question)
+        await db.flush()
+    await db.rollback()
+
+    assert await db.scalar(select(func.count()).select_from(Response)) == 1
