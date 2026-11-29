@@ -79,6 +79,7 @@ async def test_unexpected_task_error_is_logged_and_reference_released(caplog) ->
         ("send_email", "no producer"),
         ("export_csv", "no approved CSV schema"),
         ("dkt_retrain", "offline-only"),
+        ("reactivation_check", "fire-and-forget"),
     ],
 )
 async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
