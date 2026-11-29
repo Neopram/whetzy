@@ -214,7 +214,14 @@ async def collect_practice_sequences(
         event = response.engine_transition_snapshot
         if not isinstance(event, dict) or event.get("source") != "practice":
             continue
-        if event.get("declared_unknown") is True:
+        if event.get("declared_unknown") is True or event.get("calibration_eligible") is not True:
+            continue
+        assistance = event.get("assistance_context")
+        if (
+            not isinstance(assistance, dict)
+            or set(assistance) != {"hints_used", "tutor_used", "solution_seen"}
+            or any(value is not False for value in assistance.values())
+        ):
             continue
         question = event.get("question")
         bkt = event.get("bkt")
