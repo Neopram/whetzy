@@ -6,6 +6,7 @@ production store; SQLite keeps the isolated unit-test path deterministic.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import time
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -15,6 +16,7 @@ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.core.config import settings
 from app.core.db import AsyncSessionLocal
 from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, SharedRateLimitBucket
 
@@ -156,7 +158,12 @@ class SharedControlStore:
         window_start_epoch = epoch - (epoch % window_seconds)
         window_start = datetime.fromtimestamp(window_start_epoch, tz=UTC)
         expires_at = window_start + timedelta(seconds=window_seconds)
-        key_hash = hashlib.sha256(key.encode("utf-8")).hexdigest()
+        key_material = f"{environment}:{window_seconds}:{key}".encode("utf-8")
+        key_hash = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            key_material,
+            hashlib.sha256,
+        ).hexdigest()
         table = SharedRateLimitBucket.__table__
 
         async with self._session_factory() as session:
