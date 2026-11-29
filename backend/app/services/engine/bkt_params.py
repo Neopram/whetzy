@@ -65,6 +65,20 @@ def _same_parameter(actual: object, expected: object) -> bool:
     )
 
 
+def _same_timestamp(value: object, stored: datetime | None) -> bool:
+    if not isinstance(value, str) or stored is None:
+        return False
+    try:
+        recorded = datetime.fromisoformat(value)
+    except ValueError:
+        return False
+    if recorded.tzinfo is None:
+        recorded = recorded.replace(tzinfo=UTC)
+    if stored.tzinfo is None:
+        stored = stored.replace(tzinfo=UTC)
+    return recorded == stored
+
+
 def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
     provenance = row.provenance
     canonical = (
@@ -138,7 +152,7 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             and sample_size == row.calibration_sample_size
             and user_count == row.calibration_user_count
             and row.calibrated_at is not None
-            and provenance.get("calibrated_at") == row.calibrated_at.isoformat()
+            and _same_timestamp(provenance.get("calibrated_at"), row.calibrated_at)
             and isinstance(digest, str)
             and len(digest) == 64
             and all(char in "0123456789abcdef" for char in digest)
