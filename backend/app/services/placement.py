@@ -203,7 +203,6 @@ def _next_item(
         "rng_algorithm": "sha256-rejection-v1",
         "step": n + 1,
         "engine_config": dict(PLACEMENT_ENGINE_CONFIG),
-        "available": [item_data(p) for p in available],
         "module_usage": dict(sorted(used.items())),
         "ability_estimate_before": state.ability_estimate,
     }
@@ -228,6 +227,7 @@ def _next_item(
     else:
         requested_band = _frontier_band(by_id, state.responses)
         candidates = _by_band_distance(available, requested_band)
+        decision["available"] = [item_data(p) for p in candidates]
         scored = [
             (engine.fisher_information(state.ability_estimate, p.item), p)
             for p in candidates
