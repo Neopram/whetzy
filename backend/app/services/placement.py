@@ -36,6 +36,20 @@ from app.services.timed_exam_snapshots import build_question_snapshot
 
 ELO_TO_LOGIT_SCALE = 400.0 / 2.302585093  # 400 / ln(10), matches Elo<->IRT equivalence
 
+# Frozen per delivered item so historical EAP replay never inherits future defaults.
+PLACEMENT_REPLAY_VERSION = "cat-eap-grid-v1"
+PLACEMENT_ENGINE_CONFIG = {
+    "min_questions": 20,
+    "max_questions": 50,
+    "se_threshold": 0.30,
+    "skip_threshold": 0.70,
+    "skip_min_questions": 8,
+}
+
+
+def _placement_replay_metadata() -> dict[str, Any]:
+    return {"version": PLACEMENT_REPLAY_VERSION, "config": dict(PLACEMENT_ENGINE_CONFIG)}
+
 
 def _now() -> datetime:
     return datetime.now(UTC)
@@ -331,6 +345,7 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
         session.current_question_snapshot["placement"] = {
             "band": first_pool_item.band,
             "module_id": first_pool_item.module_id,
+            "replay": _placement_replay_metadata(),
         }
     await db.commit()
 
@@ -498,25 +513,41 @@ async def answer_placement(
 
     correct = selected_index is not None and selected_index == snapshot["grader"].get("correct_index")
 
-    db.add(
-        Response(
-            session_id=session.id,
-            question_id=question.id,
-            correct=correct,
-            grade=4 if correct else 1,
-            response_time_ms=response_time_ms,
-            question_version=snapshot["evidence"]["content_version"],
-            question_snapshot=snapshot,
-        )
+    response = Response(
+        session_id=session.id,
+        question_id=question.id,
+        correct=correct,
+        grade=4 if correct else 1,
+        response_time_ms=response_time_ms,
+        question_version=snapshot["evidence"]["content_version"],
+        question_snapshot=snapshot,
+        selection_policy=f"placement:v1:step:{session.questions_answered + 1:03d}",
     )
+    db.add(response)
     await db.flush()
 
     # Rebuild from every item that may have appeared historically, while only
     # selecting the next item from the currently eligible active practice pool.
     history_pool = await _session_history_pool(db, track_id, session.id)
     available_pool = await _track_pool(db, track_id)
-    engine = PlacementEngine(items=[p.item for p in history_pool])
+    replay_meta = (snapshot.get("placement") or {}).get("replay") or {}
+    if replay_meta.get("version") != PLACEMENT_REPLAY_VERSION or replay_meta.get("config") != PLACEMENT_ENGINE_CONFIG:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "placement replay version/config is unsupported; start a new placement session",
+        )
+    engine = PlacementEngine(items=[p.item for p in history_pool], **replay_meta["config"])
     state = await _rebuild_state(db, engine, session.id)
+    response.result_snapshot = {
+        "placement_replay": {
+            "version": PLACEMENT_REPLAY_VERSION,
+            "step": session.questions_answered + 1,
+            "correct": correct,
+            "ability_estimate_after": state.ability_estimate,
+            "ability_se_after": state.ability_se,
+            "responses_after": len(state.responses),
+        }
+    }
 
     next_item = _next_item(
         available_pool, engine, state, history_pool=history_pool
@@ -534,6 +565,7 @@ async def answer_placement(
                 next_question_snapshot["placement"] = {
                     "band": selected_pool_item.band,
                     "module_id": selected_pool_item.module_id,
+                    "replay": _placement_replay_metadata(),
                 }
 
     session.current_question_id = next_question_public.id if next_question_public else None
