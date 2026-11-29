@@ -58,3 +58,8 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 No cerrar hasta que cada categoría tenga finalidad, base jurídica revisada, plazo aprobado o justificación; cada fuente tenga responsable, exportación, borrado y evidencia; las fuentes sin FK directa estén testeadas; purga/exportación se verifiquen en PostgreSQL y con proveedores simulados; restore reaplique borrados pendientes; y los textos públicos describan las retenciones reales.
 
 **Límite:** auditoría estática, no opinión legal ni prueba de ejecución. Los tests no se han ejecutado en esta oleada; Actions sigue fallando antes de asignar runner.
+
+
+## 6. Replay histórico IRT de placement
+
+El CAT reconstruye el estado desde respuestas, pero consulta los parámetros actuales del banco. Aunque cada `Response` tiene `question_version`, no guarda el snapshot efectivo de dificultad, discriminación y guessing ni la versión/configuración del motor y del prior. Una modificación posterior de la pregunta puede cambiar la estimación que se reconstruye. JMLE sigue siendo offline y sin pipeline demostrado de promoción. Véase WCE §33; el replay exacto queda pendiente de contrato y snapshots.
