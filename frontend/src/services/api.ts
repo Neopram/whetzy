@@ -139,7 +139,10 @@ export async function fetchJsonWithTimeout<T = unknown>(
     if (response.status !== 204) {
       try {
         data = await response.json() as T;
-      } catch {
+      } catch (error) {
+        // An abort is control flow, not an empty body. In particular, preserve
+        // the request deadline so withRequestTimeout can report outcome=unknown.
+        if (signal.aborted) throw error;
         // Empty or non-JSON bodies are valid for some side-effect endpoints.
         data = null;
       }
