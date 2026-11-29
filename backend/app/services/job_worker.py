@@ -629,6 +629,8 @@ async def handle_run_payouts(job: Job, db: AsyncSession) -> dict[str, Any]:
     from app.services.periodic import PAYOUT_DAY, process_monthly_payouts
 
     today = datetime.now(UTC)
-    result = await process_monthly_payouts(db, now=today.replace(day=PAYOUT_DAY))
+    # The service enforces the real UTC payout day (15th). Never rewrite the
+    # calendar date here: a manually queued job must not bypass the schedule.
+    result = await process_monthly_payouts(db, now=today)
     await db.commit()
     return {**result, "instructor_count": result["processed_count"]}
