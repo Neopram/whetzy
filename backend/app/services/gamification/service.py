@@ -345,10 +345,10 @@ def _select_daily_mission_templates(
         if not candidates:
             return None
         if kind == "reviews_completed" and due_review_count > 0:
-            # Select the largest threshold that does not exceed the number of
-            # eligible due skills; otherwise use the smallest available target.
-            fitting = [item for item in candidates if item.target_value <= due_review_count]
-            return fitting[-1] if fitting else candidates[0]
+            # The adaptive context counts due SKILLS, not the exact number of
+            # eligible questions in the runtime queue. Keep the target at one
+            # until the planner can calculate the true queue size.
+            return candidates[0]
         return candidates[0]
 
     if due_review_count > 0:
