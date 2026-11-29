@@ -459,3 +459,6 @@ Este hallazgo confirma que el CI real es imprescindible: los jobs no llegaron a 
 - `collect_populations()` añade `FOR UPDATE` a las preguntas activas/práctica que alimentan el prior. Así la fotografía de tipo, opciones y discriminación no cambia mientras se calcula y persiste el prior.
 - Los refresh individuales y la promoción de calibración mantienen el mismo orden de lock (Skill padre antes de fila `skill_bkt_params`), reduciendo la posibilidad de sobrescrituras o deadlocks entre refresh/promoción.
 - Test añadido para verificar que el collector usa row locks; no ejecutado.
+
+
+- Enmienda de rendimiento: `collect_populations()` expone `lock_rows=False` por defecto. Los refresh individuales/masivos usan `lock_rows=True`; los dry-run, collector de calibración y lecturas analíticas no retienen locks de preguntas durante el ajuste estadístico. Tests escritos para ambos modos, ejecución pendiente.
