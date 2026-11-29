@@ -1272,3 +1272,8 @@ En la rama se amplió `BKTModel.predict_correct` para aceptar el `p_guess` efect
 - Comparación: 513 ahead / 0 behind; 304 archivos (+21.229 / −2.065).
 - Run `46231263592`: failure en frontend/backend/Android/E2E; todos devuelven `steps=null`. No hay evidencia de test execution.
 - El cambio BKT en `bkt.py` y `offline_eval.py` tiene tests añadidos, aún no ejecutados. No merge ni deploy.
+
+
+### Último estado observado — 2026-11-29 05:57 UTC
+
+HEAD antes de este addendum: `06635dfeb775f08bf357bb75e5ed3d9d956e3d31`. PR #489 OPEN/DRAFT/unmerged, 522 ahead / 0 behind, 308 archivos (+21.277 / −2.070). Run `46231347354`: Android, E2E, frontend y backend fallan con `steps=null`. No se ejecutaron suites. La corrección BKT tiene pruebas escritas, no ejecutadas; el checker documental tampoco se ha ejecutado. Bloqueo de validación remota pendiente. No merge ni deploy.
