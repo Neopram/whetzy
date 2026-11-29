@@ -1,5 +1,6 @@
-Latest added revision: `20261130_bkt_parameter_provenance` (89 migration files; static source audit found one head; graph/head tests added but not executed; deployed PostgreSQL state unverified).
-Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`.
+Latest added revision: `20261130_admin_action_log_context` (91 files listed in the branch inventory; source graph/test expectation reconciled, but the graph test has not executed; deployed PostgreSQL state unverified).
+Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context`.
+The expected head is a source-level expectation only. Do not treat it as runtime validation: CI still has no executed job steps, PostgreSQL `alembic_version` remains unknown, and no migration has been applied.
 The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. Static audit of all 89 revision headers found one source-level head; a graph AST test and Alembic ScriptDirectory head assertion now guard this. They are not yet executed. The deployed PostgreSQL `alembic_version` and runtime upgrade/downgrade remain unverified. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
 Historical chain below remains a snapshot of the earlier `20261113_questions_is_active` cut:
@@ -734,3 +735,11 @@ Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session
 
 
 **Límite de auditoría:** el replay CAT/EAP demuestra consistencia con los snapshots almacenados, no exhaustividad del pool vivo ni resistencia criptográfica a un administrador que pueda reescribir base de datos y hashes. No llamarlo tamper-proof o no repudiable. Para eso se requiere firma/HMAC con clave externa a la base, rotación, control de acceso y verificación independiente.
+
+
+## Estado consolidado de migraciones — 2026-11-29
+
+La punta de la cadena en la rama #489 se actualizó después de las notas históricas de este runbook:
+`20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context`.
+
+El inventario documental de la rama contiene 91 revisiones. El test `backend/tests/test_alembic_revision_graph.py` ahora espera `20261130_admin_action_log_context` como head. Esta reconciliación corrige expectativas/documentación; **no significa que se haya ejecutado** `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`. Tampoco prueba el estado de PostgreSQL desplegado. No promover hasta verificar con base desechable y respaldo aprobado.
