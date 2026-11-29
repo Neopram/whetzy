@@ -803,7 +803,7 @@ async def submit_answer(
             owner = await db.scalar(
                 select(StudySession.user_id).where(StudySession.id == dup.session_id)
             )
-            if owner != user.id:
+            if owner != user.id or dup.session_id != req.session_id:
                 raise HTTPException(status_code=409, detail="event_id already used")
             if dup.result_snapshot is None:
                 raise HTTPException(
