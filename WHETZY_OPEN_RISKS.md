@@ -108,3 +108,14 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |
+
+
+---
+
+## Actualización de riesgos — rescate #408/#409 en #489 (2026-11-29)
+
+Los registros Pg-11 y Pg-12 describían correctamente el estado histórico de master. En la rama #489:
+- Pg-11: se conserva la compra reembolsada con `revoked_at`; se retira el derecho activo, se permite recomprar mediante índice único parcial y se protege el replay de la misma transaction ID.
+- Pg-12: el importe histórico se representa con `Numeric(10,2)`/`Decimal`; la migración se niega a convertir datos históricos cuyo importe cambie al redondearse; el índice parcial de lotes se crea con `CREATE INDEX CONCURRENTLY`.
+
+**Estado de riesgo:** remediación implementada en la rama, todavía no validada para release. Falta ejecutar la cadena Alembic en PostgreSQL desechable y revisar una sola cabeza, datos históricos, upgrade/downgrade/re-upgrade, idempotencia bajo concurrencia y reembolso/reentrega en sandbox. Master sigue conservando el comportamiento histórico hasta que se apruebe y fusione #489.
