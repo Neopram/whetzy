@@ -11,7 +11,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.content import Domain, Question, Skill, Track
+from app.models.content import Domain, Module, Question, Skill, Track
 from app.schemas.content import QuestionPublic
 
 SNAPSHOT_VERSION = 1
@@ -62,6 +62,9 @@ async def build_attempt_snapshot(
             },
             "evidence": {
                 "skill_id": q.skill_id,
+                "module_id": skill.module_id if skill else None,
+                "module_order": (await db.get(Module, skill.module_id)).order if skill else None,
+                "track_id": track_id,
                 "domain_id": skill.domain_id if skill else None,
                 "expected_time_ms": q.expected_time_ms,
                 "elo_rating": q.elo_rating,
@@ -104,6 +107,22 @@ async def build_attempt_snapshot(
         "domains": frozen_domains,
         "questions": frozen_questions,
     }
+
+
+
+async def build_question_snapshot(db: AsyncSession, question_id: str) -> dict[str, Any]:
+    """Build the same immutable item contract for a single quiz/CAT delivery."""
+    question = await db.get(Question, question_id)
+    if question is None:
+        raise ValueError(f"cannot snapshot missing delivered question: {question_id}")
+    skill = await db.get(Skill, question.skill_id)
+    if skill is None:
+        raise ValueError(f"cannot snapshot question with missing skill: {question_id}")
+    module = await db.get(Module, skill.module_id)
+    if module is None:
+        raise ValueError(f"cannot snapshot question with missing module: {question_id}")
+    attempt = await build_attempt_snapshot(db, module.track_id, [question_id])
+    return attempt["questions"][0]
 
 
 def snapshot_questions(snapshot: dict[str, Any] | None) -> list[dict[str, Any]] | None:
