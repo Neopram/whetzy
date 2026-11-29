@@ -1,4 +1,4 @@
-# Inventario de documentos — corte 2026-11-28
+# Inventario de documentos — corte 2026-11-29
 
 Paso 6 del prompt del dueño del 2026-10-01: todos los `.md` del repo fuera de `node_modules`, cada uno
 con su clase y una línea de por qué. Lo generó la sesión leyendo la cabecera de cada fichero, la fecha
@@ -16,16 +16,16 @@ está roto.
 
 ## Resumen
 
-Reconciliado el 2026-11-28 sobre el master auditado `ea3e11b59f472bb0e8842dd56ab1f740af5a4855` más el nuevo informe fechado. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. Este recuento documental no certifica que los estados técnicos de los snapshots antiguos sigan vigentes.
+Reconciliado el 2026-11-29 sobre la rama de integración `feat/whetzy-clean-transform-2026-11-28`, HEAD `a0c14e8ca5b9068112fab50507bc533b274ebfe0`. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. Este recuento documental no certifica que los estados técnicos de los snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 101 |
-| histórico | 94 |
+| histórico | 95 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **267** |
+| **Total** | **268** |
 
 ## Raíz del repo y otras carpetas
 
@@ -317,6 +317,7 @@ Los siguientes documentos se habían quedado fuera de la tabla de inventario. Se
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | informe fechado de discrepancias, PRs y oleadas; no sustituye ledger ni ADR | se conserva como fotografía de auditoría; actualizar con cortes posteriores | 2026-11-28 |
+| `docs/PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md` | histórico | auditoría estática de producto, competencia, seguridad, contenido, negocio y brechas legales al HEAD `a0c14e8`; no sustituye ledger ni revisión profesional | conservar como corte fechado; convertir brechas en filas y cerrar con evidencia | 2026-11-29 |
 | `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte 58a90c6b y anterior al master auditado | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
 | `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08 de ramas, pruebas y PRs del 2026-11-16 | conservar como snapshot; no usar como HEAD actual | 2026-11-16 |
 | `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación del ciclo BUILD-08; no sustituye el ledger ni el plan de serie 55 | conservar como referencia histórica, no normativa | 2026-11-16 |
