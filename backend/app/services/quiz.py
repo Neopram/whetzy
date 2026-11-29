@@ -655,6 +655,8 @@ async def start_session(
     session.current_question_snapshot = (
         await build_question_snapshot(db, question_public.id) if question_public else None
     )
+    if session.current_question_snapshot is not None:
+        question_public = QuestionPublic.model_validate(session.current_question_snapshot["public"])
     session.current_selection = selection_label(reason) if question_public and reason else None
     reviews_due = await count_due_reviews(db, user)
     await db.commit()
@@ -1013,6 +1015,8 @@ async def submit_answer(
     next_question_snapshot = (
         await build_question_snapshot(db, next_question.id) if next_question else None
     )
+    if next_question_snapshot is not None:
+        next_question_public = QuestionPublic.model_validate(next_question_snapshot["public"])
     next_reason: SelectionReason | None = None
     if next_question:
         next_reason = SelectionReason(
