@@ -95,6 +95,23 @@ def verify_webhook(payload: bytes, sig_header: str) -> dict[str, Any]:
     return data
 
 
+def other_rail_is_live(user: User) -> bool:
+    """Return True when a different provider currently owns active entitlement.
+
+    Stripe is a legacy fallback for this deployment. It must not replace a
+    still-live Paddle or RevenueCat subscription; expired/ended plans do not
+    block an otherwise legitimate transition.
+    """
+    if user.subscription_provider in (None, "stripe") or not user.is_premium:
+        return False
+    expires = user.subscription_expires_at
+    if expires is None:
+        return True
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=UTC)
+    return expires > datetime.now(UTC)
+
+
 def apply_subscription_event(user: User, event: dict[str, Any]) -> None:
     """Update *user* subscription state from a Stripe webhook event (in-place).
 

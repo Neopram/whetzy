@@ -601,6 +601,11 @@ async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_
     assert await db_session.scalar(
         select(func.count()).select_from(Response).where(Response.session_id == study_session.id)
     ) == 0
+    assert await db_session.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.user_id == user.id
+        )
+    ) == 0
 
 
 @pytest.mark.asyncio

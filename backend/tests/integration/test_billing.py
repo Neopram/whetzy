@@ -344,6 +344,53 @@ async def test_late_old_stripe_subscription_delete_cannot_cancel_new_subscriptio
     assert late_row is not None and late_row.status == "ignored_old_entity"
 
 
+async def test_stripe_webhook_cannot_replace_a_live_paddle_subscription(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    user.subscription_provider = "paddle"
+    user.paddle_subscription_id = "sub_paddle_live"
+    user.subscription_status = "active"
+    user.subscription_tier = "pro"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+    user.is_premium = True
+    await db_session.commit()
+
+    mock_stripe = _make_stripe_mock()
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock_stripe)
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+    sub = _fake_sub(status="active", price_id=FAKE_PRICE_PLUS)
+    sub["customer"] = FAKE_CUSTOMER_ID
+    event = _fake_stripe_event("customer.subscription.updated", sub)
+    payload = json.dumps(event).encode()
+    mock_stripe.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+
+    response = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": "t=1,v1=fake", "Content-Type": "application/json"},
+    )
+    assert response.status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_paddle_live"
+    assert user.subscription_tier == "pro"
+    assert user.is_premium is True
+    ledger = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event["id"],
+        )
+    )
+    assert ledger is not None and ledger.status == "ignored_policy"
+
+
 async def test_webhook_subscription_updated(client, user, db_session, monkeypatch):
     user.stripe_customer_id = FAKE_CUSTOMER_ID
     user.stripe_subscription_id = FAKE_SUB_ID
