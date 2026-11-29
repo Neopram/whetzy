@@ -26,6 +26,19 @@ def _run(conn: sa.Connection, fn) -> None:
         fn()
 
 
+
+def _engine_with_foreign_keys():
+    engine = sa.create_engine("sqlite://")
+
+    @sa.event.listens_for(engine, "connect")
+    def _enable_fk(dbapi_connection, _record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+    return engine
+
+
 def _base(conn: sa.Connection) -> None:
     conn.execute(sa.text("CREATE TABLE questions (id VARCHAR(64) PRIMARY KEY)"))
     conn.execute(sa.text("CREATE TABLE study_sessions (id INTEGER PRIMARY KEY)"))
@@ -48,7 +61,7 @@ def test_revision_extends_exam_snapshot_migration():
 
 def test_upgrade_preserves_rows_and_restricts_physical_question_deletion():
     migration = _migration()
-    with sa.create_engine("sqlite://").begin() as conn:
+    with _engine_with_foreign_keys().begin() as conn:
         _base(conn)
         _run(conn, migration.upgrade)
         assert {"current_question_snapshot"} <= {
