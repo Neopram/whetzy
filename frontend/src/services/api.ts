@@ -1753,6 +1753,15 @@ export const projects = {
   },
 };
 
+export const pushPreferences = {
+  get: () => request<{ push_streak_enabled: boolean }>('/push/preferences'),
+  update: (streakEnabled: boolean) =>
+    request<{ push_streak_enabled: boolean }>('/push/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ streak_enabled: streakEnabled }),
+    }),
+};
+
 // ── Privacy (21.3) ──────────────────────────────────────────────────────────
 
 export interface CcpaOptOutResponse {
