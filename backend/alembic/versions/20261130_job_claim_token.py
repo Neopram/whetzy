@@ -41,7 +41,7 @@ def downgrade() -> None:
     ).scalar_one()
     if active_claims:
         raise RuntimeError(
-            f"{active_claims} job row(s) retain claim/lease evidence; "
+            f"{active_claims} job rows retain claim/lease evidence; "
             "refusing to discard worker ownership state"
         )
     op.drop_index("ix_jobs_status_created_at_id", table_name="jobs")
