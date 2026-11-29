@@ -62,3 +62,10 @@ código los carga):
 
 RevenueCat (compras en las apps) tiene código pero no está activo: no hay apps en las
 tiendas (17.14). Se nombra en la política el día que se encienda.
+
+
+## Cambio de alcance de producto — revisión pendiente (2026-11-29)
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora D01–D15. No modifica las políticas publicadas ni autoriza nuevos tratamientos de datos. Antes de activar cualquier dominio que procese datos adicionales (estado cognitivo, eventos de ayuda, experimentos, credenciales, comunidad, perfil profesional, analítica, modelos o integraciones), revisar finalidad/base jurídica, categorías y destinatarios, transferencias, minimización, retención, derechos, exportación/borrado, seguridad y contratos con proveedores; solicitar revisión profesional donde corresponda.
+
+La fuente legal publicada sigue siendo la identificada arriba en las claves `legal.*` de i18n. Los documentos marcados DRAFT o NO FIABLE no son política vigente ni asesoría. No modificar textos publicados ni documentos contractuales automáticamente a partir del catálogo.
