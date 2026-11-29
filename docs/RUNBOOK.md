@@ -684,3 +684,10 @@ CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E termina
 ### Último CI y cadena de migraciones
 
 Run `46253263996` en HEAD `c546afde`: los cuatro jobs terminaron con `runner_id=0` y `steps=[]`; no hubo ejecución. La secuencia de snapshots continúa con `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`. Sigue pendiente inspeccionar `alembic heads`, ejecutar upgrade/downgrade/re-upgrade en SQLite y PostgreSQL desechable y comprobar la base PostgreSQL real antes de cualquier promoción.
+
+
+### Placement CAT: selección reproducible
+
+Cada pregunta entregada incorpora placement.selection: candidatos elegibles congelados y ordenados, parámetros IRT, banda/módulo, política, contadores de uso por módulo, scores Fisher, resultado y semilla para la fase estratificada. sha256-rejection-v1 deriva un índice reproducible a partir de una semilla criptográfica de 128 bits y evita depender de random global o del runtime de Python. verify_cat_selection() valida la decisión histórica. Límite: verifica consistencia respecto al pool almacenado, no la exhaustividad de la consulta de elegibilidad en vivo.
+
+El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina con esa fila en _OWNED_TABLES; hay pruebas de regresión escritas para ambos recorridos. No se declaran ejecutadas.
