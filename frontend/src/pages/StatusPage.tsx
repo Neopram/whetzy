@@ -111,6 +111,8 @@ export default function StatusPage() {
         </div>
       </div>
 
+      <p className={styles.scopeNote}>{t('statusScopeNote')}</p>
+
       <div className={styles.section}>
         <div className={styles.row}>
           <span className={styles.rowLabel}>{t('statusApi')}</span>
