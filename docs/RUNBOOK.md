@@ -679,3 +679,8 @@ CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E termina
 ### Provenance BKT
 
 `skill_bkt_params` conserva ahora versión y provenance. `bkt-content-prior-v1` registra cada pregunta activa de práctica y sus entradas (tipo, opciones, discriminación, guess/slip), agregados y fórmula. La migración `20261130_bkt_parameter_provenance` marca filas antiguas como `legacy_unverified` sin inventar muestra ni fecha. No hay pipeline de calibración/promoción: `offline_eval` evalúa predicciones, no ajusta parámetros. Antes de declarar calibración, exigir versión `bkt-calibrated-v1`, provenance, tamaño de muestra, usuarios y timestamp verificables.
+
+
+### Último CI y cadena de migraciones
+
+Run `46253263996` en HEAD `c546afde`: los cuatro jobs terminaron con `runner_id=0` y `steps=[]`; no hubo ejecución. La secuencia de snapshots continúa con `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`. Sigue pendiente inspeccionar `alembic heads`, ejecutar upgrade/downgrade/re-upgrade en SQLite y PostgreSQL desechable y comprobar la base PostgreSQL real antes de cualquier promoción.
