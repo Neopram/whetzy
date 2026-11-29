@@ -195,3 +195,17 @@ Una ruta se acepta cuando:
 ## 12. Relación con el backlog
 
 Este documento define criterios, no añade una segunda fuente de tareas. Las tareas se mantienen en `docs/AUTONOMOUS_STATE.md` y las decisiones en `docs/DECISIONS.md`. El trabajo UX reutiliza los ítems existentes de series 17, 24, 34, 46, 52 y 53; las brechas nuevas se agregan al ledger solo tras comprobar que no existe un ítem equivalente y con autorización cuando amplíen alcance.
+
+### Estado transversal de las rutas HTTP adicionales
+
+Flags, push, newsletter, telemetría y health status tienen budgets independientes (8 s, 8/12 s, 12 s, 1,5 s best-effort y 5 s, respectivamente; las operaciones del navegador Push tienen 12 s y el prompt de permiso 60 s). El helper incluye lectura JSON. Un timeout de newsletter se muestra como estado incierto, no éxito ni fallo definitivo. La baja Push conserva el endpoint local y la preferencia del perfil cuando no se confirma la eliminación remota.
+
+Se añadieron regresiones para:
+- flags que no responden y fin del estado loading;
+- health status bloqueado;
+- timeout newsletter sin segundo POST automático;
+- VAPID lookup que no responde;
+- baja Push que falla y preferencia que no se apaga;
+- orden de operación: DELETE remoto/local confirmado antes de guardar preferencia desactivada.
+
+Todas están escritas; no se han ejecutado. No se infiere conformidad WCAG ni estabilidad global de estas pruebas aisladas.
