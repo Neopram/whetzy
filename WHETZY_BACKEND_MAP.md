@@ -522,3 +522,21 @@ Descripciones por subsistema en los documentos específicos para no duplicar:
 - Tutor y LLM (`services/ai/*`) → [`WHETZY_BUSINESS_LOGIC.md`](WHETZY_BUSINESS_LOGIC.md#6-tutor-ia-y-uso-de-llm).
 - Autenticación y cuenta (`core/security.py`, `services/account_deletion.py`, `account_lifecycle.py`) → [`WHETZY_SECURITY_AUDIT.md`](WHETZY_SECURITY_AUDIT.md).
 - Bucles de fondo (`services/periodic.py`, `job_worker.py`, `economy.py`) → [`WHETZY_AUTOMATIONS_AND_JOBS.md`](WHETZY_AUTOMATIONS_AND_JOBS.md).
+
+---
+
+## Addendum 2026-11-29 — mapa del motor cognitivo
+
+La auditoría C0 de WCE parte de estos módulos:
+- services/engine/bkt.py y bkt_params.py: BKT y parámetros por skill.
+- services/engine/fsrs.py: FSRS-6.
+- services/engine/elo.py: rating de usuario e ítem.
+- services/engine/placement.py: IRT 3PL/EAP, Fisher con aproximación 2PL y Thompson Sampling en placement.
+- services/quiz.py: orquestación BKT/Elo/FSRS y política por fuente de evidencia.
+- models/user.py: UserSkillState.
+- models/session.py: StudySession y Response.
+- models/bkt.py: SkillBKTParams.
+- ml/irt_calibration.py: JMLE offline.
+
+El mapa completo, contratos objetivo, gaps y roadmap están en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Este addendum no declara implementado WCE.
+
