@@ -41,12 +41,13 @@ async function postSubscription(sub: PushSubscription): Promise<void> {
     endpoint: string;
     keys: { p256dh: string; auth: string };
   };
-  await fetch(`${API_BASE}/subscribe`, {
+  const response = await fetch(`${API_BASE}/subscribe`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
     body: JSON.stringify({ endpoint, keys }),
   });
+  if (!response.ok) throw new Error(`push_subscribe_failed_${response.status}`);
 }
 
 async function deleteSubscription(endpoint: string): Promise<void> {
@@ -100,7 +101,10 @@ export function usePushNotifications(): PushState {
 
     try {
       const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.subscribe({
+      // Reuse a browser subscription when it already exists; PushManager rejects
+      // subscribe() for an existing subscription in several browser engines.
+      const existing = await reg.pushManager.getSubscription();
+      const sub = existing ?? await reg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(vapidKey),
       });
