@@ -620,3 +620,5 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 > → `docs/archive/LEDGER_HISTORY.md` §G
 
 - 2026-10-16 · Oleada 0 (serie 41), rama `claude/ultracode-0-docs-sync`
+
+- Adaptive engine replay: servicio puro `app.services.engine_transition_replay.replay_engine_transition` incorporado en rama #489. Reconstruye BKT/Elo/FSRS desde snapshot versionado y falla cerrado ante datos incompletos; pruebas escritas/no ejecutadas; aún no endpoint/job, ni ledger para todos los caminos no-Quiz.
