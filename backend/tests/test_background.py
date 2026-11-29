@@ -323,7 +323,7 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
 
 
 @pytest.mark.asyncio
-async def test_handler_exception_is_recorded_as_unknown_not_retryable_failure(monkeypatch) -> None:
+async def test_handler_exception_is_recorded_as_unknown_without_raw_error_text(monkeypatch, caplog) -> None:
     """A handler may have completed an external side effect before raising."""
     from datetime import datetime
     from types import SimpleNamespace
@@ -367,7 +367,9 @@ async def test_handler_exception_is_recorded_as_unknown_not_retryable_failure(mo
     assert job.result is None
     assert job.error is not None
     assert job.error.startswith("job_execution_outcome_unknown:")
-    assert "provider_ack_lost_after_send" in job.error
+    assert "RuntimeError" in job.error
+    assert "provider_ack_lost_after_send" not in job.error
+    assert "provider_ack_lost_after_send" not in caplog.text
     assert "manual retry" in job.error
     assert db.rollback.await_count == 1
     assert db.execute.await_count == 1
@@ -502,7 +504,8 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
     assert job.result is None
     assert job.error is not None
     assert job.error.startswith("job_terminal_commit_outcome_unknown:")
-    assert "connection_lost_before_commit" in job.error
+    assert "RuntimeError" in job.error
+    assert "connection_lost_before_commit" not in job.error
     assert db.execute.await_count == 2
     assert db.rollback.await_count == 1
     assert db.commit.await_count == 2
