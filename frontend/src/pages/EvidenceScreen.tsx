@@ -2,8 +2,6 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './EvidenceScreen.module.css';
 
-const CAPTURE_DATE = '2026-11-01';
-
 // Catálogo real, y la única copia de estos números en esta página.
 //
 // Estaban escritos a mano dentro de dos cadenas y se quedaron en «8 tracks
@@ -43,8 +41,8 @@ export function EvidenceScreen() {
           </div>
           <h1 className={styles.heroTitle}>{t('evidence.heroTitle')}</h1>
           <p className={styles.heroSub}>{t('evidence.heroSub')}</p>
-          <p className={styles.captureDate}>
-            {t('evidence.capturedLabel')}: {CAPTURE_DATE}
+          <p className={styles.captureDate} role="note">
+            {t('evidence.snapshotStatus')}
           </p>
         </div>
       </header>
@@ -90,7 +88,7 @@ export function EvidenceScreen() {
       </main>
 
       <footer className={styles.footer}>
-        <p>{t('evidence.footer')} · <a href="/" className={styles.link}>{t('evidence.backToApp')}</a> · {t('evidence.engineLicense')} · {t('evidence.contentPsf')}</p>
+        <p>{t('evidence.footer')} · <a href="/" className={styles.link}>{t('evidence.backToApp')}</a> · {t('evidence.engineLicense')} · {t('evidence.contentLicense')}</p>
       </footer>
     </div>
   );
