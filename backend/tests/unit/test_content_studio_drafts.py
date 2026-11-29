@@ -135,6 +135,25 @@ def test_un_decimal_o_la_acentuacion_no_se_reescriben(raiz):
     ]
 
 
+def test_diff_clasifica_el_impacto_por_dimension_sin_cambiar_el_bump_legacy(raiz):
+    presentation = studio.build_patch(
+        "questions/t1/a.json", [(0, {"explanation_es": "Explicación revisada"})]
+    )["changes"][0]["revision_impact"]
+    assert presentation["presentation"]["changed"] is True
+    assert presentation["grader"]["changed"] is False
+    assert presentation["model"]["changed"] is False
+    assert presentation["delivery"]["changed"] is False
+    assert presentation["provenance"]["changed"] is False
+
+    grader = studio.build_patch(
+        "questions/t1/a.json", [(0, {"correct_index": 1})]
+    )["changes"][0]["revision_impact"]
+    assert grader["grader"]["changed"] is True
+    assert grader["presentation"]["changed"] is False
+    assert grader["model"]["changed"] is False
+    assert grader["delivery"]["changed"] is False
+
+
 def test_un_borrador_que_no_cambia_nada_no_genera_parche(raiz):
     out = studio.build_patch("questions/t1/a.json", [(0, {"source": "docs.python.org"})])
     assert out == {"patch": "", "changes": []}
