@@ -540,3 +540,8 @@ La auditoría C0 de WCE parte de estos módulos:
 
 El mapa completo, contratos objetivo, gaps y roadmap están en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Este addendum no declara implementado WCE.
 
+
+
+## Cross-cutting capability map — 2026-11-29
+
+Use `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` as the product-wide scope reference. Backend review should explicitly cover D01/D05/D06 (evidence and learning data), D02 (content provenance), D09 (model governance), D11 (unit economics), D12 (resilience), D13 (anti-abuse), D15 (product analytics), and D10 (interoperability). This is a review checklist, not proof of missing endpoints or authorization to add tables. For every proposed data contract, check export/delete/retention, tenant/user isolation, auditability, idempotency, rate limits and migrations.
