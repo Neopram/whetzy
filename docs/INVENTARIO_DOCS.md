@@ -1,8 +1,8 @@
 # Inventario de documentos — corte 2026-11-29
 
 Paso 6 del prompt del dueño del 2026-10-01: todos los `.md` del repo fuera de `node_modules`, cada uno
-con su clase y una línea de por qué. Lo generó la sesión leyendo la cabecera de cada fichero, la fecha
-de su último commit y quién lo cita (`git ls-files '*.md'`, 127 ficheros más este). **[sin verificar]**
+con su clase y una línea de por qué. La cobertura se contrasta con `git ls-files '*.md'` mediante
+`scripts/check_docs.py`; las filas duplicadas se eliminan y el total debe coincidir con las rutas únicas. **[sin verificar]**
 marca un documento cuyo contenido no se ha contrastado frase a frase con el código: no se da por bueno
 ni se borra.
 
@@ -16,16 +16,16 @@ está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 271 filas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 267 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
 | referencia-viva | 104 |
-| histórico | 95 |
+| histórico | 91 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **271** |
+| **Total** | **267** |
 
 ## Raíz del repo y otras carpetas
 
@@ -124,7 +124,6 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/PROMPT_UI_AVANZADA.md` | normativo-vivo | prompt literal de la serie 46 para la sesión que la ejecuta; pasa a archive/ al cerrar la serie | se queda | 2026-10-17 |
 | `docs/PLAN_MAESTRO.md` | normativo-vivo | norte del producto: tesis, flujos por actor, arquitectura, oleadas A–H con criterio de salida, cola del dueño (aprobado 2026-10-04) | se queda | 2026-10-04 |
 | `docs/WHETZY2036_OLEADA1.md` | normativo-vivo | registro de estado de la oleada 1 WHETZY 2036 del 2026-11-01 (Fase 0 + P0 + P1): estado por bloque con su evidencia, riesgos al desplegar y decisiones del dueño; no es plan maestro, el índice es el de #390; las filas del ledger mandan | se queda | 2026-11-01 |
-| `docs/CHANGELOG.md` | histórico | registro por versión; solo se añade | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/CIERRE_2026-09-30.md` | referencia-viva | registro de la pausa (levantada el 2026-10-01, ADR-56); §2 scorecard y §7 trampas del entorno; check_docs [11] | se queda | 2026-09-30 |
 | `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha | se queda | 2026-09-30 |
 | `docs/CONECTORES.md` | normativo-vivo | qué servicios externos toca una sesión y con qué permiso | se queda | 2026-09-26 |
@@ -145,7 +144,6 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/RELEASE.md` | normativo-vivo | guía de release | se queda [sin verificar] paso a paso | 2026-09-25 |
 | `docs/RUNBOOK.md` | normativo-vivo | operación: despliegue, migraciones, backup | se queda [sin verificar] comando a comando | 2026-09-27 |
 | `docs/SEGMENTOS.md` | referencia-viva | segmentos y personas | se queda | 2026-09-30 |
-| `docs/STATUS.md` | histórico | registro por sesión; no se reescribe | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/STORE_LISTING.md` | referencia-viva | ficha de tienda consolidada (iOS + Android), citada por el ledger | se queda | 2026-09-30 |
 | `docs/ab-framework.md` | referencia-viva | framework A/B (24.14) | se queda [sin verificar] | 2026-09-25 |
 | `docs/capacity.md` | referencia-viva | capacidad y escalado a coste cero (22.6) | se queda [sin verificar]; ruta de AUDITORIA_EXTERNA actualizada | 2026-09-25 |
@@ -194,7 +192,6 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/distribucion-assets/universidades/email-template.md` | referencia-viva | plantilla de email a universidades LATAM (26.3) ES+EN, sin lista de contactos personales | se queda | 2026-10-02 |
 | `docs/support/response-templates-en.md` | referencia-viva | plantillas de respuesta de soporte ES/EN | se queda | 2026-09-23 |
 | `docs/support/response-templates-es.md` | referencia-viva | plantillas de respuesta de soporte ES/EN | se queda | 2026-09-23 |
-| `docs/ui-snapshots/34.1/README.md` | histórico | evidencia de capturas de 34.1 | se queda (junto a sus PNG) | 2026-09-28 |
 | `docs/ui-snapshots/34-cierre/README.md` | histórico | evidencia de capturas de 34.3 (`/_ui`), 34.6 y 34.7 (ES/EN, 390 y 1280 px, backend real) y de la auditoría de datos inventados | se queda (junto a sus PNG) | 2026-10-24 |
 | `docs/ui-snapshots/52.0-direccion/README.md` | referencia-viva | maquetas de la dirección 52.0 (10 pantallas, las 27 restantes y la landing), aprobadas por el dueño (ADR-82): mandan sobre las filas 52.1–52.7 | se queda hasta cerrar la serie 52 | 2026-10-28 |
 | `docs/ui-snapshots/52.3.0/README.md` | histórico | evidencia de 52.3.0: el marco común (barra de cristal, barra inferior sólida, Card sin borde) y la regeneración declarada de 32 de 64 capturas | se queda (junto a su PNG) | 2026-10-28 |
@@ -232,7 +229,6 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/ui-snapshots/checkout-rediseno/README.md` | histórico | evidencia del rediseño de /checkout: plan, precio, selector, confianza y errores en palabras; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |
 | `docs/ui-snapshots/46.6/README.md` | histórico | evidencia de la encuesta de la primera sesión (46.6): tres respuestas cerradas, sin usuario, una vez por navegador; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |
 | `docs/ui-snapshots/duelo-grabado/README.md` | histórico | evidencia del duelo con la partida grabada del rival (acierto y tiempo tras cada pregunta) | se queda (junto a sus PNG) | 2026-10-20 |
-| `docs/ui-snapshots/design-v2/README.md` | histórico | evidencia de capturas de los pasos 4 y 5 del port design/v2 (Rutas y Lección) | se queda (junto a sus PNG) | 2026-10-01 |
 | `docs/MAPA_PRODUCTO.md` | referencia-viva | inventario de rutas, pantallas y subvistas con el documento que especifica cada una y sus huecos; `check_docs.py` exige que nombre todo lo que existe | se queda | 2026-10-01 |
 | `docs/ml/rag_scaling_39_32.md` | referencia-viva | 39.32: por qué `test_rag_self_retrieval` era O(N²) y las cifras reales antes/después del índice invertido + muestra fija en `RAGIndex.retrieve()` | se queda | 2026-10-02 |
 | `docs/ml/beta_binomial_calibration_14_8.md` | referencia-viva | 14.8: validación por simulación (recuperación de parámetros + curva de calibración + Brier score) del predictor beta-binomial de aprobado, con datos simulados mientras H.10 bloquea los reales | se queda | 2026-10-02 |
