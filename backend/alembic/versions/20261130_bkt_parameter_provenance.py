@@ -43,11 +43,21 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     bind = op.get_bind()
-    count = bind.execute(sa.text(
-        "SELECT count(*) FROM skill_bkt_params WHERE "
-        "calibration_sample_size IS NOT NULL OR calibration_user_count IS NOT NULL "
-        "OR calibrated_at IS NOT NULL OR parameter_version NOT IN ('bkt-prior-legacy-unverified', 'bkt-calibrated-legacy-unverified')"
-    )).scalar_one()
+    legacy_marker = (
+        '{"status":"legacy_unverified",'
+        '"reason":"no historical derivation inputs were stored"}'
+    )
+    count = bind.execute(
+        sa.text(
+            "SELECT count(*) FROM skill_bkt_params WHERE "
+            "calibration_sample_size IS NOT NULL OR calibration_user_count IS NOT NULL "
+            "OR calibrated_at IS NOT NULL "
+            "OR parameter_version NOT IN "
+            "('bkt-prior-legacy-unverified', 'bkt-calibrated-legacy-unverified') "
+            "OR provenance IS NULL OR provenance <> :legacy_marker"
+        ),
+        {"legacy_marker": legacy_marker},
+    ).scalar_one()
     if count:
         raise RuntimeError(
             f"{count} BKT provenance record(s) contain new evidence; refusing to discard it"
