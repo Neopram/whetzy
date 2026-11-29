@@ -798,6 +798,7 @@ export function QuizScreen() {
                 className={styles.blankInput}
                 type="text"
                 placeholder={t('quiz.fillBlankPlaceholder')}
+                aria-label={t('quiz.fillBlankPlaceholder')}
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 disabled={answered}
@@ -838,6 +839,7 @@ export function QuizScreen() {
                 className={styles.blankInput}
                 type="text"
                 placeholder={t('quiz.fillBlankPlaceholder')}
+                aria-label={t('quiz.fillBlankPlaceholder')}
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 disabled={answered}
