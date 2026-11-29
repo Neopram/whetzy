@@ -40,9 +40,9 @@ from app.models.instructor import (
     InstructorPayout,
 )
 from app.models.job import Job
+from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.lesson_completion import LessonCompletion
 from app.models.lesson_view import LessonView
-from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.llm_call import LLMCall
 from app.models.moderation import UserBlock, UserReport
 from app.models.newsletter import NewsletterSubscriber
