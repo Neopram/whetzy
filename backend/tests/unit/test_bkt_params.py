@@ -429,3 +429,21 @@ async def test_prior_provenance_rejects_noncanonical_item_order(db_session, cont
             provenance=corrupted,
         )
     )["status"] == "unverified"
+
+
+def test_prior_pipeline_module_exports_are_complete() -> None:
+    from app.services.engine import bkt_params
+
+    required = {
+        "SkillPopulation",
+        "collect_populations",
+        "derive_params",
+        "format_guess_rate",
+        "slip_rate",
+        "refresh_skill_params",
+        "refresh_all_skill_params",
+        "ensure_params",
+        "load_registry",
+    }
+    assert required.issubset(set(bkt_params.__all__))
+    assert all(callable(getattr(bkt_params, name, None)) for name in required)
