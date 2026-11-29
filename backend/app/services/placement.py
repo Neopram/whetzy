@@ -212,6 +212,8 @@ def _next_item(
         "step": n + 1,
         "engine_config": dict(PLACEMENT_ENGINE_CONFIG),
         "module_usage": dict(sorted(used.items())),
+        "administered_ids": sorted(state.administered_ids),
+        "available_band_counts": dict(sorted(Counter(item.band for item in available).items())),
         "ability_estimate_before": state.ability_estimate,
         "frontier_evidence": frontier_evidence,
     }
