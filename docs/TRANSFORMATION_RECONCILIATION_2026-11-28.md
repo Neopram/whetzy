@@ -700,3 +700,22 @@ La inspección directa de los 35 archivos de glosario encontró un caso que el r
 El commit de la regresión generó el run `46214752484` para SHA `956f28bc477a35466547a562ffae63977f6ec800`. Los cuatro jobs (backend, frontend, e2e y Android) terminaron en failure en unos segundos, con `steps=null` y sin evidencia de runner. No se ejecutó la prueba nueva ni ninguna suite. No se declara PASS.
 
 Siguiente gate: ejecutar la prueba nueva y `TestRealCorpus` en un runner funcional; después correr cadena Alembic upgrade/downgrade/re-upgrade, suite backend, typecheck/tests/build frontend, E2E y compilación Android. Track30 permanece NO-GO por licencia hasta completar la reescritura o acreditar autorización compatible. No se toca master, producción, datos de alumnos ni WI.
+
+
+## 36. Gate ejecutable para material CC BY-SA en track30 — 2026-11-29
+
+La inspección de todo el contenido de track30 corrige el alcance que describían los cortes anteriores:
+
+- 32 archivos de lección en total.
+- 11 lecciones mantienen una referencia explícita a Wikipedia.
+- 8 bancos de preguntas contienen 420 preguntas: 100 mantienen fuente Wikipedia CC BY-SA 4.0 (40 en mod3006, 40 en mod3007 y 20 en mod3008); las otras 320 citan fuentes no-Wikipedia.
+- La lección `les300601` ya fue reescrita con fuente Steve Blank. Las 11 restantes citadas arriba siguen pendientes.
+- El corte anterior que hablaba de 12 lecciones/120 preguntas no describe el corpus actual completo.
+
+### Gate automático
+
+`scripts/check_source_licenses.py` ahora inspecciona las lecciones y bancos de preguntas de track30 y falla si encuentra `wikipedia.org` o una marca explícita `CC BY-SA` en el campo `source`. La CI ya ejecuta este script en el paso de documentación/licencias. Así, track30 no puede pasar silenciosamente a promoción mientras mantenga las referencias bloqueadas.
+
+El gate es deliberadamente conservador: retirar la URL no equivale a demostrar originalidad. Cada pieza afectada debe reescribirse desde conocimiento factual y fuentes primarias compatibles, con revisión de similitud y atribución antes de retirar el bloqueo. No se altera ni se oculta el contenido histórico.
+
+La prueba real del gate está pendiente porque GitHub Actions sigue sin ejecutar steps en los runs observados. No se afirma que el nuevo gate haya pasado. Track30 permanece NO-GO.
