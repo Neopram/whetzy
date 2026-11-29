@@ -1457,3 +1457,11 @@ Se agregan dos tests unitarios puros para la transición FSRS: cap same-day (gra
 
 
 **Última comprobación 2026-11-30:** workflow 46249516395 (HEAD `e04ea55f5664fbf7a9fa1ee59de2a08d0a531bac`) terminó con los cuatro jobs en `runner_id=0`, `steps=0`. No se ejecutó backend, frontend, Android ni E2E.
+
+### C0 — replay determinista de transiciones (2026-11-30)
+
+Se incorporó `backend/app/services/engine_transition_replay.py` con `replay_engine_transition(snapshot)`. Reconstruye BKT usando los seis parámetros capturados y el override p_guess; aplica la regla de evidencia congelada; recalcula Elo con ratings, interacciones, K dinámico, escala y límites congelados; y ejecuta FSRS-6 con sus 21 pesos y el estado completo previo de la tarjeta. No consulta preguntas, skills, registros de usuario ni parámetros actuales.
+
+El replay valida versión de cada algoritmo y estructura anidada. Rechaza snapshots incompletos/no compatibles, informa `verified` únicamente si todas las comprobaciones coinciden y `mismatch` con checks individuales si hay manipulación o divergencia. También recalcula el grade base a partir de respuesta/tiempo esperado y verifica independientemente el cap de mismo día.
+
+Tests escritos: replay de práctica, declared-unknown de duelo, cap same-day, límite de un día, snapshot manipulado, versión incompatible y preestado FSRS incompleto. No ejecutados. El servicio aún no se expone como endpoint ni como job histórico; `apply_evidence()` en rutas no-Quiz todavía no persiste ledger. No se afirma replay global completo ni validación de producción.
