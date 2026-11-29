@@ -33,7 +33,7 @@ En `backend/app/services/job_worker.py`:
 - Los tipos desconocidos fallan con `unknown_job_type`.
 - Los nombres legacy conservan wrappers importables para no romper imports antiguos, pero no se registran como handlers activos.
 - Corrección posterior: solo `run_payouts` permanece registrado como handler aprobado. `reactivation_check` se deshabilitó en la cola porque el email usa dispatch fire-and-forget y no permite confirmar entrega; el servicio periódico sigue existiendo fuera de la cola.
-- La reclamación por lote usa `FOR UPDATE SKIP LOCKED` y marca `running` antes de liberar la transacción.
+- El claim vigente usa `FOR UPDATE SKIP LOCKED` para reclamar exactamente una fila por ciclo; los lotes mayores que uno se rechazan antes de consultar la base.
 
 Tests escritos en `backend/tests/test_background.py` cubren el ciclo de vida de tareas, logging de errores, tipos legacy y tipo desconocido. No se han ejecutado.
 
