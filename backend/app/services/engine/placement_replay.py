@@ -12,6 +12,9 @@ from typing import Any
 
 from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
 
+CAT_SELECTION_VERSION = "cat-selection-v1"
+_BANDS = ("basic", "intermediate", "advanced")
+
 SUPPORTED_VERSION = "cat-eap-grid-v1"
 
 
@@ -94,4 +97,132 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
         "checks": checks,
         "final_ability_estimate": state.ability_estimate,
         "final_ability_se": state.ability_se,
+    }
+
+
+def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
+    """Verify one frozen CAT selection, including its candidate set and RNG draw.
+
+    This proves the selected item follows the recorded candidate pool, policy,
+    deterministic tie rules and (for stratified steps) Python RNG seed. It does
+    not prove that the database supplied a complete/eligible pool at delivery;
+    that pool is frozen as evidence for independent review.
+    """
+    if not isinstance(decision, dict) or decision.get("version") != CAT_SELECTION_VERSION:
+        raise PlacementReplayError("unsupported CAT selection evidence version")
+    config = decision.get("engine_config")
+    if not isinstance(config, dict) or set(config) != {
+        "min_questions", "max_questions", "se_threshold",
+        "skip_threshold", "skip_min_questions",
+    }:
+        raise PlacementReplayError("CAT selection evidence has incomplete engine config")
+    available_data = decision.get("available")
+    if not isinstance(available_data, list) or not available_data:
+        raise PlacementReplayError("CAT selection evidence has no frozen available pool")
+    ids = [row.get("item_id") for row in available_data if isinstance(row, dict)]
+    if len(ids) != len(available_data) or any(not isinstance(x, str) or not x for x in ids):
+        raise PlacementReplayError("CAT selection evidence contains invalid candidates")
+    if ids != sorted(ids) or len(ids) != len(set(ids)):
+        raise PlacementReplayError("CAT candidate pool is not uniquely sorted")
+    items = [
+        IRTItem(
+            item_id=row["item_id"],
+            difficulty=row["difficulty"],
+            discrimination=row["discrimination"],
+            guessing=row["guessing"],
+            skill_ids=list(row.get("skill_ids", [])),
+        )
+        for row in available_data
+    ]
+    step = decision.get("step")
+    if not isinstance(step, int) or step < 1:
+        raise PlacementReplayError("CAT selection step is invalid")
+    policy = decision.get("policy")
+    requested_band = decision.get("requested_band")
+    if requested_band not in _BANDS:
+        raise PlacementReplayError("CAT requested band is invalid")
+
+    def by_distance(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        target = _BANDS.index(requested_band)
+        for distance in range(len(_BANDS)):
+            near = [
+                row for row in rows
+                if isinstance(row.get("band"), str)
+                and row["band"] in _BANDS
+                and abs(_BANDS.index(row["band"]) - target) == distance
+            ]
+            if near:
+                return near
+        return []
+
+    if policy == "stratified-module-balance":
+        if step > 15:
+            raise PlacementReplayError("stratified policy is invalid after step 15")
+        candidates = by_distance(available_data)
+        usage = decision.get("module_usage")
+        if not isinstance(usage, dict):
+            raise PlacementReplayError("CAT module usage evidence is missing")
+        try:
+            fewest = min(int(usage.get(row["module_id"], 0)) for row in candidates)
+        except (ValueError, TypeError):
+            raise PlacementReplayError("CAT module usage evidence is invalid") from None
+        candidates = [
+            row for row in candidates
+            if int(usage.get(row["module_id"], 0)) == fewest
+        ]
+        if decision.get("minimum_module_usage") != fewest:
+            raise PlacementReplayError("CAT minimum module usage does not match candidates")
+        if decision.get("candidates") != [row["item_id"] for row in candidates]:
+            raise PlacementReplayError("CAT stratified candidate list does not match frozen pool")
+        seed = decision.get("rng_seed")
+        index = decision.get("chosen_index")
+        if not isinstance(seed, int) or seed < 0 or seed >= 2**128:
+            raise PlacementReplayError("CAT RNG seed is invalid")
+        if not isinstance(index, int) or not 0 <= index < len(candidates):
+            raise PlacementReplayError("CAT RNG index is invalid")
+        expected_index = __import__("random").Random(seed).randrange(len(candidates))
+        if index != expected_index:
+            raise PlacementReplayError("CAT RNG draw does not match frozen seed")
+        selected = candidates[index]["item_id"]
+    elif policy == "fisher-information":
+        if step <= 15:
+            raise PlacementReplayError("adaptive policy is invalid during stratified steps")
+        candidates = by_distance(available_data)
+        ability = decision.get("ability_estimate_before")
+        if not isinstance(ability, (int, float)) or not math.isfinite(ability):
+            raise PlacementReplayError("CAT pre-selection ability estimate is invalid")
+        engine = PlacementEngine(items=items, **config)
+        scores = [
+            {
+                "item_id": row["item_id"],
+                "fisher_information": engine.fisher_information(
+                    ability,
+                    next(item for item in items if item.item_id == row["item_id"]),
+                ),
+            }
+            for row in candidates
+        ]
+        recorded = decision.get("candidate_scores")
+        if not isinstance(recorded, list) or len(recorded) != len(scores):
+            raise PlacementReplayError("CAT Fisher candidate score list is incomplete")
+        for actual, expected in zip(recorded, scores, strict=True):
+            if actual.get("item_id") != expected["item_id"] or not math.isclose(
+                actual.get("fisher_information"), expected["fisher_information"],
+                rel_tol=1e-12, abs_tol=1e-12,
+            ):
+                raise PlacementReplayError("CAT Fisher information evidence mismatch")
+        selected = max(scores, key=lambda row: row["fisher_information"])["item_id"]
+    else:
+        raise PlacementReplayError("unsupported CAT selection policy")
+
+    passed = selected == decision.get("selected_item_id")
+    return {
+        "replay_status": "verified" if passed else "mismatch",
+        "selected_item_id": selected,
+        "recorded_item_id": decision.get("selected_item_id"),
+        "checks": [
+            {"check": "candidate_pool", "passed": True},
+            {"check": "selection_policy", "passed": True},
+            {"check": "selected_item", "passed": passed},
+        ],
     }
