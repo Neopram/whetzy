@@ -245,3 +245,11 @@ El CAT de placement implementa probabilidad de respuesta 3PL, EAP y selección c
 
 También se identificó que offline_eval.bkt_prediction usa un BKTModel vacío con defaults y no reconstruye los parámetros por skill ni el guessing efectivo del ítem que usó quiz.py. La métrica BKT de Academic Intelligence necesita un snapshot de predicción/parametrización para servir como baseline fiable. Detalle y plan de remediación: WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §19.
 
+
+
+## Capability architecture — 2026-11-29
+
+The product-wide capability scope is catalogued in [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md). It spans cognitive evidence, curriculum intelligence, professional simulation, assessment scenarios, competency credentials, learning science, community, career intelligence, AI governance, interoperability, unit economics, resilience, anti-abuse, accessibility, and product intelligence.
+
+This is a capability map, not a deployment topology. It does not authorize new databases, queues, model vendors, services, or server-side code execution. Existing FastAPI/PostgreSQL and browser execution remain the baseline unless an ADR documents a concrete need, security review, migration/rollback plan, and operating cost. Each capability must be reconciled with current modules and the execution ledger before implementation.
+
