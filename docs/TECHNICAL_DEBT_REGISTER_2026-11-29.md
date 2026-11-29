@@ -374,3 +374,6 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Cambio y tests están en el HEAD de PR #489; no se han ejecutado. Se requiere pytest focalizado, suite completa y prueba de webhook PostgreSQL antes de considerar cerrado el hallazgo. No se modificó master ni se activó ningún rail real.
 
+
+
+**Extensión de cobertura de webhook — 2026-11-30:** se añadió una regresión de endpoint que crea primero la suscripción Paddle, entrega `subscription.updated/past_due`, verifica que se persiste el estado sin cambiar premium ni expiración y vuelve a entregar el mismo evento para comprobar idempotencia. Sigue sin ejecución real.
