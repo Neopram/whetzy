@@ -1324,4 +1324,5 @@ Se inspeccionaron `data_export.py`, `account_deletion.py`, `account_lifecycle.py
 
 ### C0 — replay del placement IRT (2026-11-29)
 
+- Corrección puntual: `placement.py` ahora persiste `question.content_version` en cada `Response`; antes el CAT heredaba siempre el default `1`. Se añadió regresión de integración con versión `7`; pendiente de ejecución.
 Auditoría de `services/placement.py`, `engine/placement.py`, `ml/irt_calibration.py`, `Response` y `StudySession`: el CAT productivo usa EAP con parámetros de pregunta leídos del banco actual (`elo_rating` convertido a dificultad, `discrimination`, `guessing`). `_rebuild_state()` reproduce las respuestas persistidas con esos parámetros actuales; no hay snapshot por respuesta/sesión de a/b/c efectivos, versión de motor/prior/grid/configuración CAT ni identificador de calibración. `question_version` no sustituye esos snapshots. La JMLE offline es pura y no consulta DB ni promueve parámetros; su documentación la limita a simulación hasta disponer de volumen real. Se añadió WCE §33 y contrato recomendado de replay. No se modificó el serving ni se habilitó calibración real.
