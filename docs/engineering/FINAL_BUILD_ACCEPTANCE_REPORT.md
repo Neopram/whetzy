@@ -141,3 +141,8 @@ These are not engineering defects — they are external blockers that require hu
 
 Este informe certifica únicamente el alcance y las evidencias del branch BUILD-08 indicado en su cabecera. No certifica la arquitectura Whetzy Cognitive Engine, que se especificó posteriormente en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md y permanece en fase de diseño/C0. Los resultados históricos de pruebas y clasificación no deben interpretarse como evidencia de superioridad, calibración real de IRT ni validación del nuevo modelo longitudinal.
 
+
+
+## Addendum — product capability scope, 2026-11-29
+
+The product-wide scope is expanded in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. This addendum does not upgrade the acceptance status of any build, test, track or release. The fifteen domains remain subject to individual audit, implementation decisions, runtime validation, accessibility/security review and evidence on the exact release candidate. A document update or a green workflow without executed test steps is insufficient for acceptance.
