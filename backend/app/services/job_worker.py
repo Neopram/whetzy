@@ -68,7 +68,7 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
 
     handler = _JOB_HANDLERS.get(job.job_type)
     if handler is None:
-        raise UnknownJobTypeError(f"{UnknownJobTypeError.code}:{job.job_type}")
+        raise UnknownJobTypeError(UnknownJobTypeError.code)
 
     try:
         result = await handler(job, db)
@@ -282,7 +282,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     claim_token,
                     status="failed",
                     result=None,
-                    error=str(exc),
+                    error=exc.code,
                 )
             except Exception as persist_exc:
                 await db.rollback()
