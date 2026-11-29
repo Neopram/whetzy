@@ -214,6 +214,23 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
     requested_band = decision.get("requested_band")
     if requested_band not in _BANDS:
         raise PlacementReplayError("CAT requested band is invalid")
+    frontier = decision.get("frontier_evidence")
+    if not isinstance(frontier, list) or len(frontier) != min(step - 1, 15):
+        raise PlacementReplayError("CAT frontier evidence length does not match the administered history")
+    frontier_ids: set[str] = set()
+    for row in frontier:
+        if not isinstance(row, dict):
+            raise PlacementReplayError("CAT frontier evidence contains a non-object row")
+        question_id, band, correct = row.get("question_id"), row.get("band"), row.get("correct")
+        if (
+            not isinstance(question_id, str) or not question_id
+            or question_id in frontier_ids
+            or question_id not in administered
+            or (band is not None and band not in _BANDS)
+            or not isinstance(correct, bool)
+        ):
+            raise PlacementReplayError("CAT frontier evidence contains invalid values")
+        frontier_ids.add(question_id)
     nearest_band = next(
         (
             band
@@ -267,22 +284,6 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
     elif policy == "fisher-information":
         if step <= 15:
             raise PlacementReplayError("adaptive policy is invalid during stratified steps")
-        frontier = decision.get("frontier_evidence")
-        if not isinstance(frontier, list) or len(frontier) > 15:
-            raise PlacementReplayError("CAT frontier evidence is missing or malformed")
-        frontier_ids: set[str] = set()
-        for row in frontier:
-            if not isinstance(row, dict):
-                raise PlacementReplayError("CAT frontier evidence contains a non-object row")
-            question_id, band, correct = row.get("question_id"), row.get("band"), row.get("correct")
-            if (
-                not isinstance(question_id, str) or not question_id
-                or question_id in frontier_ids
-                or (band is not None and band not in _BANDS)
-                or not isinstance(correct, bool)
-            ):
-                raise PlacementReplayError("CAT frontier evidence contains invalid values")
-            frontier_ids.add(question_id)
         expected_band = _BANDS[-1]
         for band in _BANDS:
             outcomes = [row["correct"] for row in frontier if row["band"] == band]
@@ -364,13 +365,15 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
         raise PlacementReplayError("placement sitting replay requires events")
     if any(not isinstance(event, dict) for event in events):
         raise PlacementReplayError("placement sitting contains a non-object event")
-    ordered = sorted(
-        events,
-        key=lambda event: (
-            (event.get("selection") or {}).get("step", -1)
-            if isinstance(event.get("selection"), dict) else -1
-        ),
-    )
+    for event in events:
+        selection = event.get("selection")
+        if (
+            not isinstance(selection, dict)
+            or isinstance(selection.get("step"), bool)
+            or not isinstance(selection.get("step"), int)
+        ):
+            raise PlacementReplayError("placement sitting contains an invalid CAT step")
+    ordered = sorted(events, key=lambda event: event["selection"]["step"])
     posterior_events: list[dict[str, Any]] = []
     selection_checks: list[dict[str, Any]] = []
 
