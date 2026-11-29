@@ -150,3 +150,10 @@ Pendiente del worker: no existe aún lease/token con recuperación segura de fil
 Los dos handlers registrados son `reactivation_check` y `run_payouts`. No hay productor interno de filas Job. Se añadieron cuatro casos de test (tres tipos legacy parametrizados, uno desconocido y verificación previa de disabled); tests escritos, no ejecutados.
 
 Sigue abierta la recuperación de filas `running` después de crash, timeouts por tipo, idempotencia/reconciliación de side effects y dead-letter. No confundir la desactivación segura de tipos sin contrato con implementación de email/CSV/DKT en cola.
+
+
+## Continuidad 2026-11-29 — cancelación y resultados inciertos
+
+El worker reclama un trabajo por iteración por defecto, no un lote anticipado de diez. Al recibir cancelación durante la ejecución o antes de persistir su estado terminal, intenta registrar `failed` con `job_execution_cancelled_outcome_unknown`, `result=null` y timestamp terminal; luego propaga la cancelación para permitir el apagado. No se reencola ni reintenta automáticamente: el efecto externo podría haber ocurrido.
+
+Esto reduce trabajos abandonados que todavía no habían empezado y hace visibles los resultados inciertos. No implementa leases, heartbeats ni recuperación automática de filas `running`; hacerlo sin fencing token e idempotencia específica por handler sería inseguro. Pruebas escritas/no ejecutadas: `backend/tests/test_background.py`. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
