@@ -1,4 +1,4 @@
-"""Safety tests for the reversible background-job claim-token migration."""
+"""Safety tests for the reversible background-job ownership and lease migration."""
 from __future__ import annotations
 
 import importlib.util
@@ -41,7 +41,7 @@ class _Bind:
         return _ScalarResult(self.active_claims)
 
 
-def test_downgrade_refuses_to_drop_live_claim_ownership() -> None:
+def test_downgrade_refuses_to_drop_live_claim_and_lease_evidence() -> None:
     migration = _load_migration()
     bind = _Bind(active_claims=2)
     dropped: list[tuple[str, str]] = []
@@ -50,11 +50,13 @@ def test_downgrade_refuses_to_drop_live_claim_ownership() -> None:
         drop_column=lambda table, column: dropped.append((table, column)),
     )
 
-    with pytest.raises(RuntimeError, match="2 job claim token"):
+    with pytest.raises(RuntimeError, match="2 job row(s) retain claim/lease evidence"):
         migration.downgrade()
 
     assert dropped == []
     assert "claim_token IS NOT NULL" in bind.statements[0]
+    assert "heartbeat_at IS NOT NULL" in bind.statements[0]
+    assert "lease_expires_at IS NOT NULL" in bind.statements[0]
 
 
 def test_downgrade_can_remove_empty_claim_token_column() -> None:
@@ -68,4 +70,25 @@ def test_downgrade_can_remove_empty_claim_token_column() -> None:
 
     migration.downgrade()
 
-    assert dropped == [("jobs", "claim_token")]
+    assert dropped == [
+        ("jobs", "lease_expires_at"),
+        ("jobs", "heartbeat_at"),
+        ("jobs", "claim_token"),
+    ]
+
+
+def test_upgrade_adds_claim_token_and_both_lease_columns() -> None:
+    migration = _load_migration()
+    added: list[tuple[str, str]] = []
+
+    def add_column(table, column):
+        added.append((table, column.name))
+
+    migration.op = SimpleNamespace(add_column=add_column)
+    migration.upgrade()
+
+    assert added == [
+        ("jobs", "claim_token"),
+        ("jobs", "heartbeat_at"),
+        ("jobs", "lease_expires_at"),
+    ]
