@@ -357,3 +357,6 @@ Placement deliveries now freeze the supported EAP replay version/configuration. 
 
 
 The test-out engine ledger is stored in a dedicated private `MockExamAttempt.engine_transition_ledger` JSON column, not in the learner-facing score report. Migration `20261130_test_out_engine_ledger` follows `20261130_engine_transition_snapshots` and refuses downgrade while non-null evidence exists. Export/retention/purge integration and PostgreSQL migration execution remain required before promotion.
+
+
+The shared engine snapshot now explicitly freezes `bkt.p_guess_override`, required to replay MCQ guessing likelihood exactly. This was discovered while wiring the test-out replay regression and corrected in the capture path. CI run `46252802340` on HEAD `0ba79373` had all four jobs at `runner_id=0` with empty steps; no tests ran.
