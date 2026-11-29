@@ -129,6 +129,7 @@ async def test_refresh_writes_one_row_per_skill(db_session, content_seed) -> Non
     assert row.provenance["status"] == "derived"
     assert row.provenance["population"]["question_count"] == 1
     assert row.provenance["population"]["source"] == "active_practice_questions"
+    assert row.provenance["population"]["items"][0]["question_id"] == content_seed["question_id"]
 
 
 @pytest.mark.asyncio
