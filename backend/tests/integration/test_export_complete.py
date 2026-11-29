@@ -98,7 +98,7 @@ async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers,
     assert [r["enabled"] for r in tables["user_2fa"]] == [True]
     assert len(tables["refresh_tokens"]) == 1
     assert {r["action"] for r in tables["admin_action_log"]} == {"view", "change"}
-    assert data["export_meta"]["version"] == 3
+    assert data["export_meta"]["version"] == 4
     assert set(data["export_meta"]["excluded_tables"]) == set(data_export.EXCLUDED)
 
 
