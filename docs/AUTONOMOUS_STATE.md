@@ -628,3 +628,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - 2026-11-29 · #489: test-out aprobado persiste transiciones BKT/Elo/FSRS en `MockExamAttempt.report.engine_transitions` y test de replay; Placement congela config CAT/EAP por entrega y registra ordinal/ítem/outcome/posterior para replay de θ/SE. Nuevo helper `app.services.engine.placement_replay.replay_placement_sequence` y tests de replay/tampering/version. La selección CAT aleatoria (pool + RNG) aún no es reproducible; suites escritas/no ejecutadas.
+
+
+- Corrección de privacidad: los snapshots de test-out se almacenan en `MockExamAttempt.engine_transition_ledger` (columna privada nueva y migración protectora), nunca dentro del `report` expuesto al alumno. Prueba actualizada; migración/export/purge pendientes de ejecución.
