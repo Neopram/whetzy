@@ -1125,6 +1125,7 @@ async def apply_exam_evidence(
             type=public["type"],
             options_es=public.get("options_es"),
             options_en=public.get("options_en"),
+            correct_index=frozen["grader"]["correct_index"],
             guessing=evidence["guessing"],
             discrimination=evidence["discrimination"],
             elo_rating=evidence["elo_rating"],
