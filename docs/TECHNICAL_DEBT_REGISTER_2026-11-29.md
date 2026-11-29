@@ -119,3 +119,8 @@ La liberación de una reclamación interrumpida ahora está condicionada a IDs +
 Se añadió `jobs.claim_token UUID NULL` mediante `20261130_job_claim_token`. El worker compara este UUID junto a ID y estado para liberar claims o cerrar jobs; el downgrade bloquea la pérdida de tokens no nulos. Se añadió test de carrera con claim sucesor y tests de COMMIT terminal ambiguo. Estado: IMPLEMENTED / TESTS_WRITTEN / MIGRATION_WRITTEN, no TESTED ni VERIFIED.
 
 Continúa abierta la deuda: leases/heartbeat, stale-running triage/recuperación controlada, retries persistentes solo con idempotencia, dead-letter, alertas, y tratamiento manual de filas legacy `running` sin token. No se debe declarar resiliencia completa por disponer del UUID.
+
+
+### Addendum DEBT-OPS-01 — filas legacy sin token
+
+Las filas `running` heredadas con `claim_token IS NULL` no se auto-recuperan. El Runbook incluye consulta SELECT de triage sin datos de usuario/payload. El intervalo de 15 min es solo filtro de inspección, no timeout. Requeue/retorno a queued requiere reconciliar previamente side effects externos y decisión operativa; no está automatizado.
