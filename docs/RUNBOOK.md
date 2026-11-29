@@ -756,3 +756,8 @@ Esto es metadato/código fuente de la rama, no evidencia del estado de una base:
 El frontend limita requests a 30 s por defecto, 45 s para tutor y 60 s para exportación, también durante el parseo del body JSON. Si el cliente agota el tiempo tras enviar una mutación, el resultado se considera desconocido: actualizar/reconciliar antes de repetir. No interpretar un timeout como evento offline guardado. Para respuestas de Quiz se aplica esta regla; no se envía un segundo POST automáticamente.
 
 Los timeouts del cliente no sustituyen statement/query timeout de PostgreSQL, timeout de worker/job, límite del proveedor AI ni idempotencia server-side. Esos controles deben probarse por separado. Las pruebas del cliente están escritas y pendientes de ejecución.
+
+
+## Addendum 2026-11-29 — timeout de lectura JSON
+
+Se corrigió `fetchJsonWithTimeout()`: el catch del parseo JSON ya no absorbe AbortError cuando el AbortSignal está cancelado. Un timeout durante la lectura del body puede alcanzar `withRequestTimeout()` y convertirse en `ApiError(408)` con `outcome=unknown`. Un body vacío/no JSON no causado por abort sigue siendo tolerado. La regresión está en `frontend/src/test/services.api.test.ts`; está escrita y pendiente de ejecución. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
