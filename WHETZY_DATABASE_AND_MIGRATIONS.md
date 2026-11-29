@@ -314,3 +314,8 @@ Before adding storage for any D01–D15 capability, consult `docs/WHETZY_WORLD_C
 ## Actualización 2026-11-30 — snapshots de aprendizaje y exámenes
 
 Se añadieron dos migraciones después del último eslabón reciente inspeccionado: 20261130_exam_question_snapshots y 20261130_session_delivery_snapshots. El inventario de la rama pasa a 86 ficheros. La punta de cadena añadida es 20261130_session_delivery_snapshots, pero no se declara HEAD único: falta recorrer el grafo completo y verificar alembic_version en PostgreSQL. Las migraciones no se han ejecutado. La segunda migración cambia responses.question_id de ON DELETE CASCADE a RESTRICT; la política de contenido sigue siendo retirar lógicamente, no borrar preguntas con respuestas.
+
+
+## Actualización 2026-11-30 — snapshots de transiciones adaptativas
+
+Se añade `responses.engine_transition_snapshot` JSON nullable mediante `20261130_engine_transition_snapshots`, encadenada a `20261130_session_delivery_snapshots`. El inventario pasa a 87 ficheros en la rama; la revisión añadida es la punta reciente observada, no una declaración de HEAD único. La migración no se ha aplicado. El downgrade rechaza eliminar snapshots existentes. La columna se incluye automáticamente en exportación por el mapeo ORM de Response y se elimina junto con Response durante la purga de cuenta; la regresión específica de exportación/purga de esta nueva columna aún debe añadirse.
