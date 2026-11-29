@@ -40,6 +40,7 @@ from __future__ import annotations
 import logging
 import math
 from dataclasses import dataclass
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -185,6 +186,31 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
     return populations
 
 
+def _prior_provenance(population: SkillPopulation) -> dict[str, object]:
+    """Exact, versioned inputs used to derive this persisted prior."""
+    return {
+        "status": "derived",
+        "formula_version": "bkt-content-prior-v1",
+        "computed_at": datetime.now(UTC).isoformat(),
+        "population": {
+            "source": "active_practice_questions",
+            "question_count": population.n_questions,
+            "free_response_count": population.n_free_response,
+            "guess_sum": population.guess_sum,
+            "slip_sum": population.slip_sum,
+        },
+        "derivation": {
+            "p_g_floor": P_G_FLOOR,
+            "mastery_margin": MASTERY_MARGIN,
+            "p_s_bounds": list(P_S_BOUNDS),
+            "p_g": "max(mean_guess, p_g_floor)",
+            "p_s": "clamp(mean_slip, p_s_bounds)",
+            "p_l0": "documented_default_not_item_derived",
+            "p_t": "documented_default_not_item_derived",
+        },
+    }
+
+
 async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
     """Recompute and persist the prior from active practice items of one skill."""
     rows = await db.execute(
@@ -229,6 +255,8 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
         row.p_dk_known = params.p_dk_known
         row.p_dk_unknown = params.p_dk_unknown
         row.source = "prior"
+        row.parameter_version = "bkt-content-prior-v1"
+        row.provenance = _prior_provenance(pop)
     await db.flush()
     return params
 
@@ -271,6 +299,8 @@ async def refresh_all_skill_params(db: AsyncSession) -> int:
         row.p_dk_known = params.p_dk_known
         row.p_dk_unknown = params.p_dk_unknown
         row.source = "prior"
+        row.parameter_version = "bkt-content-prior-v1"
+        row.provenance = _prior_provenance(population)
         written += 1
     await db.flush()
     return written
