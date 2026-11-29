@@ -21,15 +21,23 @@ def upgrade() -> None:
         "jobs",
         sa.Column("claim_token", sa.Uuid(as_uuid=True), nullable=True),
     )
+    op.add_column("jobs", sa.Column("heartbeat_at", sa.TIMESTAMP(), nullable=True))
+    op.add_column("jobs", sa.Column("lease_expires_at", sa.TIMESTAMP(), nullable=True))
 
 
 def downgrade() -> None:
     bind = op.get_bind()
-    claimed = bind.execute(
-        sa.text("SELECT count(*) FROM jobs WHERE claim_token IS NOT NULL")
-    ).scalar_one()
-    if claimed:
-        raise RuntimeError(
-            f"{claimed} job claim token(s) still exist; refusing to discard claim ownership evidence"
+    active_claims = bind.execute(
+        sa.text(
+            "SELECT count(*) FROM jobs WHERE claim_token IS NOT NULL "
+            "OR heartbeat_at IS NOT NULL OR lease_expires_at IS NOT NULL"
         )
+    ).scalar_one()
+    if active_claims:
+        raise RuntimeError(
+            f"{active_claims} job row(s) retain claim/lease evidence; "
+            "refusing to discard worker ownership state"
+        )
+    op.drop_column("jobs", "lease_expires_at")
+    op.drop_column("jobs", "heartbeat_at")
     op.drop_column("jobs", "claim_token")
