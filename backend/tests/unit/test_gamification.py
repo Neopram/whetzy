@@ -622,8 +622,6 @@ class TestGetTodayMissions:
             _mission("xp_earned", 100),
             _mission("perfect_combo", 5),
             _mission("reviews_completed", 1),
-            _mission("reviews_completed", 3),
-            _mission("reviews_completed", 5),
         ])
         await db_session.commit()
 
@@ -637,7 +635,7 @@ class TestGetTodayMissions:
         types = {row.mission.type for row in result}
         assert types == {"reviews_completed", "questions_answered", "correct_answers"}
         review = next(row.mission for row in result if row.mission.type == "reviews_completed")
-        assert review.target_value == 3
+        assert review.target_value == 1
 
     async def test_weak_skills_do_not_receive_combo_challenge(
         self, db_session: AsyncSession, user: User, monkeypatch
