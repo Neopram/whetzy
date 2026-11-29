@@ -286,3 +286,26 @@ BKTModel.predict_correct usa los parámetros de la skill cuando están cargados 
 - CI de PR #489: run 46228641451, cuatro jobs con steps=null; ninguna suite ejecutada.
 - Fórmulas, parámetros, migraciones y datos de alumnos: sin cambios.
 
+## 18. C0 — proyectos y evidencias de aplicación (2026-11-29)
+
+Inspección de Project, ProjectStep, ProjectSubmission, schemas, endpoint y frontend ProjectScreen:
+
+- Project está asociado a track_id y runtime; no se observa skill_id directo ni una rúbrica de competencias por proyecto/paso.
+- ProjectStep almacena instrucciones bilingües, starter_code, test_code y solution_code.
+- ProjectSubmission almacena current_step, completed, step_code y verified.
+- El backend ejecuta y valida SQL mediante sql_sandbox. Python/JS pueden ejecutarse en navegador para exploración, pero el servidor no confía en el passed enviado por cliente, no avanza el paso ni produce evidencia verificada.
+- El frontend muestra explícitamente los resultados locales de Python/JS como no verificados. El progreso se conserva para retomar el trabajo.
+- LearningRewards documenta que la recompensa por proyecto con tests verdes permanece desconectada hasta que el backend verifique los tests.
+
+### Consecuencia para WCE
+
+Los proyectos son una fuente potencial de evidencia de aplicación y transferencia, pero hoy no constituyen una señal cognitiva normalizada y comparable entre runtimes. Antes de utilizarlos:
+1. definir mapping proyecto/paso → skill(s) y objetivos de aprendizaje;
+2. definir rúbricas que separen resultado, proceso, autonomía, explicación y reutilización;
+3. mantener ejecución local como exploración y distinguirla de verificación confiable;
+4. ampliar verificación de Python/JS solo después de threat model, sandbox y criterios de coste/seguridad;
+5. registrar versión del proyecto, tests, runtime, grader, resultado y evidencia sin almacenar secretos ni datos innecesarios;
+6. no inferir transferencia a partir de “completed=true”; se necesita tarea nueva y rúbrica explícita.
+
+No se cambia el modelo de proyectos ni se crean migraciones en esta fase. El estado actual de verificación SQL/Python/JS se conserva.
+
