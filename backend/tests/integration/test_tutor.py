@@ -292,6 +292,49 @@ async def test_explain_question_commits_before_calling_the_llm(
     assert order == ["commit", "llm_call"]
 
 
+async def test_tutor_prompt_includes_curriculum_context_and_sql_runtime_rules(
+    client, db_session, plus_auth_headers, content_seed, monkeypatch
+):
+    """The tutor receives the actual curriculum hierarchy and the right runtime."""
+    from sqlalchemy import select
+    from app.models.content import Question
+    from app.services.ai import tutor as tutor_service
+
+    question = (
+        await db_session.execute(
+            select(Question).where(Question.id == content_seed["question_id"])
+        )
+    ).scalar_one()
+    question.type = "sql_exec"
+    await db_session.commit()
+
+    captured: dict[str, str] = {}
+
+    class _CapturingProvider:
+        name = "context-test"
+
+        async def complete_named(self, system: str, user: str, **kwargs: object) -> tuple[str, str, int]:
+            captured["system"] = system
+            captured["user"] = user
+            return "ok", self.name, 0
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _CapturingProvider())
+
+    response = await client.post(
+        f"{BASE}/explain",
+        json={"question_id": content_seed["question_id"]},
+        headers=plus_auth_headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert "Tipo de ejercicio: sql_exec" in captured["user"]
+    assert "Track curricular:" in captured["user"]
+    assert "Módulo curricular:" in captured["user"]
+    assert "Skill:" in captured["user"]
+    assert "El ejercicio usa SQL" in captured["system"]
+    assert "no lo sustituyas por Python" in captured["system"]
+
+
 # ── 41.5: examen en curso y banco reservado ────────────────────────────────────
 
 
