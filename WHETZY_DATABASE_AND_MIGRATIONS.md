@@ -5,7 +5,8 @@
 ## 1. Estado (Verificado)
 
 - Motor: PostgreSQL; ORM SQLAlchemy 2.0 async. Los modelos se importan en `backend/app/models/__init__.py`.
-- **76 migraciones lineales, una sola cabeza: `20261101_llm_calls`** (comprobado con Alembic sobre `7b145b8f`; mi cifra previa de «71» era un error de expresión regular, corregida).
+- **Corte histórico de este documento:** 76 migraciones lineales hasta `20261101_llm_calls` (comprobado sobre `7b145b8f`). Ese recuento no describe la rama de trabajo actual.
+- **Rama #489 (2026-11-29):** 84 archivos de migración, con cadena propuesta `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`. El último revision ID es la cabeza prevista; falta ejecutar Alembic para acreditar una única cabeza real.
 - Regla del proyecto: nunca `create_all` en producción; toda migración con `alembic revision`. `init_db()` solo en `development` (`backend/app/main.py:41-42`).
 - Credenciales de la base local de desarrollo: ver `CLAUDE.md` (no se repiten aquí).
 - Ramas con migraciones pendientes de integrar (todas **sin ejecutar en producción**):
@@ -274,9 +275,9 @@ erDiagram
 |---|---|---|---|
 | D-1 | **Deriva modelo/BD**: `alembic check` sobre una BD migrada muestra tablas de pago sin migración (`payment_rail_config`, `payment_webhooks`, `paddle_subscriptions`, `stripe_customers`) y FK con `ON DELETE CASCADE` reales que los modelos no declaran (`credit_ledger.user_id`, `referrals`, `referral_codes`, `promo_code_redemptions`, `credit_expense_caps`) | Salida de `alembic check` en la rama #408 (documentada en el cuerpo del PR) | **Verificado** que existe la deriva; **no verificado** su causa (¿tablas creadas por `create_all` en algún momento?) ni su efecto en producción |
 | D-2 | `models/*` declara 70 `ondelete`, mientras 19 ficheros de migración contienen `CASCADE`: no hay una sola política coherente de borrado en cascada; el borrado de cuentas **no** depende de la cascada sino de `_OWNED_TABLES`/`_KEPT_TABLES` en `services/account_deletion.py:51-99` | Conteo con `grep` en esta misión; lectura de `account_deletion.py` por el agente de seguridad | **Verificado** (conteos); la interacción con la BD real, **no verificado** |
-| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Rescatado en #489 (`Numeric(10,2)`), **implementado en código; migración y pruebas pendientes** |
+| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Rescatado en #489: modelo `Numeric(10,2)`, conversión `Decimal` y migración de protección de datos históricos; **ejecución y pruebas pendientes** |
 | D-4 | `credit_ledger.lot_id` sin índice | Migraciones de `master` | Rescatado en #489; índice parcial `CREATE INDEX CONCURRENTLY` añadido, **pendiente de ejecución PostgreSQL y validación de volumen** |
-| D-5 | Reembolso borraba la fila de compra de certificación | `services/certification.py` en `master` | Corregido en #409 (`revoked_at`), **no integrado** |
+| D-5 | Reembolso borraba la fila de compra de certificación | `services/certification.py` en `master` | Rescatado en #489: `revoked_at`, índice único parcial de compras vigentes, idempotencia por transaction ID y downgrade no destructivo; **implementado en rama, ejecución de migración y pruebas pendientes** |
 | D-6 | Dos columnas `DateTime` sin zona horaria: `billing_cycle_start/end` en `models/payment.py:96-97` (modelo heredado); 100 columnas con `DateTime(timezone=True)` en el resto | `grep` en esta misión | **Verificado**; impacto bajo si ese modelo no se usa (ver duplicación) |
 | D-7 | 5 usos de `datetime.utcnow()` (naive): `services/engine/fsrs.py:152,212` y `services/job_worker.py:73,94,99` | `grep` | **Verificado**; riesgo de comparar naive con aware en FSRS/jobs; no se probó un fallo concreto |
 | D-8 | `backend/backup.sql` y `backend/backup_local.sql` están **versionados** y vacíos (0 bytes) | `git ls-files`, `ls -la` | **Verificado**; sin datos expuestos, pero invitan a volcar datos reales al repo |
