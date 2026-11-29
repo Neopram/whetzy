@@ -340,3 +340,79 @@ describe('fetchJsonWithTimeout body deadline', () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });
+
+
+describe('API timeout propagation for non-success and refresh bodies', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('does not turn a stalled non-2xx error body into an ordinary HTTP error', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) => Promise.resolve({
+      ok: false,
+      status: 503,
+      json: () => new Promise<unknown>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    } as Response));
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { quiz, isRequestTimeout } = await import('../services/api');
+    const pending = quiz.start('study');
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await pending.then(
+      () => { throw new Error('Expected the error body to time out'); },
+      (reason: unknown) => reason,
+    );
+
+    expect(isRequestTimeout(error)).toBe(true);
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not treat a stalled successful refresh body as a refreshed session', async () => {
+    vi.useFakeTimers();
+    setLoggedInCookie();
+    let calls = 0;
+    let refreshSignal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) => {
+      calls += 1;
+      if (calls === 1) {
+        return Promise.resolve({
+          ok: false,
+          status: 401,
+          json: () => Promise.resolve({}),
+        } as Response);
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: () => new Promise<unknown>((_resolve, reject) => {
+          refreshSignal = init.signal as AbortSignal;
+          refreshSignal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+        }),
+      } as Response);
+    });
+    const onExpired = vi.fn();
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { auth, setOnSessionExpired } = await import('../services/api');
+    setOnSessionExpired(onExpired);
+    const pending = auth.me();
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    await expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
+    expect(refreshSignal?.aborted).toBe(true);
+    expect(calls).toBe(2);
+    expect(onExpired).not.toHaveBeenCalled();
+  });
+});
