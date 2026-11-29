@@ -86,14 +86,20 @@ def test_bkt_calibration_refuses_insufficient_samples() -> None:
     assert result["sample_size"] < MIN_RESPONSES
 
 
+@pytest.mark.parametrize(
+    ("assistance_audit_version", "expected_sequence_count"),
+    [(1, 1), (None, 0)],
+    ids=["versioned-assistance-audit", "legacy-session-excluded"],
+)
 @pytest.mark.asyncio
 async def test_collection_uses_only_contiguous_frozen_practice_sequences(
-    db_session, user, content_seed
+    db_session, user, content_seed, assistance_audit_version, expected_sequence_count
 ) -> None:
     session = StudySession(
         user_id=user.id,
         mode="study",
         track_id=content_seed["track_id"],
+        assistance_audit_version=assistance_audit_version,
     )
     db_session.add(session)
     await db_session.flush()
@@ -151,8 +157,9 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
     sequences, digest = await collect_practice_sequences(
         db_session, content_seed["skill_id"], baseline_p_l0=0.1, baseline_p_t=0.2
     )
-    assert len(sequences) == 1
-    assert len(sequences[0].observations) == 3
+    assert len(sequences) == expected_sequence_count
+    if expected_sequence_count:
+        assert len(sequences[0].observations) == 3
     assert len(digest) == 64
 
 
