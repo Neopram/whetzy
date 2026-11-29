@@ -321,3 +321,21 @@ Cambios:
 **Condición para reactivar:** decisión expresa del titular; actualización de privacy/terms/refund y subprocesadores; revisión de contratos y transferencias; credenciales segregadas de sandbox/live; pruebas de webhook/idempotencia y autorización financiera. No reactivar solo por configurar secretos.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Tests no ejecutados; no se hizo request a Stripe ni se usaron claves reales. El default false queda explícito en Settings.
+
+ 
+## 48. Webhooks Paddle — bloqueo de cuenta, identidad de suscripción y reembolsos — 2026-11-29
+
+### Endurecimiento escrito en rama
+
+- Los eventos `subscription.*` exigen un ID de entidad válido antes de registrarse/aplicarse.
+- Resolución y bloqueo: se bloquea la fila `users` por `custom_data.user_id`; cuando falta, se intenta resolver por `paddle_subscription_id`. Los ajustes/reembolsos bloquean la cuenta por usuario, suscripción o compra de certificación antes de cualquier revocación.
+- Un evento de suscripción final solo puede cancelar el ID que sigue siendo la suscripción Paddle actual del usuario. Un cancel antiguo no puede retirar una suscripción nueva.
+- Una compra/actualización activa no puede reemplazar otra suscripción Paddle que siga dando acceso ni una entitlement viva de otro proveedor. El evento conflictivo se conserva en `billing_provider_events` como `manual_review` para la bandeja Owner.
+- Una compra de certificación que llega después de que la cuenta se haya desactivado por borrado GDPR se registra como `manual_review`; no se concede el certificado a una identidad inactiva.
+- Reembolso completo: solo revoca el entitlement Paddle cuando el `subscription_id` reembolsado sigue siendo el ID y proveedor Paddle actuales. Un reembolso de un ID anterior no cancela la suscripción que lo reemplazó.
+- Se conserva la política de acceso existente: `past_due` no concede ni extiende acceso premium; no se amplió la ventana de gracia de cobro.
+- La deduplicación normal Paddle sigue en `PaddleEvent`; `billing_provider_events` se usa para conflictos Owner `manual_review`. No se guarda el payload original.
+
+**Pruebas añadidas/ajustadas:** segunda suscripción Paddle vigente → manual_review; compra Paddle frente a proveedor vigente → manual_review; cancelación antigua seguida de reemplazo real; reembolso del ID antiguo sin afectar el nuevo plan; evento de suscripción sin ID → 400; webhook sobre cuenta inactiva → manual_review.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Ninguna prueba se ha ejecutado y no se ha aplicado migración/DB. El acceso a PostgreSQL y un runner CI funcional siguen siendo requisitos para demostrar los locks concurrentes.
