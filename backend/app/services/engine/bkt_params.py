@@ -169,7 +169,7 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
         ).where(
             Question.is_active.is_(True),
             Question.pool == "practica",
-        )
+        ).order_by(Question.id)
     )
     populations: dict[str, SkillPopulation] = {}
     for question_id, skill_id, question_type, options, discrimination in rows.all():
@@ -234,7 +234,7 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
             Question.skill_id == skill_id,
             Question.is_active.is_(True),
             Question.pool == "practica",
-        )
+        ).order_by(Question.id)
     )
     pop = SkillPopulation(skill_id=skill_id)
     for question_id, question_type, options, discrimination in rows.all():
