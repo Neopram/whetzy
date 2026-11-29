@@ -171,3 +171,20 @@ Medido el 2026-11-01 con `git merge-tree` simulando cada fusión sobre `master` 
 
 No fusionar aún: #382 y #385 (rehacer tras #394), #183 (propuesta de cierre). El conflicto en un PR lo resuelve la
 sesión dueña con un merge de `master` (nunca reescribir historia); no se fusiona nada con un conflicto abierto.
+
+---
+
+## Extensión de arquitectura — Whetzy Cognitive Engine (2026-11-29)
+
+La evolución cognitiva longitudinal se especifica en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). Es una ampliación de la dirección técnica, no una sustitución de la serie 55 ni del ledger.
+
+- La serie 55 conserva sus IDs, dependencias y gates.
+- WCE coordina conocimiento, memoria, psicometría, Skill Graph, decisión adaptativa, experimentación y explicabilidad.
+- Los algoritmos actuales son baseline y se conservan.
+- C0 (auditoría de solo lectura) precede a cualquier diseño de migración o implementación.
+- Shadow mode y comparación reproducible preceden a cualquier promoción.
+- No se declara superioridad, causalidad ni innovación patentable sin investigación y evidencia.
+- No se crean IDs de ledger en este addendum. La reconciliación de C0 con series 32, 51, 55 y Evidence determinará si hacen falta filas nuevas o si el alcance ya está representado.
+
+La aceptación final de WCE requiere calibración, retención diferida, transferencia, autonomía, análisis ES/EN, privacidad, rendimiento, fallback y revisión independiente, además de aprobación del Owner.
+
