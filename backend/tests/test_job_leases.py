@@ -208,7 +208,7 @@ async def test_lost_lease_cancels_handler_and_surfaces_unknown_outcome(monkeypat
 
 
 @pytest.mark.asyncio
-async def test_claim_assigns_uuid_heartbeat_and_initial_lease(monkeypatch) -> None:
+async def test_claim_assigns_uuid_heartbeat_and_initial_lease() -> None:
     from app.services.job_worker import JOB_LEASE_SECONDS, claim_pending_jobs
 
     job = Job(
