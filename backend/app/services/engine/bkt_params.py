@@ -151,13 +151,21 @@ def _options_count(options: object) -> int | None:
 
 
 async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
-    """Read every question's format and item parameters, grouped by skill."""
+    """Read active practice questions' format and item parameters, grouped by skill.
+
+    Retired items and the reserved mock-exam pool are not part of the practice
+    BKT prior. Including them would let unavailable or exam-only content alter
+    the learner model used by ordinary practice.
+    """
     rows = await db.execute(
         select(
             Question.skill_id,
             Question.type,
             Question.options_es,
             Question.discrimination,
+        ).where(
+            Question.is_active.is_(True),
+            Question.pool == "practica",
         )
     )
     populations: dict[str, SkillPopulation] = {}
@@ -178,13 +186,17 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
 
 
 async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
-    """Recompute and persist the prior of one skill."""
+    """Recompute and persist the prior from active practice items of one skill."""
     rows = await db.execute(
         select(
             Question.type,
             Question.options_es,
             Question.discrimination,
-        ).where(Question.skill_id == skill_id)
+        ).where(
+            Question.skill_id == skill_id,
+            Question.is_active.is_(True),
+            Question.pool == "practica",
+        )
     )
     pop = SkillPopulation(skill_id=skill_id)
     for question_type, options, discrimination in rows.all():
