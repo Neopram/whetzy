@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Player } from '@lottiefiles/react-lottie-player';
 import { useAppStore } from '../stores/useAppStore';
-import { ApiError, quiz as quizApi, progress as progressApi, gamification, isQuotaError, type ServerFxEvent, type GlossaryTerm, type QuestionPublic, type QuizAnswerResponse, type QuizEndResponse, type SelectionReason, type SkillMasteryDetail, type AnswerEvidence } from '../services/api';
+import { ApiError, quiz as quizApi, progress as progressApi, gamification, isQuotaError, isRequestTimeout, type ServerFxEvent, type GlossaryTerm, type QuestionPublic, type QuizAnswerResponse, type QuizEndResponse, type SelectionReason, type SkillMasteryDetail, type AnswerEvidence } from '../services/api';
 import { enqueue, offlineEventId } from '../services/offlineQueue';
 import { Button } from '../components/common/Button';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -284,8 +284,10 @@ export function QuizScreen() {
         // 42.11: `request()` convierte el fallo de `fetch` en un `ApiError` con
         // `status` null, nunca en `TypeError`; sin mirarlo, con el navegador
         // «en línea» y la red caída (o un 502 de deploy) la respuesta se perdía.
+        const requestTimedOut = isRequestTimeout(e);
         const isNetworkError =
-          !navigator.onLine || e instanceof TypeError || (e instanceof ApiError && e.esTransitorio);
+          !requestTimedOut &&
+          (!navigator.onLine || e instanceof TypeError || (e instanceof ApiError && e.esTransitorio));
         if (isNetworkError && sessionId && question) {
           await enqueue({
             id: offlineEventId(),
@@ -315,7 +317,12 @@ export function QuizScreen() {
           });
           showToast(t('quiz.savedOffline'), 'info');
         } else {
-          showToast(e instanceof Error ? e.message : 'Error', 'error');
+          // A timeout is not queued offline: the API may already have stored
+          // this answer. Tell the learner to refresh/reconcile before retrying.
+          showToast(
+            requestTimedOut ? t('quiz.requestTimedOut') : e instanceof Error ? e.message : 'Error',
+            'error',
+          );
         }
       } finally {
         setSubmitting(false);
