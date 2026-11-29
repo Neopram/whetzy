@@ -496,6 +496,22 @@ class TestGlossary:
         assert stats["glossary"] == 1
 
     @pytest.mark.asyncio
+    async def test_bare_list_glossary_infers_track_from_filename(
+        self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Legacy list files without track_id inherit it from trackNN.json."""
+        root = build_tree(
+            tmp_path / "c", glossary=[_term_payload("solo")]  # no track_id on the term
+        )
+        monkeypatch.setenv("CONTENT_DIR", str(root))
+        stats = await load_content(db_session)
+
+        assert stats["glossary"] == 1
+        term = await db_session.get(GlossaryTerm, "solo")
+        assert term is not None
+        assert term.track_id == "trackX"
+
+    @pytest.mark.asyncio
     async def test_rerun_updates_term_in_place(
         self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
