@@ -167,3 +167,9 @@ Esto reduce trabajos abandonados que todavía no habían empezado y hace visible
 
 
 La liberación tras rollback del claim es condicional a `job.id`, `status=running` y timestamp exacto de la reclamación. Esta guarda evita que la limpieza de un worker cancelado sobrescriba una reclamación sucesora. No equivale a lease distribuido completo ni autoriza requeue de trabajos cuyo handler ya comenzó.
+
+### Claim cancelado antes del handler — protección contra reescribir una reclamación sucesora
+
+Si se interrumpe el commit que marca un lote como running, ningún handler ha empezado. La rama ejecuta rollback y libera filas únicamente cuando siguen en estado running y conservan el mismo started_at de la reclamación original. Si un segundo worker ya reclamó la fila y actualizó el timestamp, la operación de liberación no modifica esa reclamación.
+
+Este control reduce el riesgo de que el worker cancelado sobrescriba el estado del worker sucesor. La prueba simula esa carrera en test_cancelled_claim_releases_unstarted_job_back_to_queue y comprueba que la segunda reclamación sigue running. Está escrita, no ejecutada. El timestamp guard no es un lease token ni cubre un kill del proceso/host fuera del handler.
