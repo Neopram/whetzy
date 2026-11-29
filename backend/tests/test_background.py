@@ -313,3 +313,184 @@ async def test_cancelled_claim_does_not_release_a_successor_workers_claim() -> N
     assert job.started_at is not None
     assert successor_claim == [job.started_at]
     assert db.execute.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_handler_exception_is_recorded_as_unknown_not_retryable_failure(monkeypatch) -> None:
+    """A handler may have completed an external side effect before raising."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=994,
+        user_id=uuid4(),
+        job_type="side_effect_then_error",
+        status="queued",
+        payload={},
+    )
+
+    async def claim_one(_db, max_jobs: int = 1):
+        job.status = "running"
+        job.started_at = datetime.utcnow()
+        return [job]
+
+    async def handler(_job, _db):
+        raise RuntimeError("provider_ack_lost_after_send")
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+    job_worker._JOB_HANDLERS["side_effect_then_error"] = handler
+    try:
+        processed = await job_worker.process_pending_jobs(db)
+    finally:
+        job_worker._JOB_HANDLERS.pop("side_effect_then_error", None)
+
+    assert processed == 1
+    assert job.status == "failed"
+    assert job.result is None
+    assert job.error is not None
+    assert job.error.startswith("job_execution_outcome_unknown:")
+    assert "provider_ack_lost_after_send" in job.error
+    assert "manual retry" in job.error
+    assert db.rollback.await_count == 1
+    assert db.execute.await_count == 1
+    assert db.commit.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_state(monkeypatch) -> None:
+    """A commit that persisted but lost its acknowledgement must not be changed to failed."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=995,
+        user_id=uuid4(),
+        job_type="quick_success",
+        status="queued",
+        payload={},
+    )
+
+    async def claim_one(_db, max_jobs: int = 1):
+        job.status = "running"
+        job.started_at = datetime.utcnow()
+        return [job]
+
+    async def handler(_job, _db):
+        return {"external_reference": "provider-accepted"}
+
+    async def guarded_update(_statement):
+        # The first update prepares status=done. A simulated acknowledged-lost
+        # commit makes that state durable; the recovery update must not match.
+        if db.execute.await_count == 1:
+            return SimpleNamespace(rowcount=1)
+        return SimpleNamespace(rowcount=0)
+
+    commit_calls = 0
+
+    async def uncertain_commit():
+        nonlocal commit_calls
+        commit_calls += 1
+        if commit_calls == 1:
+            job.status = "done"
+            job.result = {"external_reference": "provider-accepted"}
+            raise RuntimeError("connection_lost_after_commit")
+        raise AssertionError("A committed done row must not be rewritten")
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    db = SimpleNamespace(
+        execute=AsyncMock(side_effect=guarded_update),
+        commit=AsyncMock(side_effect=uncertain_commit),
+        rollback=AsyncMock(),
+    )
+    job_worker._JOB_HANDLERS["quick_success"] = handler
+    try:
+        processed = await job_worker.process_pending_jobs(db)
+    finally:
+        job_worker._JOB_HANDLERS.pop("quick_success", None)
+
+    assert processed == 1
+    assert job.status == "done"
+    assert job.error is None
+    assert job.result == {"external_reference": "provider-accepted"}
+    assert db.execute.await_count == 2
+    assert db.rollback.await_count == 1
+    assert db.commit.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(monkeypatch) -> None:
+    """When the terminal commit did not persist, retain a manual-reconciliation state."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=996,
+        user_id=uuid4(),
+        job_type="quick_success_uncommitted",
+        status="queued",
+        payload={},
+    )
+
+    async def claim_one(_db, max_jobs: int = 1):
+        job.status = "running"
+        job.started_at = datetime.utcnow()
+        return [job]
+
+    async def handler(_job, _db):
+        return {"attempted": True}
+
+    async def guarded_update(_statement):
+        if db.execute.await_count == 1:
+            return SimpleNamespace(rowcount=1)
+        return SimpleNamespace(rowcount=1)
+
+    commit_calls = 0
+
+    async def uncertain_commit():
+        nonlocal commit_calls
+        commit_calls += 1
+        if commit_calls == 1:
+            raise RuntimeError("connection_lost_before_commit")
+        return None
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    db = SimpleNamespace(
+        execute=AsyncMock(side_effect=guarded_update),
+        commit=AsyncMock(side_effect=uncertain_commit),
+        rollback=AsyncMock(),
+    )
+    job_worker._JOB_HANDLERS["quick_success_uncommitted"] = handler
+    try:
+        processed = await job_worker.process_pending_jobs(db)
+    finally:
+        job_worker._JOB_HANDLERS.pop("quick_success_uncommitted", None)
+
+    assert processed == 1
+    assert job.status == "failed"
+    assert job.result is None
+    assert job.error is not None
+    assert job.error.startswith("job_terminal_commit_outcome_unknown:")
+    assert "connection_lost_before_commit" in job.error
+    assert db.execute.await_count == 2
+    assert db.rollback.await_count == 1
+    assert db.commit.await_count == 2
