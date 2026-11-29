@@ -113,7 +113,7 @@ async def test_concurrent_restore_and_expired_purge_have_one_terminal_outcome() 
 
         restored, purged = await asyncio.gather(restore(), purge())
         assert restored is False
-        assert purged in (0, 1)
+        assert purged == 1
 
         async with sessions() as db:
             current = await db.get(User, user_id)

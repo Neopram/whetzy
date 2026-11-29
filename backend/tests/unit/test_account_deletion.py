@@ -306,6 +306,41 @@ async def test_owner_cancel_reactivates_the_account(client, db_session, user, ow
     assert user.is_active is True
 
 
+@pytest.mark.asyncio
+async def test_owner_cancel_cancels_every_duplicate_pending_request(
+    client, db_session, user, owner2fa
+) -> None:
+    await account_deletion.request_deletion(db_session, user)
+    duplicate = GDPRRequest(
+        user_id=user.id,
+        request_type="deletion",
+        status="pending",
+        created_at=datetime.now(UTC) - timedelta(days=3),
+    )
+    db_session.add(duplicate)
+    await db_session.commit()
+
+    response = await client.post(
+        f"/api/v1/admin/gdpr/deletions/{user.id}/cancel",
+        json={"reason": "el titular confirmó que desea recuperar la cuenta"},
+        headers=_h({"Authorization": f"Bearer {owner2fa.token}"}),
+    )
+    assert response.status_code == 200, response.text
+
+    rows = await _pending(db_session, user.id)
+    assert rows == []
+    cancelled = (
+        await db_session.execute(
+            select(GDPRRequest).where(
+                GDPRRequest.user_id == user.id,
+                GDPRRequest.request_type == "deletion",
+            )
+        )
+    ).scalars().all()
+    assert len(cancelled) == 2
+    assert {row.status for row in cancelled} == {"cancelled"}
+
+
 # ── La misma regla por OAuth ──────────────────────────────────────────────────
 
 OAUTH = "/api/v1/auth/oauth"
