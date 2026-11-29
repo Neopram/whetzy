@@ -390,3 +390,25 @@ Diseño futuro:
 
 C0 no autoriza crear eventos ni vincular historial de tutor con respuestas todavía.
 
+## 23. Reconciliación WCE con el ledger existente
+
+No se crea una serie paralela ni IDs nuevos por ahora. Las fases C0–C10 son un mapa técnico de la arquitectura objetivo y se ejecutan mediante las filas existentes, respetando dependencias y estados actuales de AUTONOMOUS_STATE.md.
+
+| Fase WCE | Filas existentes que cubren el alcance | Dependencia / límite |
+|---|---|---|
+| C0 Baseline audit | 55.11, 55.12, 55.13, 55.14; 14.10; 32.2, 32.5, 32.6; 51.4 | Auditar sin cambiar estados; 14.10/32.2 bloqueadas por datos/H.10; 51.4 DOING |
+| C1 Contracts/versioning | 55.7 + 55.11 | Data lineage y semántica/versionado preceden a snapshots nuevos |
+| C2 Cognitive State Model | 55.11 + 55.14 | No confundir evidencia observada, estimación y predicción |
+| C3 Memory/knowledge | 32.5 + 32.6 + 51.4 | FSRS-6 parcial; revisar updated_at/olvido; no doble contabilización |
+| C4 Psychometrics | 14.10 + 55.13 | IRT bloqueado por datos; calidad de ítems y muestra suficiente |
+| C5 Skill Graph | 55.12 | Taxonomía, prerrequisitos y mapping pregunta–skill–evaluación |
+| C6 Decision Intelligence | 51.4 + 55.11 | Política explicable; Thompson existente solo en placement |
+| C7 Experimentation | 32.2 + 55.15 | A/B BKT/DKT y tutor/aprendizaje bloqueados por H.10; no causalidad observacional |
+| C8 Explainability/Readiness | 55.14 + 55.17 | Evidencia y contratos; no credencial nueva sin metodología validada |
+| C9 Shadow evaluation | 55.13 + 55.15 + 55.7 | Baseline exacto, versión, calibración, sesgo y límites |
+| C10 Pilot/promotion | 55.13 + 55.14 + 55.17 + release gates | aprobación del Owner, rollback, privacidad y evidencia reproducible |
+
+Los estados de cada fila siguen siendo los del ledger consultado el 2026-11-29: 55.11/55.12/55.14 TODO; 55.13 PARCIAL (calibración bloqueada por H.10); 55.15 BLOCKED (H.10); 32.2 BLOCKED (H.10); 32.5 PARCIAL; 32.6 TODO; 51.4 DOING; 14.10 BLOCKED por datos. Este documento no modifica ni sustituye esos estados.
+
+**Orden recomendado:** primero terminar la auditoría C0 y corregir la integridad del baseline de medición; después ejecutar 55.11/55.12/55.7 y 55.14 en su orden de dependencias. No abrir una migración WCE antes de cerrar los contratos y la privacidad.
+

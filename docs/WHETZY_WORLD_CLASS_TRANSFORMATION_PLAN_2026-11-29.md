@@ -1581,3 +1581,7 @@ El plan integral conserva sus doce oleadas de producto. WCE es un programa técn
 
 PR #489 abierta, draft, no fusionada, mergeable=true. Head branch feat/whetzy-clean-transform-2026-11-28; HEAD observado 93c367c1c1d8ff91b525facbf09f2ff9985aa472; 401 commits ahead / 0 behind; 252 archivos, +19.831 / -1.981. Run 46229082910 terminó con los cuatro jobs (android, frontend, e2e, backend) en failure y steps=null; ninguna suite se ejecutó. No PASS ni fallo funcional confirmado. Este corte es histórico al momento de consulta; el commit de este addendum hará avanzar la rama. Consultar GitHub antes de cualquier integración.
 
+## Integración del roadmap WCE con las oleadas y el ledger
+
+WCE es una línea técnica transversal, no un programa independiente que duplique trabajo. Su implementación queda subordinada a las dependencias de las series existentes: 55.7/55.11 (semántica y versionado), 55.12 (competencias), 55.13 (calidad psicométrica), 55.14 (Evidence Profile), 55.15 (aprendizaje/tutor y causalidad), además de 14.10, 32.2, 32.5, 32.6 y 51.4. Las fases C0–C10 se mapean en WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §23. El ledger conserva la autoridad; no se crean IDs ni se alteran estados con este plan.
+

@@ -211,3 +211,19 @@ Antes de crear cualquier tabla/evento cognitivo, integrar su clasificación en e
 
 Antes de estimar autonomía/transferencia, diseñar eventos mínimos que enlacen pregunta/sesión, tutor/pistas y respuesta. El endpoint de tutor actual no recibe session_id/response_id y Response no almacena help_level/hint_count/solution_revealed; el tiempo de respuesta es client-reported. No inferir independencia a partir de ausencia de una fila de tutor ni castigar al alumno por solicitar ayuda. La instrumentación debe incluir privacidad, exportación, borrado, retención y tests de aislamiento.
 
+## Mapeo de WCE al ledger — sin duplicar series (2026-11-29)
+
+Las fases C0–C10 se ejecutarán sobre las filas existentes, no mediante IDs paralelos:
+- C0/C1: 55.7, 55.11, 55.12, 55.13, 55.14; además 14.10, 32.2, 32.5, 32.6 y 51.4.
+- C2: 55.11 y 55.14.
+- C3: 32.5, 32.6 y 51.4.
+- C4: 14.10 y 55.13.
+- C5: 55.12.
+- C6: 51.4 y 55.11.
+- C7: 32.2 y 55.15.
+- C8: 55.14 y 55.17.
+- C9: 55.7, 55.13 y 55.15.
+- C10: 55.13, 55.14, 55.17 y release gates.
+
+Estados al consultar el ledger el 2026-11-29: 55.11 TODO; 55.12 TODO; 55.13 PARCIAL, calibración bloqueada por H.10; 55.14 TODO; 55.15 BLOCKED por H.10; 14.10 BLOCKED por datos; 32.2 BLOCKED por H.10; 32.5 PARCIAL; 32.6 TODO; 51.4 DOING. No cambiar estados por la creación de esta arquitectura. AUTONOMOUS_STATE.md sigue siendo la única fuente de estados.
+
