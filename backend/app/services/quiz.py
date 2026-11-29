@@ -333,9 +333,14 @@ async def apply_evidence(
     *,
     source: EvidenceSource,
     now: datetime | None = None,
+    transition_out: dict[str, Any] | None = None,
 ) -> float:
     """One answer with no `Response` row behind it (duels have no StudySession,
-    and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`."""
+    and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`.
+
+    When supplied, `transition_out` receives the same immutable BKT/Elo/FSRS
+    replay payload persisted by quiz responses, so non-Quiz evidence is auditable.
+    """
     state = await _get_or_create_skill_state(db, user_id, question.skill_id)
     # G1 (BUILD-08): make sure the engine knows this skill's own BKT
     # parameters before the update. `ensure_params` is a dict lookup once the
@@ -344,7 +349,8 @@ async def apply_evidence(
     await ensure_params(db, bkt, question.skill_id)
     _apply_engines(
         state, question, correct, response_time_ms,
-        question.expected_time_ms or response_time_ms, now or _now(), source=source,
+        question.expected_time_ms or response_time_ms, now or _now(),
+        source=source, transition_out=transition_out,
     )
     await db.flush()
     return state.p_known
