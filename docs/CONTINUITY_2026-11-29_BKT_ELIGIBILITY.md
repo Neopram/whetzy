@@ -98,3 +98,25 @@ Changed:
 - `backend/tests/unit/test_offline_eval.py` — invalid-bin regression cases.
 
 Validation status: tests remain **not executed** because the repository's latest Actions jobs were not allocated a runner. This is a source change plus test coverage, not a PASS claim.
+
+
+## Revisión adicional — métricas offline y criterios de evaluación (2026-11-29)
+
+La revisión estática posterior detectó que la corrección anterior del número de tramos no se había aplicado en ambas salidas: `ece()` validaba `bins` `, pero `reliability_table()` no lo hacía. Esto dejaba viva la regresión ya escrita para `0`, `-1`, `1.5` y `True`.
+
+Correcciones incorporadas en la rama:
+- `_check_bins(bins)` se ejecuta también antes de asignar los tramos de `reliability_table()` (commit `e8facc5934f012365ec6e3c88c73c41071f9a50a`).
+- La validación común rechaza probabilidades booleanas o no numéricas, así como NaN/infinito/fuera de [0, 1].
+- Los resultados observados deben ser booleanos reales. `evaluate()` valida los pares antes de calcular Brier, evitando métricas derivadas de datos mal tipados.
+- El evaluador BKT offline rechaza `snapshot_version=True`; en Python ese valor compara igual a 1 y podía superar la comprobación anterior.
+- Se añadieron pruebas para esas entradas inválidas y la versión booleana del snapshot.
+
+Commits:
+- `1629322d86767b546414158ab20b1a8ea59bf525` — validación estricta de métricas y versión de snapshot.
+- `93eedd4cb78b2ee0b5984e60a9b7fe3ac3936172` — regresiones de entradas malformadas.
+
+### Validación CI del HEAD de código
+
+Run `46293804903`, SHA `93eedd4cb78b2ee0b5984e60a9b7fe3ac3936172`: backend, frontend, E2E y Android terminaron en failure en 1–2 segundos; los cuatro informan `runner_id=0`, `runner_name=""` y `steps=[]`. No hubo checkout, instalación ni ejecución de estas pruebas. No se clasifica como fallo funcional ni como PASS.
+
+**Estado:** corrección y pruebas incorporadas, ejecución pendiente. PR #489 sigue OPEN/DRAFT; master y producción intactos. Se mantiene el bloqueo externo de Actions. No se autoriza merge ni release.
