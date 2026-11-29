@@ -37,6 +37,8 @@ of replacing it with something new.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import math
 from dataclasses import dataclass, field
@@ -50,6 +52,31 @@ from app.models.content import Question
 from app.services.engine.bkt import BKTModel, SkillParams
 
 logger = logging.getLogger("whetzy.bkt_params")
+
+
+def _parameter_metadata(row: SkillBKTParams) -> dict[str, object]:
+    provenance = row.provenance
+    canonical = json.dumps(provenance, sort_keys=True, separators=(",", ":"), default=str) if provenance is not None else ""
+    status = (
+        "verified"
+        if row.source == "calibrated"
+        and row.parameter_version == "bkt-calibrated-v1"
+        and isinstance(provenance, dict)
+        and provenance.get("status") == "verified"
+        and row.calibration_sample_size is not None
+        and row.calibration_user_count is not None
+        and row.calibrated_at is not None
+        else "unverified" if row.source == "calibrated" else "derived"
+    )
+    return {
+        "parameter_version": row.parameter_version,
+        "source": row.source,
+        "status": status,
+        "provenance_sha256": hashlib.sha256(canonical.encode()).hexdigest() if canonical else None,
+        "calibration_sample_size": row.calibration_sample_size,
+        "calibration_user_count": row.calibration_user_count,
+        "calibrated_at": row.calibrated_at.isoformat() if row.calibrated_at else None,
+    }
 
 #: Smallest guess probability a skill may have. A free-response or executable
 #: item cannot really be guessed, but "exactly zero" degenerates BKT: with
@@ -358,6 +385,7 @@ async def load_registry(db: AsyncSession, model: BKTModel) -> int:
                 p_dk_known=row.p_dk_known,
                 p_dk_unknown=row.p_dk_unknown,
             ),
+            metadata=_parameter_metadata(row),
         )
     if rows:
         logger.info("BKT parameters loaded: %d skills", len(rows))
@@ -387,6 +415,11 @@ async def ensure_params(db: AsyncSession, model: BKTModel, skill_id: str) -> Ski
     ).scalar_one_or_none()
     if row is None:
         params = await refresh_skill_params(db, skill_id)
+        row = (
+            await db.execute(
+                select(SkillBKTParams).where(SkillBKTParams.skill_id == skill_id)
+            )
+        ).scalar_one_or_none()
     else:
         params = SkillParams(
             p_l0=row.p_l0,
@@ -396,7 +429,11 @@ async def ensure_params(db: AsyncSession, model: BKTModel, skill_id: str) -> Ski
             p_dk_known=row.p_dk_known,
             p_dk_unknown=row.p_dk_unknown,
         )
-    model.set_params(skill_id, params)
+    model.set_params(
+        skill_id,
+        params,
+        metadata=_parameter_metadata(row) if row is not None else None,
+    )
     return params
 
 
