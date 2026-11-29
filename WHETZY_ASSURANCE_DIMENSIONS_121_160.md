@@ -204,3 +204,8 @@ Ver §4.
 2. **Conflicto con ADR-95 #8** en 145 y con ADR-95 #5 en todo el programa: cada fila debe declarar la **decisión concreta que ayuda a tomar**.
 3. **Conflicto potencial con el cuadro de 120.** `WHETZY_SCORECARD.md` contiene porcentajes manuales; bajo las nuevas reglas queda como **histórico/opinión** (ver marco §9).
 4. **Nada de esto está implementado.** Ningún criterio de las nuevas filas se ha ejecutado salvo los tres registros de muestra del marco.
+
+
+## Addendum — relación con D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` no crea otras quince dimensiones ni aprueba las propuestas 121–160. Se debe construir un crosswalk entre D01–D15 y las dimensiones ya existentes para detectar cobertura, solapamiento y vacíos. Se mantiene la restricción de este documento: sus propuestas siguen sin autorización de implementación hasta decisión explícita del Owner.
