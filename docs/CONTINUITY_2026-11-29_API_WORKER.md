@@ -32,7 +32,7 @@ En `backend/app/services/job_worker.py`:
 - Las filas legacy de esos tipos fallan con `job_type_disabled`, motivo explícito y estado terminal `failed`.
 - Los tipos desconocidos fallan con `unknown_job_type`.
 - Los nombres legacy conservan wrappers importables para no romper imports antiguos, pero no se registran como handlers activos.
-- Los handlers activos observados son `reactivation_check` y `run_payouts`.
+- Corrección posterior: solo `run_payouts` permanece registrado como handler aprobado. `reactivation_check` se deshabilitó en la cola porque el email usa dispatch fire-and-forget y no permite confirmar entrega; el servicio periódico sigue existiendo fuera de la cola.
 - La reclamación por lote usa `FOR UPDATE SKIP LOCKED` y marca `running` antes de liberar la transacción.
 
 Tests escritos en `backend/tests/test_background.py` cubren el ciclo de vida de tareas, logging de errores, tipos legacy y tipo desconocido. No se han ejecutado.
@@ -405,7 +405,7 @@ Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `
 
 - register_job_handler() admite timeout_seconds positivo por handler y guarda el contrato en _JOB_HANDLER_TIMEOUT_SECONDS.
 - Deadline por defecto para handlers no configurados: 900 s (15 min).
-- reactivation_check: 1.800 s (30 min), por su posible lote de envíos de marketing.
+- reactivation_check: deshabilitado en la cola hasta disponer de acuse durable de entrega; no tiene deadline de worker porque no se registra como handler.
 - run_payouts: 120 s (2 min), ya que solo mueve filas a processing y no transfiere fondos.
 - execute_job() distingue el timeout de su propio scope asyncio del TimeoutError lanzado por un proveedor. Solo el primero se convierte en JobHandlerTimeoutError / job_handler_timeout_outcome_unknown.
 - Un deadline agotado cancela el handler y se registra como resultado incierto; no se reencola ni reintenta automáticamente.
