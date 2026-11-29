@@ -720,3 +720,15 @@ async def test_terminal_success_is_rejected_when_lease_expiry_is_missing() -> No
     assert job.result is None
     assert db.commit.await_count == 0
     assert db.rollback.await_count == 1
+
+
+@pytest.mark.parametrize(
+    "timeout_seconds",
+    [0, -1, True, 1.5],
+    ids=["zero", "negative", "boolean", "float"],
+)
+def test_job_handler_deadline_must_be_a_positive_integer(timeout_seconds) -> None:
+    from app.services.job_worker import register_job_handler
+
+    with pytest.raises(ValueError, match="positive integer"):
+        register_job_handler("invalid_timeout_contract", timeout_seconds=timeout_seconds)
