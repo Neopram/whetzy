@@ -182,3 +182,30 @@ Revisión directa de `backend/app/services/job_worker.py` y del arranque en `bac
 
 La relectura de `job_worker.py` y `periodic.py` confirma una excepción importante que debe quedar explícita: `run_payouts` sí está registrado (timeout 120 s) y llama a `process_monthly_payouts`. Ese servicio, únicamente en día UTC 15, cambia filas `InstructorPayout` de `pending` a `processing` cuando alcanzan el mínimo de 50 EUR; no transfiere fondos ni invoca un proveedor de pagos. La misma función también se ejecuta desde `periodic_jobs_loop`; el filtro por `status == pending` y el bloqueo `FOR UPDATE SKIP LOCKED` evitan que la segunda ejecución procese las mismas filas. Esto es una mutación interna de preparación/liquidación, no una transferencia bancaria. Debe mantenerse así: el pago real sigue siendo una acción manual del Owner. El worker no debe describirse como totalmente inactivo ni como un motor de pagos automatizado.
 
+
+## 39. Revisión auth transaccional — recuperación y verificación de correo — 2026-11-29
+
+### Cambios incorporados en la rama de trabajo
+
+- /auth/forgot-password ahora invalida todos los enlaces anteriores no usados antes de emitir uno nuevo. El bloqueo de la fila users serializa peticiones concurrentes por cuenta en PostgreSQL.
+- /auth/reset-password bloquea la cuenta, reclama el token mediante UPDATE condicional (used=false y expires_at > now), invalida los enlaces hermanos y cambia contraseña/jwt_version en la misma transacción. Un token que expire mientras espera el bloqueo ya no puede usarse.
+- /auth/register rechaza en producción la creación de una cuenta cuando el proveedor efectivo de correo es el fallback log; devuelve 503 antes de persistir al usuario. Evita cuentas no verificables por una configuración de correo ausente.
+- La emisión de enlaces de verificación comparte el bloqueo por usuario con el endpoint de verificación. Verificar reclama el token mediante UPDATE condicional y fecha de expiración; la primera verificación consume todos los enlaces hermanos para impedir que sigan vivos.
+- Se añadieron regresiones de integración para invalidación/replay de reset, invalidación de enlaces de verificación y registro sin correo configurado.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Código y tests están en la rama, pero no se ha ejecutado pytest ni validado concurrencia real en PostgreSQL. Requiere CI ejecutable, pytest y una prueba multi-conexión PostgreSQL de reset/resend/verify. No declarar PASS hasta obtener esa evidencia.
+
+## 40. DEBT-PAY-02 — cancelaciones externas no reconciliables tras fallo
+
+La relectura de account_deletion.py, paddle_billing.py, webhooks.py y GDPRRequest encontró una brecha de alto impacto:
+
+- Al solicitar el borrado, la cuenta se desactiva y se confirma la transacción local; después se llama a cancel_subscription para Paddle.
+- El resultado False (sin API key, error HTTP o fallo de red) no altera la respuesta del borrado ni deja una fila de reconciliación durable. La cancelación puede no haberse producido.
+- Tras 30 días, _purge_user elimina paddle_subscription_id y subscription_provider del usuario. GDPRRequest conserva estado/fecha, pero no el ID externo ni el resultado de cancelación. Se pierde así la referencia local necesaria para localizar la suscripción fallida.
+- En reembolsos, el evento Paddle se confirma antes de solicitar la cancelación inmediata del plan; si la llamada posterior falla, el evento ya queda consumido y el webhook duplicado no vuelve a solicitarla. Hoy solo queda una alerta en logs para actuación manual.
+
+**Decisión de seguridad/negocio:** no bloquear ni retrasar el derecho de borrado por indisponibilidad de Paddle; tampoco activar retries financieros opacos o una transferencia automática. Antes de release, diseñar una outbox/reconciliation record separada de la identidad educativa del alumno, con referencia externa mínima, estados explícitos (pending/attempted/succeeded/manual_review), timestamps, error allowlisted y audit trail sin credenciales ni datos de pago sensibles. El Owner debe tener una vista de cancelaciones pendientes y capacidad manual de reconciliación. Para reintentos automáticos se requiere contrato explícito de idempotencia, límites/backoff, seguridad de credenciales, alertas y pruebas sandbox. Definir plazo legal de retención de la referencia externa antes de purgarla.
+
+**Impacto:** P0 antes de facturar usuarios en producción. La cancelación de suscripción no está demostrada cuando falla el proveedor; la purga actual puede borrar el identificador de seguimiento. No resolver cambiando silenciosamente la respuesta del endpoint ni preservando todos los datos indefinidamente.
+
+**Estado:** OPEN / FOUNDER_DECISION. No se ha implementado la outbox. No se han usado credenciales reales, no se han llamado APIs financieras externas y no se ha ejecutado ninguna operación de pago.

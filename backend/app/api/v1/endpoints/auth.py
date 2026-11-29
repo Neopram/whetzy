@@ -669,7 +669,8 @@ class ResendVerificationRequest(BaseModel):
 def require_outbound_email() -> None:
     """H.30: in production with no provider, the `log` fallback sends nothing.
 
-    Answering 200 there told users a link was on its way when none ever would be.
+    Registration, verification resend and password-reset flows must not claim
+    an email will arrive when the only effective provider is the log fallback.
     The check depends only on server configuration, never on the email asked
     for, so it reveals nothing about which accounts exist.
     """
