@@ -9,6 +9,7 @@ horizontally scalable (no in-memory session affinity required).
 
 from __future__ import annotations
 
+import math
 import random
 import secrets
 import uuid
