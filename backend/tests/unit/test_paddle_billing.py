@@ -310,6 +310,39 @@ async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_sess
 
 
 @pytest.mark.asyncio
+async def test_webhook_past_due_updates_only_the_current_paddle_subscription(
+    client, db_session, user
+) -> None:
+    created = _event("subscription.created", _sub(user.id))
+    assert (await _post(client, created)).status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    expires_at = user.subscription_expires_at
+
+    past_due = _event(
+        "subscription.updated",
+        _sub(user.id, status="past_due"),
+        event_id="evt_paddle_current_past_due",
+    )
+    response = await _post(client, past_due)
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_01test"
+    assert user.subscription_status == "past_due"
+    assert user.is_premium is True
+    assert user.subscription_expires_at == expires_at
+
+    # A redelivery is acknowledged but cannot change the persisted result.
+    duplicate = await _post(client, past_due)
+    assert duplicate.status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_status == "past_due"
+
+
+@pytest.mark.asyncio
 async def test_webhook_records_the_eu_withdrawal_waiver_once(client, db_session, user) -> None:
     """La casilla del art. 16.m que exige /checkout queda guardada en el alumno."""
     data = _sub(user.id, custom_data={"user_id": str(user.id), "eu_withdrawal_waiver": "accepted"})
