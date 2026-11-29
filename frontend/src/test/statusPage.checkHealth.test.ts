@@ -4,6 +4,9 @@
  * esta página buscaba antes en el cuerpo de la respuesta. `db` se quedaba en
  * 'unknown' para siempre y 'degraded' era inalcanzable: una base de datos
  * caída se veía exactamente igual que la API entera caída (0.16).
+ *
+ * The endpoint only proves API reachability and a basic DB query; it does not
+ * probe external providers, background workers, email or the browser runtime.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkHealth } from '../pages/StatusPage';
