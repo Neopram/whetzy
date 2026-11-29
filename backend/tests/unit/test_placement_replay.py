@@ -6,6 +6,7 @@ from app.services.engine.placement_replay import (
     PlacementReplayError,
     replay_placement_sequence,
     verify_cat_selection,
+    cat_rng_index,
 )
 
 
@@ -94,11 +95,9 @@ def test_placement_replay_rejects_sequence_gap() -> None:
 
 
 def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
-    import random
-
     seed = 987654321
     candidates = ["q-a", "q-b"]
-    index = random.Random(seed).randrange(len(candidates))
+    index = cat_rng_index(seed, len(candidates))
     decision = {
         "version": "cat-selection-v1",
         "step": 1,
@@ -123,11 +122,9 @@ def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
 
 
 def test_cat_selection_detects_rng_or_selected_item_tampering() -> None:
-    import random
-
     seed = 42
     candidates = ["q-a", "q-b"]
-    index = random.Random(seed).randrange(2)
+    index = cat_rng_index(seed, 2)
     decision = {
         "version": "cat-selection-v1", "step": 2, "engine_config": dict(CONFIG),
         "policy": "stratified-module-balance", "requested_band": "basic",
