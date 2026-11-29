@@ -41,7 +41,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, String
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
 
@@ -82,6 +82,16 @@ class SkillBKTParams(Base):
     # source is "prior" is a deterministic function of the content; a row
     # whose source is "calibrated" was fitted from observed answers.
     source: Mapped[str] = mapped_column(String(16), default="prior", nullable=False)
+
+    # Version and provenance for the exact prior/calibration inputs. Legacy
+    # rows are explicitly marked unverified by the migration; no history is invented.
+    parameter_version: Mapped[str] = mapped_column(
+        String(40), default="bkt-content-prior-v1", nullable=False
+    )
+    provenance: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    calibration_sample_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    calibration_user_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    calibrated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
