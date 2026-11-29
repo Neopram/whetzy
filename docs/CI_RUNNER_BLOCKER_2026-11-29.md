@@ -59,3 +59,19 @@ El bloqueo solo se considera resuelto cuando:
 - el ledger y la documentación reflejan únicamente resultados observados.
 
 **Estado al corte: BLOCKED — CI sin runner.** No es PASS, no es un fallo funcional confirmado y no habilita merge/release.
+
+
+## 5. Seguimiento posterior a la actualización documental
+
+Después de registrar este diagnóstico, GitHub generó el run **46231595334** para el HEAD actualizado `4423ee5d5ec82347e02e747156108d55517b40ec`. La consulta de sus jobs confirma el mismo patrón:
+
+| Job | Runner ID | Steps | Resultado |
+|---|---:|---:|---|
+| backend | 0 | 0 | failure inmediato |
+| frontend | 0 | 0 | failure inmediato |
+| e2e | 0 | 0 | failure inmediato |
+| android | 0 | 0 | failure inmediato |
+
+Los jobs finalizaron aproximadamente un segundo después de iniciarse, sin runner ni steps. El run intermedio **46231593180**, asociado al commit del inventario `8125c6ecac0500ab666dd8a440a74366e5f71614`, también terminó en failure. No se repitió manualmente: fueron ejecuciones automáticas asociadas a nuevos commits de la PR.
+
+**Estado confirmado en HEAD `4423ee5d5ec82347e02e747156108d55517b40ec`: BLOCKED — sin runner/steps.** La documentación de diagnóstico, el índice y el inventario están presentes en la rama; el checker documental sigue pendiente de ejecución real.
