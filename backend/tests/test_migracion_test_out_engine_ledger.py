@@ -58,10 +58,10 @@ def test_downgrade_refuses_to_discard_nonempty_ledger():
         conn.execute(sa.text("CREATE TABLE mock_exam_attempts (id INTEGER PRIMARY KEY)"))
         conn.execute(sa.text("INSERT INTO mock_exam_attempts VALUES (1)"))
         _run(conn, migration.upgrade)
-        conn.execute(sa.text(
-            "UPDATE mock_exam_attempts SET engine_transition_ledger = "
-            "'[{\\"question_id\\":\\"q1\\"}]' WHERE id=1"
-        ))
+        conn.execute(
+            sa.text("UPDATE mock_exam_attempts SET engine_transition_ledger = :payload WHERE id=1"),
+            {"payload": '[{"question_id":"q1"}]'},
+        )
         with pytest.raises(RuntimeError, match="refusing to discard adaptive evidence"):
             _run(conn, migration.downgrade)
 
