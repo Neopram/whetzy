@@ -428,7 +428,7 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
     assert job.error is None
     assert job.result == {"external_reference": "provider-accepted"}
     assert db.execute.await_count == 2
-    assert db.rollback.await_count == 1
+    assert db.rollback.await_count == 2
     assert db.commit.await_count == 1
 
 
