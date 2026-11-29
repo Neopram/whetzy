@@ -129,6 +129,7 @@ sigue valiendo (RUNBOOK §1). Después, `node frontend/scripts/check-deployed.mj
 | Arquitectura objetivo del motor cognitivo longitudinal (BKT/FSRS/IRT/Elo + memoria, transferencia, decisiones y experimentación) | [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md) |
 | Plan integral de transformación de producto y sus oleadas | [WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md](WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md) |
 | Auditoría de brechas y riesgos del producto | [PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md](PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md) |
+| Catálogo integral de 15 dominios de capacidad, estándares, prioridades y aceptación | [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md) |
 
 La arquitectura WCE es una dirección de diseño, no una afirmación de implementación. El estado operativo sigue exclusivamente en AUTONOMOUS_STATE.md; las decisiones, en DECISIONS.md.
 
