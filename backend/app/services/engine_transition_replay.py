@@ -45,7 +45,12 @@ def _require_keys(value: Any, required: set[str], label: str) -> dict[str, Any]:
 
 def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     """Recompute a captured transition without reading mutable live state."""
-    if not isinstance(snapshot, dict) or snapshot.get("snapshot_version") != 1:
+    if (
+        not isinstance(snapshot, dict)
+        or isinstance(snapshot.get("snapshot_version"), bool)
+        or not isinstance(snapshot.get("snapshot_version"), int)
+        or snapshot["snapshot_version"] != 1
+    ):
         raise TransitionReplayError("unsupported engine transition snapshot version")
 
     required = {"captured_at", "source", "declared_unknown", "outcome", "question", "bkt", "elo", "fsrs"}
@@ -79,13 +84,30 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "FSRS snapshot",
     )
     source = snapshot["source"]
-    if source not in {"practice", "duel", "test_out", "placement"}:
+    if not isinstance(source, str) or source not in {"practice", "duel", "test_out", "placement"}:
         raise TransitionReplayError("unsupported evidence source")
-    if (
-        "declared_unknown" in snapshot
-        and not isinstance(snapshot.get("declared_unknown"), bool)
-    ):
+    if not isinstance(snapshot.get("declared_unknown"), bool):
         raise TransitionReplayError("declared_unknown must be a boolean")
+    if not isinstance(outcome.get("correct"), bool):
+        raise TransitionReplayError("outcome.correct must be a boolean")
+    response_time_ms = outcome.get("response_time_ms")
+    if (
+        isinstance(response_time_ms, bool)
+        or not isinstance(response_time_ms, int)
+        or response_time_ms < 0
+    ):
+        raise TransitionReplayError("outcome.response_time_ms must be a non-negative integer")
+    if not isinstance(question.get("id"), str) or not question["id"]:
+        raise TransitionReplayError("question.id must be a non-empty string")
+    if not isinstance(question.get("skill_id"), str) or not question["skill_id"]:
+        raise TransitionReplayError("question.skill_id must be a non-empty string")
+    expected_time_ms = question.get("expected_time_ms")
+    if (
+        isinstance(expected_time_ms, bool)
+        or not isinstance(expected_time_ms, int)
+        or expected_time_ms <= 0
+    ):
+        raise TransitionReplayError("question.expected_time_ms must be a positive integer")
     calibration_eligibility_ok = True
     if "calibration_eligible" in snapshot:
         assistance = snapshot.get("assistance_context")
@@ -106,8 +128,8 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         or fsrs_data.get("version") != "fsrs-6-local-v1"
     ):
         raise TransitionReplayError("unsupported adaptive engine algorithm version")
-    declared_unknown = bool(snapshot["declared_unknown"])
-    correct = bool(outcome["correct"])
+    declared_unknown = snapshot["declared_unknown"]
+    correct = outcome["correct"]
     now = _datetime(snapshot["captured_at"])
     if now is None:
         raise TransitionReplayError("captured_at is required")
@@ -268,8 +290,10 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         due=_datetime(before.get("due")),
         last_review=_datetime(before.get("last_review")),
     )
-    response_time_ms = int(outcome["response_time_ms"])
-    expected_time_ms = max(1, int(question["expected_time_ms"]))
+    # The input contract was type-checked above; never normalize malformed JSON
+    # into a different historical event during replay.
+    response_time_ms = outcome["response_time_ms"]
+    expected_time_ms = question["expected_time_ms"]
     expected_base_grade = (
         1 if not correct
         else 4 if response_time_ms / expected_time_ms < 0.3
