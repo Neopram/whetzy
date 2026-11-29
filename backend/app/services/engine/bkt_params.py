@@ -111,6 +111,11 @@ class SkillPopulation:
     n_free_response: int = 0
     guess_sum: float = 0.0
     slip_sum: float = 0.0
+    source_items: list[dict[str, object]] = None  # type: ignore[assignment]
+
+    def __post_init__(self) -> None:
+        if self.source_items is None:
+            self.source_items = []
 
     @property
     def mean_guess(self) -> float:
@@ -160,7 +165,9 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
     """
     rows = await db.execute(
         select(
+            Question.id,
             Question.skill_id,
+            Question.id,
             Question.type,
             Question.options_es,
             Question.discrimination,
@@ -170,7 +177,7 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
         )
     )
     populations: dict[str, SkillPopulation] = {}
-    for skill_id, question_type, options, discrimination in rows.all():
+    for question_id, skill_id, question_type, options, discrimination in rows.all():
         n_options = _options_count(options)
         guess = format_guess_rate(question_type, n_options)
         slip = slip_rate(guess, discrimination if discrimination is not None else 1.0)
@@ -181,6 +188,14 @@ async def collect_populations(db: AsyncSession) -> dict[str, SkillPopulation]:
         pop.n_questions += 1
         pop.guess_sum += guess
         pop.slip_sum += slip
+        pop.source_items.append({
+            "question_id": str(question_id),
+            "question_type": str(question_type),
+            "options_count": n_options,
+            "discrimination": float(discrimination if discrimination is not None else 1.0),
+            "guess_rate": guess,
+            "slip_rate": slip,
+        })
         if question_type in _FREE_RESPONSE_TYPES:
             pop.n_free_response += 1
     return populations
@@ -198,6 +213,7 @@ def _prior_provenance(population: SkillPopulation) -> dict[str, object]:
             "free_response_count": population.n_free_response,
             "guess_sum": population.guess_sum,
             "slip_sum": population.slip_sum,
+            "items": list(population.source_items),
         },
         "derivation": {
             "p_g_floor": P_G_FLOOR,
@@ -225,13 +241,21 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
         )
     )
     pop = SkillPopulation(skill_id=skill_id)
-    for question_type, options, discrimination in rows.all():
+    for question_id, question_type, options, discrimination in rows.all():
         n_options = _options_count(options)
         guess = format_guess_rate(question_type, n_options)
         slip = slip_rate(guess, discrimination if discrimination is not None else 1.0)
         pop.n_questions += 1
         pop.guess_sum += guess
         pop.slip_sum += slip
+        pop.source_items.append({
+            "question_id": str(question_id),
+            "question_type": str(question_type),
+            "options_count": n_options,
+            "discrimination": float(discrimination if discrimination is not None else 1.0),
+            "guess_rate": guess,
+            "slip_rate": slip,
+        })
         if question_type in _FREE_RESPONSE_TYPES:
             pop.n_free_response += 1
 
