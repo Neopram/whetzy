@@ -203,6 +203,7 @@ La relectura de account_deletion.py, paddle_billing.py, webhooks.py y GDPRReques
 - El resultado False (sin API key, error HTTP o fallo de red) no altera la respuesta del borrado ni deja una fila de reconciliación durable. La cancelación puede no haberse producido.
 - Tras 30 días, _purge_user elimina paddle_subscription_id y subscription_provider del usuario. GDPRRequest conserva estado/fecha, pero no el ID externo ni el resultado de cancelación. Se pierde así la referencia local necesaria para localizar la suscripción fallida.
 - En reembolsos, el evento Paddle se confirma antes de solicitar la cancelación inmediata del plan; si la llamada posterior falla, el evento ya queda consumido y el webhook duplicado no vuelve a solicitarla. Hoy solo queda una alerta en logs para actuación manual.
+- Hay una segunda brecha en sentido inverso: restore_if_pending cancela la solicitud GDPR y reactiva la cuenta local, pero no revierte una cancelación futura que el borrado hubiera programado en Paddle. La cuenta puede recuperarse y aun así perder la renovación al final del periodo. Si Paddle ya pasó la fecha y el estado cambió a canceled, su API no permite reinstaurar esa suscripción.
 
 **Decisión de seguridad/negocio:** no bloquear ni retrasar el derecho de borrado por indisponibilidad de Paddle; tampoco activar retries financieros opacos o una transferencia automática. Antes de release, diseñar una outbox/reconciliation record separada de la identidad educativa del alumno, con referencia externa mínima, estados explícitos (pending/attempted/succeeded/manual_review), timestamps, error allowlisted y audit trail sin credenciales ni datos de pago sensibles. El Owner debe tener una vista de cancelaciones pendientes y capacidad manual de reconciliación. Para reintentos automáticos se requiere contrato explícito de idempotencia, límites/backoff, seguridad de credenciales, alertas y pruebas sandbox. Definir plazo legal de retención de la referencia externa antes de purgarla.
 
@@ -227,3 +228,25 @@ La relectura de account_deletion.py, paddle_billing.py, webhooks.py y GDPRReques
 - Los eventos bien formados siguen usando el ledger transaccional y su clave de evento. No se han ejecutado pagos ni APIs externas.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Tests no ejecutados; requiere pytest y PostgreSQL real para validar el claim concurrente/unique-key y el orden de suscripción.
+
+ 
+## 43. DEBT-PAY-03 — restauración de cuenta no reconcilia la cancelación Paddle
+
+La función restore_if_pending actualiza la solicitud GDPR a cancelled y sincroniza users.is_active, pero no hace ninguna operación sobre Paddle. Sin embargo, request_deletion solicita cancelar la suscripción al final del periodo mediante POST /subscriptions/{id}/cancel.
+
+La documentación oficial vigente de Paddle confirma dos reglas relevantes:
+- Para quitar una cancelación programada antes de que surta efecto, se envía PATCH /subscriptions/{subscription_id} con scheduled_change: null.
+- Una suscripción cuyo estado ya pasó a canceled no se puede reinstaurar; el cliente debe crear una suscripción nueva.
+
+Fuentes técnicas de referencia:
+- https://developer.paddle.com/build/subscriptions/cancel-subscriptions/
+- https://developer.paddle.com/api-reference/subscriptions/cancel-subscription/
+- https://developer.paddle.com/api-reference/subscriptions/update-subscription/
+
+**Por qué no se añade un PATCH automático todavía:** la cuenta puede haber tenido una cancelación futura solicitada por el propio cliente antes de pedir el borrado. Quitar cualquier scheduled_change.action=cancel podría deshacer una decisión de facturación previa. Falta persistir, al solicitar el borrado, si Whetzy creó una nueva cancelación o si ya existía una cancelación previa, y cuál era su ID externo exacto. También hay que resolver la carrera con un webhook que convierta la suscripción en canceled mientras se intenta restaurar.
+
+**Diseño requerido antes de release:** registrar de forma durable el origen de la cancelación y el subscription_id mínimo; al restaurar, solo eliminar la cancelación programada por Whetzy si sigue siendo reversible; si ya está canceled, informar al usuario y ofrecer una nueva compra, nunca fingir que el plan fue restaurado. Las cancelaciones fallidas o no reconciliables deben quedar en la misma cola Owner/manual-review de DEBT-PAY-02. La referencia externa necesita una política de retención separada de los datos educativos.
+
+**Impacto:** P0 antes de declarar fiable el ciclo de borrar/restaurar una cuenta con Paddle. La gracia de 30 días restaura el acceso a Whetzy, pero hoy no garantiza restaurar la renovación de la suscripción.
+
+**Estado:** OPEN / FOUNDER_DECISION. No se han enviado PATCH/POST a Paddle, no se han usado credenciales reales y no se ha cambiado ningún estado de suscripción.
