@@ -1277,3 +1277,14 @@ En la rama se amplió `BKTModel.predict_correct` para aceptar el `p_guess` efect
 ### Último estado observado — 2026-11-29 05:57 UTC
 
 HEAD antes de este addendum: `06635dfeb775f08bf357bb75e5ed3d9d956e3d31`. PR #489 OPEN/DRAFT/unmerged, 522 ahead / 0 behind, 308 archivos (+21.277 / −2.070). Run `46231347354`: Android, E2E, frontend y backend fallan con `steps=null`. No se ejecutaron suites. La corrección BKT tiene pruebas escritas, no ejecutadas; el checker documental tampoco se ha ejecutado. Bloqueo de validación remota pendiente. No merge ni deploy.
+
+
+## 38. Diagnóstico de runner de GitHub Actions — 2026-11-29
+
+Se creó `docs/CI_RUNNER_BLOCKER_2026-11-29.md` como registro operativo específico. La consulta del run `46231399557`, asociado al HEAD `7c18c11605bb8890eb856d5216a1a0b7ce475f5c`, devuelve cuatro jobs (`backend`, `frontend`, `e2e`, `android`) con `runner_id=0`, `steps=[]` y fallo inmediato. El YAML del workflow declara `runs-on: ubuntu-latest`, pero la declaración no demuestra que se haya asignado un runner.
+
+**Interpretación permitida:** no hay evidencia de ejecución de comandos o pruebas en ese run. El estado no es PASS y tampoco demuestra un defecto funcional del código. La causa raíz (billing/minutos, permisos, política de Actions, servicio u otra) sigue sin determinarse. No se repiten retries idénticos hasta revisar los ajustes de Actions y la información visible para el Owner.
+
+**Siguiente gate:** comprobar Actions habilitado/políticas y Billing/Actions en Settings; después obtener un run del HEAD vigente con runner y steps reales. Si no se dispone de runner hospedado, usar una alternativa aislada autorizada y registrar SHA, entorno, comandos, logs y artefactos. Mantener PR #489 en draft, sin merge ni deploy hasta ejecutar la matriz de validación completa.
+
+Este documento no modifica el estado del ledger de serie 55 ni convierte tareas escritas en tareas verificadas. La fotografía de auditoría continúa siendo fechada y subordinada a `AUTONOMOUS_STATE.md` y `DECISIONS.md`.
