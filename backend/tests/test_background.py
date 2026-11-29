@@ -417,6 +417,7 @@ async def test_lost_done_commit_ack_does_not_overwrite_already_committed_done_st
         if commit_calls == 1:
             job.status = "done"
             job.result = {"external_reference": "provider-accepted"}
+            job.claim_token = None
             raise RuntimeError("connection_lost_after_commit")
         raise AssertionError("A committed done row must not be rewritten")
 
