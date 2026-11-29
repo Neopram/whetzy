@@ -105,3 +105,21 @@ el loader hace `data["name_es"]` y revienta con otra forma.
 ## Product capability catalog guardrail (2026-11-29)
 
 Before expanding Whetzy scope, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Treat D01–D15 as audit domains, not as proof that features are missing. Reconcile against code, existing tasks, contracts, tests and `docs/AUTONOMOUS_STATE.md`; do not create duplicate ledger IDs or new infrastructure without an ADR. Never mark a capability complete from documentation alone. Preserve the branch/PR workflow and do not merge/deploy before executable validation and release approval.
+
+
+## Founder directive — non-destructive evolution (2026-11-29)
+
+Mandatory references:
+- docs/FINAL_EXECUTION_PROTOCOL.md — execution, CI, timeout/retry, release and Whetzy–WI boundary.
+- docs/PRODUCT_INVARIANTS.md — approved rules mapped to code and required evidence.
+- docs/UX_ACCEPTANCE_GATES.md — journeys, responsive, WCAG 2.2 AA, performance and user research acceptance.
+- docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md — findings with severity, owner, dependency and acceptance test.
+
+Rules:
+- Preserve existing work. No destructive reset, force push, branch deletion, blind cherry-pick or broad rewrite.
+- Work in a reviewable branch/PR. The Owner alone merges master and authorizes production.
+- A written test or workflow without runner steps is not a passed test.
+- A timed-out POST can have an unknown server outcome. Never retry quiz, payment or other non-idempotent mutations automatically; reconcile first.
+- Keep Whetzy operational without WI. No shared runtime, database schema, deploy or secrets; only approved aggregate/read-only integrations.
+- Update the existing ledger task when a task already covers the work. Do not create duplicate IDs or change the approved series scope merely to raise a completion percentage.
+- No global average completion percentage. Report implementation, integration, testing, security, operations and deployment separately.
