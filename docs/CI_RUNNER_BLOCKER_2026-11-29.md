@@ -1,0 +1,61 @@
+# Whetzy — diagnóstico del bloqueo de GitHub Actions
+
+**Fecha del corte:** 2026-11-29  
+**Rama:** `feat/whetzy-clean-transform-2026-11-28`  
+**PR:** [#489](https://github.com/Neopram/whetzy/pull/489)  
+**HEAD observado:** `7c18c11605bb8890eb856d5216a1a0b7ce475f5c`  
+**Base observada:** `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`
+
+## 1. Resultado verificable
+
+La consulta directa a la API de GitHub para el run **46231399557**, asociado al HEAD indicado, devuelve cuatro jobs terminados con `conclusion=failure`, pero sin ejecución:
+
+| Job | Runner ID | Steps | Resultado |
+|---|---:|---:|---|
+| backend | 0 | 0 | failure antes de ejecutar steps |
+| frontend | 0 | 0 | failure antes de ejecutar steps |
+| e2e | 0 | 0 | failure antes de ejecutar steps |
+| android | 0 | 0 | failure antes de ejecutar steps |
+
+Los cuatro jobs muestran etiqueta `ubuntu-latest`, `runner_id=0`, `steps=[]` y una ventana de ejecución aproximada de dos segundos. El resultado no demuestra que las pruebas hayan fallado: demuestra que no hay evidencia de que hayan empezado.
+
+La consulta de los ocho runs más recientes del repositorio también mostró una secuencia de fallos inmediatos sobre distintos SHA. El patrón es consistente con un problema previo a la ejecución del runner, pero **no identifica por sí solo la causa raíz**.
+
+## 2. Qué se comprobó y qué no
+
+Comprobado:
+- PR #489 está abierta, en draft y no fusionada.
+- La rama de trabajo apunta al HEAD citado.
+- El workflow `.github/workflows/ci.yml` declara los jobs backend, frontend, e2e y android con `runs-on: ubuntu-latest`.
+- El último run inspeccionado contiene cuatro jobs sin runner ni steps.
+- El workflow incluye validaciones de migraciones PostgreSQL, documentación, ledger, licencias, catálogo, Ruff, mypy, pytest, Vitest, typecheck, build, E2E y Android; su presencia en YAML no acredita ejecución.
+
+No comprobado:
+- cuota o límite de minutos de GitHub Actions;
+- estado de facturación o suspensión de Actions;
+- permisos efectivos de la instalación o repositorio;
+- disponibilidad del servicio/runner de GitHub en el momento del run;
+- ejecución local o en otro runner de las suites.
+
+No atribuir la causa a billing, permisos, configuración o indisponibilidad sin evidencia adicional.
+
+## 3. Decisión operativa
+
+1. No lanzar reintentos idénticos: el patrón no muestra que el código haya llegado a ejecutarse.
+2. Mantener PR #489 en draft y no fusionar ni desplegar.
+3. Solicitar al Owner una comprobación en **Settings → Actions → General** y **Settings → Billing and licensing → Actions**: que Actions esté habilitado para el repositorio, que la política permita los workflows y que no exista bloqueo de facturación/minutos. Revisar también el resumen del run y cualquier aviso de GitHub.
+4. Si el Owner confirma que el runner hospedado no está disponible, elegir una alternativa autorizada (runner local/autohospedado aislado o ejecución local reproducible) sin exponer secretos ni datos reales. Registrar sistema operativo, versiones, comandos, SHA, logs y artefactos.
+5. Ejecutar primero un smoke mínimo en runner funcional y después la matriz completa. Los resultados deben quedar asociados al SHA exacto de la PR.
+6. Si un run obtiene runner y steps pero falla, entonces clasificar cada fallo por suite y corregir código/configuración con evidencia.
+
+## 4. Gate de aceptación
+
+El bloqueo solo se considera resuelto cuando:
+- al menos un run del HEAD vigente asigna runner real y registra steps;
+- se conservan logs y resultados por job;
+- las suites exigidas se ejecutan, no solo se encolan;
+- migración fresh, downgrade/re-upgrade, pruebas PostgreSQL multi-pool, lint, tipos, tests backend/frontend, build, E2E y Android tienen resultados explícitos;
+- los fallos funcionales se corrigen y se repiten en un SHA actualizado;
+- el ledger y la documentación reflejan únicamente resultados observados.
+
+**Estado al corte: BLOCKED — CI sin runner.** No es PASS, no es un fallo funcional confirmado y no habilita merge/release.
