@@ -7,8 +7,8 @@ la eliminación física se bloquea y el historial no desaparece. La retirada ló
 sigue siendo la operación de catálogo soportada.
 
 El motor de los tests es SQLite, que no aplica las claves foráneas si no se
-le pide: aquí se activa `PRAGMA foreign_keys=ON` para que el `CASCADE` haga lo
-mismo que en producción y el test pueda ponerse en rojo de verdad.
+le pide: aquí se activa `PRAGMA foreign_keys=ON` para que RESTRICT y las demás
+claves foráneas se apliquen como en producción y el test pueda ponerse en rojo.
 """
 
 from __future__ import annotations
