@@ -205,3 +205,11 @@ La aceptación final se desglosa siempre en: implementación, integración, prue
 4. Owner: aceptar, rechazar o aplazar release tras informe con evidencias.
 
 Este protocolo no amplía automáticamente el alcance comercial ni autoriza nuevas decisiones ADR.
+
+### Job queue: legacy disabled types and worker recovery boundary
+
+The current application contains no internal producer of Job rows. Email already uses direct transactional mail services; there is no approved CSV-export job contract/producer; DKT retraining remains offline-only. The legacy names `send_email`, `export_csv`, and `dkt_retrain` are therefore removed from the executable registry and classified by `DisabledJobTypeError`. If a legacy row exists, the worker records a terminal `failed` result with `job_type_disabled`, never a fake `done` and never an automatic retry. Unknown types fail with `unknown_job_type`.
+
+Tests were added for all three disabled types and their terminal failed state; not executed.
+
+This does **not** close the worker-resilience gate. A process crash after a row becomes `running` can still leave it without a lease/recovery protocol; active job types have no per-type timeout/attempt ledger/dead-letter contract. Do not blindly requeue stale rows: a side effect may have completed before the status write. A future implementation needs job-specific idempotency, explicit outcome-unknown state/reconciliation, lease expiry, retry cap/backoff, and PostgreSQL concurrency/crash tests. Do not add a generic producer or use fake handlers to satisfy 22.6.
