@@ -13,6 +13,8 @@ import os
 import sys
 from pathlib import Path
 
+os.environ.setdefault("ENVIRONMENT", "development")
+
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
@@ -40,7 +42,6 @@ def main() -> int:
         help="persist only if the minimum sample and holdout-improvement gates pass",
     )
     args = parser.parse_args()
-    os.environ.setdefault("ENVIRONMENT", "development")
     try:
         result = asyncio.run(_run(args.skill_id, args.promote))
     finally:
