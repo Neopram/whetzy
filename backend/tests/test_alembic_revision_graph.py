@@ -101,3 +101,21 @@ def test_adaptive_evidence_migrations_extend_the_canonical_head_in_order() -> No
     assert graph["20261130_bkt_parameter_provenance"] == (
         "20261130_test_out_engine_ledger",
     )
+
+
+def test_alembic_script_directory_matches_the_static_revision_graph() -> None:
+    from alembic.config import Config
+    from alembic.script import ScriptDirectory
+
+    backend_root = Path(__file__).resolve().parents[1]
+    config = Config(str(backend_root / "alembic.ini"))
+    scripts = ScriptDirectory.from_config(config)
+    graph, _ = _revision_graph()
+    expected_heads = set(graph) - {
+        parent for parents in graph.values() for parent in parents
+    }
+    loaded_revisions = {revision.revision for revision in scripts.walk_revisions()}
+
+    assert set(scripts.get_heads()) == expected_heads
+    assert loaded_revisions == set(graph)
+    assert scripts.get_current_head() == "20261130_bkt_parameter_provenance"
