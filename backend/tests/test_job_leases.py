@@ -295,3 +295,37 @@ async def test_heartbeat_timeout_cancels_handler_and_fences_worker(monkeypatch) 
     assert handler_started.is_set()
     assert handler_cancelled.is_set()
     assert heartbeat_session.commit.await_count == 0
+
+
+@pytest.mark.asyncio
+async def test_run_payouts_handler_does_not_forge_the_15th(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    from datetime import UTC, datetime as DateTime
+
+    today = DateTime(2026, 11, 14, 12, 0, tzinfo=UTC)
+    observed = {}
+
+    async def fake_process_monthly_payouts(_db, now=None):
+        observed["now"] = now
+        return {"processed_count": 0, "total_paid_cents": 0, "filtered_out_count": 0}
+
+    import app.services.periodic as periodic
+
+    monkeypatch.setattr(job_worker, "datetime", SimpleNamespace(now=lambda _tz: today))
+    monkeypatch.setattr(periodic, "process_monthly_payouts", fake_process_monthly_payouts)
+    db = SimpleNamespace(commit=AsyncMock())
+    job = Job(
+        id=1207,
+        user_id=uuid4(),
+        job_type="run_payouts",
+        status="running",
+        payload={},
+    )
+
+    result = await job_worker.handle_run_payouts(job, db)
+
+    assert observed["now"] == today
+    assert observed["now"].day == 14
+    assert result["processed_count"] == 0
+    assert db.commit.await_count == 1
