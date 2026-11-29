@@ -156,10 +156,12 @@ export function ProfileScreen() {
         const subscribed = await push.subscribe();
         if (!subscribed) throw new Error('push_subscription_failed');
       }
+      // When disabling, delete the remote/browser subscription first. If that
+      // fails, keep the server preference enabled so the user can retry safely.
+      if (!next) await push.unsubscribe();
       const saved = await pushPreferences.update(next);
       setStreakPushOn(saved.push_streak_enabled);
       setStreakPushError(false);
-      if (!next) await push.unsubscribe();
     } catch {
       // The visible preference changes only after the backend confirms it.
       // If enabling failed after browser subscription, clean up best-effort.
