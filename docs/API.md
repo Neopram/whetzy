@@ -199,7 +199,8 @@ GET  /projects                         → [{id, slug, track_id, runtime, name_e
 GET  /projects/{slug}                  → {…project, steps: [{id, step_number, title_es, title_en, instructions_es, instructions_en, starter_code, test_code}]}
 POST /projects/{slug}/start            → {id, project_id, current_step, completed, started_at, completed_at} 🔒  201 | 409 already started
 GET  /projects/{slug}/progress         → {id, project_id, current_step, completed, started_at, completed_at} 🔒  404 if not started
-POST /projects/{slug}/submit-step      → {id, project_id, current_step, completed, started_at, completed_at} 🔒  body: {step_number, passed}
+POST /projects/{slug}/submit-step      → {submission, step_passed, error, timed_out} 🔒  body: {step_number, code, passed?}
+SQL: el servidor ejecuta los tests. Python/JS: guarda el código, pero ignora el resultado del navegador y devuelve error=server_verification_unavailable; no avanza el paso ni completa el proyecto sin verificación confiable.
 ```
 
 List and detail are unauthenticated; start, progress and submit-step require login.
