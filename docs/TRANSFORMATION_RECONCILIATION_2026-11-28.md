@@ -1014,3 +1014,34 @@ Se retiraron los umbrales de 3 y 5 repasos de los templates iniciales. La señal
 ### Regla de aceptación
 
 Estos cambios son implementación parcial en la rama, no DONE. El cierre requiere pruebas en el SHA final, revisión independiente donde corresponda y actualización del ledger con evidencia. No se alteró manualmente AUTONOMOUS_STATE.md ni se crearon IDs de ledger paralelos.
+
+
+---
+
+## 42. Rescate selectivo de PR #408 y #409 — integridad financiera
+
+Las PR #408 y #409 están cerradas sin merge y no están presentes en `master` ni en la rama limpia #489. Sus cambios no se descartan ni se fusionan desde sus antiguas ramas. Se rescatan selectivamente y sus migraciones se encadenan después del HEAD actual de #489 (`20261128_glossary_skill_id`) para conservar una sola línea de Alembic.
+
+### #408 — dinero exacto y coste del libro de créditos
+
+- `CertificationPurchase.price_usd` pasa de Float a `Numeric(10,2)` y Python usa Decimal.
+- `_money` normaliza valores a céntimos desde `str(value)`, evitando ruido binario.
+- La migración rechaza en modo cerrado cualquier importe histórico que cambie al convertirlo a dos decimales; no redondea silenciosamente datos históricos.
+- Se añade índice parcial `ix_credit_ledger_lot_id` sobre `credit_ledger(lot_id)` cuando no es NULL, creado concurrentemente en PostgreSQL.
+- Se actualizan las pruebas de dinero y de compra idempotente.
+
+### #409 — reembolsos auditables y revocación del derecho
+
+- Un reembolso conserva la fila de compra con `revoked_at`; no elimina el rastro financiero.
+- La consulta de derecho vigente ignora las compras revocadas.
+- La restricción única pasa a índice único parcial: como máximo una compra activa por usuario/track; se conserva el historial revocado y se permite recomprar.
+- El downgrade se niega si existen filas revocadas, para no devolver acceso por accidente.
+- La misma transaction ID de Paddle, aunque llegue con otro event_id, devuelve el registro revocado y no restaura acceso, incluso si hay otra compra activa posterior.
+- Admin user detail muestra `revoked_at` para que soporte pueda distinguir compras históricas de derechos activos.
+- Se actualizan regresiones de integración y webhook.
+
+### Cadena de migraciones de #489
+
+`20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
+
+La cadena se ha construido en el código, pero **no se ha ejecutado**. Quedan fresh install, upgrade desde el esquema anterior, downgrade/re-upgrade, Postgres real, protección frente a importes históricos con fracciones no permitidas, unique partial index y replay de webhook. No se declara test PASS ni se promociona este bloque a DONE.
