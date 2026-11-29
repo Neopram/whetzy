@@ -8,7 +8,7 @@ import random
 import pytest
 
 from app.ml import engine_metrics
-from app.ml.offline_eval import auc, bkt_prediction, ece, evaluate
+from app.ml.offline_eval import _bkt_pair_from_snapshot, auc, bkt_prediction, ece, evaluate
 from app.services.engine.bkt import SkillParams
 from app.ml.simulator import simulate
 
@@ -58,3 +58,48 @@ def test_con_el_simulador_bkt_ordena_mejor_que_el_azar_y_coincide_con_engine_met
     assert ev.auc is not None and ev.auc > 0.6, ev
     assert ev.ece == engine_metrics.ece_bkt(trace)
     assert ev.brier is not None and 0.0 < ev.brier < 0.25
+
+
+
+def _valid_bkt_snapshot(*, correct: bool = True) -> dict:
+    return {
+        "snapshot_version": 1,
+        "source": "practice",
+        "declared_unknown": False,
+        "outcome": {"correct": correct},
+        "question": {"skill_id": "skill-1"},
+        "bkt": {
+            "version": "bkt-hmm-v1",
+            "params": {
+                "p_l0": 0.1, "p_t": 0.2, "p_g": 0.25, "p_s": 0.1,
+                "p_dk_known": 0.05, "p_dk_unknown": 0.8,
+            },
+            "p_known_before": 0.5,
+            "p_guess_override": 0.5,
+        },
+    }
+
+
+def test_exact_bkt_snapshot_uses_frozen_params_and_item_guess_override() -> None:
+    pair = _bkt_pair_from_snapshot(_valid_bkt_snapshot(), True, 0.5)
+    assert pair is not None
+    assert pair[0] == pytest.approx(0.5 * 0.9 + 0.5 * 0.5)
+    assert pair[1] is True
+
+
+@pytest.mark.parametrize("mutation", ["missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess", "legacy"])
+def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation: str) -> None:
+    snapshot = _valid_bkt_snapshot()
+    response_correct = True
+    response_state = 0.5
+    if mutation == "missing_params":
+        snapshot["bkt"].pop("params")
+    elif mutation == "outcome_mismatch":
+        snapshot["outcome"]["correct"] = False
+    elif mutation == "state_mismatch":
+        response_state = 0.4
+    elif mutation == "invalid_guess":
+        snapshot["bkt"]["p_guess_override"] = float("nan")
+    elif mutation == "legacy":
+        snapshot.pop("snapshot_version")
+    assert _bkt_pair_from_snapshot(snapshot, response_correct, response_state) is None
