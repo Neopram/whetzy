@@ -645,7 +645,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 - 2026-11-29 · CAT: snapshot de entrega conserva pool candidato filtrado por banda, parámetros IRT, banda/módulo, política, scores Fisher y semilla SHA-256 reproducible para pasos estratificados. verify_cat_selection() verifica selección y RNG; no prueba exhaustividad de la consulta viva. Exportación mock_exam_attempts y purga de ledger test-out cubiertas por fixtures; suites aún no ejecutadas.
 
 
-- CI run 46253953205 sobre el código CAT (SHA f5c716f): cuatro jobs, runner_id=0, steps=[]; sin ejecución. Replay de selección CAT y regresiones export/purge quedan implementados en la rama, pero sin validación runtime.
+- CI más reciente sobre HEAD cadf459: run 46259305144, intento 2. Los cuatro jobs (backend/frontend/Android/E2E) terminaron con runner_id=0 y steps=[]; no hubo ejecución. No registrar PASS.
 
 
 
