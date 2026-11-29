@@ -69,3 +69,66 @@ async def test_unexpected_task_error_is_logged_and_reference_released(caplog) ->
 
     assert task not in tasks
     assert "Background task test-broken failed" in caplog.text
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("job_type", "reason_fragment"),
+    [
+        ("send_email", "no producer"),
+        ("export_csv", "no approved CSV schema"),
+        ("dkt_retrain", "offline-only"),
+    ],
+)
+async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
+    monkeypatch, job_type: str, reason_fragment: str
+) -> None:
+    """Legacy rows cannot turn missing implementations into fake successful jobs."""
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=987,
+        user_id=uuid4(),
+        job_type=job_type,
+        status="queued",
+        payload={},
+    )
+
+    async def claim_one(_db, max_jobs: int = 10):
+        job.status = "running"
+        return [job]
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
+    db = SimpleNamespace(commit=AsyncMock())
+
+    processed = await job_worker.process_pending_jobs(db)
+
+    assert processed == 1
+    assert job.status == "failed"
+    assert job.completed_at is not None
+    assert job.error is not None
+    assert job.error.startswith(f"job_type_disabled:{job_type}:")
+    assert reason_fragment in job.error
+    assert job.result is None
+    assert db.commit.await_count == 1
+    assert job_type not in job_worker._JOB_HANDLERS
+
+
+@pytest.mark.asyncio
+async def test_disabled_job_type_fails_before_handler_lookup() -> None:
+    from uuid import uuid4
+
+    import pytest
+
+    from app.models.job import Job
+    from app.services.job_worker import DisabledJobTypeError, execute_job
+
+    job = Job(id=988, user_id=uuid4(), job_type="dkt_retrain", payload={})
+    with pytest.raises(DisabledJobTypeError, match="job_type_disabled:dkt_retrain"):
+        await execute_job(job, db=None)  # type: ignore[arg-type]
