@@ -106,3 +106,6 @@ Tras los commits de snapshots de transición BKT/Elo/FSRS, el workflow 462492389
 ### Actualización 2026-11-30 — run 46249373012
 
 El commit 49b91617173c0507a194d8a8e7687dbf574e5cb9 volvió a disparar el workflow 46249373012. Backend, frontend, Android y E2E terminaron con `runner_id=0`, `steps=0`; por tanto, no hubo ejecución de tests. El bloqueo persiste.
+
+
+**Última comprobación 2026-11-30:** workflow 46249516395 (HEAD `e04ea55f5664fbf7a9fa1ee59de2a08d0a531bac`) terminó con los cuatro jobs en `runner_id=0`, `steps=0`. No se ejecutó backend, frontend, Android ni E2E.
