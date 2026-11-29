@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import logging
 import math
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -20,10 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.bkt import SkillBKTParams
 from app.models.content import Skill
 from app.models.session import Response, StudySession
-from app.services.engine.bkt import SkillParams
 from app.services.engine.bkt_params import SkillPopulation, collect_populations, derive_params
-
-logger = logging.getLogger("whetzy.bkt_calibration")
 
 CALIBRATION_VERSION = "bkt-calibrated-v1"
 MIN_RESPONSES = 200
