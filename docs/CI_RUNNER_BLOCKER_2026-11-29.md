@@ -224,3 +224,9 @@ El último run automático consultado para el HEAD `101f453bcd4bbc4d35bea583f1f9
 El workflow en el SHA consultado declara `ubuntu-latest` y steps explícitos. El fallo ocurre antes de exponerlos; no se ha demostrado una causa raíz de servicio, cuota, facturación, permisos, política o disponibilidad. No reintentar idénticamente ni modificar el selector de runner a ciegas.
 
 PR #489 sigue OPEN/DRAFT/mergeable/unmerged. No merge, deploy, aplicación de migraciones ni aceptación de release. Esperar una acción del Owner sobre Settings → Actions → General / Billing and licensing → Actions o autorización de runner aislado; entonces ejecutar contra el SHA vigente y conservar logs.
+
+## Corte posterior a documentación — HEAD `294d33aa1f7b09dc9eec1709aac18c01e5466805` / run 46272537127
+
+El run 46272537127 está asociado al SHA citado. Backend, frontend, Android y E2E terminan failure y los cuatro jobs exponen steps=null. No hay evidencia de checkout, install ni pruebas ejecutadas. Causa externa no demostrada; no repetir retries idénticos ni modificar runs-on a ciegas.
+
+PR #489 continúa abierta, Draft, sin merge. No autoriza producción. La siguiente dependencia es resolver Actions en Settings/Billing o autorizar runner aislado, y ejecutar en el SHA vigente con logs y artefactos.
