@@ -19,7 +19,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.models.content import Question
 from app.models.session import Response
@@ -224,9 +224,11 @@ async def test_answer_cannot_be_replayed_after_consumption(client, user, auth_he
     second = await client.post(f"{BASE}/answer", json=payload, headers=auth_headers)
     assert second.status_code == 409
     count = await db_session.scalar(
-        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+        select(func.count()).select_from(Response).where(
+            Response.session_id == uuid.UUID(start["session_id"])
+        )
     )
-    assert count is not None
+    assert count == 1
 
 
 @pytest.mark.asyncio
