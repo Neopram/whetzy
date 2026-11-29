@@ -1054,24 +1054,27 @@ async def submit_answer(
     engine_transition: dict[str, Any] = {}
     assistance_context = None
     if session.assistance_audit_version == 1:
-        tutor_event = await db.scalar(
-            select(LearningAssistanceEvent.id)
-            .where(
-                LearningAssistanceEvent.session_id == session.id,
-                LearningAssistanceEvent.question_id == question.id,
-                LearningAssistanceEvent.kind == "tutor",
-                LearningAssistanceEvent.created_at <= now,
-            )
-            .limit(1)
+        assistance_kinds = set(
+            (
+                await db.scalars(
+                    select(LearningAssistanceEvent.kind).where(
+                        LearningAssistanceEvent.user_id == user.id,
+                        LearningAssistanceEvent.question_id == question.id,
+                        LearningAssistanceEvent.created_at <= now,
+                    )
+                )
+            ).all()
         )
-        # Learner-facing QuestionPublic deliberately omits answer keys and
-        # explanations; there are no learner hint/solution delivery routes.
-        # If either surface is introduced, it must emit a server event and
-        # this audit version must be revised before declaring absence.
+        # Query all prior deliveries for this learner/item, not only this
+        # session: a tutor explanation requested before opening practice still
+        # contaminates the later answer. This is deliberately conservative.
+        # QuestionPublic omits answer keys and explanations and there are no
+        # learner hint/solution delivery routes. Any future surface must emit
+        # a server event before this audit version can be considered complete.
         assistance_context = {
-            "hints_used": False,
-            "tutor_used": tutor_event is not None,
-            "solution_seen": False,
+            "hints_used": "hint" in assistance_kinds,
+            "tutor_used": "tutor" in assistance_kinds,
+            "solution_seen": "solution" in assistance_kinds,
         }
     grade, expected_p = _apply_engines(
         state, question_for_engine, correct, req.response_time_ms, evidence["expected_time_ms"], now,
