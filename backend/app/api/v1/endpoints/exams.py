@@ -425,6 +425,11 @@ async def submit_track_exam(
     )
     certificate_public = await _certificate_public(db, certificate) if certificate else None
 
+    # Test-out engine transitions are private audit evidence, separate from
+    # the learner-facing report. Track finals do not mutate mastery here.
+    if engine_transitions:
+        attempt.engine_transition_ledger = engine_transitions
+
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)
     attempt.status = "expired" if expired else "submitted"
