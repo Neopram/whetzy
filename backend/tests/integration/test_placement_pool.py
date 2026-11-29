@@ -95,6 +95,19 @@ async def test_la_prueba_sirve_una_pregunta_con_opciones(client, auth_headers, t
     assert pregunta["type"] in _TIPOS_RESPONDIBLES
 
 
+async def test_no_se_inicia_placement_en_un_track_retirado(
+    client, auth_headers, db_session, track_mixto
+) -> None:
+    track = await db_session.get(Track, track_mixto)
+    track.is_active = False
+    await db_session.commit()
+
+    response = await client.post(
+        f"{PLACEMENT}/start", json={"track_id": track_mixto}, headers=auth_headers
+    )
+    assert response.status_code == 404
+
+
 async def test_un_track_sin_preguntas_respondibles_lo_dice(client, auth_headers, db_session) -> None:
     track = Track(
         id="track_solo_exec", name_es="T", name_en="T", order=97,
