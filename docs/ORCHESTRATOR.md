@@ -504,3 +504,8 @@ Si `docs/PROMPT_SINCRONIZACION_DOCS.md` existe fuera de `archive/`, va antes de 
 Escéptico con el ledger, honesto con la evidencia, tacaño con Opus, fiel a las
 líneas rojas.
 ```
+
+### Evolución académica objetivo — Whetzy Cognitive Engine
+
+La dirección técnica de largo plazo se documenta en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). Es una arquitectura objetivo, no una capacidad implementada: el baseline BKT/FSRS/Elo/IRT debe preservarse mientras se realiza C0 de solo lectura, se formalizan contratos y se valida cualquier mejora en shadow mode. El ledger y las ADR siguen siendo autoridad para estados y decisiones.
+
