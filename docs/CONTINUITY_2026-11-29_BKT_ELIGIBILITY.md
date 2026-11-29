@@ -120,3 +120,29 @@ Commits:
 Run `46293804903`, SHA `93eedd4cb78b2ee0b5984e60a9b7fe3ac3936172`: backend, frontend, E2E y Android terminaron en failure en 1–2 segundos; los cuatro informan `runner_id=0`, `runner_name=""` y `steps=[]`. No hubo checkout, instalación ni ejecución de estas pruebas. No se clasifica como fallo funcional ni como PASS.
 
 **Estado:** corrección y pruebas incorporadas, ejecución pendiente. PR #489 sigue OPEN/DRAFT; master y producción intactos. Se mantiene el bloqueo externo de Actions. No se autoriza merge ni release.
+
+
+## Segunda frontera de elegibilidad — evaluación offline BKT (2026-11-29)
+
+La relectura del evaluador histórico encontró que el collector de calibración ya corroboraba la procedencia de asistencia, pero `app/ml/offline_eval.py` confiaba solamente en `calibration_eligible=True`. El writer calcula esa marca a partir de tres flags server-side, por lo que la evaluación offline ahora vuelve a comprobar la evidencia en lugar de tratar el booleano como una autorización suficiente.
+
+Correcciones incorporadas:
+- `_bkt_pair_from_snapshot()` exige el conjunto exacto `hints_used`, `tutor_used`, `solution_seen`, con todos los valores explícitamente `False`.
+- Exige `question.id` del snapshot igual a `Response.question_id` persistido y un `skill_id` textual no vacío.
+- `bkt_pairs_from_db()` selecciona únicamente sesiones con `StudySession.assistance_audit_version == 1`; las sesiones legacy sin telemetría de asistencia quedan fuera.
+- El orden de validación rechaza evidencias inconsistentes antes de calcular AUC/ECE/Brier.
+
+Pruebas añadidas/extendidas en `backend/tests/unit/test_offline_eval.py`:
+- falta el objeto `assistance_context`;
+- `tutor_used=True` con `calibration_eligible=True` inconsistente;
+- identidad de pregunta congelada distinta de la respuesta persistida;
+- integración DB que mezcla una sesión auditada válida, una sesión legacy y una sesión con asistencia; solo la primera debe entrar en la muestra.
+
+Commits:
+- `84a0b71e8186c28ae11c82a5eaedf430c44cb5e1` — corroboración de asistencia, versión de auditoría e identidad de pregunta.
+- `c062ef0569e5eb7a1294a1871b644d63db78af77` — cobertura de regresión unitaria y DB.
+
+### Ejecución pendiente
+Run `46294551460`, para SHA `c062ef0569e5eb7a1294a1871b644d63db78af77`: backend, frontend, E2E y Android terminaron con `runner_id=0`, `runner_name=""` y `steps=[]` en los cuatro jobs. Ningún comando ni prueba llegó a ejecutarse. No se clasifica como fallo funcional ni como PASS.
+
+**Estado:** corrección y pruebas incorporadas, ejecución pendiente. PR #489 sigue OPEN/DRAFT; master y producción intactos.
