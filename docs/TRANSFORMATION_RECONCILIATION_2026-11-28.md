@@ -1150,7 +1150,7 @@ Este corte precede al commit documental que añade esta sección; las cifras de 
 
 ### Inventario y autoridad
 
-- El inventario previo enumeraba 270 documentos Markdown. Se añadió `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` y se actualizó el resumen a 271: 104 referencias-vivas, 27 normativos-vivos, 95 históricos, 39 legales y 6 obsoletos. La suma es 271.
+- El inventario previo mostraba 270 filas, pero contenía cuatro rutas históricas duplicadas (266 rutas únicas). Se añadió `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`, se deduplicaron esas cuatro filas y el resumen quedó en 267 rutas únicas: 104 referencias-vivas, 27 normativos-vivos, 91 históricos, 39 legales y 6 obsoletos. La suma es 267; el checker `scripts/check_docs.py` debe confirmar la cobertura contra `git ls-files` en un runner real.
 - El nuevo documento quedó enlazado desde `docs/README.md` y `README.md`; también se registró en `docs/INVENTARIO_DOCS.md`.
 - Los documentos históricos y legales no se reescribieron de forma indiscriminada. Los históricos conservan su valor probatorio; los textos legales requieren revisión profesional y no deben alterarse como si fueran documentación técnica.
 - El catálogo D01–D15 es una referencia de alcance, no una fuente de estados, una ADR ni una aceptación de release. `DECISIONS.md` y `AUTONOMOUS_STATE.md` mantienen su autoridad.
@@ -1177,7 +1177,7 @@ La sincronización consiste en alcance, enlaces, límites y criterios de reconci
 4. Revisar contradicciones entre docs de producto, arquitectura, negocio, seguridad y legal; registrar decisiones sin sobrescribir ADRs.
 5. Mantener sin cambios los documentos históricos/legales cuando no haya una corrección justificada; registrar su estado en el inventario.
 
-**Resultado:** se incorporó el catálogo y se sincronizaron los principales puntos de entrada y documentos transversales. La reconciliación de los 271 documentos queda ABIERTA hasta ejecutar los cinco puntos anteriores con evidencia.
+**Resultado:** se incorporó el catálogo y se sincronizaron los principales puntos de entrada y documentos transversales. La reconciliación de las 267 rutas inventariadas queda ABIERTA hasta ejecutar los cinco puntos anteriores con evidencia.
 
 
 
