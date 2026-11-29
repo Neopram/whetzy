@@ -1254,3 +1254,8 @@ Además del catálogo, se sincronizaron los índices, inventario, plan maestro, 
 ### Reintento de CI sin ejecución — 2026-11-29
 
 Se reintentaron los cuatro jobs fallidos del run `46231006749` en HEAD `333883287e0576c8755ba747e732b03ed1233d93`. El reintento volvió a fallar con `steps=[]` en backend, frontend, Android y E2E; los logs del job backend no estaban disponibles (`BlobNotFound`). No hay evidencia de ejecución de tests. El bloqueo actual es de validación remota/Actions, no un resultado de calidad del código. No merge ni deploy hasta resolverlo.
+
+
+### Confirmación de callsites frontend
+
+Se verificaron `QuizScreen.tsx`, `frontend/src/services/api.ts`, `ProjectScreen.tsx`, `backend/app/api/v1/endpoints/project.py` y `frontend/e2e/tutor.spec.ts`. El timer es cliente, el endpoint tutor no recibe vínculo de sesión/respuesta, Python/JS de proyectos es exploratorio no autoritativo y SQL sí tiene verificación server-side; los E2E del tutor usan mocks. WCE §27 conserva rutas y conclusión. C0 continúa abierto.
