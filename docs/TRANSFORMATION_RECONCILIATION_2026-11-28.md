@@ -1057,3 +1057,12 @@ PR #407 cerrada sin merge por la operación administrativa de cierre; su delta n
 - el copy del plan Free elimina “(sin límite)/(unlimited)” porque los límites diarios dependen de un feature flag; no se modifican prestaciones, quotas ni derechos del plan.
 
 Se incorpora el test de fuente `frontend/src/test/a11y.camposYCopy.test.ts` para comprobar los inputs, el foco y el copy ES/EN. No se ha ejecutado.
+
+
+### Rescate selectivo complementario — #407 y #410
+
+- #407: etiqueta accesible en dos inputs de respuesta, foco visible en el buscador de rutas y copy Free sin promesa “unlimited” no demostrada. Se añadió test de guardas de fuente.
+- #410 (ADR-98): `total_questions` es nullable en el DTO y se oculta en API a Free; Marketplace y Rutas respetan null; Evidence y Checkout no muestran contadores de tracks/cursos. No se restringe contenido ni exámenes y el tamaño/duración del examen sigue disponible.
+- El helper `frontend/src/lib/catalogFigures.ts` mantiene la UI subordinada a la respuesta del servidor y no vuelve a implementar reglas de planes.
+- Pruebas preparadas, sin ejecutar.
+
