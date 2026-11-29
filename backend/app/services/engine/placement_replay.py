@@ -344,3 +344,104 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
             {"check": "selected_item", "passed": passed},
         ],
     }
+
+
+def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
+    """Replay CAT selection and EAP as one linked historical sitting.
+
+    Each row contains the frozen selection attached to the delivered question
+    and the EAP transition recorded after its answer. The link checks ensure
+    the selected item was the item answered, the administered history is
+    continuous, the CAT ability input equals the preceding EAP output, and the
+    adaptive frontier is derived from the first 15 recorded outcomes.
+    """
+    if not isinstance(events, list) or not events:
+        raise PlacementReplayError("placement sitting replay requires events")
+    if any(not isinstance(event, dict) for event in events):
+        raise PlacementReplayError("placement sitting contains a non-object event")
+    ordered = sorted(
+        events,
+        key=lambda event: (
+            (event.get("selection") or {}).get("step", -1)
+            if isinstance(event.get("selection"), dict) else -1
+        ),
+    )
+    posterior_events: list[dict[str, Any]] = []
+    selection_checks: list[dict[str, Any]] = []
+
+    for index, event in enumerate(ordered, start=1):
+        selection = event.get("selection")
+        posterior = event.get("posterior")
+        if not isinstance(selection, dict) or not isinstance(posterior, dict):
+            raise PlacementReplayError(f"step {index}: missing selection or posterior evidence")
+        if selection.get("step") != index or posterior.get("step") != index:
+            raise PlacementReplayError("placement sitting has a missing or duplicated step")
+        selection_result = verify_cat_selection(selection)
+        item = posterior.get("item")
+        if not isinstance(item, dict) or not isinstance(item.get("item_id"), str):
+            raise PlacementReplayError(f"step {index}: posterior item identity is invalid")
+        selected_id = selection_result.get("selected_item_id")
+        if selected_id != item["item_id"]:
+            raise PlacementReplayError(f"step {index}: CAT-selected item differs from answered item")
+
+        prior_ids = [
+            row["posterior"]["item"]["item_id"]
+            for row in ordered[: index - 1]
+        ]
+        if selection.get("administered_ids") != sorted(prior_ids):
+            raise PlacementReplayError(f"step {index}: CAT administered history does not match sitting")
+
+        frontier_expected = []
+        for prior in ordered[: min(index - 1, 15)]:
+            prior_selection = prior.get("selection")
+            prior_posterior = prior.get("posterior")
+            prior_item = prior_posterior.get("item") if isinstance(prior_posterior, dict) else None
+            prior_available = prior_selection.get("available") if isinstance(prior_selection, dict) else None
+            if not isinstance(prior_item, dict) or not isinstance(prior_available, list) or not prior_available:
+                raise PlacementReplayError("prior CAT evidence cannot reconstruct frontier bands")
+            band = next(
+                (row.get("band") for row in prior_available if row.get("item_id") == prior_item.get("item_id")),
+                None,
+            )
+            frontier_expected.append({
+                "question_id": prior_item["item_id"],
+                "band": band,
+                "correct": prior_posterior.get("correct"),
+            })
+        if selection.get("frontier_evidence") != frontier_expected:
+            raise PlacementReplayError(f"step {index}: frozen frontier differs from prior delivered outcomes")
+
+        expected_ability = 0.0
+        if index > 1:
+            previous_expected = ordered[index - 2]["posterior"].get("expected")
+            if not isinstance(previous_expected, dict):
+                raise PlacementReplayError("previous EAP posterior is missing")
+            expected_ability = previous_expected.get("ability_estimate_after")
+        actual_ability = selection.get("ability_estimate_before")
+        if (
+            isinstance(actual_ability, bool)
+            or not isinstance(actual_ability, (int, float))
+            or not math.isfinite(actual_ability)
+            or not isinstance(expected_ability, (int, float))
+            or not math.isclose(actual_ability, expected_ability, rel_tol=1e-12, abs_tol=1e-12)
+        ):
+            raise PlacementReplayError(f"step {index}: CAT ability input differs from preceding EAP output")
+
+        posterior_events.append(posterior)
+        selection_checks.append({
+            "step": index,
+            "check": "cat_eap_linkage",
+            "passed": True,
+        })
+
+    eap_result = replay_placement_sequence(posterior_events)
+    passed = eap_result["replay_status"] == "verified" and all(
+        check["passed"] for check in selection_checks
+    )
+    return {
+        "replay_status": "verified" if passed else "mismatch",
+        "selection_checks": selection_checks,
+        "eap_replay": eap_result,
+        "passed_checks": sum(check["passed"] for check in selection_checks) + eap_result["passed_checks"],
+        "total_checks": len(selection_checks) + eap_result["total_checks"],
+    }
