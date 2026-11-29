@@ -58,7 +58,7 @@ class StudySession(Base):
     # NULL keeps legacy sessions out of unassisted calibration cohorts.
     assistance_audit_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
-    current_question_id: Mapped[str | None> = mapped_column(String(64), nullable=True)
+    current_question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
     # «forced»…); pasa a `Response.selection_policy` al responderla.
     current_selection: Mapped[str | None] = mapped_column(String(48), nullable=True)
