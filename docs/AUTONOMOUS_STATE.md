@@ -25,7 +25,7 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic HEAD | `20261116_skill_bkt_params` (79 migraciones) |
+| Alembic HEAD | `20261129_cert_purchase_revoked` (84 migraciones en rama #489; migraciones aún no ejecutadas; pendiente confirmar single head en PostgreSQL) |
 | Contenido | **14.141 preguntas** / 35 tracks / 963 skills / **963 archivos de lección (asociación por skill pendiente)** / **1.555 términos de glosario (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término)**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
