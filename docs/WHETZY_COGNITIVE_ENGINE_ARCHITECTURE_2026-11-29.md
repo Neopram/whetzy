@@ -421,3 +421,64 @@ WCE no es la totalidad de la estrategia de Whetzy. Se integra con el catálogo `
 La relación es de coordinación, no de duplicación: WCE produce estimaciones y decisiones pedagógicas versionadas; Evidence Passport consume evidencias con reglas de emisión independientes; Scenario Engine y proyectos pueden aportar evidencia solo si existe evaluación confiable; Career Intelligence consume competencias demostradas sin convertir estimaciones inciertas en hechos; Scientific Learning Intelligence evalúa intervenciones sin confundir correlación con causalidad.
 
 Antes de implementar nuevos contratos WCE, cerrar C0/C1, verificar baseline y reconstrucción histórica, resolver privacidad/exportación/borrado y reconciliar cada fila con `AUTONOMOUS_STATE.md`. No introducir migraciones por el mero hecho de que aparezca un dominio en el catálogo.
+
+
+
+## 25. C0 — segunda auditoría de contratos y evidencia en código (2026-11-29)
+
+Esta sección registra hallazgos de lectura estática de la rama; no declara pruebas ejecutadas. Rutas y símbolos concretos permiten reproducir la inspección.
+
+### 25.1 BKT de producción frente a evaluación offline
+
+- Producción usa el singleton BKT de `backend/app/services/quiz.py`, llama a `ensure_params(db, bkt, question.skill_id)` y aplica `guess_rate(question)` por observación.
+- `backend/app/services/engine/bkt_params.py` carga `SkillBKTParams` por skill. La tabla guarda `p_l0`, `p_t`, `p_g`, `p_s`, `p_dk_known`, `p_dk_unknown`, `source` y `updated_at`; no contiene un identificador inmutable de versión ni historial de parámetros.
+- `backend/app/models/session.py::Response` guarda `p_known_before/after`, `expected_p`, `question_version`, `selection_policy` y `fsrs_r_before`; no guarda snapshot de los seis parámetros BKT, el `p_guess` efectivo, versión del modelo ni predicción BKT.
+- `backend/app/ml/offline_eval.py::bkt_prediction` construye `BKTModel()` con defaults y no restaura el registro por skill ni el `p_guess` de la pregunta. `Response.expected_p` es el expected score del Elo usuario–ítem, no la predicción BKT.
+
+**Dictamen:** la evaluación offline BKT actual no reproduce exactamente el modelo/observación de producción. Sus métricas no deben presentarse como evaluación calibrada del BKT productivo. Remediación propuesta: capturar predicción y parámetros efectivos/versionados por respuesta (o un snapshot inmutable referenciado), mantener compatibilidad histórica como `approximate/unknown`, y añadir prueba de equivalencia producción↔offline con parámetros por skill y tipos de pregunta. No migrar hasta definir exportación, borrado y retención.
+
+### 25.2 IRT: serving, parámetros y calibración
+
+- `backend/app/models/content.py::Question` tiene `discrimination` (default 1.0), `guessing` (default 0.2) y `elo_rating` (default 1500).
+- `backend/app/services/placement.py::_track_pool` construye `IRTItem` usando `difficulty=_elo_to_irt_difficulty(q.elo_rating)`, `q.discrimination` y `q.guessing`.
+- `backend/app/services/engine/placement.py` calcula probabilidad con el modelo que incluye guessing, pero documenta `fisher_information` como aproximación 2PL que ignora guessing para selección.
+- `backend/app/ml/irt_calibration.py::calibrate_jmle` es una rutina offline que devuelve diccionarios de parámetros y habilidades; el módulo no escribe esos resultados a PostgreSQL. El buscador del repositorio encontró referencias a `calibrate_jmle` en el módulo, el script de recuperación y sus tests, no una ruta de promoción de parámetros a producción.
+- Los tests de `backend/tests/unit/test_irt_calibration.py` usan datos sintéticos. Demuestran recuperación en escenarios controlados, no calibración empírica de ítems reales.
+
+**Dictamen:** placement usa parámetros persistidos en Question, pero no se ha demostrado que sean estimaciones JMLE promovidas y calibradas en producción. La dificultad servida se deriva de Elo. Documentar explícitamente qué es prior editorial, qué es rating Elo y qué sería calibración IRT; decidir si Fisher 2PL es una aproximación aceptada o requiere información 3PL. Mantener 14.10 bloqueada hasta que el ledger permita volumen suficiente y revisión estadística.
+
+### 25.3 Autonomía, ayuda y tutor
+
+- `QuizAnswerRequest` en `backend/app/schemas/session.py` recibe `declared_unknown`, `selected_index`, `response_time_ms`, datos de ejecución/widget y `event_id`; no incluye `hint_count`, `help_level`, `solution_revealed` ni un identificador de interacción del tutor.
+- `Response` no contiene esos campos.
+- `ExplainRequest` en `backend/app/api/v1/endpoints/tutor.py` recibe `question_id`, `mode` e historial de conversación, sin `session_id` ni `response_id`.
+- `backend/app/services/ai/telemetry.py::CallRecord` registra propósito, proveedor, modelo, outcome, tokens, latencia y coste; no registra una asociación por usuario/respuesta. `tutor_usage` es una señal de consumo agregada, no una prueba de ayuda aplicada a una respuesta concreta.
+
+**Dictamen:** no se puede atribuir autonomía por respuesta. Diseñar eventos mínimos que distingan ayuda disponible, solicitada, servida y utilizada, tipo/nivel de ayuda y relación temporal con una respuesta posterior. No almacenar contenido libre del tutor por defecto; no penalizar el uso pedagógico. Definir retención, exportación, borrado y consentimiento/base aplicable antes de migrar.
+
+### 25.4 Tiempo de respuesta y FSRS
+
+`QuizAnswerRequest.response_time_ms` es aportado por el cliente; `quiz.py` lo persiste en Response y lo usa para derivar la nota FSRS mediante `_grade_from_response`. El mismo patrón aparece en placement. No hay un timestamp autoritativo de entrega de cada pregunta en `StudySession` que permita sustituir directamente el dato sin cambiar el contrato.
+
+**Dictamen:** el tiempo cliente no debe tratarse como señal antifraude ni evidencia psicométrica fiable. Para futuras evaluaciones, definir tiempo de servidor monotónico/limitado, política offline y calidad de señal; mantener el valor histórico como client-reported. No penalizar a usuarios por diferencias de dispositivo, accesibilidad o interrupciones.
+
+### 25.5 Skill Graph y proyectos
+
+- `Skill` tiene relación con `Module` y `Domain`, sin relaciones skill-to-skill explícitas en el modelo inspeccionado.
+- El unlock de módulos en `quiz.py` se basa en el promedio de mastery del módulo anterior; no es un grafo de prerrequisitos explícitos.
+- `Project` se asocia a `track_id`; `ProjectStep` y `ProjectSubmission` no tienen mapping directo a `skill_id` ni rúbrica de transferencia en el modelo inspeccionado.
+- `ProjectSubmission.verified` distingue verificación server-side; los comentarios del modelo indican que actualmente SQL es validado en servidor y Python/JS en navegador no cuentan como evidencia.
+
+**Dictamen:** no utilizar `completed=true` como evidencia de transferencia. El mapping proyecto/paso→skills, rúbrica, versión de grader y validación reproducible son requisitos previos.
+
+### 25.6 Exportación, borrado y ciclo de vida
+
+- `backend/app/services/data_export.py` clasifica tablas con FK a users en `EXPORTED` o `EXCLUDED`; incluye `analytics_events`, `experiment_assignments` y `tutor_usage`. `backend/tests/integration/test_export_complete.py` exige clasificación exhaustiva y prueba que no se filtren secretos ni datos de otras personas.
+- `backend/app/services/account_deletion.py` define 30 días de gracia, purga periódica cada seis horas, listas de tablas propias, detached y kept; tests unitarios/integración cubren petición, recuperación, purga y anonimización.
+- Cualquier tabla/evento nuevo WCE debe incorporarse a exportación y borrado con clasificación explícita, pruebas y reglas de anonimización; no basta con que tenga FK a users.
+
+**Dictamen:** hay mecanismos existentes de exportación y borrado que deben reutilizarse. El diseño WCE debe integrarse en ellos; no crear un ciclo paralelo. La revisión de retención legal, backups y purga completa sigue siendo una validación separada.
+
+### 25.7 Estado C0
+
+C0 ha confirmado hallazgos estáticos y dependencias, pero sigue abierto. Falta el inventario completo de consumidores frontend/proyectos, replay histórico, política de retención/backups, revisión de todos los callers de modelos, contrato de tiempo autoritativo, diseño de asistencia/autonomía y equivalencia BKT. No se ha ejecutado ningún test en esta inspección. No se cambian fórmulas, parámetros, migraciones, datos de alumnos, master ni producción.
