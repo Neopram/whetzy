@@ -378,6 +378,38 @@ async def test_oauth_login_within_grace_restores(client, db_session) -> None:
 
 
 @pytest.mark.asyncio
+async def test_oauth_fails_closed_if_restoration_loses_the_grace_race(
+    client, db_session, monkeypatch
+) -> None:
+    """Preflight may pass, but a failed locked restoration must not create OAuth session."""
+    from app.api.v1.endpoints import oauth as oauth_endpoint
+    from app.models.auth import UserSession
+
+    assert (await _oauth_login(client)).status_code == 302
+    user = await _oauth_user(db_session)
+    await account_deletion.request_deletion(db_session, user)
+    await _age_request(db_session, user.id, days=10)
+
+    async def preflight(*args, **kwargs) -> bool:
+        return True
+
+    async def lost_race(*args, **kwargs) -> bool:
+        return False
+
+    monkeypatch.setattr(oauth_endpoint.account_deletion, "can_restore", preflight)
+    monkeypatch.setattr(oauth_endpoint.account_deletion, "restore_if_pending", lost_race)
+
+    response = await _oauth_login(client)
+
+    assert response.status_code == 302
+    assert "oauth_error=account_inactive" in response.headers["location"]
+    session_count = await db_session.scalar(
+        select(func.count()).select_from(UserSession).where(UserSession.user_id == user.id)
+    )
+    assert session_count == 0
+
+
+@pytest.mark.asyncio
 async def test_oauth_login_after_grace_is_refused(client, db_session) -> None:
     assert (await _oauth_login(client)).status_code == 302
     u = await _oauth_user(db_session)
