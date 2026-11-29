@@ -11,13 +11,15 @@ La solicitud vive en `gdpr_requests` (`request_type="deletion"`), la misma tabla
 que ya lista el panel de administración (`/admin/gdpr/deletions`): `pending`
 mientras corre la gracia, `cancelled` si el alumno vuelve, `completed` al purgar.
 
-Purgar no borra la fila de `users`: diez tablas la referencian sin
+Purgar no borra la fila de `users`: varias tablas la referencian sin
 `ON DELETE CASCADE` (registros económicos, de pago y antifraude), y un DELETE
-fallaría en Postgres en cuanto existiera una sola de esas filas. En su lugar se
-borran los datos personales y de aprendizaje del alumno y la fila de `users` se
-anonimiza de forma irreversible (sin email, sin nombre, sin contraseña). Lo que
-queda —apuntes económicos y de pago, duelos que también son de otro alumno,
-el propio registro de la solicitud— ya no se puede asociar a una persona.
+fallaría en Postgres si quedaran esas referencias. En su lugar se borran los
+datos personales y de aprendizaje definidos por el servicio y se sustituyen
+campos directos de `users` (email, username, nombre y credenciales). Esto es una
+seudonimización operativa, no una prueba de anonimización irreversible: los IDs
+persistentes de filas económicas, antifraude, solicitudes o auditoría pueden
+seguir siendo correlacionables. La matriz `docs/WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md`
+registra esas excepciones y las decisiones de retención pendientes.
 """
 
 from __future__ import annotations
