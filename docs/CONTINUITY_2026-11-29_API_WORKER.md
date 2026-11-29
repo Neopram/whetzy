@@ -334,3 +334,37 @@ La implementación ya usa `claim_token` UUID para proteger cada transición de e
 - El último run disponible consultado antes de esta corrección fue `46274466284` para el HEAD previo `76f039b6695663f206ccdd0adff6d257d7b1f763`. Los cuatro jobs (backend/frontend/e2e/Android) terminaron sin runner y con `steps=null`; no ejecutaron checkout ni tests. No existe todavía un run asociado al HEAD nuevo y no se declara PASS.
 - No se ha ejecutado Alembic, SQLite runtime suite, PostgreSQL, ni E2E desde esta corrección.
 - Siguen pendientes lease/heartbeat, recuperación de `running` legacy sin token, timeouts por handler y reconciliación idempotente por tipo de efecto externo. No se implementa requeue automático mientras no exista contrato idempotente por handler.
+
+
+## Continuidad 2026-11-29 — lease, heartbeat y expiración segura del worker
+
+### Contrato implementado en la rama #489
+
+- Cada claim nuevo recibe un UUID `claim_token`, `heartbeat_at` y `lease_expires_at` dentro de la misma transacción de claim.
+- Lease inicial: 120 segundos. Heartbeat: cada 30 segundos, usando una sesión SQLAlchemy independiente para no confirmar ni interferir con la transacción del handler. Deadline de renovación: 15 segundos.
+- La renovación está condicionada a `id + status=running + claim_token + lease_expires_at > now`. Si no actualiza exactamente una fila, el worker pierde la propiedad: cancela el handler y clasifica el resultado como incierto.
+- El éxito terminal exige que el UUID siga siendo propietario y que el lease no haya expirado. La actualización terminal limpia el UUID y ambos campos de lease.
+- El loop del worker ejecuta `recover_expired_job_leases()` antes de reclamar trabajo. Los leases vencidos pasan a `failed` con `job_lease_expired_outcome_unknown`; nunca vuelven automáticamente a `queued`. Se requiere reconciliar efectos externos antes de cualquier reintento manual.
+- Las filas `running` legacy sin UUID/lease no entran en la recuperación automática; requieren inspección operativa y reconciliación.
+- Se añadieron índices para `(status, lease_expires_at)` y `(status, created_at, id)`.
+- La migración `20261130_job_claim_token` ahora añade claim token, heartbeat, expiración e índices; el downgrade se niega mientras existan datos de propiedad/lease.
+
+### Pruebas añadidas (escritas; ejecución pendiente)
+
+- Claim crea UUID + heartbeat + expiración inicial.
+- Renovación condicionada por UUID y estado.
+- Pérdida de ownership detectada y handler cancelado.
+- Timeout de renovación detectado y handler cancelado.
+- Lease vencido finaliza como resultado incierto, nunca queued.
+- Upgrade/downgrade protector de los campos e índices.
+
+### Límites pendientes
+
+- No hay retry automático para jobs con efectos externos. `run_payouts` debe mantener idempotencia propia, y cualquier handler nuevo debe declarar clave de idempotencia, reconciliación y clasificación de efectos antes de registrarse.
+- La cancelación de coroutine no puede garantizar detener una operación externa que ignore cancelación. El fencing impide que el worker obsoleto confirme el estado, pero no revierte un efecto ya aceptado por proveedor.
+- No se ejecutó todavía Alembic upgrade/downgrade/re-upgrade en PostgreSQL desechable ni en SQLite; las migraciones Alembic existentes requieren PostgreSQL.
+- No se ejecutaron pytest, Ruff, mypy ni CI. La falta de runner sigue sin permitir certificar el nuevo HEAD.
+
+### Estado de GitHub
+
+La PR #489 permanece abierta y en draft. Esta oleada no modifica `master`, producción ni datos existentes. El HEAD/commits y el último run se registran en el cierre de sesión de esta conversación y deben volver a consultarse antes de otra promoción.
