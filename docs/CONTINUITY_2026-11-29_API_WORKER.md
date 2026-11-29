@@ -377,3 +377,11 @@ La PR #489 permanece abierta y en draft. Esta oleada no modifica `master`, produ
 - `process_monthly_payouts` ahora selecciona pendientes con `FOR UPDATE SKIP LOCKED` para serializar el paso de `pending` a `processing` frente al scheduler y otros workers.
 - La liquidación de Whetzy solo prepara registros en `processing`; el pago efectivo sigue siendo una acción manual del owner. El worker no mueve dinero.
 - Regresiones añadidas: rechazo de claims >1, fecha real del handler `run_payouts` y row-lock `skip_locked`. Todas están escritas; aún no se han ejecutado.
+
+
+### Última guarda de ownership — token ausente (2026-11-29)
+
+- `claim_query()` y `claim_pending_jobs()` rechazan explícitamente lotes mayores que uno. El contrato de lease es unitario de extremo a extremo.
+- Si `process_pending_jobs()` recibe una fila `running` sin `claim_token`, ahora ejecuta un UPDATE fail-closed condicionado por `id + status=running + claim_token IS NULL` para marcarla `failed` con `job_claim_token_missing`. Si la fila cambió de estado/propietario, no sobrescribe al sucesor. No invoca el handler.
+- Se añadió regresión `test_running_claim_without_uuid_fails_closed_instead_of_stranding`.
+- La prueba está escrita pero no ejecutada; no existe CI PASS acreditado.
