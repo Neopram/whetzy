@@ -666,3 +666,8 @@ No tratar esto como cobertura completa de evidencia no-Quiz: verificar test-outs
 Los test-outs aprobados y en plazo no tienen filas `Response`; sus transiciones BKT/Elo/FSRS se guardan por pregunta en `MockExamAttempt.report.engine_transitions`. El test de integración debe recuperar el informe persistido y ejecutar el replay de cada snapshot.
 
 Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:NNN` y `result_snapshot.placement_replay` con configuración EAP congelada, parámetros del ítem, outcome y posterior θ/SE. `replay_placement_sequence` comprueba la reconstrucción posterior por paso. Esto no reproduce la selección CAT aleatoria ni sus candidatos: no declarar replay CAT completo hasta congelar pool elegible, reglas de selección y RNG/decisiones. Antes de promover, ejecutar pruebas, probar snapshots legacy y verificar que las sesiones nuevas y reanudadas conservan el orden.
+
+
+### Ledger privado de test-out — migración pendiente
+
+Los snapshots de motor del test-out se guardan en `mock_exam_attempts.engine_transition_ledger`, separado del informe público. Migración `20261130_test_out_engine_ledger` enlazada después de `20261130_engine_transition_snapshots`; downgrade bloquea la pérdida de filas con evidencia. Antes de promover, incluir esta columna en exportación/retención/purga y ejecutar upgrade/downgrade/re-upgrade en PostgreSQL desechable.
