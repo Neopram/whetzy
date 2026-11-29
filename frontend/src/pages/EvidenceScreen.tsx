@@ -2,16 +2,10 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './EvidenceScreen.module.css';
 
-// Catálogo real, y la única copia de estos números en esta página.
+// Evidence describes what can be substantiated publicly. Catalog bank-size
+// counters are intentionally omitted for Free/public visitors (ADR-98).
 //
-// Estaban escritos a mano dentro de dos cadenas y se quedaron en «8 tracks
-// 3 419 Q» mientras el banco crecía a 11 tracks y 4.724 preguntas: la página
-// que existe para publicar evidencia reproducible publicaba dos cifras falsas.
-// `scripts/check_docs.py` (sección 4) los compara contra
-// `content/curriculum/tracks.json` y `content/questions/` y FALLA si mienten,
-// así que la próxima vez que el banco crezca el guardia avisa en vez de que
-// nadie se entere. Si cambias uno a mano sin que el contenido lo respalde,
-// CI se pone en rojo — que es la idea.
+
 import { BrandMark } from '../components/common/BrandMark';
 import { DecorPiece } from '../components/common/NeonArt';
 
