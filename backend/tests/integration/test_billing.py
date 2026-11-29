@@ -95,7 +95,7 @@ async def test_checkout_creates_session(client, user, db_session, monkeypatch):
 
     r = await client.post(
         f"{BILLING}/checkout",
-        json={"price_id": FAKE_PRICE_PLUS},
+        json={"price_id": FAKE_PRICE_PLUS, "eu_withdrawal_waiver": True},
         headers=_h(_auth(user)),
     )
     assert r.status_code == 200, r.text
@@ -109,7 +109,7 @@ async def test_checkout_creates_session(client, user, db_session, monkeypatch):
 async def test_checkout_returns_503_when_not_configured(client, user):
     r = await client.post(
         f"{BILLING}/checkout",
-        json={"price_id": FAKE_PRICE_PLUS},
+        json={"price_id": FAKE_PRICE_PLUS, "eu_withdrawal_waiver": True},
         headers=_h(_auth(user)),
     )
     assert r.status_code == 503
