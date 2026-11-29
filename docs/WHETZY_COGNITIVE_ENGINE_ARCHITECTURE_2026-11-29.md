@@ -196,3 +196,51 @@ AUTONOMOUS_STATE.md conserva la autoridad de estados. Si C0/C1 requieren nuevas 
 - Merge/deploy: no realizados.
 
 **Criterio de éxito:** WCE solo se considerará una mejora real cuando supere evaluación reproducible frente a la línea base, mejore métricas relevantes de aprendizaje duradero sin regresiones materiales, respete privacidad y equidad, y mantenga explicaciones honestas de la incertidumbre.
+ 
+## 13. C0 — primera inspección estática del baseline (2026-11-29)
+
+Inspección de solo lectura de los siguientes módulos en la rama integradora:
+- backend/app/services/engine/bkt.py
+- backend/app/services/engine/bkt_params.py
+- backend/app/services/engine/fsrs.py
+- backend/app/services/engine/elo.py
+- backend/app/services/engine/placement.py
+- backend/app/services/quiz.py
+- backend/app/models/user.py
+- backend/app/models/session.py
+- backend/app/models/bkt.py
+- backend/app/ml/irt_calibration.py
+- docs/ARCHITECTURE.md
+- docs/ml/irt_calibration_14_10.md
+
+### Hallazgos confirmados por código
+
+1. **BKT:** el estado persistido por skill contiene P(known), intentos y aciertos; BKTModel tiene parámetros por skill. Existe tabla SkillBKTParams. p_g y p_s se derivan de la población de preguntas/formatos y discriminación de ítems; p_l0 y p_t mantienen defaults hasta que exista calibración basada en respuestas. El modelo tiene una observación explícita declared_unknown con likelihood separado. No confundir un prior derivado del banco con una calibración empírica del alumno.
+2. **FSRS-6:** el estado persistido contiene stability, difficulty y due por skill. La orquestación limita la nota FSRS a Good como máximo para revisiones repetidas el mismo día, para evitar inflar estabilidad por respuestas rápidas consecutivas. Esto es scheduler de memoria, no una dimensión completa de dominio.
+3. **Elo:** se actualizan rating del usuario por skill y rating del ítem por pregunta, con K propio por lado y clamps [100, 3000]. Es una señal de rendimiento/dificultad; no es intercambiable con posterior BKT o theta IRT.
+4. **Placement/IRT:** el código de placement implementa probabilidad de respuesta 3PL (incluye guessing), EAP sobre rejilla theta [-4,4] y selección por información con Thompson Sampling. El método fisher_information declara que usa una aproximación 2PL que ignora guessing para selección. Esta diferencia de modelo debe quedar explícita y evaluarse antes de cambios.
+5. **Calibración IRT:** existe calibración JMLE offline; la documentación asociada indica que la validación es con datos simulados y que todavía no equivale a calibración con datos reales. El mínimo técnico de respuestas por ítem no es por sí solo evidencia suficiente para promocionar parámetros.
+6. **Observaciones:** Response conserva correct, grade, response_time_ms, question_version, declared_unknown, event_id, snapshots p_known/Elo, expected_p, selection_policy y fsrs_r_before. StudySession conserva alcance y política de selección. Son buenos cimientos para replay y evaluación.
+7. **Política de evidencia:** practice, duel, test_out y placement tienen reglas diferentes para mover dominio y contar para el gate. Esta distinción debe preservarse en WCE.
+8. **Señales todavía no acreditadas en el event log inspeccionado:** número/tipo de pistas, asistencia del tutor, uso de solución, nivel de ayuda, rúbrica de transferencia y resultado de proyecto como evidencia cognitiva normalizada. No afirmar que no existan en toda la plataforma; requieren rastreo adicional de callers/eventos.
+
+### Gaps C0 que pasan a investigación
+
+- Definir autonomía y asistencia con eventos verificables, sin inferirlas de response_time_ms.
+- Definir una tarea de transferencia y su rúbrica antes de calcular un score.
+- Distinguir parámetros BKT derivados de contenido de parámetros calibrados por respuestas.
+- Resolver semántica 3PL de probability_correct frente a información 2PL usada por Fisher.
+- Verificar cobertura real de versionado/replay de parámetros FSRS/BKT/IRT/Elo y el historial de cambios.
+- Mapear todos los consumidores de user_skill_states y responses, incluidos placement, duels, test-out, exams y progress.
+- Comprobar qué datos se conservan, exportan y eliminan por las políticas de cuenta y RGPD.
+
+Esta es una primera pasada estática de módulos críticos, no la finalización de C0. No se ejecutaron tests ni consultas a una base real.
+
+## 14. Estado vivo de integración al registrar C0
+
+GitHub reportó PR #489 abierta, draft, no fusionada, mergeable=true, base master, head branch feat/whetzy-clean-transform-2026-11-28, HEAD 2124b073f4458ec443e5ab8eb8d3141ad40d5250, 389 commits, 245 archivos, +19.666 / -1.977. La comparación de rama confirma 389 commits ahead y 0 behind.
+
+Run 46228641451 está asociado a ese HEAD. Los cuatro jobs (android, backend, frontend, e2e) terminaron failure con steps=null; no se ejecutaron suites. No se cuenta como PASS ni como fallo funcional del código. No se repite el mismo retry sin corregir la causa del runner.
+
+La PR mergeable=true no es autorización de merge: permanece draft y faltan gates de CI ejecutable, revisión y aceptación. Master y producción no se han modificado por esta tarea.
+
