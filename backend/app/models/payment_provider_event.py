@@ -1,8 +1,8 @@
-"""Minimal, privacy-aware idempotency/order ledger for non-Paddle billing webhooks.
+"""Minimal privacy-aware review ledger for cross-provider billing conflicts.
 
-Paddle uses its dedicated PaddleEvent table. This table records only the
-provider event identity, user scope, subscription identity and provider
-timestamp for Stripe/RevenueCat. It deliberately does not retain raw payloads.
+Normal Paddle webhook deduplication remains in PaddleEvent. This table records
+only Stripe/RevenueCat webhook identities and manual-review conflicts from any
+provider, scoped to a Whetzy user. It never retains raw webhook payloads.
 """
 from __future__ import annotations
 

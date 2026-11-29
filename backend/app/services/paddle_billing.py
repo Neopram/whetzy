@@ -125,8 +125,10 @@ def subscription_conflict_reason(
     is_ending = event_type == "subscription.canceled" or status in ("canceled", "paused")
     if is_ending:
         return None
-    if status not in _LIVE_STATUSES and status != "past_due":
+    if status not in _LIVE_STATUSES:
         return None
+    if not user.is_active:
+        return "inactive_account_pending_deletion"
 
     known_tiers = _price_to_tier()
     if not any(price_id in known_tiers for price_id in price_ids(data)):
@@ -239,7 +241,7 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
     period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
     user.subscription_provider = "paddle"
     user.paddle_subscription_id = subscription_id
-    if status in _LIVE_STATUSES or status == "past_due":
+    if status in _LIVE_STATUSES:
         user.subscription_tier = tier
         user.is_premium = True
         if period_end is not None:
@@ -248,7 +250,7 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         if isinstance(scheduled, dict) and scheduled.get("action") == "cancel":
             user.subscription_status = "canceled"
         else:
-            user.subscription_status = status if status in _LIVE_STATUSES else "past_due"
+            user.subscription_status = status
         return True
 
     return False

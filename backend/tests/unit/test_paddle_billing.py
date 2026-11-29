@@ -735,6 +735,34 @@ async def test_full_refund_for_old_paddle_subscription_cannot_revoke_new_plan(
 
 
 @pytest.mark.asyncio
+async def test_paddle_subscription_event_for_inactive_account_is_manual_review(
+    client, db_session, user
+) -> None:
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    user.is_active = False
+    await db_session.commit()
+    body = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_paid_after_deletion"),
+        event_id="evt_inactive_paddle_purchase",
+    )
+    response = await _post(client, body)
+    assert response.status_code == 200
+    await db_session.refresh(user)
+    assert user.is_active is False
+    assert user.is_premium is False
+    assert user.paddle_subscription_id is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "paddle",
+            BillingProviderEvent.event_id == "evt_inactive_paddle_purchase",
+        )
+    )
+    assert row is not None and row.status == "manual_review"
+
+
+@pytest.mark.asyncio
 async def test_paddle_subscription_event_requires_entity_id(client) -> None:
     body = _event("subscription.created", _sub(uuid.uuid4()))
     import json
