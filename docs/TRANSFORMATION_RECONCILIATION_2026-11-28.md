@@ -768,3 +768,26 @@ El estado permanece **NO_GO** porque falta una segunda revisión independiente d
 ### Validación
 
 El commit de contenido es `72d84e30bc43060e6b3fb400eebe4efbd0a423b7`; el gate reforzado quedó en `ecd5d0e1aac1db1636aec14cf4262db8d0471aeb`. Ninguno cuenta como test ejecutado. GitHub Actions mantiene el bloqueo de runner documentado en §37; no se declara PASS. No se toca master, producción, datos de alumnos ni WI.
+
+
+## 39. Auditoría estructural de track30 tras las correcciones — 2026-11-29
+
+Comprobación independiente de los ocho bancos JSON contra el manifiesto actual:
+
+- 420 preguntas, 420 IDs únicos, 32/32 skills con preguntas y ninguna skill ajena.
+- Distribución: 15 preguntas por skill en los módulos 01–05 y 10 por skill en los módulos 06–08.
+- 100 % con enunciado y explicación ES/EN, cuatro opciones ES/EN, índice correcto dentro de rango y fuente declarada.
+- 0 referencias Wikipedia/CC BY-SA en los 420 campos `source`.
+- 0 conjuntos de opciones duplicadas y 0 enunciados ES idénticos entre preguntas.
+- Distribución de clave correcta por posición: [109, 110, 99, 102] para índices 0–3.
+- Correcta única más larga: 112/420 ES y 138/420 EN; queda como señal de estilo para la revisión editorial, no como prueba de clave incorrecta.
+- Las 32 lecciones fueron comprobadas por separado: 32/32 con metadatos bilingües, fuente sin Wikipedia/CC BY-SA y cuerpos ES/EN entre 150 y 300 palabras.
+
+Glosario track30: 33 términos, todos con `skill_id`, 32 skills únicas; incluye «Velocidad del equipo» asociado a `sk300502`. Las asociaciones globales del glosario siguen en 963/963 skills cubiertas.
+
+Estos resultados son validaciones estructurales del contenido fuente; no sustituyen revisión de exactitud, originalidad, pedagogía ni ejecución real del cargador. Por ello `content/release_gates.json` mantiene track30 en NO_GO.
+
+Estado de integración en este corte:
+- PR #489 HEAD: `7fb5565fcfc2508f46003969128aa87329fdc78a`, abierta y draft, 181 archivos.
+- `master` sigue en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; coincide con el base SHA del PR.
+- No se ha fusionado ni desplegado. Los jobs de Actions siguen fallando antes de asignar runner; no se atribuye un PASS a ninguna suite.
