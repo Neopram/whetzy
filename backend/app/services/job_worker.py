@@ -151,60 +151,176 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     return jobs
 
 
+async def _persist_terminal_job_state(
+    db: AsyncSession,
+    job: Job,
+    claim_started_at: datetime,
+    *,
+    status: str,
+    result: dict[str, Any] | None,
+    error: str | None,
+) -> bool:
+    """Persist a terminal state only while this worker still owns the claim."""
+    completed_at = datetime.utcnow()
+    update_result = await db.execute(
+        update(Job)
+        .where(
+            Job.id == job.id,
+            Job.status == "running",
+            Job.started_at == claim_started_at,
+        )
+        .values(
+            status=status,
+            result=result,
+            error=error,
+            completed_at=completed_at,
+        )
+        .execution_options(synchronize_session=False)
+    )
+    if update_result.rowcount != 1:
+        await db.rollback()
+        logger.warning(
+            "Job %d terminal transition skipped: claim ownership changed", job.id
+        )
+        return False
+
+    await db.commit()
+    # Keep the in-session object coherent for callers/tests; SQL was already
+    # persisted with the claim guard above.
+    job.status = status
+    job.result = result
+    job.error = error
+    job.completed_at = completed_at
+    return True
+
+
+async def _record_unknown_job_outcome(
+    db: AsyncSession,
+    job: Job,
+    claim_started_at: datetime,
+    *,
+    reason_code: str,
+    detail: str,
+) -> bool:
+    """Roll back uncommitted DB work and record an outcome that must not retry."""
+    await db.rollback()
+    message = f"{reason_code}: {detail}; reconcile side effects before any manual retry"
+    return await _persist_terminal_job_state(
+        db,
+        job,
+        claim_started_at,
+        status="failed",
+        result=None,
+        error=message,
+    )
+
+
 async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
-    """Reclama trabajos en cola y los ejecuta. Devuelve cuántos procesó."""
+    """Claim and execute approved jobs without retrying uncertain side effects."""
     jobs = await claim_pending_jobs(db, max_jobs)
     if not jobs:
         return 0
 
     count = 0
     for job in jobs:
+        claim_started_at = job.started_at
+        if claim_started_at is None:
+            logger.error("Job %d has no claim timestamp; refusing execution", job.id)
+            count += 1
+            continue
+
         try:
             result = await execute_job(job, db)
-            job.status = "done"
-            job.result = result
-            job.error = None
-            job.completed_at = datetime.utcnow()
-            # Commit the terminal job state inside the protected block. If the
-            # commit outcome is interrupted, the failure path below records an
-            # explicit unknown outcome rather than leaving a false success.
-            await db.commit()
-            logger.info("Job %d completed: %s", job.id, job.job_type)
         except asyncio.CancelledError:
-            # Roll back uncommitted handler DB work before persisting the terminal
-            # outcome. A provider/payment side effect may already have committed
-            # externally, so that part remains outcome-unknown and is never retried.
-            await db.rollback()
-            # Shutdown/cancellation may arrive after an external side effect but
-            # before its result is durably recorded. Never put such a job back
-            # in queued automatically: mark it for human reconciliation.
-            job.status = "failed"
-            job.result = None
-            job.error = (
-                "job_execution_cancelled_outcome_unknown: worker interrupted "
-                "execution; reconcile side effects before any manual retry"
-            )
-            job.completed_at = datetime.utcnow()
             try:
-                await asyncio.shield(db.commit())
-            except Exception:
-                await db.rollback()
-                logger.exception(
-                    "Could not persist unknown outcome for cancelled job %d", job.id
+                await asyncio.shield(
+                    _record_unknown_job_outcome(
+                        db,
+                        job,
+                        claim_started_at,
+                        reason_code="job_execution_cancelled_outcome_unknown",
+                        detail="worker interrupted the handler",
+                    )
                 )
-            raise
-        except Exception as e:  # un job roto no puede tumbar el worker
-            job.status = "failed"
-            job.result = None
-            job.error = str(e)
-            job.completed_at = datetime.utcnow()
-            logger.exception("Job %d failed", job.id)
-            try:
-                await db.commit()
             except Exception:
                 await db.rollback()
-                logger.exception("Could not persist failure state for job %d", job.id)
+                logger.exception("Could not persist cancelled job outcome for %d", job.id)
+            raise
+        except (DisabledJobTypeError, UnknownJobTypeError) as exc:
+            # These guards run before any handler, so no side effect was started.
+            try:
+                await _persist_terminal_job_state(
+                    db,
+                    job,
+                    claim_started_at,
+                    status="failed",
+                    result=None,
+                    error=str(exc),
+                )
+            except Exception:
+                await db.rollback()
+                logger.exception("Could not persist rejected job %d", job.id)
                 raise
+        except Exception as exc:
+            # A handler can perform an external side effect and then raise. Do
+            # not label it as a safely retryable failure.
+            logger.exception("Job %d (%s) execution outcome is uncertain", job.id, job.job_type)
+            try:
+                await _record_unknown_job_outcome(
+                    db,
+                    job,
+                    claim_started_at,
+                    reason_code="job_execution_outcome_unknown",
+                    detail=f"{type(exc).__name__}: {exc}",
+                )
+            except Exception:
+                await db.rollback()
+                logger.exception("Could not persist unknown outcome for job %d", job.id)
+        else:
+            try:
+                await _persist_terminal_job_state(
+                    db,
+                    job,
+                    claim_started_at,
+                    status="done",
+                    result=result or {},
+                    error=None,
+                )
+                if job.status == "done":
+                    logger.info("Job %d completed: %s", job.id, job.job_type)
+            except asyncio.CancelledError:
+                try:
+                    await asyncio.shield(
+                        _record_unknown_job_outcome(
+                            db,
+                            job,
+                            claim_started_at,
+                            reason_code="job_terminal_commit_cancelled_outcome_unknown",
+                            detail="handler returned but terminal commit was interrupted",
+                        )
+                    )
+                except Exception:
+                    await db.rollback()
+                    logger.exception(
+                        "Could not persist terminal-commit cancellation for job %d", job.id
+                    )
+                raise
+            except Exception as exc:
+                # The COMMIT may have succeeded even if its acknowledgement was
+                # lost. The status='running' guard ensures we never overwrite a
+                # committed 'done' state; if still running, mark it unknown.
+                logger.exception("Job %d terminal commit outcome is uncertain", job.id)
+                try:
+                    await _record_unknown_job_outcome(
+                        db,
+                        job,
+                        claim_started_at,
+                        reason_code="job_terminal_commit_outcome_unknown",
+                        detail=f"{type(exc).__name__}: {exc}",
+                    )
+                except Exception:
+                    await db.rollback()
+                    logger.exception("Could not reconcile terminal commit for job %d", job.id)
         count += 1
 
     return count
