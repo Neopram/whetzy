@@ -877,3 +877,26 @@ La excepción al desistimiento de contenido digital requiere revisar conjuntamen
 ### 24.5 Alcance y honestidad
 
 Esta actualización es documental y de investigación. No se renderizaron las 38 páginas, no se ejecutaron tests, no se hizo pentest, no se validó todo el contenido y no hubo revisión jurídica profesional. El plan transforma esos huecos en requisitos y criterios de aceptación; no los convierte en resultados ya obtenidos.
+
+
+---
+
+## 25. Reconciliación de hallazgos con el primer lote de implementación — 2026-11-29
+
+Se ha empezado a corregir varios problemas P0/P1 detectados por la auditoría. El estado correcto es **implementado en la rama, pendiente de validación**, no resuelto a efectos de release.
+
+| Hallazgo de auditoría | Trabajo incorporado | Qué falta |
+|---|---|---|
+| Proyecto Python/JS aceptaba el booleano del navegador | Endpoint ignora la señal client-side; guarda código y no avanza; UI explica diferencia entre local y verificado | Ejecutar tests backend/frontend/E2E y decidir estrategia trusted verification browser-first |
+| Duel podía continuar tras error de red | Persistencia confirmada, retry idempotente y 409 para opción distinta | Probar carrera real, pérdida post-commit, reconexión y suite |
+| Preferencia Push podía ser falsa | GET de preferencia persistida, hydration, ACK y manejo de suscripción | Pruebas de permiso denegado, backend caído, multi-device y E2E |
+| Certificado/informe confundían errores temporales con ausencia | 404 mantiene mensaje neutro; fallo operativo muestra indisponibilidad y retry | Probar 404, 5xx, timeout y render |
+| Tutor imponía Python en otras materias | Contexto por track/módulo/skill/tipo y reglas por runtime; escalada por errores sin lenguaje universal | Suite por disciplinas y revisión de calidad/grounding |
+| Evidence mostraba fecha antigua y licencia no correspondiente | Fecha fija retirada; contenido original CC BY-NC-ND 4.0 y terceros con licencia propia | Regenerar snapshot final, check_docs y revisión visual |
+| Status podía sugerir cobertura más amplia | Copy delimita API + DB y enumera probes no incluidos | Render y pruebas de copy |
+| Lecciones “muchas preguntas, poca explicación” | Nuevo auditor read-only de extensión, ejemplos, fuentes, bilingüismo, densidad y preguntas/skill | Ejecutar inventario y revisar muestras con editor y experto técnico |
+| Misiones diarias estáticas | Primera composición adaptativa por FSRS, BKT/práctica y track; repaso solo suma con evento real de due review | Pruebas, foco de skill, motivo visible, duración y alternativa equivalente |
+
+La documentación conserva los hallazgos originales como evidencia del estado auditado. Esta tabla registra remediación parcial posterior; no elimina el riesgo hasta completar validación.
+
+**Sin ejecución de pruebas en esta tanda.** No se ha renderizado el producto, no se ha hecho pentest, no se ha validado todo el contenido ni se ha revisado legalmente con profesional.
