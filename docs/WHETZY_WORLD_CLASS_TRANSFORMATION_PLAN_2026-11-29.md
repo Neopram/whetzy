@@ -1616,3 +1616,23 @@ Cada dominio debe clasificarse tras inspección como existente, parcial, ausente
 La integración se distribuye así: oleada 1 (D10–D12, D15); oleada 2 (D09, D12, D13); oleada 3 (D01, D05, D06); oleada 4 (D02, D04, D06); oleada 5 (D01, D05, D08); oleada 6 (D07, D10, D14, D15); oleada 7 (D03, D04, D14); oleada 8 (D07, D13, D15); oleada 9 (D01, D06, D09); oleada 10 (D08, D09, D11, D13, D15); oleada 11 (D05, D08, D10, D13, D14, D15); oleada 12 (gates de los quince dominios).
 
 **No se declara completitud por documentación.** Se requiere reconciliación dominio por dominio con código, ledger, contratos, privacidad, licencias, pruebas ejecutadas y aceptación. Se preservan las restricciones de no merge/no deploy hasta cerrar gates y revisión del Owner.
+
+
+## Addendum obligatorio — aceptación de clase mundial sin reconstrucción (2026-11-29)
+
+La orden del Founder se incorpora como una capa de aceptación sobre las doce oleadas, ADRs y ledger existentes. No reemplaza el plan ni habilita nueva infraestructura. Antes de declarar una capacidad completa se aplican los estados separados de FINAL_EXECUTION_PROTOCOL.md y el mapeo de PRODUCT_INVARIANTS.md.
+
+### Criterios transversales
+- Deuda histórica: los riesgos de informes anteriores se revalidan contra código y SHA actuales; no se cierran por antigüedad de PR.
+- Lógica comercial: Free, Pro Max, tutor, checkout, certificaciones y créditos siguen los ADR vigentes; las ambigüedades se elevan al Owner.
+- Motor: baseline y fórmulas versionadas; simulaciones no equivalen a calibración real; incertidumbre, historial y límites de replay quedan visibles.
+- UX: journeys completos, componentes del sistema visual existente, estados loading/empty/error/offline/timeout/recovery, teclado/lector de pantalla, ES/EN, reduced motion y vista móvil/tablet/desktop.
+- Accesibilidad: WCAG 2.2 AA es el objetivo de aceptación; axe automatizado no sustituye revisión manual.
+- Rendimiento: baseline por dispositivo/red, p50/p95/p99 y Core Web Vitals antes de fijar umbrales; no optimizar sin medir.
+- Investigación: no se inventan cohortes, feedback, completion ni resultados de usabilidad. H.10 sigue siendo dependencia humana.
+- Release: clean build, migraciones, staging, E2E, security review, backup/restore, rollback, smoke, observabilidad y aprobación del Owner.
+
+Las rutas y criterios concretos están en UX_ACCEPTANCE_GATES.md; las invariantes y sus consumidores en PRODUCT_INVARIANTS.md; las brechas en TECHNICAL_DEBT_REGISTER_2026-11-29.md.
+
+### Decisión de integración
+No se añaden nuevas oleadas. Las brechas se asignan a filas de ledger existentes cuando haya correspondencia, y se elevan al Owner si cambian alcance, coste, ADR o datos. La documentación no marca la serie 55 como terminada ni genera porcentaje global.
