@@ -23,6 +23,12 @@ def upgrade() -> None:
     )
     op.add_column("jobs", sa.Column("heartbeat_at", sa.TIMESTAMP(), nullable=True))
     op.add_column("jobs", sa.Column("lease_expires_at", sa.TIMESTAMP(), nullable=True))
+    op.create_index(
+        "ix_jobs_status_lease_expires_at", "jobs", ["status", "lease_expires_at"], unique=False
+    )
+    op.create_index(
+        "ix_jobs_status_created_at_id", "jobs", ["status", "created_at", "id"], unique=False
+    )
 
 
 def downgrade() -> None:
@@ -38,6 +44,8 @@ def downgrade() -> None:
             f"{active_claims} job row(s) retain claim/lease evidence; "
             "refusing to discard worker ownership state"
         )
+    op.drop_index("ix_jobs_status_created_at_id", table_name="jobs")
+    op.drop_index("ix_jobs_status_lease_expires_at", table_name="jobs")
     op.drop_column("jobs", "lease_expires_at")
     op.drop_column("jobs", "heartbeat_at")
     op.drop_column("jobs", "claim_token")
