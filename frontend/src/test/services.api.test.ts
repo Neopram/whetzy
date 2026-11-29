@@ -298,3 +298,45 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     expect(onExpired).not.toHaveBeenCalled();
   });
 });
+
+
+describe('fetchJsonWithTimeout body deadline', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('surfaces a timeout instead of swallowing an aborted JSON body as null', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: RequestInfo | URL, init: RequestInit) => Promise.resolve({
+      status: 200,
+      json: () => new Promise<unknown>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    } as Response));
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { fetchJsonWithTimeout, isRequestTimeout } = await import('../services/api');
+    const pending = fetchJsonWithTimeout('/experiments/flags', {}, 8_000);
+    await vi.advanceTimersByTimeAsync(8_000);
+
+    const timeoutError = await pending.then(
+      () => { throw new Error('Expected the response body to time out'); },
+      (error: unknown) => error,
+    );
+    expect(isRequestTimeout(timeoutError)).toBe(true);
+    expect(timeoutError).toMatchObject({
+      status: 408,
+      detail: { code: 'request_timeout', outcome: 'unknown', timeout_ms: 8_000 },
+    });
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+});
