@@ -157,3 +157,27 @@ class TestMemoria:
                 await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
 
         assert len(limiter._hits) <= 20
+
+
+class _UnavailableSharedLimiter:
+    async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
+        from app.core.rate_limiter import RateLimitStoreUnavailable
+
+        raise RateLimitStoreUnavailable("database unavailable")
+
+
+@pytest.mark.asyncio
+async def test_production_rate_limit_store_failure_returns_503_not_unlimited_traffic() -> None:
+    app = FastAPI()
+    app.add_middleware(RateLimitMiddleware, limiter=_UnavailableSharedLimiter())
+
+    @app.get("/api/v1/auth/login")
+    async def login() -> dict[str, bool]:
+        return {"ok": True}
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as client:
+        response = await client.get("/api/v1/auth/login")
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"] == "60"
+    assert response.json() == {"detail": "Rate limiting temporarily unavailable."}
