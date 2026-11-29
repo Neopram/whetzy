@@ -546,7 +546,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | PARCIAL — la cubre #366 (fusionada); falta cotejar sus transiciones con este criterio | reactivar no cancela un borrado pendiente (C-03); cancelar el borrado no levanta una suspensión; 5 transiciones probadas y mutadas |
-| 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | TODO | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios |
+| 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | PARCIAL — en rama: resultado success en la transacción, request_id validado/correlacionado, API, minimización a 90 días y purga; pruebas escritas, no ejecutadas. No se registran todavía intentos fallidos en una transacción independiente | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios; validar migración y suites en SQLite/PostgreSQL |
 | 55.3 | **1** | A · Cuentas internas y de prueba fuera de las métricas; MRR desde `prices.py` | TODO — la regla de «interna» la decide el dueño | alternativas e impacto presentados antes; KPI y MRR iguales con y sin marcadas, salvo el filtro |
 | 55.4 | **1** | A · Payouts por `payout_id` en el webhook | TODO | dos payouts a la vez no se cruzan; payouts siguen apagados (H.25) |
 | 55.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 55.3 | cada cifra admin tiene entrada; ninguna fórmula duplicada con otro significado |
