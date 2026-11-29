@@ -18,6 +18,7 @@ const API_BASE = `${API_BASE_URL}/push`;
 const PUSH_READ_TIMEOUT_MS = 8_000;
 const PUSH_MUTATION_TIMEOUT_MS = 12_000;
 const BROWSER_PUSH_TIMEOUT_MS = 12_000;
+const BROWSER_PERMISSION_TIMEOUT_MS = 60_000;
 
 async function withBrowserTimeout<T>(operation: Promise<T>, timeoutMs = BROWSER_PUSH_TIMEOUT_MS): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -128,7 +129,7 @@ export function usePushNotifications(): PushState {
 
     let perm = Notification.permission;
     if (perm === 'default') {
-      perm = await Notification.requestPermission();
+      perm = await withBrowserTimeout(Notification.requestPermission(), BROWSER_PERMISSION_TIMEOUT_MS);
       setPermission(perm);
     }
     if (perm !== 'granted') return false;
@@ -152,16 +153,18 @@ export function usePushNotifications(): PushState {
 
   const unsubscribe = useCallback(async (): Promise<void> => {
     if (!supported) return;
-    try {
-      const reg = await withBrowserTimeout(navigator.serviceWorker.ready);
-      const sub = await withBrowserTimeout(reg.pushManager.getSubscription());
-      if (!sub) return;
-      await deleteSubscription(sub.endpoint);
-      await sub.unsubscribe();
+    const reg = await withBrowserTimeout(navigator.serviceWorker.ready);
+    const sub = await withBrowserTimeout(reg.pushManager.getSubscription());
+    if (!sub) {
       setSubscribed(false);
-    } catch {
-      /* ignore */
+      return;
     }
+    // Do not remove the browser subscription until the server confirms the
+    // idempotent DELETE (or 404). On timeout, keep local state for reconciliation.
+    await deleteSubscription(sub.endpoint);
+    const removed = await withBrowserTimeout(sub.unsubscribe());
+    if (!removed) throw new Error('push_local_unsubscribe_failed');
+    setSubscribed(false);
   }, [supported]);
 
   return { supported, permission, subscribed, subscribe, unsubscribe };
