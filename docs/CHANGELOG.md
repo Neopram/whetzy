@@ -5,6 +5,26 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-29 (gobernanza evolutiva y estabilidad de solicitudes)
+
+**ES**
+- Se incorpora un protocolo de ejecución no destructivo y la frontera Whetzy–WI: repositorios independientes, sin dependencia runtime ni integración privilegiada implícita.
+- Se añaden registros de invariantes de producto, gates UX/WCAG 2.2 AA y deuda técnica basada en evidencia.
+- El cliente API acota requests (30 s general, 45 s tutor, 60 s export), incluida la lectura del body. Los timeouts de mutaciones se tratan como resultado incierto; Quiz no duplica el envío ni lo presenta como guardado offline.
+- Se añaden pruebas para fetch/body colgados y refresh temporal; están escritas, no ejecutadas.
+- Se corrige el puntero documental del head Alembic de la rama a 20261130_admin_action_log_context; no se afirma validación en PostgreSQL.
+- No cambia master, no se fusiona PR, no se despliegan servicios ni se aplican migraciones de producción.
+
+**EN**
+- Added a non-destructive execution protocol and Whetzy–WI boundary: independently deployable repositories with no mandatory runtime coupling or implicit privileged integration.
+- Added product invariants, UX/WCAG 2.2 AA acceptance gates and an evidence-based technical debt register.
+- Bounded frontend API requests (30 s default, 45 s tutor, 60 s export), including response-body parsing. Ambiguous mutation timeouts are not retried or mislabeled as offline-saved.
+- Added tests for stalled fetch/body and transient auth refresh; tests are written, not executed.
+- Updated the branch's documented Alembic source head to 20261130_admin_action_log_context; PostgreSQL runtime validation is still pending.
+- No master merge, production deployment or production migration was performed.
+
+---
+
 ## [Unreleased] — 2026-11-28 (auditoría de catálogo y glosario por skill)
 
 **ES**
