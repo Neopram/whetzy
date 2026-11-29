@@ -754,3 +754,6 @@ Static graph status: the 89 revision headers were inspected; source metadata for
 - CI `46260853847` corresponde al HEAD documental previo `3b5913429065cae67c2249b55c0be03ccf295546`: los cuatro jobs terminaron sin runner/steps (`steps=null`). El HEAD actual `462766f...` no tiene run asociado en la consulta. Ninguna prueba se declara PASS.
 - GitHub informa `mergeable=false` en la última lectura, aunque compare `master...HEAD` informa `ahead_by=983`, `behind_by=0` y base como merge-base. La causa de `mergeable=false` no está demostrada; mantener Draft y no intentar merge.
 - No se ejecutó código, migración, promoción BKT ni operación de producción. `master` y producción permanecen sin cambios.
+
+
+Ajuste final de timestamp: los eventos tutor ahora guardan `created_at=datetime.now(UTC)` al confirmarse la respuesta real del proveedor. Así una explicación que termina después de que el alumno ya envió la respuesta no puede contaminar retrospectivamente esa transición. HEAD de código posterior: `03d78c8a49af51d830bf0914e7afd021a25cfb72`; CI pendiente para este SHA.
