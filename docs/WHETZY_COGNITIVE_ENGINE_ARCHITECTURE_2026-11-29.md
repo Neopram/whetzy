@@ -339,3 +339,18 @@ Por tanto, el sistema tiene una implementación CAT con forma de 3PL, pero no de
 
 Este hallazgo pasa a C0 como gate prioritario: validar la línea base antes de comparar WCE contra ella.
 
+## 20. C0 — estructura real del grafo de conocimientos
+
+El modelo de contenido observado es Track → Module → Skill → Question. Skill contiene module_id y domain_id; no hay una entidad de relación skill-to-skill ni aristas tipadas de prerequisite/enables/related/transfer_to en los modelos inspeccionados.
+
+El desbloqueo actual es secuencial: un módulo se habilita según la media de p_known de las skills del módulo anterior y min_mastery_to_unlock. No equivale a un grafo cognitivo: no puede expresar prerrequisitos cruzados, dependencias entre disciplinas, ciclos, conceptos alternativos ni rutas de transferencia.
+
+Implicaciones:
+- No se puede afirmar que Whetzy ya tenga un Skill Graph dinámico.
+- El nuevo grafo debe empezar como artefacto versionado y revisable con procedencia por arista.
+- No convertir automáticamente el orden de módulos en prerrequisitos universales.
+- Diagnosticar una laguna con evidencia adicional antes de redirigir al alumno.
+- Mantener la regla secuencial actual como baseline hasta comparar una política basada en grafo.
+
+Este hallazgo completa parcialmente el mapa de estructura académica, no la validación pedagógica de todas las 963 skills.
+

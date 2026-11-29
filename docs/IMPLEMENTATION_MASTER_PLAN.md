@@ -188,3 +188,18 @@ La evolución cognitiva longitudinal se especifica en [WHETZY_COGNITIVE_ENGINE_A
 
 La aceptación final de WCE requiere calibración, retención diferida, transferencia, autonomía, análisis ES/EN, privacidad, rendimiento, fallback y revisión independiente, además de aprobación del Owner.
 
+## Gate previo a la evaluación WCE — integridad de medición (2026-11-29)
+
+C0 detectó que offline_eval.bkt_prediction usa BKTModel() con defaults, sin cargar SkillBKTParams por skill ni aplicar el guessing efectivo de cada ítem. Academic Intelligence consume ese evaluador. También se confirmó que la calibración JMLE de IRT es offline y que placement deriva dificultad desde Elo, con discrimination/guessing por defecto en Question.
+
+**Orden obligatorio:** antes de comparar WCE en shadow mode o afirmar mejoras, crear y validar una tarea de integridad del baseline que:
+1. capture la predicción BKT efectiva por respuesta y la versión/procedencia de parámetros;
+2. preserve métricas históricas aproximadas sin reetiquetarlas como exactas;
+3. añada pruebas de equivalencia entre serving y offline evaluation;
+4. valide la fuente real de parámetros IRT y separe priors de calibración empírica;
+5. publique límites y suficiencia de muestra en Academic Intelligence.
+
+Además, el modelo actual Track→Module→Skill no tiene relaciones explícitas skill-to-skill; el desbloqueo es secuencial por media BKT. El Skill Graph de WCE será una capacidad nueva, no una capa que ya exista.
+
+No se crea un ID nuevo del ledger en este addendum. Reconciliar con las series 32, 51, 55 y Evidence antes de registrar trabajo, evitando duplicación.
+

@@ -939,3 +939,9 @@ Además, placement usa 3PL/EAP y Thompson, pero la dificultad se deriva del Elo 
 
 **Prioridad:** gate de medición previo a shadow evaluation de WCE. Remediación mediante tarea de integridad del baseline, sin alterar fórmulas productivas hasta tener pruebas y revisión.
 
+## Brecha estructural adicional — grafo de skills (2026-11-29)
+
+El modelo SQL observado organiza Track → Module → Skill → Question. Skill solo tiene module_id/domain_id; no existe una relación explícita skill-to-skill en los modelos inspeccionados. Los módulos se desbloquean en secuencia por promedio p_known y umbral. Esto no es un Skill Graph con prerrequisitos cruzados ni transferencia entre disciplinas. WCE debe construirlo con procedencia/revisión por arista y conservar el baseline hasta validar la nueva política.
+
+La evidencia de proyectos tampoco se vincula hoy directamente a skills ni a rúbricas de transferencia. Estas dos capacidades son brechas reales, no funcionalidades que deban darse por implementadas.
+
