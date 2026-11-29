@@ -1528,3 +1528,6 @@ Se amplió el contrato de entrega de Placement con el objeto placement.selection
 La cobertura de pruebas añadida incluye selección estratificada, reproducción de semilla, detección de alteración del índice/ítem y selección adaptativa por Fisher. El replay demuestra consistencia con el pool congelado; no demuestra por sí solo que la consulta viva incluyera todos los ítems elegibles en el momento de entrega. Las suites siguen sin ejecutarse por el bloqueo de runners.
 
 **Ciclo de vida:** mock_exam_attempts ya está clasificada en data_export.EXPORTED, por lo que la columna JSON privada entra en exportación genérica; account_deletion._OWNED_TABLES ya purga la fila completa. Se añadieron fixtures de regresión para exportar y purgar un ledger no vacío. Esto queda cubierto por código y pruebas escritas, no por una ejecución confirmada.
+
+
+**CI de la selección CAT — run 46253953205, SHA f5c716ffd712e9e74f6827680a7a9e65b7bb251a:** los cuatro jobs (backend, frontend, Android y E2E) terminaron en 1–2 segundos con runner_id=0 y steps=[]. No hubo checkout ni ejecución de pruebas. Los cambios posteriores de documentación no alteran ese hecho; no existe PASS para esta oleada.
