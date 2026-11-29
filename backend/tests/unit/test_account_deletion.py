@@ -12,6 +12,8 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from fastapi import HTTPException
+from starlette.responses import Response as StarletteResponse
 from sqlalchemy import func, select
 
 from app.core.cookies import OAUTH_STATE_COOKIE
@@ -72,12 +74,70 @@ async def test_request_deletion_deactivates_and_opens_one_request(db_session, us
 
     await db_session.refresh(user)
     assert user.is_active is False
-    assert user.jwt_version > version
+    assert user.jwt_version == version + 1  # repeated deletion requests are idempotent
     reqs = await _pending(db_session, user.id)
     assert [r.status for r in reqs] == ["pending"]
     assert purge_at > datetime.now(UTC) + timedelta(days=29)
     tokens = (await db_session.execute(select(RefreshToken).where(RefreshToken.user_id == user.id))).scalars()
     assert all(t.revoked for t in tokens)
+
+
+@pytest.mark.asyncio
+async def test_restore_cancels_every_duplicate_pending_deletion_request(db_session, user) -> None:
+    """Historical duplicate requests must all leave the pending state on restore."""
+    await account_deletion.request_deletion(db_session, user)
+    duplicate = GDPRRequest(
+        user_id=user.id,
+        request_type="deletion",
+        status="pending",
+        created_at=datetime.now(UTC) - timedelta(days=5),
+    )
+    db_session.add(duplicate)
+    await db_session.commit()
+
+    restored = await account_deletion.restore_if_pending(db_session, user)
+
+    assert restored is True
+    await db_session.refresh(user)
+    assert user.is_active is True
+    rows = (
+        await db_session.execute(
+            select(GDPRRequest).where(
+                GDPRRequest.user_id == user.id,
+                GDPRRequest.request_type == "deletion",
+            )
+        )
+    ).scalars().all()
+    assert len(rows) == 2
+    assert {row.status for row in rows} == {"cancelled"}
+
+
+@pytest.mark.asyncio
+async def test_complete_login_fails_closed_after_deletion_grace_expires(
+    db_session, user
+) -> None:
+    """A correct password is not enough to mint a session after the purge deadline."""
+    from app.api.v1.endpoints.auth import complete_login
+    from app.models.auth import UserSession
+
+    await account_deletion.request_deletion(db_session, user)
+    await _age_request(db_session, user.id, days=31)
+
+    with pytest.raises(HTTPException) as exc:
+        await complete_login(
+            user,
+            user.email,
+            "192.0.2.21",
+            "test-agent",
+            StarletteResponse(),
+            db_session,
+        )
+
+    assert exc.value.status_code == 403
+    sessions = await db_session.scalar(
+        select(func.count()).select_from(UserSession).where(UserSession.user_id == user.id)
+    )
+    assert sessions == 0
 
 
 @pytest.mark.asyncio
