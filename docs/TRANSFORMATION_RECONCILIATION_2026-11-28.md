@@ -1379,3 +1379,16 @@ Se siguió el flujo desde la entrega hasta la respuesta y se inspeccionaron mode
 Decisión de seguridad: no se añadieron columnas ni se generó una migración en esta pasada. Un snapshot creado al responder sería una falsificación temporal de la revisión servida. La siguiente implementación debe capturar el payload exacto en cada endpoint de entrega, consumirlo al responder, separar los parámetros editoriales de Elo aprendido, preservar el evento ante eliminación de contenido, y tratar sesiones preexistentes sin snapshot como legacy_unverifiable. WCE §40 recoge el contrato y las pruebas obligatorias.
 
 Estado: auditoría y documentación completadas; implementación funcional de snapshots pendiente. Sin cambio de scoring, schema, FK, export ni política de retención. No se ejecutaron tests.
+### C0 — ampliación: mock exam e idempotencia quiz (2026-11-29)
+
+Se extendió la auditoría a los caminos de simulacro y reintento:
+
+- Mock exam: MockExamAttempt persiste question_ids, duración y estado, pero score_attempt() vuelve a consultar Question y Skill al entregar el examen. La corrección, el skill_id y el domain_id usados para puntuar son los actuales, no los que existían al iniciar la prueba. Cambios de contenido o taxonomía durante una sesión pueden alterar su resultado. El campo report solo se construye al puntuar y no es una captura de entrega.
+- Quiz idempotente: el lookup por event_id valida que la sesión pertenezca al usuario, pero reconstruye correct_index, explicación, source, widget_target y skill usando la Question actual. Una reentrega puede mostrar metadatos distintos de los que se usaron en la respuesta original. Para replay íntegro, el evento debe conservar la respuesta pública asociada al snapshot y el resultado ya calculado; no debe reconstruirse desde la fila mutable.
+- Placement: además del ID pendiente, el endpoint sigue evaluando selected_index contra question.correct_index actual y registra question_version al responder. El CAT reconstruye con parámetros actuales; la guarda de entrega no es una garantía de snapshot.
+
+### Corrección de precisión — grafo Alembic (2026-11-29)
+
+Se revisó la cadena reciente: 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. Por tanto, las dos migraciones recientes citadas en la nota previa NO son dos puntas independientes: la cadena de certificación desciende de la migración de glossary y esta desciende de shared_controls. Se corrige la afirmación de divergencia para ese subconjunto. Todavía no se ha ejecutado alembic heads sobre el checkout/entorno, ni se ha verificado el grafo completo de las 84 migraciones; no se debe declarar que el repositorio tiene una sola cabeza hasta completar esa comprobación.
+
+Estado: ampliación de auditoría y corrección documental. Sin cambios funcionales, schema ni migraciones. Tests no ejecutados.
