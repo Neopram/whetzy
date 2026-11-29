@@ -198,6 +198,14 @@ def _next_item(
         "guessing": p.item.guessing,
         "skill_ids": list(p.item.skill_ids),
     }
+    frontier_evidence = [
+        {
+            "question_id": question_id,
+            "band": by_id[question_id].band if question_id in by_id else None,
+            "correct": correct,
+        }
+        for question_id, correct in state.responses[:_STRATIFIED]
+    ]
     decision: dict[str, Any] = {
         "version": "cat-selection-v1",
         "rng_algorithm": "sha256-rejection-v1",
@@ -205,6 +213,7 @@ def _next_item(
         "engine_config": dict(PLACEMENT_ENGINE_CONFIG),
         "module_usage": dict(sorted(used.items())),
         "ability_estimate_before": state.ability_estimate,
+        "frontier_evidence": frontier_evidence,
     }
 
     if n < _STRATIFIED:
@@ -301,7 +310,9 @@ async def _rebuild_state(
     """Replay all persisted responses for this placement session through the
     engine to reconstruct ability_estimate/ability_se/skill_estimates."""
     result = await db.execute(
-        select(Response).where(Response.session_id == session_id).order_by(Response.created_at)
+        select(Response).where(Response.session_id == session_id).order_by(
+            Response.selection_policy, Response.created_at, Response.id
+        )
     )
     responses = result.scalars().all()
 
