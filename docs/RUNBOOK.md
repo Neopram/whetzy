@@ -362,8 +362,11 @@ dicen «El back-office exige la verificación en dos pasos» y el backend respon
 `2fa_required`. La 2FA se activa en Yo → Perfil (alta con QR).
 
 Cada vez que abres una ficha y cada acción que haces quedan en el **Registro**
-(`admin_action_log`): quién, a quién, qué, por qué, cuándo y desde qué IP. No se puede
-borrar ni editar. Escribe el motivo como lo leería el alumno si pidiera sus datos.
+(`admin_action_log`): quién, a quién, qué, resultado, cuándo y un request_id para
+correlacionarlo con los logs operativos. La IP y el request_id se minimizan a los
+90 días; al purgar una cuenta se desvinculan las identidades y se limpian los datos
+libres de esa cuenta. El registro es append-only: no se edita ni se borra como una
+acción ordinaria. Escribe el motivo como lo leería el alumno si pidiera sus datos.
 
 | El alumno escribe… | Qué miras en la ficha | Qué haces |
 |---|---|---|
