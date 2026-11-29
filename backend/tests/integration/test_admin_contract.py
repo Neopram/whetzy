@@ -98,6 +98,7 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
 
     from app.core.security import LOCKOUT_MIN_FAILURES
     from app.models.admin import AdminActionLog, GDPRRequest
+    from app.models.payment_provider_event import BillingProviderEvent
     from app.models.auth import AuditLog, LoginAttempt
     from app.models.economy import CreditLedger, Referral
     from app.models.moderation import UserReport
@@ -132,6 +133,15 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
             user_id=user.id, action="login_success", ip="192.0.2.1", result="success"
         ),
         GDPRRequest(user_id=user.id, request_type="deletion", status="pending"),
+        BillingProviderEvent(
+            provider="revenuecat",
+            event_id="evt_admin_contract_review",
+            event_type="INITIAL_PURCHASE",
+            user_id=user.id,
+            entity_id="sub_admin_contract",
+            occurred_at=now,
+            status="manual_review",
+        ),
         AdminActionLog(
             actor_id=owner2fa.id,
             target_user_id=user.id,

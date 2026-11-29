@@ -283,6 +283,20 @@
       "questions[].versions[].version": "number",
       "questions[].versions[].n": "number",
       "questions[].versions[].accuracy": "number"
+    },
+    "/admin/billing/provider-events?event_status=manual_review": {
+      "events[].id": "string",
+      "events[].provider": "string",
+      "events[].event_id": "string",
+      "events[].event_type": "string",
+      "events[].user_id": "string",
+      "events[].entity_id": "string|null",
+      "events[].occurred_at": "string",
+      "events[].processed_at": "string",
+      "events[].status": "string",
+      "total": "number",
+      "limit": "number",
+      "offset": "number"
     }
   }
 }
