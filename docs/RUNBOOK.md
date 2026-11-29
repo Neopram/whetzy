@@ -783,3 +783,14 @@ Si el commit de claim falla o se cancela antes de ejecutar el handler, el worker
 ### Liberación de claim con concurrencia
 
 Si se interrumpe el commit del claim, la limpieza posterior usa `UPDATE ... WHERE id IN (...) AND status='running' AND started_at=<timestamp del claim>`. No sustituir por asignaciones ORM incondicionales tras `rollback()`: otro worker podría haber obtenido la fila entre el rollback y la limpieza. Si la actualización condicional no encuentra la marca original, no debe tocar la fila sucesora. Las pruebas de ambas rutas están escritas; ejecución pendiente.
+
+
+### Claim ownership token — revisión posterior
+
+La migración `20261130_job_claim_token` añade `jobs.claim_token UUID NULL`. Los workers nuevos generan un UUID nuevo por job al reclamar. Todas las liberaciones y transiciones terminales comparan `id + status=running + claim_token`; no uses únicamente `started_at` como identidad de propiedad. El token se limpia al devolver un claim no iniciado a `queued` o al guardar un estado terminal.
+
+El downgrade se niega a quitar la columna mientras cualquier token no nulo permanezca. Ejecutar downgrade solo sobre una base desechable y después de confirmar cero claims; no aplicar migraciones en producción desde una PR.
+
+Un handler que falla después de comenzar puede haber completado un efecto externo: estado `failed` con `job_execution_outcome_unknown`, sin requeue. Un ACK perdido al confirmar `done` se reconcilia mediante el token: si el commit original llegó a persistirse, el UPDATE de recuperación no coincide y no sobrescribe el estado.
+
+Las filas `running` legacy sin token quedan sin recuperación automática y necesitan revisión operativa. Aún faltan lease/heartbeat y conciliación idempotente por handler. Tests y migración escritos/no ejecutados.
