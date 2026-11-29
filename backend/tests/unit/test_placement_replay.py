@@ -176,3 +176,62 @@ def test_cat_selection_replays_fisher_information_policy() -> None:
         "selected_item_id": "q-z",
     }
     assert verify_cat_selection(decision)["replay_status"] == "verified"
+
+
+def test_placement_replay_rejects_malformed_posterior_without_type_error() -> None:
+    event = _event(1, "q1", True)
+    event["expected"]["ability_estimate_after"] = "not-a-number"
+    with pytest.raises(PlacementReplayError, match="posterior fields are malformed"):
+        replay_placement_sequence([event])
+
+
+def test_cat_selection_rejects_incorrect_stratified_band_schedule() -> None:
+    seed = 7
+    decision = {
+        "version": "cat-selection-v1", "rng_algorithm": "sha256-rejection-v1",
+        "step": 1, "engine_config": dict(CONFIG),
+        "policy": "stratified-module-balance", "requested_band": "advanced",
+        "available": [
+            {"item_id": "q-a", "band": "advanced", "module_id": "m1",
+             "difficulty": 0.0, "discrimination": 1.0, "guessing": 0.25, "skill_ids": []},
+        ],
+        "module_usage": {"m1": 0}, "administered_ids": [],
+        "available_band_counts": {"advanced": 1}, "minimum_module_usage": 0,
+        "candidates": ["q-a"], "rng_seed": seed, "chosen_index": 0,
+        "selected_item_id": "q-a", "ability_estimate_before": 0.0,
+    }
+    with pytest.raises(PlacementReplayError, match="fixed step schedule"):
+        verify_cat_selection(decision)
+
+
+def test_cat_selection_replays_frontier_from_frozen_band_outcomes() -> None:
+    decision = {
+        "version": "cat-selection-v1", "rng_algorithm": "sha256-rejection-v1",
+        "step": 16, "engine_config": dict(CONFIG),
+        "policy": "fisher-information", "requested_band": "intermediate",
+        "available": [
+            {"item_id": "q-z", "band": "intermediate", "module_id": "m2",
+             "difficulty": 0.2, "discrimination": 1.4, "guessing": 0.2, "skill_ids": ["s2"]},
+        ],
+        "module_usage": {}, "administered_ids": [f"q-{i:02d}" for i in range(1, 16)],
+        "available_band_counts": {"intermediate": 1},
+        "frontier_evidence": [
+            {"question_id": "q-a", "band": "basic", "correct": True},
+            {"question_id": "q-b", "band": "basic", "correct": True},
+            {"question_id": "q-c", "band": "basic", "correct": True},
+            {"question_id": "q-d", "band": "basic", "correct": True},
+            {"question_id": "q-e", "band": "basic", "correct": True},
+            {"question_id": "q-f", "band": "intermediate", "correct": False},
+            {"question_id": "q-g", "band": "intermediate", "correct": True},
+        ],
+        "ability_estimate_before": 0.1,
+        "candidate_scores": [{"item_id": "q-z", "fisher_information": 0.0}],
+        "selected_item_id": "q-z",
+    }
+    from app.services.engine.placement import IRTItem, PlacementEngine
+    item = IRTItem(item_id="q-z", difficulty=0.2, discrimination=1.4, guessing=0.2, skill_ids=["s2"])
+    decision["candidate_scores"][0]["fisher_information"] = PlacementEngine(items=[item], **CONFIG).fisher_information(0.1, item)
+    assert verify_cat_selection(decision)["replay_status"] == "verified"
+    decision["requested_band"] = "advanced"
+    with pytest.raises(PlacementReplayError, match="frontier evidence"):
+        verify_cat_selection(decision)
