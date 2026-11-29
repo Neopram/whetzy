@@ -125,6 +125,13 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
         raise PlacementReplayError("CAT selection evidence contains invalid candidates")
     if ids != sorted(ids) or len(ids) != len(set(ids)):
         raise PlacementReplayError("CAT candidate pool is not uniquely sorted")
+    for row in available_data:
+        if row.get("band") not in _BANDS or not isinstance(row.get("module_id"), str):
+            raise PlacementReplayError("CAT candidate band/module evidence is invalid")
+        for field in ("difficulty", "discrimination", "guessing"):
+            value = row.get(field)
+            if not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise PlacementReplayError(f"CAT candidate {field} is invalid")
     items = [
         IRTItem(
             item_id=row["item_id"],
@@ -163,8 +170,13 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
         usage = decision.get("module_usage")
         if not isinstance(usage, dict):
             raise PlacementReplayError("CAT module usage evidence is missing")
+        if not candidates:
+            raise PlacementReplayError("CAT selection has no candidates after band filtering")
         try:
-            fewest = min(int(usage.get(row["module_id"], 0)) for row in candidates)
+            usage_values = [int(usage.get(row["module_id"], 0)) for row in candidates]
+            if any(value < 0 for value in usage_values):
+                raise ValueError
+            fewest = min(usage_values)
         except (ValueError, TypeError):
             raise PlacementReplayError("CAT module usage evidence is invalid") from None
         candidates = [
@@ -189,6 +201,8 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
         if step <= 15:
             raise PlacementReplayError("adaptive policy is invalid during stratified steps")
         candidates = by_distance(available_data)
+        if not candidates:
+            raise PlacementReplayError("CAT adaptive selection has no candidates after band filtering")
         ability = decision.get("ability_estimate_before")
         if not isinstance(ability, (int, float)) or not math.isfinite(ability):
             raise PlacementReplayError("CAT pre-selection ability estimate is invalid")
@@ -207,9 +221,15 @@ def verify_cat_selection(decision: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(recorded, list) or len(recorded) != len(scores):
             raise PlacementReplayError("CAT Fisher candidate score list is incomplete")
         for actual, expected in zip(recorded, scores, strict=True):
-            if actual.get("item_id") != expected["item_id"] or not math.isclose(
-                actual.get("fisher_information"), expected["fisher_information"],
-                rel_tol=1e-12, abs_tol=1e-12,
+            recorded_score = actual.get("fisher_information")
+            if (
+                actual.get("item_id") != expected["item_id"]
+                or not isinstance(recorded_score, (int, float))
+                or not math.isfinite(recorded_score)
+                or not math.isclose(
+                    recorded_score, expected["fisher_information"],
+                    rel_tol=1e-12, abs_tol=1e-12,
+                )
             ):
                 raise PlacementReplayError("CAT Fisher information evidence mismatch")
         selected = max(scores, key=lambda row: row["fisher_information"])["item_id"]
