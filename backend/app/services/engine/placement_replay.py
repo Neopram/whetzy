@@ -1,9 +1,10 @@
 """Deterministic replay for the EAP ability updates in a CAT placement sitting.
 
-This verifies the historical posterior sequence from frozen delivered item
-parameters and per-step outcomes. It deliberately does not claim to replay
-randomized item selection: the historical candidate pool/RNG seed is not yet
-part of the delivery contract.
+This verifies both historical EAP posterior updates and individual CAT
+selection decisions from frozen candidate pools, parameters, policies and
+seeded selection evidence. A selection proof establishes consistency with the
+frozen pool; it cannot independently prove that the live database query
+included every eligible item at delivery time.
 """
 from __future__ import annotations
 
