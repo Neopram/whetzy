@@ -12,7 +12,6 @@ import styles from './EvidenceScreen.module.css';
 // así que la próxima vez que el banco crezca el guardia avisa en vez de que
 // nadie se entere. Si cambias uno a mano sin que el contenido lo respalde,
 // CI se pone en rojo — que es la idea.
-import { CATALOG_COURSES, CATALOG_TRACKS } from '../lib/catalog';
 import { BrandMark } from '../components/common/BrandMark';
 import { DecorPiece } from '../components/common/NeonArt';
 
@@ -80,7 +79,7 @@ export function EvidenceScreen() {
             {BEHIND_KEYS.map((k) => (
               <li key={k}>
                 <strong>{t(`evidence.behind.${k}.label`)}</strong>{' '}
-                {t(`evidence.behind.${k}.text`, { tracks: CATALOG_TRACKS, courses: CATALOG_COURSES })}
+                {t(`evidence.behind.${k}.text`)}
               </li>
             ))}
           </ul>
