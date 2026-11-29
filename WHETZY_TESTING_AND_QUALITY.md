@@ -70,3 +70,10 @@ flowchart LR
 ## 6. Huecos de calidad
 
 1. **Sin verificación remota** (ver §3). 2. Visual no reproducible en contenedor: toda rama que cambia pantallas deja baselines por regenerar. 3. No se ejecutaron `pip-audit`/`npm audit`. 4. Los carriles de e2e dependen de `WHETZY_E2E_DATABASE_URL`; sin ella quedan «SALTADOS». 5. Cobertura: el CI exige 80 % (`--cov-fail-under=80`, `ci.yml:71-78`), pero ese job no corre; el porcentaje real no está medido en esta misión.
+
+
+## Addendum — gates para D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` requiere pruebas por riesgo: replay/equivalencia de modelos, contratos de evidencia, aislamiento del simulador, rúbricas, credenciales, experimentación, seguridad, privacidad/export/delete, accesibilidad manual y restore operativo. Los tests sintéticos no validan aprendizaje real; los E2E no sustituyen revisión de contenido; axe no certifica por sí solo WCAG; un workflow sin steps no es PASS.
+
+Se añadió a `scripts/check_docs.py` una comprobación de rutas duplicadas en `INVENTARIO_DOCS.md`; el workflow `.github/workflows/ci.yml` invoca este script. La comprobación está conectada al pipeline, pero no se debe declarar ejecutada hasta que GitHub Actions devuelva logs/steps reales. Las cifras de esta ficha son el snapshot del 2026-11-02; consultar GitHub para el estado actual de PR, HEAD y runs.
