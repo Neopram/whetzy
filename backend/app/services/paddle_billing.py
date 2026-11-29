@@ -230,6 +230,19 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         user.subscription_expires_at = period_end
         return True
 
+    # Paddle may report past_due while retrying collection. Preserve the
+    # already-granted entitlement, but persist the operational status. Never
+    # let a past_due event create a new entitlement or replace another rail.
+    if status == "past_due":
+        if (
+            user.subscription_provider != "paddle"
+            or user.paddle_subscription_id != subscription_id
+            or not any(price_id in _price_to_tier() for price_id in price_ids(data))
+        ):
+            return False
+        user.subscription_status = "past_due"
+        return True
+
     if subscription_conflict_reason(user, event_type, data) is not None:
         return False
 
