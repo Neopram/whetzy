@@ -70,6 +70,8 @@ async def build_attempt_snapshot(
                 "skill_id": q.skill_id,
                 "module_id": skill.module_id if skill else None,
                 "module_order": module_by_id[skill.module_id].order if skill and skill.module_id in module_by_id else None,
+                "module_name_es": module_by_id[skill.module_id].name_es if skill and skill.module_id in module_by_id else None,
+                "module_name_en": module_by_id[skill.module_id].name_en if skill and skill.module_id in module_by_id else None,
                 "track_id": track_id,
                 "domain_id": skill.domain_id if skill else None,
                 "expected_time_ms": q.expected_time_ms,
