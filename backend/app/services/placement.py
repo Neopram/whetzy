@@ -72,7 +72,9 @@ class PoolItem:
     module_id: str
 
 
-async def _track_pool(db: AsyncSession, track_id: str) -> list[PoolItem]:
+async def _track_pool(
+    db: AsyncSession, track_id: str, *, include_historical: bool = False
+) -> list[PoolItem]:
     """Preguntas respondibles del track con su banda y su módulo.
 
     La banda es el `difficulty_tier` si el track tiene preguntas de las tres
@@ -80,25 +82,22 @@ async def _track_pool(db: AsyncSession, track_id: str) -> list[PoolItem]:
     dentro del track: 16 tracks del banco no traen tier y el loader les pone
     «medium» a todas, así que el tier no distingue nada.
     """
-    result = await db.execute(
+    query = (
         select(Question, Module.id, Module.order)
         .join(Skill, Skill.id == Question.skill_id)
         .join(Module, Module.id == Skill.module_id)
+        .join(Track, Track.id == Module.track_id)
         .where(Module.track_id == track_id)
-        .where(Question.type.in_(_TIPOS_RESPONDIBLES))
-        # El tipo no basta: 83 preguntas `true_false` llegaron al banco sin
-        # opciones y sin `correct_index`, con la respuesta como texto. El quiz
-        # y los duelos ya exigian el indice por esto mismo; filtrar solo por
-        # tipo las dejaba entrar aqui, y sin indice no hay nada que pulsar ni
-        # con que corregir. El contenido esta arreglado, pero la guarda se
-        # queda: es una linea contra una clase entera de fallo.
-        .where(Question.correct_index.is_not(None))
-        # `pool != "simulacro"`: la colocacion no es el simulacro de
-        # certificacion, asi que una pregunta reservada no puede aparecer
-        # aqui (37.18/ADR-53 §4) — misma exclusion incondicional que
-        # quiz.py/_select_question y duels.py/_pick_questions.
-        .where(Question.pool != "simulacro")
     )
+    if not include_historical:
+        query = query.where(
+            Track.is_active.is_(True),
+            Question.is_active.is_(True),
+            Question.type.in_(_TIPOS_RESPONDIBLES),
+            Question.correct_index.is_not(None),
+            Question.pool != "simulacro",
+        )
+    result = await db.execute(query)
     rows = result.all()
     module_order = sorted({(order, mid) for _, mid, order in rows})
     third = {mid: BANDS[i * len(BANDS) // len(module_order)] for i, (_, mid) in enumerate(module_order)}
@@ -120,8 +119,13 @@ async def _track_pool(db: AsyncSession, track_id: str) -> list[PoolItem]:
     ]
 
 
-async def _track_item_pool(db: AsyncSession, track_id: str) -> list[IRTItem]:
-    return [p.item for p in await _track_pool(db, track_id)]
+async def _track_item_pool(
+    db: AsyncSession, track_id: str, *, include_historical: bool = False
+) -> list[IRTItem]:
+    return [
+        p.item
+        for p in await _track_pool(db, track_id, include_historical=include_historical)
+    ]
 
 
 def _frontier_band(pool: dict[str, PoolItem], responses: list[tuple[str, bool]]) -> str:
@@ -194,7 +198,7 @@ async def _rebuild_state(
 async def _get_track_or_404(db: AsyncSession, track_id: str) -> Track:
     result = await db.execute(select(Track).where(Track.id == track_id))
     track = result.scalar_one_or_none()
-    if track is None:
+    if track is None or not track.is_active:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Track not found")
     return track
 
@@ -428,11 +432,14 @@ async def answer_placement(
     )
     await db.flush()
 
-    pool = await _track_pool(db, track_id)
-    engine = PlacementEngine(items=[p.item for p in pool])
+    # Rebuild from every item that may have appeared historically, while only
+    # selecting the next item from the currently eligible active practice pool.
+    history_pool = await _track_pool(db, track_id, include_historical=True)
+    available_pool = await _track_pool(db, track_id)
+    engine = PlacementEngine(items=[p.item for p in history_pool])
     state = await _rebuild_state(db, engine, session.id)
 
-    next_item = _next_item(pool, engine, state)
+    next_item = _next_item(available_pool, engine, state)
     finished = next_item is None
     next_question_public = None
     if next_item is not None:
@@ -475,7 +482,7 @@ async def get_placement_result(
     if track_id is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
 
-    pool = await _track_pool(db, track_id)
+    pool = await _track_pool(db, track_id, include_historical=True)
     engine = PlacementEngine(items=[p.item for p in pool])
     state = await _rebuild_state(db, engine, session.id)
     result = engine.get_placement_result(state)
