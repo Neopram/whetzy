@@ -268,7 +268,7 @@ Fuentes técnicas de referencia:
 **Estado:** IMPLEMENTED_UNVERIFIED. Las pruebas nuevas no han sido ejecutadas. El test PostgreSQL solo corre con WHETZY_PG_TEST_URL apuntando a una base desechable ya migrada; SQLite no demuestra FOR UPDATE. Antes de liberar se debe ejecutar pytest completo y las dos carreras en PostgreSQL. No se declaran resueltos los DEBT-PAY-02/03 de Paddle.
 
  
-## 45. Ledger mínimo de eventos Stripe / RevenueCat — deduplicación, orden y privacidad — 2026-11-29
+## 45. Ledger mínimo Stripe / RevenueCat y conflictos manual_review de Paddle — deduplicación, orden y privacidad — 2026-11-29
 
 ### Implementación en la rama
 
@@ -291,7 +291,7 @@ Fuentes técnicas de referencia:
  
 ## 46. DEBT-PAY-04 — conflictos de billing revisables, sin reconciliación externa ni alertas
 
-El ledger de eventos de Stripe/RevenueCat conserva ahora `status=manual_review` cuando un evento llega desde otro proveedor mientras el usuario mantiene un plan vigente por un rail distinto. La protección evita que un webhook cambie el entitlement activo, pero no resuelve el cargo externo que pudiera haber ocurrido antes de que llegue la notificación.
+El ledger de eventos de Stripe/RevenueCat y de conflictos Paddle conserva ahora `status=manual_review` cuando un evento llega desde otro proveedor mientras el usuario mantiene un plan vigente por un rail distinto. La protección evita que un webhook cambie el entitlement activo, pero no resuelve el cargo externo que pudiera haber ocurrido antes de que llegue la notificación.
 
 **Implementado en la rama:**
 - `GET /admin/billing/provider-events?event_status=manual_review` ofrece una bandeja paginada al Owner.

@@ -1,8 +1,8 @@
 """Minimal privacy-aware review ledger for cross-provider billing conflicts.
 
 Normal Paddle webhook deduplication remains in PaddleEvent. This table records
-only Stripe/RevenueCat webhook identities and manual-review conflicts from any
-provider, scoped to a Whetzy user. It never retains raw webhook payloads.
+only Stripe/RevenueCat webhook identities and manual-review conflicts from Paddle/Stripe/RevenueCat,
+scoped to a Whetzy user. It never retains raw webhook payloads.
 """
 from __future__ import annotations
 
