@@ -791,3 +791,16 @@ Nota de reconciliación de metadatos GitHub: una lectura resumida de PR informó
 - Grafo estático y ScriptDirectory.get_current_head() reconciliados con la cadena nueva.
 
 Límite de validación: las pruebas están escritas, no ejecutadas. La migración no se ha aplicado en SQLite ni PostgreSQL. GitHub Actions sigue sin asignar runner; no se declara PASS ni cierre del gate 55.2. Los errores de acciones administrativas no generan todavía eventos de fallo independientes: el registro actual refleja mutaciones/lecturas que sí quedaron confirmadas en su transacción.
+
+
+## 13. Interfaz de auditoría administrativa y contratos — 2026-11-29
+
+La nueva salida `result`/`request_id` ya está conectada en todo el recorrido:
+- `AdminLogItem` en `frontend/src/services/api.ts` incluye resultado y correlación.
+- `ActionLogPanel` muestra el resultado con traducción ES/EN y el identificador de solicitud, solo en el back-office del Owner.
+- `admin_contract.json` exige tipos `string` y `string|null`; `adminBodies.json` contiene ambas variantes (con request ID y sin él).
+- `adminContract.test.ts` comprueba que la pestaña Registro muestra ambos campos.
+- Los cuatro ficheros JSON (contrato, fixtures y traducciones ES/EN) se parsearon con éxito. Esto es comprobación de sintaxis/estática; no sustituye typecheck ni Vitest.
+- `EXPORT_VERSION` y su test se actualizaron a v4 porque el esquema de exportación cambia.
+
+**CI en el HEAD de continuación:** run `46266477358`, cuatro jobs en failure con `steps=null`; no se ejecutó código. La causa raíz externa sigue sin demostrarse. Gate 55.2 permanece parcial: faltan la ejecución real, el registro transaccional de intentos fallidos y la decisión de retención total del evento mínimo.
