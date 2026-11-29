@@ -450,7 +450,23 @@ def test_prior_pipeline_module_exports_are_complete() -> None:
 
 
 @pytest.mark.asyncio
-async def test_collect_populations_locks_the_question_rows_used_for_prior_derivation() -> None:
+async def test_prior_refresh_mode_locks_the_question_rows_used_for_derivation() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(all=lambda: []))
+    )
+
+    populations = await collect_populations(db, lock_rows=True)
+
+    assert populations == {}
+    statement = db.execute.await_args.args[0]
+    assert statement._for_update_arg is not None
+
+
+@pytest.mark.asyncio
+async def test_read_only_population_collection_does_not_hold_question_locks() -> None:
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
@@ -462,4 +478,4 @@ async def test_collect_populations_locks_the_question_rows_used_for_prior_deriva
 
     assert populations == {}
     statement = db.execute.await_args.args[0]
-    assert statement._for_update_arg is not None
+    assert statement._for_update_arg is None
