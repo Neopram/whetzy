@@ -131,9 +131,8 @@ def bkt_prediction(
     """Predict BKT correctness with explicit skill params and per-item guessing.
 
     Omitting params/p_guess retains legacy defaults for synthetic traces only.
-    Database rows currently lack an immutable parameter snapshot, so the
-    historical DB evaluator below is approximate and must not be used as an
-    exact production-calibration baseline.
+    Database evaluation uses the immutable per-response snapshot and never
+    substitutes current defaults for historical production parameters.
     """
     model = BKTModel()
     if params is not None:
@@ -168,7 +167,7 @@ def _bkt_pair_from_snapshot(
     ):
         return None
     source = snapshot.get("source")
-    if not isinstance(source, str) or not source or source == "placement":
+    if source != "practice" or snapshot.get("calibration_eligible") is not True:
         return None
     params_data = bkt_data.get("params")
     expected_keys = {
