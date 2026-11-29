@@ -339,3 +339,20 @@ Cambios:
 **Pruebas añadidas/ajustadas:** segunda suscripción Paddle vigente → manual_review; compra Paddle frente a proveedor vigente → manual_review; cancelación antigua seguida de reemplazo real; reembolso del ID antiguo sin afectar el nuevo plan; evento de suscripción sin ID → 400; webhook sobre cuenta inactiva → manual_review.
 
 **Estado:** IMPLEMENTED_UNVERIFIED. Ninguna prueba se ha ejecutado y no se ha aplicado migración/DB. El acceso a PostgreSQL y un runner CI funcional siguen siendo requisitos para demostrar los locks concurrentes.
+
+
+## 49. Auditoría independiente de fallos HTTP administrativos — 2026-11-30
+
+La brecha detectada en el registro administrativo no se resuelve escribiendo `AdminActionLog` antes de que termine la operación: esa fila comparte la transacción y puede desaparecer en el rollback que documentaría.
+
+**Implementado en esta rama:**
+- Nueva tabla `admin_action_failures`, sin FK a usuarios y separada de `admin_action_log`.
+- `AdminFailureAuditMiddleware` observa únicamente rutas `/admin/*` y persiste respuestas 5xx/excepciones mediante `AsyncSessionLocal`, una sesión y un commit independientes de la transacción de la petición.
+- Conserva únicamente request_id, método, plantilla de ruta, status HTTP, clase de excepción y fecha. No conserva cuerpo, query string, headers, IP, mensaje de excepción, IDs de usuario ni credenciales.
+- Las respuestas 4xx esperadas no se registran como incidentes de servidor. Si la escritura independiente falla, se registra el error técnico en el logger y no se sustituye la respuesta original.
+- La migración de downgrade se niega a borrar evidencia existente. Se añadieron tests unitarios para excepción, respuesta 5xx, exclusión de 4xx y fallo del propio almacén de auditoría.
+
+**Límites explícitos:** esto registra fallos HTTP 5xx de rutas administrativas, no cada rechazo de negocio ni cada acción financiera fallida que devuelva 4xx. No sustituye el registro de éxitos de `AdminActionLog`, ni crea todavía una bandeja Owner, alertas o retención automatizada. La plantilla de ruta puede quedar en el fallback genérico si el router no la expone al middleware.
+
+**Validación:** IMPLEMENTED_UNVERIFIED. Código, migración y tests están en la rama; todavía no se han ejecutado. Se requiere CI real, upgrade/downgrade PostgreSQL y prueba de integración que provoque un 5xx tras rollback y verifique que la fila independiente permanece.
+
