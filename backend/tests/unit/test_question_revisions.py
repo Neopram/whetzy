@@ -106,6 +106,10 @@ def test_missing_optional_defaults_match_explicit_loader_defaults():
         "type": "mcq",
         "difficulty_tier": "medium",
         "expected_time_ms": 15000,
+        "discrimination": 1.0,
+        "guessing": 0.2,
+        "explanation_es": "",
+        "explanation_en": "",
         "pool": "practica",
     }
     assert revision_fingerprints(sparse) == revision_fingerprints(explicit)
