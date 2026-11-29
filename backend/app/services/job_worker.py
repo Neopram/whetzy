@@ -626,7 +626,7 @@ async def handle_reactivation_check(job: Job, db: AsyncSession) -> dict[str, Any
 async def handle_run_payouts(job: Job, db: AsyncSession) -> dict[str, Any]:
     """Liquidación (28.7), encolable a mano para cualquier día; lo normal es
     el día 15 desde `periodic_jobs_loop`."""
-    from app.services.periodic import PAYOUT_DAY, process_monthly_payouts
+    from app.services.periodic import process_monthly_payouts
 
     today = datetime.now(UTC)
     # The service enforces the real UTC payout day (15th). Never rewrite the
