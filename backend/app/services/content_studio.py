@@ -28,6 +28,7 @@ from app.models.content import Question
 from app.models.session import Response, StudySession
 from app.services import content_qa
 from app.services.content_loader import ELO_TIER_PRIOR, _content_root, student_view
+from app.services.question_revisions import compare_revisions
 
 SECTIONS = ("questions", "lessons", "glossary")
 
@@ -291,6 +292,8 @@ def build_patch(rel: str, edits: list[tuple[int, dict[str, Any]]]) -> dict[str, 
                 "id": str(old.get("id", "")),
                 "fields": changed,
                 "bumps_version": _bumps_version(old, new),
+                # Shadow-only dimensional impact; no writes or version bumps.
+                "revision_impact": compare_revisions(old, new),
             }
         )
     new_text = json.dumps(new_payload, indent=2, ensure_ascii=False) + "\n"
