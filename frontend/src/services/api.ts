@@ -334,7 +334,10 @@ async function doRefresh(): Promise<RefreshResult> {
         ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
         signal,
       });
-      const body = await response.json().catch(() => null);
+      const body = await response.json().catch((error: unknown) => {
+        if (signal.aborted) throw error;
+        return null;
+      });
       return { response, body };
     }, DEFAULT_API_TIMEOUT_MS);
     if (res.status === 408 || res.status === 429 || res.status >= 500) return 'unavailable';
@@ -366,7 +369,10 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
         ? undefined
         : response.ok
           ? await response.json()
-          : await response.json().catch(() => ({}));
+          : await response.json().catch((error: unknown) => {
+            if (signal.aborted) throw error;
+            return {};
+          });
       return { response, body };
     }, timeoutForPath(path), options.signal);
     res = result.response;
@@ -527,7 +533,10 @@ export const auth = {
       });
       const body = response.ok
         ? await response.json()
-        : await response.json().catch(() => ({}));
+        : await response.json().catch((error: unknown) => {
+          if (signal.aborted) throw error;
+          return {};
+        });
       return { response, body };
     }, DEFAULT_API_TIMEOUT_MS);
     if (!res.ok) {
