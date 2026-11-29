@@ -49,7 +49,12 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
 
     if any(not isinstance(event, dict) for event in events):
         raise PlacementReplayError("placement replay contains a non-object event")
-    ordered = sorted(events, key=lambda event: event.get("step", -1))
+    if any(
+        isinstance(event.get("step"), bool) or not isinstance(event.get("step"), int)
+        for event in events
+    ):
+        raise PlacementReplayError("placement replay contains an invalid step")
+    ordered = sorted(events, key=lambda event: event["step"])
     first = ordered[0]
     version = first.get("version")
     config = first.get("config")
@@ -69,7 +74,7 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
 
     for index, event in enumerate(ordered, start=1):
-        if event.get("step") != index or event.get("version") != version or event.get("config") != config:
+        if isinstance(event.get("step"), bool) or event.get("step") != index or event.get("version") != version or event.get("config") != config:
             raise PlacementReplayError("placement sequence has a gap or mixed replay contracts")
         item_data = event.get("item")
         if not isinstance(item_data, dict):
@@ -377,6 +382,8 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
         if selection.get("step") != index or posterior.get("step") != index:
             raise PlacementReplayError("placement sitting has a missing or duplicated step")
         selection_result = verify_cat_selection(selection)
+        if selection_result.get("replay_status") != "verified":
+            raise PlacementReplayError(f"step {index}: CAT selection evidence does not replay")
         item = posterior.get("item")
         if not isinstance(item, dict) or not isinstance(item.get("item_id"), str):
             raise PlacementReplayError(f"step {index}: posterior item identity is invalid")
@@ -422,7 +429,9 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
             isinstance(actual_ability, bool)
             or not isinstance(actual_ability, (int, float))
             or not math.isfinite(actual_ability)
+            or isinstance(expected_ability, bool)
             or not isinstance(expected_ability, (int, float))
+            or not math.isfinite(expected_ability)
             or not math.isclose(actual_ability, expected_ability, rel_tol=1e-12, abs_tol=1e-12)
         ):
             raise PlacementReplayError(f"step {index}: CAT ability input differs from preceding EAP output")
