@@ -21,6 +21,7 @@ from app.core.csrf import CSRFOriginMiddleware
 from app.core.db import close_db, get_db, init_db
 from app.core.error_tracking import configure_sentry
 from app.core.logging import RequestIDMiddleware, configure_logging
+from app.core.admin_failure_audit import AdminFailureAuditMiddleware
 from app.core.metrics import MetricsMiddleware, metrics_endpoint
 from app.core.security_middleware import RateLimitMiddleware, SecurityHeadersMiddleware
 from app.core.telemetry import configure_telemetry
@@ -155,6 +156,8 @@ app.add_middleware(
     SecurityHeadersMiddleware,
     enable_hsts=settings.ENVIRONMENT != "development",
 )
+# Outermost user middleware: persist admin 5xx evidence in a fresh DB transaction.
+app.add_middleware(AdminFailureAuditMiddleware)
 
 
 @app.exception_handler(RequestValidationError)
