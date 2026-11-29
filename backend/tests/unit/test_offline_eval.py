@@ -9,6 +9,7 @@ import pytest
 
 from app.ml import engine_metrics
 from app.ml.offline_eval import auc, bkt_prediction, ece, evaluate
+from app.services.engine.bkt import SkillParams
 from app.ml.simulator import simulate
 
 
@@ -17,6 +18,12 @@ def test_auc_ordena_aciertos_por_encima_de_fallos() -> None:
     assert auc([(0.1, True), (0.9, False)]) == 0.0
     assert auc([(0.5, True), (0.5, False)]) == 0.5
     assert auc([(0.5, True), (0.7, True)]) is None
+
+def test_bkt_prediction_accepts_skill_params_and_per_item_guess() -> None:
+    params = SkillParams(p_g=0.25, p_s=0.1)
+    expected = 0.5 * (1.0 - 0.1) + 0.5 * 0.5
+    assert bkt_prediction("skill-1", 0.5, params=params, p_guess=0.5) == pytest.approx(expected)
+
 
 
 def test_ece_es_cero_si_lo_predicho_es_lo_que_pasa() -> None:
