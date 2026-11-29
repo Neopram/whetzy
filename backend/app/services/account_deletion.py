@@ -205,6 +205,29 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
         )
     )
     await db.execute(delete(sessions).where(sessions.c.user_id == uid))
+
+    # Duels are shared with another learner, so keep the duel row but erase
+    # only the purged learner's answers and their private engine snapshots.
+    # The opponent's answers and timing remain their own data.
+    duels = tables["duels"]
+    await db.execute(
+        update(duels)
+        .where(duels.c.challenger_id == uid)
+        .values(challenger_answers=None, challenger_completed_at=None)
+    )
+    await db.execute(
+        update(duels)
+        .where(duels.c.opponent_id == uid)
+        .values(
+            opponent_answers=None,
+            opponent_completed_at=None,
+            opponent_started_at=None,
+        )
+    )
+    await db.execute(
+        update(duels).where(duels.c.winner_id == uid).values(winner_id=None)
+    )
+
     for name in _OWNED_TABLES:
         table = tables[name]
         await db.execute(delete(table).where(table.c.user_id == uid))
