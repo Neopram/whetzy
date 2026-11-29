@@ -182,9 +182,9 @@ Este apartado es una guía de trabajo, no una opinión legal. La revisión final
 - DataCamp — pricing/features, evaluaciones, proyectos, competiciones y portfolio: https://www.datacamp.com/pricing?variant=individual y https://www.datacamp.com/projects
 - Boot.dev — retos, debugging, entrevistas, repetición espaciada, XP, rachas y quests: https://www.boot.dev/practice
 - Brilliant — coding interactivo y tutor Koji: https://brilliant.org/topics/coding/ y https://brilliant.org/faq/
-- Duolingo — rachas, ligas y Friends Quests: https://blog.duolingo.com/sticking-with-it-tips-for-staying-motivated/
+- Duolingo — rachas, ligas y Friends Quests: https://blog.duolingo.com/duolingo-101-how-to-learn-a-language-on-duolingo/ y https://blog.duolingo.com/duolingo-leagues-leaderboards/ y https://blog.duolingo.com/friends-social-features/
 - Khan Academy — mastery, misiones, Gems, achievements y streaks: https://support.khanacademy.org/hc/en-us/articles/46935588089997-How-do-I-use-the-student-dashboard-in-Khan-Academy
-- CodeCombat — código real en niveles de aventura: https://codecombat.zendesk.com/hc/en-us/articles/4410481859095-What-is-CodeCombat
+- CodeCombat — código real en niveles de aventura: https://codecombat.com/preview
 - Exercism — tracks y mentoría: https://exercism.org/tracks
 - LeetCode — problemas curados y concursos: https://support.leetcode.com/hc/en-us/articles/360012067053-LeetCode-QuickStart-Guide
 - Comisión Europea — principios GDPR: https://commission.europa.eu/law/law-topic/data-protection/information-and-business-organisations/principles-gdpr_en
