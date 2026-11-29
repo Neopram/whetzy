@@ -926,3 +926,13 @@ Se incorporó el script de solo lectura `scripts/audit_lesson_depth.py`. Inventa
 - skills sin lección, IDs duplicados y JSON no legible.
 
 Las etiquetas son avisos para priorizar revisión. No determinan calidad, veracidad, originalidad, derechos, claridad, rigor o dominio. El script no se ha ejecutado en esta tanda; queda conectado en docs/README.md y se ejecutará al realizar el inventario completo de contenido.
+
+
+### Oleada 1 — Evidence: licencia y fecha de catálogo
+
+- Retirada la fecha fija `2026-11-01`; no se sustituye por la fecha actual del navegador ni por una nueva constante sin prueba.
+- La página declara que las cifras proceden de un snapshot versionado y que la fecha concreta se publicará cuando se regenere el snapshot de release.
+- El pie ya no dice “contenido PSF”. Ahora diferencia software propietario y contenido original CC BY-NC-ND 4.0, y aclara que el material de terceros conserva su propia licencia, de acuerdo con el `LICENSE` raíz.
+- Se retiró la clave de i18n `contentPsf` y se añadieron textos ES/EN explícitos.
+
+**Pendiente:** generar el snapshot de catálogo con `scripts/project_snapshot.py` / `scripts/integracion/figuras.py`, comprobarlo con `scripts/check_docs.py` y validar render ES/EN antes del release. No se declaran cifras ni fecha de snapshot regeneradas en esta tanda.
