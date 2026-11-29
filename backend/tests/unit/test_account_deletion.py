@@ -22,8 +22,9 @@ from app.models.lesson_completion import LessonCompletion
 from app.models.newsletter import NewsletterSubscriber
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
-from app.models.content import Track
+from app.models.content import Module, Question, Skill, Track
 from app.models.exam import MockExamAttempt
+from app.models.session import Response, StudySession
 from app.services import account_deletion
 
 AUTH = "/api/v1/auth"
@@ -360,6 +361,46 @@ async def test_account_purge_removes_timed_exam_snapshot_with_attempt(db_session
     db_session.add(Track(
         id="trk_snapshot_purge", name_es="Pista", name_en="Track", order=96,
     ))
+    db_session.add(Module(
+        id="mod_snapshot_purge", track_id="trk_snapshot_purge",
+        name_es="Módulo", name_en="Module", order=1,
+        description_es="", description_en="",
+    ))
+    db_session.add(Skill(
+        id="sk_snapshot_purge", module_id="mod_snapshot_purge",
+        name_es="Skill", name_en="Skill", order=1,
+    ))
+    db_session.add(Question(
+        id="q_snapshot_purge", skill_id="sk_snapshot_purge",
+        type="mcq", difficulty_tier="easy",
+        question_es="Pregunta", question_en="Question",
+        options_es=["a", "b"], options_en=["a", "b"],
+        correct_index=1, explanation_es="", explanation_en="",
+    ))
+    session_snapshot = {
+        "snapshot_version": 1,
+        "id": "q_snapshot_purge",
+        "public": {"id": "q_snapshot_purge"},
+        "grader": {"correct_index": 1},
+        "evidence": {"skill_id": "sk_snapshot_purge"},
+    }
+    study_session = StudySession(
+        user_id=user.id, mode="study", track_id="trk_snapshot_purge",
+        current_question_id="q_snapshot_purge",
+        current_question_snapshot=session_snapshot,
+    )
+    db_session.add(study_session)
+    await db_session.flush()
+    db_session.add(Response(
+        session_id=study_session.id,
+        question_id="q_snapshot_purge",
+        correct=True,
+        grade=3,
+        response_time_ms=1500,
+        question_version=1,
+        question_snapshot=session_snapshot,
+        result_snapshot={"correct": True},
+    ))
     attempt = MockExamAttempt(
         user_id=user.id,
         track_id="trk_snapshot_purge",
@@ -386,3 +427,9 @@ async def test_account_purge_removes_timed_exam_snapshot_with_attempt(db_session
         select(func.count()).select_from(MockExamAttempt).where(MockExamAttempt.id == attempt_id)
     )
     assert remaining == 0
+    assert await db_session.scalar(
+        select(func.count()).select_from(StudySession).where(StudySession.id == study_session.id)
+    ) == 0
+    assert await db_session.scalar(
+        select(func.count()).select_from(Response).where(Response.session_id == study_session.id)
+    ) == 0
