@@ -760,3 +760,12 @@ Ajuste final de timestamp: los eventos tutor ahora guardan `created_at=datetime.
 
 
 Nota de reconciliación de metadatos GitHub: una lectura resumida de PR informó temporalmente `mergeable=false`; la lectura completa posterior de la misma PR/HEAD `7677d37e9b300e89bab4291e9eb4f78779779805` devolvió `mergeable=true`. Se considera la lectura completa más reciente como estado actual, sin convertirlo en autorización de merge: PR sigue Draft y CI no ha ejecutado suites.
+
+
+### Continuidad — asistencia pedagógica y frontera temporal (2026-11-29)
+
+- El ledger `LearningAssistanceEvent` registra tutor entregado realmente, se asocia a sesión cuando hay una entrega activa y admite `session_id=NULL` cuando el alumno pide ayuda antes de iniciar práctica. El collector consulta por usuario/pregunta, por lo que la asistencia anterior a la sesión también excluye conservadoramente la respuesta.
+- Se añadió una prueba de integración para el caso tutor→sesión→respuesta y otra para tutor posterior a respuesta, que no debe alterar el snapshot histórico. Se endureció `submit_answer()` para capturar `answer_received_at` al entrar al servicio y comparar la asistencia contra ese límite, no contra el instante posterior a la corrección. Esto cierra la ventana de carrera en la que una explicación completada durante el procesamiento de la respuesta podía contaminar una respuesta ya recibida.
+- Comprobación estática: `learning_assistance_events` figura en el registro de tablas exportadas y en la purga; el modelo está importado por `app.models` y la migración tiene downgrade protector. No se ejecutó el runtime de esas rutas.
+- HEAD de código observado al introducir el límite temporal: `19981df31fc796e5499045a51800f58122c45f69`. Run `46261435050`: cuatro jobs con `steps=null`; ninguna suite se acredita como ejecutada. Los commits documentales posteriores no convierten esa ejecución en evidencia del HEAD más nuevo.
+- PR #489 sigue OPEN/DRAFT, sin merge. PostgreSQL/SQLite upgrade-downgrade, exportación/purga con DB real, suites completas, calibración productiva y revisión independiente continúan como gates abiertos.
