@@ -420,11 +420,63 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
         if selection_result.get("replay_status") != "verified":
             raise PlacementReplayError(f"step {index}: CAT selection evidence does not replay")
         item = posterior.get("item")
-        if not isinstance(item, dict) or not isinstance(item.get("item_id"), str):
+        if (
+            not isinstance(item, dict)
+            or not isinstance(item.get("item_id"), str)
+            or not item["item_id"]
+        ):
             raise PlacementReplayError(f"step {index}: posterior item identity is invalid")
         selected_id = selection_result.get("selected_item_id")
         if selected_id != item["item_id"]:
             raise PlacementReplayError(f"step {index}: CAT-selected item differs from answered item")
+
+        # CAT selection and the EAP update must refer to the exact same frozen
+        # IRT parameters. Verifying each snapshot independently is insufficient:
+        # otherwise a selected question could be replayed with different
+        # difficulty/discrimination/guessing values and both halves would pass.
+        available = selection.get("available")
+        selected_candidate = next(
+            (
+                row for row in available
+                if isinstance(row, dict) and row.get("item_id") == selected_id
+            ),
+            None,
+        )
+        if not isinstance(selected_candidate, dict):
+            raise PlacementReplayError(f"step {index}: selected CAT candidate is missing")
+        if selection.get("engine_config") != posterior.get("config"):
+            raise PlacementReplayError(f"step {index}: CAT/EAP engine configuration differs")
+        for field in ("difficulty", "discrimination", "guessing"):
+            candidate_value = selected_candidate.get(field)
+            posterior_value = item.get(field)
+            if (
+                isinstance(candidate_value, bool)
+                or not isinstance(candidate_value, (int, float))
+                or not math.isfinite(candidate_value)
+                or isinstance(posterior_value, bool)
+                or not isinstance(posterior_value, (int, float))
+                or not math.isfinite(posterior_value)
+                or not math.isclose(
+                    float(candidate_value),
+                    float(posterior_value),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+            ):
+                raise PlacementReplayError(
+                    f"step {index}: posterior IRT {field} differs from selected CAT candidate"
+                )
+        candidate_skills = selected_candidate.get("skill_ids", [])
+        posterior_skills = item.get("skill_ids", [])
+        if (
+            not isinstance(candidate_skills, list)
+            or not isinstance(posterior_skills, list)
+            or candidate_skills != posterior_skills
+            or any(not isinstance(skill_id, str) or not skill_id for skill_id in candidate_skills)
+        ):
+            raise PlacementReplayError(
+                f"step {index}: posterior IRT skill mapping differs from selected CAT candidate"
+            )
 
         prior_ids = [
             row["posterior"]["item"]["item_id"]
