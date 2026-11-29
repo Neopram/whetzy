@@ -282,7 +282,7 @@ Fuentes técnicas de referencia:
 - Cuando llega un evento de compra/suscripción de un rail que choca con otro rail todavía vigente, el evento queda como `manual_review` y se emite log de error en lugar de pisar el entitlement. El ledger no es aún una cola con UI/alertas ni permite reembolsar/cancelar; esa operación sigue siendo Owner/manual.
 - La purga GDPR elimina los registros `billing_provider_events` del usuario. Hay regresión añadida para comprobarlo. No se retienen bodies de webhook para reconciliación; los fallos externos Paddle quedan en DEBT-PAY-02/03.
 
-**Migración:** `20261130_provider_event_log` cuelga de la única cabeza inspeccionada `20261130_job_claim_token`; no se ha aplicado en una base PostgreSQL. Requiere upgrade/re-upgrade, unicidad bajo dos conexiones y downgrade seguro en DB desechable.
+**Migración:** `20261130_provider_event_log` cuelga de la única cabeza inspeccionada `20261130_job_claim_token`; no se ha aplicado en una base PostgreSQL. El downgrade ahora se niega a borrar el ledger si contiene evidencia, y tiene tests unitarios del guard. Requiere upgrade/re-upgrade, unicidad bajo dos conexiones y downgrade seguro en DB desechable.
 
 **Retención:** para cuentas activas, la tabla no tiene un TTL independiente implementado. En el borrado de cuenta se purga al completar la gracia operativa de 30 días. Esto describe código, no fija el plazo legal de retención. El Owner debe aprobar el TTL de los registros para cuentas activas (RET-10), el acceso administrativo y la base jurídica con asesoría.
 

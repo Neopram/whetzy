@@ -38,5 +38,14 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Provider event identities are the only durable evidence for deduplicated
+    # billing conflicts. Never discard them implicitly during a schema rollback.
+    existing = op.get_bind().execute(
+        sa.text("SELECT 1 FROM billing_provider_events LIMIT 1")
+    ).first()
+    if existing is not None:
+        raise RuntimeError(
+            "Refusing to drop billing_provider_events while provider review evidence exists"
+        )
     op.drop_index("ix_billing_provider_events_user_time", table_name="billing_provider_events")
     op.drop_table("billing_provider_events")
