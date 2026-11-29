@@ -208,3 +208,8 @@ estado exacto para que la siguiente sesión continúe sin adivinar.
   dentro de la rama y el dueño fusiona (ADR-45).
 - **El volumen sin puerta ya falló** (800 preguntas con 14 enunciados por track). Por
   eso 37.0 va antes que cualquier pregunta (ADR-46 §6).
+
+
+## Override de continuidad para PR #489 — 2026-11-29
+
+Las instrucciones históricas de rama/PR de este prompt se conservan para su contexto original. Para la rama de integración actual `feat/whetzy-clean-transform-2026-11-28`, prevalece la instrucción del Owner: preservar la rama y la PR #489, no fusionar PRs ni desplegar antes de cerrar auditoría, pruebas ejecutadas y aceptación final. No ejecutar `git merge origin/master` sin comprobar primero el estado real y sin autorización. Consultar `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` y el catálogo D01–D15.
