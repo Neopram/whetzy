@@ -659,3 +659,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - 2026-11-29 · #489: se añadió `placement_audit.replay_placement_session()` y CLI read-only para reconstruir CAT+EAP directamente desde StudySession/Response persistidos, incluyendo validación de la selección pendiente en sesiones abiertas. Estados: verified, partial_verified, mismatch, unreplayable. No escribe ni repara registros.
+
+
+- 2026-11-29 · #489: alcance de evidencia documentado sin sobreafirmar: replay es reproducible/consistente con snapshots, pero no es no-repudio ni tamper-proof; pool CAT no demuestra exhaustividad de la consulta viva. Firma/HMAC y clave externa quedan como control futuro.
