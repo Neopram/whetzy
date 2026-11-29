@@ -21,6 +21,7 @@ from app.models.bkt import SkillBKTParams
 from app.models.content import Skill
 from app.models.session import Response, StudySession
 from app.services.engine.bkt import SkillParams
+from app.services.engine.bkt_params import SkillPopulation, collect_populations, derive_params
 
 logger = logging.getLogger("whetzy.bkt_calibration")
 
@@ -330,7 +331,22 @@ async def calibrate_skill(
             select(SkillBKTParams).where(SkillBKTParams.skill_id == skill_id).with_for_update()
         )
     ).scalar_one_or_none()
-    baseline = row or SkillBKTParams(skill_id=skill_id)
+    if row is None:
+        populations = await collect_populations(db)
+        content_prior = derive_params(
+            populations.get(skill_id, SkillPopulation(skill_id=skill_id))
+        )
+        baseline = SkillBKTParams(
+            skill_id=skill_id,
+            p_l0=content_prior.p_l0,
+            p_t=content_prior.p_t,
+            p_g=content_prior.p_g,
+            p_s=content_prior.p_s,
+            p_dk_known=content_prior.p_dk_known,
+            p_dk_unknown=content_prior.p_dk_unknown,
+        )
+    else:
+        baseline = row
     if promote and row is not None and row.source == "calibrated":
         raise ValueError("skill already has calibrated parameters; replacement requires a separate reviewed workflow")
 
@@ -369,7 +385,15 @@ async def calibrate_skill(
         "calibrated_at": now.isoformat(),
     }
     if row is None:
-        row = SkillBKTParams(skill_id=skill_id)
+        row = SkillBKTParams(
+            skill_id=skill_id,
+            p_l0=baseline.p_l0,
+            p_t=baseline.p_t,
+            p_g=baseline.p_g,
+            p_s=baseline.p_s,
+            p_dk_known=baseline.p_dk_known,
+            p_dk_unknown=baseline.p_dk_unknown,
+        )
         db.add(row)
     row.p_l0 = fitted["p_l0"]
     row.p_t = fitted["p_t"]
