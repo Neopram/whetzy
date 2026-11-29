@@ -85,6 +85,11 @@ class MockExamAttempt(Base):
     # rescoring (and so the numbers a learner was shown never change later).
     report: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
+    # Private adaptive-engine audit ledger. Kept out of the public score report.
+    engine_transition_ledger: Mapped[list[dict[str, object]] | None] = mapped_column(
+        JSON, nullable=True
+    )
+
     # "in_progress" | "submitted" | "expired"
     status: Mapped[str] = mapped_column(
         String(20), default="in_progress", nullable=False, index=True
