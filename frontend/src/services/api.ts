@@ -2256,6 +2256,13 @@ export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
+export interface AdminBillingProviderEvent {
+  id: string; provider: 'stripe' | 'revenuecat'; event_id: string; event_type: string;
+  user_id: string; entity_id: string | null; occurred_at: string; processed_at: string; status: string;
+}
+export interface AdminBillingProviderEvents {
+  events: AdminBillingProviderEvent[]; total: number; limit: number; offset: number;
+}
 
 const seg = (s: AdminSegment) => `segment=${s}`;
 /** Cálculos sobre un borrador del Content Studio: son POST pero no guardan nada. */
@@ -2292,6 +2299,12 @@ export const adminData = {
   authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
+  providerEvents: () => request<AdminBillingProviderEvents>('/admin/billing/provider-events?event_status=manual_review'),
+  reviewProviderEvent: (id: string, reason: string) =>
+    request<{ id: string; event_id: string; status: string }>(
+      `/admin/billing/provider-events/${id}/review`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
   /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
   cancelDeletion: (userId: string, reason: string) =>
     request<{ id: string; status: string; reactivated: boolean }>(
