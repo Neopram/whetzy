@@ -325,6 +325,8 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
     session.current_question_snapshot = (
         await build_question_snapshot(db, question_public.id) if question_public else None
     )
+    if session.current_question_snapshot is not None:
+        question_public = QuestionPublic.model_validate(session.current_question_snapshot["public"])
     if session.current_question_snapshot is not None and first_pool_item is not None:
         session.current_question_snapshot["placement"] = {
             "band": first_pool_item.band,
@@ -525,8 +527,8 @@ async def answer_placement(
     if next_item is not None:
         q = (await _questions_by_id(db, [next_item.item_id])).get(next_item.item_id)
         if q:
-            next_question_public = QuestionPublic.model_validate(q)
             next_question_snapshot = await build_question_snapshot(db, q.id)
+            next_question_public = QuestionPublic.model_validate(next_question_snapshot["public"])
             selected_pool_item = next((p for p in available_pool if p.item.item_id == q.id), None)
             if selected_pool_item is not None:
                 next_question_snapshot["placement"] = {
