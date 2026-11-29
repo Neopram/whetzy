@@ -1144,3 +1144,37 @@ La descripción de PR y los snapshots anteriores contienen cifras históricas. E
 
 Este corte precede al commit documental que añade esta sección; las cifras de HEAD/commits/diff son una fotografía, no un estado vivo.
 
+
+
+## Reconciliación documental integral — catálogo D01–D15 — 2026-11-29
+
+### Inventario y autoridad
+
+- El inventario previo enumeraba 270 documentos Markdown. Se añadió `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` y se actualizó el resumen a 271: 104 referencias-vivas, 27 normativos-vivos, 95 históricos, 39 legales y 6 obsoletos. La suma es 271.
+- El nuevo documento quedó enlazado desde `docs/README.md` y `README.md`; también se registró en `docs/INVENTARIO_DOCS.md`.
+- Los documentos históricos y legales no se reescribieron de forma indiscriminada. Los históricos conservan su valor probatorio; los textos legales requieren revisión profesional y no deben alterarse como si fueran documentación técnica.
+- El catálogo D01–D15 es una referencia de alcance, no una fuente de estados, una ADR ni una aceptación de release. `DECISIONS.md` y `AUTONOMOUS_STATE.md` mantienen su autoridad.
+
+### Documentos sincronizados en esta pasada
+
+Se actualizaron o enlazaron los siguientes documentos: `README.md`, `CLAUDE.md`, `docs/README.md`, `docs/INVENTARIO_DOCS.md`, `docs/IMPLEMENTATION_MASTER_PLAN.md`, `docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md`, `docs/PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md`, `docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md`, `docs/ARCHITECTURE.md`, `WHETZY_OPEN_RISKS.md`, `WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`, `WHETZY_NEXT_AI_HANDOFF.md`, `WHETZY_DECISIONS_AND_PENDING_WORK.md`, `WHETZY_MASTER_AUDIT_REPORT.md`, `docs/engineering/BUILD_DOCUMENTATION_INDEX.md`, `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md`, `docs/engineering/PR_INTEGRATION_LEDGER.md`, `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md`, `WHETZY_ACADEMIC_ENGINE.md`, `WHETZY_ARCHITECTURE.md`, `WHETZY_BACKEND_MAP.md`, `WHETZY_FRONTEND_MAP.md`, `WHETZY_SECURITY_AUDIT.md`, `WHETZY_BUSINESS_LOGIC.md`, `WHETZY_DATABASE_AND_MIGRATIONS.md`, `WHETZY_GITHUB_DEPLOYMENT_ORDER.md`, `WHETZY_SESSION_AND_BRANCH_INVENTORY.md` y `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md`.
+
+La sincronización consiste en alcance, enlaces, límites y criterios de reconciliación; no significa que se hayan re-auditado línea por línea todos los 271 documentos. Los restantes deben revisarse por clase: normativos-vivos y referencias-vivas contra código/ledger; legales por contradicciones y revisión profesional; históricos por vigencia de sus referencias; obsoletos para confirmar que están archivados y señalados. No se debe cambiar un documento histórico solo para hacerlo parecer actual.
+
+### Snapshot GitHub después de la sincronización
+
+- PR #489: abierta, draft, no fusionada; base `master`; rama `feat/whetzy-clean-transform-2026-11-28`.
+- HEAD observado después de la sincronización: `1eec8fce6ac975012af00d73bd22c9ce561c57a8`.
+- PR: 263 archivos cambiados, +20.553 / −1.983; estos números son un snapshot, no una métrica de calidad.
+- Run `46230259369` sobre ese HEAD: frontend, E2E, backend y Android terminaron en failure; la API de jobs devolvió `steps=null` en los cuatro jobs. No hay evidencia de que se ejecutara una suite. No es PASS ni demuestra fallo funcional del código.
+- GitHub devuelve `mergeable=true`, pero la PR sigue draft y los gates de ejecución, revisión y aceptación no están superados. No merge ni deploy.
+
+### Pendientes documentales para cerrar la reconciliación al 100%
+
+1. Revisar cada uno de los 27 normativos-vivos y 104 referencias-vivas contra el código/ledger actual, no solo el catálogo estratégico.
+2. Verificar los enlaces y los checks `scripts/check_docs.py` en un runner real. La actualización del inventario y los enlaces es estática; todavía no equivale a ejecución del checker.
+3. Detectar snapshots de HEAD, métricas o estados antiguos que estén redactados como vigentes; convertirlos en fotografías fechadas o retirar su autoridad.
+4. Revisar contradicciones entre docs de producto, arquitectura, negocio, seguridad y legal; registrar decisiones sin sobrescribir ADRs.
+5. Mantener sin cambios los documentos históricos/legales cuando no haya una corrección justificada; registrar su estado en el inventario.
+
+**Resultado:** se incorporó el catálogo y se sincronizaron los principales puntos de entrada y documentos transversales. La reconciliación de los 271 documentos queda ABIERTA hasta ejecutar los cinco puntos anteriores con evidencia.
