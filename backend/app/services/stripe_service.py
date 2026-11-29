@@ -50,6 +50,10 @@ def create_checkout_session(user: User, price_id: str) -> str:
     """
     if not _configured():
         raise RuntimeError("Stripe not configured: set STRIPE_SECRET_KEY")
+    if price_id not in _price_map():
+        # Never let an authenticated client choose an arbitrary Stripe Price.
+        # Only the catalog prices explicitly configured by the Owner are valid.
+        raise ValueError("Unrecognized Stripe price ID")
 
     stripe.api_key = settings.STRIPE_SECRET_KEY
 

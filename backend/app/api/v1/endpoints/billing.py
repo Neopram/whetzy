@@ -71,13 +71,19 @@ async def create_checkout(
     user: User = Depends(get_current_user),
 ) -> CheckoutResponse:
     """Create a Stripe checkout session and return the hosted checkout URL."""
-    if body.eu_withdrawal_waiver:
-        user.eu_withdrawal_waiver_at = datetime.now(UTC)
+    if not body.eu_withdrawal_waiver:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="eu_withdrawal_waiver_required",
+        )
+    user.eu_withdrawal_waiver_at = datetime.now(UTC)
 
     try:
         url = stripe_service.create_checkout_session(user, body.price_id)
     except RuntimeError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
     except Exception as exc:  # stripe.error.*
         logger.exception("Stripe checkout error")
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Stripe error") from exc
