@@ -100,6 +100,7 @@ def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
     index = cat_rng_index(seed, len(candidates))
     decision = {
         "version": "cat-selection-v1",
+        "rng_algorithm": "sha256-rejection-v1",
         "step": 1,
         "engine_config": dict(CONFIG),
         "policy": "stratified-module-balance",
@@ -111,6 +112,8 @@ def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
              "difficulty": -0.3, "discrimination": 1.2, "guessing": 0.25, "skill_ids": ["s2"]},
         ],
         "module_usage": {"m1": 0, "m2": 0},
+        "administered_ids": [],
+        "available_band_counts": {"basic": 2},
         "minimum_module_usage": 0,
         "candidates": candidates,
         "rng_seed": seed,
@@ -126,7 +129,8 @@ def test_cat_selection_detects_rng_or_selected_item_tampering() -> None:
     candidates = ["q-a", "q-b"]
     index = cat_rng_index(seed, 2)
     decision = {
-        "version": "cat-selection-v1", "step": 2, "engine_config": dict(CONFIG),
+        "version": "cat-selection-v1", "rng_algorithm": "sha256-rejection-v1",
+        "step": 2, "engine_config": dict(CONFIG),
         "policy": "stratified-module-balance", "requested_band": "basic",
         "available": [
             {"item_id": item_id, "band": "basic", "module_id": module_id,
@@ -134,6 +138,7 @@ def test_cat_selection_detects_rng_or_selected_item_tampering() -> None:
             for item_id, module_id in zip(candidates, ["m1", "m2"], strict=True)
         ],
         "module_usage": {"m1": 0, "m2": 0}, "minimum_module_usage": 0,
+        "administered_ids": ["q-prev"], "available_band_counts": {"basic": 2},
         "candidates": candidates, "rng_seed": seed, "chosen_index": index,
         "selected_item_id": "tampered", "ability_estimate_before": 0.0,
     }
@@ -147,8 +152,6 @@ def test_cat_selection_replays_fisher_information_policy() -> None:
     from app.services.engine.placement import IRTItem, PlacementEngine
 
     available = [
-        {"item_id": "q-a", "band": "basic", "module_id": "m1",
-         "difficulty": -0.5, "discrimination": 1.0, "guessing": 0.25, "skill_ids": ["s1"]},
         {"item_id": "q-z", "band": "advanced", "module_id": "m2",
          "difficulty": 0.2, "discrimination": 1.4, "guessing": 0.2, "skill_ids": ["s2"]},
     ]
@@ -162,9 +165,12 @@ def test_cat_selection_replays_fisher_information_policy() -> None:
         item_id="q-z", difficulty=0.2, discrimination=1.4, guessing=0.2, skill_ids=["s2"]
     ))
     decision = {
-        "version": "cat-selection-v1", "step": 16, "engine_config": dict(CONFIG),
+        "version": "cat-selection-v1", "rng_algorithm": "sha256-rejection-v1",
+        "step": 16, "engine_config": dict(CONFIG),
         "policy": "fisher-information", "requested_band": "advanced",
         "available": available, "module_usage": {},
+        "administered_ids": [f"q-{i:02d}" for i in range(1, 16)],
+        "available_band_counts": {"advanced": 1}, "frontier_evidence": [],
         "ability_estimate_before": 0.35,
         "candidate_scores": [{"item_id": "q-z", "fisher_information": score}],
         "selected_item_id": "q-z",
