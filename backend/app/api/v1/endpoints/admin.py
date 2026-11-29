@@ -21,7 +21,7 @@ from app.core.security import (
     user_has_2fa,
 )
 from app.core.security_middleware import client_ip
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionFailure, GDPRRequest
 from app.models.payment_provider_event import BillingProviderEvent
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
@@ -1804,4 +1804,44 @@ async def admin_update_payout_status(
         "old_status": old_status,
         "new_status": new_status,
         "payout_date": payout.payout_date.isoformat() if payout.payout_date else None,
+    }
+
+
+@router.get("/action-failures", dependencies=[Depends(require_owner)])
+async def list_admin_action_failures(
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner + 2FA view of independent admin 5xx evidence; never returns request payloads."""
+    total = await db.scalar(
+        select(func.count()).select_from(AdminActionFailure)
+    ) or 0
+    rows = (
+        await db.execute(
+            select(AdminActionFailure)
+            .order_by(
+                desc(AdminActionFailure.created_at),
+                desc(AdminActionFailure.id),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "items": [
+            {
+                "id": str(row.id),
+                "request_id": row.request_id,
+                "method": row.method,
+                "route": row.route,
+                "status_code": row.status_code,
+                "error_type": row.error_type,
+                "created_at": row.created_at.isoformat(),
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
     }
