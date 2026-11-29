@@ -365,3 +365,10 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md` | referencia-viva | plan estratégico integral para elevar Whetzy: pedagogía, experiencia, datos, gamificación, IDE, negocio, seguridad, legal, accesibilidad y 12 oleadas; el estado de ejecución sigue en el ledger | mantener sincronizado con auditoría y series; no usarlo como fuente de estados ni como aceptación de release | 2026-11-29 |
+
+## Alta documental — 2026-11-29
+
+| Ruta | Clase | Contenido / autoridad | Estado |
+|---|---|---|---|
+| docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md | referencia-viva | Especificación de arquitectura objetivo WCE: estado cognitivo, memoria, psicometría, grafo, decisiones, experimentación y readiness. No sustituye ADR ni ledger. | nuevo; diseño documental, implementación no acreditada |
+
