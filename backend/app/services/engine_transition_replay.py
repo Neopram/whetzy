@@ -81,6 +81,20 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     source = snapshot["source"]
     if source not in {"practice", "duel", "test_out", "placement"}:
         raise TransitionReplayError("unsupported evidence source")
+    calibration_eligibility_ok = True
+    if "calibration_eligible" in snapshot:
+        assistance = snapshot.get("assistance_context")
+        expected_eligible = (
+            source == "practice"
+            and not bool(snapshot.get("declared_unknown"))
+            and isinstance(assistance, dict)
+            and set(assistance) == {"hints_used", "tutor_used", "solution_seen"}
+            and all(value is False for value in assistance.values())
+        )
+        calibration_eligibility_ok = (
+            isinstance(snapshot.get("calibration_eligible"), bool)
+            and snapshot["calibration_eligible"] == expected_eligible
+        )
     if (
         bkt_data.get("version") != "bkt-hmm-v1"
         or elo_data.get("version") != "two-sided-dynamic-k-v1"
@@ -279,6 +293,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         ) * ratio
 
     checks = {
+        "calibration_eligibility": calibration_eligibility_ok,
         "bkt_parameter_metadata": parameter_metadata_ok,
         "bkt_unbounded_mastery": _close(bkt_unbounded, bkt_data["p_known_unbounded_after"]),
         "bkt_policy_bounded_mastery": _close(bkt_bounded, bkt_data["p_known_after_policy_bound"]),
