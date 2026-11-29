@@ -831,7 +831,11 @@ async def submit_answer(
         )
 
     snapshot = session.current_question_snapshot
-    if not snapshot or snapshot.get("id") != req.question_id:
+    if (
+        not snapshot
+        or snapshot.get("snapshot_version") != 1
+        or snapshot.get("id") != req.question_id
+    ):
         raise HTTPException(
             status.HTTP_409_CONFLICT,
             "this legacy session has no verifiable delivery snapshot; start a new session",
