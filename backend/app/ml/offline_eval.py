@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.models.content import Question
 from app.models.session import Response, StudySession
-from app.services.engine.bkt import BKTModel, SkillState
+from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 
 ECE_BINS = 10
 
@@ -121,14 +121,32 @@ def evaluate(pairs: Iterable[tuple[float, bool]], users: int) -> Evaluation:
     )
 
 
-def bkt_prediction(skill_id: str, p_known_before: float) -> float:
-    """Lo que BKT esperaba: `predict_correct` con el dominio de antes."""
-    return BKTModel().predict_correct(SkillState(skill_id=skill_id, p_known=p_known_before))
+def bkt_prediction(
+    skill_id: str,
+    p_known_before: float,
+    params: SkillParams | None = None,
+    p_guess: float | None = None,
+) -> float:
+    """Predict BKT correctness with explicit skill params and per-item guessing.
+
+    Omitting params/p_guess retains legacy defaults for synthetic traces only.
+    Database rows currently lack an immutable parameter snapshot, so the
+    historical DB evaluator below is approximate and must not be used as an
+    exact production-calibration baseline.
+    """
+    model = BKTModel()
+    if params is not None:
+        model.set_params(skill_id, params)
+    return model.predict_correct(
+        SkillState(skill_id=skill_id, p_known=p_known_before),
+        p_guess=p_guess,
+    )
 
 
 async def bkt_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]], int]:
-    """(lo que BKT esperaba, acierto real) por respuesta, y cuántos alumnos las dieron:
-    práctica y repaso, sin «no lo sé» ni prueba de nivel (esas no pasan por `bkt.update`)."""
+    """(predicción BKT aproximada, acierto real) y cuántos alumnos las dieron.
+    La fila histórica no conserva parámetros/versiones ni p_guess efectivos;
+    este camino usa defaults y NO es baseline exacto de producción."""
     rows = (
         await db.execute(
             select(Question.skill_id, Response.p_known_before, Response.correct, StudySession.user_id)
@@ -147,7 +165,7 @@ async def bkt_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]],
 
 
 async def evaluate_bkt_from_db(db: AsyncSession) -> Evaluation:
-    """BKT frente a las respuestas reales guardadas."""
+    """Evaluación histórica aproximada; no equivale al BKT productivo versionado."""
     pairs, users = await bkt_pairs_from_db(db)
     return evaluate(pairs, users=users)
 
