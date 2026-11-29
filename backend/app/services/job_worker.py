@@ -229,7 +229,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
         job_id = job.id
         claim_started_at = job.started_at
         if claim_started_at is None:
-            logger.error("Job %d has no claim timestamp; refusing execution", job.id)
+            logger.error("Job %d has no claim timestamp; refusing execution", job_id)
             count += 1
             continue
 
@@ -249,7 +249,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 )
             except Exception:
                 await db.rollback()
-                logger.exception("Could not persist cancelled job outcome for %d", job.id)
+                logger.exception("Could not persist cancelled job outcome for %d", job_id)
             raise
         except (DisabledJobTypeError, UnknownJobTypeError) as exc:
             # These guards run before any handler, so no side effect was started.
@@ -295,13 +295,14 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     error=None,
                 )
                 if job.status == "done":
-                    logger.info("Job %d completed: %s", job.id, job.job_type)
+                    logger.info("Job %d completed: %s", job_id, job.job_type)
             except asyncio.CancelledError:
                 try:
                     await asyncio.shield(
                         _record_unknown_job_outcome(
                             db,
                             job,
+                            job_id,
                             claim_started_at,
                             reason_code="job_terminal_commit_cancelled_outcome_unknown",
                             detail="handler returned but terminal commit was interrupted",
@@ -317,7 +318,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 # The COMMIT may have succeeded even if its acknowledgement was
                 # lost. The status='running' guard ensures we never overwrite a
                 # committed 'done' state; if still running, mark it unknown.
-                logger.exception("Job %d terminal commit outcome is uncertain", job.id)
+                logger.exception("Job %d terminal commit outcome is uncertain", job_id)
                 try:
                     await _record_unknown_job_outcome(
                         db,
@@ -329,7 +330,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     )
                 except Exception:
                     await db.rollback()
-                    logger.exception("Could not reconcile terminal commit for job %d", job.id)
+                    logger.exception("Could not reconcile terminal commit for job %d", job_id)
         count += 1
 
     return count
