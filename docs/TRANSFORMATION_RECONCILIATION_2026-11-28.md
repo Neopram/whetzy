@@ -719,3 +719,25 @@ La inspección de todo el contenido de track30 corrige el alcance que describía
 El gate es deliberadamente conservador: retirar la URL no equivale a demostrar originalidad. Cada pieza afectada debe reescribirse desde conocimiento factual y fuentes primarias compatibles, con revisión de similitud y atribución antes de retirar el bloqueo. No se altera ni se oculta el contenido histórico.
 
 La prueba real del gate está pendiente porque GitHub Actions sigue sin ejecutar steps en los runs observados. No se afirma que el nuevo gate haya pasado. Track30 permanece NO-GO.
+
+
+## 37. Diagnóstico de GitHub Actions y snapshot — 2026-11-29
+
+Se consultó el payload REST completo de jobs para el run `46214752484`, asociado al commit `956f28bc477a35466547a562ffae63977f6ec800`:
+
+| Job | Conclusión | runner_id | steps |
+|---|---|---:|---:|
+| backend | failure | 0 | 0 |
+| frontend | failure | 0 | 0 |
+| e2e | failure | 0 | 0 |
+| android | failure | 0 | 0 |
+
+Los cuatro jobs terminan en aproximadamente cuatro segundos, sin runner asignado y sin pasos iniciados. Esto confirma que el workflow no llegó a ejecutar checkout, instalación ni pruebas. La evidencia disponible no identifica si la causa raíz es cuota, permisos/configuración de Actions o indisponibilidad de la plataforma; no se atribuye a un fallo del código ni se inventa una solución de configuración sin acceso a esos ajustes.
+
+No se repite el run en bucle: los reintentos anteriores reprodujeron el mismo patrón sin runner. Se requiere restaurar la asignación de runners o ejecutar la misma cadena en un entorno local/runner alternativo y adjuntar logs ligados al SHA exacto.
+
+Snapshot antes de este apunte:
+- HEAD: `13174cb9e324f5c5e1c2768149be62d2b5d9e26a`.
+- Comparación con master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`: 213 commits ahead, 0 behind, 167 paths.
+- No había run asociado a ese HEAD en la consulta realizada; el run 46214752484 corresponde al SHA anterior.
+- PR #489 sigue draft. No merge, deploy ni cambio en master/producción/WI.
