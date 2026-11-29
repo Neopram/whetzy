@@ -49,7 +49,7 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
   it('el catálogo se describe sin publicar contadores', () => {
     render(<EvidenceScreen />);
     expect(screen.getByText(/Es nuestra dimensión más débil/)).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/\\d+ rutas|\\d+ cursos/);
+    expect(document.body.textContent).not.toMatch(/\d+ rutas|\d+ cursos/);
   });
 
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {
