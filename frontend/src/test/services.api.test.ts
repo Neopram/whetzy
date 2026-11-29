@@ -268,6 +268,21 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
+  it('preserves caller cancellation instead of reporting a network failure', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const mockFetch = vi.fn((_url: string, init: RequestInit) =>
+      Promise.reject(init.signal?.reason ?? new DOMException('Aborted', 'AbortError')),
+    );
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { quiz } = await import('../services/api');
+    const pending = quiz.start('study', { signal: controller.signal });
+
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
   it('does not expire a session when the refresh endpoint times out', async () => {
     vi.useFakeTimers();
     setLoggedInCookie();
