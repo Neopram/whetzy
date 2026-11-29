@@ -960,3 +960,8 @@ Las pruebas siguen pendientes de ejecución.
 - Nuevos tests unitarios cubren composición por repasos vencidos, debilidad y mastery, además de asegurar que práctica normal no suma a la misión de repaso.
 
 **Límite deliberado:** en esta primera versión el motivo y el skill foco no se guardan como snapshot en `UserMission`, y la duración no se personaliza por presupuesto de tiempo. El siguiente incremento de Atlas necesitará persistir `focus_skill_id`, motivo y minutos estimados por usuario/fecha (migración y UI), con una explicación visible de “por qué esta misión”. No se presenta todavía como sistema completo de expediciones personalizadas.
+
+
+### Ajuste de precisión — misiones de repaso
+
+Se retiraron los umbrales de 3 y 5 repasos de los templates iniciales. La señal disponible cuenta skills con FSRS vencido, no la cantidad real de preguntas elegibles en la cola. Mientras no se calcule esa cola con el mismo alcance, exclusiones y gates del selector de quiz, se ofrece una misión de un repaso confirmado. Así no se promete una carga de trabajo que el motor no ha medido.
