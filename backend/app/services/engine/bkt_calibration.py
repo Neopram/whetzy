@@ -200,6 +200,9 @@ def fit_parameters(
 async def collect_practice_sequences(
     db: AsyncSession,
     skill_id: str,
+    *,
+    baseline_p_l0: float,
+    baseline_p_t: float,
 ) -> tuple[list[Sequence], str]:
     """Build only contiguous, first-attempt practice sequences from frozen events."""
     rows = (
@@ -305,6 +308,11 @@ async def collect_practice_sequences(
             )
             p_l0 = _probability(p_l0, "p_l0")
             p_t = _probability(p_t, "p_t")
+            if (
+                not math.isclose(p_l0, baseline_p_l0, rel_tol=1e-9, abs_tol=1e-9)
+                or not math.isclose(p_t, baseline_p_t, rel_tol=1e-9, abs_tol=1e-9)
+            ):
+                continue
             p_guess = params.get("p_g") if bkt.get("p_guess_override") is None else bkt.get("p_guess_override")
             p_guess = _probability(p_guess, "p_guess")
             p_slip = _probability(params.get("p_s"), "p_s")
@@ -410,7 +418,12 @@ async def calibrate_skill(
     if promote and row is not None and row.source == "calibrated":
         raise ValueError("skill already has calibrated parameters; replacement requires a separate reviewed workflow")
 
-    sequences, data_digest = await collect_practice_sequences(db, skill_id)
+    sequences, data_digest = await collect_practice_sequences(
+        db,
+        skill_id,
+        baseline_p_l0=baseline.p_l0,
+        baseline_p_t=baseline.p_t,
+    )
     result = fit_parameters(
         sequences,
         baseline_p_l0=baseline.p_l0,
