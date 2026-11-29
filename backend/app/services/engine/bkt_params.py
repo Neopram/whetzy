@@ -116,8 +116,8 @@ def slip_rate(guess: float, discrimination: float) -> float:
     """Return P(S) using the versioned 2PL mastery-margin correspondence."""
     if not _is_finite_parameter(guess) or not 0.0 <= float(guess) <= 1.0:
         raise ValueError("guess rate must be a finite probability")
-    if not _is_finite_parameter(discrimination) or float(discrimination) <= 0.0:
-        raise ValueError("discrimination must be finite and positive")
+    if not _is_finite_parameter(discrimination) or float(discrimination) < 0.0:
+        raise ValueError("discrimination must be finite and non-negative")
     a = max(0.1, float(discrimination))
     exponent = max(-20.0, min(20.0, a * MASTERY_MARGIN))
     sigmoid = 1.0 / (1.0 + math.exp(-exponent))
@@ -154,6 +154,11 @@ def derive_params(population: SkillPopulation) -> SkillParams:
         isinstance(population.n_questions, bool)
         or not isinstance(population.n_questions, int)
         or population.n_questions < 0
+        or not isinstance(population.skill_id, str)
+        or not population.skill_id
+        or isinstance(population.n_free_response, bool)
+        or not isinstance(population.n_free_response, int)
+        or not 0 <= population.n_free_response <= population.n_questions
         or not _is_finite_parameter(population.guess_sum)
         or not _is_finite_parameter(population.slip_sum)
         or population.guess_sum < 0.0
@@ -246,7 +251,7 @@ def _content_population_matches(
                 )
             )
             or not _is_finite_parameter(discrimination)
-            or float(discrimination) <= 0.0
+            or float(discrimination) < 0.0
         ):
             return False
         seen_ids.add(question_id)
@@ -464,7 +469,7 @@ async def collect_populations(
             not isinstance(question_type, str)
             or not question_type
             or not _is_finite_parameter(effective_discrimination)
-            or float(effective_discrimination) <= 0.0
+            or float(effective_discrimination) < 0.0
         ):
             raise ValueError(f"active practice question {question_id!r} has invalid BKT inputs")
         option_count = _options_count(options)
@@ -558,12 +563,16 @@ async def refresh_all_skill_params(db: AsyncSession) -> int:
         return 0
     skill_ids = sorted(populations)
     # Lock parents in a stable order before inspecting/inserting parameter rows.
-    await db.execute(
-        select(Skill.id)
-        .where(Skill.id.in_(skill_ids))
-        .order_by(Skill.id)
-        .with_for_update()
-    )
+    locked_skill_ids = (
+        await db.execute(
+            select(Skill.id)
+            .where(Skill.id.in_(skill_ids))
+            .order_by(Skill.id)
+            .with_for_update()
+        )
+    ).scalars().all()
+    if set(locked_skill_ids) != set(skill_ids):
+        raise ValueError("active practice content references a missing skill")
     existing = {
         row.skill_id: row
         for row in (
@@ -664,11 +673,15 @@ async def ensure_params(db: AsyncSession, model: BKTModel, skill_id: str) -> Ski
             p_dk_known=row.p_dk_known,
             p_dk_unknown=row.p_dk_unknown,
         )
-    model.set_params(
-        skill_id,
-        params,
-        metadata=_parameter_metadata(row) if row is not None else None,
-    )
+    # Do not cache a default for a skill with no active practice population.
+    # Content may be activated/imported later in this process; leaving it absent
+    # from the registry lets the next answer path derive the real prior then.
+    if row is not None:
+        model.set_params(
+            skill_id,
+            params,
+            metadata=_parameter_metadata(row),
+        )
     return params
 
 
