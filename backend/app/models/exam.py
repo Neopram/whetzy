@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from decimal import Decimal
 
 from sqlalchemy import (
     JSON,
@@ -11,9 +12,11 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
+    Numeric,
     String,
-    UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -137,7 +140,16 @@ class CertificationPurchase(Base):
 
     __tablename__ = "certification_purchases"
     __table_args__ = (
-        UniqueConstraint("user_id", "track_id", name="uq_certification_purchases_user_track"),
+        # Keep audit history for refunded purchases while allowing a new active
+        # purchase for the same learner/track. The DB enforces one active right.
+        Index(
+            "uq_certification_purchases_user_track_active",
+            "user_id",
+            "track_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+            sqlite_where=text("revoked_at IS NULL"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -147,7 +159,10 @@ class CertificationPurchase(Base):
     track_id: Mapped[str] = mapped_column(
         ForeignKey("tracks.id", ondelete="CASCADE"), nullable=False
     )
-    price_usd: Mapped[float] = mapped_column(Float, nullable=False)
+    # Monetary values use Decimal/Numeric to avoid binary floating-point drift.
+    price_usd: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    # NULL means the purchase is active; a timestamp preserves refund history.
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # "grant" (regalo del dueño o del admin) | el proveedor de pago cuando abra H.19
     source: Mapped[str] = mapped_column(String(20), nullable=False)
     external_ref: Mapped[str | None] = mapped_column(String(128), nullable=True)
