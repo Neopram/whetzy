@@ -548,3 +548,46 @@ describe('pre-cancelled and unresponsive body requests', () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });
+
+
+describe('login error body timeout propagation', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('preserves a timeout while parsing a non-success login body', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: RequestInfo | URL, init: RequestInit) => Promise.resolve({
+      ok: false,
+      status: 401,
+      json: () => new Promise<unknown>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    } as Response));
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { auth, isRequestTimeout } = await import('../services/api');
+    const pending = auth.login('user@example.com', 'password');
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await pending.then(
+      () => { throw new Error('Expected the login error body to time out'); },
+      (reason: unknown) => reason,
+    );
+
+    expect(isRequestTimeout(error)).toBe(true);
+    expect(error).toMatchObject({
+      status: 408,
+      detail: { code: 'request_timeout', outcome: 'unknown', timeout_ms: 30_000 },
+    });
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+});
