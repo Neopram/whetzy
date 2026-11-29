@@ -70,7 +70,7 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
 
     item_by_id: dict[str, IRTItem] = {}
     engine: PlacementEngine | None = None
-    state = None
+    state: PlacementState | None = None
     checks: list[dict[str, Any]] = []
 
     for index, event in enumerate(ordered, start=1):
@@ -104,6 +104,8 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
         correct = event.get("correct")
         if not isinstance(correct, bool):
             raise PlacementReplayError(f"step {index}: missing boolean outcome")
+        if engine is None or state is None:
+            raise PlacementReplayError("placement replay engine state was not initialized")
         engine.update_ability(state, item, correct)
         expected = event.get("expected")
         if not isinstance(expected, dict):
