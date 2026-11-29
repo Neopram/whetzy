@@ -1067,7 +1067,8 @@ export interface PlacementResult {
   track_id: string;
   ability_estimate: number;
   ability_se: number;
-  total_questions: number;
+  /** Null for Free users: the API deliberately hides the practice-bank size. */
+  total_questions: number | null;
   correct: number;
   accuracy: number;
   /** 0-1. Baja cuando el motor se quedo sin preguntas antes de estabilizar. */
