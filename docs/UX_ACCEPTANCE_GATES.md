@@ -63,7 +63,7 @@ Toda vista que espera datos debe contemplar:
 - **Success:** solo después de confirmación de servidor o evidencia local claramente identificada.
 - **Partial data:** explica qué parte está disponible y qué no, sin rellenar con cifras ficticias.
 
-La API común de la rama #489 implementa budgets de 30 s general, 45 s tutor y 60 s exportación, con timeout de body incluido y `outcome=unknown`; en Quiz el timeout no entra en la cola offline. Sus pruebas están escritas, no ejecutadas.
+La capa HTTP de la rama #489 usa 30 s general, 45 s tutor y 60 s exportación; el resto de rutas de producto tiene budgets dedicados: flags 8 s, Web Push 8/12 s, navegador Push 12 s (permiso 60 s), newsletter 12 s, telemetría 1,5 s y health status 5 s. El deadline cubre lectura JSON; `AbortError` por deadline no se absorbe como body vacío. Quiz no se encola offline ante timeout; Newsletter muestra resultado incierto; Push no quita el estado local si DELETE no confirma. Tests escritos, no ejecutados.
 
 ## 5. Responsive y dispositivos
 
