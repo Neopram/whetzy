@@ -720,7 +720,7 @@ Este apartado fija el contrato de diseño para cerrar §35. No implementa todav�
 
 ### 36.1 Cuatro dimensiones independientes
 
-Una única versión entera no debe representar cuatro clases de cambio distintas:
+Una única versión entera no debe representar cuatro clases de cambio distintas. Se añade una dimensión auxiliar de procedencia para fuentes, sin convertirla en un input del motor:
 
 | Dimensión | Incluye | No incluye |
 |---|---|---|
@@ -768,3 +768,19 @@ No asumir que una respuesta actualiza siempre todos los motores. Registrar por m
 8. Exportar y purgar una cuenta trata las nuevas referencias conforme a la matriz de retención; ninguna clave externa queda huérfana ni se borran registros compartidos sin política aprobada.
 
 **Estado:** contrato de diseño propuesto, no implementado. La corrección del prior BKT de esta oleada es independiente y ya filtra a preguntas activas de práctica. C0 sigue abierto hasta completar la implementación por fases y ejecutar pruebas reales.
+
+
+## 37. C0 — clasificador puro de revisiones y preview dimensional (2026-11-29)
+
+Se incorporó `backend/app/services/question_revisions.py` como contrato sombra, sin escrituras ni cambios de serving. Produce vistas canónicas y fingerprints SHA-256 deterministas para cuatro dimensiones operativas — presentación, grader, parámetros de modelo y elegibilidad/entrega — y una dimensión auxiliar de procedencia (`source`). Los hashes no dependen del orden de inserción de claves. El estado aprendido (`elo_rating`, `elo_updates`) queda excluido deliberadamente.
+
+**Reglas importantes del clasificador**
+- Enunciado, opciones, código y configuración interactiva forman parte de la entrada contextual del grader además de la presentación; una modificación de opciones puede cambiar qué respuesta es correcta aunque `correct_index` no cambie.
+- Las explicaciones afectan presentación, no el grader.
+- `skill_id`, dificultad editorial, discriminación, guessing y tiempo esperado afectan la dimensión de modelo.
+- `pool` y `is_active` se clasifican como elegibilidad. `is_active` no recibe default en la vista fuente: el loader actual no lo sincroniza desde JSON y la ausencia no puede interpretarse como activo.
+- `source` se registra como procedencia, no como input de scoring.
+
+Content Studio `/diff` devuelve ahora `revision_impact` por dimensión en modo solo lectura, junto al `bumps_version` legado. No modifica la semántica del contador actual, no escribe contenido/DB y no pretende que los snapshots estén persistidos. Se añadieron tests unitarios de estabilidad de hashes, aislamiento de dimensiones, entradas de grader, defaults del loader y exposición del impacto por API.
+
+**Límite deliberado:** todavía no hay una revisión inmutable en DB, no se captura la pregunta servida en la sesión, y `submit_answer()` sigue corrigiendo con la fila mutable actual. Tampoco se corrige aún el replay CAT/IRT de placement. El clasificador es la base verificable para la fase de lectura sombra; no cierra por sí solo el riesgo de sesiones activas. Tests escritos, no ejecutados en CI.
