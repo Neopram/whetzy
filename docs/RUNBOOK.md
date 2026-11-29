@@ -873,7 +873,7 @@ Los handlers se registran con timeout positivo. Valores actuales de la rama #489
 | Handler | Deadline | Resultado al agotarse |
 |---|---:|---|
 | Default | 900 s | failed / job_handler_timeout_outcome_unknown |
-| reactivation_check | 1.800 s | failed / job_handler_timeout_outcome_unknown |
+| reactivation_check | Deshabilitado en la cola | failed / job_type_disabled |
 | run_payouts | 120 s | failed / job_handler_timeout_outcome_unknown |
 
 Un timeout del propio scope del worker se distingue de un TimeoutError del proveedor. Los dos requieren reconciliación, pero conservan códigos/causas distintos. No reencolar automáticamente. Todo handler debe propagar CancelledError; si suprime cancelaciones, el worker no puede garantizar la detención inmediata. Ningún timeout revierte una operación externa ya aceptada.
