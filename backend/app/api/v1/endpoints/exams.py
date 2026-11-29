@@ -120,8 +120,9 @@ async def submit_mock_exam(
     certificate_public = None
     if attempt.kind == certification_service.KIND_CERTIFYING:
         report = certification_service.add_verdict(report, attempt)
-        certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
-        certificate_public = await _certificate_public(db, certificate) if certificate else None
+        if report.get("evidence_eligible", False):
+            certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+            certificate_public = await _certificate_public(db, certificate) if certificate else None
 
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)
@@ -409,7 +410,10 @@ async def submit_track_exam(
                     frozen=item,
                 )
 
-    certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+    certificate = (
+        await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+        if report.get("evidence_eligible", False) else None
+    )
     certificate_public = await _certificate_public(db, certificate) if certificate else None
 
     attempt.report = report
