@@ -91,3 +91,17 @@ Commits adicionales:
 - `c939dd21493b1d2a528e978cb7c13e430e36e997` — pruebas de body no-2xx y refresh bloqueado.
 
 Estas pruebas siguen siendo TESTS_WRITTEN, no TESTED. No hay runner local ni remoto acreditado en esta intervención.
+
+
+## Corte GitHub tras esta oleada
+
+Consulta del 2026-11-29:
+- PR #489: OPEN / DRAFT; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- HEAD antes de este último commit documental: `5b93c6434a4ad880ec405f8da395415ddee3d21e`.
+- Compare contra master: 1.130 commits ahead, 0 behind, 300 paths en el diff.
+- La API de PR devolvió `mergeable=true` en la consulta más reciente; otra lectura intermedia devolvió false. Es un metadato recalculable, no un gate de aceptación ni autorización.
+- No aparece un workflow run asociado a `5b93c6434a4ad880ec405f8da395415ddee3d21e` en la consulta de runs de PR.
+- El run anterior `46270465241`, para `32aec4556cf6d2cbffa9ab53849ca1514d399881`, tiene cuatro jobs failure sin steps; no demuestra ejecución ni fallo de tests.
+- El comentario automático de Cloudflare indicaba build de preview en progreso para el commit `5b93c64`; no se inició un despliegue de producción desde esta sesión.
+
+La PR #490 sigue separada, OPEN / DRAFT, en la rama documental `docs/horas-trabajo-2026-11-29`. No se fusiona ni se rebasea dentro de #489 sin reconciliación explícita.
