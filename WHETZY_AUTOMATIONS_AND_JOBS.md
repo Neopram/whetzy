@@ -142,3 +142,11 @@ Cambio en la rama:
 **No equivale a completar email en cola, exportación CSV o entrenamiento DKT online.** Esas capacidades siguen deshabilitadas hasta que exista contrato de datos, autorización, productor, idempotencia, límites y aceptación. No convertirlas en no-op ni devolver éxito simulado.
 
 Pendiente del worker: no existe aún lease/token con recuperación segura de filas `running` después de un crash del proceso, y no hay budgets/timeout por tipo de job ni política de retry persistente. No marcar resiliencia total. Diseñar la recuperación con estados `outcome_unknown`/idempotency antes de reencolar trabajos que puedan tener side effects. Tests escritos, no ejecutados.
+
+### Reconciliación de cola legacy — HEAD PR #489 (2026-11-29)
+
+`backend/app/services/job_worker.py` ya no contiene `NotImplementedError` para los handlers de ejemplo. `send_email`, `export_csv` y `dkt_retrain` no se registran como ejecutables; se clasifican en `_DISABLED_JOB_TYPES` y generan `DisabledJobTypeError`. `UnknownJobTypeError` cubre cualquier otro tipo sin handler. El worker existente registra esas filas como `failed`, con error explícito y timestamp terminal, sin marcarlas `done` ni reintentarlas.
+
+Los dos handlers registrados son `reactivation_check` y `run_payouts`. No hay productor interno de filas Job. Se añadieron cuatro casos de test (tres tipos legacy parametrizados, uno desconocido y verificación previa de disabled); tests escritos, no ejecutados.
+
+Sigue abierta la recuperación de filas `running` después de crash, timeouts por tipo, idempotencia/reconciliación de side effects y dead-letter. No confundir la desactivación segura de tipos sin contrato con implementación de email/CSV/DKT en cola.
