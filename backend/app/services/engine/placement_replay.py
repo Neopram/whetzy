@@ -409,6 +409,23 @@ def replay_placement_sitting(events: list[dict[str, Any]]) -> dict[str, Any]:
         if selection.get("administered_ids") != sorted(prior_ids):
             raise PlacementReplayError(f"step {index}: CAT administered history does not match sitting")
 
+        expected_module_usage: dict[str, int] = {}
+        for prior in ordered[: index - 1]:
+            prior_selection = prior["selection"]
+            prior_posterior = prior["posterior"]
+            prior_item_id = prior_posterior["item"]["item_id"]
+            prior_pool = prior_selection["available"]
+            prior_item = next(
+                (row for row in prior_pool if row.get("item_id") == prior_item_id),
+                None,
+            )
+            if not isinstance(prior_item, dict) or not isinstance(prior_item.get("module_id"), str):
+                raise PlacementReplayError("prior CAT evidence cannot reconstruct module usage")
+            module_id = prior_item["module_id"]
+            expected_module_usage[module_id] = expected_module_usage.get(module_id, 0) + 1
+        if selection.get("module_usage") != dict(sorted(expected_module_usage.items())):
+            raise PlacementReplayError(f"step {index}: CAT module usage differs from administered history")
+
         frontier_expected = []
         for prior in ordered[: min(index - 1, 15)]:
             prior_selection = prior.get("selection")
