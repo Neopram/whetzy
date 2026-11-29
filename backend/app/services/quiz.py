@@ -91,6 +91,31 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+async def _assistance_context_at(
+    db: AsyncSession,
+    user_id: uuid.UUID,
+    question_id: str,
+    received_at: datetime,
+) -> dict[str, bool]:
+    """Return only assistance delivered no later than server receipt of the answer."""
+    kinds = set(
+        (
+            await db.scalars(
+                select(LearningAssistanceEvent.kind).where(
+                    LearningAssistanceEvent.user_id == user_id,
+                    LearningAssistanceEvent.question_id == question_id,
+                    LearningAssistanceEvent.created_at <= received_at,
+                )
+            )
+        ).all()
+    )
+    return {
+        "hints_used": "hint" in kinds,
+        "tutor_used": "tutor" in kinds,
+        "solution_seen": "solution" in kinds,
+    }
+
+
 def _ensure_aware(dt: datetime | None) -> datetime | None:
     """Normalize a datetime read back from the DB to tz-aware UTC.
 
@@ -1058,28 +1083,16 @@ async def submit_answer(
     engine_transition: dict[str, Any] = {}
     assistance_context = None
     if session.assistance_audit_version == 1:
-        assistance_kinds = set(
-            (
-                await db.scalars(
-                    select(LearningAssistanceEvent.kind).where(
-                        LearningAssistanceEvent.user_id == user.id,
-                        LearningAssistanceEvent.question_id == question.id,
-                        LearningAssistanceEvent.created_at <= answer_received_at,
-                    )
-                )
-            ).all()
-        )
         # Query all prior deliveries for this learner/item, not only this
         # session: a tutor explanation requested before opening practice still
-        # contaminates the later answer. This is deliberately conservative.
+        # contaminates the later answer. The cutoff is the answer request's
+        # server-receipt time, not the later engine-processing timestamp.
         # QuestionPublic omits answer keys and explanations and there are no
         # learner hint/solution delivery routes. Any future surface must emit
         # a server event before this audit version can be considered complete.
-        assistance_context = {
-            "hints_used": "hint" in assistance_kinds,
-            "tutor_used": "tutor" in assistance_kinds,
-            "solution_seen": "solution" in assistance_kinds,
-        }
+        assistance_context = await _assistance_context_at(
+            db, user.id, question.id, answer_received_at
+        )
     grade, expected_p = _apply_engines(
         state, question_for_engine, correct, req.response_time_ms, evidence["expected_time_ms"], now,
         source="practice", declared_unknown=declared_unknown,
