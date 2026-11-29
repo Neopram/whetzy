@@ -31,7 +31,7 @@ from starlette.responses import Response
 
 _request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 _user_id_var: ContextVar[str] = ContextVar("user_id", default="-")
-_REQUEST_ID_PATTERN = re.compile(r"[A-Za-z0-9._:-]{1,64}\\Z")
+_REQUEST_ID_PATTERN = re.compile(r"[A-Za-z0-9._:-]{1,64}")
 
 
 def _validated_request_id(value: str | None) -> str:
