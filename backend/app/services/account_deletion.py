@@ -252,6 +252,7 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
             reason=None,
             data=None,
             ip=None,
+            request_id=None,
         )
     )
     await db.execute(delete(LoginAttempt).where(LoginAttempt.email == user.email))
