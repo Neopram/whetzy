@@ -130,6 +130,47 @@ def check_urls(entries: list[dict]) -> list[str]:
     return errors
 
 
+def check_track30_blocked_sources() -> list[str]:
+    """Fail the release gate while track30 still cites CC BY-SA Wikipedia material.
+
+    This is a temporary, explicit content-promotion blocker: a citation alone
+    does not establish that the surrounding lesson/question is an independent
+    work or that ShareAlike obligations have been satisfied. Replace affected
+    content with independently authored material grounded in compatible
+    primary sources, then this check will pass without weakening the policy.
+    """
+    errors: list[str] = []
+    candidates = list((ROOT / "content" / "lessons" / "track30").rglob("*.json"))
+    candidates.extend(
+        path for path in (ROOT / "content" / "questions").rglob("*.json")
+        if any("track30" in part.lower() for part in path.parts)
+    )
+    for path in sorted(set(candidates)):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path.relative_to(ROOT)}: cannot inspect blocked-source gate: {exc}")
+            continue
+        if isinstance(payload, list):
+            rows = payload
+        elif isinstance(payload, dict) and isinstance(payload.get("questions"), list):
+            rows = payload["questions"]
+        elif isinstance(payload, dict) and isinstance(payload.get("lessons"), list):
+            rows = payload["lessons"]
+        else:
+            rows = [payload] if isinstance(payload, dict) else []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            source = str(row.get("source") or "")
+            if "wikipedia.org" in source.lower() or "cc by-sa" in source.lower():
+                errors.append(
+                    f"{path.relative_to(ROOT)} [{row.get('id', '<no id>')}]: "
+                    "track30 CC BY-SA source requires independent rewrite/legal review"
+                )
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-urls", action="store_true",
@@ -166,6 +207,15 @@ def main() -> int:
         all_errors.extend(ver_errors)
     else:
         print("OK   [verificar] no 'verificar' marks in §2.2 table")
+
+    blocked_source_errors = check_track30_blocked_sources()
+    if blocked_source_errors:
+        print("FAIL [blocked content sources]")
+        for e in blocked_source_errors:
+            print(f"  {e}")
+        all_errors.extend(blocked_source_errors)
+    else:
+        print("OK   [blocked content sources] no blocked CC BY-SA material in track30")
 
     return 0 if not all_errors else 1
 
