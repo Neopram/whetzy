@@ -21,6 +21,7 @@ HANDLED_MISSION_TYPES = {
     "correct_answers",
     "xp_earned",
     "perfect_combo",
+    "reviews_completed",
 }
 
 
