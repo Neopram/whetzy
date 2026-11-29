@@ -400,6 +400,7 @@ async def process_monthly_payouts(db: AsyncSession, now: datetime | None = None)
             select(InstructorPayout)
             .where(InstructorPayout.status == "pending", InstructorPayout.earnings_cents > 0)
             .order_by(InstructorPayout.instructor_id)
+            .with_for_update(skip_locked=True)
         )
     ).scalars().all()
     valid = [p for p in pending if p.earnings_cents >= PAYOUT_MIN_CENTS]
