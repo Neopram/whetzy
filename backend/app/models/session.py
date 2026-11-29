@@ -1,5 +1,11 @@
-"""Study sessions and individual question responses (the raw event log
-that all adaptive models — BKT, Elo, FSRS — are recalibrated from)."""
+"""Study sessions and individual question responses.
+
+Responses are an event log used by adaptive models and offline analysis. They
+are not, by themselves, a fully reproducible calibration dataset: response
+time is currently client-reported, and tutor/hint/solution assistance is not
+snapshotted on the response row. See the Cognitive Engine architecture for
+the evidence and provenance gaps.
+"""
 
 from __future__ import annotations
 
@@ -75,6 +81,8 @@ class Response(Base):
     )
     correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     grade: Mapped[int] = mapped_column(Integer, nullable=False)  # FSRS grade 1-4
+    # Client-reported duration from the quiz request; not independently timed
+    # or integrity-verified by the server. Do not treat as trusted telemetry.
     response_time_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
