@@ -6,7 +6,7 @@
 
 - Motor: PostgreSQL; ORM SQLAlchemy 2.0 async. Los modelos se importan en `backend/app/models/__init__.py`.
 - **Corte histórico de este documento:** 76 migraciones lineales hasta `20261101_llm_calls` (comprobado sobre `7b145b8f`). Ese recuento no describe la rama de trabajo actual.
-- **Rama #489 (actualización 2026-11-29):** inventario documental de 91 archivos de migración. La cadena reciente llega a `20261130_admin_action_log_context`, después de `20261130_learning_assistance_events`. La expectativa de head en el test está reconciliada; no se ha ejecutado. `alembic heads`, upgrade/downgrade/re-upgrade, `alembic_version` de PostgreSQL y estado desplegado siguen sin validarse.
+- **Rama #489 (actualización 2026-11-29):** inventario documental de 92 revisiones. La cadena reciente llega a `20261130_job_claim_token`, después de `20261130_admin_action_log_context`; añade `jobs.claim_token UUID NULL` para ownership de claims. El test estático del grafo espera esta punta; no se ha ejecutado. `alembic heads`, upgrade/downgrade/re-upgrade, `alembic_version` de PostgreSQL y estado desplegado siguen sin validarse.
 - Regla del proyecto: nunca `create_all` en producción; toda migración con `alembic revision`. `init_db()` solo en `development` (`backend/app/main.py:41-42`).
 - Credenciales de la base local de desarrollo: ver `CLAUDE.md` (no se repiten aquí).
 - Ramas con migraciones pendientes de integrar (todas **sin ejecutar en producción**):
@@ -283,6 +283,7 @@ erDiagram
 | 89 | `20261130_bkt_parameter_provenance` | Versionado y procedencia verificable de parámetros BKT. |
 | 90 | `20261130_learning_assistance_events` | Evidencia server-confirmed de tutor/hint/solution y cobertura de sesión. |
 | 91 | `20261130_admin_action_log_context` | admin_action_log.result y request_id, con minimización y downgrade protector. |
+| 92 | `20261130_job_claim_token` | jobs.claim_token UUID nullable; ownership por worker y downgrade bloqueado con tokens presentes. |
 
 ## 5. Hallazgos de base de datos
 
