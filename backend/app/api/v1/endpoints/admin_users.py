@@ -132,7 +132,12 @@ async def user_detail(
     ) or 0
     purchases = (
         await db.execute(
-            select(CertificationPurchase.track_id, CertificationPurchase.source, CertificationPurchase.created_at)
+            select(
+                CertificationPurchase.track_id,
+                CertificationPurchase.source,
+                CertificationPurchase.created_at,
+                CertificationPurchase.revoked_at,
+            )
             .where(CertificationPurchase.user_id == u.id)
             .order_by(CertificationPurchase.created_at.desc())
         )
@@ -180,7 +185,13 @@ async def user_detail(
             "granted_tier": u.granted_tier,
             "granted_tier_expires_at": u.granted_tier_expires_at,
             "certification_purchases": [
-                {"track_id": p.track_id, "source": p.source, "created_at": p.created_at} for p in purchases
+                {
+                    "track_id": p.track_id,
+                    "source": p.source,
+                    "created_at": p.created_at,
+                    "revoked_at": p.revoked_at,
+                }
+                for p in purchases
             ],
         },
         "progress": {
