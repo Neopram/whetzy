@@ -377,3 +377,6 @@ The current CI run `46253263996` on HEAD `c546afde` had all four jobs at `runner
 Placement delivery snapshots now include placement.selection: the sorted frozen band-filtered candidate pool, each candidate's band/module and IRT parameters, the requested band, policy, module usage, Fisher scores, selected item, and (for the stratified phase) a cryptographically generated 128-bit seed plus selected index. sha256-rejection-v1 derives an unbiased deterministic index without depending on Python's global RNG or interpreter implementation. verify_cat_selection() validates the recorded decision against the frozen pool and seed.
 
 This proves internal consistency with the recorded pool, not that the live eligibility query was exhaustive at delivery time. Regression tests cover stratified replay, seed/index tampering, and adaptive Fisher selection; they are written but not executed because GitHub Actions has no assigned runners. Test-out ledgers are included through the generic mock_exam_attempts export classification and removed when the owned attempt row is purged; export and deletion regression fixtures now carry non-empty ledger data.
+
+
+Latest CAT code CI evidence: run 46253953205 on SHA f5c716f. All four jobs ended with runner_id=0 and empty steps; no code or tests ran. CAT replay and export/purge regression tests remain unexecuted.
