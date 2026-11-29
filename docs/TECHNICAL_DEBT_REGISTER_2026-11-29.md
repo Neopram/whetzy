@@ -288,15 +288,20 @@ Fuentes técnicas de referencia:
 **Estado:** IMPLEMENTED_UNVERIFIED. Tests y migración no ejecutados; Actions no ha asignado runner. No activar los rails financieros por este cambio ni asumir que resuelve reconciliación de cargos/cancelaciones.
 
  
-## 46. DEBT-PAY-04 — eventos billing en manual_review sin bandeja Owner
+## 46. DEBT-PAY-04 — conflictos de billing revisables, sin reconciliación externa ni alertas
 
-El ledger de eventos de Stripe/RevenueCat conserva ahora status=manual_review cuando un evento llega desde otro proveedor mientras el usuario mantiene un plan vigente por un rail distinto. La protección evita que un webhook cambie el entitlement activo, pero no resuelve el cargo externo que pudiera haber ocurrido antes de que llegue la notificación.
+El ledger de eventos de Stripe/RevenueCat conserva ahora `status=manual_review` cuando un evento llega desde otro proveedor mientras el usuario mantiene un plan vigente por un rail distinto. La protección evita que un webhook cambie el entitlement activo, pero no resuelve el cargo externo que pudiera haber ocurrido antes de que llegue la notificación.
 
-Estado actual:
-- El evento queda persistido con identificador externo y contexto mínimo en billing_provider_events.
-- Se emite un log ERROR con proveedor, tipo, user_id y event_id; no se guarda payload ni datos de tarjeta.
-- No existe todavía bandeja Admin/Owner, alarma duradera, asignación, resolución ni acción de reconciliación. El log puede pasar inadvertido y no debe considerarse un proceso manual operativo ya implantado.
+**Implementado en la rama:**
+- `GET /admin/billing/provider-events?event_status=manual_review` ofrece una bandeja paginada al Owner.
+- `POST /admin/billing/provider-events/{provider_event_id}/review` exige Owner + 2FA, motivo obligatorio y deja actor/motivo/contexto mínimo en `admin_action_log`.
+- El Command Center muestra la bandeja dentro de Ingresos en ES/EN. “Revisado” significa que una persona inspeccionó el evento; no significa que el cargo se haya conciliado, reembolsado o cancelado.
+- Tests añadidos para Owner+2FA, Owner sin 2FA, no Owner, doble revisión, log de auditoría y recorrido E2E; ejecución todavía pendiente.
 
-**Prioridad:** P0 antes de habilitar simultáneamente más de un rail de cobro. Añadir bandeja Owner autenticada, paginación/orden, mínimo privilegio, redacción de identificadores y audit log; estados manual_review → reviewed con actor/fecha/motivo allowlisted; el acto externo (reembolso/cancelación) debe permanecer fuera del endpoint de revisión y exigir su propia autorización/idempotencia. Crear alertas con deduplicación y SLA. No crear un botón que ejecute movimientos financieros sin el flujo específico de aprobación.
+**Sigue pendiente — P0 antes de habilitar simultáneamente varios rails:**
+- No hay alarma duradera, notificación, asignación, SLA ni exportable de excepciones. El Owner debe consultar la bandeja.
+- No hay reconciliación real con Stripe/RevenueCat/Paddle ni botón financiero. Las acciones externas permanecen fuera del sistema y requieren autorización/idempotencia propias.
+- El estado `reviewed` no permite registrar todavía el resultado externo ni verificarlo automáticamente. Diseñar resolución separada, con actor/fecha/motivo allowlisted y evidencia externa mínima.
+- Crear alertas con deduplicación, escalado y SLA antes de considerarlo operativamente atendido.
 
-**Estado:** OPEN. No se han ejecutado reembolsos, cancelaciones ni operaciones externas.
+**Estado:** PARTIALLY_IMPLEMENTED / OPEN. No se han ejecutado reembolsos, cancelaciones ni operaciones externas.

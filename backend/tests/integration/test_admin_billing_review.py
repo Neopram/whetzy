@@ -65,6 +65,29 @@ async def test_owner_can_list_and_mark_manual_review_event(client, owner2fa, use
 
 
 @pytest.mark.asyncio
+async def test_owner_without_two_factor_cannot_read_or_review_billing_events(
+    client, owner, db_session
+):
+    event = _event(owner.id)
+    db_session.add(event)
+    await db_session.commit()
+    headers = {"Authorization": f"Bearer {owner.token}"}
+
+    listed = await client.get("/api/v1/admin/billing/provider-events", headers=headers)
+    reviewed = await client.post(
+        f"/api/v1/admin/billing/provider-events/{event.id}/review",
+        json={"reason": "intento sin segundo factor"},
+        headers=headers,
+    )
+    assert listed.status_code == 403
+    assert listed.json()["detail"] == "2fa_required"
+    assert reviewed.status_code == 403
+    assert reviewed.json()["detail"] == "2fa_required"
+    await db_session.refresh(event)
+    assert event.status == "manual_review"
+
+
+@pytest.mark.asyncio
 async def test_non_owner_cannot_read_or_review_billing_events(client, user, db_session):
     event = _event(user.id)
     db_session.add(event)
