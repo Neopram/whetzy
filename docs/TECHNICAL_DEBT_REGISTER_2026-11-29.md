@@ -177,3 +177,8 @@ Revisión directa de `backend/app/services/job_worker.py` y del arranque en `bac
 - Auditoría estática de los archivos anteriores; no se ejecutó pytest, PostgreSQL, CI ni pruebas de recuperación en runtime.
 - No se modificaron workers, handlers, productores, wallets, pagos ni integraciones externas.
 - No se declara resuelto DEBT-PRIV-01 ni DEBT-OPS-01. No se cambia el estado NO-GO de Track30.
+
+#### Precisión adicional: `run_payouts` no es un handler deshabilitado
+
+La relectura de `job_worker.py` y `periodic.py` confirma una excepción importante que debe quedar explícita: `run_payouts` sí está registrado (timeout 120 s) y llama a `process_monthly_payouts`. Ese servicio, únicamente en día UTC 15, cambia filas `InstructorPayout` de `pending` a `processing` cuando alcanzan el mínimo de 50 EUR; no transfiere fondos ni invoca un proveedor de pagos. La misma función también se ejecuta desde `periodic_jobs_loop`; el filtro por `status == pending` y el bloqueo `FOR UPDATE SKIP LOCKED` evitan que la segunda ejecución procese las mismas filas. Esto es una mutación interna de preparación/liquidación, no una transferencia bancaria. Debe mantenerse así: el pago real sigue siendo una acción manual del Owner. El worker no debe describirse como totalmente inactivo ni como un motor de pagos automatizado.
+
