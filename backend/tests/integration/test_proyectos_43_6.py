@@ -1,14 +1,10 @@
-"""43.6 (ADR-65 D8): el progreso de un proyecto vive en el servidor y se valida.
+"""Project progress is server-authoritative.
 
-Antes: `submit-step` se creía `passed` y cualquier `step_number`; con
-`{"step_number": <último>, "passed": true}` el proyecto quedaba completado sin
-ejecutar nada, y la pantalla guardaba el progreso solo en memoria.
-
-Decisión del dueño (2026-10-17): los pasos SQL se ejecutan en el servidor en
-SQLite en memoria (sin red, sin ficheros, con tiempo) y el `passed` del cliente
-se ignora; Python y JS siguen en el navegador, el servidor impone el orden y
-guarda el código, y esas finalizaciones no cuentan como verificadas (no salen
-en el perfil público) hasta que haya sandbox.
+SQL steps execute in the server-side SQLite sandbox. Python/JS may run in the
+browser, but their client-supplied `passed` flag is untrusted: the server saves
+the submitted code and refuses to advance the current step until a trusted
+verifier exists. This prevents a forged client flag from creating false
+completion evidence while preserving the learner's work.
 """
 
 from __future__ import annotations
@@ -63,6 +59,11 @@ async def sql_project(db_session):
 @pytest.fixture
 async def py_project(db_session):
     return await _project(db_session, "py-hola", "python", ["assert hola() == 'hola'"] * 2)
+
+
+@pytest.fixture
+async def js_project(db_session):
+    return await _project(db_session, "js-hola", "js", ["if (hola() !== 'hola') throw new Error('bad')"] * 2)
 
 
 async def _submit(client, headers, slug, n, code, passed):
@@ -179,19 +180,40 @@ async def test_python_passed_true_con_el_codigo_de_partida_no_avanza(
     assert r.json()["current_step"] == 1
 
 
-async def test_python_completado_no_es_verificado(
-    client, auth_headers, user, db_session, py_project
+@pytest.mark.parametrize("client_passed", [True, False])
+async def test_python_client_passed_is_ignored_and_code_is_saved(
+    client, auth_headers, user, db_session, py_project, client_passed
 ):
     code = "def hola():\n    return 'hola'\n"
     await client.post(f"{BASE}/py-hola/start", headers=auth_headers)
-    await _submit(client, auth_headers, "py-hola", 1, code, True)
-    r = await _submit(client, auth_headers, "py-hola", 2, code, True)
-    assert r.json()["completed"] is True and r.json()["verified"] is False
+    r = await _submit(client, auth_headers, "py-hola", 1, code, client_passed)
+    body = r.json()
+
+    assert body["step_passed"] is False
+    assert body["error"] == "server_verification_unavailable"
+    assert body["current_step"] == 1
+    assert body["completed"] is False
+    assert body["verified"] is False
+    assert body["step_code"] == {"1": code}
 
     sub = await db_session.scalar(
         select(ProjectSubmission).where(ProjectSubmission.user_id == user.id)
     )
-    assert sub is not None and sub.completed and not sub.verified
+    assert sub is not None and not sub.completed and sub.current_step == 1
+    assert sub.step_code == {"1": code}
+
+
+async def test_javascript_client_passed_is_ignored(client, auth_headers, js_project):
+    code = "function hola() { return 'hola'; }"
+    await client.post(f"{BASE}/js-hola/start", headers=auth_headers)
+    r = await _submit(client, auth_headers, "js-hola", 1, code, True)
+
+    assert r.status_code == 200
+    assert r.json()["step_passed"] is False
+    assert r.json()["error"] == "server_verification_unavailable"
+    assert r.json()["current_step"] == 1
+    assert r.json()["completed"] is False
+    assert r.json()["step_code"] == {"1": code}
 
 
 async def test_codigo_demasiado_largo_es_422(client, auth_headers, sql_project):
