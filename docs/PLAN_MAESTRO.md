@@ -571,3 +571,8 @@ Ya está en la oleada C. El dueño la aprobó el 2026-10-04.
 - **GitHub Actions no tiene runner** (H.13). Un rojo con `runner_id: 0` no es culpa del PR: se comenta
   una vez y no se relanza.
 - **Los ficheros compartidos se proponen en el PR** («Delta del ledger» / «Fuera de alcance»), no en el #89.
+
+
+## Anexo estratégico — catálogo integral de capacidades
+
+La auditoría de alcance para D01–D15 se mantiene en `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Este catálogo complementa el plan maestro; no sustituye las decisiones del Owner, el ledger ni los planes específicos. Cada capacidad se debe auditar antes de declararse gap, y se debe implementar solo dentro de una oleada y fila existentes cuando sea posible.
