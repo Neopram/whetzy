@@ -133,6 +133,8 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
             {"step": index, "check": "response_count", "passed": count_ok},
         ])
 
+    if state is None:
+        raise PlacementReplayError("placement replay did not reconstruct any posterior state")
     passed = all(check["passed"] for check in checks)
     return {
         "replay_status": "verified" if passed else "mismatch",
