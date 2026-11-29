@@ -216,3 +216,8 @@ La implementación más reciente de la rama #489 ya no debe describirse como car
 - `run_payouts` ya no simula el día 15: usa la fecha UTC real. Los registros de payout se seleccionan con `FOR UPDATE SKIP LOCKED` y pasan de `pending` a `processing` una sola vez bajo locks concurrentes.
 - Este handler no transfiere dinero. La ejecución material del pago sigue bajo revisión y acción del owner.
 - Pruebas añadidas para estas tres invariantes; pendientes de runner funcional.
+
+
+### Deadlines de ejecución por handler — 2026-11-29
+
+El registro de handlers admite límites de tiempo explícitos. Defaults de la rama #489: 900 s general, 1.800 s reactivation_check, 120 s run_payouts. El agotamiento del deadline deja el job en failed con job_handler_timeout_outcome_unknown; no hay retry automático. Un timeout de proveedor se conserva separado del timeout del worker. Todo handler debe propagar cancelación cooperativa y documentar cómo reconciliar efectos externos parciales.
