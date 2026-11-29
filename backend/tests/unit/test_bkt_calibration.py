@@ -113,6 +113,10 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
                 "snapshot_version": 1,
                 "source": "practice",
                 "declared_unknown": False,
+                "calibration_eligible": True,
+                "assistance_context": {
+                    "hints_used": False, "tutor_used": False, "solution_seen": False,
+                },
                 "outcome": {"correct": correct, "response_time_ms": 1000},
                 "question": {"id": content_seed["question_id"], "skill_id": content_seed["skill_id"]},
                 "bkt": {
