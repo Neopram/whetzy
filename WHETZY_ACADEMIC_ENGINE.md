@@ -412,3 +412,6 @@ The production writers that do not create a Response row are now explicitly cove
 Calibration is fail-closed. A practice event is eligible only when server-owned assistance_context explicitly records hints_used=false, tutor_used=false and solution_seen=false, and the frozen BKT parameter metadata is versioned with a valid provenance digest. The standard answer endpoint currently supplies no assistance context, so those events are excluded. Do not promote production parameters until the assistance telemetry is wired from server-side records.
 
 Static source audit found 89 Alembic revisions forming one chain ending at 20261130_bkt_parameter_provenance. Automated AST graph and Alembic ScriptDirectory-head assertions were added. They have not run; PostgreSQL migration execution and deployed alembic_version remain unverified.
+
+
+**Replay ejecutable desde datos persistidos:** `app.services.placement_audit.replay_placement_session(db, session_id)` y CLI `cd backend && python ../scripts/replay_placement_session.py --session-id <UUID>`. Verifica respuestas, snapshots, ordinals, CAT, EAP, conteos de módulo y selección pendiente. `verified` significa sesión cerrada; `partial_verified` significa que el prefijo respondido y la pregunta pendiente se validaron; `unreplayable` identifica snapshots legacy ausentes. No realiza escrituras ni reparación automática.
