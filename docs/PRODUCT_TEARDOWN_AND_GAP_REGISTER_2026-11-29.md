@@ -1023,3 +1023,19 @@ La UI inicia el reloj de pregunta con `Date.now()` en `QuizScreen.tsx` y `api.ts
 ### Corrección acotada de BKT — 2026-11-29
 
 Se implementó en rama una mejora compatible: `BKTModel.predict_correct(state, p_guess=None)` ahora permite el override por ítem y valida su rango; `offline_eval.bkt_prediction` acepta `SkillParams` y `p_guess` explícitos. Se añadieron tests unitarios. El evaluador histórico de DB sigue etiquetado como aproximado y no se cambió para no inventar snapshots inexistentes. No hay migración ni cambio de producción. **Validación pendiente:** CI sin steps y tests no ejecutados.
+
+
+## Addendum — reconciliación de gaps y evidencia (2026-11-29)
+
+La orden ampliada de producto se divide en criterios e invariantes existentes, sin reemplazar el roadmap. PRODUCT_INVARIANTS.md mapea reglas a código y aceptación; UX_ACCEPTANCE_GATES.md convierte journeys, responsive, WCAG 2.2 AA y rendimiento en criterios comprobables; TECHNICAL_DEBT_REGISTER_2026-11-29.md enumera brechas con severidad/owner/dependencia y aceptación.
+
+Gaps que siguen abiertos o no verificados:
+- CI no ha ejecutado steps en los últimos runs observados; la causa raíz externa todavía no está demostrada.
+- PostgreSQL fresh/upgrade/downgrade/re-upgrade para la cadena de 91 revisiones pendiente.
+- BKT productivo requiere muestra real elegible y promoción controlada; los datos sintéticos no son resultados de alumnos.
+- CAT replay es coherente con pool congelado, pero no demuestra exhaustividad de la consulta viva.
+- Export/purge/retención y auditoría admin requieren ejecutar pruebas y cerrar plazo legal del evento mínimo.
+- El nuevo timeout del cliente tiene tests escritos/no ejecutados; no demuestra límites server-side de DB/job/provider.
+- La conformidad WCAG completa, rendimiento actual y UX research real no están acreditados; H.9/H.10 siguen como dependencias cuando aplique.
+
+No crear un gap nuevo si existe una fila equivalente en el ledger; registrar solo brechas no cubiertas tras cotejo de código, tests y PR.
