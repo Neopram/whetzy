@@ -270,7 +270,7 @@ The shared MockExamAttempt boundary now has nullable JSON question_snapshots, cr
 - The exact QuestionPublic payload returned to the learner.
 - Private grader inputs (correct index/accepted answers, interactive target, explanations).
 - Frozen evidence inputs (skill/domain mapping, expected time, item Elo prior/update count, discrimination, guessing, difficulty tier, content version and source).
-- Frozen skill/domain labels and domain weights, plus certification provider and blueprint version.
+- Frozen skill/domain labels and domain weights (including zero-draw domains), plus certification provider and blueprint version.
 
 All four entry paths converge on this capture: certification mock and paid certifying exam through mock_exam.start_attempt(); track final and test-out through track_exam._persist_attempt(). The two start serializers now serve the saved public payload, not a second query of mutable Question rows.
 
@@ -278,7 +278,7 @@ Both scoring services use the frozen grader and taxonomy when the snapshot versi
 
 ### Legacy and API contract
 
-An attempt without a supported snapshot is not silently backfilled. Its report is marked snapshot_status=legacy_unverifiable and evidence_eligible=false; old track test-outs do not generate new mastery evidence from reconstructed live rows. Report schema defaults preserve readability of already-persisted historical reports. New attempts report frozen_v1 and evidence_eligible=true.
+An attempt without a supported snapshot is not silently backfilled. Its report is marked snapshot_status=legacy_unverifiable and evidence_eligible=false; old track test-outs do not generate new mastery evidence from reconstructed live rows. Report schema defaults preserve readability of already-persisted historical reports. New attempts report frozen_v1 and evidence_eligible=true. Legacy unverifiable certification/track-final attempts cannot mint certificates; legacy test-outs cannot create mastery evidence.
 
 ### Migration, export and deletion
 
