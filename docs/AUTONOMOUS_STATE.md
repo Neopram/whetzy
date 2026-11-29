@@ -694,3 +694,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 - Tests añadidos para fetch colgado, body colgado y refresh que se agota; escritos, no ejecutados.
 - Los nuevos documentos de gobierno/UX/invariantes/deuda son referencias de aceptación; el ledger y los ADR siguen siendo las fuentes de estado y decisión.
 - No se cambia el recuento DONE de ninguna serie. La serie 55 sigue 0/17 DONE; un cambio implementado con pruebas pendientes sigue PARCIAL/abierto.
+
+### Cola jobs: tipos legacy fail-closed — 2026-11-29
+
+La auditoría de productores confirma que no hay código de la aplicación que cree filas `Job`. Se retiran `send_email`, `export_csv` y `dkt_retrain` del registry activo porque no existe productor/contrato aprobado para la cola. Email sigue por los servicios directos; CSV no tiene contrato aprobado; DKT permanece offline-only. La compatibilidad de nombres se mantiene, pero la ejecución falla explícitamente con `DisabledJobTypeError` / `job_type_disabled`; tipos no registrados fallan con `unknown_job_type`.
+
+Tests añadidos en `backend/tests/test_background.py`: las tres filas legacy y un tipo desconocido deben terminar en `failed`, con `completed_at`, error explícito y sin `result`. Están escritos, no ejecutados.
+
+Esto no cierra el gate de resiliencia: faltan lease/recuperación para filas que quedan `running` tras caída de proceso, timeout por job, política de idempotencia/reconciliación y dead-letter. No reintentar filas con efectos externos sin conocer su resultado.
