@@ -77,3 +77,35 @@ Alcance corregido por el dueño: **solo análisis y documentación**; no se cons
 ## Handoff update — 2026-11-29
 
 Before continuing implementation, read `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` with the transformation plan, gap register, WCE architecture, `AUTONOMOUS_STATE.md` and `DECISIONS.md`. The catalog adds D01–D15 as audit domains, not as confirmed missing features. Reconcile each domain with actual modules and existing ledger rows before creating IDs, migrations or services. Preserve branch/PR workflow; no merge or deploy before executable CI and release gates.
+
+
+## 8. Continuidad vigente — corte 2026-11-29 (supersede notas del 2 de noviembre)
+
+### Estado exacto de GitHub
+- Repositorio: `Neopram/whetzy`; PR #489; rama `feat/whetzy-clean-transform-2026-11-28`.
+- HEAD: `834e00e6e681235d75710384e545fb919f541020`; base de PR/master: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- PR OPEN / DRAFT / mergeable según la lectura de GitHub; 1.056 commits ahead, 0 behind, 370 archivos, +28.460 / −2.633. No está mergeada.
+- No se ha desplegado producción ni aplicado migración desde esta continuación. No cambiar `master`.
+
+### Trabajo incorporado desde la última continuidad
+- Registro administrativo: `AdminActionLog.result` y `request_id`; middleware valida la cabecera y limpia contexto con `finally`; el Owner con 2FA ve resultado/correlación en el endpoint y en el panel ES/EN.
+- Privacidad: exportación RGPD versionada a v4; actor-side reason/data omitidos, target-side reason de su propio caso conservado; IDs/IP/request ID/data minimizados; purga desvincula ambos roles y limpia texto libre, IP y request ID; IP/request ID se minimizan a 90 días.
+- Migración `20261130_admin_action_log_context` después de `20261130_learning_assistance_events`, con downgrade protector. El test de grafo y los documentos señalan esa revisión como head esperado.
+- Pruebas nuevas/ampliadas para persistencia, validación de request ID, API, export, purga, retención, grafo Alembic y visibilidad en UI. Traducciones ES/EN, contrato backend y mocks frontend actualizados.
+- JSON de traducciones/contratos/fixtures parseado correctamente de forma estática. TypeScript, Vitest y Pytest no ejecutados.
+
+### Bloqueo de validación
+- Run `46266477358` asociado al HEAD actual al corte: los cuatro jobs terminan en failure con `steps=null`. No contar como tests fallidos ni como PASS.
+- `.github/workflows/ci.yml` usa `ubuntu-latest` (no self-hosted); la causa raíz externa no está confirmada.
+- No ejecutar `alembic upgrade`, downgrade ni re-upgrade en producción. PostgreSQL y el estado `alembic_version` desplegado siguen sin validarse.
+- Gate 55.2 permanece PARCIAL: el registro actual refleja acciones confirmadas; aún no registra intentos administrativos fallidos en una transacción independiente. El TTL del evento mínimo de auditoría sigue pendiente de decisión legal/operativa.
+
+### Siguiente secuencia obligatoria
+1. Resolver el acceso a un runner funcional en el SHA vigente o disponer de un runner aislado autorizado.
+2. Ejecutar backend (incluyendo la suite lenta), migración PostgreSQL fresh + downgrade/re-upgrade, frontend (typecheck/Vitest/i18n/build), E2E y Android; conservar logs y reportar cada job por separado.
+3. Corregir fallos funcionales reales y repetir en el nuevo SHA.
+4. Validar export/purga con ledgers no vacíos y matriz SQLite/PostgreSQL.
+5. Completar auditoría de intentos fallidos y definir retención del evento mínimo antes de cerrar 55.2.
+6. Revisión independiente de seguridad, académica y legal; solo entonces preparar aceptación del Owner.
+
+No inventar porcentaje global: `WHETZY_SCORECARD.md` declara que no calcula media global; diferenciar implementación, verificación y operación.
