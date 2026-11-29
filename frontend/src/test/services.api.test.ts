@@ -229,13 +229,14 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     const pending = quiz.start('study');
     await vi.advanceTimersByTimeAsync(30_000);
 
-    await expect(pending).rejects.toSatisfy((error: unknown) => {
-      return (
-        isRequestTimeout(error) &&
-        error.detail !== null &&
-        typeof error.detail === 'object' &&
-        (error.detail as { outcome?: unknown }).outcome === 'unknown'
-      );
+    const timeoutError = await pending.then(
+      () => { throw new Error('Expected the request to time out'); },
+      (error: unknown) => error,
+    );
+    expect(isRequestTimeout(timeoutError)).toBe(true);
+    expect(timeoutError).toMatchObject({
+      status: 408,
+      detail: { code: 'request_timeout', outcome: 'unknown', timeout_ms: 30_000 },
     });
     expect(signal?.aborted).toBe(true);
     expect(mockFetch).toHaveBeenCalledTimes(1);
