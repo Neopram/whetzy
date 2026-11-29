@@ -347,10 +347,10 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 
 **Implementado en esta rama:**
 - Nueva tabla `admin_action_failures`, sin FK a usuarios y separada de `admin_action_log`.
-- `AdminFailureAuditMiddleware` observa únicamente rutas `/admin/*` y persiste respuestas 5xx/excepciones mediante `AsyncSessionLocal`, una sesión y un commit independientes de la transacción de la petición.
+- `AdminFailureAuditMiddleware` observa únicamente rutas `/admin/*` y persiste respuestas 5xx/excepciones mediante `AsyncSessionLocal`, una sesión y un commit independientes de la transacción de la petición. El endpoint paginado `GET /admin/action-failures` permite consultarlas solo al Owner con 2FA.
 - Conserva únicamente request_id, método, plantilla de ruta, status HTTP, clase de excepción y fecha. No conserva cuerpo, query string, headers, IP, mensaje de excepción, IDs de usuario ni credenciales.
 - Las respuestas 4xx esperadas no se registran como incidentes de servidor. Si la escritura independiente falla, se registra el error técnico en el logger y no se sustituye la respuesta original.
-- La migración de downgrade se niega a borrar evidencia existente. Se añadieron tests unitarios para excepción, respuesta 5xx, exclusión de 4xx y fallo del propio almacén de auditoría.
+- La migración de downgrade se niega a borrar evidencia existente. Se añadieron tests unitarios para excepción, respuesta 5xx, exclusión de 4xx y fallo del propio almacén de auditoría, más una regresión de integración del listado Owner.
 
 **Límites explícitos:** esto registra fallos HTTP 5xx de rutas administrativas, no cada rechazo de negocio ni cada acción financiera fallida que devuelva 4xx. No sustituye el registro de éxitos de `AdminActionLog`, ni crea todavía una bandeja Owner, alertas o retención automatizada. La plantilla de ruta puede quedar en el fallback genérico si el router no la expone al middleware.
 
