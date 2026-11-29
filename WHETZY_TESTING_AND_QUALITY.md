@@ -82,3 +82,8 @@ Se añadió a `scripts/check_docs.py` una comprobación de rutas duplicadas en `
 ## Snapshot de CI de PR #489 — 2026-11-29
 
 En el HEAD observado `23311341f9f2a094ff160e33d46ccd459332c438`, el run `46230887230` terminó con conclusión `failure`; los jobs Android, frontend, E2E y backend devolvieron `steps=null`. Por tanto, este run no demuestra que las suites se hayan ejecutado y no puede etiquetarse como PASS ni como fallo funcional del código. La siguiente aceptación requiere un run con pasos y logs reales sobre el SHA candidato. El branch comparison consultado fue 493 ahead / 0 behind; PR #489 permanecía draft y sin merge.
+
+
+## Reintento de CI — 2026-11-29
+
+Se solicitó un reintento de los cuatro jobs fallidos del run `46231006749` sobre el HEAD `333883287e0576c8755ba747e732b03ed1233d93`. El reintento volvió a concluir `failure`; los cuatro jobs (backend, frontend, Android y E2E) devolvieron una lista de pasos vacía (`steps=[]`). La descarga de logs del job backend devolvió `BlobNotFound`. Esto confirma que no hay evidencia de ejecución de las suites; no se puede atribuir a un test funcional ni declararlo PASS. Se necesita resolver el entorno de Actions/runner antes de aceptar el código.
