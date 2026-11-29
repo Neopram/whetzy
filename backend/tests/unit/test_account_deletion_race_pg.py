@@ -86,6 +86,7 @@ async def test_concurrent_restore_and_expired_purge_have_one_terminal_outcome() 
     engine = create_async_engine(PG_URL, pool_size=4)
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     user = _new_user(uuid.uuid4().hex[:8])
+    user.is_active = False
     try:
         async with sessions() as db:
             db.add(user)
