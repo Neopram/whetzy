@@ -54,7 +54,11 @@ class StudySession(Base):
     # endpoints de respuesta deben aceptar. None cuando no queda ninguna por
     # responder. Se actualiza al siguiente ítem tras cada respuesta, así que
     # una pregunta consumida deja de coincidir sin un contador aparte.
-    current_question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # 1 means the server-side assistance surfaces are audited for this session.
+    # NULL keeps legacy sessions out of unassisted calibration cohorts.
+    assistance_audit_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    current_question_id: Mapped[str | None> = mapped_column(String(64), nullable=True)
     # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
     # «forced»…); pasa a `Response.selection_policy` al responderla.
     current_selection: Mapped[str | None] = mapped_column(String(48), nullable=True)
