@@ -46,12 +46,18 @@ def _check_bins(bins: int) -> None:
 
 
 def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
-    """Una p fuera de [0, 1] o NaN es un fallo de quien la calculó: mejor
-    pararse que dar una cifra. Con NaN, `auc` no terminaba (§7 de 51.5) y
-    `ece` metía una p negativa en el último tramo."""
-    bad = next((p for p, _ in pairs if not 0.0 <= p <= 1.0), None)
-    if bad is not None:
-        raise ValueError(f"probabilidad fuera de [0, 1]: {bad!r}")
+    """Reject malformed predictions and outcomes instead of reporting metrics."""
+    for probability, observed in pairs:
+        if isinstance(probability, bool) or not isinstance(probability, (int, float)):
+            raise ValueError(f"probabilidad no numérica: {probability!r}")
+        try:
+            numeric_probability = float(probability)
+        except (OverflowError, ValueError):
+            raise ValueError(f"probabilidad fuera de [0, 1]: {probability!r}") from None
+        if not math.isfinite(numeric_probability) or not 0.0 <= numeric_probability <= 1.0:
+            raise ValueError(f"probabilidad fuera de [0, 1]: {probability!r}")
+        if not isinstance(observed, bool):
+            raise ValueError(f"resultado observado debe ser booleano: {observed!r}")
 
 
 def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
@@ -119,6 +125,7 @@ def auc(pairs: list[tuple[float, bool]]) -> float | None:
 
 def evaluate(pairs: Iterable[tuple[float, bool]], users: int) -> Evaluation:
     data = list(pairs)
+    _check_probabilities(data)
     brier = round(statistics.fmean((p - c) ** 2 for p, c in data), 4) if data else None
     return Evaluation(
         n=len(data),
@@ -161,7 +168,14 @@ def _bkt_pair_from_snapshot(
     Legacy rows are deliberately excluded: they cannot be reconstructed with
     current defaults without misrepresenting the production model.
     """
-    if not isinstance(snapshot, dict) or snapshot.get("snapshot_version") != 1:
+    if not isinstance(snapshot, dict):
+        return None
+    snapshot_version = snapshot.get("snapshot_version")
+    if (
+        isinstance(snapshot_version, bool)
+        or not isinstance(snapshot_version, int)
+        or snapshot_version != 1
+    ):
         return None
     if snapshot.get("declared_unknown") is not False or not isinstance(response_correct, bool):
         return None
