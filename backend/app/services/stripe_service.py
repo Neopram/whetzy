@@ -147,7 +147,9 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
 def _set_subscription(user: User, sub: dict[str, Any]) -> bool:
     tier_map = _price_map()
     items = sub.get("items", {}).get("data", [])
-    price_id = items[0].get("price", {}).get("id") if items and isinstance(items[0], dict) else None
+    first_item = items[0] if items and isinstance(items[0], dict) else {}
+    price_data = first_item.get("price") if isinstance(first_item, dict) else None
+    price_id = price_data.get("id") if isinstance(price_data, dict) else None
     tier = tier_map.get(str(price_id or ""))
     if tier is None:
         # Never grant a premium flag for an unknown/unconfigured Stripe price.
