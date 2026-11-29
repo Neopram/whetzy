@@ -21,9 +21,12 @@ def _datetime(value: str | None) -> datetime | None:
     if not isinstance(value, str):
         raise TransitionReplayError("snapshot datetime must be an ISO string")
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise TransitionReplayError("invalid ISO datetime in transition snapshot") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise TransitionReplayError("snapshot datetime must include a timezone")
+    return parsed
 
 
 def _close(left: Any, right: Any, *, abs_tol: float = 1e-9) -> bool:
@@ -266,6 +269,17 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "elapsed_days", "scheduled_days", "retrievability",
     }
     after = _require_keys(fsrs_data.get("after"), required_after, "FSRS result")
+    same_day_cap_recorded = fsrs_data.get("same_day_cap_applied")
+    if not isinstance(same_day_cap_recorded, bool):
+        raise TransitionReplayError("FSRS same_day_cap_applied must be a boolean")
+    for grade_field in ("grade_base", "grade_effective"):
+        grade_value = fsrs_data.get(grade_field)
+        if (
+            isinstance(grade_value, bool)
+            or not isinstance(grade_value, int)
+            or not 1 <= grade_value <= 4
+        ):
+            raise TransitionReplayError(f"FSRS {grade_field} must be an integer from 1 to 4")
     weights = fsrs_data.get("weights")
     if not isinstance(weights, list) or len(weights) != 21:
         raise TransitionReplayError("FSRS-6 weights are incomplete")
@@ -344,7 +358,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "fsrs_base_grade": expected_base_grade == int(fsrs_data["grade_base"]),
         "fsrs_same_day_cap": (
             expected_effective_grade == effective_grade
-            and bool(fsrs_data["same_day_cap_applied"]) == (expected_base_grade != expected_effective_grade)
+            and same_day_cap_recorded == (expected_base_grade != expected_effective_grade)
         ),
         "elo_user_rating": _close(user_entity.rating, user_data["rating_after"]),
         "elo_item_rating": _close(persisted_item_rating, item_data["rating_after"]),
