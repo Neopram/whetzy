@@ -18,6 +18,7 @@ from app.core.cookies import OAUTH_STATE_COOKIE
 from app.models.admin import GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.auth import LoginAttempt, RefreshToken
+from app.models.duel import Duel
 from app.models.lesson_completion import LessonCompletion
 from app.models.newsletter import NewsletterSubscriber
 from app.models.push_subscription import PushSubscription
@@ -438,3 +439,74 @@ async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_
     assert await db_session.scalar(
         select(func.count()).select_from(Response).where(Response.session_id == study_session.id)
     ) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("deleted_role", ["challenger", "opponent"])
+async def test_purge_redacts_only_deleted_users_duel_engine_ledger(
+    db_session, user, deleted_role: str
+) -> None:
+    other = User(
+        email=f"duel-{deleted_role}@whetzy.test",
+        username=f"duel_{deleted_role}",
+        display_name="Other player",
+        hashed_password=None,
+        language="es",
+    )
+    db_session.add(other)
+    await db_session.flush()
+    now = datetime.now(UTC)
+    challenger_id = user.id if deleted_role == "challenger" else other.id
+    opponent_id = user.id if deleted_role == "opponent" else other.id
+    duel = Duel(
+        challenger_id=challenger_id,
+        opponent_id=opponent_id,
+        skill_id="sk1",
+        question_ids=["q1"],
+        challenger_answers=[{
+            "question_id": "q1",
+            "correct": True,
+            "engine_transition_snapshot": {
+                "snapshot_version": 1,
+                "source": "duel",
+                "bkt": {"p_known_before": 0.1},
+            },
+        }],
+        opponent_answers=[{
+            "question_id": "q1",
+            "correct": False,
+            "engine_transition_snapshot": {
+                "snapshot_version": 1,
+                "source": "duel",
+                "bkt": {"p_known_before": 0.1},
+            },
+        }],
+        challenger_completed_at=now,
+        opponent_completed_at=now,
+        opponent_started_at=now,
+        winner_id=user.id,
+        status="completed",
+    )
+    db_session.add(duel)
+    await db_session.commit()
+
+    await account_deletion._purge_user(db_session, user, now)
+    await db_session.commit()
+    await db_session.refresh(duel)
+
+    if deleted_role == "challenger":
+        assert duel.challenger_answers is None
+        assert duel.challenger_completed_at is None
+        assert duel.opponent_answers is not None
+        assert duel.opponent_answers[0]["engine_transition_snapshot"]["source"] == "duel"
+        assert duel.opponent_completed_at == now
+        assert duel.opponent_started_at == now
+    else:
+        assert duel.opponent_answers is None
+        assert duel.opponent_completed_at is None
+        assert duel.opponent_started_at is None
+        assert duel.challenger_answers is not None
+        assert duel.challenger_answers[0]["engine_transition_snapshot"]["source"] == "duel"
+        assert duel.challenger_completed_at == now
+    assert duel.winner_id is None
+    assert duel.question_ids == ["q1"]
