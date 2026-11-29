@@ -1,9 +1,9 @@
 """Project endpoints: multi-step guided projects (18.8 / 19.6).
 
-43.6 (ADR-65 D8): `submit-step` ya no se cree al cliente. El paso enviado tiene
-que ser el actual; el código se guarda siempre; los pasos SQL los ejecuta el
-servidor (`sql_sandbox`) y el `passed` del cliente se ignora; los de Python/JS
-siguen en el navegador y su finalización queda sin verificar.
+Progress is server-authoritative: SQL steps are tested by sql_sandbox. Python/JS
+may run locally for exploration, but their client-reported result is never
+accepted as completion or evidence until a trusted verifier exists. Submitted
+code is still persisted so the learner can resume.
 """
 
 from __future__ import annotations
@@ -158,9 +158,11 @@ async def submit_step(
         check = await check_sql_async(body.code, step.test_code)
         passed, error, timed_out = check.passed, check.error, check.timed_out
     else:
-        # Sin sandbox para Python/JS: el resultado es el del navegador, pero el
-        # código de partida sin tocar no cuenta como paso hecho.
-        passed = body.passed and body.code.strip() not in ("", step.starter_code.strip())
+        # Python/JS run only in the learner's browser. The client can forge
+        # `passed`, so local execution is exploratory and cannot advance
+        # server-authoritative progress or produce completion evidence.
+        passed = False
+        error = "server_verification_unavailable"
 
     if passed:
         last = max(s.step_number for s in project.steps)
