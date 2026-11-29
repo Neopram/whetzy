@@ -57,17 +57,25 @@ logger = logging.getLogger("whetzy.bkt_params")
 def _parameter_metadata(row: SkillBKTParams) -> dict[str, object]:
     provenance = row.provenance
     canonical = json.dumps(provenance, sort_keys=True, separators=(",", ":"), default=str) if provenance is not None else ""
-    status = (
-        "verified"
-        if row.source == "calibrated"
-        and row.parameter_version == "bkt-calibrated-v1"
-        and isinstance(provenance, dict)
-        and provenance.get("status") == "verified"
-        and row.calibration_sample_size is not None
-        and row.calibration_user_count is not None
-        and row.calibrated_at is not None
-        else "unverified" if row.source == "calibrated" else "derived"
-    )
+    if row.source == "calibrated":
+        status = (
+            "verified"
+            if row.parameter_version == "bkt-calibrated-v1"
+            and isinstance(provenance, dict)
+            and provenance.get("status") == "verified"
+            and row.calibration_sample_size is not None
+            and row.calibration_user_count is not None
+            and row.calibrated_at is not None
+            else "unverified"
+        )
+    else:
+        status = (
+            "derived"
+            if row.parameter_version == "bkt-content-prior-v1"
+            and isinstance(provenance, dict)
+            and provenance.get("status") == "derived"
+            else "unverified"
+        )
     return {
         "parameter_version": row.parameter_version,
         "source": row.source,
