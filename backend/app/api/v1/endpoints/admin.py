@@ -22,6 +22,7 @@ from app.core.security import (
 )
 from app.core.security_middleware import client_ip
 from app.models.admin import GDPRRequest
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
@@ -568,6 +569,107 @@ async def cancel_gdpr_deletion(
     await db.commit()
 
     return {"id": str(pending.id), "status": "cancelled", "reactivated": reactivated}
+
+
+def _is_uuid(value: str) -> bool:
+    try:
+        uuid.UUID(value)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+@router.get("/billing/provider-events", dependencies=[Depends(require_owner)])
+async def list_billing_provider_events(
+    event_status: Literal["manual_review", "reviewed"] = Query(default="manual_review"),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner-only queue of minimal Stripe/RevenueCat event metadata.
+
+    It deliberately does not return webhook bodies, customer email, card data or
+    provider credentials. 'reviewed' means a human inspected the event, not that
+    an external refund/cancellation was performed.
+    """
+    base = select(BillingProviderEvent).where(BillingProviderEvent.status == event_status)
+    total = await db.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.status == event_status
+        )
+    ) or 0
+    rows = (
+        await db.execute(
+            base.order_by(
+                BillingProviderEvent.processed_at.desc(),
+                BillingProviderEvent.id.desc(),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "events": [
+            {
+                "id": str(row.id),
+                "provider": row.provider,
+                "event_id": row.event_id,
+                "event_type": row.event_type,
+                "user_id": str(row.user_id),
+                "entity_id": row.entity_id,
+                "occurred_at": row.occurred_at.isoformat(),
+                "processed_at": row.processed_at.isoformat(),
+                "status": row.status,
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
+    }
+
+
+@router.post("/billing/provider-events/{event_id}/review", dependencies=[Depends(require_owner)])
+async def mark_billing_provider_event_reviewed(
+    event_id: str,
+    payload: ReasonRequest,
+    request: Request,
+    owner: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Mark one manual-review event as inspected; never executes a payment action."""
+    event = await db.scalar(
+        select(BillingProviderEvent)
+        .where(
+            BillingProviderEvent.id == uuid.UUID(event_id)
+            if _is_uuid(event_id)
+            else BillingProviderEvent.event_id == event_id,
+        )
+        .with_for_update()
+    )
+    if event is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Billing event not found")
+    if event.status != "manual_review":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Billing event is not pending review")
+
+    event.status = "reviewed"
+    await admin_log.record(
+        db,
+        actor_id=owner.id,
+        action="review_billing_provider_event",
+        target_user_id=event.user_id,
+        reason=payload.reason,
+        data={
+            "provider": event.provider,
+            "event_id": event.event_id,
+            "event_type": event.event_type,
+            "entity_id": event.entity_id,
+            "review_status": "reviewed",
+        },
+        ip=client_ip(request),
+    )
+    await db.commit()
+    return {"id": str(event.id), "event_id": event.event_id, "status": event.status}
 
 
 def _billing_mode() -> str:
