@@ -1531,3 +1531,8 @@ La cobertura de pruebas añadida incluye selección estratificada, reproducción
 
 
 **CI de la selección CAT — run 46253953205, SHA f5c716ffd712e9e74f6827680a7a9e65b7bb251a:** los cuatro jobs (backend, frontend, Android y E2E) terminaron en 1–2 segundos con runner_id=0 y steps=[]. No hubo checkout ni ejecución de pruebas. Los cambios posteriores de documentación no alteran ese hecho; no existe PASS para esta oleada.
+
+
+
+- 2026-11-29 · BKT calibration pipeline added as dry-run-first service + CLI. It fits only p_l0/p_t from contiguous source=practice snapshots, splits by user, requires 200 responses/30 users and ≥0.005 nats per response holdout gain, and records hashed sample provenance. Existing calibrated rows are not overwritten. Production promotion remains blocked pending explicit instrumentation of tutor/hint/solution assistance; the response model does not yet prove answers were unassisted.
+- BKT registry and new engine snapshots now carry parameter version, source, verification status and provenance digest. Legacy markers remain unverified. Synthetic tests added but not executed due runnerless Actions.
