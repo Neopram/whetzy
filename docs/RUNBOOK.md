@@ -891,3 +891,8 @@ El collector admite únicamente sesiones con `assistance_audit_version=1`; los s
 ### Replay Placement — enmienda CAT/EAP
 
 El replay combinado compara la configuración EAP con la configuración CAT y los parámetros exactos (dificultad, discriminación, guessing y skills) del candidato seleccionado. No declarar un sitting verified solo con dos replays independientes. El límite de exhaustividad del pool vivo y la posibilidad de modificación privilegiada de la misma base siguen aplicando.
+
+
+### BKT prior por skill — restauración del pipeline y gates de contenido
+
+El pipeline de derivación `SkillPopulation`/`collect_populations`/`derive_params` está restaurado en la rama #489 después de detectarse que sus nombres seguían exportados pero sus definiciones faltaban. Colecta solo preguntas activas `pool=practica`, congela por item tipo/opciones/discriminación/P(G)/P(S), y revalida esas entradas y sus agregados al cargar el registry. Los refresh bloquean la Skill y la fila de parámetros en orden estable; el bulk comprueba que todos los IDs de skill existen. `ensure_params` no cachea defaults cuando no hay población activa. Tests de import/export y manipulación de provenance añadidos; pendientes de ejecución real.
