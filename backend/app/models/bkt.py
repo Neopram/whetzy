@@ -86,7 +86,7 @@ class SkillBKTParams(Base):
     # Version and provenance for the exact prior/calibration inputs. Legacy
     # rows are explicitly marked unverified by the migration; no history is invented.
     parameter_version: Mapped[str] = mapped_column(
-        String(40), default="bkt-content-prior-v1", nullable=False
+        String(40), default="bkt-params-unverified", nullable=False
     )
     provenance: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
     calibration_sample_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
