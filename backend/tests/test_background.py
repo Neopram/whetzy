@@ -121,6 +121,18 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
 
 
 @pytest.mark.asyncio
+async def test_unknown_job_type_fails_closed_before_handler_lookup() -> None:
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services.job_worker import UnknownJobTypeError, execute_job
+
+    job = Job(id=989, user_id=uuid4(), job_type="unregistered_job", payload={})
+    with pytest.raises(UnknownJobTypeError, match="unknown_job_type:unregistered_job"):
+        await execute_job(job, db=None)  # type: ignore[arg-type]
+
+
+@pytest.mark.asyncio
 async def test_disabled_job_type_fails_before_handler_lookup() -> None:
     from uuid import uuid4
 
