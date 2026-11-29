@@ -372,17 +372,15 @@ async def load_registry(db: AsyncSession, model: BKTModel) -> int:
     """
     rows = (await db.execute(select(SkillBKTParams))).scalars().all()
     for row in rows:
-        if row.source == "calibrated" and (
-            row.parameter_version != "bkt-calibrated-v1"
-            or row.provenance is None
-            or row.calibration_sample_size is None
-            or row.calibration_user_count is None
-            or row.calibrated_at is None
-        ):
+        metadata = _parameter_metadata(row)
+        if metadata["status"] == "unverified":
             logger.warning(
-                "BKT row for skill %s is marked calibrated but lacks verified "
-                "calibration provenance; retaining parameters as legacy/unverified",
+                "BKT parameters for skill %s are unverified (source=%s, version=%s); "
+                "retaining numeric values for compatibility but excluding them "
+                "from calibration samples",
                 row.skill_id,
+                row.source,
+                row.parameter_version,
             )
         model.set_params(
             row.skill_id,
@@ -394,7 +392,7 @@ async def load_registry(db: AsyncSession, model: BKTModel) -> int:
                 p_dk_known=row.p_dk_known,
                 p_dk_unknown=row.p_dk_unknown,
             ),
-            metadata=_parameter_metadata(row),
+            metadata=metadata,
         )
     if rows:
         logger.info("BKT parameters loaded: %d skills", len(rows))
