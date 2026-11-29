@@ -15,6 +15,7 @@ depends_on = None
 
 
 def upgrade() -> None:
+    op.add_column("study_sessions", sa.Column("assistance_audit_version", sa.Integer(), nullable=True))
     op.create_table(
         "learning_assistance_events",
         sa.Column("id", sa.Uuid(), nullable=False),
@@ -44,10 +45,12 @@ def upgrade() -> None:
 def downgrade() -> None:
     bind = op.get_bind()
     count = bind.execute(sa.text("SELECT count(*) FROM learning_assistance_events")).scalar_one()
-    if count:
+    covered_sessions = bind.execute(sa.text("SELECT count(*) FROM study_sessions WHERE assistance_audit_version IS NOT NULL")).scalar_one()
+    if count or covered_sessions:
         raise RuntimeError(
-            f"{count} learning assistance event(s) exist; refusing to discard calibration evidence"
+            f"{count} learning assistance event(s) and {covered_sessions} covered session(s) exist; refusing to discard calibration evidence"
         )
     op.drop_index("ix_learning_assistance_user_question", table_name="learning_assistance_events")
     op.drop_index("ix_learning_assistance_session_question", table_name="learning_assistance_events")
     op.drop_table("learning_assistance_events")
+    op.drop_column("study_sessions", "assistance_audit_version")
