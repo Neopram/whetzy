@@ -693,7 +693,7 @@ Cada pregunta entregada incorpora placement.selection: candidatos considerados t
 El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina con esa fila en _OWNED_TABLES; hay pruebas de regresión escritas para ambos recorridos. No se declaran ejecutadas.
 
 
-Última evidencia CI para el código CAT: run 46253953205 / SHA f5c716f. Los cuatro jobs finalizaron sin runner (runner_id=0, steps=[]); no se ejecutó código. No registrar PASS.
+Última evidencia CI sobre HEAD cadf459: run 46259305144, intento 2. Los cuatro jobs finalizaron sin runner (runner_id=0, steps=[]); no se ejecutó código. No registrar PASS.
 
 
 
