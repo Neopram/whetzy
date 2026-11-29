@@ -34,7 +34,7 @@ from app.models.session import Response as QuizResponse
 from app.models.session import StudySession
 from app.models.user import User
 
-EXPORT_VERSION = 3
+EXPORT_VERSION = 4
 
 # Columnas que no salen de ninguna tabla: credenciales o claves, no datos sobre
 # la persona (ASVS V8.3). El perfil sale de `users` sin la contraseña.
