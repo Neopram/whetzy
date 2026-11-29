@@ -134,3 +134,11 @@ Los paths de handler, commit ambiguo y worker loop ya no persisten ni registran 
 ### Addendum DEBT-OPS-01 — reconciliación de lease y heartbeat (2026-11-29)
 
 La lectura del código de `job_worker.py` confirma que el worker ejecuta `recover_expired_job_leases()` en cada ciclo, renueva leases con una sesión DB independiente y cancela el handler cuando pierde ownership. La expiración se cierra como `failed/outcome_unknown`; no es un retry automático ni garantiza la reconciliación del side effect externo. El estado de la fila se mantiene `IMPLEMENTED_UNVERIFIED` hasta ejecutar las pruebas de concurrencia/crash y PostgreSQL en un runner real. La deuda restante es retry idempotente, dead-letter, alertas, productores con contrato y reconciliación operativa.
+
+
+### Addendum — code review continuation (2026-11-29)
+
+- **Fixed:** `POST /exams/mock/{attempt_id}/submit` referenced `engine_transitions`, which is not defined in that endpoint. The NameError prevented the mock result from being persisted. Removed the unrelated test-out ledger write; strengthened `test_unanswered_questions_count_as_incorrect` to assert that a standard mock submission persists and leaves the private engine ledger empty.
+- **Fixed:** learning-credit calculation accepted any passed test-out report, including `legacy_unverifiable` attempts whose grading snapshot is absent/corrupt and whose mastery transition is deliberately not applied. Skipped-skill rewards now require both `evidence_eligible == true` and `snapshot_status == frozen_v1`; regression fixture proves a legacy pass does not earn those credits.
+- **Verification status:** regression tests are committed but not executed. CI run `46298647276` on HEAD `83d717452da25018d64e04cbee048f17888f403b` again ended with all four jobs failing before any steps; the connector exposes no runner, steps, or logs. This is not a test failure and not a PASS.
+- **Remaining:** execute backend pytest/Ruff/mypy, frontend npm CI, E2E, Android, and fresh PostgreSQL upgrade/downgrade/re-upgrade on a functioning runner; inspect the resulting failures and correct them. No production migration or release is authorized by this audit.
