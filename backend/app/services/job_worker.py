@@ -97,6 +97,10 @@ _DISABLED_JOB_TYPES: dict[str, str] = {
     "send_email": "use the existing transactional email service; queued delivery has no producer",
     "export_csv": "no approved CSV schema, authorization contract or producer",
     "dkt_retrain": "DKT is offline-only; model retraining is not an online worker capability",
+    "reactivation_check": (
+        "email dispatch is fire-and-forget and has no durable provider acknowledgement; "
+        "use the periodic service until a delivery-aware job contract is implemented"
+    ),
 }
 
 
@@ -668,14 +672,9 @@ async def handle_dkt_retrain(job: Job, db: AsyncSession) -> dict[str, Any]:
     raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["dkt_retrain"])
 
 
-@register_job_handler("reactivation_check", timeout_seconds=1800)
 async def handle_reactivation_check(job: Job, db: AsyncSession) -> dict[str, Any]:
-    """Encolable a mano; lo normal es `periodic_jobs_loop` (services/periodic.py)."""
-    from app.services.periodic import send_reactivation_offers
-
-    sent = await send_reactivation_offers(db)
-    await db.commit()
-    return {"sent": sent}
+    """Legacy import shim; queue execution is disabled until delivery is acknowledged."""
+    raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["reactivation_check"])
 
 
 @register_job_handler("run_payouts", timeout_seconds=120)
