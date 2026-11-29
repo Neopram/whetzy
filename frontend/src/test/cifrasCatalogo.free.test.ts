@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import es from '../i18n/es/common.json';
 import en from '../i18n/en/common.json';
-import { catalogFiguresVisible, figureOrNull } from '../lib/catalogFigures';
+import { catalogFiguresVisible, catalogMetaVisible, figureOrNull } from '../lib/catalogFigures';
 
 const read = (path: string) => readFileSync(join(__dirname, '..', path), 'utf-8');
 
@@ -23,6 +23,21 @@ describe('catalogFigures', () => {
     expect(catalogFiguresVisible([{ total_questions: null }, { total_questions: null }])).toBe(false);
     expect(catalogFiguresVisible([{ total_questions: 10 }, { total_questions: null }])).toBe(false);
     expect(catalogFiguresVisible([{ total_questions: 10 }, { total_questions: 0 }])).toBe(true);
+  });
+
+  it('keeps certification exam format visible when Free bank figures are hidden', () => {
+    expect(catalogMetaVisible({
+      total_questions: null,
+      is_certification: true,
+      exam_question_count: 65,
+      exam_duration_minutes: 90,
+    })).toBe(true);
+    expect(catalogMetaVisible({
+      total_questions: null,
+      is_certification: false,
+      exam_question_count: null,
+      exam_duration_minutes: null,
+    })).toBe(false);
   });
 });
 
