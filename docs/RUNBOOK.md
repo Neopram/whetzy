@@ -859,3 +859,8 @@ La implementación actual solo admite un job por claim (`max_jobs=1`). Las llama
 ### Liquidaciones de instructores
 
 `run_payouts` recibe la fecha UTC real y no puede falsear el día 15. `process_monthly_payouts` solo cambia filas elegibles de `pending` a `processing`, con mínimo de 50 € y row-lock `FOR UPDATE SKIP LOCKED`. No realiza transferencias ni pagos al proveedor; el titular revisa y ejecuta el pago por separado. El worker no debe convertirse en ejecutor de transferencias sin una nueva aprobación, clave de idempotencia externa, reconciliación de webhook y aprobación humana.
+
+
+### Claim sin UUID de propiedad
+
+La versión de la rama #489 falla de forma explícita una fila que se encuentre `running` sin `claim_token`: intenta marcarla `failed` con `job_claim_token_missing` mediante UPDATE condicional (`id + status=running + claim_token IS NULL`). Si el UPDATE no afecta exactamente una fila, no altera la fila sucesora. El handler no se ejecuta. Esto no sustituye la reconciliación de filas legacy que ya existan en producción; antes de una migración/deploy, inspeccionar registros y revisar efectos externos.
