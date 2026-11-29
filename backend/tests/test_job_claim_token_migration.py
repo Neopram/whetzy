@@ -65,13 +65,19 @@ def test_downgrade_can_remove_empty_claim_token_column() -> None:
     migration = _load_migration()
     bind = _Bind(active_claims=0)
     dropped: list[tuple[str, str]] = []
+    dropped_indexes: list[tuple[str, str]] = []
     migration.op = SimpleNamespace(
         get_bind=lambda: bind,
         drop_column=lambda table, column: dropped.append((table, column)),
+        drop_index=lambda index, table_name: dropped_indexes.append((table_name, index)),
     )
 
     migration.downgrade()
 
+    assert dropped_indexes == [
+        ("jobs", "ix_jobs_status_created_at_id"),
+        ("jobs", "ix_jobs_status_lease_expires_at"),
+    ]
     assert dropped == [
         ("jobs", "lease_expires_at"),
         ("jobs", "heartbeat_at"),
