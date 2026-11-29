@@ -49,6 +49,8 @@ class MockExamDomainResult(BaseModel):
 
 class MockExamReport(BaseModel):
     track_id: str
+    snapshot_status: str = "legacy_unverifiable"
+    evidence_eligible: bool = False
     questions: int
     answered: int
     unanswered: int
@@ -194,6 +196,8 @@ class TrackExamSkillResult(BaseModel):
 
 class TrackExamReport(BaseModel):
     track_id: str
+    snapshot_status: str = "legacy_unverifiable"
+    evidence_eligible: bool = False
     module_id: str | None
     kind: str
     questions: int
