@@ -232,7 +232,7 @@ The next implementation step is deliberately gated by three persistence findings
 
 1. **The served item is not currently snapshotted.** StudySession stores only current_question_id and current_selection. start_session() and placement start return a QuestionPublic built from the live Question row. submit_answer() then reloads that mutable row and uses its current grader, skill mapping, expected time, and item Elo values. A later content edit between delivery and submission can therefore change the meaning of the pending question.
 2. **Response history is coupled to the live content row.** Response.question_id is non-null and has ON DELETE CASCADE in the ORM model. An immutable JSON snapshot on Response alone would not preserve evidence if a Question row were physically deleted: the FK cascade can delete the Response too. Content retirement is safer than physical deletion, but the persistence contract must not rely on that convention without enforcing it.
-3. **Alembic currently has divergent migration tips.** The 2026-11-29 certification-purchase chain descends through 20261129_credit_ledger_lot_idx; the glossary chain descends through 20261128_glossary_skill_id → 20261128_shared_controls. The current tree therefore needs a migration-head audit/merge before adding a new snapshot migration. Do not assume a single linear head or generate a migration against an arbitrary parent.
+3. **Alembic graph verification is incomplete.** The observed recent chain is 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. The complete graph across all 84 files and the deployed database's alembic_version remain unverified; do not claim a single repository/deployed head until checked.
 
 ### Required design before schema changes
 
@@ -260,3 +260,34 @@ The recent migrations form this observed chain: 20261128_shared_controls → 202
 ### Shared timed-exam persistence boundary (2026-11-29)
 
 MockExamAttempt is shared by certification mocks, paid certifying attempts, track finals and module test-outs. It freezes question_ids, duration, expires_at and pass_pct, but not the selected question payload or the skill/domain mapping. Both `_serialise_mock_start()` and `_start_and_serialise()` reload current Question rows. `mock_exam.score_attempt()` reloads current Question and Skill/Domain rows; `track_exam.score_attempt()` reloads current Question and Skill rows. The test-out endpoint then reloads Question again to route mastery evidence through its current skill_id. Therefore a future snapshot implementation must cover all these paths together: delivery serialization, answer grading, domain/skill report, test-out evidence, and finished report persistence. Existing `attempt.report` protects the final report after submission, not the in-progress sitting.
+
+## C0 — immutable snapshots for shared timed exams (2026-11-30)
+
+### Implemented on the review branch
+
+The shared MockExamAttempt boundary now has nullable JSON question_snapshots, created at attempt start by services/timed_exam_snapshots.py. The versioned snapshot contains, in draw order:
+
+- The exact QuestionPublic payload returned to the learner.
+- Private grader inputs (correct index/accepted answers, interactive target, explanations).
+- Frozen evidence inputs (skill/domain mapping, expected time, item Elo prior/update count, discrimination, guessing, difficulty tier, content version and source).
+- Frozen skill/domain labels and domain weights, plus certification provider and blueprint version.
+
+All four entry paths converge on this capture: certification mock and paid certifying exam through mock_exam.start_attempt(); track final and test-out through track_exam._persist_attempt(). The two start serializers now serve the saved public payload, not a second query of mutable Question rows.
+
+Both scoring services use the frozen grader and taxonomy when the snapshot version is supported. Certification mock reports use frozen domain names/weights/provider context; track-final and test-out reports use frozen skill labels and skill IDs. Test-out evidence routes to the captured skill and passes captured item parameters into the engine through a detached proxy, so an old exam does not overwrite the live Question Elo state with stale values. The test-out evidence path no longer needs a surviving Question row once the snapshot exists.
+
+### Legacy and API contract
+
+An attempt without a supported snapshot is not silently backfilled. Its report is marked snapshot_status=legacy_unverifiable and evidence_eligible=false; old track test-outs do not generate new mastery evidence from reconstructed live rows. Report schema defaults preserve readability of already-persisted historical reports. New attempts report frozen_v1 and evidence_eligible=true.
+
+### Migration, export and deletion
+
+Migration 20261130_exam_question_snapshots adds a nullable JSON column and extends the observed recent chain from 20261129_cert_purchase_revoked. Its downgrade refuses to discard any non-null snapshot. The full 84-file graph and deployed alembic_version are still not verified; this migration does not claim to resolve any unobserved historical head.
+
+The generic mapped-column export includes the new field through the existing mock_exam_attempts table export. Account purge already deletes mock_exam_attempts; the snapshot is therefore removed with its owning attempt. Regression tests for export/purge still need to be added and executed.
+
+### Regression coverage and limits
+
+Added integration tests that mutate a question's answer key and taxonomy after delivery, then assert that the original score and original skill/domain attribution are retained for track finals and certification mocks. Tests have been committed but not executed: the current Actions blocker has produced jobs with no runner and zero steps. No test pass is claimed.
+
+C0 is partially implemented, not closed. Remaining work: test-out-specific mutation/evidence regression, export/purge regression, schema migration upgrade/downgrade validation, full migration-head/deployed-state verification, and the separate Quiz/Placement snapshot and exact idempotent replay work. Physical Question deletion and the Response FK policy remain a distinct unresolved persistence risk.
