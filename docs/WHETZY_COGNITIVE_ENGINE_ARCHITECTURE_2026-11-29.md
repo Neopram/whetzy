@@ -581,3 +581,30 @@ La inspección de `backend/app/main.py`, `backend/app/services/quiz.py`, `backen
 - Antes de migrar, rastrear todos los caminos que llaman a `_apply_engines`/`apply_evidence`, la carga de registry en workers múltiples, y el pipeline real de promoción `calibrated`; definir consistencia ante actualización de parámetros durante la vida de un worker.
 
 **Estado:** auditoría estática parcial completada; no hay ejecución runtime ni prueba de equivalencia de predicciones. No se cambia fórmula, parámetro, tabla, migración ni comportamiento de producción. C0 sigue abierto.
+
+## 30. C0 — procedencia de asistencia y tiempo de respuesta (2026-11-29)
+
+### Evidencia observada en esta rama
+
+- `QuizAnswerRequest.response_time_ms` valida `ge=0`, pero el valor llega en el payload del cliente. El backend lo utiliza en `_grade_from_response()` y en la actualización FSRS; no se observa en el flujo auditado una medición independiente de duración del lado servidor ni una atestación de integridad del reloj del cliente.
+- `Response.response_time_ms` persiste ese valor sin una marca de procedencia, indicador de confianza o señal de calidad. Por tanto, es una señal declarada por el cliente, útil con cautela para UX/analítica, pero no una medición confiable para inferir esfuerzo, autonomía o velocidad cognitiva.
+- `/api/v1/tutor/explain` registra cuota y ejecución del tutor, pero `ExplainRequest`/`ExplainResponse` no generan un identificador de asistencia enlazado a la respuesta posterior. `Response` tampoco contiene `hint_used`, `tutor_used`, `solution_revealed`, `assistance_event_ids` ni equivalente.
+- El tutor restringe preguntas reservadas y preguntas de simulacros en curso, lo que protege la validez del examen; sin embargo, para práctica normal no queda un vínculo de evento que permita saber si la respuesta fue precedida por explicación, pista o ayuda externa.
+- `declared_unknown` distingue correctamente el evento explícito «no lo sé» de una respuesta incorrecta; no representa asistencia ni demuestra autonomía.
+
+### Riesgo para las inferencias
+
+1. No clasificar como independiente una respuesta solo porque no exista un evento de tutor: hoy la ausencia de vínculo no prueba ausencia de ayuda.
+2. No utilizar `response_time_ms` sin etiquetarlo como `client_reported` ni asumir que está protegido contra manipulación, suspensión de pestaña, latencia o diferencias de dispositivo.
+3. No recalibrar FSRS ni comparar velocidad de alumnos con alta confianza hasta definir límites, calidad de señal, reloj monotónico del cliente y controles anti-abuso. Evitar rechazos rígidos que penalicen dispositivos lentos o tecnologías de asistencia.
+4. Separar explícitamente exposición a contenido/ayuda, intento de respuesta y resultado. La telemetría de tutor no debe almacenar prompts privados completos ni datos innecesarios del alumno.
+
+### Contratos propuestos — todavía no implementados
+
+- Evento de asistencia mínimo: `assistance_event_id`, `user_id`, `question_id`, `session_id` opcional, `kind` (tutor explanation / hint / solution reveal / external help declarado), `occurred_at`, `source`, `content_version` y política de retención.
+- Enlace opcional desde `Response` a los eventos de asistencia aplicables, con integridad de usuario/sesión/pregunta; permitir varios eventos y orden temporal sin duplicar la respuesta.
+- Procedencia temporal: `response_time_source=client_reported|server_observed`, versión del cliente, marcas temporales monotónicas cuando disponibles, y estado de calidad; no convertir una estimación client-side en server-trusted.
+- Definir semántica pedagógica por tipo de ayuda: una explicación previa no invalida aprendizaje, pero sí cambia la interpretación de autonomía de esa demostración. La autonomía debe ser un vector contextual, no una etiqueta binaria.
+- Privacidad: minimización, retención limitada, exportación y borrado en cascada/anonimización coherentes con derechos del usuario.
+
+**Estado:** auditoría estática parcial completada; se corrigieron docstrings/comentarios para no presentar el tiempo cliente como telemetría confiable ni las respuestas como dataset completamente reproducible. No se añadieron columnas, eventos, migraciones ni cambios de scoring. Contratos pendientes de diseño detallado, tests y aprobación de privacidad; C0 sigue abierto.
