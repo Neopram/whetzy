@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, TIMESTAMP, BigInteger, ForeignKey, String, Text, func
+from sqlalchemy import JSON, TIMESTAMP, BigInteger, ForeignKey, String, Text, Uuid, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -57,6 +57,9 @@ class Job(Base):
         nullable=False,
     )
     started_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
+    # Per-claim ownership token: unlike timestamps, random UUIDs do not collide
+    # when a cancelled worker and its successor claim the same row concurrently.
+    claim_token: Mapped[uuid.UUID | None] = mapped_column(Uuid(as_uuid=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
 
     def __repr__(self) -> str:
