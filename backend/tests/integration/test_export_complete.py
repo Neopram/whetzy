@@ -24,6 +24,7 @@ from app.models.push_subscription import PushSubscription
 from app.models.user import User
 from app.models.content import Module, Question, Skill, Track
 from app.models.exam import MockExamAttempt
+from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.session import Response, StudySession
 from app.services import account_lifecycle, data_export
 
@@ -227,6 +228,12 @@ async def test_export_includes_immutable_quiz_placement_and_timed_exam_snapshots
     )
     db_session.add(study_session)
     await db_session.flush()
+    db_session.add(LearningAssistanceEvent(
+        user_id=user.id,
+        session_id=study_session.id,
+        question_id="q_snapshot_export",
+        kind="tutor",
+    ))
     db_session.add(Response(
         session_id=study_session.id,
         question_id="q_snapshot_export",
@@ -269,3 +276,7 @@ async def test_export_includes_immutable_quiz_placement_and_timed_exam_snapshots
     assert response_row["engine_transition_snapshot"] == {
         "snapshot_version": 1, "fsrs": {"grade_effective": 3}
     }
+    [assistance_row] = exported["tables"]["learning_assistance_events"]
+    assert assistance_row["kind"] == "tutor"
+    assert assistance_row["question_id"] == "q_snapshot_export"
+    assert assistance_row["session_id"] == str(study_session.id)
