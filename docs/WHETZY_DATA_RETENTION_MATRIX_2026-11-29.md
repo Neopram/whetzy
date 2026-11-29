@@ -17,7 +17,7 @@ Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion
 | Categoría / fuente | Finalidad observada | Exportación | Purga observada | Retención demostrada | Brecha |
 |---|---|---|---|---|---|
 | Perfil `users` | Cuenta y preferencias | Sí, excluye secretos | Anonimiza campos y reinicia atributos; conserva fila e ID | 30 días de gracia; sin TTL de la fila residual | No llamar anónimo al ID sin análisis de correlación |
-| Respuestas y sesiones | Aprendizaje y motor adaptativo | Sí | Elimina `responses` y `study_sessions` | Gracia de 30 días; no se observa TTL posterior | Backups, réplicas y derivados no verificados |
+| Respuestas y sesiones | Aprendizaje y motor adaptativo; incluye snapshots de entrega, replay API y transición BKT/Elo/FSRS | Sí, columnas ORM exportadas | Elimina `responses` y `study_sessions` (incluidos JSON snapshots) | Gracia de 30 días; no se observa TTL posterior | Backups, réplicas y derivados no verificados; response_time_ms es client-reported |
 | Estados, lecciones, certificados y progreso | Personalización y avance | Tablas con FK directo clasificadas | Elimina tablas de `_OWNED_TABLES` | Sin TTL individual demostrado | Comprobar tablas indirectas, cachés y artefactos |
 | Tutor / IA (`tutor_usage`, `llm_calls`) | Cuotas, coste y observabilidad | `tutor_usage` sí; `llm_calls` no tiene user_id | Elimina `tutor_usage`; no se borra `llm_calls` por usuario | Sin TTL demostrado | Metadatos de proveedor/modelo/tiempo y logs externos requieren política |
 | Analítica (`analytics_events`) | Uso de producto | Sí | Pone `user_id=NULL` | Sin TTL demostrado | Revisar JSON `properties` por identificadores indirectos |
@@ -63,3 +63,8 @@ No cerrar hasta que cada categoría tenga finalidad, base jurídica revisada, pl
 ## 6. Replay histórico IRT de placement
 
 El CAT reconstruye el estado desde respuestas, pero consulta los parámetros actuales del banco. Aunque cada `Response` tiene `question_version`, no guarda el snapshot efectivo de dificultad, discriminación y guessing ni la versión/configuración del motor y del prior. Una modificación posterior de la pregunta puede cambiar la estimación que se reconstruye. JMLE sigue siendo offline y sin pipeline demostrado de promoción. Véase WCE §33; el replay exacto queda pendiente de contrato y snapshots.
+
+
+### Actualización 2026-11-30 — snapshots adaptativos
+
+`Response.engine_transition_snapshot` es dato de aprendizaje asociado a la respuesta: exportación incluida por el serializador ORM y purga mediante borrado de `responses`. Se añadieron assertions a las pruebas de exportación y purga. No se asigna un TTL nuevo ni se inventa una retención distinta; se mantiene la política de la fila Response y las limitaciones de backups/replicas ya descritas.
