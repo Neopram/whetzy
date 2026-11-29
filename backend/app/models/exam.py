@@ -133,9 +133,9 @@ class Certificate(Base):
 class CertificationPurchase(Base):
     """Derecho a presentarse al examen certificador de un track (38.7, ADR-49).
 
-    Pago único: una fila por (usuario, track) y los reintentos no vuelven a pasar
-    por caja. `price_usd` guarda lo que se pagó ese día; si el precio cambia, lo
-    comprado no cambia con él.
+    Pago único: como máximo una compra vigente por (usuario, track); las compras
+    revocadas por reembolso se conservan como historial y una transacción nueva
+    permite recomprar. `price_usd` guarda el importe histórico en centavos exactos.
     """
 
     __tablename__ = "certification_purchases"
