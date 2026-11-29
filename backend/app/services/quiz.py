@@ -151,6 +151,7 @@ def _apply_engines(
     source: EvidenceSource,
     declared_unknown: bool = False,
     transition_out: dict[str, Any] | None = None,
+    assistance_context: dict[str, bool] | None = None,
 ) -> tuple[int, float]:
     """THE Elo/BKT/FSRS update for one answer, whatever its source (42.9).
 
@@ -249,6 +250,18 @@ def _apply_engines(
             "captured_at": now.isoformat(),
             "source": source,
             "declared_unknown": declared_unknown,
+            "assistance_context": (
+                dict(assistance_context)
+                if assistance_context is not None
+                else {"status": "not_captured"}
+            ),
+            "calibration_eligible": (
+                source == "practice"
+                and not declared_unknown
+                and isinstance(assistance_context, dict)
+                and set(assistance_context) == {"hints_used", "tutor_used", "solution_seen"}
+                and all(value is False for value in assistance_context.values())
+            ),
             "outcome": {"correct": correct, "response_time_ms": response_time_ms},
             "question": {
                 "id": question.id,
@@ -336,6 +349,7 @@ async def apply_evidence(
     source: EvidenceSource,
     now: datetime | None = None,
     transition_out: dict[str, Any] | None = None,
+    assistance_context: dict[str, bool] | None = None,
 ) -> float:
     """One answer with no `Response` row behind it (duels have no StudySession,
     and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`.
@@ -353,6 +367,7 @@ async def apply_evidence(
         state, question, correct, response_time_ms,
         question.expected_time_ms or response_time_ms, now or _now(),
         source=source, transition_out=transition_out,
+        assistance_context=assistance_context,
     )
     await db.flush()
     return state.p_known
