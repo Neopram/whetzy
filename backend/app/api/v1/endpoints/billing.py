@@ -239,8 +239,19 @@ async def stripe_webhook(
             user.subscription_provider,
         )
         status_label = "ignored_policy"
+    elif stripe_service.other_rail_is_live(user):
+        # The legacy Stripe rail must not take over a live Paddle/RevenueCat
+        # entitlement. Record the event so provider retries do not spin forever.
+        logger.warning(
+            "stripe_%s ignored: user=%s has live provider=%s",
+            event_type,
+            user.id,
+            user.subscription_provider,
+        )
+        status_label = "ignored_policy"
     else:
-        stripe_service.apply_subscription_event(user, event)
+        if not stripe_service.apply_subscription_event(user, event):
+            status_label = "ignored_policy"
 
     db.add(
         BillingProviderEvent(
