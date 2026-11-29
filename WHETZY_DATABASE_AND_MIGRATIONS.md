@@ -329,3 +329,8 @@ Se añade `responses.engine_transition_snapshot` JSON nullable mediante `2026113
 ## Snapshot actual de la PR #489 — 2026-11-29
 
 El inventario de esta rama contiene 91 entradas de migración, de `20261130_exam_question_snapshots` a `20261130_admin_action_log_context` en la secuencia reciente documentada. El número es el inventario del repositorio/PR, no el estado de una base de datos. El test del grafo ahora comprueba la última revisión esperada; la prueba sigue pendiente de ejecución. No ejecutar esta cadena contra producción como parte de esta PR.
+
+
+## Continuidad 2026-11-29 — ownership de jobs
+
+La rama #489 extiende la cadena Alembic con `20261130_job_claim_token` (parent `20261130_admin_action_log_context`). Añade `jobs.claim_token UUID NULL`; los workers nuevos lo asignan al reclamar y lo comparan al liberar o finalizar un trabajo. El downgrade se niega a quitar la columna mientras exista cualquier token no nulo. La cabeza de código de la PR pasa a `20261130_job_claim_token`; esto no acredita el estado de ninguna base desplegada ni una migración ejecutada.
