@@ -462,3 +462,8 @@ No guarda (`llm_call.py:4-5`; `telemetry.py:4-5`): ni `user_id`, ni el texto del
 ## 7. Cuentas internas y métricas de negocio
 
 Las cifras del Command Center (MRR, pagadores, K-factor) son **estimaciones**: MRR = Σ(precio configurado × cuenta por tier), no cobros reales (`admin.py:1222-1231`). Cuentas internas (`is_internal`) y `role=owner` se excluyen de «usuarios reales» (`admin.py:601-603`). **No verificado:** que los precios configurados coincidan con los de Paddle en producción.
+
+
+## Estado del rescate de reembolsos en la rama #489 — 2026-11-29
+
+El diagrama y las notas anteriores describen el corte histórico de `master`. En #489, el servicio ya conserva cada compra reembolsada con `revoked_at`, `purchase_for()` solo devuelve compras vigentes, el índice parcial permite recomprar sin perder el historial y un replay de la misma transaction ID devuelve el registro revocado en vez de conceder un derecho nuevo. El endpoint de administración incluye el timestamp de revocación. Esta mejora sigue pendiente de ejecutar migraciones y validar en PostgreSQL; no se ha fusionado ni desplegado.
