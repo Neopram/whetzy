@@ -822,3 +822,31 @@ Los errores de ejecución y confirmación de job almacenan el código de resulta
 ### Cancelación de lotes con ownership token — 2026-11-29
 
 `process_pending_jobs(max_jobs>1)` puede reclamar más de un job para procesarlos secuencialmente. Si el worker se cancela durante el handler de una fila, las filas posteriores del mismo lote no han iniciado efectos y deben volver a `queued`. La rama #489 implementa `_release_unstarted_batch_tail()` para liberarlas mediante el mismo UPDATE condicional por `id + status=running + claim_token`; el job interrumpido queda `failed` con resultado desconocido y no se reintenta automáticamente. Regresión escrita: `test_cancelled_batch_releases_jobs_whose_handlers_never_started`. Pendiente de ejecución real en CI/runner. No tratar la corrección como validada hasta disponer de steps y logs para el HEAD exacto.
+
+
+## Worker de jobs — leases y reconciliación de trabajos expirados
+
+La rama de transformación #489 incorpora ownership por UUID con lease. Valores operativos actuales del código: lease inicial de 120 s, heartbeat cada 30 s y deadline de renovación de 15 s. El heartbeat usa una sesión de base independiente.
+
+- Renovación válida: `id + status=running + claim_token + lease_expires_at > now`.
+- Si el lease vence, el reaper ejecuta `recover_expired_job_leases()` y cambia el job a `failed` con `job_lease_expired_outcome_unknown`. No lo reencola.
+- Un handler que pierde lease se cancela y su resultado es incierto. La cancelación no prueba que un proveedor externo haya revertido una operación ya aceptada.
+- Los jobs terminales limpian claim token, heartbeat y expiración. El downgrade de `20261130_job_claim_token` se niega mientras exista cualquier evidencia no nula en esos campos.
+- Los jobs legacy `running` sin UUID o lease no son recuperados automáticamente. Inspección read-only sugerida (no incluye payload ni datos de usuario):
+
+```sql
+SELECT id, job_type, status, started_at,
+       CASE WHEN claim_token IS NULL THEN 'legacy/no-token'
+            ELSE 'uuid-claimed' END AS claim_state,
+       heartbeat_at, lease_expires_at
+FROM jobs
+WHERE status = 'running'
+  AND (claim_token IS NULL OR lease_expires_at IS NULL
+       OR lease_expires_at <= now())
+ORDER BY started_at NULLS FIRST, id
+LIMIT 50;
+```
+
+No convertir manualmente esos registros a `queued` sin revisar logs, idempotencia y estado del proveedor. Registrar la decisión, referencia externa y persona que autorizó cualquier reintento.
+
+Índices añadidos para reaper y polling: `ix_jobs_status_lease_expires_at` y `ix_jobs_status_created_at_id`. Las pruebas de modelo/servicio y migración están escritas; siguen pendientes ejecución real en CI y validación PostgreSQL disposable.
