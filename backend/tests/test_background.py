@@ -196,6 +196,7 @@ async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -
     assert job.error is not None
     assert job.error.startswith("job_execution_cancelled_outcome_unknown:")
     assert "reconcile side effects" in job.error
+    assert db.rollback.await_count == 1
     assert db.commit.await_count == 1
 
 
