@@ -846,3 +846,19 @@ Los cuatro jobs terminaron en aproximadamente 1–2 segundos; no se asignó runn
 - Regenerar los snapshots globales desde el mismo SHA y cerrar cualquier discrepancia documental restante.
 
 No se concede aprobación editorial ni de licencia, no se declara CI PASS y no se cambia el estado de promoción. PR #489 permanece abierta/draft; master, producción y WI permanecen intactos.
+
+
+---
+
+## 38. Oleada 1 — proyectos: eliminar progreso derivado de un resultado no confiable
+
+**Cambio implementado en la rama de trabajo (pendiente de ejecución de pruebas):**
+- \`backend/app/api/v1/endpoints/project.py\`: SQL continúa validándose con el sandbox de servidor. Para Python y JavaScript se persiste el código, pero \`body.passed\` se ignora y el endpoint devuelve \`step_passed=false\`, \`error=server_verification_unavailable\`; no avanza el paso ni completa el proyecto.
+- \`backend/app/schemas/project.py\` y el contrato TypeScript documentan que \`passed\` es un campo heredado de compatibilidad y nunca una señal confiable.
+- \`ProjectScreen.tsx\` distingue pruebas locales superadas de un paso verificado; comunica la limitación ES/EN y conserva el código guardado.
+- Tests backend actualizados/añadidos para Python y JavaScript, incluidos intentos con \`passed=true\` y \`passed=false\`; el smoke test deja de esperar una finalización Python no verificada.
+- \`docs/API.md\` actualizado con el contrato real.
+
+**Efecto de producto:** el progreso Python/JS puede detenerse en el paso actual hasta que exista un verificador confiable. Es una limitación explícita preferible a conceder una finalización falsificable. La ejecución local sigue siendo útil para explorar y guardar código; no se presenta como evidencia de dominio, certificado, recompensa o portfolio.
+
+**Pendiente:** ejecutar pytest, typecheck/Vitest/E2E, comprobar persistencia y revisar si conviene introducir un estado separado de “exploración local” antes de diseñar el verificador de browser-first. No se afirma que los tests pasen.
