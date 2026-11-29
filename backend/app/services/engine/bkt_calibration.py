@@ -18,6 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.bkt import SkillBKTParams
+from app.models.content import Skill
 from app.models.session import Response, StudySession
 from app.services.engine.bkt import SkillParams
 
@@ -314,6 +315,9 @@ async def calibrate_skill(
     promote: bool = False,
 ) -> dict[str, Any]:
     """Evaluate one skill. Database mutation occurs only when promote=True."""
+    exists = await db.scalar(select(Skill.id).where(Skill.id == skill_id))
+    if exists is None:
+        raise ValueError(f"unknown skill_id: {skill_id}")
     row = (
         await db.execute(
             select(SkillBKTParams).where(SkillBKTParams.skill_id == skill_id).with_for_update()
