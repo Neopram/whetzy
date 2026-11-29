@@ -625,3 +625,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - 2026-11-29 · #489: `apply_evidence()` ahora permite capturar el snapshot BKT/Elo/FSRS; el endpoint de duelos lo persiste junto al evento JSON y el test exige replay `verified`. Commits `6dab92a`, `db0bdd8`, `1dcead9`. Prueba escrita/no ejecutada. Pendiente inventario de todos los orígenes no-Quiz y contrato de replay histórico IRT para Placement.
+
+
+- 2026-11-29 · #489: test-out aprobado persiste transiciones BKT/Elo/FSRS en `MockExamAttempt.report.engine_transitions` y test de replay; Placement congela config CAT/EAP por entrega y registra ordinal/ítem/outcome/posterior para replay de θ/SE. Nuevo helper `app.services.engine.placement_replay.replay_placement_sequence` y tests de replay/tampering/version. La selección CAT aleatoria (pool + RNG) aún no es reproducible; suites escritas/no ejecutadas.
