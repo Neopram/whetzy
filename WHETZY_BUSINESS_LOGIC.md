@@ -188,13 +188,13 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 
 - `users` (`models/user.py`): `is_premium` (`:47`), `stripe_*` (`:81-82`), `subscription_status/tier/expires_at/provider` (`:83-89`), `paddle_subscription_id` (`:92`), `eu_withdrawal_waiver_at` (`:93`), `granted_tier(_expires_at)` (`:97-98`), `is_internal` (`:148`).
 - `paddle_events` (`models/paddle_event.py:26-35`): PK `event_id`, índice en `entity_id`, sin FK. Migración `alembic/versions/20261012_paddle_events.py`.
-- `credit_ledger` (`models/economy.py:67-104`): FK a `users`; `lot_id` FK a sí misma.
+- `credit_ledger` (`models/economy.py`): FK a `users`; `lot_id` FK a sí misma; índice parcial `ix_credit_ledger_lot_id` para lotes no NULL.
 - `referral_codes` (`:107-119`): `user_id` único → `users`.
 - `referrals` (`:122-145`): `referrer_id`, `referred_id` (único) → `users`; `uq_referrer_referred`.
 - `promo_codes` (`:148-171`); `promo_code_redemptions` (`:174-196`): FK a `promo_codes`, `users` y `credit_ledger`; `uq_user_promo`.
 - `credit_expense_caps` (`:199-222`): solo modelo, sin uso (residual).
 - `mastery_reports` (`:225-245`): `request_id` único.
-- `certification_purchases` (`models/exam.py:130-156`): `uq_certification_purchases_user_track`; FK a `users` (CASCADE) y `tracks`.
+- `certification_purchases` (`models/exam.py`): `Numeric(10,2)` para `price_usd`; `revoked_at` conserva compras reembolsadas; índice único parcial `uq_certification_purchases_user_track_active` limita a una compra vigente por usuario/track; FK a `users` (CASCADE) y `tracks`.
 - Marketplace (`models/instructor.py`): `instructors` (1:1 con user, `:23-64`); `instructor_courses` (FK instructor, `:67-109`); `instructor_enrollments` (`uq_instructor_course_user`, `:112-143`); `instructor_payouts` (FK instructor, sin único, `:146-180`).
 - Residual sin uso fuera de exportaciones: `payment_rail_config`, `stripe_customers`, `paddle_subscriptions`, `payment_webhooks` (`models/payment.py:39-118`). Solo `PaymentService.get_config` (`payment_service.py:35-54`) los toca, y no tiene llamadores.
 
