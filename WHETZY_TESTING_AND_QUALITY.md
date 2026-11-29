@@ -87,3 +87,8 @@ En el HEAD observado `23311341f9f2a094ff160e33d46ccd459332c438`, el run `4623088
 ## Reintento de CI — 2026-11-29
 
 Se solicitó un reintento de los cuatro jobs fallidos del run `46231006749` sobre el HEAD `333883287e0576c8755ba747e732b03ed1233d93`. El reintento volvió a concluir `failure`; los cuatro jobs (backend, frontend, Android y E2E) devolvieron una lista de pasos vacía (`steps=[]`). La descarga de logs del job backend devolvió `BlobNotFound`. Esto confirma que no hay evidencia de ejecución de las suites; no se puede atribuir a un test funcional ni declararlo PASS. Se necesita resolver el entorno de Actions/runner antes de aceptar el código.
+
+
+## Último snapshot de validación — 2026-11-29 05:56 UTC
+
+HEAD observado: `5210648a917a05a88872c7a7bc8a0cd246e3c5cf`; PR #489 abierta y draft, 513 commits ahead / 0 behind, 304 archivos (+21.229 / −2.065). Run `46231263592`: failure en frontend/backend/Android/E2E; los cuatro jobs devuelven `steps=null`. No hay evidencia de ejecución de tests. El cambio BKT descrito en §28 de WCE tiene tests escritos, no ejecutados. No aceptar ni fusionar hasta tener CI con pasos/logs reales y revisión del diff.
