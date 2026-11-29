@@ -95,7 +95,7 @@ def claim_query(max_jobs: int) -> Select[tuple[Job]]:
     )
 
 
-async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 10) -> list[Job]:
+async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
     """Reclama un lote: lo marca `running` en la misma transacción que lo bloquea.
 
     Marcarlos de uno en uno (como antes) soltaba el bloqueo de todo el lote en
@@ -110,7 +110,7 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 10) -> list[Job]:
     return jobs
 
 
-async def process_pending_jobs(db: AsyncSession, max_jobs: int = 10) -> int:
+async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
     """Reclama trabajos en cola y los ejecuta. Devuelve cuántos procesó."""
     jobs = await claim_pending_jobs(db, max_jobs)
     if not jobs:
@@ -120,18 +120,46 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 10) -> int:
     for job in jobs:
         try:
             result = await execute_job(job, db)
-
             job.status = "done"
             job.result = result
+            job.error = None
             job.completed_at = datetime.utcnow()
+            # Commit the terminal job state inside the protected block. If the
+            # commit outcome is interrupted, the failure path below records an
+            # explicit unknown outcome rather than leaving a false success.
+            await db.commit()
             logger.info("Job %d completed: %s", job.id, job.job_type)
+        except asyncio.CancelledError:
+            # Shutdown/cancellation may arrive after an external side effect but
+            # before its result is durably recorded. Never put such a job back
+            # in queued automatically: mark it for human reconciliation.
+            job.status = "failed"
+            job.result = None
+            job.error = (
+                "job_execution_cancelled_outcome_unknown: worker interrupted "
+                "execution; reconcile side effects before any manual retry"
+            )
+            job.completed_at = datetime.utcnow()
+            try:
+                await asyncio.shield(db.commit())
+            except Exception:
+                await db.rollback()
+                logger.exception(
+                    "Could not persist unknown outcome for cancelled job %d", job.id
+                )
+            raise
         except Exception as e:  # un job roto no puede tumbar el worker
             job.status = "failed"
+            job.result = None
             job.error = str(e)
             job.completed_at = datetime.utcnow()
             logger.exception("Job %d failed", job.id)
-
-        await db.commit()
+            try:
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                logger.exception("Could not persist failure state for job %d", job.id)
+                raise
         count += 1
 
     return count
