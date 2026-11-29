@@ -432,3 +432,10 @@ Este addendum supersede los apartados históricos que describen `set_params` sin
 - **Integridad de calibración:** el collector ahora recalcula cada transición BKT desde `p_known_before`, outcome, `p_guess_override`, `p_s` y `p_t`; observaciones con posterior incoherente se excluyen. El loader rechaza mejoras no finitas/booleanas y conteos de muestra/holdout incongruentes.
 - **Placement CAT/EAP:** el replay combinado exige que selección CAT y posterior EAP usen la misma identidad, configuración y parámetros IRT congelados (dificultad, discriminación, guessing y skill mapping). Esto valida consistencia con el pool almacenado, no exhaustividad del pool vivo ni resistencia a modificación privilegiada de la base.
 - **Validación:** cambios y regresiones están incorporados en la rama; CI Actions sigue bloqueado por jobs sin runner. No afirmar que pytest/mypy/Ruff, Alembic o PostgreSQL se hayan ejecutado hasta tener logs del SHA exacto. No se ha aplicado migración ni se ha promovido calibración productiva.
+
+
+### Revisión de procedencia BKT y replay Placement — 2026-11-29
+
+Las sesiones sin `assistance_audit_version=1` no aportan muestra de calibración. El collector recalcula cada actualización desde el snapshot completo; la registry revalida conteos no booleanos, partición por usuario, muestra y holdout, aritmética exacta de mejora por respuesta y rangos admitidos de `p_l0/p_t`. La promotion locka la Skill para serializar el caso inicial sin fila de parámetros. Todo sigue dry-run-first; todavía no hay evidencia de calibración productiva aprobada.
+
+El replay Placement enlaza CAT y EAP: el ítem del posterior debe coincidir en configuración y parámetros IRT con el candidato seleccionado. La prueba es de consistencia frente a snapshots persistidos, no una prueba de completitud del pool vivo ni de resistencia a un administrador de base de datos.
