@@ -114,3 +114,6 @@ El commit 49b91617173c0507a194d8a8e7687dbf574e5cb9 volvió a disparar el workflo
 ### Actualización 2026-11-30 — replay determinista y run 46250333448
 
 La oleada añade el helper puro de replay BKT/Elo/FSRS y tests para práctica, declared-unknown/duelo, límites FSRS, mismatch por manipulación y rechazo de snapshots incompletos. El workflow 46250333448, sobre el commit 4ec3b596696a494bdcaf11ef40568b2624cab6d5, terminó con backend/frontend/Android/E2E en `runner_id=0`, `steps=0`. Ninguna prueba llegó a ejecutarse. No se afirma CI verde ni tests aprobados.
+
+
+**Comprobación posterior del replay — run 46250462715:** workflow sobre commit `18f79f280715ef9766ce42e3f56448480e42be6b`; los cuatro jobs (backend/frontend/E2E/Android) reportaron `runner_id=0`, `steps=0`. Las pruebas siguen sin ejecutarse.
