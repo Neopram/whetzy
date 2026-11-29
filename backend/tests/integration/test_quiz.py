@@ -1612,3 +1612,42 @@ async def test_tutor_delivery_after_answer_does_not_rewrite_historical_assistanc
     await db_session.refresh(response_before)
     assert response_before.engine_transition_snapshot == original_snapshot
     assert response_before.engine_transition_snapshot["calibration_eligible"] is True
+
+
+
+async def test_assistance_attribution_uses_answer_receipt_cutoff(
+    plus_user, db_session, content_seed
+):
+    """Only events delivered at or before the captured answer boundary count."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.learning_assistance import LearningAssistanceEvent
+    from app.services.quiz import _assistance_context_at
+
+    received_at = datetime.now(UTC)
+    db_session.add_all(
+        [
+            LearningAssistanceEvent(
+                user_id=plus_user.id,
+                question_id=content_seed["question_id"],
+                kind="tutor",
+                created_at=received_at - timedelta(seconds=1),
+            ),
+            LearningAssistanceEvent(
+                user_id=plus_user.id,
+                question_id=content_seed["question_id"],
+                kind="hint",
+                created_at=received_at + timedelta(seconds=1),
+            ),
+        ]
+    )
+    await db_session.flush()
+
+    context = await _assistance_context_at(
+        db_session, plus_user.id, content_seed["question_id"], received_at
+    )
+    assert context == {
+        "hints_used": False,
+        "tutor_used": True,
+        "solution_seen": False,
+    }
