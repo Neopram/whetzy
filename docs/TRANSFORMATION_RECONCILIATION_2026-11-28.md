@@ -912,3 +912,17 @@ No se concede aprobación editorial ni de licencia, no se declara CI PASS y no s
 - Se añadió un test de integración que captura el prompt y verifica que una pregunta SQL recibe contexto curricular y reglas SQL, no una exigencia de Python.
 
 **Pendiente:** ejecutar tests con proveedor controlado y ejemplos de distintas disciplinas; el test por tipo no sustituye una revisión de contenido ni una evaluación de calidad de respuestas reales.
+
+
+### Oleada 2 — instrumento de auditoría de profundidad de lecciones
+
+Se incorporó el script de solo lectura `scripts/audit_lesson_depth.py`. Inventaría por artefacto y skill:
+- conteo ES/EN de palabras, párrafos, frases y longitud;
+- estimación orientativa de tarjetas de texto según el chunking del frontend;
+- paridad aproximada entre cuerpos ES/EN;
+- fuente/referencias, ejemplo separado y salida;
+- duración declarada y señal de densidad de lectura;
+- cantidad y variedad de preguntas por skill;
+- skills sin lección, IDs duplicados y JSON no legible.
+
+Las etiquetas son avisos para priorizar revisión. No determinan calidad, veracidad, originalidad, derechos, claridad, rigor o dominio. El script no se ha ejecutado en esta tanda; queda conectado en docs/README.md y se ejecutará al realizar el inventario completo de contenido.
