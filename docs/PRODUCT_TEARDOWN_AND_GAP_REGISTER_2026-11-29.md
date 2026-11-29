@@ -973,3 +973,31 @@ Para cada D01–D15, el siguiente pase debe registrar: (a) archivos y símbolos 
 - Una auditoría automatizada de accesibilidad no sustituye pruebas manuales con tecnologías de asistencia.
 
 El catálogo no modifica el dictamen previo ni asigna un porcentaje global nuevo. Los gaps confirmados se incorporarán al ledger solo después de comprobar que no existe ya una fila que los cubra.
+
+
+
+## C0 — evidencias de implementación y brechas confirmadas en código (2026-11-29)
+
+La segunda auditoría estática de C0 confirma estos puntos en la rama:
+
+| Área | Evidencia inspeccionada | Resultado / decisión |
+|---|---|---|
+| BKT production/offline | `services/quiz.py`, `engine/bkt_params.py`, `models/bkt.py`, `ml/offline_eval.py`, `models/session.py` | Producción usa params por skill y guessing por pregunta; offline usa BKT defaults. Métrica BKT offline no es baseline exacto hasta registrar parámetros/predicción efectivos y probar equivalencia. |
+| Versionado de parámetros | `SkillBKTParams`, `Response` | Hay source/updated_at y snapshots de estado, pero no versión inmutable ni snapshot de params por respuesta. Replay histórico limitado. |
+| IRT | `ml/irt_calibration.py`, `services/placement.py`, `engine/placement.py`, `models/content.py` | JMLE devuelve resultados offline; no se encontró promoción a DB. Runtime usa Elo para dificultad y Question a/c; Fisher de selección ignora guessing (2PL). No afirmar calibración IRT productiva. |
+| Ayuda/tutor | `schemas/session.py`, `models/session.py`, `endpoints/tutor.py`, `services/ai/telemetry.py` | No hay vínculo tutor↔respuesta, ni señales de hint/solution reveal. No se puede inferir autonomía por ausencia de logs. |
+| Tiempo | `QuizAnswerRequest`, `quiz.py`, `placement.py` | response_time_ms viene del cliente y participa en el grade FSRS; clasificar como client-reported, no como tiempo autoritativo. |
+| Skill Graph | `models/content.py::Skill`, `quiz.py::_module_unlock_decision` | Hay Track→Module→Skill/Domain y unlock secuencial por promedio; no hay aristas explícitas skill-to-skill en el modelo inspeccionado. |
+| Proyectos | `models/project.py`, `endpoints/project.py` | Proyecto asociado a track; no mapping directo proyecto/paso→skill ni rúbrica de transferencia. SQL verificado en servidor; Python/JS del navegador no son evidencia autoritativa. |
+| Derechos de datos | `services/data_export.py`, `services/account_deletion.py`, tests integration/unit | Existen mecanismos de exportación y borrado con clasificación de tablas y periodo de gracia; WCE debe integrarse, no duplicarlos. |
+
+### Orden obligatorio antes de C1/C2 y nuevas migraciones
+
+1. Corregir la semántica de la evaluación BKT y conservar evidencia histórica aproximada separada de evidencia exacta.
+2. Definir contratos/versionado para parámetros y predicciones, incluyendo question version, model version, effective guessing y fuente de parámetros.
+3. Diseñar el evento mínimo de asistencia/autonomía con privacidad, retención, exportación y borrado.
+4. Definir política de tiempo de respuesta fiable, sin usar el dato cliente como verdad psicométrica.
+5. Completar inventario de consumidores y replay de estados históricos.
+6. Especificar Skill Graph y evidencia de proyectos con mappings/rúbricas, sin otorgar credenciales todavía.
+
+Los tests mencionados existen en el repositorio, pero no se ejecutaron en esta auditoría. El run más reciente del HEAD inspeccionado carece de steps; por tanto no hay PASS. No se asigna porcentaje global ni se cambia el ledger por esta documentación.
