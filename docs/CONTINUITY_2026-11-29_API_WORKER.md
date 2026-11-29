@@ -292,3 +292,13 @@ El umbral de 15 minutos es un filtro de inspección, no un SLO ni una orden de r
 ## Diagnóstico CI más reciente del corte
 
 Run `46273380932` para el HEAD `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`: backend, frontend, Android y E2E completaron en failure con `steps=null` y `logs_url=null`. No hubo checkout, instalación ni comandos de test demostrables. Se clasifica como EXTERNAL_BLOCKER / no execution, nunca como test failure ni PASS.
+
+
+## Minimización de errores del worker y cobertura de login
+
+Última revisión de seguridad:
+- Los handlers y commits ambiguos siguen clasificados como `outcome_unknown`, pero el valor persistido ahora contiene solo el código de resultado y el tipo de excepción, no `str(exc)`.
+- Los logs del worker registran `error_type` y el job ID/tipo; no imprimen el texto libre de excepciones de proveedor/DB, que podría contener tokens o datos personales.
+- Los errores deterministas pre-handler (tipo legacy deshabilitado o desconocido) conservan su código estático; no se reactivan los handlers.
+
+Test adicional en `frontend/src/test/services.api.test.ts`: timeout durante la lectura de un cuerpo de error de login 401; debe devolver 408/outcome unknown, abortar y realizar una sola llamada. Escrito/no ejecutado.
