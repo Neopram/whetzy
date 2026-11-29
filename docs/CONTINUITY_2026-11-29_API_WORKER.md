@@ -264,3 +264,31 @@ Regresiones escritas:
 **Estado:** implementación y pruebas escritas; no ejecutadas. No se ha aplicado Alembic a SQLite/PostgreSQL. La cabeza fuente de la rama pasa a `20261130_job_claim_token`; el head desplegado permanece desconocido/no verificado.
 
 **Límites restantes:** no existe lease con expiración/heartbeat, owner process metadata, retry/backoff persistente ni dead-letter formal. Las filas legacy `running` con `claim_token=NULL` no se recuperan automáticamente; requieren triage. El UUID es fencing de ownership por fila, no un mecanismo de idempotencia del proveedor externo.
+
+
+## Triage manual de jobs antiguos
+
+Para revisar filas `running` antiguas sin modificar datos, usar en la base de datos de diagnóstico autorizada una consulta read-only como:
+
+```sql
+SELECT
+    id,
+    job_type,
+    status,
+    started_at,
+    CASE
+        WHEN claim_token IS NULL THEN 'legacy/no-token'
+        ELSE 'uuid-claimed'
+    END AS claim_state
+FROM jobs
+WHERE status = 'running'
+  AND (started_at IS NULL OR started_at <= now() - interval '15 minutes')
+ORDER BY started_at NULLS FIRST, id
+LIMIT 50;
+```
+
+El umbral de 15 minutos es un filtro de inspección, no un SLO ni una orden de recuperación; debe ajustarse a la duración observada de cada handler. No muestra `user_id`, payload ni error libre. No ejecutar UPDATE/requeue a partir de esta consulta. Para cada fila, correlacionar logs/efectos externos y decidir manualmente si el resultado fue aplicado antes de cualquier intervención.
+
+## Diagnóstico CI más reciente del corte
+
+Run `46273380932` para el HEAD `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`: backend, frontend, Android y E2E completaron en failure con `steps=null` y `logs_url=null`. No hubo checkout, instalación ni comandos de test demostrables. Se clasifica como EXTERNAL_BLOCKER / no execution, nunca como test failure ni PASS.
