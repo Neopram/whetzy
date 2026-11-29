@@ -553,3 +553,8 @@ el banco: contenido en pausa, ADR-62) y retención (usuarios).
 públicas, no del interior de una lección, y no sostiene una nota por dimensión. Por eso aquí **no
 hay ningún «mejor que» ni «peor que»** frente a ellos; 40.13 sigue abierta hasta medir con cuenta y
 con usuarios.
+
+
+## Addendum — capacidades D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` amplía el mapa interno de capacidades. No debe convertirse en una tabla de claims competitivos: ninguna ventaja se afirma sin comparación reproducible, cuentas/planes equivalentes, fecha, fuentes y pruebas con usuarios. Se preservan las capturas históricas de este documento y la regla de no asignar puntuaciones de superioridad sin evidencia.
