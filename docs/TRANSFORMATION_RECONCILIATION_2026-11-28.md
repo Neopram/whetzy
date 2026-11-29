@@ -757,3 +757,6 @@ Static graph status: the 89 revision headers were inspected; source metadata for
 
 
 Ajuste final de timestamp: los eventos tutor ahora guardan `created_at=datetime.now(UTC)` al confirmarse la respuesta real del proveedor. Así una explicación que termina después de que el alumno ya envió la respuesta no puede contaminar retrospectivamente esa transición. HEAD de código posterior: `03d78c8a49af51d830bf0914e7afd021a25cfb72`; CI pendiente para este SHA.
+
+
+Nota de reconciliación de metadatos GitHub: una lectura resumida de PR informó temporalmente `mergeable=false`; la lectura completa posterior de la misma PR/HEAD `7677d37e9b300e89bab4291e9eb4f78779779805` devolvió `mergeable=true`. Se considera la lectura completa más reciente como estado actual, sin convertirlo en autorización de merge: PR sigue Draft y CI no ha ejecutado suites.
