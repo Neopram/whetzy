@@ -481,6 +481,9 @@ describe('request deadline race and caller cancellation', () => {
 
     const { fetchJsonWithTimeout } = await import('../services/api');
     const pending = fetchJsonWithTimeout('/experiments/flags', { signal: caller.signal }, 30_000);
+    // Let the transport start so this exercises cancellation in-flight.
+    await Promise.resolve();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
     caller.abort();
 
     const error = await pending.then(
