@@ -8,7 +8,14 @@ import random
 import pytest
 
 from app.ml import engine_metrics
-from app.ml.offline_eval import _bkt_pair_from_snapshot, auc, bkt_prediction, ece, evaluate, reliability_table
+from app.ml.offline_eval import (
+    _bkt_pair_from_snapshot,
+    auc,
+    bkt_prediction,
+    ece,
+    evaluate,
+    reliability_table,
+)
 from app.services.engine.bkt import SkillParams
 from app.ml.simulator import simulate
 
