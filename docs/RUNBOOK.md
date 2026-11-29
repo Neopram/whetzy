@@ -688,6 +688,6 @@ Run `46253263996` en HEAD `c546afde`: los cuatro jobs terminaron con `runner_id=
 
 ### Placement CAT: selección reproducible
 
-Cada pregunta entregada incorpora placement.selection: candidatos elegibles congelados y ordenados, parámetros IRT, banda/módulo, política, contadores de uso por módulo, scores Fisher, resultado y semilla para la fase estratificada. sha256-rejection-v1 deriva un índice reproducible a partir de una semilla criptográfica de 128 bits y evita depender de random global o del runtime de Python. verify_cat_selection() valida la decisión histórica. Límite: verifica consistencia respecto al pool almacenado, no la exhaustividad de la consulta de elegibilidad en vivo.
+Cada pregunta entregada incorpora placement.selection: candidatos considerados tras el filtro de banda, congelados y ordenados, parámetros IRT, banda/módulo, política, contadores de uso por módulo, scores Fisher, resultado y semilla para la fase estratificada. sha256-rejection-v1 deriva un índice reproducible a partir de una semilla criptográfica de 128 bits y evita depender de random global o del runtime de Python. verify_cat_selection() valida la decisión histórica. Límite: verifica consistencia respecto al pool almacenado, no la exhaustividad de la consulta de elegibilidad en vivo.
 
 El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina con esa fila en _OWNED_TABLES; hay pruebas de regresión escritas para ambos recorridos. No se declaran ejecutadas.
