@@ -380,7 +380,12 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
   } catch (error) {
     // Preserve a bounded-request timeout as a distinct 408. Its server-side
     // outcome may be unknown, so mutations must be reconciled, never retried.
-    if (error instanceof ApiError || error instanceof SyntaxError) throw error;
+    if (
+      error instanceof ApiError ||
+      error instanceof SyntaxError ||
+      options.signal?.aborted ||
+      (error instanceof Error && error.name === 'AbortError')
+    ) throw error;
     // `fetch` rejects without a response when the network is unavailable.
     // Keep that distinct from an HTTP 401 so transient loss does not sign out.
     throw new ApiError('Network error', null);
