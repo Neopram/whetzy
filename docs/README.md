@@ -121,3 +121,14 @@ banco viven en la fila `Contenido` de `AUTONOMOUS_STATE.md` y en
 2026-09-24: tras `5be177f`, `whetzy.com/landing/` sirve el hero nuevo). Wrangler a mano
 sigue valiendo (RUNBOOK §1). Después, `node frontend/scripts/check-deployed.mjs` en PASS.
 **Por eso `master` solo lo fusiona el dueño a mano (ADR-45)**: la sesión trabaja en rama + PR.
+
+## Evolución del motor adaptativo
+
+| Necesitas… | Lee |
+|---|---|
+| Arquitectura objetivo del motor cognitivo longitudinal (BKT/FSRS/IRT/Elo + memoria, transferencia, decisiones y experimentación) | [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md) |
+| Plan integral de transformación de producto y sus oleadas | [WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md](WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md) |
+| Auditoría de brechas y riesgos del producto | [PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md](PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md) |
+
+La arquitectura WCE es una dirección de diseño, no una afirmación de implementación. El estado operativo sigue exclusivamente en AUTONOMOUS_STATE.md; las decisiones, en DECISIONS.md.
+
