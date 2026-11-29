@@ -24,6 +24,7 @@ logger = logging.getLogger("whetzy")
 JOB_LEASE_SECONDS = 120
 JOB_HEARTBEAT_SECONDS = 30
 JOB_HEARTBEAT_TIMEOUT_SECONDS = 15
+JOB_HANDLER_DEFAULT_TIMEOUT_SECONDS = 900
 
 
 def _utcnow_naive() -> datetime:
@@ -37,15 +38,34 @@ class JobLeaseLostError(RuntimeError):
     code = "job_lease_lost_outcome_unknown"
 
 
-# Registry of job handlers: job_type -> handler function
+class JobHandlerTimeoutError(TimeoutError):
+    """The registered handler exceeded its declared execution deadline."""
+
+    code = "job_handler_timeout_outcome_unknown"
+
+
+# Registry of job handlers and their maximum wall-clock execution time.
 _JOB_HANDLERS: dict[str, Callable[[Job, AsyncSession], Any]] = {}
+_JOB_HANDLER_TIMEOUT_SECONDS: dict[str, int] = {}
 
 
-def register_job_handler(job_type: str) -> Callable[..., Any]:
-    """Decorator to register a job handler."""
+def register_job_handler(
+    job_type: str,
+    *,
+    timeout_seconds: int = JOB_HANDLER_DEFAULT_TIMEOUT_SECONDS,
+) -> Callable[..., Any]:
+    """Register a job handler with an explicit positive execution deadline."""
+    if timeout_seconds <= 0:
+        raise ValueError("job handler timeout must be a positive number of seconds")
+
     def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         _JOB_HANDLERS[job_type] = func
-        logger.info("Registered job handler: %s", job_type)
+        _JOB_HANDLER_TIMEOUT_SECONDS[job_type] = timeout_seconds
+        logger.info(
+            "Registered job handler: %s (timeout: %ds)",
+            job_type,
+            timeout_seconds,
+        )
         return func
     return decorator
 
@@ -90,9 +110,32 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
     if handler is None:
         raise UnknownJobTypeError(UnknownJobTypeError.code)
 
+    timeout_seconds = _JOB_HANDLER_TIMEOUT_SECONDS.get(
+        job.job_type,
+        JOB_HANDLER_DEFAULT_TIMEOUT_SECONDS,
+    )
+    deadline = asyncio.timeout(timeout_seconds)
     try:
-        result = await handler(job, db)
+        async with deadline:
+            result = await handler(job, db)
         return result or {}
+    except TimeoutError as exc:
+        # Distinguish our wall-clock deadline from a provider's own TimeoutError.
+        if deadline.expired():
+            logger.error(
+                "Job %d (%s) exceeded its execution deadline (%ds)",
+                job.id,
+                job.job_type,
+                timeout_seconds,
+            )
+            raise JobHandlerTimeoutError(JobHandlerTimeoutError.code) from exc
+        logger.error(
+            "Job %d (%s) handler raised; outcome requires reconciliation (error_type=%s)",
+            job.id,
+            job.job_type,
+            type(exc).__name__,
+        )
+        raise
     except Exception as exc:
         # Provider/DB exception messages may contain credentials or personal data.
         logger.error(
@@ -503,6 +546,8 @@ async def process_pending_jobs(
                     reason_code=(
                         JobLeaseLostError.code
                         if isinstance(exc, JobLeaseLostError)
+                        else JobHandlerTimeoutError.code
+                        if isinstance(exc, JobHandlerTimeoutError)
                         else "job_execution_outcome_unknown"
                     ),
                     detail=type(exc).__name__,
@@ -623,7 +668,7 @@ async def handle_dkt_retrain(job: Job, db: AsyncSession) -> dict[str, Any]:
     raise DisabledJobTypeError(job.job_type, _DISABLED_JOB_TYPES["dkt_retrain"])
 
 
-@register_job_handler("reactivation_check")
+@register_job_handler("reactivation_check", timeout_seconds=1800)
 async def handle_reactivation_check(job: Job, db: AsyncSession) -> dict[str, Any]:
     """Encolable a mano; lo normal es `periodic_jobs_loop` (services/periodic.py)."""
     from app.services.periodic import send_reactivation_offers
@@ -633,7 +678,7 @@ async def handle_reactivation_check(job: Job, db: AsyncSession) -> dict[str, Any
     return {"sent": sent}
 
 
-@register_job_handler("run_payouts")
+@register_job_handler("run_payouts", timeout_seconds=120)
 async def handle_run_payouts(job: Job, db: AsyncSession) -> dict[str, Any]:
     """Liquidación (28.7), encolable a mano para cualquier día; lo normal es
     el día 15 desde `periodic_jobs_loop`."""
