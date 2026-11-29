@@ -12,7 +12,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -57,6 +57,9 @@ class StudySession(Base):
     # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
     # «forced»…); pasa a `Response.selection_policy` al responderla.
     current_selection: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    # Exact learner-facing + private grading contract for the pending item.
+    # NULL is legacy/unverifiable; never create this at submit time.
+    current_question_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
     responses: Mapped[list[Response]] = relationship(
         back_populates="session", cascade="all, delete-orphan", order_by="Response.created_at"
@@ -75,7 +78,7 @@ class Response(Base):
         ForeignKey("study_sessions.id", ondelete="CASCADE"), nullable=False, index=True
     )
     question_id: Mapped[str] = mapped_column(
-        ForeignKey("questions.id", ondelete="CASCADE"), nullable=False, index=True
+        ForeignKey("questions.id", ondelete="RESTRICT"), nullable=False, index=True
     )
     correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     grade: Mapped[int] = mapped_column(Integer, nullable=False)  # FSRS grade 1-4
@@ -89,6 +92,10 @@ class Response(Base):
     # Which content_version of the question was active when this response was
     # recorded. Lets analytics distinguish answers to v1 from answers to v2.
     question_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    # Exact delivery snapshot copied from StudySession when the answer is accepted.
+    question_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    # Complete API result for exact event_id retries; NULL on legacy responses.
+    result_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
     # True when the learner pressed "I don't know" instead of answering. Kept
     # apart from `correct=False` so accuracy can be reported honestly and so
