@@ -217,7 +217,12 @@ async def collect_practice_sequences(
         event = response.engine_transition_snapshot
         if not isinstance(event, dict) or event.get("source") != "practice":
             continue
-        if event.get("declared_unknown") is True or event.get("calibration_eligible") is not True:
+        if (
+            event.get("snapshot_version") != 1
+            or event.get("declared_unknown") is not False
+            or response.declared_unknown
+            or event.get("calibration_eligible") is not True
+        ):
             continue
         assistance = event.get("assistance_context")
         if (
@@ -231,7 +236,11 @@ async def collect_practice_sequences(
         outcome = event.get("outcome")
         if not isinstance(question, dict) or question.get("skill_id") != skill_id:
             continue
-        if not isinstance(bkt, dict) or not isinstance(outcome, dict):
+        if (
+            not isinstance(bkt, dict)
+            or bkt.get("version") != "bkt-hmm-v1"
+            or not isinstance(outcome, dict)
+        ):
             continue
         params = bkt.get("params")
         parameter_metadata = bkt.get("parameter_metadata")
@@ -271,6 +280,7 @@ async def collect_practice_sequences(
         attempts_after = bkt.get("attempts_after")
         p_known_before = bkt.get("p_known_before")
         p_known_after = bkt.get("p_known_after_policy_bound")
+        p_known_unbounded_after = bkt.get("p_known_unbounded_after")
         p_l0 = params.get("p_l0")
         p_t = params.get("p_t")
         if (
@@ -282,12 +292,19 @@ async def collect_practice_sequences(
         try:
             p_known_before = _probability(p_known_before, "p_known_before")
             p_known_after = _probability(p_known_after, "p_known_after")
+            p_known_unbounded_after = _probability(
+                p_known_unbounded_after, "p_known_unbounded_after"
+            )
             p_l0 = _probability(p_l0, "p_l0")
             p_t = _probability(p_t, "p_t")
             p_guess = params.get("p_g") if bkt.get("p_guess_override") is None else bkt.get("p_guess_override")
             p_guess = _probability(p_guess, "p_guess")
             p_slip = _probability(params.get("p_s"), "p_s")
         except ValueError:
+            continue
+        if not math.isclose(
+            p_known_after, p_known_unbounded_after, rel_tol=1e-9, abs_tol=1e-9
+        ):
             continue
         user_key = hashlib.sha256(str(user_id).encode()).hexdigest()
         row: dict[str, Any] = {
