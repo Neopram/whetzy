@@ -368,3 +368,12 @@ La implementación ya usa `claim_token` UUID para proteger cada transición de e
 ### Estado de GitHub
 
 La PR #489 permanece abierta y en draft. Esta oleada no modifica `master`, producción ni datos existentes. El HEAD/commits y el último run se registran en el cierre de sesión de esta conversación y deben volver a consultarse antes de otra promoción.
+
+
+### Enmienda posterior — claim unitario y liquidaciones (2026-11-29)
+
+- Se restringió `claim_pending_jobs()` a `max_jobs=1`. El worker procesa un trabajo por ciclo; no deja una cola de jobs `running` con leases que todavía no reciben heartbeat. Las llamadas con `max_jobs>1` fallan antes de consultar la base. Esto sustituye el enfoque anterior de liberar el tail de un lote cancelado: el claim en lote deja de estar soportado hasta que exista un heartbeat de lote completo.
+- `run_payouts` ya no fuerza `today.replace(day=15)`; envía la fecha UTC real a `process_monthly_payouts`, por lo que un job insertado manualmente fuera del día 15 no puede saltarse el calendario.
+- `process_monthly_payouts` ahora selecciona pendientes con `FOR UPDATE SKIP LOCKED` para serializar el paso de `pending` a `processing` frente al scheduler y otros workers.
+- La liquidación de Whetzy solo prepara registros en `processing`; el pago efectivo sigue siendo una acción manual del owner. El worker no mueve dinero.
+- Regresiones añadidas: rechazo de claims >1, fecha real del handler `run_payouts` y row-lock `skip_locked`. Todas están escritas; aún no se han ejecutado.
