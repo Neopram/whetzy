@@ -1,10 +1,11 @@
 """Study sessions and individual question responses.
 
-Responses are an event log used by adaptive models and offline analysis. They
-are not, by themselves, a fully reproducible calibration dataset: response
-time is currently client-reported, and tutor/hint/solution assistance is not
-snapshotted on the response row. See the Cognitive Engine architecture for
-the evidence and provenance gaps.
+Responses are an event log used by adaptive models and offline analysis.
+New rows can carry immutable question, result and engine-transition snapshots,
+including exact BKT/Elo/FSRS inputs and outputs. Response time remains
+client-reported, and tutor/hint/solution assistance is not yet fully captured;
+calibration must therefore use only explicitly eligible, contiguous practice
+sequences and must not interpret assisted answers as unassisted evidence.
 """
 
 from __future__ import annotations
