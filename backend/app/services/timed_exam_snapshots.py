@@ -113,8 +113,21 @@ def snapshot_questions(snapshot: dict[str, Any] | None) -> list[dict[str, Any]] 
     return questions if isinstance(questions, list) else None
 
 
-def snapshot_by_id(snapshot: dict[str, Any] | None) -> dict[str, dict[str, Any]] | None:
+def snapshot_by_id(
+    snapshot: dict[str, Any] | None,
+    expected_question_ids: list[str] | None = None,
+) -> dict[str, dict[str, Any]] | None:
     questions = snapshot_questions(snapshot)
     if questions is None:
         return None
-    return {str(item["id"]): item for item in questions}
+    try:
+        by_id = {str(item["id"]): item for item in questions}
+    except (KeyError, TypeError):
+        return None
+    # A partial/corrupt snapshot is not a valid historical contract. Fail
+    # closed rather than silently treating missing items as wrong or eligible.
+    if len(by_id) != len(questions):
+        return None
+    if expected_question_ids is not None and set(by_id) != set(expected_question_ids):
+        return None
+    return by_id
