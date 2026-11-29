@@ -115,3 +115,29 @@ def test_transition_replay_refuses_incomplete_or_unsupported_snapshots():
         replay_engine_transition({"snapshot_version": 99})
     with pytest.raises(TransitionReplayError, match="incomplete"):
         replay_engine_transition({"snapshot_version": 1})
+
+
+def test_transition_replay_handles_declared_unknown_and_non_practice_evidence():
+    now = datetime.now(UTC)
+    state = _state(attempts=2, stability=8.0, last_review=now - timedelta(days=2))
+    question = _question()
+    transition = {}
+
+    _apply_engines(
+        state,
+        question,
+        False,
+        response_time_ms=900,
+        expected_time_ms=1000,
+        now=now,
+        source="duel",
+        declared_unknown=True,
+        transition_out=transition,
+    )
+
+    replay = replay_engine_transition(transition)
+    assert replay["replay_status"] == "verified"
+    assert replay["checks"]["bkt_policy_bounded_mastery"] is True
+    assert replay["checks"]["bkt_unknown_count"] is True
+    assert replay["checks"]["bkt_practice_attempts"] is True
+    assert replay["checks"]["elo_item_rating"] is True
