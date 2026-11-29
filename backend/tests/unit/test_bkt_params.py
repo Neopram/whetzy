@@ -332,9 +332,7 @@ async def test_prior_provenance_rejects_changed_discrimination_or_slip(db_sessio
 
 
 @pytest.mark.asyncio
-async def test_prior_provenance_rejects_formula_mutation_and_unsorted_items(
-    db_session, content_seed
-) -> None:
+async def test_prior_provenance_rejects_formula_mutation(db_session, content_seed) -> None:
     from copy import deepcopy
 
     from app.services.engine.bkt_params import _parameter_metadata
@@ -376,3 +374,58 @@ async def test_empty_prior_is_not_cached_before_practice_content_is_activated(
 
     assert skill_id in model.skill_params
     assert refreshed.p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_noncanonical_item_order(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    second_id = "q_bkt_provenance_second"
+    db_session.add(
+        Question(
+            id=second_id,
+            skill_id=content_seed["skill_id"],
+            type="mcq",
+            difficulty_tier="medium",
+            question_es="Segunda pregunta de procedencia",
+            question_en="Second provenance question",
+            options_es=["A", "B", "C", "D"],
+            options_en=["A", "B", "C", "D"],
+            correct_index=0,
+            explanation_es="",
+            explanation_en="",
+            pool="practica",
+            is_active=True,
+            discrimination=1.0,
+        )
+    )
+    await db_session.flush()
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    assert len(row.provenance["population"]["items"]) == 2
+
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"].reverse()
+    assert _parameter_metadata(
+        SkillBKTParams(
+            skill_id=row.skill_id,
+            p_l0=row.p_l0,
+            p_t=row.p_t,
+            p_g=row.p_g,
+            p_s=row.p_s,
+            p_dk_known=row.p_dk_known,
+            p_dk_unknown=row.p_dk_unknown,
+            source=row.source,
+            parameter_version=row.parameter_version,
+            provenance=corrupted,
+        )
+    )["status"] == "unverified"
