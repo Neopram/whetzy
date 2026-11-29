@@ -662,3 +662,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - 2026-11-29 · #489: alcance de evidencia documentado sin sobreafirmar: replay es reproducible/consistente con snapshots, pero no es no-repudio ni tamper-proof; pool CAT no demuestra exhaustividad de la consulta viva. Firma/HMAC y clave externa quedan como control futuro.
+
+
+- 2026-11-29 · #489: segunda regresión de asistencia: tutor entregado antes de crear la sesión de práctica (evento con `session_id=NULL`) debe excluir la respuesta posterior del collector BKT por usuario/pregunta. Test añadido en `backend/tests/integration/test_quiz.py`; pendiente de ejecución. Esto verifica el caso conservador cross-session sin atribuir retrospectivamente eventos posteriores.
+- Revalidación GitHub: run `46261052449`, asociado al HEAD previo `1a3d6731e86dbab826b7584d04a7f31253c62bde`; backend/frontend/Android/E2E concluyeron `failure` con `steps=null`. No hay evidencia de checkout ni ejecución de suites; no clasificar como PASS ni como fallo funcional.
+- Commits de continuidad de esta sesión: prueba de regresión de asistencia previa a sesión y actualización del diagnóstico CI. PR #489 sigue OPEN/DRAFT; master y producción sin cambios. No se ejecutaron migraciones, no se promovieron parámetros BKT y no se fusionó.
