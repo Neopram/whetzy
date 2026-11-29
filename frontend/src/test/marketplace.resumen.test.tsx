@@ -19,6 +19,20 @@ vi.mock('../services/api', async (importOriginal) => {
     content: { ...actual.content, tracks: vi.fn() },
     progress: { ...actual.progress, dashboard: vi.fn() },
   };
+
+  it('Free conserva la metadata necesaria del examen, pero oculta el banco general', async () => {
+    const certificationTrack = {
+      ...TRACK('cert', null),
+      is_certification: true,
+      cert_provider: 'AWS',
+      exam_question_count: 65,
+      exam_duration_minutes: 90,
+    };
+    await mount('es', [certificationTrack]);
+    expect(await screen.findByText(/65 preguntas · 90 min · AWS/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\\d+ preguntas en total/i);
+  });
+
 });
 const m = (f: unknown) => f as ReturnType<typeof vi.fn>;
 
@@ -66,12 +80,12 @@ describe('ADR-98: cifras del catálogo según respuesta del servidor', () => {
   it('Free ES no recibe contadores', async () => {
     await mount('es', [TRACK('a', null), TRACK('b', null)]);
     expect(await screen.findByText('Ruta a')).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/\\d+ rutas? ·|\\d+ preguntas?/i);
+    expect(document.body.textContent).not.toMatch(/\d+ rutas? ·|\d+ preguntas?/i);
   });
 
   it('Free EN no recibe contadores', async () => {
     await mount('en', [TRACK('a', null), TRACK('b', null)]);
     expect(await screen.findByText('Track a')).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/\\d+ tracks? ·|\\d+ questions?/i);
+    expect(document.body.textContent).not.toMatch(/\d+ tracks? ·|\d+ questions?/i);
   });
 });
