@@ -69,6 +69,7 @@ async def _run(dry_run: bool) -> int:
                     f"{skill_id}: p_g={params.p_g:.3f} p_s={params.p_s:.3f} "
                     f"(n={population.n_questions})"
                 )
+                written += 1
 
         if not dry_run:
             # Use the service's single authoritative upsert so parameter
