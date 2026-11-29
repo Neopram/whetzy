@@ -1632,3 +1632,11 @@ Todo está en la rama #489 y pendiente de ejecución de suites, migraciones y re
 - Newsletter distinguishes an uncertain timeout from a confirmed registration and avoids a blind resend.
 - Profile confirms Push unsubscription before disabling the preference; an unconfirmed DELETE preserves the previous state for retry.
 - Added timeout and ordering regression tests; written, not executed.
+
+### Actualización de validación — estabilidad frontend y worker (2026-11-29)
+
+- El cliente API y rutas no estándar de flags/push/newsletter/telemetría/health tienen deadlines explícitos y manejo de resultado incierto/cancelación.
+- Perfil confirma la baja de Push antes de guardar la preferencia apagada; las operaciones de navegador que no aceptan AbortSignal tienen cleanup de suscripciones tardías.
+- Worker opera con lote de uno; cancela de forma fail-closed y distingue claim cancelado de handler interrumpido; no hay retry automático de outcome_unknown.
+- Se añadieron tests de regresión; están escritos, no ejecutados por el bloqueo de GitHub Actions sin steps.
+- CI exacto del corte: run 46272384695, cuatro jobs sin steps.
