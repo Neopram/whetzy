@@ -399,3 +399,15 @@ La PR sigue en `Open · Draft`, sin merge. HEAD al checkpoint: `b564d00312e9066b
 La lista Git tree de este HEAD contiene 92 archivos de migración Alembic. Este es un recuento de inventario; no implica que `alembic heads` o `ScriptDirectory` se hayan ejecutado. Tampoco se validaron migraciones en PostgreSQL/SQLite disposable.
 
 Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `admin` del repositorio, pero no ofrece acciones de gestión de runners ni el endpoint de configuración de Actions. No atribuir el fallo a cuota, billing o permisos sin lectura de esos ajustes. No reintentar el mismo workflow mientras los jobs sigan sin runner.
+
+
+### Deadlines de ejecución por tipo de job (2026-11-29)
+
+- register_job_handler() admite timeout_seconds positivo por handler y guarda el contrato en _JOB_HANDLER_TIMEOUT_SECONDS.
+- Deadline por defecto para handlers no configurados: 900 s (15 min).
+- reactivation_check: 1.800 s (30 min), por su posible lote de envíos de marketing.
+- run_payouts: 120 s (2 min), ya que solo mueve filas a processing y no transfiere fondos.
+- execute_job() distingue el timeout de su propio scope asyncio del TimeoutError lanzado por un proveedor. Solo el primero se convierte en JobHandlerTimeoutError / job_handler_timeout_outcome_unknown.
+- Un deadline agotado cancela el handler y se registra como resultado incierto; no se reencola ni reintenta automáticamente.
+- Regresiones escritas: cancelación por deadline, distinción de timeout de proveedor y persistencia de estado incierto sin requeue. Pendientes de ejecución.
+- La cancelación sigue siendo cooperativa: un handler que capture y suprima CancelledError puede seguir trabajando. Los handlers deben propagar cancelaciones; el timeout no puede revertir efectos ya aceptados por un proveedor externo.
