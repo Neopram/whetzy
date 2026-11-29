@@ -80,7 +80,7 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
     # use, so this is a difference that only shows up in production.
     await db.commit()
 
-    frozen = snapshot_by_id(attempt.question_snapshots)
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
     if frozen is None:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
@@ -167,7 +167,7 @@ async def _start_and_serialise(
     # an uncommitted attempt is gone by the time the learner answers.
     await db.commit()
 
-    frozen = snapshot_by_id(attempt.question_snapshots)
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
     if frozen is None:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
@@ -391,7 +391,7 @@ async def submit_track_exam(
         # sitting the learner did, but letting it push mastery *down* would
         # punish trying to skip ahead - and an expired one says nothing about
         # what they know, only about the clock.
-        frozen = snapshot_by_id(attempt.question_snapshots)
+        frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
         if frozen is not None:
             for question_id in attempt.question_ids:
                 item = frozen[question_id]
