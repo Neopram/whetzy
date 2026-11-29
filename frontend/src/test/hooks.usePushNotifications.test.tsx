@@ -183,6 +183,25 @@ describe('usePushNotifications', () => {
       expect(h.fetchMock).toHaveBeenCalledTimes(1);
     });
 
+    it('cleans up a browser subscription that resolves after the timeout', async () => {
+      vi.useFakeTimers();
+      const h = install({ permission: 'granted' });
+      const lateSubscription = fakeSubscription();
+      let resolveSubscribe!: (value: ReturnType<typeof fakeSubscription>) => void;
+      h.subscribe.mockImplementation(() => new Promise((resolve) => {
+        resolveSubscribe = resolve;
+      }));
+      const { result } = renderHook(() => usePushNotifications());
+
+      const pending = result.current.subscribe();
+      await vi.advanceTimersByTimeAsync(12_000);
+      await expect(pending).resolves.toBe(false);
+
+      await act(async () => { resolveSubscribe(lateSubscription); });
+      await waitFor(() => expect(lateSubscription.unsubscribe).toHaveBeenCalledOnce());
+      expect(h.fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === 'POST')).toBe(false);
+    });
+
     it('asks for permission only when it has not been decided', async () => {
       const h = install({ permission: 'granted' });
       const { result } = renderHook(() => usePushNotifications());
