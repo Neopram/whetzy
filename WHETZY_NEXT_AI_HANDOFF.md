@@ -206,3 +206,14 @@ FINAL_EXECUTION_PROTOCOL.md, PRODUCT_INVARIANTS.md, UX_ACCEPTANCE_GATES.md, TECH
 
 ### Próximo gate
 Owner: resolver Actions Settings/Billing o autorizar runner aislado. Agente: ejecutar suites y migraciones en SHA exacto con logs/totales. Después: revisar server-side timeouts, payment sandbox, E2E, lease recovery, WCAG manual, SLO performance, backups/restore. No merge, deploy, migración productiva o pago desde esta PR.
+
+## Corrección de corte posterior — `294d33aa1f7b09dc9eec1709aac18c01e5466805` (2026-11-29)
+
+La última lectura de GitHub después de la oleada adicional informa:
+- PR #489 OPEN / DRAFT / unmerged / mergeable.
+- Rama `feat/whetzy-clean-transform-2026-11-28`; base/master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- 1.190 commits ahead, 0 behind; 382 archivos; +31.164 / −2.797.
+- Run `46272537127` asociado a este SHA: los cuatro jobs (backend/frontend/Android/E2E) terminan `failure` con `steps=null`. No hubo evidencia de checkout ni ejecución de tests. No es PASS ni fallo funcional confirmado.
+- El inventario de review threads de PR devuelve 0 hilos abiertos; no sustituye revisión independiente.
+
+El código nuevo de timeouts, estados inciertos, baja Push, cancelación de workers y claim guard está incorporado en la rama; sus pruebas siguen escritas/no ejecutadas. No se ha mergeado, desplegado, aplicado migración productiva ni tocado `master`.
