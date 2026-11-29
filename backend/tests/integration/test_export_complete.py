@@ -230,6 +230,10 @@ async def test_export_includes_immutable_quiz_placement_and_timed_exam_snapshots
         kind="track_final",
         question_ids=["q_snapshot_export"],
         question_snapshots=snapshot,
+        engine_transition_ledger=[{
+            "question_id": "q_snapshot_export",
+            "transition": {"snapshot_version": 1, "source": "test_out"},
+        }],
         duration_minutes=15,
         started_at=now,
         expires_at=now,
@@ -239,6 +243,10 @@ async def test_export_includes_immutable_quiz_placement_and_timed_exam_snapshots
     exported = await data_export.build_export(db_session, user)
     [attempt] = exported["tables"]["mock_exam_attempts"]
     assert attempt["question_snapshots"] == snapshot
+    assert attempt["engine_transition_ledger"] == [{
+        "question_id": "q_snapshot_export",
+        "transition": {"snapshot_version": 1, "source": "test_out"},
+    }]
     [session_row] = exported["study_sessions"]
     assert session_row["current_question_snapshot"] == session_snapshot
     [response_row] = exported["responses"]
