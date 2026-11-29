@@ -45,9 +45,11 @@ def test_downgrade_refuses_to_drop_live_claim_and_lease_evidence() -> None:
     migration = _load_migration()
     bind = _Bind(active_claims=2)
     dropped: list[tuple[str, str]] = []
+    dropped_indexes: list[tuple[str, str]] = []
     migration.op = SimpleNamespace(
         get_bind=lambda: bind,
         drop_column=lambda table, column: dropped.append((table, column)),
+        drop_index=lambda index, table_name: dropped_indexes.append((table_name, index)),
     )
 
     with pytest.raises(RuntimeError, match="2 job rows retain claim/lease evidence"):
@@ -84,7 +86,10 @@ def test_upgrade_adds_claim_token_and_both_lease_columns() -> None:
     def add_column(table, column):
         added.append((table, column.name))
 
-    migration.op = SimpleNamespace(add_column=add_column)
+    migration.op = SimpleNamespace(
+        add_column=add_column,
+        create_index=lambda *_args, **_kwargs: None,
+    )
     migration.upgrade()
 
     assert added == [
