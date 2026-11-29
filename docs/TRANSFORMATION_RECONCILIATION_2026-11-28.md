@@ -1392,3 +1392,14 @@ Se extendió la auditoría a los caminos de simulacro y reintento:
 Se revisó la cadena reciente: 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. Por tanto, las dos migraciones recientes citadas en la nota previa NO son dos puntas independientes: la cadena de certificación desciende de la migración de glossary y esta desciende de shared_controls. Se corrige la afirmación de divergencia para ese subconjunto. Todavía no se ha ejecutado alembic heads sobre el checkout/entorno, ni se ha verificado el grafo completo de las 84 migraciones; no se debe declarar que el repositorio tiene una sola cabeza hasta completar esa comprobación.
 
 Estado: ampliación de auditoría y corrección documental. Sin cambios funcionales, schema ni migraciones. Tests no ejecutados.
+### C0 — ampliación: finales de track y test-out (2026-11-29)
+
+Se inspeccionó además `track_exam.py` y los endpoints de `exams.py`:
+
+- `_persist_attempt()` comparte `MockExamAttempt` con el simulacro y congela IDs, pass_pct y reloj, pero no contenido ni parámetros.
+- `track_exam.score_attempt()` vuelve a cargar Question y Skill para corregir y construir el desglose. Un cambio de correct_index o skill_id después del inicio puede cambiar nota y desglose.
+- El endpoint de test-out vuelve a consultar Question después de puntuar y usa el skill_id/correct_index actuales para `apply_exam_evidence()`. Incluso si se congelara solo la nota, la evidencia de mastery podría asignarse a otra skill tras una reasignación editorial.
+- `_serialise_mock_start()` y `_start_and_serialise()` vuelven a cargar las filas actuales para devolver las preguntas al cliente; no leen una captura asociada al intento.
+- El reporte final sí se guarda en `attempt.report` y el GET de resultado lo devuelve sin recalcular. Eso protege el informe una vez enviado, pero no protege la experiencia ni el grading mientras la sesión está en curso.
+
+Conclusión ampliada: los tres tipos de examen que comparten MockExamAttempt (certification/mock, track_final y test_out) deben migrarse conjuntamente. La captura debe servir tanto a serialización como a grading y evidencia de skill; no es correcto implementar snapshots solo en mock_exam.py.
