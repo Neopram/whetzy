@@ -204,3 +204,570 @@ Este apartado es una guía de trabajo, no una opinión legal. La revisión final
 - No se modificó master, no se fusionó, no se desplegó y no se modificó WI.
 
 **Siguiente criterio:** convertir esta lista en matriz de aceptación verificable y cerrar primero los riesgos P0; después completar visual, contenido, IDE y gamificación. Solo entonces recalcular el porcentaje global y ejecutar la fase final de pruebas y release.
+
+
+---
+
+## 10. Segunda auditoría profunda: alcance y método
+
+**Corte ampliado:** rama `feat/whetzy-clean-transform-2026-11-28`, HEAD leído al iniciar esta segunda pasada `623fd83c44f26919ad7a9edbd9ab2dbc3968cfe6` (2026-11-29).
+
+Esta pasada no se limita a enumerar las páginas. Se revisó el código de las 38 entradas de página, sus estilos cuando existen, los componentes clave, sus dependencias de API y una muestra de servicios/backend, contenido, scripts y documentación. Se siguieron los flujos principales: descubrimiento → onboarding → lección → práctica/quiz → progreso/readiness → examen → proyecto → informe público → pagos/perfil → administración.
+
+**Límite de evidencia:** se ha leído cada archivo de página y se inspeccionaron dependencias representativas y críticas; no se ha hecho todavía una lectura línea por línea de todos los más de 5.000 blobs del repo. Tampoco se ha podido renderizar la rama completa en un navegador real ni ejecutar las suites porque GitHub Actions no asigna runner. Por ello, las conclusiones de interfaz se distinguen de las que requieren capturas, y los riesgos dinámicos no se presentan como exploits confirmados.
+
+Etiquetas usadas:
+- **Confirmado por código/datos:** se observa directamente en un archivo o dato del repo.
+- **Riesgo por validar:** el diseño abre una posibilidad o falta una evidencia; necesita prueba específica.
+- **Mejora de producto:** propuesta desde el recorrido de un alumno, no un defecto demostrado.
+- **Bloqueo humano/externo:** necesita decisión, proveedor, abogado, tienda o acceso del propietario.
+
+## 11. Recorrido como alumno: dónde me atascaría y qué cambiaría
+
+### 11.1 Antes de registrarme
+
+Como usuario nuevo necesito responder rápidamente: ¿qué puedo aprender?, ¿para quién es?, ¿cuánto tiempo exige?, ¿qué voy a poder hacer al final?, ¿qué evidencia recibiré?, ¿qué incluye Free?, ¿qué diferencia una ruta de una certificación?, ¿cómo se compara con el examen oficial?
+
+La landing tiene una base ES/EN, listado de áreas, certificaciones, planes y FAQ; evita testimonios falsos, lo cual es correcto mientras no existan usuarios verificados. Pero no demuestra todavía la experiencia real del producto: faltan demostraciones cortas y navegables de una lección, una corrección con tutor, un reto de código y un informe de readiness. Una persona puede ver muchas promesas sin entender el método de enseñanza.
+
+**Cambios propuestos**
+1. Demo pública guiada de 3–5 minutos, sin crear cuenta, con una skill real y contenido editorial revisado.
+2. Una página por certificación con guía oficial, objetivos cubiertos, habilidades, cantidad de práctica, muestra de lección, tipos de ejercicio, estructura del simulacro y qué significa (y qué no significa) readiness.
+3. Mostrar explícitamente «qué incluye Free» y «qué aporta Pro/Pro Max», con los límites de IA visibles, sin limitar el motor de aprendizaje ni degradar artificialmente el contenido gratuito.
+4. Sustituir cualquier claim genérico por datos con fecha, definición, denominador y fuente. No publicar ratings, reviews, empleabilidad, mejora media ni pass rate sin cohortes y evidencia.
+5. Presentar los proyectos como entregables demostrables, pero distinguir claramente los pasos ejecutados en cliente de los que valida el servidor.
+
+### 11.2 Al elegir una ruta
+
+El catálogo es funcional: tracks se cargan desde API, se filtran por área y certificación, se puede buscar en ES/EN y cada ruta lleva a su currículo, mapa de progreso y glosario. El catálogo también muestra cantidad de preguntas y formato de examen cuando aplica.
+
+Como alumno, eso todavía me dice más sobre el volumen de preguntas que sobre lo que aprenderé. No veo de forma suficientemente prominente el tiempo real de dedicación, nivel de entrada, prerequisitos, proyectos, conocimientos concretos que podré demostrar, calidad/profundidad de lecciones ni fecha/versión de referencia de la ruta.
+
+**Cambios propuestos**
+- En cada ficha: «Aprenderás a…», prerequisitos, resultados observables, herramientas/lenguajes, lecciones, prácticas, laboratorios, proyectos y evaluación.
+- Cambiar el peso visual del contador de preguntas por la profundidad y variedad de actividades.
+- Diferenciar preguntas de recuerdo, aplicación, diagnóstico, debugging y ejecución real.
+- Añadir muestra de 1 lección y 1 reto antes de iniciar.
+- Mostrar si una ruta está completa, en desarrollo, con contenido en revisión editorial o con certificación/simulacro no disponible.
+- El botón de comenzar debería explicar si arranca un diagnóstico, una lección, práctica o repaso.
+
+### 11.3 Al aprender una skill
+
+La pantalla `LessonScreen.tsx` transforma el cuerpo de la lección en pasos de texto de unos 420 caracteres y añade una tarjeta para el ejemplo de código. Tiene progreso por pasos, fuente, botón de copiar, posibilidad de abrir el ejemplo en Playground y CTA a practicar.
+
+El problema didáctico es que dividir un texto en tarjetas no lo convierte en una secuencia pedagógica. En la lección real muestreada de track30 (`les300601.json`), la duración declarada es **25 minutos**; la explicación tiene tres párrafos, después un ejemplo de texto/datos y una salida esperada. No se observa en ese recorrido una comprobación conceptual entre párrafos, una tarea guiada que el alumno deba resolver ni un cierre que recupere el objetivo aprendido. El ejemplo se puede abrir en Playground, pero es una acción aparte.
+
+En esa misma muestra, la pregunta inicial de `mod3006.json` pide recordar los tres componentes de Lean Startup. Tiene opciones bilingües y explicación, pero evalúa recuerdo factual más que capacidad de aplicar el método a una situación nueva. Es una muestra, no una calificación de todas las 420 preguntas.
+
+**Cambios propuestos por lección**
+1. Objetivo de aprendizaje en lenguaje claro y criterio observable de éxito.
+2. «Por qué importa» y contexto profesional.
+3. Concepto/mental model explicado con analogía o diagrama.
+4. Ejemplo resuelto paso a paso, con razonamiento y no solo código final.
+5. Errores frecuentes y cómo diagnosticarlos.
+6. Microactividad de recuperación/aplicación.
+7. Laboratorio guiado o simulación.
+8. Pregunta de transferencia a un caso diferente.
+9. Resumen recuperable y enlace a prerequisitos/próxima skill.
+10. Fuentes concretas, fecha de última revisión, versión y autor/revisor editorial.
+
+No todas las skills necesitan la misma longitud. Una definición básica puede ser una microlección breve; una skill compleja (IAM, redes, SQL joins, threat modeling, deployment, modelos de ML) necesita una lección profunda y práctica. El motor debe decidir qué explicación suplementaria mostrar según errores, incertidumbre y prerequisitos; no reducirlo todo a una unidad de 200 palabras.
+
+### 11.4 Al practicar
+
+La página Practicar ofrece práctica adaptativa, repaso vencido, simulacro y duelo. Es una buena selección inicial, pero el alumno no puede entender siempre de antemano qué tipos de retos va a resolver ni cuál es el beneficio esperado. El modo adaptativo inicia una sesión de diez preguntas; no ofrece un selector visible de objetivo, duración o modalidad (p. ej. explicar, resolver, depurar, aplicar).
+
+**Cambios propuestos**
+- Antes de empezar, mostrar el objetivo de la sesión, skill/área, número estimado de tareas, por qué se eligió y qué criterio de cierre se usará.
+- Permitir «tengo 5, 10 o 20 minutos» sin alterar el nivel de rigor.
+- Alternar recuperación, caso aplicado, debugging, ejecución, selección razonada, explicación libre y revisión espaciada.
+- Después de un error, no limitarse a mostrar la explicación: ofrecer una pista progresiva, ejemplo alternativo, microlección y un nuevo caso equivalente.
+- Después de una respuesta acertada, usar preguntas de transferencia para comprobar si se entendió el concepto y no solo se memorizó la respuesta.
+- Hacer visible cuándo una pregunta se repite y por qué (FSRS), diferenciando revisión deliberada de contenido nuevo.
+
+### 11.5 Al evaluar readiness o rendir un examen
+
+La pantalla Readiness tiene una virtud importante: presenta evidencia observada, respuestas y aciertos; usa bandas y evita convertir una estimación del motor en una probabilidad falsa de aprobar. Placement también muestra fiabilidad baja cuando el estimador tiene poca evidencia. El examen final muestra nota bruta, corte y resultados por skill.
+
+Pero el simulacro de certificación tiene una dependencia clave: `MOCK_EXAM_RESERVED_POOL_ENABLED=False` por defecto. Con ese flag apagado, `mock_exam.py` puede usar preguntas de práctica; el examen certificador normal depende de ese pool reservado y no queda disponible para usuarios normales. Un simulacro que reutiliza preguntas ya vistas puede medir familiaridad/memoria además de conocimiento. Debe decirlo con claridad y no presentarse como rehearsal equivalente al examen oficial hasta tener banco reservado suficiente.
+
+**Cambios propuestos**
+- Mostrar cobertura del blueprint oficial, qué dominios están evaluados y cuáles aún no tienen evidencia.
+- Mostrar cuántas preguntas ya se practicaron antes y cuántas son nuevas/reservadas.
+- Indicar incertidumbre por dominio y tamaño de muestra; no ocultar muestras pequeñas detrás de porcentajes.
+- Proporcionar una explicación de cada dominio: por qué está débil, qué skill lo explica y qué plan concreto lo mejorará.
+- Congelar el blueprint/versión, el banco y la metodología de cada intento para reproducibilidad.
+- Separar con claridad simulacro de práctica, examen final del track y examen certificador de Whetzy.
+- No afirmar que Whetzy entrega una certificación oficial del proveedor; el certificado de Whetzy tiene que explicar exactamente qué evalúa y qué no acredita.
+
+## 12. Auditoría pantalla por pantalla — 38 entradas
+
+La columna «hallazgo» refleja código o comportamiento visible en la implementación inspeccionada. «Siguiente mejora» es el criterio de producto recomendado. Las comprobaciones de aspecto final, accesibilidad y estados deben terminar con capturas en 390 px y escritorio, ES/EN, oscuro/claro, además de teclado/lector de pantalla.
+
+| Pantalla / archivo principal | Qué veo como usuario / hallazgo | Qué mejoraría / prioridad |
+|---|---|---|
+| **Admin** — `frontend/src/pages/AdminScreen.tsx`, `components/command/CommandCenter.tsx`, `components/command/registry.ts` | La página es una puerta a un escritorio administrativo tipo Command Center, con dock, launcher, ventanas, deep links, paleta Ctrl/⌘K y control de 2FA. Es una experiencia distinta a la aplicación del alumno. La serie 55 todavía registra deuda en auditoría de acciones admin: resultado y request_id (55.2). | Separar navegación por rol y tareas frecuentes; evitar convertir cada pantalla en ventana si añade fricción; mostrar última actualización, propietario, permisos y fuente de cada cifra. Cerrar action log completo y pruebas de autorización por endpoint. |
+| **Auth** — `pages/AuthScreen.tsx`, auth endpoints, `services/api.ts` | Email y login social están presentes; la interfaz ofrece Google, GitHub y Apple según claves i18n. La política de privacidad no identifica claramente esos proveedores en el listado actual. | Reescribir onboarding de cuenta para explicar por qué se pide cada dato, permitir recuperación/resend claro, identificar el proveedor de login y cerrar paridad entre el consentimiento de marketing y su estado persistido. Validar Sign in with Apple y reglas de tiendas antes de iOS. |
+| **Certificate** — `pages/CertificateScreen.tsx`, `components/certificate/CertificateCard.tsx`, `exams.py` | El verificador público hace una cosa y no mete un upsell: buena decisión. Pero cualquier fallo de API se pinta como «no encontrado», incluidos errores transitorios/500; el usuario puede creer que su certificado es falso cuando solo no se pudo comprobar. | Mantener anti-enumeración, pero distinguir visualmente «código no encontrado» de «no se pudo verificar ahora» sin filtrar existencia. Mostrar titular, fecha, evaluación, método/versión y estado de revocación; no confundir con certificado oficial de un proveedor. |
+| **Checkout** — `pages/CheckoutScreen.tsx`, `services/paddle_billing.py`, `endpoints/billing.py` | Se muestra el plan, beneficios, renovación, checkbox de desistimiento y se espera a la confirmación del servidor tras el checkout. Buena separación entre checkout completado y suscripción realmente activa. El endpoint heredado Stripe sigue en el backend. | Mostrar desglose de precio/impuestos/periodicidad/fecha de renovación; hacer que el importe visible proceda del mismo registro que Paddle; eliminar o desactivar con claridad rutas Stripe residuales; probar reintentos, cancelación, refund, duplicados y webhook fuera de orden. Revisar consentimiento de contenido digital y confirmación durable. |
+| **Delete Account** — `pages/DeleteAccountScreen.tsx`, `services/account_deletion.py` | La acción requiere confirmación explícita, no es un botón accidental. Existe una ventana de recuperación documentada de 30 días en el servicio. | Explicar antes de confirmar qué se borra, cuándo, qué se anonimiza, qué datos deben conservarse por ley y cómo revocar la solicitud. Mostrar fecha exacta de purga y estado de solicitud; probar exportación y restauración en estados combinados de suspensión/borrado. |
+| **Duel** — `pages/DuelScreen.tsx`, `endpoints/duels.py` | Tiene preguntas, feedback, respuesta del rival, moderación, bloqueo y reportes. Hallazgo confirmado: si falla `duelsApi.answer`, el catch no comunica el error y deja avanzar porque el botón «Siguiente» depende de `selected !== null`. La respuesta puede no quedar registrada. | No avanzar hasta ACK del servidor; conservar la selección, mostrar «No se registró» y permitir reintentar idempotentemente. Añadir reconexión y recuperar estado. Usar duelos centrados en aprendizaje, no velocidad o vergüenza. |
+| **Evidence** — `pages/EvidenceScreen.tsx`, `lib/catalog.ts`, i18n | La página explica qué mide y qué no mide Whetzy y muestra cifras de catálogo. El corte visible está fijado en 2026-11-01. En el pie figura «contenido PSF / PSF content», incompatible con la licencia general declarada en `LICENSE` para el contenido original (`CC BY-NC-ND 4.0`) y con el tratamiento de licencias de terceros. | Corregir el pie legal, publicar scope exacto de cada licencia, fecha/commit de los datos, denominador y método de cómputo. Generar los números desde un snapshot validado; no presentar métricas estáticas de hace semanas como «actualizadas». |
+| **Forgot Password** — `pages/ForgotPasswordPage.tsx`, auth endpoints | Flujo separado de autenticación. La página debe protegerse contra enumeración de cuentas y estados de token caducado. | Respuesta de interfaz indistinguible si una cuenta existe o no; mostrar expiración, reenvío, cooldown y recuperación con teclado. Probar token usado, expirado, revocado y solicitudes concurrentes. |
+| **Home / Hoy** — `pages/HomeScreen.tsx`, `lib/todayAction.ts`, `lib/homeMoments.ts` | Es una buena decisión mostrar una acción prioritaria en vez de abrumar con diez CTA. La acción se deriva de repaso vencido, palanca de certificación, lección siguiente o práctica. La pantalla depende de varias peticiones de dashboard/rutas/readiness/currículo. | Explicar el «por qué hoy» de forma visible; cuando falte una petición, no presentar una recomendación genérica como personalizada. Añadir una vista semanal ligera y un plan de recuperación sin crear culpa. El contenido debe explicar qué se aprenderá en cada acción, no solo cuántas preguntas. |
+| **Instructor** — `pages/InstructorScreen.tsx`, `components/instructor/*` | La pantalla está protegida por `canCreateCourses`; muestra perfil, cursos, analítica y payouts. La presencia de una pestaña de pagos no prueba que exista payout real habilitado. | Señalar estado de publicación, ventas, saldo pendiente, comisión, pago y restricciones; separar «módulo disponible» de «payout operativo». No vender a instructores un panel o ingresos sin rails, soporte, moderación y contrato listos. |
+| **Landing** — `pages/LandingScreen.tsx`, i18n, prerender | Tiene lenguaje ES/EN, rutas, precios, FAQ y CTA. El producto evita fingir prueba social cuando aún no hay usuarios. | Añadir demo real de aprendizaje, tutor, laboratorio y readiness; explicar profundidad por ruta; explicar diferencia Pro/Pro Max; bajar contadores de preguntas a segundo plano. Añadir casos de uso con contenido real, no testimonios simulados. |
+| **League** — `pages/LeagueScreen.tsx`, `services/gamification/service.py` | Liga semanal, zonas de ascenso/descenso y opt-out. El backend puede degradar al alumno a una liga inferior si queda en zona de descenso. No pierde maestría por eso, pero sí rango. El ranking se basa en XP, no en aprendizaje retenido. | Mantener participación opcional y permitir pausa/descanso; eliminar sensación de castigo. Clasificar por progreso saludable, mastery/revisión completada y consistencia, no solo volumen de XP. Evitar que alumnos con más tiempo disponible dominen sistemáticamente la liga. |
+| **Legal** — `pages/LegalScreen.tsx`, i18n, `docs/legal/*` | Privacidad, términos y reembolsos están publicados. La cláusula de desistimiento en términos dice que puede desistir en 14 días, luego que al iniciar el servicio renuncia y también que contacte para ejercerlo: la redacción es confusa/contradictoria aunque el checkout tenga un checkbox separado con consentimiento y reconocimiento explícitos. El listado de procesadores no incluye los proveedores OAuth Google/GitHub/Apple. | Revisión profesional de consumidor/privacidad/IP; matriz proveedor–datos–propósito–rol–país–retención–base jurídica–DPA–transferencia; hacer que términos, checkbox, emails de confirmación y reembolsos digan exactamente lo mismo. Actualizar `docs/legal/README.md`: sigue diciendo que falta nombre del titular aunque el código ya publica `LEGAL_OPERATOR_NAME`. |
+| **Lesson** — `pages/LessonScreen.tsx`, `lib/lessonSteps.ts`, `content/lessons/*` | Una unidad de texto se divide en tarjetas de unos 420 caracteres y el ejemplo se convierte en otra tarjeta. Es cómoda de leer en móvil, pero visualmente trocear texto no equivale a enseñar paso a paso. En la muestra track30, 25 min declarados no se acompañan de 25 min de actividades guiadas observables. | Insertar interacción real, checkpoints, pistas, ejemplos alternativos, errores frecuentes, visuales, resumen y transferencia. Medir duración real con usuarios. Dar más profundidad a skills complejas y menos densidad a skills sencillas. |
+| **Marketplace / Catálogo** — `pages/MarketplaceScreen.tsx` | El código declara que la pantalla es el catálogo de lo que se puede estudiar; no es un marketplace de instructores ni de cursos de terceros. Las tarjetas muestran preguntas, badge de certificación y progreso; no muestran rating o reviews inventadas (el código anterior las eliminó porque no eran datos reales). | Renombrar a «Explorar rutas» o «Catálogo» para evitar expectativas de marketplace comercial. Añadir syllabus, resultados, horas realistas, prerequisitos, lecciones, proyectos, modalidad y estado de calidad. La cantidad de preguntas no debe ser la propuesta de valor principal. |
+| **Mastery Report** — `pages/MasteryReportScreen.tsx`, endpoint de informes | Informe público por código, snapshot con nombre, username, respuestas, precisión, racha, rutas y skills dominadas. Cualquier error de API se muestra como «no encontrado», aunque la causa pueda ser temporal. | Añadir vista previa para el alumno, consentimiento explícito, campos compartibles seleccionables, caducidad/revocación y registro de generación. Diferenciar un snapshot histórico de estado actual. No compartir racha/username si no hace falta. |
+| **Mock Exam** — `pages/MockExamScreen.tsx`, `services/mock_exam.py`, `services/certification.py` | Simulacro y examen certificador son modalidades distintas. El reporte evita fabricar la escala oficial; es un buen criterio de honestidad. Pero el banco reservado está apagado por defecto; el simulacro puede reciclar práctica y el examen certificador común no está disponible hasta que el banco reservado exista y se habilite. | Etiquetar reutilización de preguntas, crear reserva suficiente por blueprint, mantener bank/version hash en intentos y ofrecer plan de mejora por dominio. No mostrar CTA de examen certificador como comprable si el backend dice unavailable. |
+| **Onboarding** — `pages/OnboardingScreen.tsx` | Pregunta objetivo, ruta, certificación opcional, experiencia y si empieza desde cero o hace placement. Es más útil que una inferencia automática de ruta. | Añadir una pregunta sobre contexto/resultado esperado (trabajo, proyecto, examen, curiosidad), herramientas disponibles y tiempo sostenible; hacerla opcional y editable en Perfil. No usar autodeclaración de experiencia como sustituto del diagnóstico. Al finalizar, devolver un plan personalizado comprensible, no solo llevar a Hoy. |
+| **Placement** — `pages/PlacementScreen.tsx`, `services/placement.py` | Test adaptativo de 20 preguntas con estimador IRT/EAP; muestra nivel en palabras y fiabilidad baja si el dato no es suficiente; propone módulos que se pueden saltar. Es una buena base. | Enseñar qué evidencia sostiene el nivel, el margen de incertidumbre y por qué se recomienda saltar módulos; permitir repetir diagnóstico con cooldown si el alumno lo desea, sin borrar progreso adquirido. Auditar que las preguntas cubren prerequisitos del track elegido y no se reutilicen de forma sesgada. |
+| **Playground** — `pages/PlaygroundScreen.tsx`, `components/quiz/MonacoCodeEditor.tsx`, `hooks/useRuntime.ts` | Editor Monaco, runtime tabs Python/SQL/JS, salida e historial local. No es un IDE de proyecto: no hay árbol de archivos, múltiples ficheros, depurador, terminal, gestor de dependencias ni diagnóstico de lenguaje completo. Además, la semántica entre runtimes difiere: Python conserva instancia del worker, SQL crea base de datos nueva en cada ejecución y JS crea/termina un worker por ejecución. | Crear workspace con archivos, consola, tests, breakpoints/step debugger, datasets, reset y persistencia explícita. Indicar «estado se conserva» o «se reinicia» por runtime. Aislar el código y bloquear red/credenciales; no confundir syntax highlighting con IDE inteligente. |
+| **Practice** — `pages/PracticeScreen.tsx` | Cuatro opciones legibles: adaptativa, repaso, simulacro y duelo. El modo adaptativo abre una sesión fija de 10 preguntas y no muestra antes el mix real de tareas ni un objetivo elegido por el alumno. | Configurar intención/duración/tipo de reto y explicar la selección adaptativa. Incluir práctica conceptual, escenarios, debugging, proyectos y laboratorios además de MCQ. No añadir otro botón para cada nueva modalidad: crear un planificador de sesión. |
+| **Profile** — `pages/ProfileScreen.tsx`, `hooks/usePushNotifications.ts` | Reúne racha, nivel, badges, suscripción, idioma, tema, sonido, haptics, correo comercial, perfil público, notificaciones, exportación y baja. Hallazgo: `streakPushOn` arranca en `true` local sin leer la preferencia guardada del servidor; el interruptor puede mostrar un estado incorrecto al entrar. La petición PATCH se captura sin tratar errores/respuesta HTTP. | Cargar preferencias reales antes de pintar el switch; guardar/confirmar y revertir en error; permitir desactivar y comprobar suscripción push sin estado engañoso. Agrupar Perfil en identidad, aprendizaje, privacidad, notificaciones, accesibilidad y facturación. |
+| **Project** — `pages/ProjectScreen.tsx`, `endpoints/project.py`, `services/sql_sandbox.py` | Proyectos paso a paso, progreso de servidor y pruebas para SQL ejecutadas en backend. Python/JS usan el resultado booleano enviado por navegador para marcar avance: el cliente puede forzar `passed=true` con código no vacío y distinto del starter. El código marca el proyecto no verificado, pero deja avanzar/completar pasos. | No dar progreso autoritativo por booleano del navegador; validar Python/JS en entorno aislado o separar «explorado en cliente» de «verificado por servidor». Guardar logs/tests/versiones. Cada proyecto debe tener rúbrica, artefacto final, test cases, feedback, fuente y evidencia exportable. |
+| **Public Profile** — `pages/PublicProfileScreen.tsx`, `profiles.py` | Perfil público depende de opt-in; puede aportar portfolio y reputación. | Mostrar preview de exactamente los datos públicos, granularidad por categoría, fecha de expiración/revocación y opción de ocultar racha/username. No activar exposición de skills/progreso por defecto. |
+| **Quiz** — `pages/QuizScreen.tsx`, `components/quiz/*`, `services/quiz.py` | Es el núcleo de la experiencia. El archivo principal supera 1.200 líneas y orquesta estados, respuestas, errores, animaciones, tutor, feedback y tipos de pregunta. | Extraer state machine, hooks de sesión, renderer por tipo, feedback, source panel y tutor contextual. Crear contrato por tipo de pregunta y pruebas de regresión; verificar que cada tipo tiene una experiencia pedagógica apropiada y no todo acaba en «elige A/B/C/D». |
+| **Readiness** — `pages/ReadinessScreen.tsx`, `evidenceBand.ts`, `mock_exam.py` | Presenta bandas por evidencia, tamaño de muestra y dominios; evita mostrar probabilidades falsas. | Añadir contexto de cobertura, fecha y versión del exam guide, incertidumbre por dominio, habilidades sin muestrear y recomendación concreta. Evitar que una banda sólida se interprete como garantía de aprobado. |
+| **Reset Password** — `pages/ResetPasswordPage.tsx` | Paso final de recuperación. | Validar expiración, repetición, fuerza de contraseña, feedback de error sin revelar cuenta y finalización de sesiones si corresponde; revisar móvil/teclado/lector de pantalla. |
+| **Stats** — `pages/StatsScreen.tsx` | Resumen de actividad y dominio. | Pasar de contadores aislados a línea temporal: progreso por skill, recuperación FSRS, precisión ajustada por dificultad, práctica deliberada, proyectos terminados y cambios por semana. No confundir tiempo de pantalla con aprendizaje. |
+| **Status** — `pages/StatusPage.tsx`, `main.py` | La página consulta `/health/ready`, que hace `SELECT 1`: su alcance real es proceso/API y base de datos. No verifica Groq, Paddle, Resend, jobs, pushes, Content Loader ni sandbox del navegador. | Rotular «API y base de datos» y añadir componentes/indicadores solo con probes fiables y sin revelar secretos. Registrar last success, last incident y fecha; evitar mostrar «todo operacional» si solo hay un SELECT 1. |
+| **Track Exam** — `pages/TrackExamScreen.tsx`, `services/track_exam.py` | Examen final/test-out usa blueprint calculado por skill y distribuye preguntas de forma determinista; el resultado incluye desglose por skill. | Mostrar cobertura real, criterio de aprobado, tiempo, versión y por qué cada skill cuenta; proteger el test-out de preguntas ya memorizadas y no permitir que un solo examen borre/reduzca maestría previa. |
+| **Tracks** — `pages/TracksScreen.tsx`, `components/tracks/*` | Tiene catálogo, vista de ruta, currículo, mapa de skills, glosario y test-out. El componente es grande (762 líneas) y mezcla selección, catálogo, detalle, mapa, glosario, test-out y CTA. | Extraer vistas/hook de ruta; poner objetivo, prerequisito, dificultad, lecciones, prácticas y proyecto en la ficha; mejorar comparación de tracks sin ranking de mercado falso. Evitar que un mapa de nodos sin contexto parezca «juego» sin explicar qué aprende cada nodo. |
+| **UI Kit** — `pages/UiKitScreen.tsx` | Página de catálogo visual para componentes. | Verificar que la ruta está restringida en producción/solo desarrollo o admin. No permitir que un usuario final encuentre un playground de componentes de diseño. Mantener como harness de QA si tiene valor. |
+| **Verify Email** — `pages/VerifyEmailPage.tsx` | Confirma el correo. | Estados explícitos: enlace caducado/usado, reenviar, correo cambiado, cuenta ya verificada; prevenir carreras/reenvío excesivo y mostrar ayuda sin exponer tokens. |
+| **Wallet** — `pages/WalletScreen.tsx`, `services/economy.py`, `learning_rewards.py` | Presenta saldo, referidos, códigos, créditos, reportes y tienda de freezes. Los créditos son lotes con caducidad (learning credits 90 días; algunos bonuses iniciales 30). | Separar XP (progreso permanente), créditos promocionales y créditos de aprendizaje gastables. Mostrar origen, caducidad, orden FIFO, qué compra cada crédito y recibo de transacción. No permitir que una recompensa borre maestría ni que expirar saldo se interprete como perder aprendizaje. |
+| **Blog** — `pages/marketing/BlogPage.tsx`, `content/blog/*` | Muestra artículos con un parser Markdown propio, no un parser general. La prueba descrita cubre fixtures y no el corpus vivo. | Validar cada artículo real en build, permitir solo protocolos de enlace seguros (https/mailto/rutas relativas), probar enlaces rotos, headings, tablas y lectura accesible. No aceptar Markdown de usuarios sin sanitización. |
+| **Career** — `pages/marketing/CareerPage.tsx` | Página de carrera aún no disponible y marcada noindex. | No mostrarla como producto activo; ocultar enlaces de navegación públicos hasta que exista contenido/flujo real o publicarla como roadmap explícita con fecha y disclaimers. |
+| **Enterprise** — `pages/marketing/EnterprisePage.tsx` | Página empresarial en estado no disponible/noindex. | Igual: no prometer panel, analítica de empleados, contratos, cumplimiento B2B o soporte enterprise sin módulos y términos activos. |
+| **Blog Markdown** — `pages/marketing/blogMarkdown.tsx` | Parser inline permite enlaces Markdown directos, sin lista explícita de esquemas permitidos. Hoy el contenido vive en repo; el riesgo crece si llega a ser editable por un CMS/admin. | Rechazar `javascript:`, `data:`, `vbscript:` y protocolos inesperados; validar URLs, cubrir contenido real con tests y documentar que solo procesa material editorial confiable. |
+
+### Pantallas compartidas que no deben olvidarse
+
+- **ForgotPassword / ResetPassword / VerifyEmail** comparten estilos/parte del sistema Auth; el mismo estándar de mensajes neutros, expiración, teclado y estados debe aplicarse a las tres.
+- **Certificate y MasteryReport** comparten patrón público de verificación; no deben declarar «no existe» en errores de red.
+- **Home, Practice, Tracks y Marketplace** son cuatro puertas distintas al contenido; tienen que mostrar el mismo estado del catálogo, el mismo idioma, el mismo progreso y las mismas definiciones de ruta.
+- **MockExam, Readiness y TrackExam** comparten lenguaje de evidencia, pero no representan el mismo tipo de examen; el copy debe separarlos con rigor.
+- **Profile, Wallet y Checkout** comparten la economía; deben mostrar el mismo saldo, plan, derechos, renovación y fecha de vencimiento.
+- **Quiz, Duel, Placement, TrackExam y Project** tienen interacciones y estados propios. No debe existir una pantalla que permita saltarse silenciosamente una operación que otra pantalla considera obligatoria.
+
+## 13. Revisión de veracidad de los datos: qué es real, qué es estimado y qué no está verificado
+
+La respuesta correcta a «¿todo lo que la app dice está 100 % verificado?» es **no está demostrado al 100 %**. Hay datos reales, datos generados desde el repositorio, inferencias del motor, contenido editorial con fuentes y snapshots. No pueden recibir todos la misma etiqueta.
+
+### 13.1 Datos observados y derivados
+
+| Tipo de dato | Fuente actual | Qué significa | Riesgo / mejora |
+|---|---|---|---|
+| Tracks activos, módulos y skills | `tracks.json` → `content_loader.py` → DB → `GET /tracks` | Catálogo declarado y cargado, filtrado por `is_active` | Comparar en release los archivos, DB cargada y lo que ve cada pantalla; archivar versión/hash de catálogo. |
+| Preguntas y explicaciones | JSON en `content/questions/**` → loader → DB | Material pedagógico escrito por el equipo/agentes con fuente | Fuente citada no equivale a verificación factual; exigir revisión por pregunta y control de clave, distractores, ambigüedad y actualización. |
+| Lecciones | `content/lessons/**` → loader → DB | Texto didáctico y ejemplos | Duración declarada no está validada con tiempo de alumno; profundidad y paridad ES/EN no se prueban contando palabras. |
+| Glosario | `content/glossary/**` + relación skill (migración nueva) | Vocabulario y definiciones | Revisar precisión, contexto y traducción, especialmente términos de proveedores/certificaciones y traducciones literales. |
+| Respuestas, aciertos y racha | Eventos/respuestas persistidos en backend | Actividad real registrada para esa cuenta | Debe comprobarse idempotencia, doble envío, offline sync, cambio de fecha/UTC y reconciliación entre app y servidor. |
+| Maestría BKT | `UserSkillState` / parámetros por skill | Estimación del estado de conocimiento según evidencia y modelo | No es un hecho observado ni una garantía de dominio; mostrar muestra, fecha, versión y explicabilidad. |
+| Retención FSRS | Estado de programación de revisiones | Cuándo conviene volver a practicar | No equivale a una medición directa de recuerdo; validar contra respuestas reales y revisiones vencidas. |
+| Readiness por dominio | Blueprint + respuestas por dominio | Evidencia actual en el banco Whetzy | Sin calibración y banco reservado no equivale a probabilidad de aprobar el examen real. |
+| Placement | IRT/EAP con respuestas de la prueba de nivel | Estimación de habilidad y recomendaciones | Debe conservar incertidumbre y evitar convertir niveles en etiquetas profesionales absolutas. |
+| Certificados | Intento, nota bruta, fecha, blueprint y registro DB | Certificado emitido por Whetzy según criterios propios | La verificación pública debe poder distinguir una caída de servicio de un código inválido; no presentarlo como certificación del titular. |
+| Informes públicos | Snapshot con fecha y código | Estado en el momento de generación | Debe informar antigüedad y opción de revocación/caducidad; el informe no es un perfil actual permanente. |
+| Estadísticas públicas de catálogo | `frontend/src/lib/catalog.ts`, `scripts/check_docs.py`, `EvidenceScreen.tsx` | Constantes derivadas/revisadas contra archivos en build/check | El sello visible de Evidence está fijado a 2026-11-01; la comprobación no se ejecutó en Actions en esta rama. Regenerar justo antes del release y añadir SHA/fecha de snapshot. |
+| Datos de competencia | Páginas públicas externas | Oferta observada a una fecha y región | Los precios y funciones cambian por país/plan; documentar fuente, fecha, geografía, cuenta/no cuenta y si se reprodujo manualmente. |
+
+### 13.2 Lo que ya se puede afirmar
+
+- Los tracks ofrecidos por la app se cargan desde el catálogo real de la API; el código documenta que la UI antes tenía tracks hardcodeados y se sustituyó para evitar desincronización.
+- Las pantallas de usuario consultan la API para progreso, respuestas, rachas, actividad, currículos y readiness; no son todos datos dibujados a mano.
+- La maestría y las bandas están separadas de las métricas de precisión/porcentaje de respuestas, una decisión de honestidad valiosa.
+- Los exámenes no convierten un porcentaje bruto a una escala oficial que Whetzy no puede calcular.
+- La página de Evidence, sin embargo, muestra un corte de fecha fijo y una afirmación de licencia que no corresponde claramente al LICENSE raíz; el dato debe corregirse.
+- El banco track30 está expresamente `NO_GO` hasta que se hagan cuatro sign-offs. No es aceptable decir que la totalidad de la información está verificada.
+
+### 13.3 Qué significa «contenido verificado» para Whetzy
+
+Aprobar un JSON, tener cuatro opciones, una fuente URL o dos idiomas no convierte automáticamente una pregunta en correcta. Cada ítem debería llevar:
+1. fuente primaria y fragmento exacto que respalda el concepto;
+2. fecha de consulta y versión del documento;
+3. responsable y revisor editorial;
+4. validación factual de clave y distractores;
+5. control de ambigüedad y de más de una respuesta defendible;
+6. paridad semántica ES/EN, no solo paridad de campos;
+7. revisión de licencia y originalidad;
+8. tipo cognitivo (recuerdo, comprensión, aplicación, análisis, debugging, ejecución);
+9. dificultad calibrada con respuestas reales cuando exista muestra suficiente;
+10. próximo vencimiento de revisión cuando cambie guía oficial o tecnología.
+
+Un dato externo puede ser fiel a una fuente y aun así estar desactualizado. Una respuesta puede estar bien redactada y ser incorrecta. Por ello, «100 % verificado» es una condición de release por artefacto y versión, no una etiqueta global que se pone a todo el catálogo.
+
+## 14. Más hallazgos de arquitectura, técnica y reglas de negocio
+
+### 14.1 Integridad de los proyectos
+
+**Confirmado:** `ProjectScreen.tsx` ejecuta pruebas Python/JS en navegador; luego manda `clientPassed` a `submitStep`. `endpoints/project.py` acepta `body.passed` y para Python/JS puede avanzar cuando el código es no vacío y distinto del starter. SQL sí usa `check_sql_async` en servidor. La respuesta se almacena como `verified=False` en Python/JS, pero los pasos y el estado de finalización avanzan.
+
+**Impacto:** un proyecto puede aparecer finalizado por una afirmación del cliente. El código ya distingue lo no verificado, pero necesitamos mantener esa distinción en cualquier reporte, portfolio, badge o recompensa. El servicio `learning_rewards.py` correctamente no paga 200 créditos por proyecto mientras la verificación dependa del cliente; esa defensa debe conservarse.
+
+**Corrección requerida:** ninguna ruta admin, perfil público, badge, certificado o recompensa debe convertir `clientPassed` en prueba autoritativa. O se crea runner remoto aislado para validar Python/JS, o se presenta como práctica exploratoria no verificada sin progreso/credenciales que impliquen verificación. Si se ejecuta en cliente, firmar una respuesta del navegador no basta: el usuario controla ese entorno.
+
+### 14.2 Runtime de código y aislamiento
+
+**Confirmado:** Python usa Pyodide en Worker y limita imports; JavaScript crea un Worker desde Blob y usa `new Function`; SQL en Playground ejecuta en worker con base de datos nueva por ejecución. SQL de proyectos tiene sandbox servidor con límites de tiempo/memoria/tamaño y procesos hijos.
+
+**Riesgo alto que necesita pentest:** Worker no equivale a VM ni a origen aislado. El código de alumno puede tener acceso a algunas APIs del worker y potencialmente a la red del navegador; hay que verificar `fetch`, `WebSocket`, `importScripts`, IndexedDB, acceso a recursos same-origin, service worker y uso de credenciales. El preámbulo de Python bloquea módulos concretos pero hay que probar bypasses por `js`, import indirecto, estado persistente y APIs de Pyodide. No afirmamos explotación sin prueba.
+
+**Mejora de UX:** definir y mostrar una semántica idéntica en los tres runtimes: ¿se conserva variable?, ¿se conserva tabla?, ¿se limpia al cambiar pestaña?, ¿cómo reinicio? Hoy Python conserva el worker mientras está montado, SQL crea una base nueva por ejecución y JavaScript recrea el worker por ejecución. El alumno no debería descubrir estas diferencias por accidente.
+
+**IDE objetivo:** proyecto/workspace multiarchivo, explorador, consola/terminal, debugger, breakpoints, test runner, datasets, salida visual, plantillas, git/export, dependencias permitidas, historial/versionado y enlaces proyecto↔skill↔evidencia. No cargar todas las funciones en bundle inicial: lazy loading por runtime/curso.
+
+### 14.3 Tutor IA contextual
+
+**Confirmado:** `backend/app/services/ai/tutor.py` define el sistema general como «experto en Python e ingeniería de IA» en ES/EN, aunque se invoca desde skills de SQL, redes, seguridad, cloud, testing, datos y otras áreas. El camino de errores repetidos también contiene una instrucción fija para dar un ejemplo ejecutable Python.
+
+**Impacto:** un tutor experto en Python puede responder de forma inadecuada a preguntas de ciberseguridad, AWS, GCP, SQL, Azure o ingeniería de software; puede dar un ejemplo que no corresponde al runtime o al objetivo de aprendizaje.
+
+**Mejora:** ensamblar contexto por track, dominio, skill, runtime, versión de fuente, prerequisitos y pregunta; escoger el lenguaje del ejemplo a partir del contenido; proporcionar explicación, pista, contraejemplo y práctica siguiente. El tutor debe ver el estado real de la actividad y los pasos del alumno (no solo el texto de la pregunta), y distinguir cita oficial, explicación propia y dato no verificado.
+
+**Guardrails:** responder «no lo puedo verificar» cuando falte fuente; referencias con fragmento; prohibir inventar certificación/nota oficial; no revelar respuesta completa antes de que el alumno intente resolver; logs de modelo/versión/tokens/latencia sin capturar innecesariamente datos personales.
+
+### 14.4 Gamificación actual y limitación adaptativa
+
+**Confirmado:** `gamification/service.py` asigna tres misiones diarias con `select(Mission).order_by(Mission.id).limit(3)`. Las misiones avanzan sobre tipos como preguntas respondidas, respuestas correctas, XP y combo perfecto. No existe en esa función selección según BKT, FSRS, objetivo, tiempo disponible, dificultad, skill más débil o fase de proyecto.
+
+**Conclusión:** Whetzy tiene gamificación, pero la selección de misiones diarias es esencialmente estática. El motor adaptativo del aprendizaje aún no conduce el loop motivacional de forma personalizada.
+
+**Además:** las ligas pueden descender al alumno de tier, aunque el opt-out existe; los freezes gratuitos y comprados protegen la racha. Los créditos de aprendizaje tienen lote con caducidad de 90 días y algunos créditos de bienvenida 30. Eso no borra maestría ni XP, pero puede hacer que la recompensa económica se sienta como una penalización por no consumirla.
+
+### 14.5 Reglas de negocio que deben reconciliarse
+
+- Las misiones son plantillas comunes; falta un algoritmo de selección y reequilibrio.
+- El ranking de ligas usa XP; se debe reducir el incentivo a hacer volumen de intentos en vez de aprender.
+- Las recompensas de aprendizaje por proyectos no se conceden todavía, precisamente porque la verificación Python/JS no es fiable; mantener ese bloqueo.
+- Las recompensas/bonuses de créditos tienen caducidad y reglas FIFO; mostrarlo en UI y recibo.
+- Los límites del plan Free están codificados pero `FREE_DAILY_QUOTA_ENABLED=False` por defecto. No activar el cap diario sin nueva decisión explícita del dueño: el motor completo, la práctica y el progreso base no se deben degradar para vender Pro.
+- Pro `plus` tiene cupo diario de tutor; Pro Max `pro` tiene tutor ilimitado. El mapeo se repite en config, prices, frontend y docs; consolidarlo en un registro/contracto.
+- `CERTIFICATION_PAYWALL=False` por defecto; `MOCK_EXAM_RESERVED_POOL_ENABLED=False` también. No confundir valor por defecto de repo con valor real en Railway: la configuración privada no se consultó.
+- Paddle es el rail elegido para web; el código todavía contiene Stripe. Debe existir una sola ruta activa por plataforma y un registro de compatibilidad heredada, o un motivo de mantener Stripe. No presentar tres rails igualmente disponibles.
+- El precio de certificación y los planes no se deben obtener desde constantes UI diferentes a las que crean las transacciones.
+- El plan Creador y el Instructor/Marketplace no deben prometer publicación/ventas/payouts mientras sus gates y la entidad/contratos/rails no estén confirmados.
+- Cobro/cancelación/refund/webhook deben ser idempotentes, reconciliables, trazables por event ID y estado. Debe existir una vista de conciliación y estados intermedios sin mensajes falsos de «activo».
+
+### 14.6 Integridad de la UI, fallos y sincronización
+
+- `DuelScreen` permite avanzar tras un fallo de envío de la respuesta; debe recuperar/confirmar antes de pasar.
+- `CertificateScreen` y `MasteryReportScreen` muestran «no encontrado» para todo error; mostrar «no se pudo verificar» para fallos temporales sin exponer si un código existe.
+- `ProfileScreen` inicializa `streakPushOn=true` sin leer configuración guardada y descarta errores HTTP del PATCH; inicializar con la preferencia del servidor.
+- Las acciones que actualizan idioma, horas semanales o preferencias optimistamente necesitan rollback y reintento consistente; hoy varias capturan error sin reconciliar estado en todos los casos.
+- El flujo offline debe distinguir respuesta en cola, respuesta aceptada, respuesta corregida y respuesta pendiente de reconciliación. Una métrica no puede incrementarse localmente como si ya hubiese sido confirmada por el servidor.
+
+### 14.7 Documentación y migraciones
+
+- La rama contiene `20261128_shared_controls` (depende de `20261116_skill_bkt_params`) y `20261128_glossary_skill_id` (depende de `20261128_shared_controls`). La cadena está enlazada, pero `CLAUDE.md` aún documenta Alembic HEAD `20261113_questions_is_active`; el ledger muestra `20261116_skill_bkt_params`. Ambas referencias están desactualizadas para esta rama. `docs/RUNBOOK.md`, `docs/ARCHITECTURE.md`, `docs/README.md`, `.env.example` y el resumen de release deben tener el mismo HEAD esperado o indicar claramente master vs rama.
+- `docs/legal/README.md` dice que el nombre legal del titular sigue pendiente, pero `frontend/src/lib/legalOperator.ts` y `LegalScreen.tsx` ya publican el nombre. El documento también dice que procesadores actuales son Paddle/Groq/Resend/Sentry, y no contempla expresamente los proveedores de OAuth.
+- `docs/COMPETENCIA.md` declara último update 2026-10-09 y contiene precios de septiembre. Sus secciones históricas advierten que hay cifras que no se sostienen; no puede usarse como comparativa vigente.
+- `docs/AUTONOMOUS_STATE.md` tiene casi el límite de bytes y cifras de contenido de un snapshot; no debe ser el lugar para guardar toda la nueva matriz.
+- Informes de dead code/duplicación/seguridad actuales están anclados a SHA anteriores. Repetir análisis con herramientas sobre HEAD y vincular cada hallazgo al path/line/SHA antes de borrar.
+- `frontend/src/pages/QuizScreen.tsx` (~1.279 líneas), `TracksScreen.tsx` (~762), `HomeScreen.tsx` (~549), `ProfileScreen.tsx` (~501), `AuthScreen.tsx` (~483) y `DuelScreen.tsx` (~480) son componentes/orquestadores grandes. No significa que su lógica esté mal, pero sube el coste de cambios y de comprobar todos los estados. Dividir por feature/hooks/state machine, no por trozos arbitrarios.
+- `design-tokens.css` usa Manrope y JetBrains Mono; comentarios heredados en la base de estilos todavía mencionan Inter. El runtime puede usar Manrope y a la vez la documentación/comentarios dar instrucciones incorrectas. Limpiar comentarios y usar un único contrato.
+- El parser de blog `blogMarkdown.tsx` reconoce un subconjunto deliberado de Markdown y sus fixtures no son el corpus real; no permitir URLs con protocolo arbitrario. Mantenerlo solo para contenido editorial controlado hasta probar sanitización.
+
+## 15. Diferencias visuales: qué está probado y qué falta comprobar en render
+
+No es responsable afirmar que una tarjeta es fea o que el padding no coincide sin comparar el navegador. Lo que sí está demostrado:
+- El código visual tiene tokens globales, pero la serie 53.18 de fidelidad por pantalla sigue `DOING`; las pantallas 53.9–53.12 conservan filas `TODO`.
+- Hay páginas de tareas con barra propia (`Lesson`, `Quiz`, `Placement`, `Playground`, `Duel`) y otras usan el marco general. Es correcto cuando representa un flujo inmersivo, pero la transición y el back behavior tienen que ser consistentes.
+- Playground utiliza tema Monaco con fondo hardcoded `#1E1E1E`; hay CSS de páginas con colores directos además de tokens; hace falta decidir qué superficies pueden ser específicas y cuáles deben usar tokens.
+- Los módulos CSS por página difieren en cantidad de breakpoints, bordes, sombras, densidad y manejo de overflow. Los tokens comunes no garantizan la misma jerarquía, espacio, responsividad o contraste.
+- Algunas páginas son paneles/catálogos con mucha densidad (Tracks, Admin, Stats, Profile) y otras son flujos de una sola tarea (Quiz, Lesson, Placement). Debe haber reglas de layout por tipo de tarea, no una plantilla única.
+
+**Auditoría visual ejecutable que falta**
+1. Capturas del HEAD exacto en 390×844, 430×932, 768×1024, 1280×800 y 1440×900.
+2. ES/EN × claro/oscuro × estados loading/empty/error/success/disabled/offline.
+3. Diferencia pixel/estructura contra la maqueta aprobada en las pantallas que tienen referencia; score perceptual solo como guía, aceptación visual humana.
+4. A11y con axe + teclado + foco + lector de pantalla en flujo real, no solo componentes aislados.
+5. Medir LCP/INP/CLS y peso de bundles por pantalla; no solo bundle total.
+6. Comprobar contraste real sobre cada superficie y en estados pressed/disabled/focus.
+7. Confirmar navegación móvil, safe areas, scroll, teclado virtual, orientación y pantallas pequeñas.
+
+## 16. Gamificación 2.0: creativa, adaptativa y no destructiva
+
+**Principio inviolable:** el juego puede premiar el aprendizaje, pero nunca destruir lo aprendido. Ningún fallo debe quitar XP histórico, mastery, skills ya desbloqueadas, proyectos terminados o evidencias ganadas. La racha no debe tener poder para borrar progreso o avergonzar al alumno.
+
+### 16.1 Bucle adaptativo diario
+
+El motor construye una «expedición de aprendizaje» para hoy, usando:
+- repasos FSRS vencidos y próximos;
+- skills BKT con evidencia débil o incierta;
+- dificultad/calibración Elo;
+- prerequisitos de la ruta;
+- etapa actual de un proyecto;
+- preferencia de duración (5/10/20/40 min);
+- progreso reciente y patrones de error;
+- objetivo del alumno (certificación, carrera, proyecto o curiosidad).
+
+La misión diaria no tiene que ser «responde diez preguntas». Ejemplos:
+- **Recupera memoria:** 3 skills cuyo repaso vence hoy.
+- **Repara el sistema:** corrige un bug de un concepto que fallaste dos veces.
+- **Monta una defensa:** resuelve una situación de IAM/seguridad con pistas graduadas.
+- **Construye una pieza:** completa un paso de proyecto y explica una decisión.
+- **Explica lo aprendido:** compara dos conceptos o justifica una solución.
+- **Explora una frontera:** una actividad ligeramente por encima de tu nivel, con scaffolding.
+- **Consolida:** recupera 2 skills ya dominadas en contexto diferente, para probar transferencia.
+
+El motor explica «te propongo esta misión porque…» y permite cambiarla por otra equivalente sin penalización.
+
+### 16.2 Progresión persistente
+
+- XP total, insignias, mastery, niveles y artefactos ganados nunca disminuyen.
+- La racha actual puede terminar, pero el récord personal se conserva; no se destruye el nivel ni se bloquea contenido.
+- Vacaciones/pausas, un día de gracia y recuperación amable deben ser parte del diseño, no vender reparación de racha como presión.
+- Los retos que no se completan expiran como actividad temporal, no como pérdida de avance. Se pueden retomar.
+- Ningún progreso educativo se reduce por no pagar, no entrar una semana o fallar una pregunta.
+- Los créditos gastables son distintos de XP/maestría. Su caducidad debe mostrarse con claridad y reconsiderarse; no convertir el aprendizaje histórico en moneda temporal.
+
+### 16.3 Mundo Whetzy / narrativa
+
+Crear un mapa de mundo de tecnología: continentes/campos (software, cloud, data/AI, cybersecurity, systems/QA), expediciones por dominio y nodos por skill. El mapa no sustituye al currículo: cada escenario abre un concepto, una práctica y un proyecto real.
+
+Ejemplos de eventos:
+- **Cloud Rescue:** recuperar una arquitectura con IAM incorrecto, logs y presupuesto.
+- **Cyber Incident Room:** clasificar un incidente, priorizar evidencias y contenerlo.
+- **Data Lab:** limpiar un dataset y justificar transformaciones.
+- **Bug Hunter:** descubrir una regresión con tests y debugging.
+- **Build & Ship:** montar un servicio con CI/CD y explicar el despliegue.
+- **AI Lab:** diseñar evaluación/RAG y detectar alucinaciones.
+- **SQL Detective:** reconstruir una consulta, joins, índices y edge cases.
+
+Recompensas: planos, skins, herramientas visuales, insignias de especialidad y piezas del mapa; nunca cajas aleatorias pagadas, azar con dinero real o recompensas que den ventaja académica por pagar.
+
+### 16.4 Social cooperativo no tóxico
+
+- Equipos opcionales de 3–5 participantes con una misión semanal común.
+- Retos asincrónicos: cada miembro aporta una parte de un sistema/proyecto.
+- Peer review con rúbrica, plantillas y anonimización opcional.
+- Liga opt-in basada en mejora personal, calidad de proyectos, repaso y participación sostenible; el volumen bruto de respuestas no debería ser el único score.
+- «Descanso de temporada» sin descenso punitivo y sin perder XP ni skills.
+- No mostrar rankings de menores o perfiles sin consentimiento. Reporte, bloqueo, moderación y opt-out son requisitos previos, no features posteriores.
+
+### 16.5 Motor de recompensas justo
+
+Cada evento de gamificación debe tener:
+- evento fuente confirmado por backend;
+- regla de cálculo versionada;
+- clave idempotente;
+- límite de velocidad y antifraude;
+- razón visible en el historial;
+- auditoría y reversión administrativa controlada;
+- test de doble evento y concurrencia;
+- métrica para detectar que el incentivo no aumenta adivinación/spam.
+
+**No premiar con XP extra** la velocidad por sí sola, intentos repetidos sin reflexión o dejar respuestas al azar. Recompensar revisar después de un error, explicar el razonamiento, resolver una variante, completar un proyecto verificado y retener conocimientos en revisiones diferidas.
+
+## 17. Competencia ampliada y lecciones concretas
+
+La comparación actualizada de páginas oficiales consultadas el 2026-11-29 muestra:
+- **Boot.dev:** práctica de backend con escribir código, arreglar bugs, quizzes y entrevistas; recomienda retos con repetición espaciada y personalización. Su catálogo presenta cursos por docenas de lecciones y proyectos guiados/portfolio, no solo bancos de MCQ.
+- **DataCamp:** proyectos de principio a fin en Data Notebooks para construir portfolio y practicar problemas de datos; su catálogo público permite filtrar proyectos por tecnología/tema/nivel.
+- **Codecademy:** Skill Paths y Career Paths con secuencia de lecciones, quizzes, vídeos, proyectos y milestones; su soporte cita 14 Career Paths al corte de enero 2026.
+- **Brilliant:** conceptos interactivos y tutor Koji que conoce el problema/actividad/pasos del alumno y guía sin entregar la respuesta; también adapta practice según skills débiles.
+- **Khan Academy:** tablero que separa mastery, misiones diarias/semanales/de unidad, Gems y Learning Queue; las tareas atrasadas se mantienen visibles como oportunidades de catch-up.
+- **Exercism:** 85 lenguajes y miles de ejercicios con práctica y mentoring; sus notas de mentoring registran pitfalls, sugerencias y recursos por ejercicio/track.
+- **Duolingo:** funciones sociales y ligas tienen opt-out; es un recordatorio de que la motivación social debe ser opcional.
+- **LeetCode:** planes de estudio y bancos de problemas por tema/entrevista; útil como referencia de organización de retos, no como el modelo pedagógico completo de Whetzy.
+
+### Qué tomar y qué no copiar
+
+| Benchmark | Adoptar | No copiar |
+|---|---|---|
+| Boot.dev | debugging, custom challenges, proyectos guiados, repaso adaptativo, quests | gamificación que premia más horas/volumen como medida de aprendizaje |
+| DataCamp | notebooks, proyectos de principio a fin, portfolio y filtros por nivel | que cada track se convierta en catálogo comercial de proyectos sueltos |
+| Codecademy | milestones, carrera/rol, vídeo/explicaciones y resultados esperados | rutas largas que bloquean contenido básico si el alumno ya sabe |
+| Brilliant | interactivos visuales, tutor contextual, preguntas de razonamiento | limitar demasiado el conocimiento esencial por consumo diario |
+| Khan Academy | mission queue y mastery transparente | sistema orientado a clase/teacher cuando Whetzy es primero B2C |
+| Exercism | feedback de calidad y mentoring sobre soluciones | dejar todas las habilidades dependiendo de voluntarios sin SLA |
+| Duolingo | objetivos sociales opcionales y persistencia | presión de racha, notificaciones y rankings como motor obligatorio |
+| LeetCode | bancos y planes de entrevista, dificultad/tema | convertir Whetzy en un clon de puzzles de entrevista |
+
+La diferencia estratégica de Whetzy debería seguir siendo ES/EN nativo + aprendizaje adaptativo por skill + preparación de certificaciones + evidencia honesta + aplicación práctica. La competencia muestra que necesitamos más profundidad y proyectos; no demuestra que ya seamos superiores.
+
+## 18. Plan masivo de transformación: de una sensación 4/10 a criterios 10/10
+
+El 4/10 es la percepción del dueño, no una puntuación de producto medida con usuarios. No prometeré un 10/10 absoluto. Lo convertimos en un sistema de aceptación donde cada frente necesita evidencia. Orden recomendado:
+
+### Wave 0 — Congelar definición y fuentes de verdad
+**Objetivo:** que cada dato/pantalla/plan sepa de dónde viene.
+- Matriz maestra requisito → page → API → service/model → content/source → ADR → test → evidencia.
+- Etiquetas: hecho, parcial, apagado, bloqueado, experimental, no verificado y no se ofrece.
+- Registro único de métricas públicas con fórmula, fuente, ventana de tiempo, fecha y SHA.
+- Generación de catálogo y páginas Evidence desde un snapshot versionado.
+- Reconciliar todos los snapshots de AUTONOMOUS_STATE, CATALOGO_MAESTRO, README, inventario, planes, ADR y reportes.
+**Aceptación:** ningún número público sin fuente/fecha/definición; cada pantalla y capacidad con propietario, estado y criterio.
+
+### Wave 1 — Integridad crítica
+- Resolver el progreso de proyecto basado en booleanos del cliente.
+- Auditar aislamiento Python/JS/SQL, cookies, red, workers, CSP, origen y secrets.
+- Corregir pérdida silenciosa de respuesta en Duel.
+- Resolver verificación pública en errores de red.
+- Corregir la licencia visible PSF y revisar todos los claims del footer.
+- Reconciliar pagos Paddle/Stripe/RevenueCat, idempotencia, entitlements y cancelación.
+**Aceptación:** ningún progreso/proyecto/recompensa/certificado se concede por señal no confiable; fallos no se silencian; pagos reproducibles en sandbox.
+
+### Wave 2 — Aprendizaje y profundidad de contenido
+- Calibrar cuánto texto, práctica, ejemplos y tiempo necesita cada skill.
+- Rediseñar lección como enseñanza guiada, no texto fragmentado.
+- Hacer auditoría cognitiva: recuerdo/comprensión/aplicación/análisis/creación.
+- Revisar calidad de las explicaciones, distractores, claves y referencias por versión.
+- Crear paridad pedagógica ES/EN y revisión de términos técnicos.
+- Cerrar release gates actuales antes de abrir nuevas promociones.
+- Crear proyectos y laboratorios por track con output real.
+**Aceptación:** lección con objetivo, explicación, ejemplo guiado, error típico, actividad y recuperación; cada pregunta con fuente y revisión; no se mide catálogo por el número de ítems.
+
+### Wave 3 — Sistema visual de punta a punta
+- Revisión renderizada de las 38 páginas en 5 anchos, 2 idiomas y 2 temas.
+- Diferenciar shells de tarea, dashboard, catálogo, documento público y consola admin.
+- Unificar navegación, typography, spacing, cards, chart legends, botones, empty/loading/error, modales y focus.
+- Corregir desbordes, scroll, keyboard, touch targets, hover-only y safe area.
+- Conectar cada screenshot a una maqueta aprobada y guardar diffs.
+**Aceptación:** cero desviaciones críticas, a11y revisada, estados completos, performance medido por ruta.
+
+### Wave 4 — IDE/laboratorio que aporte valor
+- Workspace por proyecto con multiarchivo.
+- Consola, tests y outputs observables.
+- Debugging guiado, breakpoints y estado de variables cuando el runtime lo permita.
+- Datasets y escenarios reproducibles.
+- Plantillas de proyecto y export a GitHub.
+- Asignación por nivel, hints y explicación.
+- Runtime con aislamiento probado y semantics explícitas.
+**Aceptación:** alumno pasa de leer un concepto a crear un artefacto ejecutable y comprobarlo sin poder falsificar el resultado.
+
+### Wave 5 — Gamificación adaptativa
+- Motor de misiones con BKT/FSRS/Elo y contexto de ruta.
+- Expediciones personales con duración elegida.
+- Temporadas temáticas y objetos coleccionables no destructivos.
+- Retos cooperativos opcionales.
+- Portafolio/skill badges con evidencia.
+- Mecanismo de pausa, recuperación y descanso sin pérdida de mastery.
+- Métricas contra spam, azar, velocidad e inflación de XP.
+**Aceptación:** aumenta práctica deliberada, retención y finalización de proyectos sin subir adivinación, ansiedad, churn por racha ni desigualdad por horas disponibles.
+
+### Wave 6 — Tutor y apoyo pedagógico
+- Prompt contextual por disciplina, track y runtime.
+- Respuestas ancladas a contenido y fragmentos de fuente.
+- Pistas progresivas, modo socrático y ejemplos multilenguaje.
+- Visibilidad de incertidumbre, no alucinar y fallback honesto.
+- Feedback en pantalla del alumno y análisis de errores.
+- Controles privacidad/retención del contenido remitido al modelo.
+**Aceptación:** tests de tutor por dominio, idioma, seguridad, grounding y corrección de ejemplos; coste/latencia observables.
+
+### Wave 7 — Lógica comercial y operación
+- Único plan registry para precios, productos, entitlements, límites y canales.
+- Contrato claro Free/Pro/Pro Max/Creator.
+- Auditoría de créditos, expiración, FIFO y promociones.
+- Billing: web Paddle, mobile RevenueCat solo al lanzar tiendas, eliminación/aislamiento de Stripe heredado.
+- Marketplace/instructores solo con moderación, contrato, payout y soporte reales.
+- Soporte, reports, analytics, métricas de cohortes y data lineage.
+**Aceptación:** UI y API concuerdan; no hay planes que anuncien derechos no disponibles; conciliación sin pagos duplicados.
+
+### Wave 8 — Legal, privacidad y derechos
+- Revisión profesional de Términos, privacidad, refund, desistimiento, DSA, AI Act, EAA, copyright, marcas y certificaciones.
+- Mapa de datos/consentimiento/retención/proveedores/transferencias.
+- Inventario de derechos por archivo de contenido y arte.
+- Consentimiento/granularidad de perfiles públicos y portfolio.
+- DPA y contratos con proveedores que realmente procesan datos.
+- Protocolo DMCA/notice-and-action, cuentas, moderación, menores/edad y seguridad.
+**Aceptación:** cada flujo cumple su texto y el texto describe el sistema real; dictamen y documentación aprobada por profesional.
+
+### Wave 9 — Higiene técnica, simplicidad y observabilidad
+- Auditoría de código muerto/doble implementación con call graph.
+- Dividir componentes grandes por feature y state machine.
+- Eliminar servicios/flags/endpoints de proveedores descartados o marcarlos legacy/deprecated.
+- Unificar tipos/API contracts y validación de esquemas.
+- Revisar migraciones, down_revision, índices, queries, jobs, scheduler, retries, locks, rate limits, race conditions y backup.
+- Tests unitarios/integración/E2E/security/performance/visual.
+**Aceptación:** menos duplicación, menos ramas de lógica, no cambiar comportamiento por refactor sin tests contractuales, performance estable.
+
+### Wave 10 — Beta real y liberación
+- Cohorte real, entrevistas, observación de tareas, onboarding completion, first lesson completion, week-1 retention, week-4 retention, practice completion, accuracy drift, project completion y tutor usefulness.
+- Experimentos con hipótesis, cohortes, guardrails y rollback.
+- App stores, builds firmados, IAP, accesibilidad nativa y soporte.
+- QA final en staging, migraciones/restore, smoke, seguridad y legal.
+- Release único y documento de aceptación con SHA exacto.
+**Aceptación:** usuarios completan tareas con éxito, datos de retención/valor reales y puertas técnicas/legal/comerciales aprobadas.
+
+## 19. Rúbrica 10/10 con criterios observables
+
+| Dimensión | Condición de aceptación para declarar 10/10 |
+|---|---|
+| Primera impresión | Alumno entiende el valor y prueba una experiencia real en menos de 3 minutos. |
+| Diseño | Todas las pantallas tienen identidad, densidad, accesibilidad y responsive coherentes; comparación contra referencias aprobadas. |
+| Enseñanza | Cada skill tiene explicación suficiente, ejemplo, práctica guiada, recuperación y evaluación de transferencia apropiada a su complejidad. |
+| Banco de preguntas | Cada ítem tiene procedencia/licencia/revisión; claves/distractores/factualidad y ES/EN validados. |
+| Personalización | Próxima acción explicable con evidencia, objetivo y tiempo del alumno; no solo recomendación opaca. |
+| Código práctico | Workspace/labs robustos, tests reproducibles, seguridad aislada y progreso no falsificable. |
+| Tutor IA | Contextual, grounded, seguro, multilingüe y útil en todas las áreas curriculares. |
+| Gamificación | Motiva sin quitar aprendizaje, con adaptatividad real y control voluntario. |
+| Negocio | Planes, precios, checkout, entitlements, cancelación, refund, economía y soporte coherentes. |
+| Confianza/legal | Políticas actualizadas, licencias y derechos por artefacto, clasificación regulatoria, proveedores y transferencias revisados. |
+| Ingeniería | Tests ejecutados en SHA final, deuda identificada y cerrada por criterio, observabilidad y recuperación verificadas. |
+| Valor real | Retención, progreso, calidad y satisfacción observados en una cohorte; no se infieren desde el volumen del catálogo. |
+
+## 20. Brechas nuevas para incorporar al backlog formal
+
+Estas necesidades no deben quedar únicamente en este informe. Hay que añadir filas explícitas al ledger/plan maestro tras reconciliar prioridades y dependencias:
+1. **Project integrity:** no confiar en `passed` del cliente para Python/JS y no emitir progreso verificable/recompensas por señal no validada.
+2. **Tutor domain context:** sustituir identidad fija Python/AI por contexto de track/skill/runtime y tests multiasignatura.
+3. **Duel answer persistence:** reintento idempotente y no avanzar si el servidor no acepta respuesta.
+4. **Public verification error states:** no confundir 5xx/red con certificado/informe inexistente.
+5. **Evidence license + timestamp:** sustituir PSF genérico por licencia exacta; snapshot de evidencia con SHA/date/fórmula.
+6. **Mission personalization:** selección diaria de misiones por evidencia, review queue, objetivos y tiempo elegido; no solo primeras tres plantillas.
+7. **Learning design:** lecciones con actividades/checkpoints/resultados observables y duración medida.
+8. **Data provenance contract:** trazabilidad por pregunta/lección/imagen/dataset/afirmación pública.
+9. **Public report privacy:** scopes, preview, revocation, expiry y snapshot semantics.
+10. **Runtime isolation/persistence contract:** origen/credenciales/red, CPU/memoria/tiempo, estado al cambiar runtime y threat tests.
+11. **Catalog truth layer:** estado de calidad/release por track y tipo de contenido visible para alumnos.
+12. **Push settings hydration:** cargar preferencia real y manejar HTTP error/rollback.
+13. **Billing provider consolidation:** Paddle web / RevenueCat mobile cuando proceda; endpoints Stripe legacy segregados.
+14. **Migration/documentation head:** una única fuente para Alembic head de rama/master, docs y runbook.
+15. **Visual acceptance matrix:** 38 pantallas con snapshots, estados, viewport, ES/EN, claro/oscuro y accesibilidad.
+16. **Stats/analytics temporal:** historial de progreso y calidad de aprendizaje por skill, con definiciones.
+17. **Marketplace naming/offer:** catálogo de rutas y marketplace de instructores claramente separados.
+18. **Blog parser trust boundary:** allowlist de esquema y pruebas sobre contenido real.
+19. **Enterprise/Career availability gating:** ocultar páginas de producto que no se ofrecen.
+20. **Public status scope:** monitores por componente y texto que no sobregeneralice el health probe.
+21. **Economic non-destructive policy:** XP/mastery permanentes, créditos diferenciados y política explícita de vencimiento.
+22. **Codebase modularity:** descomponer los componentes de más de 400–500 líneas con contracts/tests.
+23. **Content pedagogy mix:** matriz cognitiva por skill y balance de recuerdo/aplicación/debugging/lab.
+24. **Evidence and research freshness:** caducidad y revisión periódica de guías oficiales, links, leyes, APIs y precios.
+
+## 21. Lista de pruebas necesarias para confirmar los riesgos
+
+No se han ejecutado en esta auditoría. Deben incorporarse a la fase de pruebas local/staging:
+- API: enviar `passed=true` a proyecto Python/JS con código `pass`, código arbitrario o tests que no pasan; confirmar si el servidor avanza.
+- API: simular timeout/red en `duelsApi.answer`; confirmar que no aparece siguiente pregunta hasta confirmación.
+- Certificados: 404, 500, timeout, DNS, código revocado y vigente; UI debe separar error operativo y estado real.
+- Push: preferencias true/false persistidas, primera carga, PATCH 400/500, permiso denegado, unsubscribe.
+- Tutor: asks for SQL/network/cybersecurity/cloud/GCP/Azure; el prompt y ejemplo deben corresponder al contexto.
+- Runtime: probar `fetch`, WebSocket, imports, acceso same-origin, cookies, IndexedDB, service worker, postMessage y consumo de recursos; verificar aislamiento.
+- Checkout: waiver aceptado/no, cancelación, renovación, refund, webhook duplicado/fuera de orden, timeout y confirmación duradera.
+- Datos públicos: recomputar catálogo, módulos, preguntas y snapshot contra HEAD y loader; confirmar que Evidence refleja ese SHA y fecha.
+- Contenido: factualidad, originalidad, key correctness, distractores, versiones, enlaces, licencia y paridad bilingüe en cada track.
+- Migraciones: clean DB → upgrade head; upgrade desde HEAD master → upgrade branch; downgrade por migración y compatibilidad de aplicación.
+- Visual: snapshots por cada página, viewport, estado, idioma y tema, sin saltarse rutas de error/empty/loading.
+- Admin: intentar cada endpoint con usuario normal, admin sin 2FA, dueño con 2FA, nonce repetido, firma caducada y doble submit.
+- Jobs: reinicio de worker, lock concurrente, budget reservations interrumpidas, retries, dead-letter y compensación.
+- Offline: enviar respuesta offline, reconectar, duplicar evento y verificar que se aplica exactamente una vez y conserva el orden.
+- Datos: comprobar que el informe público es snapshot, expiración/revocación, exposición mínima y no filtra datos no consentidos.
+
+## 22. Conclusión de esta segunda pasada
+
+Hay una base con muchas partes útiles, pero el producto está **descompensado**:
+- fuerte en variedad de páginas, motor de aprendizaje y estructura de contenido;
+- más débil en profundidad de enseñanza, variedad de práctica interactiva y laboratorios;
+- desigual en fidelidad visual de las pantallas;
+- incompleto en gamificación adaptativa;
+- con riesgos reales en la verificación del trabajo práctico, el tutor multiasignatura y el envío de respuestas en duelos;
+- con contradicciones en licencia, términos y documentación de proveedores;
+- sin evidencia actual para sostener que todo el contenido esté factual, editorial y legalmente verificado.
+
+No voy a llamar a esto 4/10 como una métrica independiente ni 10/10 como promesa. Lo que sí hay es un camino claro y verificable. Los primeros cierres deben ser integridad del progreso/proyectos, seguridad del sandbox, tutor contextual, persistencia de respuestas, exactitud de información pública y revisión legal; después, profundidad de enseñanza y rediseño renderizado; luego, gamificación adaptativa, IDE y expansión. Solo la fase final podrá declarar aceptación tras pruebas reales en un SHA concreto.
