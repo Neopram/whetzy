@@ -734,3 +734,8 @@ Los pesos fijos del `competitive-teardown.md` §7.1 no cambian. Lo que cambia es
 > "La única plataforma que adapta el camino a cómo aprendes tú — no al promedio — para llegar de cero a AI Engineer en español, con certificaciones que los empleadores reconocen."
 
 Eso no lo puede decir ningún competidor hoy. Ninguno podrá decirlo en 12-18 meses si la ventana se aprovecha.
+
+
+## Relación con el catálogo de capacidades — 2026-11-29
+
+El dominio D02 (Autonomous Curriculum Intelligence) del catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` complementa este catálogo académico: detecta cambios y propone revisiones, pero no publica contenido automáticamente. Cada actualización debe mantener fuente primaria, licencia, fecha, idioma, revisión técnica/editorial y trazabilidad del cambio. Este documento sigue describiendo el catálogo de tracks/skills; el catálogo D01–D15 no altera su contenido ni su estado.
