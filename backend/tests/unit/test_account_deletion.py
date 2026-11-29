@@ -22,6 +22,8 @@ from app.models.lesson_completion import LessonCompletion
 from app.models.newsletter import NewsletterSubscriber
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
+from app.models.content import Track
+from app.models.exam import MockExamAttempt
 from app.services import account_deletion
 
 AUTH = "/api/v1/auth"
@@ -350,3 +352,34 @@ async def test_purge_removes_reports_blocks_and_instructor_profile(db_session, u
     assert await count(UserReport, UserReport.reported_id == user.id) == 1
     inst = (await db_session.execute(select(Instructor).where(Instructor.user_id == user.id))).scalar_one()
     assert (inst.display_name, inst.bio, inst.website) == ("—", None, None)
+
+
+@pytest.mark.asyncio
+async def test_account_purge_removes_timed_exam_snapshot_with_attempt(db_session, user) -> None:
+    now = datetime.now(UTC)
+    db_session.add(Track(
+        id="trk_snapshot_purge", name_es="Pista", name_en="Track", order=96,
+    ))
+    attempt = MockExamAttempt(
+        user_id=user.id,
+        track_id="trk_snapshot_purge",
+        kind="track_final",
+        question_ids=["q_snapshot_purge"],
+        question_snapshots={
+            "version": 1,
+            "track": {"id": "trk_snapshot_purge"},
+            "domains": [],
+            "questions": [{"id": "q_snapshot_purge", "grader": {"correct_index": 1}}],
+        },
+        duration_minutes=15,
+        started_at=now,
+        expires_at=now,
+    )
+    db_session.add(attempt)
+    await db_session.commit()
+    attempt_id = attempt.id
+
+    await account_deletion.request_deletion(db_session, user)
+    await _age_request(db_session, user.id, days=31)
+    assert await account_deletion.purge_due(db_session) == 1
+    assert await db_session.get(MockExamAttempt, attempt_id) is None
