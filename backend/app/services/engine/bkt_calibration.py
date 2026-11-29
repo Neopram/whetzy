@@ -318,8 +318,33 @@ async def collect_practice_sequences(
             p_slip = _probability(params.get("p_s"), "p_s")
         except ValueError:
             continue
-        if not math.isclose(
-            p_known_after, p_known_unbounded_after, rel_tol=1e-9, abs_tol=1e-9
+
+        # Independently replay the exact BKT forward update before admitting
+        # this event into a calibration sample. The immutable snapshot's
+        # posterior must agree with the recorded outcome, item guess override,
+        # slip and learning parameters; a self-consistent sequence alone is
+        # not enough if one row's posterior was corrupted.
+        if correct:
+            numerator = p_known_before * (1.0 - p_slip)
+            denominator = numerator + (1.0 - p_known_before) * p_guess
+        else:
+            numerator = p_known_before * p_slip
+            denominator = numerator + (1.0 - p_known_before) * (1.0 - p_guess)
+        posterior = numerator / denominator if denominator > 0 else p_known_before
+        expected_unbounded_after = posterior + (1.0 - posterior) * p_t
+        if (
+            not math.isclose(
+                p_known_after,
+                p_known_unbounded_after,
+                rel_tol=1e-9,
+                abs_tol=1e-9,
+            )
+            or not math.isclose(
+                p_known_unbounded_after,
+                expected_unbounded_after,
+                rel_tol=1e-9,
+                abs_tol=1e-9,
+            )
         ):
             continue
         user_key = hashlib.sha256(str(user_id).encode()).hexdigest()
