@@ -791,3 +791,58 @@ Estado de integración en este corte:
 - PR #489 HEAD: `7fb5565fcfc2508f46003969128aa87329fdc78a`, abierta y draft, 181 archivos.
 - `master` sigue en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; coincide con el base SHA del PR.
 - No se ha fusionado ni desplegado. Los jobs de Actions siguen fallando antes de asignar runner; no se atribuye un PASS a ninguna suite.
+
+
+
+## 40. Revalidación directa del HEAD de integración — 2026-11-29
+
+Esta sección supersede los snapshots anteriores de §§33–39 cuando difieran en HEAD, recuentos o estado de contenido. Se consultó GitHub directamente sobre la rama `feat/whetzy-clean-transform-2026-11-28`.
+
+### Estado GitHub observado
+
+- PR: #489, abierta y en draft; base `master`.
+- HEAD: `0ca5459c7bef2898a54b716fad8430ab451063e9`.
+- Base SHA de master: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- Compare API: 223 commits ahead, 0 behind; el merge-base coincide con master.
+- No se ejecutó merge, no se desplegó y no se modificó master ni WI.
+
+### Auditoría estructural repetida sobre los archivos actuales de track30
+
+Se descargaron y analizaron directamente los 12 JSON de lecciones y los 8 bancos de preguntas de la rama:
+
+- Lecciones: 12/12 con `body_es` y `body_en`; ambas versiones tienen entre 171 y 264 palabras, dentro del rango de 150–300. Ninguno de los 12 archivos contiene referencias `wikipedia.org` o `CC BY-SA` en su contenido.
+- Preguntas: 420 registros, 420 IDs únicos; 420/420 con `skill_id`, fuente declarada, enunciado ES/EN, explicación ES/EN, cuatro opciones ES y cuatro EN, cuatro opciones distintas por idioma e índice `correct_index` entero entre 0 y 3.
+- No se detectaron errores estructurales en esas comprobaciones: 0 IDs duplicados, 0 bancos sin opciones completas, 0 opciones repetidas dentro de una pregunta y 0 índices de respuesta fuera de rango.
+- Ninguna de las 420 preguntas contiene `wikipedia.org` o `CC BY-SA` en los campos `source`/recursos revisados.
+- Esto es una auditoría estructural directa del JSON; no es una revisión independiente de similitud/originalidad, exactitud pedagógica, ni ejecución del loader.
+
+### GitHub Actions: evidencia y diagnóstico acotado
+
+Run `46215702349`, asociado al HEAD `0ca5459c7bef2898a54b716fad8430ab451063e9`, finalizó `failure`. La API de jobs devuelve:
+
+| Job | Conclusión | runner_id | steps |
+|---|---|---:|---:|
+| backend | failure | 0 | 0 |
+| frontend | failure | 0 | 0 |
+| e2e | failure | 0 | 0 |
+| android | failure | 0 | 0 |
+
+Los cuatro jobs terminaron en aproximadamente 1–2 segundos; no se asignó runner ni se inició checkout o algún step. El workflow declara `ubuntu-latest` para los cuatro jobs, por lo que el YAML visible no apunta a un runner self-hosted inexistente. La evidencia disponible no permite distinguir entre Actions deshabilitado/restringido a nivel de repositorio/organización, límites de cuenta/plan o incidencia de la plataforma. No se repiten retries idénticos ni se atribuye el fallo a código.
+
+### Distinción importante: bloqueo de runner frente al gate de release
+
+`content/release_gates.json` mantiene `track30.status = NO_GO`. Además, `check_track30_blocked_sources()` en `scripts/check_source_licenses.py` falla intencionalmente mientras el estado no sea `APPROVED`, incluso si las fuentes bloqueadas ya fueron sustituidas. Por tanto:
+
+1. El fallo actual de Actions ocurre antes de ejecutar steps y no prueba nada sobre el resultado del código.
+2. Una vez restaurados los runners, el paso de licencias seguirá fallando de forma deliberada hasta que se completen y registren los sign-offs requeridos.
+3. No se debe cambiar el estado a `APPROVED` para conseguir un CI verde: eso falsearía el control de release.
+
+### Trabajo pendiente real
+
+- Obtener sign-off independiente de originalidad/similitud para las 11 lecciones reescritas y las 100 preguntas afectadas.
+- Completar la revisión factual de claves y ambigüedades de las 420 preguntas y la revisión pedagógica ES/EN de las 32 lecciones/420 preguntas.
+- Restaurar la ejecución de GitHub Actions mediante la revisión de la configuración de Actions a nivel de repositorio/organización o disponer de un runner alternativo autorizado.
+- Ejecutar, en el SHA definitivo, las migraciones PostgreSQL fresh → downgrade → re-upgrade, tests backend, lint/typecheck, pruebas/build frontend, E2E y Android; adjuntar logs y artefactos.
+- Regenerar los snapshots globales desde el mismo SHA y cerrar cualquier discrepancia documental restante.
+
+No se concede aprobación editorial ni de licencia, no se declara CI PASS y no se cambia el estado de promoción. PR #489 permanece abierta/draft; master, producción y WI permanecen intactos.
