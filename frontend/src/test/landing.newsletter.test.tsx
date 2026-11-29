@@ -3,7 +3,7 @@
  * (`POST {API_BASE_URL}/newsletter/subscribe`), tiene nombre accesible y estados de
  * enviado y error, y sus textos salen en ES y EN.
  */
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../i18n';
 import LandingScreen from '../pages/LandingScreen';
@@ -18,7 +18,7 @@ beforeEach(async () => {
   await i18n.changeLanguage('es');
   window.history.replaceState(null, '', '/landing');
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 const respond = (status: number) =>
   fetchMock.mockResolvedValue({ ok: status >= 200 && status < 300, status } as Response);
@@ -65,6 +65,28 @@ describe.each(['es', 'en'] as const)('formulario (%s)', (lang) => {
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(lang === 'es' ? 'Escribe un correo electrónico válido.' : 'Enter a valid email address.');
     expect(label()).toHaveAttribute('aria-invalid', 'true');
+    expect(submit()).toBeEnabled();
+  });
+
+  it('un timeout muestra resultado incierto y no reenvía automáticamente', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    fetchMock.mockImplementation((_url: string, init: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    );
+    await setup();
+    fireEvent.change(label(), { target: { value: 'ana@example.com' } });
+    fireEvent.click(submit());
+    await act(async () => { await vi.advanceTimersByTimeAsync(12_000); });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      lang === 'es' ? /Comprueba tu correo/ : /Check your inbox/,
+    );
+    expect(signal?.aborted).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(submit()).toBeEnabled();
   });
 
