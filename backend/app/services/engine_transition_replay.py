@@ -278,6 +278,11 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         math.isfinite(rating_min) and math.isfinite(rating_max) and rating_min < rating_max
     ):
         raise TransitionReplayError("invalid frozen Elo scale or rating bounds")
+    if any(
+        not rating_min <= entity.rating <= rating_max
+        for entity in (user_entity, item_entity)
+    ):
+        raise TransitionReplayError("Elo pre-state rating is outside frozen bounds")
     expected_probability = 1.0 / (
         1.0 + math.pow(10, (item_entity.rating - user_entity.rating) / scale)
     )
@@ -335,7 +340,10 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         _finite_number(before[field], f"FSRS pre-state {field}", minimum=0.0)
     for field in ("reps", "lapses", "elapsed_days", "scheduled_days"):
         _integer(before[field], f"FSRS pre-state {field}")
-    if before["state"] not in {"new", "learning", "review", "relearning"}:
+    if (
+        not isinstance(before["state"], str)
+        or before["state"] not in {"new", "learning", "review", "relearning"}
+    ):
         raise TransitionReplayError("FSRS pre-state has an unsupported card state")
     for field in ("stability", "difficulty", "retrievability"):
         _finite_number(after[field], f"FSRS result {field}", minimum=0.0)
