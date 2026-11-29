@@ -35,7 +35,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import Base
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import LoginAttempt
 from app.models.newsletter import NewsletterSubscriber
 from app.models.user import User
@@ -235,6 +235,25 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
     for name in _DETACHED_TABLES:
         table = tables[name]
         await db.execute(update(table).where(table.c.user_id == uid).values(user_id=None))
+
+    # Keep the append-only audit event and its action/time, but detach both
+    # identity links and erase free-text/payload/IP that may contain personal
+    # data. FK ondelete=SET NULL alone is insufficient because account purge
+    # pseudonymizes users instead of physically deleting the row.
+    await db.execute(
+        update(AdminActionLog)
+        .where(
+            (AdminActionLog.actor_id == uid)
+            | (AdminActionLog.target_user_id == uid)
+        )
+        .values(
+            actor_id=None,
+            target_user_id=None,
+            reason=None,
+            data=None,
+            ip=None,
+        )
+    )
     await db.execute(delete(LoginAttempt).where(LoginAttempt.email == user.email))
     # Newsletter subscriptions have no FK to users; the same address is still
     # personal data associated with this deletion request. Match case-insensitively.
