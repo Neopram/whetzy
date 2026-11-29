@@ -1,0 +1,60 @@
+# Whetzy — matriz técnica de retención, exportación y borrado
+
+> Corte: 2026-11-29. Estado: inventario técnico parcial; **no es una política legal ni fija plazos legales**. Los plazos no demostrados se marcan como desconocidos. Requiere aprobación del Owner y revisión jurídica antes de convertirse en compromiso público.
+
+## 1. Método y distinciones
+
+Fuentes inspeccionadas: `backend/app/services/data_export.py`, `account_deletion.py`, `account_lifecycle.py`, `api/v1/endpoints/privacy.py`, modelos de usuario, sesión, auth, analítica, auditoría, LLM y newsletter, y pruebas de borrado.
+
+- **Exportar** no equivale a borrar.
+- **Borrar** elimina filas o datos.
+- **Desvincular** elimina una FK pero puede dejar datos indirectamente identificables.
+- **Anonimizar** exige que la reidentificación no sea razonablemente posible; sustituir email/username no lo demuestra.
+- La gracia de 30 días y el intervalo del worker de seis horas son comportamiento operativo, no periodos generales de retención ni plazos legales.
+
+## 2. Matriz técnica
+
+| Categoría / fuente | Finalidad observada | Exportación | Purga observada | Retención demostrada | Brecha |
+|---|---|---|---|---|---|
+| Perfil `users` | Cuenta y preferencias | Sí, excluye secretos | Anonimiza campos y reinicia atributos; conserva fila e ID | 30 días de gracia; sin TTL de la fila residual | No llamar anónimo al ID sin análisis de correlación |
+| Respuestas y sesiones | Aprendizaje y motor adaptativo | Sí | Elimina `responses` y `study_sessions` | Gracia de 30 días; no se observa TTL posterior | Backups, réplicas y derivados no verificados |
+| Estados, lecciones, certificados y progreso | Personalización y avance | Tablas con FK directo clasificadas | Elimina tablas de `_OWNED_TABLES` | Sin TTL individual demostrado | Comprobar tablas indirectas, cachés y artefactos |
+| Tutor / IA (`tutor_usage`, `llm_calls`) | Cuotas, coste y observabilidad | `tutor_usage` sí; `llm_calls` no tiene user_id | Elimina `tutor_usage`; no se borra `llm_calls` por usuario | Sin TTL demostrado | Metadatos de proveedor/modelo/tiempo y logs externos requieren política |
+| Analítica (`analytics_events`) | Uso de producto | Sí | Pone `user_id=NULL` | Sin TTL demostrado | Revisar JSON `properties` por identificadores indirectos |
+| Auditoría (`audit_log`, `admin_action_log`) | Seguridad y responsabilidad | Exportación con filtros de terceros | Desvincula `audit_log`; conserva `admin_action_log` | Sin TTL demostrado | `admin_action_log` conserva actor/target, IP, reason y JSON; revisar correlación y minimización |
+| Auth y seguridad | Sesión, MFA, recuperación, antifraude | Tablas directas salvo exclusiones; secretos filtrados | Elimina sesiones, tokens, MFA, fingerprints y login attempts por email | Sin TTL general demostrado | Definir expiración de tokens, intentos, fingerprints y logs de proxy |
+| Antifraude (`fraud_review_queue`) | Prevención de fraude | Excluida explícitamente | Se conserva | Sin plazo demostrado | Justificación por caso, acceso restringido, revisión y plazo pendientes |
+| Economía y pagos | Contabilidad, suscripción y reconciliación | Tablas clasificadas se exportan | Varias tablas se conservan; se limpian IDs de proveedor en `users`, no necesariamente filas relacionadas | No fijada en el código inspeccionado | Asesoría debe determinar obligaciones por jurisdicción; claves persistentes pueden correlacionar |
+| Duelos, referrals y moderación | Funciones compartidas e integridad | Reglas filtran campos de terceros | Algunos registros se conservan por participación de terceros | Sin plazo demostrado | Revisar texto libre, IDs de participantes y reidentificación |
+| Newsletter (`newsletter_subscribers`) | Doble opt-in y comunicaciones | Sí, por email | **No está en listas de purga/desvinculación/conservación; no se observó borrado por email** | Sin TTL de fila; el docstring menciona token de baja de 400 días, no TTL de suscripción | **Brecha concreta:** una cuenta purgada puede dejar la suscripción con email |
+| Solicitudes RGPD (`gdpr_requests`) | Evidencia de solicitudes | Sí | Se conserva deliberadamente | Sin plazo demostrado | Minimización, pseudonimización y periodo aprobado pendientes |
+| OpenTelemetry, stdout y logs | Diagnóstico y operación | Sin exportación específica observada | Sin purga por usuario demostrada | Depende de exporter/plataforma; no verificado | Inventariar OTLP/console/Railway/Cloudflare, acceso, región y TTL |
+| Proveedores (Paddle, Stripe, Resend, Groq, hosting) | Pagos, correo, IA e infraestructura | No hay exportación consolidada demostrada | No hay propagación de borrado demostrada en todos | Depende de contratos/configuración no inspeccionados | Inventario de procesadores, DPA, subprocesadores, datos enviados y borrado |
+| Backups, snapshots, réplicas y archivos derivados | Recuperación y continuidad | No incluidos en exportación de aplicación | No se demuestra borrado selectivo | Runbook existe; TTL real no verificado | Expiración, tombstones y reaplicación de borrados tras restore pendientes |
+
+## 3. Hallazgos críticos
+
+1. **Newsletter fuera del ciclo de purga.** `NewsletterSubscriber` no tiene FK a `users`; exportación la busca por email, pero `_purge_user()` solo borra `LoginAttempt` por email. No se observó eliminación de la suscripción. No prometer borrado total asociado a la cuenta hasta resolver si debe eliminarse o conservarse como consentimiento independiente.
+2. **Identificadores persistentes.** Una fila `users` con email sintético conserva su ID. Filas económicas, antifraude, solicitudes o duelos que retienen ese ID pueden ser correlacionables; eso es seudonimización potencial, no anonimización demostrada.
+3. **Auditoría administrativa.** `admin_action_log` tiene actor, target, IP, `reason` y JSON `data`. La exportación filtra algunas columnas según el vínculo; la purga no la desvincula expresamente. Revisar la diferencia entre el docstring que habla de SET NULL al borrar físicamente y la purga que anonimiza la fila de usuario.
+4. **Terceros y copias.** El worker de base de datos no prueba borrado en proveedores, logs, colas, backups ni copias descargadas.
+5. **No inventar TTLs.** Fuera de la gracia de 30 días, el intervalo de seis horas y la expiración de 400 días del token de baja descrita en docstring, no hay evidencia suficiente para fijar plazos.
+
+## 4. Registro de decisiones
+
+| ID | Decisión requerida | Estado |
+|---|---|---|
+| RET-01 | Resolver tratamiento de `newsletter_subscribers` en la purga | BLOQUEANTE |
+| RET-02 | Mapear tablas conservadas a finalidad, base jurídica, acceso y plazo aprobado | PENDIENTE |
+| RET-03 | Evaluar anonimización frente a seudonimización y claves correlacionables | PENDIENTE |
+| RET-04 | Definir TTL y minimización de logs, analítica, auditoría y antifraude | PENDIENTE |
+| RET-05 | Inventariar procesadores/subprocesadores y procedimientos de exportación/borrado | PENDIENTE |
+| RET-06 | Definir ciclo de vida de backups, réplicas, snapshots y tombstones post-restore | PENDIENTE |
+| RET-07 | Añadir pruebas para fuentes sin FK directa y datos retenidos | PENDIENTE |
+| RET-08 | Aprobar matriz y textos públicos con asesoría legal | PENDIENTE |
+
+## 5. Criterio de cierre
+
+No cerrar hasta que cada categoría tenga finalidad, base jurídica revisada, plazo aprobado o justificación; cada fuente tenga responsable, exportación, borrado y evidencia; las fuentes sin FK directa estén testeadas; purga/exportación se verifiquen en PostgreSQL y con proveedores simulados; restore reaplique borrados pendientes; y los textos públicos describan las retenciones reales.
+
+**Límite:** auditoría estática, no opinión legal ni prueba de ejecución. Los tests no se han ejecutado en esta oleada; Actions sigue fallando antes de asignar runner.
