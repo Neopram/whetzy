@@ -427,3 +427,22 @@ Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `
 - Estos cambios son código y tests de la PR #489, no producción. No se ha aplicado calibración real ni se ha promovido ningún conjunto de parámetros como resultado de estas pruebas sintéticas.
 - El run `46281090739` para HEAD `6d83936a670bc44d52f19d9b41311622a905589f` tuvo cuatro jobs sin runner (`runner_id=0`, `steps=[]`, sin logs). No ejecutó pytest, frontend, E2E, Android ni migraciones. No se declara PASS.
 - La validación runtime de Alembic y PostgreSQL desechable sigue pendiente; no se ejecutó `alembic heads`, upgrade, downgrade ni re-upgrade.
+
+
+## Corrección de integridad — restauración del pipeline BKT por skill (2026-11-29)
+
+En la auditoría directa del HEAD se detectó una regresión crítica: `bkt_params.py` aún declaraba en `__all__` `SkillPopulation`, `collect_populations`, `derive_params` y servicios relacionados, pero sus definiciones habían desaparecido de la rama. Eso impedía importar el calibrador y dejaba incompleta la derivación de priors aunque CI no ejecutara los jobs.
+
+Se restauró el pipeline en la misma rama, manteniendo el registry/calibración reforzados:
+- Población determinista de solo preguntas activas del pool `practica`, ordenada por skill/ID.
+- Provenance por pregunta con tipo, cantidad de opciones, discriminación, guess rate y slip rate.
+- Verificación al cargar que recalcula cada tasa desde los inputs congelados, comprueba los agregados, la skill, los IDs únicos/ordenados, el pool, la fórmula versionada y los parámetros persistidos.
+- `refresh_skill_params` y `refresh_all_skill_params` vuelven a escribir provenance completa; conservan filas calibradas.
+- Locks de skill y de fila de parámetros para serializar refresh y promoción inicial; el bulk consume los resultados de los locks y verifica referencias a skills existentes.
+- `ensure_params` ya no cachea defaults si no existe población activa; un skill sin práctica no queda bloqueado con un prior vacío si posteriormente se activa/importa contenido.
+- Discriminación cero mantiene compatibilidad con la fórmula histórica, que aplica un mínimo efectivo de 0,1; valores negativos/no finitos se rechazan.
+- Se añadieron tests para provenance por pregunta manipulada, fórmula alterada, orden no canónico, carga posterior de contenido y exports públicos resolubles.
+
+Commit de restauración: `e8b16c7526ae998e220f46dce389879f86843fa8`. Commits de endurecimiento/pruebas posteriores: `98acfaeb`, `aa44e50c`, `92d10aa2`, `732114c9` (revisar HEAD vivo antes de usar como SHA final).
+
+Este hallazgo confirma que el CI real es imprescindible: los jobs no llegaron a importar ni ejecutar el módulo. No se afirma que pytest haya pasado.
