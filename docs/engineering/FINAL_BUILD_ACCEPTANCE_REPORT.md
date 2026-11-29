@@ -134,3 +134,10 @@ These are not engineering defects — they are external blockers that require hu
 ---
 *Report generated as part of Pass 17 — Final Independent Audit, under ABES v1.0 authorization.*
 *Comparison performed against master `58a90c6b`; 0 new failures introduced.*
+
+---
+
+## Nota de alcance posterior — 2026-11-29
+
+Este informe certifica únicamente el alcance y las evidencias del branch BUILD-08 indicado en su cabecera. No certifica la arquitectura Whetzy Cognitive Engine, que se especificó posteriormente en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md y permanece en fase de diseño/C0. Los resultados históricos de pruebas y clasificación no deben interpretarse como evidencia de superioridad, calibración real de IRT ni validación del nuevo modelo longitudinal.
+
