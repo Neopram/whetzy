@@ -864,3 +864,16 @@ La implementación actual solo admite un job por claim (`max_jobs=1`). Las llama
 ### Claim sin UUID de propiedad
 
 La versión de la rama #489 falla de forma explícita una fila que se encuentre `running` sin `claim_token`: intenta marcarla `failed` con `job_claim_token_missing` mediante UPDATE condicional (`id + status=running + claim_token IS NULL`). Si el UPDATE no afecta exactamente una fila, no altera la fila sucesora. El handler no se ejecuta. Esto no sustituye la reconciliación de filas legacy que ya existan en producción; antes de una migración/deploy, inspeccionar registros y revisar efectos externos.
+
+
+### Deadlines de jobs
+
+Los handlers se registran con timeout positivo. Valores actuales de la rama #489:
+
+| Handler | Deadline | Resultado al agotarse |
+|---|---:|---|
+| Default | 900 s | failed / job_handler_timeout_outcome_unknown |
+| reactivation_check | 1.800 s | failed / job_handler_timeout_outcome_unknown |
+| run_payouts | 120 s | failed / job_handler_timeout_outcome_unknown |
+
+Un timeout del propio scope del worker se distingue de un TimeoutError del proveedor. Los dos requieren reconciliación, pero conservan códigos/causas distintos. No reencolar automáticamente. Todo handler debe propagar CancelledError; si suprime cancelaciones, el worker no puede garantizar la detención inmediata. Ningún timeout revierte una operación externa ya aceptada.
