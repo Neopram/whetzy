@@ -154,13 +154,19 @@ def _by_band_distance(available: list[PoolItem], band: str) -> list[PoolItem]:
 
 
 def _next_item(
-    pool: list[PoolItem], engine: PlacementEngine, state: PlacementState
+    pool: list[PoolItem],
+    engine: PlacementEngine,
+    state: PlacementState,
+    *,
+    history_pool: list[PoolItem] | None = None,
 ) -> IRTItem | None:
     n = len(state.responses)
     available = [p for p in pool if p.item.item_id not in state.administered_ids]
     if n >= PLACEMENT_LENGTH or not available:
         return None
-    by_id = {p.item.item_id: p for p in pool}
+    # Candidate selection uses active items, but band/module accounting must
+    # still recognize items already answered before they were retired.
+    by_id = {p.item.item_id: p for p in (history_pool or pool)}
     if n < _STRATIFIED:
         candidates = _by_band_distance(available, BANDS[n // PER_BAND])
         # Repartidas por módulos: el que menos preguntas lleva en la prueba.
@@ -444,7 +450,9 @@ async def answer_placement(
     engine = PlacementEngine(items=[p.item for p in history_pool])
     state = await _rebuild_state(db, engine, session.id)
 
-    next_item = _next_item(available_pool, engine, state)
+    next_item = _next_item(
+        available_pool, engine, state, history_pool=history_pool
+    )
     finished = next_item is None
     next_question_public = None
     if next_item is not None:
