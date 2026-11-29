@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
-import { catalogFiguresVisible } from '../lib/catalogFigures';
+import { catalogFiguresVisible, catalogMetaVisible } from '../lib/catalogFigures';
 import { content as contentApi, progress as progressApi, type TrackRead } from '../services/api';
 import { nextLessonSkillId } from '../lib/nextStep';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
@@ -150,13 +150,15 @@ export function MarketplaceScreen() {
                   )}
                 </div>
 
-                {tr.total_questions !== null && (
+                {catalogMetaVisible(tr) && (
                   <p className={styles.mktCardMeta}>
-                    {t('marketplace.questions_count', { count: tr.total_questions })}
-                    {tr.is_certification && tr.exam_question_count
-                      ? ` · ${t('marketplace.exam_meta', {
+                    {tr.total_questions !== null
+                      ? t('marketplace.questions_count', { count: tr.total_questions })
+                      : ''}
+                    {tr.is_certification && tr.exam_question_count && tr.exam_duration_minutes
+                      ? `${tr.total_questions !== null ? ' · ' : ''}${t('marketplace.exam_meta', {
                           count: tr.exam_question_count,
-                          minutes: tr.exam_duration_minutes ?? 0,
+                          minutes: tr.exam_duration_minutes,
                         })}`
                       : ''}
                   </p>
