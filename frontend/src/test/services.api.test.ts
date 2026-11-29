@@ -201,3 +201,73 @@ describe('api service — request retries on 401 via cookie refresh', () => {
     expect(refreshCall[1].credentials).toBe('include');
   });
 });
+
+
+describe('api service — bounded request timeouts and ambiguous outcomes', () => {
+  beforeEach(() => {
+    clearLoggedInCookie();
+    localStorage.clear();
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('aborts a pending quiz-start after 30 seconds and never retries the mutation', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    );
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { quiz, isRequestTimeout } = await import('../services/api');
+    const pending = quiz.start('study');
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    await expect(pending).rejects.toSatisfy((error: unknown) => {
+      return (
+        isRequestTimeout(error) &&
+        error.detail !== null &&
+        typeof error.detail === 'object' &&
+        (error.detail as { outcome?: unknown }).outcome === 'unknown'
+      );
+    });
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not expire a session when the refresh endpoint times out', async () => {
+    vi.useFakeTimers();
+    setLoggedInCookie();
+    let calls = 0;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) => {
+      calls += 1;
+      if (calls === 1) {
+        return Promise.resolve({
+          ok: false,
+          status: 401,
+          json: () => Promise.resolve({}),
+        });
+      }
+      return new Promise<Response>((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      });
+    });
+    const onExpired = vi.fn();
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { auth, setOnSessionExpired } = await import('../services/api');
+    setOnSessionExpired(onExpired);
+    const pending = auth.me();
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    await expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
+    expect(calls).toBe(2);
+    expect(onExpired).not.toHaveBeenCalled();
+  });
+});
