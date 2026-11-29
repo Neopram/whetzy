@@ -133,3 +133,10 @@ sigue valiendo (RUNBOOK §1). Después, `node frontend/scripts/check-deployed.mj
 
 La arquitectura WCE es una dirección de diseño, no una afirmación de implementación. El estado operativo sigue exclusivamente en AUTONOMOUS_STATE.md; las decisiones, en DECISIONS.md.
 
+
+
+## Auditoría y continuidad de CI
+
+| Tema | Documento |
+|---|---|
+| Diagnóstico verificable del bloqueo de GitHub Actions, runner y criterios de desbloqueo (2026-11-29) | [CI_RUNNER_BLOCKER_2026-11-29.md](CI_RUNNER_BLOCKER_2026-11-29.md) |
