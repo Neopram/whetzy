@@ -29,6 +29,7 @@ from sqlalchemy.orm import selectinload
 from app.core.config import settings
 from app.models.content import Module, Question, Skill, Track
 from app.models.session import Response, StudySession
+from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.user import User, UserSkillState
 from app.schemas.content import QuestionPublic
 from app.schemas.session import (
@@ -743,6 +744,7 @@ async def start_session(
         skill_id=req.skill_id,
         module_id=req.module_id,
         domain_id=req.domain_id,
+        assistance_audit_version=1,
     )
     db.add(session)
     await db.flush()
@@ -1050,10 +1052,32 @@ async def submit_answer(
     # G1 (BUILD-08): per-skill BKT parameters before the update.
     await ensure_params(db, bkt, evidence["skill_id"])
     engine_transition: dict[str, Any] = {}
+    assistance_context = None
+    if session.assistance_audit_version == 1:
+        tutor_event = await db.scalar(
+            select(LearningAssistanceEvent.id)
+            .where(
+                LearningAssistanceEvent.session_id == session.id,
+                LearningAssistanceEvent.question_id == question.id,
+                LearningAssistanceEvent.kind == "tutor",
+                LearningAssistanceEvent.created_at <= now,
+            )
+            .limit(1)
+        )
+        # Learner-facing QuestionPublic deliberately omits answer keys and
+        # explanations; there are no learner hint/solution delivery routes.
+        # If either surface is introduced, it must emit a server event and
+        # this audit version must be revised before declaring absence.
+        assistance_context = {
+            "hints_used": False,
+            "tutor_used": tutor_event is not None,
+            "solution_seen": False,
+        }
     grade, expected_p = _apply_engines(
         state, question_for_engine, correct, req.response_time_ms, evidence["expected_time_ms"], now,
         source="practice", declared_unknown=declared_unknown,
         transition_out=engine_transition,
+        assistance_context=assistance_context,
     )
 
     # Keep the reason for the question being answered before the next-question
