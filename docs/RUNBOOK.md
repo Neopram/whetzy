@@ -723,3 +723,8 @@ CLI dry-run: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id
 
 
 Static graph status: the 89 revision headers were inspected; source metadata forms one linear chain ending at 20261130_bkt_parameter_provenance. Tests now assert a single acyclic head and Alembic ScriptDirectory.get_current_head(); not executed. PostgreSQL upgrade/downgrade and deployed alembic_version remain unverified.
+
+
+### Replay operativo de Placement (solo lectura)
+
+Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session-id <UUID>`. El servicio `replay_placement_session()` reconstruye el replay desde las filas persistidas, no desde fixtures manuales: comprueba orden/ordinal, snapshot de pregunta, CAT candidate pool, pregunta respondida, resultado correcto, historial administrado, balance de módulos, frontera y EAP anterior. Si la sesión está en curso también verifica la pregunta pendiente; devuelve `partial_verified`. Solo devuelve `verified` para una sesión cerrada con todos los pasos comprobables. Es estrictamente read-only; no corrige ni reescribe datos. Legacy snapshots ausentes devuelven `unreplayable`.
