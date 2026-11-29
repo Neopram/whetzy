@@ -216,6 +216,11 @@ async def _get_session_or_404(
 
 
 async def _session_track_id(db: AsyncSession, session: StudySession) -> str | None:
+    # New placement sessions persist their requested scope. The response join
+    # remains a compatibility fallback for sessions created before this field
+    # was populated.
+    if session.track_id is not None:
+        return session.track_id
     result = await db.execute(
         select(Module.track_id)
         .join(Skill, Skill.module_id == Module.id)
@@ -231,7 +236,7 @@ async def _session_track_id(db: AsyncSession, session: StudySession) -> str | No
 async def start_placement(db: AsyncSession, user: User, track_id: str) -> PlacementStartResponse:
     await _get_track_or_404(db, track_id)
 
-    session = StudySession(user_id=user.id, mode="placement")
+    session = StudySession(user_id=user.id, mode="placement", track_id=track_id)
     db.add(session)
     await db.flush()
 
@@ -258,6 +263,7 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
         if q:
             question_public = QuestionPublic.model_validate(q)
 
+    session.current_question_id = question_public.id if question_public else None
     await db.commit()
 
     return PlacementStartResponse(
@@ -385,6 +391,15 @@ async def answer_placement(
     session = await _get_session_or_404(db, user, session_id)
     track_id = await _session_track_id(db, session)
 
+    # Accept only the item this placement session most recently delivered.
+    # This prevents clients from injecting out-of-track/reserved questions or
+    # replaying an already-consumed item through the answer endpoint.
+    if session.current_question_id != question_id:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "question_id is not the one this placement session served (or it was already answered)",
+        )
+
     question_result = await db.execute(select(Question).where(Question.id == question_id))
     question = question_result.scalar_one_or_none()
     if question is None:
@@ -425,6 +440,7 @@ async def answer_placement(
         if q:
             next_question_public = QuestionPublic.model_validate(q)
 
+    session.current_question_id = next_question_public.id if next_question_public else None
     session.questions_answered = len(state.responses)
     session.correct_count = sum(1 for _, c in state.responses if c)
     if finished and session.ended_at is None:
