@@ -170,3 +170,14 @@ No verificado:
 - Las filas de riesgo de seguridad/pagos/infraestructura fechadas 2026-11-02 o antes requieren retest sobre el candidate SHA; no son hallazgos automáticamente vigentes.
 
 Norma: usar FINAL_EXECUTION_PROTOCOL.md y clasificar cada hallazgo; la ausencia de logs o steps no demuestra PASS ni defecto funcional.
+
+### Background queue: reconciliación de handlers legacy — 2026-11-29
+
+La cola `jobs` no tiene un productor interno en el código inspeccionado. Los tipos legacy `send_email`, `export_csv` y `dkt_retrain` se han retirado del registry ejecutable en PR #489:
+- email sigue usando `app.services.email` directamente;
+- exportación CSV no tiene contrato de payload, productor ni política de almacenamiento autorizada;
+- DKT retraining continúa fuera del worker online.
+
+Las filas antiguas de esos tipos fallan terminalmente con código `job_type_disabled`; los tipos desconocidos fallan con `unknown_job_type`. No hay falso `done`, no-op ni retry automático. Tests de estado terminal añadidos en `backend/tests/test_background.py`, sin ejecutar.
+
+La resiliencia total sigue abierta: las filas `running` no tienen lease/recuperación después de crash del proceso, y faltan timeout por tipo, retry persistente y dead-letter formal. No reencolar automáticamente filas cuyo side effect pueda haberse completado antes de que el worker escribiera el estado. Consultar `DEBT-OPS-01`.
