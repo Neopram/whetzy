@@ -608,3 +608,37 @@ La inspección de `backend/app/main.py`, `backend/app/services/quiz.py`, `backen
 - Privacidad: minimización, retención limitada, exportación y borrado en cascada/anonimización coherentes con derechos del usuario.
 
 **Estado:** auditoría estática parcial completada; se corrigieron docstrings/comentarios para no presentar el tiempo cliente como telemetría confiable ni las respuestas como dataset completamente reproducible. No se añadieron columnas, eventos, migraciones ni cambios de scoring. Contratos pendientes de diseño detallado, tests y aprobación de privacidad; C0 sigue abierto.
+
+## 31. C0 — replay histórico, exportación y borrado (2026-11-29)
+
+### Replay: qué puede y qué no puede reconstruirse
+
+- `Response` conserva `p_known_before/after`, `elo_before/after`, `expected_p`, `grade`, `question_version`, `selection_policy` y `fsrs_r_before`. Esto es una base útil de auditoría, no un snapshot completo del motor.
+- BKT: `offline_eval.bkt_pairs_from_db()` vuelve a calcular predicciones con `BKTModel()` por defecto; no carga `SkillBKTParams` históricas ni el `p_guess` efectivo por ítem. El propio docstring de `offline_eval.py` ya califica el resultado como aproximado. No debe utilizarse como baseline científico exacto ni para comparar versiones del motor.
+- FSRS: el registro guarda el grade y R previa, pero no la estabilidad/dificultad previas, el due/last_review previo, la versión de pesos/algoritmo ni desired retention usados. `UserSkillState` conserva el estado actual por skill, no la secuencia histórica completa. No se puede reconstruir exactamente cada transición FSRS a partir de `responses`.
+- Elo: el snapshot de rating antes/después y `expected_p` permite auditar el resultado observado por respuesta; falta un identificador explícito de versión/configuración del algoritmo y un contrato de replay que demuestre equivalencia.
+- `question_version` distingue versiones de contenido, pero no sustituye un snapshot inmutable de los parámetros adaptativos ni garantiza por sí sola que el contenido histórico siga disponible.
+
+### Exportación RGPD: cobertura estructural existente
+
+- `services/data_export.py` declara `EXPORT_VERSION = 2`, clasifica las tablas con FK directa a `users` en `EXPORTED` o `EXCLUDED`, y mantiene un test que falla si aparece una tabla sin clasificación. La exportación incluye respuestas y las columnas actuales de `Response`, más tablas de usuario, intentos de login por email y suscripción al boletín por email.
+- `EXCLUDED` declara `device_fingerprints` y `fraud_review_queue` como antifraude. Esta exclusión está explícita en `export_meta`; debe revisarse su fundamento, necesidad, plazo y comunicación al titular, no confundirse con una omisión accidental.
+- Los secretos se excluyen por `SECRET_COLUMNS`; en relaciones con otras personas se eliminan campos de terceros según `Rule`. La cobertura estructural del test no demuestra por sí sola exhaustividad de datos indirectos, conectores externos ni copias de seguridad.
+
+### Borrado: comportamiento observado
+
+- `request_deletion()` desactiva la cuenta, incrementa `jwt_version`, revoca refresh tokens y abre/reutiliza una solicitud `pending` con 30 días de gracia. El login puede restaurarla durante la gracia solo tras completar 2FA.
+- `account_purge_loop()` se inicia desde `main.py` y consulta cada seis horas; `purge_due()` procesa cada solicitud en savepoint y registra `completed`. La purga elimina sesiones/respuestas y tablas de aprendizaje declaradas, desvincula `analytics_events`, `audit_log` y `campaign_clicks`, elimina intentos de login y datos de moderación escritos por el usuario, y anonimiza la fila `users`.
+- Se conservan deliberadamente registros económicos/de pago, antifraude, duelos compartidos, `gdpr_requests` y `admin_action_log`; la fila de usuario se anonimiza en lugar de borrarse físicamente por dependencias FK. Esta arquitectura exige evaluar si los identificadores retenidos son realmente anónimos o siguen siendo seudónimos correlacionables. La afirmación de irreversibilidad no debe darse por probada solo por sustituir email/username.
+- Las pruebas unitarias/integración cubren gracia, cancelación, idempotencia, purga, clasificación de tablas y transiciones del ciclo de vida; no se ha podido ejecutar CI en runner funcional. Por tanto, su existencia no se reporta como PASS.
+
+### Decisiones y gates pendientes
+
+1. Crear un contrato versionado de replay por modelo: BKT params + guessing efectivo + source; Elo config; FSRS weights/desired retention + estado previo; contenido/grader y selección. No reconstruir desde valores actuales.
+2. Separar snapshots de predicción (qué sabía el motor al decidir) de eventos de resultado (qué ocurrió), con IDs de versión inmutables y trazabilidad de cambios.
+3. Añadir a la matriz de exportación los futuros eventos de asistencia/WCE y comprobar exportación round-trip sin secretos ni datos de terceros.
+4. Elaborar una matriz de retención por categoría: aprendizaje, antifraude, contabilidad, moderación, auditoría, solicitudes RGPD, logs operativos y backups; definir base, finalidad, plazo, borrado y excepciones con revisión legal.
+5. Verificar borrado en proveedores externos, colas, observabilidad, backups y archivos derivados; documentar plazos reales de expiración y prueba de ejecución, no solo el borrado en PostgreSQL.
+6. Revisar la anonimización de identificadores conservados y evitar describir como anónimo cualquier dato que siga siendo enlazable por claves persistentes.
+
+**Estado:** auditoría estática de rutas y tests existentes completada parcialmente. No se cambió comportamiento, schema, migraciones, algoritmo, ni política legal. La exportación y purga tienen mecanismos y tests estructurales existentes; la equivalencia histórica y la retención completa multi-sistema siguen sin demostrar. CI/runtime siguen pendientes. C0 continúa abierto.
