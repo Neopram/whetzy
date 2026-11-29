@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+from typing import Any
 
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 
 
-def _literal_assignment(tree: ast.Module, name: str):
+def _literal_assignment(tree: ast.Module, name: str) -> Any:
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
             isinstance(target, ast.Name) and target.id == name
