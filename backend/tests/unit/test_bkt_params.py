@@ -26,6 +26,7 @@ from app.services.engine.bkt_params import (
     P_G_FLOOR,
     P_S_BOUNDS,
     SkillPopulation,
+    collect_populations,
     derive_params,
     ensure_params,
     format_guess_rate,
@@ -208,3 +209,45 @@ async def test_the_engine_really_uses_the_skill_parameters(
     assert skill_id in bkt.skill_params
     # The engine now answers with the skill's own numbers.
     assert bkt.get_params(skill_id).p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"is_active": False, "pool": "practica"},
+        {"is_active": True, "pool": "simulacro"},
+    ],
+    ids=["inactive", "reserved_mock_exam"],
+)
+async def test_non_practice_items_do_not_change_bkt_prior(
+    db_session, content_seed, overrides
+) -> None:
+    """Only active practice items contribute to the prior used by practice BKT."""
+    skill_id = content_seed["skill_id"]
+    db_session.add(
+        Question(
+            id=f"q_bkt_excluded_{'inactive' if not overrides['is_active'] else 'reserved'}",
+            skill_id=skill_id,
+            type="true_false",
+            difficulty_tier="medium",
+            question_es="Pregunta fuera de práctica",
+            question_en="Question outside practice",
+            options_es=["Sí", "No"],
+            options_en=["Yes", "No"],
+            correct_index=0,
+            explanation_es="",
+            explanation_en="",
+            pool=overrides["pool"],
+            is_active=overrides["is_active"],
+            discrimination=1.0,
+        )
+    )
+    await db_session.flush()
+
+    populations = await collect_populations(db_session)
+    assert populations[skill_id].n_questions == 1
+    assert populations[skill_id].mean_guess == pytest.approx(1 / 3)
+
+    params = await refresh_skill_params(db_session, skill_id)
+    assert params.p_g == pytest.approx(1 / 3)
