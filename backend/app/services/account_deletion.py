@@ -29,12 +29,13 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import Base
 from app.models.admin import GDPRRequest
 from app.models.auth import LoginAttempt
+from app.models.newsletter import NewsletterSubscriber
 from app.models.user import User
 from app.services import account_lifecycle, paddle_billing
 
@@ -209,6 +210,13 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
         table = tables[name]
         await db.execute(update(table).where(table.c.user_id == uid).values(user_id=None))
     await db.execute(delete(LoginAttempt).where(LoginAttempt.email == user.email))
+    # Newsletter subscriptions have no FK to users; the same address is still
+    # personal data associated with this deletion request. Match case-insensitively.
+    await db.execute(
+        delete(NewsletterSubscriber).where(
+            func.lower(NewsletterSubscriber.email) == user.email.lower()
+        )
+    )
     blocks = tables["user_blocks"]
     await db.execute(
         delete(blocks).where((blocks.c.blocker_id == uid) | (blocks.c.blocked_id == uid))
