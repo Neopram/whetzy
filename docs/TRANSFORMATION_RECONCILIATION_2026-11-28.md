@@ -1259,3 +1259,8 @@ Se reintentaron los cuatro jobs fallidos del run `46231006749` en HEAD `33388328
 ### Confirmación de callsites frontend
 
 Se verificaron `QuizScreen.tsx`, `frontend/src/services/api.ts`, `ProjectScreen.tsx`, `backend/app/api/v1/endpoints/project.py` y `frontend/e2e/tutor.spec.ts`. El timer es cliente, el endpoint tutor no recibe vínculo de sesión/respuesta, Python/JS de proyectos es exploratorio no autoritativo y SQL sí tiene verificación server-side; los E2E del tutor usan mocks. WCE §27 conserva rutas y conclusión. C0 continúa abierto.
+
+
+### Primera implementación segura de C0 — BKT prediction
+
+En la rama se amplió `BKTModel.predict_correct` para aceptar el `p_guess` efectivo por pregunta, se amplió `offline_eval.bkt_prediction` para recibir parámetros explícitos y se añadieron tests de valores válidos/invalidos. El evaluador DB histórico conserva etiqueta de aproximado por falta de snapshot versionado. No se añadieron migraciones ni se tocó producción. Los tests aún no se han ejecutado; el CI del SHA inspeccionado devuelve jobs sin steps. La implementación no se acepta hasta ejecutar los tests y revisar el diff.
