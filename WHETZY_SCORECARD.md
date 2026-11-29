@@ -503,3 +503,8 @@ Cada criterio amplía la fila indicada; la capa es I (implementación), V (verif
 |---|---|---|---|
 | v1 | 2026-11-02 | 120 dimensiones con porcentajes manuales (commit `418c9d6a`) | Primer cuadro de mando |
 | v2 | 2026-11-02 | Inventario consolidado de 129 evaluables, tres capas, `unknown` explícito, porcentajes marcados como opinión | Corrección de alcance del dueño: análisis documental, sin herramientas |
+
+
+## Addendum — catálogo D01–D15 — 2026-11-29
+
+Los quince dominios de `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` son un mapa de capacidades de producto, no quince dimensiones nuevas ni porcentajes que deban sumarse al scorecard. Antes de ampliar las dimensiones 1–160, realizar crosswalk contra criterios existentes, eliminar duplicaciones y mantener `unknown` cuando no exista evidencia. Las cifras de esta versión siguen siendo el snapshot documental del 2026-11-02 y no deben presentarse como estado actual.
