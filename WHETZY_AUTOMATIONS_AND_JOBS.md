@@ -164,3 +164,6 @@ Esto reduce trabajos abandonados que todavía no habían empezado y hace visible
 - **Antes de entrar al handler:** rollback + liberación a `queued`, porque todavía no hubo side effect.
 - **Durante el handler o commit terminal:** `failed` + `job_execution_cancelled_outcome_unknown`; no reencolar, porque el resultado externo puede ser incierto.
 - Si la persistencia de cualquiera de esos caminos falla, el log deja la incidencia para revisión manual; no se afirma que la fila quedó recuperada.
+
+
+La liberación tras rollback del claim es condicional a `job.id`, `status=running` y timestamp exacto de la reclamación. Esta guarda evita que la limpieza de un worker cancelado sobrescriba una reclamación sucesora. No equivale a lease distribuido completo ni autoriza requeue de trabajos cuyo handler ya comenzó.
