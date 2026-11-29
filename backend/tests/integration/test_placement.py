@@ -25,7 +25,7 @@ from app.models.content import Question, Skill
 from app.models.session import Response, StudySession
 from app.models.user import UserSkillState
 from app.services.placement import SEED_PRIOR
-from app.services.engine.placement_replay import replay_placement_sequence, verify_cat_selection
+from app.services.engine.placement_replay import replay_placement_sequence, replay_placement_sitting, verify_cat_selection
 
 BASE = "/api/v1/placement"
 
@@ -551,6 +551,11 @@ async def test_placement_grades_and_replays_from_delivered_snapshot_after_conten
     assert event.question_snapshot["grader"]["correct_index"] == original_key
     selection_replay = verify_cat_selection(event.question_snapshot["placement"]["selection"])
     assert selection_replay["replay_status"] == "verified"
+    sitting_replay = replay_placement_sitting([{
+        "selection": event.question_snapshot["placement"]["selection"],
+        "posterior": placement_event,
+    }])
+    assert sitting_replay["replay_status"] == "verified"
 
     result = await client.get(f"{BASE}/result?session_id={session_id}", headers=auth_headers)
     assert result.status_code == 200, result.text
