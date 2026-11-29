@@ -643,3 +643,8 @@ What was done to fix it. Link to the PR/commit.
 ## D12 — Resilience and capability operations — 2026-11-29
 
 El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza D12. Para cada nuevo dominio que afecte producción, actualizar runbook, owner operativo, alertas, SLO/SLI, límites de coste, backup/restore, RPO/RTO y rollback. Un backup no está verificado hasta restaurarlo; una alerta sin acción y responsable no es un control operativo. No se crean servicios adicionales sin ADR y coste justificado.
+
+
+### Estado de migraciones de transformación (2026-11-30)
+
+La cadena reciente observada en la rama incluye `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` (87 ficheros Alembic). No se ha ejecutado `alembic heads`, no se ha validado PostgreSQL `alembic_version` y no se ha aplicado ninguna de estas migraciones. Antes de promover: comprobar todos los heads, ejecutar upgrade/downgrade en DB desechable y validar upgrade real con backup y rollback aprobado.
