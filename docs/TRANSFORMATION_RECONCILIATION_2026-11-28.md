@@ -1507,3 +1507,12 @@ La primera versión colocaba los snapshots dentro de `report`, que es el informe
 **Revisión adversaria del snapshot:** el contrato de replay exige `bkt.p_guess_override`; el capturador no lo estaba incluyendo. Se añadió el valor congelado al snapshot común, necesario para reproducir preguntas MCQ y test-out. Esto corrige una incompatibilidad real detectada al conectar la prueba de test-out con el replay existente. Sigue pendiente ejecutar la regresión.
 
 **CI HEAD `0ba79373` — run `46252802340`:** REST muestra los cuatro jobs con `runner_id=0` y `steps=[]`; backend/frontend/Android fallaron inmediatamente y E2E también acabó sin steps. No se ejecutó código. No es PASS ni diagnóstico de fallo funcional.
+
+
+### BKT — provenance de parámetros y calibración (2026-11-29)
+
+Se añade `parameter_version`, `provenance`, `calibration_sample_size`, `calibration_user_count` y `calibrated_at` a `skill_bkt_params`, mediante `20261130_bkt_parameter_provenance` (down_revision `20261130_test_out_engine_ledger`). Las filas anteriores se marcan `legacy_unverified` con su versión legacy según `source`; no se inventan muestras, usuarios ni fechas de calibración. El downgrade protege cualquier versión/provenance nueva.
+
+La derivación `bkt-content-prior-v1` ahora guarda el ID y formato de cada pregunta activa de práctica, número de opciones, discriminación, guess/slip derivados, sumas, límites y fórmula aplicada. El orden de entradas queda estable por `question_id`. `load_registry()` advierte si encuentra una fila `source=calibrated` sin versión, provenance, tamaño de muestra, número de usuarios y fecha verificados.
+
+**Límite:** no existe todavía un pipeline de calibración/promoción que escriba evidencia `bkt-calibrated-v1`. La evaluación offline (Brier/ECE/AUC) no equivale a ajustar parámetros. Las filas antiguas con `source=calibrated` siguen cargándose por compatibilidad, pero quedan explícitamente no verificadas. No se declaran parámetros calibrados en producción. Tests y migración escritos, pendientes de ejecución.
