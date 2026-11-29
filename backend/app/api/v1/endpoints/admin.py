@@ -571,14 +571,6 @@ async def cancel_gdpr_deletion(
     return {"id": str(pending.id), "status": "cancelled", "reactivated": reactivated}
 
 
-def _is_uuid(value: str) -> bool:
-    try:
-        uuid.UUID(value)
-        return True
-    except (TypeError, ValueError):
-        return False
-
-
 @router.get("/billing/provider-events", dependencies=[Depends(require_owner)])
 async def list_billing_provider_events(
     event_status: Literal["manual_review", "reviewed"] = Query(default="manual_review"),
@@ -629,9 +621,9 @@ async def list_billing_provider_events(
     }
 
 
-@router.post("/billing/provider-events/{event_id}/review", dependencies=[Depends(require_owner)])
+@router.post("/billing/provider-events/{provider_event_id}/review")
 async def mark_billing_provider_event_reviewed(
-    event_id: str,
+    provider_event_id: uuid.UUID,
     payload: ReasonRequest,
     request: Request,
     owner: User = Depends(require_owner),
@@ -640,11 +632,7 @@ async def mark_billing_provider_event_reviewed(
     """Mark one manual-review event as inspected; never executes a payment action."""
     event = await db.scalar(
         select(BillingProviderEvent)
-        .where(
-            BillingProviderEvent.id == uuid.UUID(event_id)
-            if _is_uuid(event_id)
-            else BillingProviderEvent.event_id == event_id,
-        )
+        .where(BillingProviderEvent.id == provider_event_id)
         .with_for_update()
     )
     if event is None:
