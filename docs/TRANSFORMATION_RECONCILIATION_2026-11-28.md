@@ -743,3 +743,14 @@ Static graph status: the 89 revision headers were inspected; source metadata for
 - Se añadieron tests de integración para tutor → evento → respuesta → `calibration_eligible=false`, exportación de eventos y purga. Pendiente ejecución real en CI.
 - Run 46260775289 para HEAD `aeda3647e89871632e4bdcc3e2ae80553ee1e9ae`: backend/frontend/Android/E2E concluyeron failure con `steps=null`; no hubo checkout ni ejecución de pruebas. No se cuenta como fallo funcional ni PASS.
 - No se ejecutó migración SQLite/PostgreSQL, no se promovieron parámetros BKT y no se tocó producción/master. Los siguientes gates siguen siendo ejecución real de suites y matriz de migraciones.
+
+
+### Cierre de esta continuación — 2026-11-29
+
+- HEAD de la rama: `462766f88419754363efb5c0f34659da18fbe8c5`. PR #489 permanece OPEN / DRAFT / unmerged; 359 archivos, 983 commits, +27.546/−2.579 según GitHub.
+- Se incorporó el ledger server-owned de asistencia descrito arriba, con cobertura versionada para sesiones nuevas de práctica/repaso, registro de tutor solo tras entrega real, exclusión conservadora por usuario/pregunta y ciclo RGPD completo (exportación + purga).
+- Se añadieron pruebas de flujo tutor→respuesta, exportación y purga; no se han ejecutado.
+- Migración nueva `20261130_learning_assistance_events` enlazada después de `20261130_bkt_parameter_provenance`; downgrade protector. El grafo completo y la matriz SQLite/PostgreSQL siguen sin ejecución runtime.
+- CI `46260853847` corresponde al HEAD documental previo `3b5913429065cae67c2249b55c0be03ccf295546`: los cuatro jobs terminaron sin runner/steps (`steps=null`). El HEAD actual `462766f...` no tiene run asociado en la consulta. Ninguna prueba se declara PASS.
+- GitHub informa `mergeable=false` en la última lectura, aunque compare `master...HEAD` informa `ahead_by=983`, `behind_by=0` y base como merge-base. La causa de `mergeable=false` no está demostrada; mantener Draft y no intentar merge.
+- No se ejecutó código, migración, promoción BKT ni operación de producción. `master` y producción permanecen sin cambios.
