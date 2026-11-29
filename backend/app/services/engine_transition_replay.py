@@ -93,6 +93,45 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     if now is None:
         raise TransitionReplayError("captured_at is required")
 
+    parameter_metadata = bkt_data.get("parameter_metadata")
+    parameter_metadata_ok = parameter_metadata is None
+    if parameter_metadata is not None:
+        if isinstance(parameter_metadata, dict):
+            parameter_version = parameter_metadata.get("parameter_version")
+            parameter_source = parameter_metadata.get("source")
+            parameter_status = parameter_metadata.get("status")
+            provenance_digest = parameter_metadata.get("provenance_sha256")
+            parameter_metadata_ok = (
+                isinstance(parameter_version, str) and bool(parameter_version)
+                and parameter_source in {"prior", "calibrated", "default"}
+                and parameter_status in {"derived", "verified", "unverified"}
+                and (
+                    provenance_digest is None
+                    or (
+                        isinstance(provenance_digest, str)
+                        and len(provenance_digest) == 64
+                        and all(char in "0123456789abcdef" for char in provenance_digest)
+                    )
+                )
+            )
+            if parameter_source == "calibrated" and parameter_status == "verified":
+                parameter_metadata_ok = parameter_metadata_ok and (
+                    parameter_version == "bkt-calibrated-v1"
+                    and isinstance(parameter_metadata.get("calibration_sample_size"), int)
+                    and parameter_metadata["calibration_sample_size"] > 0
+                    and isinstance(parameter_metadata.get("calibration_user_count"), int)
+                    and parameter_metadata["calibration_user_count"] > 0
+                    and isinstance(parameter_metadata.get("calibrated_at"), str)
+                    and bool(provenance_digest)
+                )
+            if parameter_source == "prior" and parameter_status == "derived":
+                parameter_metadata_ok = parameter_metadata_ok and (
+                    parameter_version == "bkt-content-prior-v1"
+                    and bool(provenance_digest)
+                )
+        else:
+            parameter_metadata_ok = False
+
     # BKT: all six skill parameters and per-observation guess override are frozen.
     bkt_params = _require_keys(
         bkt_data.get("params"),
@@ -240,6 +279,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         ) * ratio
 
     checks = {
+        "bkt_parameter_metadata": parameter_metadata_ok,
         "bkt_unbounded_mastery": _close(bkt_unbounded, bkt_data["p_known_unbounded_after"]),
         "bkt_policy_bounded_mastery": _close(bkt_bounded, bkt_data["p_known_after_policy_bound"]),
         "bkt_attempts": bkt_state.attempts == bkt_data["attempts_after"],
