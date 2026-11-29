@@ -118,6 +118,10 @@ def test_alembic_script_directory_matches_the_static_revision_graph() -> None:
 
     backend_root = Path(__file__).resolve().parents[1]
     config = Config(str(backend_root / "alembic.ini"))
+    # Resolve the migration directory relative to this test file, not pytest's
+    # current working directory. CI uses backend/ today, but local invocations
+    # from the repository root must discover the exact same revision graph.
+    config.set_main_option("script_location", str(backend_root / "alembic"))
     scripts = ScriptDirectory.from_config(config)
     graph, _ = _revision_graph()
     expected_heads = set(graph) - {
