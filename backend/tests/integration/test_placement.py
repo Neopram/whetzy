@@ -25,6 +25,7 @@ from app.models.content import Question, Skill
 from app.models.session import Response, StudySession
 from app.models.user import UserSkillState
 from app.services.placement import SEED_PRIOR
+from app.services.engine.placement_replay import replay_placement_sequence
 
 BASE = "/api/v1/placement"
 
@@ -555,3 +556,15 @@ async def test_placement_grades_and_replays_from_delivered_snapshot_after_conten
     assert body["snapshot_status"] == "frozen_v1"
     assert body["evidence_eligible"] is True
     assert original_skill in body["skill_mastery"]
+
+    events = (await db_session.scalars(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+        .order_by(Response.selection_policy, Response.created_at, Response.id)
+    )).all()
+    assert len(events) == 1
+    assert events[0].selection_policy == "placement:v1:step:001"
+    assert events[0].result_snapshot is not None
+    placement_event = events[0].result_snapshot["placement_replay"]
+    replay = replay_placement_sequence([placement_event])
+    assert replay["replay_status"] == "verified"
+    assert replay["passed_checks"] == replay["total_checks"]
