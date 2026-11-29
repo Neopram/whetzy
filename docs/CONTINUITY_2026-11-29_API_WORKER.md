@@ -312,3 +312,25 @@ Test adicional en `frontend/src/test/services.api.test.ts`: timeout durante la l
 - La revisión estática confirma token UUID en modelo/migración/worker, una cabeza fuente esperada en `20261130_job_claim_token`, guards condicionales en release y terminal state, pruebas de carrera y minimización de mensajes. La revisión estática no sustituye pytest/ruff/mypy ni migraciones ejecutadas.
 - La nueva prueba de login error-body timeout está escrita, no ejecutada.
 - La PR sigue en Draft; no merge, deploy, migraciones productivas, cambios en master ni cambios en WI.
+
+
+## Continuidad adicional — cancelación de lotes del worker (2026-11-29)
+
+### Hallazgo
+
+La implementación ya usa `claim_token` UUID para proteger cada transición de estado, pero `process_pending_jobs(max_jobs>1)` podía reclamar varias filas y procesarlas secuencialmente. Si el proceso se cancelaba durante el primer handler, ese job se marcaba `failed / job_execution_cancelled_outcome_unknown`, pero las filas posteriores del mismo lote quedaban `running` aunque sus handlers nunca habían comenzado. El loop de producción usa el valor por defecto 1, por lo que el riesgo no afectaba a la configuración habitual; aun así, la API admitía lotes mayores y debía ser segura.
+
+### Corrección incorporada en la rama #489
+
+- El worker ahora enumera los jobs del lote y, al cancelar un handler o su commit terminal, libera las filas aún no iniciadas mediante `_release_unstarted_batch_tail()`.
+- La liberación reutiliza el UPDATE condicional `id + status=running + claim_token`; nunca libera un claim sucesor.
+- El job cuyo handler ya comenzó permanece `failed` con resultado desconocido y requiere reconciliación; no se reencola automáticamente.
+- Se añadió regresión `test_cancelled_batch_releases_jobs_whose_handlers_never_started` que comprueba ambos estados y las operaciones transaccionales esperadas.
+
+### Validación y límites
+
+- Commits de esta corrección: `2046d7ad` (worker) y `30109548` (test).
+- La PR #489 sigue en draft, sin merge ni deploy. HEAD tras el cambio: `30109548177c0d70e4f78b6becdfcdf4addc804d`.
+- El último run disponible consultado antes de esta corrección fue `46274466284` para el HEAD previo `76f039b6695663f206ccdd0adff6d257d7b1f763`. Los cuatro jobs (backend/frontend/e2e/Android) terminaron sin runner y con `steps=null`; no ejecutaron checkout ni tests. No existe todavía un run asociado al HEAD nuevo y no se declara PASS.
+- No se ha ejecutado Alembic, SQLite runtime suite, PostgreSQL, ni E2E desde esta corrección.
+- Siguen pendientes lease/heartbeat, recuperación de `running` legacy sin token, timeouts por handler y reconciliación idempotente por tipo de efecto externo. No se implementa requeue automático mientras no exista contrato idempotente por handler.
