@@ -894,3 +894,10 @@ No se concede aprobación editorial ni de licencia, no se declara CI PASS y no s
 - Traducciones ES/EN añadidas.
 
 **Pendiente:** ejecutar suites y probar con backend down, 404 real, 500, pérdida de red, permiso Push denegado, endpoint VAPID sin configurar y sincronización entre dispositivos. No se declaran pruebas pasadas.
+
+### Pruebas y documentación complementarias — recordatorios Push
+
+- Se añadió cobertura de integración para GET /push/preferences (valor persistido y 401 sin sesión) y se incorporó la ruta GET a authz_matrix como rol user.
+- El hook Push ahora comprueba el estado HTTP al registrar la suscripción y reutiliza una suscripción del navegador existente antes de intentar crear otra.
+- Se añadieron tests del hook para un rechazo HTTP del backend y para registrar una suscripción ya existente.
+- Las pruebas están escritas; no se han ejecutado en esta fase.
