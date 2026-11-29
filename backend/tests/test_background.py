@@ -120,8 +120,9 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
     assert job.status == "failed"
     assert job.completed_at is not None
     assert job.error is not None
-    assert job.error.startswith(f"job_type_disabled:{job_type}:")
-    assert reason_fragment in job.error
+    assert job.error == "job_type_disabled"
+    assert job_type not in job.error
+    assert reason_fragment in job_worker._DISABLED_JOB_TYPES[job_type]
     assert job.result is None
     assert db.execute.await_count == 1
     assert db.commit.await_count == 1
@@ -136,8 +137,9 @@ async def test_unknown_job_type_fails_closed_before_handler_lookup() -> None:
     from app.services.job_worker import UnknownJobTypeError, execute_job
 
     job = Job(id=989, user_id=uuid4(), job_type="unregistered_job", payload={})
-    with pytest.raises(UnknownJobTypeError, match="unknown_job_type:unregistered_job"):
+    with pytest.raises(UnknownJobTypeError, match="unknown_job_type") as exc_info:
         await execute_job(job, db=None)  # type: ignore[arg-type]
+    assert "unregistered_job" not in str(exc_info.value)
 
 
 @pytest.mark.asyncio
@@ -150,8 +152,9 @@ async def test_disabled_job_type_fails_before_handler_lookup() -> None:
     from app.services.job_worker import DisabledJobTypeError, execute_job
 
     job = Job(id=988, user_id=uuid4(), job_type="dkt_retrain", payload={})
-    with pytest.raises(DisabledJobTypeError, match="job_type_disabled:dkt_retrain"):
+    with pytest.raises(DisabledJobTypeError, match="job_type_disabled") as exc_info:
         await execute_job(job, db=None)  # type: ignore[arg-type]
+    assert "dkt_retrain" not in str(exc_info.value)
 
 
 @pytest.mark.asyncio
