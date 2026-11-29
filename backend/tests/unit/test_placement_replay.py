@@ -331,3 +331,39 @@ def test_full_placement_sitting_replays_stratified_cat_frontier_and_eap() -> Non
     replay = replay_placement_sitting(sitting)
     assert replay["replay_status"] == "verified"
     assert replay["passed_checks"] == replay["total_checks"]
+
+
+def test_cat_selection_replays_equidistant_basic_and_advanced_fallback() -> None:
+    seed = 991
+    available = [
+        {"item_id": "q-a", "band": "basic", "module_id": "m1",
+         "difficulty": -0.5, "discrimination": 1.0, "guessing": 0.25, "skill_ids": []},
+        {"item_id": "q-z", "band": "advanced", "module_id": "m2",
+         "difficulty": 0.5, "discrimination": 1.1, "guessing": 0.25, "skill_ids": []},
+    ]
+    candidates = ["q-a", "q-z"]
+    index = cat_rng_index(seed, len(candidates))
+    administered = [f"prev-{i}" for i in range(1, 6)]
+    decision = {
+        "version": "cat-selection-v1",
+        "rng_algorithm": "sha256-rejection-v1",
+        "step": 6,
+        "engine_config": dict(CONFIG),
+        "policy": "stratified-module-balance",
+        "requested_band": "intermediate",
+        "available": available,
+        "available_band_counts": {"basic": 1, "advanced": 1},
+        "module_usage": {"m1": 0, "m2": 0},
+        "administered_ids": administered,
+        "frontier_evidence": [
+            {"question_id": item_id, "band": "basic", "correct": True}
+            for item_id in administered
+        ],
+        "minimum_module_usage": 0,
+        "candidates": candidates,
+        "rng_seed": seed,
+        "chosen_index": index,
+        "selected_item_id": candidates[index],
+        "ability_estimate_before": 0.0,
+    }
+    assert verify_cat_selection(decision)["replay_status"] == "verified"
