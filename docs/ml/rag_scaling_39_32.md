@@ -87,3 +87,8 @@ unión de todos → los 15 tests de `tests/unit/test_rag.py` seguían en **verde
 (ningún test existente vigilaba esa invariante) excepto el nuevo
 `test_retrieve_unions_candidates_across_all_query_terms`, añadido para
 cerrar ese hueco, que da **rojo** con la mutación y **verde** restaurado.
+
+
+## Relación con D02 — procedencia curricular — 2026-11-29
+
+El rendimiento del RAG no demuestra por sí solo la calidad ni la licencia de las fuentes. D02 del catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` requiere fuente primaria, versión, fecha, licencia, idioma y revisión antes de que material recuperado se convierta en contenido publicado. Mantener separado retrieval, QA y aprobación editorial.
