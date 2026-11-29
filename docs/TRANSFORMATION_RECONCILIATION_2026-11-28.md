@@ -1205,3 +1205,8 @@ La auditoría detectó cuatro rutas históricas duplicadas en el inventario. Se 
 ### C0 — consumidores secundarios y diseño lógico
 
 Se amplió el rastreo a `academic.py`, `engine_metrics.py`, `simulator.py`, `scripts/calibration_curve.py`, `activity.py`, `llm_call.py` y `tutor_usage.py`. El detalle está en WCE §26. La conclusión es que `expected_p` alimenta diagnósticos Elo agregados, no BKT; las curvas sintéticas no son evidencia de calibración real; actividad usa tiempo cliente capado; y telemetría LLM deliberadamente no identifica usuarios ni texto. El diseño lógico propuesto separa snapshots de modelos y eventos minimizados de asistencia, con retención/export/delete. Todavía no se abre migración.
+
+
+### BKT prior refresh versus empirical calibration
+
+Se inspeccionó también `scripts/refresh_bkt_params.py`: deriva priors por skill desde el banco de preguntas y conserva filas marcadas `source="calibrated"`, pero no ajusta parámetros con respuestas observadas. La tabla admite `source="calibrated"`; no se encontró un job/command de calibración/promoción en la búsqueda de consumidores. No asumir que `source="calibrated"` significa que exista un pipeline productivo activo.
