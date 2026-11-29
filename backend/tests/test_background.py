@@ -624,3 +624,40 @@ async def test_worker_rejects_multi_job_claim_without_batch_lease_heartbeats() -
 
     db.scalars.assert_not_awaited()
     db.commit.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_running_claim_without_uuid_fails_closed_instead_of_stranding(monkeypatch) -> None:
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    job = Job(
+        id=1099,
+        user_id=uuid4(),
+        job_type="must_not_execute_without_token",
+        status="running",
+        payload={},
+        claim_token=None,
+    )
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", AsyncMock(return_value=[job]))
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+
+    processed = await job_worker.process_pending_jobs(db)
+
+    assert processed == 1
+    assert job.status == "failed"
+    assert job.error == "job_claim_token_missing"
+    assert job.result is None
+    assert job.completed_at is not None
+    assert db.execute.await_count == 1
+    assert db.commit.await_count == 1
+    assert db.rollback.await_count == 0
+    assert "must_not_execute_without_token" not in job_worker._JOB_HANDLERS
