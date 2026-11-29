@@ -1067,8 +1067,7 @@ export interface PlacementResult {
   track_id: string;
   ability_estimate: number;
   ability_se: number;
-  /** Null for Free users: the API deliberately hides the practice-bank size. */
-  total_questions: number | null;
+  total_questions: number;
   correct: number;
   accuracy: number;
   /** 0-1. Baja cuando el motor se quedo sin preguntas antes de estabilizar. */
@@ -1476,7 +1475,8 @@ export interface TrackRead {
   order: number;
   icon: string;
   color: string;
-  total_questions: number;
+  /** Null for Free users: the API deliberately hides the practice-bank size. */
+  total_questions: number | null;
   /** Certification tracks only; null on a learning track. The client uses this
    *  to decide whether to offer a mock exam, instead of keeping its own list. */
   is_certification: boolean;
