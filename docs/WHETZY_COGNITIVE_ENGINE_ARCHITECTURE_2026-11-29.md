@@ -546,3 +546,15 @@ La inspección de la interfaz confirma la procedencia cliente de las señales:
 - `frontend/e2e/tutor.spec.ts` intercepta la red con mocks; prueba el flujo de interfaz y los estados de entitlement, no la persistencia ni el vínculo tutor→respuesta en backend.
 
 **Conclusión adicional:** los hallazgos de §25/§26 no son solo limitaciones del schema; también se confirman en los callsites de UI. El diseño de eventos de ayuda requerirá cambiar frontend y backend coordinadamente, con idempotencia/offline handling y sin almacenar transcript por defecto. Los proyectos SQL actuales sí tienen un camino server-authoritative, pero no se deben generalizar sus garantías a Python/JS ni a todos los proyectos.
+
+
+## 28. C0 — primera corrección segura sin migración (2026-11-29)
+
+Se realizó un cambio acotado y compatible:
+
+- `BKTModel.predict_correct` ahora acepta `p_guess` opcional y valida que sea una probabilidad finita, igual que `update`. La predicción puede usar el guessing efectivo de una pregunta en lugar de forzar el `p_g` medio de la skill.
+- `offline_eval.bkt_prediction` acepta `SkillParams` explícitos y `p_guess` por observación, para que las futuras evaluaciones con snapshots puedan reproducir el modelo aplicado.
+- Se actualizaron los docstrings del evaluador para dejar claro que la evaluación histórica de DB continúa siendo aproximada: Response no guarda parámetros inmutables ni `p_guess` efectivo por respuesta.
+- Se añadieron tests unitarios para el override válido, los límites inválidos y la función offline con parámetros explícitos.
+
+**Límite:** no se modificó el evaluador histórico para fingir exactitud; no se añadieron columnas, eventos ni migraciones; no se cambió la ruta de respuesta en producción. Los tests están escritos, pero no ejecutados: el último CI devuelve jobs sin steps y no hay entorno local con acceso al repo/dependencias. Estado de esta corrección: IMPLEMENTACIÓN EN RAMA / VALIDACIÓN PENDIENTE.
