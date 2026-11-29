@@ -209,3 +209,12 @@ La relectura de account_deletion.py, paddle_billing.py, webhooks.py y GDPRReques
 **Impacto:** P0 antes de facturar usuarios en producción. La cancelación de suscripción no está demostrada cuando falla el proveedor; la purga actual puede borrar el identificador de seguimiento. No resolver cambiando silenciosamente la respuesta del endpoint ni preservando todos los datos indefinidamente.
 
 **Estado:** OPEN / FOUNDER_DECISION. No se ha implementado la outbox. No se han usado credenciales reales, no se han llamado APIs financieras externas y no se ha ejecutado ninguna operación de pago.
+
+## 41. Contrato de checkout Stripe — validación de precio y consentimiento — 2026-11-29
+
+- El endpoint /billing/checkout ya no admite iniciar checkout sin eu_withdrawal_waiver=true. La ruta devuelve 422 antes de tocar Stripe.
+- stripe_service.create_checkout_session verifica que price_id pertenezca a _price_map(), construido exclusivamente con STRIPE_PRICE_PLUS, STRIPE_PRICE_PRO y STRIPE_PRICE_CREATOR configurados por el Owner. Un ID arbitrario del cliente se rechaza antes de Customer.create o Checkout.Session.create.
+- El endpoint traduce el rechazo del catálogo a 422. Stripe no se ha activado; no se usaron claves reales ni se contactó con el proveedor.
+- Se añadió backend/tests/test_billing_contracts.py con regresiones para falta de consentimiento, ID arbitrario (ninguna llamada al proveedor) y uso del único precio configurado.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Tests añadidos, aún no ejecutados en CI ni localmente. La ruta Stripe es un raíl legado; la allowlist impide IDs arbitrarios si se configura, pero no sustituye sandbox, idempotencia de webhook ni conciliación financiera antes de habilitarlo.
