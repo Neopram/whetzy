@@ -266,3 +266,14 @@ La lectura del repositorio confirma que el workflow usa `ubuntu-latest` y define
 - Ningún comando, instalación, migración, test, lint, typecheck o build se ejecutó. No es PASS ni fallo de funcionalidad: BLOCKED por ausencia de runner asignado.
 - El workflow sigue dirigido a `ubuntu-latest`; no se ha cambiado `runs-on` ni se han repetido retries idénticos.
 - La PR #489 permanece en Draft; no merge ni deploy. La API GitHub no expone en esta conexión el endpoint de gestión/configuración de Actions o runners. El Owner debe verificar Actions policy/billing o resolver con runner efímero aislado antes de pedir otra ejecución.
+
+
+## Revalidación CI — run 46282943999 — SHA 732114c94ebc6a6c2166072c6b493ecb6e05cb67
+
+Run: https://github.com/Neopram/whetzy/actions/runs/46282943999
+
+Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) completaron en ~2 segundos con `runner_id=0`, `runner_name` vacío, `steps=[]`, sin logs. No hubo checkout, instalación, migración, Ruff, mypy, pytest, Vitest, build, Playwright ni compilación Android. Estado: BLOCKED — sin runner asignado. No es fallo funcional del código y no es PASS.
+
+El workflow sigue configurado con `runs-on: ubuntu-latest` en los cuatro jobs y tiene steps de validación explícitos. No se ha cambiado el runner target a ciegas ni se han lanzado retries manuales idénticos. La conexión GitHub no expone aquí la configuración/administración de runners o Actions policy; el Owner debe verificar Settings → Actions / Billing o proporcionar un runner efímero aislado sin secretos de producción.
+
+HEAD del run: `732114c94ebc6a6c2166072c6b493ecb6e05cb67`. La PR sigue en Draft y sin merge/deploy. La ejecución runtime de Alembic y PostgreSQL permanece pendiente.
