@@ -1365,3 +1365,17 @@ Corrección funcional: placement ahora guarda el track solicitado y la pregunta 
 ### C0 — pool activo e histórico de placement (2026-11-29)
 
 Se corrigió `_track_pool()`: el pool seleccionable ahora exige track y pregunta activos, tipo respondible, índice de corrección y pool no reservado. El inicio rechaza tracks retirados. Para no perder respuestas históricas al reconstruir la prueba, `include_historical=True` mantiene un lookup ampliado de ítems retirados/reservados; la selección del siguiente ítem sigue limitada al pool activo, mientras el conteo de banda/módulo reconoce también las respuestas ya dadas a preguntas posteriormente retiradas. `answer_placement()` usa el pool histórico para reconstruir y el activo para seleccionar; `get_placement_result()` usa el histórico. Tests añadidos para inactivas, track retirado y preservación de lookup histórico. Sin schema/migración. El replay todavía usa parámetros IRT y skill mapping actuales; los snapshots siguen pendientes. Tests no ejecutados.
+
+### C0 — persistencia real de snapshots: auditoría previa a migración (2026-11-29)
+
+Se siguió el flujo desde la entrega hasta la respuesta y se inspeccionaron modelo, servicio, schema API, exportación, purga y migraciones:
+
+- Quiz: start_session() selecciona Question y devuelve QuestionPublic; solo guarda current_question_id/current_selection. submit_answer() vuelve a cargar Question y califica con los campos vivos. Por tanto, la pregunta efectivamente vista no queda congelada.
+- Placement: start_placement() y answer_placement() también sirven QuestionPublic desde la fila actual. El guard de ID evita inyección/replay, pero no congela grader ni IRT; _rebuild_state() sigue leyendo el pool/parámetros actuales.
+- Response: question_version es el content_version leído al responder, no un identificador de la versión entregada. La FK question_id es no-null y el modelo declara ON DELETE CASCADE; almacenar JSON en Response sin corregir la política de borrado podría seguir perdiendo el evento cuando se elimine físicamente la pregunta.
+- Export/purga: build_export() serializa todas las columnas ORM de Response y StudySession; _purge_user() elimina primero responses y después study_sessions. Es compatible en principio con futuras columnas snapshot, pero exige regresiones específicas.
+- Alembic: el árbol contiene dos puntas de migración distintas: 20261129_cert_purchase_revoked → 20261129_credit_ledger_lot_idx y 20261128_glossary_skill_id → 20261128_shared_controls. Antes de crear una migración nueva se debe comprobar el estado de heads del entorno y reconciliar la topología mediante una merge revision segura; no se ha supuesto que el árbol tenga una única cabeza.
+
+Decisión de seguridad: no se añadieron columnas ni se generó una migración en esta pasada. Un snapshot creado al responder sería una falsificación temporal de la revisión servida. La siguiente implementación debe capturar el payload exacto en cada endpoint de entrega, consumirlo al responder, separar los parámetros editoriales de Elo aprendido, preservar el evento ante eliminación de contenido, y tratar sesiones preexistentes sin snapshot como legacy_unverifiable. WCE §40 recoge el contrato y las pruebas obligatorias.
+
+Estado: auditoría y documentación completadas; implementación funcional de snapshots pendiente. Sin cambio de scoring, schema, FK, export ni política de retención. No se ejecutaron tests.
