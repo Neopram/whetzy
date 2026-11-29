@@ -791,6 +791,7 @@ async def reset_password(
             PasswordResetToken.id == prt.id,
             PasswordResetToken.user_id == user.id,
             PasswordResetToken.used.is_(False),
+            PasswordResetToken.expires_at > now,
         )
         .values(used=True)
     )
