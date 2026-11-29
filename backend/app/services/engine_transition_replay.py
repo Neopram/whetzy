@@ -34,6 +34,15 @@ def _close(left: Any, right: Any, *, abs_tol: float = 1e-9) -> bool:
     return left == right
 
 
+def _require_keys(value: Any, required: set[str], label: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise TransitionReplayError(f"{label} must be an object")
+    missing = required - value.keys()
+    if missing:
+        raise TransitionReplayError(f"incomplete {label}: {sorted(missing)}")
+    return value
+
+
 def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     """Recompute a captured transition without reading mutable live state."""
     if not isinstance(snapshot, dict) or snapshot.get("snapshot_version") != 1:
@@ -44,11 +53,31 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     if missing:
         raise TransitionReplayError(f"incomplete transition snapshot: {sorted(missing)}")
 
-    outcome = snapshot["outcome"]
-    question = snapshot["question"]
-    bkt_data = snapshot["bkt"]
-    elo_data = snapshot["elo"]
-    fsrs_data = snapshot["fsrs"]
+    outcome = _require_keys(
+        snapshot["outcome"], {"correct", "response_time_ms"}, "outcome"
+    )
+    question = _require_keys(
+        snapshot["question"], {"id", "skill_id", "expected_time_ms"}, "question"
+    )
+    bkt_data = _require_keys(
+        snapshot["bkt"],
+        {
+            "version", "params", "p_known_before", "p_known_unbounded_after",
+            "p_known_after_policy_bound", "p_guess_override", "attempts_before",
+            "attempts_after", "correct_before", "correct_after", "unknown_before",
+            "unknown_after", "practice_attempts_before", "practice_attempts_after",
+        },
+        "BKT snapshot",
+    )
+    elo_data = _require_keys(
+        snapshot["elo"], {"version", "scale", "rating_min", "rating_max", "user", "item", "expected_probability"},
+        "Elo snapshot",
+    )
+    fsrs_data = _require_keys(
+        snapshot["fsrs"],
+        {"version", "weights", "desired_retention", "maximum_interval", "grade_base", "grade_effective", "same_day_cap_applied", "before", "after"},
+        "FSRS snapshot",
+    )
     source = snapshot["source"]
     if source not in {"practice", "duel", "test_out", "placement"}:
         raise TransitionReplayError("unsupported evidence source")
@@ -65,9 +94,11 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         raise TransitionReplayError("captured_at is required")
 
     # BKT: all six skill parameters and per-observation guess override are frozen.
-    bkt_params = bkt_data.get("params")
-    if not isinstance(bkt_params, dict):
-        raise TransitionReplayError("BKT parameters are missing")
+    bkt_params = _require_keys(
+        bkt_data.get("params"),
+        {"p_l0", "p_t", "p_g", "p_s", "p_dk_known", "p_dk_unknown"},
+        "BKT parameters",
+    )
     bkt_model = BKTModel(SkillParams(**bkt_params))
     skill_id = question.get("skill_id")
     if not skill_id:
@@ -86,8 +117,16 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     bkt_bounded = bound_evidence(source, float(bkt_data["p_known_before"]), bkt_unbounded)
 
     # Elo: recreate each entity's dynamic K schedule from the captured config.
-    user_data = elo_data["user"]
-    item_data = elo_data["item"]
+    user_data = _require_keys(
+        elo_data["user"],
+        {"rating_before", "rating_after", "interactions_before", "k_init", "k_stable", "k_decay_n", "k_effective"},
+        "Elo user state",
+    )
+    item_data = _require_keys(
+        elo_data["item"],
+        {"rating_before", "rating_after", "interactions_before", "interactions_after", "k_init", "k_stable", "k_decay_n", "k_effective"},
+        "Elo item state",
+    )
     user_entity = EloEntity(
         rating=float(user_data["rating_before"]),
         interactions=int(user_data["interactions_before"]),
@@ -125,8 +164,11 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     # FSRS: reconstruct the complete card state and exact scheduler configuration.
     before = fsrs_data.get("before")
-    if not isinstance(before, dict):
-        raise TransitionReplayError("FSRS pre-state is missing")
+    before = _require_keys(
+        fsrs_data.get("before"),
+        {"stability", "difficulty", "due", "last_review", "reps", "lapses", "elapsed_days", "scheduled_days", "state"},
+        "FSRS pre-state",
+    )
     required_before = {
         "stability", "difficulty", "due", "last_review",
         "reps", "lapses", "elapsed_days", "scheduled_days", "state",
@@ -140,11 +182,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "stability", "difficulty", "due", "review_grade",
         "elapsed_days", "scheduled_days", "retrievability",
     }
-    missing_after = required_after - fsrs_data.get("after", {}).keys()
-    if missing_after:
-        raise TransitionReplayError(
-            f"incomplete FSRS result: {sorted(missing_after)}"
-        )
+    after = _require_keys(fsrs_data.get("after"), required_after, "FSRS result")
     weights = fsrs_data.get("weights")
     if not isinstance(weights, list) or len(weights) != 21:
         raise TransitionReplayError("FSRS-6 weights are incomplete")
@@ -219,13 +257,13 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "elo_user_rating": _close(user_entity.rating, user_data["rating_after"]),
         "elo_item_rating": _close(persisted_item_rating, item_data["rating_after"]),
         "elo_item_interactions": persisted_item_interactions == item_data["interactions_after"],
-        "fsrs_stability": _close(replayed_card.stability, fsrs_data["after"]["stability"]),
-        "fsrs_difficulty": _close(replayed_card.difficulty, fsrs_data["after"]["difficulty"]),
-        "fsrs_due": replayed_card.due.isoformat() == fsrs_data["after"]["due"],
-        "fsrs_effective_grade": replay_log.grade == effective_grade == fsrs_data["after"]["review_grade"],
-        "fsrs_elapsed_days": replay_log.elapsed_days == fsrs_data["after"]["elapsed_days"],
-        "fsrs_scheduled_days": replay_log.scheduled_days == fsrs_data["after"]["scheduled_days"],
-        "fsrs_retrievability": _close(replay_log.retrievability, fsrs_data["after"]["retrievability"]),
+        "fsrs_stability": _close(replayed_card.stability, after["stability"]),
+        "fsrs_difficulty": _close(replayed_card.difficulty, after["difficulty"]),
+        "fsrs_due": replayed_card.due.isoformat() == after["due"],
+        "fsrs_effective_grade": replay_log.grade == effective_grade == after["review_grade"],
+        "fsrs_elapsed_days": replay_log.elapsed_days == after["elapsed_days"],
+        "fsrs_scheduled_days": replay_log.scheduled_days == after["scheduled_days"],
+        "fsrs_retrievability": _close(replay_log.retrievability, after["retrievability"]),
     }
     return {
         "snapshot_version": 1,
