@@ -235,3 +235,13 @@ PR #489 continúa abierta, Draft, sin merge. No autoriza producción. La siguien
 ## Comprobación 2026-11-29 — run 46273380932
 
 Head observado: `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`, PR #489. La API de jobs devuelve backend, frontend, Android y E2E en `failure`, pero los cuatro con `steps=null` y `logs_url=null`. No hay evidencia de checkout, instalación, migraciones, lint, typecheck, Pytest, Vitest, build ni E2E. No es fallo de código ni PASS. No se repiten retries idénticos y no se cambia `runs-on` sin causa demostrada.
+
+
+## Comprobación adicional — run 46274242112 / HEAD 53b83dd
+
+Consulta de job steps y logs:
+- Jobs: backend `141381778113`, Android `141381778332`, frontend `141381778371`, E2E `141381778378`.
+- `fetch_workflow_job_steps` devuelve `steps=[]` para los cuatro.
+- `fetch_workflow_job_logs` devuelve HTTP 404 `BlobNotFound` para los cuatro.
+- No hay checkout ni comando verificable, por lo que este run no demuestra que tests o build fallen. La causa de la no creación/retención del blob de logs no queda expuesta por la API disponible. Escalar al Owner: revisar Actions settings/billing/runner availability y confirmar que GitHub-hosted runners estén habilitados; no cambiar el selector de runner a ciegas.
+- No repetir el mismo retry sin cambio de disponibilidad/causa; no modificar el código para maquillar el estado.
