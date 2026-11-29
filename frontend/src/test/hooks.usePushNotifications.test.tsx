@@ -56,6 +56,7 @@ function install({
   permission = 'default' as NotificationPermission,
   existingSub = null as ReturnType<typeof fakeSubscription> | null,
   vapidOk = true,
+  subscribePostOk = true,
   supported = true,
 }): Harness {
   const requestPermission = vi.fn().mockResolvedValue('granted');
@@ -81,11 +82,14 @@ function install({
     delete (navigator as unknown as Record<string, unknown>).serviceWorker;
   }
 
-  const fetchMock = vi.fn(async (url: string) => {
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     if (String(url).endsWith('/vapid-key')) {
       return vapidOk
         ? { ok: true, json: async () => ({ vapid_public_key: 'BFakeKey_-abc' }) }
         : { ok: false, json: async () => ({}) };
+    }
+    if ((init?.method ?? 'GET') === 'POST') {
+      return { ok: subscribePostOk, json: async () => ({}) };
     }
     return { ok: true, json: async () => ({}) };
   });
@@ -202,6 +206,31 @@ describe('usePushNotifications', () => {
         keys: { p256dh: 'p', auth: 'a' },
       });
       await waitFor(() => expect(result.current.subscribed).toBe(true));
+    });
+
+    it('returns false when the backend rejects saving the subscription', async () => {
+      const h = install({ permission: 'granted', subscribePostOk: false });
+      const { result } = renderHook(() => usePushNotifications());
+      let ok = true;
+      await act(async () => {
+        ok = await result.current.subscribe();
+      });
+      expect(ok).toBe(false);
+      expect(result.current.subscribed).toBe(false);
+      expect(h.fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === 'POST')).toBe(true);
+    });
+
+    it('reuses an existing browser subscription when registering it again', async () => {
+      const existing = fakeSubscription();
+      const h = install({ permission: 'granted', existingSub: existing });
+      const { result } = renderHook(() => usePushNotifications());
+      let ok = false;
+      await act(async () => {
+        ok = await result.current.subscribe();
+      });
+      expect(ok).toBe(true);
+      expect(h.subscribe).not.toHaveBeenCalled();
+      expect(h.fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === 'POST')).toBe(true);
     });
 
     it('returns false when the browser rejects the subscription', async () => {
