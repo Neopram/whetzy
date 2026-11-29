@@ -1558,3 +1558,22 @@ El orden es deliberado: asegurar integridad y confianza; elevar el contenido y l
 
 **El objetivo 10/10 no se consigue añadiendo diez pantallas o cien badges. Se consigue cuando un usuario entra, entiende qué puede aprender, recibe una buena clase, resuelve un problema real, conserva su progreso, puede confiar en sus evidencias y recomienda Whetzy porque realmente aprendió.**
 
+---
+
+## Addendum 2026-11-29 — Whetzy Cognitive Engine
+
+Se incorpora como arquitectura objetivo el **Whetzy Cognitive Engine (WCE)**, especificado en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md).
+
+WCE amplía la dimensión de aprendizaje y adaptación: estado cognitivo probabilístico y multidimensional; memoria/olvido; psicometría; grafo de skills y transferencia; selección de intervenciones; experimentación; explicabilidad y readiness.
+
+### Reglas de integración
+- BKT, FSRS, Elo e IRT actuales son la línea base; no se sustituyen por anticipación.
+- No se promedian sus salidas ni se mezclan señales correlacionadas sin un modelo explícito.
+- La primera fase C0 es una auditoría de solo lectura de código, parámetros, datos, contratos, consumidores y tests.
+- El nuevo cálculo comienza offline y en shadow mode; no modifica decisiones, puntuaciones, certificados ni experiencia.
+- No hay migraciones, backfills, recalibración de alumnos ni activación productiva autorizados por esta especificación.
+- Las fases C0–C10 son una descomposición estratégica, no IDs ni estados del ledger.
+- Superioridad, novedad científica y causalidad permanecen como hipótesis hasta obtener evidencia reproducible.
+
+El plan integral conserva sus doce oleadas de producto. WCE es un programa técnico transversal que se integra en las oleadas de integridad, motor académico, tutor, evidencia y aceptación; no crea una secuencia paralela que duplique tareas. El ledger y las ADR mantienen su autoridad.
+
