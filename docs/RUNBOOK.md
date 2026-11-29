@@ -674,3 +674,8 @@ Los snapshots de motor del test-out se guardan en `mock_exam_attempts.engine_tra
 
 
 CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E terminaron sin runner (`runner_id=0`, `steps=[]`). No se ejecutó ninguna suite. Además, el snapshot BKT ahora congela `p_guess_override` para que replay de MCQ/test-out tenga todas sus entradas. No declarar PASS.
+
+
+### Provenance BKT
+
+`skill_bkt_params` conserva ahora versión y provenance. `bkt-content-prior-v1` registra cada pregunta activa de práctica y sus entradas (tipo, opciones, discriminación, guess/slip), agregados y fórmula. La migración `20261130_bkt_parameter_provenance` marca filas antiguas como `legacy_unverified` sin inventar muestra ni fecha. No hay pipeline de calibración/promoción: `offline_eval` evalúa predicciones, no ajusta parámetros. Antes de declarar calibración, exigir versión `bkt-calibrated-v1`, provenance, tamaño de muestra, usuarios y timestamp verificables.
