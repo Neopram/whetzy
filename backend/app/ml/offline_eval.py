@@ -78,6 +78,7 @@ def reliability_table(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> 
     se predijo de media y la frecuencia real. Mismo reparto en tramos que `ece`; un tramo
     sin respuestas no sale. Con pocas respuestas por tramo la fila es ruido: quien la
     muestre debe decir `n`."""
+    _check_bins(bins)
     _check_probabilities(pairs)
     buckets: list[list[tuple[float, bool]]] = [[] for _ in range(bins)]
     for p, c in pairs:
