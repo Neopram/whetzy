@@ -1,7 +1,5 @@
 """Regression tests for deterministic historical CAT/EAP posterior replay."""
 
-import copy
-
 import pytest
 
 from app.services.engine.placement_replay import (
