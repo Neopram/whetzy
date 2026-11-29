@@ -1300,3 +1300,8 @@ No se actualiza ningún ítem del ledger a DONE por estos cambios documentales. 
 ### C0 — corrección de la auditoría BKT (2026-11-29)
 
 La inspección de `main.py`, `quiz.py`, `bkt_params.py`, `models/bkt.py` y `models/session.py` confirma que la parametrización BKT por skill sí se carga en producción: startup programa `load_registry()`, y `submit_answer()`/`apply_evidence()` llaman `ensure_params()` antes del update. El prior deriva `p_g`/`p_s` del banco; `p_l0`/`p_t` siguen en defaults. En MCQ/true_false, `guess_rate()` pasa un `p_guess` por ítem que sobrescribe el `p_g` de skill; free-response usa el `p_g` de skill. `Response` no conserva los seis parámetros efectivos ni `p_guess` efectivo, por lo que la reconstrucción histórica exacta sigue bloqueada. El valor `source=calibrated` está soportado, pero no se ha demostrado en los callsites inspeccionados un pipeline completo de calibración/promoción. Se corrigió el docstring obsoleto de `backend/app/models/bkt.py` y se documentó el hallazgo en WCE §29. Sin migraciones ni cambios de fórmulas. Auditoría estática parcial; runtime y pruebas pendientes; C0 sigue abierto.
+
+
+### Última revalidación CI — 2026-11-29
+
+Tras corregir el docstring BKT y documentar el camino de parámetros en WCE §29, los runs automáticos `46231892005` y `46231894422` para los commits `fea77277395f4dcf3ab1640feb813ffc6a922124` y `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` volvieron a fallar antes de ejecutar: cuatro jobs por run, `runner_id=0`, `steps=[]`. El HEAD `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` no tiene evidencia de ejecución backend/frontend/E2E/Android. Se actualizó `CI_RUNNER_BLOCKER_2026-11-29.md`; C0 continúa abierto y no se cambia ledger, master ni producción.
