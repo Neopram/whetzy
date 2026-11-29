@@ -70,3 +70,8 @@ errores. Nada de redes, CRM ni diseño: una sesión sin nadie mirando no publica
   evidencia (herramienta + fecha).
 - Lo que un conector revela y exige al dueño va a `AUTONOMOUS_STATE.md` §3 como fila H,
   no solo aquí (ADR-48).
+
+
+## Relación con D09/D10 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora gobernanza de IA (D09) e interoperabilidad global (D10). Este inventario sigue siendo la referencia de conectores disponibles y permisos; no implica que deban instalarse nuevos proveedores. Toda integración requiere caso de uso, datos enviados, base/consentimiento, DPA cuando aplique, licencia, coste, rate limits, fallback, retención, exportación/borrado y aprobación según el nivel de riesgo. No duplicar telemetría ni conectar cuentas sin acción explícita del Owner.
