@@ -214,3 +214,22 @@ The current application contains no internal producer of Job rows. Email already
 Tests were added for all three disabled types and their terminal failed state; not executed.
 
 This does **not** close the worker-resilience gate. A process crash after a row becomes `running` can still leave it without a lease/recovery protocol; active job types have no per-type timeout/attempt ledger/dead-letter contract. Do not blindly requeue stale rows: a side effect may have completed before the status write. A future implementation needs job-specific idempotency, explicit outcome-unknown state/reconciliation, lease expiry, retry cap/backoff, and PostgreSQL concurrency/crash tests. Do not add a generic producer or use fake handlers to satisfy 22.6.
+
+### 6.5 Rutas de producto fuera del cliente API común
+
+Las superficies que necesitan rutas no estándar usan fetchJsonWithTimeout(), que comparte el deadline, pasa AbortSignal y conserva el timeout durante el parseo JSON:
+
+| Superficie | Deadline | Semántica de fallo |
+|---|---:|---|
+| Flags de experimentos | 8 s | Fallback vacío; loading termina; cancelar al desmontar |
+| Web Push VAPID read | 8 s | No solicitar permiso si no llega la clave |
+| Web Push subscribe/delete | 12 s | Timeout se trata como resultado incierto; no reintentar a ciegas |
+| APIs del navegador Push | 12 s | Error recuperable y sin espera infinita |
+| Prompt de permiso Push | 60 s | Si no se resuelve, no cambiar estado de éxito |
+| Newsletter subscribe | 12 s | Estado uncertain; comprobar correo antes de volver a enviar |
+| Campaign click telemetry | 1,5 s | Best-effort; nunca bloquear navegación indefinidamente |
+| Health status | 5 s | Marca el estado como down/degraded; no deja el panel cargando |
+
+Para Push, una baja solo actualiza el estado local tras confirmar el DELETE remoto (o 404 idempotente) y la baja local del navegador. Si el DELETE remoto falla, la preferencia del perfil no se apaga, para conservar una ruta de reintento. Los errores de cancelación causados por el caller no se convierten en timeouts artificiales.
+
+Estos valores son presupuestos iniciales de la rama; deben medirse en dispositivos, redes y regiones reales antes de fijar SLO. No prueban timeouts de DB, worker, AI provider o CDN.
