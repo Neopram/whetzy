@@ -356,6 +356,9 @@ async def apply_evidence(
 
     When supplied, `transition_out` receives the same immutable BKT/Elo/FSRS
     replay payload persisted by quiz responses, so non-Quiz evidence is auditable.
+    `assistance_context` is server-owned audit data, never a client assertion.
+    Calibration eligibility is granted only when all three assistance flags
+    are explicitly false; omitted context remains ineligible.
     """
     state = await _get_or_create_skill_state(db, user_id, question.skill_id)
     # G1 (BUILD-08): make sure the engine knows this skill's own BKT
