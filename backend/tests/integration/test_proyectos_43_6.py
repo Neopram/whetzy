@@ -129,6 +129,21 @@ async def test_sql_el_servidor_aprueba_aunque_el_cliente_diga_que_no(
     assert r.json()["current_step"] == 2
 
 
+
+
+async def test_replaying_a_completed_sql_step_cannot_advance_again(client, auth_headers, sql_project):
+    await client.post(f"{BASE}/sql-pets/start", headers=auth_headers)
+    first = await _submit(client, auth_headers, "sql-pets", 1, SQL_OK_1, True)
+    assert first.status_code == 200, first.text
+    assert first.json()["step_passed"] is True
+
+    replay = await _submit(client, auth_headers, "sql-pets", 1, SQL_OK_1, True)
+    assert replay.status_code == 409
+    progress = (await client.get(f"{BASE}/sql-pets/progress", headers=auth_headers)).json()
+    assert progress["current_step"] == 2
+    assert progress["completed"] is False
+
+
 async def test_sql_completado_cuenta_como_verificado(client, auth_headers, sql_project):
     await client.post(f"{BASE}/sql-pets/start", headers=auth_headers)
     await _submit(client, auth_headers, "sql-pets", 1, SQL_OK_1, True)
