@@ -233,6 +233,9 @@ def _apply_engines(
         "due": _ensure_aware(state.fsrs_due).isoformat() if state.fsrs_due else None,
         "last_review": _ensure_aware(state.updated_at).isoformat() if state.updated_at else None,
         "reps": card.reps,
+        "lapses": card.lapses,
+        "elapsed_days": card.elapsed_days,
+        "scheduled_days": card.scheduled_days,
         "state": card.state,
     }
     updated_card, _log = fsrs.review(card, fsrs_grade, now)
