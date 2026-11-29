@@ -499,14 +499,17 @@ async def test_purge_redacts_only_deleted_users_duel_engine_ledger(
         assert duel.challenger_completed_at is None
         assert duel.opponent_answers is not None
         assert duel.opponent_answers[0]["engine_transition_snapshot"]["source"] == "duel"
-        assert duel.opponent_completed_at == now
-        assert duel.opponent_started_at == now
+        assert duel.opponent_completed_at is not None
+        assert account_deletion._aware(duel.opponent_completed_at) == now
+        assert duel.opponent_started_at is not None
+        assert account_deletion._aware(duel.opponent_started_at) == now
     else:
         assert duel.opponent_answers is None
         assert duel.opponent_completed_at is None
         assert duel.opponent_started_at is None
         assert duel.challenger_answers is not None
         assert duel.challenger_answers[0]["engine_transition_snapshot"]["source"] == "duel"
-        assert duel.challenger_completed_at == now
+        assert duel.challenger_completed_at is not None
+        assert account_deletion._aware(duel.challenger_completed_at) == now
     assert duel.winner_id is None
     assert duel.question_ids == ["q1"]
