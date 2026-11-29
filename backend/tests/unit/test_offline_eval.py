@@ -11,11 +11,13 @@ from app.ml import engine_metrics
 from app.ml.offline_eval import (
     _bkt_pair_from_snapshot,
     auc,
+    bkt_pairs_from_db,
     bkt_prediction,
     ece,
     evaluate,
     reliability_table,
 )
+from app.models.session import Response, StudySession
 from app.services.engine.bkt import SkillParams
 from app.ml.simulator import simulate
 
@@ -99,8 +101,13 @@ def _valid_bkt_snapshot(*, correct: bool = True) -> dict:
         "source": "practice",
         "declared_unknown": False,
         "calibration_eligible": True,
+        "assistance_context": {
+            "hints_used": False,
+            "tutor_used": False,
+            "solution_seen": False,
+        },
         "outcome": {"correct": correct},
-        "question": {"skill_id": "skill-1"},
+        "question": {"id": "question-1", "skill_id": "skill-1"},
         "bkt": {
             "version": "bkt-hmm-v1",
             "params": {
@@ -114,7 +121,7 @@ def _valid_bkt_snapshot(*, correct: bool = True) -> dict:
 
 
 def test_exact_bkt_snapshot_uses_frozen_params_and_item_guess_override() -> None:
-    pair = _bkt_pair_from_snapshot(_valid_bkt_snapshot(), True, 0.5)
+    pair = _bkt_pair_from_snapshot(_valid_bkt_snapshot(), True, 0.5, "question-1")
     assert pair is not None
     assert pair[0] == pytest.approx(0.5 * 0.9 + 0.5 * 0.5)
     assert pair[1] is True
@@ -125,6 +132,7 @@ def test_exact_bkt_snapshot_uses_frozen_params_and_item_guess_override() -> None
     [
         "missing_params", "outcome_mismatch", "state_mismatch", "invalid_guess",
         "legacy", "assisted", "non_practice", "boolean_snapshot_version",
+        "assistance_context_missing", "assistance_flag_inconsistent", "question_id_mismatch",
     ],
 )
 def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation: str) -> None:
@@ -147,4 +155,73 @@ def test_exact_bkt_snapshot_rejects_incomplete_or_inconsistent_evidence(mutation
         snapshot["source"] = "duel"
     elif mutation == "boolean_snapshot_version":
         snapshot["snapshot_version"] = True
-    assert _bkt_pair_from_snapshot(snapshot, response_correct, response_state) is None
+    elif mutation == "assistance_context_missing":
+        snapshot.pop("assistance_context")
+    elif mutation == "assistance_flag_inconsistent":
+        snapshot["assistance_context"]["tutor_used"] = True
+    elif mutation == "question_id_mismatch":
+        snapshot["question"]["id"] = "different-question"
+    assert _bkt_pair_from_snapshot(
+        snapshot,
+        response_correct,
+        response_state,
+        "question-1",
+    ) is None
+
+@pytest.mark.asyncio
+async def test_db_bkt_evaluation_requires_audited_unassisted_matching_evidence(
+    db_session, user, content_seed
+) -> None:
+    question_id = str(content_seed["question_id"])
+    track_id = content_seed["track_id"]
+    skill_id = content_seed["skill_id"]
+
+    audited = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=track_id,
+        assistance_audit_version=1,
+    )
+    legacy = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=track_id,
+        assistance_audit_version=None,
+    )
+    inconsistent = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=track_id,
+        assistance_audit_version=1,
+    )
+    db_session.add_all([audited, legacy, inconsistent])
+    await db_session.flush()
+
+    def response_snapshot(session_id, *, tutor_used: bool = False):
+        snapshot = _valid_bkt_snapshot()
+        snapshot["question"] = {"id": question_id, "skill_id": skill_id}
+        snapshot["assistance_context"]["tutor_used"] = tutor_used
+        return Response(
+            session_id=session_id,
+            question_id=question_id,
+            correct=True,
+            declared_unknown=False,
+            grade=4,
+            response_time_ms=1000,
+            p_known_before=0.5,
+            engine_transition_snapshot=snapshot,
+        )
+
+    db_session.add_all([
+        response_snapshot(audited.id),
+        response_snapshot(legacy.id),
+        response_snapshot(inconsistent.id, tutor_used=True),
+    ])
+    await db_session.commit()
+
+    pairs, users = await bkt_pairs_from_db(db_session)
+
+    assert len(pairs) == 1
+    assert pairs[0][1] is True
+    assert users == 1
+
