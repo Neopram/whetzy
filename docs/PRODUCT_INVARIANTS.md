@@ -1,0 +1,52 @@
+# Registro de invariantes de producto — Whetzy
+
+**Corte:** 2026-11-29  
+**Propósito:** mantener juntas las reglas de producto que no se deben romper y la evidencia que debe verificarse para cada una.  
+**Límite:** este registro es un mapa de controles y consumidores; no certifica que las pruebas hayan pasado ni sustituye ADRs o el ledger.
+
+## Estados de evidencia
+
+- **POLICY_APPROVED:** existe una decisión/ADR vigente.
+- **SOURCE_MAPPED:** hay rutas de código que parecen implementar el control.
+- **TESTS_WRITTEN:** existe cobertura de prueba.
+- **TESTED:** prueba ejecutada en SHA y entorno indicados.
+- **VERIFIED:** revisión de comportamiento, seguridad y fallo completada.
+- **DEPLOYED:** observado en entorno identificado.
+- **BLOCKED:** falta evidencia, decisión, credencial o entorno.
+
+Un estado puede acumularse: por ejemplo, `POLICY_APPROVED + SOURCE_MAPPED + TESTS_WRITTEN + BLOCKED_RUNTIME`.
+
+## Registro
+
+| ID | Invariante no negociable | Autoridad | Mapa de implementación | Evidencia que debe demostrarlo | Estado en el corte |
+|---|---|---|---|---|---|
+| INV-01 | El Free conserva el motor adaptativo y las funciones de aprendizaje centrales aprobadas; no se crean paywalls de práctica ni de simulacros por conveniencia técnica. | ADR-41, ADR-49, ADR-58 y especificación comercial aprobada | `backend/app/core/entitlements.py`, `frontend/src/lib/billing.ts`, rutas de práctica/examen | tests de entitlements; journey Free de extremo a extremo; comprobar que acceso y UI coinciden | POLICY_APPROVED + SOURCE_MAPPED; revalidación E2E pendiente |
+| INV-02 | Pro Max da acceso al tutor ilimitado según la política aprobada, con protecciones de abuso/coste; no inventar un límite de producto ni retirar controles de seguridad. | ADR-49 y política de tutor | `backend/app/services/tutor_quota.py`, `backend/app/services/ai/provider.py`, `backend/app/services/ai/tutor.py` | tests de cuota/entitlement, aislamiento por usuario, proveedor degradado, concurrencia y coste medido | POLICY_APPROVED + SOURCE_MAPPED; suite/runtime pendiente |
+| INV-03 | Solo el backend decide autorización, entitlement, progreso, mastery, eligibility, evaluación y certificado. El cliente no puede otorgárselos por su cuenta. | ADRs de seguridad, aprendizaje y certificación | `backend/app/core/security.py`, `backend/app/core/entitlements.py`, `backend/app/services/quiz.py`, `backend/app/services/certification.py` | matriz authz; manipulación de payloads; test de elegibilidad y replay; prueba de fuga de answer key | SOURCE_MAPPED; validación completa pendiente |
+| INV-04 | Cada transición adaptativa debe ser reproducible con la versión y los parámetros que realmente se usaron; datos legacy no reconstruibles se etiquetan como desconocidos/aproximados. | `WHETZY_ACADEMIC_ENGINE.md`, protocolo de replay y ledger | `backend/app/services/engine_transition_replay.py`, `backend/app/services/engine/placement_replay.py`, `backend/app/services/placement_audit.py`, snapshots/ledger privados | replay BKT/Elo/FSRS, CAT+EAP; manipulación, legacy, datos incompletos y concurrencia | IMPLEMENTED en la rama en varias rutas + TESTS_WRITTEN; ejecución pendiente |
+| INV-05 | Placement estima habilidad e incertidumbre; no convierte theta en porcentaje ni promete readiness a partir de una prueba corta. | ADR-60 y criterios de Placement | `backend/app/services/placement.py`, `backend/app/services/engine/placement.py`, `frontend/src/pages/PlacementScreen.tsx` | test de selección, parámetros históricos, SE/EAP, incertidumbre y copy ES/EN; revisor de metodología | POLICY_APPROVED + SOURCE_MAPPED; replay ejecutable pendiente |
+| INV-06 | La selección CAT solo se considera reproducible respecto al pool congelado. No se afirma que el pool demuestre exhaustividad de la consulta viva sin prueba de elegibilidad completa. | Limitación documentada del replay Placement | `backend/app/services/engine/placement_replay.py`, snapshots de selección | prueba contra pool manipulado; validación adicional de query de candidatos para demostrar exhaustividad | LIMITATION_KNOWN; no afirmar exhaustividad |
+| INV-07 | La calibración BKT de producción requiere muestras reales elegibles, provenance verificable, separación por usuario y holdout. Simulaciones sintéticas nunca se etiquetan como calibración de alumnos reales. | `WHETZY_ACADEMIC_ENGINE.md`, ADRs de modelo y ledger (55.13/H.10) | `backend/app/services/engine/bkt_calibration.py`, `backend/app/services/engine/bkt_params.py`, `scripts/calibrate_bkt_params.py` | muestra real elegible, conteos usuario/respuesta, digest, mejora holdout, aprobación de promoción y replay | IMPLEMENTED dry-run-first; promoción real NO demostrada; BLOCKED por datos/cohorte |
+| INV-08 | La falta de un evento tutor/hint/solution no demuestra que el alumno no recibió ayuda. La autonomía solo se evalúa con cobertura server-owned explícita. | Política de evidencia/privacidad del motor | `backend/app/models/learning_assistance.py`, `backend/app/services/quiz.py`, `backend/app/api/v1/endpoints/tutor.py` | tests pre-sesión, pre-respuesta y post-respuesta; cobertura de sesiones legacy; export/purge | IMPLEMENTED en rama + TESTS_WRITTEN; ejecución pendiente |
+| INV-09 | Simulacro, examen final, test-out, duelo y práctica son vías de evidencia distintas; un test-out aprobado no debe filtrar parámetros privados a un informe del alumno. | Especificación académica y privacidad | `backend/app/services/mock_exam.py`, `backend/app/services/track_exam.py`, `backend/app/services/placement_audit.py`, `MockExamAttempt.engine_transition_ledger` | tests de timing/scoring/answer leakage, replay, ledger privado, export/purge y permisos | IMPLEMENTED en rama en caminos principales; suite completa pendiente |
+| INV-10 | El certificado solo se emite si la elegibilidad y el resultado están verificados en servidor; debe poder consultarse y revocarse. | Política de certificación y criterios comerciales | `backend/app/services/certification.py`, endpoints y tablas de certificación | camino de aprobación/revocación, manipulación del score, expiración y verificación pública | SOURCE_MAPPED; aceptación de release pendiente |
+| INV-11 | El tutor no inventa progreso, resultados, dominio ni evidencia; trabaja con contexto autorizado y cuotas/controles por usuario. El fallo del proveedor no debe congelar el aprendizaje. | ADR-49, política del tutor y threat model | `backend/app/services/ai/provider.py`, `backend/app/services/ai/tutor.py`, `backend/app/services/tutor_quota.py` | pruebas de grounding, cross-user isolation, fallback, timeout, quota, cancelación y degradación | SOURCE_MAPPED; nueva cobertura de timeout en rama; ejecución pendiente |
+| INV-12 | El código ejecutable del alumno se ejecuta en sandbox de navegador; no se introduce ejecución arbitraria en servidores como atajo. | Arquitectura de producto y README | `frontend/src/hooks/useRuntime.ts`, runtimes Python/SQL/JS del frontend | pruebas reales de aislamiento Worker/Pyodide/sql.js, timeout, permisos y fuga entre sesiones | SOURCE_MAPPED; mocks de Worker no son prueba del aislamiento real |
+| INV-13 | El contenido debe ser original o tener fuente/licencia compatible; ES y EN deben ser versiones educativas equivalentes, no traducciones superficiales. | ADR-11, plan de contenido y catálogo | `content/sources/index.json`, `scripts/check_source_licenses.py`, `scripts/audit_catalog_skill_coverage.py`, `scripts/audit_lesson_depth.py` | checker ejecutado, referencias resueltas, revisión editorial/answer-key y muestreo experto ES/EN | SOURCE_MAPPED; auditoría completa y revisión humana pendiente |
+| INV-14 | Exportación, purga, retención y auditoría se integran en los servicios existentes; no se crean copias paralelas de PII o evidencia. | GDPR policy, matriz de retención y ADRs | `backend/app/services/data_export.py`, `backend/app/services/account_deletion.py`, `backend/app/services/periodic.py` | export/purge con registros no vacíos, terceros y roles; upgrade/downgrade; revisión legal de plazos | IMPLEMENTED en rama en los nuevos recorridos + TESTS_WRITTEN; runtime/legal pendiente |
+| INV-15 | Los eventos de pago/entitlement provienen de webhooks verificados y operaciones idempotentes; un evento de cliente no concede acceso financiero. | ADRs de Paddle/economía, especificación de entitlements | `backend/app/services/stripe_service.py`, endpoints webhook, `backend/app/services/economy.py` | firma, replay, mismo evento, eventos concurrentes, refunds/revoke, reconciliation y ledger | SOURCE_MAPPED; sandbox/concurrency/PostgreSQL pendientes |
+| INV-16 | Jobs y workers tienen límites, cancelación, idempotencia, estado terminal o recuperación explícita; no dejan tareas indefinidas. | arquitectura de backend y runbook | `backend/app/core/background.py`, `backend/app/services/job_worker.py`, handlers en `backend/app/services/job_worker.py` | timeout, crash/restart, lease expiry, retry cap, dead-letter/terminal state, shutdown | SOURCE_MAPPED; inventario total de handlers y ejecución pendiente |
+| INV-17 | Whetzy funciona de forma autónoma; WI no es dependencia de runtime, de base de datos ni de despliegue. | Boundary Whetzy–WI y plan maestro | `docs/IMPLEMENTATION_MASTER_PLAN.md` §Relación con WI y este protocolo | comprobar que build, runtime, despliegue, auth, base y recuperación de Whetzy no requieren WI; integración read-only y agregada | POLICY_DOCUMENTED; prueba conjunta aún no realizada |
+| INV-18 | Nadie fusiona ni despliega producción automáticamente por un estado mergeable o un CI ambiguo. Solo el Owner acepta el release. | ADR-45 y orden final del Founder | PR #489, `CLAUDE.md`, `docs/RELEASE.md`, `docs/RUNBOOK.md` | gates CI reales, revisión independiente, firma Owner, rollback y smoke en producción | POLICY_APPROVED; no release autorizado |
+
+## Uso del registro
+
+- Antes de modificar un control: localizar su invariant ID, ADR y consumer(s).
+- Al añadir una ruta/tabla/job, actualizar el mapa y las pruebas de export/purga, authz y observabilidad que apliquen.
+- Una línea `SOURCE_MAPPED` no se cuenta como test aprobado.
+- Si una regla nueva contradice una ADR, detener el cambio y solicitar decisión del Owner.
+- Si no existe muestra, permiso, entorno o runner, registrar el bloqueo; no crear datos simulados que parezcan reales.
+
+## Próxima revisión
+
+La próxima revisión debe actualizar estados únicamente con los logs del SHA exacto después de recuperar runners. No convertir la lista en un porcentaje global; cada invariante se acepta por separado.
