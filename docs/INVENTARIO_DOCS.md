@@ -16,16 +16,16 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 267 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 269 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 105 |
+| referencia-viva | 106 |
 | histórico | 91 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **268** |
+| **Total** | **269** |
 
 ## Raíz del repo y otras carpetas
 
@@ -57,6 +57,7 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `WHETZY_HISTORICAL_DISCREPANCIES.md` | referencia-viva | registro de discrepancias históricas con su estado | se queda; solo se añaden filas | 2026-11-02 |
 | `WHETZY_ASSURANCE_DIMENSIONS_121_160.md` | referencia-viva | PROPUESTA: contraste de las dimensiones 121–160 con las 120 y criterios de aceptación | se queda; referencia del análisis, sin implementación | 2026-11-29 |
 | `WHETZY_ASSURANCE_FRAMEWORK.md` | referencia-viva | PROPUESTA: diseño del sistema de aseguramiento con evidencia reproducible e integración en el Command Center | se queda; referencia del análisis, sin implementación | 2026-11-29 |
+| `WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md` | referencia-viva | auditoría técnica de exportación, purga, retención y brechas multi-sistema; sin plazos legales inventados | se queda; requiere decisiones RET-01–RET-08 y revisión legal | 2026-11-29 |
 | `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
 | `WHETZY_MASTER_AUDIT_REPORT.md` | referencia-viva | informe maestro de auditoría v3 sobre `aa551c80`: puerta de lanzamiento, cola del dueño, S-*, Pg-*, ramas y evidencias | se queda; es evidencia fechada del 2026-11-06, no sustituye a los demás `WHETZY_*.md` | 2026-11-29 |
 | `frontend/ios/App/CapApp-SPM/README.md` | referencia-viva | lo genera `npx cap add ios` (Capacitor 8): paquete SPM de los plugins; no se edita a mano | se queda (generado) | 2026-10-20 |
