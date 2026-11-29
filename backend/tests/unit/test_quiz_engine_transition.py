@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from copy import deepcopy
+from types import SimpleNamespace
 
 import pytest
-from types import SimpleNamespace
 
 from app.services.quiz import _apply_engines
 from app.services.engine_transition_replay import (
@@ -141,3 +142,43 @@ def test_transition_replay_handles_declared_unknown_and_non_practice_evidence():
     assert replay["checks"]["bkt_unknown_count"] is True
     assert replay["checks"]["bkt_practice_attempts"] is True
     assert replay["checks"]["elo_item_rating"] is True
+
+
+def test_transition_replay_reports_tampered_result_as_mismatch():
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=1, stability=10.0, last_review=now - timedelta(hours=2)),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+    tampered = deepcopy(transition)
+    tampered["bkt"]["p_known_after_policy_bound"] = 0.123
+
+    replay = replay_engine_transition(tampered)
+    assert replay["replay_status"] == "mismatch"
+    assert replay["checks"]["bkt_policy_bounded_mastery"] is False
+
+
+def test_transition_replay_rejects_v1_snapshot_missing_new_fsrs_pre_state():
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=1, stability=10.0, last_review=now - timedelta(hours=2)),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+    del transition["fsrs"]["before"]["lapses"]
+
+    with pytest.raises(TransitionReplayError, match="incomplete FSRS pre-state"):
+        replay_engine_transition(transition)
