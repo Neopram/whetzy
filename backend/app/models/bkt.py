@@ -10,8 +10,10 @@ demand.
 `p_l0` and `p_t` remain documented defaults because content metadata cannot
 estimate learner-level parameters. `source="calibrated"` is supported by the
 schema and protected from prior refreshes. The new dry-run-first calibration
-pipeline fits p_l0 and p_t from contiguous practice sequences, uses a
-user-level holdout, and promotes only after a measurable holdout gain. Legacy
+pipeline fits p_l0 and p_t from explicitly assistance-free contiguous practice
+sequences, uses a user-level holdout, and promotes only after a measurable
+holdout gain. The ordinary answer path currently does not supply assistance
+context, so its events remain ineligible until that telemetry is connected. Legacy
 calibrated markers remain unverified until their provenance fields are present.
 
 For fixed-choice questions, `quiz.guess_rate()` supplies item-specific
