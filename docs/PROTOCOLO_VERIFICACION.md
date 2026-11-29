@@ -297,3 +297,8 @@ La Serie 20 está cerrada cuando, en un mismo commit y con `.session.lock` liber
 6. `STATUS.md` tiene una entrada «Serie 20 — verificación masiva» con: nº de
    afirmaciones, nº corregidas, nº de regresiones abiertas, nº de HUMAN-BLOCKED cerrados.
 7. Ninguna fila dice «CI ✓» sin run id `success`.
+
+
+## Verificación de capacidades D01–D15 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` amplía el inventario de afirmaciones a comprobar. Para D01–D15, toda afirmación debe citar módulo/contrato, test y resultado del SHA exacto. Los tests sintéticos no son calibración real; los workflows sin steps no son PASS; una ruta visible no prueba un journey; una credencial no demuestra competencia sin rúbrica; y un escaneo automático no certifica seguridad ni accesibilidad. La clasificación de estado permanece en `AUTONOMOUS_STATE.md`.
