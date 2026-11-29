@@ -818,6 +818,21 @@ async def submit_answer(
     session = session_result.scalar_one_or_none()
     if session is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+    # Recheck after acquiring the session row lock. A concurrent request with
+    # the same event_id may have committed while this request was waiting.
+    if req.event_id:
+        committed = await db.scalar(
+            select(Response).where(Response.event_id == req.event_id)
+        )
+        if committed is not None:
+            if committed.session_id != session.id:
+                raise HTTPException(status_code=409, detail="event_id already used")
+            if committed.result_snapshot is None:
+                raise HTTPException(
+                    status_code=409,
+                    detail="legacy event has no immutable replay payload; start a new session",
+                )
+            return QuizAnswerResponse.model_validate(committed.result_snapshot)
     if session.ended_at is not None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Session already ended")
     # S.4: solo se acepta la pregunta que esta sesión acaba de servir, y solo
