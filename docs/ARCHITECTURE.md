@@ -253,3 +253,12 @@ The product-wide capability scope is catalogued in [WHETZY_WORLD_CLASS_CAPABILIT
 
 This is a capability map, not a deployment topology. It does not authorize new databases, queues, model vendors, services, or server-side code execution. Existing FastAPI/PostgreSQL and browser execution remain the baseline unless an ADR documents a concrete need, security review, migration/rollback plan, and operating cost. Each capability must be reconciled with current modules and the execution ledger before implementation.
 
+
+
+## Reconciliación vigente de riesgos y límite interrepositorio — 2026-11-29
+
+Los hallazgos históricos de seguridad, pagos, infraestructura, CI y operaciones en este documento son snapshots de su fecha; no deben tratarse como diagnóstico actual sin revalidación en el SHA de release. La auditoría más reciente se mantiene en TECHNICAL_DEBT_REGISTER_2026-11-29.md. Las reglas operativas y las fronteras entre servicios se rigen por FINAL_EXECUTION_PROTOCOL.md.
+
+Whetzy debe funcionar aunque WI esté caído o desconectado. No comparte runtime, base de datos, secretos, despliegue ni dependencia obligatoria con WI. La conexión autorizada comienza con información agregada/read-only y con acceso mínimo. Ningún agente obtiene credenciales del Owner o datos personales de alumnos por defecto.
+
+La documentación de arquitectura, modelos, motor y seguridad no demuestra por sí sola el estado desplegado. Para elevar una afirmación a VERIFIED/DEPLOYED se requiere evidencia en SHA, entorno y runtime.
