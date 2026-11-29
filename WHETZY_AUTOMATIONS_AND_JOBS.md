@@ -208,3 +208,11 @@ La implementación más reciente de la rama #489 ya no debe describirse como car
 - Nuevos índices cubren expiración y selección de jobs queued.
 
 **Estado de verificación:** código, migración y regresiones añadidos a la PR #489; no hay ejecución acreditada de suites ni migración PostgreSQL. Este addendum describe el estado de la rama, no lo desplegado en producción. La PR sigue en draft y sin merge.
+
+
+### Enmienda de seguridad 2026-11-29 — claim unitario y payouts
+
+- El worker reclama exactamente un job por ciclo (`max_jobs=1`); los lotes mayores se rechazan hasta implementar y probar heartbeat simultáneo para todos los claims pendientes.
+- `run_payouts` ya no simula el día 15: usa la fecha UTC real. Los registros de payout se seleccionan con `FOR UPDATE SKIP LOCKED` y pasan de `pending` a `processing` una sola vez bajo locks concurrentes.
+- Este handler no transfiere dinero. La ejecución material del pago sigue bajo revisión y acción del owner.
+- Pruebas añadidas para estas tres invariantes; pendientes de runner funcional.
