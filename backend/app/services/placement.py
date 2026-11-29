@@ -81,6 +81,11 @@ async def _track_pool(
     bandas, al menos `PER_BAND` de cada una. Si no, es el tercio del módulo
     dentro del track: 16 tracks del banco no traen tier y el loader les pone
     «medium» a todas, así que el tier no distingue nada.
+
+    By default this is the selectable pool: active tracks, active questions,
+    non-reserved items with an answer index. include_historical=True builds
+    the wider replay lookup so a retired/reserved item already answered is not
+    silently dropped from a placement session's reconstructed state.
     """
     query = (
         select(Question, Module.id, Module.order)
