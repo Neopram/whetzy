@@ -183,8 +183,10 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
                 parameter_metadata_ok = parameter_metadata_ok and (
                     parameter_version == "bkt-calibrated-v1"
                     and isinstance(parameter_metadata.get("calibration_sample_size"), int)
+                    and not isinstance(parameter_metadata.get("calibration_sample_size"), bool)
                     and parameter_metadata["calibration_sample_size"] > 0
                     and isinstance(parameter_metadata.get("calibration_user_count"), int)
+                    and not isinstance(parameter_metadata.get("calibration_user_count"), bool)
                     and parameter_metadata["calibration_user_count"] > 0
                     and isinstance(parameter_metadata.get("calibrated_at"), str)
                     and bool(provenance_digest)
@@ -221,7 +223,10 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
     guess_override = bkt_data.get("p_guess_override")
     if guess_override is not None:
         _finite_number(guess_override, "BKT p_guess_override", minimum=0.0, maximum=1.0)
-    bkt_model = BKTModel(SkillParams(**bkt_params))
+    try:
+        bkt_model = BKTModel(SkillParams(**bkt_params))
+    except (TypeError, ValueError) as exc:
+        raise TransitionReplayError("BKT parameters are invalid") from exc
     skill_id = question.get("skill_id")
     if not skill_id:
         raise TransitionReplayError("question skill_id is missing")
