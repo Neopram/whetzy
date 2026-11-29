@@ -88,13 +88,17 @@ def test_downgrade_can_remove_empty_claim_token_column() -> None:
 def test_upgrade_adds_claim_token_and_both_lease_columns() -> None:
     migration = _load_migration()
     added: list[tuple[str, str]] = []
+    indexes: list[tuple[str, str, tuple[str, ...]]] = []
 
     def add_column(table, column):
         added.append((table, column.name))
 
+    def create_index(name, table, columns, **_kwargs):
+        indexes.append((name, table, tuple(columns)))
+
     migration.op = SimpleNamespace(
         add_column=add_column,
-        create_index=lambda *_args, **_kwargs: None,
+        create_index=create_index,
     )
     migration.upgrade()
 
@@ -102,4 +106,8 @@ def test_upgrade_adds_claim_token_and_both_lease_columns() -> None:
         ("jobs", "claim_token"),
         ("jobs", "heartbeat_at"),
         ("jobs", "lease_expires_at"),
+    ]
+    assert indexes == [
+        ("ix_jobs_status_lease_expires_at", "jobs", ("status", "lease_expires_at")),
+        ("ix_jobs_status_created_at_id", "jobs", ("status", "created_at", "id")),
     ]
