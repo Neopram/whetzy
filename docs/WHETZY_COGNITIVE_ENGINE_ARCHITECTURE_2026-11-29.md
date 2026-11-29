@@ -813,3 +813,18 @@ La inspección de `_track_pool()` encontró otra discrepancia respecto a prácti
 - Tests añadidos: pregunta inactiva no seleccionable pero presente en lookup histórico, track retirado sin nuevos ítems, y rechazo de inicio en track retirado.
 
 **Límite:** el pool histórico sigue leyendo los parámetros IRT actuales y enlaza por el `skill_id` actual. Si una pregunta se mueve a otra skill/track, el historial puede no encontrarla en el pool original. Los snapshots IRT por respuesta y la revisión servida siguen pendientes. Tests escritos, no ejecutados.
+
+
+## 40. Replay adaptativo — contrato estricto de tipos y estados (2026-11-29)
+
+La revisión adversaria del replay encontró que algunas conversiones de JSON a `bool`, `int` y `float` podían normalizar entradas malformadas en vez de rechazarlas. Se endureció `engine_transition_replay.py` para validar los tipos originales antes de reconstruir los motores:
+
+- **Contrato común:** versión de snapshot entera (no boolean), fuente textual permitida, resultado booleano estricto, tiempo de respuesta entero no negativo, IDs no vacíos y tiempo esperado entero positivo; timestamp ISO con zona horaria.
+- **BKT:** parámetros validados por `SkillParams`; mastery previa finita dentro de [0,1]; contadores enteros no negativos y coherentes; `p_guess_override` finito dentro de [0,1]. Errores de parámetros se traducen a `TransitionReplayError`.
+- **Elo:** ratings, K y probabilidad esperada numéricos finitos; interacciones y horizonte K enteros; escala positiva y límites ordenados; ratings previos dentro de los límites congelados.
+- **FSRS:** pesos finitos; retención estrictamente entre 0 y 1; máximo intervalo y contadores enteros; grados 1–4; estados de tarjeta permitidos; estabilidad/dificultad/retrievability finitas y dentro de rango; bandera de same-day cap estrictamente booleana.
+- **Provenance:** los tamaños de muestra y de usuarios no aceptan booleanos aunque en Python `bool` herede de `int`.
+
+Se añadieron ocho casos parametrizados adicionales a `backend/tests/unit/test_quiz_engine_transition.py` (17 escenarios de tipos inválidos en el bloque parametrizado total). La prueba de grafo Alembic ahora compara también el AST estático con `ScriptDirectory`, todas las revisiones cargadas y el head que Alembic reconoce.
+
+**Estado:** implementación y regresiones escritas; no ejecutadas por el bloqueo de GitHub Actions (jobs fallan antes de asignar runner). No se afirma replay verificado en producción ni se ha aplicado ninguna migración. Los snapshots siguen sin firma externa/no-repudio; la consistencia matemática no demuestra por sí sola que el registro no haya sido manipulado.
