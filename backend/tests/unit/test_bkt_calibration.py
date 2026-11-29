@@ -8,6 +8,7 @@ import pytest
 from app.models.bkt import SkillBKTParams
 from app.models.session import Response, StudySession
 import app.services.engine.bkt_calibration as bkt_calibration
+from app.services.engine.bkt_params import _parameter_metadata
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 from app.services.engine.bkt_calibration import (
     MIN_RESPONSES,
@@ -198,6 +199,7 @@ async def test_calibration_promotion_preserves_content_guess_and_slip_priors(
     assert row.p_t == pytest.approx(0.09)
     assert row.p_g == pytest.approx(1 / 3)
     assert row.provenance["status"] == "verified"
+    assert _parameter_metadata(row)["status"] == "verified"
     assert row.calibration_sample_size == 3600
     assert row.calibration_user_count == 300
 
