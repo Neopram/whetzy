@@ -610,3 +610,71 @@ async def test_terminal_job_transition_skips_a_changed_claim_without_overwriting
     assert job.result is None
     assert db.commit.await_count == 0
     assert db.rollback.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_cancelled_batch_releases_jobs_whose_handlers_never_started(monkeypatch) -> None:
+    """Cancellation of one handler must not strand the rest of its claimed batch."""
+    from datetime import datetime
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+
+    from app.models.job import Job
+    from app.services import job_worker
+
+    jobs = [
+        Job(id=1001 + index, user_id=uuid4(), job_type="batch_blocking", status="queued", payload={})
+        for index in range(2)
+    ]
+    started = asyncio.Event()
+
+    async def claim_batch(_db, max_jobs: int = 1):
+        assert max_jobs == 2
+        for job in jobs:
+            job.status = "running"
+            job.started_at = datetime.utcnow()
+            job.claim_token = uuid4()
+        return jobs
+
+    async def blocking_handler(_job, _db):
+        started.set()
+        await asyncio.Event().wait()
+        return {}
+
+    async def guarded_update(_statement):
+        # First UPDATE records the in-flight job as failed/unknown. The second
+        # conditionally releases the untouched tail of the batch to queued.
+        if db.execute.await_count == 1:
+            jobs[0].status = "failed"
+            jobs[0].claim_token = None
+        else:
+            jobs[1].status = "queued"
+            jobs[1].started_at = None
+            jobs[1].claim_token = None
+        return SimpleNamespace(rowcount=1)
+
+    monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_batch)
+    db = SimpleNamespace(
+        execute=AsyncMock(side_effect=guarded_update),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
+    job_worker._JOB_HANDLERS["batch_blocking"] = blocking_handler
+    task = asyncio.create_task(job_worker.process_pending_jobs(db, max_jobs=2))
+    try:
+        await started.wait()
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    finally:
+        job_worker._JOB_HANDLERS.pop("batch_blocking", None)
+
+    assert jobs[0].status == "failed"
+    assert jobs[0].claim_token is None
+    assert jobs[1].status == "queued"
+    assert jobs[1].claim_token is None
+    assert jobs[1].started_at is None
+    assert db.execute.await_count == 2
+    assert db.commit.await_count == 2
+    assert db.rollback.await_count == 2
