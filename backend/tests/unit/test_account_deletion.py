@@ -23,6 +23,7 @@ from app.models.auth import LoginAttempt, RefreshToken
 from app.models.duel import Duel
 from app.models.lesson_completion import LessonCompletion
 from app.models.newsletter import NewsletterSubscriber
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
 from app.models.content import Module, Question, Skill, Track
@@ -573,6 +574,17 @@ async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_
         expires_at=now,
     )
     db_session.add(attempt)
+    db_session.add(
+        BillingProviderEvent(
+            provider="revenuecat",
+            event_id=f"evt_{uuid.uuid4().hex}",
+            event_type="INITIAL_PURCHASE",
+            user_id=user.id,
+            entity_id="transaction-purge",
+            occurred_at=now,
+            status="processed",
+        )
+    )
     await db_session.commit()
     attempt_id = attempt.id
 

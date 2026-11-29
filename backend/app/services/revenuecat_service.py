@@ -86,17 +86,33 @@ def verify_webhook(payload: bytes, authorization_header: str | None) -> dict[str
     return event
 
 
+def resolve_user_ids(event: dict[str, Any]) -> list[uuid.UUID]:
+    """Resolve RevenueCat identity across the current ID, original ID and aliases.
+
+    RevenueCat documents all three identity fields; after an alias/transfer the
+    last-seen app_user_id need not be the original Whetzy UUID.
+    """
+    raw_aliases = event.get("aliases")
+    candidates = [event.get("app_user_id"), event.get("original_app_user_id")]
+    if isinstance(raw_aliases, list):
+        candidates.extend(raw_aliases)
+    resolved: list[uuid.UUID] = []
+    for raw in candidates:
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        try:
+            candidate = uuid.UUID(raw.strip())
+        except ValueError:
+            continue
+        if candidate not in resolved:
+            resolved.append(candidate)
+    return resolved
+
+
 def resolve_user_id(event: dict[str, Any]) -> uuid.UUID | None:
-    """RevenueCat's app_user_id is the Whetzy user id (set at SDK init on the
-    client, `Purchases.configure(apiKey, appUserID: user.id)`) — no separate
-    id mapping to store or look up, unlike Stripe's own customer_id."""
-    raw = event.get("app_user_id")
-    if not raw:
-        return None
-    try:
-        return uuid.UUID(str(raw))
-    except ValueError:
-        return None
+    """Compatibility helper: return the first UUID-shaped RevenueCat identity."""
+    candidates = resolve_user_ids(event)
+    return candidates[0] if candidates else None
 
 
 def _other_rail_is_live(user: User) -> bool:

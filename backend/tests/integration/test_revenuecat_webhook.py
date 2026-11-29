@@ -256,6 +256,111 @@ async def test_malformed_app_user_id_is_a_noop(client, monkeypatch):
     assert r.status_code == 200
 
 
+
+
+async def test_revenuecat_duplicate_event_is_applied_once(client, user, db_session, monkeypatch):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    payload = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
+    )
+    event_id = json.loads(payload)["event"]["id"]
+
+    first = await client.post(f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers())
+    second = await client.post(f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers())
+    assert first.status_code == 200 and second.status_code == 200
+    assert second.json().get("duplicate") is True
+
+    rows = (
+        await db_session.execute(
+            select(BillingProviderEvent).where(
+                BillingProviderEvent.provider == "revenuecat",
+                BillingProviderEvent.event_id == event_id,
+            )
+        )
+    ).scalars().all()
+    assert len(rows) == 1
+    assert rows[0].status == "processed"
+    events = (
+        await db_session.execute(
+            select(AnalyticsEvent).where(
+                AnalyticsEvent.user_id == user.id,
+                AnalyticsEvent.event_type == "subscription_started",
+            )
+        )
+    ).scalars().all()
+    assert len(events) == 1
+
+
+async def test_revenuecat_older_expiration_cannot_revoke_newer_renewal(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    now_ms = int(time.time() * 1000)
+
+    newer = _event(
+        "RENEWAL",
+        str(user.id),
+        event_timestamp_ms=now_ms + 20_000,
+        original_transaction_id="new-transaction",
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=now_ms + 60 * 86400 * 1000,
+    )
+    older = _event(
+        "EXPIRATION",
+        str(user.id),
+        event_timestamp_ms=now_ms + 10_000,
+        original_transaction_id="old-transaction",
+    )
+    first = await client.post(f"{BILLING}/revenuecat/webhook", content=newer, headers=_rc_headers())
+    second = await client.post(f"{BILLING}/revenuecat/webhook", content=older, headers=_rc_headers())
+    assert first.status_code == 200 and second.status_code == 200
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == json.loads(older)["event"]["id"],
+        )
+    )
+    assert row is not None and row.status == "ignored_stale"
+
+
+async def test_revenuecat_alias_identity_resolves_original_whetzy_user(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    payload = json.loads(
+        _event(
+            "INITIAL_PURCHASE",
+            "anonymous-revenuecat-id",
+            original_app_user_id=str(user.id),
+            aliases=["anonymous-revenuecat-id", str(user.id)],
+            entitlement_ids=[ENTITLEMENT_PLUS],
+            expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
+        )
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=json.dumps(payload).encode(),
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is True
+
+
 async def test_get_subscription_reports_revenuecat_provider(client, user, db_session):
     user.is_premium = True
     user.subscription_tier = "plus"
