@@ -144,18 +144,24 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
         # overwriting a successor worker's claim after rollback releases locks.
         try:
             await asyncio.shield(_release_unstarted_claims(db, claim_tokens))
-        except Exception:
+        except Exception as exc:
             await db.rollback()
-            logger.exception("Could not release unstarted job claims during shutdown")
+            logger.error(
+                "Could not release unstarted job claims during shutdown (error_type=%s)",
+                type(exc).__name__,
+            )
         raise
     except Exception:
         # The claim commit acknowledgement may be lost. Conditional UUID updates
         # release only rows still owned by this exact claim.
         try:
             await _release_unstarted_claims(db, claim_tokens)
-        except Exception:
+        except Exception as exc:
             await db.rollback()
-            logger.exception("Could not release unstarted job claims after commit failure")
+            logger.error(
+                "Could not release unstarted job claims after commit failure (error_type=%s)",
+                type(exc).__name__,
+            )
         raise
     return jobs
 
@@ -258,9 +264,13 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         detail="worker interrupted the handler",
                     )
                 )
-            except Exception:
+            except Exception as persist_exc:
                 await db.rollback()
-                logger.exception("Could not persist cancelled job outcome for %d", job_id)
+                logger.error(
+                    "Could not persist cancelled job outcome for %d (error_type=%s)",
+                    job_id,
+                    type(persist_exc).__name__,
+                )
             raise
         except (DisabledJobTypeError, UnknownJobTypeError) as exc:
             # These guards run before any handler, so no side effect was started.
@@ -274,9 +284,13 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     result=None,
                     error=str(exc),
                 )
-            except Exception:
+            except Exception as persist_exc:
                 await db.rollback()
-                logger.exception("Could not persist rejected job %d", job_id)
+                logger.error(
+                    "Could not persist rejected job %d (error_type=%s)",
+                    job_id,
+                    type(persist_exc).__name__,
+                )
                 raise
         except Exception as exc:
             # A handler can perform an external side effect and then raise. Do
@@ -296,9 +310,13 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     reason_code="job_execution_outcome_unknown",
                     detail=type(exc).__name__,
                 )
-            except Exception:
+            except Exception as persist_exc:
                 await db.rollback()
-                logger.exception("Could not persist unknown outcome for job %d", job_id)
+                logger.error(
+                    "Could not persist unknown outcome for job %d (error_type=%s)",
+                    job_id,
+                    type(persist_exc).__name__,
+                )
         else:
             try:
                 await _persist_terminal_job_state(
@@ -324,10 +342,12 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                             detail="handler returned but terminal commit was interrupted",
                         )
                     )
-                except Exception:
+                except Exception as persist_exc:
                     await db.rollback()
-                    logger.exception(
-                        "Could not persist terminal-commit cancellation for job %d", job.id
+                    logger.error(
+                        "Could not persist terminal-commit cancellation for job %d (error_type=%s)",
+                        job_id,
+                        type(persist_exc).__name__,
                     )
                 raise
             except Exception as exc:
@@ -348,9 +368,13 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         reason_code="job_terminal_commit_outcome_unknown",
                         detail=type(exc).__name__,
                     )
-                except Exception:
+                except Exception as persist_exc:
                     await db.rollback()
-                    logger.exception("Could not reconcile terminal commit for job %d", job_id)
+                    logger.error(
+                        "Could not reconcile terminal commit for job %d (error_type=%s)",
+                        job_id,
+                        type(persist_exc).__name__,
+                    )
         count += 1
 
     return count
@@ -372,8 +396,8 @@ async def job_worker_loop(db_factory: Callable[..., Any], poll_interval: int = 5
         except asyncio.CancelledError:
             logger.info("Job worker shutting down")
             break
-        except Exception:  # el bucle del worker sobrevive a cualquier error
-            logger.exception("Job worker error")
+        except Exception as exc:  # el bucle del worker sobrevive a cualquier error
+            logger.error("Job worker error (error_type=%s)", type(exc).__name__)
             await asyncio.sleep(poll_interval * 2)  # Back off on error
 
 
