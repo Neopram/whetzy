@@ -1,10 +1,10 @@
 """Quitar un track de `tracks.json` lo retira; nunca borra el historial (S.12).
 
 `content_loader` borraba en cada arranque los tracks que ya no estaban
-declarados, y el borrado iba en cascada (`ondelete="CASCADE"`) desde `tracks`
-hasta módulos, skills y preguntas, y de ahí hasta `responses`, los intentos de
-examen, los certificados y las compras de certificación. En Postgres eso es
-una línea de JSON borrando el historial de cada alumno de ese track.
+declarados. El borrado en cascada desde `tracks` llega a módulos, skills y
+preguntas, pero `responses.question_id` ahora usa RESTRICT: si hay una respuesta,
+la eliminación física se bloquea y el historial no desaparece. La retirada lógica
+sigue siendo la operación de catálogo soportada.
 
 El motor de los tests es SQLite, que no aplica las claves foráneas si no se
 le pide: aquí se activa `PRAGMA foreign_keys=ON` para que el `CASCADE` haga lo
