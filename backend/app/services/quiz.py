@@ -813,7 +813,7 @@ async def submit_answer(
             return QuizAnswerResponse.model_validate(dup.result_snapshot)
 
     session_result = await db.execute(
-        select(StudySession).where(StudySession.id == req.session_id, StudySession.user_id == user.id)
+        select(StudySession).where(StudySession.id == req.session_id, StudySession.user_id == user.id).with_for_update()
     )
     session = session_result.scalar_one_or_none()
     if session is None:
