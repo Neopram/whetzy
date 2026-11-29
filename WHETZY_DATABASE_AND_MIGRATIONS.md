@@ -268,6 +268,14 @@ erDiagram
 | 74 | `20261028_response_selection` | responses.selection_policy y fsrs_r_before; study_sessions.current_selection (51.5). |
 | 75 | `20261101_whetzy2036_base` | Base WHETZY 2036 (P0 + P1): ciclo de vida de la cuenta y cuentas internas. |
 | 76 | `20261101_llm_calls` | llm_calls: el registro de las llamadas a un LLM (54.1, ADR-95). |
+| 77 | `20261106_refresh_rotation` | user_sessions: cadena de refresh token y rotación por sesión (S-3). |
+| 78 | `20261113_questions_is_active` | questions.is_active: retirar preguntas sin borrar su historial de intentos/respuestas. |
+| 79 | `20261116_skill_bkt_params` | skill_bkt_params: parámetros BKT persistidos por skill (BUILD-08, G1). |
+| 80 | `20261128_shared_controls` | admin_request_nonces, llm_daily_budgets y shared_rate_limit_buckets: controles compartidos en PostgreSQL. |
+| 81 | `20261128_glossary_skill_id` | glossary_terms.skill_id: relación opcional del término con una skill. |
+| 82 | `20261129_cert_price_numeric` | certification_purchases.price_usd: conversión protegida a Numeric(10,2). |
+| 83 | `20261129_credit_ledger_lot_idx` | Índice parcial concurrente sobre credit_ledger.lot_id no nulo. |
+| 84 | `20261129_cert_purchase_revoked` | certification_purchases.revoked_at y unique parcial para conservar compras reembolsadas. |
 
 ## 5. Hallazgos de base de datos
 
