@@ -133,10 +133,12 @@ async def submit_step(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "project not found")
 
     sub = await db.execute(
-        select(ProjectSubmission).where(
+        select(ProjectSubmission)
+        .where(
             ProjectSubmission.project_id == project.id,
             ProjectSubmission.user_id == current_user.id,
         )
+        .with_for_update()
     )
     submission = sub.scalar_one_or_none()
     if submission is None:
