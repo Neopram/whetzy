@@ -264,7 +264,10 @@ async def test_allocation_is_deterministic_for_the_same_weights() -> None:
 
 @pytest.mark.asyncio
 async def test_unanswered_questions_count_as_incorrect(
-    client: AsyncClient, auth_headers: dict[str, str], cert_seed: dict
+    client: AsyncClient,
+    auth_headers: dict[str, str],
+    cert_seed: dict,
+    db_session: AsyncSession,
 ) -> None:
     """The real exam scores blanks as wrong; excluding them would flatter."""
     start = await client.post(
@@ -284,6 +287,12 @@ async def test_unanswered_questions_count_as_incorrect(
     assert report["raw_pct"] == 0.0
     # The denominator is the whole exam, not the answered subset.
     assert sum(d["total"] for d in report["per_domain"]) == _EXAM_QUESTIONS
+    # Standard certification mocks do not mutate adaptive mastery or create
+    # the test-out engine ledger. Submission must still persist successfully.
+    attempt = await db_session.get(MockExamAttempt, uuid.UUID(attempt_id))
+    assert attempt is not None
+    assert attempt.status == "submitted"
+    assert attempt.engine_transition_ledger is None
 
 
 @pytest.mark.asyncio
