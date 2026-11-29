@@ -805,9 +805,16 @@ export const quiz = {
   /** Hoy por dominios (2026-10-26): `moduleId` o `domainId` acotan el quiz a un
    *  módulo o a un dominio del examen. Como mucho uno de los tres alcances
    *  (skill, módulo, dominio): el backend responde 422 con dos a la vez. */
-  async start(mode: string, trackId?: string, skillId?: string, scope: { moduleId?: string; domainId?: string } = {}) {
+  async start(
+    mode: string,
+    trackId?: string,
+    skillId?: string,
+    scope: { moduleId?: string; domainId?: string } = {},
+    requestOptions: Pick<RequestInit, 'signal'> = {},
+  ) {
     return request<QuizStartResponse>('/quiz/start', {
       method: 'POST',
+      signal: requestOptions.signal,
       body: JSON.stringify({
         mode,
         track_id: trackId ?? null,
