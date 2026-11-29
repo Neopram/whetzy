@@ -139,10 +139,24 @@ export function usePushNotifications(): PushState {
       // Reuse a browser subscription when it already exists; PushManager rejects
       // subscribe() for an existing subscription in several browser engines.
       const existing = await withBrowserTimeout(reg.pushManager.getSubscription());
-      const sub = existing ?? await withBrowserTimeout(reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(vapidKey),
-      }));
+      let sub = existing;
+      if (!sub) {
+        const subscribePromise = reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(vapidKey),
+        });
+        try {
+          sub = await withBrowserTimeout(subscribePromise);
+        } catch (error) {
+          // PushManager.subscribe() cannot be aborted. If the browser completes
+          // after our UI deadline, remove the late local subscription so it
+          // cannot outlive an operation the backend never confirmed.
+          void subscribePromise
+            .then((lateSubscription) => lateSubscription.unsubscribe())
+            .catch(() => undefined);
+          throw error;
+        }
+      }
       await postSubscription(sub);
       setSubscribed(true);
       return true;
