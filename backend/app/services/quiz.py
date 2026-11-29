@@ -228,10 +228,10 @@ def _apply_engines(
         "reps": card.reps,
         "state": card.state,
     }
-    fsrs, _log = fsrs.review(card, fsrs_grade, now)
-    state.fsrs_stability = fsrs.stability
-    state.fsrs_difficulty = fsrs.difficulty
-    state.fsrs_due = fsrs.due
+    updated_card, _log = fsrs.review(card, fsrs_grade, now)
+    state.fsrs_stability = updated_card.stability
+    state.fsrs_difficulty = updated_card.difficulty
+    state.fsrs_due = updated_card.due
     if transition_out is not None:
         transition_out.update({
             "snapshot_version": 1,
@@ -286,9 +286,9 @@ def _apply_engines(
                 "same_day_cap_applied": fsrs_grade != grade,
                 "before": fsrs_before,
                 "after": {
-                    "stability": fsrs.stability,
-                    "difficulty": fsrs.difficulty,
-                    "due": fsrs.due.isoformat() if fsrs.due else None,
+                    "stability": updated_card.stability,
+                    "difficulty": updated_card.difficulty,
+                    "due": updated_card.due.isoformat() if updated_card.due else None,
                     "review_grade": _log.grade,
                     "elapsed_days": _log.elapsed_days,
                     "scheduled_days": _log.scheduled_days,
