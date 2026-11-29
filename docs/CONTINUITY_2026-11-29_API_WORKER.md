@@ -385,3 +385,17 @@ La PR #489 permanece abierta y en draft. Esta oleada no modifica `master`, produ
 - Si `process_pending_jobs()` recibe una fila `running` sin `claim_token`, ahora ejecuta un UPDATE fail-closed condicionado por `id + status=running + claim_token IS NULL` para marcarla `failed` con `job_claim_token_missing`. Si la fila cambió de estado/propietario, no sobrescribe al sucesor. No invoca el handler.
 - Se añadió regresión `test_running_claim_without_uuid_fails_closed_instead_of_stranding`.
 - La prueba está escrita pero no ejecutada; no existe CI PASS acreditado.
+
+
+## Checkpoint exacto de CI — 2026-11-29 15:32 UTC
+
+HEAD: `b564d00312e9066b322512c67f2e85f42381e569`  
+Run: `46278977947` ([GitHub Actions](https://github.com/Neopram/whetzy/actions/runs/46278977947))
+
+Los cuatro jobs del workflow CI (`backend`, `frontend`, `e2e`, `android`) terminaron en 1–2 segundos con `runner_id=0`, `runner_name` vacío y `steps=[]`. No hubo checkout, instalación, lint, test, build ni ejecución de comandos. Este estado **no es un test failure funcional** y tampoco es PASS.
+
+La PR sigue en `Open · Draft`, sin merge. HEAD al checkpoint: `b564d00312e9066b322512c67f2e85f42381e569`; base master: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; comparación: 1.279 commits ahead, 0 behind. La API de GitHub reporta `mergeable=true` en esta última consulta.
+
+La lista Git tree de este HEAD contiene 92 archivos de migración Alembic. Este es un recuento de inventario; no implica que `alembic heads` o `ScriptDirectory` se hayan ejecutado. Tampoco se validaron migraciones en PostgreSQL/SQLite disposable.
+
+Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `admin` del repositorio, pero no ofrece acciones de gestión de runners ni el endpoint de configuración de Actions. No atribuir el fallo a cuota, billing o permisos sin lectura de esos ajustes. No reintentar el mismo workflow mientras los jobs sigan sin runner.
