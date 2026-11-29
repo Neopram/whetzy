@@ -1465,3 +1465,6 @@ Se incorporó `backend/app/services/engine_transition_replay.py` con `replay_eng
 El replay valida versión de cada algoritmo y estructura anidada. Rechaza snapshots incompletos/no compatibles, informa `verified` únicamente si todas las comprobaciones coinciden y `mismatch` con checks individuales si hay manipulación o divergencia. También recalcula el grade base a partir de respuesta/tiempo esperado y verifica independientemente el cap de mismo día.
 
 Tests escritos: replay de práctica, declared-unknown de duelo, cap same-day, límite de un día, snapshot manipulado, versión incompatible y preestado FSRS incompleto. No ejecutados. El servicio aún no se expone como endpoint ni como job histórico; `apply_evidence()` en rutas no-Quiz todavía no persiste ledger. No se afirma replay global completo ni validación de producción.
+
+
+**Comprobación posterior del replay — run 46250462715:** workflow sobre commit `18f79f280715ef9766ce42e3f56448480e42be6b`; los cuatro jobs (backend/frontend/E2E/Android) reportaron `runner_id=0`, `steps=0`. Las pruebas siguen sin ejecutarse.
