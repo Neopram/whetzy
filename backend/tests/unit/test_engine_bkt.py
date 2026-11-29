@@ -98,6 +98,19 @@ class TestBKTModel:
         expected = 0.5 * (1.0 - 0.1) + 0.5 * 0.25
         assert model.predict_correct(state) == pytest.approx(expected)
 
+    def test_predict_correct_uses_per_item_guess_override(self) -> None:
+        model = BKTModel(SkillParams(p_g=0.25, p_s=0.1))
+        state = SkillState(skill_id="sk01", p_known=0.5)
+        expected = 0.5 * (1.0 - 0.1) + 0.5 * 0.5
+        assert model.predict_correct(state, p_guess=0.5) == pytest.approx(expected)
+
+    @pytest.mark.parametrize("p_guess", [-0.01, 1.01, float("nan"), float("inf"), True, "0.5"])
+    def test_predict_correct_rejects_invalid_per_item_guess(self, p_guess) -> None:
+        model = BKTModel()
+        state = SkillState(skill_id="sk01", p_known=0.5)
+        with pytest.raises(ValueError, match="p_guess must be a finite probability"):
+            model.predict_correct(state, p_guess=p_guess)
+
     def test_batch_mastery_empty(self, model: BKTModel) -> None:
         assert model.batch_mastery([]) == {}
 
