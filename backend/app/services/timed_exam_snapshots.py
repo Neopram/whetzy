@@ -33,10 +33,14 @@ async def build_attempt_snapshot(
         await db.scalars(select(Skill).where(Skill.id.in_(skill_ids)))
     ).all()
     skill_by_id = {s.id: s for s in skills}
-    domain_ids = sorted({s.domain_id for s in skills if s.domain_id})
+    # Freeze every domain in the track, including domains that received
+    # zero questions in this particular draw; the report must preserve the
+    # published blueprint's full denominator/coverage view.
     domains = (
-        await db.scalars(select(Domain).where(Domain.id.in_(domain_ids)))
-    ).all() if domain_ids else []
+        await db.scalars(
+            select(Domain).where(Domain.track_id == track_id).order_by(Domain.order)
+        )
+    ).all()
     domain_by_id = {d.id: d for d in domains}
     track = await db.get(Track, track_id)
 
