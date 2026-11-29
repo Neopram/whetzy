@@ -230,3 +230,8 @@ Documentación de la API pública: [`docs/API.md`](docs/API.md) (se mantiene all
 | GET | `/health` | public |
 | GET | `/health/live` | public |
 | GET | `/health/ready` | public |
+
+
+## Capability API boundary — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora D01–D15. No crea endpoints por sí mismo. Antes de exponer evidencia cognitiva, eventos de asistencia, credenciales, escenarios, analítica o integraciones, definir contrato versionado, autorización, idempotencia, rate limits, minimización, export/delete, retención y compatibilidad. `expected_p` y los datos de respuesta actuales no deben reinterpretarse como evidencia de autonomía ni de BKT calibrado.
