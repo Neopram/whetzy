@@ -557,3 +557,8 @@ No se portó:
 - Los artefactos de documentación/CI, E2E, lockfiles y componentes de UI de la rama histórica sin comparar con el sistema actual.
 
 La rama fuente #488 no se reabre ni se fusiona. El rescate se valida en #489; tests todavía pendientes.
+
+
+## Continuity reference — 2026-11-29
+
+The current strategic scope is documented in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`; it adds D01–D15 as audit domains and retains the twelve-wave program. This note does not update branch inventory or imply that all listed domains are implemented. Refresh live branch/PR/HEAD data from GitHub before integration.
