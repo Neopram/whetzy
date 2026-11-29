@@ -339,8 +339,14 @@ async def test_purge_removes_reports_blocks_and_instructor_profile(db_session, u
         UserReport(reporter_id=user.id, reported_id=other.id, reason="spam", context="duel"),
         UserReport(reporter_id=other.id, reported_id=user.id, reason="spam", context="duel"),
         Instructor(user_id=user.id, display_name="Ana Real", bio="Mi bio", website="https://ana.example"),
-        AdminActionLog(actor_id=user.id, target_user_id=other.id, action="suspend", reason="audit note", data={"marker": "redact"}, ip="203.0.113.8"),
-        AdminActionLog(actor_id=other.id, target_user_id=user.id, action="view", reason="audit note", data={"marker": "redact"}, ip="203.0.113.9"),
+        AdminActionLog(
+            actor_id=user.id, target_user_id=other.id, action="suspend", reason="audit note",
+            data={"marker": "redact"}, ip="203.0.113.8", request_id="actor-request",
+        ),
+        AdminActionLog(
+            actor_id=other.id, target_user_id=user.id, action="view", reason="audit note",
+            data={"marker": "redact"}, ip="203.0.113.9", request_id="target-request",
+        ),
     ])
     await db_session.commit()
     await account_deletion.request_deletion(db_session, user)
@@ -356,6 +362,21 @@ async def test_purge_removes_reports_blocks_and_instructor_profile(db_session, u
     assert await count(UserReport, UserReport.reported_id == user.id) == 1
     inst = (await db_session.execute(select(Instructor).where(Instructor.user_id == user.id))).scalar_one()
     assert (inst.display_name, inst.bio, inst.website) == ("—", None, None)
+
+    # Keep only the minimal audit fact; neither role may remain linked to the
+    # pseudonymized users row, and free text, payload, network and correlation
+    # metadata must not survive the account purge.
+    audit_rows = (
+        await db_session.execute(select(AdminActionLog).order_by(AdminActionLog.id))
+    ).scalars().all()
+    assert len(audit_rows) == 2
+    assert [row.action for row in audit_rows] == ["suspend", "view"]
+    for row in audit_rows:
+        assert row.created_at is not None
+        assert row.result == "success"
+        assert row.actor_id is None and row.target_user_id is None
+        assert row.reason is None and row.data is None and row.ip is None
+        assert row.request_id is None
 
 
 @pytest.mark.asyncio
