@@ -96,3 +96,8 @@ El run automático `46248108374`, asociado al HEAD `dff3d407818a1b18738670ff234e
 | android | 0 | 0 | failure inmediato |
 
 El run no llegó a ejecutar checkout, lint, migraciones ni pruebas. Los tests nuevos de snapshots y migraciones están escritos, no ejecutados. Estado: BLOCKED — sin runner/steps; no declarar tests aprobados.
+
+
+### Actualización 2026-11-30 — run 46249238956
+
+Tras los commits de snapshots de transición BKT/Elo/FSRS, el workflow 46249238956 terminó en failure. Los cuatro jobs (backend, frontend, android, e2e) reportan runner_id=0 y steps=0. Es una falla de asignación/ejecución del runner; no demuestra que los tests hayan fallado ni que hayan pasado. Los tests del nuevo snapshot de transición permanecen escritos y sin ejecución. No marcar CI verde.
