@@ -300,7 +300,7 @@ C0 is partially implemented, not closed. Remaining work: schema migration upgrad
 - StudySession.current_question_snapshot captures the exact pending item when quiz start selects it and every time the next question is selected.
 - submit_answer() validates the pending snapshot version and ID, grades against its frozen correct index / accepted output / interactive target, and feeds the captured skill and model parameters to BKT/Elo/FSRS. The live Question row is only checked for existence and for a safe conditional Elo write; an editorially changed row is not overwritten by stale Elo.
 - Response.question_snapshot stores the exact delivery event and question_version now comes from the delivered snapshot, not the current Question row.
-- Response.result_snapshot stores the complete QuizAnswerResponse. An event_id retry returns this exact payload after checking session ownership; legacy responses without it fail closed with 409 rather than rebuilding an answer from mutable content.
+- Response.result_snapshot stores the complete QuizAnswerResponse. An event_id retry returns this exact payload after checking owner and original session; legacy responses without it fail closed with 409 rather than rebuilding an answer from mutable content. Quiz and Placement answer paths lock the active StudySession row to serialize concurrent submissions.
 - An already-open legacy quiz session with no pending snapshot fails closed with 409 and must be restarted. No submit-time snapshot is fabricated.
 
 ### Placement
@@ -311,7 +311,7 @@ C0 is partially implemented, not closed. Remaining work: schema migration upgrad
 
 ### Response history retention
 
-Migration 20261130_session_delivery_snapshots adds StudySession.current_question_snapshot, Response.question_snapshot and Response.result_snapshot, and changes the Response→Question FK to RESTRICT. This protects the event log against content deletion cascades. The loader already retires tracks rather than deleting them. Account purge still removes Response rows before StudySession rows, and export includes all new mapped columns.
+Migration 20261130_session_delivery_snapshots adds StudySession.current_question_snapshot, Response.question_snapshot and Response.result_snapshot, and changes the Response→Question FK to RESTRICT. This protects the event log against content deletion cascades. The loader already retires tracks rather than deleting them. Account purge still removes Response rows before StudySession rows, and export includes all new mapped columns. The export contract is now version 3.
 
 Regression coverage now includes quiz grading after key/skill mutation, exact full-payload event_id replay, legacy session fail-closed, CAT grading/replay after key/skill mutation, physical question-delete rejection with response history, and export/purge of quiz/placement snapshots. These tests are committed but not executed because Actions jobs still have no runner/steps.
 
