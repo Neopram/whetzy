@@ -214,6 +214,10 @@ def _content_population_matches(
         or not isinstance(free_count, int)
         or not 0 <= free_count <= count
         or not _same_parameter(derivation.get("p_g_floor"), P_G_FLOOR)
+        or derivation.get("guess_formula")
+        != "true_false=0.5; fixed_choice=1/n_options; otherwise=0"
+        or derivation.get("slip_formula")
+        != "(1-p_g)*(1-sigmoid(max(0.1,discrimination)*mastery_margin))"
         or not isinstance(bounds, list)
         or len(bounds) != 2
         or not _same_parameter(bounds[0], P_S_BOUNDS[0])
@@ -223,6 +227,7 @@ def _content_population_matches(
         return False
 
     seen_ids: set[str] = set()
+    previous_question_id: str | None = None
     observed_guess_sum = 0.0
     observed_slip_sum = 0.0
     observed_free_count = 0
@@ -237,6 +242,7 @@ def _content_population_matches(
             not isinstance(question_id, str)
             or not question_id
             or question_id in seen_ids
+            or (previous_question_id is not None and question_id <= previous_question_id)
             or item.get("skill_id") != skill_id
             or item.get("is_active") is not True
             or item.get("pool") != "practica"
@@ -255,6 +261,7 @@ def _content_population_matches(
         ):
             return False
         seen_ids.add(question_id)
+        previous_question_id = question_id
         expected_guess = format_guess_rate(question_type, option_count)
         try:
             expected_slip = slip_rate(expected_guess, float(discrimination))
