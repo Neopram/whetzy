@@ -75,7 +75,12 @@ def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
         assert "skill_bkt_params" in insp.get_table_names()
 
         cols = {c["name"]: c for c in insp.get_columns("skill_bkt_params")}
-        assert set(cols) == set(SkillBKTParams.__table__.columns.keys())
+        # This historical revision creates only the original parameter
+        # schema; provenance is added by 20261130_bkt_parameter_provenance.
+        assert set(cols) == {
+            "skill_id", "p_l0", "p_t", "p_g", "p_s",
+            "p_dk_known", "p_dk_unknown", "source", "updated_at",
+        }
 
         # La clave primaria es `skill_id`: una fila por skill, sin id propio.
         pk = insp.get_pk_constraint("skill_bkt_params")
