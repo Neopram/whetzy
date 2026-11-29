@@ -53,8 +53,7 @@ def test_la_cadena_de_revisiones() -> None:
 
 
 def test_la_revision_bkt_sigue_en_el_grafo_y_la_punta_anadida_resuelve() -> None:
-    """No fijar aquí una cabeza única: las migraciones recientes siguen
-    pendientes de una auditoría completa del grafo y de PostgreSQL."""
+    """Alembic resolves the new evidence chain as the unique repository head."""
     from alembic.config import Config
     from alembic.script import ScriptDirectory
 
@@ -65,6 +64,7 @@ def test_la_revision_bkt_sigue_en_el_grafo_y_la_punta_anadida_resuelve() -> None
     latest = script.get_revision(CURRENT_ADDED_TIP)
     assert latest is not None
     assert latest.down_revision == "20261130_test_out_engine_ledger"
+    assert script.get_current_head() == CURRENT_ADDED_TIP
 
 
 def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
