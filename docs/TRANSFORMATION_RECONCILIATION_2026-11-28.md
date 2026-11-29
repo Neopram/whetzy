@@ -1468,3 +1468,6 @@ Tests escritos: replay de práctica, declared-unknown de duelo, cap same-day, l�
 
 
 **Comprobación posterior del replay — run 46250462715:** workflow sobre commit `18f79f280715ef9766ce42e3f56448480e42be6b`; los cuatro jobs (backend/frontend/E2E/Android) reportaron `runner_id=0`, `steps=0`. Las pruebas siguen sin ejecutarse.
+
+
+**Último run de esta tanda — 46250496140:** el commit `5a508bd08b3964e380a8f94e8b056eb512596110` volvió a terminar sin asignación: backend, frontend, Android y E2E reportaron `runner_id=0`, `steps=0`. Las suites siguen sin ejecutarse.
