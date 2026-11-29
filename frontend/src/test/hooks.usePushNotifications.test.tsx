@@ -101,6 +101,7 @@ function install({
 
 describe('usePushNotifications', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     localStorage.clear();
     vi.restoreAllMocks();
@@ -158,6 +159,28 @@ describe('usePushNotifications', () => {
       expect(ok).toBe(false);
       expect(h.requestPermission).not.toHaveBeenCalled();
       expect(h.subscribe).not.toHaveBeenCalled();
+    });
+
+    it('bounds a VAPID lookup that never responds before asking for permission', async () => {
+      vi.useFakeTimers();
+      const h = install({ permission: 'default' });
+      let signal: AbortSignal | undefined;
+      h.fetchMock.mockImplementation((_url: string, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          signal = init?.signal as AbortSignal;
+          signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+        }),
+      );
+      const { result } = renderHook(() => usePushNotifications());
+      const pending = result.current.subscribe();
+      await vi.advanceTimersByTimeAsync(8_000);
+      const subscribed = await pending;
+
+      expect(subscribed).toBe(false);
+      expect(signal?.aborted).toBe(true);
+      expect(h.requestPermission).not.toHaveBeenCalled();
+      expect(h.subscribe).not.toHaveBeenCalled();
+      expect(h.fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it('asks for permission only when it has not been decided', async () => {
