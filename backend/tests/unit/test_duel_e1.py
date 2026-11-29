@@ -104,7 +104,33 @@ async def test_duel_answer_updates_skill_state(client: AsyncClient, db_session: 
     )
     assert ans_r.status_code == 200, ans_r.text
 
-    # Re-read state — attempts must have incremented
+    # A lost response can be retried safely. The same choice replays the
+    # original verdict; a different choice for the same question is rejected.
+    replay_r = await client.post(
+        f"/api/v1/duels/{duel_id}/answer",
+        json={
+            "question_id": q0["id"],
+            "selected_index": 0,
+            "response_time_ms": 3000,
+        },
+        headers=auth_a,
+    )
+    assert replay_r.status_code == 200, replay_r.text
+    assert replay_r.json()["answers_so_far"] == ans_r.json()["answers_so_far"]
+    assert replay_r.json()["correct"] == ans_r.json()["correct"]
+
+    changed_r = await client.post(
+        f"/api/v1/duels/{duel_id}/answer",
+        json={
+            "question_id": q0["id"],
+            "selected_index": 1,
+            "response_time_ms": 3000,
+        },
+        headers=auth_a,
+    )
+    assert changed_r.status_code == 409
+
+    # Re-read state — attempts must have incremented only once
     await db_session.rollback()
     state_after = (
         await db_session.execute(
