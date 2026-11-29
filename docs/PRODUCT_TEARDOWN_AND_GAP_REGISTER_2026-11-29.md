@@ -771,3 +771,44 @@ Hay una base con muchas partes útiles, pero el producto está **descompensado**
 - sin evidencia actual para sostener que todo el contenido esté factual, editorial y legalmente verificado.
 
 No voy a llamar a esto 4/10 como una métrica independiente ni 10/10 como promesa. Lo que sí hay es un camino claro y verificable. Los primeros cierres deben ser integridad del progreso/proyectos, seguridad del sandbox, tutor contextual, persistencia de respuestas, exactitud de información pública y revisión legal; después, profundidad de enseñanza y rediseño renderizado; luego, gamificación adaptativa, IDE y expansión. Solo la fase final podrá declarar aceptación tras pruebas reales en un SHA concreto.
+
+
+---
+
+## 23. Addendum de cierre de auditoría — estado final de rama al 2026-11-29
+
+Después de guardar esta segunda pasada en GitHub, volví a consultar PR, comparación y Actions.
+
+- PR #489 sigue abierta, draft y sin fusionar.
+- HEAD actual del informe y de la rama: `603778aa01fab73e557c17d170382ee47e687d7b`.
+- Base `master`: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- 230 commits delante, 0 detrás.
+- Diff actual informado por GitHub: 182 archivos, +14.935 / −1.474.
+- Run `46218188775`, disparado sobre el HEAD actual, concluyó failure. Los jobs `backend`, `frontend`, `e2e` y `android` terminaron con `runner_id=0`, `steps=[]` y sin comandos ejecutados. Es un bloqueo de asignación de runner, no evidencia de tests fallidos ni de tests superados.
+
+### Inventario exacto de páginas y estilos
+
+El árbol contiene 38 entradas `.tsx` bajo `frontend/src/pages/`. Se identificaron 31 archivos de estilo `.module.css` emparejados por nombre, además de `LandingScreen.css`. Siete entradas no tienen una hoja de estilo propia con el mismo nombre:
+- `AdminScreen.tsx` (delegación al Command Center)
+- `ForgotPasswordPage.tsx`
+- `ResetPasswordPage.tsx`
+- `VerifyEmailPage.tsx`
+- `marketing/CareerPage.tsx`
+- `marketing/EnterprisePage.tsx`
+- `marketing/blogMarkdown.tsx` (utilidad de renderizado, no página de layout independiente)
+
+Esto no es automáticamente una deficiencia: algunas reutilizan componentes/estilos compartidos y otras no son páginas visuales autónomas. Sí significa que la comparación visual debe seguir el árbol real renderizado, no asumir que cada ruta tiene un CSS de página.
+
+El árbol contiene además 103 componentes React TSX; 80 tienen un `.module.css` emparejado, y 23 no lo tienen. Muchos son iconos, helpers, charts, primitives o componentes de composición, por lo que tampoco se deben marcar como deuda sin revisar su implementación y estilos heredados.
+
+### Alcance de lo realmente inspeccionado
+
+- 38/38 entradas de página TSX enumeradas e inspeccionadas a nivel de código.
+- Inventario de hojas de estilo de página y componentes emparejados.
+- Flujo principal de alumno recorrido por código: onboarding, catálogo/ruta, lección, práctica/quiz, readiness, simulacro/examen, proyecto, cartera/perfil, social y verificación pública.
+- Componentes y servicios críticos relacionados con proyectos, sandbox, tutor, gamificación, economía, billing, contenido, salud/estado y cargas de fondo leídos selectivamente.
+- Documentos rectores e informes históricos comparados contra la rama, con contradicciones añadidas a este registro.
+- No se ha leído todavía cada línea de los 5.432 blobs del árbol (incluidos los 103 componentes, 37 endpoints, 265 archivos backend de tests, 293 frontend tests y 67 specs E2E en su totalidad).
+- No se ha renderizado cada ruta ni ejecutado Playwright/Vitest/Pytest/pentest; no hay runner asignado y el entorno local no se ha usado en este corte.
+
+La conclusión y el plan de las secciones 10–22 son una auditoría profunda de producto y código con evidencia estática, no una certificación exhaustiva de todas las líneas ni una aceptación de release.
