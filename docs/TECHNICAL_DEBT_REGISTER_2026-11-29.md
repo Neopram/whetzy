@@ -107,3 +107,8 @@ Se redujo el claim batch por defecto a 1 y el camino de cancelación intenta con
 ### Addendum DEBT-OPS-01 — cancelación durante claim
 
 Se cubre también la ventana anterior al handler: ante cancelación/fallo del commit de claim, se hace rollback y se intenta restaurar a `queued` las filas no iniciadas. Test escrito/no ejecutado. La rama de cancelación durante el handler sigue marcando outcome desconocido y requiere reconciliación. No hay lease heartbeat ni recuperación automática de jobs stale.
+
+
+### Addendum DEBT-OPS-01 — protección frente a sucesor de claim
+
+La liberación de una reclamación interrumpida ahora está condicionada a IDs + `status=running` + timestamp exacto del claim; no pisa una reclamación sucesora. Tests para liberación normal y carrera con sucesor escritos/no ejecutados. Sigue sin haber token de fencing persistente, lease heartbeat, dead-letter ni recuperación automática segura.
