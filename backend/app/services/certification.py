@@ -21,7 +21,7 @@ import logging
 import random
 import uuid
 from datetime import UTC, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any
 
 from sqlalchemy import select
@@ -106,8 +106,21 @@ async def purchase_for(
 
 
 def _money(value: Decimal | float | str) -> Decimal:
-    """Normalize money to cents without retaining binary-float representation noise."""
-    return Decimal(str(value)).quantize(Decimal("0.01"))
+    """Normalize a non-negative USD amount to cents using explicit half-up rounding.
+
+    Numeric(10, 2) permits at most 99,999,999.99. Reject NaN, infinities,
+    negatives and out-of-range values before they reach the persistence layer.
+    """
+    try:
+        amount = Decimal(str(value))
+        if not amount.is_finite() or amount < 0:
+            raise ValueError("certification price must be a finite non-negative amount")
+        rounded = amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ValueError("invalid certification price") from exc
+    if rounded > Decimal("99999999.99"):
+        raise ValueError("certification price exceeds Numeric(10, 2)")
+    return rounded
 
 
 def _staff(user: User) -> bool:
@@ -145,7 +158,7 @@ async def grant(
     Un reintento de Paddle del mismo webhook de compra puede llegar mientras
     el primero todavía no ha hecho commit — el `SELECT` de arriba no lo ve
     todavía, así que el `INSERT` necesita su propia red de seguridad contra
-    la unique constraint (user_id, track_id), no solo el check previo.
+    el índice único parcial de compras activas, no solo el check previo.
     """
     await _certification_track(db, track_id)
     existing = await purchase_for(db, user_id, track_id)
@@ -329,9 +342,9 @@ async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -
     """
     existing = (
         await db.scalars(
-            select(CertificationPurchase).where(
-                CertificationPurchase.external_ref == external_ref
-            )
+            select(CertificationPurchase)
+            .where(CertificationPurchase.external_ref == external_ref)
+            .with_for_update()
         )
     ).first()
     if existing is None or existing.revoked_at is not None:
