@@ -772,7 +772,7 @@ No asumir que una respuesta actualiza siempre todos los motores. Registrar por m
 
 ## 37. C0 — clasificador puro de revisiones y preview dimensional (2026-11-29)
 
-Se incorporó `backend/app/services/question_revisions.py` como contrato sombra, sin escrituras ni cambios de serving. Produce vistas canónicas y fingerprints SHA-256 deterministas para cuatro dimensiones operativas — presentación, grader, parámetros de modelo y elegibilidad/entrega — y una dimensión auxiliar de procedencia (`source`). Los hashes no dependen del orden de inserción de claves. El estado aprendido (`elo_rating`, `elo_updates`) queda excluido deliberadamente.
+Se incorporó `backend/app/services/question_revisions.py` como contrato sombra, sin escrituras ni cambios de serving. Produce vistas canónicas y fingerprints SHA-256 deterministas para cuatro dimensiones operativas — presentación, grader, parámetros de modelo y elegibilidad/entrega — y una dimensión auxiliar de procedencia (`source`). Los hashes no dependen del orden de inserción de claves. Los defaults de la vista fuente se alinean con los del loader/ORM (`type=mcq`, `difficulty_tier=medium`, `expected_time_ms=15000`, `discrimination=1.0`, `guessing=0.2`, explicaciones vacías y `pool=practica`). El estado aprendido (`elo_rating`, `elo_updates`) queda excluido deliberadamente.
 
 **Reglas importantes del clasificador**
 - Enunciado, opciones, código y configuración interactiva forman parte de la entrada contextual del grader además de la presentación; una modificación de opciones puede cambiar qué respuesta es correcta aunque `correct_index` no cambie.
@@ -809,7 +809,7 @@ La inspección de `_track_pool()` encontró otra discrepancia respecto a prácti
 - El pool seleccionable por defecto exige track activo, pregunta activa, tipo respondible, `correct_index` presente y `pool != "simulacro"`.
 - `start_placement()` rechaza tracks retirados con 404.
 - El replay usa un pool histórico ampliado (`include_historical=True`) que incluye ítems inactivos, reservados o de un track retirado para no omitir silenciosamente respuestas ya registradas.
-- En `answer_placement()`, el motor reconstruye con el pool histórico, pero el siguiente ítem se elige exclusivamente del pool activo. `get_placement_result()` también usa el pool histórico.
+- En `answer_placement()`, el motor reconstruye con el pool histórico, pero el siguiente ítem se elige exclusivamente del pool activo. El cálculo de banda y reparto por módulo sigue contando respuestas previas aunque sus preguntas se hayan retirado. `get_placement_result()` también usa el pool histórico.
 - Tests añadidos: pregunta inactiva no seleccionable pero presente en lookup histórico, track retirado sin nuevos ítems, y rechazo de inicio en track retirado.
 
 **Límite:** el pool histórico sigue leyendo los parámetros IRT actuales y enlaza por el `skill_id` actual. Si una pregunta se mueve a otra skill/track, el historial puede no encontrarla en el pool original. Los snapshots IRT por respuesta y la revisión servida siguen pendientes. Tests escritos, no ejecutados.
