@@ -317,7 +317,7 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
     <>
       <Section title={t('producto:adminPanel.billingReview.title')} note={t('producto:adminPanel.billingReview.note')}>
         {message && <p role={message.ok ? 'status' : 'alert'} className={styles.msg}>{message.text}</p>}
-        {state.data.events.length === 0 ? <Empty /> : (
+        {(state.data.events ?? []).length === 0 ? <Empty /> : (
           <DataTable
             caption={t('producto:adminPanel.billingReview.title')}
             columns={[
@@ -327,7 +327,7 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
               { key: 'when', label: t('producto:adminPanel.cols.when') },
               { key: 'action', label: t('producto:adminPanel.cols.action') },
             ]}
-            rows={state.data.events.map((event) => ({
+            rows={(state.data.events ?? []).map((event) => ({
               provider: event.provider,
               event: <code title={event.event_id}>{event.event_type}</code>,
               account: <code>{event.user_id}</code>,
