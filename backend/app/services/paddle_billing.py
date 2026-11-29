@@ -106,6 +106,44 @@ def verify_webhook(
     return event
 
 
+def _has_live_entitlement(user: User, now: datetime | None = None) -> bool:
+    if not user.is_premium:
+        return False
+    expires = user.subscription_expires_at
+    if expires is None:
+        return True
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=UTC)
+    return expires > (now or datetime.now(UTC))
+
+
+def subscription_conflict_reason(
+    user: User, event_type: str, data: dict[str, Any]
+) -> str | None:
+    """Explain why a new active Paddle entity must not replace a live entitlement."""
+    status = str(data.get("status") or "")
+    is_ending = event_type == "subscription.canceled" or status in ("canceled", "paused")
+    if is_ending:
+        return None
+    if status not in _LIVE_STATUSES and status != "past_due":
+        return None
+
+    known_tiers = _price_to_tier()
+    if not any(price_id in known_tiers for price_id in price_ids(data)):
+        return "unknown_paddle_price"
+
+    if not _has_live_entitlement(user):
+        return None
+    if user.subscription_provider != "paddle":
+        return "another_billing_provider_has_live_entitlement"
+    incoming_id = data.get("id")
+    if not isinstance(incoming_id, str) or not incoming_id:
+        return "missing_subscription_id"
+    if user.paddle_subscription_id != incoming_id:
+        return "different_paddle_subscription_while_current_is_live"
+    return None
+
+
 def resolve_user_id(data: dict[str, Any]) -> uuid.UUID | None:
     custom = data.get("custom_data") or {}
     raw = custom.get("user_id") if isinstance(custom, dict) else None
@@ -165,55 +203,42 @@ def revoke_refunded_subscription(user: User) -> bool:
 
 
 def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) -> bool:
-    """Aplica un `subscription.*` sobre *user*. Devuelve False si lo ignora.
+    """Apply a subscription event only to the current Paddle subscription."""
+    status = str(data.get("status") or "")
+    subscription_id = data.get("id")
+    is_ending = event_type == "subscription.canceled" or status in ("canceled", "paused")
 
-    Se ignora un precio que Whetzy no vende: no se toca al alumno.
-    """
+    if not isinstance(subscription_id, str) or not subscription_id:
+        return False
+
+    if is_ending:
+        if user.subscription_provider != "paddle" or user.paddle_subscription_id != subscription_id:
+            logger.info(
+                "paddle_%s ignored: sub=%s is not current (current=%s, provider=%s, user=%s)",
+                event_type or status,
+                subscription_id,
+                user.paddle_subscription_id,
+                user.subscription_provider,
+                user.id,
+            )
+            return False
+        period_end = parse_ts(data.get("canceled_at")) or datetime.now(UTC)
+        user.subscription_status = "canceled" if status != "paused" else "paused"
+        user.is_premium = False
+        user.subscription_expires_at = period_end
+        return True
+
+    if subscription_conflict_reason(user, event_type, data) is not None:
+        return False
+
     tier_map = _price_to_tier()
     tier = next((tier_map[p] for p in price_ids(data) if p in tier_map), None)
     if tier is None:
         return False
 
-    status = str(data.get("status") or "")
     period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
-    subscription_id = str(data["id"]) if data.get("id") else None
-
-    is_ending = event_type == "subscription.canceled" or status in ("canceled", "paused")
-    if is_ending and subscription_id is not None and user.paddle_subscription_id not in (
-        None,
-        subscription_id,
-    ):
-        # Cancelar/pausar solo si es la suscripción que el usuario tiene
-        # activa ahora. Un `subscription.canceled` de la suscripción VIEJA
-        # puede llegar después de que el usuario ya haya pasado a una nueva
-        # (entrega de webhooks no garantiza orden) — sin este chequeo, ese
-        # evento tardío tumbaba el plan nuevo que sí está pagado y vigente.
-        logger.info(
-            "paddle_%s ignorado: sub=%s no es la activa (actual=%s) user=%s",
-            event_type or status,
-            subscription_id,
-            user.paddle_subscription_id,
-            user.id,
-        )
-        return False
-
     user.subscription_provider = "paddle"
-    if subscription_id:
-        user.paddle_subscription_id = subscription_id
-
-    if event_type == "subscription.canceled" or status == "canceled":
-        # La suscripción ya terminó: sin acceso desde ahora.
-        user.subscription_status = "canceled"
-        user.is_premium = False
-        user.subscription_expires_at = parse_ts(data.get("canceled_at")) or datetime.now(UTC)
-        return True
-
-    if status == "paused":
-        user.subscription_status = "paused"
-        user.is_premium = False
-        user.subscription_expires_at = datetime.now(UTC)
-        return True
-
+    user.paddle_subscription_id = subscription_id
     if status in _LIVE_STATUSES or status == "past_due":
         user.subscription_tier = tier
         user.is_premium = True
@@ -221,15 +246,8 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
             user.subscription_expires_at = period_end
         scheduled = data.get("scheduled_change") or {}
         if isinstance(scheduled, dict) and scheduled.get("action") == "cancel":
-            # Cancelada al final del periodo: el acceso sigue hasta `ends_at`
-            # (user_meets_tier corta solo al pasar `subscription_expires_at`).
             user.subscription_status = "canceled"
         else:
-            # past_due: Paddle reintenta el cobro; el acceso sigue hasta el fin
-            # del periodo pagado, igual que en Stripe y RevenueCat.
-            # P0-D: la prueba se guarda como `trialing` (antes `active`): no ha
-            # cobrado nada y las cifras del panel no deben contarla como de pago.
-            # El acceso no cambia: lo deciden `is_premium`, el plan y la caducidad.
             user.subscription_status = status if status in _LIVE_STATUSES else "past_due"
         return True
 

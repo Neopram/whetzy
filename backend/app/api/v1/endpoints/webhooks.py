@@ -15,6 +15,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_db
 from app.models.instructor import InstructorPayout
 from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
+from app.models.exam import CertificationPurchase
 from app.models.user import User
 from app.services import analytics, paddle_billing
 from app.services import certification as certification_service
@@ -147,7 +149,19 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid Paddle event timestamp",
         )
+    if not isinstance(data, dict):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Paddle event data",
+        )
     raw_entity_id = data.get("id")
+    if event_type.startswith("subscription.") and (
+        not isinstance(raw_entity_id, str) or not raw_entity_id.strip() or len(raw_entity_id) > 64
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Subscription event requires a valid entity ID",
+        )
     if raw_entity_id is not None and (
         not isinstance(raw_entity_id, str) or not raw_entity_id or len(raw_entity_id) > 64
     ):
@@ -162,11 +176,13 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         if await db.get(PaddleEvent, event_id) is not None:
             logger.info("Paddle webhook %s ya aplicado: se ignora el duplicado", event_id)
             return {"received": True}
+        locked_user: User | None = None
         if event_type.startswith("subscription."):
-            # Pg-2: dos `subscription.*` del mismo alumno a la vez pasaban los dos la comprobación
-            # de abajo, y si el viejo confirmaba el último dejaba su estado. El bloqueo de la fila
-            # del alumno los aplica de uno en uno: el segundo ya ve confirmado el primero.
-            await _lock_subscriber(db, data)
+            # Serialize all subscription events against each other and GDPR lifecycle actions.
+            locked_user = await _lock_subscriber(db, data)
+        elif event_type in ("adjustment.created", "adjustment.updated"):
+            # Full refunds must serialize with subscription updates and deletion/purge too.
+            locked_user = await _lock_adjustment_owner(db, data)
         stale = event_type.startswith("subscription.") and await _is_stale(
             db, entity_id, occurred_at
         )
@@ -195,11 +211,11 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
 
     try:
         if event_type.startswith("subscription."):
-            await _apply_subscription(db, event_type, data)
+            await _apply_subscription(db, event_type, data, locked_user, event_id, occurred_at)
         elif event_type == "transaction.completed":
-            await _apply_transaction(db, data)
+            await _apply_transaction(db, data, event_id, occurred_at)
         elif event_type in ("adjustment.created", "adjustment.updated"):
-            await _apply_refund(db, data)
+            await _apply_refund(db, data, locked_user)
         elif event_type == "payout.completed":
             await handle_payout_completed(data, db)
     except Exception as exc:
@@ -212,18 +228,41 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     return {"received": True}
 
 
-async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
-    """Bloquea la fila del alumno de un `subscription.*` (por `custom_data.user_id` o por la
-    suscripción ya guardada) hasta el final de la transacción. Sin alumno resoluble no hay
-    nada que serializar: ese evento no cambia a nadie."""
+async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> User | None:
+    """Lock the owning user by Paddle custom_data or the existing subscription ID."""
     user_id = paddle_billing.resolve_user_id(data)
+    statement = select(User).with_for_update().execution_options(populate_existing=True)
     if user_id is not None:
-        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
-        return
-    if data.get("id"):
-        await db.execute(
-            select(User.id).where(User.paddle_subscription_id == str(data["id"])).with_for_update()
+        return await db.scalar(statement.where(User.id == user_id))
+    entity_id = data.get("id")
+    if isinstance(entity_id, str) and entity_id:
+        return await db.scalar(statement.where(User.paddle_subscription_id == entity_id))
+    return None
+
+
+async def _lock_adjustment_owner(db: AsyncSession, data: dict[str, Any]) -> User | None:
+    """Lock the account affected by a Paddle refund before mutating any entitlement."""
+    user_id = paddle_billing.resolve_user_id(data)
+    subscription_id = data.get("subscription_id")
+    if user_id is None and isinstance(subscription_id, str) and subscription_id:
+        user_id = await db.scalar(
+            select(User.id).where(User.paddle_subscription_id == subscription_id)
         )
+    transaction_id = data.get("transaction_id")
+    if user_id is None and isinstance(transaction_id, str) and transaction_id:
+        user_id = await db.scalar(
+            select(CertificationPurchase.user_id)
+            .where(CertificationPurchase.external_ref == transaction_id)
+            .limit(1)
+        )
+    if user_id is None:
+        return None
+    return await db.scalar(
+        select(User)
+        .where(User.id == user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
 
 
 async def _is_stale(db: AsyncSession, entity_id: str | None, occurred_at: datetime | None) -> bool:
@@ -243,39 +282,89 @@ async def _is_stale(db: AsyncSession, entity_id: str | None, occurred_at: dateti
     return occurred_at < latest
 
 
-async def _apply_subscription(db: AsyncSession, event_type: str, data: dict[str, Any]) -> None:
-    user_id = paddle_billing.resolve_user_id(data)
-    user = await db.get(User, user_id) if user_id else None
+async def _apply_subscription(
+    db: AsyncSession,
+    event_type: str,
+    data: dict[str, Any],
+    user: User | None,
+    event_id: str,
+    occurred_at: datetime,
+) -> None:
     if user is None:
-        # Sin `custom_data.user_id` (o de un usuario que no existe) no hay a
-        # quién dar el plan; reintentar no lo arregla.
         logger.warning("Paddle %s sin usuario resoluble (sub=%s)", event_type, data.get("id"))
         return
+
+    reason = paddle_billing.subscription_conflict_reason(user, event_type, data)
+    if reason is not None:
+        db.add(
+            BillingProviderEvent(
+                provider="paddle",
+                event_id=event_id,
+                event_type=event_type,
+                user_id=user.id,
+                entity_id=str(data.get("id"))[:128],
+                occurred_at=occurred_at,
+                status="manual_review",
+            )
+        )
+        logger.error(
+            "paddle_subscription_manual_review reason=%s user=%s event=%s sub=%s",
+            reason,
+            user.id,
+            event_id,
+            data.get("id"),
+        )
+        return
+
     was_premium = user.is_premium
     if paddle_billing.apply_subscription_event(user, event_type, data):
         paddle_billing.record_withdrawal_waiver(user, data)
         if user.is_premium and not was_premium:
-            # Mismo evento que los webhooks de Stripe y RevenueCat (37.20): solo
-            # en la transición real gratis → pago, nunca en una renovación.
             await analytics.track(db, "subscription_started", user_id=user.id)
         await db.commit()
 
 
-async def _apply_transaction(db: AsyncSession, data: dict[str, Any]) -> None:
+async def _apply_transaction(
+    db: AsyncSession, data: dict[str, Any], event_id: str, occurred_at: datetime
+) -> None:
     purchase = paddle_billing.certification_purchase(data)
     if purchase is None:
         return
     user_id, track_id, txn_id = purchase
-    user = await db.get(User, user_id)
+    user = await db.scalar(
+        select(User)
+        .where(User.id == user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
     if user is None:
         logger.warning("Paddle certificación de usuario inexistente %s (txn=%s)", user_id, txn_id)
+        return
+    if not user.is_active:
+        db.add(
+            BillingProviderEvent(
+                provider="paddle",
+                event_id=event_id,
+                event_type="transaction.completed",
+                user_id=user.id,
+                entity_id=txn_id[:128],
+                occurred_at=occurred_at,
+                status="manual_review",
+            )
+        )
+        logger.error(
+            "paddle_certification_purchase_manual_review inactive_user=%s event=%s txn=%s",
+            user.id,
+            event_id,
+            txn_id,
+        )
         return
     await certification_service.grant_paddle(db, user_id, track_id, txn_id)
     paddle_billing.record_withdrawal_waiver(user, data)
     await db.commit()
 
 
-async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
+async def _apply_refund(db: AsyncSession, data: dict[str, Any], locked_user: User | None) -> None:
     """`adjustment.created`/`adjustment.updated`: retira lo que ese cargo dio.
 
     Paddle Billing manda los reembolsos como `adjustment`, no como un
@@ -309,8 +398,12 @@ async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
     plan_revoked = False
     subscription_id = data.get("subscription_id")
     if subscription_id and data.get("type") == "full":
-        user = await db.scalar(
-            select(User).where(User.paddle_subscription_id == str(subscription_id))
+        user = (
+            locked_user
+            if locked_user is not None
+            and locked_user.paddle_subscription_id == str(subscription_id)
+            and locked_user.subscription_provider == "paddle"
+            else None
         )
         plan_revoked = bool(user is not None and paddle_billing.revoke_refunded_subscription(user))
 
