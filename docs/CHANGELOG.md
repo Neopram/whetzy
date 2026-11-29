@@ -1618,3 +1618,17 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Integridad de progreso en proyectos, duelos, preferencias push, estados públicos de verificación, tutor contextual, transparencia de Evidence/Status y primera adaptación de misiones.
 
 Todo está en la rama #489 y pendiente de ejecución de suites, migraciones y revisión final. No equivale a aceptación ni release.
+
+## [Unreleased] — 2026-11-29 (deadlines por superficie y baja Push segura)
+
+**ES**
+- Se extienden los budgets HTTP a flags de experimentos, Web Push, newsletter, analítica de campaña y health status; la lectura JSON también está bajo deadline.
+- Newsletter diferencia un timeout con resultado incierto y evita sugerir un reenvío a ciegas.
+- Perfil confirma la baja de Push antes de apagar la preferencia; un DELETE no confirmado conserva el estado y permite reintentar.
+- Se añaden pruebas para flags/health/newsletter/push y el orden de baja en Perfil; escritas, no ejecutadas.
+
+**EN**
+- Added bounded deadlines to experiment flags, Web Push, newsletter, campaign analytics and health status; response-body parsing is included.
+- Newsletter distinguishes an uncertain timeout from a confirmed registration and avoids a blind resend.
+- Profile confirms Push unsubscription before disabling the preference; an unconfirmed DELETE preserves the previous state for retry.
+- Added timeout and ordering regression tests; written, not executed.
