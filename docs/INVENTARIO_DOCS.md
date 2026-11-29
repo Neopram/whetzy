@@ -16,7 +16,7 @@ está roto.
 
 ## Resumen
 
-Reconciliado el 2026-11-29 sobre la rama de integración `feat/whetzy-clean-transform-2026-11-28`, HEAD `a0c14e8ca5b9068112fab50507bc533b274ebfe0`. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. Este recuento documental no certifica que los estados técnicos de los snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora una nueva referencia-viva al plan integral de producto y actualiza el resumen a 269 filas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
