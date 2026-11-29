@@ -850,3 +850,12 @@ LIMIT 50;
 No convertir manualmente esos registros a `queued` sin revisar logs, idempotencia y estado del proveedor. Registrar la decisión, referencia externa y persona que autorizó cualquier reintento.
 
 Índices añadidos para reaper y polling: `ix_jobs_status_lease_expires_at` y `ix_jobs_status_created_at_id`. Las pruebas de modelo/servicio y migración están escritas; siguen pendientes ejecución real en CI y validación PostgreSQL disposable.
+
+
+### Restricción de claim unitario
+
+La implementación actual solo admite un job por claim (`max_jobs=1`). Las llamadas con lotes mayores fallan antes de consultar la base. No se aumenta el lote hasta que el worker tenga heartbeat concurrente para cada lease pendiente; el procesamiento secuencial de un lote con leases iniciados en el mismo instante puede expirar trabajos que todavía no empezaron.
+
+### Liquidaciones de instructores
+
+`run_payouts` recibe la fecha UTC real y no puede falsear el día 15. `process_monthly_payouts` solo cambia filas elegibles de `pending` a `processing`, con mínimo de 50 € y row-lock `FOR UPDATE SKIP LOCKED`. No realiza transferencias ni pagos al proveedor; el titular revisa y ejecuta el pago por separado. El worker no debe convertirse en ejecutor de transferencias sin una nueva aprobación, clave de idempotencia externa, reconciliación de webhook y aprobación humana.
