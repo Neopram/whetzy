@@ -89,8 +89,7 @@ For each quiz question:
 3. **FSRS** — schedules future reviews (spaced repetition)
 
 These are pure functions in `services/engine/` — no DB I/O, fully unit-tested.
-quiz.py calls BKT/Elo/FSRS directly. The unwired `AdaptiveScheduler` and Thompson bandit
-were removed on 2026-10-13: nothing in the API used them.
+quiz.py calls BKT/Elo/FSRS directly in the main quiz loop. Thompson Sampling is used in the placement CAT path only; it is not the selector for ordinary quiz questions. DKT remains offline for training/evaluation and is not the live skill selector since 51.6.
 
 ## Data model (key tables)
 
@@ -234,3 +233,8 @@ grep -n "Content-Security-Policy" backend/app/core/security_middleware.py
 # Cookies: solo las de core/cookies.py (HttpOnly, 22.15)
 grep -rn "set_cookie" backend/app/
 ```
+
+
+## Whetzy Cognitive Engine — dirección objetivo (2026-11-29)
+
+La evolución propuesta del motor se especifica en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). No describe código desplegado: define una capa longitudinal que coordinaría conocimiento, memoria, psicometría, Skill Graph, decisión adaptativa, experimentación y readiness. BKT/FSRS/Elo/IRT actuales siguen siendo el baseline; las primeras fases son de auditoría y modo sombra. La arquitectura no autoriza cambios de fórmulas, parámetros, migraciones, datos de alumnos ni producción.
