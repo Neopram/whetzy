@@ -152,12 +152,23 @@ async def _pick_questions(db: AsyncSession, skill_id: str) -> list[Question]:
     return random.sample(list(questions), _DUEL_QUESTIONS)
 
 
-async def _get_duel_or_404(db: AsyncSession, duel_id: str, user: User) -> Duel:
+async def _get_duel_or_404(
+    db: AsyncSession,
+    duel_id: str,
+    user: User,
+    *,
+    for_update: bool = False,
+) -> Duel:
     try:
         uid = uuid.UUID(duel_id)
     except ValueError:
         raise HTTPException(status_code=404, detail="Duel not found")
-    result = await db.execute(select(Duel).where(Duel.id == uid))
+    stmt = select(Duel).where(Duel.id == uid)
+    if for_update:
+        # Serialise answer writes so a retry racing the original request sees
+        # the committed answer and takes the idempotent path below.
+        stmt = stmt.with_for_update()
+    result = await db.execute(stmt)
     duel = result.scalar_one_or_none()
     if duel is None:
         raise HTTPException(status_code=404, detail="Duel not found")
@@ -372,28 +383,62 @@ async def answer_duel(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> DuelAnswerResponse:
-    duel = await _get_duel_or_404(db, duel_id, current_user)
+    duel = await _get_duel_or_404(db, duel_id, current_user, for_update=True)
 
     if _expire_if_stale(duel, _now()):
         await db.commit()
     if duel.status == "expired":
         raise HTTPException(status_code=status.HTTP_410_GONE, detail={"code": "duel_expired"})
-    if duel.status == "completed":
-        raise HTTPException(status_code=409, detail="Duel is already completed")
-
     is_challenger = duel.challenger_id == current_user.id
-    my_completed_at = duel.challenger_completed_at if is_challenger else duel.opponent_completed_at
-
-    if my_completed_at is not None:
-        raise HTTPException(status_code=409, detail="You have already completed this duel")
+    my_answers: list[dict[str, Any]] = (
+        list(duel.challenger_answers or []) if is_challenger else list(duel.opponent_answers or [])
+    )
 
     if payload.question_id not in duel.question_ids:
         raise HTTPException(status_code=422, detail="question_id is not part of this duel")
 
-    my_answers: list[dict[str, Any]] = list(duel.challenger_answers or []) if is_challenger else list(duel.opponent_answers or [])
-    answered_ids = {a["question_id"] for a in my_answers}
-    if payload.question_id in answered_ids:
-        raise HTTPException(status_code=409, detail="Already answered this question in the duel")
+    # A client may lose the response after the database commit. Replaying the
+    # exact same answer must return the original result without applying
+    # evidence or rewards twice. A different choice for an answered question
+    # remains a conflict.
+    stored_answer = next(
+        (answer for answer in my_answers if answer["question_id"] == payload.question_id),
+        None,
+    )
+    if stored_answer is not None:
+        if int(stored_answer["selected_index"]) != payload.selected_index:
+            raise HTTPException(status_code=409, detail="Question already answered with a different choice")
+
+        q_result = await db.execute(select(Question).where(Question.id == payload.question_id))
+        question = q_result.scalar_one_or_none()
+        if question is None:
+            raise HTTPException(status_code=404, detail="Question not found")
+
+        opponent_completed = (
+            duel.opponent_completed_at is not None if is_challenger else duel.challenger_completed_at is not None
+        )
+        rival: DuelRivalAnswer | None = None
+        if opponent_completed:
+            rival_answers = (duel.opponent_answers if is_challenger else duel.challenger_answers) or []
+            theirs = next((answer for answer in rival_answers if answer["question_id"] == payload.question_id), None)
+            if theirs is not None:
+                rival = DuelRivalAnswer.model_validate(theirs)
+
+        return DuelAnswerResponse(
+            duel_id=str(duel.id),
+            answers_so_far=len(my_answers),
+            completed=len(my_answers) == _DUEL_QUESTIONS,
+            opponent_completed=opponent_completed,
+            correct=bool(stored_answer["correct"]),
+            correct_index=question.correct_index,
+            explanation_es=question.explanation_es,
+            explanation_en=question.explanation_en,
+            rival=rival,
+        )
+
+    my_completed_at = duel.challenger_completed_at if is_challenger else duel.opponent_completed_at
+    if my_completed_at is not None or duel.status == "completed":
+        raise HTTPException(status_code=409, detail="You have already completed this duel")
 
     # Load question to determine correctness
     q_result = await db.execute(select(Question).where(Question.id == payload.question_id))
