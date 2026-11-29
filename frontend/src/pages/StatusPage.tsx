@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { API_BASE_URL } from '../services/api';
+import { API_BASE_URL, fetchJsonWithTimeout } from '../services/api';
 import { DecorPiece } from '../components/common/NeonArt';
 import styles from './StatusPage.module.css';
 
@@ -11,6 +11,7 @@ import styles from './StatusPage.module.css';
 const HEALTH_URL = `${API_BASE_URL.replace(/\/api\/v1\/?$/, '')}/health/ready`;
 
 const POLL_INTERVAL_MS = 30_000;
+const HEALTH_TIMEOUT_MS = 5_000;
 
 export type ComponentStatus = 'up' | 'down' | 'unknown';
 export type OverallStatus = 'operational' | 'degraded' | 'down' | 'checking';
@@ -37,10 +38,14 @@ export interface HealthState {
  *  (la API está viva) pero la base de datos no, exactamente "degraded"; que
  *  `fetch` ni siquiera consiga una respuesta sí significa que no hay nada
  *  vivo al otro lado. */
-export async function checkHealth(): Promise<HealthState> {
+export async function checkHealth(signal?: AbortSignal): Promise<HealthState> {
   const now = new Date();
   try {
-    const res = await fetch(HEALTH_URL, { credentials: 'omit' });
+    const { response: res } = await fetchJsonWithTimeout(
+      HEALTH_URL,
+      { credentials: 'omit', signal },
+      HEALTH_TIMEOUT_MS,
+    );
     if (res.ok) {
       return { overall: 'operational', api: 'up', db: 'up', lastChecked: now };
     }
