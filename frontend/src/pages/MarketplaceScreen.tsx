@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
+import { catalogFiguresVisible } from '../lib/catalogFigures';
 import { content as contentApi, progress as progressApi, type TrackRead } from '../services/api';
 import { nextLessonSkillId } from '../lib/nextStep';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
@@ -75,7 +76,8 @@ export function MarketplaceScreen() {
     return <p className={`${styles.mktState} ${styles.mktStateError}`}>{t('marketplace.error')}</p>;
   }
 
-  const totalPreguntas = (tracks.data ?? []).reduce((s, tr) => s + tr.total_questions, 0);
+  const cifras = catalogFiguresVisible(tracks.data ?? []);
+  const totalPreguntas = (tracks.data ?? []).reduce((s, tr) => s + (tr.total_questions ?? 0), 0);
   // 52.3.8 (ADR-82 #3): una sola pieza de foco, el primer curso ya empezado.
   const enCurso = visibles.find((tr) => (masteryPorTrack.get(tr.id)?.mastered ?? 0) > 0)?.id;
 
@@ -84,12 +86,14 @@ export function MarketplaceScreen() {
       <header className={styles.mktHead}>
         <div className={styles.mktHeadText}>
           <h1 className={styles.mktTitle}>{t('marketplace.title')}</h1>
-          <p className={styles.mktSub}>
-            {t('marketplace.summary', {
-              count: tracks.data?.length ?? 0,
-              questions: totalPreguntas.toLocaleString(lang === 'es' ? 'es-ES' : 'en-US'),
-            })}
-          </p>
+          {cifras && (
+            <p className={styles.mktSub}>
+              {t('marketplace.summary', {
+                count: tracks.data?.length ?? 0,
+                questions: totalPreguntas.toLocaleString(lang === 'es' ? 'es-ES' : 'en-US'),
+              })}
+            </p>
+          )}
         </div>
         {/* 53.18 (lenguaje neón): la pieza 3D de la cabecera, arriba a la derecha. */}
         <DecorPiece name="nube_libro" size={120} className={styles.mktPiece} />
@@ -146,17 +150,17 @@ export function MarketplaceScreen() {
                   )}
                 </div>
 
-                <p className={styles.mktCardMeta}>
-                  {t('marketplace.questions_count', {
-                    count: tr.total_questions,
-                  })}
-                  {tr.is_certification && tr.exam_question_count
-                    ? ` · ${t('marketplace.exam_meta', {
-                        count: tr.exam_question_count,
-                        minutes: tr.exam_duration_minutes ?? 0,
-                      })}`
-                    : ''}
-                </p>
+                {tr.total_questions !== null && (
+                  <p className={styles.mktCardMeta}>
+                    {t('marketplace.questions_count', { count: tr.total_questions })}
+                    {tr.is_certification && tr.exam_question_count
+                      ? ` · ${t('marketplace.exam_meta', {
+                          count: tr.exam_question_count,
+                          minutes: tr.exam_duration_minutes ?? 0,
+                        })}`
+                      : ''}
+                  </p>
+                )}
 
                 {/* El progreso solo aparece si de verdad hay progreso. Una barra
                     al 0 % en todo el catálogo es ruido, no información. */}
