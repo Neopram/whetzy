@@ -947,3 +947,16 @@ Las etiquetas son avisos para priorizar revisión. No determinan calidad, veraci
 - Se añadió una prueba del reenvío de un paso SQL tras el primer procesamiento.
 
 Las pruebas siguen pendientes de ejecución.
+
+
+### Oleada 1/5 — composición adaptativa de misiones (primera versión)
+
+- La asignación diaria dejó de elegir simplemente las primeras tres plantillas por ID.
+- El planificador consulta el estado de skills del track elegido cuando existe; solo considera evidencia de práctica para debilidad/media de mastery.
+- Si existen repasos FSRS vencidos y la skill supera la puerta de práctica, asigna una misión dedicada de repasos vencidos (umbral de 1, 3 o 5 según la cantidad de skills elegibles), más práctica y aciertos; evita el reto de combo en ese contexto.
+- Si hay skills débiles o no existe aún evidencia, prioriza preguntas, aciertos y XP; no introduce combo como desafío de entrada.
+- Si el dominio medio practicado es sólido (>= 0,72) y no hay debilidad ni repaso vencido, puede ofrecer un reto de precisión/combo.
+- La misión de repaso solo suma cuando la pregunta respondida fue servida por la cola real `spaced_repetition_due`, no por práctica normal. Se conserva el motivo previo a que el selector de siguiente pregunta sobrescriba el estado de la sesión.
+- Nuevos tests unitarios cubren composición por repasos vencidos, debilidad y mastery, además de asegurar que práctica normal no suma a la misión de repaso.
+
+**Límite deliberado:** en esta primera versión el motivo y el skill foco no se guardan como snapshot en `UserMission`, y la duración no se personaliza por presupuesto de tiempo. El siguiente incremento de Atlas necesitará persistir `focus_skill_id`, motivo y minutos estimados por usuario/fecha (migración y UI), con una explicación visible de “por qué esta misión”. No se presenta todavía como sistema completo de expediciones personalizadas.
