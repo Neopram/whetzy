@@ -132,7 +132,14 @@ def fit_parameters(
 
     valid: list[Sequence] = []
     for sequence in sequences:
-        if not sequence.user_key or len(sequence.observations) < MIN_SEQUENCE_LENGTH:
+        if (
+            not isinstance(sequence, Sequence)
+            or not isinstance(sequence.user_key, str)
+            or not sequence.user_key
+            or len(sequence.observations) < MIN_SEQUENCE_LENGTH
+            or any(not isinstance(item, Observation) for item in sequence.observations)
+            or any(not isinstance(item.correct, bool) for item in sequence.observations)
+        ):
             continue
         observations = tuple(
             Observation(
@@ -142,8 +149,7 @@ def fit_parameters(
             )
             for observation in sequence.observations
         )
-        if all(isinstance(item.correct, bool) for item in observations):
-            valid.append(Sequence(sequence.user_key, observations))
+        valid.append(Sequence(sequence.user_key, observations))
 
     response_count = sum(len(sequence.observations) for sequence in valid)
     user_count = len({sequence.user_key for sequence in valid})
@@ -283,8 +289,9 @@ async def collect_practice_sequences(
             p_slip = _probability(params.get("p_s"), "p_s")
         except ValueError:
             continue
-        row = {
-            "user_key": hashlib.sha256(str(user_id).encode()).hexdigest(),
+        user_key = hashlib.sha256(str(user_id).encode()).hexdigest()
+        row: dict[str, Any] = {
+            "user_key": user_key,
             "attempts_before": attempts_before,
             "p_known_before": p_known_before,
             "p_known_after": p_known_after,
@@ -296,7 +303,7 @@ async def collect_practice_sequences(
             "observation": Observation(correct, p_guess, p_slip),
             "response_id": str(response.id),
         }
-        by_user.setdefault(row["user_key"], []).append(row)
+        by_user.setdefault(user_key, []).append(row)
 
     sequences: list[Sequence] = []
     for user_key, events in by_user.items():
