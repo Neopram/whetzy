@@ -120,3 +120,21 @@ La oleada añade el helper puro de replay BKT/Elo/FSRS y tests para práctica, d
 
 
 **Último run de esta tanda — 46250496140:** el commit `5a508bd08b3964e380a8f94e8b056eb512596110` volvió a terminar sin asignación: backend, frontend, Android y E2E reportaron `runner_id=0`, `steps=0`. Las suites siguen sin ejecutarse.
+
+
+## 8. Revalidación de asistencia pedagógica — run 46261052449
+
+Consulta asociada al HEAD `1a3d6731e86dbab826b7584d04a7f31253c62bde` de la PR #489:
+
+| Job | Estado | Conclusión | Steps disponibles |
+|---|---|---|---|
+| android | completed | failure | null |
+| e2e | completed | failure | null |
+| backend | completed | failure | null |
+| frontend | completed | failure | null |
+
+La respuesta de GitHub no expone pasos ejecutados (`steps=null`) ni logs de job en esta lectura. Por tanto, esta ejecución tampoco acredita checkout, instalación, migraciones o suites. No se clasifica como fallo funcional del código ni como PASS.
+
+La implementación de `LearningAssistanceEvent` y la integración del tutor con el snapshot de respuesta están presentes en el HEAD consultado. La prueba de regresión que cubre tutor entregado **antes de crear la sesión de práctica** se añade en un commit posterior; queda pendiente de ejecución en runner funcional.
+
+**Estado:** BLOCKED — validación ejecutable pendiente. La causa raíz de la falta de steps no está demostrada. No repetir retries idénticos ni fusionar por este resultado.
