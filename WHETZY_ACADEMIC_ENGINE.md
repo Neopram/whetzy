@@ -97,7 +97,7 @@ Rutas relativas a la raíz del repo. `ruta:línea` = leído en esta copia. Lo no
 - Declarar «no lo sé»: P(dk|saber)=0,05; P(dk|no saber)=0,80: `:30-31`.
 - Posterior con P(S)/P(G) (`:67-76`), luego transición `p + (1−p)·P(T)` (`:83`) y clamp (`:85`).
 - Umbral de dominio `MASTERY_THRESHOLD = 0,95`: `core/config.py:414`, `core/mastery.py:22`.
-- P(G) por formato: `true_false` 0,5; opciones 1/n; libre, None (`services/quiz.py:71-82`).
+- P(G) por formato: `true_false` 0,5; opciones 1/n; libre, None (`services/quiz.py:71-82`). El snapshot `engine_transition_snapshot` conserva el override efectivo por respuesta para replay/calibración.
 - Un único `BKTModel()` para todos los skills (`quiz.py:58`); `set_params` sin llamadas (`engine/bkt.py:47`).
 
 **Elo** (`engine/elo.py`)
@@ -175,7 +175,7 @@ Por nombre y, cuando lo había, por el comentario de fuente. El contenido de los
 - `DKT_AB_RATIO = 0.0` (`config.py:411`); DKT retirado de la selección (`services/quiz.py:482-484`).
 - Funciones del motor de colocación sin llamadas en `backend/app`: `select_next_item` (`engine/placement.py:105`), `should_stop` (`:180`), `can_skip_module` (`:188`). Los `min_questions`, `max_questions` y `se_threshold` (`:58-60`) tampoco se usan en el flujo. El servicio usa `_next_item` (`services/placement.py:147-165`) y `_is_strong` (`:288-289`, `:483`).
 - Docstring desfasado: `engine/placement.py:7-8` habla de «70 % … pool de 300+»; el código usa `skip_min_questions = 8` (`:70`).
-- `BKTModel.set_params` sin llamadas (`engine/bkt.py:47`): todos los skills usan `SkillParams()` por defecto (`quiz.py:58`).
+- **Estado histórico superado por la oleada #489:** los parámetros por skill ahora se persisten en `skill_bkt_params`, `load_registry()` los instala en `BKTModel.set_params()` y `ensure_params()` carga/deriva al primer uso. Los snapshots nuevos congelan parámetros efectivos, provenance y guess override. La calibración de `p_l0/p_t` tiene collector, ajuste holdout, validación de provenance y promoción explícita; sigue sin existir prueba de calibración productiva con suficiente muestra real auditada.
 - La colocación no actualiza BKT por respuesta, solo siembra al terminar (`services/placement.py:404-412`, `:429-439`). No filtra `Track.is_active` (`:83-101`), a diferencia de la práctica (`quiz.py:530`).
 
 ## NO VERIFICADO
@@ -420,3 +420,15 @@ Static source audit found 89 Alembic revisions forming one chain ending at 20261
 ### Límites de integridad de la evidencia
 
 El replay prueba reproducibilidad y consistencia interna respecto a los snapshots almacenados. No constituye por sí solo un sello criptográfico de no repudio: los snapshots y sus hashes residen en la misma base de datos y un actor con permisos de escritura sobre ella podría modificar ambos. Tampoco demuestra que la consulta viva incluyera todos los candidatos CAT elegibles. No afirmar «tamper-proof», «firmado» o «non-repudiable» hasta incorporar firma/HMAC con gestión y rotación de claves fuera de la base de datos, controles de acceso y verificación independiente.
+
+
+## Addendum de estado actual — 2026-11-29 (PR #489, no desplegado)
+
+Este addendum supersede los apartados históricos que describen `set_params` sin uso o la ausencia de snapshots/provenance BKT:
+
+- **BKT por skill:** `skill_bkt_params` persiste priors derivados de contenido y calibraciones. El registro del motor se carga al arranque y se asegura on-demand. Los parámetros no verificados conservan valores legacy para compatibilidad, pero se excluyen del collector.
+- **Calibración:** `scripts/calibrate_bkt_params.py` es dry-run por defecto. El servicio ajusta únicamente `p_l0` y `p_t`, conserva `p_g/p_s` y parámetros de «no lo sé», separa usuarios por hash determinista y exige ≥200 respuestas, ≥30 usuarios, ≥25 train, ≥5 holdout y ≥0,005 nats/respuesta de mejora holdout. La promoción requiere `--promote` y se niega a reemplazar una calibración existente.
+- **Asistencia:** sesiones nuevas study/review fijan `assistance_audit_version=1`. El endpoint tutor registra `LearningAssistanceEvent` solo tras una respuesta real no degradada. `submit_answer()` consulta eventos server-owned hasta `answer_received_at` y congela `hints_used/tutor_used/solution_seen`. Solo el contexto completo con las tres banderas `false` es elegible; ninguna bandera se acepta del cliente. `learning_assistance_events` está en exportación RGPD y purga.
+- **Integridad de calibración:** el collector ahora recalcula cada transición BKT desde `p_known_before`, outcome, `p_guess_override`, `p_s` y `p_t`; observaciones con posterior incoherente se excluyen. El loader rechaza mejoras no finitas/booleanas y conteos de muestra/holdout incongruentes.
+- **Placement CAT/EAP:** el replay combinado exige que selección CAT y posterior EAP usen la misma identidad, configuración y parámetros IRT congelados (dificultad, discriminación, guessing y skill mapping). Esto valida consistencia con el pool almacenado, no exhaustividad del pool vivo ni resistencia a modificación privilegiada de la base.
+- **Validación:** cambios y regresiones están incorporados en la rama; CI Actions sigue bloqueado por jobs sin runner. No afirmar que pytest/mypy/Ruff, Alembic o PostgreSQL se hayan ejecutado hasta tener logs del SHA exacto. No se ha aplicado migración ni se ha promovido calibración productiva.
