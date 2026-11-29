@@ -242,6 +242,9 @@ def test_transition_marks_only_explicit_unassisted_practice_as_calibration_eligi
         (("question", "expected_time_ms"), 1000.5, "expected_time_ms must be a positive integer"),
         (("snapshot_version",), True, "unsupported engine transition snapshot version"),
         (("source",), [], "unsupported evidence source"),
+        (("captured_at",), "2026-11-29T12:00:00", "snapshot datetime must include a timezone"),
+        (("fsrs", "same_day_cap_applied"), "false", "same_day_cap_applied must be a boolean"),
+        (("fsrs", "grade_effective"), True, "grade_effective must be an integer from 1 to 4"),
     ],
 )
 def test_transition_replay_rejects_malformed_core_json_types(path, value, message):
