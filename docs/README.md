@@ -33,6 +33,7 @@ Frontend: React + Capacitor.
 | Lanzamiento piloto: invitación ES/EN, qué pedir, preguntas del día 4 | **`LANZAMIENTO_PILOTO.md`** |
 | Competencia con precios y catálogos verificados (URL y fecha) | **`COMPETENCIA.md`** |
 | Posición frente a la competencia con pesos fijos | `competitive-teardown.md` |
+| Auditoría integral de producto, competencia, seguridad, contenido, negocio y brechas legales (corte 2026-11-29) | `PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md` |
 | Segmentos de usuario, personas y flujos | **`SEGMENTOS.md`** |
 | Plan para superar a Brilliant y Kodree donde hoy ganan (serie 40) | **`PLAN_EXPERIENCIA.md`** |
 | Marketplace de instructores (80/20, calidad, moderación) | **`MARKETPLACE.md`** |
