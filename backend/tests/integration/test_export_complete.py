@@ -20,6 +20,7 @@ from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import LoginAttempt, RefreshToken, User2FA
 from app.models.economy import CreditLedger
 from app.models.moderation import UserBlock, UserReport
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
 from app.models.content import Module, Question, Skill, Track
@@ -68,6 +69,15 @@ async def seeded(db_session, user: User, owner: User):
         RefreshToken(user_id=user.id, token_hash=TOKEN_HASH, family_id=uuid.uuid4(), expires_at=now),
         PushSubscription(user_id=user.id, endpoint="https://push.example/x", p256dh="p" * 20, auth=PUSH_AUTH),
         CreditLedger(user_id=user.id, amount=300, reason="referral", idempotency_key=f"k-{uuid.uuid4()}"),
+        BillingProviderEvent(
+            provider="revenuecat",
+            event_id=f"evt_{uuid.uuid4().hex}",
+            event_type="RENEWAL",
+            user_id=user.id,
+            entity_id="original-transaction-export",
+            occurred_at=now,
+            status="processed",
+        ),
         LoginAttempt(email=user.email, ip="203.0.113.4", success=False, created_at=now),
         # Otra persona la reporta y la bloquea; ella bloquea a otra.
         UserReport(reporter_id=other.id, reported_id=user.id, reason="spam", context="duel"),
@@ -93,6 +103,11 @@ async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers,
     data = (await client.get(URL, headers=auth_headers)).json()
     tables = data["tables"]
     assert [r["amount"] for r in tables["credit_ledger"]] == [300]
+    [billing_event] = tables["billing_provider_events"]
+    assert billing_event["provider"] == "revenuecat"
+    assert billing_event["event_type"] == "RENEWAL"
+    assert billing_event["entity_id"] == "original-transaction-export"
+    assert "user_id" not in billing_event  # internal linkage is not needed in the titular's export
     assert [r["endpoint"] for r in tables["push_subscriptions"]] == ["https://push.example/x"]
     assert [r["ip"] for r in tables["login_attempts"]] == ["203.0.113.4"]
     assert [r["enabled"] for r in tables["user_2fa"]] == [True]

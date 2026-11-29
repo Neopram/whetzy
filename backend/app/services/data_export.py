@@ -58,7 +58,7 @@ class Rule:
 EXPORTED: dict[str, Rule] = {
     name: Rule()
     for name in (
-        "analytics_events", "audit_log", "bootcamp_enrollments", "campaign_clicks",
+        "analytics_events", "audit_log", "billing_provider_events", "bootcamp_enrollments", "campaign_clicks",
         "certificates", "certification_purchases", "credit_expense_caps", "credit_ledger",
         "email_verification_tokens", "experiment_assignments", "gdpr_requests",
         "instructor_enrollments", "instructors", "jobs", "learning_assistance_events", "league_entries",
@@ -71,6 +71,9 @@ EXPORTED: dict[str, Rule] = {
     )
 }
 EXPORTED |= {
+    # Ledger mínimo de proveedores: se exporta al titular, pero se omite la FK
+    # interna user_id porque el apartado tables ya está dentro de su export.
+    "billing_provider_events": Rule(drop={"user_id": frozenset({"user_id"})}),
     # Un duelo y un referido son de dos personas; el otro solo aparece por su id.
     "duels": Rule(
         match=("challenger_id", "opponent_id"),
