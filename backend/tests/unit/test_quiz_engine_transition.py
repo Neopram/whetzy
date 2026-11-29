@@ -2,9 +2,15 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+
+import pytest
 from types import SimpleNamespace
 
 from app.services.quiz import _apply_engines
+from app.services.engine_transition_replay import (
+    TransitionReplayError,
+    replay_engine_transition,
+)
 
 
 def _state(*, attempts: int, stability: float, last_review: datetime | None):
@@ -80,3 +86,32 @@ def test_transition_snapshot_records_unmodified_fsrs_grade_after_day_boundary():
     assert transition["fsrs"]["grade_effective"] == 4
     assert transition["fsrs"]["same_day_cap_applied"] is False
     assert transition["fsrs"]["after"]["review_grade"] == 4
+
+
+def test_transition_snapshot_replays_exactly_without_live_question_or_skill():
+    now = datetime.now(UTC)
+    state = _state(attempts=1, stability=10.0, last_review=now - timedelta(hours=2))
+    question = _question()
+    transition = {}
+
+    _apply_engines(
+        state,
+        question,
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+
+    replay = replay_engine_transition(transition)
+    assert replay["replay_status"] == "verified"
+    assert replay["passed_checks"] == replay["total_checks"]
+
+
+def test_transition_replay_refuses_incomplete_or_unsupported_snapshots():
+    with pytest.raises(TransitionReplayError, match="unsupported"):
+        replay_engine_transition({"snapshot_version": 99})
+    with pytest.raises(TransitionReplayError, match="incomplete"):
+        replay_engine_transition({"snapshot_version": 1})
