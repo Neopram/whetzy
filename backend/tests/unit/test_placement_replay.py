@@ -5,6 +5,7 @@ import pytest
 from app.services.engine.placement_replay import (
     PlacementReplayError,
     replay_placement_sequence,
+    verify_cat_selection,
 )
 
 
@@ -90,3 +91,85 @@ def test_placement_replay_rejects_sequence_gap() -> None:
     event = _event(2, "q2", True)
     with pytest.raises(PlacementReplayError):
         replay_placement_sequence([event])
+
+
+def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
+    import random
+
+    seed = 987654321
+    candidates = ["q-a", "q-b"]
+    index = random.Random(seed).randrange(len(candidates))
+    decision = {
+        "version": "cat-selection-v1",
+        "step": 1,
+        "engine_config": dict(CONFIG),
+        "policy": "stratified-module-balance",
+        "requested_band": "basic",
+        "available": [
+            {"item_id": "q-a", "band": "basic", "module_id": "m1",
+             "difficulty": -0.5, "discrimination": 1.0, "guessing": 0.25, "skill_ids": ["s1"]},
+            {"item_id": "q-b", "band": "basic", "module_id": "m2",
+             "difficulty": -0.3, "discrimination": 1.2, "guessing": 0.25, "skill_ids": ["s2"]},
+        ],
+        "module_usage": {"m1": 0, "m2": 0},
+        "minimum_module_usage": 0,
+        "candidates": candidates,
+        "rng_seed": seed,
+        "chosen_index": index,
+        "selected_item_id": candidates[index],
+        "ability_estimate_before": 0.0,
+    }
+    assert verify_cat_selection(decision)["replay_status"] == "verified"
+
+
+def test_cat_selection_detects_rng_or_selected_item_tampering() -> None:
+    import random
+
+    seed = 42
+    candidates = ["q-a", "q-b"]
+    index = random.Random(seed).randrange(2)
+    decision = {
+        "version": "cat-selection-v1", "step": 2, "engine_config": dict(CONFIG),
+        "policy": "stratified-module-balance", "requested_band": "basic",
+        "available": [
+            {"item_id": item_id, "band": "basic", "module_id": module_id,
+             "difficulty": 0.0, "discrimination": 1.0, "guessing": 0.25, "skill_ids": []}
+            for item_id, module_id in zip(candidates, ["m1", "m2"], strict=True)
+        ],
+        "module_usage": {"m1": 0, "m2": 0}, "minimum_module_usage": 0,
+        "candidates": candidates, "rng_seed": seed, "chosen_index": index,
+        "selected_item_id": "tampered", "ability_estimate_before": 0.0,
+    }
+    assert verify_cat_selection(decision)["replay_status"] == "mismatch"
+    decision["chosen_index"] = 1 - index
+    with pytest.raises(PlacementReplayError):
+        verify_cat_selection(decision)
+
+
+def test_cat_selection_replays_fisher_information_policy() -> None:
+    from app.services.engine.placement import IRTItem, PlacementEngine
+
+    available = [
+        {"item_id": "q-a", "band": "basic", "module_id": "m1",
+         "difficulty": -0.5, "discrimination": 1.0, "guessing": 0.25, "skill_ids": ["s1"]},
+        {"item_id": "q-z", "band": "advanced", "module_id": "m2",
+         "difficulty": 0.2, "discrimination": 1.4, "guessing": 0.2, "skill_ids": ["s2"]},
+    ]
+    engine = PlacementEngine(
+        items=[IRTItem(item_id=row["item_id"], difficulty=row["difficulty"],
+                       discrimination=row["discrimination"], guessing=row["guessing"],
+                       skill_ids=row["skill_ids"]) for row in available],
+        **CONFIG,
+    )
+    score = engine.fisher_information(0.35, IRTItem(
+        item_id="q-z", difficulty=0.2, discrimination=1.4, guessing=0.2, skill_ids=["s2"]
+    ))
+    decision = {
+        "version": "cat-selection-v1", "step": 16, "engine_config": dict(CONFIG),
+        "policy": "fisher-information", "requested_band": "advanced",
+        "available": available, "module_usage": {},
+        "ability_estimate_before": 0.35,
+        "candidate_scores": [{"item_id": "q-z", "fisher_information": score}],
+        "selected_item_id": "q-z",
+    }
+    assert verify_cat_selection(decision)["replay_status"] == "verified"
