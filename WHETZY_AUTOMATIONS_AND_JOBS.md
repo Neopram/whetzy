@@ -221,3 +221,8 @@ La implementación más reciente de la rama #489 ya no debe describirse como car
 ### Deadlines de ejecución por handler — 2026-11-29
 
 El registro de handlers admite límites de tiempo explícitos. Defaults de la rama #489: 900 s general y 120 s run_payouts. `reactivation_check` está deshabilitado en la cola hasta que exista acuse durable de entrega. El agotamiento del deadline deja el job en failed con job_handler_timeout_outcome_unknown; no hay retry automático. Un timeout de proveedor se conserva separado del timeout del worker. Todo handler debe propagar cancelación cooperativa y documentar cómo reconciliar efectos externos parciales.
+
+
+### Invariante adicional de lease — 2026-11-29
+
+Un claim UUID sin `lease_expires_at` válido no puede completar como done. El reaper trata expiración nula o pasada como estado inválido y lo marca failed con resultado incierto; nunca requeue automático. Regresión escrita para la rama #489; ejecución pendiente por bloqueo de runner.
