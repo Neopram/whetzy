@@ -355,10 +355,11 @@ async def revenuecat_webhook(
         and latest.entity_id is not None
         and entity_id is not None
         and entity_id != latest.entity_id
-        and event_type in (revenuecat_service._CANCELLING_EVENTS | revenuecat_service._EXPIRING_EVENTS)
+        and event_type not in {"INITIAL_PURCHASE", "PRODUCT_CHANGE"}
     ):
-        # A late cancellation/expiration for an old transaction must not revoke
-        # a newer subscription that now owns this user's entitlement.
+        # A notification tied to an older transaction must not change the
+        # entitlement now owned by a different original transaction. Only an
+        # explicit new purchase/product change may establish a new entity.
         status_label = "ignored_old_entity"
     else:
         applied = revenuecat_service.apply_subscription_event(user, event)

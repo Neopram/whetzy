@@ -336,6 +336,49 @@ async def test_revenuecat_older_expiration_cannot_revoke_newer_renewal(
     assert row is not None and row.status == "ignored_stale"
 
 
+async def test_revenuecat_late_old_entity_expiration_cannot_revoke_new_purchase(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    now_ms = int(time.time() * 1000)
+
+    current_purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        event_timestamp_ms=now_ms + 20_000,
+        original_transaction_id="new-transaction",
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=now_ms + 60 * 86400 * 1000,
+    )
+    old_expiration = _event(
+        "EXPIRATION",
+        str(user.id),
+        event_timestamp_ms=now_ms + 30_000,
+        original_transaction_id="old-transaction",
+    )
+    first = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=current_purchase, headers=_rc_headers()
+    )
+    second = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=old_expiration, headers=_rc_headers()
+    )
+    assert first.status_code == 200 and second.status_code == 200
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == json.loads(old_expiration)["event"]["id"],
+        )
+    )
+    assert row is not None and row.status == "ignored_old_entity"
+
+
 async def test_revenuecat_alias_identity_resolves_original_whetzy_user(
     client, user, db_session, monkeypatch
 ):
