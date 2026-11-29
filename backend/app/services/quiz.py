@@ -264,6 +264,7 @@ def _apply_engines(
                     "p_dk_known": bkt_params.p_dk_known,
                     "p_dk_unknown": bkt_params.p_dk_unknown,
                 },
+                "parameter_metadata": bkt.get_param_metadata(question.skill_id),
                 "p_known_before": p_known_before,
                 "p_known_unbounded_after": bkt_state.p_known,
                 "p_known_after_policy_bound": state.p_known,
