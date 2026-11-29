@@ -70,3 +70,11 @@ La prioridad no autoriza a saltarse dependencies, H.10/H.9, decisiones del Owner
 ## 5. Regla de actualización
 
 Al cerrar un finding, conservar la fila y añadir evidencia: SHA, test/comando, ambiente, resultado, limitaciones, revisor y despliegue. No borrar su historia. Si el mismo defecto vuelve, marcar regresión y enlazar su causa anterior.
+
+
+## Addendum de evidencia — 2026-11-29
+
+- `DEBT-API-01`: se cerró un defecto adicional del wrapper `fetchJsonWithTimeout()`: el parseo JSON ya no convierte un AbortError provocado por deadline en body vacío. El test de body bloqueado está escrito; no ejecutado. Estado: IMPLEMENTED / TESTS_WRITTEN, no VERIFIED.
+- `DEBT-OPS-01`: los tipos legacy y desconocidos fallan cerrados; pruebas escritas/no ejecutadas. Lease recovery, timeout por job, retry persistente, dead-letter y reconciliación de side effects siguen abiertos.
+- CI del SHA `32aec4556cf6d2cbffa9ab53849ca1514d399881`: run `46270465241`, cuatro jobs en failure sin steps/logs; no se ejecutó código. Los commits posteriores necesitan evidencia de CI asociada a sus SHA.
+- Evidencia detallada y criterios de aceptación: `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
