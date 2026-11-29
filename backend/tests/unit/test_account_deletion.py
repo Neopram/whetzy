@@ -19,6 +19,7 @@ from app.models.admin import GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.auth import LoginAttempt, RefreshToken
 from app.models.lesson_completion import LessonCompletion
+from app.models.newsletter import NewsletterSubscriber
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
 from app.services import account_deletion
@@ -153,6 +154,7 @@ async def test_purge_erases_personal_data_and_keeps_nothing_identifying(db_sessi
         PushSubscription(user_id=user.id, endpoint="https://push.example/x", p256dh="k", auth="a"),
         AnalyticsEvent(user_id=user.id, event_type="quiz_answered", properties={}),
         LoginAttempt(email=original_email, ip="203.0.113.9", success=True),
+        NewsletterSubscriber(email=original_email.upper(), language="es", confirmed=True),
     ])
     await db_session.commit()
     await account_deletion.request_deletion(db_session, user)
@@ -180,6 +182,7 @@ async def test_purge_erases_personal_data_and_keeps_nothing_identifying(db_sessi
     assert await count(AnalyticsEvent, AnalyticsEvent.user_id == user.id) == 0
     assert await count(AnalyticsEvent) == 1  # el evento queda, sin persona
     assert await count(LoginAttempt, LoginAttempt.email == original_email) == 0
+    assert await count(NewsletterSubscriber, func.lower(NewsletterSubscriber.email) == original_email.lower()) == 0
     assert [q.status for q in await _pending(db_session, user.id)] == ["completed"]
 
 
