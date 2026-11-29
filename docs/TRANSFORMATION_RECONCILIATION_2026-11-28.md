@@ -1249,3 +1249,8 @@ Además del catálogo, se sincronizaron los índices, inventario, plan maestro, 
 5. Obtener revisión legal de los 39 documentos legales y confirmar proveedores/transferencias/retención actuales.
 
 **Estado global de documentación: PARCIAL — índice y alcance reconciliados; validación exhaustiva de cada documento y checker remoto pendientes.**
+
+
+### Reintento de CI sin ejecución — 2026-11-29
+
+Se reintentaron los cuatro jobs fallidos del run `46231006749` en HEAD `333883287e0576c8755ba747e732b03ed1233d93`. El reintento volvió a fallar con `steps=[]` en backend, frontend, Android y E2E; los logs del job backend no estaban disponibles (`BlobNotFound`). No hay evidencia de ejecución de tests. El bloqueo actual es de validación remota/Actions, no un resultado de calidad del código. No merge ni deploy hasta resolverlo.
