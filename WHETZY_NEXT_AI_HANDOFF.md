@@ -160,3 +160,25 @@ No extrapolar este 80% al producto Whetzy ni a la PR completa. El scorecard no d
 
 ### Límite de alcance
 No crear otra serie ni duplicar IDs. No cambiar precio/planes, ADR, permisos del Owner, catálogo o runtime para elevar el progreso. WI permanece independiente y read-only/aggregate cuando se autorice. No se calcula porcentaje global.
+
+## Continuidad final de esta oleada — jobs fail-closed y aceptación (2026-11-29)
+
+### Estado exacto de GitHub
+- HEAD: `de0b26bb75008c423495117bd796250be774dd73`; PR #489 OPEN / DRAFT / unmerged / mergeable.
+- Base: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- 1.101 commits ahead, 0 behind, 375 archivos, +29.745 / −2.706.
+- Run automático `46269858022` asociado al HEAD actual: backend, frontend, Android y E2E terminan en failure con `steps=null`; no se acredita checkout ni ejecución de tests. No contarlo como fallo funcional ni como PASS.
+
+### Oleada de background jobs
+- Auditoría confirmó que no hay productor interno de filas `Job` en la app; la cola no debe poblarse artificialmente.
+- `send_email`, `export_csv`, `dkt_retrain` se retiran del registry activo; los nombres de funciones siguen como compatibilidad, pero fallan con `DisabledJobTypeError`. `execute_job` rechaza también tipos desconocidos.
+- Si aparece una fila legacy, `process_pending_jobs` la deja en `failed` con código explícito, `completed_at`, sin `result`, sin falso `done` y sin retry automático.
+- Los handlers activos siguen siendo `reactivation_check` y `run_payouts`. Email transaccional se envía por `app.services.email`; CSV carece de contrato/productor aprobado; DKT sigue offline-only.
+- Se añadieron tests para los tres job types legacy, tipo desconocido y estado terminal. **Escritos, no ejecutados.**
+- Sigue abierta la deuda DEBT-OPS-01: no hay lease recovery si un proceso muere después de marcar una fila running; tampoco timeout por tipo, retry persistente ni dead-letter formal. No reencolar trabajos con side effects sin idempotencia y reconciliación.
+
+### Inventario documental
+Se incorporan cuatro documentos nuevos y se actualiza `docs/INVENTARIO_DOCS.md` a 273 rutas únicas (28 normativos-vivos, 109 referencias-vivas, 91 históricos, 39 legales, 6 obsoletos). El inventario estructural sigue pendiente de ejecutar `scripts/check_docs.py` en entorno Python correcto.
+
+### Siguiente dependencia
+Owner: resolver el runner de Actions o autorizar uno aislado. Agente: ejecutar suites exactas en SHA vigente; no presentar los tests de timeout, privacidad o jobs como aprobados hasta ver logs/artefactos reales. Después, auditar lease/recovery e idempotencia de cada job activo, probar PostgreSQL SKIP LOCKED y crash/restart. Ningún merge, deploy, migración productiva o pago queda autorizado por esta oleada.
