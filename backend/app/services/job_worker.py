@@ -39,7 +39,9 @@ class DisabledJobTypeError(RuntimeError):
 
     def __init__(self, job_type: str, reason: str) -> None:
         self.job_type = job_type
-        super().__init__(f"{self.code}:{job_type}:{reason}")
+        self.reason = reason
+        # The type comes from a persisted row; keep it out of exception text.
+        super().__init__(self.code)
 
 
 class UnknownJobTypeError(RuntimeError):
