@@ -1018,3 +1018,8 @@ La especificación lógica de evidencia y asistencia/autonomía queda en WCE §�
 ### Confirmación frontend de C0
 
 La UI inicia el reloj de pregunta con `Date.now()` en `QuizScreen.tsx` y `api.ts::quiz.answer` envía `response_time_ms` calculado en cliente. `api.ts::tutor.explain` envía solo question_id/mode, sin session_id/response_id. `ProjectScreen.tsx` distingue Python/JS local no verificado; el endpoint solo establece verified para SQL server-side. Los E2E del tutor mockean la red. Detalle y límites en WCE §27. No se debe presentar la UI ni los mocks como prueba de persistencia o autonomía.
+
+
+### Corrección acotada de BKT — 2026-11-29
+
+Se implementó en rama una mejora compatible: `BKTModel.predict_correct(state, p_guess=None)` ahora permite el override por ítem y valida su rango; `offline_eval.bkt_prediction` acepta `SkillParams` y `p_guess` explícitos. Se añadieron tests unitarios. El evaluador histórico de DB sigue etiquetado como aproximado y no se cambió para no inventar snapshots inexistentes. No hay migración ni cambio de producción. **Validación pendiente:** CI sin steps y tests no ejecutados.
