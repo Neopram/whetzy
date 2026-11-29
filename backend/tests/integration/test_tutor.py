@@ -335,6 +335,66 @@ async def test_tutor_prompt_includes_curriculum_context_and_sql_runtime_rules(
     assert "no lo sustituyas por Python" in captured["system"]
 
 
+async def test_three_misses_change_approach_without_forcing_python_for_sql(
+    client, db_session, plus_user, plus_auth_headers, content_seed, monkeypatch
+):
+    """Repeated misses request a new explanation style, not an unrelated language."""
+    from sqlalchemy import select
+    from app.models.content import Question
+    from app.models.session import Response, StudySession
+    from app.services.ai import tutor as tutor_service
+
+    question = (
+        await db_session.execute(
+            select(Question).where(Question.id == content_seed["question_id"])
+        )
+    ).scalar_one()
+    question.type = "sql_exec"
+    session = StudySession(
+        id=uuid.uuid4(),
+        user_id=plus_user.id,
+        mode="study",
+        questions_answered=3,
+        correct_count=0,
+    )
+    db_session.add(session)
+    await db_session.flush()
+    db_session.add_all([
+        Response(
+            session_id=session.id,
+            question_id=question.id,
+            correct=False,
+            grade=1,
+            response_time_ms=2000,
+        )
+        for _ in range(3)
+    ])
+    await db_session.commit()
+
+    captured: dict[str, str] = {}
+
+    class _CapturingProvider:
+        name = "repeated-miss-context-test"
+
+        async def complete_named(self, system: str, user: str, **kwargs: object) -> tuple[str, str, int]:
+            captured["system"] = system
+            captured["user"] = user
+            return "ok", self.name, 0
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _CapturingProvider())
+    response = await client.post(
+        f"{BASE}/explain",
+        json={"question_id": content_seed["question_id"]},
+        headers=plus_auth_headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert "El ejercicio usa SQL" in captured["system"]
+    assert "Cambia el enfoque pedagógico" in captured["user"]
+    assert "ejemplo de código Python ejecutable" not in captured["user"]
+    assert "MANDATORY: include an executable Python" not in captured["user"]
+
+
 # ── 41.5: examen en curso y banco reservado ────────────────────────────────────
 
 
