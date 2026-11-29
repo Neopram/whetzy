@@ -1001,3 +1001,15 @@ La segunda auditoría estática de C0 confirma estos puntos en la rama:
 6. Especificar Skill Graph y evidencia de proyectos con mappings/rúbricas, sin otorgar credenciales todavía.
 
 Los tests mencionados existen en el repositorio, pero no se ejecutaron en esta auditoría. El run más reciente del HEAD inspeccionado carece de steps; por tanto no hay PASS. No se asigna porcentaje global ni se cambia el ledger por esta documentación.
+
+
+## C0 — consumidores secundarios y diseño de contratos — 2026-11-29
+
+Se completó una pasada adicional de búsqueda de consumidores:
+- `academic.py` usa `Response.expected_p` para discrepancia agregada por pregunta; ese campo es Elo expected score, no BKT.
+- `offline_eval.py` y `engine_metrics.py` llaman a `bkt_prediction` basada en BKT defaults. `simulator.py` y `scripts/calibration_curve.py` generan datos sintéticos, que no deben confundirse con validación en alumnos reales.
+- `activity.py` usa `response_time_ms` como tiempo respondiendo, con un tope de 300.000 ms. La propia definición lo separa de tiempo total de estudio; la fuente sigue siendo el cliente.
+- `LLMCall` no guarda user_id ni texto deliberadamente por privacidad; `TutorUsage` agrega por usuario/día. No debe añadirse una correlación de tutor a respuesta sin una decisión explícita de minimización y privacidad.
+- Exportación y borrado tienen clasificación exhaustiva de tablas y tests; WCE debe integrarse en esos mecanismos, no crear un ciclo paralelo.
+
+La especificación lógica de evidencia y asistencia/autonomía queda en WCE §§26.1–26.4. Sigue sin autorizar DDL. Los históricos no reconstruibles deben etiquetarse como approximate/unknown; la ausencia de evento no demuestra independencia; usar el tutor no puede penalizar al alumno. El tiempo cliente no debe usarse como señal psicométrica/antifraude autoritativa.
