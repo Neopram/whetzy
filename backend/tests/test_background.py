@@ -85,7 +85,9 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
     monkeypatch, job_type: str, reason_fragment: str
 ) -> None:
     """Legacy rows cannot turn missing implementations into fake successful jobs."""
+    from datetime import datetime
     from types import SimpleNamespace
+    from unittest.mock import AsyncMock
     from uuid import uuid4
 
     from app.models.job import Job
@@ -99,12 +101,17 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
         payload={},
     )
 
-    async def claim_one(_db, max_jobs: int = 10):
+    async def claim_one(_db, max_jobs: int = 1):
         job.status = "running"
+        job.started_at = datetime.utcnow()
         return [job]
 
     monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
-    db = SimpleNamespace(commit=AsyncMock())
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
 
     processed = await job_worker.process_pending_jobs(db)
 
@@ -115,6 +122,7 @@ async def test_legacy_unsupported_jobs_fail_terminally_without_false_success(
     assert job.error.startswith(f"job_type_disabled:{job_type}:")
     assert reason_fragment in job.error
     assert job.result is None
+    assert db.execute.await_count == 1
     assert db.commit.await_count == 1
     assert job_type not in job_worker._JOB_HANDLERS
 
@@ -178,7 +186,11 @@ async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -
         return {"should_not_be_recorded": True}
 
     monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
-    db = SimpleNamespace(commit=AsyncMock(), rollback=AsyncMock())
+    db = SimpleNamespace(
+        execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)),
+        commit=AsyncMock(),
+        rollback=AsyncMock(),
+    )
     job_worker._JOB_HANDLERS["blocking_test"] = blocking_handler
     task = asyncio.create_task(job_worker.process_pending_jobs(db))
     try:
@@ -197,6 +209,7 @@ async def test_cancelled_job_is_terminal_unknown_and_not_requeued(monkeypatch) -
     assert job.error.startswith("job_execution_cancelled_outcome_unknown:")
     assert "reconcile side effects" in job.error
     assert db.rollback.await_count == 1
+    assert db.execute.await_count == 1
     assert db.commit.await_count == 1
 
 
