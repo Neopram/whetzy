@@ -261,14 +261,6 @@ async def collect_practice_sequences(
             "response_id": str(response.id),
         }
         by_user.setdefault(row["user_key"], []).append(row)
-        digest_rows.append({
-            "response_id": row["response_id"],
-            "user_key": row["user_key"],
-            "attempts_before": attempts_before,
-            "correct": correct,
-            "p_guess": p_guess,
-            "p_slip": p_slip,
-        })
 
     sequences: list[Sequence] = []
     for user_key, events in by_user.items():
@@ -290,6 +282,8 @@ async def collect_practice_sequences(
                     event["p_known_before"], previous["p_known_after"],
                     rel_tol=1e-6, abs_tol=1e-6,
                 )
+                or not math.isclose(event["p_l0"], previous["p_l0"], rel_tol=1e-6, abs_tol=1e-6)
+                or not math.isclose(event["p_t"], previous["p_t"], rel_tol=1e-6, abs_tol=1e-6)
             ):
                 break
             chain.append(event)
@@ -298,6 +292,16 @@ async def collect_practice_sequences(
                 user_key=user_key,
                 observations=tuple(item["observation"] for item in chain),
             ))
+            digest_rows.extend({
+                "response_id": item["response_id"],
+                "user_key": item["user_key"],
+                "attempts_before": item["attempts_before"],
+                "correct": item["observation"].correct,
+                "p_guess": item["observation"].p_guess,
+                "p_slip": item["observation"].p_slip,
+                "p_l0": item["p_l0"],
+                "p_t": item["p_t"],
+            } for item in chain)
 
     canonical = json.dumps(sorted(digest_rows, key=lambda row: row["response_id"]), sort_keys=True, separators=(",", ":"))
     return sequences, hashlib.sha256(canonical.encode()).hexdigest()
