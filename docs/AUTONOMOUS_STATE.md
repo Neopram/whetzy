@@ -631,3 +631,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - Corrección de privacidad: los snapshots de test-out se almacenan en `MockExamAttempt.engine_transition_ledger` (columna privada nueva y migración protectora), nunca dentro del `report` expuesto al alumno. Prueba actualizada; migración/export/purge pendientes de ejecución.
+
+
+- Corrección del contrato de replay: se incluye `bkt.p_guess_override` en snapshots; es entrada necesaria para reproducir la observación BKT de preguntas MCQ/test-out. CI HEAD `0ba79373`, run `46252802340`: 4 jobs, `runner_id=0`, `steps=[]`; suites no ejecutadas.
