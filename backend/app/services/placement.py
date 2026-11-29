@@ -416,10 +416,8 @@ async def strong_module_ids(db: AsyncSession, user_id: uuid.UUID) -> set[str]:
     usuario (`_is_strong`, la misma regla que la siembra). H.60: desbloquean la
     práctica de sus skills sin marcar lecciones vistas."""
     rows = await db.execute(
-        select(StudySession.id, Skill.module_id, Response.correct)
+        select(StudySession.id, Response.correct, Response.question_snapshot)
         .join(Response, Response.session_id == StudySession.id)
-        .join(Question, Question.id == Response.question_id)
-        .join(Skill, Skill.id == Question.skill_id)
         .where(
             StudySession.user_id == user_id,
             StudySession.mode == "placement",
@@ -427,8 +425,14 @@ async def strong_module_ids(db: AsyncSession, user_id: uuid.UUID) -> set[str]:
         )
     )
     tally: dict[tuple[uuid.UUID, str], list[int]] = {}
-    for session_id, module_id, correct in rows.all():
-        counts = tally.setdefault((session_id, module_id), [0, 0])
+    for session_id, correct, snapshot in rows.all():
+        if not snapshot or snapshot.get("snapshot_version") != 1:
+            continue
+        evidence = snapshot.get("evidence") or {}
+        module_id = evidence.get("module_id")
+        if not module_id:
+            continue
+        counts = tally.setdefault((session_id, str(module_id)), [0, 0])
         counts[0] += 1 if correct else 0
         counts[1] += 1
     return {module_id for (_, module_id), (ok, n) in tally.items() if _is_strong(ok, n)}
@@ -534,15 +538,31 @@ async def answer_placement(
     session.correct_count = sum(1 for _, c in state.responses if c)
     if finished and session.ended_at is None:
         session.ended_at = _now()
-        modules = await _track_modules(db, track_id)
-        await _seed_by_module(
-            db,
-            user.id,
-            modules={m.id: [sk.id for sk in m.skills] for m in modules},
-            answers={
-                sid: (c["correct"], c["total"]) for sid, c in state.skill_estimates.items()
-            },
-        )
+        frozen_responses = (
+            await db.scalars(
+                select(Response).where(Response.session_id == session.id)
+            )
+        ).all()
+        frozen_modules: dict[str, set[str]] = {}
+        for response in frozen_responses:
+            delivered = response.question_snapshot
+            if not delivered or delivered.get("snapshot_version") != 1:
+                continue
+            evidence = delivered["evidence"]
+            module_id = evidence.get("module_id")
+            skill_id = evidence.get("skill_id")
+            if module_id and skill_id:
+                frozen_modules.setdefault(str(module_id), set()).add(str(skill_id))
+        if frozen_modules:
+            await _seed_by_module(
+                db,
+                user.id,
+                modules={mid: sorted(skills) for mid, skills in frozen_modules.items()},
+                answers={
+                    sid: (counts["correct"], counts["total"])
+                    for sid, counts in state.skill_estimates.items()
+                },
+            )
 
     await db.commit()
 
@@ -570,22 +590,60 @@ async def get_placement_result(
     result = engine.get_placement_result(state)
 
     modules = await _track_modules(db, track_id)
+    module_catalog: dict[str, dict[str, Any]] = {
+        module.id: {
+            "id": module.id,
+            "name_es": module.name_es,
+            "name_en": module.name_en,
+            "order": module.order,
+            "skills": {skill.id for skill in module.skills},
+        }
+        for module in modules
+    }
+    delivered_responses = (
+        await db.scalars(
+            select(Response).where(Response.session_id == session.id)
+        )
+    ).all()
+    for response in delivered_responses:
+        delivered = response.question_snapshot
+        if not delivered or delivered.get("snapshot_version") != 1:
+            continue
+        evidence = delivered["evidence"]
+        module_id = evidence.get("module_id")
+        skill_id = evidence.get("skill_id")
+        if not module_id or not skill_id:
+            continue
+        # The delivered relationship wins over a later editorial reassignment.
+        for data in module_catalog.values():
+            data["skills"].discard(str(skill_id))
+        module = module_catalog.setdefault(str(module_id), {
+            "id": str(module_id),
+            "name_es": evidence.get("module_name_es") or str(module_id),
+            "name_en": evidence.get("module_name_en") or str(module_id),
+            "order": evidence.get("module_order") or 0,
+            "skills": set(),
+        })
+        module["name_es"] = evidence.get("module_name_es") or module["name_es"]
+        module["name_en"] = evidence.get("module_name_en") or module["name_en"]
+        module["skills"].add(str(skill_id))
 
     recommendations: list[ModuleSkipRecommendation] = []
-    for module in modules:
-        skill_ids = [s.id for s in module.skills]
-        relevant = [state.skill_estimates[sid] for sid in skill_ids if sid in state.skill_estimates]
+    for module in sorted(module_catalog.values(), key=lambda item: (item["order"], item["id"])):
+        relevant = [
+            state.skill_estimates[sid]
+            for sid in module["skills"] if sid in state.skill_estimates
+        ]
         total = sum(r["total"] for r in relevant)
         correct = sum(r["correct"] for r in relevant)
         accuracy = correct / total if total else 0.0
         recommendations.append(
             ModuleSkipRecommendation(
-                module_id=module.id,
-                module_name_es=module.name_es,
-                module_name_en=module.name_en,
+                module_id=module["id"],
+                module_name_es=module["name_es"],
+                module_name_en=module["name_en"],
                 accuracy=round(accuracy, 3),
                 questions_seen=total,
-                # D4: el módulo arranca con ventaja (skills en SEED_STRONG).
                 can_skip=_is_strong(correct, total),
             )
         )
