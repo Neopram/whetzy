@@ -77,6 +77,10 @@ class MockExamAttempt(Base):
         DateTime(timezone=True), nullable=True
     )
 
+    # Immutable public payload + private grader/evidence inputs captured at start.
+    # NULL is reserved for legacy attempts; never synthesize a snapshot on submit.
+    question_snapshots: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+
     # The graded report, stored so a finished attempt can be reread without
     # rescoring (and so the numbers a learner was shown never change later).
     report: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
