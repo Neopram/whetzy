@@ -115,6 +115,7 @@ def test_cat_selection_replays_stratified_seed_and_candidate_pool() -> None:
         "module_usage": {"m1": 0, "m2": 0},
         "administered_ids": [],
         "available_band_counts": {"basic": 2},
+        "frontier_evidence": [],
         "minimum_module_usage": 0,
         "candidates": candidates,
         "rng_seed": seed,
@@ -140,6 +141,9 @@ def test_cat_selection_detects_rng_or_selected_item_tampering() -> None:
         ],
         "module_usage": {"m1": 0, "m2": 0}, "minimum_module_usage": 0,
         "administered_ids": ["q-prev"], "available_band_counts": {"basic": 2},
+        "frontier_evidence": [
+            {"question_id": "q-prev", "band": "basic", "correct": True},
+        ],
         "candidates": candidates, "rng_seed": seed, "chosen_index": index,
         "selected_item_id": "tampered", "ability_estimate_before": 0.0,
     }
@@ -171,7 +175,11 @@ def test_cat_selection_replays_fisher_information_policy() -> None:
         "policy": "fisher-information", "requested_band": "advanced",
         "available": available, "module_usage": {},
         "administered_ids": [f"q-{i:02d}" for i in range(1, 16)],
-        "available_band_counts": {"advanced": 1}, "frontier_evidence": [],
+        "available_band_counts": {"advanced": 1},
+        "frontier_evidence": [
+            {"question_id": f"q-{i:02d}", "band": "advanced", "correct": True}
+            for i in range(1, 16)
+        ],
         "ability_estimate_before": 0.35,
         "candidate_scores": [{"item_id": "q-z", "fisher_information": score}],
         "selected_item_id": "q-z",
@@ -198,6 +206,7 @@ def test_cat_selection_rejects_incorrect_stratified_band_schedule() -> None:
         ],
         "module_usage": {"m1": 0}, "administered_ids": [],
         "available_band_counts": {"advanced": 1}, "minimum_module_usage": 0,
+        "frontier_evidence": [],
         "candidates": ["q-a"], "rng_seed": seed, "chosen_index": 0,
         "selected_item_id": "q-a", "ability_estimate_before": 0.0,
     }
@@ -217,13 +226,16 @@ def test_cat_selection_replays_frontier_from_frozen_band_outcomes() -> None:
         "module_usage": {}, "administered_ids": [f"q-{i:02d}" for i in range(1, 16)],
         "available_band_counts": {"intermediate": 1},
         "frontier_evidence": [
-            {"question_id": "q-a", "band": "basic", "correct": True},
-            {"question_id": "q-b", "band": "basic", "correct": True},
-            {"question_id": "q-c", "band": "basic", "correct": True},
-            {"question_id": "q-d", "band": "basic", "correct": True},
-            {"question_id": "q-e", "band": "basic", "correct": True},
-            {"question_id": "q-f", "band": "intermediate", "correct": False},
-            {"question_id": "q-g", "band": "intermediate", "correct": True},
+            *[
+                {"question_id": f"q-{i:02d}", "band": "basic", "correct": True}
+                for i in range(1, 6)
+            ],
+            {"question_id": "q-06", "band": "intermediate", "correct": False},
+            {"question_id": "q-07", "band": "intermediate", "correct": True},
+            *[
+                {"question_id": f"q-{i:02d}", "band": "advanced", "correct": True}
+                for i in range(8, 16)
+            ],
         ],
         "ability_estimate_before": 0.1,
         "candidate_scores": [{"item_id": "q-z", "fisher_information": 0.0}],
