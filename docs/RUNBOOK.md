@@ -794,3 +794,21 @@ El downgrade se niega a quitar la columna mientras cualquier token no nulo perma
 Un handler que falla después de comenzar puede haber completado un efecto externo: estado `failed` con `job_execution_outcome_unknown`, sin requeue. Un ACK perdido al confirmar `done` se reconcilia mediante el token: si el commit original llegó a persistirse, el UPDATE de recuperación no coincide y no sobrescribe el estado.
 
 Las filas `running` legacy sin token quedan sin recuperación automática y necesitan revisión operativa. Aún faltan lease/heartbeat y conciliación idempotente por handler. Tests y migración escritos/no ejecutados.
+
+
+### Inspección read-only de jobs antiguos
+
+Antes de cualquier recuperación manual, inspeccionar sin payload ni datos de usuario:
+
+```sql
+SELECT id, job_type, status, started_at,
+       CASE WHEN claim_token IS NULL THEN 'legacy/no-token'
+            ELSE 'uuid-claimed' END AS claim_state
+FROM jobs
+WHERE status = 'running'
+  AND (started_at IS NULL OR started_at <= now() - interval '15 minutes')
+ORDER BY started_at NULLS FIRST, id
+LIMIT 50;
+```
+
+Los 15 minutos son solo un filtro de triage, no un timeout contractual. Ajustarlo a la duración real del handler. No reencolar ni cambiar el estado con esta consulta: revisar logs y reconciliar efectos externos antes de decidir.
