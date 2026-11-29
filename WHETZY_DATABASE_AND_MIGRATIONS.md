@@ -6,7 +6,7 @@
 
 - Motor: PostgreSQL; ORM SQLAlchemy 2.0 async. Los modelos se importan en `backend/app/models/__init__.py`.
 - **Corte histórico de este documento:** 76 migraciones lineales hasta `20261101_llm_calls` (comprobado sobre `7b145b8f`). Ese recuento no describe la rama de trabajo actual.
-- **Rama #489 (2026-11-29):** 84 archivos de migración, con cadena propuesta `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`. El último revision ID es la cabeza prevista; falta ejecutar Alembic para acreditar una única cabeza real.
+- **Rama #489 (actualización 2026-11-29):** inventario documental de 91 archivos de migración. La cadena reciente llega a `20261130_admin_action_log_context`, después de `20261130_learning_assistance_events`. La expectativa de head en el test está reconciliada; no se ha ejecutado. `alembic heads`, upgrade/downgrade/re-upgrade, `alembic_version` de PostgreSQL y estado desplegado siguen sin validarse.
 - Regla del proyecto: nunca `create_all` en producción; toda migración con `alembic revision`. `init_db()` solo en `development` (`backend/app/main.py:41-42`).
 - Credenciales de la base local de desarrollo: ver `CLAUDE.md` (no se repiten aquí).
 - Ramas con migraciones pendientes de integrar (todas **sin ejecutar en producción**):
@@ -324,3 +324,8 @@ Se añadieron dos migraciones después del último eslabón reciente inspecciona
 ## Actualización 2026-11-30 — snapshots de transiciones adaptativas
 
 Se añade `responses.engine_transition_snapshot` JSON nullable mediante `20261130_engine_transition_snapshots`, encadenada a `20261130_session_delivery_snapshots`. El inventario pasa a 87 ficheros en la rama; la revisión añadida es la punta reciente observada, no una declaración de HEAD único. La migración no se ha aplicado. El downgrade rechaza eliminar snapshots existentes. La columna se incluye automáticamente en exportación por el mapeo ORM de Response y se elimina junto con Response durante la purga de cuenta; la regresión explícita de exportación/purga se incorporó en esta oleada.
+
+
+## Snapshot actual de la PR #489 — 2026-11-29
+
+El inventario de esta rama contiene 91 entradas de migración, de `20261130_exam_question_snapshots` a `20261130_admin_action_log_context` en la secuencia reciente documentada. El número es el inventario del repositorio/PR, no el estado de una base de datos. El test del grafo ahora comprueba la última revisión esperada; la prueba sigue pendiente de ejecución. No ejecutar esta cadena contra producción como parte de esta PR.
