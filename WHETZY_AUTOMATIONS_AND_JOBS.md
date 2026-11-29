@@ -29,7 +29,7 @@ flowchart TD
 
 | ID | Hallazgo | Evidencia |
 |---|---|---|
-| A-1 | **Ninguna fila de `jobs` la crea el código del repo**: el worker consume una cola vacía. Implementados: `reactivation_check`, `run_payouts`; `send_email`, `export_csv`, `dkt_retrain` lanzan `NotImplementedError` | `services/job_worker.py:48-63,108-126,137-177`; informe de infraestructura |
+| A-1 | **Ninguna fila de `jobs` la crea el código del repo**: el worker consume una cola sin productor interno. Implementados: `reactivation_check`, `run_payouts`; los tipos legacy `send_email`, `export_csv` y `dkt_retrain` están deshabilitados explícitamente y no se registran como handlers. Una fila legacy se marca `failed` con `job_type_disabled`; no hay falso `done` ni retry automático. | `services/job_worker.py` (registro, clasificación de tipo deshabilitado y transición terminal); `backend/tests/test_background.py` (tests escritos, no ejecutados) |
 | A-2 | **El recordatorio de racha por push depende de un llamador externo** que no está en el repo (`POST /push/streak-reminder` con `X-Admin-Key`); y el service worker no tiene manejador `push` (ver S-9). Dos eslabones rotos para la función completa | `push.py:186-226`; `frontend/public/sw.js` (3 listeners) |
 | A-3 | Sin cron propio: el único disparador programado del repo es el cron de CI (`ci.yml:9`), que además falla (ver Testing) | `ci.yml:3-9` |
 | A-4 | `job_worker.py` usa `datetime.utcnow()` (naive) en 3 sitios | `job_worker.py:73,94,99` |
@@ -46,7 +46,7 @@ Todas son bucles en proceso, arrancados desde `lifespan` (`backend/app/main.py:6
 |---|---|---|---|
 | `rag.build_bg` | Una vez al arrancar | Indexa contenido para el tutor | `services/ai/rag.py:216-227` |
 | `registry.load` | Una vez al arrancar | Carga checkpoint DKT; sin checkpoint, heurística | `ml/registry.py:128-135` |
-| `job_worker_loop` | Cada 5 s (x2 si error) | Reclama 10 filas de `jobs` con `FOR UPDATE SKIP LOCKED`. Implementados: `reactivation_check`, `run_payouts`. `send_email`, `export_csv`, `dkt_retrain` lanzan `NotImplementedError` | `services/job_worker.py:48-63`, `:108-126`, `:137-177` |
+| `job_worker_loop` | Cada 5 s (x2 si error) | Reclama 10 filas con `FOR UPDATE SKIP LOCKED`. Implementados: `reactivation_check`, `run_payouts`. `send_email`, `export_csv`, `dkt_retrain` figuran en `DISABLED_JOB_TYPES`: filas legacy fallan terminalmente, sin éxito falso ni retry. No hay productor interno de jobs. | `services/job_worker.py`; `backend/tests/test_background.py` (pendiente de ejecución) |
 | `account_purge_loop` | Cada 6 h, lock 290305 | Purga cuentas vencidas (`purge_due`) | `services/account_deletion.py:44-46`, `:304-333` |
 | `referral_program_loop` | Cada 6 h, lock 290303 | Activa y abona referidos maduros | `services/economy.py:33`, `:758-799` |
 | `periodic_jobs_loop` | Cada hora, advisory lock 290304 | Ejecuta en orden: recordatorio de renovación (solo Paddle/Stripe, 7 días), reactivación (flag apagado), newsletter (flag apagado), liquidaciones (solo día 15), caducidad de créditos, aviso de caducidad, retención de logs (90 días; huellas 30), `learning_credits` | `services/periodic.py:35-36`, `:94-134`, `:185-255`, `:312-408`, `:432-477` |
@@ -128,3 +128,17 @@ Todas son bucles en proceso, arrancados desde `lifespan` (`backend/app/main.py:6
 ## D02/D09/D12 — nuevos requisitos de automatización
 
 El catálogo D01–D15 en `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incluye inteligencia curricular, gobernanza de IA y resiliencia. Cualquier monitor de fuentes o job nuevo debe tener fuente/licencia, idempotencia, locks, límites, backoff explícito, dead-letter/recuperación cuando aplique, observabilidad, presupuesto, owner y rollback. No publicar contenido ni promover modelos automáticamente sin revisión/aceptación.
+
+### Actualización evolutiva — handler legacy de jobs (2026-11-29)
+
+La auditoría sobre la rama #489 confirma que no hay productor interno de filas `Job` (ninguna ruta/servicio encola trabajos mediante `Job(...)`); las operaciones de email ya usan `app.services.email` directamente y DKT permanece offline-only. No se debe fabricar un productor para poblar una cola que hoy no tiene contrato.
+
+Cambio en la rama:
+- `send_email`, `export_csv` y `dkt_retrain` se retiran del registry ejecutable. Sus nombres de función se conservan solo para compatibilidad de importación, pero lanzan `DisabledJobTypeError` si se invocan directamente.
+- `execute_job` clasifica esos job types como deshabilitados con código `job_type_disabled`; los tipos desconocidos se clasifican como `unknown_job_type`.
+- El worker existente conserva la política fail-closed: una fila legacy pasa a `failed`, registra error y `completed_at`, no produce `done` ni se reintenta automáticamente.
+- Se añadieron tests que prueban las tres clases de fila, el estado terminal y que no existe un handler registrado.
+
+**No equivale a completar email en cola, exportación CSV o entrenamiento DKT online.** Esas capacidades siguen deshabilitadas hasta que exista contrato de datos, autorización, productor, idempotencia, límites y aceptación. No convertirlas en no-op ni devolver éxito simulado.
+
+Pendiente del worker: no existe aún lease/token con recuperación segura de filas `running` después de un crash del proceso, y no hay budgets/timeout por tipo de job ni política de retry persistente. No marcar resiliencia total. Diseñar la recuperación con estados `outcome_unknown`/idempotency antes de reencolar trabajos que puedan tener side effects. Tests escritos, no ejecutados.
