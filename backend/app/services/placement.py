@@ -10,6 +10,7 @@ horizontally scalable (no in-memory session affinity required).
 from __future__ import annotations
 
 import random
+import secrets
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -175,25 +176,77 @@ def _next_item(
     state: PlacementState,
     *,
     history_pool: list[PoolItem] | None = None,
+    selection_trace: dict[str, Any] | None = None,
 ) -> IRTItem | None:
     n = len(state.responses)
-    available = [p for p in pool if p.item.item_id not in state.administered_ids]
+    available = sorted(
+        (p for p in pool if p.item.item_id not in state.administered_ids),
+        key=lambda p: p.item.item_id,
+    )
     if n >= PLACEMENT_LENGTH or not available:
         return None
-    # Candidate selection uses active items, but band/module accounting must
-    # still recognize items already answered before they were retired.
+
     by_id = {p.item.item_id: p for p in (history_pool or pool)}
+    used = Counter(by_id[qid].module_id for qid, _ in state.responses if qid in by_id)
+    item_data = lambda p: {
+        "item_id": p.item.item_id,
+        "band": p.band,
+        "module_id": p.module_id,
+        "difficulty": p.item.difficulty,
+        "discrimination": p.item.discrimination,
+        "guessing": p.item.guessing,
+        "skill_ids": list(p.item.skill_ids),
+    }
+    decision: dict[str, Any] = {
+        "version": "cat-selection-v1",
+        "step": n + 1,
+        "available": [item_data(p) for p in available],
+        "module_usage": dict(sorted(used.items())),
+        "ability_estimate_before": state.ability_estimate,
+    }
+
     if n < _STRATIFIED:
-        candidates = _by_band_distance(available, BANDS[n // PER_BAND])
-        # Repartidas por módulos: el que menos preguntas lleva en la prueba.
-        used = Counter(by_id[qid].module_id for qid, _ in state.responses if qid in by_id)
+        requested_band = BANDS[n // PER_BAND]
+        candidates = _by_band_distance(available, requested_band)
         fewest = min(used[p.module_id] for p in candidates)
-        return random.choice([p for p in candidates if used[p.module_id] == fewest]).item
-    candidates = _by_band_distance(available, _frontier_band(by_id, state.responses))
-    # Adaptativas: la más informativa para la theta de ahora, dentro de la banda.
-    return max(
-        candidates, key=lambda p: engine.fisher_information(state.ability_estimate, p.item)
-    ).item
+        candidates = [p for p in candidates if used[p.module_id] == fewest]
+        seed = secrets.randbits(128)
+        rng = random.Random(seed)
+        chosen_index = rng.randrange(len(candidates))
+        chosen = candidates[chosen_index]
+        decision.update({
+            "policy": "stratified-module-balance",
+            "requested_band": requested_band,
+            "minimum_module_usage": fewest,
+            "candidates": [p.item.item_id for p in candidates],
+            "rng_seed": seed,
+            "chosen_index": chosen_index,
+            "selected_item_id": chosen.item.item_id,
+        })
+    else:
+        requested_band = _frontier_band(by_id, state.responses)
+        candidates = _by_band_distance(available, requested_band)
+        scored = [
+            (engine.fisher_information(state.ability_estimate, p.item), p)
+            for p in candidates
+        ]
+        best_score = max(score for score, _ in scored)
+        best = [p for score, p in scored if math.isclose(score, best_score, rel_tol=1e-14, abs_tol=1e-14)]
+        chosen = best[0]
+        decision.update({
+            "policy": "fisher-information",
+            "requested_band": requested_band,
+            "candidate_scores": [
+                {"item_id": p.item.item_id, "fisher_information": score}
+                for score, p in scored
+            ],
+            "selected_item_id": chosen.item.item_id,
+        })
+
+    if selection_trace is not None:
+        selection_trace.clear()
+        selection_trace.update(decision)
+    return chosen.item
 
 
 async def _questions_by_id(db: AsyncSession, question_ids: list[str]) -> dict[str, Question]:
@@ -322,7 +375,8 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
 
     engine = PlacementEngine(items=[p.item for p in pool])
     state = PlacementState()
-    first_item = _next_item(pool, engine, state)
+    first_selection: dict[str, Any] = {}
+    first_item = _next_item(pool, engine, state, selection_trace=first_selection)
 
     question_public = None
     if first_item:
@@ -346,6 +400,7 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
             "band": first_pool_item.band,
             "module_id": first_pool_item.module_id,
             "replay": _placement_replay_metadata(),
+            "selection": first_selection,
         }
     await db.commit()
 
@@ -559,8 +614,10 @@ async def answer_placement(
         }
     }
 
+    next_selection: dict[str, Any] = {}
     next_item = _next_item(
-        available_pool, engine, state, history_pool=history_pool
+        available_pool, engine, state, history_pool=history_pool,
+        selection_trace=next_selection,
     )
     finished = next_item is None
     next_question_public = None
@@ -576,6 +633,7 @@ async def answer_placement(
                     "band": selected_pool_item.band,
                     "module_id": selected_pool_item.module_id,
                     "replay": _placement_replay_metadata(),
+                    "selection": next_selection,
                 }
 
     session.current_question_id = next_question_public.id if next_question_public else None
