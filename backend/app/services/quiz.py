@@ -924,6 +924,10 @@ async def _current_combo(db: AsyncSession, session_id: uuid.UUID) -> int:
 async def submit_answer(
     db: AsyncSession, user: User, req: QuizAnswerRequest
 ) -> QuizAnswerResponse:
+    # Capture the server-side answer arrival boundary before DB/CPU work. A tutor
+    # response delivered while this request is being processed must not
+    # retroactively turn the already-submitted answer into assisted evidence.
+    answer_received_at = _now()
     # Idempotency: if the client resends an answer with the same event_id,
     # return the cached result instead of double-counting (33.2).
     if req.event_id:
@@ -1060,7 +1064,7 @@ async def submit_answer(
                     select(LearningAssistanceEvent.kind).where(
                         LearningAssistanceEvent.user_id == user.id,
                         LearningAssistanceEvent.question_id == question.id,
-                        LearningAssistanceEvent.created_at <= now,
+                        LearningAssistanceEvent.created_at <= answer_received_at,
                     )
                 )
             ).all()
