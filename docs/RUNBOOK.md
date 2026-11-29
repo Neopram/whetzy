@@ -1,6 +1,6 @@
 Latest added revision: `20261130_session_delivery_snapshots` (86 migration files in branch #489; complete graph/single head and PostgreSQL state not verified; migrations not executed).
-Added chain: `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
-The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. This is a planned single chain; verify with `alembic heads`, fresh upgrade, downgrade/re-upgrade and PostgreSQL before release.
+Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots`.
+The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto the current #489 branch head. The full graph and deployed heads are not verified; do not call this a single chain until `alembic heads` and PostgreSQL `alembic_version` are checked. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
 Historical chain below remains a snapshot of the earlier `20261113_questions_is_active` cut:
 which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
