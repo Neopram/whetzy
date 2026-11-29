@@ -309,3 +309,33 @@ Los proyectos son una fuente potencial de evidencia de aplicación y transferenc
 
 No se cambia el modelo de proyectos ni se crean migraciones en esta fase. El estado actual de verificación SQL/Python/JS se conserva.
 
+## 19. C0 — integridad de la calibración del baseline (hallazgo prioritario)
+
+La lectura de BKT y de offline_eval identifica un problema que debe resolverse antes de usar las métricas actuales como baseline de comparación:
+
+- quiz.py carga parámetros por skill mediante ensure_params y aplica p_guess por pregunta cuando el formato lo permite.
+- offline_eval.bkt_prediction instancia BKTModel() vacío y llama predict_correct con p_known_before; no carga SkillBKTParams, no aplica el p_guess efectivo del ítem y bkt_pairs_from_db no incorpora Question.type/options ni snapshot de parámetros.
+- academic.calibration publica esas métricas BKT a partir de offline_eval. Por tanto, su BKT prediction no reproduce necesariamente el predictor que se usó en la respuesta real cuando hay parámetros por skill o guessing específico del ítem.
+- Los tests actuales prueban que hay filas y que se excluyen declared_unknown/placement, pero no prueban equivalencia con los parámetros de producción por skill/ítem.
+
+**Clasificación:** hallazgo de integridad de medición; no demuestra que los datos de aprendizaje estén dañados, pero sí que la calibración BKT expuesta puede no representar fielmente el modelo servido. Bloquea usar esa métrica como criterio de superioridad o promoción WCE hasta corregirla y validar la reconstrucción.
+
+Diseño de remediación a evaluar:
+1. Guardar en cada Response un snapshot inmutable de la probabilidad BKT esperada en el momento de la respuesta, calculada con parámetros y guessing efectivo que realmente usó el motor.
+2. Versionar parámetros por skill y conservar la procedencia; updated_at/source no bastan para reconstrucción exacta si los parámetros se sobrescriben.
+3. Separar métricas históricas aproximadas de métricas exactas post-fix; no reetiquetar datos antiguos como equivalentes.
+4. Añadir tests de contrato que comparen el predictor offline con el predictor productivo en casos de parámetros por skill, MCQ, true/false y respuesta libre.
+5. Revisar thresholds CALIBRATION_MIN_RESPONSES/MIN_USERS: una muestra suficiente no corrige una señal matemáticamente equivocada.
+
+### IRT/placement: precisión del alcance real
+
+PlacementEngine usa una probabilidad 3PL con guessing, EAP y selección basada en Fisher/Thompson. Sin embargo:
+- placement.py convierte Question.elo_rating a dificultad theta/logit; no consume un parámetro b calibrado por JMLE.
+- Question.discrimination y Question.guessing tienen defaults 1.0 y 0.2.
+- irt_calibration.py es una herramienta offline que devuelve parámetros; no persiste ni activa esos parámetros en la base de datos.
+- fisher_information calcula la aproximación 2PL que ignora guessing.
+
+Por tanto, el sistema tiene una implementación CAT con forma de 3PL, pero no debe describirse como un banco con parámetros IRT empíricamente calibrados en producción. La calibración offline por simulación no demuestra calibración real de ítems.
+
+Este hallazgo pasa a C0 como gate prioritario: validar la línea base antes de comparar WCE contra ella.
+

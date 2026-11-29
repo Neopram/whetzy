@@ -926,3 +926,16 @@ C0: auditoría de solo lectura del motor actual, contratos, parámetros, persist
 
 PR #489 abierta, draft, no fusionada, mergeable=true. HEAD observado 93c367c1c1d8ff91b525facbf09f2ff9985aa472; 401 commits ahead / 0 behind; 252 archivos, +19.831 / -1.981. Run 46229082910: android, frontend, e2e y backend terminaron con steps=null; no se ejecutó código de pruebas. No se cuenta como PASS ni como fallo funcional. El commit documental siguiente avanzará el HEAD; este bloque conserva el corte exacto de consulta.
 
+## Nuevo hallazgo prioritario — validez de métricas BKT/IRT (2026-11-29)
+
+La inspección de C0 detectó una posible incoherencia entre el predictor productivo y el evaluador offline:
+- El quiz carga parámetros BKT por skill y puede usar guessing por formato de pregunta.
+- offline_eval.bkt_prediction crea BKTModel() con parámetros por defecto; no carga SkillBKTParams ni usa el guessing efectivo por pregunta.
+- academic.calibration utiliza ese evaluador para mostrar métricas BKT. Los tests actuales verifican conteos/exclusiones, pero no equivalencia matemática con el predictor productivo.
+
+Esto no prueba corrupción de progreso; sí invalida asumir que la métrica BKT offline representa exactamente el modelo servido. Antes de usarla como baseline científico o criterio de superioridad, hay que versionar/snapshotear la probabilidad prevista al responder y añadir pruebas de equivalencia. Los datos históricos sin snapshot exacto deben etiquetarse como aproximados.
+
+Además, placement usa 3PL/EAP y Thompson, pero la dificultad se deriva del Elo de la pregunta; discriminación/guessing tienen defaults en el modelo Question, y la herramienta JMLE offline no persiste parámetros. La implementación no equivale todavía a calibración IRT empírica en producción.
+
+**Prioridad:** gate de medición previo a shadow evaluation de WCE. Remediación mediante tarea de integridad del baseline, sin alterar fórmulas productivas hasta tener pruebas y revisión.
+

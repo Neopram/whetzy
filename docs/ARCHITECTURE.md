@@ -238,3 +238,10 @@ grep -rn "set_cookie" backend/app/
 ## Whetzy Cognitive Engine — dirección objetivo (2026-11-29)
 
 La evolución propuesta del motor se especifica en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). No describe código desplegado: define una capa longitudinal que coordinaría conocimiento, memoria, psicometría, Skill Graph, decisión adaptativa, experimentación y readiness. BKT/FSRS/Elo/IRT actuales siguen siendo el baseline; las primeras fases son de auditoría y modo sombra. La arquitectura no autoriza cambios de fórmulas, parámetros, migraciones, datos de alumnos ni producción.
+
+### Nota de precisión psicométrica — 2026-11-29
+
+El CAT de placement implementa probabilidad de respuesta 3PL, EAP y selección con Thompson Sampling/Fisher. La dificultad se deriva actualmente de Elo; Question.discrimination y Question.guessing tienen defaults 1.0/0.2; la calibración JMLE disponible es offline y no persiste parámetros. Fisher usa una aproximación 2PL que ignora guessing. No describir el banco como empíricamente calibrado en IRT hasta que exista evidencia y promoción real de parámetros.
+
+También se identificó que offline_eval.bkt_prediction usa un BKTModel vacío con defaults y no reconstruye los parámetros por skill ni el guessing efectivo del ítem que usó quiz.py. La métrica BKT de Academic Intelligence necesita un snapshot de predicción/parametrización para servir como baseline fiable. Detalle y plan de remediación: WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §19.
+

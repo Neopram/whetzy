@@ -205,3 +205,9 @@ La arquitectura objetivo Whetzy Cognitive Engine se especifica en docs/WHETZY_CO
 
 La primera inspección confirma que el estado de usuario no es todavía multidimensional: UserSkillState persiste p_known, Elo, FSRS y contadores; Response conserva snapshots y señales de respuesta. No se acreditan todavía eventos normalizados suficientes de asistencia, tutor, autonomía y transferencia. C0 continúa en curso; no se han cambiado fórmulas ni datos.
 
+### Precisión adicional C0 — calibración (2026-11-29)
+
+La evaluación BKT de offline_eval usa actualmente BKTModel() con defaults, sin cargar los parámetros SkillBKTParams por skill ni el guessing efectivo del ítem que usa el quiz. Por eso las métricas BKT de Academic Intelligence no deben tratarse como reproducción exacta del predictor productivo hasta añadir snapshots de predicción/parametrización y tests de equivalencia.
+
+Placement es un CAT con probabilidad 3PL/EAP y Thompson/Fisher, pero la dificultad se deriva de Elo y la calibración JMLE disponible es offline; no hay evidencia de parámetros JMLE persistidos y activos en producción. Véase docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §19.
+
