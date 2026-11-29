@@ -1305,3 +1305,8 @@ La inspección de `main.py`, `quiz.py`, `bkt_params.py`, `models/bkt.py` y `mode
 ### Última revalidación CI — 2026-11-29
 
 Tras corregir el docstring BKT y documentar el camino de parámetros en WCE §29, los runs automáticos `46231892005` y `46231894422` para los commits `fea77277395f4dcf3ab1640feb813ffc6a922124` y `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` volvieron a fallar antes de ejecutar: cuatro jobs por run, `runner_id=0`, `steps=[]`. El HEAD `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` no tiene evidencia de ejecución backend/frontend/E2E/Android. Se actualizó `CI_RUNNER_BLOCKER_2026-11-29.md`; C0 continúa abierto y no se cambia ledger, master ni producción.
+
+
+### C0 — asistencia y tiempo de respuesta (2026-11-29)
+
+Auditoría de `schemas/session.py`, `models/session.py`, `api/v1/endpoints/tutor.py`, `services/ai/tutor.py` y `services/quiz.py`: `response_time_ms` entra desde el cliente con validación `ge=0`, se persiste y alimenta la calificación FSRS/Elo; no se observó medición independiente del servidor. El endpoint de tutor reserva/consume cuota y devuelve explicación, pero no crea vínculo durable con la respuesta posterior. `Response` no conserva eventos de tutor/pistas/revelación de soluciones. La ausencia de registro no demuestra ausencia de ayuda. `declared_unknown` es un evento distinto y no equivale a autonomía. Se actualizaron comentarios en `models/session.py` y `schemas/session.py`, y WCE §30 describe hallazgos y contratos propuestos. Sin migraciones, nuevas columnas, scoring ni cambios funcionales. C0 permanece abierto; runtime y pruebas pendientes.
