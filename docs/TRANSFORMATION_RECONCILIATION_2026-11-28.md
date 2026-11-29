@@ -1045,3 +1045,15 @@ Las PR #408 y #409 están cerradas sin merge y no están presentes en `master` n
 `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
 
 La cadena se ha construido en el código, pero **no se ha ejecutado**. Quedan fresh install, upgrade desde el esquema anterior, downgrade/re-upgrade, Postgres real, protección frente a importes históricos con fracciones no permitidas, unique partial index y replay de webhook. No se declara test PASS ni se promociona este bloque a DONE.
+
+
+---
+
+## 43. Rescate selectivo de PR #407 — accesibilidad y precisión de promesas Free
+
+PR #407 cerrada sin merge por la operación administrativa de cierre; su delta no se considera absorbido. Se portan los tres cambios compatibles con la estrategia vigente:
+- los dos inputs de respuesta “rellenar hueco” de Quiz incorporan `aria-label` con el texto i18n ya existente; el input SQL conserva su label asociado;
+- el buscador de términos de Tracks deja de eliminar `outline` en `:focus` y conserva el anillo global mediante `:focus-visible`;
+- el copy del plan Free elimina “(sin límite)/(unlimited)” porque los límites diarios dependen de un feature flag; no se modifican prestaciones, quotas ni derechos del plan.
+
+Se incorpora el test de fuente `frontend/src/test/a11y.camposYCopy.test.ts` para comprobar los inputs, el foco y el copy ES/EN. No se ha ejecutado.
