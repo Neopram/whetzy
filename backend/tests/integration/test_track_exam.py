@@ -868,3 +868,37 @@ async def test_track_final_grades_and_attributes_evidence_from_delivery_snapshot
         counts[skill_id] = counts.get(skill_id, 0) + 1
     reported = {row["skill_id"]: row["total"] for row in report["per_skill"]}
     assert reported == counts
+
+
+@pytest.mark.asyncio
+async def test_passed_test_out_routes_frozen_evidence_to_original_skill_after_reassignment(
+    client: AsyncClient, auth_headers: dict[str, str], track_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    module_id = track_seed["module_ids"][0]
+    started = await client.post(f"{BASE}/module/{module_id}/test-out/start", headers=auth_headers)
+    assert started.status_code == 201, started.text
+    attempt = await db_session.get(MockExamAttempt, uuid.UUID(started.json()["attempt_id"]))
+    assert attempt is not None and attempt.question_snapshots is not None
+    frozen = {item["id"]: item for item in attempt.question_snapshots["questions"]}
+    first_id = attempt.question_ids[0]
+    original_skill = frozen[first_id]["evidence"]["skill_id"]
+    replacement_skill = next(s for s in track_seed["skill_ids"] if s != original_skill)
+    question = await db_session.get(Question, first_id)
+    assert question is not None
+    question.correct_index = (frozen[first_id]["grader"]["correct_index"] + 1) % 4
+    question.skill_id = replacement_skill
+    await db_session.flush()
+
+    answers = [
+        {"question_id": qid, "selected_index": frozen[qid]["grader"]["correct_index"]}
+        for qid in attempt.question_ids
+    ]
+    submitted = await client.post(
+        f"{BASE}/track/{attempt.id}/submit", json={"answers": answers}, headers=auth_headers
+    )
+    assert submitted.status_code == 200, submitted.text
+    body = submitted.json()
+    assert body["report"]["passed"] is True
+    assert body["report"]["snapshot_status"] == "frozen_v1"
+    assert original_skill in body["mastery_updated"]
