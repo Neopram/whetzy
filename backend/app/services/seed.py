@@ -29,11 +29,7 @@ LEAGUES: list[dict[str, Any]] = [
 # Review templates are selectable per learner according to eligible due skills.
 MISSIONS: list[dict[str, Any]] = [
     {"id": "m0_review_1", "type": "reviews_completed", "target_value": 1, "xp_reward": 12,
-     "name_es": "Completa 1 repaso vencido", "name_en": "Complete 1 due review"},
-    {"id": "m0_review_3", "type": "reviews_completed", "target_value": 3, "xp_reward": 20,
-     "name_es": "Completa 3 repasos vencidos", "name_en": "Complete 3 due reviews"},
-    {"id": "m0_review_5", "type": "reviews_completed", "target_value": 5, "xp_reward": 28,
-     "name_es": "Completa 5 repasos vencidos", "name_en": "Complete 5 due reviews"},
+     "name_es": "Completa un repaso pendiente", "name_en": "Complete one due review"},
     {"id": "m1_questions", "type": "questions_answered", "target_value": 10, "xp_reward": 30,
      "name_es": "Responde 10 preguntas", "name_en": "Answer 10 questions"},
     {"id": "m2_correct", "type": "correct_answers", "target_value": 8, "xp_reward": 25,
