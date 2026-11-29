@@ -73,8 +73,14 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
     try:
         result = await handler(job, db)
         return result or {}
-    except Exception:
-        logger.exception("Job %d (%s) failed", job.id, job.job_type)
+    except Exception as exc:
+        # Provider/DB exception messages may contain credentials or personal data.
+        logger.error(
+            "Job %d (%s) handler raised; outcome requires reconciliation (error_type=%s)",
+            job.id,
+            job.job_type,
+            type(exc).__name__,
+        )
         raise
 
 
@@ -275,7 +281,12 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
         except Exception as exc:
             # A handler can perform an external side effect and then raise. Do
             # not label it as a safely retryable failure.
-            logger.exception("Job %d (%s) execution outcome is uncertain", job_id, job.job_type)
+            logger.error(
+                "Job %d (%s) execution outcome is uncertain (error_type=%s)",
+                job_id,
+                job.job_type,
+                type(exc).__name__,
+            )
             try:
                 await _record_unknown_job_outcome(
                     db,
@@ -283,7 +294,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                     job_id,
                     claim_token,
                     reason_code="job_execution_outcome_unknown",
-                    detail=f"{type(exc).__name__}: {exc}",
+                    detail=type(exc).__name__,
                 )
             except Exception:
                 await db.rollback()
@@ -323,7 +334,11 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                 # The COMMIT may have succeeded even if its acknowledgement was
                 # lost. The status='running' guard ensures we never overwrite a
                 # committed 'done' state; if still running, mark it unknown.
-                logger.exception("Job %d terminal commit outcome is uncertain", job_id)
+                logger.error(
+                    "Job %d terminal commit outcome is uncertain (error_type=%s)",
+                    job_id,
+                    type(exc).__name__,
+                )
                 try:
                     await _record_unknown_job_outcome(
                         db,
@@ -331,7 +346,7 @@ async def process_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> int:
                         job_id,
                         claim_token,
                         reason_code="job_terminal_commit_outcome_unknown",
-                        detail=f"{type(exc).__name__}: {exc}",
+                        detail=type(exc).__name__,
                     )
                 except Exception:
                     await db.rollback()
