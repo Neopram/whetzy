@@ -415,3 +415,8 @@ Static source audit found 89 Alembic revisions forming one chain ending at 20261
 
 
 **Replay ejecutable desde datos persistidos:** `app.services.placement_audit.replay_placement_session(db, session_id)` y CLI `cd backend && python ../scripts/replay_placement_session.py --session-id <UUID>`. Verifica respuestas, snapshots, ordinals, CAT, EAP, conteos de módulo y selección pendiente. `verified` significa sesión cerrada; `partial_verified` significa que el prefijo respondido y la pregunta pendiente se validaron; `unreplayable` identifica snapshots legacy ausentes. No realiza escrituras ni reparación automática.
+
+
+### Límites de integridad de la evidencia
+
+El replay prueba reproducibilidad y consistencia interna respecto a los snapshots almacenados. No constituye por sí solo un sello criptográfico de no repudio: los snapshots y sus hashes residen en la misma base de datos y un actor con permisos de escritura sobre ella podría modificar ambos. Tampoco demuestra que la consulta viva incluyera todos los candidatos CAT elegibles. No afirmar «tamper-proof», «firmado» o «non-repudiable» hasta incorporar firma/HMAC con gestión y rotación de claves fuera de la base de datos, controles de acceso y verificación independiente.
