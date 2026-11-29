@@ -238,7 +238,11 @@ async def collect_practice_sequences(
         question = event.get("question")
         bkt = event.get("bkt")
         outcome = event.get("outcome")
-        if not isinstance(question, dict) or question.get("skill_id") != skill_id:
+        if (
+            not isinstance(question, dict)
+            or question.get("skill_id") != skill_id
+            or question.get("id") != str(response.question_id)
+        ):
             continue
         if (
             not isinstance(bkt, dict)
