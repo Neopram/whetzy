@@ -116,3 +116,27 @@ Una nueva lectura de GitHub después de los commits documentales devuelve:
 - No hay workflow run asociado a este SHA en la consulta realizada.
 
 Este addendum es documental; no altera la clasificación de las pruebas ni la preparación de release.
+
+## Actualización de continuidad — deadlines de producto y baja push (2026-11-29)
+
+### Rutas HTTP directas migradas al helper acotado
+- useExperiment.ts: flags, 8 s, abort en unmount y fallback de flags vacío.
+- usePushNotifications.ts: VAPID 8 s; subscribe/delete 12 s; operaciones browser 12 s; permission prompt 60 s.
+- NewsletterForm.tsx: 12 s; timeout → uncertain con indicación de comprobar correo antes de reenviar.
+- DistributionBanner.tsx: analytics best-effort 1,5 s y keepalive.
+- StatusPage.tsx: health 5 s.
+- La búsqueda en estos consumidores de producto ya no encuentra fetch directo; scripts, E2E y service worker conservan APIs propias por su naturaleza.
+
+### Seguridad del consentimiento push
+Perfil desactiva en este orden: push.unsubscribe() (DELETE backend confirmado + browser unsubscribe) y luego pushPreferences.update(false). Si DELETE falla, no se modifica la preferencia y el toggle conserva el estado anterior con error. Se añadieron tests para el caso de fallo y para el orden exitoso.
+
+### Regresiones escritas
+- frontend/src/test/hooks.useExperiment.test.tsx
+- frontend/src/test/statusPage.checkHealth.test.ts
+- frontend/src/test/landing.newsletter.test.tsx
+- frontend/src/test/hooks.usePushNotifications.test.tsx
+- frontend/src/test/profileScreen.pushPreferences.test.tsx
+- frontend/src/test/services.api.test.ts (body exitoso bloqueado, body no-2xx bloqueado y refresh body bloqueado).
+
+### Límite
+Los tests no están ejecutados. Estos budgets de frontend no demuestran timeout de DB, proveedor AI, workers, service worker ni CDN. El run del SHA final debe ser consultado después de los commits; no contar steps=null como PASS ni como fallo funcional.
