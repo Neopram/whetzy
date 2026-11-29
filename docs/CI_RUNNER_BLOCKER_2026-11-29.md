@@ -256,3 +256,13 @@ No hubo checkout, instalación, migración, lint, typecheck, Pytest, Vitest, bui
 La lectura del repositorio confirma que el workflow usa `ubuntu-latest` y define steps reales para las cuatro suites. La conexión GitHub informa permisos admin del repositorio, pero no expone endpoint de configuración Actions ni administración de runners; no se ha podido comprobar billing, Actions policy ni disponibilidad de runners hosted. No atribuir una causa raíz sin evidencia de Settings/Actions o respuesta de GitHub.
 
 **Estado:** BLOCKED — CI sin runner asignado. No repetir retries idénticos, no cambiar `runs-on` a ciegas, no hacer merge ni deploy. La resolución requiere una comprobación del Owner en Settings → Actions → General / Billing and licensing → Actions, o autorización explícita de un runner aislado. Después, ejecutar smoke y matriz completa en el SHA vigente y conservar logs.
+
+
+## Revalidación posterior — 2026-11-29 — run 46281090739
+
+- HEAD probado: `6d83936a670bc44d52f19d9b41311622a905589f`.
+- Run: https://github.com/Neopram/whetzy/actions/runs/46281090739
+- Jobs: backend, frontend, Android y E2E; todos completaron con failure en ~1 segundo, `runner_id=0`, `runner_name=""`, `steps=[]`, sin logs.
+- Ningún comando, instalación, migración, test, lint, typecheck o build se ejecutó. No es PASS ni fallo de funcionalidad: BLOCKED por ausencia de runner asignado.
+- El workflow sigue dirigido a `ubuntu-latest`; no se ha cambiado `runs-on` ni se han repetido retries idénticos.
+- La PR #489 permanece en Draft; no merge ni deploy. La API GitHub no expone en esta conexión el endpoint de gestión/configuración de Actions o runners. El Owner debe verificar Actions policy/billing o resolver con runner efímero aislado antes de pedir otra ejecución.
