@@ -34,6 +34,7 @@ if str(BACKEND) not in sys.path:
 from sqlalchemy import func, select  # noqa: E402
 
 from app.core.db import AsyncSessionLocal, close_db  # noqa: E402
+from app.models.bkt import SkillBKTParams  # noqa: E402
 from app.services.engine.bkt_params import (  # noqa: E402
     collect_populations,
     derive_params,
