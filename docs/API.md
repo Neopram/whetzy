@@ -97,7 +97,7 @@ POST /duels/challenge                → {duel_id, questions[]} 🔒  — 409 {c
                                      when either player can't practise the skill yet (43.5, D7)
 GET  /duels/my                       → list of my duels 🔒
 GET  /duels/{duel_id}/join           → join a duel (returns questions) 🔒
-POST /duels/{duel_id}/answer         → {answered, completed} 🔒
+POST /duels/{duel_id}/answer         → {duel_id, answers_so_far, completed, correct, explanation, rival?} 🔒; replay of the same question+choice is idempotent, a different choice returns 409.
 GET  /duels/{duel_id}/result         → {status, winner_id, scores} 🔒
 ```
 
