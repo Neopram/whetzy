@@ -16,6 +16,8 @@ Whetzy continúa siendo una plataforma bilingüe de aprendizaje y preparación t
 - **Arquitectura:** conservar PostgreSQL y la arquitectura existente; cualquier migración/servicio nuevo requiere necesidad demostrada, análisis de impacto y aprobación correspondiente.
 - **Comercial:** no presentar claims de popularidad, tracción, usuarios, retención o superioridad sin evidencia real y fechada.
 
+El roadmap integral de experiencia, pedagogía, contenido, Whetzy Atlas, playground, negocio, confianza, accesibilidad y crecimiento está especificado en **docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md**. Ese documento amplía la dirección de producto, pero **no sustituye la serie 55 ni el ledger**: los estados, IDs, dependencias y evidencias operativas siguen exclusivamente en **docs/AUTONOMOUS_STATE.md**. El mapa de 12 oleadas es una secuencia estratégica, no una declaración de que esas oleadas estén implementadas.
+
 ## Restricción de infraestructura vigente — ADR-61 D1
 
 No introducir Redis como requisito, no aprovisionarlo en Railway y no cambiar `REDIS_URL` sin una nueva decisión explícita del Owner. ADR-61 D1 mantiene esa variable vacía; ADR-19 prioriza arquitectura preparada y coste mínimo.
