@@ -1066,3 +1066,8 @@ Se incorpora el test de fuente `frontend/src/test/a11y.camposYCopy.test.ts` para
 - El helper `frontend/src/lib/catalogFigures.ts` mantiene la UI subordinada a la respuesta del servidor y no vuelve a implementar reglas de planes.
 - Pruebas preparadas, sin ejecutar.
 
+
+
+### Aclaración de ADR-98 — metadatos de examen y pantallas de catálogo
+
+Se conserva `exam_question_count` y `exam_duration_minutes` en la respuesta del API para que el flujo de simulacro pueda mostrar el formato del examen antes de iniciarlo. En las listas de Rutas y tarjetas de Marketplace, Free no ve ni el tamaño del banco general ni el tamaño del examen; se muestra únicamente el proveedor/etiqueta. No se elimina ni cambia el examen, y el dato vuelve a estar disponible dentro del flujo del simulacro.
