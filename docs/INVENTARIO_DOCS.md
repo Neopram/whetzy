@@ -31,34 +31,34 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
-| `CLAUDE.md` | normativo-vivo | instrucciones del proyecto; check_docs vigila HEAD de Alembic y la pausa | se queda; ruta de AUDITORIA_EXTERNA actualizada | 2026-09-30 |
+| `CLAUDE.md` | normativo-vivo | instrucciones del proyecto; check_docs vigila HEAD de Alembic y la pausa | se queda; ruta de AUDITORIA_EXTERNA actualizada | 2026-11-29 |
 | `docs/archive/COMPETITIVE_RESEARCH.md` | obsoleto | investigación de 8 plataformas del 2026-09-23, sin referencias; la sustituye docs/COMPETENCIA.md (URL y fecha) | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/EVALUACION_COMPLETA_WHETZY.md` | histórico | evaluación fechada con notas «Superado»; no manda | archivado el 2026-10-01 (histórico, sin referencias vivas) | 2026-09-30 |
-| `README.md` | referencia-viva | presentación del repo (raíz) | se queda | 2026-09-26 |
-| `WHETZY_ACADEMIC_ENGINE.md` | referencia-viva | documentación integral del 2026-11-02: academic engine | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_API_AND_INTEGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: api and integrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_ARCHITECTURE.md` | referencia-viva | documentación integral del 2026-11-02: architecture | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_AUTOMATIONS_AND_JOBS.md` | referencia-viva | documentación integral del 2026-11-02: automations and jobs | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_BACKEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: backend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_BUSINESS_LOGIC.md` | referencia-viva | documentación integral del 2026-11-02: business logic | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md` | referencia-viva | punto de entrada de la documentación integral del 2026-11-02 (mapa de documentos, glosario, método de verificación) | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_DATABASE_AND_MIGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: database and migrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_DECISIONS_AND_PENDING_WORK.md` | referencia-viva | documentación integral del 2026-11-02: decisions and pending work | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_DEPLOYMENT_AND_RECOVERY.md` | referencia-viva | documentación integral del 2026-11-02: deployment and recovery | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `README.md` | referencia-viva | presentación del repo (raíz) | se queda | 2026-11-29 |
+| `WHETZY_ACADEMIC_ENGINE.md` | referencia-viva | documentación integral del 2026-11-02: academic engine | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_API_AND_INTEGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: api and integrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_ARCHITECTURE.md` | referencia-viva | documentación integral del 2026-11-02: architecture | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_AUTOMATIONS_AND_JOBS.md` | referencia-viva | documentación integral del 2026-11-02: automations and jobs | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_BACKEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: backend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_BUSINESS_LOGIC.md` | referencia-viva | documentación integral del 2026-11-02: business logic | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md` | referencia-viva | punto de entrada de la documentación integral del 2026-11-02 (mapa de documentos, glosario, método de verificación) | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_DATABASE_AND_MIGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: database and migrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_DECISIONS_AND_PENDING_WORK.md` | referencia-viva | documentación integral del 2026-11-02: decisions and pending work | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_DEPLOYMENT_AND_RECOVERY.md` | referencia-viva | documentación integral del 2026-11-02: deployment and recovery | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
 | `WHETZY_DUPLICATION_AND_DEAD_CODE.md` | referencia-viva | documentación integral del 2026-11-02: duplication and dead code | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_FRONTEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: frontend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_GITHUB_DEPLOYMENT_ORDER.md` | referencia-viva | orden de integración de las ramas de la auditoría, puertas, verificaciones y recuperación | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_NEXT_AI_HANDOFF.md` | referencia-viva | traspaso a la siguiente IA: qué hacer primero, qué no repetir, trampas del entorno | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_OPEN_RISKS.md` | referencia-viva | documentación integral del 2026-11-02: open risks | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_SECURITY_AUDIT.md` | referencia-viva | documentación integral del 2026-11-02: security audit | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_SESSION_AND_BRANCH_INVENTORY.md` | referencia-viva | inventario de sesiones, 297 ramas y PR, con registro de cierre del 2026-11-02 | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_SCORECARD.md` | referencia-viva | inventario consolidado v2 (129 evaluables) con capas de implementación, verificación y operación | se queda; se repuntúa citando evidencia | 2026-11-02 |
-| `WHETZY_EXECUTIVE_DIAGNOSIS.md` | referencia-viva | diagnóstico técnico y operativo v2: evolución, bloqueos, prioridades | se queda | 2026-11-02 |
+| `WHETZY_FRONTEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: frontend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_GITHUB_DEPLOYMENT_ORDER.md` | referencia-viva | orden de integración de las ramas de la auditoría, puertas, verificaciones y recuperación | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_NEXT_AI_HANDOFF.md` | referencia-viva | traspaso a la siguiente IA: qué hacer primero, qué no repetir, trampas del entorno | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_OPEN_RISKS.md` | referencia-viva | documentación integral del 2026-11-02: open risks | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_SECURITY_AUDIT.md` | referencia-viva | documentación integral del 2026-11-02: security audit | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_SESSION_AND_BRANCH_INVENTORY.md` | referencia-viva | inventario de sesiones, 297 ramas y PR, con registro de cierre del 2026-11-02 | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_SCORECARD.md` | referencia-viva | inventario consolidado v2 (129 evaluables) con capas de implementación, verificación y operación | se queda; se repuntúa citando evidencia | 2026-11-29 |
+| `WHETZY_EXECUTIVE_DIAGNOSIS.md` | referencia-viva | diagnóstico técnico y operativo v2: evolución, bloqueos, prioridades | se queda | 2026-11-29 |
 | `WHETZY_HISTORICAL_DISCREPANCIES.md` | referencia-viva | registro de discrepancias históricas con su estado | se queda; solo se añaden filas | 2026-11-02 |
-| `WHETZY_ASSURANCE_DIMENSIONS_121_160.md` | referencia-viva | PROPUESTA: contraste de las dimensiones 121–160 con las 120 y criterios de aceptación | se queda; referencia del análisis, sin implementación | 2026-11-02 |
-| `WHETZY_ASSURANCE_FRAMEWORK.md` | referencia-viva | PROPUESTA: diseño del sistema de aseguramiento con evidencia reproducible e integración en el Command Center | se queda; referencia del análisis, sin implementación | 2026-11-02 |
-| `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
-| `WHETZY_MASTER_AUDIT_REPORT.md` | referencia-viva | informe maestro de auditoría v3 sobre `aa551c80`: puerta de lanzamiento, cola del dueño, S-*, Pg-*, ramas y evidencias | se queda; es evidencia fechada del 2026-11-06, no sustituye a los demás `WHETZY_*.md` | 2026-11-06 |
+| `WHETZY_ASSURANCE_DIMENSIONS_121_160.md` | referencia-viva | PROPUESTA: contraste de las dimensiones 121–160 con las 120 y criterios de aceptación | se queda; referencia del análisis, sin implementación | 2026-11-29 |
+| `WHETZY_ASSURANCE_FRAMEWORK.md` | referencia-viva | PROPUESTA: diseño del sistema de aseguramiento con evidencia reproducible e integración en el Command Center | se queda; referencia del análisis, sin implementación | 2026-11-29 |
+| `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-29 |
+| `WHETZY_MASTER_AUDIT_REPORT.md` | referencia-viva | informe maestro de auditoría v3 sobre `aa551c80`: puerta de lanzamiento, cola del dueño, S-*, Pg-*, ramas y evidencias | se queda; es evidencia fechada del 2026-11-06, no sustituye a los demás `WHETZY_*.md` | 2026-11-29 |
 | `frontend/ios/App/CapApp-SPM/README.md` | referencia-viva | lo genera `npx cap add ios` (Capacitor 8): paquete SPM de los plugins; no se edita a mano | se queda (generado) | 2026-10-20 |
 | `docs/archive/SERIE_28_STATUS.md` | obsoleto | estado de la serie 28 del 2026-09-19; ADR-48 archiva los SERIE*_STATUS y el ledger es el único plan | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/IMPLEMENTATION_GUIDE_22_6.md` | referencia-viva | guía de integración de 22.6 (rate limit, paginación, caché, jobs) | archivado el 2026-10-01: su lista de 13 tareas sigue sin marcar aunque varias existen (worker de jobs, docs que pedía crear) | 2026-09-23 |
@@ -111,46 +111,46 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/archive/25.0-planning.md` | obsoleto | marcado SUPERADO (ADR-48); se conservaba solo por un test de tests/ (raíz) que pytest no recoge | archivado el 2026-10-01; ruta del test actualizada | 2026-09-30 |
 | `docs/archive/32_0_response_inventory.md` | histórico | inventario de datos por respuesta de la tarea 32.0 (2026-09-26), sin referencias | archivado el 2026-10-01 | 2026-09-26 |
 | `docs/API.md` | referencia-viva | referencia de la API | se queda [sin verificar] ruta a ruta contra openapi.json | 2026-09-27 |
-| `docs/ARCHITECTURE.md` | referencia-viva | arquitectura del sistema | se queda [sin verificar] frase a frase | 2026-09-29 |
+| `docs/ARCHITECTURE.md` | referencia-viva | arquitectura del sistema | se queda [sin verificar] frase a frase | 2026-11-29 |
 | `docs/archive/AUDITORIA_EXTERNA_2026-09-19.md` | histórico | foto del 2026-09-19; dice que el CI nunca ha corrido, falso desde el 2026-10-01 (H.13 resuelto) | archivado el 2026-10-01; CLAUDE.md y capacity.md apuntan a archive/ | 2026-09-25 |
 | `docs/AUTONOMOUS_STATE.md` | normativo-vivo | ledger, fuente de verdad (ADR-40); ledger.py check | se queda | 2026-09-30 |
 | `docs/archive/BALANCE-12-DIAS.md` | histórico | balance narrativo escrito el 2026-09-20 («no es un plan ni un informe de estado») | archivado el 2026-10-01 | 2026-09-23 |
-| `docs/CATALOGO_MAESTRO.md` | normativo-vivo | alcance del producto; ADR-54 en #51/#52 | se queda | 2026-09-30 |
-| `docs/PLAN_BACKOFFICE.md` | normativo-vivo | plan del dueño del 2026-10-17: back-office de soporte (búsqueda, ficha, 5 acciones, registro de administración); serie 44, tras la 43 | se queda | 2026-10-17 |
-| `docs/PLAN_CONTENIDO.md` | normativo-vivo | método de autoría desde la fuente, piloto 37.25, orden y organización (ADR-59) | se queda | 2026-10-03 |
+| `docs/CATALOGO_MAESTRO.md` | normativo-vivo | alcance del producto; ADR-54 en #51/#52 | se queda | 2026-11-29 |
+| `docs/PLAN_BACKOFFICE.md` | normativo-vivo | plan del dueño del 2026-10-17: back-office de soporte (búsqueda, ficha, 5 acciones, registro de administración); serie 44, tras la 43 | se queda | 2026-11-29 |
+| `docs/PLAN_CONTENIDO.md` | normativo-vivo | método de autoría desde la fuente, piloto 37.25, orden y organización (ADR-59) | se queda | 2026-11-29 |
 | `docs/COMMAND_CENTER.md` | referencia-viva | arquitectura del Command Center (`/admin`), mapa de pestañas a módulos, defectos de la Fase 0 y plan del Content Studio | se queda | 2026-11-01 |
 | `docs/PLAN_CORREO_ALTA.md` | normativo-vivo | plan del dueño del 2026-10-17: alta con correo (idioma de la cuenta, un solo correo, franja «verifica tu correo», página de verificación); serie 45, tras la 43 y antes de la 44 | se queda | 2026-10-17 |
-| `docs/PLAN_UI_AVANZADA.md` | normativo-vivo | plan del dueño del 2026-10-17: interfaz y experiencia al nivel de Brilliant/Duolingo (feedback del quiz, haptics y sonido opt-in, widgets 40.1–40.4, tutor 40.5–40.6, tokens únicos, regresión visual, medición); serie 46, tras la 45 | se queda | 2026-10-17 |
-| `docs/PROMPT_UI_AVANZADA.md` | normativo-vivo | prompt literal de la serie 46 para la sesión que la ejecuta; pasa a archive/ al cerrar la serie | se queda | 2026-10-17 |
-| `docs/PLAN_MAESTRO.md` | normativo-vivo | norte del producto: tesis, flujos por actor, arquitectura, oleadas A–H con criterio de salida, cola del dueño (aprobado 2026-10-04) | se queda | 2026-10-04 |
+| `docs/PLAN_UI_AVANZADA.md` | normativo-vivo | plan del dueño del 2026-10-17: interfaz y experiencia al nivel de Brilliant/Duolingo (feedback del quiz, haptics y sonido opt-in, widgets 40.1–40.4, tutor 40.5–40.6, tokens únicos, regresión visual, medición); serie 46, tras la 45 | se queda | 2026-11-29 |
+| `docs/PROMPT_UI_AVANZADA.md` | normativo-vivo | prompt literal de la serie 46 para la sesión que la ejecuta; pasa a archive/ al cerrar la serie | se queda | 2026-11-29 |
+| `docs/PLAN_MAESTRO.md` | normativo-vivo | norte del producto: tesis, flujos por actor, arquitectura, oleadas A–H con criterio de salida, cola del dueño (aprobado 2026-10-04) | se queda | 2026-11-29 |
 | `docs/WHETZY2036_OLEADA1.md` | normativo-vivo | registro de estado de la oleada 1 WHETZY 2036 del 2026-11-01 (Fase 0 + P0 + P1): estado por bloque con su evidencia, riesgos al desplegar y decisiones del dueño; no es plan maestro, el índice es el de #390; las filas del ledger mandan | se queda | 2026-11-01 |
 | `docs/CIERRE_2026-09-30.md` | referencia-viva | registro de la pausa (levantada el 2026-10-01, ADR-56); §2 scorecard y §7 trampas del entorno; check_docs [11] | se queda | 2026-09-30 |
-| `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha | se queda | 2026-09-30 |
-| `docs/CONECTORES.md` | normativo-vivo | qué servicios externos toca una sesión y con qué permiso | se queda | 2026-09-26 |
+| `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha | se queda | 2026-11-29 |
+| `docs/CONECTORES.md` | normativo-vivo | qué servicios externos toca una sesión y con qué permiso | se queda | 2026-11-29 |
 | `docs/DECISIONS.md` | normativo-vivo | ADR; solo se añade al final | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
-| `docs/DISTRIBUCION.md` | normativo-vivo | plan de distribución («manda» sobre distribución) | se queda | 2026-09-30 |
-| `docs/ECONOMIA.md` | normativo-vivo | economía de créditos («manda»); check_docs [9] la contrasta con credits.json | se queda | 2026-09-30 |
-| `docs/INVENTARIO_DOCS.md` | normativo-vivo | este inventario; check_docs [12] | nuevo | 2026-10-01 |
-| `docs/LANZAMIENTO_PILOTO.md` | normativo-vivo | kit del piloto de 20-50 personas (fila 31.8, #50); llegó a `master` después de la primera versión de este inventario | se queda | 2026-10-01 |
-| `docs/MARKETPLACE.md` | referencia-viva | spec del marketplace (serie 28) | se queda | 2026-09-30 |
-| `docs/ORCHESTRATOR.md` | normativo-vivo | prompt operativo; check_docs [11] | se queda | 2026-09-30 |
-| `docs/PLAN_EXPERIENCIA.md` | referencia-viva | spec de la serie 40 | se queda | 2026-09-30 |
+| `docs/DISTRIBUCION.md` | normativo-vivo | plan de distribución («manda» sobre distribución) | se queda | 2026-11-29 |
+| `docs/ECONOMIA.md` | normativo-vivo | economía de créditos («manda»); check_docs [9] la contrasta con credits.json | se queda | 2026-11-29 |
+| `docs/INVENTARIO_DOCS.md` | normativo-vivo | este inventario; check_docs [12] | nuevo | 2026-11-29 |
+| `docs/LANZAMIENTO_PILOTO.md` | normativo-vivo | kit del piloto de 20-50 personas (fila 31.8, #50); llegó a `master` después de la primera versión de este inventario | se queda | 2026-11-29 |
+| `docs/MARKETPLACE.md` | referencia-viva | spec del marketplace (serie 28) | se queda | 2026-11-29 |
+| `docs/ORCHESTRATOR.md` | normativo-vivo | prompt operativo; check_docs [11] | se queda | 2026-11-29 |
+| `docs/PLAN_EXPERIENCIA.md` | referencia-viva | spec de la serie 40 | se queda | 2026-11-29 |
 | `docs/archive/PROMPT_CIERRE_2026-09-30.md` | histórico | prompt de un solo uso para cerrar el #34, ya ejecutado (#34 fusionado el 2026-10-01) | archivado el 2026-10-01 | 2026-09-30 |
-| `docs/PROMPT_CONTROL_TOTAL.md` | normativo-vivo | prompt de arranque con control total | se queda; ruta de i18n-audit actualizada | 2026-09-30 |
+| `docs/PROMPT_CONTROL_TOTAL.md` | normativo-vivo | prompt de arranque con control total | se queda; ruta de i18n-audit actualizada | 2026-11-29 |
 | `docs/PLAN_ULTRACODE.md` | normativo-vivo | plan del dueño del 2026-10-16: Oleada 0 (documentación) y oleadas 1-9 de código, sin contenido; series 41 y 42 | se queda; las oleadas ya hechas en `master` las marca su §0 | 2026-10-16 |
-| `docs/PLAN_FLUJO_ALUMNO.md` | normativo-vivo | anexo del dueño del 2026-10-17: flujo del alumno listo para pruebas (serie 43, ADR-65) | se queda | 2026-10-17 |
-| `docs/PROTOCOLO_VERIFICACION.md` | normativo-vivo | protocolo de verificación | se queda | 2026-09-27 |
-| `docs/README.md` | normativo-vivo | índice de documentos vivos | se queda; filas de los archivados actualizadas | 2026-09-30 |
-| `docs/RELEASE.md` | normativo-vivo | guía de release | se queda [sin verificar] paso a paso | 2026-09-25 |
-| `docs/RUNBOOK.md` | normativo-vivo | operación: despliegue, migraciones, backup | se queda [sin verificar] comando a comando | 2026-09-27 |
+| `docs/PLAN_FLUJO_ALUMNO.md` | normativo-vivo | anexo del dueño del 2026-10-17: flujo del alumno listo para pruebas (serie 43, ADR-65) | se queda | 2026-11-29 |
+| `docs/PROTOCOLO_VERIFICACION.md` | normativo-vivo | protocolo de verificación | se queda | 2026-11-29 |
+| `docs/README.md` | normativo-vivo | índice de documentos vivos | se queda; filas de los archivados actualizadas | 2026-11-29 |
+| `docs/RELEASE.md` | normativo-vivo | guía de release | se queda [sin verificar] paso a paso | 2026-11-29 |
+| `docs/RUNBOOK.md` | normativo-vivo | operación: despliegue, migraciones, backup | se queda [sin verificar] comando a comando | 2026-11-29 |
 | `docs/SEGMENTOS.md` | referencia-viva | segmentos y personas | se queda | 2026-09-30 |
 | `docs/STORE_LISTING.md` | referencia-viva | ficha de tienda consolidada (iOS + Android), citada por el ledger | se queda | 2026-09-30 |
-| `docs/ab-framework.md` | referencia-viva | framework A/B (24.14) | se queda [sin verificar] | 2026-09-25 |
-| `docs/capacity.md` | referencia-viva | capacidad y escalado a coste cero (22.6) | se queda [sin verificar]; ruta de AUDITORIA_EXTERNA actualizada | 2026-09-25 |
+| `docs/ab-framework.md` | referencia-viva | framework A/B (24.14) | se queda [sin verificar] | 2026-11-29 |
+| `docs/capacity.md` | referencia-viva | capacidad y escalado a coste cero (22.6) | se queda [sin verificar]; ruta de AUDITORIA_EXTERNA actualizada | 2026-11-29 |
 | `docs/cloudflare-config.md` | referencia-viva | configuración de Cloudflare free tier (22.5) | se queda [sin verificar] contra el panel | 2026-09-23 |
 | `docs/competitive-teardown.md` | referencia-viva | marcador competitivo con pesos fijos; §14 histórico desde #52 | se queda | 2026-09-30 |
 | `docs/restore_log.md` | referencia-viva | registro del simulacro de restauración; lo escribe scripts/db_restore_test.sh | se queda | 2026-09-26 |
-| `docs/supply-chain.md` | referencia-viva | seguridad de la cadena de suministro (22.4) | se queda [sin verificar] | 2026-09-26 |
+| `docs/supply-chain.md` | referencia-viva | seguridad de la cadena de suministro (22.4) | se queda [sin verificar] | 2026-11-29 |
 | `docs/ESTADO_AUTOMATICO.md` | referencia-viva | informe de estado automático (`scripts/estado.py`), dónde programarlo y foto de las sesiones del 2026-10-05 | se queda | 2026-10-05 |
 | `docs/SESIONES.md` | normativo-vivo | sesiones en paralelo S1–S6: qué ficheros escribe cada una (bus #89) | se queda | 2026-10-04 |
 | `docs/STATUS.md` | histórico | registro por sesión; no se reescribe hacia atrás (solo se añaden entradas) | se queda | 2026-09-30 |
@@ -161,12 +161,12 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `docs/analisis-estrategico/README.md` | referencia-viva | análisis de la sesión bf, no normativo (lo dice su README) | se queda | 2026-09-30 |
-| `docs/design/admin-spec.md` | referencia-viva | spec del panel de admin (22.1) | se queda [sin verificar] | 2026-09-23 |
-| `docs/design/auth-hardening.md` | referencia-viva | spec de endurecimiento de auth (22.3, DONE) | se queda [sin verificar] | 2026-09-23 |
+| `docs/design/admin-spec.md` | referencia-viva | spec del panel de admin (22.1) | se queda [sin verificar] | 2026-11-29 |
+| `docs/design/auth-hardening.md` | referencia-viva | spec de endurecimiento de auth (22.3, DONE) | se queda [sin verificar] | 2026-11-29 |
 | `docs/design/decisiones-24.0.md` | referencia-viva | decisiones de identidad visual 24.0/24.1 | se queda | 2026-09-25 |
 | `docs/archive/i18n-audit.md` | histórico | auditoría i18n del 2026-09-19, marcada «Histórico» por ella misma | archivado el 2026-10-01 | 2026-09-25 |
 | `docs/design/identidad.md` | referencia-viva | guía de tokens de diseño (24.1) | se queda | 2026-09-28 |
-| `docs/design/threat-model-stride.md` | referencia-viva | modelo de amenazas STRIDE (2026-09-23) | se queda [sin verificar] | 2026-09-23 |
+| `docs/design/threat-model-stride.md` | referencia-viva | modelo de amenazas STRIDE (2026-09-23) | se queda [sin verificar] | 2026-11-29 |
 | `docs/distribucion-assets/CANAL_ES_CHECKLIST.md` | referencia-viva | material de distribución (guiones, códigos de campaña, checklist del canal ES) | se queda | 2026-09-25 |
 | `docs/archive/CRITERIOS_ACEPTACION_26.md` | obsoleto | una sola línea («scaffolding ready»): no describe nada | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/distribucion-assets/campaign-codes.md` | referencia-viva | material de distribución (guiones, códigos de campaña, checklist del canal ES) | se queda | 2026-09-23 |
@@ -229,13 +229,13 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/ui-snapshots/checkout-rediseno/README.md` | histórico | evidencia del rediseño de /checkout: plan, precio, selector, confianza y errores en palabras; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |
 | `docs/ui-snapshots/46.6/README.md` | histórico | evidencia de la encuesta de la primera sesión (46.6): tres respuestas cerradas, sin usuario, una vez por navegador; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |
 | `docs/ui-snapshots/duelo-grabado/README.md` | histórico | evidencia del duelo con la partida grabada del rival (acierto y tiempo tras cada pregunta) | se queda (junto a sus PNG) | 2026-10-20 |
-| `docs/MAPA_PRODUCTO.md` | referencia-viva | inventario de rutas, pantallas y subvistas con el documento que especifica cada una y sus huecos; `check_docs.py` exige que nombre todo lo que existe | se queda | 2026-10-01 |
-| `docs/ml/rag_scaling_39_32.md` | referencia-viva | 39.32: por qué `test_rag_self_retrieval` era O(N²) y las cifras reales antes/después del índice invertido + muestra fija en `RAGIndex.retrieve()` | se queda | 2026-10-02 |
-| `docs/ml/beta_binomial_calibration_14_8.md` | referencia-viva | 14.8: validación por simulación (recuperación de parámetros + curva de calibración + Brier score) del predictor beta-binomial de aprobado, con datos simulados mientras H.10 bloquea los reales | se queda | 2026-10-02 |
-| `docs/ml/irt_calibration_14_10.md` | referencia-viva | 14.10: calibración JMLE de dificultad/discriminación de ítems IRT validada por simulación (recuperación de parámetros), el bug de `OverflowError` en `fisher_information` que encontró, y por qué `update_ability` no sirve para recalcular una historia completa | se queda | 2026-10-02 |
-| `docs/ml/ab_bkt_vs_dkt_32_2.md` | referencia-viva | 32.2: diseño del experimento A/B BKT vs DKT (framework 24.14, regla de adopción literal del ledger) y análisis de potencia (D7 y AUC, fórmula cerrada cruzada con Monte Carlo) — preparado, sin activar, bloqueado por H.10 | se queda | 2026-10-02 |
-| `docs/ml/engine_sim_51_3.md` | referencia-viva | 51.2–51.3: el motor entero (Elo, BKT, FSRS, banda y prueba de nivel de producción) frente a alumnos simulados; cifras con 5 semillas, la puerta lenta y los hallazgos para 51.4 | se queda | 2026-10-28 |
-| `docs/ml/domain_report_14_9.md` | referencia-viva | 14.9: la aritmética del informe de dominio verificable (N de M skills, respuestas/semanas, % a la primera) lista y probada; por qué la URL pública en sí (token + migración + endpoint) queda fuera de mi terreno, con un NECESITO a S1 | se queda | 2026-10-02 |
+| `docs/MAPA_PRODUCTO.md` | referencia-viva | inventario de rutas, pantallas y subvistas con el documento que especifica cada una y sus huecos; `check_docs.py` exige que nombre todo lo que existe | se queda | 2026-11-29 |
+| `docs/ml/rag_scaling_39_32.md` | referencia-viva | 39.32: por qué `test_rag_self_retrieval` era O(N²) y las cifras reales antes/después del índice invertido + muestra fija en `RAGIndex.retrieve()` | se queda | 2026-11-29 |
+| `docs/ml/beta_binomial_calibration_14_8.md` | referencia-viva | 14.8: validación por simulación (recuperación de parámetros + curva de calibración + Brier score) del predictor beta-binomial de aprobado, con datos simulados mientras H.10 bloquea los reales | se queda | 2026-11-29 |
+| `docs/ml/irt_calibration_14_10.md` | referencia-viva | 14.10: calibración JMLE de dificultad/discriminación de ítems IRT validada por simulación (recuperación de parámetros), el bug de `OverflowError` en `fisher_information` que encontró, y por qué `update_ability` no sirve para recalcular una historia completa | se queda | 2026-11-29 |
+| `docs/ml/ab_bkt_vs_dkt_32_2.md` | referencia-viva | 32.2: diseño del experimento A/B BKT vs DKT (framework 24.14, regla de adopción literal del ledger) y análisis de potencia (D7 y AUC, fórmula cerrada cruzada con Monte Carlo) — preparado, sin activar, bloqueado por H.10 | se queda | 2026-11-29 |
+| `docs/ml/engine_sim_51_3.md` | referencia-viva | 51.2–51.3: el motor entero (Elo, BKT, FSRS, banda y prueba de nivel de producción) frente a alumnos simulados; cifras con 5 semillas, la puerta lenta y los hallazgos para 51.4 | se queda | 2026-11-29 |
+| `docs/ml/domain_report_14_9.md` | referencia-viva | 14.9: la aritmética del informe de dominio verificable (N de M skills, respuestas/semanas, % a la primera) lista y probada; por qué la URL pública en sí (token + migración + endpoint) queda fuera de mi terreno, con un NECESITO a S1 | se queda | 2026-11-29 |
 | `docs/ui-snapshots/34.1/README.md` | histórico | capturas aprobadas de la serie 34.1, fechadas | se queda; no se reescribe | 2026-09-28 |
 | `docs/ui-snapshots/design-v2/README.md` | histórico | capturas del diseño v2, fechadas | se queda; no se reescribe | 2026-10-01 |
 | `docs/analisis-estrategico/00-auditoria-e2e.html` | histórico | análisis fechado de la sesión bf (2026-09-22); sus cifras no mandan: vigente en `ECONOMIA.md` y ADR-49 | se queda con aviso; ADR-61 §8 manda archivarlo (H.54) | 2026-09-22 |
@@ -251,10 +251,10 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `docs/legal/H29-DECISION-LOG.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-09-23 |
 | `docs/legal/h29-grecia-paddle-revenuecat-obligaciones.md` | legal | investigación vigente (21.1/21.2) de lo que exige operar bajo H.29 | se queda, DRAFT para H.20 | 2026-10-02 |
 | `docs/legal/h20-paquete-abogado.md` | legal | índice, preguntas abiertas y riesgos por gravedad para la revisión profesional (H.20) | se queda, DRAFT | 2026-10-02 |
-| `docs/legal/revision-terminos-privacidad-2026-10-04.md` | legal | 7 propuestas (Oleada 0.12/D.8) sobre contradicciones verificadas en Términos/Privacidad/Reembolsos publicados, con 2 opciones cada una | se queda, DRAFT, pendiente de NECESITO (dueño) | 2026-10-04 |
+| `docs/legal/revision-terminos-privacidad-2026-10-04.md` | legal | 7 propuestas (Oleada 0.12/D.8) sobre contradicciones verificadas en Términos/Privacidad/Reembolsos publicados, con 2 opciones cada una | se queda, DRAFT, pendiente de NECESITO (dueño) | 2026-11-29 |
 | `docs/legal/community-guidelines.es.md` | legal | texto mínimo de moderación para App Store 1.2/1.2.1 (ledger 19.11); no registrado en `scripts/check_legal_facts.py` EXPECTED_DOCS (fuera de mi terreno tocar ese script) | se queda, DRAFT sin publicar | 2026-10-02 |
 | `docs/legal/community-guidelines.en.md` | legal | par EN del anterior | se queda, DRAFT sin publicar | 2026-10-02 |
-| `docs/legal/README.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-09-26 |
+| `docs/legal/README.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-11-29 |
 | `docs/legal/ai-act-dsa-eaa.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-09-23 |
 | `docs/legal/ai-notice.en.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-09-23 |
 | `docs/legal/ai-notice.es.md` | legal | textos legales ES/EN | no se toca el texto; contradicciones abajo | 2026-09-23 |
@@ -312,15 +312,15 @@ Los siguientes documentos se habían quedado fuera de la tabla de inventario. Se
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
-| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | informe fechado de discrepancias, PRs y oleadas; no sustituye ledger ni ADR | se conserva como fotografía de auditoría; actualizar con cortes posteriores | 2026-11-28 |
+| `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` | histórico | informe fechado de discrepancias, PRs y oleadas; no sustituye ledger ni ADR | se conserva como fotografía de auditoría; actualizar con cortes posteriores | 2026-11-29 |
 | `docs/PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md` | histórico | auditoría estática de producto, competencia, seguridad, contenido, negocio y brechas legales al HEAD `a0c14e8`; no sustituye ledger ni revisión profesional | conservar como corte fechado; convertir brechas en filas y cerrar con evidencia | 2026-11-29 |
-| `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte 58a90c6b y anterior al master auditado | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-16 |
+| `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` | histórico | matriz BUILD-08 anclada al corte 58a90c6b y anterior al master auditado | conservar como snapshot; contrastar cada ADR con master antes de reutilizar estados | 2026-11-29 |
 | `docs/engineering/BUILD_BASELINE.md` | histórico | baseline BUILD-08 de ramas, pruebas y PRs del 2026-11-16 | conservar como snapshot; no usar como HEAD actual | 2026-11-16 |
 | `docs/engineering/BUILD_CANONICAL_SPECIFICATION.md` | histórico | especificación del ciclo BUILD-08; no sustituye el ledger ni el plan de serie 55 | conservar como referencia histórica, no normativa | 2026-11-16 |
-| `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` | histórico | índice de artefactos y entregables del ciclo BUILD-08 | conservar; verificar referencias antes de reutilizar | 2026-11-16 |
-| `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md` | histórico | aceptación BUILD-08 con recuentos de tests y estado de dominios del corte 2026-11-16 | conservar como informe histórico; no equivale a aceptación de master actual | 2026-11-16 |
-| `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog de BUILD-08 con estados y responsables propios de ese corte | conservar; no sustituye AUTONOMOUS_STATE.md | 2026-11-16 |
-| `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | inventario de PRs/ramas y autorización del ciclo BUILD-08 | conservar como snapshot; el estado vigente se consulta en GitHub y ledger | 2026-11-16 |
+| `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` | histórico | índice de artefactos y entregables del ciclo BUILD-08 | conservar; verificar referencias antes de reutilizar | 2026-11-29 |
+| `docs/engineering/FINAL_BUILD_ACCEPTANCE_REPORT.md` | histórico | aceptación BUILD-08 con recuentos de tests y estado de dominios del corte 2026-11-16 | conservar como informe histórico; no equivale a aceptación de master actual | 2026-11-29 |
+| `docs/engineering/MASTER_DEVELOPMENT_BACKLOG.md` | histórico | backlog de BUILD-08 con estados y responsables propios de ese corte | conservar; no sustituye AUTONOMOUS_STATE.md | 2026-11-29 |
+| `docs/engineering/PR_INTEGRATION_LEDGER.md` | histórico | inventario de PRs/ramas y autorización del ciclo BUILD-08 | conservar como snapshot; el estado vigente se consulta en GitHub y ledger | 2026-11-29 |
 | `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md` | histórico | informe del primer piloto de lecciones largas; evidencia del criterio de parada | conservar; no promover las lecciones fallidas al catálogo | 2026-11-06 |
 | `scripts/content_qa/piloto_lecciones_sonnet_v2/INFORME.md` | histórico | informe del segundo piloto de lecciones largas con Sonnet; 10 muestras, 7 con defectos graves y 4 bloqueos críticos | conservar como evidencia NO-GO; no promover al catálogo | 2026-11-06 |
 
