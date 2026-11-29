@@ -609,7 +609,7 @@ async def test_an_older_update_after_the_cancel_does_not_restore_the_plan(
     )
     replacement = _event(
         "subscription.created",
-        _sub(user.id, subscription_id="sub_02replacement"),
+        _sub(user.id, sub_id="sub_02replacement"),
         occurred_at=now - timedelta(minutes=5),
     )
     late_update = _event(
@@ -646,10 +646,10 @@ async def test_a_second_live_paddle_subscription_goes_to_manual_review(
 ) -> None:
     from app.models.payment_provider_event import BillingProviderEvent
 
-    first = _event("subscription.created", _sub(user.id, subscription_id="sub_01current"))
+    first = _event("subscription.created", _sub(user.id, sub_id="sub_01current"))
     second = _event(
         "subscription.created",
-        _sub(user.id, subscription_id="sub_02replacement"),
+        _sub(user.id, sub_id="sub_02replacement"),
         event_id="evt_second_live_paddle",
     )
     assert (await _post(client, first)).status_code == 200
@@ -705,18 +705,18 @@ async def test_full_refund_for_old_paddle_subscription_cannot_revoke_new_plan(
         return True
 
     monkeypatch.setattr(paddle_billing, "cancel_subscription", cancel)
-    assert (await _post(client, _event("subscription.created", _sub(user.id, subscription_id="sub_01old")))).status_code == 200
+    assert (await _post(client, _event("subscription.created", _sub(user.id, sub_id="sub_01old")))).status_code == 200
 
     now = datetime.now(UTC)
     # A legitimate handover: old subscription ended before the new subscription became current.
     ended = _event(
         "subscription.canceled",
-        _sub(user.id, subscription_id="sub_01old", status="canceled", canceled_at=(now-timedelta(minutes=2)).isoformat()),
+        _sub(user.id, sub_id="sub_01old", status="canceled", canceled_at=(now-timedelta(minutes=2)).isoformat()),
         occurred_at=now-timedelta(minutes=2),
     )
     replacement = _event(
         "subscription.created",
-        _sub(user.id, subscription_id="sub_02new"),
+        _sub(user.id, sub_id="sub_02new"),
         occurred_at=now-timedelta(minutes=1),
     )
     assert (await _post(client, ended)).status_code == 200
@@ -740,8 +740,6 @@ async def test_paddle_subscription_event_requires_entity_id(client) -> None:
     import json
     payload = json.loads(body)
     payload["data"].pop("id", None)
-    from datetime import UTC as _UTC
-    stamp = str(int(datetime.now(_UTC).timestamp()))
     raw = json.dumps(payload, separators=(",", ":")).encode()
     signature = _sign(raw)
     response = await client.post(WEBHOOK, content=raw, headers={"Paddle-Signature": signature})
