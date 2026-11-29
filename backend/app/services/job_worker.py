@@ -327,8 +327,10 @@ async def recover_expired_job_leases(
         .where(
             Job.status == "running",
             Job.claim_token.is_not(None),
-            Job.lease_expires_at.is_not(None),
-            Job.lease_expires_at <= cutoff,
+            or_(
+                Job.lease_expires_at.is_(None),
+                Job.lease_expires_at <= cutoff,
+            ),
         )
         .values(
             status="failed",
@@ -345,7 +347,7 @@ async def recover_expired_job_leases(
     await db.commit()
     if recovered:
         logger.warning(
-            "Marked %d expired job lease(s) failed for manual side-effect reconciliation",
+            "Marked %d expired or invalid job lease(s) failed for manual side-effect reconciliation",
             recovered,
         )
     return recovered
@@ -411,7 +413,7 @@ async def _persist_terminal_job_state(
         # the reaper has not run yet. The unknown-outcome path may still fail
         # the row while the same UUID remains authoritative.
         ownership_conditions.append(
-            or_(Job.lease_expires_at.is_(None), Job.lease_expires_at > completed_at)
+            Job.lease_expires_at > completed_at
         )
     update_result = await db.execute(
         update(Job)
