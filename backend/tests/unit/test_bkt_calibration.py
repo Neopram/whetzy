@@ -130,6 +130,12 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
                     },
                     "p_known_before": p_known_before,
                     "p_known_after_policy_bound": state.p_known,
+                    "parameter_metadata": {
+                        "parameter_version": "bkt-content-prior-v1",
+                        "source": "prior",
+                        "status": "derived",
+                        "provenance_sha256": "b" * 64,
+                    },
                     "p_guess_override": 0.25,
                     "attempts_before": attempts_before,
                     "attempts_after": state.attempts,
