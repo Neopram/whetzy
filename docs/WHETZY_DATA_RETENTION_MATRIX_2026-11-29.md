@@ -86,3 +86,8 @@ La tabla `billing_provider_events` es un ledger operacional mínimo de Stripe/Re
 ### Actualización 2026-11-29 — exportación del ledger y conflictos de rails
 
 billing_provider_events se clasifica como dato exportable bajo tables.billing_provider_events; la exportación incluye proveedor, ID/event_type, referencia de suscripción/transacción, timestamp y estado, pero omite la FK interna user_id. La purga elimina filas asociadas al usuario. Cuando el evento puede implicar un cargo en un rail distinto del vigente, queda marcado manual_review y aparece en una bandeja Owner protegida por 2FA; la acción reviewed queda en admin_action_log, pero solo significa inspección humana. No hay alerta duradera, SLA ni reconciliación externa verificada (DEBT-PAY-04). El registro no es contabilidad de pagos ni evidencia de que se haya resuelto el cargo.
+
+
+### Nota H.29 — estado de rails (2026-11-29)
+
+Stripe está deshabilitado por defecto mediante STRIPE_LEGACY_BILLING_ENABLED=false. La presencia de secretos no activa checkout ni webhook; ambas rutas responden 410 salvo reautorización explícita del titular. El rail web vigente es Paddle (MoR); RevenueCat continúa inactivo hasta la publicación de apps.

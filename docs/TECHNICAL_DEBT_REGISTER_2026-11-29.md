@@ -274,7 +274,7 @@ Fuentes técnicas de referencia:
 
 - Nueva tabla `billing_provider_events`, con restricción única `(provider, event_id)`; índice para consultar el último evento por proveedor/cuenta y `occurred_at`.
 - Solo guarda `provider`, `event_id`, `event_type`, `user_id`, `entity_id`, `occurred_at`, `status` y `processed_at`. **No guarda el payload completo, correos, direcciones, datos de tarjeta ni tokens**.
-- Stripe y RevenueCat validan identidad y timestamp antes de aplicar. El bloqueo de la fila `users` serializa los eventos de una cuenta; la comprobación de unicidad impide reaplicar entregas duplicadas.
+- Stripe y RevenueCat validan identidad y timestamp antes de aplicar cuando sus rails están habilitados. Stripe legacy está deshabilitado por defecto por H.29 (`STRIPE_LEGACY_BILLING_ENABLED=false`); la ruta solo opera tras reautorización explícita. RevenueCat permanece inactivo hasta que existan compras en las apps. El bloqueo de `users` serializa eventos y la unicidad impide reaplicar entregas duplicadas.
 - Eventos temporalmente antiguos se registran como `ignored_stale`; avisos de una suscripción/transacción reemplazada como `ignored_old_entity`; conflictos con un rail distinto vigente o con el catálogo como `ignored_policy`.
 - RevenueCat resuelve UUID de `app_user_id`, `original_app_user_id` y `aliases`; solo una compra nueva o un cambio explícito de producto pueden establecer una entidad distinta. Renovación/expiración/cancelación de una transacción anterior no revoca la actual.
 - Stripe solo concede nivel a un `price_id` configurado. No reemplaza una suscripción Paddle/RevenueCat vigente y un `subscription.deleted` de un ID antiguo no cancela la suscripción actual.
@@ -305,3 +305,18 @@ El ledger de eventos de Stripe/RevenueCat conserva ahora `status=manual_review` 
 - Crear alertas con deduplicación, escalado y SLA antes de considerarlo operativamente atendido.
 
 **Estado:** PARTIALLY_IMPLEMENTED / OPEN. No se han ejecutado reembolsos, cancelaciones ni operaciones externas.
+
+ 
+## 47. H.29 — rail Stripe legado desactivado por defecto
+
+El código heredado de Stripe aún existe para compatibilidad y pruebas, pero la decisión vigente del titular es Web = Paddle (Merchant of Record) y compras en tiendas = Apple/Google; RevenueCat tiene código pero no está habilitado hasta publicar las apps. Stripe está descartado.
+
+Cambios:
+- Nuevo ajuste `STRIPE_LEGACY_BILLING_ENABLED: bool = False`.
+- `POST /billing/checkout` y `POST /billing/webhook` devuelven 410 `stripe_legacy_billing_disabled` cuando el ajuste está en false. Las claves Stripe presentes en el entorno no activan por sí solas el rail.
+- Los tests heredados habilitan explícitamente el ajuste dentro de sus fixtures; la prueba del contrato verifica que el rail cerrado rechaza checkout y webhook.
+- La divulgación CCPA ya identifica Paddle como Merchant of Record para pago web y no menciona Stripe. La política publicada ES/EN mantiene Paddle como proveedor web, no RevenueCat todavía. README legal explica el estado del código heredado.
+
+**Condición para reactivar:** decisión expresa del titular; actualización de privacy/terms/refund y subprocesadores; revisión de contratos y transferencias; credenciales segregadas de sandbox/live; pruebas de webhook/idempotencia y autorización financiera. No reactivar solo por configurar secretos.
+
+**Estado:** IMPLEMENTED_UNVERIFIED. Tests no ejecutados; no se hizo request a Stripe ni se usaron claves reales. El default false queda explícito en Settings.
