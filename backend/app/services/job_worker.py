@@ -12,7 +12,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 from typing import Any
 
-from sqlalchemy import Select, select, update
+from sqlalchemy import Select, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.job import Job
@@ -23,6 +23,7 @@ logger = logging.getLogger("whetzy")
 # reaper marks the outcome unknown; it never requeues a possibly side-effecting job.
 JOB_LEASE_SECONDS = 120
 JOB_HEARTBEAT_SECONDS = 30
+JOB_HEARTBEAT_TIMEOUT_SECONDS = 15
 
 
 def _utcnow_naive() -> datetime:
@@ -249,7 +250,8 @@ async def _job_lease_heartbeat_loop(
     """Renew a job lease on an independent DB session while its handler runs."""
     while True:
         await asyncio.sleep(JOB_HEARTBEAT_SECONDS)
-        await renew_job_lease(db_factory, job_id, claim_token)
+        async with asyncio.timeout(JOB_HEARTBEAT_TIMEOUT_SECONDS):
+            await renew_job_lease(db_factory, job_id, claim_token)
 
 
 async def _execute_job_with_lease(
@@ -317,7 +319,7 @@ async def recover_expired_job_leases(
         )
         .execution_options(synchronize_session=False)
     )
-    recovered = int(result.rowcount or 0)
+    recovered = max(0, int(result.rowcount or 0))
     await db.commit()
     if recovered:
         logger.warning(
@@ -339,13 +341,21 @@ async def _persist_terminal_job_state(
 ) -> bool:
     """Persist a terminal state only while this worker still owns the claim."""
     completed_at = datetime.utcnow()
+    ownership_conditions = [
+        Job.id == job_id,
+        Job.status == "running",
+        Job.claim_token == claim_token,
+    ]
+    if status == "done":
+        # A handler that outlives its lease cannot claim success merely because
+        # the reaper has not run yet. The unknown-outcome path may still fail
+        # the row while the same UUID remains authoritative.
+        ownership_conditions.append(
+            or_(Job.lease_expires_at.is_(None), Job.lease_expires_at > completed_at)
+        )
     update_result = await db.execute(
         update(Job)
-        .where(
-            Job.id == job_id,
-            Job.status == "running",
-            Job.claim_token == claim_token,
-        )
+        .where(*ownership_conditions)
         .values(
             status=status,
             result=result,
@@ -505,6 +515,15 @@ async def process_pending_jobs(
                 )
                 if job.status == "done":
                     logger.info("Job %d completed: %s", job_id, job.job_type)
+                else:
+                    await _record_unknown_job_outcome(
+                        db,
+                        job,
+                        job_id,
+                        claim_token,
+                        reason_code="job_terminal_lease_expired_outcome_unknown",
+                        detail="terminal success was rejected after lease expiry",
+                    )
             except asyncio.CancelledError:
                 try:
                     await asyncio.shield(
