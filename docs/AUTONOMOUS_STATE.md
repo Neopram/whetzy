@@ -640,3 +640,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 
 - Último CI consultado: run `46253263996` en HEAD `c546afde`; 4/4 jobs `runner_id=0`, `steps=[]`. No ejecutó suites. Migraciones nuevas de test-out y provenance BKT sin ejecutar.
+
+
+- 2026-11-29 · CAT: snapshot de entrega conserva pool elegible, parámetros IRT, banda/módulo, política, scores Fisher y semilla SHA-256 reproducible para pasos estratificados. verify_cat_selection() verifica selección y RNG; no prueba exhaustividad de la consulta viva. Exportación mock_exam_attempts y purga de ledger test-out cubiertas por fixtures; suites aún no ejecutadas.
