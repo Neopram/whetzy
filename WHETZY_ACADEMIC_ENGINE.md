@@ -231,7 +231,7 @@ En la rama de transformación, `BKTModel.predict_correct` acepta ahora un `p_gue
 The next implementation step is deliberately gated by three persistence findings:
 
 1. **The served item is not currently snapshotted.** StudySession stores only current_question_id and current_selection. start_session() and placement start return a QuestionPublic built from the live Question row. submit_answer() then reloads that mutable row and uses its current grader, skill mapping, expected time, and item Elo values. A later content edit between delivery and submission can therefore change the meaning of the pending question.
-2. **Response history is coupled to the live content row.** Response.question_id is non-null and has ON DELETE CASCADE in the ORM model. An immutable JSON snapshot on Response alone would not preserve evidence if a Question row were physically deleted: the FK cascade can delete the Response too. Content retirement is safer than physical deletion, but the persistence contract must not rely on that convention without enforcing it.
+2. **Response history is coupled to the live content row.** Response.question_id is non-null. The session-delivery migration changes its FK from ON DELETE CASCADE to ON DELETE RESTRICT: a physical Question deletion now fails while a Response exists. The loader's logical retirement remains the supported content-removal path; account purge explicitly deletes Responses before sessions.
 3. **Alembic graph verification is incomplete.** The observed recent chain is 20261128_shared_controls → 20261128_glossary_skill_id → 20261129_cert_price_numeric → 20261129_credit_ledger_lot_idx → 20261129_cert_purchase_revoked. The complete graph across all 84 files and the deployed database's alembic_version remain unverified; do not claim a single repository/deployed head until checked.
 
 ### Required design before schema changes
@@ -291,3 +291,28 @@ The generic mapped-column export includes the new field through the existing moc
 Added integration tests that mutate a question's answer key and taxonomy after delivery, then assert that the original score and original skill/domain attribution are retained for track finals and certification mocks. A test-out regression asserts that mastery evidence still lands on the original delivered skill after reassignment. Export and account-purge regressions cover snapshot privacy lifecycle. Tests have been committed but not executed: the current Actions blocker has produced jobs with no runner and zero steps. No test pass is claimed.
 
 C0 is partially implemented, not closed. Remaining work: schema migration upgrade/downgrade validation, full migration-head/deployed-state verification, and the separate Quiz/Placement snapshot and exact idempotent replay work. Physical Question deletion and the Response FK policy remain a distinct unresolved persistence risk.
+
+
+## C0 — Quiz and Placement delivery/event snapshots (2026-11-30)
+
+### Quiz
+
+- StudySession.current_question_snapshot captures the exact pending item when quiz start selects it and every time the next question is selected.
+- submit_answer() validates the pending snapshot version and ID, grades against its frozen correct index / accepted output / interactive target, and feeds the captured skill and model parameters to BKT/Elo/FSRS. The live Question row is only checked for existence and for a safe conditional Elo write; an editorially changed row is not overwritten by stale Elo.
+- Response.question_snapshot stores the exact delivery event and question_version now comes from the delivered snapshot, not the current Question row.
+- Response.result_snapshot stores the complete QuizAnswerResponse. An event_id retry returns this exact payload after checking session ownership; legacy responses without it fail closed with 409 rather than rebuilding an answer from mutable content.
+- An already-open legacy quiz session with no pending snapshot fails closed with 409 and must be restarted. No submit-time snapshot is fabricated.
+
+### Placement
+
+- The same versioned item snapshot is stored on StudySession for the pending CAT item and copied onto Response when answered.
+- Placement grading uses the delivered correct key. CAT state reconstruction replaces live historical item parameters with each response's frozen IRT difficulty, discrimination, guessing and skill ID. The served band/module identity is captured so selection accounting and module recommendations do not follow later editorial reassignment.
+- Test-out/placement seed and strong-module lookup now use captured module/skill identity. Completed legacy results are labeled legacy_unverifiable and evidence_eligible=false; legacy open placement sessions cannot answer without a delivery snapshot.
+
+### Response history retention
+
+Migration 20261130_session_delivery_snapshots adds StudySession.current_question_snapshot, Response.question_snapshot and Response.result_snapshot, and changes the Response→Question FK to RESTRICT. This protects the event log against content deletion cascades. The loader already retires tracks rather than deleting them. Account purge still removes Response rows before StudySession rows, and export includes all new mapped columns.
+
+Regression coverage now includes quiz grading after key/skill mutation, exact full-payload event_id replay, legacy session fail-closed, CAT grading/replay after key/skill mutation, physical question-delete rejection with response history, and export/purge of quiz/placement snapshots. These tests are committed but not executed because Actions jobs still have no runner/steps.
+
+C0 remains partially implemented. Remaining work includes migration upgrade/downgrade validation, complete migration graph/deployed alembic_version verification, exact replay tests for placement concurrency/retries, and end-to-end execution of the full suite. Legacy completed placement result reconstruction is still marked unverifiable rather than treated as calibration-grade evidence.
