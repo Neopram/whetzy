@@ -227,3 +227,40 @@ FINAL_EXECUTION_PROTOCOL.md, PRODUCT_INVARIANTS.md, UX_ACCEPTANCE_GATES.md, TECH
 
 ### Próximo gate
 Owner: resolver Actions Settings/Billing o autorizar runner aislado. Agente: ejecutar suites y migraciones en SHA exacto con logs/totales. Después: revisar server-side timeouts, payment sandbox, E2E, lease recovery, WCAG manual, SLO performance, backups/restore. No merge, deploy, migración productiva o pago desde esta PR.
+
+
+## Identidad de claim persistida — UUID y transición terminal condicional
+
+La revisión de concurrencia llevó la protección un paso más allá: un timestamp, aunque tenga precisión de microsegundos, no es un identificador de propiedad infalible. La rama incorpora ahora:
+
+- `jobs.claim_token`: UUID nullable por compatibilidad hacia atrás.
+- Cada reclamación genera un UUID nuevo por job y lo persiste junto a `status=running` y `started_at`.
+- La liberación de claims no iniciados usa `id + status=running + claim_token`; si un worker sucesor ya reclamó la fila, su UUID distinto no coincide y no se modifica.
+- Las transiciones a `done` o `failed` también exigen el mismo UUID y limpian el token al confirmar el estado terminal.
+- Si un handler lanza una excepción después de comenzar, el resultado se registra como `job_execution_outcome_unknown`; no se etiqueta como fallo seguro ni se reintenta automáticamente.
+- Si el COMMIT de `done` pierde su ACK, la recuperación intenta escribir outcome desconocido solo si la fila sigue `running` con el mismo token. Si el primer commit sí persistió `done`, el UPDATE condicional no coincide y conserva ese estado.
+- Los tipos desconocidos/deshabilitados siguen siendo fallos deterministas porque se rechazan antes de invocar cualquier handler.
+
+### Migración aditiva
+
+Nueva revisión: `20261130_job_claim_token`, después de `20261130_admin_action_log_context`. Añade `jobs.claim_token UUID NULL`. El downgrade se niega a quitar la columna mientras exista cualquier token no nulo; no destruye propiedad de un claim activo.
+
+Se actualizaron:
+- `backend/app/models/job.py`
+- `backend/app/services/job_worker.py`
+- `backend/tests/test_background.py`
+- `backend/tests/test_alembic_revision_graph.py`
+- `backend/tests/test_job_claim_token_migration.py`
+
+Regresiones escritas:
+- liberación de claim no iniciado;
+- claim sucesor con UUID distinto no puede ser liberado por el worker anterior;
+- cancelación durante handler queda outcome-unknown;
+- excepción del handler tras un posible side effect no es retryable;
+- ACK perdido después de commit `done` no permite sobrescribir el estado;
+- commit no persistido deja el job en estado manual-reconciliation;
+- downgrade de migración se bloquea cuando hay tokens.
+
+**Estado:** implementación y pruebas escritas; no ejecutadas. No se ha aplicado Alembic a SQLite/PostgreSQL. La cabeza fuente de la rama pasa a `20261130_job_claim_token`; el head desplegado permanece desconocido/no verificado.
+
+**Límites restantes:** no existe lease con expiración/heartbeat, owner process metadata, retry/backoff persistente ni dead-letter formal. Las filas legacy `running` con `claim_token=NULL` no se recuperan automáticamente; requieren triage. El UUID es fencing de ownership por fila, no un mecanismo de idempotencia del proveedor externo.
