@@ -713,3 +713,58 @@ La corrección de §33 hace que placement guarde la versión de contenido que co
 - El snapshot de parámetros efectivos por respuesta/sesión sigue siendo necesario: un contador de revisión no sustituye los valores históricos `a/b/c`, `p_g/p_s`, `expected_time_ms`, grader ni versiones del algoritmo.
 
 No se modificó el loader ni el esquema en esta pasada porque el cambio puede provocar una subida masiva de versiones en el próximo arranque y afecta al contrato del Content Studio. C0 permanece abierto.
+
+## 36. C0 — contrato propuesto de revisiones inmutables de pregunta (2026-11-29)
+
+Este apartado fija el contrato de diseño para cerrar §35. No implementa todavía tablas ni migraciones: antes se necesita validar compatibilidad de sesiones activas, Content Studio, exportación RGPD, purga, analítica y despliegues con el ledger de evidencia.
+
+### 36.1 Cuatro dimensiones independientes
+
+Una única versión entera no debe representar cuatro clases de cambio distintas:
+
+| Dimensión | Incluye | No incluye |
+|---|---|---|
+| Contenido de presentación | enunciados ES/EN, opciones, código visible, explicaciones, fuentes mostradas | clave efectiva de corrección, parámetros IRT |
+| Grader / corrección | clave, respuestas aceptadas, normalización, checker interactivo y versión del evaluador | dificultad, pool |
+| Parámetros de modelo | skill destino, dificultad editorial de origen, discriminación, guessing, expected time y versión de parámetros | Elo aprendido en vivo |
+| Elegibilidad / entrega | activa/inactiva, pool práctica/simulacro y reglas de exposición | cambios en mastery del alumno |
+
+elo_rating, elo_updates, estados BKT del alumno y estado FSRS son estado aprendido mutable, no parámetros editoriales de la pregunta. No deben sobrescribirse al cargar contenido ni confundirse con una revisión de autoría.
+
+### 36.2 Fuente inmutable y huellas
+
+Contrato recomendado: una revisión inmutable por pregunta con identificador estable, question_id, secuencia, created_at, source_revision (commit/content source), y snapshots JSON canónicos separados por dimensión. Cada dimensión lleva SHA-256 calculado sobre JSON canónico UTF-8 (claves ordenadas, separadores estables y sin valores no deterministas). Un cambio en una dimensión crea una nueva revisión; las dimensiones no modificadas pueden conservar el mismo hash. No actualizar una revisión histórica en sitio.
+
+La respuesta debe apuntar a la revisión exacta servida, no consultar la fila mutable de questions al reconstruir historia. Response.question_version se conserva durante transición como compatibilidad de API/analítica, pero deja de ser la única prueba de procedencia. La sesión debe guardar la revisión servida antes de que el cliente pueda responder; no basta con leer la versión actual al hacer submit.
+
+### 36.3 Snapshot de decisión y ledger de evidencia
+
+Separar tres hechos:
+
+1. **Decisión de entrega:** qué pregunta/revisión se mostró, bajo qué pool, selector, CAT/configuración y modelo/prior.
+2. **Observación:** respuesta del alumno, resultado de grader, tiempo reportado con su procedencia, asistencia utilizada, evento declared_unknown y momento efectivo.
+3. **Transición:** qué motores consumieron esa observación, qué parámetros/configuración usaron y estados anteriores/posteriores.
+
+No asumir que una respuesta actualiza siempre todos los motores. Registrar por motor si se aplicó, se omitió o se rechazó, con razón estable. Para replay deben poder identificarse grader, BKT params y override efectivo p_guess, Elo item/user ratings y K, FSRS grade efectivo/weights/desired retention, CAT IRT a/b/c + prior/grid, y versiones de código/configuración. Si una pieza no se puede reconstruir, marcar la evidencia como legacy_unverifiable o partial; no rellenarla con valores actuales ni defaults y llamarla replay exacto.
+
+### 36.4 Migración segura y compatibilidad
+
+- Fase A — contrato y clasificadores puros: funciones compartidas por loader, PATCH y Content Studio que produzcan los cuatro snapshots/hashes sin escribir en DB. Tests de equivalencia e idempotencia.
+- Fase B — lectura sombra: comparar hashes calculados con contenido vigente; reportar cuántas preguntas cambian en cada dimensión. No incrementar versiones ni alterar preguntas durante el arranque.
+- Fase C — backfill explícitamente histórico: crear una revisión inicial por fila actual, marcada como legacy_snapshot con fecha de captura y sin afirmar que representa la pregunta que vio cada respuesta antigua. Respuestas antiguas sin procedencia quedan legacy_unverifiable.
+- Fase D — escritura transaccional: al servir una pregunta, fijar revisión en la sesión; al responder, enlazar respuesta y snapshots efectivos en una transacción. Mantener question_version mientras consumidores antiguos dependan de ella.
+- Fase E — promoción: cambiar Content Studio para mostrar el impacto por dimensión; activar enforcement solo después de comprobar sesiones activas, exámenes, placement, duelos, exportación y purga.
+- Reversión: detener nuevas escrituras de revisiones sin borrar ledger ni reescribir respuestas históricas. Migraciones aditivas; no reinterpretar filas antiguas.
+
+### 36.5 Puertas de aceptación antes de implementar
+
+1. Un cambio de explicación no cambia grader, parámetros ni elegibilidad.
+2. Un cambio de clave/checker incrementa grader y no reescribe respuestas anteriores.
+3. Un cambio de expected_time_ms, discrimination, guessing o skill destination cambia solo la dimensión de modelo pertinente.
+4. Un cambio de pool/active cambia elegibilidad y no reescribe el historial de entrega.
+5. Elo aprendido nunca se resiembra por un cambio editorial; un cambio de skill destination requiere una política explícita para el estado acumulado y las respuestas anteriores.
+6. Dos arranques con la misma fuente generan hashes idénticos y ninguna escritura adicional.
+7. Una sesión activa responde contra la revisión que recibió, incluso si el contenido cambia entre entrega y submit.
+8. Exportar y purgar una cuenta trata las nuevas referencias conforme a la matriz de retención; ninguna clave externa queda huérfana ni se borran registros compartidos sin política aprobada.
+
+**Estado:** contrato de diseño propuesto, no implementado. La corrección del prior BKT de esta oleada es independiente y ya filtra a preguntas activas de práctica. C0 sigue abierto hasta completar la implementación por fases y ejecutar pruebas reales.
