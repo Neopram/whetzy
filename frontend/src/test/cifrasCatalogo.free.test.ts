@@ -56,7 +56,8 @@ describe('public and purchase screens do not publish catalog counters', () => {
 
 describe('catalog views respect nullable server figures', () => {
   it('Tracks and Marketplace do not assume total_questions is always a number', () => {
-    expect(read('pages/TracksScreen.tsx')).toMatch(/total_questions === null/);
+    expect(read('pages/TracksScreen.tsx')).toMatch(/catalogMetaVisible\(tr\)/);
+    expect(read('pages/MarketplaceScreen.tsx')).toMatch(/catalogMetaVisible\(tr\)/);
     expect(read('pages/MarketplaceScreen.tsx')).toMatch(/catalogFiguresVisible/);
     expect(read('pages/MarketplaceScreen.tsx')).toMatch(/total_questions !== null/);
   });
