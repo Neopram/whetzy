@@ -20,6 +20,7 @@ describe('checkHealth (0.16)', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -49,3 +50,25 @@ describe('checkHealth (0.16)', () => {
     expect(result.db).toBe('unknown');
   });
 });
+
+
+  it('un health check que no responde se acota a cinco segundos', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    fetchMock.mockImplementation((_url: string, init: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    );
+
+    const pending = checkHealth();
+    await vi.advanceTimersByTimeAsync(5_000);
+    const result = await pending;
+
+    expect(signal?.aborted).toBe(true);
+    expect(result.overall).toBe('down');
+    expect(result.api).toBe('down');
+    expect(result.db).toBe('unknown');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
