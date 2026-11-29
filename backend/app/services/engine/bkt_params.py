@@ -199,6 +199,10 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             and user_count == row.calibration_user_count
             and row.calibrated_at is not None
             and _same_timestamp(provenance.get("calibrated_at"), row.calibrated_at)
+            and _is_finite_parameter(fitted.get("p_l0"))
+            and 0.02 < float(fitted["p_l0"]) < 0.60
+            and _is_finite_parameter(fitted.get("p_t"))
+            and 0.01 < float(fitted["p_t"]) < 0.50
             and isinstance(digest, str)
             and len(digest) == 64
             and all(char in "0123456789abcdef" for char in digest)
