@@ -463,6 +463,7 @@ async def collect_populations(
             Question.pool == "practica",
         )
         .order_by(Question.skill_id, Question.id)
+        .with_for_update()
     )
     if skill_id is not None:
         statement = statement.where(Question.skill_id == skill_id)
@@ -565,21 +566,42 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
 
 async def refresh_all_skill_params(db: AsyncSession) -> int:
     """Refresh all active-practice skill priors without overwriting calibration."""
-    populations = await collect_populations(db)
-    if not populations:
+    # Discover the parent lock set first, then acquire locks in deterministic
+    # order before reading item populations or parameter rows. Two concurrent
+    # refresh operations for the same skill can no longer overwrite one another
+    # with a population snapshot collected before the other transaction commits.
+    candidate_skill_ids = (
+        await db.execute(
+            select(Question.skill_id)
+            .where(
+                Question.is_active.is_(True),
+                Question.pool == "practica",
+            )
+            .distinct()
+            .order_by(Question.skill_id)
+        )
+    ).scalars().all()
+    if not candidate_skill_ids:
         return 0
-    skill_ids = sorted(populations)
-    # Lock parents in a stable order before inspecting/inserting parameter rows.
+    candidate_skill_ids = sorted(set(candidate_skill_ids))
     locked_skill_ids = (
         await db.execute(
             select(Skill.id)
-            .where(Skill.id.in_(skill_ids))
+            .where(Skill.id.in_(candidate_skill_ids))
             .order_by(Skill.id)
             .with_for_update()
         )
     ).scalars().all()
-    if set(locked_skill_ids) != set(skill_ids):
+    if set(locked_skill_ids) != set(candidate_skill_ids):
         raise ValueError("active practice content references a missing skill")
+
+    # Read the actual items only after locking all parent skills. collect_populations
+    # also locks the selected question rows, freezing their fields during this
+    # transaction's derivation and persistence.
+    populations = await collect_populations(db)
+    skill_ids = sorted(populations)
+    if set(skill_ids) != set(candidate_skill_ids):
+        raise ValueError("active practice skill set changed during refresh; retry")
     existing = {
         row.skill_id: row
         for row in (
