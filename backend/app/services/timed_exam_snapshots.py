@@ -33,6 +33,11 @@ async def build_attempt_snapshot(
         await db.scalars(select(Skill).where(Skill.id.in_(skill_ids)))
     ).all()
     skill_by_id = {s.id: s for s in skills}
+    module_ids = sorted({s.module_id for s in skills})
+    modules = (
+        await db.scalars(select(Module).where(Module.id.in_(module_ids)))
+    ).all() if module_ids else []
+    module_by_id = {m.id: m for m in modules}
     # Freeze every domain in the track, including domains that received
     # zero questions in this particular draw; the report must preserve the
     # published blueprint's full denominator/coverage view.
@@ -63,7 +68,7 @@ async def build_attempt_snapshot(
             "evidence": {
                 "skill_id": q.skill_id,
                 "module_id": skill.module_id if skill else None,
-                "module_order": (await db.get(Module, skill.module_id)).order if skill else None,
+                "module_order": module_by_id[skill.module_id].order if skill and skill.module_id in module_by_id else None,
                 "track_id": track_id,
                 "domain_id": skill.domain_id if skill else None,
                 "expected_time_ms": q.expected_time_ms,
