@@ -108,6 +108,3 @@ class SkillBKTParams(Base):
 
 
 __all__ = ["SkillBKTParams"]
-
-
-The `source="calibrated"` marker alone is not evidence that a calibration run occurred. `load_registry()` warns on rows without `bkt-calibrated-v1`, provenance, sample size, distinct-user count, and timestamp. The actual fitting/promotion pipeline remains unimplemented; offline prediction evaluation does not fit parameters.
