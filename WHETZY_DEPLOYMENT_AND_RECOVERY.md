@@ -138,3 +138,12 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 ## D12 — resiliencia de nuevas capacidades
 
 El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` establece D12 como dominio transversal. Los servicios actuales siguen siendo el baseline; una nueva capacidad no justifica por sí sola una cola, base de datos o proveedor. Exigir ADR, coste, backup/restore probado, RPO/RTO, monitorización, degradación segura y rollback. Este documento sigue siendo un snapshot del entorno observado en 2026-11-02, no un estado de despliegue actual.
+
+
+## Gate de operación y recuperación — 2026-11-29
+
+La orden evolutiva y los criterios por dimensión están en docs/FINAL_EXECUTION_PROTOCOL.md; la deuda priorizada, en docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md. Este documento contiene snapshots de infraestructura anteriores: no tratar una URL, variable, health o alerta histórica como estado actual sin comprobarlo en el entorno autorizado.
+
+El nuevo timeout de frontend (30/45/60 s) limita la espera del cliente, pero no demuestra cancelación o timeout en DB, proveedor, worker ni tarea. Una mutación con resultado incierto requiere reconciliación e idempotencia; no repetir automáticamente.
+
+El release continúa bloqueado hasta CI con runner/steps reales, migraciones validadas en DB desechable, sandbox payments, E2E, security review, backup/restore, rollback, staging smoke, observabilidad y aprobación del Owner. No ejecutar operaciones productivas desde esta PR.
