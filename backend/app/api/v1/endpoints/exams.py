@@ -125,9 +125,9 @@ async def submit_mock_exam(
             certificate_public = await _certificate_public(db, certificate) if certificate else None
 
     if engine_transitions:
-        # The exam attempt has no Response rows. Keep the exact engine events
-        # in its immutable submitted report, keyed to the frozen question.
-        report["engine_transitions"] = engine_transitions
+        # The exam attempt has no Response rows. Keep exact engine events in a
+        # private ledger column, never in the learner-facing score report.
+        attempt.engine_transition_ledger = engine_transitions
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)
     attempt.status = "expired" if expired else "submitted"
