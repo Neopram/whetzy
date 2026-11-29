@@ -443,6 +443,7 @@ async def collect_populations(
     db: AsyncSession,
     *,
     skill_id: str | None = None,
+    lock_rows: bool = False,
 ) -> dict[str, SkillPopulation]:
     """Collect deterministic priors from active practice questions only.
 
@@ -467,6 +468,8 @@ async def collect_populations(
     )
     if skill_id is not None:
         statement = statement.where(Question.skill_id == skill_id)
+    if lock_rows:
+        statement = statement.with_for_update()
     rows = (await db.execute(statement)).all()
     populations: dict[str, SkillPopulation] = {}
     for question_id, item_skill_id, question_type, options, discrimination in rows:
@@ -538,7 +541,7 @@ async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
     if skill is None:
         return SkillParams()
 
-    populations = await collect_populations(db, skill_id=skill_id)
+    populations = await collect_populations(db, skill_id=skill_id, lock_rows=True)
     population = populations.get(skill_id)
     row = (
         await db.execute(
@@ -598,7 +601,7 @@ async def refresh_all_skill_params(db: AsyncSession) -> int:
     # Read the actual items only after locking all parent skills. collect_populations
     # also locks the selected question rows, freezing their fields during this
     # transaction's derivation and persistence.
-    populations = await collect_populations(db)
+    populations = await collect_populations(db, lock_rows=True)
     skill_ids = sorted(populations)
     if set(skill_ids) != set(candidate_skill_ids):
         raise ValueError("active practice skill set changed during refresh; retry")
