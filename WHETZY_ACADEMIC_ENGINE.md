@@ -393,3 +393,9 @@ Latest CAT code CI evidence: run 46253953205 on SHA f5c716f. All four jobs ended
 - BKT registry now carries parameter version/source/status/provenance digest; every new engine transition snapshot freezes that metadata alongside the numeric parameters.
 - Important limitation: Response currently does not fully snapshot tutor/hint/solution assistance. The pipeline uses only source=practice and contiguous snapshots, but this is not proof that answers were unassisted. Do not promote production parameters until the assistance-eligibility contract is instrumented and independently reviewed.
 - Synthetic unit tests cover forward likelihood, user-level split, recovery of known parameters, holdout improvement and insufficient-data rejection. Tests are written, not executed; Actions still has no assigned runners.
+
+
+
+### Calibration eligibility hard gate — 2026-11-29
+
+A practice transition is calibration-eligible only when the server explicitly records all three assistance facts as false: `hints_used`, `tutor_used`, and `solution_seen`. Missing assistance context is recorded as `not_captured` and is ineligible. The current standard answer path does not yet supply those facts, so existing and newly captured default-path events are excluded from calibration until the assistance instrumentation is connected. The CLI's `--promote` cannot turn unverified/assisted events into eligible samples. This is intentional fail-closed behavior, not a calibration success claim.
