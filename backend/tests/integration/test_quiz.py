@@ -1392,6 +1392,20 @@ async def test_quiz_grades_from_delivered_snapshot_after_key_and_skill_edit(
     assert event.question_snapshot["evidence"]["skill_id"] == original_skill
     assert event.question_snapshot["grader"]["correct_index"] == original_key
     assert event.result_snapshot == body
+    transition = event.engine_transition_snapshot
+    assert transition["snapshot_version"] == 1
+    assert transition["question"]["skill_id"] == original_skill
+    assert transition["question"]["expected_time_ms"] > 0
+    assert set(transition["bkt"]["params"]) == {
+        "p_l0", "p_t", "p_g", "p_s", "p_dk_known", "p_dk_unknown"
+    }
+    assert transition["elo"]["user"]["k_effective"] > 0
+    assert transition["elo"]["item"]["k_effective"] > 0
+    assert transition["fsrs"]["grade_base"] == event.grade
+    assert transition["fsrs"]["grade_effective"] in (1, 2, 3, 4)
+    assert len(transition["fsrs"]["weights"]) == 21
+    assert "stability" in transition["fsrs"]["before"]
+    assert "stability" in transition["fsrs"]["after"]
 
 
 @pytest.mark.asyncio
