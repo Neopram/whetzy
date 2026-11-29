@@ -219,3 +219,8 @@ La cadena antigua de #408/#409 se reencadenó al final de las migraciones existe
 `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked`.
 
 La secuencia contiene 84 ficheros Alembic en la rama. No se ha ejecutado. #489 está abierta y en draft; master no se ha modificado. No fusionar ni desplegar las antiguas ramas #408/#409 por separado, ya que introduciría una cadena divergente. La recomendación correcta es completar la validación del árbol integrado en #489 y decidir su merge al final.
+
+
+## Referencia transversal de alcance — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora quince dominios D01–D15 y sus criterios de auditoría/aceptación. Es una referencia de alcance, no un estado de implementación. Antes de crear trabajo, reconciliar con `docs/AUTONOMOUS_STATE.md`, decisiones ADR, código, contratos, pruebas ejecutadas y riesgos. Las doce oleadas existentes se conservan; no crear una serie paralela ni cambiar estados por documentación.
