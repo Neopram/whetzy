@@ -982,7 +982,7 @@ La segunda auditoría estática de C0 confirma estos puntos en la rama:
 
 | Área | Evidencia inspeccionada | Resultado / decisión |
 |---|---|---|
-| BKT production/offline | `services/quiz.py`, `engine/bkt_params.py`, `models/bkt.py`, `ml/offline_eval.py`, `models/session.py` | Producción usa params por skill y guessing por pregunta; offline usa BKT defaults. Métrica BKT offline no es baseline exacto hasta registrar parámetros/predicción efectivos y probar equivalencia. |
+| BKT production/offline | `services/quiz.py`, `engine/bkt_params.py`, `models/bkt.py`, `ml/offline_eval.py`, `models/session.py` | Producción usa params por skill y guessing por pregunta; offline usa BKT defaults. `refresh_bkt_params.py` deriva priors desde contenido, no calibra con respuestas; no se encontró pipeline de promoción de parámetros calibrados. Métrica BKT offline no es baseline exacto hasta registrar parámetros/predicción efectivos y probar equivalencia. |
 | Versionado de parámetros | `SkillBKTParams`, `Response` | Hay source/updated_at y snapshots de estado, pero no versión inmutable ni snapshot de params por respuesta. Replay histórico limitado. |
 | IRT | `ml/irt_calibration.py`, `services/placement.py`, `engine/placement.py`, `models/content.py` | JMLE devuelve resultados offline; no se encontró promoción a DB. Runtime usa Elo para dificultad y Question a/c; Fisher de selección ignora guessing (2PL). No afirmar calibración IRT productiva. |
 | Ayuda/tutor | `schemas/session.py`, `models/session.py`, `endpoints/tutor.py`, `services/ai/telemetry.py` | No hay vínculo tutor↔respuesta, ni señales de hint/solution reveal. No se puede inferir autonomía por ausencia de logs. |
