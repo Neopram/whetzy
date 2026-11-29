@@ -562,3 +562,12 @@ La rama fuente #488 no se reabre ni se fusiona. El rescate se valida en #489; te
 ## Continuity reference — 2026-11-29
 
 The current strategic scope is documented in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`; it adds D01–D15 as audit domains and retains the twelve-wave program. This note does not update branch inventory or imply that all listed domains are implemented. Refresh live branch/PR/HEAD data from GitHub before integration.
+
+
+## Snapshot de continuidad — 2026-11-29 (antes del commit de esta nota)
+
+- PR #489 abierta, draft y sin fusionar; rama `feat/whetzy-clean-transform-2026-11-28` sobre `master`.
+- HEAD observado: `23311341f9f2a094ff160e33d46ccd459332c438`; comparación: 493 ahead / 0 behind; merge base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- 300 archivos cambiados (+20.986 / −1.991) en la PR.
+- Run `46230887230`: failure en Android/frontend/E2E/backend y `steps=null` en los cuatro jobs. No hay evidencia de tests ejecutados.
+- Este es un snapshot fechado, no un puntero vivo. Refrescar GitHub antes de continuar. No merge ni deploy.
