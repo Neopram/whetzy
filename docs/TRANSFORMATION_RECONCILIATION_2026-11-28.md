@@ -1288,3 +1288,10 @@ Se creó `docs/CI_RUNNER_BLOCKER_2026-11-29.md` como registro operativo específ
 **Siguiente gate:** comprobar Actions habilitado/políticas y Billing/Actions en Settings; después obtener un run del HEAD vigente con runner y steps reales. Si no se dispone de runner hospedado, usar una alternativa aislada autorizada y registrar SHA, entorno, comandos, logs y artefactos. Mantener PR #489 en draft, sin merge ni deploy hasta ejecutar la matriz de validación completa.
 
 Este documento no modifica el estado del ledger de serie 55 ni convierte tareas escritas en tareas verificadas. La fotografía de auditoría continúa siendo fechada y subordinada a `AUTONOMOUS_STATE.md` y `DECISIONS.md`.
+
+
+## 39. Seguimiento CI tras sincronización documental — 2026-11-29
+
+El commit de sincronización del índice, inventario y reconciliación dejó el HEAD en `4423ee5d5ec82347e02e747156108d55517b40ec`. El run automático `46231595334` para ese SHA volvió a fallar inmediatamente: los cuatro jobs (`backend`, `frontend`, `e2e`, `android`) reportan `runner_id=0`, `steps=[]`. El run intermedio `46231593180` también terminó antes de steps. No se lanzaron retries manuales idénticos. El bloqueo sigue siendo de asignación/ejecución del runner; la causa raíz no está determinada. El inventario e índice registran ahora el informe `CI_RUNNER_BLOCKER_2026-11-29.md`; el nuevo total estructural es 268 rutas únicas (27 normativos-vivos, 105 referencias-vivas, 91 históricos, 39 legales y 6 obsoletos), pendiente de `scripts/check_docs.py` ejecutado en runner.
+
+No se actualiza ningún ítem del ledger a DONE por estos cambios documentales. No se altera `master`, no se fusiona ni despliega.
