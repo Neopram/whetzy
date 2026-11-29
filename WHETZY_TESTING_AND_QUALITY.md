@@ -97,3 +97,22 @@ HEAD observado: `5210648a917a05a88872c7a7bc8a0cd246e3c5cf`; PR #489 abierta y dr
 ## Snapshot de CI posterior al cambio BKT — 2026-11-29 05:57 UTC
 
 HEAD observado antes de este addendum: `06635dfeb775f08bf357bb75e5ed3d9d956e3d31`. PR #489 sigue OPEN/DRAFT/unmerged; 522 commits ahead / 0 behind; 308 archivos (+21.277 / −2.070). Run `46231347354` concluyó failure en Android, E2E, frontend y backend; todos los jobs tienen `steps=null`. Por tanto, los tests añadidos al BKT y los checks documentales no se han ejecutado. Se requiere resolver GitHub Actions/runner y obtener logs reales antes de aceptar.
+
+
+## Continuidad de aceptación — estabilidad y gobernanza (2026-11-29)
+
+Nuevos documentos obligatorios:
+- docs/FINAL_EXECUTION_PROTOCOL.md
+- docs/PRODUCT_INVARIANTS.md
+- docs/UX_ACCEPTANCE_GATES.md
+- docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md
+
+La PR #489 añade límites de timeout en el cliente frontend (30 s general, 45 s tutor, 60 s export) y trata el timeout de Quiz como resultado incierto, sin reintento automático ni cola offline. Existen pruebas escritas para fetch colgado, lectura de body colgada y refresh transitorio; no están ejecutadas.
+
+## Regla CI
+
+Un workflow configurado o un job que termina sin runner/steps no es un resultado de test. Todo reporte de aceptación debe declarar SHA, comando, sistema operativo/runtime, entorno, número de pruebas, pass/fail/skip/xfail, logs y artefactos. Las suites parciales no sustituyen a la matriz completa de release.
+
+## Regla de scores
+
+Reportar implementación, integración, pruebas, seguridad, operación y despliegue por separado. No crear un porcentaje global. El scorecard histórico no equivale a aceptación de producción.
