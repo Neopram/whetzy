@@ -654,6 +654,8 @@ La auditoría se amplía en [`WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md`](WHETZ
 
 La calibración JMLE de `backend/app/ml/irt_calibration.py` es un proceso offline puro: recibe respuestas ya preparadas, no consulta la base de datos ni promueve parámetros al banco. La propia documentación de 14.10 la declara validada con simulación, no calibrada con respuestas reales. El serving CAT sí está activo: `services/placement.py` construye `IRTItem` desde los valores actuales de `Question.elo_rating`, `discrimination` y `guessing`, y el motor EAP actualiza theta.
 
+**Defecto corregido en esta rama:** la escritura de `Response` en `services/placement.py` no asignaba `question_version`, por lo que todas las respuestas CAT heredaban el default `1`, aunque `Question.content_version` hubiera avanzado. Ahora copia la versión activa del ítem. Se añadió una regresión de integración que eleva la versión a `7` antes de responder y verifica el valor persistido; está escrita, pendiente de ejecución por el bloqueo actual de CI.
+
 **Brecha de replay reproducible:** `_rebuild_state()` vuelve a cargar el pool y reproduce las respuestas históricas con los parámetros actuales de cada pregunta. `Response` guarda `question_version`, pero no se observó snapshot de dificultad IRT efectiva, discriminación, guessing, versión del algoritmo, prior/grid ni configuración CAT por respuesta/sesión. Si se modifica el banco o los parámetros entre respuestas, el resultado reconstruido puede diferir del resultado calculado en el momento original. La versión de contenido por sí sola no conserva el vector de parámetros IRT.
 
 **Contrato recomendado antes de llamar a esto replay exacto:**
