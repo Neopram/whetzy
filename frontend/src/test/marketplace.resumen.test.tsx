@@ -20,7 +20,7 @@ vi.mock('../services/api', async (importOriginal) => {
     progress: { ...actual.progress, dashboard: vi.fn() },
   };
 
-  it('Free conserva la metadata necesaria del examen, pero oculta el banco general', async () => {
+  it('Free oculta el tamaño del banco también en las tarjetas de certificación', async () => {
     const certificationTrack = {
       ...TRACK('cert', null),
       is_certification: true,
@@ -29,8 +29,8 @@ vi.mock('../services/api', async (importOriginal) => {
       exam_duration_minutes: 90,
     };
     await mount('es', [certificationTrack]);
-    expect(await screen.findByText(/65 preguntas · 90 min · AWS/)).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/\\d+ preguntas en total/i);
+    expect(await screen.findByText('AWS')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/65 preguntas|90 min/i);
   });
 
 });
