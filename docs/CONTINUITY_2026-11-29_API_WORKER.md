@@ -395,3 +395,11 @@ Bloqueo de Actions: la conexión puede leer el repositorio y confirma permisos `
 - Un deadline agotado cancela el handler y se registra como resultado incierto; no se reencola ni reintenta automáticamente.
 - Regresiones escritas: cancelación por deadline, distinción de timeout de proveedor y persistencia de estado incierto sin requeue. Pendientes de ejecución.
 - La cancelación sigue siendo cooperativa: un handler que capture y suprima CancelledError puede seguir trabajando. Los handlers deben propagar cancelaciones; el timeout no puede revertir efectos ya aceptados por un proveedor externo.
+
+
+### Lease ausente — fail closed (2026-11-29)
+
+- El reaper ahora trata como expirado/inválido todo job `running` con `claim_token` no nulo cuya expiración sea nula o esté en el pasado.
+- Una transición terminal a `done` exige `lease_expires_at > completed_at`; un UUID sin expiración vigente no autoriza éxito.
+- Los terminal states limpian claim token, heartbeat y expiración. Si una fila con claim inválido se repara, queda `failed` con resultado incierto; no se reencola.
+- Regresión añadida: `test_terminal_success_is_rejected_when_lease_expiry_is_missing`; pendiente de ejecución real.
