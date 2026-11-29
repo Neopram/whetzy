@@ -200,3 +200,10 @@ cuántas respuestas tiene en total.
    mantiene con datos reales — la simulación usa un diseño denso (todos
    responden todos los ítems) que un banco real nunca tiene, así que el
    sesgo real podría ser distinto, no solo de magnitud menor.
+ 
+## Relación con Whetzy Cognitive Engine (2026-11-29)
+
+Esta herramienta sigue siendo calibración offline; su validación descrita en este documento usa datos simulados y no equivale a parámetros calibrados con respuestas reales de alumnos. La arquitectura objetivo WCE está en ../WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md.
+
+Nota de semántica a revisar en C0: PlacementEngine.probability_correct implementa una probabilidad 3PL (incluye guessing), mientras fisher_information documenta y calcula una aproximación 2PL que ignora guessing para seleccionar ítems. No se modifica esa fórmula en este addendum. Cualquier armonización requiere evaluación psicométrica y pruebas de regresión; no se debe llamar a todo el flujo simplemente “2PL” sin explicar esta diferencia.
+
