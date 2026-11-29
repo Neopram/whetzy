@@ -82,3 +82,17 @@ Los jobs finalizaron aproximadamente un segundo después de iniciarse, sin runne
 Los commits `fea77277395f4dcf3ab1640feb813ffc6a922124` y `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3` generaron los runs `46231892005` y `46231894422`. Ambos terminaron con los cuatro jobs en `failure`, `runner_id=0` y `steps=[]`. Por tanto, ni siquiera el job backend llegó a ejecutar el checkout o las pruebas del cambio documental/modelo. El bloqueo sigue idéntico en el HEAD actual `bc79ee6ed05fc0f5388c6a241fc184d44c8423a3`.
 
 No se lanza retry manual: estos fueron disparos automáticos por commit y repitieron el mismo fallo pre-runner. Causa raíz no identificada; requiere comprobación de configuración/plan de Actions por Owner.
+
+
+## 7. Revalidación de snapshots C0 — 2026-11-30
+
+El run automático `46248108374`, asociado al HEAD `dff3d407818a1b18738670ff234ee1dccd8b1530`, repitió el mismo patrón después de incorporar snapshots de Quiz/Placement y sus pruebas:
+
+| Job | Runner ID | Steps | Resultado |
+|---|---:|---:|---|
+| backend | 0 | 0 | failure inmediato |
+| frontend | 0 | 0 | failure inmediato |
+| e2e | 0 | 0 | failure inmediato |
+| android | 0 | 0 | failure inmediato |
+
+El run no llegó a ejecutar checkout, lint, migraciones ni pruebas. Los tests nuevos de snapshots y migraciones están escritos, no ejecutados. Estado: BLOCKED — sin runner/steps; no declarar tests aprobados.
