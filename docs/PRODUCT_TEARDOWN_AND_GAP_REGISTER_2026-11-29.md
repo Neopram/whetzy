@@ -949,3 +949,27 @@ La evidencia de proyectos tampoco se vincula hoy directamente a skills ni a rúb
 
 Response no registra pistas, ayuda solicitada, solution reveal ni vínculo con una explicación del tutor. ExplainRequest usa question_id, mode e historial, pero no session_id/response_id. El uso del tutor puede observarse de forma agregada, no atribuirse de manera autoritativa a una respuesta concreta. response_time_ms llega desde el cliente y no debe tratarse como señal fiable por sí sola. WCE necesita un contrato mínimo de eventos de asistencia/autonomía con privacidad, minimización y exportación/borrado, sin penalizar el uso pedagógico del tutor.
 
+
+
+## Ampliación de auditoría: cobertura D01–D15 — 2026-11-29
+
+Se incorpora el catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` para comprobar quince áreas que suelen quedar fuera de una auditoría centrada solo en funcionalidades: conocimiento longitudinal; inteligencia curricular; simulación profesional; escenarios reales; pasaporte de competencias; investigación científica; aprendizaje social; inteligencia profesional; gobernanza de IA; interoperabilidad; economía unitaria; resiliencia; antiabuso; accesibilidad; e inteligencia de producto.
+
+**Estado inicial de esta ampliación: PENDIENTE DE RECONCILIACIÓN INDIVIDUAL.** No se etiquetan las quince áreas como gaps confirmados. Hay capacidades parciales y superficies existentes; cada una debe contrastarse con código, consumidores, contratos, UX, tests y operación. Se evitará duplicar módulos o tareas que ya estén en el ledger.
+
+### Registro de auditoría obligatorio
+
+Para cada D01–D15, el siguiente pase debe registrar: (a) archivos y símbolos concretos; (b) endpoints y consumidores; (c) datos y migraciones; (d) flujos visibles y estados vacíos/error; (e) tests existentes y resultados realmente ejecutados; (f) riesgos de seguridad y privacidad; (g) licencias y proveedores; (h) métricas de éxito; (i) fila de ledger y dependencia; (j) decisión conservar/completar/implementar/diferir/descartar.
+
+### Riesgos de falsa completitud que se añaden al registro
+
+- Un simulador no equivale a entorno profesional seguro y reproducible.
+- Un badge no equivale a una credencial verificable ni acredita una competencia sin rúbrica y evidencia.
+- Un perfil cognitivo no debe convertirse en diagnóstico psicológico ni exponer inferencias como hechos.
+- Analítica de uso no demuestra causalidad pedagógica ni debe capturar código, mensajes o PII por defecto.
+- Un estándar implementado parcialmente no equivale a conformidad o interoperabilidad certificada.
+- Una suite escrita o un workflow sin runner no demuestra calidad ejecutada.
+- Un panel financiero no demuestra conciliación contable ni rentabilidad.
+- Una auditoría automatizada de accesibilidad no sustituye pruebas manuales con tecnologías de asistencia.
+
+El catálogo no modifica el dictamen previo ni asigna un porcentaje global nuevo. Los gaps confirmados se incorporarán al ledger solo después de comprobar que no existe ya una fila que los cubra.
