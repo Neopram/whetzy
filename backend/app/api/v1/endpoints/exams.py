@@ -124,6 +124,10 @@ async def submit_mock_exam(
             certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
             certificate_public = await _certificate_public(db, certificate) if certificate else None
 
+    if engine_transitions:
+        # The exam attempt has no Response rows. Keep the exact engine events
+        # in its immutable submitted report, keyed to the frozen question.
+        report["engine_transitions"] = engine_transitions
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)
     attempt.status = "expired" if expired else "submitted"
@@ -386,6 +390,7 @@ async def submit_track_exam(
     report = await track_exam_service.score_attempt(db, attempt, answers)
 
     mastery_updated: dict[str, float] = {}
+    engine_transitions: list[dict[str, Any]] = []
     if attempt.kind == track_exam_service.KIND_TEST_OUT and report["passed"] and not expired:
         # Only a passed, on-time test-out moves mastery. A failed one is still a
         # sitting the learner did, but letting it push mastery *down* would
@@ -401,6 +406,7 @@ async def submit_track_exam(
                 chosen = answers.get(question_id)
                 evidence = item["evidence"]
                 correct = chosen is not None and chosen == item["grader"]["correct_index"]
+                transition: dict[str, Any] = {}
                 mastery_updated[evidence["skill_id"]] = await quiz_service.apply_exam_evidence(
                     db,
                     current_user,
@@ -408,7 +414,13 @@ async def submit_track_exam(
                     correct,
                     response_time_ms=evidence["expected_time_ms"],
                     frozen=item,
+                    transition_out=transition,
                 )
+                engine_transitions.append({
+                    "question_id": question_id,
+                    "skill_id": evidence["skill_id"],
+                    "transition": transition,
+                })
 
     certificate = (
         await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
