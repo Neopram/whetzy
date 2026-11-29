@@ -47,6 +47,8 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
     if not isinstance(events, list) or not events:
         raise PlacementReplayError("placement replay requires at least one event")
 
+    if any(not isinstance(event, dict) for event in events):
+        raise PlacementReplayError("placement replay contains a non-object event")
     ordered = sorted(events, key=lambda event: event.get("step", -1))
     first = ordered[0]
     version = first.get("version")
@@ -101,9 +103,23 @@ def replay_placement_sequence(events: list[dict[str, Any]]) -> dict[str, Any]:
         expected = event.get("expected")
         if not isinstance(expected, dict):
             raise PlacementReplayError(f"step {index}: missing recorded posterior")
-        ability_ok = math.isclose(state.ability_estimate, expected.get("ability_estimate_after"), rel_tol=1e-12, abs_tol=1e-12)
-        se_ok = math.isclose(state.ability_se, expected.get("ability_se_after"), rel_tol=1e-12, abs_tol=1e-12)
-        count_ok = len(state.responses) == expected.get("responses_after")
+        expected_ability = expected.get("ability_estimate_after")
+        expected_se = expected.get("ability_se_after")
+        expected_count = expected.get("responses_after")
+        if (
+            isinstance(expected_ability, bool)
+            or not isinstance(expected_ability, (int, float))
+            or not math.isfinite(expected_ability)
+            or isinstance(expected_se, bool)
+            or not isinstance(expected_se, (int, float))
+            or not math.isfinite(expected_se)
+            or isinstance(expected_count, bool)
+            or not isinstance(expected_count, int)
+        ):
+            raise PlacementReplayError(f"step {index}: recorded posterior fields are malformed")
+        ability_ok = math.isclose(state.ability_estimate, expected_ability, rel_tol=1e-12, abs_tol=1e-12)
+        se_ok = math.isclose(state.ability_se, expected_se, rel_tol=1e-12, abs_tol=1e-12)
+        count_ok = len(state.responses) == expected_count
         checks.extend([
             {"step": index, "check": "ability_estimate", "passed": ability_ok},
             {"step": index, "check": "ability_se", "passed": se_ok},
