@@ -238,3 +238,88 @@ async def test_collection_fails_closed_when_assistance_context_is_not_recorded(
         db_session, content_seed["skill_id"], baseline_p_l0=0.1, baseline_p_t=0.2
     )
     assert sequences == []
+
+
+def _valid_calibrated_parameter_row() -> SkillBKTParams:
+    from datetime import UTC, datetime
+
+    defaults = SkillParams()
+    calibrated_at = datetime(2026, 11, 29, 12, 0, tzinfo=UTC)
+    return SkillBKTParams(
+        skill_id="sk_bkt_metadata",
+        p_l0=0.31,
+        p_t=0.09,
+        p_g=defaults.p_g,
+        p_s=defaults.p_s,
+        p_dk_known=defaults.p_dk_known,
+        p_dk_unknown=defaults.p_dk_unknown,
+        source="calibrated",
+        parameter_version="bkt-calibrated-v1",
+        provenance={
+            "status": "verified",
+            "method": "bkt-user-holdout-grid-v1",
+            "sample_size": 3600,
+            "user_count": 300,
+            "sequence_count": 300,
+            "train_user_count": 240,
+            "validation_user_count": 60,
+            "fitted": {"p_l0": 0.31, "p_t": 0.09},
+            "preserved_parameters": {
+                "p_g": defaults.p_g,
+                "p_s": defaults.p_s,
+                "p_dk_known": defaults.p_dk_known,
+                "p_dk_unknown": defaults.p_dk_unknown,
+            },
+            "validation": {
+                "response_count": 720,
+                "baseline_log_likelihood": -500.0,
+                "fitted_log_likelihood": -450.0,
+                "improvement_per_response": 50.0 / 720,
+            },
+            "data_digest_sha256": "a" * 64,
+            "calibrated_at": calibrated_at.isoformat(),
+        },
+        calibration_sample_size=3600,
+        calibration_user_count=300,
+        calibrated_at=calibrated_at,
+    )
+
+
+@pytest.mark.parametrize(
+    "invalid_improvement",
+    [True, float("inf"), float("nan"), -0.01],
+    ids=["boolean", "positive_infinity", "nan", "negative_gain"],
+)
+def test_calibrated_registry_rejects_non_finite_or_invalid_holdout_gain(
+    invalid_improvement,
+) -> None:
+    row = _valid_calibrated_parameter_row()
+    row.provenance = {
+        **row.provenance,
+        "validation": {
+            **row.provenance["validation"],
+            "improvement_per_response": invalid_improvement,
+        },
+    }
+
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+def test_calibrated_registry_rejects_inconsistent_sample_and_holdout_counts() -> None:
+    row = _valid_calibrated_parameter_row()
+    row.calibration_sample_size = 800
+    row.provenance = {
+        **row.provenance,
+        "sample_size": 800,
+        "validation": {
+            **row.provenance["validation"],
+            "response_count": 14,
+        },
+    }
+
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+def test_calibrated_registry_accepts_well_formed_verified_provenance() -> None:
+    row = _valid_calibrated_parameter_row()
+    assert _parameter_metadata(row)["status"] == "verified"
