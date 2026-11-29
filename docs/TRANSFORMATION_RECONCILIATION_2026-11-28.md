@@ -1519,3 +1519,12 @@ La derivación `bkt-content-prior-v1` ahora guarda el ID y formato de cada pregu
 
 
 **CI posterior a BKT provenance — run `46253263996` sobre HEAD `c546afde`:** REST confirma los cuatro jobs con `runner_id=0` y `steps=[]`; ninguno ejecutó checkout, instalación ni pruebas. No se contabiliza como PASS ni como fallo funcional. El grafo de migraciones ahora añade `20261130_test_out_engine_ledger` y `20261130_bkt_parameter_provenance` después de `20261130_engine_transition_snapshots`. La cadena sigue sin ejecutarse en SQLite/PostgreSQL desde esta sesión.
+
+
+### CAT — replay de la selección (2026-11-29)
+
+Se amplió el contrato de entrega de Placement con el objeto placement.selection: pool elegible congelado y ordenado por ID, banda/módulo y parámetros IRT de cada candidato, política aplicada, banda solicitada, uso por módulo, scores Fisher, ítem elegido y, para los primeros 15 pasos estratificados, semilla aleatoria de 128 bits e índice elegido. La selección aleatoria usa sha256-rejection-v1 (derivación uniforme y estable entre versiones de Python), no el RNG global. verify_cat_selection() valida la decisión contra ese pool y la semilla. La decisión se adjunta al snapshot de la pregunta entregada, tanto al iniciar como al avanzar.
+
+La cobertura de pruebas añadida incluye selección estratificada, reproducción de semilla, detección de alteración del índice/ítem y selección adaptativa por Fisher. El replay demuestra consistencia con el pool congelado; no demuestra por sí solo que la consulta viva incluyera todos los ítems elegibles en el momento de entrega. Las suites siguen sin ejecutarse por el bloqueo de runners.
+
+**Ciclo de vida:** mock_exam_attempts ya está clasificada en data_export.EXPORTED, por lo que la columna JSON privada entra en exportación genérica; account_deletion._OWNED_TABLES ya purga la fila completa. Se añadieron fixtures de regresión para exportar y purgar un ledger no vacío. Esto queda cubierto por código y pruebas escritas, no por una ejecución confirmada.
