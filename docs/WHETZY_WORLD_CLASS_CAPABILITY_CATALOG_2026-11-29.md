@@ -284,3 +284,15 @@ Este catálogo no autoriza:
 Todos los dominios D01–D15 quedan **PROPUESTOS / PENDIENTES DE RECONCILIACIÓN INDIVIDUAL** hasta contrastarlos con módulos y tareas actuales. No se asigna porcentaje ni se afirma que falten íntegramente. La siguiente acción es mapear cada dominio a código, documentos y filas existentes, registrar duplicaciones y gaps confirmados, y solo entonces crear o reordenar trabajo.
 
 **Criterio de finalización:** 100% significa alcance auditado, decisión tomada (implementar, conservar, diferir o descartar), implementación donde se apruebe, pruebas ejecutadas, documentación consistente y evidencia de aceptación. No significa prometer superioridad de mercado ni ausencia absoluta de defectos.
+
+
+## Addendum de reconciliación D01–D15 — 2026-11-29
+
+El mandato World-Class no convierte los quince dominios en quince funcionalidades nuevas. Se conserva el mapa de doce oleadas y se conectan sus criterios con:
+- PRODUCT_INVARIANTS.md: reglas de negocio, aprendizaje, seguridad y privacidad que no se pueden romper.
+- UX_ACCEPTANCE_GATES.md: journeys, accesibilidad, responsive, estados, rendimiento y validación humana.
+- TECHNICAL_DEBT_REGISTER_2026-11-29.md: defectos y bloqueos con severidad, owner y prueba de cierre.
+
+Las tecnologías del catálogo siguen siendo candidatas, no dependencias aprobadas. No introducir frameworks de grafo, experimentación, telemetry, cola o base nueva sin ADR, caso de uso, coste, licencia, privacidad, SBOM y plan de salida. Whetzy y WI siguen independientes: ningún dominio D01–D15 crea una dependencia runtime entre repositorios.
+
+La aceptación final se basa en código integrado, pruebas ejecutadas, seguridad revisada y operación observada; no en el tamaño del catálogo.
