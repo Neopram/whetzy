@@ -422,7 +422,7 @@ async def test_stripe_delete_for_old_subscription_does_not_cancel_current(
             BillingProviderEvent.event_id == event["id"],
         )
     )
-    assert ledger is not None and ledger.status == "ignored_policy"
+    assert ledger is not None and ledger.status == "manual_review"
 
 
 async def test_stripe_webhook_cannot_replace_a_live_paddle_subscription(

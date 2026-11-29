@@ -434,29 +434,40 @@ async def _paddle_user(db_session, user, *, expires_in_days: int):
 
 
 async def test_revenuecat_expiration_does_not_touch_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    from app.models.payment_provider_event import BillingProviderEvent
+
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
     await _paddle_user(db_session, user, expires_in_days=20)
+    payload = _event("EXPIRATION", str(user.id))
 
-    r = await client.post(
-        f"{BILLING}/revenuecat/webhook", content=_event("EXPIRATION", str(user.id)), headers=_rc_headers()
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers()
     )
-
-    assert r.status_code == 200, r.text
+    assert response.status_code == 200, response.text
     await db_session.refresh(user)
     assert (user.is_premium, user.subscription_status, user.subscription_provider) == (True, "active", "paddle")
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == json.loads(payload)["event"]["id"],
+        )
+    )
+    assert row is not None and row.status == "manual_review"
 
 
 async def test_revenuecat_cancellation_does_not_touch_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    from app.models.payment_provider_event import BillingProviderEvent
+
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
     await _paddle_user(db_session, user, expires_in_days=20)
+    payload = _event("CANCELLATION", str(user.id))
 
-    await client.post(
-        f"{BILLING}/revenuecat/webhook", content=_event("CANCELLATION", str(user.id)), headers=_rc_headers()
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers()
     )
-
+    assert response.status_code == 200
     await db_session.refresh(user)
     assert (user.subscription_status, user.subscription_provider) == ("active", "paddle")
-    from app.models.payment_provider_event import BillingProviderEvent
     row = await db_session.scalar(
         select(BillingProviderEvent).where(
             BillingProviderEvent.provider == "revenuecat",
@@ -467,21 +478,31 @@ async def test_revenuecat_cancellation_does_not_touch_a_live_paddle_plan(client,
 
 
 async def test_revenuecat_purchase_does_not_take_over_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    from app.models.payment_provider_event import BillingProviderEvent
+
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
     await _paddle_user(db_session, user, expires_in_days=20)
-
-    await client.post(
-        f"{BILLING}/revenuecat/webhook",
-        content=_event(
-            "INITIAL_PURCHASE", str(user.id), entitlement_ids=[ENTITLEMENT_PLUS],
-            expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
-        ),
-        headers=_rc_headers(),
+    payload = _event(
+        "INITIAL_PURCHASE", str(user.id), entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
     )
 
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200
     await db_session.refresh(user)
     assert (user.subscription_provider, user.subscription_tier) == ("paddle", "pro")
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == json.loads(payload)["event"]["id"],
+        )
+    )
+    assert row is not None and row.status == "manual_review"
 
 
 async def test_revenuecat_purchase_applies_when_the_other_rail_has_lapsed(client, user, db_session, monkeypatch):
