@@ -446,3 +446,8 @@ Se restauró el pipeline en la misma rama, manteniendo el registry/calibración 
 Commit de restauración: `e8b16c7526ae998e220f46dce389879f86843fa8`. Commits de endurecimiento/pruebas posteriores: `98acfaeb`, `aa44e50c`, `92d10aa2`, `732114c9` (revisar HEAD vivo antes de usar como SHA final).
 
 Este hallazgo confirma que el CI real es imprescindible: los jobs no llegaron a importar ni ejecutar el módulo. No se afirma que pytest haya pasado.
+
+
+### Alembic graph test — independencia del directorio actual
+
+`backend/tests/test_alembic_revision_graph.py` ahora fija `script_location` a la ruta absoluta `backend/alembic` a partir de `__file__`. La prueba ya no depende de que pytest arranque desde `backend/`; el contrato de un head se verifica igual al ejecutar localmente desde la raíz. Sigue sin ejecutarse por falta de runner.
