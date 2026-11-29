@@ -165,7 +165,14 @@ export function ProfileScreen() {
     } catch {
       // The visible preference changes only after the backend confirms it.
       // If enabling failed after browser subscription, clean up best-effort.
-      if (next) await push.unsubscribe();
+      if (next) {
+        try {
+          await push.unsubscribe();
+        } catch {
+          // The server preference has not been enabled; retain the local
+          // subscription so a later retry can reconcile it safely.
+        }
+      }
       setStreakPushError(true);
     } finally {
       setStreakPushSaving(false);
