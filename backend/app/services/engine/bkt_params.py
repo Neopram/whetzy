@@ -49,7 +49,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.bkt import SkillBKTParams
-from app.models.content import Question
+from app.models.content import Question, Skill
 from app.services.engine.bkt import BKTModel, SkillParams
 
 logger = logging.getLogger("whetzy.bkt_params")
@@ -92,6 +92,211 @@ def _same_timestamp(value: object, stored: datetime | None) -> bool:
     return recorded == stored
 
 
+
+#: Smallest non-zero guess probability: exact zero makes one correct answer
+#: degenerate the BKT posterior for free-response items.
+P_G_FLOOR = 0.05
+MASTERY_MARGIN = 2.0
+P_S_BOUNDS = (0.01, 0.30)
+_FREE_RESPONSE_TYPES = frozenset(
+    {"fill_blank", "fill_blank_exec", "fix_bug", "sql_exec", "js_exec"}
+)
+
+
+def format_guess_rate(question_type: str, n_options: int | None) -> float:
+    """Return item-level P(G) from the answer format."""
+    if question_type == "true_false":
+        return 0.5
+    if n_options is not None and n_options >= 2:
+        return 1.0 / n_options
+    return 0.0
+
+
+def slip_rate(guess: float, discrimination: float) -> float:
+    """Return P(S) using the versioned 2PL mastery-margin correspondence."""
+    if not _is_finite_parameter(guess) or not 0.0 <= float(guess) <= 1.0:
+        raise ValueError("guess rate must be a finite probability")
+    if not _is_finite_parameter(discrimination) or float(discrimination) <= 0.0:
+        raise ValueError("discrimination must be finite and positive")
+    a = max(0.1, float(discrimination))
+    exponent = max(-20.0, min(20.0, a * MASTERY_MARGIN))
+    sigmoid = 1.0 / (1.0 + math.exp(-exponent))
+    return (1.0 - float(guess)) * (1.0 - sigmoid)
+
+
+@dataclass
+class SkillPopulation:
+    """The active-practice item population used to derive one skill's prior."""
+
+    skill_id: str
+    n_questions: int = 0
+    n_free_response: int = 0
+    guess_sum: float = 0.0
+    slip_sum: float = 0.0
+    items: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def question_count(self) -> int:
+        return self.n_questions
+
+    @property
+    def mean_guess(self) -> float:
+        return self.guess_sum / self.n_questions if self.n_questions else 0.0
+
+    @property
+    def mean_slip(self) -> float:
+        return self.slip_sum / self.n_questions if self.n_questions else 0.0
+
+
+def derive_params(population: SkillPopulation) -> SkillParams:
+    """Turn a validated question population into its deterministic prior."""
+    if (
+        isinstance(population.n_questions, bool)
+        or not isinstance(population.n_questions, int)
+        or population.n_questions < 0
+        or not _is_finite_parameter(population.guess_sum)
+        or not _is_finite_parameter(population.slip_sum)
+        or population.guess_sum < 0.0
+        or population.slip_sum < 0.0
+        or population.guess_sum > population.n_questions
+        or population.slip_sum > population.n_questions
+    ):
+        raise ValueError("invalid skill question population")
+    defaults = SkillParams()
+    if population.n_questions == 0:
+        return defaults
+    p_g = max(population.mean_guess, P_G_FLOOR)
+    p_s = min(max(population.mean_slip, P_S_BOUNDS[0]), P_S_BOUNDS[1])
+    return SkillParams(
+        p_l0=defaults.p_l0,
+        p_t=defaults.p_t,
+        p_g=p_g,
+        p_s=p_s,
+        p_dk_known=defaults.p_dk_known,
+        p_dk_unknown=defaults.p_dk_unknown,
+    )
+
+
+def _options_count(options: object) -> int | None:
+    return len(options) if isinstance(options, list) else None
+
+
+def _content_population_matches(
+    skill_id: str,
+    population: object,
+    derivation: object,
+) -> bool:
+    """Recompute all content-derived aggregates from the frozen item records."""
+    if not isinstance(population, dict) or not isinstance(derivation, dict):
+        return False
+    count = population.get("question_count")
+    items = population.get("items")
+    guess_sum = population.get("guess_sum")
+    slip_sum = population.get("slip_sum")
+    free_count = population.get("free_response_count")
+    bounds = derivation.get("p_s_bounds")
+    if (
+        isinstance(count, bool)
+        or not isinstance(count, int)
+        or count < 0
+        or not isinstance(items, list)
+        or len(items) != count
+        or population.get("source") != "active_practice_questions"
+        or population.get("skill_id") != skill_id
+        or not _is_finite_parameter(guess_sum)
+        or not _is_finite_parameter(slip_sum)
+        or isinstance(free_count, bool)
+        or not isinstance(free_count, int)
+        or not 0 <= free_count <= count
+        or not _same_parameter(derivation.get("p_g_floor"), P_G_FLOOR)
+        or not isinstance(bounds, list)
+        or len(bounds) != 2
+        or not _same_parameter(bounds[0], P_S_BOUNDS[0])
+        or not _same_parameter(bounds[1], P_S_BOUNDS[1])
+        or not _same_parameter(derivation.get("mastery_margin"), MASTERY_MARGIN)
+    ):
+        return False
+
+    seen_ids: set[str] = set()
+    observed_guess_sum = 0.0
+    observed_slip_sum = 0.0
+    observed_free_count = 0
+    for item in items:
+        if not isinstance(item, dict):
+            return False
+        question_id = item.get("question_id")
+        question_type = item.get("question_type")
+        option_count = item.get("option_count")
+        discrimination = item.get("discrimination")
+        if (
+            not isinstance(question_id, str)
+            or not question_id
+            or question_id in seen_ids
+            or item.get("skill_id") != skill_id
+            or item.get("is_active") is not True
+            or item.get("pool") != "practica"
+            or not isinstance(question_type, str)
+            or not question_type
+            or (
+                option_count is not None
+                and (
+                    isinstance(option_count, bool)
+                    or not isinstance(option_count, int)
+                    or option_count < 0
+                )
+            )
+            or not _is_finite_parameter(discrimination)
+            or float(discrimination) <= 0.0
+        ):
+            return False
+        seen_ids.add(question_id)
+        expected_guess = format_guess_rate(question_type, option_count)
+        try:
+            expected_slip = slip_rate(expected_guess, float(discrimination))
+        except ValueError:
+            return False
+        if (
+            not _same_parameter(item.get("guess_rate"), expected_guess)
+            or not _same_parameter(item.get("slip_rate"), expected_slip)
+        ):
+            return False
+        observed_guess_sum += expected_guess
+        observed_slip_sum += expected_slip
+        if question_type in _FREE_RESPONSE_TYPES:
+            observed_free_count += 1
+
+    return (
+        _same_parameter(guess_sum, observed_guess_sum)
+        and _same_parameter(slip_sum, observed_slip_sum)
+        and free_count == observed_free_count
+    )
+
+
+def _population_provenance(population: SkillPopulation) -> dict[str, Any]:
+    """Freeze the exact active-practice item inputs and derivation formula."""
+    items = sorted(population.items, key=lambda item: item["question_id"])
+    return {
+        "status": "derived",
+        "formula_version": "bkt-content-prior-v1",
+        "population": {
+            "source": "active_practice_questions",
+            "skill_id": population.skill_id,
+            "question_count": population.n_questions,
+            "free_response_count": population.n_free_response,
+            "guess_sum": population.guess_sum,
+            "slip_sum": population.slip_sum,
+            "items": items,
+        },
+        "derivation": {
+            "p_g_floor": P_G_FLOOR,
+            "p_s_bounds": list(P_S_BOUNDS),
+            "mastery_margin": MASTERY_MARGIN,
+            "guess_formula": "true_false=0.5; fixed_choice=1/n_options; otherwise=0",
+            "slip_formula": "(1-p_g)*(1-sigmoid(max(0.1,discrimination)*mastery_margin))",
+        },
+    }
+
+
 def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
     provenance = row.provenance
     canonical = (
@@ -111,42 +316,27 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
     ):
         population = provenance.get("population")
         derivation = provenance.get("derivation")
-        if isinstance(population, dict) and isinstance(derivation, dict):
-            count = population.get("question_count")
-            guess_sum = population.get("guess_sum")
-            slip_sum = population.get("slip_sum")
-            source_items = population.get("items")
-            floor = derivation.get("p_g_floor")
-            bounds = derivation.get("p_s_bounds")
-            if (
-                isinstance(count, int) and not isinstance(count, bool) and count >= 0
-                and isinstance(source_items, list) and len(source_items) == count
-                and population.get("source") == "active_practice_questions"
-                and _is_finite_parameter(guess_sum)
-                and _is_finite_parameter(slip_sum)
-                and _is_finite_parameter(floor)
-                and isinstance(bounds, list) and len(bounds) == 2
-                and _is_finite_parameter(bounds[0])
-                and _is_finite_parameter(bounds[1])
-            ):
-                if count == 0:
-                    expected_p_g, expected_p_s = defaults.p_g, defaults.p_s
-                else:
-                    expected_p_g = max(float(guess_sum) / count, float(floor))
-                    expected_p_s = min(
-                        max(float(slip_sum) / count, float(bounds[0])),
-                        float(bounds[1]),
-                    )
-                status = (
-                    "derived"
-                    if _same_parameter(row.p_l0, defaults.p_l0)
-                    and _same_parameter(row.p_t, defaults.p_t)
-                    and _same_parameter(row.p_g, expected_p_g)
-                    and _same_parameter(row.p_s, expected_p_s)
-                    and _same_parameter(row.p_dk_known, defaults.p_dk_known)
-                    and _same_parameter(row.p_dk_unknown, defaults.p_dk_unknown)
-                    else "unverified"
-                )
+        if _content_population_matches(row.skill_id, population, derivation):
+            count = population["question_count"]
+            guess_sum = float(population["guess_sum"])
+            slip_sum = float(population["slip_sum"])
+            floor = float(derivation["p_g_floor"])
+            bounds = derivation["p_s_bounds"]
+            if count == 0:
+                expected_p_g, expected_p_s = defaults.p_g, defaults.p_s
+            else:
+                expected_p_g = max(guess_sum / count, floor)
+                expected_p_s = min(max(slip_sum / count, float(bounds[0])), float(bounds[1]))
+            status = (
+                "derived"
+                if _same_parameter(row.p_l0, defaults.p_l0)
+                and _same_parameter(row.p_t, defaults.p_t)
+                and _same_parameter(row.p_g, expected_p_g)
+                and _same_parameter(row.p_s, expected_p_s)
+                and _same_parameter(row.p_dk_known, defaults.p_dk_known)
+                and _same_parameter(row.p_dk_unknown, defaults.p_dk_unknown)
+                else "unverified"
+            )
 
     elif (
         row.source == "calibrated"
@@ -224,6 +414,180 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
         "calibration_user_count": row.calibration_user_count,
         "calibrated_at": row.calibrated_at.isoformat() if row.calibrated_at else None,
     }
+
+
+def _params_from_row(row: SkillBKTParams) -> SkillParams:
+    return SkillParams(
+        p_l0=row.p_l0,
+        p_t=row.p_t,
+        p_g=row.p_g,
+        p_s=row.p_s,
+        p_dk_known=row.p_dk_known,
+        p_dk_unknown=row.p_dk_unknown,
+    )
+
+
+async def collect_populations(
+    db: AsyncSession,
+    *,
+    skill_id: str | None = None,
+) -> dict[str, SkillPopulation]:
+    """Collect deterministic priors from active practice questions only.
+
+    The exact item IDs, format, option count, discrimination and calculated
+    per-item rates are retained in provenance. Simulacro and inactive items
+    never contribute to a practice prior.
+    """
+    statement = (
+        select(
+            Question.id,
+            Question.skill_id,
+            Question.type,
+            Question.options_es,
+            Question.discrimination,
+        )
+        .where(
+            Question.is_active.is_(True),
+            Question.pool == "practica",
+        )
+        .order_by(Question.skill_id, Question.id)
+    )
+    if skill_id is not None:
+        statement = statement.where(Question.skill_id == skill_id)
+    rows = (await db.execute(statement)).all()
+    populations: dict[str, SkillPopulation] = {}
+    for question_id, item_skill_id, question_type, options, discrimination in rows:
+        if not isinstance(item_skill_id, str) or not item_skill_id:
+            raise ValueError("active practice question has an invalid skill_id")
+        effective_discrimination = 1.0 if discrimination is None else discrimination
+        if (
+            not isinstance(question_type, str)
+            or not question_type
+            or not _is_finite_parameter(effective_discrimination)
+            or float(effective_discrimination) <= 0.0
+        ):
+            raise ValueError(f"active practice question {question_id!r} has invalid BKT inputs")
+        option_count = _options_count(options)
+        guess = format_guess_rate(question_type, option_count)
+        slip = slip_rate(guess, float(effective_discrimination))
+        pop = populations.setdefault(
+            item_skill_id,
+            SkillPopulation(skill_id=item_skill_id),
+        )
+        pop.n_questions += 1
+        pop.guess_sum += guess
+        pop.slip_sum += slip
+        if question_type in _FREE_RESPONSE_TYPES:
+            pop.n_free_response += 1
+        pop.items.append(
+            {
+                "question_id": str(question_id),
+                "skill_id": item_skill_id,
+                "question_type": question_type,
+                "option_count": option_count,
+                "discrimination": float(effective_discrimination),
+                "guess_rate": guess,
+                "slip_rate": slip,
+                "is_active": True,
+                "pool": "practica",
+            }
+        )
+    return populations
+
+
+def _apply_content_prior(row: SkillBKTParams, population: SkillPopulation) -> SkillParams:
+    """Set the persisted prior and its complete content-derived provenance."""
+    params = derive_params(population)
+    row.p_l0 = params.p_l0
+    row.p_t = params.p_t
+    row.p_g = params.p_g
+    row.p_s = params.p_s
+    row.p_dk_known = params.p_dk_known
+    row.p_dk_unknown = params.p_dk_unknown
+    row.source = "prior"
+    row.parameter_version = "bkt-content-prior-v1"
+    row.provenance = _population_provenance(population)
+    row.calibration_sample_size = None
+    row.calibration_user_count = None
+    row.calibrated_at = None
+    return params
+
+
+async def refresh_skill_params(db: AsyncSession, skill_id: str) -> SkillParams:
+    """Derive and persist one skill's prior under a per-skill parent-row lock."""
+    if not isinstance(skill_id, str) or not skill_id:
+        raise ValueError("skill_id must be a non-empty string")
+    # Lock the parent so concurrent first-time inserts for this skill serialize
+    # even when skill_bkt_params does not yet contain a row.
+    skill = await db.scalar(
+        select(Skill.id).where(Skill.id == skill_id).with_for_update()
+    )
+    if skill is None:
+        return SkillParams()
+
+    populations = await collect_populations(db, skill_id=skill_id)
+    population = populations.get(skill_id)
+    row = (
+        await db.execute(
+            select(SkillBKTParams)
+            .where(SkillBKTParams.skill_id == skill_id)
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+
+    # With no active practice items, there is no new content evidence. Keep an
+    # existing row intact; otherwise the honest result is the shared defaults.
+    if population is None:
+        return _params_from_row(row) if row is not None else SkillParams()
+
+    if row is not None and row.source == "calibrated":
+        return _params_from_row(row)
+    if row is None:
+        row = SkillBKTParams(skill_id=skill_id)
+        db.add(row)
+
+    params = _apply_content_prior(row, population)
+    await db.flush()
+    return params
+
+
+async def refresh_all_skill_params(db: AsyncSession) -> int:
+    """Refresh all active-practice skill priors without overwriting calibration."""
+    populations = await collect_populations(db)
+    if not populations:
+        return 0
+    skill_ids = sorted(populations)
+    # Lock parents in a stable order before inspecting/inserting parameter rows.
+    await db.execute(
+        select(Skill.id)
+        .where(Skill.id.in_(skill_ids))
+        .order_by(Skill.id)
+        .with_for_update()
+    )
+    existing = {
+        row.skill_id: row
+        for row in (
+            await db.execute(
+                select(SkillBKTParams)
+                .where(SkillBKTParams.skill_id.in_(skill_ids))
+                .order_by(SkillBKTParams.skill_id)
+                .with_for_update()
+            )
+        ).scalars().all()
+    }
+    written = 0
+    for current_skill_id in skill_ids:
+        row = existing.get(current_skill_id)
+        if row is not None and row.source == "calibrated":
+            continue
+        if row is None:
+            row = SkillBKTParams(skill_id=current_skill_id)
+            db.add(row)
+        _apply_content_prior(row, populations[current_skill_id])
+        written += 1
+    await db.flush()
+    return written
+
 
 
 async def load_registry(db: AsyncSession, model: BKTModel) -> int:
