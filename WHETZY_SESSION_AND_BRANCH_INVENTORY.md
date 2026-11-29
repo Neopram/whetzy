@@ -543,3 +543,17 @@ El historial de este inventario conserva el estado observado el 2026-11-02. El e
 - No se ejecutaron pruebas como parte de esta reconciliación y no hubo cambios en `master`, merge ni despliegue.
 
 La integración se centraliza en #489 para evitar ramas de migración divergentes y conflictos repetidos en i18n, CHANGELOG, modelos y documentación.
+
+
+### Addendum — rescate de #488 sin merge (2026-11-29)
+
+#488 se cerró sin merge por contaminación del integrador. Se inspeccionó el diff por archivo y se portaron selectivamente a #489:
+- Rate limiting PostgreSQL en staging/production usando la tabla shared_rate_limit_buckets ya migrada en #489, con HMAC-SHA256 por entorno/ventana y 503 fail-closed.
+- Lifecycle de siete tareas background con tracking, logging y cancelación/await antes del drain de telemetría y cierre de DB.
+
+No se portó:
+- practice_answers en readiness de exams.py (requiere contrato y UI).
+- metric_registry.py parcial (métricas NPS y definición de población requieren decisiones Owner).
+- Los artefactos de documentación/CI, E2E, lockfiles y componentes de UI de la rama histórica sin comparar con el sistema actual.
+
+La rama fuente #488 no se reabre ni se fusiona. El rescate se valida en #489; tests todavía pendientes.
