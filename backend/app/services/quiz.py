@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import random
+from types import SimpleNamespace
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -1076,6 +1077,7 @@ async def apply_exam_evidence(
     correct: bool,
     *,
     response_time_ms: int,
+    frozen: dict[str, Any] | None = None,
 ) -> float:
     """Feeds one exam answer to the engine exactly as a quiz answer is fed (17.2).
 
@@ -1111,11 +1113,32 @@ async def apply_exam_evidence(
 
     Returns the skill's mastery after the update.
     """
-    state = await _get_or_create_skill_state(db, user.id, question.skill_id)
+    # A timed exam passes the exact item parameters and skill mapping captured
+    # at delivery. The lightweight proxy is deliberately not attached to the ORM:
+    # an old sitting must not overwrite a newly edited question's live Elo state.
+    if frozen is not None:
+        evidence = frozen["evidence"]
+        public = frozen["public"]
+        question_for_engine = SimpleNamespace(
+            id=question.id,
+            skill_id=evidence["skill_id"],
+            type=public["type"],
+            options_es=public.get("options_es"),
+            options_en=public.get("options_en"),
+            guessing=evidence["guessing"],
+            discrimination=evidence["discrimination"],
+            elo_rating=evidence["elo_rating"],
+            elo_updates=evidence["elo_updates"],
+            expected_time_ms=evidence["expected_time_ms"],
+            difficulty_tier=evidence["difficulty_tier"],
+        )
+    else:
+        question_for_engine = question
+    state = await _get_or_create_skill_state(db, user.id, question_for_engine.skill_id)
     # G1 (BUILD-08): per-skill BKT parameters before the update.
-    await ensure_params(db, bkt, question.skill_id)
+    await ensure_params(db, bkt, question_for_engine.skill_id)
     _apply_engines(
-        state, question, correct, response_time_ms, question.expected_time_ms, _now(),
-        source="test_out",
+        state, question_for_engine, correct, response_time_ms,
+        question_for_engine.expected_time_ms, _now(), source="test_out",
     )
     return state.p_known
