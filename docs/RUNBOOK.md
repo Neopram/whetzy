@@ -817,3 +817,8 @@ Los 15 minutos son solo un filtro de triage, no un timeout contractual. Ajustarl
 ### Minimización de mensajes de error del worker
 
 Los errores de ejecución y confirmación de job almacenan el código de resultado y el tipo de excepción, no el texto libre de proveedor/DB. Los logs siguen la misma regla: nunca añadir `str(exc)`, tokens o payloads de usuario al error del job. Para depurar, usar el ID del job y la correlación restringida de proveedor/infraestructura; no ampliar el mensaje persistido con datos secretos.
+
+
+### Cancelación de lotes con ownership token — 2026-11-29
+
+`process_pending_jobs(max_jobs>1)` puede reclamar más de un job para procesarlos secuencialmente. Si el worker se cancela durante el handler de una fila, las filas posteriores del mismo lote no han iniciado efectos y deben volver a `queued`. La rama #489 implementa `_release_unstarted_batch_tail()` para liberarlas mediante el mismo UPDATE condicional por `id + status=running + claim_token`; el job interrumpido queda `failed` con resultado desconocido y no se reintenta automáticamente. Regresión escrita: `test_cancelled_batch_releases_jobs_whose_handlers_never_started`. Pendiente de ejecución real en CI/runner. No tratar la corrección como validada hasta disponer de steps y logs para el HEAD exacto.
