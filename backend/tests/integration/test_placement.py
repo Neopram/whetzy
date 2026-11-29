@@ -21,6 +21,8 @@ import uuid
 import pytest
 from sqlalchemy import select
 
+from app.models.content import Question
+from app.models.session import Response
 from app.models.user import UserSkillState
 from app.services.placement import SEED_PRIOR
 
@@ -322,6 +324,11 @@ async def test_placement_seeds_user_skill_state_on_finish(
     gives accuracy=1.0; p_known must be capped at < 0.95.
     """
     start = await _start_session(client, auth_headers, content_seed["track_id"])
+    question = await db_session.get(Question, start["question"]["id"])
+    assert question is not None
+    question.content_version = 7
+    await db_session.flush()
+
     await client.post(
         f"{BASE}/answer",
         json={
@@ -332,6 +339,12 @@ async def test_placement_seeds_user_skill_state_on_finish(
         },
         headers=auth_headers,
     )
+
+    recorded = await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+    )
+    assert recorded is not None
+    assert recorded.question_version == 7
 
     state = await db_session.scalar(
         select(UserSkillState).where(
