@@ -28,8 +28,8 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
 from app.models.content import Module, Question, Skill, Track
-from app.models.session import Response, StudySession
 from app.models.learning_assistance import LearningAssistanceEvent
+from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
 from app.schemas.content import QuestionPublic
 from app.schemas.session import (
@@ -744,7 +744,7 @@ async def start_session(
         skill_id=req.skill_id,
         module_id=req.module_id,
         domain_id=req.domain_id,
-        assistance_audit_version=1,
+        assistance_audit_version=1 if req.mode in {"study", "review"} else None,
     )
     db.add(session)
     await db.flush()
