@@ -198,3 +198,39 @@ async def test_calibration_promotion_preserves_content_guess_and_slip_priors(
     assert row.provenance["status"] == "verified"
     assert row.calibration_sample_size == 3600
     assert row.calibration_user_count == 300
+
+
+@pytest.mark.asyncio
+async def test_collection_fails_closed_when_assistance_context_is_not_recorded(
+    db_session, user, content_seed
+) -> None:
+    session = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=content_seed["track_id"],
+    )
+    db_session.add(session)
+    await db_session.flush()
+    for _ in range(3):
+        db_session.add(Response(
+            session_id=session.id,
+            question_id=content_seed["question_id"],
+            correct=True,
+            grade=4,
+            response_time_ms=1000,
+            engine_transition_snapshot={
+                "snapshot_version": 1,
+                "source": "practice",
+                "declared_unknown": False,
+                "question": {
+                    "id": content_seed["question_id"],
+                    "skill_id": content_seed["skill_id"],
+                },
+            },
+        ))
+    await db_session.commit()
+
+    sequences, _digest = await collect_practice_sequences(
+        db_session, content_seed["skill_id"]
+    )
+    assert sequences == []
