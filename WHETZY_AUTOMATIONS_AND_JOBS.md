@@ -173,3 +173,16 @@ La liberación tras rollback del claim es condicional a `job.id`, `status=runnin
 Si se interrumpe el commit que marca un lote como running, ningún handler ha empezado. La rama ejecuta rollback y libera filas únicamente cuando siguen en estado running y conservan el mismo started_at de la reclamación original. Si un segundo worker ya reclamó la fila y actualizó el timestamp, la operación de liberación no modifica esa reclamación.
 
 Este control reduce el riesgo de que el worker cancelado sobrescriba el estado del worker sucesor. La prueba simula esa carrera en test_cancelled_claim_releases_unstarted_job_back_to_queue y comprueba que la segunda reclamación sigue running. Está escrita, no ejecutada. El timestamp guard no es un lease token ni cubre un kill del proceso/host fuera del handler.
+
+
+## Ownership del worker — UUID persistido (2026-11-29)
+
+La revisión final de concurrencia introduce `jobs.claim_token` nullable. Cada claim asigna UUID por job; cleanup y transiciones terminales verifican ID + estado + UUID. La identidad no depende de la precisión del reloj. Se limpia el token al terminar o liberar un claim que nunca entró al handler.
+
+- Cancelación antes del handler: rollback y liberación condicional a `queued`.
+- Cancelación/error después de iniciar el handler: `failed` con outcome desconocido; no requeue ni retry automático.
+- El COMMIT terminal ambiguo se reconcilia sin sobrescribir un `done` ya persistido.
+- Un handler rechazado antes de iniciar (unknown/disabled type) termina en fallo determinista.
+- Migración `20261130_job_claim_token`; downgrade protegido si hay tokens activos o residuales.
+
+No se ha añadido lease expiry, heartbeat, DLQ ni idempotencia externa por proveedor. Las filas `running` antiguas sin token precisan triage; no se recuperan automáticamente. Pruebas escritas, no ejecutadas.
