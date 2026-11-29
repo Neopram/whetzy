@@ -92,3 +92,8 @@ Se solicitó un reintento de los cuatro jobs fallidos del run `46231006749` sobr
 ## Último snapshot de validación — 2026-11-29 05:56 UTC
 
 HEAD observado: `5210648a917a05a88872c7a7bc8a0cd246e3c5cf`; PR #489 abierta y draft, 513 commits ahead / 0 behind, 304 archivos (+21.229 / −2.065). Run `46231263592`: failure en frontend/backend/Android/E2E; los cuatro jobs devuelven `steps=null`. No hay evidencia de ejecución de tests. El cambio BKT descrito en §28 de WCE tiene tests escritos, no ejecutados. No aceptar ni fusionar hasta tener CI con pasos/logs reales y revisión del diff.
+
+
+## Snapshot de CI posterior al cambio BKT — 2026-11-29 05:57 UTC
+
+HEAD observado antes de este addendum: `06635dfeb775f08bf357bb75e5ed3d9d956e3d31`. PR #489 sigue OPEN/DRAFT/unmerged; 522 commits ahead / 0 behind; 308 archivos (+21.277 / −2.070). Run `46231347354` concluyó failure en Android, E2E, frontend y backend; todos los jobs tienen `steps=null`. Por tanto, los tests añadidos al BKT y los checks documentales no se han ejecutado. Se requiere resolver GitHub Actions/runner y obtener logs reales antes de aceptar.
