@@ -5,7 +5,9 @@ import random
 
 import pytest
 
+from app.models.bkt import SkillBKTParams
 from app.models.session import Response, StudySession
+from app.services.engine import bkt_calibration
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 from app.services.engine.bkt_calibration import (
     MIN_RESPONSES,
@@ -141,3 +143,50 @@ async def test_collection_uses_only_contiguous_frozen_practice_sequences(
     assert len(sequences) == 1
     assert len(sequences[0].observations) == 3
     assert len(digest) == 64
+
+
+@pytest.mark.asyncio
+async def test_calibration_promotion_preserves_content_guess_and_slip_priors(
+    db_session, content_seed, monkeypatch
+) -> None:
+    async def fake_collect(_db, _skill_id):
+        return _synthetic_sequences(), "a" * 64
+
+    def fake_fit(_sequences, *, baseline_p_l0, baseline_p_t):
+        return {
+            "status": "accepted",
+            "sample_size": 3600,
+            "user_count": 300,
+            "sequence_count": 300,
+            "train_user_count": 240,
+            "validation_user_count": 60,
+            "baseline": {"p_l0": baseline_p_l0, "p_t": baseline_p_t},
+            "fitted": {"p_l0": 0.31, "p_t": 0.09},
+            "validation": {
+                "response_count": 720,
+                "baseline_log_likelihood": -500.0,
+                "fitted_log_likelihood": -450.0,
+                "improvement_per_response": 50.0 / 720,
+            },
+            "method": "bkt-user-holdout-grid-v1",
+        }
+
+    monkeypatch.setattr(bkt_calibration, "collect_practice_sequences", fake_collect)
+    monkeypatch.setattr(bkt_calibration, "fit_parameters", fake_fit)
+
+    result = await bkt_calibration.calibrate_skill(
+        db_session, content_seed["skill_id"], promote=True
+    )
+    await db_session.commit()
+    row = await db_session.get(SkillBKTParams, content_seed["skill_id"])
+
+    assert result["promoted"] is True
+    assert row is not None
+    assert row.source == "calibrated"
+    assert row.parameter_version == "bkt-calibrated-v1"
+    assert row.p_l0 == pytest.approx(0.31)
+    assert row.p_t == pytest.approx(0.09)
+    assert row.p_g == pytest.approx(1 / 3)
+    assert row.provenance["status"] == "verified"
+    assert row.calibration_sample_size == 3600
+    assert row.calibration_user_count == 300
