@@ -74,6 +74,7 @@ async def seeded(db_session, user: User, owner: User):
         UserBlock(blocker_id=other.id, blocked_id=user.id),
         UserBlock(blocker_id=user.id, blocked_id=other.id),
         AdminActionLog(actor_id=owner.id, target_user_id=user.id, action="view", ip="198.51.100.200"),
+        AdminActionLog(actor_id=user.id, target_user_id=other.id, action="change", reason="my action"),
     ])
     await db_session.commit()
     return other
@@ -88,7 +89,7 @@ async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers,
     assert [r["ip"] for r in tables["login_attempts"]] == ["203.0.113.4"]
     assert [r["enabled"] for r in tables["user_2fa"]] == [True]
     assert len(tables["refresh_tokens"]) == 1
-    assert [r["action"] for r in tables["admin_action_log"]] == ["view"]
+    assert {r["action"] for r in tables["admin_action_log"]} == {"view", "change"}
     assert data["export_meta"]["version"] == 3
     assert set(data["export_meta"]["excluded_tables"]) == set(data_export.EXCLUDED)
 
@@ -110,10 +111,11 @@ async def test_other_peoples_data_stays_out(client, auth_headers, seeded, owner:
     assert "reporter_id" not in report and report["reported_id"] == str(user.id)
     # Solo el bloqueo que hizo ella; el que le hicieron diría quién.
     assert [b["blocked_id"] for b in data["tables"]["user_blocks"]] == [str(other.id)]
-    [log] = data["tables"]["admin_action_log"]
-    assert "actor_id" not in log and "ip" not in log
+    logs = data["tables"]["admin_action_log"]
+    assert {row["action"] for row in logs} == {"view", "change"}
+    assert all("actor_id" not in row and "target_user_id" not in row and "ip" not in row for row in logs)
     text = str(data)
-    assert str(owner.id) not in text and "198.51.100.200" not in text
+    assert str(owner.id) not in text and str(other.id) not in text and "198.51.100.200" not in text
 
 
 @pytest.mark.asyncio
