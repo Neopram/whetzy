@@ -13,6 +13,7 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
 import sqlalchemy as sa
 
 from app.models.bkt import SkillBKTParams
@@ -150,3 +151,29 @@ def test_provenance_migration_marks_legacy_rows_without_inventing_calibration() 
         _correr(conn, mod.downgrade)
         cols = {column["name"] for column in sa.inspect(conn).get_columns("skill_bkt_params")}
         assert cols == {"skill_id", "source"}
+
+
+def test_provenance_downgrade_refuses_to_discard_new_evidence() -> None:
+    mod = _migracion_provenance()
+    with sa.create_engine("sqlite://").begin() as conn:
+        conn.execute(sa.text(
+            "CREATE TABLE skill_bkt_params (skill_id VARCHAR(64) PRIMARY KEY, source VARCHAR(16) NOT NULL)"
+        ))
+        conn.execute(sa.text(
+            "INSERT INTO skill_bkt_params (skill_id, source) VALUES ('skill-a', 'prior')"
+        ))
+        _correr(conn, mod.upgrade)
+        conn.execute(
+            sa.text(
+                "UPDATE skill_bkt_params SET parameter_version=:version, "
+                "provenance=:provenance, calibration_sample_size=120, "
+                "calibration_user_count=24, calibrated_at='2026-11-29T10:00:00' "
+                "WHERE skill_id='skill-a'"
+            ),
+            {
+                "version": "bkt-calibrated-v1",
+                "provenance": '{"status":"verified","method":"offline-fit-v1"}',
+            },
+        )
+        with pytest.raises(RuntimeError, match="refusing to discard it"):
+            _correr(conn, mod.downgrade)
