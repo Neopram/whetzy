@@ -325,3 +325,6 @@ C0 remains partially implemented. SQLite migration upgrade/downgrade tests now c
 The snapshot is populated only for the persisted quiz response path. `apply_evidence()` calls without a Response row (for example duels/test-outs) still update the engines but do not yet persist a transition ledger. Existing historical responses remain NULL and are not backfilled: their exact transition inputs cannot be reconstructed from current mutable parameters. The nullable migration `20261130_engine_transition_snapshots` follows `20261130_session_delivery_snapshots`; downgrade refuses to discard non-null evidence.
 
 Regression assertions cover presence and shape of BKT/Elo/FSRS transition fields, and a SQLite migration test covers upgrade, protected downgrade and empty downgrade. Tests are written, not executed. This is a new audit surface, not a claim that the full engine can yet be replayed automatically: deterministic replay harness, persisted BKT parameter provenance/version, non-quiz evidence paths and runner-backed validation remain open.
+
+
+A pure regression pair now verifies the previously missing edge case directly: a fast correct same-day review keeps `Response.grade=4` for XP while the effective FSRS grade is capped to 3; after the one-day boundary, the effective grade remains 4. These tests are written but not executed.
