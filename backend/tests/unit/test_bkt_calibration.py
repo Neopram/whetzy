@@ -323,3 +323,91 @@ def test_calibrated_registry_rejects_inconsistent_sample_and_holdout_counts() ->
 def test_calibrated_registry_accepts_well_formed_verified_provenance() -> None:
     row = _valid_calibrated_parameter_row()
     assert _parameter_metadata(row)["status"] == "verified"
+
+
+@pytest.mark.asyncio
+async def test_collection_rejects_a_frozen_transition_with_a_tampered_bkt_posterior(
+    db_session, user, content_seed
+) -> None:
+    session = StudySession(
+        user_id=user.id,
+        mode="study",
+        track_id=content_seed["track_id"],
+        assistance_audit_version=1,
+    )
+    db_session.add(session)
+    await db_session.flush()
+
+    params = SkillParams(p_l0=0.1, p_t=0.2, p_g=0.25, p_s=0.1)
+    model = BKTModel(params)
+    state = SkillState(skill_id=content_seed["skill_id"], p_known=params.p_l0)
+    responses = []
+    for index, correct in enumerate((True, False, True)):
+        attempts_before = state.attempts
+        p_known_before = state.p_known
+        model.update(state, correct, p_guess=0.25)
+        snapshot = {
+            "snapshot_version": 1,
+            "source": "practice",
+            "declared_unknown": False,
+            "calibration_eligible": True,
+            "assistance_context": {
+                "hints_used": False,
+                "tutor_used": False,
+                "solution_seen": False,
+            },
+            "outcome": {"correct": correct, "response_time_ms": 1000},
+            "question": {
+                "id": content_seed["question_id"],
+                "skill_id": content_seed["skill_id"],
+            },
+            "bkt": {
+                "version": "bkt-hmm-v1",
+                "params": {
+                    "p_l0": params.p_l0,
+                    "p_t": params.p_t,
+                    "p_g": params.p_g,
+                    "p_s": params.p_s,
+                    "p_dk_known": params.p_dk_known,
+                    "p_dk_unknown": params.p_dk_unknown,
+                },
+                "p_known_before": p_known_before,
+                "p_known_after_policy_bound": state.p_known,
+                "p_known_unbounded_after": state.p_known,
+                "parameter_metadata": {
+                    "parameter_version": "bkt-content-prior-v1",
+                    "source": "prior",
+                    "status": "derived",
+                    "provenance_sha256": "c" * 64,
+                },
+                "p_guess_override": 0.25,
+                "attempts_before": attempts_before,
+                "attempts_after": state.attempts,
+            },
+        }
+        if index == 1:
+            snapshot["bkt"]["p_known_unbounded_after"] = 0.123
+            snapshot["bkt"]["p_known_after_policy_bound"] = 0.123
+        responses.append(
+            Response(
+                session_id=session.id,
+                question_id=content_seed["question_id"],
+                correct=correct,
+                grade=4 if correct else 1,
+                response_time_ms=1000,
+                engine_transition_snapshot=snapshot,
+            )
+        )
+    db_session.add_all(responses)
+    await db_session.commit()
+
+    sequences, _digest = await collect_practice_sequences(
+        db_session,
+        content_seed["skill_id"],
+        baseline_p_l0=0.1,
+        baseline_p_t=0.2,
+    )
+
+    # The invalid middle transition breaks the contiguous chain; the later
+    # row cannot bridge across the rejected evidence.
+    assert sequences == []
