@@ -139,7 +139,7 @@ async def test_nothing_is_purged_before_30_days(db_session, user) -> None:
 
 
 @pytest.mark.asyncio
-async def test_purge_erases_personal_data_and_keeps_nothing_identifying(db_session, user) -> None:
+async def test_purge_erases_personal_data_and_pseudonymizes_user(db_session, user) -> None:
     original_email = user.email
     user.is_premium = True
     user.subscription_status = "active"
