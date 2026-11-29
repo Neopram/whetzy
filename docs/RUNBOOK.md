@@ -773,3 +773,8 @@ La misma regla de propagación de AbortError se aplica también al JSON de refre
 The common API deadline now uses an explicit promise race in addition to AbortController. This ensures the caller settles even if a custom/test transport ignores AbortSignal. Caller cancellation remains an AbortError and is not converted into a network failure. Timeouts remain ApiError 408 / outcome unknown; a mutation is not automatically repeated.
 
 The job worker now claims one job per default iteration. If shutdown/cancellation interrupts an executing job or its terminal-state commit, it attempts to persist status=failed and error code `job_execution_cancelled_outcome_unknown`, clears result and re-raises cancellation. This is intentionally not an automatic retry: side effects must be reconciled first. Regression tests are written in `frontend/src/test/services.api.test.ts` and `backend/tests/test_background.py`, not executed. See `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Claim interrumpido antes del handler
+
+Si el commit de claim falla o se cancela antes de ejecutar el handler, el worker hace rollback e intenta devolver las filas no iniciadas a `queued`. Esto es seguro porque todavía no se han producido efectos del handler. Es distinto de una cancelación durante la ejecución: en ese caso se guarda `failed` / `job_execution_cancelled_outcome_unknown` y nunca se reencola automáticamente. Ambos caminos tienen tests escritos/no ejecutados.
