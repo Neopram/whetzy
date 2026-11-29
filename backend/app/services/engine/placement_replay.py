@@ -26,9 +26,13 @@ class PlacementReplayError(ValueError):
 
 def cat_rng_index(seed: int, candidate_count: int) -> int:
     """Stable unbiased index from a cryptographically generated 128-bit seed."""
-    if not isinstance(seed, int) or seed < 0 or seed >= 2**128:
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0 or seed >= 2**128:
         raise PlacementReplayError("CAT RNG seed is invalid")
-    if not isinstance(candidate_count, int) or candidate_count < 1:
+    if (
+        isinstance(candidate_count, bool)
+        or not isinstance(candidate_count, int)
+        or not 1 <= candidate_count <= 2**64
+    ):
         raise PlacementReplayError("CAT RNG candidate count is invalid")
     limit = 2**64 - (2**64 % candidate_count)
     seed_bytes = seed.to_bytes(16, "big")
