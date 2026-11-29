@@ -341,6 +341,8 @@ async def action_log(
                 "id": row.id,
                 "created_at": row.created_at,
                 "action": row.action,
+                "result": row.result,
+                "request_id": row.request_id,
                 "reason": row.reason,
                 "data": row.data,
                 "actor_username": actor_name,
