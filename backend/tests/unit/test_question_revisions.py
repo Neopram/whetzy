@@ -50,6 +50,22 @@ def test_answer_key_change_is_a_grader_revision_only():
     assert impact["delivery"]["changed"] is False
 
 
+def test_option_change_is_both_presentation_and_grader_input():
+    changed = {**BASE, "options_es": ["B", "A"]}
+    impact = compare_revisions(BASE, changed)
+    assert impact["presentation"]["changed"] is True
+    assert impact["grader"]["changed"] is True
+    assert impact["model"]["changed"] is False
+    assert impact["delivery"]["changed"] is False
+
+
+def test_is_active_is_not_assumed_when_source_does_not_declare_it():
+    sparse = {"id": "q1", "skill_id": "skill-a", "question_es": "Q"}
+    explicitly_active = {**sparse, "is_active": True}
+    impact = compare_revisions(sparse, explicitly_active)
+    assert impact["delivery"]["changed"] is True
+
+
 def test_model_input_changes_are_not_confused_with_learned_elo_state():
     changed = {
         **BASE,
@@ -91,6 +107,5 @@ def test_missing_optional_defaults_match_explicit_loader_defaults():
         "difficulty_tier": "medium",
         "expected_time_ms": 15000,
         "pool": "practica",
-        "is_active": True,
     }
     assert revision_fingerprints(sparse) == revision_fingerprints(explicit)
