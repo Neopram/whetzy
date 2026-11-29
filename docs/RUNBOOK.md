@@ -728,3 +728,6 @@ Static graph status: the 89 revision headers were inspected; source metadata for
 ### Replay operativo de Placement (solo lectura)
 
 Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session-id <UUID>`. El servicio `replay_placement_session()` reconstruye el replay desde las filas persistidas, no desde fixtures manuales: comprueba orden/ordinal, snapshot de pregunta, CAT candidate pool, pregunta respondida, resultado correcto, historial administrado, balance de módulos, frontera y EAP anterior. Si la sesión está en curso también verifica la pregunta pendiente; devuelve `partial_verified`. Solo devuelve `verified` para una sesión cerrada con todos los pasos comprobables. Es estrictamente read-only; no corrige ni reescribe datos. Legacy snapshots ausentes devuelven `unreplayable`.
+
+
+**Límite de auditoría:** el replay CAT/EAP demuestra consistencia con los snapshots almacenados, no exhaustividad del pool vivo ni resistencia criptográfica a un administrador que pueda reescribir base de datos y hashes. No llamarlo tamper-proof o no repudiable. Para eso se requiere firma/HMAC con clave externa a la base, rotación, control de acceso y verificación independiente.
