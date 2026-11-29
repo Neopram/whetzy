@@ -70,3 +70,24 @@ Los commits de corrección posteriores aún requieren un run asociado a su SHA e
 4. Probar PostgreSQL con dos workers, bloqueo `SKIP LOCKED`, caída tras claim y recuperación controlada.
 5. Definir política de lease y reintentos por tipo, con Owner approval cuando existan side effects.
 6. Asociar logs y resultados a SHA, entorno y comando; actualizar el ledger sin alterar estados DONE no demostrados.
+
+
+## Segunda revisión del mismo límite — propagación en todos los caminos JSON
+
+La búsqueda de todos los `response.json()` del cliente encontró tres catches adicionales que podían absorber aborts:
+- refresh de sesión (`doRefresh()`);
+- body de respuestas HTTP no exitosas en el cliente común;
+- body de error de login.
+
+Se actualizaron para tolerar body inválido/vacío solo cuando la operación no fue abortada. Si el signal está abortado, propagan el error al wrapper de deadline. En refresh, el timeout queda clasificado como `unavailable`, nunca como refresh exitoso ni como sesión inválida.
+
+Regresiones añadidas:
+- timeout durante el body de una respuesta no-2xx;
+- timeout durante el body del refresh 200, sin declarar sesión renovada ni expirar la sesión;
+- la regresión anterior de `fetchJsonWithTimeout()` con body pendiente.
+
+Commits adicionales:
+- `a239db7cb9fc2639372f5ff9f6e5528d0a09295d` — propagación de abort en refresh, errores HTTP y login.
+- `c939dd21493b1d2a528e978cb7c13e430e36e997` — pruebas de body no-2xx y refresh bloqueado.
+
+Estas pruebas siguen siendo TESTS_WRITTEN, no TESTED. No hay runner local ni remoto acreditado en esta intervención.
