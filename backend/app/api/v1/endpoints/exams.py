@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import uuid
+from types import SimpleNamespace
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -391,15 +392,11 @@ async def submit_track_exam(
         # what they know, only about the clock.
         frozen = snapshot_by_id(attempt.question_snapshots)
         if frozen is not None:
-            questions = (
-                await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-            ).all()
-            live_by_id = {q.id: q for q in questions}
             for question_id in attempt.question_ids:
                 item = frozen[question_id]
-                question = live_by_id.get(question_id)
-                if question is None:
-                    continue
+                # The snapshot is sufficient for the engine; do not require a
+                # mutable Question row to survive for an already-started exam.
+                question = SimpleNamespace(id=question_id)
                 chosen = answers.get(question_id)
                 evidence = item["evidence"]
                 correct = chosen is not None and chosen == item["grader"]["correct_index"]
