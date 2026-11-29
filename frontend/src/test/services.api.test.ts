@@ -242,6 +242,32 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the timeout active while reading a successful response body', async () => {
+    vi.useFakeTimers();
+    let signal: AbortSignal | undefined;
+    const mockFetch = vi.fn((_url: string, init: RequestInit) => Promise.resolve({
+      ok: true,
+      status: 200,
+      json: () => new Promise<unknown>((_resolve, reject) => {
+        signal = init.signal as AbortSignal;
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      }),
+    }));
+    vi.stubGlobal('fetch', mockFetch);
+
+    const { quiz, isRequestTimeout } = await import('../services/api');
+    const pending = quiz.start('study');
+    await vi.advanceTimersByTimeAsync(30_000);
+
+    const timeoutError = await pending.then(
+      () => { throw new Error('Expected the response body to time out'); },
+      (error: unknown) => error,
+    );
+    expect(isRequestTimeout(timeoutError)).toBe(true);
+    expect(signal?.aborted).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
   it('does not expire a session when the refresh endpoint times out', async () => {
     vi.useFakeTimers();
     setLoggedInCookie();
