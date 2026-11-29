@@ -1454,3 +1454,6 @@ Se añadió la migración `20261130_engine_transition_snapshots` (parent `202611
 
 
 Se agregan dos tests unitarios puros para la transición FSRS: cap same-day (grade base 4, grade efectivo 3) y límite de un día (grade efectivo 4). Son pruebas escritas; siguen pendientes de ejecución.
+
+
+**Última comprobación 2026-11-30:** workflow 46249516395 (HEAD `e04ea55f5664fbf7a9fa1ee59de2a08d0a531bac`) terminó con los cuatro jobs en `runner_id=0`, `steps=0`. No se ejecutó backend, frontend, Android ni E2E.
