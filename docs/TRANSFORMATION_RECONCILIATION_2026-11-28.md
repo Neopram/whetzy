@@ -876,3 +876,21 @@ No se concede aprobación editorial ni de licencia, no se declara CI PASS y no s
 - \`docs/API.md\` describe la idempotencia.
 
 **Criterio de aceptación pendiente:** probar pérdida real de respuesta después del commit, concurrencia de dos requests iguales, expiración del duelo y navegación/retorno en el cliente. No se declaran tests ejecutados.
+
+
+---
+
+## 40. Oleada 1 — preferencias reales y estados públicos de verificación
+
+**Preferencias de recordatorios de racha**
+- Se añadió \`GET /push/preferences\` para recuperar el valor persistido \`push_streak_enabled\`.
+- El frontend usa un servicio tipado; el interruptor no aparece como activado por un valor local predeterminado.
+- El control espera la lectura inicial, impide cambios durante carga/guardado y solo actualiza el estado visible después del ACK del backend.
+- Al activar, solicita suscripción Push primero; si no se puede suscribir, no enciende la preferencia del servidor. Al desactivar, el backend deja de enviar recordatorios y después se elimina la suscripción local.
+
+**Certificado e informe de dominio**
+- Se preserva la respuesta pública genérica para 404 (anti-enumeración).
+- Los errores de red, 5xx y demás fallos operativos muestran “no se pudo verificar/consultar ahora”, con reintento; ya no se presentan como prueba de inexistencia.
+- Traducciones ES/EN añadidas.
+
+**Pendiente:** ejecutar suites y probar con backend down, 404 real, 500, pérdida de red, permiso Push denegado, endpoint VAPID sin configurar y sincronización entre dispositivos. No se declaran pruebas pasadas.
