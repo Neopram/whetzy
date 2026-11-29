@@ -400,6 +400,7 @@ async def test_account_purge_removes_quiz_placement_and_timed_exam_snapshots(db_
         question_version=1,
         question_snapshot=session_snapshot,
         result_snapshot={"correct": True},
+        engine_transition_snapshot={"snapshot_version": 1, "fsrs": {"grade_effective": 3}},
     ))
     attempt = MockExamAttempt(
         user_id=user.id,
