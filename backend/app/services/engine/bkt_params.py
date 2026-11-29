@@ -143,6 +143,7 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
     ):
         fitted = provenance.get("fitted")
         preserved = provenance.get("preserved_parameters")
+        validation = provenance.get("validation")
         sample_size = provenance.get("sample_size")
         user_count = provenance.get("user_count")
         digest = provenance.get("data_digest_sha256")
@@ -150,8 +151,17 @@ def _parameter_metadata(row: SkillBKTParams) -> dict[str, Any]:
             "verified"
             if isinstance(fitted, dict)
             and isinstance(preserved, dict)
-            and isinstance(sample_size, int) and sample_size > 0
-            and isinstance(user_count, int) and user_count > 0
+            and isinstance(validation, dict)
+            and provenance.get("method") == "bkt-user-holdout-grid-v1"
+            and isinstance(sample_size, int) and sample_size >= 200
+            and isinstance(user_count, int) and user_count >= 30
+            and isinstance(provenance.get("train_user_count"), int)
+            and provenance["train_user_count"] >= 25
+            and isinstance(provenance.get("validation_user_count"), int)
+            and provenance["validation_user_count"] >= 5
+            and provenance["train_user_count"] + provenance["validation_user_count"] == user_count
+            and isinstance(validation.get("improvement_per_response"), (int, float))
+            and validation["improvement_per_response"] >= 0.005
             and sample_size == row.calibration_sample_size
             and user_count == row.calibration_user_count
             and row.calibrated_at is not None
