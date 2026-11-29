@@ -13,6 +13,9 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+from app.core.config import settings
+from app.services.shared_controls import consume_rate_limit_bucket
+
 logger = logging.getLogger("whetzy")
 
 
@@ -55,6 +58,30 @@ class RateLimiter(ABC):
     @abstractmethod
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
         """Check if a request is allowed. Return True if allowed, False if rate limited."""
+
+
+class RateLimitStoreUnavailable(RuntimeError):
+    """Raised when the mandatory shared production rate-limit store is unavailable."""
+
+
+class PostgresRateLimiter(RateLimiter):
+    """Atomic fixed-window limiter shared by staging/production API workers."""
+
+    async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
+        try:
+            return await consume_rate_limit_bucket(
+                settings.ENVIRONMENT,
+                key,
+                limit,
+                window_seconds,
+            )
+        except Exception as exc:
+            # No request key/IP is logged. A DB outage is not an implicit
+            # exemption from authentication/tutor rate limits.
+            logger.error("Shared PostgreSQL rate-limit store unavailable", exc_info=True)
+            raise RateLimitStoreUnavailable(
+                "The shared rate-limit store is temporarily unavailable"
+            ) from exc
 
 
 class InMemoryRateLimiter(RateLimiter):
@@ -128,10 +155,12 @@ class RedisRateLimiter(RateLimiter):
 
 
 def get_rate_limiter(redis_url: str | None = None) -> RateLimiter:
-    """Factory: return Redis limiter if available, else in-memory."""
+    """Use PostgreSQL in deployed environments; Redis is optional for local use."""
+    if settings.ENVIRONMENT in {"staging", "production"}:
+        return PostgresRateLimiter()
     if redis_url:
         try:
             return RedisRateLimiter(redis_url)
-        except Exception as e:  # noqa: BLE001 - cualquier fallo al abrir Redis cae al limitador en memoria
-            logger.warning("Failed to initialize Redis limiter: %s; falling back to in-memory", e)
+        except Exception as exc:  # noqa: BLE001 - optional Redis falls back locally
+            logger.warning("Failed to initialize optional Redis limiter: %s", exc)
     return InMemoryRateLimiter()
