@@ -236,3 +236,12 @@ Se incorpora `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` como ref
 Este catálogo no crea una serie adicional ni altera las doce oleadas. El mapa de dominios se distribuye sobre las oleadas existentes y debe reconciliarse con las series y dependencias ya presentes. Antes de abrir tareas o migraciones, se debe identificar el módulo/código existente, el contrato, el consumidor, la prueba y la fila de ledger aplicable. Si ya está resuelto, se conserva; si está parcial, se completa; si no es viable o no aporta valor, se difiere o descarta con decisión registrada.
 
 **Prioridad de ejecución:** primero integridad de datos, baseline, seguridad, privacidad, contenido y CI ejecutable; después WCE y evidencia de competencias; luego simulación profesional y capacidades de expansión. El ledger `AUTONOMOUS_STATE.md` sigue siendo la única fuente de estados. El catálogo no cambia Free/Pro Max, precios, producción ni autoriza despliegues.
+
+
+## Integración de la orden de calidad y límite Whetzy–WI — 2026-11-29
+
+La orden World-Class se aplica como criterio de aceptación sobre las doce oleadas existentes y el backlog vigente; no sustituye el plan aprobado ni crea oleadas duplicadas. Consultar FINAL_EXECUTION_PROTOCOL.md, PRODUCT_INVARIANTS.md, UX_ACCEPTANCE_GATES.md y TECHNICAL_DEBT_REGISTER_2026-11-29.md.
+
+El boundary contractual se mantiene: WI es institución separada de investigación/orquestación; Whetzy no importa código de WI ni depende de su runtime, base o disponibilidad. Cualquier integración comienza read-only, agregada y aprobada; cada repo conserva sus propias PR, CI, secretos, despliegue, backups y aceptación. No hay fusión cruzada automática.
+
+La estabilidad del cliente API se asigna a la tarea existente 42.3 (PARCIAL), sin abrir una serie duplicada. No se cambia la regla comercial ni el orden de las series 55/12 oleadas. El ledger y los ADR siguen siendo las fuentes únicas de estado y decisiones.
