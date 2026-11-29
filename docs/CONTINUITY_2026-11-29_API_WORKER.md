@@ -168,3 +168,24 @@ Test añadido en `backend/tests/test_background.py`: cancela un handler bloquead
 **Límites:** no se añadió lease recovery ni stale-running requeue. Sin owner token/heartbeat/idempotency por handler sería inseguro recuperar automáticamente un trabajo cuyo side effect es incierto. La solución futura requiere lease renovable, fencing token, contrato de idempotencia y reconciliación por tipo.
 
 Todas las pruebas de esta extensión están escritas; no han sido ejecutadas. El run `46271233191` para el SHA anterior `624b068995bdcadb89c9c5f084d86a740a420d2f` devuelve cuatro jobs en failure y `steps=null`; los commits posteriores aún requieren evidencia de ejecución.
+
+
+## Última defensa de worker — cancelación durante el claim
+
+La inspección de la ventana entre `claim_pending_jobs()` y el inicio del handler encontró otro caso de apagado: si se cancela durante el commit del claim, el job todavía no produjo efectos externos, pero podría quedar `running`.
+
+Corrección:
+- Si el commit del claim se interrumpe o falla, la sesión hace rollback.
+- Los registros reclamados que aún no se han entregado a ningún handler se restauran a `queued`, sin timestamp de inicio ni error terminal.
+- Se intenta persistir esa liberación antes de propagar el error/cancelación.
+- Si la base de datos no permite guardar la liberación, se registra el error y el operador debe revisar la fila; no se simula la recuperación.
+
+Prueba añadida en `backend/tests/test_background.py`: commit del claim lanza CancelledError; rollback + segundo commit liberan el job a queued.
+
+## Últimas regresiones del wrapper API
+
+Se añadieron dos pruebas más en `frontend/src/test/services.api.test.ts`:
+- AbortSignal ya cancelado antes de iniciar una mutación: no se llama a fetch.
+- Reader del body JSON que ignora AbortSignal: el wrapper igualmente finaliza al deadline, aborta la señal y devuelve `request_timeout/outcome=unknown`.
+
+Con esto, las pruebas escritas cubren fetch colgado, JSON body colgado (también un reader que ignora abort), body no-2xx, refresh 200 colgado, cancelación previa y en vuelo, y no reintento de la mutación. Siguen sin ejecutarse debido a la indisponibilidad de runner remoto.
