@@ -662,3 +662,55 @@ async def test_option_less_questions_are_never_drawn_into_an_exam(
     for qid in attempt.question_ids:
         mix[qid.split("_")[1]] = mix.get(qid.split("_")[1], 0) + 1
     assert mix == _EXPECTED_MIX
+
+
+@pytest.mark.asyncio
+async def test_certification_mock_grades_and_reports_from_delivery_snapshot(
+    client: AsyncClient, auth_headers: dict[str, str], cert_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    """A later key or skill-domain edit cannot alter a sitting already served."""
+    started = await client.post(
+        f"{BASE}/mock/start",
+        json={"track_id": cert_seed["track_id"]},
+        headers=auth_headers,
+    )
+    assert started.status_code == 201, started.text
+    attempt_id = uuid.UUID(started.json()["attempt_id"])
+    attempt = await db_session.get(MockExamAttempt, attempt_id)
+    assert attempt is not None and attempt.question_snapshots is not None
+    frozen = {item["id"]: item for item in attempt.question_snapshots["questions"]}
+    first_id = attempt.question_ids[0]
+    first = await db_session.get(Question, first_id)
+    assert first is not None
+    original_domain = frozen[first_id]["evidence"]["domain_id"]
+    replacement_domain = next(d.id for d in (
+        await db_session.scalars(select(Domain).where(Domain.track_id == cert_seed["track_id"]))
+    ).all() if d.id != original_domain)
+
+    first.correct_index = (frozen[first_id]["grader"]["correct_index"] + 1) % 4
+    skill = await db_session.get(Skill, first.skill_id)
+    assert skill is not None
+    skill.domain_id = replacement_domain
+    await db_session.flush()
+
+    answers = [
+        {"question_id": qid, "selected_index": frozen[qid]["grader"]["correct_index"]}
+        for qid in attempt.question_ids
+    ]
+    submitted = await client.post(
+        f"{BASE}/mock/{attempt_id}/submit",
+        json={"answers": answers},
+        headers=auth_headers,
+    )
+    assert submitted.status_code == 200, submitted.text
+    report = submitted.json()["report"]
+    assert report["raw_pct"] == 100.0
+    assert report["snapshot_status"] == "frozen_v1"
+    assert report["evidence_eligible"] is True
+    counts: dict[str, int] = {}
+    for qid in attempt.question_ids:
+        domain_id = frozen[qid]["evidence"]["domain_id"]
+        counts[domain_id] = counts.get(domain_id, 0) + 1
+    reported = {row["domain_id"]: row["total"] for row in report["per_domain"]}
+    assert reported == counts
