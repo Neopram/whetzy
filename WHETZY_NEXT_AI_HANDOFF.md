@@ -217,3 +217,31 @@ La última lectura de GitHub después de la oleada adicional informa:
 - El inventario de review threads de PR devuelve 0 hilos abiertos; no sustituye revisión independiente.
 
 El código nuevo de timeouts, estados inciertos, baja Push, cancelación de workers y claim guard está incorporado en la rama; sus pruebas siguen escritas/no ejecutadas. No se ha mergeado, desplegado, aplicado migración productiva ni tocado `master`.
+
+
+## Continuidad remota exacta — 2026-11-30 / PR #489
+
+**No usar los cortes anteriores como HEAD actual.** El estado remoto confirmado es:
+
+- Rama: `feat/whetzy-clean-transform-2026-11-28`
+- HEAD: `a16b46a9373a2b728e74cc49beafd5c5b4db132f`
+- Base `master`: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`
+- PR #489: OPEN / DRAFT / unmerged; 1.469 commits ahead, 0 behind; 426 archivos (+38.694 / −3.148).
+- Run exacto [46363197279](https://github.com/Neopram/whetzy/actions/runs/46363197279): backend, frontend, Android y E2E completan sin runner (`runner_id=0`, `steps=[]`). No se ejecutó checkout, instalación ni prueba. No declarar PASS ni fallo de código.
+- Master no se modificó; no hubo merge, deploy, migración aplicada ni operación de pago.
+
+### Trabajo técnico incorporado desde el corte anterior
+- Alembic: se reconciliaron el test de grafo, Runbook y ledger con la punta fuente `20261130_admin_failure_audit` (94 archivos visibles); solo inspección estática. PostgreSQL runtime desconocido.
+- Billing: `payout.completed` usa fila bloqueada, identidad exacta e importe exacto; importe ausente/malformado/distinto queda en `processing`. El marketplace/payout sigue desactivado.
+- Sandbox JS: Worker dedicado `/js-worker.js`, CSP de respuesta `connect-src 'none'`, sin scripts externos ni workers hijos, retorno por MessagePort. E2E intenta red/import/worker hijo/spoof; no ejecutado. CSP es defensa en profundidad, no VM.
+- Trust flows: pruebas de 404 vs indisponibilidad para Certificate/Mastery; Duel conserva opción y no avanza sin ACK; backend trata replay idéntico como idempotente y elección distinta como 409; E2E simula commit server-side y pérdida de respuesta.
+- Projects: la documentación ahora refleja que Python/JS son exploratorios y no pueden avanzar ni completar por el booleano del cliente; SQL sigue verificado en servidor.
+
+### Bloqueos y siguiente orden
+1. Owner: resolver disponibilidad/asignación de GitHub Actions hosted runner o autorizar un runner efímero aislado sin secretos de producción. No repetir retries idénticos.
+2. Después: ejecutar primero pruebas focalizadas (Alembic graph, webhook payout, test duels idempotency, Certificate/Mastery retries, JS sandbox CSP, Project verification), corregir fallos reales y luego suite completa.
+3. PostgreSQL desechable: fresh upgrade, downgrade protector y re-upgrade; pruebas de concurrencia/webhooks, export/purge, worker leases.
+4. Mantener gates legales/editoriales, H.10 beta, H.9 accesibilidad física, Paddle cancellation reconciliation, performance/backup/restore y release Owner como bloqueados hasta evidencia.
+5. No fusionar, desplegar, alterar master o activar payments/payouts sin aceptación explícita del Owner.
+
+El histórico de este documento describe cortes anteriores. El SHA anterior y este bloque son la referencia vigente de continuidad.

@@ -525,3 +525,24 @@ Este corte no altera las métricas históricas de este documento. No existe una 
 | CI / release | workflows configurados | cuatro jobs definidos | runner sin steps en runs previos; reconsultar el SHA actual | supply chain pendiente | staging/backup/restore pendiente | release bloqueado |
 
 No derivar un total o porcentaje global. La matriz de estado por tarea está en AUTONOMOUS_STATE.md y la evidencia detallada en TECHNICAL_DEBT_REGISTER_2026-11-29.md.
+
+
+## Snapshot de continuidad y evidencia — 2026-11-30
+
+**SHA:** `a16b46a9373a2b728e74cc49beafd5c5b4db132f` · **PR:** #489 OPEN/DRAFT · **base:** master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+
+Este snapshot complementa la tabla del 2026-11-29; no recalcula los porcentajes históricos del 2 de noviembre, no crea una media global y no convierte pruebas escritas en pruebas ejecutadas.
+
+| Área | Implementación en la rama | Pruebas | Estado real |
+|---|---|---|---|
+| Alembic / migraciones | Test de grafo actualizado a `20261130_admin_failure_audit`; 94 archivos fuente | Test escrito | No ejecutado; PostgreSQL fresh/upgrade/downgrade/re-upgrade desconocido |
+| Billing / payouts | Payout por ID + instructor + processing, con lock y verificación estricta del importe | Regresiones escritas | No ejecutadas; payout permanece desactivado y sin transferencia |
+| Sandbox JavaScript | Worker dedicado, CSP por Worker, retorno privado por MessagePort | E2E adversarial escrito | No ejecutado; no declarar aislamiento verificado |
+| Certificate / Mastery | 404 genérico y error temporal recuperable diferenciados | Tests de retry escritos | No ejecutados |
+| Duel | ACK obligatorio para avanzar; replay idéntico idempotente; selección distinta devuelve 409 | Backend + E2E de pérdida de respuesta escritos | No ejecutados |
+| Project | Python/JS local no otorgan progreso; SQL verificado en servidor | Backend ya cubre manipulación `passed=true`; no ejecutado | Python/JS aún sin verificador confiable |
+| Contenido Track30 | 32 lecciones/420 preguntas con sustitución de fuentes y correcciones registradas | Gates estructurales disponibles | NO_GO hasta revisión humana independiente, exactitud/pedagogía ES/EN y ejecución |
+| Accesibilidad / UX | Criterios por ruta en UX_ACCEPTANCE_GATES y baseline visual histórica | Automatización y revisión manual pendientes | WCAG 2.2 AA no acreditado; beta H.10 no realizada |
+| CI / release | Workflow define backend/frontend/E2E/Android | Run exacto 46363197279 | BLOCKED: runner_id=0, steps=[]; ningún test fue ejecutado |
+
+No derivar un total o porcentaje global. Los próximos estados deben asociarse al SHA y a logs/artefactos reales. Los gates P0 y los bloqueos humanos siguen abiertos.

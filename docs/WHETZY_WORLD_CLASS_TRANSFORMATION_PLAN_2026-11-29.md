@@ -1636,3 +1636,25 @@ Las rutas y criterios concretos están en UX_ACCEPTANCE_GATES.md; las invariante
 
 ### Decisión de integración
 No se añaden nuevas oleadas. Las brechas se asignan a filas de ledger existentes cuando haya correspondencia, y se elevan al Owner si cambian alcance, coste, ADR o datos. La documentación no marca la serie 55 como terminada ni genera porcentaje global.
+
+
+## Snapshot de ejecución de oleadas — 2026-11-30
+
+**SHA observado al corte:** `a16b46a9373a2b728e74cc49beafd5c5b4db132f`; **PR #489** OPEN / DRAFT / unmerged. Este cuadro no sustituye los criterios de aceptación anteriores y no declara completadas las oleadas.
+
+| Oleada | Estado al corte | Evidencia y trabajo incorporado | Lo que sigue bloqueando el cierre |
+|---|---|---|---|
+| 0 — Reconciliación y verdad | PARCIAL | PR/HEAD/base, CI, inventario Alembic, debt register, Runbook, scorecard y handoff reconciliados en este corte | Trazabilidad requisito→ruta→modelo→test completa; inventario de 38 páginas y claims públicos por SHA; actualizar métricas solo con evidencia |
+| 1 — Integridad y P0 de confianza | PARCIAL | Certificate/Mastery separan 404 de outage; Duel no avanza sin ACK y prueba replay idempotente; proyectos ignoran `passed=true`; payout fail-closed; JS Worker CSP + MessagePort | Ejecutar pruebas; security review completa; resolver cancelaciones Paddle y todos los caminos de authz/entitlements |
+| 2 — Educación profunda | BLOCKED / PARCIAL | Auditorías estructurales y gates de contenido existen; Track30 conserva NO_GO | Revisión pedagógica independiente de 32 lecciones/420 preguntas; answer-key/factualidad, similitud/originalidad, equivalencia ES/EN; muestra real H.10 para calibración |
+| 3 — Sistema visual | PARCIAL | Design system, tokens y baseline histórica de 288 capturas | Capturas aprobadas por viewport/tema/idioma; tablet y estados; teclado/lector real H.9; WCAG 2.2 AA manual |
+| 4 — Playground, proyectos y portfolio | PARCIAL | Runtimes locales; SQL verificado en server; JS CSP reforzada; el booleano cliente no otorga progreso | Verificador confiable Python/JS sin ejecución arbitraria en servidor; workspace multiarchivo/debug/datasets/export; prueba adversaria real |
+| 5 — Atlas y gamificación adaptativa | PARCIAL / NO ACEPTADA | BKT/FSRS/Elo, Placement y evidencias CAT/EAP existentes y ampliados | Planner/Atlas/Recovery/Missions, evaluación de spam/abuso, explicación de selección y alternativa equivalente; calibración con datos reales |
+| 6 — Tutor contextual | PARCIAL | Tutor, cuotas, fallback y contexto de skill existen | Evaluación independiente por dominio, grounding/fuentes, utilidad y sesgo; coste/latencia observados; prueba cross-user y fallos reales |
+| 7 — Negocio y administración | PARCIAL | Paddle hardening, ledger de conflictos, revisión Owner+2FA, payout fail-closed, auditoría de fallos 5xx | Outbox/reconciliación de cancelación Paddle, sandbox/concurrencia, alertas/SLA, precios/entitlements y autorización Owner |
+| 8 — Legal, privacidad e IP | BLOCKED / PARCIAL | Export/purge, minimización, matriz de retención y control de licencias | Asesoría legal para GDPR/AI Act/EAA/DSA/consumidor; TTL de ledger; titularidad/licencia y Track30; no automatizar aceptación legal |
+| 9 — Arquitectura y operación | PARCIAL | Worker claim/lease/fencing; deadlines; 94 migraciones fuente; runbook y deuda priorizada | CI runner; PostgreSQL fresh/downgrade/re-upgrade; backup/restore medido; SLO/performance/supply-chain e incident response |
+| 10 — Growth y soporte | BLOCKED / PARCIAL | Textos ES/EN y flujos básicos de soporte/feedback existentes | Beta real H.10, resultados de onboarding/retención, soporte con casos, SEO/claims observados; Owner autoriza publicación |
+| 11 — Aceptación integral y release | BLOCKED | Gates y protocolo de aceptación están escritos | CI ejecutable, suites, E2E, visual/a11y, performance, seguridad, migraciones, restore, revisión legal/editorial, beta y aprobación Owner |
+
+**Regla de cierre:** una oleada solo cambia a DONE tras superar sus criterios y adjuntar SHA, comando, resultado, logs/artefacto y responsable. Run de Actions sin runner/steps no es evidencia de tests. No se promedia el progreso entre oleadas ni se autoriza merge/deploy por este snapshot.

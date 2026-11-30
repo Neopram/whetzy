@@ -277,3 +277,17 @@ Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) completaron en ~2 segu
 El workflow sigue configurado con `runs-on: ubuntu-latest` en los cuatro jobs y tiene steps de validación explícitos. No se ha cambiado el runner target a ciegas ni se han lanzado retries manuales idénticos. La conexión GitHub no expone aquí la configuración/administración de runners o Actions policy; el Owner debe verificar Settings → Actions / Billing o proporcionar un runner efímero aislado sin secretos de producción.
 
 HEAD del run: `732114c94ebc6a6c2166072c6b493ecb6e05cb67`. La PR sigue en Draft y sin merge/deploy. La ejecución runtime de Alembic y PostgreSQL permanece pendiente.
+
+
+## Revalidación exacta — 2026-11-30 — run 46363197279
+
+- SHA: `a16b46a9373a2b728e74cc49beafd5c5b4db132f`
+- PR #489: OPEN / DRAFT / unmerged.
+- Run: https://github.com/Neopram/whetzy/actions/runs/46363197279
+- Los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) finalizaron en failure entre 1 y 2 segundos.
+- Cada job declara `runner_id=0`, `runner_name=""` y `steps=[]`.
+- No hay evidencia de checkout, instalación, lint, typecheck, migraciones, Pytest, Vitest, build, Playwright ni Android Gradle.
+- Esto se clasifica como bloqueo de asignación/ejecución anterior a las suites. No demuestra fallo funcional del código y no es PASS.
+- No se repite el retry idéntico. La conexión GitHub disponible no permite leer Settings/Billing/Actions permissions ni branch protection. El Owner debe revisar GitHub Actions/entitlements o autorizar runner efímero aislado sin secretos de producción.
+
+El estado del runner es un bloqueo de release, no una invitación a eliminar tests, cambiar `runs-on` a ciegas o fusionar sin evidencia.
