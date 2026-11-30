@@ -392,3 +392,13 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 **CI del HEAD exacto:** run [46321990862](https://github.com/Neopram/whetzy/actions/runs/46321990862); cuatro jobs, `runner_id=0`, `steps=[]`, sin checkout ni comandos. No es PASS ni fallo funcional del código.
 
 **Estado:** migración/documentación reconciliadas en fuente; validación dinámica bloqueada por runner. DEBT-CI-01 y DEBT-DB-01 permanecen CRITICAL y abiertos.
+
+
+## 52. Payout completion — idempotent target and amount fail-closed — 2026-11-30
+
+- `handle_payout_completed` selects the exact `InstructorPayout.id`, matches `instructor_id`, requires `status=processing` and now locks the selected row with `FOR UPDATE`.
+- A payout is marked `completed` only when `amount_cents` is an integer (not bool) and exactly equals the stored `earnings_cents`. Missing, malformed or mismatched amounts leave the payout in `processing` for Owner reconciliation; no completion is inferred from a warning.
+- The previous regression that deliberately allowed mismatched amounts to complete was replaced with parameterized fail-closed cases for mismatch, missing amount, boolean and string values. The multi-payout test still checks that only the payout named by the event is closed.
+- The webhook and payout job do not transfer funds. Payouts remain disabled by H.25; this change does not enable marketplace payouts or make a provider call.
+
+**Validation:** tests are written but not executed. No sandbox, external payout or PostgreSQL concurrency test has run. The acceptance status remains PARTIAL / IMPLEMENTED_UNVERIFIED, not DONE.
