@@ -107,7 +107,7 @@ test.describe('JavaScript Worker isolation', () => {
   test('blocks outbound connections, imported scripts and nested workers', async ({ page }) => {
     await page.goto('/');
 
-    const response = await page.request.get('/js-worker.js');
+    const response = await page.request.get(new URL('/js-worker.js', page.url()).toString());
     expect(response.ok()).toBe(true);
     const policy = response.headers()['content-security-policy'] ?? '';
     expect(policy).toContain("connect-src 'none'");
@@ -144,7 +144,7 @@ test.describe('JavaScript Worker isolation', () => {
             "try { importScripts('/pyodide-worker.js'); checks.push('import-open'); } catch { checks.push('import-blocked'); }",
             "try { new Worker('/js-worker.js'); checks.push('child-worker-open'); } catch { checks.push('child-worker-blocked'); }",
             "console.log(checks.join(','));",
-          ].join('\\n');
+          ].join('\n');
           worker.postMessage({ code }, [channel.port2]);
         },
       );

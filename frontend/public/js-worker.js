@@ -33,7 +33,7 @@ self.onmessage = async function (event) {
   try {
     const execute = new Function(
       'console',
-      `return (async function () {\\n${String(event.data && event.data.code || '')}\\n}).call(undefined)`,
+      `return (async function () {\n${String(event.data && event.data.code || '')}\n}).call(undefined)`,
     );
     await execute(safeConsole);
   } catch (caught) {
@@ -41,7 +41,7 @@ self.onmessage = async function (event) {
   }
 
   resultPort.postMessage({
-    output: logs.join('\\n'),
+    output: logs.join('\n'),
     error,
     timedOut: false,
   });

@@ -32,7 +32,6 @@ function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
       clearTimeout(timer);
       worker.terminate();
       channel.port1.close();
-      channel.port2.close();
       resolve(result);
     };
     const timer = setTimeout(() => {

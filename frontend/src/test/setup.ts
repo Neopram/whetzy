@@ -24,6 +24,46 @@ Object.defineProperty(globalThis, 'localStorage', { value: localStorageMock });
 // jsdom trae ni Worker ni MessageChannel; este doble mantiene el contrato de
 // runJs y usa el puerto transferido para devolver el resultado. Ejecuta en el
 // mismo hilo y **NO prueba aislamiento ni CSP**: eso se verifica en E2E real.
+
+// jsdom does not expose MessageChannel in every supported Node/jsdom pairing.
+// This paired-port double is sufficient for the FakeWorker below; browser E2E
+// uses the real browser MessageChannel and transfer semantics.
+if (typeof globalThis.MessageChannel === 'undefined') {
+  class FakeMessagePort {
+    onmessage: ((event: MessageEvent) => void) | null = null;
+    onmessageerror: ((event: MessageEvent) => void) | null = null;
+    peer: FakeMessagePort | null = null;
+    closed = false;
+
+    postMessage(data: unknown): void {
+      if (this.closed || !this.peer || this.peer.closed) return;
+      const receiver = this.peer;
+      queueMicrotask(() => {
+        if (!receiver.closed) receiver.onmessage?.({ data } as MessageEvent);
+      });
+    }
+
+    start(): void {}
+    close(): void { this.closed = true; }
+  }
+
+  class FakeMessageChannel {
+    readonly port1 = new FakeMessagePort() as unknown as MessagePort;
+    readonly port2 = new FakeMessagePort() as unknown as MessagePort;
+
+    constructor() {
+      (this.port1 as unknown as FakeMessagePort).peer = this.port2 as unknown as FakeMessagePort;
+      (this.port2 as unknown as FakeMessagePort).peer = this.port1 as unknown as FakeMessagePort;
+    }
+  }
+
+  Object.defineProperty(globalThis, 'MessageChannel', {
+    value: FakeMessageChannel,
+    writable: true,
+    configurable: true,
+  });
+}
+
 class FakeWorker {
   onmessage: ((e: { data: unknown }) => void) | null = null;
   onerror: ((e: { message?: string }) => void) | null = null;
@@ -41,7 +81,7 @@ class FakeWorker {
       try {
         const execute = new Function(
           'console',
-          `return (async function() {\\n${data.code}\\n}).call(undefined)`,
+          `return (async function() {\n${data.code}\n}).call(undefined)`,
         );
         await execute(console_);
       } catch (err) {
@@ -49,7 +89,7 @@ class FakeWorker {
       }
       queueMicrotask(() => {
         if (this.terminated) return;
-        resultPort?.postMessage({ output: logs.join('\\n'), error, timedOut: false });
+        resultPort?.postMessage({ output: logs.join('\n'), error, timedOut: false });
       });
     })();
   }
