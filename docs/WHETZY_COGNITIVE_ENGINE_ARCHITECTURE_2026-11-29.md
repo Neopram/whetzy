@@ -828,3 +828,10 @@ La revisión adversaria del replay encontró que algunas conversiones de JSON a 
 Se añadieron ocho casos parametrizados adicionales a `backend/tests/unit/test_quiz_engine_transition.py` (17 escenarios de tipos inválidos en el bloque parametrizado total). La prueba de grafo Alembic ahora compara también el AST estático con `ScriptDirectory`, todas las revisiones cargadas y el head que Alembic reconoce.
 
 **Estado:** implementación y regresiones escritas; no ejecutadas por el bloqueo de GitHub Actions (jobs fallan antes de asignar runner). No se afirma replay verificado en producción ni se ha aplicado ninguna migración. Los snapshots siguen sin firma externa/no-repudio; la consistencia matemática no demuestra por sí sola que el registro no haya sido manipulado.
+
+
+## Ratificación de WCE como dirección arquitectónica — ADR-101 (2026-11-30)
+
+WCE queda aprobado como dirección estratégica de evolución e investigación de Whetzy. Se conservan sus siete motores conceptuales, entidades conceptuales y fases C0–C10 descritas en esta arquitectura y desarrolladas en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md).
+
+Esta ratificación no declara que los motores o entidades estén implementados, ni autoriza migraciones/tablas nuevas. C0 debe contrastar cada contrato y consumidor; C1 especifica semántica y datos; C2–C8 se desarrollan offline y con baseline comparable; C9 exige shadow evaluation; C10 requiere piloto, resultados, rollback y aprobación de promoción. BKT/FSRS/Elo/IRT existentes siguen siendo baseline. La promoción no puede cambiar recomendaciones de alumnos hasta superar integridad de medición, calibración, privacidad, suficiencia de muestra, revisión científica y gate humano.
