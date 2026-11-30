@@ -132,9 +132,11 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
             frame.remove();
             resolve(result);
           };
+          // The frame must report its own worker termination first; this
+          // later timer only detects a frame that never sends a result.
           const timer = window.setTimeout(
-            () => finish({ output: '', error: null, timedOut: true }),
-            timeoutMs,
+            () => finish({ output: '', error: 'frame watchdog did not respond', timedOut: true }),
+            timeoutMs + 3000,
           );
           frame.onerror = () => finish({
             output: '', error: 'sandbox frame failed to load', timedOut: false,
@@ -150,7 +152,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
               output: '', error: 'sandbox result decode failed', timedOut: false,
             });
             channel.port1.start();
-            frame.contentWindow.postMessage({ code }, '*', [channel.port2]);
+            frame.contentWindow.postMessage({ code, timeoutMs }, '*', [channel.port2]);
           };
           document.body.append(frame);
         });
@@ -164,7 +166,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     const response = await page.request.get(new URL('/js-sandbox-frame.html', page.url()).toString());
     expect(response.ok()).toBe(true);
     const policy = response.headers()['content-security-policy'] ?? '';
-    expect(policy).toContain("script-src 'sha256-sYfjLGVQamOM6B0ZbsZhf79dBxsqwfXg6obydTHSU8o='");
+    expect(policy).toContain("script-src 'sha256-3Esi3L3k010tnD0oBVU5TvF9TLSsw5xAmae76wSuSuI='");
     expect(policy).toContain('worker-src blob:');
     expect(policy).toContain("connect-src 'none'");
     expect(response.headers()['x-frame-options']).toBe('SAMEORIGIN');
@@ -194,6 +196,16 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     expect(result.output).toContain('nested-worker=blocked');
     expect(result.output).toContain('trusted-result');
     expect(result.output).not.toContain('forged-host-result');
+  });
+
+  test('terminates an infinite JavaScript loop inside the isolated frame', async ({ page }) => {
+    await page.goto('/');
+    const started = Date.now();
+    const result = await runExercise(page, 'while (true) {}', 500);
+    const elapsed = Date.now() - started;
+    expect(result.timedOut).toBe(true);
+    expect(result.error).toMatch(/worker terminated/i);
+    expect(elapsed).toBeLessThan(4000);
   });
 
   test('cannot read host-origin IndexedDB or CacheStorage markers', async ({ page }) => {
