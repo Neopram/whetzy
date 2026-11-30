@@ -571,3 +571,17 @@ Las rúbricas anteriores siguen siendo fotografías fechadas; no deben tratarse 
 - Track30 continúa `NO_GO` hasta revisión independiente de originalidad, exactitud de claves, pedagogía bilingüe y ejecución de los gates. El repositorio no tiene un total competitivo nuevo derivado de datos comparables.
 
 No se recalculan aquí las notas históricas. Para publicar una comparación nueva se necesitan versiones/planes equivalentes, tareas observables, resultados fechados y evidencia de usuarios, no cantidad de código o funcionalidades descritas.
+
+
+## Corte técnico complementario — 2026-11-30
+
+Las rúbricas fechadas de septiembre/octubre y las puntuaciones de interfaz no se convierten en medidas actuales. No se recalculan scores ni se afirma una ventaja competitiva sobre rivales sin cuentas, planes, tareas y cohortes comparables.
+
+Reconciliación de estado:
+- La mención histórica de Blob Worker (sección 10.x) ya no describe el runtime actual de la rama: JavaScript usa `/js-worker.js`, CSP de respuesta y resultados por MessagePort. No es una VM ni un aislamiento fuerte probado.
+- La ejecución de código sigue siendo browser-side; SQL de proyectos tiene verificación server-side, Python/JS no. El servidor ignora `passed=true` enviado por el browser para Python/JS y no concede progreso verificado.
+- Paddle es el rail web elegido; Stripe legacy está deshabilitado por defecto y RevenueCat sigue inactivo hasta compras de apps. No se ha verificado el entorno productivo ni se han ejecutado cobros.
+- El inventario fuente de Alembic tiene 94 archivos y termina en `20261130_admin_failure_audit`; las migraciones siguen sin ejecutar contra PostgreSQL.
+- Track30 permanece `NO_GO` hasta sign-offs independientes. El run CI [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) no obtuvo runner y no ejecutó tests.
+
+La comparación competitiva sigue sin una puntuación nueva verificable. El volumen de commits, los features escritos y los tests sin ejecutar no se convierten en una ventaja cuantificada.

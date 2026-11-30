@@ -6,8 +6,8 @@ Bilingual (ES/EN, natively authored) school of computing: Python, software
 engineering, AI/ML, SQL, cybersecurity, cloud certifications. A layered adaptive
 engine (BKT + FSRS + Elo; DKT only offline since 51.6; Thompson sampling only in the placement
 test) picks the skill by mastery and the question by Elo, gated by mastery-verified prerequisites. Code
-runs in the browser (Python via Pyodide, SQL via sql.js, JavaScript in a Worker
-sandbox) — no execution server.
+runs in the browser (Python via Pyodide, SQL via sql.js, JavaScript in a
+CSP-restricted dedicated Worker as defense in depth) — no execution server.
 
 ## Stack
 - **Frontend:** React + TypeScript + Vite (PWA, Capacitor). Light-first, sky-blue identity. Hosted on Cloudflare Pages (`whetzy.com`).
@@ -77,3 +77,10 @@ The Founder execution protocol and acceptance maps are maintained in:
 - [Evidence-based technical debt register](docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md)
 
 These are criteria and traceability references, not release claims. The ledger remains the source of progress and ADRs remain the source of approved decisions.
+
+
+## Current engineering status — 2026-11-30
+
+The browser JavaScript runtime uses a dedicated Worker with a response CSP; this is defense in depth, not a VM or proof of strong isolation. Python/SQL/JavaScript remain client-side practice runtimes; only SQL project submissions currently have server-side execution verification. Project Python/JavaScript completion is not awarded from a client-supplied boolean.
+
+The current transformation branch and acceptance gates are documented in the world-class transformation plan, scorecard snapshot and technical-debt register. These are engineering status references, not deployment claims: the latest PR CI run at the current code cut did not receive a runner, so no tests were executed. Do not treat the feature branch as production state.

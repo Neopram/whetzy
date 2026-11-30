@@ -568,3 +568,23 @@ No derivar un total o porcentaje global. Los próximos estados deben asociarse a
 | UX / accesibilidad | Criterios por ruta y base visual histórica | Tests y checklist | WCAG 2.2 AA no acreditado; H.9/H.10 requieren dispositivos y beta reales |
 
 No modificar los porcentajes históricos ni calcular media global. La mejora solo se puede elevar de implementación a verificada al incorporar comando, entorno, SHA, logs y artefacto con ejecución real.
+
+
+## Snapshot exacto de continuidad — 2026-11-30
+
+**SHA de código observado:** `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`; PR #489 OPEN / DRAFT / unmerged; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1.484 commits ahead, 0 behind. Este snapshot posterior no altera porcentajes históricos ni calcula una media.
+
+| Área | Estado de implementación | Evidencia actual | Resultado de verificación |
+|---|---|---|---|
+| Alembic | 94 archivos fuente; test de grafo espera `20261130_admin_failure_audit` | Tests/guardas fuente | No ejecutado; PostgreSQL fresh/downgrade/re-upgrade desconocido |
+| CI | Workflow define 4 jobs | Run [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) | Cuatro jobs `runner_id=0`, `steps=[]`; ningún test ejecutado |
+| Worker JS | Worker dedicado, CSP por Worker, retorno privado MessagePort | E2E adversarial escrito | No ejecutado; no declarar aislamiento verificado |
+| Markdown | Allowlist http/https/mailto/tel; unsafe URL a texto plano | Casos javascript/data/vbscript/obfuscación escritos | No ejecutados |
+| Tutor | Prompt multidominio y reglas específicas de Python/JS/fill_blank/fix_bug | Integración con proveedor capturador | No ejecutada; factualidad por dominio sin medir |
+| Evidence | Código SHA separado de content tree SHA; fecha de contenido y dirty/shallow fallback | Tests de meta y fallback | No ejecutados; el hash identifica contenido, no calidad/licencia |
+| Perfil / Push | Preferencia leída desde servidor; control bloqueado durante carga | Regresiones de carga y baja fallida | No ejecutadas; falta E2E multi-dispositivo |
+| Billing / payouts | ID + instructor + status + lock + importe exacto | Tests fail-closed | No ejecutados; moneda/proveedor y sandbox P0; payouts apagados |
+| Privacidad | Eventos admin 5xx independientes, retención 90 días | Test de retención añadido | No ejecutado; TTL legal de eventos restantes pendiente |
+| Gobierno | PR Draft; master reportado sin protección | Objeto de rama + restricción de rulesets observados | Owner debe activar protección o aprobar alternativa |
+
+No promediar estas dimensiones. No declarar release-ready mientras sigan abiertos P0, no exista ejecución real de suites y falten los sign-offs humanos.

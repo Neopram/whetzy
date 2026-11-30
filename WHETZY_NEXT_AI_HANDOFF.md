@@ -281,3 +281,16 @@ The latest remote branch object reports `master.protected=false`. The available 
 5. Conservar Track30 NO_GO, payouts apagados, Stripe legacy desactivado y cancelaciones Paddle P0 hasta los sign-offs requeridos.
 
 No merge, deploy, mutación de master, credenciales reales, operación de pagos ni cambios en WI.
+
+
+## Handoff exacto — 2026-11-30 — corte de código `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`
+
+- PR #489: OPEN / DRAFT / unmerged; rama `feat/whetzy-clean-transform-2026-11-28`; base `master` en `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- Comparación: 1.484 commits ahead, 0 behind; 430 archivos (+39.499/−3.216) antes de este commit documental.
+- Run [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) para el SHA exacto: cuatro jobs, todos `runner_id=0`, runner vacío, `steps=[]`. No se ejecutó código.
+- El árbol de trabajo contiene 94 migraciones fuente y la punta es `20261130_admin_failure_audit`; test AST actualizado pero sin ejecución.
+- Los últimos bloques incorporados incluyen: worker JS dedicado/CSP, safe Markdown links, provenance de contenido en Evidence, tests de contexto Tutor y Push, alineación lección/quiz fail-closed, retención admin failures y reconciliación de arquitectura/competencia.
+- Payouts siguen apagados; falta moneda/proveedor canónicos. Cancelación/restauración Paddle sigue P0; Stripe legacy disabled; RevenueCat inactive.
+- Track30 sigue NO_GO. Ninguna oleada está en DONE solo por tener código o tests escritos.
+
+**Orden para continuar:** resolver runner + branch protection con Owner; después ejecutar focalizadas, suites completas y migraciones PostgreSQL desechables. Mantener sin merge/deploy ni secretos reales.

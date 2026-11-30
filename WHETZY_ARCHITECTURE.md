@@ -146,3 +146,17 @@ PR #489 está OPEN / DRAFT / unmerged. En el SHA `9e5c522cf0b5a5a329e2998653ba30
 ### Estado de entorno y autorización
 
 El repositorio remoto informa `master.protected=false`. La conexión no pudo leer branch protection y el endpoint de rulesets devuelve una restricción de plan/repositorio privado. No se ha modificado plan, visibilidad, protección, `master`, producción o base desplegada. Este documento describe código de rama, no garantiza que sus cambios estén desplegados.
+
+
+## Estado de arquitectura — reconciliación de corte 2026-11-30
+
+**Corte de código:** `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2` (PR #489, rama feature, no integrado). Este addendum supersede la fila de pagos, la punta de migraciones y la descripción de workers de la fotografía de noviembre 2.
+
+- El árbol de la rama contiene 94 archivos Alembic y su punta fuente es `20261130_admin_failure_audit`, después de `20261130_provider_event_log` y `20261130_job_claim_token`. El test AST/ScriptDirectory apunta a esa punta. No se han ejecutado Alembic heads ni migraciones PostgreSQL; no se conoce aquí el `alembic_version` desplegado.
+- Pago web: Paddle. Stripe está en modo legacy y deshabilitado por defecto por `STRIPE_LEGACY_BILLING_ENABLED=false`. RevenueCat sigue inactivo hasta activar compras de tiendas. No se han inspeccionado secretos/variables productivas ni ejecutado transacciones externas.
+- El runtime JavaScript activo es `/js-worker.js`, no el Blob Worker de las fotografías anteriores. Tiene CSP propia, retorno por MessagePort y límites a conexiones/importaciones/workers hijos. Python y SQL continúan cargándose localmente; CSP no los convierte en una VM.
+- Proyectos: SQL tiene verificación en servidor. Python/JavaScript son ejercicios locales y el backend no concede progreso por `passed=true` del navegador.
+- El worker persistente usa claim UUID, heartbeat, lease y fencing; efectos externos inciertos se marcan para reconciliación manual, no se reencolan automáticamente. `run_payouts` prepara filas, no ejecuta transferencias. El marketplace/payout permanece desactivado.
+- Auditoría: `admin_action_log` registra acciones exitosas; `admin_action_failures` persiste excepciones/HTTP 5xx administrativas en una transacción independiente y tiene purga a 90 días. No cubre cada 4xx ni todos los errores de proveedores.
+
+**Validación:** run [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) corresponde al SHA `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`; backend, frontend, E2E y Android acabaron sin runner (`runner_id=0`, `steps=[]`). No hubo checkout, compilación ni tests. La implementación descrita en esta rama no equivale a despliegue o aceptación.

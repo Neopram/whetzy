@@ -494,3 +494,14 @@ The code-level webhook hardening is partial, not a financial reconciliation cont
 - La traza de Evidence expone código SHA y content tree SHA por separado; su prueba y los tests de Markdown, Tutor y Push siguen sin ejecución.
 
 **Estado:** la implementación y la documentación de continuidad avanzaron; CI, PostgreSQL, sandbox real, seguridad dinámica y los gates humanos siguen bloqueados. No declarar release-ready ni cerrar la serie 55.
+
+
+## 61. Revalidación de HEAD y bloqueo de runner — 2026-11-30
+
+- HEAD remoto observado: `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`; PR #489 OPEN / DRAFT / unmerged; 1.484 commits ahead, 0 behind.
+- Run exacto [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315): backend, frontend, E2E y Android finalizaron con `runner_id=0`, runner vacío y `steps=[]`. No hubo checkout, instalación ni comandos.
+- Esta ausencia de ejecución no es PASS ni fallo funcional. No repetir retries idénticos.
+- La protección `master` permanece como bloqueo externo; no se modificó configuración de plan/repositorio.
+- No se ejecutó Alembic/PostgreSQL, browser E2E, pytest, Vitest, Android Gradle, performance ni backup/restore.
+
+**Estado:** DEBT-CI-01 CRITICAL / EXTERNAL_BLOCKER; release bloqueado.

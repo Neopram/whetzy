@@ -1685,3 +1685,25 @@ A separate pre-release control is now recorded: the remote `master` branch objec
 | 11 — Aceptación/release | BLOCKED | Gates y protocolo versionados | Ejecutar suites, E2E, a11y, performance, seguridad, migraciones, restore, legal/editorial, beta y aprobación Owner |
 
 **CI exacto:** [run 46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879), SHA `9e5c522cf0b5a5a329e2998653ba30528944ec00`; cuatro jobs con `runner_id=0`, `steps=[]`, sin checkout ni comandos. No es PASS ni fallo funcional. **Regla de cierre:** ningún estado pasa a DONE por tests escritos, commits o documentación solamente.
+
+
+## Snapshot exacto de oleadas — 2026-11-30, SHA `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`
+
+PR #489 continúa OPEN / DRAFT / unmerged; 1.484 commits ahead, 0 behind. Esta actualización mantiene los estados de las doce oleadas; no transforma items implementados en aceptación.
+
+| Oleada | Estado del código | Condición restante para cierre |
+|---|---|---|
+| 0 — Reconciliación y verdad | PARCIAL; architecture, teardown, scorecard, debt, handoff y Runbook reconciliados | Inventario integral reproducible por SHA y reglas Git de master protegidas |
+| 1 — Integridad/P0 | PARCIAL; Markdown safe links, Worker CSP, Duel replay, Certificate/Mastery retry, Push fail-safe y payout fail-closed | CI real, pruebas dinámicas, Paddle outbox/cancelación y revisión de autorización |
+| 2 — Educación | PARCIAL/BLOCKED; alineación lección/quiz fail-closed | Sign-off pedagógico, claves/ambigüedad, similitud/originalidad y ES/EN independiente en Track30 |
+| 3 — Sistema visual | PARCIAL | Evidencia visual por viewport/tema/idioma, H.9 con dispositivo/lector y WCAG 2.2 AA manual |
+| 4 — Playground/proyectos | PARCIAL; JS Worker CSP; SQL server-verified; Python/JS sin crédito por booleano del cliente | E2E adversarial y verificador confiable Python/JS o portfolio no verificado |
+| 5 — Atlas/gamificación | PARCIAL | Evaluación real de selección/calibración y datos de alumnos; replay no acredita exhaustividad del pool vivo |
+| 6 — Tutor | PARCIAL; contexto multidominio/track/runtime | Ground truth por disciplina, factualidad/citas, sesgo, coste/latencia y beta |
+| 7 — Negocio/admin | PARCIAL; Paddle hardening, ledger, revisión Owner, auditoría 5xx | Outbox Paddle, sandbox, reconciliación real, moneda de payouts y autorización Owner |
+| 8 — Legal/IP | BLOCKED/PARCIAL | Asesoría GDPR/AI Act/EAA/DSA/consumidor, TTL, licencias y sign-off Track30 |
+| 9 — Arquitectura/operación | PARCIAL; 94 migraciones fuente, worker leases/fencing, build provenance | CI, PostgreSQL, backup/restore, SLO, SBOM, incident response y protección master |
+| 10 — Growth/soporte | BLOCKED/PARCIAL | H.10 beta real, resultados de onboarding/retención, soporte y decisión Owner |
+| 11 — Aceptación/release | BLOCKED | Suites reales, E2E, a11y/performance/security, migraciones/restore, legal/editorial y Owner sign-off |
+
+Run exacto del SHA: [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315); cuatro jobs sin runner/steps. La falta de runner es bloqueo externo y no autoriza a debilitar gates.
