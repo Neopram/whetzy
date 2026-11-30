@@ -206,7 +206,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               </p>
             )}
             {/* ADR-77: en la app nativa ni precio ni compra hasta el pago de la tienda. */}
-            {canSell() && (
+            {access.available && !access.can_start && access.paywall_enabled && canSell() && (
               <p className={styles.format}>
                 {t('mockExam.certPrice', { price: isSpanish ? String(CERTIFICATION_PRICE_USD).replace('.', ',') : CERTIFICATION_PRICE_USD })}
               </p>
@@ -214,7 +214,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
             {!access.available && (
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
-            {access.available && !access.can_start && canSell() && (
+            {access.available && !access.can_start && access.paywall_enabled && canSell() && (
               <a className={`${btn.btn} ${btn.primary} ${btn.sm} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
                 {t('mockExam.certBuy')}
               </a>
