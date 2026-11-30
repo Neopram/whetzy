@@ -107,3 +107,22 @@ Added integration regressions:
 - malformed/null/boolean/past RevenueCat expiry values are marked manual review and do not grant the plan.
 
 Current candidate at this addendum: `2109ea801a65d4d538850c2c4ddf6c471b8b985d`. Workflow run `46409094689` again has backend/frontend/E2E/Android all `failure` with `steps=null` and no job logs URL. No tests are evidenced as executed.
+
+## 8. Background job execution — lease and ownership controls
+
+Current source inspected:
+- `backend/app/services/job_worker.py`: single-job claim with `FOR UPDATE SKIP LOCKED`; per-claim UUID; 120-second lease; 30-second heartbeat on an independent DB session; 15-second heartbeat timeout; handler deadlines; conditional terminal transition; failure as `outcome_unknown` rather than automatic retry after uncertain external side effects.
+- `backend/app/models/job.py`: claim token, heartbeat, lease expiry and completion timestamp.
+- `backend/alembic/versions/20261130_job_claim_token.py`: nullable columns and lease/queue indexes; downgrade refuses to discard existing claim evidence.
+- `backend/app/main.py`: worker loop registered through tracked background task and canceled before DB pool close.
+
+Unit-level tests already added in `backend/tests/test_job_leases.py` cover UUID fencing, lost claims, expired lease reaping, heartbeat, timeout/cancellation, unknown outcomes and payout scheduling. Migration downgrade tests exist in `backend/tests/test_job_claim_token_migration.py`.
+
+This tranche added `backend/tests/unit/test_job_leases_pg.py` (gated by `WHETZY_PG_TEST_URL`) for:
+- two independent PostgreSQL workers claiming distinct jobs with no double ownership;
+- expired leases becoming failed/unknown, never queued;
+- an expired owner being unable to renew or commit success after its lease deadline.
+
+These are PostgreSQL integration specifications, not executed results. `WHETZY_PG_TEST_URL` must point to a disposable, fully migrated PostgreSQL database. The CI runner still prevents execution.
+
+No job handler or production queue was run during this audit.
