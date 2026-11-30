@@ -36,11 +36,19 @@ logger = logging.getLogger("whetzy.revenuecat")
 
 # Lifecycle events that mean "the entitlement is active, (re)apply it".
 _ACTIVATING_EVENTS = frozenset(
-    {"INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "SUBSCRIPTION_EXTENDED"}
+    {
+        "INITIAL_PURCHASE",
+        "RENEWAL",
+        "PRODUCT_CHANGE",
+        "UNCANCELLATION",
+        "SUBSCRIPTION_EXTENDED",
+        "REFUND_REVERSED",
+    }
 )
-# CANCELLATION turns off auto-renew but access continues until expiration_at_ms
-# — handled by the same lapsed-subscription check user_meets_tier already does
-# (39.31), so it only needs the status label, not an immediate downgrade.
+# A normal cancellation only turns off renewal; access remains through the
+# already-paid period. CUSTOMER_SUPPORT is different: RevenueCat defines it
+# as a refund of the latest period, so the refunded entitlement is removed.
+# BILLING_ERROR is recorded as past_due; expiry still governs access.
 _CANCELLING_EVENTS = frozenset({"CANCELLATION"})
 # The entitlement is actually gone.
 _EXPIRING_EVENTS = frozenset({"EXPIRATION"})
@@ -183,10 +191,28 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
         user.subscription_expires_at = expires
 
     elif event_type in _CANCELLING_EVENTS:
-        user.subscription_status = "canceled"
-        # Deliberately no is_premium/tier change: access continues until
-        # subscription_expires_at, same grace period Stripe's cancel-at-
-        # period-end flow gives (user_meets_tier already enforces the cutoff).
+        cancel_reason = event.get("cancel_reason")
+        if cancel_reason == "CUSTOMER_SUPPORT":
+            # RevenueCat uses this reason for a refund of the latest period.
+            # A refund does not necessarily disable auto-renewal, but the
+            # refunded period must not keep granting access. A later
+            # REFUND_REVERSED or RENEWAL event may reinstate a valid entitlement.
+            user.subscription_status = "refunded"
+            user.is_premium = False
+            user.subscription_expires_at = datetime.now(UTC)
+            logger.warning(
+                "revenuecat_subscription_period_refunded user=%s event=%s",
+                user.id,
+                event.get("id"),
+            )
+        elif cancel_reason == "BILLING_ERROR":
+            # A failed renewal is not an expiration; access remains bounded by
+            # the last known subscription/grace-period expiration.
+            user.subscription_status = "past_due"
+        else:
+            # UNSUBSCRIBE and other cancellation reasons turn off renewal;
+            # already-paid access continues until subscription_expires_at.
+            user.subscription_status = "canceled"
 
     elif event_type in _EXPIRING_EVENTS:
         user.subscription_status = "expired"
