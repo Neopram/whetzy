@@ -167,3 +167,15 @@ Railway also documents that private-network (`*.railway.internal`) requests bypa
 ### Exact-head execution status
 
 Candidate `27dff5d685fd499d9cdd4328e5a8b00feee74abc` is the code head for this tranche. CI run [46411735857](https://github.com/Neopram/whetzy/actions/runs/46411735857) reports backend, frontend, E2E and Android all `failure` with `steps=null` and `logs_url=null`; no tests were executed. The X-Real-IP changes and regression tests remain WRITTEN / NOT EXECUTED.
+
+## 11. JavaScript sandbox — architecture decision gate
+
+ADR-10 (2026-09-18, amended 2026-11-30) explicitly chose a dedicated same-origin Worker and rejected `<iframe sandbox>` because it adds a second document lifecycle and makes DOM APIs available. The November 30 amendment tightened the Worker CSP and MessagePort design but did not change its same-origin storage boundary.
+
+The P0 issue #492 therefore cannot be remediated by silently swapping to an iframe under the old decision. The code review established two viable architectures for Owner review:
+- **Opaque-origin sandbox iframe:** `sandbox="allow-scripts"` without `allow-same-origin`; run code in the ephemeral frame or create its worker inside it. Frame-specific restrictive CSP must deny network/imports/child workers/forms/popups/navigation; the host trusts only a transferred MessagePort and does not accept `window.postMessage` results. A superseding ADR must explicitly accept the confined DOM surface and lifecycle cost.
+- **Dedicated isolated origin:** serve the runtime from a separate origin with no shared cookies/secrets and create the Worker from inside that origin. Requires deployment/DNS, CORS, COOP/COEP/CSP and cookie review; no shared origin storage.
+
+Required browser adversarial matrix: app IndexedDB and CacheStorage secrets are inaccessible; local/session storage and cookies are inaccessible; no API/network, script imports, nested workers, parent/top navigation or host DOM; forged `postMessage` cannot produce a result; timeouts terminate execution; no resource leak across repeated runs. Test Chromium, WebKit and Firefox against the exact release SHA.
+
+**No Worker code change was made in this tranche.** The current same-origin implementation remains P0 BLOCKED; issue [#492](https://github.com/Neopram/whetzy/issues/492) now records the ADR constraint and the two architecture paths. The Owner decision and real-browser evidence are mandatory before closing.
