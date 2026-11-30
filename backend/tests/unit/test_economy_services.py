@@ -545,3 +545,74 @@ async def test_referral_code_race_returns_existing_code(db_session: AsyncSession
     monkeypatch.setattr(ReferralService, "_code_of", staticmethod(lookup_misses_first))
     code = await ReferralService.get_or_create_referral_code(db_session, uid)
     assert code == "RACE2345"
+
+
+@pytest.mark.asyncio
+async def test_extender_bienvenida_extiende_tambien_los_gastos_del_lote(
+    db_session: AsyncSession,
+):
+    """Pg-3: el débito FIFO debe caducar junto con el lote que se amplía."""
+    from app.models.user import User
+
+    referrer_id, referred_id = uuid4(), uuid4()
+    db_session.add_all([
+        User(
+            id=referrer_id,
+            email=f"ref-{referrer_id.hex[:8]}@whetzy.test",
+            username=f"ref{referrer_id.hex[:8]}",
+            hashed_password="x",
+            display_name="Referrer",
+            language="es",
+        ),
+        User(
+            id=referred_id,
+            email=f"referred-{referred_id.hex[:8]}@whetzy.test",
+            username=f"referred{referred_id.hex[:8]}",
+            hashed_password="x",
+            display_name="Referred",
+            language="es",
+        ),
+    ])
+    await db_session.flush()
+    referral = Referral(
+        referrer_id=referrer_id,
+        referred_id=referred_id,
+        status="pending",
+    )
+    db_session.add(referral)
+    await db_session.flush()
+
+    lot = await CreditsService.grant_credits(
+        db_session,
+        referred_id,
+        200,
+        CreditReasonEnum.REFERRAL_WELCOME.value,
+        ref_type="referral",
+        ref_id=str(referral.id),
+        expires_in_days=30,
+    )
+    await db_session.flush()
+    original_expiry = lot.expires_at
+    assert await CreditsService.spend_fifo(
+        db_session,
+        referred_id,
+        50,
+        "test_spend_before_diagnostic",
+        ref_id="pg3-child-spend",
+    )
+    await db_session.flush()
+    debit = (
+        await db_session.execute(
+            select(CreditLedger).where(CreditLedger.lot_id == lot.id)
+        )
+    ).scalar_one()
+    assert debit.amount == -50
+    assert debit.expires_at == original_expiry
+
+    await ReferralService._extend_welcome(db_session, referral, datetime.now(UTC))
+    await db_session.flush()
+    await db_session.refresh(lot)
+    await db_session.refresh(debit)
+
+    assert lot.expires_at is not None and lot.expires_at > original_expiry
+    assert debit.expires_at == lot.expires_at
