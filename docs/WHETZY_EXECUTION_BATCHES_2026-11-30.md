@@ -163,3 +163,12 @@ Cada entrada futura debe usar este formato:
 - **Hallazgos:** export v4 clasifica tablas y excluye secretos/ciertos datos de terceros; dos tablas antifraude están EXCLUDED por decisión pendiente. Borrado = 30 días de gracia + purga de aprendizaje + pseudonimización, no borrado físico total; retención de backups/replicas/TTL provider-events sigue abierta. La privacy matrix multi-jurisdicción está marcada NO FIABLE/DRAFT.
 - **Nuevo documento:** `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.
 - **Siguiente:** cerrar mapa de controles con matriz de retención y pruebas exactas; verificar tests al recuperar runner; no modificar claims legales sin decisión/revisión.
+
+
+### Sesión 2026-11-30 — T12 restore safety
+- **SHA de entrada:** `df05bb16aee820dcb4438683f67c6c0d06db2a3e`.
+- **Hallazgo T12:** `scripts/db_restore.sh` ejecutaba `pg_restore | grep -v ... || true`. El `|| true` ocultaba cualquier exit code no cero de pg_restore, contradiciendo el comentario «all real errors still propagate». Después solo consultaba `users`, por lo que un restore parcial podía reportarse como exitoso si esa tabla existía.
+- **Corrección aplicada:** filtrar únicamente la línea de compatibilidad `transaction_timeout` con sed, capturar `PIPESTATUS[0]` y propagar el exit code original antes de verificar `users`.
+- **Regresión añadida:** `scripts/test_db_restore_error_handling.sh` usa stubs, sin DB ni credenciales: verifica que el warning inocuo no bloquea el éxito y que un pg_restore exit 2 se propaga y no ejecuta psql. Se añadió al job backend del workflow.
+- **Estado:** código/test/CI step escritos; no ejecutados porque Actions no asigna runner. El restore drill real y backup desde fuente PostgreSQL siguen pendientes; no se ha tocado ningún backup real.
+- **T12 — IN_PROGRESS:** la corrección puntual no demuestra restore completo, integridad de todas las tablas, PITR ni recuperación de backups externos.

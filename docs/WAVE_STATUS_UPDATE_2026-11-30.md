@@ -259,3 +259,8 @@ T10 IN_PROGRESS: .env y *.local.env excluidos; paths rastreados limitados a .env
 ## Addendum — T11 auth/privacy (2026-11-30)
 
 T11 IN_PROGRESS: mapa read-only de 193 rutas (60 admin, 91 user, 42 public), sesiones/2FA/rate limit, exportación RGPD v4 y borrado. Tests de authz, 2FA, export y purge existen, no ejecutados. Borrado opera con 30 días de gracia y pseudonimización, no eliminación física total; backups/replicas/TTL de ciertos eventos y exclusiones antifraude siguen pendientes. La privacy matrix multi-jurisdicción está marcada NO FIABLE/DRAFT. Informe en `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.
+
+
+## Addendum — T12 restore safety (2026-11-30)
+
+T12 IN_PROGRESS. Se detectó y corrigió un falso éxito en `scripts/db_restore.sh`: `|| true` tragaba cualquier fallo de `pg_restore`. Ahora se filtra solo `transaction_timeout`, se preserva `PIPESTATUS[0]` y se propaga el error. Se añadió `scripts/test_db_restore_error_handling.sh` y un paso al job backend. Test escrito, no ejecutado; restore drill real, PITR y recuperación externa pendientes.

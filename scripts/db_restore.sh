@@ -33,8 +33,9 @@ fi
 echo "[restore] Restoring $BACKUP_FILE → $TARGET_DB on $DB_HOST:$DB_PORT"
 
 # pg_dump from a newer client (e.g. pg17 tools against pg16 server) may emit
-# `SET transaction_timeout = 0` which pg16 does not recognise. Filter it so
-# the restore succeeds; all real errors still propagate.
+# `SET transaction_timeout = 0` which pg16 does not recognise. Filter only
+# that compatibility warning while preserving pg_restore's exit status.
+set +e
 pg_restore \
   --host="$DB_HOST" \
   --port="$DB_PORT" \
@@ -42,7 +43,14 @@ pg_restore \
   --dbname="$TARGET_DB" \
   --no-acl \
   --no-owner \
-  "$BACKUP_FILE" 2>&1 | grep -v "transaction_timeout" >&2 || true
+  "$BACKUP_FILE" 2>&1 | sed '/transaction_timeout/d' >&2
+RESTORE_STATUS=${PIPESTATUS[0]}
+set -e
+
+if [[ "$RESTORE_STATUS" -ne 0 ]]; then
+  echo "[restore] ERROR: pg_restore failed with exit code $RESTORE_STATUS" >&2
+  exit "$RESTORE_STATUS"
+fi
 
 # Verify the schema actually landed by checking the users table exists.
 psql \

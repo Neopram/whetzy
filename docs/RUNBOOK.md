@@ -905,3 +905,8 @@ El refresh bulk descubre las skills, bloquea las filas Skill ordenadas y solo en
 
 
 El collector no ofrece un modo de row-lock y no bloquea las filas Question. Los refresh de escritura serializan operaciones entre sí mediante el lock de Skill padre, y las evaluaciones/dry-run son lecturas no bloqueantes.
+
+
+### Restore error propagation correction — 2026-11-30
+
+`scripts/db_restore.sh` ya no silencia errores de `pg_restore`: filtra solo la advertencia de compatibilidad `transaction_timeout`, conserva `PIPESTATUS[0]` y aborta antes de la verificación SQL si el restore falla. La regresión automatizada está en `scripts/test_db_restore_error_handling.sh` y se ejecuta en el job backend de CI. **El test todavía no tiene resultado ejecutado**; el restore drill real y la validación de backups siguen pendientes. No ejecutar restore sobre producción para validar esta corrección.
