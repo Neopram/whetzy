@@ -264,3 +264,8 @@ T11 IN_PROGRESS: mapa read-only de 193 rutas (60 admin, 91 user, 42 public), ses
 ## Addendum — T12 restore safety (2026-11-30)
 
 T12 IN_PROGRESS. Se detectó y corrigió un falso éxito en `scripts/db_restore.sh`: `|| true` tragaba cualquier fallo de `pg_restore`. Ahora se filtra solo `transaction_timeout`, se preserva `PIPESTATUS[0]` y se propaga el error. Se añadió `scripts/test_db_restore_error_handling.sh` y un paso al job backend. Test escrito, no ejecutado; restore drill real, PITR y recuperación externa pendientes.
+
+
+## Addendum — corte de continuidad (2026-11-30)
+
+HEAD `5bdbb27520bea827cffe2076cc011d1c50f470c0`; run exact-SHA `46482381309` QUEUED (4 jobs, sin steps). T12 incluye fix de propagación de error en pg_restore, test stub y step CI; todo escrito/no ejecutado. T13/T14 siguen sin ejecución: hay test estático del grafo Alembic y 94 migraciones, expected head `20261130_admin_failure_audit`; falta prueba real del parser/Alembic/PostgreSQL. Continúan T03/T04, T10/T11, T17/T18 como arriba en el registro de tandas.

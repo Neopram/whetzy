@@ -69,3 +69,8 @@ El pipeline declara cuatro carriles independientes (backend, frontend, e2e, andr
 ## Addendum — reproducibilidad y supply chain
 
 La auditoría complementaria `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md` encontró 34 pins directos exactos Python sin lock transitivo, package-lock v3 con 389 paquetes y metadatos resolved/integrity/license presentes, y 13 usos de Actions fijados a tags mayores en vez de SHA inmutables. No se ejecutaron pip-audit/npm audit ni un scanner de secretos: los jobs no arrancan y GitHub Secrets no es visible desde esta conexión. No se cambiaron dependencias ni versiones de Actions.
+
+
+## Addendum — regresión de restore
+
+Se añadió `scripts/test_db_restore_error_handling.sh` (stubs, sin base de datos ni secretos) y se incorporó al job backend. Comprueba que `pg_restore` exit 2 se propaga y que psql no se ejecuta tras un fallo. La corrección y el test están escritos, no ejecutados. Run exact-SHA del commit que contiene la modificación: `46482381309`, QUEUED; cuatro jobs queued.

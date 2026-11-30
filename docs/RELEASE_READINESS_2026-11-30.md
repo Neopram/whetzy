@@ -531,3 +531,8 @@ El playground sigue siendo NO-GO P0: Dedicated Worker same-origin, CSP de red no
 ## Addendum — auth/privacy review (2026-11-30)
 
 La revisión estática identifica controles de autorización, 2FA, rate limiting, export v4 y borrado con 30 días de gracia; las suites existen pero no se ejecutaron. La purga produce pseudonimización operativa, no anonimización irreversible. TTL de eventos activos, backups/replicas y exclusiones antifraude requieren cierre. La matriz legal multi-jurisdicción está marcada no fiable. Release permanece BLOCKED. Véase `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.
+
+
+## Addendum — restore script correction / current cut (2026-11-30)
+
+Se corrigió `scripts/db_restore.sh` para no ocultar el exit code de `pg_restore`; se añadió prueba con stubs al CI backend. El test no se ha ejecutado. HEAD `5bdbb27520bea827cffe2076cc011d1c50f470c0`; run exact-SHA `46482381309` QUEUED. No hay aprobación de release: CI, restore real, migraciones PostgreSQL, playground P0 y revisión independiente continúan abiertos.

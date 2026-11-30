@@ -172,3 +172,13 @@ Cada entrada futura debe usar este formato:
 - **Regresión añadida:** `scripts/test_db_restore_error_handling.sh` usa stubs, sin DB ni credenciales: verifica que el warning inocuo no bloquea el éxito y que un pg_restore exit 2 se propaga y no ejecuta psql. Se añadió al job backend del workflow.
 - **Estado:** código/test/CI step escritos; no ejecutados porque Actions no asigna runner. El restore drill real y backup desde fuente PostgreSQL siguen pendientes; no se ha tocado ningún backup real.
 - **T12 — IN_PROGRESS:** la corrección puntual no demuestra restore completo, integridad de todas las tablas, PITR ni recuperación de backups externos.
+
+
+### Sesión 2026-11-30 — corte de continuidad tras T12
+- **HEAD verificado:** `5bdbb27520bea827cffe2076cc011d1c50f470c0`; PR #489 OPEN/DRAFT/unmerged; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- **Run exact-SHA:** `46482381309` para este HEAD; status QUEUED; backend/frontend/e2e/android QUEUED; sin runner, steps, logs o conclusión observables.
+- **Commits incorporados durante la continuación:** `e6b7f6e896cd886e36532fb2739946b92d470a69` (CI/playground/ledger docs), `d543e4ef704ede471991d9d3f4669af7056141cf` (deps/config), `df05bb16aee820dcb4438683f67c6c0d06db2a3e` (auth/privacy), `5bdbb27520bea827cffe2076cc011d1c50f470c0` (restore fix + test + CI step).
+- **Estado de tandas al corte:** T01 PASS limitado; T02 PASS estructural; T03 IN_PROGRESS (análisis estático reproducido, ejecución real pendiente); T04 IN_PROGRESS; T05 PASS estático; T06 BLOCKED por queued; T09 PASS inventario; T10 IN_PROGRESS; T11 IN_PROGRESS; T12 IN_PROGRESS con corrección de código y test escrito; T17 IN_PROGRESS read-only; T18 BLOCKED P0 por decisión ADR y runner. Resto T07–T08, T13–T16, T19–T32 NOT_STARTED salvo dependencias descritas.
+- **T13/T14 observación:** el RUNBOOK declara 94 migraciones y head esperado `20261130_admin_failure_audit`; existe `backend/tests/test_alembic_revision_graph.py` que comprueba unicidad, padres presentes, un solo head, aciclicidad y coincidencia con Alembic ScriptDirectory. El test existe, pero no se ejecutó; PostgreSQL fresh/downgrade/re-upgrade sigue sin evidencia.
+- **Cambios de runtime realizados:** solo corrección de propagación de error en `scripts/db_restore.sh`; no se tocaron datos, DB, producción, master, precios, pagos ni WI.
+- **Próxima sesión:** recuperar runner/logs exact-SHA; ejecutar guards y nueva regresión restore; completar T03/T04; resolver ADR-10/#492; luego auditoría de datos/migraciones.
