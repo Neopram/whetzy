@@ -169,3 +169,99 @@ test.describe('JavaScript Worker isolation', () => {
     expect(result.output).not.toContain('child-worker-open');
   });
 });
+
+
+  test('JavaScript exercise cannot read origin IndexedDB or CacheStorage', async ({ page }) => {
+    await page.goto('/');
+
+    const probes = await page.evaluate(async () => {
+      const dbName = 'whetzy-sandbox-probe-' + crypto.randomUUID();
+      const cacheName = 'whetzy-sandbox-probe-' + crypto.randomUUID();
+      const request = indexedDB.open(dbName, 1);
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        request.onupgradeneeded = () => request.result.createObjectStore('secrets');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('secrets', 'readwrite');
+        tx.objectStore('secrets').put('host-origin-secret', 'marker');
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+
+      const cache = await caches.open(cacheName);
+      await cache.put('/__whetzy_sandbox_probe__', new Response('host-cache-secret'));
+
+      return { dbName, cacheName };
+    });
+
+    try {
+      const result = await page.evaluate(async ({ dbName, cacheName }) => {
+        const worker = new Worker('/js-worker.js');
+        const channel = new MessageChannel();
+        return await new Promise<{ output: string; error: string | null; timedOut: boolean }>(
+          (resolve, reject) => {
+            const timer = window.setTimeout(() => {
+              worker.terminate();
+              channel.port1.close();
+              reject(new Error('storage-isolation probe timed out'));
+            }, 5000);
+            channel.port1.onmessage = (event: MessageEvent) => {
+              window.clearTimeout(timer);
+              worker.terminate();
+              channel.port1.close();
+              resolve(event.data);
+            };
+            worker.onerror = (event) => {
+              window.clearTimeout(timer);
+              worker.terminate();
+              channel.port1.close();
+              reject(new Error(event.message || 'storage-isolation worker failed'));
+            };
+            channel.port1.start();
+            const code = [
+              `const dbName = ${JSON.stringify(dbName)};`,
+              `const cacheName = ${JSON.stringify(cacheName)};`,
+              'try {',
+              '  const db = await new Promise((resolve, reject) => {',
+              '    const request = indexedDB.open(dbName);',
+              '    request.onsuccess = () => resolve(request.result);',
+              '    request.onerror = () => reject(request.error);',
+              '  });',
+              '  const value = await new Promise((resolve, reject) => {',
+              "    const request = db.transaction('secrets').objectStore('secrets').get('marker');",
+              '    request.onsuccess = () => resolve(request.result);',
+              '    request.onerror = () => reject(request.error);',
+              '  });',
+              '  db.close();',
+              "  console.log(value === 'host-origin-secret' ? 'indexeddb-readable' : 'indexeddb-no-marker');",
+              "} catch { console.log('indexeddb-blocked'); }",
+              'try {',
+              '  const cache = await caches.open(cacheName);',
+              "  const response = await cache.match('/__whetzy_sandbox_probe__');",
+              "  console.log(response && await response.text() === 'host-cache-secret' ? 'cache-readable' : 'cache-no-marker');",
+              "} catch { console.log('cache-blocked'); }",
+            ].join('\n');
+            worker.postMessage({ code }, [channel.port2]);
+          },
+        );
+      }, probes);
+
+      expect(result.error).toBeNull();
+      expect(result.timedOut).toBe(false);
+      expect(result.output).toContain('indexeddb-blocked');
+      expect(result.output).not.toContain('indexeddb-readable');
+      expect(result.output).toContain('cache-blocked');
+      expect(result.output).not.toContain('cache-readable');
+    } finally {
+      await page.evaluate(async ({ dbName, cacheName }) => {
+        await caches.delete(cacheName);
+        await new Promise<void>((resolve) => {
+          const request = indexedDB.deleteDatabase(dbName);
+          request.onsuccess = request.onerror = request.onblocked = () => resolve();
+        });
+      }, probes);
+    }
+  });
