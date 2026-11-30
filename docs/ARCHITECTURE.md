@@ -115,7 +115,7 @@ quiz.py calls BKT/Elo/FSRS directly in the main quiz loop. Thompson Sampling is 
 
 Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
 row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **14,141 questions / 35 tracks /
-963 skills / 963 lesson files (skill mapping pending) / 1,554 glossary terms**, every question with a canonical
+963 skills / 963 lesson files (skill mapping pending) / 1,555 glossary terms**, every question with a canonical
 `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
 carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
 Executable questions (`fill_blank_exec` / `fix_bug` / `sql_exec` / `js_exec`) have
