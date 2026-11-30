@@ -8,11 +8,11 @@ es **de Whetzy**, dicho en voz alta: `passing_score_pct` del track o el 70 % de
 aciertos brutos que usan los finales de track. Aprobarlo emite un «Certificado
 Whetzy de preparación», que no sustituye al examen oficial del proveedor.
 
-El acceso cuesta un pago único por track; los reintentos van incluidos. Con
-`CERTIFICATION_PAYWALL` apagado (hasta que abra el cobro, H.19) está abierto a
-todos, igual que hoy el final de un track de aprendizaje. Con el cobro encendido
-también se desbloquea con `CERTIFICATION_PRICE_CREDITS` créditos (dueño,
-2026-10-28; ADR-83).
+El acceso puede concederse por compra única por track o por el plan Pro Max
+(ADR-98); Pro y Free no incluyen el examen cuando el paywall está activo. Los
+reintentos van incluidos. Con `CERTIFICATION_PAYWALL` apagado está abierto a
+todos. Cuando el paywall está activo también se puede desbloquear con
+`CERTIFICATION_PRICE_CREDITS` créditos (ADR-83).
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.entitlements import user_meets_tier
 from app.models.content import Track
 from app.models.economy import CreditReasonEnum
 from app.models.exam import CertificationPurchase, MockExamAttempt
@@ -131,7 +132,11 @@ async def access(db: AsyncSession, user: User, track_id: str) -> dict[str, Any]:
     await _certification_track(db, track_id)
     purchased = await purchase_for(db, user.id, track_id) is not None
     available = _certification_available()
-    paid_or_free = purchased or not settings.CERTIFICATION_PAYWALL
+    # ADR-98: Pro Max (internal tier `pro`) includes Whetzy certification exams.
+    # Use the shared server-side entitlement resolver so cancellation/expiry
+    # immediately removes the included access; do not mint a fake purchase row.
+    plan_includes = user_meets_tier(user, "pro")
+    paid_or_free = purchased or plan_includes or not settings.CERTIFICATION_PAYWALL
     return {
         "track_id": track_id,
         "price_usd": settings.CERTIFICATION_PRICE_USD,
