@@ -102,7 +102,12 @@ function safeLinkHref(rawHref: string): { href: string; external: boolean } | nu
 
   // Remove control characters that URL parsers normalize away, but keep
   // ordinary spaces so relative paths retain the same meaning in the anchor.
-  const validationValue = href.replace(/[\u0000-\u001f\u007f]/g, '');
+  const validationValue = Array.from(href)
+    .filter((character) => {
+      const code = character.charCodeAt(0);
+      return code > 0x1f && code !== 0x7f;
+    })
+    .join('');
   if (!validationValue || validationValue.startsWith('//')) return null;
 
   try {
