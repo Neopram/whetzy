@@ -167,7 +167,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     expect(response.ok()).toBe(true);
     const policy = response.headers()['content-security-policy'] ?? '';
     const html = await response.text();
-    const bootstrap = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+    const bootstrap = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
     expect(bootstrap, 'sandbox bootstrap script must exist').toBeTruthy();
     const digest = await crypto.subtle.digest(
       'SHA-256',
