@@ -509,3 +509,8 @@ This is a documentation-only checkpoint. The next code change creates a new SHA 
 - No se autorizan merge, deploy, producción, migraciones reales, activación de pagos/payouts/proveedores, cambios de precio/entitlement ni operaciones con datos reales.
 
 Esta adenda documenta la prioridad y el estado del run consultado; no afirma que la ejecución haya comenzado ni que el plan se haya completado.
+
+
+## Addendum — granular execution tracking (2026-11-30)
+
+El plan de ejecución se divide en 32 tandas pequeñas agrupadas en ocho macro-oleadas para avanzar de tareas reversibles/documentales a cambios de alto riesgo y aceptación final. Véase `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md`. En el corte inicial, T01 está IN_PROGRESS; T02–T32 NOT_STARTED. PR #489 sigue OPEN/DRAFT/unmerged; HEAD `87975c5609e1fb11821f4a57970c6f63763d149e`; run exact-HEAD `46478429801` queued sin steps ni runner evidence. Release sigue BLOCKED.

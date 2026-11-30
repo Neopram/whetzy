@@ -388,3 +388,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 
 | `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md` | referencia-viva | secuencia de desbloqueo P0/P1/P2/P3, paralelización read-only, matriz de evidencia y gates de ejecución acelerada tras ADR-101 | mantener sincronizado con HEAD exacto, W0–W11 y release readiness; no sustituye al ledger ni autoriza release | 2026-11-30 |
+
+| `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md` | operativo-vivo | programa granular de 8 macro-oleadas y 32 tandas, de menor a mayor complejidad; registro de sesión y estados T01–T32 | actualizar al cierre de cada tanda con SHA, evidencia, hallazgos y siguiente paso; no sustituye el ledger ni W0–W11 | 2026-11-30 |

@@ -210,3 +210,10 @@ Estos estados no se promocionan por aprobar ADR-101 ni por la creación del plan
 Se aprueba como método de ejecución (no como cambio de arquitectura): auditar en paralelo siete lotes read-only; centralizar resultados en una matriz de evidencia; permitir un solo integrador para escrituras; usar pruebas focales durante iteración y matriz completa en release; no repetir workflows sin diagnosticar la causa; y vincular cada resultado a su SHA exacto. Los lotes y gates están detallados en `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md`.
 
 **Restricciones:** no modificar master, WI, producción, datos reales, precios, entitlements ni proveedores; no activar payouts; no fusionar ni desplegar. La aprobación es de prioridad y método, no de release.
+
+
+## Addendum — ejecución granular 8×4 tandas (2026-11-30)
+
+Se adopta `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md` como registro operativo de 8 macro-oleadas y 32 tandas ordenadas de menor a mayor complejidad. Las ocho macro-oleadas son agrupaciones; W0–W11 permanecen canónicas. T01–T04 cubren higiene, mapa, ledger y trazabilidad; T05–T08 CI; T09–T12 dependencias, secretos, privacidad y operaciones; T13–T16 datos, migraciones, concurrencia y proveedores sandbox; T17–T20 sandbox adversarial; T21–T24 motores, tutor y proyectos; T25–T28 UX, accesibilidad, Atlas, BI y growth; T29–T32 aceptación integrada.
+
+Estado al crear el programa: T01 IN_PROGRESS; T02–T32 NOT_STARTED. HEAD confirmado `87975c5609e1fb11821f4a57970c6f63763d149e`; run exact-HEAD `46478429801` QUEUED sin steps/runner evidence. Detalle y registro de sesión en el documento citado. No se declaran tests PASS por estar en cola.

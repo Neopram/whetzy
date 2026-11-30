@@ -263,3 +263,8 @@ Se adopta `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md` como secuencia o
 La matriz de evidencia debe enlazar ADR/ID → código → modelo/API/migración → consumidor → prueba → ejecución → SHA → resultado → gap → fila de ledger. No crear series paralelas: reutilizar las filas existentes y solicitar nuevas solo cuando la auditoría demuestre que no hay equivalente. Las pruebas focales aceleran la iteración; la aceptación de release sigue exigiendo la matriz completa según riesgo.
 
 Corte observado: PR #489 HEAD `927061ee9188386f95dcc417d3512b5605270c51`; run exact-SHA `46477449588` QUEUED sin steps/conclusión al consultar. No se trasladan resultados de SHAs anteriores. Estados W0–W11 y release se detallan en `docs/WAVE_STATUS_UPDATE_2026-11-30.md` y `docs/RELEASE_READINESS_2026-11-30.md`. El ledger permanece como única autoridad para tareas numeradas. No se autoriza merge, deploy, producción ni cambios comerciales.
+
+
+## Ejecución granular por tandas — 2026-11-30
+
+El programa pasa a 8 macro-oleadas / 32 tandas pequeñas, ordenadas de menor a mayor complejidad y riesgo. Se conserva W0–W11 y el ledger canónico; no se crea una segunda serie de tareas. El detalle de objetivos, aceptación, paralelización, estados y registro de sesiones vive en `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md`. T01 está IN_PROGRESS y T02–T32 NOT_STARTED al corte inicial. Cada sesión debe actualizar el log con SHA, archivos, comandos, evidencia, hallazgos y siguiente tanda.

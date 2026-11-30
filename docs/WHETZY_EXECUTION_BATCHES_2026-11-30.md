@@ -1,0 +1,111 @@
+# Whetzy — ejecución por tandas, de menor a mayor complejidad
+**Fecha de planificación:** 2026-11-30  
+**Repositorio único:** `Neopram/whetzy` · **PR:** #489 · **Rama:** `feat/whetzy-clean-transform-2026-11-28`  
+**HEAD base de esta planificación:** `87975c5609e1fb11821f4a57970c6f63763d149e`  
+**Estado PR:** OPEN · DRAFT · unmerged. **WI excluido.**
+
+## Propósito y reglas
+
+Ejecutar el programa en el mayor número razonable de tandas pequeñas, ordenadas desde tareas fáciles/reversibles hasta cambios complejos/riesgosos. Cada tanda debe producir un resultado verificable, actualizar su registro de sesión y dejar el repositorio en estado coherente.
+
+- Las ocho macro-oleadas son agrupaciones de ejecución; W0–W11 siguen siendo las oleadas canónicas.
+- No se crea otra numeración de ledger. Los IDs existentes en `docs/AUTONOMOUS_STATE.md` y el mecanismo `scripts/ledger.py` son autoridad.
+- Auditorías read-only pueden correr en paralelo; escrituras sobre archivos compartidos se serializan por un integrador.
+- No confundir propuesta, implementación, test escrito, test ejecutado, revisión y aceptación.
+- Todo resultado de test debe indicar SHA, comando, entorno, resultado y artefacto/log.
+- No heredar PASS entre SHAs.
+- No introducir frameworks, servicios o dependencias por conveniencia; requerir evidencia y ADR si cambia arquitectura.
+- No tocar WI, master, producción, datos reales, precios, entitlements, payouts o rails financieros. No merge ni deploy.
+- Si una tanda descubre un bloqueo, detener solo la ruta dependiente, registrar el hallazgo y continuar con tandas independientes seguras.
+
+## Ocho macro-oleadas y 32 tandas
+
+### Macro-oleada 1 — higiene, mapa y documentación (más fácil; W0)
+Objetivo: reducir incertidumbre sin cambiar comportamiento.
+1. **T01 — Snapshot y consistencia documental.** Confirmar PR/branch/HEAD/base; detectar documentos duplicados, fechas/SHAs obsoletos, enlaces rotos y afirmaciones sin evidencia. Entregable: informe de consistencia.
+2. **T02 — Mapa del repositorio.** Inventariar workflows, scripts, apps, servicios, migraciones, tests y propietarios. Entregable: mapa navegable.
+3. **T03 — Reconciliación del ledger.** Relacionar tareas existentes con W0–W11 y ADR-101; detectar duplicados y estados contradictorios; no editar secciones generadas a mano.
+4. **T04 — Matriz de trazabilidad.** ADR/ID → código → esquema/API → consumidores → tests → ejecución → SHA → gap. Entregable: matriz base.
+
+### Macro-oleada 2 — automatización y pruebas de bajo riesgo (W0/W1/W9/W11)
+5. **T05 — Inventario CI.** Leer workflows, triggers, permisos, concurrency, runners y dependencias; clasificar queued/startup/test failures.
+6. **T06 — Diagnóstico runner.** Inspeccionar run/jobs/logs y límites/permisos observables; no reintentar a ciegas.
+7. **T07 — Smoke workflow mínimo.** Solo si el diagnóstico lo permite: checkout/runtime/echo/artifact sin secretos ni datos reales. Validar que se ejecuta en runner real.
+8. **T08 — Contrato de evidencia CI.** Normalizar artefactos, nombres, retención y resumen exact-SHA; definir gates por carril.
+
+### Macro-oleada 3 — calidad, seguridad de bajo impacto y supply chain (W1/W8/W9)
+9. **T09 — Inventario de dependencias.** Lockfiles, licencias, versiones, vulnerabilidades reportadas y componentes abandonados; no actualizar masivamente.
+10. **T10 — Secretos y configuración.** Buscar patrones de secretos, exposición en logs, defaults inseguros y configuración por entorno sin imprimir credenciales.
+11. **T11 — Auth/privacy read-only.** Mapear autenticación, autorización, sesiones, exportación, purga, retención y audit log.
+12. **T12 — Observabilidad y backup docs.** Verificar SLI/SLO, logging, alertas, backups, restore runbooks y brechas de evidencia.
+
+### Macro-oleada 4 — integridad de datos y servicios comerciales (W1/W7/W9)
+13. **T13 — Mapa de datos.** Modelos, constraints, índices, transacciones, ownership y flujos críticos.
+14. **T14 — Migraciones desechables.** Fresh/upgrade/downgrade/re-upgrade SQLite y PostgreSQL aislados; nunca bases reales.
+15. **T15 — Concurrencia e idempotencia.** Pruebas multi-pool para wallet, cuotas, jobs, replay, pagos y webhooks.
+16. **T16 — Proveedores sandbox y conciliación.** Eventos duplicados/fuera de orden, refunds, estados huérfanos y reconciliación; rails reales apagados.
+
+### Macro-oleada 5 — sandbox y seguridad de ejecución (W4/W1/W8)
+17. **T17 — Threat model playground.** Orígenes, Worker, CSP, MessagePort, storage, red, navegación, descargas y recursos.
+18. **T18 — Reproducción de bypass.** Reproducir acceso a IndexedDB/CacheStorage y amenazas relacionadas; guardar test de regresión.
+19. **T19 — Remediación mínima aislada.** Implementar arquitectura/controles acordes a ADR, límites y denegación por defecto; no aceptar Worker same-origin como aislamiento suficiente.
+20. **T20 — Validación adversarial cross-browser.** Exfiltración, persistencia, mensajes falsificados, navegación, agotamiento de recursos y E2E Chromium/Firefox/WebKit.
+
+### Macro-oleada 6 — núcleo educativo y tutor (W2/W6)
+21. **T21 — Inventario y baseline de motores.** BKT/FSRS/Elo/IRT/CAT/EAP, snapshots, parámetros, provenance y contratos.
+22. **T22 — Evaluación offline/shadow WCE.** Datasets controlados, calibración, incertidumbre, sesgos, retención y transferencia; no modificar serving productivo.
+23. **T23 — Tutor IA.** Evaluación por tarea/idioma, citas, prompt injection, límites, cuotas, fallback y coste/latencia.
+24. **T24 — Proyectos y escenarios.** Rúbricas, ejecución segura, tests deterministas, exportación y evidencia de competencias.
+
+### Macro-oleada 7 — experiencia, accesibilidad y ecosistema (W3/W5/W10)
+25. **T25 — UX ES/EN y journeys.** Flujos críticos, consistencia, estados vacíos/error y regresión visual.
+26. **T26 — Accesibilidad.** Auditoría WCAG 2.2 AA, teclado, foco, lector de pantalla, contraste, zoom/reflow, subtítulos y temporizadores.
+27. **T27 — Atlas, gamificación y comunidad.** Integridad de progreso/recompensas, moderación y privacidad; comunidad opcional y diferida hasta controles.
+28. **T28 — Career, BI y growth.** Fuentes, métricas unit economics, cohortes, CAC/LTV/churn y privacidad; no publicar claims no demostrados.
+
+### Macro-oleada 8 — integración y aceptación (W11)
+29. **T29 — Regresión integrada.** Ejecutar suites backend/frontend/E2E/Android y migraciones en SHA candidato.
+30. **T30 — Seguridad, privacidad y licencias.** Revisión independiente de hallazgos críticos y Track30; cerrar retención y derechos.
+31. **T31 — Staging, restore y rollback.** Ensayo completo, SLO, performance, capacidad, backup/restore y rollback en entorno no productivo.
+32. **T32 — Owner acceptance / release decision.** Dossier de evidencia, riesgos residuales, matriz de cobertura y decisión explícita. No auto-merge/deploy.
+
+## Política de paralelización
+
+- T01–T04: una auditoría de documentación/ledger y una de inventario de código pueden avanzar en paralelo, pero la consolidación es serial.
+- T05–T12: inventario CI, dependencias, auth/privacy y operaciones pueden auditarse en paralelo (solo lectura).
+- T13–T16: modelo/migraciones/proveedores pueden auditarse en paralelo; pruebas de escritura en DB sandbox se coordinan.
+- T17–T20: threat model y revisión de implementación pueden paralelizarse; remediación y validación se serializan.
+- T21–T24: motores, tutor y proyectos se auditan en paralelo; cambios en contratos compartidos requieren integrador.
+- T25–T28: UX, accesibilidad y métricas se auditan en paralelo.
+- T29–T32: aceptación integrada secuencial y por SHA inmutable.
+
+## Registro de ejecución por tanda
+
+Cada entrada futura debe usar este formato:
+- Tanda / macro-oleada:
+- Fecha y SHA:
+- Alcance y rutas examinadas:
+- Cambios realizados (o “solo lectura”):
+- Comandos/tests ejecutados y entorno:
+- Evidencia / artefactos:
+- Hallazgos y severidad:
+- IDs de ledger existentes relacionados:
+- Estado: NOT_STARTED / IN_PROGRESS / BLOCKED / PASS / FAIL / DEFERRED:
+- Próxima tanda habilitada:
+
+## Estado inicial de este programa
+
+- T01: IN_PROGRESS — se confirmó PR #489, rama, HEAD, base, estado OPEN/DRAFT y que los runs recientes están queued.
+- T02–T32: NOT_STARTED.
+- No se ha afirmado que CI se haya ejecutado ni que ninguna suite esté verde.
+- Run exact-HEAD más reciente observado: `46478429801`, SHA `87975c5609e1fb11821f4a57970c6f63763d149e`, QUEUED; jobs e2e/frontend/backend/android en queued, sin steps ni runner evidence.
+- Los runs `46478413282`, `46478397760`, `46477449588` y anteriores pertenecen a SHAs anteriores y no validan este HEAD.
+
+## Registro de sesiones
+
+### Sesión 2026-11-30 — inicio y planificación
+- Se consultó PR #489 directamente y se confirmó HEAD `87975c5609e1fb11821f4a57970c6f63763d149e`, base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`, OPEN/DRAFT.
+- Se inspeccionó el árbol completo (5.510 entradas; no truncado) para confirmar los documentos canónicos de oleadas, release, ledger y plan.
+- Se inspeccionaron los últimos cinco workflow runs: permanecen queued; el run #46478429801 apunta al HEAD actual.
+- Se definieron 8 macro-oleadas / 32 tandas, ordenadas por complejidad y riesgo.
+- Cambios de código funcional: ninguno. Merge/deploy/producción: ninguno.
