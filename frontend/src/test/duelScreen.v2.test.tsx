@@ -48,6 +48,39 @@ describe('DuelScreen v2', () => {
     expect(screen.queryByText(/sk010102/)).not.toBeInTheDocument();
   });
 
+  it('no avanza si el servidor no confirma y permite reintentar la misma opción', async () => {
+    m(duels.answer)
+      .mockRejectedValueOnce(new Error('network unavailable'))
+      .mockResolvedValueOnce({
+        duel_id: 'd2', answers_so_far: 1, completed: false, opponent_completed: false,
+        correct: true, correct_index: 0, explanation_es: 'Bien.', explanation_en: 'Correct.',
+        rival: null,
+      });
+    render(<DuelScreen />);
+    await screen.findByText(/Tipos numéricos/);
+    fireEvent.click(screen.getByRole('button', { name: 'Retar' }));
+    fireEvent.change(screen.getByPlaceholderText('Nombre de usuario'), { target: { value: 'rival' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retar' })); });
+    await screen.findByText('Pregunta 1');
+
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'a' })); });
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos confirmar que la respuesta se guardara');
+    expect(screen.queryByRole('button', { name: 'Siguiente' })).not.toBeInTheDocument();
+    const [firstOption] = screen.getAllByTestId('duel-option');
+    expect(firstOption).toBeDisabled();
+
+    // The failed request keeps the same choice selected and enables only that option again.
+    await act(async () => { fireEvent.click(firstOption); });
+    expect(await screen.findByRole('button', { name: 'Siguiente' })).toBeInTheDocument();
+    expect(m(duels.answer)).toHaveBeenCalledTimes(2);
+    expect(m(duels.answer).mock.calls[0][1]).toMatchObject({
+      question_id: '1', selected_index: 0,
+    });
+    expect(m(duels.answer).mock.calls[1][1]).toMatchObject({
+      question_id: '1', selected_index: 0,
+    });
+  });
+
   it('el tiempo de respuesta empieza en cada pregunta, no al montar', async () => {
     render(<DuelScreen />);
     await screen.findByText(/Tipos numéricos/);

@@ -66,6 +66,18 @@ describe('MasteryReportScreen', () => {
     render(<MasteryReportScreen code="nope" />);
     expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos este informe');
   });
+
+  it('distingue un fallo temporal de un informe ausente y permite reintentar', async () => {
+    get.mockRejectedValueOnce(new ApiError('HTTP 503', 503)).mockResolvedValueOnce(REPORT);
+    render(<MasteryReportScreen code="abc123" />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No podemos consultar este informe ahora mismo');
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+
+    expect(await screen.findByText('Ana · @ana')).toBeInTheDocument();
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+
 });
 
 describe('Cartera — comprar el informe', () => {

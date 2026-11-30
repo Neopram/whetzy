@@ -10,14 +10,14 @@
  * of vanishing, and that the verification page does not try to recruit the
  * person checking somebody else's proof.
  */
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import '../i18n';
 import i18n from '../i18n';
 import { CertificateCard, certificateUrl } from '../components/certificate/CertificateCard';
 import { CertificateScreen } from '../pages/CertificateScreen';
-import { certificates, type CertificatePublic } from '../services/api';
+import { ApiError, certificates, type CertificatePublic } from '../services/api';
 
 const CERT: CertificatePublic = {
   code: 'a'.repeat(32),
@@ -91,21 +91,24 @@ describe('CertificateScreen', () => {
   });
 
   it('says not found for an unknown code, without leaking why', async () => {
-    vi.spyOn(certificates, 'verify').mockRejectedValue(new Error('HTTP 404'));
+    vi.spyOn(certificates, 'verify').mockRejectedValue(new ApiError('certificate not found', 404));
     render(<CertificateScreen code={'0'.repeat(32)} />);
 
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
     expect(screen.getByText(/No encontramos/)).toBeTruthy();
   });
 
-  it('treats a server error the same as a missing code', async () => {
-    // Telling a 500 apart from a 404 would tell a probing visitor which codes
-    // exist, which is the one thing the unguessable code is protecting.
-    vi.spyOn(certificates, 'verify').mockRejectedValue(new Error('HTTP 500'));
-    render(<CertificateScreen code={'f'.repeat(32)} />);
+  it('distinguishes a temporary verification failure and lets the visitor retry', async () => {
+    const verify = vi.spyOn(certificates, 'verify')
+      .mockRejectedValueOnce(new ApiError('HTTP 503', 503))
+      .mockResolvedValueOnce(CERT);
+    render(<CertificateScreen code={CERT.code} />);
 
-    await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
-    expect(screen.getByText(/No encontramos/)).toBeTruthy();
+    expect(await screen.findByRole('alert')).toHaveTextContent('No podemos comprobar este certificado ahora');
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+
+    expect(await screen.findByText('ada')).toBeTruthy();
+    expect(verify).toHaveBeenCalledTimes(2);
   });
 
   it('does not push the visitor to sign up', async () => {
