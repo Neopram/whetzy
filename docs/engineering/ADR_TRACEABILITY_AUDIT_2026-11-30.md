@@ -139,3 +139,31 @@ Source reviewed:
 Static review suggests the database audit record is appropriately minimized. This is not a legal retention approval or proof of production log retention. The failure recorder's own persistence errors still emit a logger exception; operational log redaction and provider retention must be assessed separately.
 
 Candidate at the time of this addition: `19d32fc37f6831900ce4f6ec9d755d74983208e3`. CI associated with that HEAD is tracked in the release readiness checkpoint; tests still have no executed result.
+
+## 10. Client IP trust and per-IP rate-limit telemetry
+
+### Client identity source (code changed in this tranche)
+
+The current deployment notes in `docs/RUNBOOK.md` say `api.whetzy.com` is a Railway CNAME with Cloudflare DNS-only. Railway states that its public HTTP edge overwrites caller-supplied `X-Real-IP` and `X-Forwarded-For`, and recommends `X-Real-IP` for rate limiting; Cloudflare-to-Railway traffic is handled through the edge's recognized `CF-Connecting-IP` integration. See the [Railway ingress guidance](https://station.railway.com/questions/express-trust-proxy-1-can-railway-ingress-prevent-x-forwarded-for-spoofing), [Railway edge docs](https://docs.railway.com/networking/edge-networking) and [Cloudflare header docs](https://developers.cloudflare.com/fundamentals/reference/http-headers/).
+
+`backend/app/core/security_middleware.py:client_ip()` now:
+- reads only `X-Real-IP` when proxy headers are trusted;
+- validates and normalizes it with Python `ipaddress.ip_address()` (IPv4/IPv6);
+- ignores `X-Forwarded-For` completely;
+- falls back to the immediate socket peer if `X-Real-IP` is absent or malformed.
+
+`TRUSTED_PROXY_HOPS` is retained only for environment compatibility and is no longer interpreted. `docs/RUNBOOK.md` and the rate-limit test helper now use `X-Real-IP`.
+
+Regression tests added/updated in `backend/tests/test_rate_limit_buckets.py` cover different client buckets, spoofed XFF not overriding the authoritative X-Real-IP, malformed X-Real-IP falling back to the socket peer, and proxy-trust disabled mode. `backend/tests/integration/test_p0b_auth_hardening.py` now supplies `X-Real-IP` for client lockout cases.
+
+### Remaining trust boundary
+
+Railway also documents that private-network (`*.railway.internal`) requests bypass the public edge; another service in the same project can send arbitrary headers, and Railway does not expose a signed edge identity or stable source CIDR. Therefore `X-Real-IP` is authoritative only for traffic entering through the public HTTP edge, not a proof of caller identity. Tracked as [#498](https://github.com/Neopram/whetzy/issues/498). Confirm private callers and maintain endpoint-level authentication; do not treat IP as a user identity.
+
+### Rate-limit telemetry privacy
+
+`RateLimitStats.record_hit()` holds raw IPs in an in-process dictionary with no TTL/cardinality cap; `/api/v1/admin/security/rate-limit-hits` returns up to 20 top IPs to admins. It is not durable DB/log storage, but there is no explicit retention/eviction policy. Tracked as [#499](https://github.com/Neopram/whetzy/issues/499) for bounded retention, pseudonymization and access review.
+
+### Exact-head execution status
+
+Candidate `27dff5d685fd499d9cdd4328e5a8b00feee74abc` is the code head for this tranche. CI run [46411735857](https://github.com/Neopram/whetzy/actions/runs/46411735857) reports backend, frontend, E2E and Android all `failure` with `steps=null` and `logs_url=null`; no tests were executed. The X-Real-IP changes and regression tests remain WRITTEN / NOT EXECUTED.
