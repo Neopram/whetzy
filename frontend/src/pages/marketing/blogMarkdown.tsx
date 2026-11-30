@@ -20,7 +20,7 @@ function nextKey(prefix: string): string {
 export function renderInline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   // Un solo paso con alternancia: code | bold | italic | link, el resto es texto.
-  const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = pattern.exec(text))) {
