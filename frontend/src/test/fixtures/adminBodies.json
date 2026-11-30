@@ -672,6 +672,24 @@
           ]
         }
       ]
+    },
+    "/admin/billing/provider-events": {
+      "events": [
+        {
+          "id": "provider-event-001",
+          "provider": "paddle",
+          "event_id": "evt_test_001",
+          "event_type": "subscription.updated",
+          "user_id": "user-test-001",
+          "entity_id": null,
+          "occurred_at": "2026-11-29T10:00:00Z",
+          "processed_at": "2026-11-29T10:00:01Z",
+          "status": "manual_review"
+        }
+      ],
+      "total": 1,
+      "limit": 50,
+      "offset": 0
     }
   },
   "/admin/billing/provider-events": {
