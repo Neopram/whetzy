@@ -2636,3 +2636,34 @@ La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorn
 
 **Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
 un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).
+
+
+---
+
+## ADR-101 — Aprobación estratégica del alcance World-Class de Whetzy y su integración en W0–W11 (DUEÑO, 2026-11-30)
+
+**Contexto:** los documentos World-Class, WCE, las expansiones de producto y el análisis de assurance describen propuestas complementarias que se solapan con código, series y gates ya existentes. Mantenerlas como listas desconectadas provoca doble conteo, roadmaps paralelos y confusión entre propuesta e implementación. La orden del Owner del 2026-11-30 pide incorporar este inventario específicamente a Whetzy, aprobar el alcance estratégico y actualizar los planes y oleadas.
+
+**Decisión:** se aprueba como dirección estratégica y alcance de roadmap para Whetzy:
+- Los quince dominios D01–D15 del catálogo World-Class.
+- Whetzy Cognitive Engine (WCE), sus siete motores conceptuales y fases C0–C10 como arquitectura objetivo incremental, con baseline actual preservado y shadow evaluation antes de promoción.
+- Las expansiones educativas, Skill Graph/misiones, Whetzy Atlas, tutor avanzado, IDE/labs, proyectos/portfolio, sistema visual, operaciones/negocio, soporte/growth e inteligencia de producto descritas en docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md.
+- Las nueve dimensiones NEW_PROPOSED 122, 124, 126, 127, 133, 144, 148, 151 y 153 como alcance del programa de assurance, respetando los criterios de no duplicación y los estados diferidos del análisis 121–160.
+- La integración de todo lo anterior en las doce oleadas existentes W0–W11. No se crean quince oleadas nuevas ni series paralelas por el mero hecho de aprobar el catálogo.
+
+**Alcance de esta aprobación:** aprobar roadmap, objetivos, inventarios, criterios de aceptación y priorización estratégica. Las propuestas pasan de PROPOSED / PENDING OWNER SCOPE APPROVAL a APPROVED_SCOPE / PENDING INDIVIDUAL RECONCILIATION. La reconciliación por módulo/contrato/consumidor/test determina si cada una se conserva, amplía, integra, difiere o descarta.
+
+**No autorizado por esta ADR:** implementación masiva indiscriminada; nuevos proveedores, dependencias, servicios o bases de datos; migraciones; tratamientos de datos personales; ejecución remota de código; fine-tuning; experimentos con usuarios; emisión de credenciales externas; cambios de precio/planes/entitlements; activación de rails financieros o payouts; comunicaciones externas autónomas; cambios en producción; merge, deploy o promoción de PR #489. Esos actos requieren decisiones y gates específicos.
+
+**Invariantes:**
+1. AUTONOMOUS_STATE.md + scripts/ledger.py siguen siendo la autoridad de estados y prioridades de las series.
+2. No duplicar código, entidades, métricas, dimensiones ni filas del ledger.
+3. No degradar Free ni cambiar Pro Max; no prometer empleo, certificación, readiness o superioridad sin evidencia.
+4. Mantener PostgreSQL y el runtime browser-side acordado salvo ADR específica y threat model.
+5. Privacidad, exportación, borrado, retención, licencias, accesibilidad, seguridad, coste y rollback se diseñan antes de ampliar datos o capacidades.
+6. Ningún test pasa por estar escrito; toda afirmación de PASS requiere ejecución real en SHA y entorno identificables.
+7. Los estados de oleada no cambian automáticamente por aprobar el alcance.
+
+**Documentos de ejecución:** docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md, docs/WAVE_STATUS_UPDATE_2026-11-30.md, docs/IMPLEMENTATION_MASTER_PLAN.md, docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md, docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md y docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md.
+
+**Consecuencia:** la dirección estratégica queda aprobada. La aceptación técnica y el release siguen sujetos a las oleadas, el ledger, los tests exact-SHA, las revisiones independientes y la aprobación operativa específica.
