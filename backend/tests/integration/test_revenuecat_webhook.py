@@ -564,3 +564,79 @@ async def test_initial_purchase_without_expiry_is_recorded_for_manual_review(
     )
     assert row is not None
     assert row.status == "manual_review"
+
+
+async def test_unknown_revenuecat_event_is_durably_recorded_without_entitlement_change(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH
+    )
+    payload = _event("TRANSFER", str(user.id), transferred_from=["old-id"])
+    event_id = json.loads(payload)["event"]["id"]
+
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["status"] == "ignored_unsupported"
+
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "ignored_unsupported"
+    assert row.event_type == "TRANSFER"
+
+
+async def test_unknown_revenuecat_event_does_not_poison_lifecycle_ordering(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH
+    )
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS
+    )
+    now_ms = int(time.time() * 1000)
+    unsupported = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=_event(
+            "TRANSFER",
+            str(user.id),
+            event_timestamp_ms=now_ms,
+        ),
+        headers=_rc_headers(),
+    )
+    assert unsupported.status_code == 200
+
+    # A supported purchase timestamped just before the unrecognized event
+    # must still be processed: ignored_unsupported is not an entitlement
+    # ordering watermark.
+    supported = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=_event(
+            "INITIAL_PURCHASE",
+            str(user.id),
+            entitlement_ids=[ENTITLEMENT_PLUS],
+            expiration_at_ms=now_ms + 30 * 86400 * 1000,
+            event_timestamp_ms=now_ms - 1000,
+        ),
+        headers=_rc_headers(),
+    )
+    assert supported.status_code == 200, supported.text
+    assert supported.json()["status"] == "processed"
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_provider == "revenuecat"
