@@ -11,6 +11,9 @@ import type { RunResult } from './usePyodide';
 export type RuntimeType = 'python' | 'sql' | 'js';
 
 function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
+  const effectiveTimeoutMs = Number.isFinite(timeoutMs)
+    ? Math.min(30_000, Math.max(100, Math.floor(timeoutMs)))
+    : 5000;
   return new Promise<RunResult>((resolve) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts');
@@ -41,9 +44,11 @@ function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
       resolve(result);
     };
 
+    // The iframe's own watchdog terminates the worker at effectiveTimeoutMs.
+    // This later timer is only a fail-safe for a frame that never responds.
     timer = setTimeout(() => {
-      settle({ output: '', error: null, timedOut: true });
-    }, timeoutMs);
+      settle({ output: '', error: 'Isolated runtime watchdog did not respond', timedOut: true });
+    }, effectiveTimeoutMs + 3000);
 
     frame.onerror = () => settle({
       output: '',
@@ -80,7 +85,9 @@ function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
       channel.port1.start();
       // The frame has an opaque origin, so "*" is required. The transferred
       // MessagePort is the only return path; window messages are not trusted.
-      frame.contentWindow.postMessage({ code }, '*', [channel.port2]);
+      frame.contentWindow.postMessage(
+        { code, timeoutMs: effectiveTimeoutMs }, '*', [channel.port2],
+      );
     };
 
     frame.src = '/js-sandbox-frame.html';
