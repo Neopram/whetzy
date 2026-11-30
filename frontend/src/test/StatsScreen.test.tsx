@@ -146,7 +146,7 @@ describe('StatsScreen', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(/No se pudo cargar/);
     fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     await waitFor(() => expect(dashboard).toHaveBeenCalledTimes(2));
-    expect(await screen.findByText('Responde preguntas para ver tu progreso aquí.')).toBeInTheDocument();
+    expect(await screen.findAllByText('Responde preguntas para ver tu progreso aquí.')).toHaveLength(2);
   });
 
   it('muestra el estado vacío cuando las respuestas llegaron sin actividad', async () => {
