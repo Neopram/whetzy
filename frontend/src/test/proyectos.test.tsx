@@ -129,7 +129,7 @@ describe('Proyectos con progreso en el servidor', () => {
     m(projectsApi.submitStep).mockResolvedValue({ ...sub(), step_passed: false, error: null, timed_out: false });
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Probar' }));
-    expect(await screen.findByText(/Cambia el código de partida/)).toBeTruthy();
+    expect(await screen.findByText(/Como el servidor todavía no puede verificar esos resultados/)).toBeTruthy();
     expect(screen.queryByText(/El servidor ha ejecutado los tests/)).toBeNull();
   });
 
