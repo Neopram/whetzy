@@ -113,7 +113,7 @@ function safeLinkHref(rawHref: string): { href: string; external: boolean } | nu
   // Browsers and URL parsers can normalize whitespace inside a scheme-like
   // prefix (for example, "java script:") differently. Reject dangerous or
   // unsupported schemes after removing whitespace from the prefix candidate.
-  const compact = validationValue.replace(/\\s+/g, '');
+  const compact = validationValue.replace(/\s+/g, '');
   const scheme = compact.match(/^([a-z][a-z0-9+.-]*):/i)?.[1]?.toLowerCase();
   if (scheme && !['http', 'https', 'mailto', 'tel'].includes(scheme)) return null;
 
