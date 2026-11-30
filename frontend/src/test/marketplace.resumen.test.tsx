@@ -20,18 +20,6 @@ vi.mock('../services/api', async (importOriginal) => {
     progress: { ...actual.progress, dashboard: vi.fn() },
   };
 
-  it('Free oculta el tamaño del banco también en las tarjetas de certificación', async () => {
-    const certificationTrack = {
-      ...TRACK('cert', null),
-      is_certification: true,
-      cert_provider: 'AWS',
-      exam_question_count: 65,
-      exam_duration_minutes: 90,
-    };
-    await mount('es', [certificationTrack]);
-    expect(await screen.findByText('AWS')).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/65 preguntas|90 min/i);
-  });
 
 });
 const m = (f: unknown) => f as ReturnType<typeof vi.fn>;
@@ -77,6 +65,19 @@ describe('resumen del Marketplace', () => {
 
 
 describe('ADR-98: cifras del catálogo según respuesta del servidor', () => {
+  it('Free oculta el tamaño del banco también en las tarjetas de certificación', async () => {
+    const certificationTrack = {
+      ...TRACK('cert', null),
+      is_certification: true,
+      cert_provider: 'AWS',
+      exam_question_count: 65,
+      exam_duration_minutes: 90,
+    };
+    await mount('es', [certificationTrack]);
+    expect(await screen.findByText('AWS')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/65 preguntas|90 min/i);
+  });
+
   it('Free ES no recibe contadores', async () => {
     await mount('es', [TRACK('a', null), TRACK('b', null)]);
     expect(await screen.findByText('Ruta a')).toBeInTheDocument();
