@@ -451,3 +451,25 @@ The backend failures are real executed step failures, not runner-allocation fail
 - Earlier run records with `runner_id=0` / no steps are preserved as historical evidence and must not be rewritten as though they ran.
 
 **Disposition at this observation point: NOT RELEASE-READY.** No merge, production migration, production payment activation, payout execution or production deployment is authorized or implied.
+
+
+## Addendum — alcance estratégico aprobado y evidencia CI posterior (2026-11-30)
+
+### Aprobación de alcance
+
+ADR-101 aprueba D01–D15, Whetzy Cognitive Engine (7 motores; C0–C10), las expansiones de producto y nueve dimensiones NEW_PROPOSED de assurance como dirección estratégica. El alcance y crosswalk W0–W11 están en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). Esta decisión no cierra gates técnicos ni cambia el estado BLOCKED del release.
+
+### CI exact-SHA: nuevo detalle del candidato previo
+
+Run [46466439476](https://github.com/Neopram/whetzy/actions/runs/46466439476), SHA `f62b7b237fa923e20647ebf98fbbe463481c3a01`:
+- Android job: SUCCESS.
+- Frontend job: FAILURE, 1/2.308 tests failing; 2.307 passed. Falla el test de Python en `frontend/src/test/proyectos.test.tsx`: el fixture de detalle cambiaba a Python pero la respuesta de listado seguía siendo SQL, provocando que el test ejercitara el contrato SQL y encontrara el mensaje `serverFailed`. Se ajustó el fixture para que lista y detalle sean ambos Python en el nuevo candidato.
+- Backend: fresh PostgreSQL migration y downgrade/re-upgrade SUCCESS; docs/ledger/source-license guard, Ruff y mypy FAILURE; pytest y E2E seguían en curso al último muestreo. No se declaran como PASS.
+- E2E: instalación, browsers y migrate+seed SUCCESS; Playwright seguía en curso.
+
+### Candidatos más recientes
+
+- SHA `0b499f0ae1a64c93cdaa1b59e60fb438644d7310`: run [46473311628](https://github.com/Neopram/whetzy/actions/runs/46473311628) QUEUED.
+- SHA `d58116abd0aef758d8ce103af49e4d727f110c35`: run [46475392812](https://github.com/Neopram/whetzy/actions/runs/46475392812) QUEUED al corte de esta adenda.
+
+La PR sigue OPEN/DRAFT. No se ha fusionado, desplegado ni modificado master/producción. La actualización del fixture es una corrección de test, no una prueba de que el nuevo run pase. La aceptación requiere resultados completos en el SHA más reciente, resolver los fallos backend y cerrar los P0 de sandbox, licencias, privacidad, pagos y recuperación.
