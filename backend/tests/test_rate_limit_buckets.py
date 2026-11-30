@@ -18,10 +18,11 @@ import asyncio
 import pytest
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
+from starlette.requests import Request
 
 from app.core.config import settings
 from app.core.rate_limiter import InMemoryRateLimiter
-from app.core.security_middleware import RateLimitMiddleware
+from app.core.security_middleware import RateLimitMiddleware, client_ip
 
 
 def _app(*, auth_limit: int = 3, default_limit: int = 50) -> FastAPI:
@@ -181,3 +182,49 @@ async def test_production_rate_limit_store_failure_returns_503_not_unlimited_tra
     assert response.status_code == 503
     assert response.headers["Retry-After"] == "60"
     assert response.json() == {"detail": "Rate limiting temporarily unavailable."}
+
+
+class TestForwardedChainFailSafe:
+    def test_incomplete_forwarded_chain_does_not_trust_caller_value(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A configured two-hop chain with one value must fall back to its peer."""
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
+        monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 2)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "scheme": "https",
+                "path": "/api/v1/auth/login",
+                "headers": [
+                    (b"x-forwarded-for", b"198.51.100.77"),
+                ],
+                # Immediate peer is the trusted ingress proxy. When the XFF
+                # chain is shorter than configured, use this rather than the
+                # unproven caller-supplied value.
+                "client": ("10.0.0.8", 443),
+                "server": ("whetzy.test", 443),
+            }
+        )
+        assert client_ip(request) == "10.0.0.8"
+
+    def test_complete_forwarded_chain_uses_rightmost_configured_hop(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
+        monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 2)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "scheme": "https",
+                "path": "/api/v1/auth/login",
+                "headers": [
+                    (b"x-forwarded-for", b"10.0.0.1, 198.51.100.77, 203.0.113.8"),
+                ],
+                "client": ("10.0.0.8", 443),
+                "server": ("whetzy.test", 443),
+            }
+        )
+        assert client_ip(request) == "198.51.100.77"
