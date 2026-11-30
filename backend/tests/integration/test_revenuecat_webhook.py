@@ -24,6 +24,8 @@ import json
 import time
 import uuid
 
+import pytest
+
 from sqlalchemy import select
 
 from app.core.security import create_access_token
@@ -640,3 +642,46 @@ async def test_unknown_revenuecat_event_does_not_poison_lifecycle_ordering(
     await db_session.refresh(user)
     assert user.is_premium is True
     assert user.subscription_provider == "revenuecat"
+
+@pytest.mark.parametrize(
+    "expiration_at_ms",
+    [None, "not-a-timestamp", True, 1],
+)
+async def test_invalid_revenuecat_expiry_is_recorded_for_manual_review(
+    client, user, db_session, monkeypatch, expiration_at_ms
+):
+    """Null, malformed, boolean and past expiry values never grant a recurring tier."""
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH
+    )
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS
+    )
+    payload = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=expiration_at_ms,
+    )
+    event_id = json.loads(payload)["event"]["id"]
+
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["status"] == "manual_review"
+
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None and row.status == "manual_review"
