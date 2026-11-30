@@ -200,6 +200,44 @@ Descubrimiento y mejora continua del producto.
 - Separar retención de producto y resultados de aprendizaje.
 - Decisiones documentadas y experimentos reversibles.
 
+## 2.1 Reconciliación con los inventarios anteriores
+
+El catálogo anterior de diez dominios World-Class era una agrupación abreviada, no diez capacidades adicionales que deban sumarse a D01–D15. Se distribuye así: Cognitive Twin→D01; Curriculum Intelligence→D02; Professional Scenario Simulator→D03/D04; Evidence Passport→D05; Learning Science→D06; Social Learning→D07; AI Governance→D09; Global Interoperability→D10; Unit Economics→D11; Trust/Anti-Abuse→D13. Los dominios que ahora quedan explícitos y separados son Career & Workforce (D08), Reliability & Resilience (D12), Universal Accessibility (D14) y Product Intelligence (D15); Professional Simulator y Scenario Engine también quedan diferenciados (D03/D04).
+
+Las 27 capacidades del inventario anterior W-CURR/W-LAB/W-CERT/W-MKT/W-CAREER/W-ANALYTICS/W-PWA/W-MOBILE/W-ACCESS/W-OPS se conservan como identificadores de trazabilidad. No se suman a D01–D15 ni se renombran como gaps nuevos. Su crosswalk estratégico es:
+
+| ID | Capacidad | Dominio(s) D01–D15 |
+|---|---|---|
+| W-CURR-01 | Versionado curricular | D02, D10 |
+| W-CURR-02 | Compatibilidad curricular | D02, D10 |
+| W-CURR-03 | Grafo de prerrequisitos | D01, D02 |
+| W-CURR-04 | Detección de obsolescencia | D02 |
+| W-CURR-05 | Competencias equivalentes | D01, D08 |
+| W-LAB-01 | Portfolio de proyectos | D03, D05, D08 |
+| W-LAB-02 | Versionado de proyectos | D03 |
+| W-LAB-03 | Evaluación por rúbricas | D04, D05, D06 |
+| W-LAB-04 | Verificación independiente | D05, D13 |
+| W-CERT-01 | Revocación de credenciales | D05, D13 |
+| W-CERT-02 | Verificación por terceros | D05, D10 |
+| W-CERT-03 | Historial de credenciales | D05, D01 |
+| W-MKT-01 | Reputación de instructores | D07, D13 |
+| W-MKT-02 | Disputas y reembolsos | D07, D11, D13 |
+| W-MKT-03 | Derechos de contenido | D02, D05, D08 |
+| W-CAREER-01 | Taxonomía ocupacional | D08 |
+| W-CAREER-02 | Demanda laboral | D08 |
+| W-CAREER-03 | Brechas de skills | D01, D08 |
+| W-ANALYTICS-01 | Experimentación controlada | D06, D15 |
+| W-ANALYTICS-02 | Retención | D06, D11, D15 |
+| W-ANALYTICS-03 | Medición de aprendizaje | D01, D06 |
+| W-PWA-01 | Sincronización offline | D10, D12 |
+| W-PWA-02 | Continuidad multidispositivo | D01, D10, D12 |
+| W-MOBILE-01 | Aplicación iOS | D10, D14 |
+| W-ACCESS-01 | WCAG 2.2 AA | D14 |
+| W-OPS-01 | Recuperación | D12 |
+| W-OPS-02 | Observabilidad | D09, D11, D12 |
+
+El estado individual de cada uno de los 27 IDs sigue siendo el que resulte de la evidencia de código y pruebas. Este crosswalk no convierte una capacidad parcial en inexistente, ni autoriza a duplicar su trabajo en el backlog.
+
 ## 3. Whetzy Cognitive Engine (WCE)
 
 Se ratifica WCE como dirección de arquitectura para evolucionar el motor adaptativo, manteniendo BKT, FSRS, Elo e IRT como baselines hasta que la evidencia justifique cambios. No se sustituyen fórmulas, pesos, parámetros ni recomendaciones de producción por esta aprobación.
