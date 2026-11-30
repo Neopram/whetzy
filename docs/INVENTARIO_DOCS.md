@@ -385,3 +385,6 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md` | histórico | auditoría fechada de trazabilidad ADR → código → tests → evidencia | conservar como corte histórico y repetir al cerrar la reconciliación | 2026-11-30 |
 | `docs/WAVE_STATUS_UPDATE_2026-11-30.md` | referencia-viva | reconciliación de las 12 oleadas de aceptación, conteo corregido de 27 capacidades y estado de CI por evidencia | actualizar solo con resultados exact-SHA; no sustituye el ledger autónomo ni el release gate | 2026-11-30 |
 | `docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md` | normativo-vivo | aprobación estratégica del alcance World-Class de Whetzy, D01–D15, WCE, expansiones de producto, assurance y crosswalk W0–W11; no aprueba ejecución automática | usar como inventario de alcance junto a ADR-101; reconciliar cada capacidad con ledger, código, privacidad y evidencia | 2026-11-30 |
+
+
+| `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md` | referencia-viva | secuencia de desbloqueo P0/P1/P2/P3, paralelización read-only, matriz de evidencia y gates de ejecución acelerada tras ADR-101 | mantener sincronizado con HEAD exacto, W0–W11 y release readiness; no sustituye al ledger ni autoriza release | 2026-11-30 |
