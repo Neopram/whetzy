@@ -415,7 +415,7 @@ function buildContentSnapshotMeta(): { tree: string; updatedAt: string } {
       ? dateResult.stdout.trim() || 'unknown'
       : 'unknown';
   return {
-    tree: \`\${treeResult.stdout.trim()}\${dirty ? '-dirty' : ''}\`,
+    tree: `${treeResult.stdout.trim()}${dirty ? '-dirty' : ''}`,
     updatedAt,
   };
 }
