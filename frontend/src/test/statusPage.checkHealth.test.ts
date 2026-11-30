@@ -49,7 +49,6 @@ describe('checkHealth (0.16)', () => {
     expect(result.api).toBe('down');
     expect(result.db).toBe('unknown');
   });
-});
 
 
   it('un health check que no responde se acota a cinco segundos', async () => {
