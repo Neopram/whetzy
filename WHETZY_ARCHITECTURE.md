@@ -123,3 +123,26 @@ Whetzy Cognitive Engine (WCE) se define como evolución futura en docs/WHETZY_CO
 ## Product-wide architecture scope — 2026-11-29
 
 The fifteen-domain capability catalog is maintained in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. It is a logical capability map, not an instruction to create fifteen services. Keep the existing modular architecture as baseline; introduce a new bounded context, datastore, queue or provider only after a documented need, ADR, security/privacy review, migration/rollback plan and operating-cost analysis.
+
+
+## Snapshot de arquitectura observada — 2026-11-30 (PR #489)
+
+Este addendum supersede cualquier dato operativo o de esquema de la fotografía del 2026-11-02 cuando exista diferencia. El diagrama general de módulos se mantiene, pero la punta de código fuente y los controles descritos han evolucionado.
+
+| Área | Estado en el árbol de trabajo | Límite que no debe confundirse |
+|---|---|---|
+| Frontend | React/TypeScript/Vite; ES/EN; clientes API con deadlines; runtimes locales Python/Pyodide, SQL/sql.js y JavaScript Worker dedicado | El Worker JS tiene CSP de respuesta y retorno por MessagePort. No es una VM ni un aislamiento fuerte demostrado; no publicar secretos al ejercicio |
+| Proyectos | SQL verificado por un servicio aislado en servidor; Python/JavaScript se ejecutan localmente | `passed=true` del navegador no concede progreso para Python/JS; esos pasos permanecen sin verificación de servidor |
+| Motor académico | BKT, FSRS, Elo, Placement CAT/EAP, snapshots y replay versionados; calibración BKT dry-run-first | Replay prueba consistencia con snapshots persistidos, no exhaustividad del pool vivo ni resistencia a un administrador que reescriba la BD |
+| Backend y jobs | FastAPI/SQLAlchemy/PostgreSQL; worker con claim UUID, lease, heartbeat y fencing; timeouts y estado `outcome_unknown` | El worker no vuelve a encolar automáticamente side-effects inciertos; varios handlers siguen deshabilitados. `run_payouts` prepara filas, no transfiere fondos |
+| Pagos | Paddle es el rail web elegido; conflictos entre rails se almacenan en ledger mínimo y pasan a revisión Owner | Stripe heredado está desactivado por defecto; RevenueCat no se activa hasta compras en apps. No se verificaron claves/estado productivo ni operaciones externas |
+| Auditoría y privacidad | `admin_action_log` para acciones exitosas; `admin_action_failures` para excepciones y HTTP 5xx de rutas admin, sesión independiente, retención 90 días | No cubre todos los 4xx ni cada error externo. TTL del evento exitoso y decisiones legales siguen pendientes |
+| Migraciones | 94 archivos Alembic fuente; cadena actual termina en `20261130_admin_failure_audit` | El test estático espera esa punta, pero no se ha ejecutado. PostgreSQL deployed `alembic_version` permanece desconocido |
+
+### Evidencia exacta de CI de este corte
+
+PR #489 está OPEN / DRAFT / unmerged. En el SHA `9e5c522cf0b5a5a329e2998653ba30528944ec00`, run [46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879) terminó los cuatro jobs en 1–2 segundos con `runner_id=0`, runner vacío y `steps=[]`. No hubo checkout, build ni tests. No se clasifica como PASS ni como fallo funcional del código.
+
+### Estado de entorno y autorización
+
+El repositorio remoto informa `master.protected=false`. La conexión no pudo leer branch protection y el endpoint de rulesets devuelve una restricción de plan/repositorio privado. No se ha modificado plan, visibilidad, protección, `master`, producción o base desplegada. Este documento describe código de rama, no garantiza que sus cambios estén desplegados.

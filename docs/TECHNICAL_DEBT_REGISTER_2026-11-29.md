@@ -2,7 +2,7 @@
 
 **Repositorio:** Neopram/whetzy  
 **Rama:** feat/whetzy-clean-transform-2026-11-28  
-**Último corte remoto reconciliado:** `a16b46a9373a2b728e74cc49beafd5c5b4db132f` (2026-11-30). Este documento conserva addenda históricos; el estado vivo debe revalidarse contra el SHA remoto vigente.  
+**Último corte remoto reconciliado:** `9e5c522cf0b5a5a329e2998653ba30528944ec00` (2026-11-30). Este documento conserva addenda históricos; el estado vivo debe revalidarse contra el SHA remoto vigente.  
 **PR:** #489, abierta / Draft / no fusionada.  
 **Naturaleza:** auditoría estática y reconciliación documental. No afirma que todas las áreas del repositorio se hayan sometido a una prueba dinámica.
 
@@ -26,7 +26,7 @@ El archivo WHETZY_OPEN_RISKS.md conserva la historia de hallazgos. Muchos puntos
 
 | ID | Severidad | Dominio | Hallazgo/evidencia | Impacto | Responsable | Dependencia | Criterio de aceptación | Estado |
 |---|---|---|---|---|---|---|---|---|
-| DEBT-CI-01 | CRITICAL | CI / calidad | Run exacto del HEAD `a16b46a9373a2b728e74cc49beafd5c5b4db132f`: `46363197279`; los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) terminan en 1–2 s, todos con `runner_id=0`, runner vacío y `steps=[]`. No hubo checkout ni comandos. Workflow declara `ubuntu-latest` y pasos explícitos; causa raíz externa no demostrada. | No hay aceptación ejecutable de backend, frontend, Android, E2E ni migraciones. | Owner (Settings/Actions) + agente CI | GitHub Actions runner/plan/permisos | Run del SHA vigente con runner real, checkout y steps/logs; causa/mitigación documentadas. | EXTERNAL_BLOCKER |
+| DEBT-CI-01 | CRITICAL | CI / calidad | Run exacto del HEAD `9e5c522cf0b5a5a329e2998653ba30528944ec00`: `46365686879`; los cuatro jobs (`backend`, `frontend`, `android`, `e2e`) terminan en 1–2 s, todos con `runner_id=0`, runner vacío y `steps=[]`. No hubo checkout ni comandos. Workflow declara `ubuntu-latest` y pasos explícitos; causa raíz externa no demostrada. | No hay aceptación ejecutable de backend, frontend, Android, E2E ni migraciones. | Owner (Settings/Actions) + agente CI | GitHub Actions runner/plan/permisos | Run del SHA vigente con runner real, checkout y steps/logs; causa/mitigación documentadas. | EXTERNAL_BLOCKER |
 | DEBT-DB-01 | CRITICAL | Alembic / PostgreSQL | El árbol del HEAD auditado contiene 94 archivos Alembic. El tail visible termina en `20261130_admin_failure_audit` (tras `20261130_provider_event_log`); se encontró y corrigió en esta rama una expectativa de test obsoleta que aún fijaba `20261130_job_claim_token`. La prueba de grafo, `alembic heads`, upgrade/downgrade/re-upgrade, DB fresh y estado PostgreSQL siguen sin ejecutarse. | No se puede afirmar que una base nueva o existente migre con seguridad ni que PostgreSQL desplegado coincida con la rama. | Agente backend + revisor independiente | Runner con PostgreSQL desechable y dump/entorno autorizados | Fresh install; upgrade desde cada ruta soportada; downgrade protector; re-upgrade; un único head; FK/índices/datos; alembic_version; evidencia exacta y sin tocar producción. | TESTS_WRITTEN / EXTERNAL_BLOCKER |
 | DEBT-DB-02 | HIGH | Documentación de esquema | Runbook, test AST y ScriptDirectory deben coincidir con el tail actual: `20261130_job_claim_token` → `20261130_provider_event_log` → `20261130_admin_failure_audit`; inventario observado: 94 archivos. Esta PR actualiza la expectativa fuente, pero hasta ejecutar Alembic no demuestra el grafo cargado ni el estado de PostgreSQL. | Próximos agentes podrían seguir una cadena desactualizada o confundir el grafo fuente con el esquema aplicado. | Agente documentación | Verificación de HEAD y migraciones | Mantener la punta fuente `20261130_admin_failure_audit`; ejecutar grafo y migraciones en PostgreSQL desechable; verificar `alembic_version` solo en un entorno autorizado, nunca inferirlo desde el código. | IMPLEMENTED_UNVERIFIED — referencia documental reconciliada; runtime pendiente |
 | DEBT-ADAPT-01 | HIGH | Placement / CAT | El replay verifica la selección contra el pool congelado por banda, parámetros, política y semilla; no demuestra que la consulta viva original incluyera todos los candidatos elegibles. | No-reproducibilidad de la consulta o pool incompleto podría pasar inadvertida aunque el replay sea internamente consistente. | Agente motor académico | Contrato de elegibilidad y consulta histórica | Congelar criterios de consulta/estado de elegibilidad o demostrar y probar el pool completo; mantener explícita la limitación actual. | IMPLEMENTED_UNVERIFIED / LIMITATION_KNOWN |
@@ -442,7 +442,7 @@ The dedicated JavaScript Worker now returns the result only through the transfer
 **Corte comprobado:** `a16b46a9373a2b728e74cc49beafd5c5b4db132f`; PR #489, rama `feat/whetzy-clean-transform-2026-11-28`; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
 
 - PR #489: OPEN / DRAFT / unmerged; comparación `master...HEAD`: 1.469 commits ahead, 0 behind. El árbol de trabajo no se ha integrado en `master`.
-- El workflow exacto del HEAD, run [46363197279](https://github.com/Neopram/whetzy/actions/runs/46363197279), termina los cuatro jobs en failure con `runner_id=0`, `runner_name=""` y `steps=[]`. Esto no es una prueba ejecutada, no es PASS y tampoco permite diagnosticar fallo funcional.
+- El workflow exacto del HEAD, run [46363197279](https://github.com/Neopram/whetzy/actions/runs/46365686879), termina los cuatro jobs en failure con `runner_id=0`, `runner_name=""` y `steps=[]`. Esto no es una prueba ejecutada, no es PASS y tampoco permite diagnosticar fallo funcional.
 - Se corrigió la expectativa del test de grafo Alembic a `20261130_admin_failure_audit`; se mantienen 94 archivos fuente en el inventario. No se ejecutó el test ni Alembic contra PostgreSQL.
 - Se endureció el webhook `payout.completed`: solo cierra la fila exacta y bloqueada si importe entero coincide. Payouts siguen apagados y no se transfieren fondos.
 - Se sustituyó el JS Blob Worker por `/js-worker.js`, CSP restrictiva y retorno por `MessagePort`; se añadieron pruebas E2E de red/import/worker hijo y spoof de `self.postMessage`. SQL/Pyodide permiten solo los recursos same-origin requeridos; CSP no equivale a una VM.
@@ -482,3 +482,15 @@ The code-level webhook hardening is partial, not a financial reconciliation cont
 - Owner acceptance: enable a protected default branch/ruleset with required PR review, no self-approval, required checks that actually execute, and block force-push/deletion. If private-repo plan entitlement prevents it, choose an appropriate plan or document an independently enforced alternative.
 
 **Status:** EXTERNAL_BLOCKER / Owner decision. No plan, visibility or repository settings were changed.
+
+
+## 60. Revalidación de continuidad y CI exacto — 2026-11-30
+
+- HEAD remoto inspeccionado: `9e5c522cf0b5a5a329e2998653ba30528944ec00`; PR #489 OPEN / DRAFT / unmerged; comparación `master...HEAD`: 1.483 commits ahead, 0 behind.
+- Run exacto [46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879): backend, frontend, E2E y Android finalizaron en 1–2 segundos con `runner_id=0`, `runner_name=""` y `steps=[]`. No hubo checkout ni comandos.
+- Se actualizó el mapa de oleadas para el HEAD actual y se añadieron cortes técnicos a arquitectura/teardown competitivo. Los documentos históricos no se reescribieron ni se les cambiaron sus puntuaciones.
+- El Runbook informa 94 revisiones fuente y la punta `20261130_admin_failure_audit`; no se ha validado la base PostgreSQL desplegada.
+- `master` sigue reportado `protected=false`; el plan/rulesets necesita decisión Owner. No se cambió visibilidad, plan, rama base, producción ni base de datos.
+- La traza de Evidence expone código SHA y content tree SHA por separado; su prueba y los tests de Markdown, Tutor y Push siguen sin ejecución.
+
+**Estado:** la implementación y la documentación de continuidad avanzaron; CI, PostgreSQL, sandbox real, seguridad dinámica y los gates humanos siguen bloqueados. No declarar release-ready ni cerrar la serie 55.

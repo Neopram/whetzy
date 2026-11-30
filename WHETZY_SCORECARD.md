@@ -546,3 +546,25 @@ Este snapshot complementa la tabla del 2026-11-29; no recalcula los porcentajes 
 | CI / release | Workflow define backend/frontend/E2E/Android | Run exacto 46363197279 | BLOCKED: runner_id=0, steps=[]; ningún test fue ejecutado |
 
 No derivar un total o porcentaje global. Los próximos estados deben asociarse al SHA y a logs/artefactos reales. Los gates P0 y los bloqueos humanos siguen abiertos.
+
+
+## Snapshot de continuidad y evidencia — 2026-11-30, corte remoto posterior
+
+**HEAD remoto observado:** `9e5c522cf0b5a5a329e2998653ba30528944ec00`; PR #489 OPEN / DRAFT / unmerged; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. El corte anterior de esta misma tabla, sobre `a16b46a...`, es histórico y no representa el HEAD de este addendum.
+
+| Área | Implementación al SHA observado | Prueba/artefacto escrito | Verificación real |
+|---|---|---|---|
+| Alembic | 94 revisiones fuente; test AST/ScriptDirectory espera `20261130_admin_failure_audit` | Test de grafo y guardas de downgrade | No ejecutado; PostgreSQL fresh/upgrade/downgrade/re-upgrade desconocido |
+| CI | Workflow contiene backend/frontend/E2E/Android | Run [46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879) | Cuatro jobs `runner_id=0`, `steps=[]`; ningún test llegó a arrancar |
+| JavaScript Worker | Worker dedicado, CSP propia, retorno por MessagePort | E2E red/import/child worker/spoof | No ejecutado; CSP de producción no verificada |
+| Markdown de contenido | Allowlist de esquemas y degradación a texto plano | Regresiones javascript/data/vbscript/obfuscación/mailto/tel | No ejecutadas |
+| Evidencia del catálogo | Build expone código SHA y content tree SHA por separado; fecha del último commit de content, con fallback en historial superficial | Prueba i18n/metadatos y fallback | No ejecutada; SHA identifica archivos, no acredita calidad/licencia |
+| Tutor | Prompt multidominio y reglas curriculares/runtime | Tests de contexto Python/JS/fill_blank/fix_bug con proveedor capturador | No ejecutados; factualidad real por materia no medida |
+| Perfil / Push | Preferencia cargada desde servidor; control bloqueado durante carga y secuencia DELETE-first | Regresión de error de lectura y baja fallida | No ejecutadas; falta E2E multi-dispositivo/permisos |
+| Payout | Identidad, estado, lock e importe exacto fail-closed | Tests de mismatch/missing/bool/string | No ejecutados; falta moneda/proveedor canónicos y sandbox; payouts siguen apagados |
+| Retención | `admin_action_failures` purgado a 90 días y descrito en la matriz | Test de retención | No ejecutado; TTL legal de otras tablas sigue pendiente |
+| Gobierno Git | PR sin merge; master reportado sin protección | Evidencia API de objeto/rulesets | Owner debe activar protección o aprobar alternativa compatible |
+| Contenido Track30 | Reescritura/cambio de fuentes y gate explícito | Gates estructurales | `NO_GO`; falta sign-off humano independiente |
+| UX / accesibilidad | Criterios por ruta y base visual histórica | Tests y checklist | WCAG 2.2 AA no acreditado; H.9/H.10 requieren dispositivos y beta reales |
+
+No modificar los porcentajes históricos ni calcular media global. La mejora solo se puede elevar de implementación a verificada al incorporar comando, entorno, SHA, logs y artefacto con ejecución real.

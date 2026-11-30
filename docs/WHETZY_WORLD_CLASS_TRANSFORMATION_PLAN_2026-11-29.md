@@ -1663,3 +1663,25 @@ No se añaden nuevas oleadas. Las brechas se asignan a filas de ledger existente
 ## Owner governance gate — 2026-11-30
 
 A separate pre-release control is now recorded: the remote `master` branch object reports `protected=false`; the available connection cannot inspect its protection rules and the rulesets API returns a plan/public-repository restriction. Wave 0/9/11 cannot be accepted until the Owner establishes branch protection (review, required checks with real runners, no self-approval, no force-push/deletion) or documents an approved alternative. This is not a code-wave task and was not modified automatically.
+
+
+## Snapshot de ejecución — 2026-11-30, corte remoto posterior
+
+**HEAD observado:** `9e5c522cf0b5a5a329e2998653ba30528944ec00`; PR #489 OPEN / DRAFT / unmerged; 1.483 commits ahead, 0 behind. Este snapshot supersede el corte anterior que citaba `a16b46a...`; conserva las doce oleadas y no declara ninguna terminada sin evidencia.
+
+| Oleada | Estado | Avances adicionales al corte | Bloqueos de aceptación |
+|---|---|---|---|
+| 0 — Reconciliación y verdad | PARCIAL | Runbook, deuda, handoff, retención, scorecard y mapa de oleadas reconciliados con cortes separados | Paginación completa de PRs/ramas y correspondencia integral requisito→ruta→modelo→test; protección de master |
+| 1 — Integridad y P0 de confianza | PARCIAL | Worker JS/CSP, Markdown safe links, errores públicos Certificate/Mastery, replay Duel, payout fail-closed, perfil Push, test tutor runtime | Ejecutar suites; seguridad/abuso en runtime; Paddle outbox y cancelación restaurable; moneda payout |
+| 2 — Educación profunda | BLOCKED / PARCIAL | Auditor de alineación lección/quiz ahora falla cerrado ante JSON inválido y usa filtro exacto de track | Revisión pedagógica/originalidad/answer-key y equivalencia ES/EN de Track30; calibración con datos reales |
+| 3 — Sistema visual | PARCIAL | Evidence añade identidad separada de app y contenido, sin contadores no verificados | Capturas aprobadas por viewport/tema/idioma; teclado/lector en dispositivo; WCAG 2.2 AA |
+| 4 — Playground/proyectos | PARCIAL | JS Worker dedicado con CSP; SQL server-side; Python/JS no aceptan passed del browser | E2E adversarial ejecutado; verificador fiable Python/JS o portfolio explícitamente no verificado |
+| 5 — Atlas/gamificación adaptativa | PARCIAL | Replay CAT/EAP, snapshots y provenance BKT | Exhaustividad de pool, validación científica/usuario y calibración productiva |
+| 6 — Tutor contextual | PARCIAL | Prompt multidominio y reglas para Python/JS/fill_blank/fix_bug; regresiones de integración añadidas | Ground truth por disciplina, citas/grounding, sesgo, coste/latencia observados; usuarios reales |
+| 7 — Negocio/administración | PARCIAL | Auditoría admin 5xx independiente, retención 90d, conflict ledger, payout fail-closed | Outbox Paddle, sandbox, reconciliación externa, moneda payout y autorización Owner |
+| 8 — Legal/privacidad/IP | BLOCKED / PARCIAL | Matriz incluye failed admin events, retención y export/purge de nuevos ledgers | Asesoría GDPR/AI Act/EAA/DSA/consumer; TTL ledger; sign-off contenido/licencias |
+| 9 — Arquitectura/operación | PARCIAL | 94 migraciones fuente, Runbook alineado, worker lease/fencing, build content-tree SHA | CI runner, PostgreSQL, backup/restore, performance/SLO, SBOM/supply-chain e incident response |
+| 10 — Growth/soporte | BLOCKED / PARCIAL | Flujos y textos ES/EN existentes | Beta H.10, métricas onboarding/retención, soporte real y consentimiento |
+| 11 — Aceptación/release | BLOCKED | Gates y protocolo versionados | Ejecutar suites, E2E, a11y, performance, seguridad, migraciones, restore, legal/editorial, beta y aprobación Owner |
+
+**CI exacto:** [run 46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879), SHA `9e5c522cf0b5a5a329e2998653ba30528944ec00`; cuatro jobs con `runner_id=0`, `steps=[]`, sin checkout ni comandos. No es PASS ni fallo funcional. **Regla de cierre:** ningún estado pasa a DONE por tests escritos, commits o documentación solamente.

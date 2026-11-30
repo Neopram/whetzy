@@ -250,3 +250,34 @@ El histórico de este documento describe cortes anteriores. El SHA anterior y es
 ## Git governance — Owner action added 2026-11-30
 
 The latest remote branch object reports `master.protected=false`. The available integration cannot read branch protection settings (403), and the rulesets endpoint returns a plan/public-repository restriction. Before release, the Owner must arrange protected-`master` enforcement (PR review, no self-approval, required real checks, no force-push/deletion) or choose a supported alternative. No repository visibility, plan or protection setting was modified.
+
+
+## Continuidad remota exacta — 2026-11-30, corte posterior
+
+**SHA remoto:** `9e5c522cf0b5a5a329e2998653ba30528944ec00`  
+**Rama:** `feat/whetzy-clean-transform-2026-11-28`  
+**Base:** `master` / `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`  
+**PR #489:** OPEN / DRAFT / unmerged · 1.483 commits ahead · 0 behind · 430 archivos (+39.376 / −3.216, según el snapshot de GitHub anterior a este addendum).
+
+### CI del SHA exacto
+
+[Run 46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879) corresponde a este HEAD. Los cuatro jobs terminaron con failure antes de ejecutar pasos: `runner_id=0`, runner vacío, `steps=[]`. No es PASS ni fallo funcional del código. No repetir retries idénticos.
+
+### Continuación implementada desde el handoff anterior
+
+- El Markdown de contenido bloquea esquemas ejecutables y URL protocol-relative; destinos no permitidos se convierten en texto plano.
+- Tutor tiene regresiones parametrizadas para Python, JavaScript, fill_blank_exec y fix_bug, usando proveedor capturador.
+- Perfil/Push tiene regresión de fallo de lectura de la preferencia: interruptor permanece deshabilitado y no hay acción remota por un valor inventado.
+- Evidence build separa commit de código, SHA del árbol `content/` y fecha del último commit de contenido; shallow history queda expresado como desconocido.
+- La matriz de retención incluye `admin_action_failures` con purga de 90 días; el Runbook distingue claramente snapshots históricos del head actual de migraciones.
+- El plan de las doce oleadas se actualizó sin marcar DONE: sigue sujeto a las evidencias del runner, PostgreSQL, pruebas dinámicas y dependencias humanas.
+
+### Siguiente ejecución
+
+1. Owner: resolver el bloqueo de asignación de GitHub Actions runner y la protección de `master`. No cambiar `runs-on` ni eliminar gates a ciegas.
+2. Con runner real, ejecutar primero smoke y pruebas focalizadas del último SHA; corregir cualquier fallo de código observado.
+3. PostgreSQL desechable: `alembic heads`, fresh upgrade, downgrade protector, re-upgrade; luego concurrencia/replay/export/purge/worker.
+4. Browser real: CSP de cada Worker, spoof, pérdida de respuesta Duel, errores públicos, navegación y responsive; después a11y/performance.
+5. Conservar Track30 NO_GO, payouts apagados, Stripe legacy desactivado y cancelaciones Paddle P0 hasta los sign-offs requeridos.
+
+No merge, deploy, mutación de master, credenciales reales, operación de pagos ni cambios en WI.
