@@ -1,3 +1,5 @@
+> **Client IP / rate-limit identity — 2026-11-30:** The production API `api.whetzy.com` is a Railway CNAME configured DNS-only in Cloudflare (see §C below). Resolve client identity from Railway's overwritten `X-Real-IP` header; do not parse `X-Forwarded-For` hop counts. Missing/malformed `X-Real-IP` falls back to the immediate socket peer, never to the forwarded chain. Railway documents that its public edge overwrites `X-Real-IP` and recommends it for rate limiting; private-network requests bypass that edge, so this header is not an authentication mechanism. See [Railway ingress guidance](https://station.railway.com/questions/express-trust-proxy-1-can-railway-ingress-prevent-x-forwarded-for-spoofing) and the [Railway networking documentation](https://docs.railway.com/networking/edge-networking).
+
 Latest source revision: `20261130_admin_failure_audit` (94 Alembic revision files in the current branch tree; source graph expectation updated in the current PR head, but the graph test and PostgreSQL migration cycle have not executed; deployed PostgreSQL state remains unverified).
 Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context` → `20261130_job_claim_token` → `20261130_provider_event_log` → `20261130_admin_failure_audit`.
 The expected head is a source-level expectation only. Do not treat it as runtime validation: CI still has no executed job steps, PostgreSQL `alembic_version` remains unknown, and no migration has been applied.
@@ -396,7 +398,7 @@ management»): `GET /admin/users ?q&page`, `GET /admin/users/{id}`,
 | «No me llega el correo de verificación» | El alumno pulsa «Reenviar» en la franja de la app (45.3; 60 s entre envíos) y mira en spam. Si sigue sin llegar: logs de Railway (`email_sent ... subject='Verifica tu email en Whetzy'` o `email_failed`) y el panel de Resend (entregado, rebotado, bloqueado) |
 | AI tutor returns `provider=fallback` | GROQ_API_KEY not set or invalid |
 | RAG not used (`grounded=false`) | BM25 index not built yet — it starts async in `main.py`; check logs for `rag_ready` |
-| Rate limit 429 in tests | Each test must use a unique X-Forwarded-For header |
+| Rate limit 429 in tests | Each test must use a unique X-Real-IP header (Railway ingress identity) |
 | Alembic error "target database is not up to date" | Run `alembic upgrade head` |
 
 ## App iOS: lo que hay y qué falta para probarla en un iPhone (D.2, 2026-10-20)
