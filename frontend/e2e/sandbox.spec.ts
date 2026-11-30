@@ -147,6 +147,7 @@ test.describe('JavaScript Worker isolation', () => {
           channel.port1.start();
           const code = [
             'const checks = [];',
+            "self.postMessage({ output: 'forged-host-result', error: null, timedOut: false });",
             "try { await fetch('/health'); checks.push('fetch-open'); } catch { checks.push('fetch-blocked'); }",
             "try { importScripts('/pyodide-worker.js'); checks.push('import-open'); } catch { checks.push('import-blocked'); }",
             "try { new Worker('/js-worker.js'); checks.push('child-worker-open'); } catch { checks.push('child-worker-blocked'); }",
@@ -162,6 +163,7 @@ test.describe('JavaScript Worker isolation', () => {
     expect(result.output).toContain('fetch-blocked');
     expect(result.output).toContain('import-blocked');
     expect(result.output).toContain('child-worker-blocked');
+    expect(result.output).not.toContain('forged-host-result');
     expect(result.output).not.toContain('fetch-open');
     expect(result.output).not.toContain('import-open');
     expect(result.output).not.toContain('child-worker-open');

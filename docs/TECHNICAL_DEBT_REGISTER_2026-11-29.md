@@ -419,3 +419,10 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 **Limitaciones:** CSP es defensa en profundidad, no una VM ni un sandbox de seguridad fuerte frente a todos los ataques de ejecución JavaScript. Debe mantenerse el código del alumno sin secretos, y los tests reales de navegador + revisión CSP de producción siguen siendo obligatorios.
 
 **Validación:** tests escritos, no ejecutados. El CI remoto sigue sin asignar runner. No se afirma que la política haya sido desplegada.
+
+
+## 54. Worker result integrity — prevent learner-controlled self.postMessage from spoofing host output — 2026-11-30
+
+The dedicated JavaScript Worker now returns the result only through the transferred `MessagePort` held by the parent runtime. The browser E2E additionally has the learner snippet send a forged `self.postMessage({output: ...})` before the actual result; the host must ignore that global worker message and accept only the private port response. This complements the response CSP checks for network, imported scripts and child workers.
+
+**Validation:** browser E2E source updated at the branch HEAD; not executed because GitHub Actions still fails before runner assignment. This is a regression assertion, not a verified security claim until the real browser run succeeds.
