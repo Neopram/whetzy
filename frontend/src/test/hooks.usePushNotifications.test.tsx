@@ -197,8 +197,12 @@ describe('usePushNotifications', () => {
       await vi.advanceTimersByTimeAsync(12_000);
       await expect(pending).resolves.toBe(false);
 
-      await act(async () => { resolveSubscribe(lateSubscription); });
-      await waitFor(() => expect(lateSubscription.unsubscribe).toHaveBeenCalledOnce());
+      await act(async () => {
+        resolveSubscribe(lateSubscription);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(lateSubscription.unsubscribe).toHaveBeenCalledOnce();
       expect(h.fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === 'POST')).toBe(false);
     });
 
