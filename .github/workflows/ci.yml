@@ -54,11 +54,13 @@ jobs:
           pip install -r requirements.txt pip-audit pytest-cov mypy==2.3.1 ruff==0.16.8 types-passlib
 
       - name: PostgreSQL migration chain (fresh database)
+        id: pg_fresh
         env:
           DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
         run: alembic upgrade head
 
       - name: PostgreSQL migration rollback and re-upgrade
+        id: pg_rollback
         env:
           DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
         run: |
@@ -74,7 +76,8 @@ jobs:
           python scripts/check_source_licenses.py
 
       - name: Dependency audit (pip-audit)
-        # Fails the build if any known vulnerability is found.
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              # Fails the build if any known vulnerability is found.
         # starlette CVEs require FastAPI major upgrade — deferred to 7.1 security audit.
         # ecdsa CVE has no fix version available upstream yet.
         # PYSEC-2026-4298 (python-jose <= 3.5.0, no fix upstream): HS256 forged with a
@@ -97,21 +100,26 @@ jobs:
       # the URL-fetching counterpart (scripts/check_content_sources.py) is
       # deliberately manual for that reason.
       - name: Question bank structure (10.3)
-        working-directory: .
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              working-directory: .
         run: python scripts/check_question_bank.py
 
       - name: Per-skill catalog coverage and referential integrity
-        working-directory: .
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              working-directory: .
         run: python scripts/audit_catalog_skill_coverage.py --check
 
       - name: Lint (ruff)
-        run: ruff check app tests
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              run: ruff check app tests
 
       - name: Type check (mypy)
-        run: mypy app --strict --ignore-missing-imports
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              run: mypy app --strict --ignore-missing-imports
 
       - name: Tests
-        run: |
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              run: |
           python -m pytest tests/ \
             --tb=short \
             -q \
@@ -125,7 +133,8 @@ jobs:
       # dominate every run; own step, own verdict, longer budget (owner's
       # decision 2026-09-30, >=45 min).
       - name: Slow tests (own budget)
-        timeout-minutes: 60
+        if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
+              timeout-minutes: 60
         run: python -m pytest tests/ -m slow --tb=short -q
 
       - name: Upload coverage
