@@ -22,6 +22,43 @@ import { injectBuildVersion } from './scripts/swVersion.js'
  * to `_redirects`, so this plugin exists purely to make local `vite preview`
  * measurements trustworthy, not to change any production behavior.
  */
+
+/**
+ * Apply the same worker-specific CSP during local dev/preview that Cloudflare
+ * Pages applies from public/_headers. Worker responses carry an additional
+ * policy that narrows the document policy (which allows API connections for
+ * the app itself). This makes the E2E sandbox test meaningful before release.
+ */
+function exerciseWorkerCspPlugin(): Plugin {
+  const policies: Record<string, string> = {
+    '/js-worker.js':
+      "default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/sql-worker.js':
+      "default-src 'none'; script-src 'self'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/pyodide-worker.js':
+      "default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+  };
+  return {
+    name: 'exercise-worker-csp',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        next();
+      });
+    },
+  };
+}
+
 function cloudflarePrettyUrlsPreviewPlugin(): Plugin {
   return {
     name: 'cloudflare-pretty-urls-preview',
@@ -414,6 +451,7 @@ function typecheckPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     typecheckPlugin(),
+    exerciseWorkerCspPlugin(),
     buildCommitMetaPlugin(),
     swVersionPlugin(),
     react(),

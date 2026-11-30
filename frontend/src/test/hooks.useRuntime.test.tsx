@@ -71,7 +71,7 @@ describe('useRuntime', () => {
     });
   });
 
-  it('js runtime is always reported ready and disables both real runtimes', () => {
+  it('js runtime is ready and disables both real runtimes', () => {
     const { result } = renderHook(() => useRuntime('js'));
     expect(result.current.status).toBe('ready');
     expect(pyodideMock).toHaveBeenCalledWith(true);

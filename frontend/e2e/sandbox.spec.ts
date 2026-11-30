@@ -101,3 +101,62 @@ test.describe('Pyodide sandbox hardening', () => {
     expect(result.output.trim()).toBe('42');
   });
 });
+
+
+test.describe('JavaScript Worker isolation', () => {
+  test('blocks outbound connections, imported scripts and nested workers', async ({ page }) => {
+    await page.goto('/');
+
+    const response = await page.request.get('/js-worker.js');
+    expect(response.ok()).toBe(true);
+    const policy = response.headers()['content-security-policy'] ?? '';
+    expect(policy).toContain("connect-src 'none'");
+    expect(policy).toContain("worker-src 'none'");
+    expect(policy).toContain("script-src 'unsafe-eval'");
+
+    const result = await page.evaluate(async () => {
+      const worker = new Worker('/js-worker.js');
+      const channel = new MessageChannel();
+      return await new Promise<{ output: string; error: string | null; timedOut: boolean }>(
+        (resolve, reject) => {
+          const timer = window.setTimeout(() => {
+            worker.terminate();
+            channel.port1.close();
+            reject(new Error('JavaScript sandbox did not return a result'));
+          }, 5000);
+
+          channel.port1.onmessage = (event: MessageEvent) => {
+            window.clearTimeout(timer);
+            worker.terminate();
+            channel.port1.close();
+            resolve(event.data);
+          };
+          worker.onerror = (event) => {
+            window.clearTimeout(timer);
+            worker.terminate();
+            channel.port1.close();
+            reject(new Error(event.message || 'JavaScript worker failed'));
+          };
+          channel.port1.start();
+          const code = [
+            'const checks = [];',
+            "try { await fetch('/health'); checks.push('fetch-open'); } catch { checks.push('fetch-blocked'); }",
+            "try { importScripts('/pyodide-worker.js'); checks.push('import-open'); } catch { checks.push('import-blocked'); }",
+            "try { new Worker('/js-worker.js'); checks.push('child-worker-open'); } catch { checks.push('child-worker-blocked'); }",
+            "console.log(checks.join(','));",
+          ].join('\\n');
+          worker.postMessage({ code }, [channel.port2]);
+        },
+      );
+    });
+
+    expect(result.error).toBeNull();
+    expect(result.timedOut).toBe(false);
+    expect(result.output).toContain('fetch-blocked');
+    expect(result.output).toContain('import-blocked');
+    expect(result.output).toContain('child-worker-blocked');
+    expect(result.output).not.toContain('fetch-open');
+    expect(result.output).not.toContain('import-open');
+    expect(result.output).not.toContain('child-worker-open');
+  });
+});

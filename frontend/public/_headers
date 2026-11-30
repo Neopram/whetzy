@@ -26,3 +26,19 @@
 # la cabecera no distingue a quien hizo opt-in (test: paddle.checkout.test.tsx).
 /u/*
   X-Robots-Tag: noindex
+
+
+# Learner JavaScript may evaluate snippets, but cannot access application/API
+# network origins, load imported scripts or spawn child workers.
+/js-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'
+
+# sql.js needs same-origin runtime assets only; no external connections or
+# nested workers are required.
+/sql-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'
+
+# Pyodide loads self-hosted JS/WASM from /pyodide/ but has no reason to contact
+# the API origin or any external host. Same-origin child workers are disabled.
+/pyodide-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'

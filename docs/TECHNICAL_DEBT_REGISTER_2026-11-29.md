@@ -402,3 +402,20 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 - The webhook and payout job do not transfer funds. Payouts remain disabled by H.25; this change does not enable marketplace payouts or make a provider call.
 
 **Validation:** tests are written but not executed. No sandbox, external payout or PostgreSQL concurrency test has run. The acceptance status remains PARTIAL / IMPLEMENTED_UNVERIFIED, not DONE.
+
+
+## 53. JavaScript exercise Worker — restrictive response CSP and isolated result channel — 2026-11-30
+
+**Hallazgo estático:** el runtime JavaScript anterior se construía como Blob Worker. Aunque no disponía de DOM, heredaba la política de conexiones de la página y podía intentar `fetch`, XHR, WebSocket o importar otros scripts. Un Worker sin DOM no equivale a un Worker sin red; además, el propio código del alumno podía invocar `self.postMessage` y competir con el canal de resultados del host.
+
+**Corrección incorporada en esta rama:**
+- El runtime pasa a un Worker dedicado same-origin, `/js-worker.js`, con política de respuesta específica: `connect-src 'none'`, `script-src 'unsafe-eval'` únicamente para permitir los ejercicios, `worker-src 'none'` y sin fuentes externas de scripts.
+- Los resultados viajan por un `MessagePort` transferido y capturado por el handler; los mensajes directos a `self.postMessage` no son el canal que consume el host.
+- El wrapper espera snippets async para poder verificar el rechazo real de fetch por CSP y conserva el timeout externo que termina el Worker.
+- `sql-worker.js` y `pyodide-worker.js` reciben políticas más estrechas: SQL solo necesita recursos same-origin; Pyodide conserva carga same-origin del runtime/WASM, sin acceso al origen API ni workers hijos.
+- `vite.config.ts` aplica las mismas cabeceras a dev/preview para que la prueba E2E no dependa únicamente de Cloudflare Pages.
+- Se añadió E2E de navegador para comprobar que fetch, importScripts y workers hijos quedan bloqueados. El doble de Vitest se actualizó, pero se documenta como prueba de contrato y no como prueba de aislamiento.
+
+**Limitaciones:** CSP es defensa en profundidad, no una VM ni un sandbox de seguridad fuerte frente a todos los ataques de ejecución JavaScript. Debe mantenerse el código del alumno sin secretos, y los tests reales de navegador + revisión CSP de producción siguen siendo obligatorios.
+
+**Validación:** tests escritos, no ejecutados. El CI remoto sigue sin asignar runner. No se afirma que la política haya sido desplegada.
