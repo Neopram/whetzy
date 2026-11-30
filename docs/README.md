@@ -153,3 +153,5 @@ La arquitectura WCE es una dirección de diseño, no una afirmación de implemen
 | Tema | Documento |
 |---|---|
 | Diagnóstico verificable del bloqueo de GitHub Actions, runner y criterios de desbloqueo (2026-11-29) | [CI_RUNNER_BLOCKER_2026-11-29.md](CI_RUNNER_BLOCKER_2026-11-29.md) |
+
+| Aprobación estratégica del alcance World-Class D01–D15, WCE, expansiones y assurance; crosswalk W0–W11 | [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md) |
