@@ -224,3 +224,10 @@ Estado al crear el programa: T01 IN_PROGRESS; T02–T32 NOT_STARTED. HEAD confir
 - **T01 PASS (documentación acotada):** siete documentos revisados; 0 enlaces Markdown locales rotos en el conjunto examinado. Los SHAs antiguos se conservan como históricos; no se han reescrito sin procedencia. No sustituye a `check_docs.py` ni a `ledger.py check`, que no se ejecutaron localmente.
 - **T02 IN_PROGRESS:** inventario estructural read-only de 5.511 entradas; 521 rutas scripts, 637 backend, 1.489 frontend, 1.025 docs, 1.572 content; 94 migraciones; 301 archivos backend/tests; 364 archivos frontend test/spec; un workflow CI con cuatro jobs (backend/frontend/e2e/android).
 - HEAD de seguimiento y run exact-SHA: ver el documento de tandas; jobs siguen queued sin evidencia de runner/steps.
+
+
+## Addendum — resultado T02 / inicio T03 (2026-11-30)
+
+T02 PASS como inventario estructural: árbol no truncado de 5.511 entradas; backend 637 rutas, frontend 1.489, content 1.572, docs 1.025, scripts 521; 94 migraciones Python, 301 archivos backend/tests, 654 frontend/src, 355 frontend/e2e, 56 Android y 21 iOS; un workflow CI con cuatro jobs. Se detectaron mapas técnicos de 2026-11-02 basados en SHA histórico y datos obsoletos (p.ej. 76 vs 94 migraciones); quedan como snapshots históricos pendientes de reconciliación, no se reescriben a ciegas.
+
+T03 IN_PROGRESS: auditoría del ledger autónomo, sin modificarlo ni crear IDs paralelos. El ledger y `scripts/ledger.py` siguen siendo autoridad.
