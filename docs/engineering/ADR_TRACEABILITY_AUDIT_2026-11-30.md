@@ -43,7 +43,7 @@ El expediente `WHETZY_MASTER_AUDIT_REPORT.md` del 6 de noviembre es histórico. 
 | Pg-5 | Concesiones idempotentes / referrals únicos. | Savepoints y restricciones únicas presentes; tests secuenciales existentes. Carrera PostgreSQL de referral sigue sin reproducirse. |
 | Pg-6 | Dos altas simultáneas pueden crear dos payouts pendientes al no existir unicidad/lock para la primera inserción mensual. | DEFECTO DE FUENTE CONFIRMADO; issue [#495](https://github.com/Neopram/whetzy/issues/495). Marketplace/payouts siguen gated; no activar. |
 | Pg-7 | Dos gastos de créditos simultáneos no deben sobrepasar saldo. | Bloqueo de fila de User en fuente; se añadieron tests multi-pool PostgreSQL, no ejecutados. |
-| Pg-8 | Webhooks de proveedores: deduplicación, orden y eventos desconocidos. | Stripe/Paddle/RevenueCat tienen ledger/orden para casos soportados. RevenueCat hace early-ack 200 para tipos fuera de allowlist sin persistir estado: issue [#496](https://github.com/Neopram/whetzy/issues/496). |
+| Pg-8 | Webhooks de proveedores: deduplicación, orden y eventos desconocidos. | Paddle/Stripe/RevenueCat tienen ledger para eventos gestionados. RevenueCat ahora persiste tipos no soportados resolubles como `ignored_unsupported`, sin payload bruto; la marca temporal de orden filtra a eventos de lifecycle soportados. | Refund taxonomy y eventos sin usuario correlacionable siguen en [#496](https://github.com/Neopram/whetzy/issues/496); tests escritos, no ejecutados. |
 | Pg-9 | Expiración de suscripción nula puede convertirse en acceso sin fin. | FIX DE FUENTE ADICIONADO EN ESTA TRANCHE: Paddle requiere `current_billing_period.ends_at` futuro; RevenueCat requiere `expiration_at_ms` entero y futuro; payload inválido en RevenueCat queda `manual_review`. Tests añadidos, aún no ejecutados. Issue de seguimiento [#497](https://github.com/Neopram/whetzy/issues/497) sigue abierta hasta validar contrato y runtime. |
 | Pg-10 | Marketplace instructor / economía creator. | GATED; el contrato de payouts no se activa con esta auditoría. |
 | Pg-11 | Compra/reembolso de certificación. | Numeric price y fila revocable presentes. Test de rollback/retry actualizado a la semántica de conservación de evidencia. Runtime pendiente. |
@@ -57,6 +57,7 @@ Cambios de producto/código en la rama:
 - El reembolso conserva la fila histórica revocada, en lugar de exigir su borrado.
 - Paddle rechaza suscripción recurrente sin fecha final válida/futura.
 - RevenueCat rechaza concesión recurrente sin expiración futura válida; la ruta registra `manual_review`.
+- RevenueCat registra eventos autenticados no soportados como `ignored_unsupported` cuando su identidad se resuelve a un único usuario; no altera derechos y los excluye del watermark de lifecycle.
 
 Regresiones añadidas o alineadas:
 - Pro Max activo / Pro / Pro Max expirado en certificación.
@@ -64,7 +65,8 @@ Regresiones añadidas o alineadas:
 - Reembolso atómico con `revoked_at`.
 - Extensión de caducidad de lote y gasto derivado.
 - Gastos de crédito y usos de promo code con sesiones PostgreSQL independientes (requieren `WHETZY_PG_TEST_URL`).
-- Caducidad ausente/pasada de Paddle y caducidad ausente de RevenueCat.
+- Caducidad ausente/pasada de Paddle y RevenueCat con expiración ausente, nula, malformada, booleana o pasada.
+- Evento RevenueCat desconocido persistido sin cambio de entitlement; evento desconocido posterior no bloquea una compra válida anterior.
 
 **Estado de todas las pruebas anteriores: escritas, no ejecutadas en esta misión.** Las pruebas PostgreSQL se omiten cuando `WHETZY_PG_TEST_URL` no está definido.
 
@@ -75,7 +77,7 @@ Regresiones añadidas o alineadas:
 - [#493](https://github.com/Neopram/whetzy/issues/493): contrato de regalos masivos.
 - [#494](https://github.com/Neopram/whetzy/issues/494): semántica del objetivo de estudio de 40 minutos.
 - [#495](https://github.com/Neopram/whetzy/issues/495): serialización del primer payout mensual por instructor.
-- [#496](https://github.com/Neopram/whetzy/issues/496): registrar/revisar eventos RevenueCat no soportados y política de reembolso.
+- [#496](https://github.com/Neopram/whetzy/issues/496): revisión de taxonomía/reembolsos RevenueCat y observabilidad de eventos no correlacionables (registro para usuario único ya implementado en la rama).
 - [#497](https://github.com/Neopram/whetzy/issues/497): contrato/validación de caducidad de suscripciones.
 
 Además:
@@ -88,3 +90,20 @@ Además:
 No marcar una ADR como verificada porque exista un fichero de test. Para cerrar cada decisión se necesita: decisión efectiva (incluyendo enmiendas/retiradas), referencias de código/API/schema/migración/consumidores, test enlazado, ejecución sobre SHA exacto y entorno registrado; los gates externos deben seguir BLOCKED hasta obtener la acción/credencial/aprobación correspondiente.
 
 **Conclusión del corte: NOT RELEASE-READY.** Esta tranche reduce contradicciones de código/documentación y añade controles; no demuestra CI, PostgreSQL, E2E, producción ni release.
+
+
+## 7. RevenueCat unsupported-event hardening — 2026-11-30
+
+A source defect from issue #496 was corrected without a migration:
+
+- A signed event type outside the handler allowlist no longer returns before deduplication/provider ledger when its identity resolves to exactly one Whetzy user.
+- The endpoint writes `BillingProviderEvent(status="ignored_unsupported")` with event id, type, user id, entity id and event timestamp. Raw payload is not retained.
+- The lifecycle ordering query only uses supported lifecycle event types, so an ignored type cannot become a false timestamp watermark and suppress a valid purchase.
+- Events with no resolvable Whetzy user are still only structured-warning cases because `BillingProviderEvent.user_id` is non-null and must not be fabricated. Privacy-safe global orphan-event telemetry remains open.
+
+Added integration regressions:
+- unknown `TRANSFER` event creates a durable ignored record and leaves the entitlement unchanged;
+- the unsupported event does not poison ordering for a supported purchase that has an earlier timestamp;
+- malformed/null/boolean/past RevenueCat expiry values are marked manual review and do not grant the plan.
+
+Current candidate at this addendum: `2109ea801a65d4d538850c2c4ddf6c471b8b985d`. Workflow run `46409094689` again has backend/frontend/E2E/Android all `failure` with `steps=null` and no job logs URL. No tests are evidenced as executed.
