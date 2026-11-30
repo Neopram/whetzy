@@ -1,3 +1,5 @@
+> **Refresh notice — 2026-11-30:** The 2026-11-29 cut-off recorded in this register is a historical checkpoint. The current PR head, CI run, focused ADR/billing findings and newly added regressions are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) and [RELEASE_READINESS_2026-11-30.md](RELEASE_READINESS_2026-11-30.md). Do not carry forward old issue statuses or HEAD values without rechecking the remote candidate.
+
 # Registro vivo de deuda técnica y brechas — corte 2026-11-29
 
 **Repositorio:** Neopram/whetzy  
