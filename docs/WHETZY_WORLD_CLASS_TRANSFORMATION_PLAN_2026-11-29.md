@@ -1658,3 +1658,8 @@ No se añaden nuevas oleadas. Las brechas se asignan a filas de ledger existente
 | 11 — Aceptación integral y release | BLOCKED | Gates y protocolo de aceptación están escritos | CI ejecutable, suites, E2E, visual/a11y, performance, seguridad, migraciones, restore, revisión legal/editorial, beta y aprobación Owner |
 
 **Regla de cierre:** una oleada solo cambia a DONE tras superar sus criterios y adjuntar SHA, comando, resultado, logs/artefacto y responsable. Run de Actions sin runner/steps no es evidencia de tests. No se promedia el progreso entre oleadas ni se autoriza merge/deploy por este snapshot.
+
+
+## Owner governance gate — 2026-11-30
+
+A separate pre-release control is now recorded: the remote `master` branch object reports `protected=false`; the available connection cannot inspect its protection rules and the rulesets API returns a plan/public-repository restriction. Wave 0/9/11 cannot be accepted until the Owner establishes branch protection (review, required checks with real runners, no self-approval, no force-push/deletion) or documents an approved alternative. This is not a code-wave task and was not modified automatically.

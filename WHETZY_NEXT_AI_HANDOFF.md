@@ -245,3 +245,8 @@ El código nuevo de timeouts, estados inciertos, baja Push, cancelación de work
 5. No fusionar, desplegar, alterar master o activar payments/payouts sin aceptación explícita del Owner.
 
 El histórico de este documento describe cortes anteriores. El SHA anterior y este bloque son la referencia vigente de continuidad.
+
+
+## Git governance — Owner action added 2026-11-30
+
+The latest remote branch object reports `master.protected=false`. The available integration cannot read branch protection settings (403), and the rulesets endpoint returns a plan/public-repository restriction. Before release, the Owner must arrange protected-`master` enforcement (PR review, no self-approval, required real checks, no force-push/deletion) or choose a supported alternative. No repository visibility, plan or protection setting was modified.
