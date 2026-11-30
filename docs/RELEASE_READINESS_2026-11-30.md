@@ -1,0 +1,153 @@
+# Whetzy — release readiness checkpoint
+
+**Cut-off:** 2026-11-30 (UTC)  
+**Repository:** `Neopram/whetzy`  
+**PR:** [#489](https://github.com/Neopram/whetzy/pull/489) — OPEN / DRAFT / unmerged  
+**Branch:** `feat/whetzy-clean-transform-2026-11-28`  
+**Observed HEAD:** `ea5cf08784c883ba180b9162900a9f438ea80d2f`  
+**Base:** `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`
+
+This is a point-in-time audit. It supersedes earlier HEAD/count/CI snapshots for this cut-off only. It does not claim that the repository was checked out or that tests were executed locally.
+
+## 1. Remote repository facts
+
+Compared base to the exact observed HEAD using GitHub's compare endpoint:
+
+| Measure | Observed |
+|---|---:|
+| Commits ahead | 1,456 |
+| Commits behind | 0 |
+| Changed paths returned by PR file listing | 430 |
+| PR state | OPEN |
+| Draft | Yes |
+| Merged | No |
+
+The branch exists and is reachable. No merge or deployment was performed during this audit.
+
+## 2. CI evidence at the exact HEAD
+
+Workflow run: [46321990862](https://github.com/Neopram/whetzy/actions/runs/46321990862)
+
+| Job | Conclusion | Runner ID | Steps |
+|---|---|---:|---|
+| backend | failure | 0 | null |
+| frontend | failure | 0 | null |
+| e2e | failure | 0 | null |
+| android | failure | 0 | null |
+
+**Interpretation:** these jobs did not provide evidence of checkout, command execution, or test execution. This is neither a functional test failure nor a pass. Root cause (Actions policy, billing/quota, permissions, service availability, or another pre-runner cause) is not established by this response. Do not retry identical runs as a substitute for diagnosing the runner.
+
+**Gate:** BLOCKED until a runner is assigned and steps/logs exist for the current candidate SHA.
+
+## 3. ADR governance audit
+
+The existing `docs/engineering/ADR_IMPLEMENTATION_MATRIX.md` is not a complete current ADR audit:
+
+- Its declared source snapshot refers to `master 58a90c6b` and branch `build/bes-2026-11-16`, not this candidate.
+- It classifies 48 ADRs.
+- It explicitly says ADR-28 through ADR-86 were not classified.
+- It still describes ADR-10 as a Blob-URL Worker implementation, while `docs/DECISIONS.md` contains a 2026-11-30 amendment specifying a dedicated `/js-worker.js`, per-worker CSP and MessagePort design.
+- Therefore its status counts and classifications must not be presented as a complete assessment of the current branch.
+
+**Required ADR close-out:** enumerate every ADR and amendment in `docs/DECISIONS.md`; identify supersession and conflicts; trace each active decision to current code, API/schema, migration, consumer, test and operational evidence; classify each as implemented, integrated, tested, verified, blocked, superseded, deferred or requiring Owner decision. A test file alone is not test evidence. A code reference alone is not runtime verification.
+
+No ADR should be silently rewritten to make the implementation appear compliant. Superseding decisions must be additive and traceable.
+
+## 4. Migration graph — static inspection only
+
+The 15 migration files added/changed in the current PR file set form this declared ancestry:
+
+```text
+20261128_shared_controls
+  -> 20261128_glossary_skill_id
+  -> 20261129_cert_price_numeric
+  -> 20261129_credit_ledger_lot_idx
+  -> 20261129_cert_purchase_revoked
+  -> 20261130_exam_question_snapshots
+  -> 20261130_session_delivery_snapshots
+  -> 20261130_engine_transition_snapshots
+  -> 20261130_test_out_engine_ledger
+  -> 20261130_bkt_parameter_provenance
+  -> 20261130_learning_assistance_events
+  -> 20261130_admin_action_log_context
+  -> 20261130_job_claim_token
+  -> 20261130_provider_event_log
+  -> 20261130_admin_failure_audit
+```
+
+This is a static read of revision/down_revision declarations, not proof that Alembic loads one head or that any migration succeeds. The repository's migration inventory has varied across historical reports (89, 92, 94); do not publish one total as verified until a script counts the exact source tree at this SHA and `alembic heads/history` execute successfully.
+
+**Gate:** disposable PostgreSQL fresh install, upgrade from each supported baseline, downgrade, re-upgrade, constraints/index/data checks, and proof that production was not touched. No production migration is authorized by this report.
+
+## 5. Release-blocking domains
+
+| Domain | Current evidence | Release disposition |
+|---|---|---|
+| GitHub Actions / test execution | Four jobs, no runner/steps | BLOCKED |
+| PostgreSQL / Alembic | Static ancestry only; no fresh/upgrade/downgrade/re-upgrade run | BLOCKED |
+| Authentication / authorization / security | Code and tests exist; exact-SHA adversarial runtime evidence absent | BLOCKED |
+| Billing / Paddle / entitlements / payouts | Hardening and regression tests exist; provider sandbox, concurrency and reconciliation evidence absent | BLOCKED; payouts remain disabled |
+| Academic engine (BKT/FSRS/Elo/IRT/CAT/EAP) | Snapshots, provenance and replay code/tests present; tests unexecuted; live calibration not demonstrated | IMPLEMENTED_UNVERIFIED |
+| Privacy / export / purge / retention | Code and fixtures added; DB runtime and legal retention decisions remain | BLOCKED / OWNER DECISION |
+| Track30 content | `content/release_gates.json` says `NO_GO`; independent review of 32 lessons and 420 questions remains | NO-GO |
+| JS execution sandbox | Dedicated worker/CSP design and E2E tests present; browser adversarial execution absent | BLOCKED |
+| Frontend / UX / accessibility | Unit/E2E additions present; no current-SHA execution or complete accessibility sign-off | BLOCKED |
+| Android | CI job did not execute; signing and store gates are separate | BLOCKED |
+| iOS | Requires macOS/Xcode, signing and store setup | EXTERNAL / OWNER BLOCKED |
+| Backup / restore / rollback / operations | Runbooks and scripts exist; current-candidate restore/rollback drill not evidenced | BLOCKED |
+
+## 6. Twelve-wave acceptance model
+
+Keep the existing twelve-wave plan; do not create a parallel numbering system. For every wave, record implementation separately from integration, tests written, tests executed, security review, operational verification and Owner acceptance.
+
+| Wave | Acceptance boundary | Current release state |
+|---|---|---|
+| 0. Reconciliation and truth | Exact SHA, branch/PR lineage, ADR and artifact inventory | PARTIAL — this checkpoint updates the exact remote baseline; ADR inventory remains incomplete |
+| 1. Integrity and P0 trust | Authz, transactions, migrations, jobs, payments, privacy | BLOCKED — runtime validation absent |
+| 2. Deep education | Engine correctness, replay, calibration, curriculum quality | PARTIAL / BLOCKED — replay implementation present; calibration and content sign-offs outstanding |
+| 3. Visual system | Design tokens, responsive screens, visual regression, accessibility | BLOCKED — exact-SHA execution/sign-off absent |
+| 4. Playground and projects | JS/Python/SQL sandbox boundaries, project execution and persistence | BLOCKED — browser isolation E2E absent |
+| 5. Atlas and gamification | Catalog, progression, rewards and state consistency | PARTIAL — static/code evidence only |
+| 6. Contextual tutor | Context, provider quotas, fallback, safety and evaluation | PARTIAL — integration tests unexecuted; quality evaluation outstanding |
+| 7. Business and administration | Plans, billing, entitlements, Owner actions and audit | BLOCKED — provider sandbox and reconciliation outstanding |
+| 8. Legal, privacy and IP | Licenses, notices, export/purge, retention, rights review | BLOCKED — Track30 NO-GO and retention decisions outstanding |
+| 9. Architecture and operations | Deploy, observability, jobs, DB, backup/restore and rollback | BLOCKED — runner and operational drills absent |
+| 10. Growth and support | Acquisition, support workflows, analytics and experiments | PARTIAL / DEFERRED for web release where not required; no unsupported production claims |
+| 11. Integrated acceptance and release | All P0/P1 gates, full regression, staging smoke, rollback and Owner sign-off | BLOCKED |
+
+A wave may be implementation-complete while remaining release-blocked. Never infer a global percentage by averaging unlike states.
+
+## 7. Web release candidate — required gates
+
+The first target is a **web release candidate**, not an automatic production deployment.
+
+1. Establish an authorized runner or reproducible isolated environment; record OS, toolchain, exact SHA, commands, logs and artifacts.
+2. Run migration graph checks and PostgreSQL fresh/upgrade/downgrade/re-upgrade on disposable databases.
+3. Run backend focused regressions, full pytest, Ruff and mypy.
+4. Run frontend unit tests, typecheck, lint and production build.
+5. Run real-browser E2E for authentication, billing sandbox, quiz/duel, projects/sandbox, worker isolation, tutor, privacy and administration.
+6. Run Android build/test as its own gate; do not confuse it with web acceptance.
+7. Run security review, dependency/license checks, accessibility, performance and content gates.
+8. Exercise backup and restore, staging deployment, health/smoke checks, observability and rollback.
+9. Freeze a candidate SHA and produce an evidence-linked acceptance report.
+10. Obtain the Owner's explicit approval before merging to `master`, applying production migrations, enabling payment rails/payouts, changing production flags or deploying.
+
+## 8. Explicitly prohibited conclusions/actions
+
+- Do not call this branch production-ready.
+- Do not mark CI, tests, migration execution, browser isolation, payment sandbox or restore as PASS without exact-SHA evidence.
+- Do not enable payouts, activate additional payment rails, promote BKT parameters or approve Track30 by documentation alone.
+- Do not merge PR #489 or deploy to production under this audit.
+- Do not use a production database for migration experiments.
+- Do not overwrite or discard unrelated work to make the branch smaller.
+
+## 9. Next executable work
+
+1. Owner/maintainer diagnoses why Actions jobs have runner ID 0 and no steps; enable an authorized runner or approve an isolated alternative.
+2. Run the exact-SHA smoke and migration graph; stop on first reproducible failure.
+3. Execute PostgreSQL migration lifecycle and focused P0 regressions.
+4. Reconcile all ADRs and the twelve-wave ledger against the current tree, replacing stale status snapshots with evidence-backed addenda.
+5. Close the highest-severity code defects found by those runs; repeat tests on each resulting SHA.
+6. Only then proceed to the full release gate.
+
+**Final status at this cut-off: NOT RELEASE-READY.** The branch contains substantial implementation and test additions, but CI has not executed the candidate and critical external/Owner gates remain. This is an evidence-based stop, not a judgment that all untested code is defective.
