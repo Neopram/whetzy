@@ -199,3 +199,59 @@ Tracked as [issue #492](https://github.com/Neopram/whetzy/issues/492). Release d
 - P0 blockers tracked: [#491 Actions runner assignment](https://github.com/Neopram/whetzy/issues/491) and [#492 JavaScript Worker origin storage isolation](https://github.com/Neopram/whetzy/issues/492).
 
 No product-code change, merge, production migration, payment activation or deployment was made during this continuation. The latest work is audit/evidence documentation and issue tracking; code remediation and runtime acceptance remain open.
+
+
+
+## Exact-HEAD continuation — 2026-11-30 12:55 UTC
+
+### Remote candidate refresh
+
+The PR metadata was re-read after the previous checkpoint. The current values are:
+
+- HEAD: `0d7a87ad168de0abd9ab11fe729b093e0afebab9`
+- Base: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`
+- PR #489: OPEN / DRAFT / unmerged; mergeable metadata is true but is not a release gate.
+- 1,492 commits; 432 changed files; +39,940 / −3,218; 0 commits behind master.
+
+The earlier header and prior addenda in this report are historical snapshots. This section is the latest observed remote checkpoint.
+
+### Latest CI attempt on this exact HEAD
+
+Workflow run [46396966743](https://github.com/Neopram/whetzy/actions/runs/46396966743) is associated with this candidate. Its four jobs (backend, frontend, E2E and Android) all completed with `failure`, but each job response has `steps=null` and no job logs URL. No checkout, build or test execution is evidenced. This is still a pre-execution infrastructure blocker, not a functional test failure and not a pass. Issue [#491](https://github.com/Neopram/whetzy/issues/491) remains the tracking item.
+
+### Migration documentation drift — confirmed against current PR files
+
+A fresh enumeration of all 432 PR-changed paths returns 15 changed Alembic revision files. Their directly fetched `revision` / `down_revision` declarations form this suffix:
+
+```text
+20261128_shared_controls
+  -> 20261128_glossary_skill_id
+  -> 20261129_cert_price_numeric
+  -> 20261129_credit_ledger_lot_idx
+  -> 20261129_cert_purchase_revoked
+  -> 20261130_exam_question_snapshots
+  -> 20261130_session_delivery_snapshots
+  -> 20261130_engine_transition_snapshots
+  -> 20261130_test_out_engine_ledger
+  -> 20261130_bkt_parameter_provenance
+  -> 20261130_learning_assistance_events
+  -> 20261130_admin_action_log_context
+  -> 20261130_job_claim_token
+  -> 20261130_provider_event_log
+  -> 20261130_admin_failure_audit
+```
+
+This confirms that the current changed-migration suffix continues **past** `20261130_job_claim_token` to `20261130_admin_failure_audit`. However, it does not prove that the entire Alembic source tree has exactly one head: the full graph still requires a runtime `ScriptDirectory`/Alembic check.
+
+The canonical ledger's invariant currently names `20261130_job_claim_token` as its expected source tip and says 92 revisions are documented. Its later session history separately records an 89-revision audit ending at `20261130_bkt_parameter_provenance`. Those are stale relative to the 15-file changed-migration suffix now present in this PR. Do **not** hand-edit the generated ledger or promote the later revision to a verified global head. Reconcile the invariant and historical note only after counting the complete source tree and running `alembic heads`, `alembic history`, fresh upgrade, downgrade and re-upgrade against a disposable PostgreSQL database.
+
+### Disposition
+
+- ADR inventory: 96 headings found; implementation and operational compliance remain unassessed ADR by ADR.
+- Migration lifecycle: BLOCKED; static suffix only.
+- CI/test execution: BLOCKED; no steps or logs on exact HEAD.
+- JS sandbox: P0 BLOCKED by issue #492 (same-origin worker storage access not covered by current tests).
+- Track30: NO-GO per `content/release_gates.json`.
+- PR remains draft and unmerged. No production changes, merge, deployment, payment activation or production migration were performed.
+
+**No global completion percentage is issued.** The next valid action for CI and database validation requires an authorized runner or an explicitly approved isolated environment; the connector used for this remote audit cannot execute the repository's test suite.
