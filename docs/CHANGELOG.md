@@ -1640,3 +1640,17 @@ Todo está en la rama #489 y pendiente de ejecución de suites, migraciones y re
 - Worker opera con lote de uno; cancela de forma fail-closed y distingue claim cancelado de handler interrumpido; no hay retry automático de outcome_unknown.
 - Se añadieron tests de regresión; están escritos, no ejecutados por el bloqueo de GitHub Actions sin steps.
 - CI exacto del corte: run 46272384695, cuatro jobs sin steps.
+
+
+---
+## [Unreleased] — 2026-11-30 (aprobación del alcance World-Class Whetzy, ADR-101)
+
+**ES**
+- Se aprueba como alcance estratégico de roadmap D01–D15, Whetzy Cognitive Engine (7 motores; C0–C10), expansiones de producto y nueve dimensiones nuevas de assurance.
+- Se integra el inventario en las doce oleadas W0–W11 sin crear series paralelas ni alterar estados del ledger.
+- Se documentan límites explícitos: aprobación de alcance no equivale a implementación, nuevas dependencias, cambios comerciales, producción, merge o deploy.
+
+**EN**
+- Approved D01–D15, Whetzy Cognitive Engine, product expansions and nine new assurance dimensions as strategic roadmap scope.
+- Integrated the scope into existing W0–W11 waves without creating parallel workstreams or changing ledger states.
+- Scope approval does not authorize implementation, new dependencies, commercial changes, production changes, merge or deployment.
