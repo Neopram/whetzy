@@ -155,3 +155,12 @@ No se declara CI global verde. El SHA `0b499f0ae1a64c93cdaa1b59e60fb438644d7310`
 7. Congelar un SHA candidato, exigir jobs verdes, restore/rollback y revisión independiente antes de considerar promoción.
 
 **Estado final de esta actualización:** alcance estratégico aprobado; implementación y release continúan bloqueados por evidencia y riesgos técnicos. No se toca master, producción, datos reales, precios ni proveedores.
+
+
+## Corte posterior de documentación y corrección de fixture — 2026-11-30
+
+- El alcance estratégico quedó formalizado en ADR-101 y en `docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md`. El documento reconcilia el catálogo previo de 10 dominios con D01–D15 y mapea los 27 IDs W-CURR/W-LAB/W-CERT/W-MKT/W-CAREER/W-ANALYTICS/W-PWA/W-MOBILE/W-ACCESS/W-OPS a los quince dominios sin contarlos dos veces.
+- Se actualizó el índice documental a 281 rutas: 29 normativo-vivo, 114 referencia-viva, 93 histórico, 39 legal y 6 obsoleto. Conteo comprobado contra las filas del inventario; el checker completo aún requiere CI.
+- Se corrigió el fixture del test Python de proyectos para que `projectsApi.list` y `projectsApi.get` devuelvan ambos el runtime Python. Esto evita que el test configure el detalle en Python mientras la selección inicial proviene de un listado SQL. La corrección está en el candidato; no se declara pasada hasta CI.
+- HEAD actual al corte: `e20df26089e6f4bbc3e4e8250b95c06b8827eab9`; PR #489 sigue OPEN/DRAFT, 447 archivos cambiados, +42.613/−3.294. Run exact-SHA [46475848308](https://github.com/Neopram/whetzy/actions/runs/46475848308) permanece QUEUED; aún no hay steps ni resultado para este SHA.
+- El run anterior `46466439476` (SHA `f62b7b...`) muestra Android SUCCESS, Frontend FAILURE (1/2.308), Backend con migración fresh y rollback/re-upgrade SUCCESS pero guard documental/Ruff/mypy FAILURE y pytest en curso, y E2E en curso. No se convierte en CI PASS ni se traslada su resultado a HEAD actual.
