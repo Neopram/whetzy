@@ -110,6 +110,13 @@ function safeLinkHref(rawHref: string): { href: string; external: boolean } | nu
     .join('');
   if (!validationValue || validationValue.startsWith('//')) return null;
 
+  // Browsers and URL parsers can normalize whitespace inside a scheme-like
+  // prefix (for example, "java script:") differently. Reject dangerous or
+  // unsupported schemes after removing whitespace from the prefix candidate.
+  const compact = validationValue.replace(/\\s+/g, '');
+  const scheme = compact.match(/^([a-z][a-z0-9+.-]*):/i)?.[1]?.toLowerCase();
+  if (scheme && !['http', 'https', 'mailto', 'tel'].includes(scheme)) return null;
+
   try {
     const parsed = new URL(validationValue, 'https://whetzy.invalid/');
     if (!['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) return null;
