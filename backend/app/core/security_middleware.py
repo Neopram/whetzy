@@ -40,25 +40,25 @@ _SECURITY_HEADERS = {
 
 
 def client_ip(request: Request) -> str:
-    """IP del cliente, sin dejar que el cliente la elija.
+    """Return the client address supplied by the trusted Railway ingress.
 
-    ``X-Forwarded-For`` se lee **por la derecha**, saltando tantas
-    entradas como proxies de confianza haya. La usan el limitador y el
-    registro de administración (44.1).
+    Railway's public edge overwrites ``X-Real-IP`` and ``X-Forwarded-For``;
+    its documented recommendation for rate limiting is ``X-Real-IP``.
+    The API domain is DNS-only in Cloudflare and terminates at Railway. If the
+    header is absent or malformed, fall back to the immediate socket peer:
+    do not guess from a caller-controlled forwarding chain.
     """
     if settings.TRUST_PROXY_HEADERS:
-        fwd = request.headers.get("x-forwarded-for")
-        if fwd:
-            partes = [p.strip() for p in fwd.split(",") if p.strip()]
-            saltos = max(1, settings.TRUSTED_PROXY_HOPS)
-            if len(partes) >= saltos:
-                return partes[-saltos]
-            # A truncated chain cannot prove which forwarded entry was added
-            # by the configured trusted proxy path. Never fall back to the
-            # leftmost value: it may be caller-controlled. The immediate peer
-            # is conservative (possibly one shared proxy bucket) but not spoofable.
-            return request.client.host if request.client else "unknown"
+        raw = request.headers.get("x-real-ip")
+        if raw:
+            try:
+                return str(ipaddress.ip_address(raw.strip()))
+            except ValueError:
+                # A malformed header is not an identity. Never fall back to
+                # X-Forwarded-For: it may be a partial or caller-controlled chain.
+                pass
     return request.client.host if request.client else "unknown"
+
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     def __init__(self, app: Any, enable_hsts: bool = False) -> None:
