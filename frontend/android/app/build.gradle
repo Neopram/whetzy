@@ -11,7 +11,7 @@ android {
         applicationId "app.whetzy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (System.getenv("WHETZY_VERSION_CODE") ?: "1").toInteger()
+        versionCode = (System.getenv("WHETZY_VERSION_CODE") ?: "1").toInteger()
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
