@@ -473,3 +473,14 @@ Run [46466439476](https://github.com/Neopram/whetzy/actions/runs/46466439476), S
 - SHA `d58116abd0aef758d8ce103af49e4d727f110c35`: run [46475392812](https://github.com/Neopram/whetzy/actions/runs/46475392812) QUEUED al corte de esta adenda.
 
 La PR sigue OPEN/DRAFT. No se ha fusionado, desplegado ni modificado master/producción. La actualización del fixture es una corrección de test, no una prueba de que el nuevo run pase. La aceptación requiere resultados completos en el SHA más reciente, resolver los fallos backend y cerrar los P0 de sandbox, licencias, privacidad, pagos y recuperación.
+
+
+## Corte de continuidad — SHA `e20df26089e6f4bbc3e4e8250b95c06b8827eab9` (2026-11-30)
+
+La PR #489 sigue OPEN/DRAFT/unmerged, con 447 archivos cambiados (+42.613/−3.294). El run [46475848308](https://github.com/Neopram/whetzy/actions/runs/46475848308) asociado a este SHA está QUEUED; no hay evidencia de ejecución para el candidato más reciente.
+
+El test de proyectos Python se ajustó para configurar ambos mocks de listado y detalle como runtime Python. Se trata de una corrección de fixture basada en el fallo observado en el SHA anterior; no se afirma todavía que haya resuelto el test. La ejecución siguiente debe confirmarlo.
+
+La auditoría documental incorporó ADR-101, el inventario de expansión completo, el crosswalk D01–D15/W-IDs y las nuevas aprobaciones de roadmap. El inventario estructural cuenta 281 rutas únicas y sus categorías suman 281; falta que `scripts/check_docs.py` lo confirme en CI.
+
+**Release decision:** BLOCKED. No merge, deploy, cambios en master/producción ni activación comercial. La aprobación estratégica de roadmap no modifica los gates técnicos.
