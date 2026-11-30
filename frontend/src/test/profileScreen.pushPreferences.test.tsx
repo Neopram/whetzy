@@ -54,6 +54,24 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('Perfil — baja segura de recordatorios push', () => {
+  it('no habilita el interruptor ni inventa un valor si no puede cargar la preferencia', async () => {
+    preferences.get.mockRejectedValueOnce(new Error('preferences_unavailable'));
+    render(<ProfileScreen />);
+
+    const toggle = await screen.findByRole('switch', { name: 'Recordatorios de racha' });
+    expect(toggle).toHaveAttribute('aria-busy', 'false');
+    expect(toggle).toBeDisabled();
+    expect(toggle).toHaveAttribute('aria-checked', 'false');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No pudimos consultar o guardar esta preferencia',
+    );
+
+    fireEvent.click(toggle);
+    expect(pushState.subscribe).not.toHaveBeenCalled();
+    expect(pushState.unsubscribe).not.toHaveBeenCalled();
+    expect(preferences.update).not.toHaveBeenCalled();
+  });
+
   it('no desactiva la preferencia remota si el DELETE de push no se confirma', async () => {
     pushState.unsubscribe.mockRejectedValue(new Error('push_unsubscribe_failed'));
     render(<ProfileScreen />);
