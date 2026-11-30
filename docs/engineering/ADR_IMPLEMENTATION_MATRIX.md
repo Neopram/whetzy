@@ -1,3 +1,5 @@
+> **Current-branch audit notice — 2026-11-30:** The classification table below is a historical partial matrix, not a complete audit of this branch. Its source baseline (`master 58a90c6b` / `build/bes-2026-11-16`) is stale. The current decision log contains **96 ADR headings** through ADR-100, with numeric gaps ADR-42, ADR-43, ADR-44 and ADR-64. The exact heading inventory and conservative implementation status are in [ADR_INVENTORY_AUDIT_2026-11-30.md](ADR_INVENTORY_AUDIT_2026-11-30.md). All current implementation statuses remain unassessed there until traced to current code and executable evidence. Do not treat the historical classifications below as release approval.
+
 # BUILD-08 ADR Implementation Matrix
 
 Every architectural decision recorded in `docs/DECISIONS.md`, classified against
