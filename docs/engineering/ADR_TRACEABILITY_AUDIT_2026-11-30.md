@@ -191,3 +191,32 @@ Added `backend/tests/integration/test_instructor_payout_concurrency_pg.py` (gate
 `backend/tests/integration/test_instructor_payout_concurrency_pg.py`, `backend/tests/unit/test_financial_concurrency_pg.py` and `backend/tests/unit/test_job_leases_pg.py` are all collected by the backend pytest suite and now share the disposable PostgreSQL service through `WHETZY_PG_TEST_URL` in `.github/workflows/ci.yml`. They will no longer silently skip when the runner is available.
 
 Current candidate at this addition: `1a1ce7a56647bca870b45ea7f6ca2dccf79a1cf9`. Exact-HEAD CI run [46414030137](https://github.com/Neopram/whetzy/actions/runs/46414030137) has backend/frontend/E2E/Android all `failure`, with `steps=null` and `logs_url=null`. Therefore none of these PostgreSQL tests has executed. Issue #495 remains OPEN for validation, not because the old missing-lock defect is still present.
+
+## 13. Exact-head continuation — financial concurrency and RevenueCat taxonomy
+
+**Candidate inspected:** `a35defb7e2a43a5b139521c184150569a0689f6c` (PR #489, 2026-11-30 12:05 UTC). The earlier candidate SHAs in this report are historical snapshots.
+
+### CI evidence
+
+Run [46415226347](https://github.com/Neopram/whetzy/actions/runs/46415226347) is attached to this exact SHA. Raw job records show backend, frontend, E2E and Android all failed with `runner_id=0`, no runner name and `steps=[]`; each finished within about two seconds. No test or build command executed.
+
+### Instructor payout race — source finding corrected
+
+The current `InstructorService.enroll_student_in_course()` obtains a row lock on the instructor profile before checking/creating the pending monthly payout. This is a valid serialization point for all enrollments under that instructor, held until transaction commit. The SQL-expression updates to earnings and course counters occur after the same lock. The old claim that the source had no `FOR UPDATE` is obsolete. A two-session PostgreSQL regression exists and is wired to the disposable CI PostgreSQL service, but remains WRITTEN / NOT EXECUTED. Issue #495 is a validation gate only; do not activate marketplace payouts.
+
+### RevenueCat event semantics — checked against provider documentation
+
+Current official documentation confirms:
+- Refunds of the latest subscription period are represented as `CANCELLATION` with `cancel_reason=CUSTOMER_SUPPORT`; auto-renew may remain active.
+- `CANCELLATION/UNSUBSCRIBE` does not itself revoke paid access; `EXPIRATION` is the access cutoff.
+- `CANCELLATION/BILLING_ERROR` is the lifecycle signal that can be handled instead of separate `BILLING_ISSUE`.
+- `REFUND_REVERSED` is App Store-only.
+- `TRANSFER` carries `transferred_from` and `transferred_to`; it does not use the normal subscriber-identity field group.
+
+References: [RevenueCat Event Types and Fields](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields), [RevenueCat Sample Events](https://www.revenuecat.com/docs/integrations/webhooks/sample-events).
+
+The branch now distinguishes voluntary cancellation, customer-support refund, billing-error cancellation and refund reversal, and has integration regressions for these states. The code review confirms that `resolve_user_ids()` still considers only `app_user_id`, `original_app_user_id` and `aliases`. Therefore a standard `TRANSFER` payload whose identity is supplied through `transferred_to` is currently uncorrelatable by this resolver; the endpoint warns and acknowledges without durable event evidence. This is not permission to infer or mutate a user's entitlement. The transfer reconciliation contract and privacy-safe handling of events with no unique local user remain open under #496.
+
+### Release impact
+
+These are source-level findings and test specifications, not runtime verification. No RevenueCat sandbox delivery, PostgreSQL concurrency execution, migration lifecycle, browser security E2E or production operation was performed. The branch remains NOT RELEASE-READY.
