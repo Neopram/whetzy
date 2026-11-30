@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "track30": {
     "status": "NO_GO",
-    "reason": "11 Wikipedia-sourced lessons have been independently rewritten and 100 question source citations have been moved to specialist/primary references; 8 questions were corrected. A second independent similarity, factual and pedagogical review of all 32 lessons and 420 questions is still pending. Source replacement alone is not proof of originality or correctness.",
+    "reason": "11 Wikipedia-sourced lessons have been independently rewritten and 100 question source citations have been moved to specialist/primary references; 8 questions were corrected. A second independent similarity, factual and pedagogical review of all 32 lessons and 420 questions is still pending. Source replacement alone is not proof of originality or correctness. Corrective review on 2026-11-30 updated 300 question citations and corrected Scrum 2020, Nexus, SAFe, Kanban, prioritization and team-development content; an offline Track30 integrity gate is now added to CI. These changes do not replace the required independent content review.",
     "inventory": {
       "lessons_total": 32,
       "lessons_rewritten": 11,
@@ -15,9 +15,23 @@
       "independent similarity/originality review of 11 rewritten lessons and 100 affected questions",
       "factual/key/ambiguity review of all 420 questions",
       "pedagogical ES/EN review of all 32 lessons and 420 questions",
-      "execution of source-license gate and content-loader tests on a real runner"
+      "execution of source-license gate and content-loader tests on a real runner",
+      "exact-HEAD execution of scripts/check_track30_release_gate.py in CI"
     ],
     "approved_at": null,
-    "approved_by": null
+    "approved_by": null,
+    "remediation": {
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "implemented_at": "2026-11-30",
+      "question_modules_updated": 5,
+      "questions_with_topic_specific_sources": 300,
+      "lessons_rewritten_or_corrected": 10,
+      "automated_gate": "scripts/check_track30_release_gate.py",
+      "automated_gate_execution": "PENDING_EXACT_SHA_CI",
+      "independent_review": "PENDING",
+      "independent_review_completed": false,
+      "approved_at": null,
+      "approved_by": null
+    }
   }
 }

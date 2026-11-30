@@ -53,6 +53,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pip-audit pytest-cov mypy==2.3.1 ruff==0.16.8 types-passlib
 
+      - name: Track30 release gate (offline structural and citation integrity)
+        working-directory: .
+        run: python scripts/check_track30_release_gate.py
+
       - name: PostgreSQL migration chain (fresh database)
         id: pg_fresh
         env:
