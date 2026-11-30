@@ -576,3 +576,8 @@ Ya está en la oleada C. El dueño la aprobó el 2026-10-04.
 ## Anexo estratégico — catálogo integral de capacidades
 
 La auditoría de alcance para D01–D15 se mantiene en `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Este catálogo complementa el plan maestro; no sustituye las decisiones del Owner, el ledger ni los planes específicos. Cada capacidad se debe auditar antes de declararse gap, y se debe implementar solo dentro de una oleada y fila existentes cuando sea posible.
+
+
+## Enmienda estratégica — expansión World-Class Whetzy (2026-11-30)
+
+Por ADR-101, el Owner aprueba D01–D15, Whetzy Cognitive Engine, las expansiones de producto y las nueve dimensiones NEW_PROPOSED de assurance como alcance estratégico del roadmap. La aprobación se integra en las doce oleadas W0–W11; no crea oleadas ni series paralelas. El detalle normativo de alcance y límites está en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). Los estados operativos siguen en AUTONOMOUS_STATE.md y las tareas/series existentes; no actualizar snapshots históricos ni inferir implementación por esta aprobación.
