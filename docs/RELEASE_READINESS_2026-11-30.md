@@ -496,3 +496,16 @@ La auditoría documental incorporó ADR-101, el inventario de expansión complet
 - No merge, deployment, production migration, production payment/payout activation, pricing or entitlement changes, new provider activation, or production-data operation was performed or authorized by this checkpoint.
 
 This is a documentation-only checkpoint. The next code change creates a new SHA and requires its own workflow evidence.
+
+
+## Addendum — fast-track y exact-HEAD checkpoint (2026-11-30)
+
+- **PR #489:** OPEN / DRAFT / unmerged. Branch `feat/whetzy-clean-transform-2026-11-28`; base master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- **HEAD observado antes de esta adenda:** `927061ee9188386f95dcc417d3512b5605270c51`.
+- **Run exact-SHA:** [46477449588](https://github.com/Neopram/whetzy/actions/runs/46477449588), run #3495, estado QUEUED al consultar. No se observaron steps ni conclusión; no hay PASS ni FAIL funcional que atribuir a este SHA.
+- Los runs anteriores son evidencia histórica por SHA; no se heredan al HEAD actual.
+- La prioridad operativa aprobada es CI reproducible + sandbox P0 en paralelo, auditorías read-only por lotes, y después concurrencia/DB/proveedores, privacidad/licencias y recuperación. El plan completo está en `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md`.
+- Release sigue **BLOCKED / NOT RELEASE-READY**. W4 sandbox, W1 integridad/concurrencia, W8 Track30/retención/licencias, W9 restore/rollback/staging y W11 aceptación integrada permanecen gates. W0 sigue PARTIAL mientras los snapshots exact-SHA y la trazabilidad estén sincronizados.
+- No se autorizan merge, deploy, producción, migraciones reales, activación de pagos/payouts/proveedores, cambios de precio/entitlement ni operaciones con datos reales.
+
+Esta adenda documenta la prioridad y el estado del run consultado; no afirma que la ejecución haya comenzado ni que el plan se haya completado.
