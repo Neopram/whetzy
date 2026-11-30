@@ -237,9 +237,14 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
           setTestResult('pass');
           // 46.15 B: el acierto lo da el servidor, nunca el navegador solo.
           emitFx({ type: 'correct' });
-        } else if (runtime !== 'sql' && res.error === 'server_verification_unavailable') {
-          // La salida local puede ser correcta, pero no se presenta como paso
-          // completado: solo el servidor puede confirmar progreso autoritativo.
+        } else if (
+          runtime !== 'sql' &&
+          (res.error === 'server_verification_unavailable' || (res.error === null && !res.step_passed))
+        ) {
+          // Python/JS nunca se verifican en el servidor en el contrato actual.
+          // También cubrimos respuestas legacy/incompletas sin código de error:
+          // un false sin error no debe convertirse en «fallo del servidor».
+          // La salida local es solo feedback; no desbloquea el siguiente paso.
           setTestResult(clientPassed ? 'pass' : 'fail');
           if (clientPassed) setTestNotice(t('project.localTestsUnverified'));
         } else {
