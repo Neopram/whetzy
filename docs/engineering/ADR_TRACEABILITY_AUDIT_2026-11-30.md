@@ -1,0 +1,90 @@
+# Whetzy — ADR y riesgos: auditoría de trazabilidad por tranche
+
+**Corte remoto:** 2026-11-30  
+**Rama:** `feat/whetzy-clean-transform-2026-11-28`  
+**HEAD inspeccionado:** `5390de253e82e916c4181e8d9a17670954930969`  
+**Base:** `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`  
+**PR:** [#489](https://github.com/Neopram/whetzy/pull/489), OPEN / DRAFT / unmerged.
+
+> Alcance deliberado: esta entrega traza una tranche de decisiones y riesgos de mayor impacto; **no** declara cerrada la auditoría de los 96 encabezados ADR. Las referencias a blobs identifican el material remoto leído, no constituyen una prueba de ejecución.
+
+## 1. Resultado ejecutivo
+
+El código de esta rama contiene trabajo real en controles administrativos, pagos, créditos, motor académico, privacidad, catálogos y pruebas. También quedan defectos de implementación corregidos en esta tranche y bloqueos sin verificación runtime.
+
+**No está listo para release.** El último run asociado al HEAD inspeccionado, [46408255713](https://github.com/Neopram/whetzy/actions/runs/46408255713), terminó con los jobs backend, frontend, E2E y Android en `failure`; cada respuesta de job tiene `steps=null` y `logs_url=null`. No hay evidencia de checkout, ejecución de comandos o pruebas. Esto es bloqueo previo a la ejecución, no resultado funcional PASS/FAIL.
+
+## 2. ADR: trazabilidad de decisiones prioritarias
+
+| Decisión | Código/artefactos inspeccionados | Estado de implementación | Verificación / operación |
+|---|---|---|---|
+| ADR-10 — aislamiento de código JS | `frontend/public/js-worker.js`; `frontend/e2e/sandbox.spec.ts` | PARCIAL. Worker dedicado y CSP bloquean fetch, importScripts y workers anidados; el canal de resultado usa MessagePort. No hay frontera de origen opaco ni prueba de IndexedDB/CacheStorage. | P0 BLOCKED; issue [#492](https://github.com/Neopram/whetzy/issues/492). Requiere adversarial E2E real. |
+| ADR-11 — fuentes y licencias permisivas | `scripts/check_source_licenses.py`; `content/release_gates.json` | Gate en modo cerrado. Track30 tiene 32 lecciones/420 preguntas; su revisión independiente sigue pendiente. | NO-GO explícito en `content/release_gates.json`. Sin sign-off ni ejecución real del gate. |
+| ADR-39 / ADR-100 — rutas administrativas firmadas | `backend/app/core/admin_auth.py`; `backend/app/core/admin_signing.py`; `backend/app/services/shared_controls.py` | IMPLEMENTACIÓN PRESENTE: HMAC cubre método, ruta, query y cuerpo; timestamp ±5 min; nonce de un solo uso; PostgreSQL compartido en staging/production y fallo cerrado si el almacén no está disponible. | Tests existentes, pero sin ejecución exacta-SHA. No se afirma verificación de producción. |
+| ADR-45 — solo el Owner integra en master | Proceso de PR y estado de #489 | RESPETADO en esta intervención: cambios limitados a la rama; master no tocado. | PR sigue OPEN/DRAFT, sin merge ni deploy. |
+| ADR-61 D1 — sin Redis obligatorio | `REDIS_URL=""` por defecto; `shared_controls.py`; migración compartida | CONTENIDO DE CÓDIGO: nonce, cuota LLM diaria y buckets compartidos sobre SQL existente; no se añade Redis. | PostgreSQL multiworker y lifecycle de migración todavía sin ejecución. |
+| ADR-74 / ADR-77 — pago web vs tienda nativa | `frontend/src/lib/billing/index.ts`; `frontend/package.json`; `backend/app/api/v1/endpoints/billing.py` | PARCIAL: web usa Paddle; native identifica el rail `store` pero `canSell()` sigue false. No aparece el SDK Capacitor de RevenueCat en dependencias. | Compras nativas permanecen bloqueadas por H.2/H.3 y configuración de tienda. No activar. |
+| ADR-83 — desbloqueo de certificación con créditos | `backend/app/services/certification.py`; endpoints de exámenes; `MockExamScreen.tsx` | Código de compra con créditos y clave de idempotencia presente. | Paywall de certificación está apagado por defecto (`CERTIFICATION_PAYWALL=False`); no hay sandbox de pago aprobado ni ejecución exacta-SHA en esta revisión. |
+| ADR-98 #1 — Pro Max incluye certificaciones | `certification.access()`; `MockExamScreen.tsx`; nuevas regresiones | IMPLEMENTACIÓN EN #489: servidor usa `user_meets_tier(user, "pro")`; Pro Max vigente pasa sin compra singular; Pro y plan vencido no; el cliente oculta precio y CTA cuando `can_start` ya es true. No se crea una compra ficticia. | Regresiones backend y frontend añadidas; NO EJECUTADAS. |
+| ADR-98 #2 — regalos masivos | `POST /admin/promo/batch` y auditoría `promo_batch` | PARCIAL: genera campañas de códigos promocionales (límite actual 1.000), no equivale por sí mismo a entrega directa de regalos a usuarios ni define tipos/topes de regalo. | Pendiente definir objeto, audiencia, límites, idempotencia, revisión y reversión. [#493](https://github.com/Neopram/whetzy/issues/493). |
+| ADR-98 #3 — sesión de estudio 40 min | `StudySession`, `quiz.py`, UI de práctica | NO IMPLEMENTADO como contrato de duración. El tiempo observado de sesión y los límites de exámenes son conceptos diferentes. | Pendiente aclarar si es objetivo, temporizador blando o límite duro. No cerrar sesiones arbitrariamente. [#494](https://github.com/Neopram/whetzy/issues/494). |
+| ADR-98 #4 — no difundir tamaño del banco a Free | `content.py:list_tracks`; `TracksScreen.tsx`; `MarketplaceScreen.tsx`; `EvidenceScreen.tsx`; tests frontend | IMPLEMENTADO EN CÓDIGO: API devuelve `total_questions=null` a Free; summary queda oculto sin cifras; formato del examen certificador permanece visible; Evidence no muestra contadores. | Tests de contrato presentes, no ejecutados ni comprobados visualmente en navegador sobre este SHA. |
+
+## 3. Hallazgos financieros: expediente anterior contra el código actual
+
+El expediente `WHETZY_MASTER_AUDIT_REPORT.md` del 6 de noviembre es histórico. Los defectos Pg-1…Pg-12 no se pueden copiar al estado actual sin volver a comprobar el código.
+
+| ID | Hallazgo revalidado | Estado actual |
+|---|---|---|
+| Pg-1 | Reembolso Paddle de certificación y suscripción en una transacción; retención de `CertificationPurchase.revoked_at`. | SOURCE FIX PRESENTE. Se alineó `test_paddle_refund_atomico.py`, que ahora espera evidencia financiera conservada y acceso revocado. Test no ejecutado. |
+| Pg-2 | Orden de webhooks Paddle con lock de usuario y timestamps por suscripción. | Guardas fuente presentes; no hay prueba de carrera multiworker PostgreSQL ejecutada. |
+| Pg-3 | Extender caducidad de bienvenida debe extender también los asientos de gasto del lote. | SOURCE FIX PRESENTE. Se añadió test que verifica la misma caducidad en lote y débito. No ejecutado. |
+| Pg-4 | Límite de usos de promo codes concurrente. | UPDATE condicional y savepoint presentes; se añadió regresión PostgreSQL de dos sesiones, no ejecutada. |
+| Pg-5 | Concesiones idempotentes / referrals únicos. | Savepoints y restricciones únicas presentes; tests secuenciales existentes. Carrera PostgreSQL de referral sigue sin reproducirse. |
+| Pg-6 | Dos altas simultáneas pueden crear dos payouts pendientes al no existir unicidad/lock para la primera inserción mensual. | DEFECTO DE FUENTE CONFIRMADO; issue [#495](https://github.com/Neopram/whetzy/issues/495). Marketplace/payouts siguen gated; no activar. |
+| Pg-7 | Dos gastos de créditos simultáneos no deben sobrepasar saldo. | Bloqueo de fila de User en fuente; se añadieron tests multi-pool PostgreSQL, no ejecutados. |
+| Pg-8 | Webhooks de proveedores: deduplicación, orden y eventos desconocidos. | Stripe/Paddle/RevenueCat tienen ledger/orden para casos soportados. RevenueCat hace early-ack 200 para tipos fuera de allowlist sin persistir estado: issue [#496](https://github.com/Neopram/whetzy/issues/496). |
+| Pg-9 | Expiración de suscripción nula puede convertirse en acceso sin fin. | FIX DE FUENTE ADICIONADO EN ESTA TRANCHE: Paddle requiere `current_billing_period.ends_at` futuro; RevenueCat requiere `expiration_at_ms` entero y futuro; payload inválido en RevenueCat queda `manual_review`. Tests añadidos, aún no ejecutados. Issue de seguimiento [#497](https://github.com/Neopram/whetzy/issues/497) sigue abierta hasta validar contrato y runtime. |
+| Pg-10 | Marketplace instructor / economía creator. | GATED; el contrato de payouts no se activa con esta auditoría. |
+| Pg-11 | Compra/reembolso de certificación. | Numeric price y fila revocable presentes. Test de rollback/retry actualizado a la semántica de conservación de evidencia. Runtime pendiente. |
+| Pg-12 | Tipos monetarios y restricciones. | Código/migración revisados estáticamente; lifecycle PostgreSQL de migración sigue BLOCKED. |
+
+## 4. Cambios realizados en esta tranche
+
+Cambios de producto/código en la rama:
+- Pro Max obtiene el derecho certificador mediante el resolver de entitlements del servidor.
+- La vista de certificación deja de mostrar precio y CTA de compra a quienes ya pueden iniciar.
+- El reembolso conserva la fila histórica revocada, en lugar de exigir su borrado.
+- Paddle rechaza suscripción recurrente sin fecha final válida/futura.
+- RevenueCat rechaza concesión recurrente sin expiración futura válida; la ruta registra `manual_review`.
+
+Regresiones añadidas o alineadas:
+- Pro Max activo / Pro / Pro Max expirado en certificación.
+- Presentación frontend del precio/CTA de certificación Pro Max.
+- Reembolso atómico con `revoked_at`.
+- Extensión de caducidad de lote y gasto derivado.
+- Gastos de crédito y usos de promo code con sesiones PostgreSQL independientes (requieren `WHETZY_PG_TEST_URL`).
+- Caducidad ausente/pasada de Paddle y caducidad ausente de RevenueCat.
+
+**Estado de todas las pruebas anteriores: escritas, no ejecutadas en esta misión.** Las pruebas PostgreSQL se omiten cuando `WHETZY_PG_TEST_URL` no está definido.
+
+## 5. Bloqueos externos / de release
+
+- [#491](https://github.com/Neopram/whetzy/issues/491): restaurar runner de GitHub Actions o autorizar entorno aislado reproducible.
+- [#492](https://github.com/Neopram/whetzy/issues/492): frontera aislada del Worker con IndexedDB/CacheStorage bloqueados.
+- [#493](https://github.com/Neopram/whetzy/issues/493): contrato de regalos masivos.
+- [#494](https://github.com/Neopram/whetzy/issues/494): semántica del objetivo de estudio de 40 minutos.
+- [#495](https://github.com/Neopram/whetzy/issues/495): serialización del primer payout mensual por instructor.
+- [#496](https://github.com/Neopram/whetzy/issues/496): registrar/revisar eventos RevenueCat no soportados y política de reembolso.
+- [#497](https://github.com/Neopram/whetzy/issues/497): contrato/validación de caducidad de suscripciones.
+
+Además:
+- 15 revisiones Alembic modificadas en el PR forman una cadena estática hasta `20261130_admin_failure_audit`; no es prueba de único head ni de migración ejecutable.
+- Track30 permanece NO-GO.
+- iOS, Android signing/store, backup/restore, rollback, staging y Owner acceptance permanecen gates separados.
+
+## 6. Reglas de cierre
+
+No marcar una ADR como verificada porque exista un fichero de test. Para cerrar cada decisión se necesita: decisión efectiva (incluyendo enmiendas/retiradas), referencias de código/API/schema/migración/consumidores, test enlazado, ejecución sobre SHA exacto y entorno registrado; los gates externos deben seguir BLOCKED hasta obtener la acción/credencial/aprobación correspondiente.
+
+**Conclusión del corte: NOT RELEASE-READY.** Esta tranche reduce contradicciones de código/documentación y añade controles; no demuestra CI, PostgreSQL, E2E, producción ni release.
