@@ -220,3 +220,31 @@ The branch now distinguishes voluntary cancellation, customer-support refund, bi
 ### Release impact
 
 These are source-level findings and test specifications, not runtime verification. No RevenueCat sandbox delivery, PostgreSQL concurrency execution, migration lifecycle, browser security E2E or production operation was performed. The branch remains NOT RELEASE-READY.
+
+
+## 14. Admin HMAC and shared controls — current-source trace
+
+### ADR-39 / ADR-100 signed script requests
+
+Direct source review at the current branch confirms:
+- `backend/app/core/admin_signing.py` signs method, canonical path, raw query and SHA-256 body digest using HMAC-SHA256.
+- `backend/app/core/admin_auth.py` enforces a ±300-second timestamp window, nonce length 16–128, constant-time byte comparison, and signature verification **before** nonce consumption (so an invalid signature cannot burn a legitimate nonce).
+- Development/test use a process-local nonce set. Staging/production use `claim_admin_nonce()` in the shared SQL store and fail closed with HTTP 503 if replay protection storage is unavailable.
+- `backend/app/services/shared_controls.py` stores only SHA-256 nonce digests, scopes them by environment, uses an atomic insert-on-conflict-do-nothing, and opportunistically deletes expired records. The migration `20261128_shared_controls` supplies the composite primary key and expiry index.
+- Current script-protected call sites were traced in `content.py`, `analytics.py` (reuses the content dependency), and `push.py`. The app's separate interactive owner/admin UI is not being reclassified as a script-signing route.
+
+Tests in `backend/tests/unit/test_admin_auth.py` cover signature binding to method/path/query/body, plaintext-key rejection, stale timestamps, replay, invalid signatures, non-ASCII signature handling, nonce bounds, signer parity, shared-store use and fail-closed DB outage. These are written tests only; none has executed on the current candidate.
+
+### ADR-61 D1 shared database controls
+
+- `SharedControlStore.take_daily_llm_budget()` uses a conditional atomic upsert; its zero-limit behavior is explicitly an opt-out/no-row behavior and is asserted by `test_daily_budget_isolation...` in the unit suite, so it is not being reported as a quota bypass.
+- `consume_rate_limit_bucket()` uses an HMAC keyed by `SECRET_KEY` over environment, window and caller key; the stored key is not a raw IP or an unkeyed hash. Atomic upsert caps each fixed-window bucket.
+- `backend/tests/integration/test_shared_controls_postgres.py` exercises nonce and daily-budget claims across independent PostgreSQL engines/pools. The CI workflow sets both `TEST_SHARED_CONTROLS_DATABASE_URL` and `WHETZY_PG_TEST_URL` to its disposable PostgreSQL service, runs fresh Alembic upgrade and downgrade/re-upgrade, and then runs pytest. The variable wiring is present; the workflow still cannot execute because GitHub assigns no runner.
+
+### Remaining security/operations gaps
+
+- This source review does not prove production environment variables, secret rotation, database availability, multi-replica behavior or the PostgreSQL migration lifecycle in the deployed environment.
+- The in-process `RateLimitStats` diagnostic still retains raw IP keys without TTL/cardinality bounds and exposes the top IPs through the admin endpoint; tracked in #499. This is distinct from the HMAC-hashed shared enforcement buckets.
+- Railway private-network callers can supply arbitrary `X-Real-IP`; IP is not an authentication factor. The private-caller trust boundary remains #498.
+
+**Classification:** IMPLEMENTATION PRESENT / UNIT AND PG TESTS WRITTEN / NOT EXECUTED / PRODUCTION NOT VERIFIED. No HMAC control, database migration or production setting was changed during this audit.
