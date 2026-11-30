@@ -396,7 +396,10 @@ function buildCommitSha(): string {
 
 function buildContentSnapshotMeta(): { tree: string; updatedAt: string } {
   const treeResult = spawnSync('git', ['rev-parse', 'HEAD:content'], { encoding: 'utf-8' });
-  const dateResult = spawnSync('git', ['log', '-1', '--format=%cI', '--', 'content'], { encoding: 'utf-8' });
+  const shallowResult = spawnSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf-8' });
+  const dateResult = shallowResult.status === 0 && shallowResult.stdout.trim() === 'false'
+    ? spawnSync('git', ['log', '-1', '--format=%cI', '--', 'content'], { encoding: 'utf-8' })
+    : null;
   const statusResult = spawnSync('git', ['status', '--porcelain', '--', 'content'], { encoding: 'utf-8' });
   if (treeResult.status !== 0 || !treeResult.stdout.trim()) {
     return { tree: 'unknown', updatedAt: 'unknown' };
@@ -406,7 +409,7 @@ function buildContentSnapshotMeta(): { tree: string; updatedAt: string } {
   const dirty = statusResult.status === 0 && Boolean(statusResult.stdout.trim());
   return {
     tree: `${treeResult.stdout.trim()}${dirty ? '-dirty' : ''}`,
-    updatedAt: dateResult.status === 0 ? dateResult.stdout.trim() || 'unknown' : 'unknown',
+    updatedAt: dateResult?.status === 0 ? dateResult.stdout.trim() || 'unknown' : 'unknown-shallow-history',
   };
 }
 

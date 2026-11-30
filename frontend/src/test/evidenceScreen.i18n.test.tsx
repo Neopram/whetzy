@@ -11,7 +11,10 @@ import { cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { EvidenceScreen } from '../pages/EvidenceScreen';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  document.head.querySelectorAll('meta[name^="whetzy-"]').forEach((node) => node.remove());
+});
 
 describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
   beforeEach(async () => {
@@ -76,6 +79,11 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(build).toHaveTextContent('29T23:11:55');
 
     nodes.forEach((node) => node.remove());
+  });
+
+  it('no inventa metadatos cuando el entorno no los proporciona', async () => {
+    render(<EvidenceScreen />);
+    expect(await screen.findAllByText('No disponible en este entorno')).toHaveLength(3);
   });
 
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {
