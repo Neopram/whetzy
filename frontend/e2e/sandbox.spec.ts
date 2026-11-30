@@ -119,8 +119,6 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
           position: 'fixed', width: '0', height: '0',
           border: '0', opacity: '0', pointerEvents: 'none',
         });
-        document.body.append(frame);
-
         return await new Promise<{
           output: string; error: string | null; timedOut: boolean;
         }>((resolve) => {
@@ -154,6 +152,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
             channel.port1.start();
             frame.contentWindow.postMessage({ code }, '*', [channel.port2]);
           };
+          document.body.append(frame);
         });
       },
       { code, timeoutMs },
