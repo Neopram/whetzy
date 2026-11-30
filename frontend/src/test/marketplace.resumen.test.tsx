@@ -65,7 +65,7 @@ describe('resumen del Marketplace', () => {
 
 
 describe('ADR-98: cifras del catálogo según respuesta del servidor', () => {
-  it('Free oculta el tamaño del banco también en las tarjetas de certificación', async () => {
+  it('Free conserva el formato del examen en las tarjetas de certificación', async () => {
     const certificationTrack = {
       ...TRACK('cert', null),
       is_certification: true,
@@ -75,7 +75,7 @@ describe('ADR-98: cifras del catálogo según respuesta del servidor', () => {
     };
     await mount('es', [certificationTrack]);
     expect(await screen.findByText('AWS')).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/65 preguntas|90 min/i);
+    expect(document.body.textContent).toMatch(/65 preguntas en 90 min/i);
   });
 
   it('Free ES no recibe contadores', async () => {
