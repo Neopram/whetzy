@@ -30,12 +30,22 @@ export function renderInline(text: string): ReactNode[] {
     else if (bold !== undefined) out.push(<strong key={nextKey('b')}>{bold}</strong>);
     else if (italic !== undefined) out.push(<em key={nextKey('i')}>{italic}</em>);
     else if (linkText !== undefined) {
-      const external = /^https?:\/\//.test(linkHref);
-      out.push(
-        <a key={nextKey('a')} href={linkHref} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          {linkText}
-        </a>,
-      );
+      const destination = safeLinkHref(linkHref);
+      // An unsafe or malformed destination degrades to plain text; content
+      // remains readable and no executable URL reaches the DOM.
+      if (!destination) {
+        out.push(linkText);
+      } else {
+        out.push(
+          <a
+            key={nextKey('a')}
+            href={destination.href}
+            {...(destination.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {linkText}
+          </a>,
+        );
+      }
     }
     last = pattern.lastIndex;
   }
@@ -77,6 +87,35 @@ function renderTable(lines: string[]): ReactNode {
 
 const isTableSeparator = (line: string) => /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?$/.test(line.trim());
 const isTableRow = (line: string) => line.trim().startsWith('|');
+
+/**
+ * Resolve a markdown destination before creating an anchor.
+ *
+ * Only web/mail/telephone protocols are allowed. Relative paths and fragments
+ * resolve against the app's own origin. Removing ASCII controls for the
+ * validation pass prevents strings such as "java\nscript:" from bypassing the
+ * scheme check; the original trimmed destination is kept for display.
+ */
+function safeLinkHref(rawHref: string): { href: string; external: boolean } | null {
+  const href = rawHref.trim();
+  if (!href) return null;
+
+  const validationValue = href.replace(/[\u0000-\u0020\u007f]/g, '');
+  if (!validationValue || validationValue.startsWith('//')) return null;
+
+  try {
+    const parsed = new URL(validationValue, 'https://whetzy.invalid/');
+    if (!['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) return null;
+    return {
+      href,
+      external:
+        (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+        parsed.origin !== 'https://whetzy.invalid',
+    };
+  } catch {
+    return null;
+  }
+}
 
 /** Convierte el cuerpo markdown de un artículo (sin frontmatter) en nodos React. */
 export function renderMarkdown(markdown: string): ReactNode[] {

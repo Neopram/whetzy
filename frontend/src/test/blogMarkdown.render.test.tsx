@@ -24,7 +24,25 @@ describe('blogMarkdown — subconjunto usado por content/blog/**', () => {
   it('renders a link, external links get target=_blank', () => {
     const out = html('See [the docs](https://example.com/docs) for more.');
     expect(out).toBe(
-      '<p>See <a href="https://example.com/docs" target="_blank" rel="noreferrer">the docs</a> for more.</p>',
+      '<p>See <a href="https://example.com/docs" target="_blank" rel="noopener noreferrer">the docs</a> for more.</p>',
+    );
+  });
+
+  it.each([
+    'javascript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    'vbscript:msgbox(1)',
+    'java\nscript:alert(1)',
+    '//attacker.example/path',
+  ])('does not create an anchor for unsafe destination %s', (href) => {
+    const out = html(\`Read [this](\${href}).\`);
+    expect(out).toBe('<p>Read this.</p>');
+    expect(out).not.toContain('<a');
+  });
+
+  it('allows mailto and telephone links without opening a new tab', () => {
+    expect(html('Contact [support](mailto:support@example.com) or [call](tel:+123456789).')).toBe(
+      '<p>Contact <a href="mailto:support@example.com">support</a> or <a href="tel:+123456789">call</a>.</p>',
     );
   });
 
