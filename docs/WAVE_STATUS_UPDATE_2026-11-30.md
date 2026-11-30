@@ -164,3 +164,15 @@ No se declara CI global verde. El SHA `0b499f0ae1a64c93cdaa1b59e60fb438644d7310`
 - Se corrigió el fixture del test Python de proyectos para que `projectsApi.list` y `projectsApi.get` devuelvan ambos el runtime Python. Esto evita que el test configure el detalle en Python mientras la selección inicial proviene de un listado SQL. La corrección está en el candidato; no se declara pasada hasta CI.
 - HEAD actual al corte: `e20df26089e6f4bbc3e4e8250b95c06b8827eab9`; PR #489 sigue OPEN/DRAFT, 447 archivos cambiados, +42.613/−3.294. Run exact-SHA [46475848308](https://github.com/Neopram/whetzy/actions/runs/46475848308) permanece QUEUED; aún no hay steps ni resultado para este SHA.
 - El run anterior `46466439476` (SHA `f62b7b...`) muestra Android SUCCESS, Frontend FAILURE (1/2.308), Backend con migración fresh y rollback/re-upgrade SUCCESS pero guard documental/Ruff/mypy FAILURE y pytest en curso, y E2E en curso. No se convierte en CI PASS ni se traslada su resultado a HEAD actual.
+
+
+## Exact-HEAD continuation — 2026-11-30 (post-ADR-101 reconciliation)
+
+- **Observed PR #489 HEAD:** `0d91dccad35652bf7954f2c233fce8b5597b3e94`; branch `feat/whetzy-clean-transform-2026-11-28`; base `master` at `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; PR OPEN / DRAFT / unmerged. GitHub reports 1,619 commits, 447 changed files, +42,635 / −3,294. These are live PR metadata, not measures of completion.
+- **Exact-SHA workflow:** [run 46476192230](https://github.com/Neopram/whetzy/actions/runs/46476192230) is QUEUED for this exact HEAD. Its Android, frontend, E2E and backend jobs are all QUEUED with no steps yet. No result can be inferred from earlier SHA runs.
+- **Strategic scope:** ADR-101 and `docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md` approve D01–D15, WCE (seven conceptual engines; C0–C10), product expansions A–J and nine NEW_PROPOSED assurance dimensions as roadmap scope. This is not implementation or release acceptance.
+- **Wave disposition:** the W0–W11 states in the ADR-101 addendum remain the current acceptance states. No wave is promoted to DONE by the scope approval. `docs/AUTONOMOUS_STATE.md` and `scripts/ledger.py` remain authoritative for numbered work items.
+- **Non-destructive rule:** do not create duplicate ledger series or duplicate implementations for BKT/FSRS/Elo/IRT, tutor, playground, projects, credentials, marketplace, gamification, admin, or mobile foundations. Reconcile each approved capability against source, contracts, consumers and executed tests first.
+- **Release:** BLOCKED. The queued run must complete; P0 sandbox isolation, financial/provider concurrency and reconciliation, Track30 independent review, privacy/retention decisions, backup/restore/rollback and Owner acceptance remain gates. No merge, deploy, production migration, pricing/entitlement change, provider activation or production data operation is authorized.
+
+This addendum refreshes only the exact-head observation. It does not rewrite historical run outcomes or change any wave state without new evidence.
