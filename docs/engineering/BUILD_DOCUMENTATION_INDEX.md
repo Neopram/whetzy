@@ -104,6 +104,7 @@ as part of Pass 17 — Final Independent Audit.
 ## 2026-11-30 exact-HEAD continuation checkpoint
 
 - [Whetzy exact-HEAD continuation audit](../WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md) — live PR #489 pre-documentation code SHA `df05bb16aee820dcb4438683f67c6c0d06db2a3e`, exact-SHA CI queue state, same-origin JavaScript Worker storage-isolation contradiction, Track30 NO_GO and release-blocking evidence. This checkpoint is not a test pass or release approval.
+- [Whetzy exact-HEAD continuation audit 02](../WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30_02.md) — code SHA `5d583b9ebbb0cee090d10606aad35849e711f85d`, opaque-origin iframe/Worker sandbox review, frame watchdog and dynamic CSP hash E2E, seven updated Track30 lessons, exact-SHA CI queue state and continuing Track30 NO_GO. Not a browser-security certification or release approval.
 
 ## Product-wide capability scope
 
