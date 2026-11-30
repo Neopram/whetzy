@@ -126,3 +126,16 @@ This tranche added `backend/tests/unit/test_job_leases_pg.py` (gated by `WHETZY_
 These are PostgreSQL integration specifications, not executed results. `WHETZY_PG_TEST_URL` must point to a disposable, fully migrated PostgreSQL database. The CI runner still prevents execution.
 
 No job handler or production queue was run during this audit.
+
+## 9. Admin failure audit and privacy minimization
+
+Source reviewed:
+- `backend/app/core/admin_failure_audit.py` writes through an independent `AsyncSessionLocal` after a failed admin request.
+- The durable row contains only request ID, HTTP method, route template, status code, exception class and timestamp. It intentionally excludes raw path values, query string, body, headers, IP and exception message.
+- `backend/alembic/versions/20261130_admin_failure_audit.py` creates the table and indexes; downgrade refuses to drop non-empty evidence.
+- `backend/services/periodic.py:purge_security_logs` applies the 90-day retention window; `backend/tests/integration/test_admin_failure_audit_retention.py` covers the cutoff.
+- `backend/tests/integration/test_admin_failure_audit.py` already covered the owner+2FA read contract; this tranche added a write-path regression proving that the independent middleware recorder stores the route template, not the concrete user ID or request body/header/query/IP.
+
+Static review suggests the database audit record is appropriately minimized. This is not a legal retention approval or proof of production log retention. The failure recorder's own persistence errors still emit a logger exception; operational log redaction and provider retention must be assessed separately.
+
+Candidate at the time of this addition: `19d32fc37f6831900ce4f6ec9d755d74983208e3`. CI associated with that HEAD is tracked in the release readiness checkpoint; tests still have no executed result.
