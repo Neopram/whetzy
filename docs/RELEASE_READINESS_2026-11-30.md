@@ -303,3 +303,23 @@ The detailed path-by-path tranche, evidence levels, Pg-1…Pg-12 reconciliation 
 The historical `WHETZY_OPEN_RISKS.md` is now explicitly labeled as a 2026-11-02 snapshot and links to the current traceability report. The ADR implementation matrix also links the current tranche.
 
 **Disposition remains NOT RELEASE-READY.** No new regression has been executed, no PostgreSQL migration lifecycle has been run, and the CI runner problem persists. No production payment rail/payout, production data, migration, merge or deployment was activated by these changes.
+
+
+## Exact-head continuation — RevenueCat observability and job leases
+
+- Current PR #489 HEAD: `1838a12bae0c1eaa377f78e6267f98f4f7a5b391`.
+- Base: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; compare: 1,521 commits ahead / 0 behind.
+- PR remains OPEN / DRAFT / unmerged; 439 changed files; +40,953 / −3,235.
+- Workflow run [46409847806](https://github.com/Neopram/whetzy/actions/runs/46409847806) is associated with this exact HEAD. Backend, frontend, E2E and Android all failed before steps/logs; each job reports `steps=null`, `logs_url=null`. No test/build/checkout command is evidenced.
+
+### RevenueCat event observability
+
+Unknown signed event types with a uniquely resolvable Whetzy user are now deduplicated and persisted in `BillingProviderEvent` as `ignored_unsupported`, without raw payload retention or entitlement mutation. The lifecycle watermark only considers supported event types, so an ignored type cannot prevent an earlier valid subscription event from being applied. Tests cover durable persistence and ordering. The privacy-safe treatment of uncorrelatable events and complete provider refund taxonomy remain open in [#496](https://github.com/Neopram/whetzy/issues/496).
+
+### Worker lease acceptance
+
+Added `backend/tests/unit/test_job_leases_pg.py`, gated by `WHETZY_PG_TEST_URL`, to exercise two real PostgreSQL workers claiming distinct jobs, expired-lease reaping, and fencing of a stale owner from renewing or committing success. Existing mocked/unit job lease tests remain in place. These PostgreSQL tests are specifications only until executed on a disposable migrated database.
+
+### Current disposition
+
+Recent code changes and regression files are present, but none has an executed exact-SHA result. The newest workflow still fails before any step. PostgreSQL migration lifecycle, financial concurrency, job-lease concurrency, worker isolation, Track30 review, provider sandbox, backup/restore and Owner acceptance remain blocked or pending. **NOT RELEASE-READY.** No production queue, live rail, payout, migration, deployment or merge was performed.
