@@ -188,3 +188,14 @@ The repository's `docs/AUTONOMOUS_STATE.md` is the canonical execution ledger an
 A direct read of `frontend/public/js-worker.js` and `frontend/e2e/sandbox.spec.ts` found a remaining boundary gap. The worker is created as a same-origin dedicated Worker. The current E2E checks deny network fetch, imported scripts and nested workers and protect the MessagePort result channel, but do not test origin storage APIs. A same-origin Worker may still access origin-scoped IndexedDB and CacheStorage; `connect-src 'none'` does not prove storage isolation.
 
 Tracked as [issue #492](https://github.com/Neopram/whetzy/issues/492). Release disposition: **P0 BLOCKED** until an opaque-origin/equivalently reviewed isolation boundary is implemented and real-browser tests prove denial of IndexedDB and CacheStorage access, in addition to the existing network and channel tests. Do not describe the current Worker CSP as a complete sandbox boundary.
+
+
+## Latest PR checkpoint — after P0 sandbox finding
+
+- Current PR #489 HEAD: `4096d9121568567ea6a71034bb57ae025b9a1dd5`.
+- PR remains OPEN / DRAFT / unmerged; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- GitHub PR metadata at this checkpoint: 1,491 commits, 432 changed files, +39,929 / −3,218; mergeable metadata is not release acceptance.
+- Latest workflow with inspected jobs: `46396534738` on the preceding documentation candidate. Backend, frontend, E2E and Android all failed with `steps=null`; no test execution is evidenced. The latest HEAD has no associated PR-triggered workflow run in the current query.
+- P0 blockers tracked: [#491 Actions runner assignment](https://github.com/Neopram/whetzy/issues/491) and [#492 JavaScript Worker origin storage isolation](https://github.com/Neopram/whetzy/issues/492).
+
+No product-code change, merge, production migration, payment activation or deployment was made during this continuation. The latest work is audit/evidence documentation and issue tracking; code remediation and runtime acceptance remain open.
