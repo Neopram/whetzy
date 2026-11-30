@@ -82,7 +82,7 @@ describe.each(['es', 'en'] as const)('formulario (%s)', (lang) => {
     fireEvent.click(submit());
     await act(async () => { await vi.advanceTimersByTimeAsync(12_000); });
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect(screen.getByRole('alert')).toHaveTextContent(
       lang === 'es' ? /Comprueba tu correo/ : /Check your inbox/,
     );
     expect(signal?.aborted).toBe(true);
