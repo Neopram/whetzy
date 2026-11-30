@@ -581,3 +581,10 @@ La auditoría de alcance para D01–D15 se mantiene en `WHETZY_WORLD_CLASS_CAPAB
 ## Enmienda estratégica — expansión World-Class Whetzy (2026-11-30)
 
 Por ADR-101, el Owner aprueba D01–D15, Whetzy Cognitive Engine, las expansiones de producto y las nueve dimensiones NEW_PROPOSED de assurance como alcance estratégico del roadmap. La aprobación se integra en las doce oleadas W0–W11; no crea oleadas ni series paralelas. El detalle normativo de alcance y límites está en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). Los estados operativos siguen en AUTONOMOUS_STATE.md y las tareas/series existentes; no actualizar snapshots históricos ni inferir implementación por esta aprobación.
+
+
+## Enmienda de ejecución — 2026-11-30 (ADR-101 / fast-track)
+
+El alcance World-Class aprobado por ADR-101 se ejecuta sobre las doce oleadas existentes; no crea una segunda hoja de ruta ni sustituye el ledger. Para reducir tiempo sin bajar calidad, la secuencia operativa prioriza recuperar CI exact-SHA y resolver el aislamiento P0 del playground en paralelo, mientras se ejecutan auditorías read-only por lotes independientes. La implementación se integra mediante un único flujo de escritura/revisión y una matriz común de evidencia. Véase `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md`.
+
+La aprobación del plan y la prioridad no equivalen a implementación, aceptación ni autorización de release. Se mantienen los invariantes de este documento: master bajo control del Owner, no duplicar IDs/series, no introducir servicios o dependencias sin ADR, y no tocar producción ni datos reales sin autorización específica. `docs/AUTONOMOUS_STATE.md` y `scripts/ledger.py` siguen siendo fuente de verdad del progreso.
