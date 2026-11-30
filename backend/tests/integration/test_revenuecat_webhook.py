@@ -685,3 +685,35 @@ async def test_invalid_revenuecat_expiry_is_recorded_for_manual_review(
         )
     )
     assert row is not None and row.status == "manual_review"
+
+async def test_duplicate_unsupported_revenuecat_event_is_not_reinserted(
+    client, user, db_session, monkeypatch
+):
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH
+    )
+    payload = _event("TRANSFER", str(user.id))
+    event_id = json.loads(payload)["event"]["id"]
+
+    first = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    second = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert first.status_code == 200 and first.json()["status"] == "ignored_unsupported"
+    assert second.status_code == 200 and second.json()["duplicate"] is True
+
+    count = await db_session.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert count == 1
