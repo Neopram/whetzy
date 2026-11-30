@@ -134,6 +134,15 @@ def subscription_conflict_reason(
     if not any(price_id in known_tiers for price_id in price_ids(data)):
         return "unknown_paddle_price"
 
+    # Every current Paddle plan sold here is recurring (monthly or annual).
+    # None means "no expiry" to the shared entitlement resolver, so an
+    # incomplete active event must never silently become a lifetime grant.
+    period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
+    if period_end is None:
+        return "missing_subscription_period_end"
+    if period_end <= datetime.now(UTC):
+        return "subscription_period_end_not_future"
+
     if not _has_live_entitlement(user):
         return None
     if user.subscription_provider != "paddle":
@@ -252,6 +261,15 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         return False
 
     period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
+    # Defense in depth for callers that do not invoke subscription_conflict_reason.
+    if period_end is None or period_end <= datetime.now(UTC):
+        logger.error(
+            "paddle_subscription_missing_valid_period_end user=%s sub=%s",
+            user.id,
+            subscription_id,
+        )
+        return False
+
     user.subscription_provider = "paddle"
     user.paddle_subscription_id = subscription_id
     if status in _LIVE_STATUSES:
