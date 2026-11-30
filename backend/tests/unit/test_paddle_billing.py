@@ -1197,3 +1197,32 @@ async def test_a_paddle_trial_keeps_access_but_is_stored_as_trialing(client, db_
     assert (await _post(client, _event("subscription.updated", _sub(user.id)))).status_code == 200
     await db_session.refresh(user)
     assert (user.subscription_status, user.is_premium) == ("active", True)
+
+
+@pytest.mark.parametrize(
+    ("period_end", "expected_reason"),
+    [
+        (None, "missing_subscription_period_end"),
+        ("2020-01-01T00:00:00+00:00", "subscription_period_end_not_future"),
+    ],
+)
+def test_active_recurring_subscription_without_future_period_end_is_rejected(
+    user, period_end: str | None, expected_reason: str
+) -> None:
+    data = _sub(user.id)
+    data["current_billing_period"] = {
+        "starts_at": datetime.now(UTC).isoformat(),
+        "ends_at": period_end,
+    }
+
+    assert (
+        paddle_billing.subscription_conflict_reason(
+            user, "subscription.created", data
+        )
+        == expected_reason
+    )
+    assert paddle_billing.apply_subscription_event(
+        user, "subscription.created", data
+    ) is False
+    assert user.is_premium is False
+    assert user.subscription_provider is None
