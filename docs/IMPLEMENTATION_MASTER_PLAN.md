@@ -245,3 +245,12 @@ La orden World-Class se aplica como criterio de aceptación sobre las doce olead
 El boundary contractual se mantiene: WI es institución separada de investigación/orquestación; Whetzy no importa código de WI ni depende de su runtime, base o disponibilidad. Cualquier integración comienza read-only, agregada y aprobada; cada repo conserva sus propias PR, CI, secretos, despliegue, backups y aceptación. No hay fusión cruzada automática.
 
 La estabilidad del cliente API se asigna a la tarea existente 42.3 (PARCIAL), sin abrir una serie duplicada. No se cambia la regla comercial ni el orden de las series 55/12 oleadas. El ledger y los ADR siguen siendo las fuentes únicas de estado y decisiones.
+
+
+## Aprobación de alcance World-Class y reconciliación con las oleadas — 2026-11-30
+
+ADR-101 aprueba como dirección estratégica de Whetzy los quince dominios D01–D15, WCE (siete motores y fases C0–C10), las expansiones de producto y las nueve dimensiones NEW_PROPOSED de assurance. El registro completo, límites y crosswalk de W0–W11 están en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md).
+
+**Ejecución:** no crear series paralelas. Reconciliar cada capacidad contra las series y contratos existentes, empezando por P0 de integridad, privacidad, seguridad, CI, contenido y operación; después WCE en modo offline/sombra; luego simuladores, tutor y evidencia; finalmente comunidad, carrera, BI, interoperabilidad y growth. Los IDs y estados del ledger no cambian por esta aprobación. Cualquier nueva fila requiere demostrar que no existe una equivalente y pasar por el mecanismo canónico.
+
+La aprobación no autoriza nuevas dependencias, proveedores, bases de datos, migraciones, cambios comerciales, ejecución remota de código, datos nuevos de alumnos, producción, merge o deploy. Mantener Free/Pro Max, PostgreSQL, runtime browser-side y las restricciones de producto existentes hasta ADR específica.
