@@ -155,3 +155,11 @@ Cada entrada futura debe usar este formato:
 - **Hallazgos:** falta lock transitivo Python; Actions usan tags mayores y no SHA inmutables; npm lock presenta integridad y metadatos de licencia, que no equivalen a revisión legal.
 - **Nuevo documento:** `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md`.
 - **Siguiente:** cerrar T10 con scanner/historial cuando haya runner autorizado; iniciar T11 auth/privacy read-only.
+
+
+### Sesión 2026-11-30 — T11 auth/privacy
+- **SHA de entrada:** `d543e4ef704ede471991d9d3f4669af7056141cf`.
+- **T11 — IN_PROGRESS:** revisión read-only de auth, authz, sesiones, 2FA, rate limit, exportación, borrado, lifecycle y retención. Matriz de autorización con 193 rutas (60 admin/91 user/42 public); existen tests específicos para matriz, 2FA, sesiones, export y purge. Ninguna suite se ejecutó.
+- **Hallazgos:** export v4 clasifica tablas y excluye secretos/ciertos datos de terceros; dos tablas antifraude están EXCLUDED por decisión pendiente. Borrado = 30 días de gracia + purga de aprendizaje + pseudonimización, no borrado físico total; retención de backups/replicas/TTL provider-events sigue abierta. La privacy matrix multi-jurisdicción está marcada NO FIABLE/DRAFT.
+- **Nuevo documento:** `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.
+- **Siguiente:** cerrar mapa de controles con matriz de retención y pruebas exactas; verificar tests al recuperar runner; no modificar claims legales sin decisión/revisión.

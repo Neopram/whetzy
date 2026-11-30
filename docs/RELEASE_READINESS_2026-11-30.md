@@ -526,3 +526,8 @@ T01 completada con alcance explícito: se comprobaron enlaces Markdown locales d
 La auditoría estática del workflow confirma cuatro jobs y una cobertura amplia declarada, pero el run exact-HEAD `46480126672` para `36037f6a3e941fa8ed4bb9e4f36ae98a98fc324e` permanece QUEUED con cuatro jobs queued y sin steps/logs observables. No hay PASS de suites.
 
 El playground sigue siendo NO-GO P0: Dedicated Worker same-origin, CSP de red no impide acceso a IndexedDB/CacheStorage y la sonda E2E que espera bloqueo aún no se ejecutó. Issue #492 sigue abierto; ADR-10 necesita decisión supersedente del dueño antes de cambiar arquitectura. Véanse `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` y `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md`.
+
+
+## Addendum — auth/privacy review (2026-11-30)
+
+La revisión estática identifica controles de autorización, 2FA, rate limiting, export v4 y borrado con 30 días de gracia; las suites existen pero no se ejecutaron. La purga produce pseudonimización operativa, no anonimización irreversible. TTL de eventos activos, backups/replicas y exclusiones antifraude requieren cierre. La matriz legal multi-jurisdicción está marcada no fiable. Release permanece BLOCKED. Véase `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.

@@ -254,3 +254,8 @@ T04 IN_PROGRESS: se creó la matriz inicial D01–D15 en `docs/WHETZY_DOMAIN_REC
 T09 PASS como inventario: 34 dependencias Python direct-pinned pero sin lock transitivo; npm lock v3 con 389 paquetes y resolved/integrity/license en todos; 25 dependencies, 16 devDependencies y 1 optionalDependency. Auditorías de vulnerabilidades no ejecutadas.
 
 T10 IN_PROGRESS: .env y *.local.env excluidos; paths rastreados limitados a .env.example y frontend/.env.production con VITE_* público; Dockerfile no copia frontend env. No se accedió a GitHub Secrets ni se ejecutó secret scanner. Véase el informe de dependencias/configuración.
+
+
+## Addendum — T11 auth/privacy (2026-11-30)
+
+T11 IN_PROGRESS: mapa read-only de 193 rutas (60 admin, 91 user, 42 public), sesiones/2FA/rate limit, exportación RGPD v4 y borrado. Tests de authz, 2FA, export y purge existen, no ejecutados. Borrado opera con 30 días de gracia y pseudonimización, no eliminación física total; backups/replicas/TTL de ciertos eventos y exclusiones antifraude siguen pendientes. La privacy matrix multi-jurisdicción está marcada NO FIABLE/DRAFT. Informe en `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md`.
