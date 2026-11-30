@@ -463,7 +463,7 @@ ADR-101 aprueba D01–D15, Whetzy Cognitive Engine (7 motores; C0–C10), las ex
 
 Run [46466439476](https://github.com/Neopram/whetzy/actions/runs/46466439476), SHA `f62b7b237fa923e20647ebf98fbbe463481c3a01`:
 - Android job: SUCCESS.
-- Frontend job: FAILURE, 1/2.308 tests failing; 2.307 passed. Falla el test de Python en `frontend/src/test/proyectos.test.tsx`: el fixture de detalle cambiaba a Python pero la respuesta de listado seguía siendo SQL, provocando que el test ejercitara el contrato SQL y encontrara el mensaje `serverFailed`. Se ajustó el fixture para que lista y detalle sean ambos Python en el nuevo candidato.
+- Frontend job: FAILURE, 1/2.308 tests failing; 2.307 passed. Falla el test de Python en `frontend/src/test/proyectos.test.tsx`: el test configuraba el detalle en Python pero mantenía el listado base en SQL; ese desajuste es una hipótesis para explicar el mensaje inesperado. Se ajustó el fixture para que lista y detalle sean ambos Python en el nuevo candidato. La ejecución CI debe confirmar si resuelve el fallo.
 - Backend: fresh PostgreSQL migration y downgrade/re-upgrade SUCCESS; docs/ledger/source-license guard, Ruff y mypy FAILURE; pytest y E2E seguían en curso al último muestreo. No se declaran como PASS.
 - E2E: instalación, browsers y migrate+seed SUCCESS; Playwright seguía en curso.
 
