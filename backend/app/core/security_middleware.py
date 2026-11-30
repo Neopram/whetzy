@@ -53,7 +53,11 @@ def client_ip(request: Request) -> str:
             saltos = max(1, settings.TRUSTED_PROXY_HOPS)
             if len(partes) >= saltos:
                 return partes[-saltos]
-            return partes[0]
+            # A truncated chain cannot prove which forwarded entry was added
+            # by the configured trusted proxy path. Never fall back to the
+            # leftmost value: it may be caller-controlled. The immediate peer
+            # is conservative (possibly one shared proxy bucket) but not spoofable.
+            return request.client.host if request.client else "unknown"
     return request.client.host if request.client else "unknown"
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
