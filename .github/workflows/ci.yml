@@ -77,7 +77,7 @@ jobs:
 
       - name: Dependency audit (pip-audit)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              # Fails the build if any known vulnerability is found.
+        # Fails the build if any known vulnerability is found.
         # starlette CVEs require FastAPI major upgrade — deferred to 7.1 security audit.
         # ecdsa CVE has no fix version available upstream yet.
         # PYSEC-2026-4298 (python-jose <= 3.5.0, no fix upstream): HS256 forged with a
@@ -101,25 +101,25 @@ jobs:
       # deliberately manual for that reason.
       - name: Question bank structure (10.3)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              working-directory: .
+        working-directory: .
         run: python scripts/check_question_bank.py
 
       - name: Per-skill catalog coverage and referential integrity
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              working-directory: .
+        working-directory: .
         run: python scripts/audit_catalog_skill_coverage.py --check
 
       - name: Lint (ruff)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              run: ruff check app tests
+        run: ruff check app tests
 
       - name: Type check (mypy)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              run: mypy app --strict --ignore-missing-imports
+        run: mypy app --strict --ignore-missing-imports
 
       - name: Tests
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              run: |
+        run: |
           python -m pytest tests/ \
             --tb=short \
             -q \
@@ -134,7 +134,7 @@ jobs:
       # decision 2026-09-30, >=45 min).
       - name: Slow tests (own budget)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
-              timeout-minutes: 60
+        timeout-minutes: 60
         run: python -m pytest tests/ -m slow --tb=short -q
 
       - name: Upload coverage
