@@ -394,3 +394,6 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `WHETZY_ARCHITECTURE.md`, `WHETZY_BACKEND_MAP.md`, `WHETZY_FRONTEND_MAP.md`, `WHETZY_TESTING_AND_QUALITY.md` | snapshot-histórico | mapas técnicos generados 2026-11-02 sobre SHA anterior; el inventario de rama #489 ya muestra diferencias (94 migraciones frente a 76 citadas en arquitectura) | no asumir vigencia; reconciliar por sección y evidencia exact-SHA antes de sustituir o actualizar | 2026-11-30 |
 
 | `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md` | operativo-vivo | matriz inicial D01–D15 ↔ W0–W11 ↔ referencias de ledger explícitas; distingue alcance aprobado de implementación verificada | completar paths, contratos, consumidores, tests y evidencia exact-SHA; no inventar IDs ni duplicar ledger | 2026-11-30 |
+
+| `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` | auditoría-viva | estructura, cobertura declarada, gates, artefactos y bloqueos de ejecución del workflow CI | actualizar con logs y SHA real; no equiparar YAML completo con CI operativo | 2026-11-30 |
+| `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md` | seguridad-viva | threat model del playground, riesgo same-origin Worker/IndexedDB/CacheStorage y plan de aceptación | P0 abierto; requiere decisión supersedente ADR-10 y pruebas Chromium/Firefox/WebKit exact-SHA | 2026-11-30 |

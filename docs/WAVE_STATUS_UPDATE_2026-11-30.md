@@ -238,3 +238,12 @@ T03 IN_PROGRESS: auditoría del ledger autónomo, sin modificarlo ni crear IDs p
 T03 sigue IN_PROGRESS: inspección estática de 735 líneas del ledger; 203 filas con forma de ID, sin duplicados detectados por escaneo simple; cinco filas PRI 0 (31.1, 31.5, 31.8, 41.3, 42.1). El ledger no referencia textualmente ADR-101/D01–D15; el crosswalk estratégico sí existe en el documento de aprobación. No se ejecutó el parser canónico, por lo que no se declara check PASS.
 
 T04 IN_PROGRESS: se creó la matriz inicial D01–D15 en `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md`. Solo se registran referencias de ledger explícitas en el catálogo; las ausentes quedan sin inventar. Paths, contratos, consumidores y tests pendientes de reconciliación.
+
+
+## Addendum — T03/T04/T05 y sandbox P0 (2026-11-30)
+
+- T03 IN_PROGRESS: reproducción estática exacta de las comprobaciones del ledger: 172 tareas, 39 HUMAN-BLOCKED, 31 series, 10 invariantes; sin IDs duplicados, estados UNKNOWN, criterios ausentes o series vacías; tabla de fases coincide. No se ejecutó el script real; el PASS runtime queda pendiente. Cinco PRI 0: 31.1, 31.5, 31.8, 41.3, 42.1.
+- T04 IN_PROGRESS: matriz D01–D15 ampliada con candidatos de IDs por búsqueda textual, expresamente no aprobados hasta revisar cada fila y su código.
+- T05 PASS estático: workflow CI tiene cuatro jobs y guards PostgreSQL/docs/deps/backend/frontend/E2E/Android; su operatividad no está verificada.
+- T06 BLOCKED: run exact-SHA 46480126672 para 36037f6 sigue queued, cuatro jobs queued, sin steps/logs observables.
+- T17 IN_PROGRESS: threat model playground documentado. T18 BLOCKED P0: test de IDB/CacheStorage existe pero worker sigue same-origin; no se ha ejecutado. Issue #492 abierto y decisión supersedente ADR-10 requerida.

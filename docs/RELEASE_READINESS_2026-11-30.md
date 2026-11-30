@@ -519,3 +519,10 @@ El plan de ejecución se divide en 32 tandas pequeñas agrupadas en ocho macro-o
 ## Addendum — ejecución documental T01 / inventario T02 (2026-11-30)
 
 T01 completada con alcance explícito: se comprobaron enlaces Markdown locales de siete documentos del programa (0 rotos); los SHAs antiguos se mantienen como históricos. No se ejecutaron `scripts/check_docs.py` ni `scripts/ledger.py check` en runtime local. T02 está en progreso: inventario read-only de 5.511 entradas, 94 migraciones, 301 archivos backend/tests, 364 archivos frontend test/spec y workflow CI con cuatro jobs. El último run exact-HEAD debe consultarse en `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md`; queued no equivale a test fallido ni aprobado. Release sigue BLOCKED.
+
+
+## Addendum — CI y playground P0 (2026-11-30)
+
+La auditoría estática del workflow confirma cuatro jobs y una cobertura amplia declarada, pero el run exact-HEAD `46480126672` para `36037f6a3e941fa8ed4bb9e4f36ae98a98fc324e` permanece QUEUED con cuatro jobs queued y sin steps/logs observables. No hay PASS de suites.
+
+El playground sigue siendo NO-GO P0: Dedicated Worker same-origin, CSP de red no impide acceso a IndexedDB/CacheStorage y la sonda E2E que espera bloqueo aún no se ejecutó. Issue #492 sigue abierto; ADR-10 necesita decisión supersedente del dueño antes de cambiar arquitectura. Véanse `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` y `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md`.
