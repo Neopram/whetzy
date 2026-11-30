@@ -16,16 +16,16 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 279 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 280 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 28 |
-| referencia-viva | 113 |
+| referencia-viva | 114 |
 | histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **279** |
+| **Total** | **280** |
 
 ## Raíz del repo y otras carpetas
 
