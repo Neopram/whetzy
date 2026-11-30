@@ -110,3 +110,48 @@ El workflow [46466439476](https://github.com/Neopram/whetzy/actions/runs/4646643
 - Mantener la separación Whetzy / Whetzy Intelligence (WI).
 
 **Conclusión del corte:** la infraestructura de CI ha vuelto a ejecutar código; Android ya pasó y varios pasos de frontend/E2E tienen éxito parcial. Las doce oleadas quedan como arriba. El release integrado sigue **BLOCKED**, no porque nada funcione, sino porque aún faltan los gates que demuestran seguridad, comportamiento, migraciones, calidad de contenido y operación de extremo a extremo.
+
+
+## Addendum de aprobación estratégica y ampliación del alcance — ADR-101 (2026-11-30)
+
+El Owner aprobó como alcance estratégico de Whetzy los dominios D01–D15, WCE (7 motores y fases C0–C10), las expansiones de producto A–J y las nueve dimensiones NEW_PROPOSED de assurance. El registro completo de componentes, exclusiones y crosswalk está en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). Esto resuelve la aprobación del alcance, no la reconciliación técnica individual. Los estados de las doce oleadas no cambian a DONE por la aprobación.
+
+### Estado de aceptación W0–W11 después de integrar el nuevo alcance
+
+| Oleada | Estado | Expansión aprobada incorporada | Gate que sigue abierto |
+|---|---|---|---|
+| W0 — Reconciliación y verdad | PARTIAL | D15 Product Intelligence; D12 procesos/incidentes; inventario y trazabilidad de los dominios | Crosswalk dominio→serie→código→consumidor→test→ejecución y coherencia documental; ledger sigue siendo autoridad |
+| W1 — Integridad y confianza P0 | BLOCKED | D12, D13, D09 y partes de D05; antiabuso, idempotencia, prompt injection, privacidad y evidencia | CI backend, Ruff/mypy, pruebas adversarias, concurrencia, aislamiento y decisiones de datos |
+| W2 — Educación profunda | PARTIAL / BLOCKED | D01, D02, D06 y WCE; Cognitive Twin, Curriculum Intelligence, Skill Graph y Learning Science | Baseline integrity, muestras reales, validación científica, modo sombra y aprobación de promoción |
+| W3 — Sistema visual | BLOCKED | D14, D10 y D15; accesibilidad, localización, compatibilidad y UX feedback | Vitest completo, build, pruebas visuales, WCAG manual y matriz de navegadores/dispositivos |
+| W4 — Playground y proyectos | BLOCKED — P0 | D03, D04, D05 y D13; simulator, escenarios, proyectos, portfolio y trust | Aislamiento Worker/IndexedDB/CacheStorage, runtime verificable, E2E adversarial y compatibilidad real |
+| W5 — Atlas y gamificación | PARTIAL | D07, D01 y D13; territorios, expediciones, cooperación opcional y antiabuso | Validación de progreso/recompensas, moderación, prevención de colusión y pruebas runtime |
+| W6 — Tutor contextual | PARTIAL / BLOCKED | D09, D01, D06 y D14; modos de tutor, fuentes, gobierno y evaluación | Evaluación por disciplina/idioma, prompt injection, fallback, coste, privacidad y calidad pedagógica |
+| W7 — Negocio y administración | BLOCKED | D08, D11, D15 y D05; career, marketplace, unit economics y soporte | Sandbox/reconciliación de proveedores, outbox, concurrencia, payouts, moneda y fuentes financieras |
+| W8 — Legal, privacidad e IP | BLOCKED / NO-GO parcial | D05, D07, D08, D10 y D13; derechos, credenciales, estándares y proveedores | Revisión legal, licencias, retención, derechos de creadores y sign-off Track30 |
+| W9 — Arquitectura y operaciones | BLOCKED | D12, D09, D10 y D11; SLO, incidentes, procesos, costes y resiliencia | CI íntegra, restore/rollback drill, observabilidad, runbooks y proveedores |
+| W10 — Growth y soporte | DEFERRED / PARTIAL | D08, D11, D15 y D07; career, discovery, feedback, comunidad y métricas | Cohorte real, soporte operativo, causalidad, unit economics y privacidad |
+| W11 — Aceptación y release | BLOCKED | D01–D15 como criterios integrados de release | Todos los P0/P1, pruebas exact-SHA, contenido, seguridad, operaciones y Owner sign-off |
+
+### CI: evidencia dinámica inspeccionada después del corte anterior
+
+El run [46466439476](https://github.com/Neopram/whetzy/actions/runs/46466439476) (candidato anterior, SHA `f62b7b237fa923e20647ebf98fbbe463481c3a01`) ya tiene evidencia de ejecución real:
+
+- **Android: SUCCESS** — job completo.
+- **Frontend: FAILURE** — 2.307 tests passed y 1 failed de 2.308. El fallo exacto está en `frontend/src/test/proyectos.test.tsx`, caso «en Python, con el código de partida, no dice que el servidor ejecutó tests»: el texto de estado del paso aparece en la UI aunque el proyecto Python se ejecuta localmente y no genera evidencia server-side.
+- **Backend:** migración PostgreSQL fresh y rollback/re-upgrade terminaron SUCCESS; guards de documentación/ledger/licencias, Ruff y mypy terminaron FAILURE; pytest seguía en ejecución en el último muestreo.
+- **E2E:** instalación y migración+seed terminaron SUCCESS; Playwright E2E seguía en ejecución en el último muestreo.
+
+No se declara CI global verde. El SHA `0b499f0ae1a64c93cdaa1b59e60fb438644d7310` tiene un workflow nuevo [46473311628](https://github.com/Neopram/whetzy/actions/runs/46473311628) en QUEUED; aún no aporta resultados. Runs de SHAs anteriores no sustituyen el resultado del candidato actual.
+
+### Siguiente secuencia de cierre
+
+1. Obtener conclusión y logs completos de backend/E2E del run anterior; separar fallos reales de checks/documentación.
+2. Corregir el fallo del test de proyectos desde el contrato de UI, no debilitando la aserción.
+3. Corregir el guard documental, Ruff y mypy; volver a ejecutar en nuevo SHA.
+4. Confirmar pytest/slow tests y E2E Playwright; revisar reportes.
+5. Resolver P0 de aislamiento del Worker, pagos/outbox, retención, licencias y operación.
+6. Actualizar la matriz dominio→ledger solo tras inspección por código y no duplicar filas.
+7. Congelar un SHA candidato, exigir jobs verdes, restore/rollback y revisión independiente antes de considerar promoción.
+
+**Estado final de esta actualización:** alcance estratégico aprobado; implementación y release continúan bloqueados por evidencia y riesgos técnicos. No se toca master, producción, datos reales, precios ni proveedores.
