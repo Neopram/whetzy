@@ -16,16 +16,16 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 280 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 281 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 28 |
-| referencia-viva | 114 |
+| referencia-viva | 115 |
 | histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **280** |
+| **Total** | **281** |
 
 ## Raíz del repo y otras carpetas
 
@@ -384,3 +384,4 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/engineering/ADR_INVENTORY_AUDIT_2026-11-30.md` | histórico | auditoría fechada del inventario de ADRs; no sustituye DECISIONS.md | conservar como evidencia y trasladar gaps confirmados al ledger | 2026-11-30 |
 | `docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md` | histórico | auditoría fechada de trazabilidad ADR → código → tests → evidencia | conservar como corte histórico y repetir al cerrar la reconciliación | 2026-11-30 |
 | `docs/WAVE_STATUS_UPDATE_2026-11-30.md` | referencia-viva | reconciliación de las 12 oleadas de aceptación, conteo corregido de 27 capacidades y estado de CI por evidencia | actualizar solo con resultados exact-SHA; no sustituye el ledger autónomo ni el release gate | 2026-11-30 |
+| `docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md` | normativo-vivo | aprobación estratégica del alcance World-Class de Whetzy, D01–D15, WCE, expansiones de producto, assurance y crosswalk W0–W11; no aprueba ejecución automática | usar como inventario de alcance junto a ADR-101; reconciliar cada capacidad con ledger, código, privacidad y evidencia | 2026-11-30 |
