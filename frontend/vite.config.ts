@@ -394,13 +394,34 @@ function buildCommitSha(): string {
   return `${head.stdout.trim()}${dirty.stdout.trim() ? '-dirty' : ''}`;
 }
 
+function buildContentSnapshotMeta(): { tree: string; updatedAt: string } {
+  const treeResult = spawnSync('git', ['rev-parse', 'HEAD:content'], { encoding: 'utf-8' });
+  const dateResult = spawnSync('git', ['log', '-1', '--format=%cI', '--', 'content'], { encoding: 'utf-8' });
+  const statusResult = spawnSync('git', ['status', '--porcelain', '--', 'content'], { encoding: 'utf-8' });
+  if (treeResult.status !== 0 || !treeResult.stdout.trim()) {
+    return { tree: 'unknown', updatedAt: 'unknown' };
+  }
+
+  // A dirty checkout must not be presented as the exact committed data tree.
+  const dirty = statusResult.status === 0 && Boolean(statusResult.stdout.trim());
+  return {
+    tree: `${treeResult.stdout.trim()}${dirty ? '-dirty' : ''}`,
+    updatedAt: dateResult.status === 0 ? dateResult.stdout.trim() || 'unknown' : 'unknown',
+  };
+}
+
 function buildCommitMetaPlugin(): Plugin {
   const sha = buildCommitSha();
+  const content = buildContentSnapshotMeta();
   return {
     name: 'build-commit-meta',
     apply: 'build',
     transformIndexHtml() {
-      return [{ tag: 'meta', attrs: { name: 'whetzy-build', content: sha }, injectTo: 'head' }];
+      return [
+        { tag: 'meta', attrs: { name: 'whetzy-build', content: sha }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'whetzy-content-tree', content: content.tree }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'whetzy-content-updated-at', content: content.updatedAt }, injectTo: 'head' },
+      ];
     },
   };
 }

@@ -1078,3 +1078,10 @@ Las frases originales de las secciones 14.3, 14.6 y 20 se conservan como registr
 - El control Push ya no parte de `true`; carga la preferencia desde el servidor antes de habilitar la interacción y maneja el fallo de baja sin mentir al usuario.
 - Stripe se conserva como código heredado, pero la ruta está desactivada por defecto. El estado productivo no fue inspeccionado.
 - Los flujos de Duel, Certificate y Mastery incorporaron persistencia confirmada/retry e indisponibilidad separada de 404; siguen sin pruebas ejecutadas en el SHA de release.
+
+
+## Addendum de trazabilidad de Evidence — 2026-11-30
+
+- El build ya publica tres metadatos separados en `<head>`: `whetzy-build` (commit de código), `whetzy-content-tree` (Git tree SHA de `content/`) y `whetzy-content-updated-at` (fecha ISO del último commit que tocó el árbol de contenido). Un checkout con cambios en `content/` marca el tree SHA con `-dirty`; si no hay metadatos Git, la UI muestra "no disponible" en vez de inventar una fecha.
+- `/evidence` presenta esos campos por separado y aclara que la página explica el método/límites, pero no publica un contador de catálogo. El hash del árbol identifica los archivos incluidos; no demuestra su exactitud, licencia compatible ni calidad pedagógica.
+- El método sigue sin ser una auditoría de datos: Track30 permanece NO_GO y la validación del contenido requiere las revisiones independientes ya descritas. Tests de metadatos escritos, no ejecutados.

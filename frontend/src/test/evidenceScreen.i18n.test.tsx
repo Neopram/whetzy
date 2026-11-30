@@ -52,6 +52,32 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(document.body.textContent).not.toMatch(/\d+ rutas|\d+ cursos/);
   });
 
+  it('identifica por separado el commit de código y el árbol de contenido', async () => {
+    const metas = [
+      ['whetzy-build', 'a'.repeat(40)],
+      ['whetzy-content-tree', 'b'.repeat(40)],
+      ['whetzy-content-updated-at', '2026-11-29T23:11:55+00:00'],
+    ];
+    const nodes = metas.map(([name, content]) => {
+      const node = document.createElement('meta');
+      node.name = name;
+      node.content = content;
+      document.head.appendChild(node);
+      return node;
+    });
+
+    render(<EvidenceScreen />);
+
+    const build = await screen.findByTestId('evidence-build-meta');
+    expect(build).toHaveTextContent('Commit del código');
+    expect(build).toHaveTextContent('a'.repeat(40));
+    expect(build).toHaveTextContent('Árbol de contenido (Git)');
+    expect(build).toHaveTextContent('b'.repeat(40));
+    expect(build).toHaveTextContent('29T23:11:55');
+
+    nodes.forEach((node) => node.remove());
+  });
+
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {
     const { container } = render(<EvidenceScreen />);
     expect(container.textContent).not.toMatch(/BKT|FSRS|Elo|Bandit|DKT|IRT|AUC|ECE|0[.,]7983|0[.,]95/);
