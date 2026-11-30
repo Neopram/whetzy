@@ -66,8 +66,10 @@ describe('DuelScreen v2', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'a' })); });
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos confirmar que la respuesta se guardara');
     expect(screen.queryByRole('button', { name: 'Siguiente' })).not.toBeInTheDocument();
-    const [firstOption] = screen.getAllByTestId('duel-option');
-    expect(firstOption).toBeDisabled();
+    const [firstOption, otherOption] = screen.getAllByTestId('duel-option');
+    expect(firstOption.className).toMatch(/optionSelected/);
+    expect(firstOption).not.toBeDisabled();
+    expect(otherOption).toBeDisabled();
 
     // The failed request keeps the same choice selected and enables only that option again.
     await act(async () => { fireEvent.click(firstOption); });
