@@ -280,7 +280,7 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     const pending = quiz.start('study', undefined, undefined, {}, { signal: controller.signal });
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
-    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 
   it('does not expire a session when the refresh endpoint times out', async () => {
