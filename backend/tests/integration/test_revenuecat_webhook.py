@@ -524,3 +524,43 @@ async def test_revenuecat_purchase_applies_when_the_other_rail_has_lapsed(client
 
     await db_session.refresh(user)
     assert (user.subscription_provider, user.is_premium) == ("revenuecat", True)
+
+
+async def test_initial_purchase_without_expiry_is_recorded_for_manual_review(
+    client, user, db_session, monkeypatch
+):
+    """Recurring entitlements must not inherit the resolver's unbounded None expiry."""
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH
+    )
+    monkeypatch.setattr(
+        "app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS
+    )
+    payload = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        # Intentionally missing expiration_at_ms.
+    )
+    event_id = json.loads(payload)["event"]["id"]
+
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
