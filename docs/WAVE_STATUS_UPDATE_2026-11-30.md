@@ -274,3 +274,11 @@ HEAD `5bdbb27520bea827cffe2076cc011d1c50f470c0`; run exact-SHA `46482381309` QUE
 ## Addendum — Track30 y corrección de modo de scripts (2026-11-30)
 
 Track30 content gate permanece `NO_GO`: 32 lecciones/420 preguntas; 11 lecciones reescritas, 100 citas reemplazadas, 8 preguntas corregidas; segunda revisión independiente pendiente y aprobaciones null. Es un blocker de release, no debe confundirse con la tanda de ejecución T30. T12: ambos scripts de restore quedaron con modo 100755 tras corregir una regresión accidental de permisos; test escrito/no ejecutado. Run exact-SHA `46482904417` para HEAD `6a2f6e42f28c69245c41dfe7a9e95c6c18479538` sigue queued en cuatro jobs.
+
+
+## Addendum — Track30 gate / playground / runner (2026-11-30)
+
+- Track30: remediación de contenido incorporada; nuevo script offline `scripts/check_track30_release_gate.py` agregado a CI backend; ejecución pendiente.
+- Gate de contenido sigue NO_GO; revisión independiente requerida y aprobación null.
+- Playground: arquitectura de origen opaco implementada y E2E adversarial ampliado; test no ejecutado, issue #492 OPEN.
+- Run exact-SHA `46490265214` del HEAD `f2e60c8180844aad3130ff791e2975f7e22be9e9`: los cuatro jobs siguen QUEUED sin runner/steps visibles.

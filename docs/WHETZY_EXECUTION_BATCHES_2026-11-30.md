@@ -191,3 +191,14 @@ Cada entrada futura debe usar este formato:
 - **Track30 (gate de contenido, no confundir con tanda T30):** `content/release_gates.json` confirma `status=NO_GO`, 32 lecciones/420 preguntas, 11 lecciones reescritas, 100 citas sustituidas, 8 preguntas corregidas; segunda revisión independiente y sign-offs siguen pendientes, `approved_at/by=null`. No se altera el gate. Debe añadirse como blocker explícito de release y completarse antes de promoción.
 - **T13/T14:** RUNBOOK declara 94 revisiones y expected head `20261130_admin_failure_audit`; existe test estático `backend/tests/test_alembic_revision_graph.py` para un solo head, padres presentes, unicidad, aciclicidad y ScriptDirectory. No ejecutado; PostgreSQL fresh/downgrade/re-upgrade sigue sin evidencia.
 - **Checkpoint externo de continuidad:** `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md` es un snapshot histórico del SHA `df05bb16...`; conservarlo, pero no tratarlo como estado actual. Esta sesión releyó el live HEAD antes de continuar.
+
+
+### Sesión 2026-11-30 — Track30 gate y corte de CI
+- **SHA de entrada:** `f2e60c8180844aad3130ff791e2975f7e22be9e9`; PR #489 OPEN/DRAFT/unmerged.
+- **Track30 questions:** cinco módulos 3001–3005 actualizados; las 300 preguntas de esos módulos tienen citas temáticas específicas. Se corrigieron conceptos de Scrum 2020, Nexus, SAFe, Kanban, Kano/RICE, velocidad/throughput y deuda técnica; se retiraron afirmaciones no respaldadas sobre refinement y potencialmente entregable.
+- **Lecciones:** nueve lecciones únicas corregidas/afinadas: 300201–204, 300402, 300403, 300501, 300502 y 300504.
+- **Track30 guard:** añadido `scripts/check_track30_release_gate.py` y step offline al job backend. Comprueba 8 módulos y sus recuentos, 32 lecciones/32 skills, estructura ES/EN, cuatro opciones, clave correcta, duplicados ID/stem y URL HTTPS específica. **No se ha ejecutado.**
+- **Release gate:** `content/release_gates.json` continúa NO_GO, remediation `IMPLEMENTED_PENDING_VALIDATION`, revisión independiente pendiente y aprobaciones null.
+- **Playground:** arquitectura opaca implementada en la rama con iframe sandbox, Blob Worker, MessagePort y watchdog interno; la E2E cubre origen opaco/storage/red/imports/nested workers/timeout/recovery. **No se ha ejecutado.** Issue #492 permanece abierta.
+- **CI exact-SHA:** run `46490265214` para el HEAD `f2e60c8180844aad3130ff791e2975f7e22be9e9`: backend/frontend/e2e/android QUEUED, sin steps/logs ni runner observable. No PASS ni FAIL de suites.
+- **Próximo:** corregir si el gate detecta problemas; obtener runner real y ejecutar E2E Chromium; preparar cobertura Firefox/WebKit; completar revisión independiente de 32/420 antes de cambiar NO_GO.

@@ -543,3 +543,12 @@ Se corrigió `scripts/db_restore.sh` para no ocultar el exit code de `pg_restore
 Se verificó `content/release_gates.json`: Track30 está en `NO_GO`; 32 lecciones y 420 preguntas dentro del alcance, 11 lecciones reescritas, 100 citas sustituidas, 8 preguntas corregidas. Falta segunda revisión independiente de originalidad/similitud, factualidad/ambigüedad y pedagogía ES/EN; sign-offs y aprobación siguen null. No cambiar el gate sin evidencia independiente. El estado se documenta también en `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md` (snapshot histórico, no SHA actual).
 
 El run exact-SHA `46482904417` para `6a2f6e42f28c69245c41dfe7a9e95c6c18479538` está QUEUED; los cuatro jobs no muestran steps. Restore script fix y test existen pero no se ejecutaron. Release continúa BLOCKED.
+
+
+## Addendum — Track30 remediation and playground design (2026-11-30)
+
+Se incorporó un guard offline para Track30 al workflow backend. El inventario estructural de 420 preguntas / 32 skills y 32 lecciones se ha revisado estáticamente; cinco módulos de preguntas (300 preguntas) recibieron correcciones de contenido y citas, y nueve lecciones únicas fueron corregidas/afinadas. El script no se ha ejecutado. Track30 permanece NO_GO y requiere revisión independiente de originalidad, factualidad/ambigüedades y pedagogía ES/EN.
+
+El playground ahora utiliza un iframe sandbox sin `allow-same-origin` como creador de un Blob Worker; el host usa MessagePort y watchdog. La E2E ya incluye pruebas de almacenamiento, origen, red y terminación, pero no se ha ejecutado. Issue #492 sigue abierta. No se autoriza release en función de la implementación sola.
+
+Run exact-SHA `46490265214` para `f2e60c8180844aad3130ff791e2975f7e22be9e9`: backend/frontend/e2e/android siguen QUEUED sin steps. Release BLOCKED.
