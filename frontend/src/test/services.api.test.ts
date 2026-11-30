@@ -227,12 +227,12 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
 
     const { quiz, isRequestTimeout } = await import('../services/api');
     const pending = quiz.start('study');
-    await vi.advanceTimersByTimeAsync(30_000);
-
-    const timeoutError = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the request to time out'); },
       (error: unknown) => error,
     );
+    await vi.advanceTimersByTimeAsync(30_000);
+    const timeoutError = await capturedResult;
     expect(isRequestTimeout(timeoutError)).toBe(true);
     expect(timeoutError).toMatchObject({
       status: 408,
@@ -257,12 +257,12 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
 
     const { quiz, isRequestTimeout } = await import('../services/api');
     const pending = quiz.start('study');
-    await vi.advanceTimersByTimeAsync(30_000);
-
-    const timeoutError = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the response body to time out'); },
       (error: unknown) => error,
     );
+    await vi.advanceTimersByTimeAsync(30_000);
+    const timeoutError = await capturedResult;
     expect(isRequestTimeout(timeoutError)).toBe(true);
     expect(signal?.aborted).toBe(true);
     expect(mockFetch).toHaveBeenCalledTimes(1);
@@ -306,9 +306,9 @@ describe('api service — bounded request timeouts and ambiguous outcomes', () =
     const { auth, setOnSessionExpired } = await import('../services/api');
     setOnSessionExpired(onExpired);
     const pending = auth.me();
+    const rejection = expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
     await vi.advanceTimersByTimeAsync(30_000);
-
-    await expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
+    await rejection;
     expect(calls).toBe(2);
     expect(onExpired).not.toHaveBeenCalled();
   });
@@ -340,12 +340,12 @@ describe('fetchJsonWithTimeout body deadline', () => {
 
     const { fetchJsonWithTimeout, isRequestTimeout } = await import('../services/api');
     const pending = fetchJsonWithTimeout('/experiments/flags', {}, 8_000);
-    await vi.advanceTimersByTimeAsync(8_000);
-
-    const timeoutError = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the response body to time out'); },
       (error: unknown) => error,
     );
+    await vi.advanceTimersByTimeAsync(8_000);
+    const timeoutError = await capturedResult;
     expect(isRequestTimeout(timeoutError)).toBe(true);
     expect(timeoutError).toMatchObject({
       status: 408,
@@ -383,11 +383,12 @@ describe('API timeout propagation for non-success and refresh bodies', () => {
 
     const { quiz, isRequestTimeout } = await import('../services/api');
     const pending = quiz.start('study');
-    await vi.advanceTimersByTimeAsync(30_000);
-    const error = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the error body to time out'); },
       (reason: unknown) => reason,
     );
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await capturedResult;
 
     expect(isRequestTimeout(error)).toBe(true);
     expect(signal?.aborted).toBe(true);
@@ -423,9 +424,9 @@ describe('API timeout propagation for non-success and refresh bodies', () => {
     const { auth, setOnSessionExpired } = await import('../services/api');
     setOnSessionExpired(onExpired);
     const pending = auth.me();
+    const rejection = expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
     await vi.advanceTimersByTimeAsync(30_000);
-
-    await expect(pending).rejects.toMatchObject({ name: 'ApiError', message: 'Network error', status: null });
+    await rejection;
     expect(refreshSignal?.aborted).toBe(true);
     expect(calls).toBe(2);
     expect(onExpired).not.toHaveBeenCalled();
@@ -457,11 +458,12 @@ describe('request deadline race and caller cancellation', () => {
 
     const { quiz, isRequestTimeout } = await import('../services/api');
     const pending = quiz.start('study');
-    await vi.advanceTimersByTimeAsync(30_000);
-    const error = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the request deadline to settle'); },
       (reason: unknown) => reason,
     );
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await capturedResult;
 
     expect(isRequestTimeout(error)).toBe(true);
     expect(signal?.aborted).toBe(true);
@@ -537,11 +539,12 @@ describe('pre-cancelled and unresponsive body requests', () => {
 
     const { fetchJsonWithTimeout, isRequestTimeout } = await import('../services/api');
     const pending = fetchJsonWithTimeout('/slow-body', {}, 8_000);
-    await vi.advanceTimersByTimeAsync(8_000);
-    const error = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the body deadline to settle'); },
       (reason: unknown) => reason,
     );
+    await vi.advanceTimersByTimeAsync(8_000);
+    const error = await capturedResult;
 
     expect(isRequestTimeout(error)).toBe(true);
     expect(signal?.aborted).toBe(true);
@@ -576,11 +579,12 @@ describe('login error body timeout propagation', () => {
 
     const { auth, isRequestTimeout } = await import('../services/api');
     const pending = auth.login('user@example.com', 'password');
-    await vi.advanceTimersByTimeAsync(30_000);
-    const error = await pending.then(
+    const capturedResult = pending.then(
       () => { throw new Error('Expected the login error body to time out'); },
       (reason: unknown) => reason,
     );
+    await vi.advanceTimersByTimeAsync(30_000);
+    const error = await capturedResult;
 
     expect(isRequestTimeout(error)).toBe(true);
     expect(error).toMatchObject({
