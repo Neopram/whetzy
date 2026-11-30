@@ -375,6 +375,19 @@ async def revenuecat_webhook(
         # entitlement now owned by a different original transaction. Only an
         # explicit new purchase/product change may establish a new entity.
         status_label = "ignored_old_entity"
+    elif (
+        event_type in revenuecat_service._ACTIVATING_EVENTS
+        and revenuecat_service.subscription_expiration(event) is None
+    ):
+        # Current Whetzy mobile plans are recurring. Missing/invalid/past
+        # expiry must not become an unbounded entitlement through the
+        # grandfathered None-expiry compatibility path.
+        logger.error(
+            "revenuecat_subscription_missing_valid_expiry requires manual review: user=%s event=%s",
+            user.id,
+            raw_event_id,
+        )
+        status_label = "manual_review"
     elif revenuecat_service.other_rail_is_live(user):
         # Do not let a mobile rail overwrite a still-live web subscription.
         # It may nevertheless represent an external purchase/billing obligation.
