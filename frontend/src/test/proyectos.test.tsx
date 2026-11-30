@@ -130,7 +130,7 @@ describe('Proyectos con progreso en el servidor', () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Probar' }));
     expect(await screen.findByText(/Como el servidor todavía no puede verificar esos resultados/)).toBeTruthy();
-    expect(screen.queryByText(/El servidor ha ejecutado los tests/)).toBeNull();
+    expect(document.body.textContent).not.toContain('El servidor ha ejecutado los tests');
   });
 
   it('completado sin verificar avisa de que no cuenta como evidencia', async () => {
