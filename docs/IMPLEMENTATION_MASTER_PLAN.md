@@ -254,3 +254,12 @@ ADR-101 aprueba como dirección estratégica de Whetzy los quince dominios D01�
 **Ejecución:** no crear series paralelas. Reconciliar cada capacidad contra las series y contratos existentes, empezando por P0 de integridad, privacidad, seguridad, CI, contenido y operación; después WCE en modo offline/sombra; luego simuladores, tutor y evidencia; finalmente comunidad, carrera, BI, interoperabilidad y growth. Los IDs y estados del ledger no cambian por esta aprobación. Cualquier nueva fila requiere demostrar que no existe una equivalente y pasar por el mecanismo canónico.
 
 La aprobación no autoriza nuevas dependencias, proveedores, bases de datos, migraciones, cambios comerciales, ejecución remota de código, datos nuevos de alumnos, producción, merge o deploy. Mantener Free/Pro Max, PostgreSQL, runtime browser-side y las restricciones de producto existentes hasta ADR específica.
+
+
+## Programa de desbloqueo y ejecución acelerada — 2026-11-30
+
+Se adopta `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md` como secuencia operativa recomendada para convertir el alcance ADR-101 en trabajo verificable. La decisión central es recuperar primero CI exact-SHA y remediar en paralelo el aislamiento P0 del playground; en paralelo pueden correr auditorías read-only independientes por dominios. La escritura e integración permanecen serializadas por un integrador para evitar conflictos y duplicaciones.
+
+La matriz de evidencia debe enlazar ADR/ID → código → modelo/API/migración → consumidor → prueba → ejecución → SHA → resultado → gap → fila de ledger. No crear series paralelas: reutilizar las filas existentes y solicitar nuevas solo cuando la auditoría demuestre que no hay equivalente. Las pruebas focales aceleran la iteración; la aceptación de release sigue exigiendo la matriz completa según riesgo.
+
+Corte observado: PR #489 HEAD `927061ee9188386f95dcc417d3512b5605270c51`; run exact-SHA `46477449588` QUEUED sin steps/conclusión al consultar. No se trasladan resultados de SHAs anteriores. Estados W0–W11 y release se detallan en `docs/WAVE_STATUS_UPDATE_2026-11-30.md` y `docs/RELEASE_READINESS_2026-11-30.md`. El ledger permanece como única autoridad para tareas numeradas. No se autoriza merge, deploy, producción ni cambios comerciales.
