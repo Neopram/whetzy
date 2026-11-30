@@ -537,7 +537,7 @@ async def test_answer_already_answered_is_conflict(
     auth_headers: dict,
     duel_seed: dict,
 ) -> None:
-    """Answering the same question twice → 409 Conflict."""
+    """A different choice for an already answered question → 409 Conflict."""
     challenge = await client.post(
         f"{BASE}/challenge",
         json={"opponent_username": duel_seed["opponent"].username, "skill_id": _SKILL_ID},
