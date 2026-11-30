@@ -323,3 +323,21 @@ Added `backend/tests/unit/test_job_leases_pg.py`, gated by `WHETZY_PG_TEST_URL`,
 ### Current disposition
 
 Recent code changes and regression files are present, but none has an executed exact-SHA result. The newest workflow still fails before any step. PostgreSQL migration lifecycle, financial concurrency, job-lease concurrency, worker isolation, Track30 review, provider sandbox, backup/restore and Owner acceptance remain blocked or pending. **NOT RELEASE-READY.** No production queue, live rail, payout, migration, deployment or merge was performed.
+
+## Exact-head continuation — rate-limit IP and telemetry audit
+
+- Code candidate audited: `27dff5d685fd499d9cdd4328e5a8b00feee74abc`.
+- PR #489 remains OPEN / DRAFT / unmerged; at the code cut: 1,534 commits, 440 changed files, +41,173 / −3,277; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- Workflow run [46411735857](https://github.com/Neopram/whetzy/actions/runs/46411735857) on that exact code cut: backend/frontend/E2E/Android all `failure`; all four jobs have `steps=null` and `logs_url=null`. No checkout, build or test execution is evidenced.
+
+### Rate-limit identity hardening
+
+The rate-limit identity resolver now uses validated Railway `X-Real-IP`, not the previous X-Forwarded-For hop-count calculation. Malformed or absent values fall back to the immediate socket peer. Unit/integration tests were updated to model Railway's public ingress contract and cover spoofed XFF, malformed X-Real-IP and the disabled-proxy mode. `TRUSTED_PROXY_HOPS` remains only as legacy environment compatibility and is no longer used by the resolver. The operational note in `docs/RUNBOOK.md` has been updated.
+
+Railway notes that private-network traffic bypasses its public edge and may set arbitrary headers. The code cannot infer that the sender is the public edge solely from `X-Real-IP`; the private-caller trust boundary is tracked in [#498](https://github.com/Neopram/whetzy/issues/498).
+
+### Rate-limit telemetry privacy
+
+The in-memory rate-limit statistics still retain raw IPs until process restart and expose the top 20 to admins through `/admin/security/rate-limit-hits`. This is not durable DB/log storage, but lacks explicit TTL/cardinality bounds and pseudonymization. Tracked as [#499](https://github.com/Neopram/whetzy/issues/499).
+
+The exact code and regression evidence are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) §10. All relevant tests are written but **not executed**. Release disposition remains **NOT RELEASE-READY**.
