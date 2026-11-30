@@ -255,3 +255,16 @@ The canonical ledger's invariant currently names `20261130_job_claim_token` as i
 - PR remains draft and unmerged. No production changes, merge, deployment, payment activation or production migration were performed.
 
 **No global completion percentage is issued.** The next valid action for CI and database validation requires an authorized runner or an explicitly approved isolated environment; the connector used for this remote audit cannot execute the repository's test suite.
+
+
+
+## Documentation commit checkpoint — 2026-11-30
+
+The evidence addendum above records the candidate that was audited before this report update. This commit itself advances the PR head:
+
+- New HEAD: `b87e6339b24e8a633a52ae480b15da594b588c19`
+- PR #489: OPEN / DRAFT / unmerged; 1,493 commits; 432 changed files; +39,996 / −3,218.
+- The report file was re-fetched at this commit and its appended evidence section was verified.
+- The workflow-run lookup for this new documentation-only HEAD returned no associated PR-triggered run at query time. Therefore the latest observed executable CI evidence remains run `46396966743` on parent HEAD `0d7a87ad168de0abd9ab11fe729b093e0afebab9`, with all four jobs lacking steps/logs.
+
+This commit changes documentation only; it does not remediate the worker isolation issue, run tests, validate migrations, or change release disposition.
