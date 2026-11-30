@@ -20,8 +20,8 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 
 | Clase | Ficheros |
 |---|---|
-| normativo-vivo | 28 |
-| referencia-viva | 115 |
+| normativo-vivo | 29 |
+| referencia-viva | 114 |
 | histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
