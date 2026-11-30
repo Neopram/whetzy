@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     track_filter = args.track.lower() if args.track else None
-    if track_filter and not re.fullmatch(r"track\d+", track_filter):
+    if track_filter and not re.fullmatch(r"track\d{2}", track_filter):
         parser.error("track must be an exact id such as track08")
 
     errors: list[str] = []
