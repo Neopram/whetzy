@@ -484,3 +484,15 @@ El test de proyectos Python se ajustó para configurar ambos mocks de listado y 
 La auditoría documental incorporó ADR-101, el inventario de expansión completo, el crosswalk D01–D15/W-IDs y las nuevas aprobaciones de roadmap. El inventario estructural cuenta 281 rutas únicas y sus categorías suman 281; falta que `scripts/check_docs.py` lo confirme en CI.
 
 **Release decision:** BLOCKED. No merge, deploy, cambios en master/producción ni activación comercial. La aprobación estratégica de roadmap no modifica los gates técnicos.
+
+
+## Exact-HEAD release checkpoint — 2026-11-30 (after ADR-101)
+
+- PR #489 candidate observed before this documentation checkpoint: `0d91dccad35652bf7954f2c233fce8b5597b3e94`, branch `feat/whetzy-clean-transform-2026-11-28`, base `master` at `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. PR OPEN / DRAFT / unmerged; 1,619 commits, 447 changed files, +42,635 / −3,294 at observation time.
+- Exact-SHA workflow [46476192230](https://github.com/Neopram/whetzy/actions/runs/46476192230) was QUEUED. The four jobs (backend, frontend, E2E, Android) were also QUEUED with no steps. Therefore there is no new pass/failure evidence for this SHA.
+- ADR-101 has approved the strategic scope only: D01–D15, WCE, product expansions A–J and nine NEW_PROPOSED assurance dimensions, integrated into W0–W11. The detailed approval and restrictions are in `docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md`.
+- Release remains **BLOCKED / NOT RELEASE-READY**. Earlier successful individual steps or jobs on older SHAs are historical evidence only and cannot be carried forward to this candidate.
+- Outstanding gates remain: complete exact-SHA CI; backend quality and test suites; frontend full tests/build; Playwright E2E; PostgreSQL migration lifecycle and concurrency; approved Worker sandbox isolation; provider sandbox and billing event reconciliation; Track30 independent content/licence review; privacy/retention decisions; backup/restore and rollback drills; staging smoke; security/accessibility/performance review; Owner release sign-off.
+- No merge, deployment, production migration, production payment/payout activation, pricing or entitlement changes, new provider activation, or production-data operation was performed or authorized by this checkpoint.
+
+This is a documentation-only checkpoint. The next code change creates a new SHA and requires its own workflow evidence.
