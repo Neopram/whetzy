@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     # Keeps /docs and /redoc hidden in production (ASVS V14.4).
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
-    # When True, trust the leftmost IP in X-Forwarded-For for rate limiting.
+    # When True, trust the rightmost proxy-appended client IP in X-Forwarded-For.
     # Only enable behind a known reverse proxy (ASVS V11.2).
     # Detras de un proxy (Railway, Cloudflare) esto tiene que estar en true o
     # `request.client.host` es la IP del proxy — la misma para todo el mundo — y
