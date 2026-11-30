@@ -134,6 +134,22 @@ def other_rail_is_live(user: User) -> bool:
     return True
 
 
+def subscription_expiration(event: dict[str, Any]) -> datetime | None:
+    """Return a valid future expiry for a recurring Whetzy subscription event.
+
+    The entitlement resolver intentionally treats ``None`` as unbounded for
+    grandfathered/manual accounts. A provider event for one of our recurring
+    Pro/Pro Max plans must therefore supply a valid future expiration.
+    """
+    raw = event.get("expiration_at_ms")
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return None
+    try:
+        expires = datetime.fromtimestamp(raw / 1000, tz=UTC)
+    except (OverflowError, OSError, ValueError):
+        return None
+    return expires if expires > datetime.now(UTC) else None
+
 def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
     """Update *user* subscription state from a RevenueCat webhook event (in-place).
 
@@ -152,13 +168,19 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
         tier = next((tier_map[e] for e in entitlement_ids if e in tier_map), None)
         if tier is None:
             return False  # entitlement we don't sell/recognize — leave the user alone
+        expires = subscription_expiration(event)
+        if expires is None:
+            logger.error(
+                "revenuecat_subscription_missing_valid_expiry user=%s event=%s",
+                user.id,
+                event.get("id"),
+            )
+            return False
         user.subscription_tier = tier
         user.subscription_status = "active"
         user.subscription_provider = "revenuecat"
         user.is_premium = True
-        expiration_ms = event.get("expiration_at_ms")
-        if expiration_ms:
-            user.subscription_expires_at = datetime.fromtimestamp(int(expiration_ms) / 1000, tz=UTC)
+        user.subscription_expires_at = expires
 
     elif event_type in _CANCELLING_EVENTS:
         user.subscription_status = "canceled"
