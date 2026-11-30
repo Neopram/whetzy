@@ -1707,3 +1707,12 @@ PR #489 continúa OPEN / DRAFT / unmerged; 1.484 commits ahead, 0 behind. Esta a
 | 11 — Aceptación/release | BLOCKED | Suites reales, E2E, a11y/performance/security, migraciones/restore, legal/editorial y Owner sign-off |
 
 Run exacto del SHA: [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315); cuatro jobs sin runner/steps. La falta de runner es bloqueo externo y no autoriza a debilitar gates.
+
+
+## Ratificación del plan integral — ADR-101 (2026-11-30)
+
+El alcance de transformación de este plan queda aprobado estratégicamente para Whetzy, sujeto a reconciliación por capacidad. Se incorporan los dominios D01–D15, WCE, las expansiones de producto A–J, las nueve dimensiones NEW_PROPOSED y el mapa de doce oleadas documentados en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md).
+
+La aprobación resuelve el gate de aprobación del alcance, no los gates de implementación o release. La ejecución sigue siendo incremental y no destructiva: inventariar primero, reutilizar contratos existentes, no duplicar motores/servicios/series, conservar Free/Pro Max, mantener PostgreSQL y el runtime browser-side acordado, y no introducir tecnologías candidatas sin ADR. Ningún dominio cambia a IMPLEMENTED/TESTED/VERIFIED/OPERATIONAL por esta ratificación.
+
+La priorización ejecutiva queda: P0 integridad, privacidad, seguridad, CI, licencias y recuperación; P1 WCE y evidencia educativa en modo offline/sombra; P2 simuladores, escenarios, proyectos, tutor y experiencia; P3 comunidad, career, unit economics, interoperabilidad y growth. W0–W11 siguen siendo las doce oleadas canónicas.
