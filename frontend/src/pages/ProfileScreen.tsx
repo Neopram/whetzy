@@ -507,7 +507,7 @@ export function ProfileScreen() {
               >
                 <span className={styles.track}><span className={styles.toggleThumb} /></span>
               </button>
-              {streakPushLoading && <p className={styles.settingHint}>{t('profile.pushPrefsLoading')}</p>}
+              {streakPushLoading && <Loading label={t('profile.pushPrefsLoading')} shape="line" />}
               {streakPushError && <p className={styles.settingHint} role="alert">{t('profile.pushPrefsError')}</p>}
             </div>
           )}
