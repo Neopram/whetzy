@@ -421,3 +421,33 @@ This checkpoint records evidence and source review only. It does not imply any t
 - Candidate HEAD at time of writing: `fc38550c36c2e78264d008008723e1b3ec53d319`; PR #489 remains OPEN / DRAFT / unmerged.
 
 **Disposition: P0 OPEN; no security boundary claimed; NOT RELEASE-READY.**
+
+
+## Evidence correction — CI runner recovered on candidate f62b7b2 (2026-11-30)
+
+This addendum supersedes earlier statements in this file that CI was still blocked before runner assignment. Those statements remain valid for their historical runs, but they are no longer the current CI state.
+
+Exact candidate: `f62b7b237fa923e20647ebf98fbbe463481c3a01`  
+Workflow: [run 46466439476](https://github.com/Neopram/whetzy/actions/runs/46466439476), run #3475.
+
+At the time of this addendum, jobs were still in progress. The observed step results were:
+
+| Job | Observed result |
+|---|---|
+| Android | **SUCCESS** — build assets, Capacitor sync, debug APK assembly and artifact upload completed. |
+| Frontend | `npm audit`, TypeScript and Oxlint passed; Vitest was still running. Build and later gates had not completed. |
+| E2E | PostgreSQL setup, backend dependency installation, migration + content seed, Playwright dependency installation and browser installation completed; Playwright E2E was still running. |
+| Backend | PostgreSQL fresh migration and downgrade/re-upgrade both **SUCCESS**. Dependency audit, question-bank structure and skill-catalog coverage **SUCCESS**. Documentation/ledger/source-license guards **FAILURE**; Ruff **FAILURE**; mypy **FAILURE**; pytest was still running. |
+
+The backend failures are real executed step failures, not runner-allocation failures. Their exact causes must be taken from the completed job logs before changing code. No conclusion is made yet about the final backend job, frontend job, E2E job or global workflow result.
+
+### Corrected release interpretation
+
+- Runner assignment is no longer the immediate blocker for this candidate.
+- PostgreSQL fresh upgrade + downgrade + re-upgrade has now executed successfully in the disposable CI service. This does not establish deployed production database state.
+- Android CI has passed its debug-build job. It is not an iOS result or release-signing approval.
+- The backend quality gates are currently red; the candidate is not CI-green.
+- The latest wave-level disposition is maintained in [WAVE_STATUS_UPDATE_2026-11-30.md](WAVE_STATUS_UPDATE_2026-11-30.md). That document is the current 12-wave release grouping; the autonomous ledger remains authoritative for numbered series.
+- Earlier run records with `runner_id=0` / no steps are preserved as historical evidence and must not be rewritten as though they ran.
+
+**Disposition at this observation point: NOT RELEASE-READY.** No merge, production migration, production payment activation, payout execution or production deployment is authorized or implied.
