@@ -156,16 +156,43 @@ async def test_sin_compra_402(client, db_session, cert_seed, paywall) -> None:
     assert access["can_start"] is False and access["paywall_enabled"] is True
 
 
-async def test_ninguna_suscripcion_incluye_la_certificacion(
+async def test_pro_max_incluye_certificaciones_pero_pro_y_plan_vencido_no(
     client, db_session, cert_seed, paywall
 ) -> None:
+    """ADR-98: Pro Max includes Whetzy certification; Pro does not."""
     pro_max = await _user(
         db_session,
         is_premium=True,
         subscription_status="active",
         subscription_tier="pro",
     )
-    assert (await _start(client, _h(pro_max), cert_seed["track_id"])).status_code == 402
+    access = (
+        await client.get(
+            f"{BASE}/certification/{cert_seed['track_id']}/access",
+            headers=_h(pro_max),
+        )
+    ).json()
+    assert access["can_start"] is True
+    assert (await _start(client, _h(pro_max), cert_seed["track_id"])).status_code == 201
+
+    pro = await _user(
+        db_session,
+        is_premium=True,
+        subscription_status="active",
+        subscription_tier="plus",
+    )
+    assert (await _start(client, _h(pro), cert_seed["track_id"])).status_code == 402
+
+    expired_pro_max = await _user(
+        db_session,
+        is_premium=True,
+        subscription_status="active",
+        subscription_tier="pro",
+        subscription_expires_at=datetime.now(UTC) - timedelta(days=1),
+    )
+    assert (
+        await _start(client, _h(expired_pro_max), cert_seed["track_id"])
+    ).status_code == 402
 
 
 async def test_con_compra_examen_y_certificado_verificable(
