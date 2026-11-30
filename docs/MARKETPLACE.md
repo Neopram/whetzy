@@ -182,3 +182,8 @@ $2,000-5,000/mes en revenue share total (= $600-1,500/mes para Whetzy).
 ## Relación con D02/D07 — 2026-11-29
 
 El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade inteligencia curricular y aprendizaje comunitario. El marketplace de instructores debe mantener revisión de fuentes/licencias, control editorial, evaluación de calidad y moderación; no publicar contenido generado ni aportado automáticamente. La comunidad y el marketplace requieren reglas de visibilidad, denuncia, bloqueo y apelación antes de escalar.
+
+
+## Payout settlement contract — 2026-11-30 clarification
+
+`InstructorPayout.earnings_cents` has no currency/provider/external payout reference in its current schema. The marketplace plan lists multiple possible rails (Stripe Connect, USDC/Solana, Wise); therefore the current integer-cent field is not sufficient to reconcile a real transfer across those rails. The `payout.completed` webhook is guarded by payout ID, instructor, processing state and exact integer amount, but that is only a partial local safeguard. It does not prove a provider settlement. Payouts remain disabled until a canonical per-payout currency/minor-unit contract, provider ID and sandbox acceptance are defined.

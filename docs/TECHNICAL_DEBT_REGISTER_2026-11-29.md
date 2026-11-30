@@ -457,3 +457,17 @@ The dedicated JavaScript Worker now returns the result only through the transfer
 - Existing tutor tests already assert curriculum hierarchy, SQL-specific instructions, repeated-miss adaptation, grounded-source attribution and removal of injected `system` history turns.
 - Added parameterized integration cases for `python_exec`, `js_exec`, `fill_blank_exec` and `fix_bug`. They capture the system/user prompts, assert multidomain identity, require the correct runtime rule and reject a contradictory language rule.
 - The tests call the actual tutor endpoint with a capturing provider; they do not contact an external LLM or prove answer factuality. They remain written/unexecuted until a real runner executes the final gate.
+
+
+## 58. Payout currency and provider contract — P0 open — 2026-11-30
+
+The code-level webhook hardening is partial, not a financial reconciliation contract:
+
+- `InstructorPayout` stores `earnings_cents` and status but no currency, provider, or external provider payout reference.
+- Marketplace documentation allows different disbursement rails (Stripe Connect, USDC/Solana, Wise) depending on the instructor. These rails do not share one implicit currency/unit contract.
+- The current webhook now locks the exact internal payout + instructor + status and requires a non-boolean integer `amount_cents` equal to `earnings_cents`. This prevents a different amount from closing the row, but identical numeric cents in a different currency could still be semantically wrong.
+- No provider transfer is performed by this handler; monthly processing only prepares payout rows. H.25 remains disabled.
+
+**Decision needed before enabling payouts:** define an explicit currency and minor-unit exponent per payout, canonical provider/rail, immutable external payout ID, signed event contract and settlement status semantics. Decide rounding/FX and reversal/chargeback treatment. Then store the contract on each payout, reconcile exact currency + amount + provider payout ID under lock, and validate on a provider sandbox with duplicate/out-of-order and concurrent delivery.
+
+**Status:** OPEN / FOUNDER_DECISION / P0. No currency is guessed; no external payout operation or provider API was called.
