@@ -362,3 +362,31 @@ These tests are newly written and configured to execute, but **not executed** be
 The former issue claimed that concurrent first enrollment could create duplicate monthly payouts because there was no lock. Direct source re-read shows `InstructorService.enroll_student_in_course()` now locks the `Instructor` row with `FOR UPDATE` before the pending-payout lookup/create. This serializes all enrollments for that instructor through transaction commit and protects course counters. No uniqueness migration was added because this lock is already the correct serialization boundary and a global payout uniqueness constraint would complicate completed/failed history. Issue [#495](https://github.com/Neopram/whetzy/issues/495) remains open only until the PostgreSQL concurrency regression executes.
 
 The exact trace and evidence correction are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) §12. CI runner assignment remains the immediate blocker; release remains **NOT READY**.
+
+## Exact remote checkpoint — 2026-11-30 12:05 UTC (refreshed after billing/concurrency tranche)
+
+### Candidate identity and CI
+
+- PR #489 HEAD: `a35defb7e2a43a5b139521c184150569a0689f6c`.
+- Base: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- PR: OPEN / DRAFT / unmerged; 1,546 commits ahead / 0 behind; 441 changed paths; +41,538 / −3,288.
+- Exact-head workflow run [46415226347](https://github.com/Neopram/whetzy/actions/runs/46415226347): all four jobs (backend, frontend, E2E, Android) concluded failure. Raw job records show `runner_id=0`, `runner_name=""`, `steps=[]`, and completion within approximately two seconds. No checkout, build, migration or test command ran. This is a pre-runner infrastructure failure, not a functional regression result.
+
+### Financial code review — new evidence, still unexecuted
+
+- **Instructor payout serialization:** re-read `backend/app/services/instructor_service.py`. `enroll_student_in_course()` locks the instructor profile row with `SELECT ... FOR UPDATE` before the pending monthly payout lookup/create; the lock remains held through commit. The prior issue statement claiming there was no lock is stale. A two-independent-session PostgreSQL regression exists and is wired to the disposable PostgreSQL service through `WHETZY_PG_TEST_URL`; it asserts one monthly pending payout, both earnings increments and both enrollments. Issue #495 remains open for execution, not because the missing-lock source defect is still present.
+- **RevenueCat lifecycle:** source now distinguishes voluntary `CANCELLATION/UNSUBSCRIBE` (retain paid access until expiry), `CANCELLATION/CUSTOMER_SUPPORT` (refund latest period and revoke immediately), `CANCELLATION/BILLING_ERROR` (past_due, expiry still bounds access), and `REFUND_REVERSED` (restore only when a recognized entitlement and future expiry are supplied). Integration regressions cover voluntary cancellation, refund, reversal, malformed expiry and unsupported-event deduplication; none has executed on this SHA.
+- **Provider taxonomy cross-check:** RevenueCat's current event reference confirms that a refund of the latest subscription period is delivered as `CANCELLATION` with `cancel_reason=CUSTOMER_SUPPORT`; `BILLING_ISSUE` can be ignored when `CANCELLATION/BILLING_ERROR` is handled; `REFUND_REVERSED` is App Store-only; and `TRANSFER` uses `transferred_from` / `transferred_to` fields rather than the normal subscriber-identity fields. Sources: [RevenueCat event types and fields](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields), [sample events](https://www.revenuecat.com/docs/integrations/webhooks/sample-events).
+- **Remaining RevenueCat gap:** `resolve_user_ids()` currently reads only `app_user_id`, `original_app_user_id` and `aliases`; the transfer endpoint path therefore cannot correlate a standard `TRANSFER` payload using `transferred_to`. The current non-correlatable-event path only emits a warning and returns 200, with no durable event record. Do not silently mutate entitlements from transfer data; define an explicit transfer reconciliation contract and privacy-safe event ledger first. Issue #496 remains open for this and sandbox/idempotency validation.
+
+### Current blockers unchanged
+
+- #491: runner assignment; all current jobs still have runner ID 0 and no steps.
+- #492: P0 same-origin Worker can access origin-scoped storage; current CSP does not prove IndexedDB/CacheStorage isolation. ADR-10's signed design constraint means any architecture change requires explicit superseding Owner decision.
+- #496: RevenueCat transfer correlation and privacy-safe handling of uncorrelatable events; provider taxonomy review is now grounded in current official documentation.
+- #495: execute the PostgreSQL payout concurrency regression.
+- PostgreSQL migration lifecycle, exact-SHA backend/frontend/E2E/Android execution, Track30 independent license/content review, provider sandbox, backup/restore, rollback, staging and Owner acceptance remain open.
+
+### Disposition
+
+The candidate contains meaningful source hardening and better regression coverage. The exact current CI attempt still executed no steps; therefore all newly written tests remain NOT EXECUTED. The 96-heading ADR inventory remains an inventory, not 96 completed audits. No global percentage is justified. **NOT RELEASE-READY.** No merge, production migration, production payment activation, payout execution or deployment was performed.
