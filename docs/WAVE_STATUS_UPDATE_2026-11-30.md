@@ -231,3 +231,10 @@ Estado al crear el programa: T01 IN_PROGRESS; T02–T32 NOT_STARTED. HEAD confir
 T02 PASS como inventario estructural: árbol no truncado de 5.511 entradas; backend 637 rutas, frontend 1.489, content 1.572, docs 1.025, scripts 521; 94 migraciones Python, 301 archivos backend/tests, 654 frontend/src, 355 frontend/e2e, 56 Android y 21 iOS; un workflow CI con cuatro jobs. Se detectaron mapas técnicos de 2026-11-02 basados en SHA histórico y datos obsoletos (p.ej. 76 vs 94 migraciones); quedan como snapshots históricos pendientes de reconciliación, no se reescriben a ciegas.
 
 T03 IN_PROGRESS: auditoría del ledger autónomo, sin modificarlo ni crear IDs paralelos. El ledger y `scripts/ledger.py` siguen siendo autoridad.
+
+
+## Addendum — T03/T04 (2026-11-30)
+
+T03 sigue IN_PROGRESS: inspección estática de 735 líneas del ledger; 203 filas con forma de ID, sin duplicados detectados por escaneo simple; cinco filas PRI 0 (31.1, 31.5, 31.8, 41.3, 42.1). El ledger no referencia textualmente ADR-101/D01–D15; el crosswalk estratégico sí existe en el documento de aprobación. No se ejecutó el parser canónico, por lo que no se declara check PASS.
+
+T04 IN_PROGRESS: se creó la matriz inicial D01–D15 en `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md`. Solo se registran referencias de ledger explícitas en el catálogo; las ausentes quedan sin inventar. Paths, contratos, consumidores y tests pendientes de reconciliación.
