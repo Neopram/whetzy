@@ -100,14 +100,16 @@ function safeLinkHref(rawHref: string): { href: string; external: boolean } | nu
   const href = rawHref.trim();
   if (!href) return null;
 
-  const validationValue = href.replace(/[\u0000-\u0020\u007f]/g, '');
+  // Remove control characters that URL parsers normalize away, but keep
+  // ordinary spaces so relative paths retain the same meaning in the anchor.
+  const validationValue = href.replace(/[\u0000-\u001f\u007f]/g, '');
   if (!validationValue || validationValue.startsWith('//')) return null;
 
   try {
     const parsed = new URL(validationValue, 'https://whetzy.invalid/');
     if (!['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) return null;
     return {
-      href,
+      href: validationValue,
       external:
         (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
         parsed.origin !== 'https://whetzy.invalid',
