@@ -123,7 +123,10 @@ describe('Proyectos con progreso en el servidor', () => {
   });
 
   it('en Python, con el código de partida, no dice que el servidor ejecutó tests', async () => {
-    m(projectsApi.get).mockResolvedValue({ ...project, runtime: 'python' });
+    const pythonProject = { ...project, runtime: 'python' as const };
+    // La lista también alimenta la selección inicial; mantener ambos contratos en Python.
+    m(projectsApi.list).mockResolvedValue([pythonProject]);
+    m(projectsApi.get).mockResolvedValue(pythonProject);
     m(projectsApi.progress).mockResolvedValue(sub());
     runCode.mockResolvedValue({ output: '', error: null, timedOut: false });
     m(projectsApi.submitStep).mockResolvedValue({ ...sub(), step_passed: false, error: null, timed_out: false });
