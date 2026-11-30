@@ -739,17 +739,16 @@ Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session
 
 ## Estado consolidado de migraciones — 2026-11-29
 
-La punta de la cadena en la rama #489 se actualizó después de las notas históricas de este runbook:
-`20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context`.
+Este párrafo es una **fotografía histórica** del corte de 91/92 revisiones, conservada para explicar cómo evolucionó la cadena. No representa el head actual.
 
-**Fotografía histórica anterior a la revisión 92:** el inventario contenía 91 revisiones y el head fuente esperado era `20261130_admin_action_log_context`. Posteriormente se añadió `20261130_job_claim_token`; el head fuente esperado actual es esa revisión, según la prueba estática actualizada. Este cambio de expectativa no significa que se haya ejecutado `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`; tampoco prueba el estado de PostgreSQL desplegado. No promover hasta verificar con base desechable y respaldo aprobado.
+La punta fuente vigente de PR #489 se mantiene arriba, al inicio del Runbook: `20261130_job_claim_token` → `20261130_provider_event_log` → `20261130_admin_failure_audit`; 94 archivos Alembic observados en el árbol actual. La expectativa del test AST/ScriptDirectory se actualizó a `20261130_admin_failure_audit`. Nada de esto significa que se haya ejecutado `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`, ni prueba la versión de PostgreSQL desplegada. No promover hasta verificar en base desechable y con respaldo aprobado.
 
 
 ## Estado fuente esperado de migraciones en PR #489 — corte actualizado 2026-11-29
 
-**Corte histórico:** la cadena contenía 91 revisiones y terminaba en `20261130_admin_action_log_context`. La revisión 92 `20261130_job_claim_token` se añadió después; el test actual espera ese head. La ejecución sigue pendiente.
+**Nota histórica de continuidad:** este bloque se redactó cuando el test estático esperaba `20261130_job_claim_token`. Esa expectativa quedó supersedida después por `20261130_provider_event_log` y `20261130_admin_failure_audit`. La referencia vigente es el resumen inicial de este Runbook; este párrafo no debe usarse como dato actual.
 
-Esto es metadato/código fuente de la rama, no evidencia del estado de una base: no se ha ejecutado Alembic heads, upgrade, downgrade ni re-upgrade en SQLite/PostgreSQL desde esta oleada. No se ha leído ni certificado la versión de Alembic desplegada. Ejecutar primero con base desechable y conservar el reporte; no aplicar a producción como parte de esta PR.
+La ejecución dinámica sigue pendiente: no se ha ejecutado `alembic heads`, upgrade, downgrade ni re-upgrade en SQLite/PostgreSQL desde esta oleada. No se ha leído ni certificado la versión de Alembic desplegada. Ejecutar primero con base desechable y conservar el reporte; no aplicar a producción como parte de esta PR.
 
 ## Timeouts del cliente y recuperación de operaciones inciertas
 
