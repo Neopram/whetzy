@@ -181,3 +181,10 @@ No checkout or test command is evidenced in either run. The runner issue is trac
 The repository's `docs/AUTONOMOUS_STATE.md` is the canonical execution ledger and currently lists open work by numbered series (including series 55, 54, 53, 52, 51, 50, 49, 43, 42, 41, 40, 39, 37, 35, 34, 32, 31, 30, 29, 28, 27, 26, 24, 23, 22, 21, 19, 18, 17, 14 and 11). The earlier twelve-wave release view in this document is a release acceptance grouping, **not a replacement for those canonical series or their generated ledger states**. Do not mark the underlying series complete based on this summary.
 
 **Disposition remains NOT RELEASE-READY.** Documentation reconciliation has improved; product implementation, exact-SHA execution and external/Owner acceptance gates remain open.
+
+
+## Additional P0 security finding — JavaScript Worker origin storage
+
+A direct read of `frontend/public/js-worker.js` and `frontend/e2e/sandbox.spec.ts` found a remaining boundary gap. The worker is created as a same-origin dedicated Worker. The current E2E checks deny network fetch, imported scripts and nested workers and protect the MessagePort result channel, but do not test origin storage APIs. A same-origin Worker may still access origin-scoped IndexedDB and CacheStorage; `connect-src 'none'` does not prove storage isolation.
+
+Tracked as [issue #492](https://github.com/Neopram/whetzy/issues/492). Release disposition: **P0 BLOCKED** until an opaque-origin/equivalently reviewed isolation boundary is implemented and real-browser tests prove denial of IndexedDB and CacheStorage access, in addition to the existing network and channel tests. Do not describe the current Worker CSP as a complete sandbox boundary.
