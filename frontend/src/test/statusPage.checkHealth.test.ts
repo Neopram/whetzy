@@ -71,3 +71,4 @@ describe('checkHealth (0.16)', () => {
     expect(result.db).toBe('unknown');
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+});
