@@ -341,3 +341,24 @@ Railway notes that private-network traffic bypasses its public edge and may set 
 The in-memory rate-limit statistics still retain raw IPs until process restart and expose the top 20 to admins through `/admin/security/rate-limit-hits`. This is not durable DB/log storage, but lacks explicit TTL/cardinality bounds and pseudonymization. Tracked as [#499](https://github.com/Neopram/whetzy/issues/499).
 
 The exact code and regression evidence are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) §10. All relevant tests are written but **not executed**. Release disposition remains **NOT RELEASE-READY**.
+
+## Exact-head continuation — PostgreSQL regression wiring and Pg-6 correction
+
+- Current code candidate before this report update: `1a1ce7a56647bca870b45ea7f6ca2dccf79a1cf9`.
+- PR #489: OPEN / DRAFT / unmerged; 1,542 commits ahead / 0 behind master; 441 changed paths; +41,390 / −3,277.
+- Exact-head run [46414030137](https://github.com/Neopram/whetzy/actions/runs/46414030137): backend, frontend, E2E and Android all `failure`; every job has `steps=null`, `logs_url=null`. No checkout/build/test execution.
+
+### PostgreSQL concurrency regressions now wired into CI
+
+The backend job already provisions PostgreSQL 16, upgrades it to the candidate Alembic head, and performs downgrade/re-upgrade. `.github/workflows/ci.yml` now sets `WHETZY_PG_TEST_URL` to that same disposable migrated service. This activates the PG-only concurrency tests rather than leaving them silently skipped:
+- financial ledger: concurrent 80-credit spends against 100 credits; promo code max_uses=1 race;
+- background jobs: two workers claim separate jobs; expired lease reaping; stale owner cannot renew or persist success;
+- instructor payout: two student sessions concurrently enroll under one instructor; exactly one monthly pending payout row and both earnings increments.
+
+These tests are newly written and configured to execute, but **not executed** because Actions still does not assign runners. They use independent async DB sessions and clean their test data.
+
+### Pg-6 historical finding corrected
+
+The former issue claimed that concurrent first enrollment could create duplicate monthly payouts because there was no lock. Direct source re-read shows `InstructorService.enroll_student_in_course()` now locks the `Instructor` row with `FOR UPDATE` before the pending-payout lookup/create. This serializes all enrollments for that instructor through transaction commit and protects course counters. No uniqueness migration was added because this lock is already the correct serialization boundary and a global payout uniqueness constraint would complicate completed/failed history. Issue [#495](https://github.com/Neopram/whetzy/issues/495) remains open only until the PostgreSQL concurrency regression executes.
+
+The exact trace and evidence correction are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) §12. CI runner assignment remains the immediate blocker; release remains **NOT READY**.
