@@ -314,9 +314,6 @@ async def revenuecat_webhook(
         | revenuecat_service._CANCELLING_EVENTS
         | revenuecat_service._EXPIRING_EVENTS
     )
-    if event_type not in handled_types:
-        return {"received": True}
-
     candidates = revenuecat_service.resolve_user_ids(event)
     if not candidates:
         logger.warning("RevenueCat webhook has no UUID identity: event=%s type=%s", raw_event_id, event_type)
@@ -348,17 +345,43 @@ async def revenuecat_webhook(
         return {"received": True, "duplicate": True}
 
     occurred_at = datetime.fromtimestamp(raw_timestamp / 1000, tz=UTC)
+    entity_raw = event.get("original_transaction_id") or event.get("transaction_id")
+    entity_id = entity_raw if isinstance(entity_raw, str) and entity_raw and len(entity_raw) <= 128 else None
+
+    if event_type not in handled_types:
+        # A signed but unsupported event must be visible to operators and
+        # deduplicated. It does not mutate entitlements and is excluded from
+        # the ordering watermark used by supported lifecycle events.
+        logger.warning(
+            "revenuecat_unsupported_event recorded for review: user=%s type=%s event=%s",
+            user.id,
+            event_type,
+            raw_event_id,
+        )
+        db.add(
+            BillingProviderEvent(
+                provider="revenuecat",
+                event_id=raw_event_id.strip(),
+                event_type=event_type,
+                user_id=user.id,
+                entity_id=entity_id,
+                occurred_at=occurred_at,
+                status="ignored_unsupported",
+            )
+        )
+        await db.commit()
+        return {"received": True, "status": "ignored_unsupported"}
+
     latest = await db.scalar(
         select(BillingProviderEvent)
         .where(
             BillingProviderEvent.provider == "revenuecat",
             BillingProviderEvent.user_id == user.id,
+            BillingProviderEvent.event_type.in_(handled_types),
         )
         .order_by(BillingProviderEvent.occurred_at.desc(), BillingProviderEvent.processed_at.desc())
         .limit(1)
     )
-    entity_raw = event.get("original_transaction_id") or event.get("transaction_id")
-    entity_id = entity_raw if isinstance(entity_raw, str) and entity_raw and len(entity_raw) <= 128 else None
     status_label = "processed"
     was_premium = user.is_premium
 
