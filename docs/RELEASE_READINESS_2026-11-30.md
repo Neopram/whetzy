@@ -400,3 +400,13 @@ The candidate contains meaningful source hardening and better regression coverag
 - PR #489 remains OPEN / DRAFT / unmerged; at this metadata refresh it reports 1,549 commits ahead / 0 behind, 441 changed paths, +41,595 / −3,288.
 
 This update is documentation only. It does not change application code, run tests, validate migrations, remediate the Worker P0, activate payments/payouts, merge or deploy. **NOT RELEASE-READY.**
+
+
+## Final continuation checkpoint — 2026-11-30 13:07 UTC
+
+- Current PR #489 HEAD before this checkpoint update: `a80e76f5146d1935e99824103d4e1328cb745e8f`; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; OPEN / DRAFT / unmerged; 1,551 commits ahead / 0 behind; 441 changed paths; +41,633 / −3,288.
+- Added ADR traceability section 14 for ADR-39/ADR-100 HMAC signing and ADR-61 D1 shared controls. Direct source review found the method/path/query/body HMAC, timestamp/nonce checks, PostgreSQL nonce claim and fail-closed behavior present; unit and independent-pool PostgreSQL tests are written. CI environment wiring for both PG test URL variables and migration upgrade/downgrade/re-upgrade is present. None is executed on this candidate.
+- Latest workflow visible at this checkpoint: [46425177211](https://github.com/Neopram/whetzy/actions/runs/46425177211), attached to parent `83cf432b86375d19cb38f63c99e1a6ec15961879`; all four jobs have `runner_id=0`, `steps=[]`, and finish in about two seconds. No workflow run for the then-current `a80e76f...` candidate was visible at query time.
+- RevenueCat review now has an official provider taxonomy cross-check; #496 remains open for Transfer correlation and orphan-event evidence. #495 is explicitly a PostgreSQL execution gate after the source lock was confirmed. Worker P0 #492, rate-limit trust/privacy #498/#499, migration lifecycle, Track30, provider sandbox and operational acceptance remain open.
+
+This checkpoint records evidence and source review only. It does not imply any test PASS, runtime verification, production readiness, merge or deployment. **NOT RELEASE-READY.**
