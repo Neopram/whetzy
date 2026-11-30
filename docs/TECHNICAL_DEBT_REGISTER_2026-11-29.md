@@ -450,3 +450,10 @@ The dedicated JavaScript Worker now returns the result only through the transfer
 - Se actualizó el ledger de deuda a los riesgos abiertos y las pruebas añadidas; el scorecard histórico no se recalcula por ausencia de evidencia comparable.
 
 **Estado por gate:** código y tests escritos en varios bloques; ejecución completa aún no acreditada. DEBT-CI-01, DEBT-DB-01, DEBT-PAY-01 y DEBT-SEC-01 siguen CRITICAL/abiertos; DEBT-PAY-02/03 siguen P0 y requieren diseño/decisión del Owner. No merge, deploy, migración productiva ni activación de rails financieros.
+
+
+## 57. Tutor runtime-domain regression coverage — 2026-11-30
+
+- Existing tutor tests already assert curriculum hierarchy, SQL-specific instructions, repeated-miss adaptation, grounded-source attribution and removal of injected `system` history turns.
+- Added parameterized integration cases for `python_exec`, `js_exec`, `fill_blank_exec` and `fix_bug`. They capture the system/user prompts, assert multidomain identity, require the correct runtime rule and reject a contradictory language rule.
+- The tests call the actual tutor endpoint with a capturing provider; they do not contact an external LLM or prove answer factuality. They remain written/unexecuted until a real runner executes the final gate.

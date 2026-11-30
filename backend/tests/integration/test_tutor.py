@@ -19,6 +19,7 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, datetime, timedelta
 
+import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 
@@ -393,6 +394,58 @@ async def test_three_misses_change_approach_without_forcing_python_for_sql(
     assert "Cambia el enfoque pedagógico" in captured["user"]
     assert "ejemplo de código Python ejecutable" not in captured["user"]
     assert "MANDATORY: include an executable Python" not in captured["user"]
+
+
+@pytest.mark.parametrize(
+    ("question_type", "expected_rule", "forbidden_rule"),
+    [
+        ("python_exec", "El ejercicio usa Python", "no lo sustituyas por JavaScript"),
+        ("js_exec", "El ejercicio usa JavaScript", "no lo sustituyas por Python"),
+        ("fill_blank_exec", "Conserva el lenguaje del fragmento", "ejemplo de Python obligatorio"),
+        ("fix_bug", "Mantén el lenguaje del fragmento", "no cambies a Python por defecto"),
+    ],
+)
+async def test_tutor_runtime_context_is_specific_to_python_javascript_and_code_tasks(
+    client, db_session, plus_auth_headers, content_seed, monkeypatch,
+    question_type: str, expected_rule: str, forbidden_rule: str,
+):
+    """Runtime-specific system rules must survive curriculum context assembly."""
+    from sqlalchemy import select
+    from app.models.content import Question
+    from app.services.ai import tutor as tutor_service
+
+    question = (
+        await db_session.execute(
+            select(Question).where(Question.id == content_seed["question_id"])
+        )
+    ).scalar_one()
+    question.type = question_type
+    await db_session.commit()
+
+    captured: dict[str, str] = {}
+
+    class _CapturingProvider:
+        name = "runtime-context-test"
+
+        async def complete_named(self, system: str, user: str, **kwargs: object) -> tuple[str, str, int]:
+            captured["system"] = system
+            captured["user"] = user
+            return "ok", self.name, 0
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _CapturingProvider())
+    response = await client.post(
+        f"{BASE}/explain",
+        json={"question_id": content_seed["question_id"]},
+        headers=plus_auth_headers,
+    )
+
+    assert response.status_code == 200, response.text
+    assert "programación, bases de datos, cloud, redes, ciberseguridad" in captured["system"]
+    assert expected_rule in captured["system"]
+    assert forbidden_rule not in captured["system"]
+    assert "Tipo de ejercicio: " + question_type in captured["user"]
+    assert "Track curricular:" in captured["user"]
+    assert "Skill:" in captured["user"]
 
 
 # ── 41.5: examen en curso y banco reservado ────────────────────────────────────
