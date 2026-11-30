@@ -13,6 +13,7 @@
 
   const MAX_CODE_BYTES = 50 * 1024;
   const MAX_OUTPUT_CHARS = 64 * 1024;
+  const MAX_TIMEOUT_MS = 30 * 1000;
   let accepted = false;
 
   const workerSource = `
@@ -81,6 +82,10 @@
     accepted = true;
     const hostPort = event.ports[0];
     const code = event.data.code;
+    const requestedTimeout = event.data.timeoutMs;
+    const timeoutMs = Number.isFinite(requestedTimeout)
+      ? Math.min(MAX_TIMEOUT_MS, Math.max(100, Math.floor(requestedTimeout)))
+      : 5000;
     if (new TextEncoder().encode(code).byteLength > MAX_CODE_BYTES) {
       hostPort.postMessage({
         output: "",
@@ -93,8 +98,10 @@
 
     let worker;
     let workerUrl;
+    let workerTimer;
     const resultChannel = new MessageChannel();
     const settle = (result) => {
+      clearTimeout(workerTimer);
       try { hostPort.postMessage(result); } catch {}
       try { resultChannel.port1.close(); } catch {}
       try { worker?.terminate(); } catch {}
@@ -143,6 +150,16 @@
       });
     };
     resultChannel.port1.start();
+    // The iframe event loop remains responsive while the dedicated worker runs.
+    // Terminate the worker here rather than relying only on the host removing
+    // this frame; a runaway loop must not leave a detached worker consuming CPU.
+    workerTimer = setTimeout(() => {
+      settle({
+        output: "",
+        error: "Execution time limit reached; sandbox worker terminated",
+        timedOut: true,
+      });
+    }, timeoutMs);
     worker.postMessage({ code }, [resultChannel.port2]);
   }, { once: true });
 })();
