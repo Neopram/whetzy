@@ -209,3 +209,10 @@ Ver §4.
 ## Addendum — relación con D01–D15 — 2026-11-29
 
 El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` no crea otras quince dimensiones ni aprueba las propuestas 121–160. Se debe construir un crosswalk entre D01–D15 y las dimensiones ya existentes para detectar cobertura, solapamiento y vacíos. Se mantiene la restricción de este documento: sus propuestas siguen sin autorización de implementación hasta decisión explícita del Owner.
+
+
+## Ratificación de assurance — ADR-101 (2026-11-30)
+
+El Owner aprueba incorporar al roadmap las nueve propuestas clasificadas NEW_PROPOSED: 122, 124, 126, 127, 133, 144, 148, 151 y 153. Su aprobación es de alcance/criterios, no certifica implementación ni cambia puntuaciones. Se conserva la clasificación original de las demás 31 propuestas (23 COVERED_EXTENDS, 2 MERGED_INTO y 6 NOT_APPLICABLE_YET), y se prohíbe el doble conteo de propiedades transversales como 124/158.
+
+Crosswalk y criterios de aceptación: [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). El detalle de 122, 124, 126, 127, 133, 144, 148, 151 y 153 se integra a W0/W1/W3/W6/W7/W8/W9/W11 según ese mapa. La dimensión 127 sigue requiriendo historial operativo; 124 se deriva de las pruebas de idempotencia de cada dominio y no debe puntuarse como una implementación separada.
