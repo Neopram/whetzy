@@ -101,6 +101,10 @@ changes. No document may be created without an entry in this index.
 Generated from `docs/engineering/BUILD_DOCUMENTATION_INDEX.md` on 2026-11-16
 as part of Pass 17 — Final Independent Audit.
 
+## 2026-11-30 exact-HEAD continuation checkpoint
+
+- [Whetzy exact-HEAD continuation audit](../WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md) — live PR #489 pre-documentation code SHA `df05bb16aee820dcb4438683f67c6c0d06db2a3e`, exact-SHA CI queue state, same-origin JavaScript Worker storage-isolation contradiction, Track30 NO_GO and release-blocking evidence. This checkpoint is not a test pass or release approval.
+
 ## Product-wide capability scope
 
 See [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](../WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md) for the D01–D15 scope, cross-wave mapping, candidate standards, risk controls and acceptance evidence. The catalog is not a BUILD acceptance report and must not be used to mark implementation complete.
