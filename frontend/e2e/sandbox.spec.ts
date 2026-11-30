@@ -166,7 +166,15 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     const response = await page.request.get(new URL('/js-sandbox-frame.html', page.url()).toString());
     expect(response.ok()).toBe(true);
     const policy = response.headers()['content-security-policy'] ?? '';
-    expect(policy).toContain("script-src 'sha256-3Esi3L3k010tnD0oBVU5TvF9TLSsw5xAmae76wSuSuI='");
+    const html = await response.text();
+    const bootstrap = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+    expect(bootstrap, 'sandbox bootstrap script must exist').toBeTruthy();
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(bootstrap!.trim()),
+    );
+    const actualHash = btoa(String.fromCharCode(...new Uint8Array(digest)));
+    expect(policy).toContain(`script-src 'sha256-${actualHash}'`);
     expect(policy).toContain('worker-src blob:');
     expect(policy).toContain("connect-src 'none'");
     expect(response.headers()['x-frame-options']).toBe('SAMEORIGIN');
