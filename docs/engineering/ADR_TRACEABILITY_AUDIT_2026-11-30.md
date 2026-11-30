@@ -41,7 +41,7 @@ El expediente `WHETZY_MASTER_AUDIT_REPORT.md` del 6 de noviembre es histórico. 
 | Pg-3 | Extender caducidad de bienvenida debe extender también los asientos de gasto del lote. | SOURCE FIX PRESENTE. Se añadió test que verifica la misma caducidad en lote y débito. No ejecutado. |
 | Pg-4 | Límite de usos de promo codes concurrente. | UPDATE condicional y savepoint presentes; se añadió regresión PostgreSQL de dos sesiones, no ejecutada. |
 | Pg-5 | Concesiones idempotentes / referrals únicos. | Savepoints y restricciones únicas presentes; tests secuenciales existentes. Carrera PostgreSQL de referral sigue sin reproducirse. |
-| Pg-6 | Dos altas simultáneas pueden crear dos payouts pendientes al no existir unicidad/lock para la primera inserción mensual. | DEFECTO DE FUENTE CONFIRMADO; issue [#495](https://github.com/Neopram/whetzy/issues/495). Marketplace/payouts siguen gated; no activar. |
+| Pg-6 | Primera inserción/acumulación mensual de payout por instructor. | SOURCE SERIALIZATION PRESENT: `InstructorService.enroll_student_in_course()` bloquea la fila `Instructor` con `FOR UPDATE` antes de buscar/crear el payout y mantiene el lock hasta commit; protege también `enrolled_count`. No se justifica añadir unique constraint o migración solo por la carrera ya corregida. | Prueba independiente PostgreSQL añadida en `backend/tests/integration/test_instructor_payout_concurrency_pg.py`; no ejecutada. Issue [#495](https://github.com/Neopram/whetzy/issues/495) permanece abierto solo para validación. Marketplace/payouts siguen gated. |
 | Pg-7 | Dos gastos de créditos simultáneos no deben sobrepasar saldo. | Bloqueo de fila de User en fuente; se añadieron tests multi-pool PostgreSQL, no ejecutados. |
 | Pg-8 | Webhooks de proveedores: deduplicación, orden y eventos desconocidos. | Paddle/Stripe/RevenueCat tienen ledger para eventos gestionados. RevenueCat ahora persiste tipos no soportados resolubles como `ignored_unsupported`, sin payload bruto; la marca temporal de orden filtra a eventos de lifecycle soportados. | Refund taxonomy y eventos sin usuario correlacionable siguen en [#496](https://github.com/Neopram/whetzy/issues/496); tests escritos, no ejecutados. |
 | Pg-9 | Expiración de suscripción nula puede convertirse en acceso sin fin. | FIX DE FUENTE ADICIONADO EN ESTA TRANCHE: Paddle requiere `current_billing_period.ends_at` futuro; RevenueCat requiere `expiration_at_ms` entero y futuro; payload inválido en RevenueCat queda `manual_review`. Tests añadidos, aún no ejecutados. Issue de seguimiento [#497](https://github.com/Neopram/whetzy/issues/497) sigue abierta hasta validar contrato y runtime. |
@@ -64,7 +64,7 @@ Regresiones añadidas o alineadas:
 - Presentación frontend del precio/CTA de certificación Pro Max.
 - Reembolso atómico con `revoked_at`.
 - Extensión de caducidad de lote y gasto derivado.
-- Gastos de crédito y usos de promo code con sesiones PostgreSQL independientes (requieren `WHETZY_PG_TEST_URL`).
+- Gastos de crédito, usos de promo code y acumulación de payout con sesiones PostgreSQL independientes (requieren `WHETZY_PG_TEST_URL`).
 - Caducidad ausente/pasada de Paddle y RevenueCat con expiración ausente, nula, malformada, booleana o pasada.
 - Evento RevenueCat desconocido persistido sin cambio de entitlement; evento desconocido posterior no bloquea una compra válida anterior.
 
@@ -179,3 +179,15 @@ The P0 issue #492 therefore cannot be remediated by silently swapping to an ifra
 Required browser adversarial matrix: app IndexedDB and CacheStorage secrets are inaccessible; local/session storage and cookies are inaccessible; no API/network, script imports, nested workers, parent/top navigation or host DOM; forged `postMessage` cannot produce a result; timeouts terminate execution; no resource leak across repeated runs. Test Chromium, WebKit and Firefox against the exact release SHA.
 
 **No Worker code change was made in this tranche.** The current same-origin implementation remains P0 BLOCKED; issue [#492](https://github.com/Neopram/whetzy/issues/492) now records the ADR constraint and the two architecture paths. The Owner decision and real-browser evidence are mandatory before closing.
+
+## 12. Instructor payouts — stale Pg-6 finding corrected
+
+A deeper re-read of `backend/app/services/instructor_service.py` invalidated the historical Pg-6 source claim. `enroll_student_in_course()` now executes `SELECT Instructor.user_id ... FOR UPDATE` before reading or creating the monthly payout. Because every enrollment for the same instructor locks the same profile row and the lock is held through commit, the second transaction cannot perform its payout lookup until the first has inserted/updated and committed. The SQL-expression updates to course counters then apply after the same serialization point.
+
+No payout uniqueness migration was added: the current lock is a stable per-instructor mutex and avoids imposing a uniqueness rule over completed/failed payout history.
+
+Added `backend/tests/integration/test_instructor_payout_concurrency_pg.py` (gated by `WHETZY_PG_TEST_URL`). Two independent student sessions race to enroll in the same instructor's published free course; the assertions require both enrollments, one shared monthly payout ID/row, both earnings contributions and `enrolled_count == 2`. The payment calculation is deterministic test-only monkeypatching; no real rail is invoked.
+
+`backend/tests/integration/test_instructor_payout_concurrency_pg.py`, `backend/tests/unit/test_financial_concurrency_pg.py` and `backend/tests/unit/test_job_leases_pg.py` are all collected by the backend pytest suite and now share the disposable PostgreSQL service through `WHETZY_PG_TEST_URL` in `.github/workflows/ci.yml`. They will no longer silently skip when the runner is available.
+
+Current candidate at this addition: `1a1ce7a56647bca870b45ea7f6ca2dccf79a1cf9`. Exact-HEAD CI run [46414030137](https://github.com/Neopram/whetzy/actions/runs/46414030137) has backend/frontend/E2E/Android all `failure`, with `steps=null` and `logs_url=null`. Therefore none of these PostgreSQL tests has executed. Issue #495 remains OPEN for validation, not because the old missing-lock defect is still present.
