@@ -1,6 +1,6 @@
 """Persist quiz/placement delivery events and protect response history.
 
-Revision ID: 20261130_session_delivery_snapshots
+Revision ID: 20261130_session_delivery_snap
 Revises: 20261130_exam_question_snapshots
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 import sqlalchemy as sa
 from alembic import op
 
-revision = "20261130_session_delivery_snapshots"
+revision = "20261130_session_delivery_snap"
 down_revision = "20261130_exam_question_snapshots"
 branch_labels = None
 depends_on = None
