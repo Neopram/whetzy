@@ -146,3 +146,12 @@ Cada entrada futura debe usar este formato:
 - **T18 — BLOCKED / P0:** `sandbox.spec.ts` ya contiene sonda E2E de IndexedDB y CacheStorage con expectativa de bloqueo, pero `js-worker.js` continúa same-origin. La prueba parece diseñada para exponer el acceso y debe ejecutarse; no se afirma FAIL sin navegador. Issue #492 sigue abierto. No se cambia arquitectura porque ADR-10 requiere decisión supersedente del dueño.
 - **Nuevos documentos:** `WHETZY_CI_STATIC_AUDIT_2026-11-30.md` y `WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md`.
 - **Siguiente:** runtime ledger/docs guards cuando CI arranque; revisar IDs candidatos T04; obtener decisión de arquitectura para #492; no abrir remediación hasta ADR.
+
+
+### Sesión 2026-11-30 — T09 y T10
+- **SHA de entrada:** `e6b7f6e896cd886e36532fb2739946b92d470a69`.
+- **T09 — PASS (inventario estático):** requirements Python tiene 34 entradas activas, todas con pin exacto `==`; no se encontró lock Python transitivo. Frontend declara 25 dependencies, 16 devDependencies, 1 optionalDependency; package-lock v3 contiene 389 paquetes, todos con `resolved`, `integrity` y `license`. No se ejecutaron pip-audit ni npm audit porque CI no arranca.
+- **T10 — IN_PROGRESS:** .gitignore/.dockerignore excluyen .env y *.local.env; únicos paths env rastreados: .env.example y frontend/.env.production (VITE_* público). Dockerfile no copia frontend env al backend image. No se leyeron GitHub Secrets ni se ejecutó scanner de secretos/historial.
+- **Hallazgos:** falta lock transitivo Python; Actions usan tags mayores y no SHA inmutables; npm lock presenta integridad y metadatos de licencia, que no equivalen a revisión legal.
+- **Nuevo documento:** `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md`.
+- **Siguiente:** cerrar T10 con scanner/historial cuando haya runner autorizado; iniciar T11 auth/privacy read-only.

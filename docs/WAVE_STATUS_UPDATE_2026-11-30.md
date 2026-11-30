@@ -247,3 +247,10 @@ T04 IN_PROGRESS: se creó la matriz inicial D01–D15 en `docs/WHETZY_DOMAIN_REC
 - T05 PASS estático: workflow CI tiene cuatro jobs y guards PostgreSQL/docs/deps/backend/frontend/E2E/Android; su operatividad no está verificada.
 - T06 BLOCKED: run exact-SHA 46480126672 para 36037f6 sigue queued, cuatro jobs queued, sin steps/logs observables.
 - T17 IN_PROGRESS: threat model playground documentado. T18 BLOCKED P0: test de IDB/CacheStorage existe pero worker sigue same-origin; no se ha ejecutado. Issue #492 abierto y decisión supersedente ADR-10 requerida.
+
+
+## Addendum — T09/T10 (2026-11-30)
+
+T09 PASS como inventario: 34 dependencias Python direct-pinned pero sin lock transitivo; npm lock v3 con 389 paquetes y resolved/integrity/license en todos; 25 dependencies, 16 devDependencies y 1 optionalDependency. Auditorías de vulnerabilidades no ejecutadas.
+
+T10 IN_PROGRESS: .env y *.local.env excluidos; paths rastreados limitados a .env.example y frontend/.env.production con VITE_* público; Dockerfile no copia frontend env. No se accedió a GitHub Secrets ni se ejecutó secret scanner. Véase el informe de dependencias/configuración.
