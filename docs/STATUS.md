@@ -4319,3 +4319,8 @@ Decisión del dueño que enmienda la ADR-39 (el panel sigue solo con JWT). Rotur
 clave simple: hay que comprobarlo antes de fusionar. Residual: el registro de nonces vive en la memoria de cada proceso.
 
 - **Track02 empujado y verificado por la coordinadora (PR #445).** Alcance acotado a track02, 12 `code_output` sin ejecución en navegador reproducidos por un método distinto, suite entera de `tests/content` repetida (78.024 pasan, 1 falla de SQLite del entorno, 21 xfail). Con él y track14 (#444) son dos lotes de contenido nuevo verificados y a la espera de fusión. Los dos PR suman cursos de forma distinta (175 y 176): el segundo que se fusione chocará en esa línea y su carril regenerará todas las cifras, que es lo que se busca.
+
+
+## 2026-11-30 — Decisión de alcance estratégico ADR-101 (adenda, no snapshot de runtime)
+
+Se ratifica el alcance World-Class de Whetzy: D01–D15, WCE, expansiones de producto y nueve dimensiones NEW_PROPOSED integradas en W0–W11. Esta entrada registra únicamente la decisión de gobierno; no actualiza retrospectivamente los snapshots operativos de este documento ni afirma implementación, tests, verificación o release. La referencia normativa es docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md; el estado operativo continúa en docs/AUTONOMOUS_STATE.md.
