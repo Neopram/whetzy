@@ -35,7 +35,7 @@ describe('blogMarkdown — subconjunto usado por content/blog/**', () => {
     'java\nscript:alert(1)',
     '//attacker.example/path',
   ])('does not create an anchor for unsafe destination %s', (href) => {
-    const out = html(\`Read [this](\${href}).\`);
+    const out = html('Read [this](' + href + ').');
     expect(out).toBe('<p>Read this.</p>');
     expect(out).not.toContain('<a');
   });

@@ -448,7 +448,7 @@ Un dato externo puede ser fiel a una fuente y aun así estar desactualizado. Una
 - Los límites del plan Free están codificados pero `FREE_DAILY_QUOTA_ENABLED=False` por defecto. No activar el cap diario sin nueva decisión explícita del dueño: el motor completo, la práctica y el progreso base no se deben degradar para vender Pro.
 - Pro `plus` tiene cupo diario de tutor; Pro Max `pro` tiene tutor ilimitado. El mapeo se repite en config, prices, frontend y docs; consolidarlo en un registro/contracto.
 - `CERTIFICATION_PAYWALL=False` por defecto; `MOCK_EXAM_RESERVED_POOL_ENABLED=False` también. No confundir valor por defecto de repo con valor real en Railway: la configuración privada no se consultó.
-- Paddle es el rail elegido para web; el código todavía contiene Stripe. Debe existir una sola ruta activa por plataforma y un registro de compatibilidad heredada, o un motivo de mantener Stripe. No presentar tres rails igualmente disponibles.
+- Paddle es el rail elegido para web; el código conserva Stripe heredado pero `STRIPE_LEGACY_BILLING_ENABLED=false` por defecto. Mantener el aislamiento, documentar la ruta legacy y no reactivarla sin decisión Owner, revisión legal y pruebas sandbox. RevenueCat permanece inactivo hasta compras en tiendas.
 - El precio de certificación y los planes no se deben obtener desde constantes UI diferentes a las que crean las transacciones.
 - El plan Creador y el Instructor/Marketplace no deben prometer publicación/ventas/payouts mientras sus gates y la entidad/contratos/rails no estén confirmados.
 - Cobro/cancelación/refund/webhook deben ser idempotentes, reconciliables, trazables por event ID y estado. Debe existir una vista de conciliación y estados intermedios sin mensajes falsos de «activo».
@@ -457,7 +457,7 @@ Un dato externo puede ser fiel a una fuente y aun así estar desactualizado. Una
 
 - `DuelScreen` permite avanzar tras un fallo de envío de la respuesta; debe recuperar/confirmar antes de pasar.
 - `CertificateScreen` y `MasteryReportScreen` muestran «no encontrado» para todo error; mostrar «no se pudo verificar» para fallos temporales sin exponer si un código existe.
-- `ProfileScreen` inicializa `streakPushOn=true` sin leer configuración guardada y descarta errores HTTP del PATCH; inicializar con la preferencia del servidor.
+- `ProfileScreen` ya inicializa `streakPushOn=false` con estado de carga y consulta la preferencia guardada antes de habilitar el toggle. La baja elimina primero la suscripción del navegador y solo después persiste la preferencia; los tests cubren fallo y orden. Pendiente E2E multi-dispositivo, permiso revocado y reconexión.
 - Las acciones que actualizan idioma, horas semanales o preferencias optimistamente necesitan rollback y reintento consistente; hoy varias capturan error sin reconciliar estado en todos los casos.
 - El flujo offline debe distinguir respuesta en cola, respuesta aceptada, respuesta corregida y respuesta pendiente de reconciliación. Una métrica no puede incrementarse localmente como si ya hubiese sido confirmada por el servidor.
 
@@ -715,11 +715,11 @@ El 4/10 es la percepción del dueño, no una puntuación de producto medida con 
 ## 20. Brechas nuevas para incorporar al backlog formal
 
 Estas necesidades no deben quedar únicamente en este informe. Hay que añadir filas explícitas al ledger/plan maestro tras reconciliar prioridades y dependencias:
-1. **Project integrity:** no confiar en `passed` del cliente para Python/JS y no emitir progreso verificable/recompensas por señal no validada.
-2. **Tutor domain context:** sustituir identidad fija Python/AI por contexto de track/skill/runtime y tests multiasignatura.
-3. **Duel answer persistence:** reintento idempotente y no avanzar si el servidor no acepta respuesta.
-4. **Public verification error states:** no confundir 5xx/red con certificado/informe inexistente.
-5. **Evidence license + timestamp:** sustituir PSF genérico por licencia exacta; snapshot de evidencia con SHA/date/fórmula.
+1. **Project integrity:** la señal `passed` del cliente ya no otorga progreso Python/JS; sigue pendiente diseñar verificación fiable o un portfolio explícitamente no verificado.
+2. **Tutor domain evaluation:** el contexto multidominio/track/skill/runtime ya está incorporado; siguen pendientes evaluación de exactitud, grounding y resultados por materia.
+3. **Duel answer persistence:** el retry idempotente y el bloqueo de avance ya están incorporados; faltan las pruebas reales de pérdida de respuesta contra PostgreSQL/browser.
+4. **Public verification error states:** Certificate/Mastery ya diferencian 404 de fallo temporal y permiten retry; pruebas añadidas, no ejecutadas.
+5. **Evidence license + timestamp:** el pie de licencia ya está corregido; falta publicar snapshot con SHA/date/fórmula.
 6. **Mission personalization:** selección diaria de misiones por evidencia, review queue, objetivos y tiempo elegido; no solo primeras tres plantillas.
 7. **Learning design:** lecciones con actividades/checkpoints/resultados observables y duración medida.
 8. **Data provenance contract:** trazabilidad por pregunta/lección/imagen/dataset/afirmación pública.
@@ -1068,3 +1068,13 @@ Corte estático: rama `feat/whetzy-clean-transform-2026-11-28`, HEAD de partida 
 - **Perfil / Push:** la lectura actual contradice el finding histórico de inicialización en `true`: comienza `false/loading`, consulta el servidor y solo permite cambiar después de leer; la baja remota precede al cambio de preferencia. Tests existentes verifican fallo y orden. Sigue pendiente E2E multi-dispositivo/revocación de permisos.
 - **Tutor:** el prompt actual es multi-dominio, resuelve jerarquía Track/Module/Skill, aplica reglas por runtime y el endpoint bloquea banco reservado/examen en curso. El diagnóstico «Python e ingeniería IA únicamente» queda obsoleto; permanece pendiente una evaluación cuantitativa independiente por disciplina y resultados reales.
 - **Pagos:** Stripe es legacy y está desactivado por defecto; no equivale a rail activo. No se inspeccionaron variables de producción ni se hicieron operaciones externas.
+
+
+### Addendum de precisión — hallazgos históricos supersedidos, 2026-11-30
+
+Las frases originales de las secciones 14.3, 14.6 y 20 se conservan como registro del primer teardown, pero sus afirmaciones de defecto no deben leerse como estado actual cuando contradicen la implementación revisada:
+
+- El tutor ya no tiene una identidad fija de Python/IA: el prompt es multidominio, recibe Track/Module/Skill y añade reglas por runtime. La brecha actual es evaluación factual/grounding por disciplina.
+- El control Push ya no parte de `true`; carga la preferencia desde el servidor antes de habilitar la interacción y maneja el fallo de baja sin mentir al usuario.
+- Stripe se conserva como código heredado, pero la ruta está desactivada por defecto. El estado productivo no fue inspeccionado.
+- Los flujos de Duel, Certificate y Mastery incorporaron persistencia confirmada/retry e indisponibilidad separada de 404; siguen sin pruebas ejecutadas en el SHA de release.
