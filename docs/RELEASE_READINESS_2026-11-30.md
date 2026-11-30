@@ -268,3 +268,38 @@ The evidence addendum above records the candidate that was audited before this r
 - The workflow-run lookup for this new documentation-only HEAD returned no associated PR-triggered run at query time. Therefore the latest observed executable CI evidence remains run `46396966743` on parent HEAD `0d7a87ad168de0abd9ab11fe729b093e0afebab9`, with all four jobs lacking steps/logs.
 
 This commit changes documentation only; it does not remediate the worker isolation issue, run tests, validate migrations, or change release disposition.
+
+
+
+## Exact-head continuation — ADR, billing and financial regression tranche
+
+### Remote candidate at this addendum
+
+- PR #489 HEAD: `fa1fd9cc8830e2715046339470c5585d543f2e1a`
+- Base: `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`
+- Compare endpoint: 1,511 commits ahead / 0 behind.
+- PR: OPEN / DRAFT / unmerged; 438 changed paths; +40,518 / −3,232.
+- Workflow run [46408546635](https://github.com/Neopram/whetzy/actions/runs/46408546635) is associated with this exact HEAD. Backend, frontend, E2E and Android all concluded `failure`; every job has `steps=null` and `logs_url=null`. No test/build/checkout execution is evidenced.
+
+### Code fixes and regressions added since the previous checkpoint
+
+1. **ADR-98 Pro Max certification:** server-side certification access now recognizes active Pro Max through `user_meets_tier(user, "pro")`; Pro and expired Pro Max remain ineligible. The UI only offers the one-time price/purchase action when access is not already granted, the paywall is on and the platform sells. Backend and frontend regressions were added; not executed.
+2. **Certification refund evidence:** aligned the atomic-refund regression with the current source behavior: the original purchase row remains with `revoked_at`, preserving financial audit evidence while removing access. The old test expected deletion and was stale.
+3. **Referral welcome expiry (Pg-3):** added a regression proving that when the 30-day welcome lot is extended to 90 days, its negative child ledger entry receives the same expiry.
+4. **Credits and promo concurrency (Pg-4/Pg-7):** added PostgreSQL-only tests using independent sessions for concurrent FIFO spending and max-use promo redemption. They require a disposable migrated `WHETZY_PG_TEST_URL`; they have not run.
+5. **Paddle subscription expiry (Pg-9):** active recurring plans now reject missing or non-future `current_billing_period.ends_at`.
+6. **RevenueCat subscription expiry (Pg-9):** current recurring Pro/Pro Max grants require an integer `expiration_at_ms` in the future. A missing/invalid expiry is recorded as `manual_review` and does not grant access. Unit/integration regressions were added; not executed.
+
+The detailed path-by-path tranche, evidence levels, Pg-1…Pg-12 reconciliation and issue map are in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md). The ADR heading inventory is still not a full implementation audit of all 96 headings.
+
+### Newly tracked unresolved risks
+
+- [#493](https://github.com/Neopram/whetzy/issues/493): define an actual mass-gifting contract; promo-code batch generation alone does not close it.
+- [#494](https://github.com/Neopram/whetzy/issues/494): define whether the 40-minute study session is a goal, soft timer or hard limit before implementation.
+- [#495](https://github.com/Neopram/whetzy/issues/495): concurrent first insert of instructor monthly payout can create duplicate pending rows; keep marketplace/payouts gated.
+- [#496](https://github.com/Neopram/whetzy/issues/496): RevenueCat unsupported event types are acknowledged before durable event logging; review refund/event taxonomy and observability.
+- [#497](https://github.com/Neopram/whetzy/issues/497): require a valid expiry for recurring provider entitlements; code hardening is present, but contract and runtime evidence remain pending.
+
+The historical `WHETZY_OPEN_RISKS.md` is now explicitly labeled as a 2026-11-02 snapshot and links to the current traceability report. The ADR implementation matrix also links the current tranche.
+
+**Disposition remains NOT RELEASE-READY.** No new regression has been executed, no PostgreSQL migration lifecycle has been run, and the CI runner problem persists. No production payment rail/payout, production data, migration, merge or deployment was activated by these changes.
