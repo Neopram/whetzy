@@ -176,3 +176,37 @@ No se declara CI global verde. El SHA `0b499f0ae1a64c93cdaa1b59e60fb438644d7310`
 - **Release:** BLOCKED. The queued run must complete; P0 sandbox isolation, financial/provider concurrency and reconciliation, Track30 independent review, privacy/retention decisions, backup/restore/rollback and Owner acceptance remain gates. No merge, deploy, production migration, pricing/entitlement change, provider activation or production data operation is authorized.
 
 This addendum refreshes only the exact-head observation. It does not rewrite historical run outcomes or change any wave state without new evidence.
+
+
+## Addendum — plan de desbloqueo y ejecución acelerada (2026-11-30)
+
+**Corte exact-SHA:** PR #489 OPEN/DRAFT/unmerged; HEAD observado antes de esta adenda `927061ee9188386f95dcc417d3512b5605270c51`; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. Workflow [46477449588](https://github.com/Neopram/whetzy/actions/runs/46477449588), run #3495, QUEUED al consultar; no hay steps ni conclusión para este SHA. No heredar PASS de otro SHA.
+
+### Decisión de priorización
+
+El cuello de botella dominante es la falta de evidencia reproducible por SHA, no la ausencia de nuevas propuestas. La ejecución recomendada es: (A) restablecer CI con runner/steps/logs reales; (B) remediar en paralelo el aislamiento P0 del playground (#492); (C) ejecutar auditorías read-only independientes de auth/privacidad, DB/concurrencia, pagos, contenido/licencias, motor/tutor, UX/mobile y operaciones; (D) cerrar DB/proveedores en sandbox; (E) continuar WCE/tutor/proyectos; (F) UX/Atlas y expansión comercial.
+
+### Estado de oleadas ratificado en este corte
+
+| Oleada | Estado | Acción inmediata |
+|---|---|---|
+| W0 | PARTIAL | sincronizar snapshots exact-SHA; matriz ADR/ID→código→contrato→consumidor→test→ejecución y evitar duplicados |
+| W1 | BLOCKED | CI real, concurrencia PostgreSQL, privacidad, idempotencia y revisión de seguridad |
+| W2 | PARTIAL / BLOCKED | conservar motores actuales; WCE offline/shadow después de P0; no cambiar serving ni calibración productiva |
+| W3 | BLOCKED | cerrar Vitest/build, regresión visual, WCAG 2.2 AA y compatibilidad real |
+| W4 | BLOCKED — P0 | aislamiento del playground, prueba adversarial y E2E Chromium/Firefox/WebKit |
+| W5 | PARTIAL | validar runtime/UX y consistencia de progreso; no ampliar gamificación antes de estabilidad |
+| W6 | PARTIAL / BLOCKED | evaluación del tutor por tarea/idioma, fuentes, prompt injection, cuotas y fallback |
+| W7 | BLOCKED | sandbox de proveedores, carreras multi-pool y conciliación de eventos; rails reales apagados |
+| W8 | BLOCKED / NO-GO parcial | decisión Owner de retención, revisión independiente de Track30 y derechos/licencias |
+| W9 | BLOCKED | CI, migraciones PG, backups/restore, rollback, observabilidad y staging |
+| W10 | DEFERRED / PARTIAL | métricas y soporte verificables; no bloquear core salvo claims públicos no demostrados |
+| W11 | BLOCKED | suite integrada, seguridad, accesibilidad, performance, staging, rollback y Owner sign-off |
+
+Estos estados no se promocionan por aprobar ADR-101 ni por la creación del plan. El ledger y `scripts/ledger.py` siguen siendo la autoridad de estados numerados.
+
+### Paralelización segura
+
+Se aprueba como método de ejecución (no como cambio de arquitectura): auditar en paralelo siete lotes read-only; centralizar resultados en una matriz de evidencia; permitir un solo integrador para escrituras; usar pruebas focales durante iteración y matriz completa en release; no repetir workflows sin diagnosticar la causa; y vincular cada resultado a su SHA exacto. Los lotes y gates están detallados en `docs/WHETZY_FAST_TRACK_EXECUTION_PLAN_2026-11-30.md`.
+
+**Restricciones:** no modificar master, WI, producción, datos reales, precios, entitlements ni proveedores; no activar payouts; no fusionar ni desplegar. La aprobación es de prioridad y método, no de release.
