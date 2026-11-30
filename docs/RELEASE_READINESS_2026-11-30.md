@@ -410,3 +410,14 @@ This update is documentation only. It does not change application code, run test
 - RevenueCat review now has an official provider taxonomy cross-check; #496 remains open for Transfer correlation and orphan-event evidence. #495 is explicitly a PostgreSQL execution gate after the source lock was confirmed. Worker P0 #492, rate-limit trust/privacy #498/#499, migration lifecycle, Track30, provider sandbox and operational acceptance remain open.
 
 This checkpoint records evidence and source review only. It does not imply any test PASS, runtime verification, production readiness, merge or deployment. **NOT RELEASE-READY.**
+
+
+## Worker P0 adversarial gate — 2026-11-30, commit fc38550c
+
+- Added `frontend/e2e/sandbox.spec.ts` regression that creates unique host-origin IndexedDB and CacheStorage canaries, then attempts to read their markers from the JavaScript exercise Worker. Cleanup deletes only those unique canaries in `finally`.
+- The acceptance assertion requires both stores to be inaccessible. Given the currently observed same-origin Worker construction (`new Worker('/js-worker.js')`), this is expected to expose the existing P0 when executed; it is an intentionally red security gate, **not a remediation or test pass**.
+- No execution output exists. CI has no runner; the test remains WRITTEN / NOT EXECUTED.
+- Remediation candidate documented in #492: opaque-origin sandboxed `srcdoc` frame (`sandbox=allow-scripts`, no `allow-same-origin`) creates a Blob Worker; student code remains only in the Worker; private transferred result/control ports; restrictive CSP. This remains a design hypothesis until Blob Worker CSP behavior and storage isolation pass Chromium, Firefox and WebKit adversarial E2E. Do not silently overwrite ADR-10 or close #492.
+- Candidate HEAD at time of writing: `fc38550c36c2e78264d008008723e1b3ec53d319`; PR #489 remains OPEN / DRAFT / unmerged.
+
+**Disposition: P0 OPEN; no security boundary claimed; NOT RELEASE-READY.**
