@@ -151,3 +151,33 @@ The first target is a **web release candidate**, not an automatic production dep
 6. Only then proceed to the full release gate.
 
 **Final status at this cut-off: NOT RELEASE-READY.** The branch contains substantial implementation and test additions, but CI has not executed the candidate and critical external/Owner gates remain. This is an evidence-based stop, not a judgment that all untested code is defective.
+
+
+## Evidence addendum — continued work, 2026-11-30
+
+After the initial checkpoint, three additional documentation commits were added to this branch:
+
+- `804c2f32f6fdeccb4d61fc350c5e9a6c59fc1156`: this release-readiness checkpoint.
+- `a5487a469fe399a2086e6681f5da4ce3f7be3b59`: complete inventory of decision-log headings.
+- `9bc3c3e3fea81292335cc1a5f1d3c926d63abf3e`: explicit historical-scope warning and link to the current ADR inventory in the implementation matrix.
+- `4439998641cf4b70c8b9c0760f62778e4a7820c6`: current-branch evidence and stale-snapshot warning added to `WHETZY_SCORECARD.md`.
+
+The decision log contains **96 ADR headings**, not 100 contiguous ADR IDs. The missing numeric identifiers are ADR-42, ADR-43, ADR-44 and ADR-64. The new inventory file records all 96 headings and marks implementation as unassessed; it does not claim that 96 decisions are implemented or fully reviewed.
+
+The historical implementation matrix was amended to state clearly that its previous table is partial and uses a stale baseline. The scorecard now warns that its body is a 2026-11-02 snapshot and must not be used as a current score.
+
+### Latest exact candidate evidence
+
+Latest observed branch commit at this addendum: `4439998641cf4b70c8b9c0760f62778e4a7820c6`. Compare to base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`: 1,489 commits ahead, 0 behind.
+
+Workflow runs after the documentation commits:
+- `46396379161`: backend, frontend, E2E and Android all failed with `steps=null`.
+- `46396534738`: backend, frontend, E2E and Android all failed with `steps=null`.
+
+No checkout or test command is evidenced in either run. The runner issue is tracked at [#491](https://github.com/Neopram/whetzy/issues/491). A PR comment records the ADR inventory and runner blocker.
+
+### Canonical roadmap clarification
+
+The repository's `docs/AUTONOMOUS_STATE.md` is the canonical execution ledger and currently lists open work by numbered series (including series 55, 54, 53, 52, 51, 50, 49, 43, 42, 41, 40, 39, 37, 35, 34, 32, 31, 30, 29, 28, 27, 26, 24, 23, 22, 21, 19, 18, 17, 14 and 11). The earlier twelve-wave release view in this document is a release acceptance grouping, **not a replacement for those canonical series or their generated ledger states**. Do not mark the underlying series complete based on this summary.
+
+**Disposition remains NOT RELEASE-READY.** Documentation reconciliation has improved; product implementation, exact-SHA execution and external/Owner acceptance gates remain open.
