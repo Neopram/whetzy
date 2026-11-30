@@ -1,3 +1,5 @@
+> **Advertencia de vigencia — 2026-11-30:** Este informe es una auditoría histórica de solo lectura del master `aa551c80` del 2026-11-06. Sus hallazgos Pg-1…Pg-12 y estados no deben copiarse al candidato actual sin revalidación; varias rutas financieras y de webhook han cambiado. La reconciliación actual por código está en [ADR_TRACEABILITY_AUDIT_2026-11-30.md](docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md), y los gates de release en [RELEASE_READINESS_2026-11-30.md](docs/RELEASE_READINESS_2026-11-30.md). Este documento queda como evidencia histórica, no como registro vivo.
+
 **Modelo en uso:** `claude-sonnet-5-5` (Sonnet 5.5; `get_session`: `session_context.model` y `last_served_model`) · **master:** `aa551c80a1f67bcc59ba17bf8462aabaa897b5ff` (`git ls-remote origin refs/heads/master`) · **Fecha:** 2026-11-06
 
 # WHETZY — Informe maestro de auditoría (v3)
