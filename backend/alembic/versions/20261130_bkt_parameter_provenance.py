@@ -1,6 +1,6 @@
 """Version and preserve provenance for per-skill BKT parameter sets.
 
-Revision ID: 20261130_bkt_parameter_provenance
+Revision ID: 20261130_bkt_param_prov
 Revises: 20261130_test_out_engine_ledger
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 import sqlalchemy as sa
 from alembic import op
 
-revision = "20261130_bkt_parameter_provenance"
+revision = "20261130_bkt_param_prov"
 down_revision = "20261130_test_out_engine_ledger"
 branch_labels = None
 depends_on = None

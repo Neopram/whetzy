@@ -1,7 +1,7 @@
 """Add a nullable ownership token to background job claims.
 
 Revision ID: 20261130_job_claim_token
-Revises: 20261130_admin_action_log_context
+Revises: 20261130_admin_action_ctx
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "20261130_job_claim_token"
-down_revision = "20261130_admin_action_log_context"
+down_revision = "20261130_admin_action_ctx"
 branch_labels = None
 depends_on = None
 

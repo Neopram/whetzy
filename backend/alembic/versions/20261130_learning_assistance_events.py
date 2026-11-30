@@ -1,15 +1,15 @@
 """Record server-confirmed learning assistance events for BKT eligibility.
 
-Revision ID: 20261130_learning_assistance_events
-Revises: 20261130_bkt_parameter_provenance
+Revision ID: 20261130_learning_events
+Revises: 20261130_bkt_param_prov
 """
 from __future__ import annotations
 
 import sqlalchemy as sa
 from alembic import op
 
-revision = "20261130_learning_assistance_events"
-down_revision = "20261130_bkt_parameter_provenance"
+revision = "20261130_learning_events"
+down_revision = "20261130_bkt_param_prov"
 branch_labels = None
 depends_on = None
 

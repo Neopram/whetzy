@@ -55,7 +55,7 @@ def _base(conn: sa.Connection) -> None:
 
 def test_revision_extends_exam_snapshot_migration():
     migration = _migration()
-    assert migration.revision == "20261130_session_delivery_snapshots"
+    assert migration.revision == "20261130_session_delivery_snap"
     assert migration.down_revision == "20261130_exam_question_snapshots"
 
 

@@ -13,7 +13,7 @@ PATH = (
     Path(__file__).resolve().parents[1]
     / "alembic"
     / "versions"
-    / "20261130_engine_transition_snapshots.py"
+    / "20261130_engine_transition.py"
 )
 
 
@@ -39,8 +39,8 @@ def _base(conn: sa.Connection) -> None:
 
 def test_revision_extends_session_delivery_snapshots():
     migration = _migration()
-    assert migration.revision == "20261130_engine_transition_snapshots"
-    assert migration.down_revision == "20261130_session_delivery_snapshots"
+    assert migration.revision == "20261130_engine_transition"
+    assert migration.down_revision == "20261130_session_delivery_snap"
 
 
 def test_upgrade_adds_nullable_transition_snapshot_and_preserves_history():

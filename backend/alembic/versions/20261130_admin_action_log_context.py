@@ -1,15 +1,15 @@
 """Add outcome and bounded request correlation to admin action history.
 
-Revision ID: 20261130_admin_action_log_context
-Revises: 20261130_learning_assistance_events
+Revision ID: 20261130_admin_action_ctx
+Revises: 20261130_learning_events
 """
 from __future__ import annotations
 
 import sqlalchemy as sa
 from alembic import op
 
-revision = "20261130_admin_action_log_context"
-down_revision = "20261130_learning_assistance_events"
+revision = "20261130_admin_action_ctx"
+down_revision = "20261130_learning_events"
 branch_labels = None
 depends_on = None
 

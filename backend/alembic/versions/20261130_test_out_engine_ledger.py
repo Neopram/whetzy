@@ -1,7 +1,7 @@
 """Persist private engine transition ledger for non-Response test-outs.
 
 Revision ID: 20261130_test_out_engine_ledger
-Revises: 20261130_engine_transition_snapshots
+Revises: 20261130_engine_transition
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "20261130_test_out_engine_ledger"
-down_revision = "20261130_engine_transition_snapshots"
+down_revision = "20261130_engine_transition"
 branch_labels = None
 depends_on = None
 
