@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
-import pytest
+from types import SimpleNamespace
 
+import pytest
+from starlette.requests import Request
+from sqlalchemy import select
+
+from app.core.admin_failure_audit import AdminFailureAuditMiddleware
 from app.models.admin import AdminActionFailure
 
 
@@ -41,3 +46,49 @@ async def test_owner_2fa_can_list_minimal_failure_evidence(
     assert "body" not in item
     assert "ip" not in item
     assert "headers" not in item
+
+
+@pytest.mark.asyncio
+async def test_failure_middleware_persists_only_route_template_and_correlation(
+    db_session,
+) -> None:
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "https",
+        "path": "/api/v1/admin/users/12345/disable",
+        "raw_path": b"/api/v1/admin/users/12345/disable",
+        "query_string": b"email=private@example.test&token=must-not-be-saved",
+        "headers": [
+            (b"host", b"whetzy.test"),
+            (b"authorization", b"Bearer must-not-be-saved"),
+            (b"x-forwarded-for", b"203.0.113.99"),
+        ],
+        "client": ("203.0.113.99", 443),
+        "server": ("whetzy.test", 443),
+        "route": SimpleNamespace(path="/api/v1/admin/users/{user_id}/disable"),
+        "state": {"request_id": "audit-minimal-001"},
+    }
+    request = Request(scope)
+
+    # _record opens the application's AsyncSessionLocal itself rather than
+    # reusing the failed business-request session.
+    await AdminFailureAuditMiddleware._record(request, 500, "RuntimeError")
+
+    row = await db_session.scalar(
+        select(AdminActionFailure).where(
+            AdminActionFailure.request_id == "audit-minimal-001"
+        )
+    )
+    assert row is not None
+    assert row.method == "POST"
+    assert row.route == "/api/v1/admin/users/{user_id}/disable"
+    assert row.status_code == 500
+    assert row.error_type == "RuntimeError"
+    assert "12345" not in row.route
+    assert not hasattr(row, "body")
+    assert not hasattr(row, "ip")
+    assert not hasattr(row, "headers")
+    assert not hasattr(row, "query_string")
