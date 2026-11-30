@@ -6,10 +6,10 @@
  * from coverage, see vitest.config.ts) and useSqlRuntime already has its
  * own dedicated worker-level tests. What useRuntime itself is responsible
  * for — routing status/runCode to the right underlying runtime, disabling
- * the inactive one, and dispatching js to the Worker sandbox — is what these
- * tests exercise. `Worker` y `URL.createObjectURL` los aporta el doble de
- * src/test/setup.ts: jsdom no los trae. Ese doble ejecuta el codigo en el
- * mismo hilo, asi que aqui se prueba el cableado, no el aislamiento real.
+ * the inactive one, and dispatching JS to its dedicated Worker — is what these
+ * tests exercise. The jsdom doubles provide Worker and MessageChannel; they
+ * execute in the same thread, so these tests prove the contract, not CSP or
+ * actual isolation. Those are covered by browser E2E.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';

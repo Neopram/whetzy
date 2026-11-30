@@ -151,15 +151,32 @@ worker. The worker is terminated after `timeoutMs` (default 5 000 ms).
    when `URL.createObjectURL` with `{type: 'application/javascript'}` achieves
    the same isolation from a string literal in the component.
 
-A Blob-URL Worker satisfies all three constraints: it runs off the main thread,
-the Blob URL has no script-src CSP restriction in Chrome/Firefox/Safari, it
-cannot access the DOM, and `worker.terminate()` provides hard timeout semantics
-without a `try/catch` around `setTimeout` on the main thread.
+A Blob-URL Worker runs off the main thread and cannot access the DOM. That
+isolation is useful for responsiveness, but it is **not equivalent to a network-
+restricted security boundary**: a Blob Worker inherits relevant CSP from its
+creator and can use Worker networking APIs unless a restrictive policy blocks
+them. The original implementation is retained here as the historical choice;
+the security limits are clarified by the 2026-11-30 amendment below.
 
 **`new Function` instead of raw `eval`:** `new Function('console', code)(c)`
 scopes `console` as a parameter, preventing the worker's native `console` from
 printing to DevTools (where it would be invisible to the question runner) and
-allowing the captured `logs` array to be `postMessage`-d back.
+allowing captured logs to be returned to the runner.
+
+**Amendment — 2026-11-30, PR #489:** replace the Blob Worker with a same-origin
+dedicated `/js-worker.js` asset. Its response CSP permits `unsafe-eval` only
+for running the exercise, sets `connect-src 'none'`, disables imported script
+sources and child workers, and sends results over a transferred `MessagePort`
+rather than trusting learner-controlled `self.postMessage`. The app's other
+workers receive their own narrower policies: SQL may fetch only same-origin
+self-hosted WASM assets; Pyodide may load its same-origin JS/WASM runtime but
+cannot connect to the API origin or spawn child workers. Vite dev/preview mirrors
+the production header rules, and browser E2E exercises these restrictions.
+
+CSP is defense in depth, not a VM or proof against every browser/runtime attack.
+Python/SQL/JS work remains client-side practice and is not server-authoritative
+unless a server verifier explicitly accepts it. Never place secrets or trusted
+application data in an exercise Worker.
 
 **Alternatives discarded:** `eval` on main thread (CSP + blocks UI); `<iframe
 sandbox>` (CSP relaxation needed, DOM reachable); server-side execution (latency,

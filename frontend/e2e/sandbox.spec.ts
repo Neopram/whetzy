@@ -107,12 +107,19 @@ test.describe('JavaScript Worker isolation', () => {
   test('blocks outbound connections, imported scripts and nested workers', async ({ page }) => {
     await page.goto('/');
 
-    const response = await page.request.get(new URL('/js-worker.js', page.url()).toString());
-    expect(response.ok()).toBe(true);
-    const policy = response.headers()['content-security-policy'] ?? '';
-    expect(policy).toContain("connect-src 'none'");
-    expect(policy).toContain("worker-src 'none'");
-    expect(policy).toContain("script-src 'unsafe-eval'");
+    const workerPolicies = new Map<string, string>();
+    for (const path of ['/js-worker.js', '/sql-worker.js', '/pyodide-worker.js']) {
+      const response = await page.request.get(new URL(path, page.url()).toString());
+      expect(response.ok(), `${path} must be served as a real Worker asset`).toBe(true);
+      workerPolicies.set(path, response.headers()['content-security-policy'] ?? '');
+    }
+
+    const jsPolicy = workerPolicies.get('/js-worker.js') ?? '';
+    expect(jsPolicy).toContain("connect-src 'none'");
+    expect(jsPolicy).toContain("worker-src 'none'");
+    expect(jsPolicy).toContain("script-src 'unsafe-eval'");
+    expect(workerPolicies.get('/sql-worker.js')).toContain("'wasm-unsafe-eval'");
+    expect(workerPolicies.get('/pyodide-worker.js')).toContain("connect-src 'self'");
 
     const result = await page.evaluate(async () => {
       const worker = new Worker('/js-worker.js');

@@ -108,8 +108,7 @@ Object.defineProperty(globalThis, 'Worker', {
   configurable: true,
 });
 
-// Siempre, no solo si falta: jsdom 30 trae su propio createObjectURL y revienta
-// (`reading '_buffer'`) con el Blob que construye useRuntime. El FakeWorker no
-// lee la URL, así que el doble basta.
+// Keep download tests deterministic: jsdom's Blob URL implementation differs
+// from browsers. This stub is for UI download flows, not the JS Worker runtime.
 URL.createObjectURL = () => 'blob:fake';
 URL.revokeObjectURL = () => undefined;

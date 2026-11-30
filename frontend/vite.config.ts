@@ -34,7 +34,7 @@ function exerciseWorkerCspPlugin(): Plugin {
     '/js-worker.js':
       "default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'",
     '/sql-worker.js':
-      "default-src 'none'; script-src 'self'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+      "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
     '/pyodide-worker.js':
       "default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
   };

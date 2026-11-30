@@ -45,5 +45,4 @@ self.onmessage = async function (event) {
     error,
     timedOut: false,
   });
-  resultPort.close();
 };
