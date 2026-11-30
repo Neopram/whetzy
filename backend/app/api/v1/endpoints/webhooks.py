@@ -51,11 +51,13 @@ async def handle_payout_completed(
     # pagos a la vez se cerraba el que saliera primero. El instructor del evento debe
     # coincidir con el dueño del pago.
     payout = await db.scalar(
-        select(InstructorPayout).where(
+        select(InstructorPayout)
+        .where(
             InstructorPayout.id == payout_uuid,
             InstructorPayout.instructor_id == instructor_uuid,
             InstructorPayout.status == "processing",
         )
+        .with_for_update()
     )
 
     if not payout:
@@ -82,12 +84,21 @@ async def handle_payout_completed(
     if parsed is None:
         parsed = now
 
-    if amount_cents is not None and amount_cents != payout.earnings_cents:
-        # Solo aviso: con los payouts apagados (H.25) no hay datos reales con los que decidir
-        # si un importe distinto debe frenar el cierre.
-        logger.warning(
-            "payout %s: el evento trae %s céntimos y el pago tiene %s", payout.id, amount_cents, payout.earnings_cents
+    # A payment completion is financial evidence. A missing, non-integer,
+    # boolean, or mismatched amount must never turn a prepared payout into a
+    # completed one. Leave it in processing for explicit Owner reconciliation.
+    if (
+        isinstance(amount_cents, bool)
+        or not isinstance(amount_cents, int)
+        or amount_cents != payout.earnings_cents
+    ):
+        logger.error(
+            "payout_completion_amount_mismatch payout=%s event_amount=%r expected_amount=%s",
+            payout.id,
+            amount_cents,
+            payout.earnings_cents,
         )
+        return
 
     payout.status = "completed"
     payout.payout_date = parsed
