@@ -401,3 +401,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md` | auditoría-viva | inventario Python/npm, lockfiles, Actions refs, .env y hallazgos de supply chain | completar scanner de secretos, licencias transitivas y pinning solo tras revisión; no cambiar dependencias a ciegas | 2026-11-30 |
 
 | `docs/WHETZY_AUTH_PRIVACY_STATIC_AUDIT_2026-11-30.md` | auditoría-viva | autorización, sesiones, 2FA, exportación RGPD, borrado, retención y gaps legales/operativos | completar con tests ejecutados, pentest y revisión legal; no presentar pseudonimización como anonimización | 2026-11-30 |
+
+| `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md` | checkpoint-histórico | snapshot de CI, playground P0 y Track30 NO_GO sobre SHA `df05bb16...` | preservar como historial; no usar como HEAD vigente; consultar PR/Actions live | 2026-11-30 |

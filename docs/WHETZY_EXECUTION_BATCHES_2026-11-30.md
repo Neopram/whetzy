@@ -182,3 +182,12 @@ Cada entrada futura debe usar este formato:
 - **T13/T14 observación:** el RUNBOOK declara 94 migraciones y head esperado `20261130_admin_failure_audit`; existe `backend/tests/test_alembic_revision_graph.py` que comprueba unicidad, padres presentes, un solo head, aciclicidad y coincidencia con Alembic ScriptDirectory. El test existe, pero no se ejecutó; PostgreSQL fresh/downgrade/re-upgrade sigue sin evidencia.
 - **Cambios de runtime realizados:** solo corrección de propagación de error en `scripts/db_restore.sh`; no se tocaron datos, DB, producción, master, precios, pagos ni WI.
 - **Próxima sesión:** recuperar runner/logs exact-SHA; ejecutar guards y nueva regresión restore; completar T03/T04; resolver ADR-10/#492; luego auditoría de datos/migraciones.
+
+
+### Sesión 2026-11-30 — corte adicional / Track30 / restore modes
+- **HEAD verificado antes de este checkpoint:** `6a2f6e42f28c69245c41dfe7a9e95c6c18479538`; PR #489 OPEN/DRAFT/unmerged; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- **Run exact-SHA:** `46482904417`, QUEUED; backend/frontend/e2e/android queued, sin steps/logs/conclusión. No hay PASS ni FAIL de suites.
+- **T12 modo de archivos:** se detectó que el primer commit del fix de restore había cambiado accidentalmente el modo ejecutable de `scripts/db_restore.sh` de 100755 a 100644. Se corrigió; ambos `scripts/db_restore.sh` y `scripts/test_db_restore_error_handling.sh` están ahora 100755. El test se invoca explícitamente con `bash` desde CI. No se ejecutó localmente ni en CI.
+- **Track30 (gate de contenido, no confundir con tanda T30):** `content/release_gates.json` confirma `status=NO_GO`, 32 lecciones/420 preguntas, 11 lecciones reescritas, 100 citas sustituidas, 8 preguntas corregidas; segunda revisión independiente y sign-offs siguen pendientes, `approved_at/by=null`. No se altera el gate. Debe añadirse como blocker explícito de release y completarse antes de promoción.
+- **T13/T14:** RUNBOOK declara 94 revisiones y expected head `20261130_admin_failure_audit`; existe test estático `backend/tests/test_alembic_revision_graph.py` para un solo head, padres presentes, unicidad, aciclicidad y ScriptDirectory. No ejecutado; PostgreSQL fresh/downgrade/re-upgrade sigue sin evidencia.
+- **Checkpoint externo de continuidad:** `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md` es un snapshot histórico del SHA `df05bb16...`; conservarlo, pero no tratarlo como estado actual. Esta sesión releyó el live HEAD antes de continuar.

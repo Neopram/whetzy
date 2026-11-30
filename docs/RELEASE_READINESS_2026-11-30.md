@@ -536,3 +536,10 @@ La revisión estática identifica controles de autorización, 2FA, rate limiting
 ## Addendum — restore script correction / current cut (2026-11-30)
 
 Se corrigió `scripts/db_restore.sh` para no ocultar el exit code de `pg_restore`; se añadió prueba con stubs al CI backend. El test no se ha ejecutado. HEAD `5bdbb27520bea827cffe2076cc011d1c50f470c0`; run exact-SHA `46482381309` QUEUED. No hay aprobación de release: CI, restore real, migraciones PostgreSQL, playground P0 y revisión independiente continúan abiertos.
+
+
+## Addendum — Track30 content NO_GO (2026-11-30)
+
+Se verificó `content/release_gates.json`: Track30 está en `NO_GO`; 32 lecciones y 420 preguntas dentro del alcance, 11 lecciones reescritas, 100 citas sustituidas, 8 preguntas corregidas. Falta segunda revisión independiente de originalidad/similitud, factualidad/ambigüedad y pedagogía ES/EN; sign-offs y aprobación siguen null. No cambiar el gate sin evidencia independiente. El estado se documenta también en `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30.md` (snapshot histórico, no SHA actual).
+
+El run exact-SHA `46482904417` para `6a2f6e42f28c69245c41dfe7a9e95c6c18479538` está QUEUED; los cuatro jobs no muestran steps. Restore script fix y test existen pero no se ejecutaron. Release continúa BLOCKED.

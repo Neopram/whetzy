@@ -269,3 +269,8 @@ T12 IN_PROGRESS. Se detectó y corrigió un falso éxito en `scripts/db_restore.
 ## Addendum — corte de continuidad (2026-11-30)
 
 HEAD `5bdbb27520bea827cffe2076cc011d1c50f470c0`; run exact-SHA `46482381309` QUEUED (4 jobs, sin steps). T12 incluye fix de propagación de error en pg_restore, test stub y step CI; todo escrito/no ejecutado. T13/T14 siguen sin ejecución: hay test estático del grafo Alembic y 94 migraciones, expected head `20261130_admin_failure_audit`; falta prueba real del parser/Alembic/PostgreSQL. Continúan T03/T04, T10/T11, T17/T18 como arriba en el registro de tandas.
+
+
+## Addendum — Track30 y corrección de modo de scripts (2026-11-30)
+
+Track30 content gate permanece `NO_GO`: 32 lecciones/420 preguntas; 11 lecciones reescritas, 100 citas reemplazadas, 8 preguntas corregidas; segunda revisión independiente pendiente y aprobaciones null. Es un blocker de release, no debe confundirse con la tanda de ejecución T30. T12: ambos scripts de restore quedaron con modo 100755 tras corregir una regresión accidental de permisos; test escrito/no ejecutado. Run exact-SHA `46482904417` para HEAD `6a2f6e42f28c69245c41dfe7a9e95c6c18479538` sigue queued en cuatro jobs.
