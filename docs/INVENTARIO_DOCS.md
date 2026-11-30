@@ -1,4 +1,4 @@
-# Inventario de documentos — corte 2026-11-29
+# Inventario de documentos — corte 2026-11-30
 
 Paso 6 del prompt del dueño del 2026-10-01: todos los `.md` del repo fuera de `node_modules`, cada uno
 con su clase y una línea de por qué. La cobertura se contrasta con `git ls-files '*.md'` mediante
@@ -16,16 +16,16 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 274 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 279 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 28 |
-| referencia-viva | 110 |
-| histórico | 91 |
+| referencia-viva | 113 |
+| histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **274** |
+| **Total** | **279** |
 
 ## Raíz del repo y otras carpetas
 
@@ -372,3 +372,14 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 
 | `docs/CI_RUNNER_BLOCKER_2026-11-29.md` | referencia-viva | diagnóstico fechado del bloqueo de CI; registra evidencia de runner/steps y el gate de desbloqueo, sin inferir causa raíz | se mantiene hasta que exista ejecución verificable | 2026-11-29 |
+
+
+## Auditorías y continuidad — 2026-11-30
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/CONTINUITY_2026-11-29_BKT_ELIGIBILITY.md` | referencia-viva | continuidad técnica de elegibilidad/calibración BKT y evidencia asociada; no certifica despliegue | mantener como handoff fechado y reconciliar con el motor y ledger | 2026-11-29 |
+| `docs/RELEASE_READINESS_2026-11-30.md` | referencia-viva | evaluación fechada de release gates y riesgos; no sustituye los estados del ledger ni la aprobación del dueño | actualizar solo con evidencia ejecutada y mantener bloqueos explícitos | 2026-11-30 |
+| `docs/WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md` | referencia-viva | matriz de datos, finalidad, retención, purga y exportación; referencia para privacidad y RGPD | reconciliar con modelos, tareas, exportación y borrado antes de release | 2026-11-29 |
+| `docs/engineering/ADR_INVENTORY_AUDIT_2026-11-30.md` | histórico | auditoría fechada del inventario de ADRs; no sustituye DECISIONS.md | conservar como evidencia y trasladar gaps confirmados al ledger | 2026-11-30 |
+| `docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md` | histórico | auditoría fechada de trazabilidad ADR → código → tests → evidencia | conservar como corte histórico y repetir al cerrar la reconciliación | 2026-11-30 |
