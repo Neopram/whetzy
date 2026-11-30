@@ -143,6 +143,7 @@ sigue valiendo (RUNBOOK §1). Después, `node frontend/scripts/check-deployed.mj
 | Auditoría de brechas y riesgos del producto | [PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md](PRODUCT_TEARDOWN_AND_GAP_REGISTER_2026-11-29.md) |
 | Política técnica de retención, exportación y borrado (corte 2026-11-29; no sustituye revisión legal) | [WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md](WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md) |
 | Catálogo integral de 15 dominios de capacidad, estándares, prioridades y aceptación | [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md) |
+| Aprobación estratégica ADR-101: D01–D15, WCE, expansiones y assurance integradas en W0–W11 | [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md) |
 
 La arquitectura WCE es una dirección de diseño, no una afirmación de implementación. El estado operativo sigue exclusivamente en AUTONOMOUS_STATE.md; las decisiones, en DECISIONS.md.
 
@@ -154,4 +155,3 @@ La arquitectura WCE es una dirección de diseño, no una afirmación de implemen
 |---|---|
 | Diagnóstico verificable del bloqueo de GitHub Actions, runner y criterios de desbloqueo (2026-11-29) | [CI_RUNNER_BLOCKER_2026-11-29.md](CI_RUNNER_BLOCKER_2026-11-29.md) |
 
-| Aprobación estratégica del alcance World-Class D01–D15, WCE, expansiones y assurance; crosswalk W0–W11 | [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md) |
