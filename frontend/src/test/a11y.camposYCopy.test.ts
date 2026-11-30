@@ -26,7 +26,7 @@ describe('H9: campos con nombre accesible', () => {
 describe('H10: foco visible en el buscador de términos', () => {
   it('.search no usa outline: none', () => {
     const css = read('pages/TracksScreen.module.css');
-    const reglas = [...css.matchAll(/\.search:focus[^\{]*\{[^}]*\}/g)].map((m) => m[0]);
+    const reglas = [...css.matchAll(/\.search:focus[^{]*\{[^}]*\}/g)].map((m) => m[0]);
     expect(reglas.length).toBeGreaterThan(0);
     expect(reglas.filter((r) => /outline:\s*(none|0)\b/.test(r))).toEqual([]);
   });
