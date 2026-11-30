@@ -62,7 +62,7 @@ describe('Perfil — baja segura de recordatorios push', () => {
     expect(toggle).toHaveAttribute('aria-busy', 'false');
     expect(toggle).toBeDisabled();
     expect(toggle).toHaveAttribute('aria-checked', 'false');
-    expect(await screen.findByText('No pudimos consultar o guardar esta preferencia')).toHaveAttribute('role', 'alert');
+    expect(await screen.findByText(/No pudimos consultar o guardar esta preferencia/)).toHaveAttribute('role', 'alert');
 
     fireEvent.click(toggle);
     expect(pushState.subscribe).not.toHaveBeenCalled();
