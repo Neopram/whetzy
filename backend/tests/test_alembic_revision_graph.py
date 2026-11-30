@@ -110,6 +110,12 @@ def test_adaptive_evidence_migrations_extend_the_canonical_head_in_order() -> No
     assert graph["20261130_job_claim_token"] == (
         "20261130_admin_action_log_context",
     )
+    assert graph["20261130_provider_event_log"] == (
+        "20261130_job_claim_token",
+    )
+    assert graph["20261130_admin_failure_audit"] == (
+        "20261130_provider_event_log",
+    )
 
 
 def test_alembic_script_directory_matches_the_static_revision_graph() -> None:
@@ -131,4 +137,4 @@ def test_alembic_script_directory_matches_the_static_revision_graph() -> None:
 
     assert set(scripts.get_heads()) == expected_heads
     assert loaded_revisions == set(graph)
-    assert scripts.get_current_head() == "20261130_job_claim_token"
+    assert scripts.get_current_head() == "20261130_admin_failure_audit"
