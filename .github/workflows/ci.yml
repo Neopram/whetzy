@@ -35,6 +35,9 @@ jobs:
       GROQ_API_KEY: ""
       COVERAGE_FILE: /tmp/.coverage_whetzy
       TEST_SHARED_CONTROLS_DATABASE_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
+      # Real row-lock/transaction regressions use the same disposable,
+      # fully migrated PostgreSQL service; SQLite cannot prove these guarantees.
+      WHETZY_PG_TEST_URL: postgresql+asyncpg://whetzy:whetzy@localhost:5432/whetzy_shared_controls_test
 
     steps:
       - uses: actions/checkout@v7
