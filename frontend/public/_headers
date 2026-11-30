@@ -28,10 +28,15 @@
   X-Robots-Tag: noindex
 
 
-# Learner JavaScript may evaluate snippets, but cannot access application/API
-# network origins, load imported scripts or spawn child workers.
-/js-worker.js
-  Content-Security-Policy: default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'
+# The exercise document is only framed with sandbox="allow-scripts" (no
+# allow-same-origin). Its response policy pins the trusted bootstrap script;
+# the bootstrap creates one Blob Worker with an opaque origin and no network.
+# The host receives results only over a transferred MessagePort.
+/js-sandbox-frame.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-sYfjLGVQamOM6B0ZbsZhf79dBxsqwfXg6obydTHSU8o=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
 
 # sql.js needs same-origin runtime assets only; no external connections or
 # nested workers are required.

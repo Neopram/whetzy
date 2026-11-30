@@ -1,15 +1,8 @@
 // Unified runtime abstraction over Python (Pyodide), SQL (sql.js), and JS.
 //
-// Both usePyodide and useSqlRuntime are always called unconditionally (React
-// hook rules). Each accepts a `disabled` flag so only the active runtime
-// actually creates its worker. Passing the runtime type to this hook routes
-// the returned { status, runCode } to the correct underlying runtime.
-//
-// Supported runtimes:
-//   'python' — Pyodide WASM, used for fill_blank_exec and fix_bug questions
-//   'sql'    — sql.js WASM (SQLite), used for sql_exec questions
-//   'js'     — same-origin Web Worker: console captured and timeout via terminate;
-//              worker-specific CSP blocks network, imported scripts and child workers
+// JavaScript exercises run in a Blob Worker created by a sandboxed iframe with
+// an opaque origin. The host can terminate the entire frame on timeout; student
+// code never runs in the app origin or has access to the host DOM.
 
 import { usePyodide } from './usePyodide';
 import { useSqlRuntime } from './useSqlRuntime';
@@ -17,33 +10,81 @@ import type { RunResult } from './usePyodide';
 
 export type RuntimeType = 'python' | 'sql' | 'js';
 
-// The JS runtime is a same-origin dedicated Worker with a response CSP that
-// blocks network access, imported scripts and nested workers. The result uses
-// a transferred MessagePort so learner code cannot forge a host result via
-// self.postMessage().
 function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
   return new Promise<RunResult>((resolve) => {
-    const worker = new Worker('/js-worker.js');
-    const channel = new MessageChannel();
+    const frame = document.createElement('iframe');
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.setAttribute('title', 'Isolated JavaScript exercise');
+    frame.tabIndex = -1;
+    frame.referrerPolicy = 'no-referrer';
+    Object.assign(frame.style, {
+      position: 'fixed',
+      width: '0',
+      height: '0',
+      border: '0',
+      opacity: '0',
+      pointerEvents: 'none',
+    });
+
     let settled = false;
+    let channel: MessageChannel | undefined;
+    let timer: ReturnType<typeof setTimeout>;
     const settle = (result: RunResult) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      worker.terminate();
-      channel.port1.close();
+      frame.onload = null;
+      frame.onerror = null;
+      channel?.port1.close();
+      frame.remove();
       resolve(result);
     };
-    const timer = setTimeout(() => {
+
+    timer = setTimeout(() => {
       settle({ output: '', error: null, timedOut: true });
     }, timeoutMs);
-    channel.port1.onmessage = (event: MessageEvent<RunResult>) => settle(event.data);
-    channel.port1.onmessageerror = () =>
-      settle({ output: '', error: 'Worker result could not be decoded', timedOut: false });
-    worker.onerror = (event) =>
-      settle({ output: '', error: event.message || 'Worker error', timedOut: false });
-    channel.port1.start();
-    worker.postMessage({ code }, [channel.port2]);
+
+    frame.onerror = () => settle({
+      output: '',
+      error: 'Isolated JavaScript frame could not be loaded',
+      timedOut: false,
+    });
+    frame.onload = () => {
+      if (!frame.contentWindow) {
+        settle({ output: '', error: 'Isolated JavaScript frame is unavailable', timedOut: false });
+        return;
+      }
+      channel = new MessageChannel();
+      channel.port1.onmessage = (event: MessageEvent<RunResult>) => {
+        const value = event.data;
+        if (
+          !value ||
+          typeof value.output !== 'string' ||
+          typeof value.timedOut !== 'boolean'
+        ) {
+          settle({ output: '', error: 'Invalid isolated runtime result', timedOut: false });
+          return;
+        }
+        settle({
+          output: value.output.slice(0, 64 * 1024),
+          error: value.error == null ? null : String(value.error).slice(0, 2048),
+          timedOut: value.timedOut,
+        });
+      };
+      channel.port1.onmessageerror = () => settle({
+        output: '',
+        error: 'Isolated runtime result could not be decoded',
+        timedOut: false,
+      });
+      channel.port1.start();
+      // The frame has an opaque origin, so "*" is required. The transferred
+      // MessagePort is the only return path; window messages are not trusted.
+      frame.contentWindow.postMessage({ code }, '*', [channel.port2]);
+    };
+
+    frame.src = '/js-sandbox-frame.html';
+    document.body.append(frame);
   });
 }
 

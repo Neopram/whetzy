@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isolated exercise runtime</title>
+</head>
+<body>
+<script>
+(() => {
+  "use strict";
+
+  const MAX_CODE_BYTES = 50 * 1024;
+  const MAX_OUTPUT_CHARS = 64 * 1024;
+  let accepted = false;
+
+  const workerSource = `
+    "use strict";
+
+    // Worker APIs are disabled in addition to the opaque-origin boundary and CSP.
+    try {
+      Object.defineProperty(self, "Worker", { value: undefined, configurable: false });
+      Object.defineProperty(self, "SharedWorker", { value: undefined, configurable: false });
+    } catch {}
+
+    self.onmessage = async (event) => {
+      const resultPort = event.ports && event.ports[0];
+      if (!resultPort) return;
+
+      const logs = [];
+      let outputSize = 0;
+      const log = (...args) => {
+        if (outputSize >= ${MAX_OUTPUT_CHARS}) return;
+        const line = args.map((value) => {
+          if (typeof value !== "object" || value === null) return String(value);
+          try {
+            const json = JSON.stringify(value);
+            return json === undefined ? String(value) : json;
+          } catch {
+            return "[unserializable object]";
+          }
+        }).join(" ");
+        const remaining = ${MAX_OUTPUT_CHARS} - outputSize;
+        const clipped = line.slice(0, remaining);
+        logs.push(clipped);
+        outputSize += clipped.length;
+      };
+      const safeConsole = { log, error: log, warn: log, info: log, debug: log };
+
+      let error = null;
+      try {
+        const execute = new Function(
+          "console",
+          \`return (async function () {\\n\${String(event.data && event.data.code || "")}\\n}).call(undefined)\`,
+        );
+        await execute(safeConsole);
+      } catch (caught) {
+        error = caught instanceof Error ? caught.message : String(caught);
+      }
+
+      resultPort.postMessage({
+        output: logs.join("\\n"),
+        error,
+        timedOut: false,
+      });
+      resultPort.close();
+    };
+  `;
+
+  addEventListener("message", (event) => {
+    if (
+      accepted ||
+      event.source !== parent ||
+      !event.ports ||
+      event.ports.length !== 1 ||
+      !event.data ||
+      typeof event.data.code !== "string"
+    ) return;
+
+    accepted = true;
+    const hostPort = event.ports[0];
+    const code = event.data.code;
+    if (new TextEncoder().encode(code).byteLength > MAX_CODE_BYTES) {
+      hostPort.postMessage({
+        output: "",
+        error: "Exercise code exceeds the 50 KiB limit",
+        timedOut: false,
+      });
+      hostPort.close();
+      return;
+    }
+
+    let worker;
+    let workerUrl;
+    const resultChannel = new MessageChannel();
+    const settle = (result) => {
+      try { hostPort.postMessage(result); } catch {}
+      try { resultChannel.port1.close(); } catch {}
+      try { worker?.terminate(); } catch {}
+      try { if (workerUrl) URL.revokeObjectURL(workerUrl); } catch {}
+      try { hostPort.close(); } catch {}
+    };
+
+    try {
+      workerUrl = URL.createObjectURL(
+        new Blob([workerSource], { type: "text/javascript" }),
+      );
+      worker = new Worker(workerUrl);
+    } catch (caught) {
+      settle({
+        output: "",
+        error: caught instanceof Error ? caught.message : String(caught),
+        timedOut: false,
+      });
+      return;
+    }
+
+    resultChannel.port1.onmessage = (resultEvent) => {
+      const value = resultEvent.data;
+      if (
+        !value ||
+        typeof value.output !== "string" ||
+        typeof value.timedOut !== "boolean"
+      ) {
+        settle({ output: "", error: "Invalid sandbox result", timedOut: false });
+        return;
+      }
+      settle({
+        output: value.output.slice(0, MAX_OUTPUT_CHARS),
+        error: value.error == null ? null : String(value.error).slice(0, 2048),
+        timedOut: value.timedOut,
+      });
+    };
+    resultChannel.port1.onmessageerror = () => {
+      settle({ output: "", error: "Sandbox result could not be decoded", timedOut: false });
+    };
+    worker.onerror = (workerEvent) => {
+      settle({
+        output: "",
+        error: workerEvent.message || "Sandbox worker failed",
+        timedOut: false,
+      });
+    };
+    resultChannel.port1.start();
+    worker.postMessage({ code }, [resultChannel.port2]);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>

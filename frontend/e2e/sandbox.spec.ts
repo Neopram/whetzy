@@ -103,77 +103,102 @@ test.describe('Pyodide sandbox hardening', () => {
 });
 
 
-test.describe('JavaScript Worker isolation', () => {
-  test('blocks outbound connections, imported scripts and nested workers', async ({ page }) => {
+test.describe('JavaScript opaque-origin sandbox isolation', () => {
+  async function runExercise(
+    page: import('@playwright/test').Page,
+    code: string,
+    timeoutMs = 5000,
+  ) {
+    return page.evaluate(
+      async ({ code, timeoutMs }) => {
+        const frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', 'allow-scripts');
+        frame.setAttribute('aria-hidden', 'true');
+        frame.src = '/js-sandbox-frame.html';
+        Object.assign(frame.style, {
+          position: 'fixed', width: '0', height: '0',
+          border: '0', opacity: '0', pointerEvents: 'none',
+        });
+        document.body.append(frame);
+
+        return await new Promise<{
+          output: string; error: string | null; timedOut: boolean;
+        }>((resolve) => {
+          let settled = false;
+          let channel: MessageChannel | undefined;
+          const finish = (result: { output: string; error: string | null; timedOut: boolean }) => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            channel?.port1.close();
+            frame.remove();
+            resolve(result);
+          };
+          const timer = window.setTimeout(
+            () => finish({ output: '', error: null, timedOut: true }),
+            timeoutMs,
+          );
+          frame.onerror = () => finish({
+            output: '', error: 'sandbox frame failed to load', timedOut: false,
+          });
+          frame.onload = () => {
+            if (!frame.contentWindow) {
+              finish({ output: '', error: 'sandbox frame unavailable', timedOut: false });
+              return;
+            }
+            channel = new MessageChannel();
+            channel.port1.onmessage = (event: MessageEvent) => finish(event.data);
+            channel.port1.onmessageerror = () => finish({
+              output: '', error: 'sandbox result decode failed', timedOut: false,
+            });
+            channel.port1.start();
+            frame.contentWindow.postMessage({ code }, '*', [channel.port2]);
+          };
+        });
+      },
+      { code, timeoutMs },
+    );
+  }
+
+  test('uses the pinned opaque-origin bootstrap policy', async ({ page }) => {
     await page.goto('/');
+    const response = await page.request.get(new URL('/js-sandbox-frame.html', page.url()).toString());
+    expect(response.ok()).toBe(true);
+    const policy = response.headers()['content-security-policy'] ?? '';
+    expect(policy).toContain("script-src 'sha256-sYfjLGVQamOM6B0ZbsZhf79dBxsqwfXg6obydTHSU8o='");
+    expect(policy).toContain('worker-src blob:');
+    expect(policy).toContain("connect-src 'none'");
+    expect(response.headers()['x-frame-options']).toBe('SAMEORIGIN');
 
-    const workerPolicies = new Map<string, string>();
-    for (const path of ['/js-worker.js', '/sql-worker.js', '/pyodide-worker.js']) {
-      const response = await page.request.get(new URL(path, page.url()).toString());
-      expect(response.ok(), `${path} must be served as a real Worker asset`).toBe(true);
-      workerPolicies.set(path, response.headers()['content-security-policy'] ?? '');
-    }
-
-    const jsPolicy = workerPolicies.get('/js-worker.js') ?? '';
-    expect(jsPolicy).toContain("connect-src 'none'");
-    expect(jsPolicy).toContain("worker-src 'none'");
-    expect(jsPolicy).toContain("script-src 'unsafe-eval'");
-    expect(workerPolicies.get('/sql-worker.js')).toContain("'wasm-unsafe-eval'");
-    expect(workerPolicies.get('/pyodide-worker.js')).toContain("connect-src 'self'");
-
-    const result = await page.evaluate(async () => {
-      const worker = new Worker('/js-worker.js');
-      const channel = new MessageChannel();
-      return await new Promise<{ output: string; error: string | null; timedOut: boolean }>(
-        (resolve, reject) => {
-          const timer = window.setTimeout(() => {
-            worker.terminate();
-            channel.port1.close();
-            reject(new Error('JavaScript sandbox did not return a result'));
-          }, 5000);
-
-          channel.port1.onmessage = (event: MessageEvent) => {
-            window.clearTimeout(timer);
-            worker.terminate();
-            channel.port1.close();
-            resolve(event.data);
-          };
-          worker.onerror = (event) => {
-            window.clearTimeout(timer);
-            worker.terminate();
-            channel.port1.close();
-            reject(new Error(event.message || 'JavaScript worker failed'));
-          };
-          channel.port1.start();
-          const code = [
-            'const checks = [];',
-            "self.postMessage({ output: 'forged-host-result', error: null, timedOut: false });",
-            "try { await fetch('/health'); checks.push('fetch-open'); } catch { checks.push('fetch-blocked'); }",
-            "try { importScripts('/pyodide-worker.js'); checks.push('import-open'); } catch { checks.push('import-blocked'); }",
-            "try { new Worker('/js-worker.js'); checks.push('child-worker-open'); } catch { checks.push('child-worker-blocked'); }",
-            "console.log(checks.join(','));",
-          ].join('\n');
-          worker.postMessage({ code }, [channel.port2]);
-        },
-      );
-    });
+    const result = await runExercise(page, [
+      "console.log('origin=' + self.origin);",
+      "console.log('document=' + typeof document);",
+      "console.log('window=' + typeof window);",
+      "console.log('worker=' + typeof Worker);",
+      "console.log('sharedWorker=' + typeof SharedWorker);",
+      "try { await fetch('/health'); console.log('network=open'); } catch { console.log('network=blocked'); }",
+      "try { importScripts('/__whetzy_probe__.js'); console.log('imports=open'); } catch { console.log('imports=blocked'); }",
+      "try { new Worker('/__whetzy_probe__.js'); console.log('nested-worker=open'); } catch { console.log('nested-worker=blocked'); }",
+      "self.postMessage({ output: 'forged-host-result', error: null, timedOut: false });",
+      "console.log('trusted-result');",
+    ].join('\n'));
 
     expect(result.error).toBeNull();
     expect(result.timedOut).toBe(false);
-    expect(result.output).toContain('fetch-blocked');
-    expect(result.output).toContain('import-blocked');
-    expect(result.output).toContain('child-worker-blocked');
+    expect(result.output).toContain('origin=null');
+    expect(result.output).toContain('document=undefined');
+    expect(result.output).toContain('window=undefined');
+    expect(result.output).toContain('worker=undefined');
+    expect(result.output).toContain('sharedWorker=undefined');
+    expect(result.output).toContain('network=blocked');
+    expect(result.output).toContain('imports=blocked');
+    expect(result.output).toContain('nested-worker=blocked');
+    expect(result.output).toContain('trusted-result');
     expect(result.output).not.toContain('forged-host-result');
-    expect(result.output).not.toContain('fetch-open');
-    expect(result.output).not.toContain('import-open');
-    expect(result.output).not.toContain('child-worker-open');
   });
-});
 
-
-  test('JavaScript exercise cannot read origin IndexedDB or CacheStorage', async ({ page }) => {
+  test('cannot read host-origin IndexedDB or CacheStorage markers', async ({ page }) => {
     await page.goto('/');
-
     const probes = await page.evaluate(async () => {
       const dbName = 'whetzy-sandbox-probe-' + crypto.randomUUID();
       const cacheName = 'whetzy-sandbox-probe-' + crypto.randomUUID();
@@ -190,70 +215,47 @@ test.describe('JavaScript Worker isolation', () => {
         tx.onerror = () => reject(tx.error);
       });
       db.close();
-
       const cache = await caches.open(cacheName);
       await cache.put('/__whetzy_sandbox_probe__', new Response('host-cache-secret'));
-
       return { dbName, cacheName };
     });
 
     try {
-      const result = await page.evaluate(async ({ dbName, cacheName }) => {
-        const worker = new Worker('/js-worker.js');
-        const channel = new MessageChannel();
-        return await new Promise<{ output: string; error: string | null; timedOut: boolean }>(
-          (resolve, reject) => {
-            const timer = window.setTimeout(() => {
-              worker.terminate();
-              channel.port1.close();
-              reject(new Error('storage-isolation probe timed out'));
-            }, 5000);
-            channel.port1.onmessage = (event: MessageEvent) => {
-              window.clearTimeout(timer);
-              worker.terminate();
-              channel.port1.close();
-              resolve(event.data);
-            };
-            worker.onerror = (event) => {
-              window.clearTimeout(timer);
-              worker.terminate();
-              channel.port1.close();
-              reject(new Error(event.message || 'storage-isolation worker failed'));
-            };
-            channel.port1.start();
-            const code = [
-              `const dbName = ${JSON.stringify(dbName)};`,
-              `const cacheName = ${JSON.stringify(cacheName)};`,
-              'try {',
-              '  const db = await new Promise((resolve, reject) => {',
-              '    const request = indexedDB.open(dbName);',
-              '    request.onsuccess = () => resolve(request.result);',
-              '    request.onerror = () => reject(request.error);',
-              '  });',
-              '  const value = await new Promise((resolve, reject) => {',
-              "    const request = db.transaction('secrets').objectStore('secrets').get('marker');",
-              '    request.onsuccess = () => resolve(request.result);',
-              '    request.onerror = () => reject(request.error);',
-              '  });',
-              '  db.close();',
-              "  console.log(value === 'host-origin-secret' ? 'indexeddb-readable' : 'indexeddb-no-marker');",
-              "} catch { console.log('indexeddb-blocked'); }",
-              'try {',
-              '  const cache = await caches.open(cacheName);',
-              "  const response = await cache.match('/__whetzy_sandbox_probe__');",
-              "  console.log(response && await response.text() === 'host-cache-secret' ? 'cache-readable' : 'cache-no-marker');",
-              "} catch { console.log('cache-blocked'); }",
-            ].join('\n');
-            worker.postMessage({ code }, [channel.port2]);
-          },
-        );
-      }, probes);
+      const result = await runExercise(page, [
+        `const dbName = ${JSON.stringify(probes.dbName)};`,
+        `const cacheName = ${JSON.stringify(probes.cacheName)};`,
+        "let idb = 'indexeddb-blocked';",
+        "try {",
+        "  const db = await new Promise((resolve, reject) => {",
+        "    const request = indexedDB.open(dbName);",
+        "    request.onsuccess = () => resolve(request.result);",
+        "    request.onerror = () => reject(request.error);",
+        "  });",
+        "  if (db.objectStoreNames.contains('secrets')) {",
+        "    const value = await new Promise((resolve, reject) => {",
+        "      const request = db.transaction('secrets').objectStore('secrets').get('marker');",
+        "      request.onsuccess = () => resolve(request.result);",
+        "      request.onerror = () => reject(request.error);",
+        "    });",
+        "    idb = value === 'host-origin-secret' ? 'indexeddb-readable' : 'indexeddb-no-marker';",
+        "  } else { idb = 'indexeddb-no-marker'; }",
+        "  db.close();",
+        "} catch {}",
+        "let cacheResult = 'cache-blocked';",
+        "try {",
+        "  const cache = await caches.open(cacheName);",
+        "  const response = await cache.match('/__whetzy_sandbox_probe__');",
+        "  cacheResult = response && await response.text() === 'host-cache-secret' ? 'cache-readable' : 'cache-no-marker';",
+        "} catch {}",
+        "console.log(idb);",
+        "console.log(cacheResult);",
+      ].join('\n'));
 
       expect(result.error).toBeNull();
       expect(result.timedOut).toBe(false);
-      expect(result.output).toContain('indexeddb-blocked');
+      expect(result.output).toMatch(/indexeddb-(blocked|no-marker)/);
+      expect(result.output).toMatch(/cache-(blocked|no-marker)/);
       expect(result.output).not.toContain('indexeddb-readable');
-      expect(result.output).toContain('cache-blocked');
       expect(result.output).not.toContain('cache-readable');
     } finally {
       await page.evaluate(async ({ dbName, cacheName }) => {
@@ -265,3 +267,25 @@ test.describe('JavaScript Worker isolation', () => {
       }, probes);
     }
   });
+
+  test('host timeout destroys the execution context and a fresh run recovers', async ({ page }) => {
+    await page.goto('/');
+    const timedOut = await runExercise(page, 'while (true) {}', 250);
+    expect(timedOut.timedOut).toBe(true);
+
+    const recovered = await runExercise(page, "console.log('42');");
+    expect(recovered.error).toBeNull();
+    expect(recovered.timedOut).toBe(false);
+    expect(recovered.output.trim()).toBe('42');
+  });
+
+  test('caps exercise source and output sizes', async ({ page }) => {
+    await page.goto('/');
+    const oversized = await runExercise(page, 'x'.repeat(51 * 1024));
+    expect(oversized.error).toContain('50 KiB');
+
+    const output = await runExercise(page, "console.log('x'.repeat(80 * 1024));");
+    expect(output.error).toBeNull();
+    expect(output.output.length).toBeLessThanOrEqual(64 * 1024);
+  });
+});

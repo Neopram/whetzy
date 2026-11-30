@@ -31,8 +31,8 @@ import { injectBuildVersion } from './scripts/swVersion.js'
  */
 function exerciseWorkerCspPlugin(): Plugin {
   const policies: Record<string, string> = {
-    '/js-worker.js':
-      "default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/js-sandbox-frame.html':
+      "default-src 'none'; script-src 'sha256-sYfjLGVQamOM6B0ZbsZhf79dBxsqwfXg6obydTHSU8o=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
     '/sql-worker.js':
       "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
     '/pyodide-worker.js':
@@ -45,6 +45,7 @@ function exerciseWorkerCspPlugin(): Plugin {
         const pathname = (req.url ?? '').split('?')[0];
         const policy = policies[pathname];
         if (policy) res.setHeader('Content-Security-Policy', policy);
+        if (pathname === '/js-sandbox-frame.html') res.setHeader('X-Frame-Options', 'SAMEORIGIN');
         next();
       });
     },

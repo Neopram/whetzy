@@ -2667,3 +2667,25 @@ un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para m
 **Documentos de ejecución:** docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md, docs/WAVE_STATUS_UPDATE_2026-11-30.md, docs/IMPLEMENTATION_MASTER_PLAN.md, docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md, docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md y docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md.
 
 **Consecuencia:** la dirección estratégica queda aprobada. La aceptación técnica y el release siguen sujetos a las oleadas, el ledger, los tests exact-SHA, las revisiones independientes y la aprobación operativa específica.
+
+
+## ADR-10B — Opaque-origin JavaScript exercise isolation (2026-11-30)
+
+**Decision (owner-directed implementation):** JavaScript learner code must not execute in a same-origin Dedicated Worker. The host creates a hidden iframe with `sandbox="allow-scripts"` and deliberately omits `allow-same-origin`, `allow-forms`, `allow-popups`, and navigation permissions. This gives the frame a unique opaque origin. A response-CSP-pinned bootstrap inside that frame creates a Blob Dedicated Worker; learner code executes only in that Worker, with no DOM, no app origin, and no application/API network access.
+
+**Transport:** the host transfers one `MessagePort` to the sandbox frame. The frame transfers a second, private port to the Worker. Only the private port is used to return the structured result; ordinary `self.postMessage` events from learner code are never forwarded as trusted results. The host destroys the entire iframe on completion or timeout. Code is capped at 50 KiB and captured output at 64 KiB.
+
+**Security properties intended by this design:**
+- no `allow-same-origin`: the execution document and its Blob Worker must have an opaque origin, not the Whetzy origin;
+- no host DOM: learner code executes in a Worker, not in the iframe document;
+- no app storage: IndexedDB/CacheStorage access is tested against host-origin marker data;
+- no network/imports/nested workers: enforced by response CSP and disabled Worker/SharedWorker constructors as defense in depth;
+- bounded source/output and host-owned termination/recovery.
+
+**Why this supersedes the earlier design:** ADR-10 rejected iframe execution in 2026-09-18 because it would expose DOM APIs and add a document lifecycle. The new design does not execute learner code in the iframe document; the iframe is a trusted, isolated Worker factory only. The previous same-origin Worker violated the stronger storage-isolation requirement because CSP network directives do not revoke origin-scoped storage APIs.
+
+**Owner approval boundary:** the repository owner explicitly instructed implementation/approval of resolution for the playground P0 in this conversation on 2026-11-30. This records approval to implement this architecture, not independent security sign-off or permission to release. The P0 remains open until the exact-SHA Chromium test and a reviewed Firefox/WebKit matrix demonstrate opaque-origin storage isolation, CSP denials, message integrity, timeout and recovery. No claim of browser execution is made by this ADR.
+
+**Alternatives rejected:** same-origin Worker (cannot isolate origin storage); execute code directly in sandbox iframe (would expose that frame's DOM to learner code); execute code in host page (unacceptable); server execution (separate product/security/operations model and no offline execution).
+
+**Rollout:** same-origin `/js-worker.js` entrypoint is removed. New frame route is served with a pinned script hash, `worker-src blob:`, `connect-src 'none'`, `frame-ancestors 'self'`, and `X-Frame-Options: SAMEORIGIN`. The iframe sandbox attribute remains the origin isolation boundary; response CSP is defense in depth.
