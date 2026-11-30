@@ -23,6 +23,7 @@ import itertools
 import json
 import time
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -180,24 +181,101 @@ async def test_renewal_refreshes_expiry(client, user, db_session, monkeypatch):
     assert len(events) == 0
 
 
-async def test_cancellation_does_not_revoke_access_immediately(client, user, db_session, monkeypatch):
+async def test_voluntary_cancellation_does_not_revoke_paid_period(
+    client, user, db_session, monkeypatch
+):
+    """UNSUBSCRIBE turns off renewal; already-paid access continues."""
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
 
     user.is_premium = True
     user.subscription_tier = "plus"
     user.subscription_status = "active"
     user.subscription_provider = "revenuecat"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=30)
     await db_session.commit()
 
-    payload = _event("CANCELLATION", str(user.id))
+    payload = _event("CANCELLATION", str(user.id), cancel_reason="UNSUBSCRIBE")
     r = await client.post(f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers())
     assert r.status_code == 200
 
     await db_session.refresh(user)
     assert user.subscription_status == "canceled"
-    # Still premium — access continues until subscription_expires_at (39.31).
     assert user.is_premium is True
     assert user.subscription_tier == "plus"
+    assert user.subscription_expires_at is not None
+    assert user.subscription_expires_at > datetime.now(UTC)
+
+
+async def test_customer_support_refund_revokes_the_refunded_period_immediately(
+    client, user, db_session, monkeypatch
+):
+    """A support refund is not the same as a voluntary auto-renew cancellation."""
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+
+    future_expiry = datetime.now(UTC) + timedelta(days=30)
+    user.is_premium = True
+    user.subscription_tier = "plus"
+    user.subscription_status = "active"
+    user.subscription_provider = "revenuecat"
+    user.subscription_expires_at = future_expiry
+    await db_session.commit()
+
+    payload = _event(
+        "CANCELLATION",
+        str(user.id),
+        cancel_reason="CUSTOMER_SUPPORT",
+        expiration_at_ms=int(future_expiry.timestamp() * 1000),
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_status == "refunded"
+    assert user.is_premium is False
+    assert user.subscription_tier == "plus"  # retain tier history for a reversal
+    assert user.subscription_expires_at is not None
+    assert user.subscription_expires_at <= datetime.now(UTC)
+
+
+async def test_refund_reversed_restores_a_valid_revenuecat_entitlement(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+
+    user.is_premium = False
+    user.subscription_tier = "plus"
+    user.subscription_status = "refunded"
+    user.subscription_provider = "revenuecat"
+    user.subscription_expires_at = datetime.now(UTC)
+    await db_session.commit()
+
+    expires_ms = int((datetime.now(UTC) + timedelta(days=30)).timestamp() * 1000)
+    payload = _event(
+        "REFUND_REVERSED",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=expires_ms,
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["status"] == "processed"
+
+    await db_session.refresh(user)
+    assert user.subscription_status == "active"
+    assert user.subscription_provider == "revenuecat"
+    assert user.subscription_tier == "plus"
+    assert user.is_premium is True
+    assert user.subscription_expires_at is not None
+    assert user.subscription_expires_at > datetime.now(UTC)
 
 
 async def test_expiration_revokes_access(client, user, db_session, monkeypatch):
