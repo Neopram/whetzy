@@ -109,3 +109,12 @@ Cada entrada futura debe usar este formato:
 - Se inspeccionaron los últimos cinco workflow runs: permanecen queued; el run #46478429801 apunta al HEAD actual.
 - Se definieron 8 macro-oleadas / 32 tandas, ordenadas por complejidad y riesgo.
 - Cambios de código funcional: ninguno. Merge/deploy/producción: ninguno.
+
+
+### Sesión 2026-11-30 — cierre parcial T01 y comienzo T02
+- **SHA de entrada:** `87975c5609e1fb11821f4a57970c6f63763d149e`; **SHA de salida de la planificación:** `527699700d565818d69f29a4439b15bdbadd7e03`; el nuevo HEAD de esta sesión se registra en la cabecera del próximo corte.
+- **T01 — PASS (alcance documental acotado):** se revisaron los siete documentos de planificación/estado afectados. Los enlaces Markdown locales encontrados resolvieron contra el árbol del repositorio (0 enlaces locales rotos). Se identificaron SHAs antiguos en los documentos de historial; se conservan como referencias históricas, no se reescriben a ciegas. El plan de tandas ahora es documento indexado en INVENTARIO_DOCS.
+- **T02 — IN_PROGRESS:** inventario read-only del árbol completo, no truncado, con 5.511 entradas. Top-level: backend, frontend, content, docs, scripts, infra, marketing, design, tests, .github. Conteos iniciales: 521 rutas bajo scripts/, 637 bajo backend/, 1.489 bajo frontend/, 1.025 bajo docs/, 1.572 bajo content/; 94 migraciones Alembic; 301 archivos bajo backend/tests/; 364 archivos frontend con patrón test/spec. Existe un único workflow `.github/workflows/ci.yml` con jobs backend, frontend, e2e y android; Android vive bajo `frontend/android`, no en una carpeta raíz.
+- **CI exact-HEAD:** run `46479435401`, SHA `527699700d565818d69f29a4439b15bdbadd7e03`, estado `queued`; los cuatro jobs aparecen QUEUED, sin runner/steps observables. Esto es bloqueo de infraestructura, no resultado funcional.
+- **Limitaciones:** T01 no sustituye `scripts/check_docs.py` ni `scripts/ledger.py check`; no se ejecutaron localmente porque no hay checkout/runtime del repositorio en esta sesión. T02 es un mapa estructural inicial, no auditoría de contenido de cada subsistema.
+- **Siguiente paso:** terminar T02 con mapa por subárbol y puntos de entrada; luego T03, inspección de ledger y detección de prioridades/duplicados sin editar secciones generadas.

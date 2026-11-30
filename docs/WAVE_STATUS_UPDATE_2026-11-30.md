@@ -217,3 +217,10 @@ Se aprueba como método de ejecución (no como cambio de arquitectura): auditar 
 Se adopta `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md` como registro operativo de 8 macro-oleadas y 32 tandas ordenadas de menor a mayor complejidad. Las ocho macro-oleadas son agrupaciones; W0–W11 permanecen canónicas. T01–T04 cubren higiene, mapa, ledger y trazabilidad; T05–T08 CI; T09–T12 dependencias, secretos, privacidad y operaciones; T13–T16 datos, migraciones, concurrencia y proveedores sandbox; T17–T20 sandbox adversarial; T21–T24 motores, tutor y proyectos; T25–T28 UX, accesibilidad, Atlas, BI y growth; T29–T32 aceptación integrada.
 
 Estado al crear el programa: T01 IN_PROGRESS; T02–T32 NOT_STARTED. HEAD confirmado `87975c5609e1fb11821f4a57970c6f63763d149e`; run exact-HEAD `46478429801` QUEUED sin steps/runner evidence. Detalle y registro de sesión en el documento citado. No se declaran tests PASS por estar en cola.
+
+
+## Addendum — estado de tandas al 2026-11-30
+
+- **T01 PASS (documentación acotada):** siete documentos revisados; 0 enlaces Markdown locales rotos en el conjunto examinado. Los SHAs antiguos se conservan como históricos; no se han reescrito sin procedencia. No sustituye a `check_docs.py` ni a `ledger.py check`, que no se ejecutaron localmente.
+- **T02 IN_PROGRESS:** inventario estructural read-only de 5.511 entradas; 521 rutas scripts, 637 backend, 1.489 frontend, 1.025 docs, 1.572 content; 94 migraciones; 301 archivos backend/tests; 364 archivos frontend test/spec; un workflow CI con cuatro jobs (backend/frontend/e2e/android).
+- HEAD de seguimiento y run exact-SHA: ver el documento de tandas; jobs siguen queued sin evidencia de runner/steps.
