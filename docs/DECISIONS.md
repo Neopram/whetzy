@@ -2497,10 +2497,10 @@ zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 
 | # | Pregunta | Respuesta del dueño | Estado en el código |
 |---|---|---|---|
-| 1 | ¿Pro Max incluye las certificaciones? | **Sí, las incluye.** | **Sin implementar.** Enmienda el reparto de ADR-49 (Pro Max = tutor ilimitado; certificación a 39,99 $ de pago único): falta decidir qué pasa con esa compra suelta y definirlo en `lib/plans.ts` y el backend de planes. Los precios siguen siendo los de ADR-41. |
+| 1 | ¿Pro Max incluye las certificaciones? | **Sí, las incluye.** | **Implementación en rama #489 (2026-11-30), pendiente de ejecución:** `certification.access()` aplica el entitlement servidor `user_meets_tier(user, "pro")`; Pro Max activo puede iniciar sin compra individual, Pro y Pro Max vencido no. El frontend oculta precio/CTA de compra cuando el servidor indica `can_start`. Se conserva el registro de compra individual; no se crea una compra ficticia. Regresión de backend escrita; CI sin runner. |
 | 2 | ¿Los regalos pueden ser masivos? | **Sí, pueden ser masivos.** | **Sin implementar.** Falta definir topes, auditoría y qué se regala (la respuesta no lo detalla). |
 | 3 | Longitud por defecto de la sesión. | **40 min.** | **Sin implementar.** Hay que localizar el valor actual y cambiarlo con su prueba; no he comprobado dónde vive. |
-| 4 | ¿La cifra del banco sale de los textos de difusión? | **Sí: las cifras se esconden, al menos en la landing y para usuarios free.** | **La landing, hecha** (la portada ya no publica el número de preguntas ni de rutas: etiqueta, bloque de cifras, planes y JSON-LD). **Pendiente** para usuarios free dentro de la app (resumen del catálogo «N rutas · M preguntas», `common.json` `summary_*`) y la página de Evidencia, que usa el número de rutas: falta confirmar qué pantallas cuentan. |
+| 4 | ¿La cifra del banco sale de los textos de difusión? | **Sí: las cifras se esconden, al menos en la landing y para usuarios free.** | **Implementada en código en rama #489; tests escritos, ejecución pendiente:** el API pone `total_questions=null` para Free; Rutas/Marketplace no publican totalizadores cuando faltan cifras; se mantienen visibles los metadatos de formato del examen certificador; Evidencia omite contadores del catálogo y tiene regresión de copy ES/EN. No equivale a verificación visual/browser en este SHA. |
 
 **No cambia:** nada firmado antes (ADR-41, ADR-49 se enmiendan solo en lo que dice la fila 1), ni ADR-58 (los créditos no compran simulacros ni cursos).
 
