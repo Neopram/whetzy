@@ -489,6 +489,49 @@ async def test_answer_wrong_question_id(
     assert resp.status_code == 422
 
 
+async def test_replaying_identical_answer_is_idempotent(
+    client: AsyncClient,
+    auth_headers: dict,
+    duel_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    """A lost HTTP response can be retried without applying evidence twice."""
+    from app.models.duel import Duel
+
+    challenge = await client.post(
+        f"{BASE}/challenge",
+        json={"opponent_username": duel_seed["opponent"].username, "skill_id": _SKILL_ID},
+        headers=auth_headers,
+    )
+    assert challenge.status_code == 201
+    duel_id = challenge.json()["duel_id"]
+    q_id = challenge.json()["questions"][0]["id"]
+
+    first = await client.post(
+        f"{BASE}/{duel_id}/answer",
+        json={"question_id": q_id, "selected_index": 0, "response_time_ms": 100},
+        headers=auth_headers,
+    )
+    assert first.status_code == 200, first.text
+
+    # Simulate the client retrying after the server committed but the response
+    # was lost. Response time may differ; the original persisted event wins.
+    retry = await client.post(
+        f"{BASE}/{duel_id}/answer",
+        json={"question_id": q_id, "selected_index": 0, "response_time_ms": 1500},
+        headers=auth_headers,
+    )
+    assert retry.status_code == 200, retry.text
+    assert retry.json() == first.json()
+
+    duel = await db_session.get(Duel, uuid.UUID(duel_id))
+    assert duel is not None
+    await db_session.refresh(duel)
+    assert len(duel.challenger_answers or []) == 1
+    assert duel.challenger_answers[0]["selected_index"] == 0
+    assert duel.challenger_answers[0]["response_time_ms"] == 100
+
+
 async def test_answer_already_answered_is_conflict(
     client: AsyncClient,
     auth_headers: dict,

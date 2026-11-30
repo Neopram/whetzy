@@ -426,3 +426,11 @@ La brecha detectada en el registro administrativo no se resuelve escribiendo `Ad
 The dedicated JavaScript Worker now returns the result only through the transferred `MessagePort` held by the parent runtime. The browser E2E additionally has the learner snippet send a forged `self.postMessage({output: ...})` before the actual result; the host must ignore that global worker message and accept only the private port response. This complements the response CSP checks for network, imported scripts and child workers.
 
 **Validation:** browser E2E source updated at the branch HEAD; not executed because GitHub Actions still fails before runner assignment. This is a regression assertion, not a verified security claim until the real browser run succeeds.
+
+
+## 55. Duel answer lost-response replay — API idempotency + browser recovery — 2026-11-30
+
+- The API already locks the duel row. If the same participant retries the same `question_id` and `selected_index`, it returns the stored result before `apply_evidence`; a different choice for an already answered question remains HTTP 409.
+- Added backend regression that sends the same answer twice with a different retry response-time value, asserts identical response payload and exactly one persisted answer event with the original timestamped response time.
+- Extended the browser E2E to let the first answer reach/commit on the server and then abort only the response to the page. The UI must show the saved-state uncertainty, refuse to advance, retain the same choice, retry that same choice, and only then reveal the next action.
+- This closes a missing test contract, not a new implementation claim. The tests are written and must run against PostgreSQL/browser in the final gate; no PASS is claimed.
