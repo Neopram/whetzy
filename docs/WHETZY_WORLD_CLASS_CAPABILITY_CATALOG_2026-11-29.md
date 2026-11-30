@@ -296,3 +296,10 @@ El mandato World-Class no convierte los quince dominios en quince funcionalidade
 Las tecnologías del catálogo siguen siendo candidatas, no dependencias aprobadas. No introducir frameworks de grafo, experimentación, telemetry, cola o base nueva sin ADR, caso de uso, coste, licencia, privacidad, SBOM y plan de salida. Whetzy y WI siguen independientes: ningún dominio D01–D15 crea una dependencia runtime entre repositorios.
 
 La aceptación final se basa en código integrado, pruebas ejecutadas, seguridad revisada y operación observada; no en el tamaño del catálogo.
+
+
+## Aprobación de alcance — ADR-101 (2026-11-30)
+
+El Owner aprobó D01–D15 como dominios estratégicos de roadmap, no como quince gaps confirmados ni como módulos nuevos. La aprobación sustituye el estado anterior «pendientes de aprobación de alcance del Owner»: los dominios quedan APPROVED_SCOPE / PENDING INDIVIDUAL RECONCILIATION. Cada dominio debe reconciliarse con código, contratos, consumidores, tests y ledger antes de crear trabajo. El detalle completo de componentes y el crosswalk W0–W11 están en [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md).
+
+La aprobación no cambia las doce oleadas ni los estados del ledger, no aprueba tecnologías candidatas como dependencias, ni autoriza nuevos proveedores/servicios, migraciones, datos, producción, merge o deploy. Se mantienen los principios de no duplicación, privacidad, derechos, seguridad, coste, reversibilidad y evidencia exact-SHA.
