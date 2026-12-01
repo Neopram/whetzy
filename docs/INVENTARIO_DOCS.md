@@ -21,11 +21,15 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 29 |
-| referencia-viva | 114 |
+| referencia-viva | 115 |
 | histórico | 93 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **281** |
+| operativo-vivo | 3 |
+| auditoría-viva | 6 |
+| seguridad-viva | 1 |
+| checkpoint-histórico | 1 |
+| **Total** | **293** |
 
 ## Raíz del repo y otras carpetas
 
@@ -394,6 +398,16 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `WHETZY_ARCHITECTURE.md`, `WHETZY_BACKEND_MAP.md`, `WHETZY_FRONTEND_MAP.md`, `WHETZY_TESTING_AND_QUALITY.md` | snapshot-histórico | mapas técnicos generados 2026-11-02 sobre SHA anterior; el inventario de rama #489 ya muestra diferencias (94 migraciones frente a 76 citadas en arquitectura) | no asumir vigencia; reconciliar por sección y evidencia exact-SHA antes de sustituir o actualizar | 2026-11-30 |
 
 | `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md` | operativo-vivo | matriz inicial D01–D15 ↔ W0–W11 ↔ referencias de ledger explícitas; distingue alcance aprobado de implementación verificada | completar paths, contratos, consumidores, tests y evidencia exact-SHA; no inventar IDs ni duplicar ledger | 2026-11-30 |
+
+
+## Continuidad y auditoría — 2026-12-01
+
+| Documento | Clase | Por qué | Acción | Último commit |
+|---|---|---|---|---|
+| `docs/CONTINUITY_2026-12-01_CI_AND_P0.md` | operativo-vivo | continuidad de CI real, remediaciones P0, IDs de jobs y próximos pasos sobre SHA exacto | actualizar tras cada run; no copiar PASS entre SHA ni cerrar Issue #492 sin E2E adversarial | 2026-12-01 |
+| `docs/WHETZY_EXACT_HEAD_CONTINUATION_AUDIT_2026-11-30_02.md` | auditoría-viva | auditoría exact-HEAD de CI, playground y Track30; documento fechado que conserva el alcance y las limitaciones de su SHA | conservar como corte histórico; usar PR/Actions live para el estado actual | 2026-12-01 |
+| `docs/WHETZY_TRACK30_INTERNAL_AUDIT_2026-12-01.md` | auditoría-viva | auditoría estática bilingüe de 32 lecciones/420 preguntas, referencias, diversidad y correcciones; no es firma independiente | mantener NO_GO hasta revisión humana independiente, licencias y validación exact-SHA | 2026-12-01 |
+| `docs/WHETZY_TRACK30_REMEDIATION_REVIEW_2026-11-30.md` | auditoría-viva | revisión de remediación del corpus Track30, gates y límites de aprobación editorial | conservar como evidencia del estado NO_GO; añadir resultados de validación solo con SHA y logs verificables | 2026-12-01 |
 
 | `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` | auditoría-viva | estructura, cobertura declarada, gates, artefactos y bloqueos de ejecución del workflow CI | actualizar con logs y SHA real; no equiparar YAML completo con CI operativo | 2026-11-30 |
 | `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md` | seguridad-viva | threat model del playground, riesgo same-origin Worker/IndexedDB/CacheStorage y plan de aceptación | P0 abierto; requiere decisión supersedente ADR-10 y pruebas Chromium/Firefox/WebKit exact-SHA | 2026-11-30 |
