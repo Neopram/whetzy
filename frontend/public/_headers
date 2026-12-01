@@ -35,7 +35,9 @@
 /js-sandbox-frame.html
   ! X-Frame-Options
   ! Content-Security-Policy
-  X-Frame-Options: SAMEORIGIN
+  # X-Frame-Options:SAMEORIGIN rejects an opaque sandboxed frame in some browsers.
+  # frame-ancestors 'self' below restricts embedding while sandbox="allow-scripts"
+  # (without allow-same-origin) remains the execution-origin boundary.
   Content-Security-Policy: default-src 'none'; script-src 'sha256-3Esi3L3k010tnD0oBVU5TvF9TLSsw5xAmae76wSuSuI=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
 
 # sql.js needs same-origin runtime assets only; no external connections or
