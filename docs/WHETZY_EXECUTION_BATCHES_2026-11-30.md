@@ -219,3 +219,22 @@ Cada entrada futura debe usar este formato:
 - **Documentación de continuidad:** `docs/CONTINUITY_2026-12-01_CI_AND_P0.md` contiene jobs, IDs, límites, cambios y próximo trabajo exact-SHA.
 - **Commits de remediación posteriores al baseline:** `1e445779`, `3aea06c0`, `4bea08f6`, `8bb0b1ca`, `f6566a02`, `d35bf5cc`. El estado de validación no se hereda de SHA anterior; consultar la siguiente ejecución para el nuevo HEAD.
 - **Siguiente:** examinar el próximo run del HEAD actual; corregir nuevos fallos reproducibles; ejecutar PostgreSQL lifecycle y resto del backend una vez pase Track30; después continuar T03/T04 y las tandas siguientes. Sin merge ni deploy.
+
+
+### Sesión 2026-12-01 — T03/T04/T05 y reconciliación documental
+
+**Corte de código inspeccionado:** `edde848e08a9aa976533e390902295721d651b72` (antes de estos commits de documentación).
+
+| Tanda | Resultado actual | Evidencia y límite |
+|---|---|---|
+| T03 — Ledger | STATIC PASS / EXECUTION PENDING | Reproducción del parser de `scripts/ledger.py` sobre `docs/AUTONOMOUS_STATE.md`: 172 tareas, 39 entradas HUMAN-BLOCKED, 31 series, 10 invariantes; 0 IDs duplicados, 0 estados UNKNOWN, 0 tareas ejecutables sin criterio; tabla de fases generada coincide línea por línea. Aún requiere ejecutar `python scripts/ledger.py check` en CI. |
+| T04 — D01–D15 | RECONCILED-STATIC / VALIDATION PENDING | La matriz ahora cita paths de backend, frontend, migraciones y tests existentes desde el árbol Git completo (5.115 blobs); D08 y D14 se marcan como gaps, no se rellenan con coincidencias semánticas. Los paths existen, pero no se presume que sus tests hayan pasado. |
+| T05 — CI / supply chain | STATIC PASS / EXACT-HEAD VALIDATION PENDING | Actions checkout/setup-python/setup-node/setup-java/upload-artifact fijadas a commits upstream inmutables; permisos de workflow reducidos a `contents: read`; concurrencia por PR con cancelación de runs anteriores. Necesita ejecutar el nuevo workflow para confirmar que no rompe CI. |
+| T06 — Runner | OPERATIONALLY UNBLOCKED / MONITOR | Run 46490643616 tuvo runner/steps para los 4 jobs; Issue #491 cerrado por criterio operativo limitado. La causa histórica del runner_id=0 no quedó probada. |
+| T17/T18 — Playground | IMPLEMENTATION AMENDED / SECURITY PENDING | XFO incompatible retirado para el iframe opaco; CSP frame-ancestors y sandbox sin allow-same-origin conservados. Issue #492 sigue OPEN hasta E2E Chromium adversarial exact-SHA y matriz Firefox/WebKit. |
+
+**Inventario documental:** se corrigió `docs/INVENTARIO_DOCS.md`. Verificación estática exacta: 293 filas, 293 paths únicos, 0 duplicados, 0 documentos Markdown vivos ausentes; las 9 clases y el total coinciden con el resumen. Este resultado valida los checks de inventario/indexado por comparación estática, no sustituye la ejecución de `scripts/check_docs.py`.
+
+**Track30:** 420 preguntas estructuralmente coherentes, fuentes todas indexadas, correcciones de ocho lecciones y dos stems duplicados; la integridad estructural está aprobada internamente. `content/release_gates.json` continúa en NO_GO por revisión factual, pedagógica, originalidad y legal independiente pendiente. No rellenar `approved_by` ni `approved_at`.
+
+**Próximo orden:** inspeccionar primero el run del HEAD más reciente; resolver errores exactos de `check_docs.py` y `ledger.py check`; después cuestionario/loader/licencias; después tests de backend por dominio y E2E de seguridad. No crear commits correctivos sin evidencia de fallo; no merge ni deploy.
