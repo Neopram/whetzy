@@ -58,6 +58,10 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
 
+      - name: Session checkpoint continuity regressions
+        working-directory: .
+        run: python scripts/test_session_checkpoint.py
+
       - name: Install deps
         run: |
           python -m pip install --upgrade pip
