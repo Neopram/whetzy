@@ -45,7 +45,7 @@ function exerciseWorkerCspPlugin(): Plugin {
         const pathname = (req.url ?? '').split('?')[0];
         const policy = policies[pathname];
         if (policy) res.setHeader('Content-Security-Policy', policy);
-        if (pathname === '/js-sandbox-frame.html') res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
         next();
       });
     },
@@ -54,7 +54,7 @@ function exerciseWorkerCspPlugin(): Plugin {
         const pathname = (req.url ?? '').split('?')[0];
         const policy = policies[pathname];
         if (policy) res.setHeader('Content-Security-Policy', policy);
-        if (pathname === '/js-sandbox-frame.html') res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
         next();
       });
     },
