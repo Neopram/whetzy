@@ -507,26 +507,10 @@ Un checkpoint `blocked` debe indicar la dependencia y dejar una acción alternat
 
 ## ARRANQUE
 
-```
-`python scripts/session_checkpoint.py resume` → continuidad → pre-flight → mirada de dueño → `python scripts/ledger.py show <ID>` / `next` →
-loop sin cierre voluntario en la rama de la sesión, PR abierto desde el primer commit →
-cuando no quede nada ejecutable, informar como dueño: ¿se puede lanzar?
-Prompt de arranque con control total: `docs/PROMPT_CONTROL_TOTAL.md` (ADR-45).
-Si `docs/PROMPT_SINCRONIZACION_DOCS.md` existe fuera de `archive/`, va antes de todo (0c).
-Escéptico con el ledger, honesto con la evidencia, tacaño con Opus, fiel a las
-líneas rojas.
-```
-
-Continuidad → pre-flight → mirada de dueño → `python scripts/ledger.py next` →
-loop sin cierre voluntario en la rama de la sesión, PR abierto desde el primer commit →
-cuando no quede nada ejecutable, informar como dueño: ¿se puede lanzar?
-Prompt de arranque con control total: `docs/PROMPT_CONTROL_TOTAL.md` (ADR-45).
-Si `docs/PROMPT_SINCRONIZACION_DOCS.md` existe fuera de `archive/`, va antes de todo (0c).
-Escéptico con el ledger, honesto con la evidencia, tacaño con Opus, fiel a las
-líneas rojas.
-```
+Antes del pre-flight y de `ledger.py next`, ejecuta `python scripts/session_checkpoint.py resume`. Después comprueba ADR, rama y PR actuales, consulta la tarea en el ledger y continúa desde el subpaso indicado. Si el checkpoint detecta divergencia, detente y reconcilia sin resetear, fusionar ni desplegar automáticamente.
 
 ### Evolución académica objetivo — Whetzy Cognitive Engine
+
 
 La dirección técnica de largo plazo se documenta en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). Es una arquitectura objetivo, no una capacidad implementada: el baseline BKT/FSRS/Elo/IRT debe preservarse mientras se realiza C0 de solo lectura, se formalizan contratos y se valida cualquier mejora en shadow mode. El ledger y las ADR siguen siendo autoridad para estados y decisiones.
 
