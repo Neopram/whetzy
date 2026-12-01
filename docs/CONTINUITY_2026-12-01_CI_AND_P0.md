@@ -103,3 +103,51 @@ Track30 stays `NO_GO` in `content/release_gates.json`. The offline structural gu
 - Preserve the existing branch and unrelated work.
 - The next exact-SHA CI run must evaluate the changes above. First inspect backend gate, frontend unit tests and the sandbox E2E results; then diagnose remaining independent E2E categories (tutor, landing, CLS, admin and certifying exam).
 - Continue updating this file or append a new dated addendum after each material run. Keep test-written, test-executed, PASS, owner approval and independent review as separate states.
+
+
+## Continuation addendum — T03/T04/T05 and documentation guard (2026-12-01)
+
+**Code/documentation audit cut:** `edde848e08a9aa976533e390902295721d651b72`; PR #489 remains OPEN / DRAFT / unmerged.
+
+### Ledger (T03)
+
+A read-only reproduction of the parser logic in `scripts/ledger.py` against the current `docs/AUTONOMOUS_STATE.md` returned:
+- 172 operational rows, 39 HUMAN-BLOCKED rows, 31 series, 10 invariants;
+- no duplicate IDs, no UNKNOWN states and no executable task without an acceptance criterion;
+- generated phase table identical line by line after natural ID ordering.
+
+Disposition: **STATIC PASS only**. The official command `python scripts/ledger.py check` must still run on a CI runner.
+
+### Domain reconciliation (T04)
+
+The recursive Git tree for the audited PR head was complete (`truncated=false`, 5,115 blobs). Matrix D01–D15 now identifies existing code/migration/test paths or an explicit gap. It deliberately refuses false equivalences:
+- D08 Career & Workforce: a marketing page and a background-job queue are not a career matching backend.
+- D14 accessibility: an automated accessibility spec and UI kit are not a complete WCAG 2.2 AA manual/assistive-technology audit.
+- D01 cognitive engines are not, by themselves, a fully integrated longitudinal Digital Twin.
+- D03 sandbox implementation is not approved until adversarial real-browser checks pass.
+
+Disposition: **RECONCILED-STATIC / VALIDATION-PENDING**. File existence does not imply tests passed.
+
+### CI hardening (T05)
+
+The workflow pins checkout/setup-python/setup-node/setup-java/upload-artifact to the upstream tag commit SHAs, adds workflow-level `permissions: contents: read`, and introduces per-PR concurrency with `cancel-in-progress: true`. The current workflow run must validate the syntax and actual behavior. Older queued runs created before concurrency was added may remain in queue; the latest commit should be the authoritative run.
+
+### Documentation guard
+
+The inventory fix added the four missing live Markdown files and reconciled the summary. Static check against the audited Git tree now returns:
+- 293 inventory rows and 293 unique paths;
+- no duplicate inventory paths;
+- no live tracked Markdown path missing from the inventory;
+- exact class totals: normativo 29, referencia 115, histórico 93, legal 39, obsoleto 6, operativo 3, auditoría 6, seguridad 1, checkpoint histórico 1 (total 293).
+
+This supports the relevant static portion of check_docs [22], but the complete `scripts/check_docs.py` and relative-link guard still require CI execution.
+
+### Current acceptance state
+
+- Track30 structural audit: internal PASS; independent factual/originality/pedagogy/legal sign-off still pending; release gate stays NO_GO.
+- Frontend: PASS on prior exact SHA `d01f06d0676c049e92e1963c943b8efb31f3fa49` (298 test files / 2,308 tests, no failures, audit/typecheck/build etc.). Do not transfer that PASS to the newer documentation/CI HEAD without rerun.
+- PostgreSQL fresh migration and downgrade/re-upgrade: PASS on earlier run after Track30 structure gate passed; rerun remains required on current code HEAD.
+- Sandbox P0: Issue #492 OPEN. No browser-origin isolation sign-off until Playwright adversarial test result on exact HEAD, then Firefox/WebKit.
+- No merge, production deploy, production DB migration, payment activation or payout execution.
+
+Next session should inspect the newest workflow run for the live PR HEAD first, then continue with actual failures. The canonical batch state is in `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md`; domain map in `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md`; Track30 audit in `docs/WHETZY_TRACK30_INTERNAL_AUDIT_2026-12-01.md`.
