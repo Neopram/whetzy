@@ -7,7 +7,7 @@
   "active_task": "P0-CONTINUITY / H.6-H.7 supporting work",
   "substep": "checkpoint CLI and five isolated Git regression tests implemented; documentation and CI hook added",
   "next_action": "Inspect the exact-SHA CI run triggered by this checkpoint commit; then resolve any failing job by root cause and update this checkpoint after each verified substep.",
-  "anchor_sha": "b91fe4747b400400710cda12186e735f06ad7a38",
+  "anchor_sha": "5dbea534323a893f4f53ed38835ed2e0898244e1",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-01",
   "completed_steps": [
@@ -18,11 +18,12 @@
     "Added CI regression step and wired resume/save instructions into project entry points.",
     "Corrected ORCHESTRATOR.md so the checkpoint/resume instructions and ARRANQUE block appear once, with the stale startup sequence removed.",
     "Corrected command examples so shell quotes copy literally without backslashes in ORCHESTRATOR.md and CLAUDE.md.",
-    "Documented that each local checkpoint commit must be pushed to the same PR branch; rejected pushes must be fetched and reconciled, never forced."
+    "Documented that each local checkpoint commit must be pushed to the same PR branch; rejected pushes must be fetched and reconciled, never forced.",
+    "Adjusted pull_request paths-ignore so checkpoint-only JSON updates do not cancel code-validation runs; CI now runs the temporary-repository tests and validates the real checkpoint JSON."
   ],
   "pending_actions": [
-    "Inspect the exact-SHA GitHub Actions run created for the refreshed checkpoint commit; run 46729903495 was cancelled on the preceding SHA by PR concurrency and is not validation evidence.",
-    "Verify that scripts/test_session_checkpoint.py executes successfully in GitHub Actions on the current HEAD.",
+    "Inspect exact-SHA workflow run 46730537062; it is queued for the code/workflow guardrail commit and should continue while checkpoint-only commits are ignored by PR CI.",
+    "Verify the checkpoint regression test and real JSON validation steps have non-empty logs and successful conclusions.",
     "Inspect backend Track30 gate, frontend tests, E2E sandbox and remaining E2E categories, Android build, PostgreSQL migrations and restore checks.",
     "Continue P0 sandbox browser isolation validation, including Firefox/WebKit coverage where supported.",
     "Keep Track30 at NO_GO until independent factual, pedagogical, bilingual, similarity and licensing reviews are recorded."
@@ -43,12 +44,13 @@
     "REMOTE OBSERVATION: prior PR head 8e6e999ee790b633a4241c381ab3c1a75a0c7c44 had run 46728083431 pending/queued; its four jobs were queued when inspected.",
     "PR run 46729439419 was cancelled after a later branch update; all four jobs were not a validation result for the new head.",
     "Run 46729752610 was associated with the previous SHA; at inspection backend remained queued and the other three jobs had been cancelled by newer branch commits. Not a PASS.",
-    "Run 46729903495 for the previous HEAD was cancelled after subsequent branch commits; it does not validate checkpoint behavior."
+    "Run 46729903495 for the previous HEAD was cancelled after subsequent branch commits; it does not validate checkpoint behavior.",
+    "Run 46730537062 is the exact-SHA workflow after the path-ignore guard was added; backend/frontend/E2E/Android were queued at last inspection. Not yet PASS."
   ],
   "last_ci_run": {
-    "run_id": "46729903495",
-    "associated_head_sha": "1d043374f689a6c5483cd4ee9a25a980a15ee8e7",
-    "observed_status": "cancelled"
+    "run_id": "46730537062",
+    "associated_head_sha": "5dbea534323a893f4f53ed38835ed2e0898244e1",
+    "observed_status": "queued"
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling."
 }
