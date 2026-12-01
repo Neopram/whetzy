@@ -7,7 +7,7 @@
   "active_task": "P0-CONTINUITY / H.6-H.7 supporting work",
   "substep": "checkpoint CLI and five isolated Git regression tests implemented; documentation and CI hook added",
   "next_action": "Inspect the exact-SHA CI run triggered by this checkpoint commit; then resolve any failing job by root cause and update this checkpoint after each verified substep.",
-  "anchor_sha": "05aef727a7e8d9a541aeaccf3bfd7bbb001887aa",
+  "anchor_sha": "1d043374f689a6c5483cd4ee9a25a980a15ee8e7",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-01",
   "completed_steps": [
@@ -16,10 +16,11 @@
     "Implemented checkpoint save/resume/validate CLI with branch, SHA ancestry and dirty-worktree safeguards.",
     "Ran five isolated regression tests successfully in a temporary Git repository.",
     "Added CI regression step and wired resume/save instructions into project entry points.",
-    "Corrected ORCHESTRATOR.md so the checkpoint/resume instructions and ARRANQUE block appear once, with the stale startup sequence removed."
+    "Corrected ORCHESTRATOR.md so the checkpoint/resume instructions and ARRANQUE block appear once, with the stale startup sequence removed.",
+    "Corrected command examples so shell quotes copy literally without backslashes in ORCHESTRATOR.md and CLAUDE.md."
   ],
   "pending_actions": [
-    "Inspect the exact-SHA GitHub Actions run triggered by the refreshed checkpoint commit; run 46729439419 was cancelled on the preceding SHA by PR concurrency and is not validation evidence.",
+    "Inspect the exact-SHA GitHub Actions run created for the refreshed checkpoint commit; run 46729752610 belongs to the preceding SHA and its jobs were already partly cancelled by later branch updates.",
     "Verify that scripts/test_session_checkpoint.py executes successfully in GitHub Actions on the current HEAD.",
     "Inspect backend Track30 gate, frontend tests, E2E sandbox and remaining E2E categories, Android build, PostgreSQL migrations and restore checks.",
     "Continue P0 sandbox browser isolation validation, including Firefox/WebKit coverage where supported.",
@@ -39,12 +40,13 @@
   "verification": [
     "LOCAL PASS: python scripts/test_session_checkpoint.py — 5 tests passed in a temporary Git repository; does not establish GitHub CI PASS.",
     "REMOTE OBSERVATION: prior PR head 8e6e999ee790b633a4241c381ab3c1a75a0c7c44 had run 46728083431 pending/queued; its four jobs were queued when inspected.",
-    "PR run 46729439419 was cancelled after a later branch update; all four jobs were not a validation result for the new head."
+    "PR run 46729439419 was cancelled after a later branch update; all four jobs were not a validation result for the new head.",
+    "Run 46729752610 was associated with the previous SHA; at inspection backend remained queued and the other three jobs had been cancelled by newer branch commits. Not a PASS."
   ],
   "last_ci_run": {
-    "run_id": "46729439419",
-    "associated_head_sha": "e83d9d7e8d05bcf675359d66bec49ffdfb3acbb9",
-    "observed_status": "cancelled"
+    "run_id": "46729752610",
+    "associated_head_sha": "c8fe2377609de3a8b2fc165514089f59bbe78807",
+    "observed_status": "queued"
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling."
 }
