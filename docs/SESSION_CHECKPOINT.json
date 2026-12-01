@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "repository": "Neopram/whetzy",
+  "pr_number": 489,
+  "branch": "feat/whetzy-clean-transform-2026-11-28",
+  "status": "in_progress",
+  "active_task": "P0-CONTINUITY / H.6-H.7 supporting work",
+  "substep": "checkpoint CLI and five isolated Git regression tests implemented; documentation and CI hook added",
+  "next_action": "Inspect the exact-SHA CI run triggered by this checkpoint commit; then resolve any failing job by root cause and update this checkpoint after each verified substep.",
+  "anchor_sha": "c918b9390868cef9df003926d4cfcf9352f354eb",
+  "created_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "completed_steps": [
+    "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
+    "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
+    "Implemented checkpoint save/resume/validate CLI with branch, SHA ancestry and dirty-worktree safeguards.",
+    "Ran five isolated regression tests successfully in a temporary Git repository.",
+    "Added CI regression step and wired resume/save instructions into project entry points."
+  ],
+  "pending_actions": [
+    "Inspect the new exact-SHA GitHub Actions run; the earlier run 46728083431 was queued for its preceding SHA and is not evidence for this commit.",
+    "Verify the checkpoint regression test executes in GitHub Actions on this branch.",
+    "Inspect backend Track30 gate, frontend tests, E2E sandbox and remaining E2E categories, Android build, PostgreSQL migrations and restore checks.",
+    "Continue P0 sandbox browser isolation validation, including Firefox/WebKit coverage where supported.",
+    "Keep Track30 at NO_GO until independent factual, pedagogical, bilingual, similarity and licensing reviews are recorded."
+  ],
+  "changed_paths": [
+    "scripts/session_checkpoint.py",
+    "scripts/test_session_checkpoint.py",
+    ".github/workflows/ci.yml",
+    "docs/ORCHESTRATOR.md",
+    "CLAUDE.md",
+    "docs/README.md",
+    "docs/CONTINUITY_2026-12-01_CI_AND_P0.md",
+    "docs/SESSION_CHECKPOINT.json"
+  ],
+  "uncommitted_paths": [],
+  "verification": [
+    "LOCAL PASS: python scripts/test_session_checkpoint.py — 5 tests passed in a temporary Git repository; does not establish GitHub CI PASS.",
+    "REMOTE OBSERVATION: prior PR head 8e6e999ee790b633a4241c381ab3c1a75a0c7c44 had run 46728083431 pending/queued; its four jobs were queued when inspected."
+  ],
+  "last_ci_run": {
+    "run_id": "46728083431",
+    "associated_head_sha": "8e6e999ee790b633a4241c381ab3c1a75a0c7c44",
+    "observed_status": "queued"
+  },
+  "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling."
+}
