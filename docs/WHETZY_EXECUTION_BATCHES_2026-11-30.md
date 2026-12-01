@@ -202,3 +202,20 @@ Cada entrada futura debe usar este formato:
 - **Playground:** arquitectura opaca implementada en la rama con iframe sandbox, Blob Worker, MessagePort y watchdog interno; la E2E cubre origen opaco/storage/red/imports/nested workers/timeout/recovery. **No se ha ejecutado.** Issue #492 permanece abierta.
 - **CI exact-SHA:** run `46490265214` para el HEAD `f2e60c8180844aad3130ff791e2975f7e22be9e9`: backend/frontend/e2e/android QUEUED, sin steps/logs ni runner observable. No PASS ni FAIL de suites.
 - **Próximo:** corregir si el gate detecta problemas; obtener runner real y ejecutar E2E Chromium; preparar cobertura Firefox/WebKit; completar revisión independiente de 32/420 antes de cambiar NO_GO.
+
+
+### Sesión 2026-12-01 — recuperación de runner y remediación del primer CI real
+
+- **SHA base inspeccionado:** `3d5d4ce24eaad00dce0d060fc0e3b08ab4848fc3`; PR #489 sigue OPEN/DRAFT/unmerged.
+- **Run exact-SHA:** [46490643616](https://github.com/Neopram/whetzy/actions/runs/46490643616). Los cuatro jobs tuvieron runner y pasos visibles. Android terminó SUCCESS (build debug no firmado). Backend, frontend y E2E ejecutaron y revelaron fallos funcionales; no fueron fallos pre-runner.
+- **T06 — PASS operativo limitado:** el criterio observable de asignación/steps ya se cumple. Issue #491 se cerró con el resultado y la reserva de que la causa histórica de runner_id=0 no quedó probada; monitorizar recurrencia. Esto no aprueba los tests.
+- **T17 — IN_PROGRESS:** la decisión de aislamiento de origen opaco está registrada en ADR-10B. El run real detectó que `X-Frame-Options: SAMEORIGIN` impedía la respuesta de la ruta del iframe opaco; se eliminó esa cabecera para esa ruta y se conserva `frame-ancestors 'self'`, sandbox sin `allow-same-origin`, CSP de red, bootstrap fijado y MessagePort privado.
+- **T18 — IN_PROGRESS / validación pendiente:** la regresión real del sandbox no respondió al host en el baseline. Se corrigió la política XFO y los E2E siguen siendo pruebas reales Chromium; falta demostrar PASS exact-SHA y completar Firefox/WebKit.
+- **Track30 gate:** el primer run informó tres stems duplicados en dos preguntas. Se reescribieron `q300203_007` (disponibilidad anticipada del Incremento usable) y `q300204_015` (Definición de Hecho común a múltiples equipos) con referencia Scrum Guide 2020. La estructura debe reejecutarse en el SHA actualizado. **Track30 sigue NO_GO** hasta revisión independiente de 32 lecciones/420 preguntas, licencias y pedagogía ES/EN.
+- **Frontend unit:** 2 fallos de jsdom provenían de que el test esperaba navegar iframe real; el test ahora simula solo el contrato host/MessagePort. La seguridad sigue dependiendo de E2E real, no del mock.
+- **Hallazgos adicionales pendientes:** 18 E2E fallaron en el baseline (tutor, landing, CLS/esqueletos, admin billing, examen certificador y sandbox). No se relajan thresholds ni selectores sin diagnóstico.
+- **T03/T04:** siguen IN_PROGRESS; la recuperación del runner permite ejecutar el parser y consolidar la trazabilidad, pero este run no completó `ledger.py check` porque el backend se detuvo en el gate Track30.
+- **T05:** PASS como inventario estático del pipeline; la ejecución real ya permite diferenciar gate-fail de runner-fail.
+- **Documentación de continuidad:** `docs/CONTINUITY_2026-12-01_CI_AND_P0.md` contiene jobs, IDs, límites, cambios y próximo trabajo exact-SHA.
+- **Commits de remediación posteriores al baseline:** `1e445779`, `3aea06c0`, `4bea08f6`, `8bb0b1ca`, `f6566a02`, `d35bf5cc`. El estado de validación no se hereda de SHA anterior; consultar la siguiente ejecución para el nuevo HEAD.
+- **Siguiente:** examinar el próximo run del HEAD actual; corregir nuevos fallos reproducibles; ejecutar PostgreSQL lifecycle y resto del backend una vez pase Track30; después continuar T03/T04 y las tandas siguientes. Sin merge ni deploy.
