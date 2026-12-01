@@ -177,7 +177,10 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     expect(policy).toContain(`script-src 'sha256-${actualHash}'`);
     expect(policy).toContain('worker-src blob:');
     expect(policy).toContain("connect-src 'none'");
-    expect(response.headers()['x-frame-options']).toBe('SAMEORIGIN');
+    expect(policy).toContain("frame-ancestors 'self'");
+    // X-Frame-Options:SAMEORIGIN can reject a sandboxed iframe once its
+    // document receives an opaque origin; frame-ancestors is the embedding gate.
+    expect(response.headers()['x-frame-options']).toBeUndefined();
 
     const result = await runExercise(page, [
       "console.log('origin=' + self.origin);",
