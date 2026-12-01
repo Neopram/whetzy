@@ -8,6 +8,6 @@
   "language": "python",
   "example_code": "class Team:\n    def __init__(self, name, shares_status_openly, blames_after_failure, decides_without_manager):\n        self.name = name\n        self.shares_status_openly = shares_status_openly\n        self.blames_after_failure = blames_after_failure\n        self.decides_without_manager = decides_without_manager\n\n    def culture_score(self) -> int:\n        score = 0\n        if self.shares_status_openly:\n            score += 1\n        if not self.blames_after_failure:\n            score += 1\n        if self.decides_without_manager:\n            score += 1\n        return score\n\n    def is_agile_culture(self) -> bool:\n        return self.culture_score() >= 2\n\n\nteams = [\n    Team(\"Payments\", True, False, True),\n    Team(\"Legacy Reports\", False, True, False),\n    Team(\"Onboarding\", True, True, True),\n]\n\nfor team in teams:\n    label = \"agile culture\" if team.is_agile_culture() else \"command-and-control\"\n    print(f\"{team.name}: score={team.culture_score()} -> {label}\")",
   "example_output": "Payments: score=3 -> agile culture\nLegacy Reports: score=0 -> command-and-control\nOnboarding: score=2 -> agile culture",
-  "source": "Agile Manifesto — https://agilemanifesto.org",
+  "source": "Agile Manifesto — https://agilemanifesto.org; Edmondson (1999), Psychological Safety and Learning Behavior in Work Teams — https://doi.org/10.2307/2666999",
   "order": 4
 }
