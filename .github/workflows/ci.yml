@@ -4,8 +4,6 @@ on:
   push:
     branches: [master]
   pull_request:
-    paths-ignore:
-      - "docs/SESSION_CHECKPOINT.json"
   workflow_dispatch:
   schedule:
     - cron: "0 4 * * *"  # nightly 04:00 UTC
