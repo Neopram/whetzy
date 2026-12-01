@@ -8,8 +8,8 @@
  * for — routing status/runCode to the right underlying runtime, disabling
  * the inactive one, and dispatching JS to its dedicated Worker — is what these
  * tests exercise. The jsdom doubles provide Worker and MessageChannel; they
- * execute in the same thread, so these tests prove the contract, not CSP or
- * actual isolation. Those are covered by browser E2E.
+ * do not navigate real iframe documents in jsdom. These tests mock the frame
+ * and port handshake; CSP and origin isolation belong to browser E2E.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -18,6 +18,49 @@ import { useRuntime, runtimeForQuestion } from '../hooks/useRuntime';
 
 const pyodideMock = vi.fn();
 const sqlRuntimeMock = vi.fn();
+
+type RuntimeResult = { output: string; error: string | null; timedOut: boolean };
+
+/**
+ * jsdom does not navigate iframe documents or execute their inline bootstrap.
+ * Model only the host/frame MessagePort contract here; Playwright verifies
+ * the real opaque-origin boundary.
+ */
+async function withMockedSandboxFrame<T>(
+  response: RuntimeResult,
+  action: () => Promise<T>,
+): Promise<T> {
+  const hostPort = {
+    onmessage: null as ((event: MessageEvent<RuntimeResult>) => void) | null,
+    onmessageerror: null as (() => void) | null,
+    start: vi.fn(),
+    close: vi.fn(),
+  };
+  class MockMessageChannel {
+    port1 = hostPort;
+    port2 = {} as MessagePort;
+  }
+  vi.stubGlobal('MessageChannel', MockMessageChannel);
+  const append = vi.spyOn(document.body, 'append').mockImplementation((...nodes: (Node | string)[]) => {
+    const frame = nodes.find((node) => typeof node !== 'string' && node instanceof HTMLIFrameElement) as HTMLIFrameElement | undefined;
+    if (!frame) return;
+    Object.defineProperty(frame, 'contentWindow', {
+      configurable: true,
+      value: {
+        postMessage: () => {
+          queueMicrotask(() => hostPort.onmessage?.({ data: response } as MessageEvent<RuntimeResult>));
+        },
+      },
+    });
+    queueMicrotask(() => frame.onload?.(new Event('load')));
+  });
+  try {
+    return await action();
+  } finally {
+    append.mockRestore();
+    vi.unstubAllGlobals();
+  }
+}
 
 vi.mock('../hooks/usePyodide', () => ({
   usePyodide: (disabled: boolean) => pyodideMock(disabled),
@@ -80,18 +123,21 @@ describe('useRuntime', () => {
 
   it('js runCode devuelve lo que el codigo imprime por console', async () => {
     const { result } = renderHook(() => useRuntime('js'));
-    await expect(result.current.runCode('console.log(1)')).resolves.toEqual({
-      output: '1',
-      error: null,
-      timedOut: false,
-    });
+    const response = await withMockedSandboxFrame(
+      { output: '1', error: null, timedOut: false },
+      () => result.current.runCode('console.log(1)'),
+    );
+    expect(response).toEqual({ output: '1', error: null, timedOut: false });
   });
 
   it('js runCode devuelve el mensaje de error sin lanzar', async () => {
     const { result } = renderHook(() => useRuntime('js'));
-    const res = await result.current.runCode('throw new Error("boom")');
-    expect(res.error).toBe('boom');
-    expect(res.timedOut).toBe(false);
+    const response = await withMockedSandboxFrame(
+      { output: '', error: 'boom', timedOut: false },
+      () => result.current.runCode('throw new Error("boom")'),
+    );
+    expect(response.error).toBe('boom');
+    expect(response.timedOut).toBe(false);
   });
 });
 
