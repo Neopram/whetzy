@@ -493,9 +493,30 @@ cadena corre en la nube, con la app cerrada.
 
 ---
 
+## CHECKPOINT OBLIGATORIO DE SESIÓN
+
+`docs/SESSION_CHECKPOINT.json` conserva el cursor operativo; `docs/AUTONOMOUS_STATE.md` sigue siendo la autoridad del backlog, sus prioridades, criterios y bloqueos humanos. No se sustituyen entre sí.
+
+Al reanudar, ejecutar primero `python scripts/session_checkpoint.py resume`. El comando comprueba la rama, que el SHA ancla siga siendo ancestro del HEAD y muestra tarea, subpaso, CI, cambios y próxima acción. Si devuelve `STOP`, no cambiar de rama, resetear ni reconstruir el estado automáticamente: inspeccionar PR, HEAD y commits posteriores.
+
+Después del `resume`, consultar `python scripts/ledger.py show <ID>` y `python scripts/ledger.py next`; confirmar que el estado de la tarea sigue siendo compatible con el checkpoint y con las ADR. El checkpoint nunca convierte una tarea en `DONE`.
+
+Al cerrar cada subpaso verificable, primero commitear el código y luego guardar el cursor con `python scripts/session_checkpoint.py save --task <ID-o-workstream> --substep \"<punto-exacto>\" --next-action \"<acción-concreta>\" --status in_progress --verification \"<resultado + SHA/run>\" --commit`. Repetir `--completed`, `--pending`, `--changed-path` y `--verification` según corresponda. `--commit` crea un commit que solo contiene el JSON. No usar `--allow-dirty` salvo que se quiera registrar explícitamente que hay cambios locales que todavía no son recuperables desde Git.
+
+Un checkpoint `blocked` debe indicar la dependencia y dejar una acción alternativa no bloqueada cuando exista. `completed` solo describe el workstream de la sesión; el ledger y el verificador adversario conservan la autoridad para cerrar tareas. Nunca guardar secretos, tokens ni datos personales.
+
 ## ARRANQUE
 
 ```
+`python scripts/session_checkpoint.py resume` → continuidad → pre-flight → mirada de dueño → `python scripts/ledger.py show <ID>` / `next` →
+loop sin cierre voluntario en la rama de la sesión, PR abierto desde el primer commit →
+cuando no quede nada ejecutable, informar como dueño: ¿se puede lanzar?
+Prompt de arranque con control total: `docs/PROMPT_CONTROL_TOTAL.md` (ADR-45).
+Si `docs/PROMPT_SINCRONIZACION_DOCS.md` existe fuera de `archive/`, va antes de todo (0c).
+Escéptico con el ledger, honesto con la evidencia, tacaño con Opus, fiel a las
+líneas rojas.
+```
+
 Continuidad → pre-flight → mirada de dueño → `python scripts/ledger.py next` →
 loop sin cierre voluntario en la rama de la sesión, PR abierto desde el primer commit →
 cuando no quede nada ejecutable, informar como dueño: ¿se puede lanzar?
