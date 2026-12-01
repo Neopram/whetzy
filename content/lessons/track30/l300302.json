@@ -8,6 +8,6 @@
   "language": "python",
   "example_code": "def average_flow_time_days(average_wip: float, throughput_per_day: float) -> float:\n    # Little's Law: average time in the measured system = average WIP / throughput.\n    # Both measurements must use the same system boundary and a stable period.\n    return round(average_wip / throughput_per_day, 1)\n\n\nthroughput = 0.5  # items completed per day; assumed unchanged in this illustration\nscenarios = [\n    (\"observed average WIP = 12\", 12),\n    (\"observed average WIP = 5\", 5),\n    (\"observed average WIP = 2\", 2),\n]\n\nfor label, average_wip in scenarios:\n    flow_time = average_flow_time_days(average_wip, throughput)\n    print(f\"{label}: estimated average flow time = {flow_time:.1f} days\")\n\nprint(\"This is a relationship under stable flow, not proof that a WIP limit alone causes higher throughput.\")",
   "example_output": "observed average WIP = 12: estimated average flow time = 24.0 days\nobserved average WIP = 5: estimated average flow time = 10.0 days\nobserved average WIP = 2: estimated average flow time = 4.0 days\nThis is a relationship under stable flow, not proof that a WIP limit alone causes higher throughput.",
-  "source": "The Kanban Guide — https://kanbanguides.org/english/",
+  "source": "The Kanban Guide (May 2025) — https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf; John D. C. Little (1961), A Proof for the Queuing Formula: L = λW — https://doi.org/10.1287/opre.9.3.383",
   "order": 2
 }
