@@ -163,3 +163,6 @@ Implemented on the existing PR branch, without touching `master` or production:
 - CI runs this standard-library test immediately after checkout/setup-python. Exact-SHA GitHub execution remains pending; local test PASS is not CI PASS.
 
 The checkpoint is the session's execution cursor, not a second task ledger. `AUTONOMOUS_STATE.md` and ADRs remain authoritative for task status, acceptance criteria and owner decisions. No merge, deployment, production migration, pricing/entitlement change or financial-rail activation is authorized.
+
+
+**CI sequencing clarification:** a checkpoint-only commit still updates the PR head and triggers this repository's `pull_request` workflow; `paths-ignore` is not sufficient because GitHub evaluates the changed-file set for the whole PR. The ineffective filter was removed. Do not rewrite the checkpoint just to record the CI run of its own commit; look up the run by the current PR HEAD and record its result at the next substantive checkpoint. This avoids creating another SHA that cancels the run being observed.
