@@ -552,3 +552,18 @@ Se incorporó un guard offline para Track30 al workflow backend. El inventario e
 El playground ahora utiliza un iframe sandbox sin `allow-same-origin` como creador de un Blob Worker; el host usa MessagePort y watchdog. La E2E ya incluye pruebas de almacenamiento, origen, red y terminación, pero no se ha ejecutado. Issue #492 sigue abierta. No se autoriza release en función de la implementación sola.
 
 Run exact-SHA `46490265214` para `f2e60c8180844aad3130ff791e2975f7e22be9e9`: backend/frontend/e2e/android siguen QUEUED sin steps. Release BLOCKED.
+
+
+## Evidence addendum — first real exact-SHA CI execution (2026-12-01)
+
+This addendum supersedes older statements in this document that GitHub Actions still had no runner assignment. The first run with runner/step evidence is [46490643616](https://github.com/Neopram/whetzy/actions/runs/46490643616) on baseline candidate `3d5d4ce24eaad00dce0d060fc0e3b08ab4848fc3`.
+
+- All four jobs were assigned runners and executed steps. Android debug build succeeded. Backend stopped at the Track30 structural guard (three duplicate stems), so PostgreSQL migrations and backend tests did not run. Frontend had 2 unit-test failures / 2,306 passes. E2E had 18 failures across sandbox, tutor, landing, CLS/skeleton, billing-admin and certification paths.
+- Issue #491 is closed for meeting its limited operational acceptance (runner plus visible steps/logs). Earlier account-level causes of runner_id=0 have not been determined; monitor future runs.
+- The duplicate Track30 stems were remediated in the PR branch. Track30 remains NO_GO pending exact-HEAD guard/content-loader/license execution and independent factual, originality, ambiguity and pedagogical review of all 32 lessons and 420 questions.
+- ADR-10B remains the owner-directed architecture decision. The first browser run exposed a response-header conflict: `X-Frame-Options: SAMEORIGIN` was incompatible with the intentionally opaque sandboxed frame in the tested setup. The PR now removes XFO for that one route while retaining `frame-ancestors 'self'`, the iframe sandbox without `allow-same-origin`, CSP network denial and private MessagePort transport. Unit tests now mock only the host/frame port contract; real browser tests remain mandatory.
+- These remediations require a new exact-SHA CI run. The prior failures are not retroactively converted to passes. PostgreSQL migration lifecycle remains unverified because the backend job exited before those steps.
+
+The exact run, job IDs, remediation commits, gate dispositions and continuation sequence are tracked in [`CONTINUITY_2026-12-01_CI_AND_P0.md`](CONTINUITY_2026-12-01_CI_AND_P0.md) and [`WHETZY_EXECUTION_BATCHES_2026-11-30.md`](WHETZY_EXECUTION_BATCHES_2026-11-30.md).
+
+**Current release disposition remains NOT RELEASE-READY.** PR #489 remains OPEN / DRAFT / unmerged. No production deployment, migration, payment activation, payout execution or merge was performed.
