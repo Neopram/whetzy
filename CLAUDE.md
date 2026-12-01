@@ -8,7 +8,7 @@
   (~29.500 tokens). `python scripts/ledger.py next` responde «qué toca ahora» en ~114;
   `show <ID>`, `series <N>`, `blocked`, `inv`, `stats`. Parsea el ledger, no lo duplica:
   la fuente de verdad sigue siendo el markdown (ADR-40)
-- Cursor exacto de ejecución entre sesiones: `docs/SESSION_CHECKPOINT.json`; antes de elegir una tarea ejecuta `python scripts/session_checkpoint.py resume`. Después de cada subpaso verificable, guarda con `python scripts/session_checkpoint.py save --task <ID> --substep "..." --next-action "..." --verification "..." --commit`. El checkpoint no sustituye al ledger ni a las ADR; rechaza `master`, ramas equivocadas y cambios sin commit salvo `--allow-dirty` explícito.
+- Cursor exacto de ejecución entre sesiones: `docs/SESSION_CHECKPOINT.json`; antes de elegir una tarea ejecuta `python scripts/session_checkpoint.py resume`. Después de cada subpaso verificable, guarda con `python scripts/session_checkpoint.py save --task <ID> --substep "..." --next-action "..." --verification "..." --commit`. El checkpoint no sustituye al ledger ni a las ADR; rechaza `master`, ramas equivocadas y cambios sin commit salvo `--allow-dirty` explícito. Tras guardar, publica el commit en la misma rama de la PR con `git push origin HEAD`; si se rechaza, no fuerces: haz fetch y reconcilia.
 - Alcance del producto (tracks, certificaciones, fuentes, volúmenes, puerta de calidad): `docs/CATALOGO_MAESTRO.md`.
   Plan del catálogo (ADR-54, 2026-10-01): forma única por track, 32 skills × 10 preguntas
   (≥ 3 ejecutables) con 1 lección y 1 término por skill; certificaciones con práctica
