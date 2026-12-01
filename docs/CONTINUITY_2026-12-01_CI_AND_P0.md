@@ -151,3 +151,15 @@ This supports the relevant static portion of check_docs [22], but the complete `
 - No merge, production deploy, production DB migration, payment activation or payout execution.
 
 Next session should inspect the newest workflow run for the live PR HEAD first, then continue with actual failures. The canonical batch state is in `docs/WHETZY_EXECUTION_BATCHES_2026-11-30.md`; domain map in `docs/WHETZY_DOMAIN_RECONCILIATION_MATRIX_2026-11-30.md`; Track30 audit in `docs/WHETZY_TRACK30_INTERNAL_AUDIT_2026-12-01.md`.
+
+## Continuation addendum — persistent session checkpoint (2026-12-01)
+
+Implemented on the existing PR branch, without touching `master` or production:
+
+- `scripts/session_checkpoint.py`: atomically writes a versioned JSON cursor containing branch, PR, anchor SHA, active task, exact substep, next action, pending/completed steps, changed/uncommitted paths, verification evidence and the last CI run.
+- `resume` refuses a protected branch, a branch mismatch or a checkpoint anchor that is no longer an ancestor of HEAD. It reports commits after the checkpoint and uncommitted paths instead of resetting or guessing.
+- `save --commit` creates a dedicated commit containing only `docs/SESSION_CHECKPOINT.json`; unrelated staged/unstaged files are not included. Dirty worktrees are rejected by default. `--allow-dirty` records the affected paths but explicitly does not preserve their contents.
+- `scripts/test_session_checkpoint.py` exercises save/resume, dirty-worktree protection, branch mismatch, protected-branch refusal and malformed JSON using temporary Git repositories. Local isolated run: 5 tests passed.
+- CI runs this standard-library test immediately after checkout/setup-python. Exact-SHA GitHub execution remains pending; local test PASS is not CI PASS.
+
+The checkpoint is the session's execution cursor, not a second task ledger. `AUTONOMOUS_STATE.md` and ADRs remain authoritative for task status, acceptance criteria and owner decisions. No merge, deployment, production migration, pricing/entitlement change or financial-rail activation is authorized.
