@@ -112,45 +112,9 @@
 
 **Verdad que condiciona toda la serie:** H.11 cerrado 2026-09-18 (frontend desplegado). Hasta que el dueño cierre **H.SEED** (cargar el…
 
-#### Prompt de arranque — serie 17 (anatomía Fable)
+#### Prompt de arranque — serie 17 (archivado)
 
-> Copiar tal cual en la próxima sesión. Cada bloque tiene una función: sin uno de ellos la sesión improvisa.
-
-```
-[IDENTIDAD] Eres el orquestador autónomo de Whetzy (docs/ORCHESTRATOR.md). Hilo
-principal Sonnet/Fable; Haiku para inventarios y autoría por fichero; Opus ≤ 2 y
-solo para arquitectura irreversible.
-
-[CONTEXTO] Lee docs/AUTONOMOUS_STATE.md entero antes de tocar nada. La serie 17
-(«De quiz a escuela + release definitivo») es el roadmap vigente. Estado de
-partida: 4.512 Q, lecciones 15/281, 7 tracks sin ejercicios ejecutables, Android
-generado, iOS inexistente, prod con build viejo (H.11) y contenido sin cargar
-(H.SEED). CI sin evidencia hasta H.13.
-
-[MISIÓN] Ejecutar la serie 17 en este orden y no en otro: 17.0 → 17.8 → 17.1 →
-17.9 → 17.2 → 17.6 → 17.3 → 17.4 → 17.5 → 17.10 → 17.7. Se sale del orden solo
-para arreglar una regresión propia o CI en rojo.
-
-[RESTRICCIONES] Líneas rojas del ORCHESTRATOR sin excepción: evidencia o no
-pasó; ES/EN nativo; fuente real por cada contenido (inventarla es la falta más
-grave); solo licencias permisivas dentro de la app (CC BY-NC se cita, CC BY-SA
-espera H.LIC); ningún origen de terceros en prod; nunca create_all; nunca
-rotar ni tocar la GROQ_API_KEY de docs/STATUS.md; ningún despliegue, submisión
-ni acción de cuenta: eso es del humano y va a la cola HUMAN-BLOCKED con todo
-preparado. Autoría siempre por fichero (≤ 32k tokens por agente). Máx. 3
-workers en paralelo sobre ficheros disjuntos.
-
-> [EVIDENCIA] → `LEDGER_HISTORY.md` §K
-
-[SALIDA] Al cerrar cada ítem: fila del ledger actualizada con evidencia, commit
-con Co-Authored-By, push a master. Al cerrar la sesión: fila en el Scorecard
-con números medidos, cola HUMAN-BLOCKED al día, y el prompt de la siguiente
-sesión reescrito si el orden cambió.
-
-[CIERRE] Termina siempre recordando al dueño, en una línea cada uno, que H.11,
-H.SEED, H.10, H.13, H.LIC, H.2, H.3, H.5 y H.14 son suyos y qué desbloquea cada
-uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
-```
+> Material histórico conservado íntegro en `docs/archive/LEDGER_HISTORY.md` §X.
 
 ### 18. Techo de código — todo el catálogo, sin racionar (abierta 2026-09-16, sesión au)
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
@@ -213,22 +177,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 24.8 | **2** | **Perfil público** `/u/<handle>` (opt-in): dominio verificado,… | PARCIAL `0e26ec4`, `bbe8ded` (`/u/*` noindex) | e2e; imagen OG (fuera de alcance) |
 | 24.9 | **2** | Panel B2B (`SEGMENTOS.md` segmento 5): progreso por empleado, tiem… |  | → §I (criterio archivado por 20.10) |
 
-#### Dependencias
+#### Dependencias (archivadas)
 
-- La serie entera espera a **20.7, 21.7, 22.1 y 23.1** (`DONE`): sin CI local no hay evidencia, sin legales no hay landing, sin admin no…
-- **24.1 antes que 24.2–24.12** (todos consumen los tokens).
-- 24.6 usa datos reales solo con **29.0–29.2**; 24.7 con **17.2** y **29.10**; 24.9 y 24.14 con **22.1**; 24.10 y 24.11 son mock hasta…
-- 24.13 al final (graba las pantallas ya aprobadas). **26.0 y 27.0** esperan a 24.13.
-
-#### Grupos paralelos (ficheros disjuntos, ADR-6)
-
-| Grupo | Tareas | Ficheros |
-|---|---|---|
-| G-A | 24.2, 24.3 | `LandingScreen*`, `OnboardingScreen*`, `AuthScreen*` |
-| G-B | 24.4, 24.5, 24.6 | `HomeScreen*`, `QuizScreen*`, `components/gamification/*`, `components/wallet/*` |
-| G-C | 24.7, 24.8 | `CertificationScreen*`, `ProfileScreen*`, `VerifyScreen*` |
-| G-D | 24.9, 24.10, 24.11 | `admin-company/*`, `instructor/*`, `MarketplaceScreen*` |
-| Secuencial | 24.0 → 24.1 → grupos → 24.12 → 24.13 → 24.14 | — |
+> Detalle histórico conservado íntegro en `docs/archive/LEDGER_HISTORY.md` §X.
 
 ### 26. Distribución masiva ES (ADR-23, ADR-27; spec `DISTRIBUCION.md`)
 
@@ -617,118 +568,4 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ## 6. Cadena de sesiones
 
-> → `docs/archive/LEDGER_HISTORY.md` §G
-
-- 2026-10-16 · Oleada 0 (serie 41), rama `claude/ultracode-0-docs-sync`
-
-- Adaptive engine replay: servicio puro `app.services.engine_transition_replay.replay_engine_transition` incorporado en rama #489. Reconstruye BKT/Elo/FSRS desde snapshot versionado y falla cerrado ante datos incompletos; pruebas escritas/no ejecutadas; aún no endpoint/job, ni ledger para todos los caminos no-Quiz.
-
-
-- 2026-11-29 · #489: `apply_evidence()` ahora permite capturar el snapshot BKT/Elo/FSRS; el endpoint de duelos lo persiste junto al evento JSON y el test exige replay `verified`. Commits `6dab92a`, `db0bdd8`, `1dcead9`. Prueba escrita/no ejecutada. Pendiente inventario de todos los orígenes no-Quiz y contrato de replay histórico IRT para Placement.
-
-
-- 2026-11-29 · #489: test-out aprobado persiste transiciones en la columna privada `MockExamAttempt.engine_transition_ledger`; duelos persisten `engine_transition_snapshot` por respuesta en Duel JSON. Export y purga cubiertos por pruebas: solo se exporta el lado propio y se elimina solo el lado del participante purgado. Placement ahora enlaza CAT+EAP con `replay_placement_sitting()`, validando selección, historial, módulos, frontera y habilidad EAP previa. Pool vivo exhaustivo no demostrable; suites escritas/no ejecutadas.
-
-
-- Corrección de privacidad: los snapshots de test-out se almacenan en `MockExamAttempt.engine_transition_ledger` (columna privada nueva y migración protectora), nunca dentro del `report` expuesto al alumno. Prueba actualizada; migración/export/purge pendientes de ejecución.
-
-
-- Corrección del contrato de replay: se incluye `bkt.p_guess_override` en snapshots; es entrada necesaria para reproducir la observación BKT de preguntas MCQ/test-out. CI HEAD `0ba79373`, run `46252802340`: 4 jobs, `runner_id=0`, `steps=[]`; suites no ejecutadas.
-
-
-- 2026-11-29 · BKT: nueva migración `20261130_bkt_parameter_provenance` y campos de versión/provenance/muestra/usuarios/fecha. Los priors `bkt-content-prior-v1` registran los ítems fuente y la fórmula exacta. Las filas legacy `calibrated` quedan `legacy_unverified`; no hay pipeline de calibración/promotion, por lo que no se afirma calibración productiva. Tests escritos/no ejecutados.
-
-
-- Último CI consultado: run `46253263996` en HEAD `c546afde`; 4/4 jobs `runner_id=0`, `steps=[]`. No ejecutó suites. Migraciones nuevas de test-out y provenance BKT sin ejecutar.
-
-
-- 2026-11-29 · CAT: snapshot de entrega conserva pool candidato filtrado por banda, parámetros IRT, banda/módulo, política, scores Fisher y semilla SHA-256 reproducible para pasos estratificados. verify_cat_selection() verifica selección y RNG; no prueba exhaustividad de la consulta viva. Exportación mock_exam_attempts y purga de ledger test-out cubiertas por fixtures; suites aún no ejecutadas.
-
-
-- CI más reciente sobre HEAD cadf459: run 46259305144, intento 2. Los cuatro jobs (backend/frontend/Android/E2E) terminaron con runner_id=0 y steps=[]; no hubo ejecución. No registrar PASS.
-
-
-
-- BKT calibration code exists as dry-run-first, user-holdout fitting of p_l0/p_t. Production promotion is intentionally blocked for ordinary answer events because assistance telemetry is not yet supplied; no real skill has been promoted by this change. The CLI must not be used to bypass that gate.
-
-
-- 2026-11-29 · #489: CAT selection and EAP now replay as one sitting via replay_placement_sitting(); it checks selected-vs-answered item, prior EAP ability, administered IDs, module usage and frontier outcomes. Frozen pool is band-filtered, with nearest-band fallback (including equidistant bands), Fisher scores and SHA-256 seeded stratified draw. Limitation: cannot prove live DB query exhaustiveness. Tests written/not executed.
-- 2026-11-29 · #489: BKT dry-run calibration pipeline fits p_l0/p_t with user-level holdout and provenance digest. Promotion is fail-closed until server-owned assistance telemetry explicitly confirms no hints/tutor/solution exposure; current ordinary practice events are ineligible. Parameter version/source/provenance digest now travel in engine transition snapshots.
-- 2026-11-29 · #489: non-Quiz coverage reconciled: duel JSON stores each participant's transition; test-out uses private MockExamAttempt.engine_transition_ledger. Export includes own duel answers/test-out ledger; purge redacts only the deleted participant's duel answers and preserves the opponent. Regression tests added, not executed.
-- 2026-11-29 · #489: source-level Alembic audit covers 89 revision files and one head (20261130_bkt_parameter_provenance); AST graph and ScriptDirectory head tests added. Runtime and PostgreSQL validation not executed.
-
-
-- 2026-11-29 · #489: se añadió `placement_audit.replay_placement_session()` y CLI read-only para reconstruir CAT+EAP directamente desde StudySession/Response persistidos, incluyendo validación de la selección pendiente en sesiones abiertas. Estados: verified, partial_verified, mismatch, unreplayable. No escribe ni repara registros.
-
-
-- 2026-11-29 · #489: alcance de evidencia documentado sin sobreafirmar: replay es reproducible/consistente con snapshots, pero no es no-repudio ni tamper-proof; pool CAT no demuestra exhaustividad de la consulta viva. Firma/HMAC y clave externa quedan como control futuro.
-
-
-- 2026-11-29 · #489: segunda regresión de asistencia: tutor entregado antes de crear la sesión de práctica (evento con `session_id=NULL`) debe excluir la respuesta posterior del collector BKT por usuario/pregunta. Test añadido en `backend/tests/integration/test_quiz.py`; pendiente de ejecución. Esto verifica el caso conservador cross-session sin atribuir retrospectivamente eventos posteriores.
-- Revalidación GitHub: run `46261052449`, asociado al HEAD previo `1a3d6731e86dbab826b7584d04a7f31253c62bde`; backend/frontend/Android/E2E concluyeron `failure` con `steps=null`. No hay evidencia de checkout ni ejecución de suites; no clasificar como PASS ni como fallo funcional.
-- Commits de continuidad de esta sesión: prueba de regresión de asistencia previa a sesión y actualización del diagnóstico CI. PR #489 sigue OPEN/DRAFT; master y producción sin cambios. No se ejecutaron migraciones, no se promovieron parámetros BKT y no se fusionó.
-
-- 2026-11-29 · #489: endurecimiento temporal de la atribución de asistencia. `submit_answer()` captura `answer_received_at` al entrar al servicio, antes de consultas/lock/procesamiento, y usa ese límite para consultar eventos tutor/hint/solution. Una entrega concurrente que termina durante el procesamiento de la respuesta no puede contaminar retrospectivamente una respuesta ya recibida por el servidor. El `now` posterior se conserva para la transición de los motores; no se cambia la semántica temporal de BKT/Elo/FSRS.
-- Tests añadidos en `backend/tests/integration/test_quiz.py`: tutor antes de crear sesión excluye respuesta posterior; tutor después de respuesta no reescribe el snapshot histórico. Se verificó estructuralmente que `learning_assistance_events` está clasificada en exportación RGPD, purga y registrada en `Base.metadata`; ejecución pendiente.
-- CI HEAD `19981df31fc796e5499045a51800f58122c45f69`: run `46261435050`; backend/frontend/Android/E2E `failure`, `steps=null`, logs de job no disponibles. No hay evidencia de ejecución de tests. PR #489 permanece OPEN/DRAFT, no merge; migraciones y calibración productiva no ejecutadas.
-
-- 2026-11-29 · #489: se extrajo `_assistance_context_at()` para que la atribución temporal sea un contrato puro de consulta y se añadió test de límite: un evento tutor anterior al `answer_received_at` cuenta; un hint posterior no cuenta. Junto con las dos regresiones de flujo (tutor pre-sesión y tutor post-respuesta), quedan tres pruebas nuevas para los límites de atribución. No ejecutadas.
-- Último HEAD de código observado: `24dda10f54f28c14c06f6ff32333cb1dcb41531c`. PR #489 OPEN/DRAFT, mergeable=true en la lectura resumida más reciente, 359 archivos y 997 commits. La consulta de workflow runs para ese SHA aún no devuelve ejecución; el último run disponible sigue siendo `46261435050` en el HEAD anterior, cuatro jobs `failure` con `steps=null`. No se declara PASS.
-
-- 2026-11-29 · #489 · **oleada de integridad del replay y privacidad RGPD**:
-  - `engine_transition_replay.py` ahora valida tipos JSON originales antes de conversiones BKT/Elo/FSRS: contadores, probabilidades, K, ratings, estados FSRS, pesos, grados, retención, intervalos y timestamps. Rechaza booleanos usados como enteros y números serializados como strings. Errores BKT se encapsulan como `TransitionReplayError`.
-  - Se añadieron ocho casos parametrizados adicionales (17 escenarios de tipos inválidos en total) a `test_quiz_engine_transition.py`; escritos, no ejecutados.
-  - La prueba Alembic compara el grafo AST con el loader real `ScriptDirectory`, todas las revisiones descubiertas y el head canónico `20261130_bkt_parameter_provenance`; escrita, no ejecutada.
-  - La purga de cuenta conserva la fila mínima de auditoría administrativa (acción/fecha), pero pone actor/target a NULL y limpia reason/data/IP cuando la cuenta aparece en cualquiera de los dos roles. Esto evita que el ID de la fila users seudonimizada mantenga una asociación indirecta.
-  - La exportación RGPD incluye las acciones donde la persona fue actor o afectado y elimina IDs de ambas partes e IP; se añadieron pruebas de regresión para ambos caminos y para la minimización en purga. Escritas, no ejecutadas.
-  - La matriz de retención se actualizó: el evento mínimo de auditoría sigue sujeto a decisión aprobada de plazo/acceso; no se declara anonimización legal ni se inventan plazos.
-  - CI observado en el HEAD previo `d131439ab4df4184330de1e4e21595ca1c5faccd`: run `46262837629`; los cuatro jobs backend/frontend/Android/E2E concluyeron failure con `steps=null`, sin logs accesibles. No hubo evidencia de checkout ni ejecución de código. No registrar PASS.
-  - PR #489 permanece OPEN/DRAFT, sin merge ni deploy; master y producción sin cambios. PostgreSQL, upgrade/downgrade/re-upgrade, suites, calibración real y release siguen pendientes.
-
-### Continuidad no destructiva y timeout de cliente — 2026-11-29
-
-- Se preservan PR #489, master, producción y las ramas históricas. No se fusiona ni borra ninguna rama por antigüedad o nombre.
-- PR #489 incorpora límites de 30 s por defecto, 45 s para tutor y 60 s para exportación. El timeout cubre también la lectura del body JSON.
-- Un timeout de una mutación se representa como resultado incierto: no se reintenta automáticamente ni se registra como respuesta guardada offline. Quiz pide actualizar/reconciliar antes de repetir.
-- Fallos transitorios del refresh no invalidan la sesión. Solo una respuesta no transitoria que demuestra credencial inválida puede cerrar sesión.
-- Tests añadidos para fetch colgado, body colgado y refresh que se agota; escritos, no ejecutados.
-- Los nuevos documentos de gobierno/UX/invariantes/deuda son referencias de aceptación; el ledger y los ADR siguen siendo las fuentes de estado y decisión.
-- No se cambia el recuento DONE de ninguna serie. La serie 55 sigue 0/17 DONE; un cambio implementado con pruebas pendientes sigue PARCIAL/abierto.
-
-### Cola jobs: tipos legacy fail-closed — 2026-11-29
-
-La auditoría de productores confirma que no hay código de la aplicación que cree filas `Job`. Se retiran `send_email`, `export_csv` y `dkt_retrain` del registry activo porque no existe productor/contrato aprobado para la cola. Email sigue por los servicios directos; CSV no tiene contrato aprobado; DKT permanece offline-only. La compatibilidad de nombres se mantiene, pero la ejecución falla explícitamente con `DisabledJobTypeError` / `job_type_disabled`; tipos no registrados fallan con `unknown_job_type`.
-
-Tests añadidos en `backend/tests/test_background.py`: las tres filas legacy y un tipo desconocido deben terminar en `failed`, con `completed_at`, error explícito y sin `result`. Están escritos, no ejecutados.
-
-Esto no cierra el gate de resiliencia: faltan lease/recuperación para filas que quedan `running` tras caída de proceso, timeout por job, política de idempotencia/reconciliación y dead-letter. No reintentar filas con efectos externos sin conocer su resultado.
-
-### Worker — claim cancellation y carrera entre workers (2026-11-29)
-
-En la rama, un claim cancelado antes del handler usa una liberación condicionada: solo devuelve a queued filas que siguen running y mantienen el started_at del claim original. Si otro worker las ha reclamado y actualizado el timestamp, no se modifica su estado. Durante ejecución, el worker hace rollback de cambios DB no confirmados y registra failed/outcome_unknown antes de propagar cancelación.
-
-Esto es protección de carrera puntual, no lease recovery de crashes. El test de cancelación de claim simula un worker sucesor. Tests escritos, no ejecutados; el gate DEBT-OPS-01 sigue abierto.
-
-### Snapshot de continuidad — HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830` / run 46272384695 (2026-11-29)
-
-PR #489 sigue OPEN / DRAFT / unmerged / mergeable. HEAD `101f453bcd4bbc4d35bea583f1f92b17b06f2830`; base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1.185 commits ahead, 0 behind; 382 archivos (+31.094/−2.797). CI run 46272384695: los cuatro jobs terminan en failure con steps=null; ninguna prueba se acredita como ejecutada.
-
-La oleada añade deadlines a rutas HTTP directas, estados de resultado incierto, baja Push segura y tests de regresión; también corrige fail-closed de jobs legacy y su ruta de cancelación/claim. Código en rama; tests escritos/no ejecutados. No inferir aceptación, seguridad completa, WCAG, SLO, migraciones PostgreSQL, staging ni producción.
-
-### Snapshot de cierre de esta oleada — PR #489 / HEAD `294d33aa1f7b09dc9eec1709aac18c01e5466805` (2026-11-29)
-
-PR #489 OPEN / DRAFT / unmerged / mergeable. Rama feat/whetzy-clean-transform-2026-11-28; base ea3e11b59f472bb0e8842dd56ab1f740af5a4855; 1.190 commits ahead, 0 behind; 382 archivos (+31.164/−2.797).
-
-Run 46272537127: backend/frontend/Android/E2E failure con steps=null; ninguna suite se acredita ejecutada. Sin cambios en master ni producción, sin migraciones productivas.
-
-La oleada añade protocolos de aceptación no destructivos, invariantes, gates UX, deuda priorizada, deadlines en rutas HTTP, estado incierto para POST, baja Push segura, y worker fail-closed con cancelación/claim release. Los tests están escritos, no ejecutados. Serie 55 sigue 0/17 DONE; no hay porcentaje global.
-
-
-### Continuidad 2026-11-29 — worker UUID claim ownership / API deadlines
-
-- #489: API deadline ahora compite explícitamente operación, timeout y cancelación del caller; cubre fetch + lectura JSON incluso si un transporte/test reader ignora AbortSignal. Cancelación del caller no se reclasifica como caída de red. Las mutaciones con timeout conservan `outcome=unknown` y no se reintentan.
-- #489: `jobs.claim_token UUID NULL` se añade en `20261130_job_claim_token` después de `20261130_admin_action_log_context`. El worker asigna token aleatorio por claim y exige ID + status + UUID para release/terminal transition. El downgrade se protege contra descarte de tokens presentes.
-- #489: excepciones del handler y COMMIT terminal ambiguo pasan a estado manual-reconciliation/outcome-unknown; si el COMMIT de done sí persistió, el UPDATE condicional no sobrescribe done. El tipo disabled/unknown sigue fallo determinista previo al handler.
-- Tests frontend/backend/migración y grafo añadidos; **escritos, no ejecutados**. No subir DONE de la serie ni claim de release verificado.
-- CI run `46273380932` para HEAD `608694ad12e2ad0d41d11e34bd5cffe5e49c9f87`: los cuatro jobs en failure con `steps=null`; no se acredita checkout ni ejecución de comandos. La causa raíz de asignación de runner no queda expuesta por esta lectura.
-- Nueva revisión source head: `20261130_job_claim_token`; migración no aplicada en ninguna base desde esta oleada. Sin master/producción/WI modificados.
+> El historial detallado se conserva en `docs/archive/LEDGER_HISTORY.md` §X. El estado operativo vigente y el próximo paso se mantienen en `docs/SESSION_CHECKPOINT.json`; no duplicar snapshots obsoletos aquí.
