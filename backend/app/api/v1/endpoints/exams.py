@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import uuid
-from types import SimpleNamespace
 from datetime import UTC, datetime
+from types import SimpleNamespace
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
 from app.core.security import get_current_user
-from app.models.content import Domain, Question, Skill, Track
+from app.models.content import Domain, Skill, Track
 from app.models.exam import Certificate, MockExamAttempt
 from app.models.user import User, UserSkillState
 from app.schemas.content import QuestionPublic
@@ -37,13 +37,13 @@ from app.services import learning_rewards
 from app.services import mock_exam as mock_exam_service
 from app.services import quiz as quiz_service
 from app.services import track_exam as track_exam_service
-from app.services.timed_exam_snapshots import snapshot_by_id
 from app.services.domain_mastery import (
     compute_domain_mastery,
     compute_weighted_overall_mastery,
     is_domain_ready,
     is_ready_for_simulacro,
 )
+from app.services.timed_exam_snapshots import snapshot_by_id
 
 router = APIRouter()
 

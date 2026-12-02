@@ -13,10 +13,10 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
+from app.models.exam import CertificationPurchase
 from app.models.instructor import InstructorPayout
 from app.models.paddle_event import PaddleEvent
 from app.models.payment_provider_event import BillingProviderEvent
-from app.models.exam import CertificationPurchase
 from app.models.user import User
 from app.services import analytics, paddle_billing
 from app.services import certification as certification_service

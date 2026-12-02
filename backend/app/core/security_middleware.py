@@ -19,8 +19,8 @@ from starlette.responses import JSONResponse, Response
 
 from app.core.config import settings
 from app.core.rate_limiter import (
-    RateLimitStoreUnavailable,
     RateLimiter,
+    RateLimitStoreUnavailable,
     get_rate_limit_stats,
     get_rate_limiter,
 )
