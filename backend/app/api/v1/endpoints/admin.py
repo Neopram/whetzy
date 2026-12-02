@@ -22,15 +22,15 @@ from app.core.security import (
 )
 from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionFailure, GDPRRequest
-from app.models.payment_provider_event import BillingProviderEvent
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
 from app.models.economy import CreditLedger, CreditReasonEnum, Referral
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import account_lifecycle, admin_log
+from app.services import account_deletion, account_lifecycle, admin_log
 
 logger = logging.getLogger("whetzy.admin")
 
