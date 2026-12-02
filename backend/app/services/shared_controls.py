@@ -18,7 +18,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import settings
 from app.core.db import AsyncSessionLocal
-from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget, SharedRateLimitBucket
+from app.models.shared_controls import (
+    AdminRequestNonce,
+    LLMDailyBudget,
+    SharedRateLimitBucket,
+)
 
 
 def _insert_for_dialect(session: Any, table: Any) -> Any:

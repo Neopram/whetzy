@@ -6,19 +6,19 @@ import random
 import pytest
 
 from app.models.bkt import SkillBKTParams
-from app.models.session import Response, StudySession
 import app.services.engine.bkt_calibration as bkt_calibration
-from app.services.engine.bkt_params import _parameter_metadata
+from app.models.session import Response, StudySession
 from app.services.engine.bkt import BKTModel, SkillParams, SkillState
 from app.services.engine.bkt_calibration import (
     MIN_RESPONSES,
-    collect_practice_sequences,
     Observation,
     Sequence,
     _predictive_log_likelihood,
     _split_by_user,
+    collect_practice_sequences,
     fit_parameters,
 )
+from app.services.engine.bkt_params import _parameter_metadata
 
 
 def _synthetic_sequences() -> list[Sequence]:
