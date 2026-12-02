@@ -377,7 +377,6 @@ async def score_attempt(
         by_id = {q.id: q for q in questions}
         skill_ids = sorted({q.skill_id for q in questions})
         skills = (await db.scalars(select(Skill).where(Skill.id.in_(skill_ids)))).all()
-        skill_by_id = {s.id: s for s in skills}
         skill_rows = {
             s.id: {"id": s.id, "name_es": s.name_es, "name_en": s.name_en}
             for s in skills
