@@ -4,12 +4,12 @@
   "pr_number": 489,
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
-  "active_task": "P0-CONTINUITY / H.6-H.7 supporting work",
-  "substep": "checkpoint CLI and five isolated Git regression tests implemented; documentation and CI hook added",
-  "next_action": "Inspect the exact-SHA CI run triggered by this checkpoint commit; then resolve any failing job by root cause and update this checkpoint after each verified substep.",
-  "anchor_sha": "048fc67c447ac226df4ecda18b4adf72cb849dc8",
+  "active_task": "P0-CONTINUITY / CI remediation",
+  "substep": "Exact-SHA run 46809778901 inspected; migration regression tests corrected in f139cfc; no CI result yet for f139cfc",
+  "next_action": "Trigger and inspect CI for the checkpoint commit; fix dependency audit (tar/ws), then address backend lint/type/tests and E2E failures in isolated batches.",
+  "anchor_sha": "f139cfc230e4c9d31ba85c198aca286a7f84e5a3",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -20,14 +20,17 @@
     "Corrected command examples so shell quotes copy literally without backslashes in ORCHESTRATOR.md and CLAUDE.md.",
     "Documented that each local checkpoint commit must be pushed to the same PR branch; rejected pushes must be fetched and reconciled, never forced.",
     "Adjusted pull_request paths-ignore so checkpoint-only JSON updates do not cancel code-validation runs; CI now runs the temporary-repository tests and validates the real checkpoint JSON.",
-    "Removed the ineffective paths-ignore rule after confirming GitHub evaluates the changed-file set for the whole PR; documented that checkpoint commits trigger CI and should not be rewritten merely to record their own run."
+    "Removed the ineffective paths-ignore rule after confirming GitHub evaluates the changed-file set for the whole PR; documented that checkpoint commits trigger CI and should not be rewritten merely to record their own run.",
+    "Inspected exact-SHA run 46809778901: runners executed; Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS; backend/frontend/E2E blockers captured from job logs.",
+    "Corrected five migration regression tests: current migration filenames/revision IDs and SQLAlchemy JSON bind-parameter parsing."
   ],
   "pending_actions": [
-    "Inspect the exact-SHA workflow associated with the final checkpoint commit once GitHub publishes it; do not rewrite the checkpoint just to record that same run.",
-    "Verify that scripts/test_session_checkpoint.py and scripts/session_checkpoint.py validate execute successfully in the backend CI job.",
-    "Inspect backend Track30 gate, frontend tests, E2E sandbox and remaining E2E categories, Android build, PostgreSQL migrations and restore checks.",
-    "Continue P0 sandbox browser isolation validation, including Firefox/WebKit coverage where supported.",
-    "Keep Track30 at NO_GO until independent factual, pedagogical, bilingual, similarity and licensing reviews are recorded."
+    "Obtain a new exact-SHA CI run after the migration-test correction; Git Data API ref update did not publish a workflow run.",
+    "Resolve npm audit HIGH advisories for tar and ws using patched versions and regenerate/verify package-lock with npm ci + npm audit.",
+    "Resolve backend Ruff (68 findings), mypy errors, and 81 pytest failures by root cause; do not weaken gates.",
+    "Resolve 19 E2E failures across billing review seed/data, tutor upsell state, CLS, sandbox timeout recovery and navigation.",
+    "Continue P0 sandbox isolation validation, including Firefox/WebKit where supported.",
+    "Keep Track30 NO_GO until independent factual, pedagogical, bilingual, similarity and licensing sign-offs."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -37,7 +40,12 @@
     "CLAUDE.md",
     "docs/README.md",
     "docs/CONTINUITY_2026-12-01_CI_AND_P0.md",
-    "docs/SESSION_CHECKPOINT.json"
+    "docs/SESSION_CHECKPOINT.json",
+    "backend/tests/test_migracion_engine_transition_snapshots.py",
+    "backend/tests/test_migracion_skill_bkt_params.py",
+    "backend/tests/test_migracion_test_out_engine_ledger.py",
+    "backend/tests/test_migracion_exam_question_snapshots.py",
+    "backend/tests/test_migracion_session_delivery_snapshots.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -47,12 +55,14 @@
     "Run 46729752610 was associated with the previous SHA; at inspection backend remained queued and the other three jobs had been cancelled by newer branch commits. Not a PASS.",
     "Run 46729903495 for the previous HEAD was cancelled after subsequent branch commits; it does not validate checkpoint behavior.",
     "Run 46730537062 is the exact-SHA workflow after the path-ignore guard was added; backend/frontend/E2E/Android were queued at last inspection. Not yet PASS.",
-    "Run 46730537062 for the prior checkpoint/workflow head was cancelled by follow-up PR updates. The current workflow has had the ineffective PR paths-ignore rule removed."
+    "Run 46730537062 for the prior checkpoint/workflow head was cancelled by follow-up PR updates. The current workflow has had the ineffective PR paths-ignore rule removed.",
+    "REMOTE FAIL: run 46809778901 for previous HEAD 93a82f896266; backend 81 failed/97,062 passed, frontend npm audit HIGH (tar/ws), E2E 19 failed; Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS.",
+    "STATIC PATCH: migration tests now reference 20261130_engine_transition_snapshots.py / revision 20261130_engine_transition and BKT tip 20261130_bkt_param_prov; JSON SQL literals now use bound parameters. Tests not yet rerun."
   ],
   "last_ci_run": {
-    "run_id": "46730537062",
-    "associated_head_sha": "5dbea534323a893f4f53ed38835ed2e0898244e1",
-    "observed_status": "cancelled"
+    "run_id": "46809778901",
+    "associated_head_sha": "93a82f8962668bf2aaae952de0c5d75ef6777fca",
+    "observed_status": "failure"
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling."
 }
