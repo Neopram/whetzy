@@ -300,7 +300,7 @@ def test_main_starts_the_periodic_loop():
     from pathlib import Path
 
     main = (Path(__file__).resolve().parents[2] / "app" / "main.py").read_text(encoding="utf-8")
-    assert "asyncio.create_task(periodic_jobs_loop(" in main
+    assert 'track_background_task(background_tasks, periodic_jobs_loop(AsyncSessionLocal), name="periodic-jobs")' in main
     assert "from apscheduler" not in main
 
 
@@ -428,7 +428,7 @@ async def test_security_logs_are_kept_90_days_and_fingerprints_30(db_session: As
     assert deleted == {
         "login_attempts": 1, "audit_log": 1, "user_sessions": 1, "device_fingerprints": 1,
         "campaign_clicks_browser": 1, "admin_action_log_ip": 0,
-        "admin_action_log_request_id": 0, "analytics_events": 0,
+        "admin_action_log_request_id": 0, "admin_action_failures": 0, "analytics_events": 0,
     }
     for model in (LoginAttempt, AuditLog, UserSession, DeviceFingerprint):
         assert len((await db_session.execute(select(model))).scalars().all()) == 1
