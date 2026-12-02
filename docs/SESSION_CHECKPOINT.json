@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Remediated package audit pins, PostgreSQL fixture FK ordering, docs snapshot drift, API inventory, ledger size, and concrete Ruff findings; exact-SHA validation pending.",
-  "next_action": "Run CI on current head; inspect exact output for npm audit, docs guard, backend suite, Ruff/mypy and E2E. Continue in isolated batches; do not weaken gates or mark Track30 approved.",
-  "anchor_sha": "330513a4a352cd2264da507c101ad72ba0f86fc8",
+  "substep": "Docs and PostgreSQL fixtures corrected; tutor E2E mock now supplies /progress/activity; sandbox and CLS still require browser evidence. npm audit proved tar 7.5.24 still vulnerable, moved to tar 8.0.4.",
+  "next_action": "Wait for exact-SHA CI on d86d9256; inspect npm ci/audit and Android compatibility (tar 8.0.4 requires Node >=22), docs guard, backend suite and E2E; continue with isolated root-cause fixes.",
+  "anchor_sha": "d86d9256b5c5790e1627aa35984f510f161cc6d7",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-02",
   "completed_steps": [
@@ -31,16 +31,20 @@
     "Fixed concrete Ruff findings: undefined func/SimpleNamespace, unused SimpleNamespace/domain_by_id/skill_by_id, and logging exc_info usage.",
     "Reconciled live project counts from the CI snapshot: 14,531 questions, 35 tracks, 963 skills, 963 lesson files, 1,555 glossary terms, 224 courses.",
     "Documented three missing owner admin endpoints in docs/API.md and annotated superseded ADR-46/53 plus numeric gaps without inventing decision records.",
-    "Archived historical session notes verbatim in LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE now 58,108 characters (below 60 KiB byte guard with margin)."
+    "Archived historical session notes verbatim in LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE now 58,108 characters (below 60 KiB byte guard with margin).",
+    "Updated tar override to 8.0.4 (fixed version; package requires Node >=22) after exact CI evidence showed tar 7.5.24 remained vulnerable; kept ws 8.23.1. New npm verification pending.",
+    "Tutor E2E mock now returns the typed /progress/activity response required by ActivityTime; obsolete localStorage auth-token seeding/comment removed because App hydrates via mocked /auth/me.",
+    "Added Home root test marker and changed skeleton CLS test to wait for full Home unmount, preventing prior-screen exit animation from contaminating destination-screen CLS.",
+    "Sorted imports in core endpoint, middleware, model and service modules; fixed concrete Ruff F821/F401/F841/G201 findings in separate changes."
   ],
   "pending_actions": [
-    "Verify tar 7.5.24 and ws 8.23.1 with npm ci + npm audit on exact current SHA.",
-    "Re-run docs guards: question count 14,531; 963 lessons; 1,555 glossary terms; API.md three admin endpoints; ADR historical qualifiers; ledger < 60 KiB. Track30 remains NO_GO pending independent review.",
-    "Resolve remaining Ruff I001 import-order findings without weakening Ruff; concrete F821/F401/F841/G201 findings were corrected in separate files.",
-    "Resolve mypy strict errors in placement replay, BKT params/calibration, transition replay, quiz, placement, exam scoring, billing and supporting services.",
-    "Re-run backend suite; prior 81 failures include timezone normalization, billing webhook ordering, auth/2FA, placement, tutor grounding, account purge, entitlements, worker leases, and stale integration fixtures. Fix by root cause.",
-    "Re-run E2E; prior run recorded 23 failures across sandbox frame watchdog, admin billing review, certifying exam, loading skeletons, CLS, mobile landing, onboarding/home and tutor. Do not assume tutor failure is caused by legacy localStorage tokens: App hydrates via mocked /auth/me and the previous diagnosis was not proven.",
-    "Keep sandbox CSP and opaque-origin isolation intact; inspect actual browser error/trace before changing policy.",
+    "Verify npm ci + npm audit with tar 8.0.4 and ws 8.23.1; confirm Node >=22 in every frontend/Android CI job and verify Capacitor CLI compatibility.",
+    "Re-run docs guards: 14,531 questions; 963 lessons; 1,555 glossary terms; three admin endpoints in API.md; historical ADR qualifiers; AUTONOMOUS_STATE under 60 KiB. Track30 remains NO_GO pending independent review.",
+    "Resolve remaining Ruff import-order findings and strict mypy errors without weakening gates.",
+    "Re-run backend suite; older run had 81 failed / 97,062 passed. Migration path/revision/SQL binds, test fixture FK flushes and selected Ruff issues have been corrected but exact-SHA validation is pending.",
+    "Re-run E2E; previous run had 23 failures. Tutor fixture now removes obsolete localStorage token seeding and returns a valid /progress/activity payload; skeleton CLS test waits for full Home unmount. Validate before counting as fixed.",
+    "Investigate remaining Home CLS and sandbox watchdog failures using browser trace/error evidence; do not relax CLS thresholds or CSP/opaque-origin isolation.",
+    "Investigate admin billing review, certifying exam, mobile landing and other remaining E2E failures from fresh exact-SHA logs.",
     "Keep PR #489 OPEN/DRAFT and Track30 NO_GO until all release gates and independent content reviews are satisfied."
   ],
   "changed_paths": [
@@ -79,14 +83,17 @@
     "STATIC: AUTONOMOUS_STATE reduced from 76596 to 58096 characters; archived text preserved verbatim in LEDGER_HISTORY.md §X; check_docs.py not yet rerun.",
     "STATIC: docs figures, API routes and ADR qualifiers updated; exact check_docs.py run pending.",
     "STATIC: migration test corrections from f139cfc, dependency pins, PostgreSQL fixture ordering and selected Ruff fixes are committed; no exact-SHA pass yet.",
-    "REMOTE BASELINE: previous backend run reported 81 failed / 97,062 passed; previous E2E run reported 23 failures; these are historical results from older SHAs, not current-head verdicts."
+    "REMOTE BASELINE: previous backend run reported 81 failed / 97,062 passed; previous E2E run reported 23 failures; these are historical results from older SHAs, not current-head verdicts.",
+    "REMOTE: CI run 46820048901 on SHA 455c8f3 showed npm audit still HIGH: tar <=8.0.1; tar 7.5.24 was NOT a fix. Corrected to tar 8.0.4 on current SHA d86d9256.",
+    "STATIC: tar 8.0.4 lock entry uses npm registry integrity metadata and Node >=22 engine; ws 8.23.1 remains pinned. npm ci/npm audit and Android compatibility not yet rerun.",
+    "STATIC: tutor E2E activity fixture and skeleton CLS measurement scope updated; fresh E2E validation pending."
   ],
   "last_ci_run": {
-    "run_id": "46819317523",
-    "associated_head_sha": "8587af9082c00c6ac66b6679b251f9c02d6842c0",
-    "observed_status": "pending",
-    "note": "Does not include subsequent commit 330513a4; current head has no completed exact-SHA run yet."
+    "run_id": "46820284167",
+    "associated_head_sha": "0f6add2a999e1052c112f99fcae4917a6c3c8c15",
+    "observed_status": "in_progress",
+    "note": "Backend test step running on earlier SHA; does not include subsequent E2E, skeleton CLS and tar 8.0.4 changes."
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
-  "current_head_sha": "330513a4a352cd2264da507c101ad72ba0f86fc8"
+  "current_head_sha": "d86d9256b5c5790e1627aa35984f510f161cc6d7"
 }
