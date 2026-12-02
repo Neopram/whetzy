@@ -78,7 +78,7 @@ class PostgresRateLimiter(RateLimiter):
         except Exception as exc:
             # No request key/IP is logged. A DB outage is not an implicit
             # exemption from authentication/tutor rate limits.
-            logger.error("Shared PostgreSQL rate-limit store unavailable", exc_info=True)
+            logger.exception("Shared PostgreSQL rate-limit store unavailable")
             raise RateLimitStoreUnavailable(
                 "The shared rate-limit store is temporarily unavailable"
             ) from exc
