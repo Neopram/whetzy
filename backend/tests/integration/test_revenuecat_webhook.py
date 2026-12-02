@@ -27,7 +27,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.core.security import create_access_token
 from app.models.analytics import AnalyticsEvent
