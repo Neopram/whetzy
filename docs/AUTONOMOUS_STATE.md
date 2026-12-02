@@ -26,7 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261130_admin_failure_audit` (94 migraciones documentadas en rama #489; grafo AST y ScriptDirectory esperan esta punta; ejecución de heads/upgrade/downgrade/re-upgrade y alembic_version PostgreSQL pendientes) |
-| Contenido | **14.141 preguntas** / 35 tracks / 963 skills / **963 archivos de lección (asociación por skill pendiente)** / **1.555 términos de glosario (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término)**. Tracks 09/10/11 =… |
+| Contenido | **14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.555 términos glosario** (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término). Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
