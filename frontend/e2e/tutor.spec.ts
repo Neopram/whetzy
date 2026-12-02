@@ -13,10 +13,11 @@ import { formatViolations } from './helpers';
  * `require_tier("plus")`, response = { explanation, provider, grounded,
  * times_missed }) and backend/app/core/entitlements.py (free users get a 403).
  *
- * Auth is bypassed by seeding localStorage tokens before the app boots
- * (App.tsx reads `isAuthenticated()` synchronously on mount) instead of
- * driving the login form — the login flow itself is already covered by
- * frontend/e2e/auth.spec.ts.
+ * The current app always hydrates the session through GET /auth/me; this
+ * suite intercepts that request and supplies the same user shape as the API.
+ * Do not seed legacy localStorage tokens: api.ts deliberately removes them
+ * because authentication now uses HttpOnly cookies (or the session bridge).
+ * The per-user onboarding flag is seeded separately to start at Home.
  */
 
 async function expectNoAxeViolations(page: Page, scopeSelector?: string) {
@@ -99,8 +100,6 @@ async function mockBackend(page: Page, opts: TutorMockOptions) {
 
   await page.addInitScript(
     ([userId]) => {
-      localStorage.setItem('whetzy_access_token', 'e2e-fake-access-token');
-      localStorage.setItem('whetzy_refresh_token', 'e2e-fake-refresh-token');
       // Skip the OnboardingScreen — App.tsx gates it on this per-user flag.
       localStorage.setItem(`whetzy_onboarded_${userId}`, '1');
     },
