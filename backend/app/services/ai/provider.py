@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.core.config import settings
-from app.services.shared_controls import take_daily_llm_budget
 from app.services.ai import telemetry
+from app.services.shared_controls import take_daily_llm_budget
 
 logger = logging.getLogger("whetzy.llm")
 
