@@ -118,6 +118,19 @@ async function mockBackend(page: Page, opts: TutorMockOptions) {
     if (p.endsWith('/progress/dashboard')) {
       return route.fulfill({ json: { tracks: [], reviews_due: 0, current_streak: 0, max_streak: 0 } });
     }
+    if (p.endsWith('/progress/activity')) {
+      const period = { answers: 0, correct: 0, accuracy: null, answering_seconds: 0, active_days: 0 };
+      return route.fulfill({
+        json: {
+          generated_at: new Date().toISOString(),
+          tz_offset_min: 0,
+          today: period,
+          week: period,
+          month: period,
+          daily: [],
+        },
+      });
+    }
     if (p.endsWith('/missions')) {
       return route.fulfill({ json: [] });
     }
