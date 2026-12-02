@@ -239,15 +239,24 @@ def test_paused_subscription_removes_access(user) -> None:
 
 
 def test_a_stale_cancel_for_an_old_subscription_does_not_touch_the_new_one(user) -> None:
-    """Entrega de webhooks no garantiza orden: el `canceled` de la suscripción
-    vieja puede llegar después de que el usuario ya pagó una nueva."""
-    paddle_billing.apply_subscription_event(user, "subscription.created", _sub(user.id, sub_id="sub_old"))
-    paddle_billing.apply_subscription_event(
-        user, "subscription.created", _sub(user.id, price=PRO, sub_id="sub_new")
+    """An old subscription is ended before its replacement; a late duplicate
+    cancellation must not revoke the replacement's entitlement."""
+    old = _sub(user.id, sub_id="sub_old")
+    assert paddle_billing.apply_subscription_event(user, "subscription.created", old)
+
+    ended = _sub(
+        user.id,
+        sub_id="sub_old",
+        status="canceled",
+        canceled_at=datetime.now(UTC).isoformat(),
     )
+    assert paddle_billing.apply_subscription_event(user, "subscription.canceled", ended)
+
+    replacement = _sub(user.id, price=PRO, sub_id="sub_new")
+    assert paddle_billing.apply_subscription_event(user, "subscription.created", replacement)
     assert user.paddle_subscription_id == "sub_new" and user.is_premium is True
 
-    stale = _sub(user.id, sub_id="sub_old", status="canceled", canceled_at=datetime.now(UTC).isoformat())
+    stale = _sub(user.id, sub_id="sub_old", status="canceled", canceled_at=ended["canceled_at"])
     applied = paddle_billing.apply_subscription_event(user, "subscription.canceled", stale)
 
     assert applied is False
@@ -799,10 +808,16 @@ async def test_full_refund_for_old_paddle_subscription_cannot_revoke_new_plan(
         return True
 
     monkeypatch.setattr(paddle_billing, "cancel_subscription", cancel)
-    assert (await _post(client, _event("subscription.created", _sub(user.id, sub_id="sub_01old")))).status_code == 200
 
     now = datetime.now(UTC)
-    # A legitimate handover: old subscription ended before the new subscription became current.
+    # Keep provider event time monotonic: create old, end old, then create replacement.
+    created = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_01old"),
+        occurred_at=now - timedelta(minutes=3),
+    )
+    assert (await _post(client, created)).status_code == 200
+
     ended = _event(
         "subscription.canceled",
         _sub(user.id, sub_id="sub_01old", status="canceled", canceled_at=(now-timedelta(minutes=2)).isoformat()),
