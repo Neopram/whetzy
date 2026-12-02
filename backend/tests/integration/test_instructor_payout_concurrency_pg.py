@@ -83,7 +83,11 @@ async def test_two_concurrent_enrollments_share_one_monthly_payout(
 
     try:
         async with factory() as session:
-            session.add_all([instructor_user, student_a, student_b, instructor, course])
+            session.add_all([instructor_user, student_a, student_b])
+            await session.flush()
+            session.add(instructor)
+            await session.flush()
+            session.add(course)
             await session.commit()
 
         barrier = asyncio.Barrier(2)
