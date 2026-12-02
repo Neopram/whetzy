@@ -66,7 +66,7 @@ This inventory is deliberately conservative. It records the current decision-log
 | ADR-50 | Aprobación en bloque del dueño y decisiones de la noche del 2026-09-26 | DUEÑO en bloque; valores elegidos por la sesión | UNASSESSED_IMPLEMENTATION |
 | ADR-51 | Decisiones de la sesión del 2026-09-26 por la noche | delegación total del dueño; valores elegidos por la sesión | UNASSESSED_IMPLEMENTATION |
 | ADR-52 | Política de modelos del dueño | DUEÑO, 2026-09-27; sustituye la línea de modelos de ADR-50 y su enmienda del 2026-09-26 | GOVERNANCE_REVIEW_REQUIRED |
-| ADR-53 | Plan del catálogo por cobertura: suelo competitivo, ideal por temario, simulacros reservados y prioridad por demanda | DUEÑO, 2026-09-30; cifras elegidas por la sesión con fuentes; sustituye la meta de volumen de ADR-46 | GOVERNANCE_REVIEW_REQUIRED |
+| ADR-53 | HISTÓRICA; sustituida por ADR-54: plan del catálogo por cobertura, suelo competitivo, ideal por temario, simulacros reservados y prioridad por demanda | DUEÑO, 2026-09-30; cifras elegidas por la sesión con fuentes; sustituye la meta de volumen de ADR-46 | GOVERNANCE_REVIEW_REQUIRED |
 | ADR-54 | Catálogo uniforme 32 × 10 (2026-10-01, decisión del dueño). Sustituye el suelo y el ideal de ADR-53. | — | GOVERNANCE_REVIEW_REQUIRED |
 | ADR-55 | Fuente legal canónica: lo publicado | 2026-10-01; el dueño lo delegó en la sesión: «investiga, asume los roles que debas» | UNASSESSED_IMPLEMENTATION |
 | ADR-56 | Fin de la pausa de sesiones | DUEÑO, 2026-10-01 | UNASSESSED_IMPLEMENTATION |
