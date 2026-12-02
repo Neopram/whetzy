@@ -59,7 +59,7 @@ This inventory is deliberately conservative. It records the current decision-log
 | ADR-40 | La memoria del proyecto es el repositorio, no un servicio externo | ACEPTADA 2026-09-19 | UNASSESSED_IMPLEMENTATION |
 | ADR-41 | Precios y reparto del marketplace: Pro 14,99 $, Pro Max 19,99 $, Creador 99,99 $, 80/20 por venta | DUEÑO, 2026-09-24 | UNASSESSED_IMPLEMENTATION |
 | ADR-45 | Control total de la sesión: rama + PR; master lo fusiona el dueño a mano | ACEPTADA 2026-09-24; era «ADR-41» en el PR #7 hasta que `master` ocupó ese número con los precios del dueño | UNASSESSED_IMPLEMENTATION |
-| ADR-46 | Catálogo total: todos los tracks de la industria, ≥ 50 cursos por track, sobre un corpus abierto descargado y verificado | ACEPTADA 2026-09-24 | UNASSESSED_IMPLEMENTATION |
+| ADR-46 | HISTÓRICA; sustituida por ADR-53: catálogo total ≥ 50 cursos por track sobre corpus abierto | ACEPTADA 2026-09-24 | UNASSESSED_IMPLEMENTATION |
 | ADR-47 | Valores por defecto de la cola humana, para que la sesión no se detenga | ACEPTADA 2026-09-24; numerada 47 el 2026-09-25 porque `master` ya tenía ADR-41…44 ocupadas por decisiones paralelas del dueño | UNASSESSED_IMPLEMENTATION |
 | ADR-48 | Documentos de planificación paralelos se archivan; el ledger es el único plan | ACEPTADA 2026-09-24 | UNASSESSED_IMPLEMENTATION |
 | ADR-49 | Pro Max = tutor IA ilimitado; certificación a 39,99 $ de pago único | DUEÑO, 2026-09-25 | UNASSESSED_IMPLEMENTATION |
