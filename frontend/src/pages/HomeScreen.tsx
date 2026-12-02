@@ -278,7 +278,7 @@ export function HomeScreen() {
   const missionsFrom = missionsJustDone.length > 0 && !reduceMotion ? missionsDone - missionsJustDone.length : undefined;
 
   return (
-    <motion.div className={styles.screen} variants={listVariants} initial="initial" animate="animate">
+    <motion.div data-testid="home-screen" className={styles.screen} variants={listVariants} initial="initial" animate="animate">
       <motion.header className={styles.head} variants={listItemVariants}>
         {/* 53.4 (ADR-86 #6): la pieza 3D de la lámina maestra junto al título. Decorativa. */}
         <DecorPiece name="bloque_cubos" size={120} className={styles.decor} />
