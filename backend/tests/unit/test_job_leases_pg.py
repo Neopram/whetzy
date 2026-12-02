@@ -55,6 +55,7 @@ async def test_two_postgres_workers_claim_distinct_jobs_without_double_ownership
     try:
         async with factory() as session:
             session.add(user)
+            await session.flush()
             session.add_all(
                 [
                     Job(
@@ -111,6 +112,7 @@ async def test_expired_postgres_lease_is_failed_as_unknown_and_never_requeued() 
     try:
         async with factory() as session:
             session.add(user)
+            await session.flush()
             session.add(
                 Job(
                     id=job_id,
@@ -160,6 +162,7 @@ async def test_expired_owner_cannot_renew_or_commit_success_after_lease_deadline
     try:
         async with factory() as session:
             session.add(user)
+            await session.flush()
             session.add(
                 Job(
                     id=job_id,
