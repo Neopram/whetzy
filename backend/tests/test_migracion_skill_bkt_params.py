@@ -23,7 +23,7 @@ from alembic.runtime.migration import MigrationContext
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
-CURRENT_ADDED_TIP = "20261130_bkt_param_prov"
+CURRENT_ADDED_TIP = "20261130_admin_failure_audit"
 
 
 def _migracion():
@@ -63,7 +63,7 @@ def test_la_revision_bkt_sigue_en_el_grafo_y_la_punta_anadida_resuelve() -> None
     assert script.get_revision(NEW_REVISION) is not None
     latest = script.get_revision(CURRENT_ADDED_TIP)
     assert latest is not None
-    assert latest.down_revision == "20261130_test_out_engine_ledger"
+    assert latest.down_revision == "20261130_provider_event_log"
     assert script.get_current_head() == CURRENT_ADDED_TIP
 
 
@@ -77,7 +77,7 @@ def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
 
         cols = {c["name"]: c for c in insp.get_columns("skill_bkt_params")}
         # This historical revision creates only the original parameter
-        # schema; provenance is added by 20261130_bkt_param_prov.
+        # schema; provenance is added by 20261130_bkt_parameter_provenance.
         assert set(cols) == {
             "skill_id", "p_l0", "p_t", "p_g", "p_s",
             "p_dk_known", "p_dk_unknown", "source", "updated_at",
