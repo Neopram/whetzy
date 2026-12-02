@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "NPM lockfile security pins and PostgreSQL test FK ordering fixed; historical session log archived verbatim to restore 60 KiB ledger guard.",
-  "next_action": "Wait for exact-SHA CI on 23682606; inspect npm audit, backend tests, Ruff/mypy and E2E; continue with root-cause fixes in isolated batches.",
-  "anchor_sha": "f928c76fe18b31401545397b49a2077557743a9d",
+  "substep": "Remediated package audit pins, PostgreSQL fixture FK ordering, docs snapshot drift, API inventory, ledger size, and concrete Ruff findings; exact-SHA validation pending.",
+  "next_action": "Run CI on current head; inspect exact output for npm audit, docs guard, backend suite, Ruff/mypy and E2E. Continue in isolated batches; do not weaken gates or mark Track30 approved.",
+  "anchor_sha": "330513a4a352cd2264da507c101ad72ba0f86fc8",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-02",
   "completed_steps": [
@@ -25,15 +25,23 @@
     "Corrected five migration regression tests: current migration filenames/revision IDs and SQLAlchemy JSON bind-parameter parsing.",
     "Pinned tar 7.5.24 (within @capacitor/cli ^7.5.3) and ws 8.23.1 (within pyodide ^8.5.0); updated package-lock with verified npm tarball integrity metadata.",
     "Added explicit SQLAlchemy flush of user rows before dependent Job inserts in all three PostgreSQL lease tests.",
-    "Moved historical session log, legacy series-17 prompt, and series-24 dependency narrative verbatim into LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE restored below 60 KiB without deleting content."
+    "Moved historical session log, legacy series-17 prompt, and series-24 dependency narrative verbatim into LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE restored below 60 KiB without deleting content.",
+    "Pinned tar 7.5.24 and ws 8.23.1 within the observed parent semver ranges and updated package-lock integrity metadata; runtime npm verification pending.",
+    "Fixed PostgreSQL lease tests by flushing users before dependent jobs; fixed instructor payout PG fixture by flushing users, instructor and course in FK order.",
+    "Fixed concrete Ruff findings: undefined func/SimpleNamespace, unused SimpleNamespace/domain_by_id/skill_by_id, and logging exc_info usage.",
+    "Reconciled live project counts from the CI snapshot: 14,531 questions, 35 tracks, 963 skills, 963 lesson files, 1,555 glossary terms, 224 courses.",
+    "Documented three missing owner admin endpoints in docs/API.md and annotated superseded ADR-46/53 plus numeric gaps without inventing decision records.",
+    "Archived historical session notes verbatim in LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE now 58,108 characters (below 60 KiB byte guard with margin)."
   ],
   "pending_actions": [
-    "Obtain a new exact-SHA CI run after the migration-test correction; Git Data API ref update did not publish a workflow run.",
-    "Resolve npm audit HIGH advisories for tar and ws using patched versions and regenerate/verify package-lock with npm ci + npm audit.",
-    "Resolve backend Ruff (68 findings), mypy errors, and 81 pytest failures by root cause; do not weaken gates.",
-    "Resolve 19 E2E failures across billing review seed/data, tutor upsell state, CLS, sandbox timeout recovery and navigation.",
-    "Continue P0 sandbox isolation validation, including Firefox/WebKit where supported.",
-    "Keep Track30 NO_GO until independent factual, pedagogical, bilingual, similarity and licensing sign-offs."
+    "Verify tar 7.5.24 and ws 8.23.1 with npm ci + npm audit on exact current SHA.",
+    "Re-run docs guards: question count 14,531; 963 lessons; 1,555 glossary terms; API.md three admin endpoints; ADR historical qualifiers; ledger < 60 KiB. Track30 remains NO_GO pending independent review.",
+    "Resolve remaining Ruff I001 import-order findings without weakening Ruff; concrete F821/F401/F841/G201 findings were corrected in separate files.",
+    "Resolve mypy strict errors in placement replay, BKT params/calibration, transition replay, quiz, placement, exam scoring, billing and supporting services.",
+    "Re-run backend suite; prior 81 failures include timezone normalization, billing webhook ordering, auth/2FA, placement, tutor grounding, account purge, entitlements, worker leases, and stale integration fixtures. Fix by root cause.",
+    "Re-run E2E; prior run recorded 23 failures across sandbox frame watchdog, admin billing review, certifying exam, loading skeletons, CLS, mobile landing, onboarding/home and tutor. Do not assume tutor failure is caused by legacy localStorage tokens: App hydrates via mocked /auth/me and the previous diagnosis was not proven.",
+    "Keep sandbox CSP and opaque-origin isolation intact; inspect actual browser error/trace before changing policy.",
+    "Keep PR #489 OPEN/DRAFT and Track30 NO_GO until all release gates and independent content reviews are satisfied."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -68,12 +76,17 @@
     "STATIC PATCH: migration tests now reference 20261130_engine_transition_snapshots.py / revision 20261130_engine_transition and BKT tip 20261130_bkt_param_prov; JSON SQL literals now use bound parameters. Tests not yet rerun.",
     "STATIC: frontend lockfile resolves tar 7.5.24 and ws 8.23.1; npm ci/npm audit not yet rerun.",
     "STATIC: three PostgreSQL lease test insertion paths now flush User before Job; exact-SHA CI pending.",
-    "STATIC: AUTONOMOUS_STATE reduced from 76596 to 58096 characters; archived text preserved verbatim in LEDGER_HISTORY.md §X; check_docs.py not yet rerun."
+    "STATIC: AUTONOMOUS_STATE reduced from 76596 to 58096 characters; archived text preserved verbatim in LEDGER_HISTORY.md §X; check_docs.py not yet rerun.",
+    "STATIC: docs figures, API routes and ADR qualifiers updated; exact check_docs.py run pending.",
+    "STATIC: migration test corrections from f139cfc, dependency pins, PostgreSQL fixture ordering and selected Ruff fixes are committed; no exact-SHA pass yet.",
+    "REMOTE BASELINE: previous backend run reported 81 failed / 97,062 passed; previous E2E run reported 23 failures; these are historical results from older SHAs, not current-head verdicts."
   ],
   "last_ci_run": {
-    "run_id": "46809778901",
-    "associated_head_sha": "93a82f8962668bf2aaae952de0c5d75ef6777fca",
-    "observed_status": "failure"
+    "run_id": "46819317523",
+    "associated_head_sha": "8587af9082c00c6ac66b6679b251f9c02d6842c0",
+    "observed_status": "pending",
+    "note": "Does not include subsequent commit 330513a4; current head has no completed exact-SHA run yet."
   },
-  "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling."
+  "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
+  "current_head_sha": "330513a4a352cd2264da507c101ad72ba0f86fc8"
 }
