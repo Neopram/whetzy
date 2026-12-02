@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Docs and PostgreSQL fixtures corrected; tutor E2E mock now supplies /progress/activity; sandbox and CLS still require browser evidence. npm audit proved tar 7.5.24 still vulnerable, moved to tar 8.0.4.",
-  "next_action": "Wait for exact-SHA CI on d86d9256; inspect npm ci/audit and Android compatibility (tar 8.0.4 requires Node >=22), docs guard, backend suite and E2E; continue with isolated root-cause fixes.",
-  "anchor_sha": "d86d9256b5c5790e1627aa35984f510f161cc6d7",
+  "substep": "Exact-SHA run 46835562174 completed: frontend/Android PASS; backend 66 failed / 97,077 passed; E2E failures include JavaScript opaque-origin watchdog, CLS, mobile landing and admin/certifying flows. PostgreSQL migrations and API.md↔OpenAPI 196/196 PASS. Pyodide interrupt/recovery PASS. Track30 license gate intentionally remains NO_GO.",
+  "next_action": "Obtain a new exact-SHA workflow run for 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b. Verify atomic weekly league entry upsert and aligned worker/periodic/Paddle test corrections; then inspect the Playwright trace and address remaining backend, sandbox, CLS and billing failures without weakening security or financial gates.",
+  "anchor_sha": "5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-02",
   "completed_steps": [
@@ -35,17 +35,25 @@
     "Updated tar override to 8.0.4 (fixed version; package requires Node >=22) after exact CI evidence showed tar 7.5.24 remained vulnerable; kept ws 8.23.1. New npm verification pending.",
     "Tutor E2E mock now returns the typed /progress/activity response required by ActivityTime; obsolete localStorage auth-token seeding/comment removed because App hydrates via mocked /auth/me.",
     "Added Home root test marker and changed skeleton CLS test to wait for full Home unmount, preventing prior-screen exit animation from contaminating destination-screen CLS.",
-    "Sorted imports in core endpoint, middleware, model and service modules; fixed concrete Ruff F821/F401/F841/G201 findings in separate changes."
+    "Sorted imports in core endpoint, middleware, model and service modules; fixed concrete Ruff F821/F401/F841/G201 findings in separate changes.",
+    "Inspected exact-SHA run 46835562174: frontend and Android PASS; backend 66 failed/97,077 passed; E2E failed. PostgreSQL migrations and API.md↔OpenAPI bidirectional check (196 endpoints) PASS.",
+    "Confirmed Track30 source-license check intentionally blocks release pending independent review of 32 lessons and 420 questions; retained NO_GO gate.",
+    "Confirmed Pyodide sandbox import restriction, worker interruption and interpreter recovery E2E tests PASS; JavaScript opaque-origin iframe still fails with frame watchdog.",
+    "Fixed concurrent weekly league entry creation using PostgreSQL/SQLite INSERT ON CONFLICT DO NOTHING on uq_league_entry followed by SELECT, avoiding request-time UniqueViolation race.",
+    "Updated worker lease tests to enforce the implemented one-job claim contract, SKIP LOCKED and LIMIT 1; adjusted the two-worker integration loop to claim one job per cycle.",
+    "Updated periodic task startup test to assert tracked background task registration and added admin_action_failures to retention result expectations.",
+    "Corrected Paddle subscription handover test chronology so old subscription creation, cancellation and replacement events are monotonic; stale old cancellation remains a no-op."
   ],
   "pending_actions": [
-    "Verify npm ci + npm audit with tar 8.0.4 and ws 8.23.1; confirm Node >=22 in every frontend/Android CI job and verify Capacitor CLI compatibility.",
-    "Re-run docs guards: 14,531 questions; 963 lessons; 1,555 glossary terms; three admin endpoints in API.md; historical ADR qualifiers; AUTONOMOUS_STATE under 60 KiB. Track30 remains NO_GO pending independent review.",
-    "Resolve remaining Ruff import-order findings and strict mypy errors without weakening gates.",
-    "Re-run backend suite; older run had 81 failed / 97,062 passed. Migration path/revision/SQL binds, test fixture FK flushes and selected Ruff issues have been corrected but exact-SHA validation is pending.",
-    "Re-run E2E; previous run had 23 failures. Tutor fixture now removes obsolete localStorage token seeding and returns a valid /progress/activity payload; skeleton CLS test waits for full Home unmount. Validate before counting as fixed.",
-    "Investigate remaining Home CLS and sandbox watchdog failures using browser trace/error evidence; do not relax CLS thresholds or CSP/opaque-origin isolation.",
-    "Investigate admin billing review, certifying exam, mobile landing and other remaining E2E failures from fresh exact-SHA logs.",
-    "Keep PR #489 OPEN/DRAFT and Track30 NO_GO until all release gates and independent content reviews are satisfied."
+    "Obtain exact-SHA CI for 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b; latest queried commit status and workflow-run list were empty, so all recent fixes remain UNVERIFIED.",
+    "Confirm league-entry race fix with PostgreSQL concurrency evidence and rerun gamification tests.",
+    "Confirm worker lease and periodic task tests pass; keep per-job claim limit at one and do not weaken lease fencing.",
+    "Inspect the Playwright report/trace for the JavaScript opaque-origin frame watchdog; verify actual frame load, CSP worker-src blob, Worker error and MessagePort handshake. Do not add allow-same-origin, weaken CSP or expose host storage.",
+    "Investigate E2E CLS, mobile landing, admin billing review, certifying exam, profile and duels failures from exact-SHA traces.",
+    "Investigate remaining Paddle subscription/refund failures with event ordering and entitlement-state evidence before changing billing logic.",
+    "Resolve remaining backend failures by cause root, including Ruff 50 findings and mypy errors, without disabling controls.",
+    "Keep source-license Track30 gate NO_GO until independent review/sign-off of 32 lessons and 420 questions; do not convert the guard to PASS.",
+    "Keep PR #489 OPEN/DRAFT and unmerged; no deploy, production migrations, provider activation, price or entitlement changes."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -65,7 +73,11 @@
     "frontend/package-lock.json",
     "backend/tests/unit/test_job_leases_pg.py",
     "docs/AUTONOMOUS_STATE.md",
-    "docs/archive/LEDGER_HISTORY.md"
+    "docs/archive/LEDGER_HISTORY.md",
+    "backend/app/services/gamification/service.py",
+    "backend/tests/unit/test_job_worker_claim.py",
+    "backend/tests/unit/test_periodic_jobs.py",
+    "backend/tests/unit/test_paddle_billing.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -86,14 +98,17 @@
     "REMOTE BASELINE: previous backend run reported 81 failed / 97,062 passed; previous E2E run reported 23 failures; these are historical results from older SHAs, not current-head verdicts.",
     "REMOTE: CI run 46820048901 on SHA 455c8f3 showed npm audit still HIGH: tar <=8.0.1; tar 7.5.24 was NOT a fix. Corrected to tar 8.0.4 on current SHA d86d9256.",
     "STATIC: tar 8.0.4 lock entry uses npm registry integrity metadata and Node >=22 engine; ws 8.23.1 remains pinned. npm ci/npm audit and Android compatibility not yet rerun.",
-    "STATIC: tutor E2E activity fixture and skeleton CLS measurement scope updated; fresh E2E validation pending."
+    "STATIC: tutor E2E activity fixture and skeleton CLS measurement scope updated; fresh E2E validation pending.",
+    "REMOTE FAIL: exact-SHA run 46835562174 for 96b186d27fd478fc1b976b4f53fd2b898c3bcf25 — frontend PASS, Android PASS, backend 66 failed/97,077 passed, E2E FAIL; PostgreSQL migration cycle PASS; API.md↔OpenAPI 196/196 PASS; Track30 license gate intentionally NO_GO.",
+    "REMOTE: E2E Pyodide import os block, interrupt and recovery passed; JavaScript opaque-origin tests failed with frame watchdog did not respond.",
+    "STATIC PATCH: b00fa25 atomic league entry insert-or-select; 9d33ea7 worker tests aligned to single-job leases; 4076c33 periodic startup/retention tests updated; 5d5eefc Paddle test event chronology corrected. No exact-SHA execution yet."
   ],
   "last_ci_run": {
-    "run_id": "46820284167",
-    "associated_head_sha": "0f6add2a999e1052c112f99fcae4917a6c3c8c15",
-    "observed_status": "in_progress",
-    "note": "Backend test step running on earlier SHA; does not include subsequent E2E, skeleton CLS and tar 8.0.4 changes."
+    "run_id": "46835562174",
+    "associated_head_sha": "96b186d27fd478fc1b976b4f53fd2b898c3bcf25",
+    "observed_status": "completed_failure",
+    "note": "Frontend/Android pass; backend/E2E fail. Newer head 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b has no run/status returned by GitHub at checkpoint update."
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
-  "current_head_sha": "d86d9256b5c5790e1627aa35984f510f161cc6d7"
+  "current_head_sha": "5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b"
 }
