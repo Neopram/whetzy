@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Exact-SHA run 46809778901 inspected; migration regression tests corrected in f139cfc; no CI result yet for f139cfc",
-  "next_action": "Trigger and inspect CI for the checkpoint commit; fix dependency audit (tar/ws), then address backend lint/type/tests and E2E failures in isolated batches.",
-  "anchor_sha": "f139cfc230e4c9d31ba85c198aca286a7f84e5a3",
+  "substep": "NPM lockfile security pins and PostgreSQL test FK ordering fixed; historical session log archived verbatim to restore 60 KiB ledger guard.",
+  "next_action": "Wait for exact-SHA CI on 23682606; inspect npm audit, backend tests, Ruff/mypy and E2E; continue with root-cause fixes in isolated batches.",
+  "anchor_sha": "f928c76fe18b31401545397b49a2077557743a9d",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-02",
   "completed_steps": [
@@ -22,7 +22,10 @@
     "Adjusted pull_request paths-ignore so checkpoint-only JSON updates do not cancel code-validation runs; CI now runs the temporary-repository tests and validates the real checkpoint JSON.",
     "Removed the ineffective paths-ignore rule after confirming GitHub evaluates the changed-file set for the whole PR; documented that checkpoint commits trigger CI and should not be rewritten merely to record their own run.",
     "Inspected exact-SHA run 46809778901: runners executed; Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS; backend/frontend/E2E blockers captured from job logs.",
-    "Corrected five migration regression tests: current migration filenames/revision IDs and SQLAlchemy JSON bind-parameter parsing."
+    "Corrected five migration regression tests: current migration filenames/revision IDs and SQLAlchemy JSON bind-parameter parsing.",
+    "Pinned tar 7.5.24 (within @capacitor/cli ^7.5.3) and ws 8.23.1 (within pyodide ^8.5.0); updated package-lock with verified npm tarball integrity metadata.",
+    "Added explicit SQLAlchemy flush of user rows before dependent Job inserts in all three PostgreSQL lease tests.",
+    "Moved historical session log, legacy series-17 prompt, and series-24 dependency narrative verbatim into LEDGER_HISTORY.md §X; live AUTONOMOUS_STATE restored below 60 KiB without deleting content."
   ],
   "pending_actions": [
     "Obtain a new exact-SHA CI run after the migration-test correction; Git Data API ref update did not publish a workflow run.",
@@ -45,7 +48,12 @@
     "backend/tests/test_migracion_skill_bkt_params.py",
     "backend/tests/test_migracion_test_out_engine_ledger.py",
     "backend/tests/test_migracion_exam_question_snapshots.py",
-    "backend/tests/test_migracion_session_delivery_snapshots.py"
+    "backend/tests/test_migracion_session_delivery_snapshots.py",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "backend/tests/unit/test_job_leases_pg.py",
+    "docs/AUTONOMOUS_STATE.md",
+    "docs/archive/LEDGER_HISTORY.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -57,7 +65,10 @@
     "Run 46730537062 is the exact-SHA workflow after the path-ignore guard was added; backend/frontend/E2E/Android were queued at last inspection. Not yet PASS.",
     "Run 46730537062 for the prior checkpoint/workflow head was cancelled by follow-up PR updates. The current workflow has had the ineffective PR paths-ignore rule removed.",
     "REMOTE FAIL: run 46809778901 for previous HEAD 93a82f896266; backend 81 failed/97,062 passed, frontend npm audit HIGH (tar/ws), E2E 19 failed; Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS.",
-    "STATIC PATCH: migration tests now reference 20261130_engine_transition_snapshots.py / revision 20261130_engine_transition and BKT tip 20261130_bkt_param_prov; JSON SQL literals now use bound parameters. Tests not yet rerun."
+    "STATIC PATCH: migration tests now reference 20261130_engine_transition_snapshots.py / revision 20261130_engine_transition and BKT tip 20261130_bkt_param_prov; JSON SQL literals now use bound parameters. Tests not yet rerun.",
+    "STATIC: frontend lockfile resolves tar 7.5.24 and ws 8.23.1; npm ci/npm audit not yet rerun.",
+    "STATIC: three PostgreSQL lease test insertion paths now flush User before Job; exact-SHA CI pending.",
+    "STATIC: AUTONOMOUS_STATE reduced from 76596 to 58096 characters; archived text preserved verbatim in LEDGER_HISTORY.md §X; check_docs.py not yet rerun."
   ],
   "last_ci_run": {
     "run_id": "46809778901",
