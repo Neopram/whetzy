@@ -52,7 +52,7 @@ profundidad de producto*, no adquisición.
 | Tracks | **35** (track01–23 + track26–30 + track40–46) | `python scripts/check_docs.py` |
 | Módulos (unidad de presentación en la web; el plan mide skills, ADR-54) | **224** | ídem |
 | Skills | **963** | ídem |
-| Preguntas | **14.531** (recuento canónico de `project_snapshot.py`, 2026-12-02) | `python scripts/check_question_bank.py` |
+| Preguntas | **14.531** | `python scripts/check_question_bank.py` (snapshot canónico de `project_snapshot.py`, 2026-12-02) |
 | Lecciones | **963 archivos JSON** (la asociación única por skill queda pendiente del auditor ejecutado) | `python scripts/catalog_coverage.py --json` |
 | Glosario | **1.555** (1.068 asociados a skill; 487 transversales de track) | `scripts/audit_catalog_skill_coverage.py --check` |
 | Ejecutables (las que se ejecutan de verdad: `fill_blank_exec`, `fix_bug`, `sql_exec`, `js_exec`; ADR-61 §23 prop.) | **7** tracks ≥ 15 % (01, 02, 04, 06, 07, 09 y 12 — este, 20 %); track03 13,4 %, track13 4,8 %, track14 4,5 %, track40 2,1 %, track43 1,5 %, track45 0,9 %; 0 % en track16–23, track26–30, track41, track42, track44 y track46; exentos track05, 08, 10, 11 y 15 (ADR-9). El 2026-10-01 se quitaron 216 «ejecutables» que daban correcto sin escribir nada (sin hueco `___` o con el hueco vacío válido) y pasaron a `fill_blank`, que es lo que eran: track16 decía 44,9 % y track17 36,7 %. El 2026-10-02, 24 que pasaban en CPython no podían resolverse en el navegador (hilos, `asyncio.run`, `sqlite3`, `tempfile`): 7 se reescribieron para el sandbox, 3 pasaron a `sql_exec` y 14 a `mcq`; `frontend/scripts/check-exec-pyodide.mjs` los corre en Pyodide | `check_question_bank.py`, `check-exec-pyodide.mjs` |
