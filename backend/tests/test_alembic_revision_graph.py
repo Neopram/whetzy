@@ -89,26 +89,28 @@ def test_all_migrations_form_one_complete_acyclic_revision_chain() -> None:
 
 def test_adaptive_evidence_migrations_extend_the_canonical_head_in_order() -> None:
     graph, _ = _revision_graph()
-    assert graph["20261130_session_delivery_snapshots"] == (
+    # These are Alembic revision IDs, not migration filenames. Keep the
+    # shortened IDs exactly as declared by each migration module.
+    assert graph["20261130_session_delivery_snap"] == (
         "20261130_exam_question_snapshots",
     )
-    assert graph["20261130_engine_transition_snapshots"] == (
-        "20261130_session_delivery_snapshots",
+    assert graph["20261130_engine_transition"] == (
+        "20261130_session_delivery_snap",
     )
     assert graph["20261130_test_out_engine_ledger"] == (
-        "20261130_engine_transition_snapshots",
+        "20261130_engine_transition",
     )
-    assert graph["20261130_bkt_parameter_provenance"] == (
+    assert graph["20261130_bkt_param_prov"] == (
         "20261130_test_out_engine_ledger",
     )
-    assert graph["20261130_learning_assistance_events"] == (
-        "20261130_bkt_parameter_provenance",
+    assert graph["20261130_learning_events"] == (
+        "20261130_bkt_param_prov",
     )
-    assert graph["20261130_admin_action_log_context"] == (
-        "20261130_learning_assistance_events",
+    assert graph["20261130_admin_action_ctx"] == (
+        "20261130_learning_events",
     )
     assert graph["20261130_job_claim_token"] == (
-        "20261130_admin_action_log_context",
+        "20261130_admin_action_ctx",
     )
     assert graph["20261130_provider_event_log"] == (
         "20261130_job_claim_token",
