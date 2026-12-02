@@ -85,9 +85,10 @@ def test_downgrade_refuses_to_discard_session_or_response_snapshots():
     with sa.create_engine("sqlite://").begin() as conn:
         _base(conn)
         _run(conn, migration.upgrade)
-        conn.execute(sa.text(
-            "UPDATE responses SET question_snapshot = '{\"snapshot_version\":1}' WHERE id=1"
-        ))
+        conn.execute(
+            sa.text("UPDATE responses SET question_snapshot = :payload WHERE id=1"),
+            {"payload": '{"snapshot_version":1}'},
+        )
         with pytest.raises(RuntimeError):
             _run(conn, migration.downgrade)
         assert conn.execute(sa.text("SELECT count(*) FROM responses")).scalar_one() == 1

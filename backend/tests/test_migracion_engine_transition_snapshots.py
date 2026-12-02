@@ -13,7 +13,7 @@ PATH = (
     Path(__file__).resolve().parents[1]
     / "alembic"
     / "versions"
-    / "20261130_engine_transition.py"
+    / "20261130_engine_transition_snapshots.py"
 )
 
 

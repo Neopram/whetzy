@@ -33,7 +33,7 @@ def _run(conn: sa.Connection, fn) -> None:
 def test_revision_extends_engine_transition_snapshots():
     migration = _migration()
     assert migration.revision == "20261130_test_out_engine_ledger"
-    assert migration.down_revision == "20261130_engine_transition_snapshots"
+    assert migration.down_revision == "20261130_engine_transition"
 
 
 def test_upgrade_adds_private_nullable_ledger_without_rewriting_attempts():

@@ -42,9 +42,10 @@ def test_upgrade_preserves_existing_attempts_and_downgrade_refuses_snapshot_loss
             col["name"] for col in sa.inspect(conn).get_columns("mock_exam_attempts")
         }
         assert conn.execute(sa.text("SELECT id FROM mock_exam_attempts")).scalar_one() == 1
-        conn.execute(sa.text(
-            "UPDATE mock_exam_attempts SET question_snapshots = '{\"version\":1}' WHERE id=1"
-        ))
+        conn.execute(
+            sa.text("UPDATE mock_exam_attempts SET question_snapshots = :payload WHERE id=1"),
+            {"payload": '{"version":1}'},
+        )
         with pytest.raises(RuntimeError):
             _run(conn, migration.downgrade)
         assert conn.execute(sa.text("SELECT question_snapshots FROM mock_exam_attempts")).scalar_one() is not None
