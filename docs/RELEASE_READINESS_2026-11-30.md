@@ -162,7 +162,7 @@ After the initial checkpoint, three additional documentation commits were added 
 - `9bc3c3e3fea81292335cc1a5f1d3c926d63abf3e`: explicit historical-scope warning and link to the current ADR inventory in the implementation matrix.
 - `4439998641cf4b70c8b9c0760f62778e4a7820c6`: current-branch evidence and stale-snapshot warning added to `WHETZY_SCORECARD.md`.
 
-The decision log contains **96 ADR headings**, not 100 contiguous ADR IDs. The missing numeric identifiers are ADR-42, ADR-43, ADR-44 and ADR-64. The new inventory file records all 96 headings and marks implementation as unassessed; it does not claim that 96 decisions are implemented or fully reviewed.
+The decision log contains **96 decision headings**, not 100 contiguous identifiers. Numeric gaps 42, 43, 44 and 64 have no corresponding decision records. The inventory file records all 96 headings and marks implementation as unassessed; it does not claim that 96 decisions are implemented or fully reviewed.
 
 The historical implementation matrix was amended to state clearly that its previous table is partial and uses a stale baseline. The scorecard now warns that its body is a 2026-11-02 snapshot and must not be used as a current score.
 
