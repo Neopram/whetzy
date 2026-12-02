@@ -6,7 +6,8 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 
 from sqlalchemy import ColumnElement, func, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.mastery import mastered_clause
@@ -137,9 +138,41 @@ async def get_or_create_current_entry(db: AsyncSession, user: User) -> LeagueEnt
             return None
         league_id = league.id
 
-    entry = LeagueEntry(user_id=user.id, league_id=league_id, week_start=today_week, xp_earned=0)
-    db.add(entry)
-    await db.flush()
+    # Two requests can reach this point for the same learner/week at once.
+    # A SELECT followed by ORM flush is not atomic: the losing request raises
+    # uq_league_entry and leaves an unhandled IntegrityError in the API logs.
+    # Use the database uniqueness constraint as the concurrency arbiter and
+    # then read the winner's row. PostgreSQL is production; SQLite is used by
+    # the unit suite.
+    dialect = db.get_bind().dialect.name
+    values = {
+        "user_id": user.id,
+        "league_id": league_id,
+        "week_start": today_week,
+        "xp_earned": 0,
+    }
+    if dialect == "postgresql":
+        statement = pg_insert(LeagueEntry).values(**values).on_conflict_do_nothing(
+            constraint="uq_league_entry"
+        )
+    elif dialect == "sqlite":
+        statement = sqlite_insert(LeagueEntry).values(**values).on_conflict_do_nothing(
+            index_elements=["user_id", "league_id", "week_start"]
+        )
+    else:
+        raise RuntimeError(f"unsupported database dialect for atomic league entry: {dialect}")
+
+    await db.execute(statement)
+    entry_result = await db.execute(
+        select(LeagueEntry).where(
+            LeagueEntry.user_id == user.id,
+            LeagueEntry.league_id == league_id,
+            LeagueEntry.week_start == today_week,
+        )
+    )
+    entry = entry_result.scalar_one_or_none()
+    if entry is None:
+        raise RuntimeError("league entry insert-or-select did not produce a row")
     return entry
 
 
