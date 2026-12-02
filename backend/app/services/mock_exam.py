@@ -257,7 +257,6 @@ async def score_attempt(
         domain_rows = attempt.question_snapshots.get("domains", [])
         provider_key = str(attempt.question_snapshots.get("track", {}).get("cert_provider") or "").lower()
 
-    domain_by_id = {str(d["id"]): d for d in domain_rows}
     tally: dict[str, list[int]] = {str(d["id"]): [0, 0] for d in domain_rows}
     correct_total = 0
     answered = 0
