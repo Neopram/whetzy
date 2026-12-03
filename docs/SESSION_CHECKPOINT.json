@@ -5,11 +5,11 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Exact-SHA run 46835562174 completed: frontend/Android PASS; backend 66 failed / 97,077 passed; E2E failures include JavaScript opaque-origin watchdog, CLS, mobile landing and admin/certifying flows. PostgreSQL migrations and API.md↔OpenAPI 196/196 PASS. Pyodide interrupt/recovery PASS. Track30 license gate intentionally remains NO_GO.",
-  "next_action": "Obtain a new exact-SHA workflow run for 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b. Verify atomic weekly league entry upsert and aligned worker/periodic/Paddle test corrections; then inspect the Playwright trace and address remaining backend, sandbox, CLS and billing failures without weakening security or financial gates.",
-  "anchor_sha": "5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b",
+  "substep": "Continuity check 2026-12-03: PR #489 HEAD verified as 0da05142f2c3d3bd0b8356e34bb9f7eb04485819. No Actions workflow run exists for this SHA (pull_request or push); only the Cloudflare Pages check is successful. Static JavaScript sandbox audit confirms the inline bootstrap SHA-256 exactly matches both Cloudflare _headers and the Vite dev/preview CSP policy. This does not resolve the browser frame watchdog; runtime evidence is still required.",
+  "next_action": "Use the checkpoint-only commit to request a fresh PR CI event on the updated HEAD; inspect exact-SHA jobs/logs immediately. In parallel, obtain browser-level evidence for the sandbox frame load/worker constructor/worker error/MessagePort handshake; do not weaken opaque-origin, CSP or storage isolation. Continue root-cause remediation for backend, E2E and billing failures only from fresh logs.",
+  "anchor_sha": "0da05142f2c3d3bd0b8356e34bb9f7eb04485819",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -42,18 +42,17 @@
     "Fixed concurrent weekly league entry creation using PostgreSQL/SQLite INSERT ON CONFLICT DO NOTHING on uq_league_entry followed by SELECT, avoiding request-time UniqueViolation race.",
     "Updated worker lease tests to enforce the implemented one-job claim contract, SKIP LOCKED and LIMIT 1; adjusted the two-worker integration loop to claim one job per cycle.",
     "Updated periodic task startup test to assert tracked background task registration and added admin_action_failures to retention result expectations.",
-    "Corrected Paddle subscription handover test chronology so old subscription creation, cancellation and replacement events are monotonic; stale old cancellation remains a no-op."
+    "Corrected Paddle subscription handover test chronology so old subscription creation, cancellation and replacement events are monotonic; stale old cancellation remains a no-op.",
+    "Re-fetched PR #489 metadata and confirmed exact branch/HEAD, OPEN/DRAFT/unmerged; verified no exact-SHA Actions run for pull_request or push and identified Cloudflare Pages as the only successful check.",
+    "Audited the JavaScript sandbox bootstrap policy statically: SHA-256 of the inline script matches the pinned CSP hash in both frontend/public/_headers and frontend/vite.config.ts."
   ],
   "pending_actions": [
-    "Obtain exact-SHA CI for 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b; latest queried commit status and workflow-run list were empty, so all recent fixes remain UNVERIFIED.",
-    "Confirm league-entry race fix with PostgreSQL concurrency evidence and rerun gamification tests.",
-    "Confirm worker lease and periodic task tests pass; keep per-job claim limit at one and do not weaken lease fencing.",
-    "Inspect the Playwright report/trace for the JavaScript opaque-origin frame watchdog; verify actual frame load, CSP worker-src blob, Worker error and MessagePort handshake. Do not add allow-same-origin, weaken CSP or expose host storage.",
-    "Investigate E2E CLS, mobile landing, admin billing review, certifying exam, profile and duels failures from exact-SHA traces.",
-    "Investigate remaining Paddle subscription/refund failures with event ordering and entitlement-state evidence before changing billing logic.",
-    "Resolve remaining backend failures by cause root, including Ruff 50 findings and mypy errors, without disabling controls.",
-    "Keep source-license Track30 gate NO_GO until independent review/sign-off of 32 lessons and 420 questions; do not convert the guard to PASS.",
-    "Keep PR #489 OPEN/DRAFT and unmerged; no deploy, production migrations, provider activation, price or entitlement changes."
+    "Inspect the fresh exact-SHA CI run triggered by the checkpoint update; validate each job by runner, steps, logs and final conclusion.",
+    "Reproduce the JavaScript opaque-origin frame watchdog in a real browser and capture frame response, CSP, Worker construction/error and MessagePort handshake evidence. Do not add allow-same-origin or loosen CSP.",
+    "Verify the atomic league-entry upsert against PostgreSQL concurrency tests; verify worker single-job leases, periodic jobs and Paddle event chronology.",
+    "Resolve remaining backend failures and E2E CLS/mobile/admin/certifying/profile/duels issues from current logs; do not infer fixes from stale runs.",
+    "Keep Track30 NO_GO until independent review/sign-off of 32 lessons and 420 questions.",
+    "Keep PR #489 OPEN/DRAFT/unmerged; no deploy, production migrations, provider activation, price or entitlement changes."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -101,14 +100,16 @@
     "STATIC: tutor E2E activity fixture and skeleton CLS measurement scope updated; fresh E2E validation pending.",
     "REMOTE FAIL: exact-SHA run 46835562174 for 96b186d27fd478fc1b976b4f53fd2b898c3bcf25 — frontend PASS, Android PASS, backend 66 failed/97,077 passed, E2E FAIL; PostgreSQL migration cycle PASS; API.md↔OpenAPI 196/196 PASS; Track30 license gate intentionally NO_GO.",
     "REMOTE: E2E Pyodide import os block, interrupt and recovery passed; JavaScript opaque-origin tests failed with frame watchdog did not respond.",
-    "STATIC PATCH: b00fa25 atomic league entry insert-or-select; 9d33ea7 worker tests aligned to single-job leases; 4076c33 periodic startup/retention tests updated; 5d5eefc Paddle test event chronology corrected. No exact-SHA execution yet."
+    "STATIC PATCH: b00fa25 atomic league entry insert-or-select; 9d33ea7 worker tests aligned to single-job leases; 4076c33 periodic startup/retention tests updated; 5d5eefc Paddle test event chronology corrected. No exact-SHA execution yet.",
+    "STATIC PASS: bootstrap script SHA-256 = 3Esi3L3k010tnD0oBVU5TvF9TLSsw5xAmae76wSuSuI=, matching the CSP hash in Cloudflare _headers and Vite dev/preview policy.",
+    "REMOTE OBSERVATION: exact HEAD 0da05142f2c3d3bd0b8356e34bb9f7eb04485819 has zero GitHub Actions runs for pull_request and push; commit check-runs contain only Cloudflare Pages success. No code CI verdict exists."
   ],
   "last_ci_run": {
     "run_id": "46835562174",
     "associated_head_sha": "96b186d27fd478fc1b976b4f53fd2b898c3bcf25",
     "observed_status": "completed_failure",
-    "note": "Frontend/Android pass; backend/E2E fail. Newer head 5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b has no run/status returned by GitHub at checkpoint update."
+    "note": "Historical run 46835562174 is tied to 96b186d27fd478fc1b976b4f53fd2b898c3bcf25 and does not validate later fixes. Exact HEAD 0da05142f2c3d3bd0b8356e34bb9f7eb04485819 has no Actions run; only Cloudflare Pages check success."
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
-  "current_head_sha": "5d5eefc14a6656c1ac2554b99cdcc4dbeac5e98b"
+  "current_head_sha": "0da05142f2c3d3bd0b8356e34bb9f7eb04485819"
 }
