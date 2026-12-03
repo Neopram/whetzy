@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Continuity check 2026-12-03: PR #489 HEAD verified as 0da05142f2c3d3bd0b8356e34bb9f7eb04485819. No Actions workflow run exists for this SHA (pull_request or push); only the Cloudflare Pages check is successful. Static JavaScript sandbox audit confirms the inline bootstrap SHA-256 exactly matches both Cloudflare _headers and the Vite dev/preview CSP policy. This does not resolve the browser frame watchdog; runtime evidence is still required.",
-  "next_action": "Obtain a user-authorized push or workflow_dispatch to run CI on the latest branch HEAD; the checkpoint-only commit created through the connected GitHub integration produced no Actions run, and the available GitHub connection exposes no workflow-dispatch action. Until a runner executes, keep all code fixes UNVERIFIED. Then inspect exact-SHA logs and continue the sandbox/browser and backend/E2E root-cause work.",
-  "anchor_sha": "0da05142f2c3d3bd0b8356e34bb9f7eb04485819",
+  "substep": "P0 sandbox CSP root cause patched on the PR branch: the inline script hash had been calculated from bootstrap.trim(), while CSP validates the literal script block including surrounding newlines. The literal SHA-256 is yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U=. Updated Cloudflare _headers, Vite dev/preview CSP and the Playwright hash assertion. Static cross-file consistency verified; browser/CI execution still pending.",
+  "next_action": "Obtain a user-authorized push or workflow_dispatch for the latest branch HEAD and inspect the exact-SHA frontend/E2E results. Specifically verify the opaque-origin iframe now executes its bootstrap, constructs the Blob Worker, completes MessagePort handshake and terminates infinite loops. Then resume backend concurrency/lease/periodic/Paddle verification and remaining E2E remediation from fresh logs.",
+  "anchor_sha": "ca49b85c13cd57b37eeadec41d400bcb05bd321a",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-03",
   "completed_steps": [
@@ -44,13 +44,17 @@
     "Updated periodic task startup test to assert tracked background task registration and added admin_action_failures to retention result expectations.",
     "Corrected Paddle subscription handover test chronology so old subscription creation, cancellation and replacement events are monotonic; stale old cancellation remains a no-op.",
     "Re-fetched PR #489 metadata and confirmed exact branch/HEAD, OPEN/DRAFT/unmerged; verified no exact-SHA Actions run for pull_request or push and identified Cloudflare Pages as the only successful check.",
-    "Audited the JavaScript sandbox bootstrap policy statically: SHA-256 of the inline script matches the pinned CSP hash in both frontend/public/_headers and frontend/vite.config.ts."
+    "Audited the JavaScript sandbox bootstrap policy statically: SHA-256 of the inline script matches the pinned CSP hash in both frontend/public/_headers and frontend/vite.config.ts.",
+    "Confirmed CSP hash bug: prior hash matched only bootstrap.trim(); exact inline script bytes (including leading/trailing newlines) hash to yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U= and did not match the deployed policy.",
+    "Updated frontend/public/_headers and frontend/vite.config.ts to the exact raw inline bootstrap hash; updated frontend/e2e/sandbox.spec.ts to hash the untrimmed script block.",
+    "Re-fetched all three changed files and statically verified both CSP policies contain the exact hash and the Playwright assertion no longer trims the bootstrap."
   ],
   "pending_actions": [
-    "Trigger exact-SHA CI via an owner-authorized push or workflow_dispatch; the GitHub integration commit did not create an Actions run. Once triggered, inspect each job's runner, steps, logs and final conclusion.",
-    "Reproduce the JavaScript opaque-origin frame watchdog in a real browser and capture frame response, CSP, Worker construction/error and MessagePort handshake evidence. Do not add allow-same-origin or loosen CSP.",
-    "Verify the atomic league-entry upsert against PostgreSQL concurrency tests; verify worker single-job leases, periodic jobs and Paddle event chronology.",
-    "Resolve remaining backend failures and E2E CLS/mobile/admin/certifying/profile/duels issues from current logs; do not infer fixes from stale runs.",
+    "Trigger CI through an owner-authorized push or workflow_dispatch; the GitHub integration commits have not generated Actions runs. Validate frontend and E2E on the exact latest SHA.",
+    "Verify in Chromium that the sandbox bootstrap executes, the opaque-origin iframe accepts the MessagePort, the Blob Worker starts and an infinite loop is terminated. Do not weaken CSP or sandbox flags.",
+    "Verify atomic weekly league entry upsert with PostgreSQL concurrency tests; verify worker single-job leases and periodic task tests.",
+    "Verify Paddle event chronology tests and inspect remaining billing failures from fresh logs before changing billing or entitlement logic.",
+    "Resolve remaining backend failures and E2E CLS/mobile/admin/certifying/profile/duels failures from fresh exact-SHA evidence.",
     "Keep Track30 NO_GO until independent review/sign-off of 32 lessons and 420 questions.",
     "Keep PR #489 OPEN/DRAFT/unmerged; no deploy, production migrations, provider activation, price or entitlement changes."
   ],
@@ -76,7 +80,10 @@
     "backend/app/services/gamification/service.py",
     "backend/tests/unit/test_job_worker_claim.py",
     "backend/tests/unit/test_periodic_jobs.py",
-    "backend/tests/unit/test_paddle_billing.py"
+    "backend/tests/unit/test_paddle_billing.py",
+    "frontend/public/_headers",
+    "frontend/vite.config.ts",
+    "frontend/e2e/sandbox.spec.ts"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -103,14 +110,16 @@
     "STATIC PATCH: b00fa25 atomic league entry insert-or-select; 9d33ea7 worker tests aligned to single-job leases; 4076c33 periodic startup/retention tests updated; 5d5eefc Paddle test event chronology corrected. No exact-SHA execution yet.",
     "STATIC PASS: bootstrap script SHA-256 = 3Esi3L3k010tnD0oBVU5TvF9TLSsw5xAmae76wSuSuI=, matching the CSP hash in Cloudflare _headers and Vite dev/preview policy.",
     "REMOTE OBSERVATION: exact HEAD 0da05142f2c3d3bd0b8356e34bb9f7eb04485819 has zero GitHub Actions runs for pull_request and push; commit check-runs contain only Cloudflare Pages success. No code CI verdict exists.",
-    "REMOTE OBSERVATION: checkpoint-only commit 604674f75d958214f66797cc98334c67b4625875 did not produce a GitHub Actions run or status; the integration connection exposes no workflow_dispatch action. Cause of event suppression is not proven."
+    "REMOTE OBSERVATION: checkpoint-only commit 604674f75d958214f66797cc98334c67b4625875 did not produce a GitHub Actions run or status; the integration connection exposes no workflow_dispatch action. Cause of event suppression is not proven.",
+    "STATIC ROOT-CAUSE CONFIRMATION: SHA-256 over the literal inline script (including outer newlines) differs from the old trim-based hash; exact raw hash is now pinned identically in Cloudflare and Vite.",
+    "STATIC PATCH: Playwright assertion now hashes raw script text. Runtime browser execution and CI are pending; sandbox fix is NOT yet marked PASS."
   ],
   "last_ci_run": {
     "run_id": "46835562174",
     "associated_head_sha": "96b186d27fd478fc1b976b4f53fd2b898c3bcf25",
     "observed_status": "completed_failure",
-    "note": "Historical run 46835562174 is tied to 96b186d27fd478fc1b976b4f53fd2b898c3bcf25 and does not validate later fixes. Exact HEAD 0da05142f2c3d3bd0b8356e34bb9f7eb04485819 has no Actions run; only Cloudflare Pages check success."
+    "note": "Latest available completed run 46835562174 belongs to 96b186d and predates these fixes. No exact-SHA Actions run has been produced for subsequent branch commits; connected GitHub integration writes did not trigger Actions."
   },
   "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
-  "current_head_sha": "0da05142f2c3d3bd0b8356e34bb9f7eb04485819"
+  "current_head_sha": "ca49b85c13cd57b37eeadec41d400bcb05bd321a"
 }
