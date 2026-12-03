@@ -171,7 +171,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     expect(bootstrap, 'sandbox bootstrap script must exist').toBeTruthy();
     const digest = await crypto.subtle.digest(
       'SHA-256',
-      new TextEncoder().encode(bootstrap!.trim()),
+      new TextEncoder().encode(bootstrap!),
     );
     const actualHash = btoa(String.fromCharCode(...new Uint8Array(digest)));
     expect(policy).toContain(`script-src 'sha256-${actualHash}'`);
