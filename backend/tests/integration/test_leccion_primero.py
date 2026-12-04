@@ -81,9 +81,18 @@ async def test_un_modulo_con_ventaja_en_la_prueba_desbloquea_sin_marcar_leccione
     db_session.add(session)
     await db_session.flush()
     # Módulo 1: 2 de 2 (ventaja). Módulo 2: 1 de 2 (no).
+    from app.services.timed_exam_snapshots import build_question_snapshot
+
     for qid, ok in (("lp_m1s1_q0", True), ("lp_m1s2_q0", True), ("lp_m2s1_q0", True), ("lp_m2s2_q0", False)):
-        db_session.add(Response(session_id=session.id, question_id=qid, correct=ok,
-                                grade=4 if ok else 1, response_time_ms=500))
+        snapshot = await build_question_snapshot(db_session, qid)
+        db_session.add(Response(
+            session_id=session.id,
+            question_id=qid,
+            correct=ok,
+            grade=4 if ok else 1,
+            response_time_ms=500,
+            question_snapshot=snapshot,
+        ))
     from datetime import UTC, datetime
 
     session.ended_at = datetime.now(UTC)
