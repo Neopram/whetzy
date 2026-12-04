@@ -33,7 +33,7 @@ def test_prices_are_the_owners() -> None:
 
 
 def test_creator_includes_every_lower_tier() -> None:
-    creator = _u("creator")
+    creator = _u("creator", is_premium=True)
     assert all(user_meets_tier(creator, t) for t in ("plus", "pro", "creator"))
     assert not user_meets_tier(_u("pro"), "creator")
 
@@ -59,6 +59,7 @@ async def test_gate_on_requires_the_creator_plan(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(settings, "CREATOR_PLAN_REQUIRED", True)
+    user.is_premium = True
     user.subscription_tier = "pro"  # Pro Max no basta
     await db_session.commit()
     r = await client.post(COURSES, json=BODY, headers=auth_headers)
