@@ -184,6 +184,7 @@ def verify_ledger(events: list[dict[str, Any]]) -> dict[str, Any]:
     """Verify order, predecessor links and content hashes for a ledger sequence."""
     previous_hash = None
     errors: list[str] = []
+    verified_count = 0
     for expected_sequence, record in enumerate(events, start=1):
         if not isinstance(record, dict):
             errors.append(f"invalid record at sequence {expected_sequence}")
@@ -202,9 +203,10 @@ def verify_ledger(events: list[dict[str, Any]]) -> dict[str, Any]:
             errors.append(f"event hash mismatch at sequence {expected_sequence}")
             break
         previous_hash = actual
+        verified_count += 1
     return {
         "valid": not errors,
-        "events_verified": len(events) if not errors else max(0, expected_sequence - 1),
+        "events_verified": verified_count,
         "head_hash": previous_hash,
         "errors": errors,
     }
@@ -269,7 +271,8 @@ def main() -> int:
                 raise ValueError("ledger must be a JSON array")
             result = verify_ledger(ledger)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
-        return 0 if (result.get("decision") != "DENY" if args.command == "evaluate" else result["valid"]) else 2
+        successful = result.get("decision") != "DENY" if args.command == "evaluate" else result["valid"]
+        return 0 if successful else 2
     except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
         return 2
