@@ -153,3 +153,14 @@ def test_ledger_rejects_broken_chain():
     first = create_ledger_event({"kind": "start"}, sequence=1)
     second = create_ledger_event({"kind": "finish"}, sequence=2, previous_hash="0" * 64)
     assert verify_ledger([first, second])["valid"] is False
+
+
+def test_malformed_action_is_denied_without_crashing():
+    result = evaluate_policy(MANIFEST, [None], branch="work/waos-generation1-expansion-2026-12-04")
+    assert result["decision"] == "DENY"
+    assert any(item["code"] == "INVALID_ACTION" for item in result["findings"])
+
+
+def test_malformed_ledger_record_is_reported_as_invalid():
+    result = verify_ledger([None])
+    assert result["valid"] is False
