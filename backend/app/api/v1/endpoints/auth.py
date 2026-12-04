@@ -632,6 +632,7 @@ async def verify_email(
             EmailVerificationToken.used.is_(False),
             EmailVerificationToken.expires_at > now,
         )
+        .execution_options(synchronize_session=False)
         .values(used=True)
     )
     if claimed.rowcount != 1:  # type: ignore[attr-defined]
@@ -834,6 +835,7 @@ async def reset_password(
             PasswordResetToken.used.is_(False),
             PasswordResetToken.expires_at > now,
         )
+        .execution_options(synchronize_session=False)
         .values(used=True)
     )
     if claimed.rowcount != 1:  # type: ignore[attr-defined]
