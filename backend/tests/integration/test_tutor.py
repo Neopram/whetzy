@@ -400,9 +400,9 @@ async def test_three_misses_change_approach_without_forcing_python_for_sql(
     ("question_type", "expected_rule", "forbidden_rule"),
     [
         ("python_exec", "El ejercicio usa Python", "no lo sustituyas por JavaScript"),
-        ("js_exec", "El ejercicio usa JavaScript", "no lo sustituyas por Python"),
+        ("js_exec", "El ejercicio usa JavaScript", "usa Python por defecto"),
         ("fill_blank_exec", "Conserva el lenguaje del fragmento", "ejemplo de Python obligatorio"),
-        ("fix_bug", "Mantén el lenguaje del fragmento", "no cambies a Python por defecto"),
+        ("fix_bug", "Mantén el lenguaje del fragmento", "Python es el lenguaje predeterminado"),
     ],
 )
 async def test_tutor_runtime_context_is_specific_to_python_javascript_and_code_tasks(
