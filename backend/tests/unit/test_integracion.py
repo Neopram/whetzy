@@ -295,6 +295,10 @@ def repo(tmp_path: Path) -> Path:
     r = tmp_path / "r"
     r.mkdir()
     _git(r, "init", "-q", "-b", "main")
+    # The integration orchestrator invokes git commit itself; persist an
+    # identity in the temporary repo rather than relying on runner-global config.
+    subprocess.run(["git", "config", "--local", "user.name", "test"], cwd=r, check=True)
+    subprocess.run(["git", "config", "--local", "user.email", "test@example.com"], cwd=r, check=True)
     _w(r, "docs/CHANGELOG.md", "# Changelog\n\n---\n## base\n")
     _w(r, "backend/tests/content/exec_reference_solutions.json", dump({"a": {"k": 1}}))
     _w(r, "content/sources/index.json", fuentes(F1))
