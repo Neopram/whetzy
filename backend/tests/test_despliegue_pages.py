@@ -73,7 +73,7 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     )
     assert checkout_block, "public/_headers sin CSP específica de /checkout"
     checkout_policy = re.search(
-        r"^  Content-Security-Policy: ([^\\n]+)$",
+        r"^  Content-Security-Policy: ([^\n]+)$",
         checkout_block.group(1),
         re.MULTILINE,
     )
