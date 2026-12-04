@@ -28,3 +28,28 @@ The compiler checks 16 unique substantive roles, 15 unique packages, SHA-256 int
 Hard denials include force push, hard reset, merge, deploy, production migrations, secret reads, credential export, financial actions, permission escalation, policy self-edit, unbounded shell, unapproved connector install, external publication and disabling gates or rewriting evidence. These labels do not replace host enforcement. Agents cannot edit restrictions or approve their own work.
 
 All packages require alternate hypotheses, counterevidence, falsification, assumption and edge-case analysis, false-positive detection, separation of facts/inferences/unknowns and reproducible evidence. Reverse analysis traces entry points, execution paths, data flows, contracts, persistence, integrations, security boundaries, observable behavior, stale docs, incomplete functionality and technical debt, only on authorized resources. Generation 1 does not execute instructions or arbitrary tools.
+
+
+## Generation 2 — Governance and provenance control plane
+
+Generation 2 adds \`scripts/agent_os_governance.py\`, a deterministic policy-decision layer. It consumes a validated task manifest and a proposed action list, then returns \`ALLOW\`, \`NEEDS_APPROVAL\` or \`DENY\`. It does not execute actions, invoke a shell, call connectors, change files or grant host permissions.
+
+The policy evaluator enforces:
+- exact branch allowlists and repository-relative path allowlists;
+- Windows/POSIX traversal and ambiguous path rejection;
+- tool-to-action authorization and hard-denial precedence;
+- write-file and pull-request publication owner approval plus independent review;
+- changed-file and changed-line budgets;
+- explicit denial of unsupported external calls and connector installation.
+
+The provenance functions create deterministic SHA-256 hash-chained ledger events and verify sequence, predecessor links and event content. This detects accidental or unauthorized mutation of recorded events; it is not a digital signature, trusted timestamp or immutable storage guarantee. Ledger persistence and signing remain host responsibilities.
+
+CLI examples (the actions file is a JSON array of proposed actions; nothing is executed):
+
+\`\`\`bash
+python scripts/agent_os_governance.py evaluate --manifest docs/AGENT_OS/tasks/example.json --actions actions.json --branch work/waos-generation1-expansion-2026-12-04
+python scripts/agent_os_governance.py verify-ledger --ledger provenance.json
+python -m pytest tests/test_agent_os_governance.py -q
+\`\`\`
+
+The output plan is deterministic and includes a hash binding the manifest identity, proposed actions and policy result. \`execution_enabled\` is always \`false\`. A \`NEEDS_APPROVAL\` result is not authorization; an external trusted approval process and host enforcement are still required. Hard denials can never be overridden by an approval flag.

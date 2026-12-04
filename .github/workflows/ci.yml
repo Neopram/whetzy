@@ -63,6 +63,7 @@ jobs:
         run: |
           python scripts/agent_os.py validate
           python scripts/agent_os.py test
+          python -m pytest tests/test_agent_os_governance.py -q
       - name: Session checkpoint continuity regressions
         working-directory: .
         run: |
