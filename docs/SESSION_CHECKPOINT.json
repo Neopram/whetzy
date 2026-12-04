@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Batch 3: TOTP integration fixtures now use 20-byte Base32 secrets (32 chars), satisfying PyOTP's 112-bit decoded entropy floor without weakening production validation. Corrected the rate-limiter test to send X-Real-IP, matching the trusted proxy contract. Fixed stale Stripe webhook test to construct each mocked event; updated EU checkout tests to assert the intentionally retired Stripe route returns 410; regenerated the authz matrix with three verified owner-only admin routes; bound the independent admin-failure audit test session to its isolated SQLite engine; froze payout tests on the UTC 15th, as required by the scheduler. CI is running on intermediate commits and must be checked against the final code SHA.",
-  "next_action": "Inspect the latest Actions run after this batch and validate each targeted fix. Continue through remaining clusters: Paddle webhook test payload/identity, account deletion races, placement and quiz contracts, tutor context/source attribution, entitlement fixtures, job worker and shared-controls semantics, E2E CLS/layout, Ruff and mypy. Preserve security floors and release blocks; never merge or deploy.",
-  "anchor_sha": "169b7e257a7eebde909b38593408defe904c982a",
+  "substep": "Batch 4: dependency audit exposed two newly published DOMPurify SAFE_FOR_TEMPLATES advisories, including GHSA-hrxw-jjj6-2g2j (fixed only in 3.5.0; 3.4.18 is still affected). Updated the root override to dompurify 3.5.0 and package-lock to the exact npm tarball URL and independently cross-referenced SHA-512 integrity. CI validation of the dependency update is pending. Previous batches fixed RevenueCat and auth SQLite datetime handling, test TOTP entropy, rate-limit test proxy header, Stripe stale-event test, retired Stripe checkout tests, owner-only authz matrix, admin audit test database binding and scheduled payout tests.",
+  "next_action": "Fetch the newest PR Actions run and inspect npm audit, backend, E2E and frontend checks on the newest code SHA. Confirm `npm ci` accepts the DOMPurify 3.5.0 lock integrity and that npm audit no longer reports the two DOMPurify advisories. Then continue the remaining backend clusters (Paddle webhook, account deletion races, placement/quiz, tutor attribution, entitlements, worker/shared controls), E2E, Ruff and mypy. No merge/deploy; preserve NO_GO release gates.",
+  "anchor_sha": "555cfb9557f1deddaf60350907e1ef640128cab0",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-04",
   "completed_steps": [
@@ -58,7 +58,8 @@
     "Updated EU withdrawal checkout tests to assert the retired legacy Stripe checkout returns 410 with stripe_legacy_billing_disabled, consistent with the Paddle web billing decision.",
     "Added three verified owner-only endpoints to the authz matrix: admin action-failure listing and billing provider-event listing/review.",
     "Fixed admin failure audit integration test to use a separate AsyncSessionLocal bound to the isolated test engine, instead of the uninitialized process-global in-memory database.",
-    "Fixed payout scheduling tests to freeze the worker clock at the UTC 15th, respecting the production monthly payout gate."
+    "Fixed payout scheduling tests to freeze the worker clock at the UTC 15th, respecting the production monthly payout gate.",
+    "Fixed the frontend dependency audit blocker: updated the DOMPurify override from 3.4.17 to 3.5.0 and package-lock tarball metadata/integrity. 3.4.18 was deliberately not chosen because the newly published GHSA-hrxw-jjj6-2g2j affects all versions before 3.5.0; 3.5.0 is the first verified fix. Integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==."
   ],
   "pending_actions": [
     "Trigger CI through an owner-authorized push or workflow_dispatch; the GitHub integration commits have not generated Actions runs. Validate frontend and E2E on the exact latest SHA.",
