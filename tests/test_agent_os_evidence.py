@@ -113,3 +113,9 @@ def test_repo_file_path_traversal_is_blocked():
 
 def test_malformed_bundle_is_blocked_without_exception():
     assert verify_bundle([])["decision"] == "BLOCKED"
+
+
+def test_non_string_evidence_reference_is_blocked():
+    bundle = copy.deepcopy(BUNDLE)
+    bundle["claims"][0]["evidence_refs"] = [{"untrusted": "object"}]
+    assert verify(bundle)["ready"] is False
