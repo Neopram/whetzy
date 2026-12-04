@@ -65,6 +65,7 @@ jobs:
           python scripts/agent_os.py test
           python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/example.json
           python scripts/agent_os_evidence.py --bundle docs/AGENT_OS/evidence/example.json
+          python scripts/agent_os_connectors.py --descriptor docs/AGENT_OS/connectors/github-readonly.example.json
       - name: Session checkpoint continuity regressions
         working-directory: .
         run: |
