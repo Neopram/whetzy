@@ -4,10 +4,10 @@
   "pr_number": 489,
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
-  "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Batch 5–7: implemented the quiz idempotent replay contract (cached replays now return events=[] to avoid repeating celebrations); placement result endpoint now rejects zero-answer sessions; placement evidence tests now include immutable question snapshots and assert the delivered content version remains frozen. Tutor prompts now label retrieved source URLs as FUENTE VERIFICABLE and tests no longer forbid the correct language-preservation instruction. Fixed calibration fixtures to include replayable BKT snapshots and assistance-audit version 1; corrected the admin calibration fixture likewise. Corrected stale/structural test contracts for task startup, git temp repos, job SQL compilation, nested lifespan AST, environment-scoped admin nonces, active creator entitlements, referral grant clock, seeded mission ordering, and SQLite credit timestamps. Reworked catalogue count patterns to match the current CATALOGO_MAESTRO layout; corrected CSP tests to permit API only in app/checkout policies while keeping sandbox/worker policies network-restricted. CI for this latest code batch is pending.",
-  "next_action": "Fetch newest PR run for the code batch and read backend/frontend/E2E logs. Validate all changes above before any further edits. Then address remaining unresolved issues only from fresh logs: Paddle webhook signature fixture, payout clock test, admin audit DB binding, any Ruff/mypy diagnostics, Playwright CLS/visual regressions. Confirm DOMPurify 3.5.0 npm ci/audit outcome. Update this checkpoint again after each verified batch. Release remains NO_GO; never merge or deploy.",
-  "anchor_sha": "2d9b3516dfb9306c4a7fbb7b854f72e2565977ac",
+  "active_task": "P0-CONTINUITY / Session Continuity System",
+  "substep": "Read-only audit completed on 2026-12-04. Added universal agent entry instructions, refreshed canonical prompt while archiving its historical version, added a single-command preflight that checks local Git/checkpoint/upstream, optional GitHub PR and exact-HEAD CI via gh, ledger state and required files, added readiness regression tests, and wired those tests into CI. This commit is the first implementation batch; exact-SHA CI validation is pending.",
+  "next_action": "After CI for the continuity implementation commit is terminal, run python scripts/session_start.py in a clone with gh auth and confirm expected status/remote checks. Fix any defects revealed by its own CI/tests. Then continue remediating exact-SHA run 47400349900: six backend test failures, 51 Ruff diagnostics, 137 mypy errors, and six Playwright failures / six flaky tests; do not relax Track30 or sandbox gates.",
+  "anchor_sha": "277f9a93c738888baca9549a371da380f56df7be",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-04",
   "completed_steps": [
@@ -67,16 +67,18 @@
     "Updated academic calibration test fixtures with valid frozen BKT snapshots, matching p_known_before, source, assistance context and assistance_audit_version=1; admin contract fixtures now seed replayable BKT evidence so calibration bins are populated.",
     "Corrected stale test assumptions for referral grants (fixed clock now in future), daily mission seed ordering (reviews_completed), tracked referral background task startup, SQLAlchemy PostgreSQL LIMIT compilation, nested lifespan cleanup order, environment-scoped nonce claims, and active paid creator-tier fixtures.",
     "Corrected the integration test harness to configure local git identity for the orchestrator and updated catalogue count patterns/expectations to the current CATALOGO_MAESTRO table wording.",
-    "Reworked CSP test scope: app-wide and checkout policies must permit the configured API origin, while opaque-origin JS sandbox and workers must continue to deny that origin."
+    "Reworked CSP test scope: app-wide and checkout policies must permit the configured API origin, while opaque-origin JS sandbox and workers must continue to deny that origin.",
+    "Audited cross-session continuity gaps: root AGENTS.md absent; historical master prompt contained superseded setup phases; no one-command session preflight or readiness tests; checkpoint resume did not verify GitHub PR/CI and only warned about later commits.",
+    "Completed exact-SHA CI run 47400349900 diagnostics: frontend and Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS; backend pytest 6 failures / 97,146 passes / 89.17% coverage; slow suite 10/10 PASS; Ruff 51 diagnostics; mypy 137 errors / 25 files; E2E 6 failed, 6 flaky, 247 passed; Track30 source-license gate intentionally NO_GO."
   ],
   "pending_actions": [
-    "Trigger CI through an owner-authorized push or workflow_dispatch; the GitHub integration commits have not generated Actions runs. Validate frontend and E2E on the exact latest SHA.",
-    "Verify in Chromium that the sandbox bootstrap executes, the opaque-origin iframe accepts the MessagePort, the Blob Worker starts and an infinite loop is terminated. Do not weaken CSP or sandbox flags.",
-    "Verify atomic weekly league entry upsert with PostgreSQL concurrency tests; verify worker single-job leases and periodic task tests.",
-    "Verify Paddle event chronology tests and inspect remaining billing failures from fresh logs before changing billing or entitlement logic.",
-    "Resolve remaining backend failures and E2E CLS/mobile/admin/certifying/profile/duels failures from fresh exact-SHA evidence.",
+    "Validate the newly added session_start.py and its readiness tests on the exact new SHA; inspect CI logs and correct any defects without weakening gates.",
+    "Resolve the six backend pytest failures from exact logs: test_prueba_de_nivel_20.py KeyError t_sintier_m1s1; five TestCifras glossary pattern mismatches in docs/CATALOGO_MAESTRO.md.",
+    "Resolve 51 Ruff diagnostics and 137 strict mypy errors across 25 files without blanket ignores, relaxed strictness or suppressions.",
+    "Resolve Playwright failures: admin provider-event INITIAL_PURCHASE visibility, certifying-exam price-copy mismatch, Hoy/skeleton CLS regressions, mobile landing geometry timeouts, and first-minute CTA viewport issue; inspect artifact 15880740880.",
     "Keep Track30 NO_GO until independent review/sign-off of 32 lessons and 420 questions.",
-    "Keep PR #489 OPEN/DRAFT/unmerged; no deploy, production migrations, provider activation, price or entitlement changes."
+    "Keep Issue #492 OPEN/P0 until adversarial isolation evidence, Firefox/WebKit coverage or approved exception, resource-exhaustion assessment and independent security review.",
+    "Keep PR #489 OPEN/DRAFT/unmerged; no merge, production deploy, production migrations, payment activation, pricing or entitlement changes."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -103,7 +105,14 @@
     "backend/tests/unit/test_paddle_billing.py",
     "frontend/public/_headers",
     "frontend/vite.config.ts",
-    "frontend/e2e/sandbox.spec.ts"
+    "frontend/e2e/sandbox.spec.ts",
+    "AGENTS.md",
+    ".github/copilot-instructions.md",
+    "scripts/session_start.py",
+    "scripts/test_session_start.py",
+    "docs/PROMPT_CONTROL_TOTAL.md",
+    "docs/archive/PROMPT_CONTROL_TOTAL_v2_2026-09-24.md",
+    "README.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -132,14 +141,15 @@
     "REMOTE OBSERVATION: exact HEAD 0da05142f2c3d3bd0b8356e34bb9f7eb04485819 has zero GitHub Actions runs for pull_request and push; commit check-runs contain only Cloudflare Pages success. No code CI verdict exists.",
     "REMOTE OBSERVATION: checkpoint-only commit 604674f75d958214f66797cc98334c67b4625875 did not produce a GitHub Actions run or status; the integration connection exposes no workflow_dispatch action. Cause of event suppression is not proven.",
     "STATIC ROOT-CAUSE CONFIRMATION: SHA-256 over the literal inline script (including outer newlines) differs from the old trim-based hash; exact raw hash is now pinned identically in Cloudflare and Vite.",
-    "STATIC PATCH: Playwright assertion now hashes raw script text. Runtime browser execution and CI are pending; sandbox fix is NOT yet marked PASS."
+    "STATIC PATCH: Playwright assertion now hashes raw script text. Runtime browser execution and CI are pending; sandbox fix is NOT yet marked PASS.",
+    "REMOTE PASS: exact-SHA CI run 47400349900 completed for SHA 277f9a93c738888baca9549a371da380f56df7be. Frontend and Android SUCCESS; PostgreSQL fresh and rollback/re-upgrade SUCCESS; Track30 structural guard SUCCESS; docs/ledger/source-license combined step failed only at Track30 NO_GO; backend pytest 6 failed / 97,146 passed / 5 skipped / 11 deselected / 23 xfailed, coverage 89.17%; slow tests 10/10 PASS; Ruff 51 diagnostics; mypy 137 errors across 25 files; E2E 6 failed / 6 flaky / 247 passed. Run URL: https://github.com/Neopram/whetzy/actions/runs/47400349900.",
+    "ARTIFACT: Playwright report artifact ID 15880740880, 363503284 bytes, digest sha256:eb29ca0ac4cb88a755c3410dc961046fbf1fb3d6b784fc05bc98add414e69f9b; Android debug APK artifact 15876309319."
   ],
   "last_ci_run": {
-    "run_id": "46835562174",
-    "associated_head_sha": "96b186d27fd478fc1b976b4f53fd2b898c3bcf25",
+    "run_id": "47400349900",
+    "associated_head_sha": "277f9a93c738888baca9549a371da380f56df7be",
     "observed_status": "completed_failure",
-    "note": "Latest available completed run 46835562174 belongs to 96b186d and predates these fixes. No exact-SHA Actions run has been produced for subsequent branch commits; connected GitHub integration writes did not trigger Actions."
+    "note": "Exact-SHA run completed. Frontend/Android/PG lifecycle/slow tests passed. Backend lint/type/test and E2E failed as itemized in verification; Track30 review remains intentionally NO_GO."
   },
-  "owner_note": "PR #489 remains draft and unmerged. Do not merge, deploy, mutate master/production, run production migrations, activate payment rails or change prices/entitlements. Remote six-hour scheduled execution still depends on the unresolved hosted-environment/owner gate; this repository checkpoint solves the durable task cursor, not autonomous scheduling.",
-  "current_head_sha": "ca49b85c13cd57b37eeadec41d400bcb05bd321a"
+  "owner_note": "PR #489 remains OPEN/DRAFT/unmerged. The checkpoint records the new continuity implementation as a pending-validation batch, not as verified. No merge, production deployment, master mutation, production migration, provider activation, or pricing/entitlement changes. Track30 NO_GO; Issue #492 OPEN/P0."
 }

@@ -497,7 +497,9 @@ cadena corre en la nube, con la app cerrada.
 
 `docs/SESSION_CHECKPOINT.json` conserva el cursor operativo; `docs/AUTONOMOUS_STATE.md` sigue siendo la autoridad del backlog, sus prioridades, criterios y bloqueos humanos. No se sustituyen entre sí.
 
-Al reanudar, ejecutar primero `python scripts/session_checkpoint.py resume`. El comando comprueba la rama, que el SHA ancla siga siendo ancestro del HEAD y muestra tarea, subpaso, CI, cambios y próxima acción. Si devuelve `STOP`, no cambiar de rama, resetear ni reconstruir el estado automáticamente: inspeccionar PR, HEAD y commits posteriores.
+**Entrada obligatoria de cada sesión:** ejecutar primero `python scripts/session_start.py`. Este preflight de solo lectura combina el `resume` local con árbol de trabajo, commits posteriores, upstream, estado de PR/CI mediante `gh` cuando está disponible y tareas del ledger. Solo `READY` permite continuar con ediciones/commits. `WAITING_CI` es solo lectura; `CI_NOT_FOUND` exige comprobar por qué no existe una ejecución exacta; `RECONCILIATION_REQUIRED` exige inspeccionar todos los commits posteriores; `REMOTE_UNVERIFIED` exige verificar GitHub por una conexión disponible; `STOP` prohíbe mutaciones hasta reconciliar.
+
+El detalle aislado del cursor sigue disponible con `python scripts/session_checkpoint.py resume`. Si devuelve `STOP`, no cambiar de rama, resetear ni reconstruir el estado automáticamente: inspeccionar PR, HEAD y commits posteriores.
 
 Después del `resume`, consultar `python scripts/ledger.py show <ID>` y `python scripts/ledger.py next`; confirmar que el estado de la tarea sigue siendo compatible con el checkpoint y con las ADR. El checkpoint nunca convierte una tarea en `DONE`.
 
@@ -509,7 +511,7 @@ Un checkpoint `blocked` debe indicar la dependencia y dejar una acción alternat
 
 ## ARRANQUE
 
-Antes del pre-flight y de `ledger.py next`, ejecuta `python scripts/session_checkpoint.py resume`. Después comprueba ADR, rama y PR actuales, consulta la tarea en el ledger y continúa desde el subpaso indicado. Si el checkpoint detecta divergencia, detente y reconcilia sin resetear, fusionar ni desplegar automáticamente.
+Antes del pre-flight y de `ledger.py next`, ejecuta `python scripts/session_start.py` y respeta su estado. Después comprueba ADR, rama y PR actuales, consulta la tarea en el ledger y continúa desde el subpaso indicado. Si detecta divergencia, espera CI o falta de verificación remota, no hagas commits ni push hasta reconciliar. Nunca resetees, fusiones ni despliegues automáticamente.
 
 ### Evolución académica objetivo — Whetzy Cognitive Engine
 

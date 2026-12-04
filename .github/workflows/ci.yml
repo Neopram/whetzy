@@ -62,6 +62,7 @@ jobs:
         working-directory: .
         run: |
           python scripts/test_session_checkpoint.py
+          python scripts/test_session_start.py
           python scripts/session_checkpoint.py validate
 
       - name: Install deps
