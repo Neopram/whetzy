@@ -37,7 +37,12 @@ _TEST_TYPE = "test_cuenta_ejecuciones"
 
 
 def test_la_consulta_de_reclamo_bloquea_y_reclama_un_solo_trabajo() -> None:
-    sql = str(claim_query(1).compile(dialect=postgresql.dialect()))
+    sql = str(
+        claim_query(1).compile(
+            dialect=postgresql.dialect(),
+            compile_kwargs={"literal_binds": True},
+        )
+    )
     assert "FOR UPDATE SKIP LOCKED" in sql, sql
     assert "LIMIT 1" in sql, sql
     with pytest.raises(ValueError, match="single-job claim"):
