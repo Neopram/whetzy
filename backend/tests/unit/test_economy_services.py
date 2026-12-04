@@ -593,6 +593,9 @@ async def test_extender_bienvenida_extiende_tambien_los_gastos_del_lote(
     )
     await db_session.flush()
     original_expiry = lot.expires_at
+    def as_utc(value: datetime) -> datetime:
+        return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
     assert await CreditsService.spend_fifo(
         db_session,
         referred_id,
@@ -607,12 +610,12 @@ async def test_extender_bienvenida_extiende_tambien_los_gastos_del_lote(
         )
     ).scalar_one()
     assert debit.amount == -50
-    assert debit.expires_at == original_expiry
+    assert as_utc(debit.expires_at) == as_utc(original_expiry)
 
     await ReferralService._extend_welcome(db_session, referral, datetime.now(UTC))
     await db_session.flush()
     await db_session.refresh(lot)
     await db_session.refresh(debit)
 
-    assert lot.expires_at is not None and lot.expires_at > original_expiry
-    assert debit.expires_at == lot.expires_at
+    assert lot.expires_at is not None and as_utc(lot.expires_at) > as_utc(original_expiry)
+    assert as_utc(debit.expires_at) == as_utc(lot.expires_at)
