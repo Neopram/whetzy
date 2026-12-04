@@ -53,3 +53,19 @@ python -m pytest tests/test_agent_os_governance.py -q
 \`\`\`
 
 The output plan is deterministic and includes a hash binding the manifest identity, proposed actions and policy result. \`execution_enabled\` is always \`false\`. A \`NEEDS_APPROVAL\` result is not authorization; an external trusted approval process and host enforcement are still required. Hard denials can never be overridden by an approval flag.
+
+
+## Generation 3 — Mission DAG orchestration planner
+
+Generation 3 adds a deterministic multi-agent mission planner in \`scripts/agent_os_orchestrator.py\`. A mission is a directed acyclic graph of bounded tasks. The planner validates task IDs and dependencies, role/package references, evidence requirements, stop conditions, write-scope approvals and aggregate budgets. It resolves the graph into stable parallel waves, computes the critical-path time estimate and binds the plan to a SHA-256 digest.
+
+The planner rejects unknown dependencies, duplicate identifiers, cycles, unknown specialists/packages, missing expected evidence, missing approval requirements for write-scoped tasks, invalid SHA pins and aggregate budget overruns. Parallel tasks are ordered lexicographically for reproducibility.
+
+The mission contract is defined in \`mission.schema.json\`; \`missions/example.json\` is a bounded reference mission. Run:
+
+\`\`\`bash
+python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/example.json
+python -m pytest tests/test_agent_os_orchestrator.py -q
+\`\`\`
+
+This generation compiles a plan only. It does not dispatch agents, execute prompts, schedule tools, create workers, modify files or bypass the Generation 2 policy decision. \`execution_enabled\` and \`dispatch_enabled\` remain false. A future executor must consume the plan through a separate trusted host, enforce Generation 2 decisions at each action boundary, and persist signed evidence outside the agent's control.
