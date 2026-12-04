@@ -417,6 +417,8 @@ async def test_placement_seeds_user_skill_state_on_finish(
     start = await _start_session(client, auth_headers, content_seed["track_id"])
     question = await db_session.get(Question, start["question"]["id"])
     assert question is not None
+    # The delivery snapshot freezes version 1; an edit after delivery must not
+    # rewrite the historical version used by this placement response.
     question.content_version = 7
     await db_session.flush()
 
@@ -435,7 +437,7 @@ async def test_placement_seeds_user_skill_state_on_finish(
         select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
     )
     assert recorded is not None
-    assert recorded.question_version == 7
+    assert recorded.question_version == 1
 
     state = await db_session.scalar(
         select(UserSkillState).where(
