@@ -36,7 +36,7 @@ def test_plus_user_meets_free():
 
 
 def test_plus_user_meets_plus():
-    assert user_meets_tier(_user("plus"), "plus") is True
+    assert user_meets_tier(_user("plus", is_premium=True), "plus") is True
 
 
 def test_plus_user_does_not_meet_pro():
@@ -44,7 +44,7 @@ def test_plus_user_does_not_meet_pro():
 
 
 def test_pro_user_meets_all():
-    u = _user("pro")
+    u = _user("pro", is_premium=True)
     assert user_meets_tier(u, "free") is True
     assert user_meets_tier(u, "plus") is True
     assert user_meets_tier(u, "pro") is True
@@ -67,12 +67,12 @@ def test_is_premium_no_tier_does_not_meet_pro():
 
 def test_no_expiry_set_keeps_tier():
     """subscription_expires_at=None means no expiry (grandfathered/admin accounts)."""
-    u = _user("pro", expires_at=None)
+    u = _user("pro", is_premium=True, expires_at=None)
     assert user_meets_tier(u, "pro") is True
 
 
 def test_future_expiry_keeps_tier():
-    u = _user("pro", expires_at=datetime.now(UTC) + timedelta(days=5))
+    u = _user("pro", is_premium=True, expires_at=datetime.now(UTC) + timedelta(days=5))
     assert user_meets_tier(u, "pro") is True
 
 
