@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 from starlette.requests import Request
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.admin_failure_audit import AdminFailureAuditMiddleware
 from app.models.admin import AdminActionFailure
@@ -50,7 +51,7 @@ async def test_owner_2fa_can_list_minimal_failure_evidence(
 
 @pytest.mark.asyncio
 async def test_failure_middleware_persists_only_route_template_and_correlation(
-    db_session,
+    db_session, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     scope = {
         "type": "http",
@@ -73,8 +74,17 @@ async def test_failure_middleware_persists_only_route_template_and_correlation(
     }
     request = Request(scope)
 
-    # _record opens the application's AsyncSessionLocal itself rather than
-    # reusing the failed business-request session.
+    # _record must open an independent session, but point it at this test's
+    # isolated database rather than the process-global in-memory engine.
+    from app.core import db as db_core
+
+    audit_sessions = async_sessionmaker(
+        bind=db_session.bind,
+        class_=AsyncSession,
+        expire_on_commit=False,
+        autoflush=False,
+    )
+    monkeypatch.setattr(db_core, "AsyncSessionLocal", audit_sessions)
     await AdminFailureAuditMiddleware._record(request, 500, "RuntimeError")
 
     row = await db_session.scalar(
