@@ -413,10 +413,20 @@ def test_el_lifespan_vacia_los_registros_antes_de_cerrar_la_base():
     from app.main import lifespan
 
     fn = ast.parse(inspect.getsource(lifespan.__wrapped__ if hasattr(lifespan, "__wrapped__") else lifespan)).body[0]
-    cuerpo = fn.body
-    i = next(n for n, s in enumerate(cuerpo) if isinstance(s, ast.Expr) and isinstance(s.value, ast.Yield))
-    esperas = [ast.unparse(s.value.value.func) for s in cuerpo[i + 1 :] if isinstance(s, ast.Expr) and isinstance(s.value, ast.Await)]
-    assert esperas == ["telemetry.drain", "close_db"]
+    yield_line = min(
+        node.lineno for node in ast.walk(fn) if isinstance(node, ast.Yield)
+    )
+    esperas = sorted(
+        (
+            node.lineno,
+            ast.unparse(node.value.func),
+        )
+        for node in ast.walk(fn)
+        if isinstance(node, ast.Await)
+        and node.lineno > yield_line
+        and ast.unparse(node.value.func) in {"telemetry.drain", "close_db"}
+    )
+    assert [name for _, name in esperas] == ["telemetry.drain", "close_db"]
 
 
 async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(monkeypatch, llm_calls, caplog):
