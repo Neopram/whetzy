@@ -65,11 +65,11 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     # Only the site-wide and checkout policies may call the API. Opaque-origin
     # sandbox/worker policies intentionally deny the API and must stay isolated.
     default_policy = re.search(
-        r"^  Content-Security-Policy: ([^\\n]+)$", cabeceras, re.MULTILINE
+        r"^  Content-Security-Policy: ([^\n]+)$", cabeceras, re.MULTILINE
     )
     assert default_policy, "public/_headers sin CSP global"
     checkout_block = re.search(
-        r"^/checkout\\s+(.*?)(?=^/|\\Z)", cabeceras, re.MULTILINE | re.DOTALL
+        r"^/checkout\s+(.*?)(?=^/|\Z)", cabeceras, re.MULTILINE | re.DOTALL
     )
     assert checkout_block, "public/_headers sin CSP específica de /checkout"
     checkout_policy = re.search(
@@ -86,13 +86,13 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
 
     for restricted_path in ("/js-sandbox-frame.html", "/sql-worker.js", "/pyodide-worker.js"):
         block = re.search(
-            rf"^{re.escape(restricted_path)}\\s+(.*?)(?=^/|\\Z)",
+            rf"^{re.escape(restricted_path)}\s+(.*?)(?=^/|\Z)",
             cabeceras,
             re.MULTILINE | re.DOTALL,
         )
         assert block, f"falta CSP de aislamiento para {restricted_path}"
         restricted_policy = re.search(
-            r"Content-Security-Policy: ([^\\n]+)", block.group(1)
+            r"Content-Security-Policy: ([^\n]+)", block.group(1)
         )
         assert restricted_policy, f"{restricted_path} sin CSP"
         restricted_connect = re.search(r"connect-src ([^;]+);", restricted_policy.group(1))
