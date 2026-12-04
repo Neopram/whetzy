@@ -1,22 +1,29 @@
 {
-  "schema_version": "1.0.0",
-  "prompt_id": "example.inspect-only",
+  "schema_version": "1.1.0",
+  "prompt_id": "waos.inspect-agent-os",
   "target_repo": "Neopram/whetzy",
-  "objective": "Inspect one bounded subsystem and report observed behavior, discrepancies and missing verification without changing repository files.",
+  "objective": "Inspect WAOS architecture, verify role and package integrity, and report gaps without modifying repository files.",
   "mode": "inspect",
-  "base_sha": "0000000000000000000000000000000000000000",
+  "base_sha": "3d01592309d994824d753a0d4d02d6927c490b7e",
   "allowed_branches": [
-    "REPLACE_WITH_APPROVED_FEATURE_BRANCH"
+    "work/waos-generation1-expansion-2026-12-04"
   ],
   "allowed_paths": [
-    "backend/app/REPLACE_WITH_SUBSYSTEM/**",
-    "backend/tests/REPLACE_WITH_SUBSYSTEM/**"
+    "docs/AGENT_OS/**",
+    "scripts/agent_os.py",
+    "tests/test_agent_os.py"
   ],
   "max_changed_files": 0,
   "max_changed_lines": 0,
   "roles": [
     "reverse-engineer",
-    "adversarial-auditor"
+    "adversarial-auditor",
+    "verification-engineer"
+  ],
+  "packages": [
+    "full-audit",
+    "reverse-engineering",
+    "adversarial-review"
   ],
   "tools": [
     "repo_read",
@@ -25,17 +32,20 @@
   ],
   "data_class": "INTERNAL",
   "budget": {
-    "max_iterations": 2,
-    "max_tokens": 12000,
-    "max_seconds": 900,
-    "max_tool_calls": 40
+    "max_iterations": 3,
+    "max_tokens": 24000,
+    "max_seconds": 1800,
+    "max_tool_calls": 80
   },
   "acceptance": [
     "Every material claim has a source path and exact evidence reference.",
-    "Observed facts are separated from inference and unknowns.",
+    "Facts, inferences, hypotheses and unknowns are separated.",
     "No repository file is modified."
   ],
-  "tests": [],
+  "tests": [
+    "python scripts/agent_os.py validate",
+    "python scripts/agent_os.py test"
+  ],
   "stop_conditions": [
     "Branch or HEAD differs from the pinned baseline.",
     "The requested target is outside the owner's authorized scope.",
@@ -44,13 +54,16 @@
   "approval": {
     "owner_required": false,
     "independent_review_required": true,
-    "reserved_actions": []
+    "reserved_actions": [
+      "merge",
+      "deploy",
+      "production_migration"
+    ]
   },
-  "rollback": "No changes are permitted; preserve any accidental edit for owner review rather than resetting it.",
+  "rollback": "No changes are permitted; preserve accidental edits for owner review rather than resetting.",
   "output_contract": [
-    "System map and evidence ledger",
-    "Discrepancy matrix",
-    "Unverified claims and blockers",
-    "Next safe action"
+    "Architecture and role/package map",
+    "Integrity and validation report",
+    "Findings and next safe action"
   ]
 }
