@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "prompt_id": "example.inspect-only",
+  "target_repo": "Neopram/whetzy",
+  "objective": "Inspect one bounded subsystem and report observed behavior, discrepancies and missing verification without changing repository files.",
+  "mode": "inspect",
+  "base_sha": "0000000000000000000000000000000000000000",
+  "allowed_branches": [
+    "REPLACE_WITH_APPROVED_FEATURE_BRANCH"
+  ],
+  "allowed_paths": [
+    "backend/app/REPLACE_WITH_SUBSYSTEM/**",
+    "backend/tests/REPLACE_WITH_SUBSYSTEM/**"
+  ],
+  "max_changed_files": 0,
+  "max_changed_lines": 0,
+  "roles": [
+    "reverse-engineer",
+    "adversarial-auditor"
+  ],
+  "tools": [
+    "repo_read",
+    "git_read",
+    "github_read"
+  ],
+  "data_class": "INTERNAL",
+  "budget": {
+    "max_iterations": 2,
+    "max_tokens": 12000,
+    "max_seconds": 900,
+    "max_tool_calls": 40
+  },
+  "acceptance": [
+    "Every material claim has a source path and exact evidence reference.",
+    "Observed facts are separated from inference and unknowns.",
+    "No repository file is modified."
+  ],
+  "tests": [],
+  "stop_conditions": [
+    "Branch or HEAD differs from the pinned baseline.",
+    "The requested target is outside the owner's authorized scope.",
+    "A secret or sensitive data exposure is encountered."
+  ],
+  "approval": {
+    "owner_required": false,
+    "independent_review_required": true,
+    "reserved_actions": []
+  },
+  "rollback": "No changes are permitted; preserve any accidental edit for owner review rather than resetting it.",
+  "output_contract": [
+    "System map and evidence ledger",
+    "Discrepancy matrix",
+    "Unverified claims and blockers",
+    "Next safe action"
+  ]
+}

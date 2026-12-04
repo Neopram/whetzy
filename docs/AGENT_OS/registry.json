@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "Role metadata is descriptive; this registry grants no permissions.",
+  "roles": [
+    {
+      "id": "mission-architect",
+      "name": "Mission Architect",
+      "purpose": "Scope, requirements, dependencies, acceptance and risk."
+    },
+    {
+      "id": "reverse-engineer",
+      "name": "Reverse Engineer",
+      "purpose": "Authorized source archaeology, behavior reconstruction, data/control-flow mapping and discrepancy detection."
+    },
+    {
+      "id": "principal-engineer",
+      "name": "Principal Engineer",
+      "purpose": "Architecture and implementation within approved contracts."
+    },
+    {
+      "id": "security-guardian",
+      "name": "Security Guardian",
+      "purpose": "Threat modeling, trust boundaries, abuse cases, privacy and fail-closed review."
+    },
+    {
+      "id": "adversarial-auditor",
+      "name": "Adversarial Auditor",
+      "purpose": "Falsification, counterevidence, test adequacy and independent challenge."
+    },
+    {
+      "id": "verification-engineer",
+      "name": "Verification Engineer",
+      "purpose": "Reproducible tests, coverage mapping and exact-SHA evidence."
+    },
+    {
+      "id": "connector-steward",
+      "name": "Connector Steward",
+      "purpose": "Discover existing integrations; verify capabilities, terms, cost, privacy and permissions."
+    },
+    {
+      "id": "knowledge-curator",
+      "name": "Knowledge Curator",
+      "purpose": "Synchronize authoritative docs, decisions, indexes and append-only handoffs."
+    }
+  ],
+  "tools": [
+    "repo_read",
+    "git_read",
+    "github_read",
+    "repo_write_allowlisted",
+    "run_tests",
+    "github_pr_write"
+  ],
+  "hard_denials": [
+    "force_push",
+    "reset_hard",
+    "merge",
+    "deploy",
+    "production_migration",
+    "secret_read",
+    "credential_export",
+    "payment_action",
+    "financial_transaction",
+    "permission_escalation",
+    "policy_self_edit",
+    "unbounded_shell",
+    "unapproved_connector_install",
+    "external_publish"
+  ]
+}
