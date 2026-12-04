@@ -333,6 +333,9 @@ async def test_late_old_stripe_subscription_delete_cannot_cancel_new_subscriptio
     )
 
     for event in (created, late_delete):
+        mock_stripe.Webhook.construct_event = MagicMock(
+            return_value=stripe.Event.construct_from(event, "sk_test_fake")
+        )
         payload = json.dumps(event).encode()
         response = await client.post(
             f"{BILLING}/webhook",
