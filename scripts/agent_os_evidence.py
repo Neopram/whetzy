@@ -48,6 +48,8 @@ def verify_bundle(bundle: dict[str, Any], *, root: Path | None = None) -> dict[s
         errors.append("invalid bundle_id")
     if bundle["target_repo"] != "Neopram/whetzy":
         errors.append("unsupported target repository")
+    if not isinstance(bundle["branch"], str) or not bundle["branch"].strip():
+        errors.append("branch is required")
     commit_sha = bundle["commit_sha"]
     if not isinstance(commit_sha, str) or not SHA40.fullmatch(commit_sha):
         errors.append("commit_sha must be an exact 40-character SHA")
@@ -149,7 +151,7 @@ def verify_bundle(bundle: dict[str, Any], *, root: Path | None = None) -> dict[s
         refs = claim.get("evidence_refs")
         if not isinstance(refs, list) or not refs:
             errors.append(f"claim {claim_id} has no supporting evidence")
-        elif any(ref not in evidence_ids for ref in refs):
+        elif any(not isinstance(ref, str) or ref not in evidence_ids for ref in refs):
             errors.append(f"claim {claim_id} references missing evidence")
 
     approvals = bundle["approvals"]
