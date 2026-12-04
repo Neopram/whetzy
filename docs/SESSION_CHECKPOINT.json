@@ -5,11 +5,11 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "P0 sandbox CSP root cause patched on the PR branch: the inline script hash had been calculated from bootstrap.trim(), while CSP validates the literal script block including surrounding newlines. The literal SHA-256 is yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U=. Updated Cloudflare _headers, Vite dev/preview CSP and the Playwright hash assertion. Static cross-file consistency verified; browser/CI execution still pending.",
-  "next_action": "Obtain a user-authorized push or workflow_dispatch for the latest branch HEAD and inspect the exact-SHA frontend/E2E results. Specifically verify the opaque-origin iframe now executes its bootstrap, constructs the Blob Worker, completes MessagePort handshake and terminates infinite loops. Then resume backend concurrency/lease/periodic/Paddle verification and remaining E2E remediation from fresh logs.",
-  "anchor_sha": "ca49b85c13cd57b37eeadec41d400bcb05bd321a",
+  "substep": "Batch 1 on branch HEAD 0954b78261ac642f18c40d18be03e43904c8bbc4: exact CI logs from run 47171700104 reviewed. Fixed RevenueCat provider-event ordering to normalize SQLite-naive timestamps as UTC before comparing with the UTC event timestamp; updated integration assertions to normalize SQLite-loaded DateTime(timezone=True) values. Changes are committed in billing.py and test_revenuecat_webhook.py. New CI run has not yet been observed; Cloudflare Pages preview was still building at checkpoint time.",
+  "next_action": "Fetch the CI run/checks for the newest checkpoint commit, confirm the exact checked-out merge SHA and read backend/E2E logs. Continue by fixing the high-frequency SQLite bulk UPDATE synchronize_session evaluator failures and the remaining backend regressions in isolated batches. Keep release blocked; do not merge/deploy or alter entitlements, auth policy, provider activation, licensing, or tenant isolation.",
+  "anchor_sha": "0954b78261ac642f18c40d18be03e43904c8bbc4",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -47,7 +47,10 @@
     "Audited the JavaScript sandbox bootstrap policy statically: SHA-256 of the inline script matches the pinned CSP hash in both frontend/public/_headers and frontend/vite.config.ts.",
     "Confirmed CSP hash bug: prior hash matched only bootstrap.trim(); exact inline script bytes (including leading/trailing newlines) hash to yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U= and did not match the deployed policy.",
     "Updated frontend/public/_headers and frontend/vite.config.ts to the exact raw inline bootstrap hash; updated frontend/e2e/sandbox.spec.ts to hash the untrimmed script block.",
-    "Re-fetched all three changed files and statically verified both CSP policies contain the exact hash and the Playwright assertion no longer trims the bootstrap."
+    "Re-fetched all three changed files and statically verified both CSP policies contain the exact hash and the Playwright assertion no longer trims the bootstrap.",
+    "Reviewed exact-branch commit 5f73455625a6097c7c3e2976fa2297c2780b38ca CI run 47171700104: frontend and Android PASS; backend and E2E FAIL; backend test suite had 62 failures and E2E had 7 failures with 248 passing.",
+    "Classified recurring SQLite naive/aware datetime errors. In RevenueCat webhook ordering, normalized persisted occurred_at to UTC before comparing against provider event timestamps.",
+    "Added explicit UTC normalization to RevenueCat integration assertions for SQLite DateTime(timezone=True) round-trips; committed code as e1410ba8b500f9c26083b735bf2532c6542a2639 and tests as 0954b78261ac642f18c40d18be03e43904c8bbc4."
   ],
   "pending_actions": [
     "Trigger CI through an owner-authorized push or workflow_dispatch; the GitHub integration commits have not generated Actions runs. Validate frontend and E2E on the exact latest SHA.",
