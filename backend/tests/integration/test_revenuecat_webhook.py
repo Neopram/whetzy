@@ -41,6 +41,11 @@ ENTITLEMENT_PLUS = "plus_entitlement"
 ENTITLEMENT_PRO = "pro_entitlement"
 
 
+def _as_utc(value: datetime) -> datetime:
+    """SQLite drops tzinfo on DateTime(timezone=True) reads; compare as UTC."""
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
 def _ip() -> str:
     n = next(_ip_counter)
     return f"198.51.100.{n % 255 or 255}"
@@ -203,7 +208,7 @@ async def test_voluntary_cancellation_does_not_revoke_paid_period(
     assert user.is_premium is True
     assert user.subscription_tier == "plus"
     assert user.subscription_expires_at is not None
-    assert user.subscription_expires_at > datetime.now(UTC)
+    assert _as_utc(user.subscription_expires_at) > datetime.now(UTC)
 
 
 async def test_customer_support_refund_revokes_the_refunded_period_immediately(
@@ -238,7 +243,7 @@ async def test_customer_support_refund_revokes_the_refunded_period_immediately(
     assert user.is_premium is False
     assert user.subscription_tier == "plus"  # retain tier history for a reversal
     assert user.subscription_expires_at is not None
-    assert user.subscription_expires_at <= datetime.now(UTC)
+    assert _as_utc(user.subscription_expires_at) <= datetime.now(UTC)
 
 
 async def test_refund_reversed_restores_a_valid_revenuecat_entitlement(
@@ -275,7 +280,7 @@ async def test_refund_reversed_restores_a_valid_revenuecat_entitlement(
     assert user.subscription_tier == "plus"
     assert user.is_premium is True
     assert user.subscription_expires_at is not None
-    assert user.subscription_expires_at > datetime.now(UTC)
+    assert _as_utc(user.subscription_expires_at) > datetime.now(UTC)
 
 
 async def test_expiration_revokes_access(client, user, db_session, monkeypatch):
