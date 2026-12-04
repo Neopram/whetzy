@@ -731,7 +731,7 @@ async def test_question_self_retrieval_source_is_available_to_the_tutor(
     data = response.json()
     assert data["grounded"] is True
     assert data["sources"] == [{"source": source, "kind": "question"}]
-    assert f"- {source} (question)" in captured["user"]
+    assert f"- FUENTE VERIFICABLE: {source} (question)" in captured["user"]
 
 
 async def test_blank_rag_source_does_not_claim_grounding(
