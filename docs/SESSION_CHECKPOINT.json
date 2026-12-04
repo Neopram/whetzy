@@ -5,9 +5,9 @@
   "branch": "feat/whetzy-clean-transform-2026-11-28",
   "status": "in_progress",
   "active_task": "P0-CONTINUITY / CI remediation",
-  "substep": "Batch 1 on branch HEAD 0954b78261ac642f18c40d18be03e43904c8bbc4: exact CI logs from run 47171700104 reviewed. Fixed RevenueCat provider-event ordering to normalize SQLite-naive timestamps as UTC before comparing with the UTC event timestamp; updated integration assertions to normalize SQLite-loaded DateTime(timezone=True) values. Changes are committed in billing.py and test_revenuecat_webhook.py. New CI run has not yet been observed; Cloudflare Pages preview was still building at checkpoint time.",
-  "next_action": "Fetch the CI run/checks for the newest checkpoint commit, confirm the exact checked-out merge SHA and read backend/E2E logs. Continue by fixing the high-frequency SQLite bulk UPDATE synchronize_session evaluator failures and the remaining backend regressions in isolated batches. Keep release blocked; do not merge/deploy or alter entitlements, auth policy, provider activation, licensing, or tenant isolation.",
-  "anchor_sha": "0954b78261ac642f18c40d18be03e43904c8bbc4",
+  "substep": "Batch 2: fixed the SQLAlchemy ORM bulk-update evaluator crash in password-reset and email-verification token claims. The atomic UPDATEs now use synchronize_session=False so SQLite's timezone-naive in-memory values are not Python-compared with UTC-aware bind values; the database still evaluates the expiry predicate and rowcount still gates the one-time claim. Prior batch also normalized RevenueCat provider-event ordering and SQLite integration assertions. No CI validation of these newest commits yet.",
+  "next_action": "Inspect the exact newest PR CI run and verify the auth token-claim tests, RevenueCat ordering tests, and all security tests. Then continue on independent clusters: TOTP fixture entropy (do not lower the 112-bit security floor), Stripe disabled-rail expectation reconciliation, placement/quiz contract regressions, and the 7 E2E failures. Re-run lint and mypy after targeted fixes. Release remains blocked; no merge/deploy or production changes.",
+  "anchor_sha": "f4d491c3d6532f473c1b3fca5a78e58f117ca45a",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-04",
   "completed_steps": [
@@ -50,7 +50,8 @@
     "Re-fetched all three changed files and statically verified both CSP policies contain the exact hash and the Playwright assertion no longer trims the bootstrap.",
     "Reviewed exact-branch commit 5f73455625a6097c7c3e2976fa2297c2780b38ca CI run 47171700104: frontend and Android PASS; backend and E2E FAIL; backend test suite had 62 failures and E2E had 7 failures with 248 passing.",
     "Classified recurring SQLite naive/aware datetime errors. In RevenueCat webhook ordering, normalized persisted occurred_at to UTC before comparing against provider event timestamps.",
-    "Added explicit UTC normalization to RevenueCat integration assertions for SQLite DateTime(timezone=True) round-trips; committed code as e1410ba8b500f9c26083b735bf2532c6542a2639 and tests as 0954b78261ac642f18c40d18be03e43904c8bbc4."
+    "Added explicit UTC normalization to RevenueCat integration assertions for SQLite DateTime(timezone=True) round-trips; committed code as e1410ba8b500f9c26083b735bf2532c6542a2639 and tests as 0954b78261ac642f18c40d18be03e43904c8bbc4.",
+    "Fixed SQLite ORM bulk-update synchronization failures in /auth/reset-password and /auth/verify-email by setting synchronize_session=False on conditional one-time token claims. The database-side expiry predicate remains authoritative and rowcount continues to enforce single-use semantics."
   ],
   "pending_actions": [
     "Trigger CI through an owner-authorized push or workflow_dispatch; the GitHub integration commits have not generated Actions runs. Validate frontend and E2E on the exact latest SHA.",
