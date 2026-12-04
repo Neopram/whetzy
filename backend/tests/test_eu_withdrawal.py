@@ -11,25 +11,27 @@ async def test_checkout_requires_auth(client: AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
-async def test_checkout_accepts_eu_waiver_field(client: AsyncClient, auth_headers: dict[str, str]) -> None:
+async def test_legacy_stripe_checkout_is_disabled_even_with_waiver(client: AsyncClient, auth_headers: dict[str, str]) -> None:
     r = await client.post(
         "/api/v1/billing/checkout",
         json={"price_id": "price_test", "eu_withdrawal_waiver": True},
         headers=auth_headers,
     )
-    # Stripe is not configured in test env, so we expect 503 (not a validation error)
-    assert r.status_code in (200, 503)
+    # H.29 selects Paddle for web billing; the legacy Stripe checkout stays disabled.
+    assert r.status_code == 410
+    assert r.json()["detail"] == "stripe_legacy_billing_disabled"
 
 
 @pytest.mark.asyncio
-async def test_checkout_without_waiver(client: AsyncClient, auth_headers: dict[str, str]) -> None:
+async def test_legacy_stripe_checkout_is_disabled_without_waiver(client: AsyncClient, auth_headers: dict[str, str]) -> None:
     r = await client.post(
         "/api/v1/billing/checkout",
         json={"price_id": "price_test"},
         headers=auth_headers,
     )
-    # Should work without waiver (defaults to false) — 503 from Stripe being unconfigured
-    assert r.status_code in (200, 503)
+    # The route is retired regardless of waiver input; no Stripe checkout may start.
+    assert r.status_code == 410
+    assert r.json()["detail"] == "stripe_legacy_billing_disabled"
 
 
 @pytest.mark.asyncio
