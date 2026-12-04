@@ -416,11 +416,12 @@ async def test_deleted_referred_account_is_rejected_not_paid(db_session: AsyncSe
 
 def test_same_plan_extends_and_a_higher_one_replaces_without_shortening():
     u = _user()
-    grant_plan_time(u, "plus", 30, NOW)
-    grant_plan_time(u, "plus", 30, NOW)
-    assert (u.granted_tier, u.granted_tier_expires_at) == ("plus", NOW + timedelta(days=60))
-    grant_plan_time(u, "pro", 10, NOW)
-    assert (u.granted_tier, u.granted_tier_expires_at) == ("pro", NOW + timedelta(days=60))
+    now = datetime.now(UTC) + timedelta(days=365)
+    grant_plan_time(u, "plus", 30, now)
+    grant_plan_time(u, "plus", 30, now)
+    assert (u.granted_tier, u.granted_tier_expires_at) == ("plus", now + timedelta(days=60))
+    grant_plan_time(u, "pro", 10, now)
+    assert (u.granted_tier, u.granted_tier_expires_at) == ("pro", now + timedelta(days=60))
 
 
 def test_grant_and_paid_plan_take_the_higher_and_survive_each_other():
