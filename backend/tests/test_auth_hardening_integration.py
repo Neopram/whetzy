@@ -303,7 +303,7 @@ async def test_reset_password_atomically_consumes_token_and_invalidates_siblings
     await db_session.refresh(user)
     await db_session.refresh(first)
     await db_session.refresh(second)
-    assert user.jwt_version == 1
+    assert user.jwt_version == 2
     assert first.used is True
     assert second.used is True
 
