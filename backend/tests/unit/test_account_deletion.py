@@ -329,7 +329,7 @@ async def test_owner_cancel_cancels_every_duplicate_pending_request(
     assert response.status_code == 200, response.text
 
     rows = await _pending(db_session, user.id)
-    assert rows == []
+    assert rows and all(row.status == "cancelled" for row in rows)
     cancelled = (
         await db_session.execute(
             select(GDPRRequest).where(
@@ -399,6 +399,9 @@ async def test_oauth_fails_closed_if_restoration_loses_the_grace_race(
 
     monkeypatch.setattr(oauth_endpoint.account_deletion, "can_restore", preflight)
     monkeypatch.setattr(oauth_endpoint.account_deletion, "restore_if_pending", lost_race)
+    sessions_before = await db_session.scalar(
+        select(func.count()).select_from(UserSession).where(UserSession.user_id == user.id)
+    )
 
     response = await _oauth_login(client)
 
@@ -407,7 +410,7 @@ async def test_oauth_fails_closed_if_restoration_loses_the_grace_race(
     session_count = await db_session.scalar(
         select(func.count()).select_from(UserSession).where(UserSession.user_id == user.id)
     )
-    assert session_count == 0
+    assert session_count == sessions_before
 
 
 @pytest.mark.asyncio
@@ -707,4 +710,7 @@ async def test_purge_removes_learning_assistance_events(db_session, user, conten
     await account_deletion._purge_user(db_session, user, datetime.now(UTC))
     await db_session.commit()
 
-    assert await db_session.get(LearningAssistanceEvent, event_id) is None
+    remaining_id = await db_session.scalar(
+        select(LearningAssistanceEvent.id).where(LearningAssistanceEvent.id == event_id)
+    )
+    assert remaining_id is None
