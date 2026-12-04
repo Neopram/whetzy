@@ -49,7 +49,7 @@ def normalize_repo_path(value: str) -> str:
     if "\\" in value or value.startswith(("/", "~")) or re.match(r"^[A-Za-z]:", value):
         raise ValueError("path must use a relative POSIX repository path")
     path = PurePosixPath(value)
-    if any(part in {"", ".", ".."} for part in path.parts):
+    if any(part in {"", ".", ".."} for part in value.split("/")) or str(path) in {"", ".", ".."}:
         raise ValueError("path traversal or ambiguous path component")
     return str(path)
 
@@ -98,6 +98,8 @@ def evaluate_policy(
         if required_tool and required_tool not in tools:
             findings.append({"code": "TOOL_NOT_GRANTED", "severity": "deny", "detail": required_tool})
         if kind == "write_file":
+            approval_required = True
+            independent_required = True
             try:
                 path = normalize_repo_path(action.get("path"))
             except ValueError as exc:
@@ -111,6 +113,9 @@ def evaluate_policy(
                 findings.append({"code": "INVALID_DIFF_SIZE", "severity": "deny", "detail": str(index)})
             else:
                 total_lines += lines
+        if kind == "github_pr_write":
+            approval_required = True
+            independent_required = True
         if kind in {"external_call", "connector_install"}:
             findings.append({"code": "EXTERNAL_ACTION_NOT_SUPPORTED", "severity": "deny", "detail": kind})
 
