@@ -164,7 +164,8 @@ class TestCifras:
         figuras.aplicar(arbol, SNAP, escribir=True)
         cat = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
         for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** |",
-                         "las 924 skills tienen lección", "924/924 skills con lección", "14.141 Q · 15,3 por skill",
+                         "| Lecciones | **924 archivos JSON**", "existen 924 archivos JSON de lección",
+                         "14.141 Q (snapshot de #476; recuento local pendiente)",
                          "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):
             assert esperado in cat, esperado
         assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
