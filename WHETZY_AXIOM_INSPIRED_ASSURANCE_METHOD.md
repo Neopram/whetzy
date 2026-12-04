@@ -1,4 +1,4 @@
-> **Estado: PROPUESTA DOCUMENTAL / REFERENCIA. No adoptada ni activada.**
+> **Estado: PLAN DOCUMENTAL AUTORIZADO PARA PREPARAR LA AUDITORÍA FINAL FUTURA; PENDIENTE DE REVISIÓN Y FUSIÓN.** La metodología queda incorporada como criterio de planificación de esa auditoría, pero su ejecución sigue diferida hasta superar la puerta de entrada de la sección 16. No se ha iniciado una auditoría AXIOM completa ni se certifica el estado actual del producto.
 >
 > Este documento conserva y adapta el método de auditoría AXIOM de WI como referencia para una eventual auditoría de Whetzy. Su creación no autoriza a iniciar esa auditoría, ejecutar pruebas, cambiar el ledger, modificar el scorecard, tocar producción, crear herramientas, alterar arquitectura, abrir servicios externos, fusionar ni desplegar. Cualquier aplicación operativa requiere una orden y un alcance aprobados por el dueño.
 >
@@ -618,3 +618,209 @@ Este documento cumple su propósito de referencia cuando permite que otra sesió
 | Fecha | Versión | Cambio |
 |---|---|---|
 | 2026-12-04 | v1.0 | Transferencia metodológica de AXIOM a Whetzy; 30 líneas propuestas; compatibilidad con el assurance framework, ledger y protocolo de verificación existentes. |
+
+
+---
+
+## 16. Puerta de entrada: cuándo puede comenzar la auditoría final
+
+La auditoría final AXIOM-Whetzy se realizará **cuando el código del alcance aprobado haya alcanzado el 100 % de implementación**, pero ese 100 % debe ser demostrable y no una declaración narrativa.
+
+### 16.1 Qué significa «100 % de código completo»
+
+El denominador no será el número de archivos, líneas de código, commits, tickets cerrados ni dimensiones históricas. Se construirá y aprobará un **Scope & Acceptance Manifest** con una fila única por capacidad/requisito obligatorio.
+
+Cada fila debe incluir, como mínimo:
+
+- ID estable de capacidad y requisito de origen.
+- Fuente normativa vigente y decisión aplicable.
+- Criterios obligatorios de implementación (I), verificación (V) y operación (O).
+- Módulos, símbolos, rutas, pantallas, servicios, esquemas y datos afectados, cuando correspondan.
+- Tests previstos y tipo de evidencia necesario.
+- Dependencias, propietario y prioridad.
+- Estado, evidencia exacta y motivo de cualquier exclusión o aplazamiento.
+
+El registro de alcance se reconciliará contra docs/AUTONOMOUS_STATE.md, docs/CATALOGO_MAESTRO.md, docs/DECISIONS.md, los documentos vivos indexados, los contratos API/UI, migraciones y código real. Se comprobará que no existan requisitos huérfanos, IDs duplicados, criterios sin propietario ni capacidades importantes escondidas en ramas o PR pendientes.
+
+**Gate I — IMPLEMENTATION COMPLETE** solo se alcanza cuando:
+
+1. Todos los criterios de implementación obligatorios del alcance aprobado están satisfechos (n/n), con evidencia primaria anclada a la versión candidata.
+2. No quedan criterios I en UNKNOWN, PARTIAL, MISSING, UNWIRED o BLOCKED dentro del alcance que se declara completo.
+3. Cada requisito está trazado a su implementación real; no basta con que exista un archivo, clase, endpoint, pantalla o descripción.
+4. Los contratos entre productores y consumidores están identificados, y las integraciones requeridas están conectadas en el candidato.
+5. Cada cambio esperado está incorporado al candidato congelable; las ramas y PR que contienen trabajo requerido se han reconciliado y no se presumen integrados por existir.
+6. Las exclusiones y aplazamientos están identificados, justificados y aprobados por el dueño; no se reducen silenciosamente para mejorar el denominador.
+7. El dueño acepta formalmente el manifiesto de alcance y el resultado n/n de implementación.
+
+NOT_APPLICABLE_YET puede quedar fuera del denominador de la versión auditada solo si tiene justificación, propietario y disparador de revisión. OUT_OF_SCOPE exige decisión expresa del dueño. Un elemento BLOCKED no cuenta como completado. Los riesgos aceptados se muestran como excepciones, nunca como PASS.
+
+**Importante:** el número histórico de 129 dimensiones evaluables y los IDs 121–160 no constituyen automáticamente el alcance definitivo. Antes de fijar el denominador se debe reconciliar su vigencia con el catálogo, el ledger, las decisiones y las capacidades reales del producto en ese momento.
+
+### 16.2 Qué no significa ese 100 %
+
+El 100 % de implementación acredita únicamente que el código del alcance aprobado está implementado. **No acredita** que:
+
+- todos los tests pasen;
+- no existan vulnerabilidades;
+- los flujos funcionen en producción;
+- los pagos sean seguros bajo concurrencia;
+- las migraciones y restauraciones estén probadas;
+- el rendimiento soporte la carga prevista;
+- los proveedores externos estén correctamente configurados;
+- la experiencia sea accesible en todos los dispositivos;
+- el producto esté listo para lanzamiento.
+
+Esas afirmaciones pertenecen a V, O y resiliencia, y se tienen que demostrar por separado. No se producirá una media que mezcle implementación, verificación y operación.
+
+### 16.3 Precondiciones de congelación
+
+Antes de iniciar la auditoría final:
+
+1. Fijar una rama/candidato y un SHA exacto. Registrar repositorio, fecha, entorno, versión y estado del árbol.
+2. Reconciliar todos los PR y ramas que aporten código previsto. Ningún cambio obligatorio puede quedar únicamente en una rama olvidada.
+3. Exigir árbol limpio, dependencias fijadas y herramientas/versions reproducibles.
+4. Congelar el alcance funcional durante la auditoría. Los cambios necesarios para corregir hallazgos se hacen en otra rama/commit y fuerzan la repetición de las pruebas afectadas.
+5. Confirmar que no hay sesiones concurrentes escribiendo en la misma copia.
+6. Verificar de nuevo branch protection, required checks, CI, hooks y procedimiento de merge; no asumir que la configuración histórica sigue vigente.
+7. Obtener autorización explícita para cada comprobación que requiera staging, producción, cuentas externas, gasto, datos personales o credenciales.
+8. Designar al responsable de implementación y al revisor adversarial. El autor del código o del cierre no puede ser el único validador.
+
+La puerta de entrada requiere un informe de readiness firmado por el dueño. Si cualquiera de estas precondiciones falla, el estado será NOT_READY o BLOCKED; no se inicia una certificación final por calendario o entusiasmo.
+
+## 17. Programa de auditoría final después del Gate I
+
+Superado el Gate I, la auditoría comprobará la realidad del candidato sin asumir que la declaración de completitud es correcta.
+
+| Etapa | Trabajo | Resultado exigido |
+|---|---|---|
+| F0 — Mandato y baseline | Alcance, permisos, SHA, ramas, PR, entorno, criterios de exclusión y riesgos aceptados | Carta de auditoría y baseline reproducible |
+| F1 — Autoridad documental | Reconciliar documentos vivos, ADR, ledger, catálogo, handoffs, scorecard y documentación histórica | Authority & Supersession Ledger actualizado |
+| F2 — Inventario forense | Archivos, hashes, símbolos, tests, configuración, migraciones, assets y artefactos | Baseline Manifest completo |
+| F3 — Arquitectura y dependencias | Imports, composition roots, dependencias dinámicas, ciclos, servicios y lifecycle | Architecture & Dependency Atlas |
+| F4 — Recorridos verticales | Requisito → UI → API → autorización → servicio → datos/eventos → respuesta → test | Matriz UI/API y End-to-End Execution Graph |
+| F5 — Datos y transacciones | Modelos, FK, migraciones, atomicidad, carreras, idempotencia, ledger y retención | Data/Persistence & Transaction Assurance |
+| F6 — Seguridad y privacidad | Identidad, sesiones, autorización por objeto, secretos, exposición, privacidad, licencias y threat model | Security & Trust-Boundary Register |
+| F7 — Producto y contenido | Práctica, aprendizaje adaptativo, tutor, RAG, evaluaciones, certificaciones, contenido y evidencia académica | Product Correctness & Content Assurance |
+| F8 — Integraciones y economía | Paddle/otros procesadores aplicables, webhooks, créditos, cuotas, correo, push, LLM y dependencias externas | External Integration & Financial Assurance |
+| F9 — Verificación exact-SHA | Unit, integration, contract, security, content, frontend, visual, E2E, mobile y build, según aplique | Test/CI/Build Evidence Matrix |
+| F10 — Operación y resiliencia | Staging/producción autorizados, readiness, observabilidad, backup/restore, migración, rollback y degradación | Operational & Recovery Assurance |
+| F11 — Revisión adversarial | Revisor independiente intenta refutar cierres, resultados, permisos, denominadores y supuestos | Independent Adversarial Review |
+| F12 — Cierre y certificación | Hallazgos, excepciones, límites, riesgos y evidencias finales | Informe de certificación por alcance y handoff |
+
+La auditoría final debe aplicar las 30 líneas AXW-01–AXW-30 de la sección 3, asignando a cada una un resultado explícito: PASS, FAIL, PARTIAL, BLOCKED, NOT_RUN, NOT_APPLICABLE_YET o OUT_OF_SCOPE. Los resultados no aplicables y excluidos necesitan justificación y no se presentan como aprobados.
+
+### 17.1 Flujos verticales mínimos a seleccionar
+
+La selección exacta se obtiene del alcance vigente; como mínimo se revisan los recorridos que existan y sean aplicables:
+
+- Registro, verificación de cuenta, login, refresh, logout, revocación y recuperación.
+- Onboarding, selección de track, prerrequisitos, lección, práctica y progreso.
+- Ejecución de código en sandbox (Python, SQL y JavaScript, según el producto).
+- Tutor IA: contexto, recuperación/RAG, grounding, fallback, límites, privacidad y coste.
+- Exámenes, simulacros, certificaciones, intentos, puntuación y revocación.
+- Suscripciones, entitlements, checkout, webhooks, reembolsos, créditos y economía.
+- Administración, moderación, auditoría de acciones y controles por rol.
+- Exportación, eliminación, retención y derechos de privacidad.
+- PWA, accesibilidad, internacionalización y builds móviles, cuando estén en el alcance.
+- Despliegue, migraciones, health/readiness, monitorización, backup y recuperación.
+
+No se ejecuta un flujo con compras reales, usuarios reales o efectos externos solo para completar una tabla. Se usarán fixtures, proveedores simulados, sandbox y staging autorizado; cualquier excepción requerirá aprobación independiente.
+
+## 18. Niveles de resultado: implementación, verificación, operación y resiliencia
+
+El informe final emitirá estados separados. No habrá una única nota que oculte una capa débil.
+
+| Nivel | Condición mínima | Qué permite afirmar |
+|---|---|---|
+| I_COMPLETE | Gate I aprobado: criterios de implementación obligatorios n/n, trazados al candidato | El código del alcance aprobado está implementado |
+| V_VERIFIED | Criterios de verificación obligatorios aprobados con ejecuciones reproducibles sobre el SHA auditado | El comportamiento cubierto ha superado las pruebas declaradas |
+| O_OPERATIONAL | Criterios operativos observados en el entorno requerido, con fecha, versión y permisos registrados | Las capacidades observadas funcionan en ese entorno |
+| RESILIENCE_VERIFIED | Recuperación, rollback, backup/restore, degradación y concurrencia pertinentes probados | Los escenarios de resiliencia cubiertos han sido demostrados |
+| SCOPE_CERTIFIED | Revisión adversarial independiente, trazabilidad completa y tratamiento explícito de todos los hallazgos y excepciones | El alcance y la versión indicados han sido evaluados y certificados internamente bajo este método |
+
+Reglas para el veredicto:
+
+- PASS: todos los criterios obligatorios aplicables de la capa evaluada tienen evidencia vigente y pasan.
+- PASS_WITH_EXCEPTIONS: solo si el dueño acepta por escrito las excepciones; el informe identifica impacto, alcance, fecha y responsable. No se etiqueta como 100 % sin reservas.
+- FAIL: al menos un criterio obligatorio ha fallado.
+- BLOCKED: falta autorización, entorno, credencial, dato o dependencia necesaria.
+- NOT_RUN: no se ejecutó el procedimiento.
+- NOT_APPLICABLE_YET / OUT_OF_SCOPE: se conserva el motivo y el disparador/decisión del dueño.
+
+**No se declarará “Whetzy 100 %” sin calificadores.** La afirmación permitida, si la evidencia lo respalda, tendrá forma delimitada: “Whetzy, versión X, commit SHA Y, alcance Z, I_COMPLETE / V_VERIFIED / O_OPERATIONAL / RESILIENCE_VERIFIED, con las excepciones enumeradas”. La certificación interna no sustituye una auditoría externa ni una certificación legal.
+
+### 18.1 Criterios de cierre críticos
+
+Como mínimo:
+
+- Cero P0 abiertos sin mitigación demostrada.
+- Cero P1 abiertos sin resolución o excepción formal aprobada y visible.
+- Ningún test obligatorio en NOT_RUN presentado como aprobado.
+- Ningún requisito obligatorio sin dueño, criterio, implementación y evidencia.
+- Ninguna ruta sensible sin clasificación y decisión de autorización.
+- Ninguna operación financiera, personal o externa validada únicamente mediante mocks cuando el criterio requiere sandbox u operación real.
+- Ningún backup declarado válido sin restauración y comprobación de integridad apropiadas al alcance.
+- Todos los riesgos residuales y exclusiones comunicados al dueño.
+
+Una excepción aceptada no convierte un defecto en PASS. Si existe una excepción crítica, el resultado será condicionado y la limitación encabezará el informe.
+
+## 19. Plantilla del informe de auditoría final
+
+El informe final se generará a partir del manifiesto y del ledger de evidencias; no se redactará desde memoria ni desde una conversación.
+
+1. **Identidad:** audit ID, repositorio, rama, SHA, versión, fecha, auditores y entorno.
+2. **Mandato:** objetivo, alcance incluido, exclusiones, entornos autorizados y criterios de aceptación.
+3. **Gate I:** manifiesto de alcance, denominador aprobado, resultado n/n y autorización del dueño.
+4. **Resumen ejecutivo:** veredicto por capa I/V/O/resiliencia; sin media global.
+5. **Mapa de autoridad:** documentos vigentes, históricos, contradicciones y supersession.
+6. **Baseline forense:** inventario y hashes de archivos, símbolos, rutas, tests, configuración y migraciones.
+7. **Arquitectura y contratos:** dependencias, composición, recorridos verticales, APIs/UI y lifecycle.
+8. **Datos y seguridad:** persistencia, transacciones, privacidad, identidades, permisos, amenazas y licencias.
+9. **Pruebas:** comando exacto, SHA, ambiente, toolchain, run ID, duración, resultado y logs/artefactos.
+10. **Hallazgos:** ID, severidad, evidencia, reproducción, impacto, corrección, regresión y retest.
+11. **Operación y resiliencia:** despliegue, observabilidad, restore, rollback, degradación y límites de la observación.
+12. **Excepciones:** bloqueos, N/A, OOS, riesgos aceptados, propietario y fecha de revisión.
+13. **Revisión independiente:** intentos de refutación, falsos cierres reabiertos y desacuerdos.
+14. **Veredicto:** niveles alcanzados, niveles no alcanzados y afirmación exacta autorizada.
+15. **Handoff:** pendientes, dependencias, cambios que invalidan evidencias y siguiente revisión.
+
+Cada PASS debe enlazar a la evidencia primaria. El resumen no sustituye los registros detallados.
+
+## 20. Vigencia, reauditoría e invalidación
+
+La certificación aplica solo al SHA, versión, alcance y entorno indicados. Se requiere una revisión de impacto y la repetición de pruebas afectadas cuando cambien:
+
+- código, imports, contratos, rutas, UI o dependencias;
+- autorización, identidad, sesiones, secretos o fronteras de datos;
+- modelos, tablas, constraints, eventos, migraciones o retención;
+- configuración, feature flags, variables o proveedores;
+- workflows, toolchain, build, empaquetado o infraestructura;
+- criterios de aceptación, ADR o alcance aprobado.
+
+Un cambio no invalida automáticamente todas las pruebas; la invalidación se determina por dependencia de evidencia documentada. Los cambios de alto riesgo (seguridad, autenticación, pagos, datos, migraciones o privacidad) requieren reauditoría adversarial de sus recorridos afectados antes del siguiente release.
+
+La evidencia operativa tiene además una caducidad definida por criterio y entorno. Un despliegue nuevo, cambio de proveedor o cambio de configuración puede hacer que una observación anterior deje de representar el sistema actual.
+
+## 21. Estado de esta mejora documental y límites de ejecución
+
+Por instrucción del dueño, este método se amplía para dejar preparada la auditoría final condicionada al cierre de implementación. Esta modificación:
+
+- formaliza el Gate I y la definición verificable de “100 % de código completo”;
+- evita confundir finalización de código con verificación, operación o resiliencia;
+- especifica el programa de auditoría, sus entregables y sus niveles de certificación;
+- conserva las 30 líneas AXW y el modelo I/V/O existente;
+- no cambia el código funcional ni introduce herramientas, tablas, endpoints, migraciones o dashboards;
+- no ejecuta ahora las pruebas de la auditoría final;
+- no consulta ni modifica recursos de producción;
+- no fusiona esta propuesta en master ni autoriza despliegues.
+
+La PR que contiene esta documentación debe permanecer en Draft hasta la revisión correspondiente. La ejecución de la auditoría final será un trabajo separado, posterior al Gate I, con baseline y autorización propios.
+
+---
+
+## 22. Historial
+
+| Fecha | Versión | Cambio |
+|---|---|---|
+| 2026-12-04 | v1.0 | Transferencia metodológica de AXIOM a Whetzy; 30 líneas propuestas; compatibilidad con el assurance framework, ledger y protocolo de verificación existentes. |
+| 2026-12-04 | v1.1 | Añade Gate I para 100 % demostrable de implementación, programa de auditoría final, niveles I/V/O/resiliencia, plantilla de certificación e invalidación de evidencias. |
