@@ -106,10 +106,12 @@ def verify_bundle(bundle: dict[str, Any], *, root: Path | None = None) -> dict[s
             errors.append(f"evidence {evidence_id} is not bound to the exact commit SHA")
         kind = item.get("kind")
         locator = item.get("locator")
-        if kind == "ci_run" and str(locator) not in ci_ids:
-            errors.append(f"evidence {evidence_id} references an unknown CI run")
-        elif kind == "test_result" and str(locator) not in test_ids:
-            errors.append(f"evidence {evidence_id} references an unknown test result")
+        if kind == "ci_run":
+            if str(locator) not in ci_ids:
+                errors.append(f"evidence {evidence_id} references an unknown CI run")
+        elif kind == "test_result":
+            if str(locator) not in test_ids:
+                errors.append(f"evidence {evidence_id} references an unknown test result")
         elif kind == "independent_review":
             approvals = bundle.get("approvals", {})
             if not isinstance(approvals, dict) or locator != approvals.get("review_id"):
