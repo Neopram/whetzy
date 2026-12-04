@@ -58,6 +58,11 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
 
+      - name: Agent Operating System manifest and prompt compiler
+        working-directory: .
+        run: |
+          python scripts/agent_os.py validate
+          python scripts/agent_os.py test
       - name: Session checkpoint continuity regressions
         working-directory: .
         run: |
