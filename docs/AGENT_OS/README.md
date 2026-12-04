@@ -69,3 +69,19 @@ python -m pytest tests/test_agent_os_orchestrator.py -q
 \`\`\`
 
 This generation compiles a plan only. It does not dispatch agents, execute prompts, schedule tools, create workers, modify files or bypass the Generation 2 policy decision. \`execution_enabled\` and \`dispatch_enabled\` remain false. A future executor must consume the plan through a separate trusted host, enforce Generation 2 decisions at each action boundary, and persist signed evidence outside the agent's control.
+
+
+## Generation 4 — Evidence assurance and release-readiness gate
+
+Generation 4 adds \`scripts/agent_os_evidence.py\`, an exact-SHA evidence bundle validator. It checks that CI runs and test results refer to the same commit under review, every material claim cites existing evidence records, independent review and owner approval refer to that exact SHA, and no open findings remain.
+
+Evidence can include CI runs, test results, independent reviews and repository files. When invoked with \`--root\`, repository-file evidence is checked against actual local bytes using SHA-256, with path traversal and symlink escape protection. The validator rejects missing or mismatched evidence and produces a deterministic, hashed \`READY\` or \`BLOCKED\` report.
+
+The bundle contract is \`evidence.schema.json\`; \`evidence/example.json\` is a synthetic schema example, not a claim that those placeholder run IDs represent a real CI execution. Run:
+
+\`\`\`bash
+python scripts/agent_os_evidence.py --bundle docs/AGENT_OS/evidence/example.json
+python -m pytest tests/test_agent_os_evidence.py -q
+\`\`\`
+
+This gate is a validator, not a CI provider, identity provider, digital signature system or immutable evidence store. It cannot independently authenticate self-reported remote CI metadata or approvals. Those must be supplied by trusted integrations and protected host-side credentials. A READY result does not deploy, merge or publish anything.
