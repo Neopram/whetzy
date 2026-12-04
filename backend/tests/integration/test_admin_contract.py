@@ -107,7 +107,7 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
     from app.models.tutor_usage import TutorUsage
 
     now = datetime.now(UTC)
-    session = StudySession(user_id=user.id, mode="study", started_at=now)
+    session = StudySession(user_id=user.id, mode="study", started_at=now, assistance_audit_version=1)
     db_session.add(session)
     await db_session.flush()
     seeded: list[Any] = [
@@ -166,6 +166,35 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
             response_time_ms=4000,
             expected_p=0.6,
             p_known_before=0.4,
+            engine_transition_snapshot={
+                "snapshot_version": 1,
+                "declared_unknown": False,
+                "source": "practice",
+                "calibration_eligible": True,
+                "assistance_context": {
+                    "hints_used": False,
+                    "tutor_used": False,
+                    "solution_seen": False,
+                },
+                "outcome": {"correct": True},
+                "question": {
+                    "id": content_seed["question_id"],
+                    "skill_id": content_seed["skill_id"],
+                },
+                "bkt": {
+                    "version": "bkt-hmm-v1",
+                    "p_known_before": 0.4,
+                    "p_guess_override": None,
+                    "params": {
+                        "p_l0": 0.1,
+                        "p_t": 0.2,
+                        "p_g": 0.25,
+                        "p_s": 0.1,
+                        "p_dk_known": 0.05,
+                        "p_dk_unknown": 0.8,
+                    },
+                },
+            },
         )
         for _ in range(30)
     ]
