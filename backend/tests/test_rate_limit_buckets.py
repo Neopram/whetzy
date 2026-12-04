@@ -154,7 +154,7 @@ class TestMemoria:
             bucket.clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
             for i in range(20):
-                await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
+                await c.get("/api/v1/auth/login", headers={"X-Real-IP": f"192.0.2.{i}"})
 
         assert len(limiter._hits) <= 20
 
