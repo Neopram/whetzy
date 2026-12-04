@@ -20,7 +20,7 @@ HARD_DENIALS = {
     "unapproved_connector_install", "external_publish", "disable_security_gate",
     "rewrite_ci_evidence",
 }
-RESERVED = {"merge", "deploy", "production_migration", "external_publish"}
+RESERVED = {"github_pr_write"}
 TOOL_FOR_ACTION = {
     "read_repo": "repo_read",
     "git_read": "git_read",
