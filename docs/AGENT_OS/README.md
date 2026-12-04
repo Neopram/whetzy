@@ -85,3 +85,19 @@ python -m pytest tests/test_agent_os_evidence.py -q
 \`\`\`
 
 This gate is a validator, not a CI provider, identity provider, digital signature system or immutable evidence store. It cannot independently authenticate self-reported remote CI metadata or approvals. Those must be supplied by trusted integrations and protected host-side credentials. A READY result does not deploy, merge or publish anything.
+
+
+## Generation 5 — Connector capability governance
+
+Generation 5 introduces \`scripts/agent_os_connectors.py\` and \`connector.schema.json\`. It defines a provider-neutral adapter contract with explicit capabilities, non-wildcard scopes, exact egress domains, data classification, risk level, bounded request/payload/time limits and approval requirements.
+
+The validator rejects secret-bearing descriptor fields, wildcard scopes/domains, unsupported operations, destructive or privileged operations, sensitive data classification, out-of-range limits and any attempt to enable the runtime. Write-capable or high-risk adapters require owner approval and independent review. The example is a disabled, read-only GitHub contract; it is illustrative metadata, not a connected credential or active integration.
+
+Run:
+
+\`\`\`bash
+python scripts/agent_os_connectors.py --descriptor docs/AGENT_OS/connectors/github-readonly.example.json
+python -m pytest tests/test_agent_os_connectors.py -q
+\`\`\`
+
+This generation does not authenticate, access networks, install connectors, read secrets or execute provider operations. A future adapter runtime must be a separately reviewed host component that enforces the declared scope, egress, rate and approval limits at every request boundary.
