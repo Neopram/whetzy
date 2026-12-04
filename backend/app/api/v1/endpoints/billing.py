@@ -23,6 +23,16 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
+def _as_utc(value: datetime) -> datetime:
+    """Normalize SQLite's naive DateTime round-trips to the UTC contract.
+
+    PostgreSQL preserves timezone-aware timestamps; SQLite drops tzinfo even
+    for DateTime(timezone=True). Treat naive values as UTC because every
+    provider event timestamp is parsed/stored as UTC.
+    """
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
 class CheckoutRequest(BaseModel):
     price_id: str  # Stripe price ID, e.g. settings.STRIPE_PRICE_PLUS
     eu_withdrawal_waiver: bool = False
@@ -228,7 +238,7 @@ async def stripe_webhook(
     )
     status_label = "processed"
     was_premium = user.is_premium
-    if latest is not None and occurred_at < latest.occurred_at:
+    if latest is not None and occurred_at < _as_utc(latest.occurred_at):
         status_label = "ignored_stale"
     elif (
         latest is not None
