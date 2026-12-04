@@ -975,7 +975,7 @@ async def submit_answer(
                     status_code=409,
                     detail="legacy event has no immutable replay payload; start a new session",
                 )
-            return QuizAnswerResponse.model_validate(dup.result_snapshot)
+            return QuizAnswerResponse.model_validate(dup.result_snapshot).model_copy(update={"events": []})
 
     session_result = await db.execute(
         select(StudySession).where(StudySession.id == req.session_id, StudySession.user_id == user.id).with_for_update()
@@ -997,7 +997,7 @@ async def submit_answer(
                     status_code=409,
                     detail="legacy event has no immutable replay payload; start a new session",
                 )
-            return QuizAnswerResponse.model_validate(committed.result_snapshot)
+            return QuizAnswerResponse.model_validate(committed.result_snapshot).model_copy(update={"events": []})
     if session.ended_at is not None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Session already ended")
     # S.4: solo se acepta la pregunta que esta sesión acaba de servir, y solo
