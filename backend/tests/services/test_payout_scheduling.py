@@ -161,6 +161,7 @@ def _paddle_body() -> bytes:
     return json.dumps({
         "event_id": "evt_test_123",
         "event_type": "subscription.created",
+        "occurred_at": datetime.now(UTC).isoformat(),
         "data": {"id": "sub_test_123", "custom_data": {"user_id": str(uuid.uuid4())}},
     }).encode()
 
