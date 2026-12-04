@@ -395,7 +395,7 @@ async def revenuecat_webhook(
     status_label = "processed"
     was_premium = user.is_premium
 
-    if latest is not None and occurred_at < latest.occurred_at:
+    if latest is not None and occurred_at < _as_utc(latest.occurred_at):
         status_label = "ignored_stale"
     elif (
         latest is not None
