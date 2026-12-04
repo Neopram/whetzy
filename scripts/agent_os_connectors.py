@@ -68,7 +68,7 @@ def validate_connector(descriptor: dict[str, Any]) -> dict[str, Any]:
         errors.append("provider is required")
     if descriptor["enabled"] is not False:
         errors.append("connector runtime must remain disabled in Generation 5")
-    if descriptor["auth_mode"] not in {"oauth2", "managed_identity", "api_token"}:
+    if not isinstance(descriptor["auth_mode"], str) or descriptor["auth_mode"] not in {"oauth2", "managed_identity", "api_token"}:
         errors.append("unsupported authentication mode")
     if _contains_secret_material(descriptor):
         errors.append("secret material or secret-bearing field names are forbidden in descriptors")
@@ -94,16 +94,17 @@ def validate_connector(descriptor: dict[str, Any]) -> dict[str, Any]:
             errors.append(f"invalid or wildcard egress domain: {domain}")
 
     operations = descriptor["operations"] if isinstance(descriptor["operations"], list) else []
-    unknown = set(operations) - READ_OPERATIONS - WRITE_OPERATIONS - DENIED_OPERATIONS
-    denied = set(operations) & DENIED_OPERATIONS
+    valid_operations = {item for item in operations if isinstance(item, str)}
+    unknown = valid_operations - READ_OPERATIONS - WRITE_OPERATIONS - DENIED_OPERATIONS
+    denied = valid_operations & DENIED_OPERATIONS
     if unknown:
         errors.append(f"unknown connector operations: {sorted(unknown)}")
     if denied:
         errors.append(f"hard-denied connector operations: {sorted(denied)}")
 
-    if descriptor["data_class"] not in {"PUBLIC", "INTERNAL", "CONFIDENTIAL"}:
+    if not isinstance(descriptor["data_class"], str) or descriptor["data_class"] not in {"PUBLIC", "INTERNAL", "CONFIDENTIAL"}:
         errors.append("unsupported data classification")
-    if descriptor["risk_level"] not in {"low", "medium", "high"}:
+    if not isinstance(descriptor["risk_level"], str) or descriptor["risk_level"] not in {"low", "medium", "high"}:
         errors.append("invalid risk level")
 
     approval = descriptor["approval"]
@@ -137,7 +138,7 @@ def validate_connector(descriptor: dict[str, Any]) -> dict[str, Any]:
         "provider": descriptor["provider"],
         "capabilities": descriptor["capabilities"],
         "scopes": sorted(scopes),
-        "operations": sorted(operations) if all(isinstance(item, str) for item in operations) else [],
+        "operations": sorted(valid_operations),
         "allowed_domains": sorted(domains),
         "data_class": descriptor["data_class"],
         "risk_level": descriptor["risk_level"],
