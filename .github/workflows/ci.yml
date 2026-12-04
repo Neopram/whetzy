@@ -64,6 +64,8 @@ jobs:
           python scripts/agent_os.py validate
           python scripts/agent_os.py test
           python -m pytest tests/test_agent_os_governance.py -q
+          python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/example.json
+          python -m pytest tests/test_agent_os_orchestrator.py -q
       - name: Session checkpoint continuity regressions
         working-directory: .
         run: |
