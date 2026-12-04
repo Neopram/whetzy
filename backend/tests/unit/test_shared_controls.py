@@ -31,7 +31,8 @@ async def test_admin_nonce_is_single_use_and_reclaimable_only_after_expiry(
 
     assert await store.claim_admin_nonce("test", nonce, now=now)
     assert not await store.claim_admin_nonce("test", nonce, now=now)
-    assert not await store.claim_admin_nonce(
+    # Nonce claims are intentionally scoped to the deployment environment.
+    assert await store.claim_admin_nonce(
         "production", nonce, now=now
     )
     assert await store.claim_admin_nonce(
