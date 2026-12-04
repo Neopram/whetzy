@@ -6,11 +6,13 @@ the actions it evaluates and is not a substitute for host-side enforcement.
 """
 from __future__ import annotations
 
+import argparse
 import fnmatch
 import hashlib
 import json
 import re
-from pathlib import PurePosixPath
+import sys
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 HARD_DENIALS = {
@@ -85,6 +87,9 @@ def evaluate_policy(
     requested_reserved: set[str] = set()
 
     for index, action in enumerate(actions):
+        if not isinstance(action, dict):
+            findings.append({"code": "INVALID_ACTION", "severity": "deny", "detail": str(index)})
+            continue
         kind = action.get("kind")
         if kind not in ACTION_KINDS:
             findings.append({"code": "UNKNOWN_ACTION", "severity": "deny", "detail": str(kind)})
@@ -227,3 +232,45 @@ def build_execution_plan(
     }
     plan["plan_hash"] = sha256(canonical_json(plan))
     return plan
+
+
+def main() -> int:
+    """CLI for deterministic policy evaluation and provenance verification."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    evaluate = commands.add_parser("evaluate")
+    evaluate.add_argument("--manifest", required=True)
+    evaluate.add_argument("--actions", required=True)
+    evaluate.add_argument("--branch", required=True)
+    evaluate.add_argument("--owner-approved", action="store_true")
+    evaluate.add_argument("--independent-reviewed", action="store_true")
+    verify = commands.add_parser("verify-ledger")
+    verify.add_argument("--ledger", required=True)
+    args = parser.parse_args()
+    try:
+        if args.command == "evaluate":
+            manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+            actions = json.loads(Path(args.actions).read_text(encoding="utf-8"))
+            if not isinstance(manifest, dict) or not isinstance(actions, list):
+                raise ValueError("manifest must be an object and actions must be a list")
+            result = build_execution_plan(
+                manifest,
+                actions,
+                branch=args.branch,
+                owner_approved=args.owner_approved,
+                independent_reviewed=args.independent_reviewed,
+            )
+        else:
+            ledger = json.loads(Path(args.ledger).read_text(encoding="utf-8"))
+            if not isinstance(ledger, list):
+                raise ValueError("ledger must be a JSON array")
+            result = verify_ledger(ledger)
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+        return 0 if (result.get("decision") != "DENY" if args.command == "evaluate" else result["valid"]) else 2
+    except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
+        print(f"INVALID: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
