@@ -67,7 +67,7 @@ def _validate_task(
         raise InvalidMission(f"invalid objective for {task['id']}")
     for field in ("depends_on", "roles", "packages", "acceptance", "expected_evidence", "stop_conditions"):
         values = task[field]
-        if not isinstance(values, list) or not values:
+        if not isinstance(values, list) or (field != "depends_on" and not values):
             raise InvalidMission(f"{task['id']}.{field} must be a non-empty list")
         if any(not isinstance(item, str) or not item.strip() for item in values):
             raise InvalidMission(f"{task['id']}.{field} contains an invalid entry")
