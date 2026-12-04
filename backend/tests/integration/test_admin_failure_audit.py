@@ -76,7 +76,7 @@ async def test_failure_middleware_persists_only_route_template_and_correlation(
 
     # _record must open an independent session, but point it at this test's
     # isolated database rather than the process-global in-memory engine.
-    from app.core import admin_failure_audit as audit_module
+    from app.core import db as db_module
 
     audit_sessions = async_sessionmaker(
         bind=db_session.bind,
@@ -84,7 +84,7 @@ async def test_failure_middleware_persists_only_route_template_and_correlation(
         expire_on_commit=False,
         autoflush=False,
     )
-    monkeypatch.setattr(audit_module, "AsyncSessionLocal", audit_sessions)
+    monkeypatch.setattr(db_module, "AsyncSessionLocal", audit_sessions)
     await AdminFailureAuditMiddleware._record(request, 500, "RuntimeError")
 
     row = await db_session.scalar(
