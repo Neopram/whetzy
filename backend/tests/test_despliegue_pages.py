@@ -62,10 +62,43 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     url = urlparse(m.group(1))
     origen = f"{url.scheme}://{url.netloc}"
     cabeceras = (FRONTEND / "public" / "_headers").read_text(encoding="utf-8")
-    politicas = re.findall(r"connect-src ([^;]+);", cabeceras)
-    assert politicas, "public/_headers sin connect-src"
-    sin_api = [p for p in politicas if origen not in p.split()]
-    assert not sin_api, f"connect-src sin {origen}: {sin_api}"
+    # Only the site-wide and checkout policies may call the API. Opaque-origin
+    # sandbox/worker policies intentionally deny the API and must stay isolated.
+    default_policy = re.search(
+        r"^  Content-Security-Policy: ([^\\n]+)$", cabeceras, re.MULTILINE
+    )
+    assert default_policy, "public/_headers sin CSP global"
+    checkout_block = re.search(
+        r"^/checkout\\s+(.*?)(?=^/|\\Z)", cabeceras, re.MULTILINE | re.DOTALL
+    )
+    assert checkout_block, "public/_headers sin CSP específica de /checkout"
+    checkout_policy = re.search(
+        r"^  Content-Security-Policy: ([^\\n]+)$",
+        checkout_block.group(1),
+        re.MULTILINE,
+    )
+    assert checkout_policy, "/checkout sin CSP específica"
+    for policy in (default_policy.group(1), checkout_policy.group(1)):
+        connect = re.search(r"connect-src ([^;]+);", policy)
+        assert connect and origen in connect.group(1).split(), (
+            f"connect-src sin {origen}: {policy}"
+        )
+
+    for restricted_path in ("/js-sandbox-frame.html", "/sql-worker.js", "/pyodide-worker.js"):
+        block = re.search(
+            rf"^{re.escape(restricted_path)}\\s+(.*?)(?=^/|\\Z)",
+            cabeceras,
+            re.MULTILINE | re.DOTALL,
+        )
+        assert block, f"falta CSP de aislamiento para {restricted_path}"
+        restricted_policy = re.search(
+            r"Content-Security-Policy: ([^\\n]+)", block.group(1)
+        )
+        assert restricted_policy, f"{restricted_path} sin CSP"
+        restricted_connect = re.search(r"connect-src ([^;]+);", restricted_policy.group(1))
+        assert restricted_connect and origen not in restricted_connect.group(1).split(), (
+            f"{restricted_path} no debe poder llamar a {origen}"
+        )
 
 
 def test_hay_package_lock() -> None:
