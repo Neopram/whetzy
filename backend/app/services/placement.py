@@ -700,6 +700,11 @@ async def get_placement_result(
     db: AsyncSession, user: User, session_id: uuid.UUID
 ) -> PlacementResultResponse:
     session = await _get_session_or_404(db, user, session_id)
+    response_count = await db.scalar(
+        select(func.count()).select_from(Response).where(Response.session_id == session.id)
+    )
+    if not response_count:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
     track_id = await _session_track_id(db, session)
     if track_id is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
