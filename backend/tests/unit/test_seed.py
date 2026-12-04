@@ -155,7 +155,7 @@ class TestReferenceDataContract:
         id prefixes must sort the intended daily mix to the front."""
         by_id = sorted(m["id"] for m in MISSIONS)
         chosen = {m["type"] for m in MISSIONS if m["id"] in by_id[:3]}
-        assert chosen == {"questions_answered", "correct_answers", "perfect_combo"}
+        assert chosen == {"questions_answered", "correct_answers", "reviews_completed"}
 
 
 class TestMain:
