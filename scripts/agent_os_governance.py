@@ -185,6 +185,9 @@ def verify_ledger(events: list[dict[str, Any]]) -> dict[str, Any]:
     previous_hash = None
     errors: list[str] = []
     for expected_sequence, record in enumerate(events, start=1):
+        if not isinstance(record, dict):
+            errors.append(f"invalid record at sequence {expected_sequence}")
+            break
         if record.get("sequence") != expected_sequence:
             errors.append(f"sequence mismatch at position {expected_sequence}")
             break
