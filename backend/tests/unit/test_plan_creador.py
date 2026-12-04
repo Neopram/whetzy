@@ -21,9 +21,9 @@ COURSES = "/api/v1/instructor/courses"
 BODY = {"title": "Bootcamp de prueba", "description": "d", "price_cents": 9900}
 
 
-def _u(tier: str | None) -> User:
+def _u(tier: str | None, *, is_premium: bool = False) -> User:
     return User(id=uuid.uuid4(), email="x@example.com", username="x", hashed_password="x",
-                display_name="X", language="es", subscription_tier=tier, is_premium=False)
+                display_name="X", language="es", subscription_tier=tier, is_premium=is_premium)
 
 
 def test_prices_are_the_owners() -> None:
