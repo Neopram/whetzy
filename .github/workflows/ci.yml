@@ -84,6 +84,7 @@ jobs:
         working-directory: .
         run: |
           python -m pytest \
+            tests/test_agent_os.py \
             tests/test_agent_os_governance.py \
             tests/test_agent_os_orchestrator.py \
             tests/test_agent_os_evidence.py \
