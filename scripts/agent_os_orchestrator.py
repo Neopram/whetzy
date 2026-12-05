@@ -115,10 +115,12 @@ def compile_mission(
     raw_tasks = mission["tasks"]
     if not isinstance(raw_tasks, list) or not 1 <= len(raw_tasks) <= 100:
         raise InvalidMission("mission must contain between 1 and 100 tasks")
+    raw_ids = [task.get("id") for task in raw_tasks if isinstance(task, dict)]
+    valid_raw_ids = [task_id for task_id in raw_ids if isinstance(task_id, str)]
+    if len(valid_raw_ids) != len(set(valid_raw_ids)):
+        raise InvalidMission("duplicate task id")
     tasks = [_validate_task(task, known_roles, known_packages) for task in raw_tasks]
     ids = [task["id"] for task in tasks]
-    if len(ids) != len(set(ids)):
-        raise InvalidMission("duplicate task id")
     index = {task["id"]: task for task in tasks}
     for task in tasks:
         missing = set(task["depends_on"]) - set(index)
