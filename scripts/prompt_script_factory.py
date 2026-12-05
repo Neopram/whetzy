@@ -181,13 +181,16 @@ def write_outputs(output_dir: Path, compiled: list[tuple[str, str]], overwrite: 
     if not output_dir.is_dir():
         raise InvalidCampaign("output path is not a directory")
 
-    index_items = []
-    for prompt_id, content in compiled:
-        destination = output_dir / f"{prompt_id}.prompt.md"
+    destinations = [output_dir / f"{prompt_id}.prompt.md" for prompt_id, _ in compiled]
+    index_path = output_dir / "index.json"
+    for destination in [*destinations, index_path]:
         if destination.is_symlink():
             raise InvalidCampaign(f"refusing to write through symlink: {destination.name}")
         if destination.exists() and not overwrite:
             raise InvalidCampaign(f"output exists; pass --overwrite to replace: {destination.name}")
+
+    index_items = []
+    for (prompt_id, content), destination in zip(compiled, destinations, strict=True):
         destination.write_text(content, encoding="utf-8")
         index_items.append({
             "id": prompt_id,
@@ -201,11 +204,6 @@ def write_outputs(output_dir: Path, compiled: list[tuple[str, str]], overwrite: 
         "script_count": len(index_items),
         "prompts": index_items,
     }
-    index_path = output_dir / "index.json"
-    if index_path.is_symlink():
-        raise InvalidCampaign("refusing to write through index symlink")
-    if index_path.exists() and not overwrite:
-        raise InvalidCampaign("index.json exists; pass --overwrite to replace")
     index_path.write_text(json.dumps(index, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     return index
 
