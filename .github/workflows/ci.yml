@@ -91,6 +91,13 @@ jobs:
             tests/test_agent_os_connectors.py \
             -q
 
+      - name: WAOS mass prompt-script campaign validation and compilation
+        working-directory: .
+        run: |
+          python scripts/prompt_script_factory.py validate
+          python scripts/prompt_script_factory.py render --output-dir /tmp/waos-prompt-scripts
+          python -m pytest tests/test_prompt_script_factory.py -q
+
       - name: Track30 release gate (offline structural and citation integrity)
         working-directory: .
         run: python scripts/check_track30_release_gate.py

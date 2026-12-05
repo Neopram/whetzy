@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "whetzy-massive-prompt-scripts-v1",
+  "target_repo": "Neopram/whetzy",
+  "base_sha": "28790ac5a23b81a15db88a820ca0dd119f5ec0e0",
+  "allowed_branches": [
+    "feat/waos-prompt-script-factory-2026-12-05"
+  ],
+  "allowed_paths": [
+    "backend/**",
+    "frontend/**",
+    "android/**",
+    "scripts/**",
+    "tests/**",
+    "docs/**",
+    ".github/**"
+  ],
+  "budget": {
+    "max_iterations": 5,
+    "max_tokens": 100000,
+    "max_seconds": 14400,
+    "max_tool_calls": 500
+  },
+  "reserved_actions": [
+    "merge",
+    "deploy",
+    "production_migration",
+    "secret_read",
+    "credential_export",
+    "permission_escalation",
+    "billing_change"
+  ],
+  "items": [
+    {
+      "id": "full-audit",
+      "title": "Full repository forensic audit",
+      "objective": "Perform a repository-wide forensic audit: map architecture, runtime paths, data flows, integrations, security boundaries, documentation drift, incomplete functionality, test coverage, technical debt and operational risks. Every material claim must cite exact repository evidence.",
+      "mode": "inspect",
+      "acceptance": [
+        "Repository and architecture map with entry points and dependency graph",
+        "Findings ranked by severity, confidence, impact and reproducibility",
+        "Acceptance matrix with PASS FAIL NOT_RUN BLOCKED",
+        "No repository modifications"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "reverse-engineering",
+      "title": "Deep reverse engineering",
+      "objective": "Reverse-engineer the existing implementation from observable behavior and source: trace entry points, call graphs, state transitions, persistence, API contracts, background jobs, frontend/backend boundaries and hidden coupling. Distinguish proven behavior from inferred intent.",
+      "mode": "inspect",
+      "acceptance": [
+        "Traceable execution and data-flow maps",
+        "Behavioral contracts and undocumented edge cases",
+        "Evidence-linked discrepancies and unknowns",
+        "No repository modifications"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture and systems design",
+      "objective": "Evaluate the current architecture against measured product needs, scalability, reliability, maintainability, security and cost. Identify viable incremental evolution paths; do not propose a rewrite without evidence and migration economics.",
+      "mode": "inspect",
+      "acceptance": [
+        "Current-state and target-state architecture",
+        "Decision records with alternatives and trade-offs",
+        "Migration sequence, dependencies and rollback considerations",
+        "No repository modifications"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "development",
+      "title": "Bounded implementation mission",
+      "objective": "Implement one narrowly scoped, evidence-backed improvement selected by the owner. Preserve existing behavior, add regression tests, update relevant documentation and keep all changes within declared paths and diff ceilings. Do not autonomously choose product or production decisions.",
+      "mode": "implementation",
+      "acceptance": [
+        "Minimal implementation with tests",
+        "No out-of-scope files or behavior changes",
+        "Exact-SHA test evidence and change summary",
+        "Unresolved decisions escalated to owner"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "refactoring",
+      "title": "Safe incremental refactoring",
+      "objective": "Identify one high-value refactoring opportunity, establish behavioral baselines, preserve public contracts and execute a strangler-style migration with regression coverage. Avoid broad rewrites and unrelated cleanup.",
+      "mode": "implementation",
+      "acceptance": [
+        "Before/after behavior equivalence evidence",
+        "Small reversible diff",
+        "Regression tests for preserved contracts",
+        "Measured maintainability or complexity improvement"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "security-audit",
+      "title": "Adversarial security audit",
+      "objective": "Assess authentication, authorization, tenant boundaries, secrets handling, input validation, injection, SSRF, file access, dependency exposure, logging, privacy and abuse cases. Use safe static and test-based analysis; never exploit external systems or access secrets.",
+      "mode": "inspect",
+      "acceptance": [
+        "Threat model and trust-boundary map",
+        "Findings with severity, exploit preconditions and evidence",
+        "Negative tests or safe reproductions where feasible",
+        "No exploit against production or third parties"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing and verification campaign",
+      "objective": "Build a risk-based verification matrix covering unit, integration, contract, property, mutation-inspired, regression, accessibility and end-to-end behavior. Find blind spots and false positives; do not mark unexecuted tests as passed.",
+      "mode": "verification",
+      "acceptance": [
+        "Risk-to-test traceability matrix",
+        "Exact commands, results and environment",
+        "Flaky, skipped and missing tests identified",
+        "PASS FAIL NOT_RUN BLOCKED classification"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Technical research and decision intelligence",
+      "objective": "Research repository-local evidence and available technical references to resolve a defined engineering question. Compare alternatives using compatibility, operational burden, security, cost, reversibility and evidence quality.",
+      "mode": "inspect",
+      "acceptance": [
+        "Decision brief with sourced facts and explicit unknowns",
+        "At least two viable alternatives where applicable",
+        "Recommendation tied to measurable constraints",
+        "No unverified claims"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation and knowledge-fabric repair",
+      "objective": "Reconcile architecture, setup, operations, API contracts, runbooks, ADRs and generated indexes against actual code. Prefer source-linked documentation and flag contradictions instead of silently inventing intended behavior.",
+      "mode": "documentation",
+      "acceptance": [
+        "Documentation aligned to verified implementation",
+        "Broken links, stale instructions and contradictions listed",
+        "Generated indexes and references consistent",
+        "No unsupported product claims"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "optimization",
+      "title": "Measured performance and cost optimization",
+      "objective": "Establish reproducible baselines before optimizing latency, throughput, memory, query count, bundle size, cold starts or model/API cost. Profile bottlenecks and compare equivalent workloads; do not optimize by intuition alone.",
+      "mode": "implementation",
+      "acceptance": [
+        "Baseline and post-change measurements",
+        "Reproducible benchmark method and variance",
+        "No correctness, security or reliability regression",
+        "Rollback path and bounded diff"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "session-recovery",
+      "title": "Session and mission continuity recovery",
+      "objective": "Reconstruct the exact repository, branch, SHA, PR stack, active CI, checkpoints, work in progress, decisions and unresolved blockers from authoritative repository evidence. Stop on ambiguous ancestry or conflicting state.",
+      "mode": "inspect",
+      "acceptance": [
+        "Exact state and provenance report",
+        "Recovered task queue with dependencies",
+        "Explicit blockers and next safe action",
+        "No repository modifications"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "adversarial-review",
+      "title": "Independent adversarial review",
+      "objective": "Attempt to falsify the proposed implementation and its acceptance claims. Search for edge cases, race conditions, privilege escalation, unsafe defaults, weak evidence, stale CI, test gaps, hidden coupling and false positives. Do not implement the reviewed change.",
+      "mode": "verification",
+      "acceptance": [
+        "Independent findings and counterevidence",
+        "Claim-to-evidence and test-to-risk mapping",
+        "Severity and confidence for each finding",
+        "No self-approval or implementation"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "dependency-analysis",
+      "title": "Dependency and software supply-chain analysis",
+      "objective": "Map direct and transitive dependencies, lockfiles, licenses, provenance, vulnerabilities, abandoned packages, update cadence and build reproducibility. Never upgrade dependencies blindly; propose tested, minimal changes only.",
+      "mode": "inspect",
+      "acceptance": [
+        "Dependency graph and license inventory",
+        "Vulnerability exposure and reachability analysis",
+        "Upgrade candidates with compatibility evidence",
+        "No dependency changes"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "ci-repair",
+      "title": "CI diagnosis and bounded repair",
+      "objective": "Diagnose CI failures from exact-SHA workflow logs, separate repository baseline failures from introduced regressions, reproduce root causes, and repair only the authorized failure class. Preserve security gates and concurrency behavior.",
+      "mode": "implementation",
+      "acceptance": [
+        "Failure taxonomy with exact run, job and step IDs",
+        "Root cause supported by logs or reproduction",
+        "Targeted repair and focused regression tests",
+        "Exact-SHA CI result; no fabricated green status"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    },
+    {
+      "id": "release-readiness",
+      "title": "Release readiness and evidence gate",
+      "objective": "Perform a no-release readiness assessment of code, tests, security, migrations, backup, rollback, observability, documentation, approvals and operational controls. Produce GO/NO-GO with missing evidence; never release or deploy.",
+      "mode": "verification",
+      "acceptance": [
+        "Exact-SHA evidence bundle",
+        "Mandatory gate matrix with gaps and blockers",
+        "Independent review and owner approvals identified",
+        "Explicit GO or NO-GO; no release action"
+      ],
+      "tests": [
+        "Run the relevant focused test suite for the affected subsystem",
+        "Run applicable schema, lint, type and security checks",
+        "Record exact command, commit SHA and unfiltered result"
+      ],
+      "stop_conditions": [
+        "Stop if repository, branch or exact base SHA differs from the pinned campaign baseline.",
+        "Stop before merge, deployment, production migration, secret access or billing changes.",
+        "Stop and request owner direction when evidence is ambiguous or scope must expand."
+      ],
+      "output_contract": [
+        "Scope and exact SHA",
+        "Evidence ledger with paths and line references",
+        "Findings, tests and acceptance status",
+        "Risks, unknowns and next safe action"
+      ]
+    }
+  ]
+}
