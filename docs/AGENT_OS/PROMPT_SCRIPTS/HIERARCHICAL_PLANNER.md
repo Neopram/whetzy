@@ -31,7 +31,7 @@ python scripts/waos_hierarchy.py
 python -m pytest tests/test_waos_hierarchy.py -q
 ```
 
-The example campaign is a seven-node tree/DAG: baseline, architecture map, forensic audit, security review, test matrix, independent review, and release-readiness. The sample pins the exact predecessor commit used to create this feature branch.
+The example campaign is a seven-node tree/DAG: baseline, architecture map, forensic audit, security review, test matrix, independent review, and release-readiness. The sample pins the exact predecessor commit used to create this feature branch (`cf4037836242a85c45a61b5729965693d70e1823`).
 
 ## Non-goals
 
