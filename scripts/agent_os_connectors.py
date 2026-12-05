@@ -113,7 +113,7 @@ def validate_connector(descriptor: dict[str, Any]) -> dict[str, Any]:
         approval = {}
     if any(not isinstance(approval.get(key), bool) for key in ("owner_required", "independent_review_required")):
         errors.append("approval flags must be booleans")
-    if set(operations) & WRITE_OPERATIONS or descriptor["risk_level"] == "high":
+    if valid_operations & WRITE_OPERATIONS or descriptor["risk_level"] == "high":
         if approval.get("owner_required") is not True or approval.get("independent_review_required") is not True:
             errors.append("write or high-risk connectors require owner approval and independent review")
 
