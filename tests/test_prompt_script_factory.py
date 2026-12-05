@@ -14,7 +14,6 @@ from prompt_script_factory import (  # noqa: E402
     compile_campaign,
     load_json,
     validate_campaign,
-    write_outputs,
 )
 
 SCRIPT = ROOT / "scripts" / "prompt_script_factory.py"
