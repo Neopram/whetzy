@@ -57,7 +57,8 @@ def test_rejects_unknown_dependency():
 
 def test_rejects_dependency_cycle():
     spec = load()
-    spec["nodes"][0]["depends_on"] = ["release-readiness"]
+    node = next(item for item in spec["nodes"] if item["id"] == "forensic-audit")
+    node["depends_on"] = ["test-matrix"]
     rejects(spec, "dependency cycle")
 
 
