@@ -132,7 +132,6 @@ class SharedControlStore:
                 consumed = (await session.execute(statement)).scalar_one_or_none()
             return consumed is not None
 
-
     async def consume_rate_limit_bucket(
         self,
         environment: str,
@@ -203,7 +202,7 @@ class SharedControlStore:
                 .returning(table.c.hits)
             )
             consumed = (await session.execute(statement)).scalar_one_or_none()
-                return consumed is not None
+            return consumed is not None
 
 
 shared_control_store = SharedControlStore()
