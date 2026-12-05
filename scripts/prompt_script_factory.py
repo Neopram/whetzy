@@ -104,7 +104,7 @@ def validate_campaign(campaign: dict[str, Any] | None = None) -> tuple[dict, dic
             raise InvalidCampaign(f"invalid title for {item['id']}")
         if not isinstance(item["objective"], str) or not 40 <= len(item["objective"]) <= 4000:
             raise InvalidCampaign(f"invalid objective for {item['id']}")
-        if item["mode"] not in MODES:
+        if not isinstance(item["mode"], str) or item["mode"] not in MODES:
             raise InvalidCampaign(f"unsupported mode for {item['id']}")
         if not isinstance(item["acceptance"], list) or not item["acceptance"]:
             raise InvalidCampaign(f"acceptance criteria missing for {item['id']}")
