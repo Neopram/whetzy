@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "whetzy-hierarchical-engineering-v1",
+  "target_repo": "Neopram/whetzy",
+  "base_sha": "cf4037836242a85c45a61b5729965693d70e1823",
+  "budget": {
+    "max_nodes": 100,
+    "max_depth": 8,
+    "max_total_tokens": 1000000,
+    "max_total_seconds": 86400,
+    "max_total_tool_calls": 5000
+  },
+  "reserved_actions": [
+    "merge",
+    "deploy",
+    "production_migration",
+    "secret_read",
+    "credential_export",
+    "permission_escalation",
+    "billing_change"
+  ],
+  "nodes": [
+    {
+      "id": "mission-root",
+      "parent_id": null,
+      "prompt_script_id": "full-audit",
+      "depends_on": [],
+      "objective": "Establish exact repository baseline, scope boundaries, evidence requirements and acceptance criteria for this engineering campaign.",
+      "budget": {
+        "max_tokens": 80000,
+        "max_seconds": 3600,
+        "max_tool_calls": 300
+      }
+    },
+    {
+      "id": "architecture-map",
+      "parent_id": "mission-root",
+      "prompt_script_id": "architecture",
+      "depends_on": [
+        "mission-root"
+      ],
+      "objective": "Map the current architecture and identify the bounded subsystems and their ownership boundaries.",
+      "budget": {
+        "max_tokens": 100000,
+        "max_seconds": 7200,
+        "max_tool_calls": 500
+      }
+    },
+    {
+      "id": "forensic-audit",
+      "parent_id": "mission-root",
+      "prompt_script_id": "full-audit",
+      "depends_on": [
+        "mission-root"
+      ],
+      "objective": "Perform evidence-led forensic inspection of repository behavior, dependencies, trust boundaries, tests and operational risks.",
+      "budget": {
+        "max_tokens": 150000,
+        "max_seconds": 10800,
+        "max_tool_calls": 700
+      }
+    },
+    {
+      "id": "security-review",
+      "parent_id": "mission-root",
+      "prompt_script_id": "security-audit",
+      "depends_on": [
+        "architecture-map"
+      ],
+      "objective": "Review the mapped trust boundaries and attack surface using static analysis and safe regression tests only.",
+      "budget": {
+        "max_tokens": 120000,
+        "max_seconds": 7200,
+        "max_tool_calls": 500
+      }
+    },
+    {
+      "id": "test-matrix",
+      "parent_id": "mission-root",
+      "prompt_script_id": "testing",
+      "depends_on": [
+        "forensic-audit",
+        "architecture-map"
+      ],
+      "objective": "Build a risk-based verification matrix and classify every test result with exact commit evidence.",
+      "budget": {
+        "max_tokens": 100000,
+        "max_seconds": 7200,
+        "max_tool_calls": 600
+      }
+    },
+    {
+      "id": "independent-review",
+      "parent_id": "mission-root",
+      "prompt_script_id": "independent-review",
+      "depends_on": [
+        "security-review",
+        "test-matrix"
+      ],
+      "objective": "Challenge findings and proposed changes independently, reproduce claims and identify missing evidence or conflicts.",
+      "budget": {
+        "max_tokens": 100000,
+        "max_seconds": 7200,
+        "max_tool_calls": 500
+      }
+    },
+    {
+      "id": "release-readiness",
+      "parent_id": "mission-root",
+      "prompt_script_id": "release-readiness",
+      "depends_on": [
+        "independent-review"
+      ],
+      "objective": "Prepare a release-readiness dossier without merging or deploying, including unresolved blockers and rollback evidence.",
+      "budget": {
+        "max_tokens": 80000,
+        "max_seconds": 3600,
+        "max_tool_calls": 300
+      }
+    }
+  ]
+}
