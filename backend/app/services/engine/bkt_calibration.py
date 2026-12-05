@@ -49,7 +49,7 @@ class Sequence:
 
 def _probability(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a numeric probability")
+        raise TypeError(f"{name} must be a numeric probability")
     result = float(value)
     if not math.isfinite(result) or not 0.0 <= result <= 1.0:
         raise ValueError(f"{name} must be in [0, 1]")
