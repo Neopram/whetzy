@@ -98,6 +98,12 @@ jobs:
           python scripts/prompt_script_factory.py render --output-dir /tmp/waos-prompt-scripts
           python -m pytest tests/test_prompt_script_factory.py -q
 
+      - name: WAOS hierarchical campaign DAG validation and adversarial tests
+        working-directory: .
+        run: |
+          python scripts/waos_hierarchy.py
+          python -m pytest tests/test_waos_hierarchy.py -q
+
       - name: Track30 release gate (offline structural and citation integrity)
         working-directory: .
         run: python scripts/check_track30_release_gate.py
