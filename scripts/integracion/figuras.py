@@ -53,7 +53,7 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
             ("skills", r"(\| Skills \| \*\*)\d+(\*\* \|)", (str(sk),)),
             ("preguntas", r"(\| Preguntas \| \*\*)[\d.]+(\*\* \|)", (es(q),)),
             ("lecciones", r"(\| Lecciones \| \*\*)\d+( archivos JSON\*\*)", (str(le),)),
-            ("glosario", r"(\| Glosario \| \*\*)[\d.]+(\*\* \|)", (es(gl),)),
+            ("glosario", r"(\| Glosario \| \*\*)[\d.]+(\*\*[^|\n]*\|)", (es(gl),)),
             ("lección por skill", r"(\| Lección por skill [^|\n]*\| Pendiente de verificar asociación y calidad; existen )\d+( archivos JSON de lección \|)", (str(le),)),
             ("práctica", r"(\| Práctica adaptativa \(quiz\) \| )[\d.]+( Q \(snapshot de #[^;]+; recuento local pendiente\) \|)", (es(q),)),
             ("glosario (resumen)", r"(\| Glosario \| )[\d.]+( términos \|)", (es(gl),)),
