@@ -75,20 +75,20 @@ class SharedControlStore:
                     table.c.expires_at <= instant,
                 )
             )
-                statement = (
-                    _insert_for_dialect(session, table)
-                    .values(
-                        environment=environment,
-                        nonce_hash=nonce_hash,
-                        created_at=instant,
-                        expires_at=expires_at,
-                    )
-                    .on_conflict_do_nothing(
-                        index_elements=[table.c.environment, table.c.nonce_hash]
-                    )
-                    .returning(table.c.nonce_hash)
+            statement = (
+                _insert_for_dialect(session, table)
+                .values(
+                    environment=environment,
+                    nonce_hash=nonce_hash,
+                    created_at=instant,
+                    expires_at=expires_at,
                 )
-                claimed = (await session.execute(statement)).scalar_one_or_none()
+                .on_conflict_do_nothing(
+                    index_elements=[table.c.environment, table.c.nonce_hash]
+                )
+                .returning(table.c.nonce_hash)
+            )
+            claimed = (await session.execute(statement)).scalar_one_or_none()
                 return claimed is not None
 
     async def take_daily_llm_budget(
@@ -182,27 +182,27 @@ class SharedControlStore:
                 )
                 self._last_rate_limit_cleanup = monotonic_now
 
-                statement = (
-                    _insert_for_dialect(session, table)
-                    .values(
-                        environment=environment,
-                        bucket_hash=key_hash,
-                        window_start=window_start,
-                        hits=1,
-                        expires_at=expires_at,
-                    )
-                    .on_conflict_do_update(
-                        index_elements=[
-                            table.c.environment,
-                            table.c.bucket_hash,
-                            table.c.window_start,
-                        ],
-                        set_={"hits": table.c.hits + 1},
-                        where=table.c.hits < limit,
-                    )
-                    .returning(table.c.hits)
+            statement = (
+                _insert_for_dialect(session, table)
+                .values(
+                    environment=environment,
+                    bucket_hash=key_hash,
+                    window_start=window_start,
+                    hits=1,
+                    expires_at=expires_at,
                 )
-                consumed = (await session.execute(statement)).scalar_one_or_none()
+                .on_conflict_do_update(
+                    index_elements=[
+                        table.c.environment,
+                        table.c.bucket_hash,
+                        table.c.window_start,
+                    ],
+                    set_={"hits": table.c.hits + 1},
+                    where=table.c.hits < limit,
+                )
+                .returning(table.c.hits)
+            )
+            consumed = (await session.execute(statement)).scalar_one_or_none()
                 return consumed is not None
 
 
