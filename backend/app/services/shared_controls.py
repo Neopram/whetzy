@@ -62,7 +62,7 @@ class SharedControlStore:
 
         instant = now or datetime.now(UTC)
         expires_at = instant + timedelta(seconds=ttl_seconds)
-        nonce_hash = hashlib.sha256(nonce.encode()).hexdigest()
+        nonce_hash = hashlib.sha256(nonce.encode("utf-8")).hexdigest()
         table = AdminRequestNonce.__table__
 
         async with self._session_factory() as session, session.begin():
@@ -70,13 +70,13 @@ class SharedControlStore:
             # makes cleanup efficient and scoping avoids touching other
             # deployment environments that may share the same database.
             await session.execute(
-                    delete(table).where(
-                        table.c.environment == environment,
-                        table.c.expires_at <= instant,
-                    )
+                delete(table).where(
+                    table.c.environment == environment,
+                    table.c.expires_at <= instant,
                 )
-            statement = (
-                _insert_for_dialect(session, table)
+            )
+                statement = (
+                    _insert_for_dialect(session, table)
                     .values(
                         environment=environment,
                         nonce_hash=nonce_hash,
@@ -88,8 +88,8 @@ class SharedControlStore:
                     )
                     .returning(table.c.nonce_hash)
                 )
-            claimed = (await session.execute(statement)).scalar_one_or_none()
-            return claimed is not None
+                claimed = (await session.execute(statement)).scalar_one_or_none()
+                return claimed is not None
 
     async def take_daily_llm_budget(
         self,
@@ -129,8 +129,8 @@ class SharedControlStore:
                 .returning(table.c.calls)
             )
             async with session.begin():
-            consumed = (await session.execute(statement)).scalar_one_or_none()
-            return consumed is not None
+                consumed = (await session.execute(statement)).scalar_one_or_none()
+                return consumed is not None
 
 
     async def consume_rate_limit_bucket(
@@ -161,9 +161,9 @@ class SharedControlStore:
         window_start_epoch = epoch - (epoch % window_seconds)
         window_start = datetime.fromtimestamp(window_start_epoch, tz=UTC)
         expires_at = window_start + timedelta(seconds=window_seconds)
-        key_material = f"{environment}:{window_seconds}:{key}".encode("utf-8")
+        key_material = f"{environment}:{window_seconds}:{key}".encode()
         key_hash = hmac.new(
-            settings.SECRET_KEY.encode("utf-8"),
+            settings.SECRET_KEY.encode(),
             key_material,
             hashlib.sha256,
         ).hexdigest()
@@ -173,7 +173,7 @@ class SharedControlStore:
             # Opportunistic cleanup every five minutes per process keeps
             # expired IP buckets bounded without a scheduler or Redis.
             monotonic_now = time.monotonic()
-                if now is None and monotonic_now - self._last_rate_limit_cleanup >= 300:
+            if now is None and monotonic_now - self._last_rate_limit_cleanup >= 300:
                 await session.execute(
                     delete(table).where(
                         table.c.environment == environment,
@@ -182,8 +182,8 @@ class SharedControlStore:
                 )
                 self._last_rate_limit_cleanup = monotonic_now
 
-            statement = (
-                _insert_for_dialect(session, table)
+                statement = (
+                    _insert_for_dialect(session, table)
                     .values(
                         environment=environment,
                         bucket_hash=key_hash,
