@@ -52,7 +52,7 @@ def test_validate_command_reports_campaign_and_sha():
     result = run("validate")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "scripts=15" in result.stdout
-    assert "28790ac5a23b8dc31e1f16306e23b1cfdeb184f" in result.stdout
+    assert "28790ac5a23b81a15db88a820ca0dd119f5ec0e0" in result.stdout
 
 
 def test_render_writes_prompt_files_and_hash_index(tmp_path: Path):
