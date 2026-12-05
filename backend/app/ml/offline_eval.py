@@ -49,7 +49,7 @@ def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
     """Reject malformed predictions and outcomes instead of reporting metrics."""
     for probability, observed in pairs:
         if isinstance(probability, bool) or not isinstance(probability, (int, float)):
-            raise ValueError(f"probabilidad no numérica: {probability!r}")
+            raise TypeError(f"probabilidad no numérica: {probability!r}")
         try:
             numeric_probability = float(probability)
         except (OverflowError, ValueError):
