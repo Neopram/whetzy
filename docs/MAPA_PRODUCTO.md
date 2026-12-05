@@ -123,3 +123,8 @@ ellas se rehace, su especificación se escribe aquí o en un brief antes de toca
   reclutamiento ES/EN, `MARKETPLACE.md` y `API.md` dicen ya 80/20, como ADR-41 y el código
   (`payment_service.INSTRUCTOR_SHARE = 0.80`). ADR-29 (70/30) queda como historia, enmendada
   por ADR-41.
+
+
+## Addendum — capacidades transversales D01–D15 — 2026-11-29
+
+El mapa de páginas y rutas se complementa con `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`, que describe quince dominios de capacidad que pueden atravesar varias pantallas y servicios. Una pantalla no es evidencia de una capacidad completa: mapear journeys, backend, contratos, datos, accesibilidad, estados de error y pruebas. Este catálogo no altera las rutas existentes ni autoriza nuevas páginas por defecto.

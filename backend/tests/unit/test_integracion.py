@@ -164,7 +164,8 @@ class TestCifras:
         figuras.aplicar(arbol, SNAP, escribir=True)
         cat = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
         for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** |",
-                         "las 924 skills tienen lección", "924/924 skills con lección", "14.141 Q · 15,3 por skill",
+                         "| Lecciones | **924 archivos JSON**", "existen 924 archivos JSON de lección",
+                         "14.141 Q (snapshot de #476; recuento local pendiente)",
                          "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):
             assert esperado in cat, esperado
         assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
@@ -253,6 +254,10 @@ class TestPuertas:
         for imprescindible in ("Pyodide", "cargador del corpus real", "tests/content", "check_docs", "sin marcas",
                                "contra Postgres"):
             assert imprescindible in nombres
+        por_nombre = {p.nombre: p.argv for p in puertas.catalogo("python")}
+        sufijo = ".cmd" if sys.platform == "win32" else ""
+        assert por_nombre["frontend: tipos"][0] == f"npx{sufijo}"
+        assert por_nombre["frontend: vitest"][0] == f"npm{sufijo}"
 
     def test_cargador_postgres_solo_local_y_sin_url_queda_saltada(self, monkeypatch):
         monkeypatch.delenv(puertas._PG_ENV, raising=False)
@@ -290,6 +295,10 @@ def repo(tmp_path: Path) -> Path:
     r = tmp_path / "r"
     r.mkdir()
     _git(r, "init", "-q", "-b", "main")
+    # The integration orchestrator invokes git commit itself; persist an
+    # identity in the temporary repo rather than relying on runner-global config.
+    subprocess.run(["git", "config", "--local", "user.name", "test"], cwd=r, check=True)
+    subprocess.run(["git", "config", "--local", "user.email", "test@example.com"], cwd=r, check=True)
     _w(r, "docs/CHANGELOG.md", "# Changelog\n\n---\n## base\n")
     _w(r, "backend/tests/content/exec_reference_solutions.json", dump({"a": {"k": 1}}))
     _w(r, "content/sources/index.json", fuentes(F1))

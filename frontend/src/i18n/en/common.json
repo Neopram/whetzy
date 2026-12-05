@@ -227,15 +227,15 @@
     "todayReview": "Review {{count}}",
     "todayPractice": "Practise {{name}}",
     "activity": {
-          "title": "Your activity",
-          "today": "Today",
-          "week": "7 days",
-          "month": "30 days",
-          "answers_one": "{{count}} answer",
-          "answers_other": "{{count}} answers",
-          "accuracy": "{{pct}}% correct",
-          "noAccuracy": "No answers",
-          "note": "Time answering: how long you take to respond. Reading lessons isn't counted."
+      "title": "Your activity",
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days",
+      "answers_one": "{{count}} answer",
+      "answers_other": "{{count}} answers",
+      "accuracy": "{{pct}}% correct",
+      "noAccuracy": "No answers",
+      "note": "Time answering: how long you take to respond. Reading lessons isn't counted."
     },
     "stateMore": "Show detail",
     "stateLess": "Hide detail",
@@ -332,7 +332,10 @@
     "moduleMastered": "{{mastered}} of {{total}} skills mastered",
     "needsReview": "Review",
     "openLesson": "Open the lesson",
-    "source": "Source"
+    "source": "Source",
+    "certMetaNoFigures": "{{provider}}",
+    "masteredCount_one": "{{count}} skill mastered",
+    "masteredCount_other": "{{count}} skills mastered"
   },
   "stats": {
     "title": "Statistics",
@@ -369,7 +372,11 @@
     "changeTrack": "Change",
     "chooseTrack": "Choose",
     "weeklyTime": "Time per week",
-    "weeklyTimeOptions": { "0": "<3 h", "1": "3-10 h", "2": ">10 h" },
+    "weeklyTimeOptions": {
+      "0": "<3 h",
+      "1": "3-10 h",
+      "2": ">10 h"
+    },
     "darkMode": "Dark mode",
     "streakReminders": "Streak reminders",
     "signOut": "Sign out",
@@ -407,7 +414,9 @@
     "publicProfile": "Public profile",
     "publicProfileHint": "Private by default. If you turn it on, anyone with the link whetzy.com/u/{{handle}} will see your name, avatar, streak, mastered skills, certificates and verified projects. Your email is never shown. You can turn it off at any time and the link stops working.",
     "grantedPlan": "You have {{plan}} until {{date}}: you earned it by inviting friends.",
-    "goAdmin": "Admin panel"
+    "goAdmin": "Admin panel",
+    "pushPrefsLoading": "Loading preference…",
+    "pushPrefsError": "We couldn't load or save this preference. Refresh the page and try again."
   },
   "quiz": {
     "close": "Close",
@@ -454,6 +463,7 @@
       "retry": "Try again",
       "sourceGrounded": "Based on course content",
       "sourceGeneral": "General knowledge — not verified against the course",
+      "sourcesTitle": "Sources used",
       "upsellBadge": "Pro",
       "upsellTitle": "AI tutor explanations",
       "upsellBody": "Step-by-step explanations for every question are part of Pro.",
@@ -514,6 +524,7 @@
     "output": "Output",
     "rerunNeeded": "You changed the code: run it again before submitting.",
     "savedOffline": "Offline — saved for sync",
+    "requestTimedOut": "We couldn't confirm whether your answer was saved. Refresh the session and check its state before answering again.",
     "diff": {
       "easy": "Easy",
       "medium": "Medium",
@@ -576,6 +587,8 @@
     "status_expired": "Expired",
     "youGotIt": "Correct!",
     "youMissedIt": "Wrong: the right one is marked.",
+    "savingAnswer": "Saving your answer…",
+    "answerNotSaved": "We couldn't confirm that your answer was saved. Your choice is still selected: press the same option to retry. Don't move on until the explanation appears.",
     "completed": "Duel complete!",
     "waitingResult": "Once your opponent finishes, you'll see the result in the list.",
     "viewMyDuels": "View my duels",
@@ -1029,7 +1042,9 @@
     "titlePreparation": "Whetzy preparation certificate",
     "preparationNote": "Attests preparation with Whetzy for this certification. It does not replace the vendor's official exam.",
     "qrAlt": "Certificate verification QR code",
-    "downloadBadge": "Download Open Badge credential"
+    "downloadBadge": "Download Open Badge credential",
+    "temporarilyUnavailable": "We can't verify this certificate right now. Please try again shortly.",
+    "retry": "Retry"
   },
   "admin": {
     "referrals": {
@@ -1186,6 +1201,11 @@
     "log": {
       "title": "Admin log",
       "empty": "Nothing in the log yet.",
+      "result": "Result",
+      "requestId": "Request ID",
+      "results": {
+        "success": "Confirmed"
+      },
       "actions": {
         "view": "Opened the profile",
         "resend_verification": "Resent verification",
@@ -1368,7 +1388,7 @@
       "blurb": "Full adaptive engine, track final exam and certificate included.",
       "perks": [
         "All tracks and their lessons",
-        "Adaptive sessions and scheduled reviews (unlimited)",
+        "Adaptive sessions and scheduled reviews",
         "Python, SQL and JavaScript exercises in the browser",
         "Placement test and timed mock exams",
         "Per-domain readiness, track final exam and verifiable Whetzy certificate",
@@ -1486,7 +1506,8 @@
       "sending": "Sending…",
       "sent": "Check your inbox: we sent you a link to confirm your subscription.",
       "invalid": "Enter a valid email address.",
-      "error": "We couldn't register your subscription. Please try again in a moment."
+      "error": "We couldn't register your subscription. Please try again in a moment.",
+      "uncertain": "Your request may have been accepted, but we didn't receive confirmation. Check your inbox before submitting again."
     },
     "heroNote": "Free, no card. When you create your account you take a 20-question placement test. Python, SQL and JavaScript run in your browser.",
     "demo": {
@@ -1513,13 +1534,34 @@
       "routes_other": "{{count}} tracks"
     },
     "areas": {
-      "dev": { "name": "Development and programming", "desc": "Python, JavaScript, algorithms, backend and Git." },
-      "cloud": { "name": "Cloud infrastructure", "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes and infrastructure as code." },
-      "security": { "name": "Cybersecurity", "desc": "Cybersecurity from the fundamentals." },
-      "aiData": { "name": "AI and data", "desc": "AI fundamentals and engineering, data engineering and data science." },
-      "management": { "name": "Management and methods", "desc": "Software engineering and architecture, QA and Agile." },
-      "databases": { "name": "Databases", "desc": "SQL and NoSQL databases." },
-      "systems": { "name": "Systems and networks", "desc": "Linux, shell, networks and protocols." }
+      "dev": {
+        "name": "Development and programming",
+        "desc": "Python, JavaScript, algorithms, backend and Git."
+      },
+      "cloud": {
+        "name": "Cloud infrastructure",
+        "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes and infrastructure as code."
+      },
+      "security": {
+        "name": "Cybersecurity",
+        "desc": "Cybersecurity from the fundamentals."
+      },
+      "aiData": {
+        "name": "AI and data",
+        "desc": "AI fundamentals and engineering, data engineering and data science."
+      },
+      "management": {
+        "name": "Management and methods",
+        "desc": "Software engineering and architecture, QA and Agile."
+      },
+      "databases": {
+        "name": "Databases",
+        "desc": "SQL and NoSQL databases."
+      },
+      "systems": {
+        "name": "Systems and networks",
+        "desc": "Linux, shell, networks and protocols."
+      }
     },
     "heroPoints": {
       "p1": "Mock exams in the official format",
@@ -1640,10 +1682,10 @@
       "more_other": "and {{count}} more people"
     }
   },
-  "statusTitle": "System Status",
-  "statusOperational": "All systems operational",
-  "statusDegraded": "Degraded performance",
-  "statusDown": "System unavailable",
+  "statusTitle": "API and database status",
+  "statusOperational": "API and database operational",
+  "statusDegraded": "Database unavailable",
+  "statusDown": "API unavailable",
   "statusApi": "API",
   "statusDb": "Database",
   "statusLastChecked": "Last checked",
@@ -1673,6 +1715,9 @@
     "step": "Step",
     "runTests": "Run Tests",
     "testsPassed": "✅ All tests passed!",
+    "localTestsPassed": "✅ Local tests pass in this browser.",
+    "localTestsUnverified": "The server saved your code, but it cannot verify this local result. This step is not marked complete and progress does not advance.",
+    "runtimeUnverified": "Python and JavaScript run in your browser. Because the server cannot yet verify those results, you can explore and save your code, but these steps do not advance or create verified evidence.",
     "completed": "Project completed!",
     "fromTrack": "Projects in this track",
     "count_one": "{{count}} guided project",
@@ -1723,7 +1768,7 @@
     "behind": {
       "catalogBreadth": {
         "label": "Catalogue breadth:",
-        "text": "{{tracks}} tracks / {{courses}} courses. It is our weakest dimension and we don't claim a delivery pace we can't show."
+        "text": "It is our weakest dimension and we don't claim a delivery pace we can't show."
       },
       "videoContent": {
         "label": "Video content:",
@@ -1740,8 +1785,13 @@
     },
     "footer": "Whetzy",
     "backToApp": "Back to the app",
-    "engineLicense": "proprietary engine",
-    "contentPsf": "PSF content"
+    "engineLicense": "proprietary software",
+    "snapshotStatus": "This page explains the method and its limits; it does not publish a catalogue counter. The code version and the exact content tree included in the build are identified separately.",
+    "codeBuildLabel": "Code commit",
+    "contentSnapshotLabel": "Content tree (Git)",
+    "contentUpdatedLabel": "Last commit that changed content",
+    "buildUnavailable": "Unavailable in this environment",
+    "contentLicense": "original content CC BY-NC-ND 4.0; third-party material retains its own licence"
   },
   "report": {
     "title": "Mastery report",
@@ -1754,7 +1804,9 @@
     "trackMeta": "{{mastered}} of {{total}} skills mastered",
     "masteredSkills": "Mastered skills",
     "method": "Mastery is estimated by Whetzy's adaptive engine from your answers. This is a snapshot as of the date shown; it is not a certificate and does not replace any vendor's exam.",
-    "print": "Save as PDF"
+    "print": "Save as PDF",
+    "temporarilyUnavailable": "We can't retrieve this report right now. Please try again shortly.",
+    "retry": "Retry"
   },
   "twoFactor": {
     "title": "Two-step verification",
@@ -1838,7 +1890,11 @@
       "noFiles": "No file matches.",
       "unreadable": "{{count}} files could not be read.",
       "itemsCount": "{{count}} items",
-      "section": { "questions": "Questions", "lessons": "Lessons", "glossary": "Glossary" },
+      "section": {
+        "questions": "Questions",
+        "lessons": "Lessons",
+        "glossary": "Glossary"
+      },
       "pickFile": "Pick a file to see its items.",
       "pickItem": "Pick an item to inspect it.",
       "itemsTitle": "Items in {{path}}",
@@ -1901,7 +1957,10 @@
     "academic": {
       "calibrationTitle": "Engine calibration",
       "calibrationNote": "What the engine expected against what happened, over every real response. “I don't know” answers and the placement test are left out.",
-      "model": { "bkt": "BKT (skill mastery)", "elo": "Elo (learner-question difficulty)" },
+      "model": {
+        "bkt": "BKT (skill mastery)",
+        "elo": "Elo (learner-question difficulty)"
+      },
       "insufficient": "Insufficient sample: {{n}} of {{minN}} responses and {{users}} of {{minUsers}} learners. These figures are not conclusive.",
       "sufficient": "Sufficient sample: {{n}} responses from {{users}} learners.",
       "brier": "Brier (0 = perfect)",
@@ -1950,5 +2009,6 @@
       "discard": "Close without saving",
       "keep": "Keep editing"
     }
-  }
+  },
+  "statusScopeNote": "This check only verifies that the API responds and the database accepts a basic query. It does not check the AI tutor, payments, email, workers, notifications or code runtime."
 }

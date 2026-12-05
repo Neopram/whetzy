@@ -167,8 +167,69 @@ def test_canceled_subscription_removes_access(user) -> None:
 
 
 def test_past_due_keeps_access_while_paddle_retries(user) -> None:
-    paddle_billing.apply_subscription_event(user, "subscription.updated", _sub(user.id, status="past_due"))
-    assert user.subscription_status == "past_due" and user_meets_tier(user, "plus")
+    # A past_due event may update only a subscription that was already granted.
+    assert paddle_billing.apply_subscription_event(
+        user, "subscription.created", _sub(user.id)
+    )
+    expires_at = user.subscription_expires_at
+
+    applied = paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
+
+    assert applied is True
+    assert user.subscription_status == "past_due"
+    assert user.is_premium is True and user_meets_tier(user, "plus")
+    assert user.subscription_expires_at == expires_at
+
+
+def test_past_due_for_another_provider_does_not_grant_or_replace_entitlement(user) -> None:
+    user.subscription_provider = "revenuecat"
+    user.paddle_subscription_id = None
+    user.subscription_tier = "pro"
+    user.subscription_status = "active"
+    user.is_premium = True
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+
+    before = (
+        user.subscription_provider,
+        user.subscription_tier,
+        user.subscription_status,
+        user.is_premium,
+        user.subscription_expires_at,
+    )
+    applied = paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
+
+    assert applied is False
+    assert (
+        user.subscription_provider,
+        user.subscription_tier,
+        user.subscription_status,
+        user.is_premium,
+        user.subscription_expires_at,
+    ) == before
+
+
+def test_past_due_for_different_paddle_subscription_is_ignored(user) -> None:
+    user.subscription_provider = "paddle"
+    user.paddle_subscription_id = "sub_01current"
+    user.subscription_tier = "plus"
+    user.subscription_status = "active"
+    user.is_premium = True
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+
+    applied = paddle_billing.apply_subscription_event(
+        user,
+        "subscription.updated",
+        _sub(user.id, status="past_due", sub_id="sub_02other"),
+    )
+
+    assert applied is False
+    assert user.paddle_subscription_id == "sub_01current"
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
 
 
 def test_paused_subscription_removes_access(user) -> None:
@@ -178,15 +239,24 @@ def test_paused_subscription_removes_access(user) -> None:
 
 
 def test_a_stale_cancel_for_an_old_subscription_does_not_touch_the_new_one(user) -> None:
-    """Entrega de webhooks no garantiza orden: el `canceled` de la suscripción
-    vieja puede llegar después de que el usuario ya pagó una nueva."""
-    paddle_billing.apply_subscription_event(user, "subscription.created", _sub(user.id, sub_id="sub_old"))
-    paddle_billing.apply_subscription_event(
-        user, "subscription.created", _sub(user.id, price=PRO, sub_id="sub_new")
+    """An old subscription is ended before its replacement; a late duplicate
+    cancellation must not revoke the replacement's entitlement."""
+    old = _sub(user.id, sub_id="sub_old")
+    assert paddle_billing.apply_subscription_event(user, "subscription.created", old)
+
+    ended = _sub(
+        user.id,
+        sub_id="sub_old",
+        status="canceled",
+        canceled_at=datetime.now(UTC).isoformat(),
     )
+    assert paddle_billing.apply_subscription_event(user, "subscription.canceled", ended)
+
+    replacement = _sub(user.id, price=PRO, sub_id="sub_new")
+    assert paddle_billing.apply_subscription_event(user, "subscription.created", replacement)
     assert user.paddle_subscription_id == "sub_new" and user.is_premium is True
 
-    stale = _sub(user.id, sub_id="sub_old", status="canceled", canceled_at=datetime.now(UTC).isoformat())
+    stale = _sub(user.id, sub_id="sub_old", status="canceled", canceled_at=ended["canceled_at"])
     applied = paddle_billing.apply_subscription_event(user, "subscription.canceled", stale)
 
     assert applied is False
@@ -200,6 +270,33 @@ def test_an_unknown_price_leaves_the_user_alone(user) -> None:
 
 
 # ── Endpoint ──────────────────────────────────────────────────────────────────
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "missing_field,bad_value",
+    [
+        ("event_id", None),
+        ("event_id", ""),
+        ("event_type", None),
+        ("occurred_at", None),
+        ("occurred_at", "not-a-timestamp"),
+    ],
+)
+async def test_webhook_rejects_an_incomplete_event_envelope(
+    client, db_session, user, missing_field: str, bad_value
+) -> None:
+    """No webhook may bypass the event ledger or subscription ordering guard."""
+    payload = json.loads(_event("subscription.created", _sub(user.id)))
+    if bad_value is None:
+        payload.pop(missing_field, None)
+    else:
+        payload[missing_field] = bad_value
+    response = await _post(client, json.dumps(payload).encode())
+    assert response.status_code == 400
+    assert (await db_session.scalar(select(func.count()).select_from(PaddleEvent))) == 0
+    await db_session.refresh(user)
+    assert user.is_premium is False
 
 
 @pytest.mark.asyncio
@@ -219,6 +316,39 @@ async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_sess
         )
     )
     assert started.scalar_one() == 1
+
+
+@pytest.mark.asyncio
+async def test_webhook_past_due_updates_only_the_current_paddle_subscription(
+    client, db_session, user
+) -> None:
+    created = _event("subscription.created", _sub(user.id))
+    assert (await _post(client, created)).status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    expires_at = user.subscription_expires_at
+
+    past_due = _event(
+        "subscription.updated",
+        _sub(user.id, status="past_due"),
+        event_id="evt_paddle_current_past_due",
+    )
+    response = await _post(client, past_due)
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_01test"
+    assert user.subscription_status == "past_due"
+    assert user.is_premium is True
+    assert user.subscription_expires_at == expires_at
+
+    # A redelivery is acknowledged but cannot change the persisted result.
+    duplicate = await _post(client, past_due)
+    assert duplicate.status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_status == "past_due"
 
 
 @pytest.mark.asyncio
@@ -306,7 +436,11 @@ async def test_an_approved_refund_revokes_the_certification_purchase(client, db_
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01refund")
     )).scalars().all()
-    assert rows == []
+    # The refunded purchase remains as an audit record but no longer grants access.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
+    from app.services import certification as certification_service
+
+    assert await certification_service.purchase_for(db_session, user.id, "trkCERT3") is None
 
 
 @pytest.mark.asyncio
@@ -570,21 +704,27 @@ async def test_an_older_update_after_the_cancel_does_not_restore_the_plan(
     generó antes del `canceled` de la MISMA suscripción y llega después no
     devuelve el plan."""
     now = datetime.now(UTC)
-    created = _event("subscription.created", _sub(user.id), occurred_at=now - timedelta(minutes=10))
+    created = _event("subscription.created", _sub(user.id), occurred_at=now - timedelta(minutes=15))
     cancel = _event(
         "subscription.canceled",
-        _sub(user.id, status="canceled", canceled_at=now.isoformat()),
-        occurred_at=now,
+        _sub(user.id, status="canceled", canceled_at=(now - timedelta(minutes=8)).isoformat()),
+        occurred_at=now - timedelta(minutes=8),
+    )
+    replacement = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_02replacement"),
+        occurred_at=now - timedelta(minutes=5),
     )
     late_update = _event(
         "subscription.updated", _sub(user.id), occurred_at=now - timedelta(minutes=5)
     )
-    for body in (created, cancel, late_update):
+    for body in (created, cancel, replacement, late_update):
         assert (await _post(client, body)).status_code == 200
 
     await db_session.refresh(user)
-    assert user.is_premium is False
-    assert user.subscription_status == "canceled"
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    assert user.paddle_subscription_id == "sub_02replacement"
 
 
 @pytest.mark.asyncio
@@ -601,6 +741,146 @@ async def test_a_newer_update_still_applies(client, db_session, user) -> None:
         assert (await _post(client, body)).status_code == 200
     await db_session.refresh(user)
     assert user.is_premium is True
+
+
+@pytest.mark.asyncio
+async def test_a_second_live_paddle_subscription_goes_to_manual_review(
+    client, db_session, user
+) -> None:
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    first = _event("subscription.created", _sub(user.id, sub_id="sub_01current"))
+    second = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_02replacement"),
+        event_id="evt_second_live_paddle",
+    )
+    assert (await _post(client, first)).status_code == 200
+    assert (await _post(client, second)).status_code == 200
+
+    await db_session.refresh(user)
+    assert user.paddle_subscription_id == "sub_01current"
+    assert user.is_premium is True
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "paddle",
+            BillingProviderEvent.event_id == "evt_second_live_paddle",
+        )
+    )
+    assert row is not None and row.status == "manual_review"
+
+
+@pytest.mark.asyncio
+async def test_paddle_purchase_cannot_replace_a_live_revenuecat_entitlement(
+    client, db_session, user
+) -> None:
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    user.subscription_provider = "revenuecat"
+    user.subscription_tier = "pro"
+    user.subscription_status = "active"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=30)
+    user.is_premium = True
+    await db_session.commit()
+
+    body = _event("subscription.created", _sub(user.id), event_id="evt_paddle_cross_rail")
+    assert (await _post(client, body)).status_code == 200
+    await db_session.refresh(user)
+    assert user.subscription_provider == "revenuecat"
+    assert user.is_premium is True
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "paddle",
+            BillingProviderEvent.event_id == "evt_paddle_cross_rail",
+        )
+    )
+    assert row is not None and row.status == "manual_review"
+
+
+@pytest.mark.asyncio
+async def test_full_refund_for_old_paddle_subscription_cannot_revoke_new_plan(
+    client, db_session, user, monkeypatch
+) -> None:
+    calls: list[tuple[str, bool]] = []
+
+    async def cancel(sub_id: str, *, immediately: bool = False) -> bool:
+        calls.append((sub_id, immediately))
+        return True
+
+    monkeypatch.setattr(paddle_billing, "cancel_subscription", cancel)
+
+    now = datetime.now(UTC)
+    # Keep provider event time monotonic: create old, end old, then create replacement.
+    created = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_01old"),
+        occurred_at=now - timedelta(minutes=3),
+    )
+    assert (await _post(client, created)).status_code == 200
+
+    ended = _event(
+        "subscription.canceled",
+        _sub(user.id, sub_id="sub_01old", status="canceled", canceled_at=(now-timedelta(minutes=2)).isoformat()),
+        occurred_at=now-timedelta(minutes=2),
+    )
+    replacement = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_02new"),
+        occurred_at=now-timedelta(minutes=1),
+    )
+    assert (await _post(client, ended)).status_code == 200
+    assert (await _post(client, replacement)).status_code == 200
+
+    refund = {
+        "action": "refund", "type": "full", "status": "approved",
+        "transaction_id": "txn_old", "subscription_id": "sub_01old",
+        "custom_data": {"user_id": str(user.id)},
+    }
+    assert (await _post(client, _event("adjustment.created", refund))).status_code == 200
+    await db_session.refresh(user)
+    assert user.paddle_subscription_id == "sub_02new"
+    assert user.is_premium is True
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_paddle_subscription_event_for_inactive_account_is_manual_review(
+    client, db_session, user
+) -> None:
+    from app.models.payment_provider_event import BillingProviderEvent
+
+    user.is_active = False
+    await db_session.commit()
+    body = _event(
+        "subscription.created",
+        _sub(user.id, sub_id="sub_paid_after_deletion"),
+        event_id="evt_inactive_paddle_purchase",
+    )
+    response = await _post(client, body)
+    assert response.status_code == 200
+    await db_session.refresh(user)
+    assert user.is_active is False
+    assert user.is_premium is False
+    assert user.paddle_subscription_id is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "paddle",
+            BillingProviderEvent.event_id == "evt_inactive_paddle_purchase",
+        )
+    )
+    assert row is not None and row.status == "manual_review"
+
+
+@pytest.mark.asyncio
+async def test_paddle_subscription_event_requires_entity_id(client) -> None:
+    body = _event("subscription.created", _sub(uuid.uuid4()))
+    import json
+    payload = json.loads(body)
+    payload["data"].pop("id", None)
+    raw = json.dumps(payload, separators=(",", ":")).encode()
+    signature = _sign(raw)
+    response = await client.post(WEBHOOK, content=raw, headers={"Paddle-Signature": signature})
+    assert response.status_code == 400
 
 
 @pytest.mark.asyncio
@@ -759,7 +1039,8 @@ async def test_a_redelivered_purchase_after_its_refund_does_not_grant_again(
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01redo")
     )).scalars().all()
-    assert rows == []
+    # A redelivery of the refunded transaction cannot restore the certificate.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
 
 
 # ── Doble pago de la certificación (dueño, 2026-10-29) ─────────────────────────
@@ -931,3 +1212,32 @@ async def test_a_paddle_trial_keeps_access_but_is_stored_as_trialing(client, db_
     assert (await _post(client, _event("subscription.updated", _sub(user.id)))).status_code == 200
     await db_session.refresh(user)
     assert (user.subscription_status, user.is_premium) == ("active", True)
+
+
+@pytest.mark.parametrize(
+    ("period_end", "expected_reason"),
+    [
+        (None, "missing_subscription_period_end"),
+        ("2020-01-01T00:00:00+00:00", "subscription_period_end_not_future"),
+    ],
+)
+def test_active_recurring_subscription_without_future_period_end_is_rejected(
+    user, period_end: str | None, expected_reason: str
+) -> None:
+    data = _sub(user.id)
+    data["current_billing_period"] = {
+        "starts_at": datetime.now(UTC).isoformat(),
+        "ends_at": period_end,
+    }
+
+    assert (
+        paddle_billing.subscription_conflict_reason(
+            user, "subscription.created", data
+        )
+        == expected_reason
+    )
+    assert paddle_billing.apply_subscription_event(
+        user, "subscription.created", data
+    ) is False
+    assert user.is_premium is False
+    assert user.subscription_provider is None

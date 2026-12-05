@@ -12,13 +12,12 @@ from __future__ import annotations
 import ipaddress
 import logging
 from datetime import UTC, datetime
-from typing import Any, cast
+from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select
-from sqlalchemy.engine import CursorResult
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -156,14 +155,11 @@ async def unsubscribe(
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Remove a push subscription for the current user."""
-    result = cast(
-        "CursorResult[Any]",
-        await db.execute(
-            delete(PushSubscription).where(
-                PushSubscription.user_id == user.id,
-                PushSubscription.endpoint == body.endpoint,
-            )
-        ),
+    result = await db.execute(
+        delete(PushSubscription).where(
+            PushSubscription.user_id == user.id,
+            PushSubscription.endpoint == body.endpoint,
+        )
     )
     await db.commit()
     removed = result.rowcount > 0
@@ -172,6 +168,14 @@ async def unsubscribe(
 
 class PushPreferencesRequest(BaseModel):
     streak_enabled: bool
+
+
+@router.get("/preferences", status_code=status.HTTP_200_OK)
+async def read_preferences(
+    user: User = Depends(get_current_user),
+) -> dict[str, bool]:
+    """Return the persisted streak-reminder preference for the current user."""
+    return {"push_streak_enabled": bool(user.push_streak_enabled)}
 
 
 @router.patch("/preferences", status_code=status.HTTP_200_OK)

@@ -1,0 +1,212 @@
+{
+ "id": "pl10",
+ "skill_id": "sk010102",
+ "fuente_fichero": "Doc/tutorial/floatingpoint.rst",
+ "titulo_es": "float y sus límites: por qué 0.1 no es exactamente 0.1",
+ "titulo_en": "float and its limits: why 0.1 is not exactly 0.1",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": ["f01"],
+   "titulo_es": "El carrito que no llega a 0.30",
+   "titulo_en": "The cart that does not reach 0.30",
+   "texto_es": "Una tienda en línea ofrece envío gratis cuando el importe del carrito llega a 0.30. Para probar la regla, el desarrollador monta un carrito de juguete con tres artículos de 0.10 cada uno. Suma los tres precios y compara el total con el umbral usando la igualdad. El programa responde que el carrito no llega, aunque a simple vista tres veces 0.10 son 0.30. El cliente ve «falta importe» y el equipo sospecha que Python tiene un fallo.\n\nNo lo tiene. Es una consecuencia de la forma en que el hardware guarda los números con decimales. En esta lección vas a entender por qué ocurre, a ver el valor que de verdad se almacena, a conocer las herramientas que permiten comparar y sumar con sentido y a distinguir cuándo conviene dejar de usar float. Al final volverás a este carrito y lo resolverás con una comparación fiable que decide si el envío es gratis.",
+   "texto_en": "An online shop offers free shipping when the cart total reaches 0.30. To test the rule, the developer builds a toy cart with three items priced 0.10 each. The program adds the three prices and compares the total with the threshold using equality. It answers that the cart falls short, even though at a glance three times 0.10 is 0.30. The customer sees «add more» and the team suspects a bug in Python.\n\nThere is no bug. It is a consequence of the way hardware stores numbers that have decimals. In this lesson you will understand why it happens, see the value that is really stored, learn the tools that let you compare and add sensibly, and tell when it is better to stop using float. At the end you will come back to this cart and solve it with a reliable comparison that decides whether shipping is free."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": ["f01", "f02"],
+   "titulo_es": "Un float es una fracción en base 2",
+   "titulo_en": "A float is a base 2 fraction",
+   "texto_es": "Dentro del ordenador, un float se guarda como una fracción binaria, es decir, una fracción cuyo denominador es una potencia de dos. En base 10, la fracción 0.625 vale 6/10 + 2/100 + 5/1000. En base 2, la fracción 0.101 vale 1/2 + 0/4 + 1/8. Las dos notaciones describen valores igual de legítimos; solo cambia la base con la que se escriben.\n\nEl inconveniente es que la mayoría de las fracciones decimales no se pueden escribir de forma exacta en binario. Lo que tecleas en el código es, en general, una aproximación: la máquina almacena la fracción binaria más cercana que le cabe. Piensa en 1/3 en base 10. Puedes aproximarlo con 0.3, mejor con 0.33, mejor aún con 0.333, y cada dígito extra lo acerca, pero por muchos dígitos que escribas nunca será exactamente un tercio. Con 0.1 ocurre lo mismo en base 2: su desarrollo binario es una cadena infinita que se repite, y cualquier corte finito solo da una aproximación.\n\nEste fenómeno se llama error de representación. No es un defecto de Python ni de tu código. Lo verás en C, C++, Java, Fortran y en muchos otros lenguajes, porque todos se apoyan en la aritmética de coma flotante del mismo hardware; algunos simplemente no muestran la diferencia por defecto.\n\nEl programa asociado deja ver lo que se guarda: imprime 0.1, luego diecisiete decimales, la razón entera del número y el valor decimal completo almacenado.",
+   "texto_en": "Inside the computer, a float is stored as a binary fraction, that is, a fraction whose denominator is a power of two. In base 10, the fraction 0.625 is worth 6/10 + 2/100 + 5/1000. In base 2, the fraction 0.101 is worth 1/2 + 0/4 + 1/8. Both notations describe equally legitimate values; only the base used to write them changes.\n\nThe drawback is that most decimal fractions cannot be written exactly in binary. What you type in your code is, in general, an approximation: the machine stores the closest binary fraction it can fit. Think of 1/3 in base 10. You can approximate it with 0.3, better with 0.33, better still with 0.333, and every extra digit brings you closer, but however many digits you write it will never be exactly one third. The same happens with 0.1 in base 2: its binary expansion is an endless repeating string, and any finite cut gives only an approximation.\n\nThis phenomenon is called representation error. It is not a defect of Python or of your code. You will see it in C, C++, Java, Fortran and many other languages, because they all rely on the floating-point arithmetic of the same hardware; some of them just do not show the difference by default.\n\nThe attached program lets you see what is stored: it prints 0.1, then seventeen decimals, the integer ratio of the number and the complete decimal value stored.",
+   "codigo_ref": "c2"
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": ["f02"],
+   "titulo_es": "Cuánto cabe: 53 bits y la cuenta de 0.1",
+   "titulo_en": "How much fits: 53 bits and the arithmetic of 0.1",
+   "texto_es": "En casi todas las máquinas y plataformas actuales, un float de Python es un valor IEEE 754 de tipo binary64, llamado de doble precisión. Ese formato dispone de 53 bits de precisión. Al leer 0.1, el ordenador busca la fracción de la forma J dividido entre dos elevado a N que más se le acerque, donde J es un entero con exactamente 53 bits: J es como mínimo dos elevado a 52 y estrictamente menor que dos elevado a 53.\n\nDe la aproximación 1/10 ≈ J/2^N se despeja J ≈ 2^N/10. El único valor de N que deja a J con esos 53 bits justos es 56. La primera línea del programa lo comprueba. Después se divide dos elevado a 56 entre 10 y se mira el resto, que es 6. Como 6 es más de la mitad de 10, el mejor J se obtiene redondeando el cociente hacia arriba, y la tercera línea imprime ese valor, 7205759403792794.\n\nLa fracción resultante es 7205759403792794 / 2^56. Si divides numerador y denominador entre dos, queda 3602879701896397 / 2^55, la misma que viste con la razón entera en el programa anterior. La última línea del programa imprime justo esa mitad del numerador y el valor de dos elevado a 55, que es el denominador que apareció antes.\n\nComo hubo que redondear hacia arriba, el número guardado es un poco mayor que 1/10; si no se hubiera redondeado, sería un poco menor. En ningún caso puede ser exactamente 1/10. Por eso se dice que el ordenador nunca llega a «ver» 1/10: ve únicamente esa fracción concreta, la mejor aproximación de doble precisión que existe.",
+   "texto_en": "On almost all current machines and platforms, a Python float is an IEEE 754 value of type binary64, known as double precision. That format has 53 bits of precision. When reading 0.1, the computer looks for the fraction of the form J divided by two to the power N that comes closest, where J is an integer with exactly 53 bits: J is at least two to the 52 and strictly less than two to the 53.\n\nFrom the approximation 1/10 ≈ J/2^N you solve J ≈ 2^N/10. The only value of N that leaves J with exactly those 53 bits is 56. The first line of the program checks it. Then two to the 56 is divided by 10 and the remainder is inspected; it is 6. Since 6 is more than half of 10, the best J is obtained by rounding the quotient up, and the third line prints that value, 7205759403792794.\n\nThe resulting fraction is 7205759403792794 / 2^56. If you divide numerator and denominator by two, you get 3602879701896397 / 2^55, the same one you saw through the integer ratio in the previous program. The last line of the program prints exactly that halved numerator and the value of two to the 55, which is the denominator that appeared earlier.\n\nBecause rounding up was needed, the stored number is a little larger than 1/10; had it not been rounded up, it would be a little smaller. It can never be exactly 1/10. That is why we say the computer never gets to «see» 1/10: it sees only that particular fraction, the best double precision approximation that exists.",
+   "codigo_ref": "c3"
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": ["f01"],
+   "titulo_es": "Lo que ves no es lo que se guarda",
+   "titulo_en": "What you see is not what is stored",
+   "texto_es": "Python no escribe todos los decimales del valor binario guardado para 0.1; tendría que imprimir 0.1000000000000000055511151231257827021181583404541015625, más dígitos de los que a casi nadie le sirven. En su lugar muestra una versión redondeada. Hay muchos números decimales distintos que comparten la misma fracción binaria más próxima: 0.1, 0.10000000000000001 y el valor largo de antes se aproximan todos con la misma fracción. Cualquiera de ellos podría mostrarse sin romper la propiedad de que evaluar la representación textual devuelva el mismo número.\n\nHistóricamente, el prompt interactivo y la función repr elegían la versión de 17 dígitos significativos. Desde Python 3.1, en la mayoría de los sistemas, eligen la más corta, y por eso aparece 0.1.\n\nEsto es, en cierto sentido, una ilusión: solo redondeas lo que se muestra, no el valor de la máquina. Para una salida más agradable, usa formato de cadenas y fija el número de cifras. El programa asociado imprime pi con doce cifras significativas, con dos decimales y con repr. Además compara pi y 22/7 redondeados a dos decimales: coinciden, así que round sirve para comparar aproximaciones groseras.\n\nPara uso casual, si redondeas la visualización de tu resultado final al número de decimales que esperas, verás lo que querías ver. Si no quieres redondear a mano, str suele bastar, y para un control más fino existen las especificaciones de formato del método format de las cadenas.",
+   "texto_en": "Python does not write out all the decimals of the binary value stored for 0.1; it would have to print 0.1000000000000000055511151231257827021181583404541015625, more digits than almost anyone finds useful. Instead it shows a rounded version. Many different decimal numbers share the same nearest binary fraction: 0.1, 0.10000000000000001 and the long value from before are all approximated by the same fraction. Any of them could be displayed without breaking the property that evaluating the text representation gives back the same number.\n\nHistorically, the interactive prompt and the repr function chose the 17 significant digit version. Since Python 3.1, on most systems, they choose the shortest one, which is why 0.1 shows up.\n\nSo the neat output is a kind of mirage: you only round what is displayed, not the machine value. For a nicer output, use string formatting and fix the number of digits. The attached program prints pi with twelve significant digits, with two decimals and with repr. It also compares pi and 22/7 rounded to two decimals: they match, so round is useful for comparing rough approximations.\n\nFor casual use, if you round the display of your final result to the number of decimals you expect, you will see what you wanted to see. If you do not want to round by hand, str is usually enough, and for finer control there are the format specifiers of the string format method.",
+   "codigo_ref": "c4"
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": ["f01"],
+   "titulo_es": "Ver el valor exacto: razón entera y hexadecimal",
+   "titulo_en": "Seeing the exact value: integer ratio and hexadecimal",
+   "texto_es": "En las raras ocasiones en que de verdad necesitas el valor exacto de un float, Python ofrece dos métodos. El primero expresa el número como una fracción de enteros. Como esa razón es exacta, sirve para recrear el valor sin pérdida: dividir el numerador entre el denominador devuelve el mismo float. El segundo método escribe el número en hexadecimal, base 16, que también da el valor exacto que guarda tu ordenador, y existe una función inversa que reconstruye el float a partir de ese texto.\n\nComo la representación hexadecimal es exacta, resulta útil para llevar valores de forma fiable entre distintas versiones de Python, es decir, con independencia de la plataforma, y para compartir datos con lenguajes que leen ese formato, como Java y C99.\n\nEl programa asociado hace el recorrido con 3.14159 y las dos comprobaciones imprimen True: no se pierde información en el viaje.",
+   "texto_en": "On the rare occasions when you really need the exact value of a float, Python offers two methods. The first expresses the number as a fraction of integers. Because that ratio is exact, it can be used to recreate the value without loss: dividing the numerator by the denominator gives back the same float. The second method writes the number in hexadecimal, base 16, which also gives the exact value your computer stores, and an inverse function rebuilds the float from that text.\n\nBecause the hexadecimal representation is exact, it is useful for carrying values reliably between different versions of Python, that is, independently of the platform, and for sharing data with languages that read that format, like Java and C99.\n\nThe attached program does the round trip with 3.14159 and both checks print True: no information is lost along the way.",
+   "codigo_ref": "c7"
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": ["f01"],
+   "titulo_es": "Resolver el carrito de 0.30",
+   "titulo_en": "Solving the 0.30 cart",
+   "intro_es": "Reproducimos el carrito del escenario: tres artículos de 0.10 y un umbral de 0.30 para el envío gratis. El programa muestra por qué la igualdad falla y la sustituye por una comparación tolerante que da la respuesta correcta.",
+   "intro_en": "We reproduce the cart from the scenario: three items of 0.10 and a 0.30 threshold for free shipping. The program shows why equality fails and replaces it with a tolerant comparison that gives the right answer.",
+   "pasos": [
+    {
+     "es": "Importamos el módulo math, que contiene la función isclose, la herramienta pensada para comparar valores inexactos.",
+     "en": "We import the math module, which contains the isclose function, the tool designed for comparing inexact values.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Guardamos el precio 0.1 y sumamos tres veces ese precio. Cada suma es una operación de coma flotante y puede aportar un nuevo error de redondeo. También fijamos el umbral en 0.3, que es otra aproximación binaria distinta.",
+     "en": "We store the price 0.1 and add that price three times. Each addition is a floating-point operation and can contribute a new rounding error. We also set the threshold to 0.3, which is a different binary approximation.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La comparación con igualdad imprime False: el total almacenado no coincide con la aproximación guardada para 0.3, así que el carrito aparentemente no llega.",
+     "en": "The equality comparison prints False: the stored total does not match the approximation stored for 0.3, so the cart apparently falls short.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Con isclose comparamos con tolerancia y obtenemos True: los dos valores son iguales a efectos prácticos, que es lo que el negocio quería saber.",
+     "en": "With isclose we compare with tolerance and get True: the two values are equal for practical purposes, which is what the business wanted to know.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Para el cliente mostramos el total con dos decimales, que imprime 0.30, y el condicional basado en isclose decide la respuesta final: free_shipping. El carrito de juguete ya supera el umbral.",
+     "en": "For the customer we show the total with two decimals, which prints 0.30, and the conditional based on isclose decides the final answer: free_shipping. The toy cart now reaches the threshold.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Cuatro vistas del mismo 0.1",
+   "titulo_en": "Four views of the same 0.1",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {"es": "Vista", "en": "View"},
+      {"es": "Resultado", "en": "Result"}
+     ],
+     "filas": [
+      [{"es": "Lo que escribes y lo que Python imprime", "en": "What you type and what Python prints"}, "0.1"],
+      [{"es": "Con diecisiete decimales", "en": "With seventeen decimals"}, "0.10000000000000001"],
+      [{"es": "Fracción binaria guardada", "en": "Stored binary fraction"}, "3602879701896397 / 2**55"],
+      [{"es": "Valor decimal exacto guardado", "en": "Exact decimal value stored"}, "0.1000000000000000055511151231257827021181583404541015625"]
+     ]
+    }
+   },
+   "alt_es": "Tabla con cuatro filas que muestran el mismo número 0.1 de cuatro maneras: como se escribe, con diecisiete decimales, como fracción binaria y como valor decimal exacto almacenado.",
+   "alt_en": "Table with four rows showing the same number 0.1 in four ways: as typed, with seventeen decimals, as a binary fraction and as the exact decimal value stored."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": ["f01"],
+   "titulo_es": "Errores típicos con float",
+   "titulo_en": "Typical mistakes with float",
+   "items": [
+    {
+     "es": "Creer que redondear antes de comparar lo arregla. El programa suma tres veces el 0.1 redondeado y lo compara con el 0.3 redondeado: sigue dando False, porque ni el 0.1 ni el 0.3 pueden acercarse más a su valor exacto. Tampoco ayuda sumar diez veces 0.1 con un bucle: el resultado no es igual a 1.0. En cambio, la función sum aplicada a una lista de diez valores 0.1 sí da True, porque usa precisión extendida en los pasos intermedios. Si las cancelaciones son grandes, math.fsum va más allá: sigue todos los dígitos perdidos y redondea una sola vez, aunque es más lenta.",
+     "en": "Believing that rounding before comparing fixes it. The program adds the rounded 0.1 three times and compares it with the rounded 0.3: it still gives False, because neither 0.1 nor 0.3 can get any closer to its exact value. Adding 0.1 ten times in a loop does not help either: the result is not equal to 1.0. By contrast, the sum function applied to a list of ten 0.1 values does give True, because it uses extended precision in the intermediate steps. When large values mostly cancel out, math.fsum goes further: it tracks all the lost digits and rounds only once, although it is slower.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Pensar que hay un fallo en Python o en tu código. Aquí se comprueba que 0.1, 0.10000000000000001 y el valor decimal largo escrito en el programa son el mismo float, y que evaluar su representación devuelve el número original. Las tres comparaciones dan True. Distintos textos decimales caen en la misma fracción binaria; es la naturaleza de la coma flotante binaria.",
+     "en": "Thinking there is a bug in Python or in your code. Here you can check that 0.1, 0.10000000000000001 and the long decimal value written in the program are the same float, and that evaluating its representation gives back the original number. All three comparisons give True. Different decimal texts land on the same binary fraction; it is the nature of binary floating point.",
+     "codigo_ref": "c8"
+    },
+    {
+     "es": "Usar float cuando necesitas aritmética decimal exacta, por ejemplo en contabilidad. El módulo decimal implementa aritmética decimal pensada para aplicaciones contables y de alta precisión; el módulo fractions trabaja con números racionales, de modo que 1/3 se representa exactamente. En el programa, tres veces Decimal con valor 0.1 es igual a Decimal con valor 0.3, y tres veces un tercio con Fraction da exactamente 1. Ambas comparaciones imprimen True.",
+     "en": "Using float when you need exact decimal arithmetic, for example in accounting. The decimal module implements decimal arithmetic suited to accounting and high-precision applications; the fractions module works with rational numbers, so 1/3 is represented exactly. In the program, three times Decimal with value 0.1 equals Decimal with value 0.3, and three times one third with Fraction gives exactly 1. Both comparisons print True.",
+     "codigo_ref": "c6"
+    },
+    {
+     "es": "Olvidar que cada operación puede añadir su propio error. Los errores de las operaciones con float vienen del hardware y, en la mayoría de máquinas, no superan una parte entre dos elevado a 53 por operación. Eso sobra para casi cualquier tarea, pero no es aritmética decimal, y los errores pueden acumularse.",
+     "en": "Forgetting that every operation can add its own error. Errors in float operations come from the hardware and, on most machines, are no more than one part in two to the 53 per operation. That is more than enough for almost any task, but it is not decimal arithmetic, and the errors can accumulate."
+    }   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": ["q010102014", "q010102011"]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": ["f01", "f02"],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "Un float se guarda como una fracción binaria, y la mayoría de las fracciones decimales, como 0.1, no tienen representación exacta en base 2.",
+    "En casi todas las plataformas es un valor IEEE 754 binary64 con 53 bits de precisión; la mejor aproximación de 0.1 es 3602879701896397 / 2^55, algo mayor que 1/10.",
+    "Python muestra una versión redondeada y corta; el valor guardado tiene muchos más dígitos, y dar formato solo cambia lo que ves.",
+    "No es un fallo de Python: ocurre en cualquier lenguaje que use la aritmética de coma flotante del hardware.",
+    "Para comparar valores inexactos usa math.isclose; para sumar con más precisión, sum o math.fsum.",
+    "Para aritmética decimal exacta usa decimal, y para racionales exactos usa fractions."
+   ],
+   "puntos_en": [
+    "A float is stored as a binary fraction, and most decimal fractions, such as 0.1, have no exact representation in base 2.",
+    "On almost all platforms it is an IEEE 754 binary64 value with 53 bits of precision; the best approximation of 0.1 is 3602879701896397 / 2^55, slightly larger than 1/10.",
+    "Python shows a short rounded version; the stored value has many more digits, and formatting only changes what you see.",
+    "It is not a Python bug: it happens in any language that uses the hardware floating-point arithmetic.",
+    "To compare inexact values use math.isclose; to add with more precision, sum or math.fsum.",
+    "For exact decimal arithmetic use decimal, and for exact rationals use fractions."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {"titulo": "Floating-Point Arithmetic: Issues and Limitations (Python 3.12 tutorial)", "url": "https://docs.python.org/3.12/tutorial/floatingpoint.html"},
+    {"titulo": "Representation Error (Python 3.12 tutorial)", "url": "https://docs.python.org/3.12/tutorial/floatingpoint.html#representation-error"}
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "import math\n\nprecio = 0.1\ntotal = precio + precio + precio\numbral = 0.3\n\nprint(total == umbral)\nprint(math.isclose(total, umbral))\nprint(format(total, \".2f\"))\nif math.isclose(total, umbral):\n    print(\"free_shipping\")\nelse:\n    print(\"add_more\")\n",
+   "salida_esperada": "False\nTrue\n0.30\nfree_shipping"
+  },
+  {
+   "id": "c2",
+   "codigo": "from decimal import Decimal\n\nx = 0.1\nprint(x)\nprint(format(x, \".17f\"))\nprint(x.as_integer_ratio())\nprint(x == 3602879701896397 / 2 ** 55)\nprint(Decimal.from_float(x))\n",
+   "salida_esperada": "0.1\n0.10000000000000001\n(3602879701896397, 36028797018963968)\nTrue\n0.1000000000000000055511151231257827021181583404541015625"
+  },
+  {
+   "id": "c3",
+   "codigo": "q, r = divmod(2 ** 56, 10)\nprint(2 ** 52 <= 2 ** 56 // 10 < 2 ** 53)\nprint(r)\nprint(q + 1)\nprint((q + 1) // 2, 2 ** 55)\n",
+   "salida_esperada": "True\n6\n7205759403792794\n3602879701896397 36028797018963968"
+  },
+  {
+   "id": "c4",
+   "codigo": "import math\n\nprint(format(math.pi, \".12g\"))\nprint(format(math.pi, \".2f\"))\nprint(repr(math.pi))\nprint(round(math.pi, ndigits=2) == round(22 / 7, ndigits=2))\n",
+   "salida_esperada": "3.14159265359\n3.14\n3.141592653589793\nTrue"
+  },
+  {
+   "id": "c5",
+   "codigo": "print(round(0.1, 1) + round(0.1, 1) + round(0.1, 1) == round(0.3, 1))\ntotal = 0.0\nfor _ in range(10):\n    total += 0.1\nprint(total == 1.0)\nprint(sum([0.1] * 10) == 1.0)\n",
+   "salida_esperada": "False\nFalse\nTrue"
+  },
+  {
+   "id": "c6",
+   "codigo": "from decimal import Decimal\nfrom fractions import Fraction\n\na = Decimal(\"0.1\")\nprint(a + a + a == Decimal(\"0.3\"))\nt = Fraction(1, 3)\nprint(t + t + t == 1)\n",
+   "salida_esperada": "True\nTrue"
+  },
+  {
+   "id": "c7",
+   "codigo": "x = 3.14159\nprint(x.as_integer_ratio())\nprint(x == 3537115888337719 / 1125899906842624)\nprint(x.hex())\nprint(x == float.fromhex(\"0x1.921f9f01b866ep+1\"))\n",
+   "salida_esperada": "(3537115888337719, 1125899906842624)\nTrue\n0x1.921f9f01b866ep+1\nTrue"
+  },
+  {
+   "id": "c8",
+   "codigo": "x = 0.1\nprint(eval(repr(x)) == x)\nprint(x == 0.10000000000000001)\nprint(x == 0.1000000000000000055511151231257827021181583404541015625)\n",
+   "salida_esperada": "True\nTrue\nTrue"
+  }
+ ]
+}

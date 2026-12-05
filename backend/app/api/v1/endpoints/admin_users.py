@@ -132,7 +132,12 @@ async def user_detail(
     ) or 0
     purchases = (
         await db.execute(
-            select(CertificationPurchase.track_id, CertificationPurchase.source, CertificationPurchase.created_at)
+            select(
+                CertificationPurchase.track_id,
+                CertificationPurchase.source,
+                CertificationPurchase.created_at,
+                CertificationPurchase.revoked_at,
+            )
             .where(CertificationPurchase.user_id == u.id)
             .order_by(CertificationPurchase.created_at.desc())
         )
@@ -180,7 +185,13 @@ async def user_detail(
             "granted_tier": u.granted_tier,
             "granted_tier_expires_at": u.granted_tier_expires_at,
             "certification_purchases": [
-                {"track_id": p.track_id, "source": p.source, "created_at": p.created_at} for p in purchases
+                {
+                    "track_id": p.track_id,
+                    "source": p.source,
+                    "created_at": p.created_at,
+                    "revoked_at": p.revoked_at,
+                }
+                for p in purchases
             ],
         },
         "progress": {
@@ -264,7 +275,7 @@ async def user_action(
         cleared = await db.execute(
             delete(LoginAttempt).where(LoginAttempt.email == u.email, LoginAttempt.success.is_(False))
         )
-        data["cleared"] = cleared.rowcount  # type: ignore[attr-defined]
+        data["cleared"] = cleared.rowcount
     elif action == "grant_plan":
         if payload.tier is None or payload.days is None:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="tier and days are required")
@@ -330,6 +341,8 @@ async def action_log(
                 "id": row.id,
                 "created_at": row.created_at,
                 "action": row.action,
+                "result": row.result,
+                "request_id": row.request_id,
                 "reason": row.reason,
                 "data": row.data,
                 "actor_username": actor_name,

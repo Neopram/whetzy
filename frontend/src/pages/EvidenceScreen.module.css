@@ -54,19 +54,14 @@
   color: var(--le-text);
   font-size: var(--le-fs-md);
 }
-/* La fecha de captura, en píldora neón. */
+/* Estado del snapshot: información secundaria, no una fecha de actualización inventada. */
 .captureDate {
-  display: inline-block;
-  padding: var(--le-space-2xs) var(--le-space-sm);
-  border: 1px solid var(--le-neon-line);
-  border-radius: var(--le-radius-full);
-  color: var(--le-brand-text);
+  display: block;
+  max-width: 620px;
+  margin: 0;
+  color: var(--le-text-secondary);
   font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-bold);
-  letter-spacing: var(--le-ls-caps);
-}
-.captureDate .link {
-  color: var(--le-brand-text);
+  line-height: var(--le-lh-normal);
 }
 
 /* ── Layout ── */

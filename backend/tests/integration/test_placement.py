@@ -19,10 +19,14 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from app.models.content import Question, Skill
+from app.models.session import Response, StudySession
 from app.models.user import UserSkillState
 from app.services.placement import SEED_PRIOR
+from app.services.engine.placement_replay import replay_placement_sequence, replay_placement_sitting, verify_cat_selection
+from app.services.placement_audit import replay_placement_session
 
 BASE = "/api/v1/placement"
 
@@ -31,7 +35,7 @@ BASE = "/api/v1/placement"
 
 
 @pytest.mark.asyncio
-async def test_start_ok(client, user, auth_headers, content_seed):
+async def test_start_ok(client, user, auth_headers, content_seed, db_session):
     resp = await client.post(
         f"{BASE}/start",
         json={"track_id": content_seed["track_id"]},
@@ -50,6 +54,11 @@ async def test_start_ok(client, user, auth_headers, content_seed):
     assert "difficulty_tier" in q
     # correct_index must NOT be present in QuestionPublic (client-facing payload)
     assert "correct_index" not in q
+    pending_audit = await replay_placement_session(
+        db_session, uuid.UUID(data["session_id"])
+    )
+    assert pending_audit["replay_status"] == "partial_verified"
+    assert pending_audit["pending_selection"]["replay_status"] == "verified"
 
 
 @pytest.mark.asyncio
@@ -143,6 +152,90 @@ async def test_answer_ok(client, user, auth_headers, content_seed):
     # Pool exhausted after first answer → finished
     assert data["finished"] is True
     assert data["next_question"] is None
+
+
+@pytest.mark.asyncio
+async def test_answer_rejects_existing_question_outside_requested_track(
+    client, user, auth_headers, db_session, content_seed
+):
+    from app.models.content import Module, Skill, Track
+
+    start = await _start_session(client, auth_headers, content_seed["track_id"])
+    other_track = Track(
+        id="track_outside_placement",
+        name_es="Otro",
+        name_en="Other",
+        order=98,
+        icon="x",
+        color="#000",
+        total_questions=1,
+    )
+    other_module = Module(
+        id="module_outside_placement",
+        track_id=other_track.id,
+        name_es="M",
+        name_en="M",
+        order=1,
+        description_es="",
+        description_en="",
+    )
+    other_skill = Skill(
+        id="skill_outside_placement",
+        module_id=other_module.id,
+        name_es="S",
+        name_en="S",
+        order=1,
+    )
+    other_question = Question(
+        id="question_outside_placement",
+        skill_id=other_skill.id,
+        type="mcq",
+        question_es="¿Otra?",
+        question_en="Another?",
+        options_es=["A", "B"],
+        options_en=["A", "B"],
+        correct_index=0,
+        explanation_es="",
+        explanation_en="",
+    )
+    db_session.add_all([other_track, other_module, other_skill, other_question])
+    await db_session.commit()
+
+    response = await client.post(
+        f"{BASE}/answer",
+        json={
+            "session_id": start["session_id"],
+            "question_id": other_question.id,
+            "selected_index": 0,
+            "response_time_ms": 1000,
+        },
+        headers=auth_headers,
+    )
+    assert response.status_code == 409
+    assert await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+    ) is None
+
+
+@pytest.mark.asyncio
+async def test_answer_cannot_be_replayed_after_consumption(client, user, auth_headers, db_session, content_seed):
+    start = await _start_session(client, auth_headers, content_seed["track_id"])
+    payload = {
+        "session_id": start["session_id"],
+        "question_id": start["question"]["id"],
+        "selected_index": 0,
+        "response_time_ms": 1000,
+    }
+    first = await client.post(f"{BASE}/answer", json=payload, headers=auth_headers)
+    assert first.status_code == 200
+    second = await client.post(f"{BASE}/answer", json=payload, headers=auth_headers)
+    assert second.status_code == 409
+    count = await db_session.scalar(
+        select(func.count()).select_from(Response).where(
+            Response.session_id == uuid.UUID(start["session_id"])
+        )
+    )
+    assert count == 1
 
 
 @pytest.mark.asyncio
@@ -322,6 +415,13 @@ async def test_placement_seeds_user_skill_state_on_finish(
     gives accuracy=1.0; p_known must be capped at < 0.95.
     """
     start = await _start_session(client, auth_headers, content_seed["track_id"])
+    question = await db_session.get(Question, start["question"]["id"])
+    assert question is not None
+    # The delivery snapshot freezes version 1; an edit after delivery must not
+    # rewrite the historical version used by this placement response.
+    question.content_version = 7
+    await db_session.flush()
+
     await client.post(
         f"{BASE}/answer",
         json={
@@ -332,6 +432,12 @@ async def test_placement_seeds_user_skill_state_on_finish(
         },
         headers=auth_headers,
     )
+
+    recorded = await db_session.scalar(
+        select(Response).where(Response.session_id == uuid.UUID(start["session_id"]))
+    )
+    assert recorded is not None
+    assert recorded.question_version == 1
 
     state = await db_session.scalar(
         select(UserSkillState).where(
@@ -400,3 +506,82 @@ async def test_placement_wrong_answer_seeds_low_p_known(
     assert 0.0 < state.p_known < SEED_PRIOR
     assert state.attempts == 1
     assert state.correct_count == 0
+
+
+@pytest.mark.asyncio
+async def test_placement_grades_and_replays_from_delivered_snapshot_after_content_edit(
+    client, user, auth_headers, content_seed, db_session,
+):
+    db_session.add(Skill(
+        id="sk010102", module_id=content_seed["module_id"],
+        name_es="Otra skill", name_en="Other skill", order=2,
+    ))
+    await db_session.commit()
+    started = await client.post(
+        f"{BASE}/start",
+        json={"track_id": content_seed["track_id"]},
+        headers=auth_headers,
+    )
+    assert started.status_code == 200, started.text
+    session_id = started.json()["session_id"]
+    question_id = started.json()["question"]["id"]
+    session = await db_session.get(StudySession, uuid.UUID(session_id))
+    question = await db_session.get(Question, question_id)
+    assert session is not None and session.current_question_snapshot is not None
+    assert question is not None
+    snapshot = session.current_question_snapshot
+    original_skill = snapshot["evidence"]["skill_id"]
+    original_key = snapshot["grader"]["correct_index"]
+
+    question.correct_index = (original_key + 1) % len(snapshot["public"]["options_es"])
+    question.skill_id = "sk010102"
+    question.question_en = "Edited after placement delivery"
+    await db_session.flush()
+
+    answered = await client.post(
+        f"{BASE}/answer",
+        json={
+            "session_id": session_id,
+            "question_id": question_id,
+            "selected_index": original_key,
+            "response_time_ms": 1500,
+        },
+        headers=auth_headers,
+    )
+    assert answered.status_code == 200, answered.text
+    assert answered.json()["correct"] is True
+    assert answered.json()["finished"] is True
+
+    [event] = (await db_session.execute(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+    )).scalars().all()
+    assert event.question_snapshot["evidence"]["skill_id"] == original_skill
+    assert event.question_snapshot["grader"]["correct_index"] == original_key
+    placement_event = event.result_snapshot["placement_replay"]
+    selection_replay = verify_cat_selection(event.question_snapshot["placement"]["selection"])
+    assert selection_replay["replay_status"] == "verified"
+    sitting_replay = replay_placement_sitting([{
+        "selection": event.question_snapshot["placement"]["selection"],
+        "posterior": placement_event,
+    }])
+    assert sitting_replay["replay_status"] == "verified"
+    persisted_replay = await replay_placement_session(db_session, uuid.UUID(session_id))
+    assert persisted_replay["replay_status"] == "verified"
+
+    result = await client.get(f"{BASE}/result?session_id={session_id}", headers=auth_headers)
+    assert result.status_code == 200, result.text
+    body = result.json()
+    assert body["snapshot_status"] == "frozen_v1"
+    assert body["evidence_eligible"] is True
+    assert original_skill in body["skill_mastery"]
+
+    events = (await db_session.scalars(
+        select(Response).where(Response.session_id == uuid.UUID(session_id))
+        .order_by(Response.selection_policy, Response.created_at, Response.id)
+    )).all()
+    assert len(events) == 1
+    assert events[0].selection_policy == "placement:v1:step:001"
+    assert events[0].result_snapshot is not None
+    replay = replay_placement_sequence([placement_event])
+    assert replay["replay_status"] == "verified"
+    assert replay["passed_checks"] == replay["total_checks"]

@@ -1,3 +1,5 @@
+> **Aviso de vigencia — 2026-11-30:** El cuerpo de este archivo se generó el 2026-11-02 sobre un snapshot histórico; no es una lista viva ni refleja por sí solo el estado de PR #489. Para la tranche actual de ADR, pagos, créditos y bloqueos, consultar [ADR_TRACEABILITY_AUDIT_2026-11-30.md](docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) y [RELEASE_READINESS_2026-11-30.md](docs/RELEASE_READINESS_2026-11-30.md). Riesgos revalidados y abiertos: #491 runner CI, #492 aislamiento Worker, #493 contrato de regalos masivos, #494 semántica sesión 40 min, #495 serialización de payouts, #496 eventos RevenueCat no soportados, #497 caducidad de suscripciones, #498 trust boundary IP privada Railway, #499 retención/pseudonimización de IP en rate-limit stats. No cerrar filas históricas sin volver a contrastar el código y evidencia del SHA candidato.
+
 > **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
 # WHETZY — Riesgos abiertos
@@ -108,3 +110,76 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |
+
+
+---
+
+## Actualización de riesgos — rescate #408/#409 en #489 (2026-11-29)
+
+Los registros Pg-11 y Pg-12 describían correctamente el estado histórico de master. En la rama #489:
+- Pg-11: se conserva la compra reembolsada con `revoked_at`; se retira el derecho activo, se permite recomprar mediante índice único parcial y se protege el replay de la misma transaction ID.
+- Pg-12: el importe histórico se representa con `Numeric(10,2)`/`Decimal`; la migración se niega a convertir datos históricos cuyo importe cambie al redondearse; el índice parcial de lotes se crea con `CREATE INDEX CONCURRENTLY`.
+
+**Estado de riesgo:** remediación implementada en la rama, todavía no validada para release. Falta ejecutar la cadena Alembic en PostgreSQL desechable y revisar una sola cabeza, datos históricos, upgrade/downgrade/re-upgrade, idempotencia bajo concurrencia y reembolso/reentrega en sandbox. Master sigue conservando el comportamiento histórico hasta que se apruebe y fusione #489.
+
+
+---
+
+## Rescate #488 en #489 — riesgos aún abiertos (2026-11-29)
+
+- **Rate limit distribuido:** el código de #489 ahora usa PostgreSQL en staging/production y fail-closed 503 si el store falla; HMAC del bucket evita guardar IP en claro. Estado: implementado en la rama, NOT TESTED. Riesgo abierto hasta ejecutar concurrencia multi-worker, outage/recovery y ventana/limpieza en PostgreSQL.
+- **Background lifecycle:** #489 retiene y cancela las siete tareas de startup antes del drain/close DB; tests preparados para cancelación y excepción. Estado: implementado en la rama, NOT TESTED. Falta validar que todos los loops atienden cancelación y que el shutdown no se bloquea.
+- **Estado de master:** conserva el rate limiter histórico (Redis/memoria por proceso) y asyncio.create_task sin retención/espera explícita; la remediación solo existe en la rama #489 hasta su aceptación/fusión futura.
+
+
+## Riesgos transversales del catálogo de capacidades — 2026-11-29
+
+Estos riesgos se registran para auditoría; no implican que exista ya una vulnerabilidad o que todas las capacidades estén implementadas.
+
+- **Cognitive Digital Twin:** inferencias inciertas presentadas como hechos, perfilado excesivo, retención indefinida o imposibilidad de corregir/exportar/borrar.
+- **Curriculum Intelligence:** fuentes sin licencia, versiones obsoletas, contenido incorrecto o publicación automática sin revisión.
+- **Professional Simulator / Scenario Engine:** escape del sandbox, acceso de red/secretos, consumo abusivo de recursos o grading no reproducible.
+- **Competency Passport:** credenciales sin rúbrica, emisión fraudulenta, falta de revocación o divulgación excesiva.
+- **Learning Science:** métricas no calibradas, sesgo de selección, falsos claims causales y promoción prematura de modelos.
+- **Community:** acoso, spam, colusión, moderación insuficiente y filtración de datos personales.
+- **Career Intelligence:** recomendaciones engañosas, sesgo geográfico o claims de empleabilidad no sustentados.
+- **AI Governance:** drift, proveedor/modelo no trazable, coste descontrolado y ausencia de rollback.
+- **Interoperability:** semántica incorrecta, incompatibilidad de versiones y exposición de datos por integraciones.
+- **Unit Economics:** ingresos brutos confundidos con netos, costes de IA/soporte omitidos y decisiones basadas en métricas incompletas.
+- **Reliability:** backups no restaurables, objetivos RPO/RTO inexistentes y migraciones sin rollback.
+- **Anti-Abuse:** falsos positivos, sanciones automáticas injustas y controles basados en fingerprinting invasivo.
+- **Accessibility:** conformidad declarada solo por tests automáticos o componentes inaccesibles en journeys reales.
+- **Product Intelligence:** captura de texto/código sensible, retención excesiva y optimización de engagement a costa del aprendizaje.
+
+La severidad, probabilidad, controles existentes y owner deben determinarse en la auditoría técnica de cada dominio. No elevar ni cerrar riesgos sin evidencia.
+
+
+## Revalidación de riesgos y orden del Founder — corte 2026-11-29
+
+Los hallazgos heredados de este registro siguen conservados como historia. El corte actual usa TECHNICAL_DEBT_REGISTER_2026-11-29.md para diferenciar lo confirmado de lo que necesita revalidación. No trasladar automáticamente el severity/state antiguo al SHA actual.
+
+Confirmado/reconciliado en la rama:
+- PR #489 sigue siendo la PR de integración abierta; se trabaja en rama y no se fusiona ni despliega.
+- GitHub Actions ha producido runs en commits anteriores con cuatro jobs sin steps; el YAML declara ubuntu-latest y pasos reales. La causa raíz externa (servicio, cuota, facturación, permisos o política) no se ha demostrado.
+- La rama contiene una secuencia fuente de 91 migraciones, que espera terminar en 20261130_admin_action_log_context. No se han ejecutado Alembic heads, upgrade, downgrade ni re-upgrade en PostgreSQL.
+- El registro admin/export/purge y su migración tienen código y tests escritos; el evento mínimo requiere decisión de retención y los intentos fallidos no tienen registro independiente completo.
+- El cliente API acota requests (30/45/60 s), cubre lectura del body y distingue outcome unknown; Quiz no encola un timeout como offline. Tests escritos, sin ejecución acreditada.
+- La paginación del inventario de branches devolvió 373 nombres. No se han borrado ramas. Los hotfix Alembic históricos no justifican integración duplicada, pues su corrección relevante está ya en master.
+
+No verificado:
+- Tests de backend/frontend/Android/E2E en el HEAD vigente; CI de ese SHA debe consultarse de nuevo.
+- Migraciones runtime SQLite/PostgreSQL, restore/rollback, pagos sandbox/concurrencia, WCAG manual, SLO performance, cohort beta y estado desplegado.
+- Las filas de riesgo de seguridad/pagos/infraestructura fechadas 2026-11-02 o antes requieren retest sobre el candidate SHA; no son hallazgos automáticamente vigentes.
+
+Norma: usar FINAL_EXECUTION_PROTOCOL.md y clasificar cada hallazgo; la ausencia de logs o steps no demuestra PASS ni defecto funcional.
+
+### Background queue: reconciliación de handlers legacy — 2026-11-29
+
+La cola `jobs` no tiene un productor interno en el código inspeccionado. Los tipos legacy `send_email`, `export_csv` y `dkt_retrain` se han retirado del registry ejecutable en PR #489:
+- email sigue usando `app.services.email` directamente;
+- exportación CSV no tiene contrato de payload, productor ni política de almacenamiento autorizada;
+- DKT retraining continúa fuera del worker online.
+
+Las filas antiguas de esos tipos fallan terminalmente con código `job_type_disabled`; los tipos desconocidos fallan con `unknown_job_type`. No hay falso `done`, no-op ni retry automático. Tests de estado terminal añadidos en `backend/tests/test_background.py`, sin ejecutar.
+
+La resiliencia total sigue abierta: las filas `running` no tienen lease/recuperación después de crash del proceso, y faltan timeout por tipo, retry persistente y dead-letter formal. No reencolar automáticamente filas cuyo side effect pueda haberse completado antes de que el worker escribiera el estado. Consultar `DEBT-OPS-01`.

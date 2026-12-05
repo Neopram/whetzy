@@ -227,15 +227,15 @@
     "todayReview": "Repasar {{count}}",
     "todayPractice": "Practicar {{name}}",
     "activity": {
-          "title": "Tu actividad",
-          "today": "Hoy",
-          "week": "7 días",
-          "month": "30 días",
-          "answers_one": "{{count}} respuesta",
-          "answers_other": "{{count}} respuestas",
-          "accuracy": "{{pct}} % acertadas",
-          "noAccuracy": "Sin respuestas",
-          "note": "Tiempo respondiendo: lo que tardas en contestar. No cuenta leer lecciones."
+      "title": "Tu actividad",
+      "today": "Hoy",
+      "week": "7 días",
+      "month": "30 días",
+      "answers_one": "{{count}} respuesta",
+      "answers_other": "{{count}} respuestas",
+      "accuracy": "{{pct}} % acertadas",
+      "noAccuracy": "Sin respuestas",
+      "note": "Tiempo respondiendo: lo que tardas en contestar. No cuenta leer lecciones."
     },
     "stateMore": "Ver detalle",
     "stateLess": "Ocultar detalle",
@@ -332,7 +332,10 @@
     "moduleMastered": "{{mastered}} de {{total}} habilidades dominadas",
     "needsReview": "Repasar",
     "openLesson": "Abrir la lección",
-    "source": "Fuente"
+    "source": "Fuente",
+    "certMetaNoFigures": "{{provider}}",
+    "masteredCount_one": "{{count}} habilidad dominada",
+    "masteredCount_other": "{{count}} habilidades dominadas"
   },
   "stats": {
     "title": "Estadísticas",
@@ -369,7 +372,11 @@
     "changeTrack": "Cambiar",
     "chooseTrack": "Elegir",
     "weeklyTime": "Tiempo por semana",
-    "weeklyTimeOptions": { "0": "<3 h", "1": "3-10 h", "2": ">10 h" },
+    "weeklyTimeOptions": {
+      "0": "<3 h",
+      "1": "3-10 h",
+      "2": ">10 h"
+    },
     "darkMode": "Modo oscuro",
     "streakReminders": "Recordatorios de racha",
     "signOut": "Cerrar sesión",
@@ -407,7 +414,9 @@
     "publicProfile": "Perfil público",
     "publicProfileHint": "Por defecto es privado. Si lo activas, cualquiera con el enlace whetzy.com/u/{{handle}} verá tu nombre, tu avatar, tu racha, las habilidades dominadas, tus certificados y los proyectos verificados. Nunca se muestra tu correo. Puedes quitarlo en cualquier momento y el enlace dejará de funcionar.",
     "grantedPlan": "Tienes {{plan}} hasta el {{date}}: lo ganaste invitando amigos.",
-    "goAdmin": "Panel de administración"
+    "goAdmin": "Panel de administración",
+    "pushPrefsLoading": "Cargando preferencia…",
+    "pushPrefsError": "No pudimos consultar o guardar esta preferencia. Actualiza la página e inténtalo de nuevo."
   },
   "quiz": {
     "close": "Cerrar",
@@ -454,6 +463,7 @@
       "retry": "Reintentar",
       "sourceGrounded": "Basado en el contenido del curso",
       "sourceGeneral": "Conocimiento general — no verificado contra el curso",
+      "sourcesTitle": "Fuentes consultadas",
       "upsellBadge": "Pro",
       "upsellTitle": "Explicaciones del tutor IA",
       "upsellBody": "Las explicaciones paso a paso de cada pregunta son parte de Pro.",
@@ -514,6 +524,7 @@
     "output": "Salida",
     "rerunNeeded": "Has cambiado el código: ejecútalo otra vez antes de confirmar.",
     "savedOffline": "Sin conexión — guardado para sincronizar",
+    "requestTimedOut": "No pudimos confirmar si la respuesta se guardó. Actualiza la sesión para comprobarlo antes de volver a responder.",
     "diff": {
       "easy": "Fácil",
       "medium": "Media",
@@ -576,6 +587,8 @@
     "status_expired": "Caducado",
     "youGotIt": "¡Correcto!",
     "youMissedIt": "Incorrecto: la buena está marcada.",
+    "savingAnswer": "Guardando tu respuesta…",
+    "answerNotSaved": "No pudimos confirmar que la respuesta se guardara. Tu selección sigue marcada: pulsa la misma opción para reintentar. No avances hasta que aparezca la explicación.",
     "completed": "¡Duelo completado!",
     "waitingResult": "Cuando tu oponente termine, verás el resultado en la lista.",
     "viewMyDuels": "Ver mis duelos",
@@ -1029,7 +1042,9 @@
     "titlePreparation": "Certificado Whetzy de preparación",
     "preparationNote": "Acredita la preparación con Whetzy para esta certificación. No sustituye al examen oficial del proveedor.",
     "qrAlt": "Código QR de verificación del certificado",
-    "downloadBadge": "Descargar credencial Open Badge"
+    "downloadBadge": "Descargar credencial Open Badge",
+    "temporarilyUnavailable": "No podemos comprobar este certificado ahora mismo. Inténtalo de nuevo en unos instantes.",
+    "retry": "Reintentar"
   },
   "admin": {
     "referrals": {
@@ -1186,6 +1201,11 @@
     "log": {
       "title": "Registro de administración",
       "empty": "Aún no hay nada en el registro.",
+      "result": "Resultado",
+      "requestId": "ID de solicitud",
+      "results": {
+        "success": "Confirmada"
+      },
       "actions": {
         "view": "Abrió la ficha",
         "resend_verification": "Reenvió la verificación",
@@ -1368,7 +1388,7 @@
       "blurb": "Motor adaptativo completo, examen final del track y certificado incluidos.",
       "perks": [
         "Todas las rutas y sus lecciones",
-        "Sesiones adaptativas y repasos programados (sin límite)",
+        "Sesiones adaptativas y repasos programados",
         "Ejercicios de Python, SQL y JavaScript en el navegador",
         "Prueba de nivel y simulacros cronometrados",
         "Preparación por dominio, examen final del track y certificado Whetzy verificable",
@@ -1486,7 +1506,8 @@
       "sending": "Enviando…",
       "sent": "Revisa tu bandeja de entrada: te hemos enviado un enlace para confirmar la suscripción.",
       "invalid": "Escribe un correo electrónico válido.",
-      "error": "No hemos podido registrar la suscripción. Inténtalo de nuevo en un momento."
+      "error": "No hemos podido registrar la suscripción. Inténtalo de nuevo en un momento.",
+      "uncertain": "La solicitud puede haberse aceptado, pero no recibimos confirmación. Comprueba tu correo antes de volver a enviarla."
     },
     "heroNote": "Gratis y sin tarjeta. Al crear tu cuenta haces una prueba de nivel de 20 preguntas. Python, SQL y JavaScript se ejecutan en tu navegador.",
     "demo": {
@@ -1513,13 +1534,34 @@
       "routes_other": "{{count}} rutas"
     },
     "areas": {
-      "dev": { "name": "Desarrollo y programación", "desc": "Python, JavaScript, algoritmos, backend y Git." },
-      "cloud": { "name": "Infraestructura en la nube", "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes e infraestructura como código." },
-      "security": { "name": "Ciberseguridad", "desc": "Ciberseguridad desde los fundamentos." },
-      "aiData": { "name": "IA y datos", "desc": "Fundamentos e ingeniería de IA, ingeniería y ciencia de datos." },
-      "management": { "name": "Gestión y metodologías", "desc": "Ingeniería y arquitectura de software, QA y Agile." },
-      "databases": { "name": "Bases de datos", "desc": "SQL y bases de datos NoSQL." },
-      "systems": { "name": "Sistemas y redes", "desc": "Linux, shell, redes y protocolos." }
+      "dev": {
+        "name": "Desarrollo y programación",
+        "desc": "Python, JavaScript, algoritmos, backend y Git."
+      },
+      "cloud": {
+        "name": "Infraestructura en la nube",
+        "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes e infraestructura como código."
+      },
+      "security": {
+        "name": "Ciberseguridad",
+        "desc": "Ciberseguridad desde los fundamentos."
+      },
+      "aiData": {
+        "name": "IA y datos",
+        "desc": "Fundamentos e ingeniería de IA, ingeniería y ciencia de datos."
+      },
+      "management": {
+        "name": "Gestión y metodologías",
+        "desc": "Ingeniería y arquitectura de software, QA y Agile."
+      },
+      "databases": {
+        "name": "Bases de datos",
+        "desc": "SQL y bases de datos NoSQL."
+      },
+      "systems": {
+        "name": "Sistemas y redes",
+        "desc": "Linux, shell, redes y protocolos."
+      }
     },
     "heroPoints": {
       "p1": "Simulacros con el formato oficial",
@@ -1640,10 +1682,10 @@
       "more_other": "y {{count}} personas más"
     }
   },
-  "statusTitle": "Estado del sistema",
-  "statusOperational": "Todos los sistemas operativos",
-  "statusDegraded": "Rendimiento degradado",
-  "statusDown": "Sistema no disponible",
+  "statusTitle": "Estado de API y base de datos",
+  "statusOperational": "API y base de datos operativas",
+  "statusDegraded": "Base de datos no disponible",
+  "statusDown": "API no disponible",
   "statusApi": "API",
   "statusDb": "Base de datos",
   "statusLastChecked": "Última verificación",
@@ -1673,6 +1715,9 @@
     "step": "Paso",
     "runTests": "Probar",
     "testsPassed": "✅ ¡Todos los tests pasaron!",
+    "localTestsPassed": "✅ Las pruebas locales pasan en este navegador.",
+    "localTestsUnverified": "El servidor ha guardado tu código, pero no puede verificar el resultado local. Este paso no se marca como completado y el progreso no avanza.",
+    "runtimeUnverified": "Python y JavaScript se ejecutan en tu navegador. Como el servidor todavía no puede verificar esos resultados, puedes explorar y guardar tu código, pero esos pasos no avanzan ni generan evidencia verificada.",
     "completed": "¡Proyecto completado!",
     "fromTrack": "Proyectos de esta ruta",
     "count_one": "{{count}} proyecto guiado",
@@ -1723,7 +1768,7 @@
     "behind": {
       "catalogBreadth": {
         "label": "Amplitud del catálogo:",
-        "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar."
+        "text": "Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar."
       },
       "videoContent": {
         "label": "Contenido en vídeo:",
@@ -1740,8 +1785,13 @@
     },
     "footer": "Whetzy",
     "backToApp": "Volver a la app",
-    "engineLicense": "motor propietario",
-    "contentPsf": "contenido PSF"
+    "engineLicense": "software propietario",
+    "snapshotStatus": "Esta página explica el método y sus límites; no publica un contador del catálogo. La versión de código y el árbol exacto de contenido incluidos en el build se identifican por separado.",
+    "codeBuildLabel": "Commit del código",
+    "contentSnapshotLabel": "Árbol de contenido (Git)",
+    "contentUpdatedLabel": "Último commit que modificó contenido",
+    "buildUnavailable": "No disponible en este entorno",
+    "contentLicense": "contenido original CC BY-NC-ND 4.0; el material de terceros conserva su propia licencia"
   },
   "report": {
     "title": "Informe de dominio",
@@ -1754,7 +1804,9 @@
     "trackMeta": "{{mastered}} de {{total}} habilidades dominadas",
     "masteredSkills": "Skills dominadas",
     "method": "El dominio lo estima el motor adaptativo de Whetzy a partir de tus respuestas. Es una instantánea de la fecha indicada; no es un certificado ni sustituye al examen de ningún proveedor.",
-    "print": "Guardar como PDF"
+    "print": "Guardar como PDF",
+    "temporarilyUnavailable": "No podemos consultar este informe ahora mismo. Inténtalo de nuevo en unos instantes.",
+    "retry": "Reintentar"
   },
   "twoFactor": {
     "title": "Verificación en dos pasos",
@@ -1838,7 +1890,11 @@
       "noFiles": "Ningún fichero coincide.",
       "unreadable": "{{count}} ficheros no se pudieron leer.",
       "itemsCount": "{{count}} elementos",
-      "section": { "questions": "Preguntas", "lessons": "Lecciones", "glossary": "Glosario" },
+      "section": {
+        "questions": "Preguntas",
+        "lessons": "Lecciones",
+        "glossary": "Glosario"
+      },
       "pickFile": "Elige un fichero para ver sus elementos.",
       "pickItem": "Elige un elemento para inspeccionarlo.",
       "itemsTitle": "Elementos de {{path}}",
@@ -1901,7 +1957,10 @@
     "academic": {
       "calibrationTitle": "Calibración del motor",
       "calibrationNote": "Lo que el motor esperaba frente a lo que pasó, con todas las respuestas reales. No cuentan los «no lo sé» ni la prueba de nivel.",
-      "model": { "bkt": "BKT (dominio de la skill)", "elo": "Elo (dificultad alumno-pregunta)" },
+      "model": {
+        "bkt": "BKT (dominio de la skill)",
+        "elo": "Elo (dificultad alumno-pregunta)"
+      },
       "insufficient": "Muestra insuficiente: {{n}} de {{minN}} respuestas y {{users}} de {{minUsers}} alumnos. Estas cifras no son concluyentes.",
       "sufficient": "Muestra suficiente: {{n}} respuestas de {{users}} alumnos.",
       "brier": "Brier (0 = perfecto)",
@@ -1950,5 +2009,6 @@
       "discard": "Cerrar sin guardar",
       "keep": "Seguir editando"
     }
-  }
+  },
+  "statusScopeNote": "Esta comprobación solo verifica que la API responde y que la base de datos acepta una consulta básica. No comprueba el tutor IA, pagos, correo, workers, notificaciones ni el entorno de código."
 }

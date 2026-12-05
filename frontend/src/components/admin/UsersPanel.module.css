@@ -93,6 +93,19 @@
   font-weight: var(--le-fw-bold);
 }
 
+.logMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-xs) var(--le-space-sm);
+  min-width: 0;
+}
+
+.logRequestId {
+  font-size: var(--le-fs-sm);
+  overflow-wrap: anywhere;
+}
+
 .ok {
   color: var(--le-success-text);
   font-size: var(--le-fs-sm);

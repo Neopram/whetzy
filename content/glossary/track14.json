@@ -24,7 +24,8 @@
     "definition_en": "A data type that is not an object and has no methods of its own. JavaScript has seven primitive types: `string`, `number`, `bigint`, `boolean`, `undefined`, `null`, and `symbol`. They are immutable and compared by value.",
     "source": "MDN Web Docs — Primitive: https://developer.mozilla.org/en-US/docs/Glossary/Primitive",
     "track_id": "track14",
-    "id": "gl14_03"
+    "id": "gl14_03",
+    "skill_id": "sk140101"
   },
   {
     "term_es": "alcance de bloque",
@@ -42,7 +43,8 @@
     "definition_en": "A value that converts to `false` in a boolean context. In JavaScript, falsy values are: `false`, `0`, `-0`, `0n`, `''` (empty string), `null`, `undefined`, and `NaN`. Any other value, including empty arrays and objects, is truthy.",
     "source": "MDN Web Docs — Falsy: https://developer.mozilla.org/en-US/docs/Glossary/Falsy",
     "track_id": "track14",
-    "id": "gl14_05"
+    "id": "gl14_05",
+    "skill_id": "sk140103"
   },
   {
     "term_es": "coerción de tipos",
@@ -51,7 +53,8 @@
     "definition_en": "The automatic conversion of a value from one type to another that JavaScript performs. It occurs in comparisons with `==` and with the `+` operator when one operand is a string. Explicit conversion (using `Number()`, `String()`, etc.) is called type conversion, not coercion.",
     "source": "MDN Web Docs — Type coercion: https://developer.mozilla.org/en-US/docs/Glossary/Type_coercion",
     "track_id": "track14",
-    "id": "gl14_06"
+    "id": "gl14_06",
+    "skill_id": "sk140102"
   },
   {
     "term_es": "closure",
@@ -60,7 +63,8 @@
     "definition_en": "A function that captures and retains access to variables from its outer scope, even after the outer function has finished executing. Closures are fundamental for creating private functions and maintaining state in JavaScript.",
     "source": "MDN Web Docs — Closures: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
     "track_id": "track14",
-    "id": "gl14_07"
+    "id": "gl14_07",
+    "skill_id": "sk140202"
   },
   {
     "term_es": "lexical scope",
@@ -79,7 +83,8 @@
     "source": "MDN Web Docs — Arrow functions: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
     "track_id": "track14",
     "id": "gl14_09",
-    "alt_en": "=>"
+    "alt_en": "=>",
+    "skill_id": "sk140201"
   },
   {
     "term_es": "IIFE",
@@ -98,7 +103,8 @@
     "definition_en": "A function that takes another function as an argument or returns a function as a result. Common examples are `map`, `filter`, and `reduce`.",
     "source": "MDN Web Docs — Higher-order functions: https://developer.mozilla.org/en-US/docs/Glossary/Higher-order_function",
     "track_id": "track14",
-    "id": "gl14_11"
+    "id": "gl14_11",
+    "skill_id": "sk140203"
   },
   {
     "term_es": "callback",
@@ -107,7 +113,8 @@
     "definition_en": "A function passed as an argument to another function, intended to be executed at a later time. Common in asynchronous operations and event handling.",
     "source": "MDN Web Docs — Callback function: https://developer.mozilla.org/en-US/docs/Glossary/Callback_function",
     "track_id": "track14",
-    "id": "gl14_12"
+    "id": "gl14_12",
+    "skill_id": "sk140401"
   },
   {
     "term_es": "pure function",
@@ -144,7 +151,8 @@
     "definition_en": "A special object that all JavaScript objects inherit properties and methods from. It is the fundamental mechanism of inheritance in JavaScript.",
     "source": "MDN Web Docs — Prototype: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype",
     "track_id": "track14",
-    "id": "gl14_16"
+    "id": "gl14_16",
+    "skill_id": "sk140304"
   },
   {
     "term_es": "prototype chain",
@@ -172,7 +180,8 @@
     "definition_en": "Syntax that allows extracting values from arrays or objects and assigning them to variables concisely. Works in both declarations and assignments.",
     "source": "MDN Web Docs — Destructuring assignment: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment",
     "track_id": "track14",
-    "id": "gl14_19"
+    "id": "gl14_19",
+    "skill_id": "sk140303"
   },
   {
     "term_es": "spread operator",
@@ -235,7 +244,8 @@
     "definition_en": "An object that represents the eventual result of an asynchronous operation. Can be in pending, fulfilled, or rejected state, enabling success and error handling.",
     "source": "MDN Web Docs — Promise: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
     "track_id": "track14",
-    "id": "gl14_26"
+    "id": "gl14_26",
+    "skill_id": "sk140402"
   },
   {
     "term_es": "async/await",
@@ -244,7 +254,8 @@
     "definition_en": "Syntax that simplifies working with Promises. `async` marks a function as asynchronous, and `await` pauses execution until a Promise resolves.",
     "source": "MDN Web Docs — async/await: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
     "track_id": "track14",
-    "id": "gl14_27"
+    "id": "gl14_27",
+    "skill_id": "sk140403"
   },
   {
     "term_es": "DOM",
@@ -253,7 +264,8 @@
     "definition_en": "Document Object Model is the programmatic interface representing HTML documents as a tree of objects. Allows accessing and modifying the content and structure of a web page.",
     "source": "MDN Web Docs — DOM: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
     "track_id": "track14",
-    "id": "gl14_28"
+    "id": "gl14_28",
+    "skill_id": "sk140501"
   },
   {
     "term_es": "querySelector",
@@ -271,7 +283,8 @@
     "definition_en": "Technique where an event listener is added to a parent element instead of to each child element. Events from children bubble up to the parent where they're handled.",
     "source": "MDN Web Docs — Event delegation: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#Event_delegation",
     "track_id": "track14",
-    "id": "gl14_30"
+    "id": "gl14_30",
+    "skill_id": "sk140502"
   },
   {
     "term_es": "event bubbling",
@@ -307,7 +320,8 @@
     "definition_en": "JavaScript's native module system that allows dividing code into independent files. Uses `import` and `export` to manage dependencies and code exposure.",
     "source": "MDN Web Docs — ES modules: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
     "track_id": "track14",
-    "id": "gl14_34"
+    "id": "gl14_34",
+    "skill_id": "sk140601"
   },
   {
     "term_es": "generator",
@@ -316,7 +330,8 @@
     "definition_en": "A special function that can pause its execution and resume later. Defined with `function*` and uses `yield` to return values iteratively.",
     "source": "MDN Web Docs — Generators: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*",
     "track_id": "track14",
-    "id": "gl14_35"
+    "id": "gl14_35",
+    "skill_id": "sk140602"
   },
   {
     "term_es": "Symbol",
@@ -334,7 +349,8 @@
     "definition_en": "An object that implements the iterable protocol, allowing traversal of its elements with `for...of`. Has a `next()` method that returns `{value, done}`.",
     "source": "MDN Web Docs — Iterators: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
     "track_id": "track14",
-    "id": "gl14_37"
+    "id": "gl14_37",
+    "skill_id": "sk140602"
   },
   {
     "term_es": "Map",
@@ -343,7 +359,8 @@
     "definition_en": "Data structure that stores key-value pairs where keys can be of any type. Better than objects when keys are not strings.",
     "source": "MDN Web Docs — Map: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
     "track_id": "track14",
-    "id": "gl14_38"
+    "id": "gl14_38",
+    "skill_id": "sk140603"
   },
   {
     "term_es": "Set",
@@ -361,7 +378,8 @@
     "definition_en": "A special object that allows intercepting and customizing fundamental operations on objects, such as reading, writing, and deleting properties.",
     "source": "MDN Web Docs — Proxy: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy",
     "track_id": "track14",
-    "id": "gl14_40"
+    "id": "gl14_40",
+    "skill_id": "sk140604"
   },
   {
     "term_es": "URLSearchParams",
@@ -370,7 +388,8 @@
     "definition_en": "An object that reads and edits the name-value pairs in an address's query. Changing it through `url.searchParams` updates the address automatically.",
     "source": "URL — https://nodejs.org/api/url.html",
     "track_id": "track14",
-    "id": "gl14_41"
+    "id": "gl14_41",
+    "skill_id": "sk140701"
   },
   {
     "term_es": "Objeto Headers",
@@ -379,7 +398,8 @@
     "definition_en": "A collection of name-value pairs representing the HTTP headers of a fetch request or response. It lowercases names and matches them case-insensitively.",
     "source": "Headers — https://developer.mozilla.org/en-US/docs/Web/API/Headers",
     "track_id": "track14",
-    "id": "gl14_42"
+    "id": "gl14_42",
+    "skill_id": "sk140702"
   },
   {
     "term_es": "Copia profunda",
@@ -397,7 +417,8 @@
     "definition_en": "An optional letter written after the closing slash of a regular expression, such as `g`, `i` or `m`, that changes how searching works. It belongs to the expression and cannot be changed later.",
     "source": "Regular expressions — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
     "track_id": "track14",
-    "id": "gl14_44"
+    "id": "gl14_44",
+    "skill_id": "sk140704"
   },
   {
     "term_es": "Aserción",
@@ -406,7 +427,8 @@
     "definition_en": "A check inside a test that verifies a value or behavior is the expected one. If it does not hold, it throws an error and the test fails.",
     "source": "Assert — https://nodejs.org/api/assert.html",
     "track_id": "track14",
-    "id": "gl14_45"
+    "id": "gl14_45",
+    "skill_id": "sk140801"
   },
   {
     "term_es": "Inmutabilidad",
@@ -415,7 +437,8 @@
     "definition_en": "The practice of never modifying an existing value and creating a new one with the changes instead. It lets you detect changes by comparing references and keeps earlier states intact.",
     "source": "Updating Objects in State — https://react.dev/learn/updating-objects-in-state",
     "track_id": "track14",
-    "id": "gl14_46"
+    "id": "gl14_46",
+    "skill_id": "sk140802"
   },
   {
     "term_es": "Reducer",
@@ -424,7 +447,8 @@
     "definition_en": "A function that takes the current state and an action and returns the next state, gathering the update logic in one place. It must be pure: same inputs, same output.",
     "source": "Extracting State Logic into a Reducer — https://react.dev/learn/extracting-state-logic-into-a-reducer",
     "track_id": "track14",
-    "id": "gl14_47"
+    "id": "gl14_47",
+    "skill_id": "sk140803"
   },
   {
     "term_es": "Memoización",
@@ -433,6 +457,87 @@
     "definition_en": "A technique that stores the result of a calculation and reuses it while its dependencies stay the same, avoiding repeated work on every render.",
     "source": "useMemo — https://react.dev/reference/react/useMemo",
     "track_id": "track14",
-    "id": "gl14_48"
+    "id": "gl14_48",
+    "skill_id": "sk140804"
+  },
+  {
+    "id": "gl14_49",
+    "track_id": "track14",
+    "skill_id": "sk140104",
+    "term_es": "try/catch/finally",
+    "term_en": "try/catch/finally",
+    "definition_es": "Estructura de control para ejecutar código que puede fallar, capturar tipos de error concretos y ejecutar limpieza en finally. La captura debe ser específica y no ocultar errores inesperados.",
+    "definition_en": "Control structure for running code that may fail, catching specific error types, and performing cleanup in finally. Catch blocks should be specific and should not hide unexpected errors.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+  },
+  {
+    "id": "gl14_50",
+    "track_id": "track14",
+    "skill_id": "sk140204",
+    "term_es": "this y vinculación de contexto",
+    "term_en": "this and function binding",
+    "definition_es": "En JavaScript, el valor de this depende de cómo se invoca una función. call, apply y bind permiten establecer explícitamente el contexto de ejecución; una arrow function captura this del ámbito léxico exterior.",
+    "definition_en": "In JavaScript, the value of this depends on how a function is called. call, apply, and bind let code explicitly set the execution context; an arrow function captures this from the surrounding lexical scope.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+  },
+  {
+    "id": "gl14_51",
+    "track_id": "track14",
+    "skill_id": "sk140301",
+    "term_es": "Objeto literal",
+    "term_en": "Object literal",
+    "definition_es": "Notación para crear un objeto directamente mediante pares clave-valor entre llaves. Puede incluir propiedades computadas, métodos y propiedades abreviadas, y sirve como base para modelar datos y comportamiento.",
+    "definition_en": "Notation for creating an object directly with key-value pairs inside braces. It can include computed properties, methods, and shorthand properties, and is a basic way to model data and behavior.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#object_literals"
+  },
+  {
+    "id": "gl14_52",
+    "track_id": "track14",
+    "skill_id": "sk140302",
+    "term_es": "Métodos de Array",
+    "term_en": "Array methods",
+    "definition_es": "Operaciones como find, some, every, flat y flatMap que consultan o transforman arreglos. Muchos métodos devuelven un nuevo resultado sin modificar el arreglo original, mientras otros sí mutan; hay que conocer el contrato de cada uno.",
+    "definition_en": "Operations such as find, some, every, flat, and flatMap that query or transform arrays. Many methods return a new result without mutating the original array, while others do mutate; each method's contract matters.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "id": "gl14_53",
+    "track_id": "track14",
+    "skill_id": "sk140404",
+    "term_es": "Promise.all y Promise.race",
+    "term_en": "Promise.all and Promise.race",
+    "definition_es": "Métodos de composición de promesas: Promise.all espera a que todas se cumplan o rechaza al fallar una; Promise.race se resuelve o rechaza cuando termina primero una promesa del conjunto. Ninguno cancela automáticamente las demás operaciones.",
+    "definition_en": "Promise composition methods: Promise.all fulfills when all fulfill or rejects when one rejects; Promise.race settles as soon as the first promise in the set settles. Neither automatically cancels the other operations.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  },
+  {
+    "id": "gl14_54",
+    "track_id": "track14",
+    "skill_id": "sk140503",
+    "term_es": "Validación de formularios",
+    "term_en": "Form validation",
+    "definition_es": "Comprobación de que los datos introducidos cumplen reglas de formato, presencia y rango antes de enviarlos o procesarlos. La validación del navegador mejora la experiencia, pero el servidor debe volver a validar porque el cliente no es una frontera de seguridad.",
+    "definition_en": "Checking that entered data meets format, presence, and range rules before it is submitted or processed. Browser validation improves user experience, but the server must validate again because the client is not a security boundary.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+  },
+  {
+    "id": "gl14_55",
+    "track_id": "track14",
+    "skill_id": "sk140504",
+    "term_es": "Web Storage y Fetch API",
+    "term_en": "Web Storage and Fetch API",
+    "definition_es": "Web Storage permite guardar pares clave-valor en el navegador mediante localStorage o sessionStorage. Fetch API realiza solicitudes HTTP y devuelve promesas; los errores HTTP como 404 no rechazan automáticamente la promesa y deben comprobarse en la respuesta.",
+    "definition_en": "Web Storage stores key-value pairs in the browser through localStorage or sessionStorage. Fetch API performs HTTP requests and returns promises; HTTP errors such as 404 do not automatically reject the promise and must be checked on the response.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+  },
+  {
+    "id": "gl14_56",
+    "track_id": "track14",
+    "skill_id": "sk140703",
+    "term_es": "JSON y structuredClone",
+    "term_en": "JSON and structuredClone",
+    "definition_es": "JSON es un formato de intercambio de datos basado en un subconjunto de valores serializables. structuredClone crea una copia profunda de valores compatibles con el algoritmo de clonación estructurada; a diferencia de JSON, admite más tipos y preserva referencias cíclicas.",
+    "definition_en": "JSON is a data-interchange format based on a subset of serializable values. structuredClone creates a deep copy of values supported by the structured clone algorithm; unlike JSON, it supports more types and preserves cyclic references.",
+    "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/API/structuredClone"
   }
 ]

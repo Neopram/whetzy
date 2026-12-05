@@ -97,7 +97,7 @@ async def ccpa_disclosure() -> CcpaDisclosure:
                 "Identifiers — with infrastructure providers (Railway, Cloudflare) "
                 "under data processing agreements"
             ),
-            "Payment data — with Stripe for billing only",
+            "Web payment and subscription identifiers — Paddle acts as Merchant of Record; Whetzy does not store card numbers",
             "Question context (no PII) — with Groq for AI tutor explanations",
         ],
         business_purpose=[

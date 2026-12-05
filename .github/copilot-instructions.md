@@ -1,0 +1,3 @@
+# GitHub Copilot repository instructions
+
+Follow the root \`AGENTS.md\` before making changes. Read \`docs/PROMPT_CONTROL_TOTAL.md\` and run \`python scripts/session_start.py\`. The session-start status controls whether work may proceed. Do not rely on prior chat history, do not treat the checkpoint as approval, and preserve all branch, evidence, security, licensing and production restrictions documented by the repository.

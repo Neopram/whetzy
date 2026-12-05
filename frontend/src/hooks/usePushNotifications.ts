@@ -12,16 +12,37 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { API_BASE_URL } from '../services/api';
+import { API_BASE_URL, fetchJsonWithTimeout } from '../services/api';
 
 const API_BASE = `${API_BASE_URL}/push`;
+const PUSH_READ_TIMEOUT_MS = 8_000;
+const PUSH_MUTATION_TIMEOUT_MS = 12_000;
+const BROWSER_PUSH_TIMEOUT_MS = 12_000;
+const BROWSER_PERMISSION_TIMEOUT_MS = 60_000;
+
+async function withBrowserTimeout<T>(operation: Promise<T>, timeoutMs = BROWSER_PUSH_TIMEOUT_MS): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      operation,
+      new Promise<T>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('push_browser_operation_timed_out')), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
 
 async function fetchVapidKey(): Promise<string | null> {
   try {
-    const r = await fetch(`${API_BASE}/vapid-key`);
-    if (!r.ok) return null;
-    const { vapid_public_key } = await r.json();
-    return vapid_public_key as string;
+    const { response, data } = await fetchJsonWithTimeout<{ vapid_public_key?: string }>(
+      `${API_BASE}/vapid-key`,
+      { credentials: 'include' },
+      PUSH_READ_TIMEOUT_MS,
+    );
+    if (!response.ok || typeof data?.vapid_public_key !== 'string') return null;
+    return data.vapid_public_key;
   } catch {
     return null;
   }
@@ -41,21 +62,34 @@ async function postSubscription(sub: PushSubscription): Promise<void> {
     endpoint: string;
     keys: { p256dh: string; auth: string };
   };
-  await fetch(`${API_BASE}/subscribe`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ endpoint, keys }),
-  });
+  const { response } = await fetchJsonWithTimeout(
+    `${API_BASE}/subscribe`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ endpoint, keys }),
+    },
+    PUSH_MUTATION_TIMEOUT_MS,
+  );
+  if (!response.ok) throw new Error(`push_subscribe_failed_${response.status}`);
 }
 
 async function deleteSubscription(endpoint: string): Promise<void> {
-  await fetch(`${API_BASE}/subscribe`, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ endpoint }),
-  });
+  const { response } = await fetchJsonWithTimeout(
+    `${API_BASE}/subscribe`,
+    {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ endpoint }),
+    },
+    PUSH_MUTATION_TIMEOUT_MS,
+  );
+  // DELETE is idempotent; 404 means the server already has no matching row.
+  if (!response.ok && response.status !== 404) {
+    throw new Error(`push_unsubscribe_failed_${response.status}`);
+  }
 }
 
 export interface PushState {
@@ -80,10 +114,12 @@ export function usePushNotifications(): PushState {
 
   useEffect(() => {
     if (!supported) return;
-    navigator.serviceWorker.ready
-      .then((reg) => reg.pushManager.getSubscription())
-      .then((sub) => setSubscribed(sub !== null))
+    let active = true;
+    void withBrowserTimeout(navigator.serviceWorker.ready)
+      .then((reg) => withBrowserTimeout(reg.pushManager.getSubscription()))
+      .then((sub) => { if (active) setSubscribed(sub !== null); })
       .catch(() => undefined);
+    return () => { active = false; };
   }, [supported]);
 
   const subscribe = useCallback(async (): Promise<boolean> => {
@@ -93,17 +129,34 @@ export function usePushNotifications(): PushState {
 
     let perm = Notification.permission;
     if (perm === 'default') {
-      perm = await Notification.requestPermission();
+      perm = await withBrowserTimeout(Notification.requestPermission(), BROWSER_PERMISSION_TIMEOUT_MS);
       setPermission(perm);
     }
     if (perm !== 'granted') return false;
 
     try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(vapidKey),
-      });
+      const reg = await withBrowserTimeout(navigator.serviceWorker.ready);
+      // Reuse a browser subscription when it already exists; PushManager rejects
+      // subscribe() for an existing subscription in several browser engines.
+      const existing = await withBrowserTimeout(reg.pushManager.getSubscription());
+      let sub = existing;
+      if (!sub) {
+        const subscribePromise = reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(vapidKey),
+        });
+        try {
+          sub = await withBrowserTimeout(subscribePromise);
+        } catch (error) {
+          // PushManager.subscribe() cannot be aborted. If the browser completes
+          // after our UI deadline, remove the late local subscription so it
+          // cannot outlive an operation the backend never confirmed.
+          void subscribePromise
+            .then((lateSubscription) => lateSubscription.unsubscribe())
+            .catch(() => undefined);
+          throw error;
+        }
+      }
       await postSubscription(sub);
       setSubscribed(true);
       return true;
@@ -114,16 +167,18 @@ export function usePushNotifications(): PushState {
 
   const unsubscribe = useCallback(async (): Promise<void> => {
     if (!supported) return;
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
-      if (!sub) return;
-      await deleteSubscription(sub.endpoint);
-      await sub.unsubscribe();
+    const reg = await withBrowserTimeout(navigator.serviceWorker.ready);
+    const sub = await withBrowserTimeout(reg.pushManager.getSubscription());
+    if (!sub) {
       setSubscribed(false);
-    } catch {
-      /* ignore */
+      return;
     }
+    // Do not remove the browser subscription until the server confirms the
+    // idempotent DELETE (or 404). On timeout, keep local state for reconciliation.
+    await deleteSubscription(sub.endpoint);
+    const removed = await withBrowserTimeout(sub.unsubscribe());
+    if (!removed) throw new Error('push_local_unsubscribe_failed');
+    setSubscribed(false);
   }, [supported]);
 
   return { supported, permission, subscribed, subscribe, unsubscribe };

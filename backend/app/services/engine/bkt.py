@@ -12,7 +12,9 @@ increases toward 1.0 as the student demonstrates knowledge.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
+from typing import Any
 
 from .domain_thresholds import MASTERY_THRESHOLD
 
@@ -30,6 +32,24 @@ class SkillParams:
     p_dk_known: float = 0.05    # declares ignorance despite knowing (momentary doubt)
     p_dk_unknown: float = 0.80  # honestly declares ignorance when not knowing
 
+    def __post_init__(self) -> None:
+        for name in (
+            "p_l0",
+            "p_t",
+            "p_g",
+            "p_s",
+            "p_dk_known",
+            "p_dk_unknown",
+        ):
+            value = getattr(self, name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or not 0.0 <= value <= 1.0
+            ):
+                raise ValueError(f"{name} must be a finite probability between 0 and 1")
+
 
 @dataclass
 class SkillState:
@@ -43,12 +63,29 @@ class BKTModel:
     def __init__(self, default_params: SkillParams | None = None):
         self.default_params = default_params or SkillParams()
         self.skill_params: dict[str, SkillParams] = {}
+        self.skill_param_metadata: dict[str, dict[str, Any]] = {}
 
-    def set_params(self, skill_id: str, params: SkillParams) -> None:
+    def set_params(
+        self,
+        skill_id: str,
+        params: SkillParams,
+        metadata: dict[str, Any] | None = None,
+    ) -> None:
         self.skill_params[skill_id] = params
+        if metadata is None:
+            self.skill_param_metadata.pop(skill_id, None)
+        else:
+            self.skill_param_metadata[skill_id] = dict(metadata)
 
     def get_params(self, skill_id: str) -> SkillParams:
         return self.skill_params.get(skill_id, self.default_params)
+
+    def get_param_metadata(self, skill_id: str) -> dict[str, Any]:
+        return self.skill_param_metadata.get(skill_id, {
+            "parameter_version": "bkt-params-unverified",
+            "source": "default",
+            "status": "unverified",
+        })
 
     def update(
         self, state: SkillState, correct: bool, p_guess: float | None = None,
@@ -61,6 +98,13 @@ class BKTModel:
         skill's own P(G).
         """
         params = self.get_params(state.skill_id)
+        if p_guess is not None and (
+            isinstance(p_guess, bool)
+            or not isinstance(p_guess, (int, float))
+            or not math.isfinite(p_guess)
+            or not 0.0 <= p_guess <= 1.0
+        ):
+            raise ValueError("p_guess must be a finite probability between 0 and 1")
         p_g = params.p_g if p_guess is None else p_guess
         p_l = state.p_known
 
@@ -123,10 +167,21 @@ class BKTModel:
     def is_mastered(self, state: SkillState, threshold: float = MASTERY_THRESHOLD) -> bool:
         return state.p_known >= threshold
 
-    def predict_correct(self, state: SkillState) -> float:
+    def predict_correct(
+        self, state: SkillState, p_guess: float | None = None,
+    ) -> float:
+        """Predict correctness with the same per-item guess override as update()."""
         params = self.get_params(state.skill_id)
+        if p_guess is not None and (
+            isinstance(p_guess, bool)
+            or not isinstance(p_guess, (int, float))
+            or not math.isfinite(p_guess)
+            or not 0.0 <= p_guess <= 1.0
+        ):
+            raise ValueError("p_guess must be a finite probability between 0 and 1")
+        p_g = params.p_g if p_guess is None else p_guess
         p_l = state.p_known
-        return p_l * (1.0 - params.p_s) + (1.0 - p_l) * params.p_g
+        return p_l * (1.0 - params.p_s) + (1.0 - p_l) * p_g
 
     def init_state(self, skill_id: str) -> SkillState:
         params = self.get_params(skill_id)

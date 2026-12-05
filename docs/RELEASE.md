@@ -258,3 +258,8 @@ Ver [docs/store/ios/listing.md](store/ios/listing.md) para el listing completo E
 | **H.3** | Google Play Console ($25) + crear keystore de firma | Android Play Store, 19.3 |
 | **H.14** | Mac propio/Codemagic/cloud builder para compilar iOS | App Store submission |
 | **H.5** | Completar H.2 + H.3 + H.14 + 17.14 (IAP) + **19.1 + 19.2 (social login con Apple)** → submit a tiendas | App en tiendas |
+
+
+## Gates transversales del catálogo — 2026-11-29
+
+Antes de release, consultar `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` y verificar los dominios afectados: seguridad, privacidad, accesibilidad, datos, modelos, contenido, economía y resiliencia. Exigir CI con steps/logs reales en el SHA exacto, migraciones y rollback probados, smoke tests, restore cuando aplique y aprobación del Owner. `mergeable=true`, documentación actualizada o jobs sin steps no constituyen aceptación. Esta nota no autoriza merge ni deploy.

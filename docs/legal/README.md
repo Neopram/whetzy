@@ -60,5 +60,18 @@ código los carga):
 | Sentry | errores del servidor, `send_default_pii=False`, región UE | log de producción «Sentry initialised (env=production…)» |
 | Paddle | pagos web (Merchant of Record) | `backend/app/services/paddle_billing.py`, webhook en 200 |
 
+Stripe aparece solo como código heredado; `STRIPE_LEGACY_BILLING_ENABLED=false` por defecto
+cierra checkout y webhook (410 Gone). No es el rail autorizado por H.29. Solo se puede
+habilitar tras una decisión expresa del titular y actualización de las divulgaciones
+legales, contratos y pruebas del proveedor. Los tests del código legado lo activan
+explícitamente en fixtures de test; esto no activa Stripe en producción.
+
 RevenueCat (compras en las apps) tiene código pero no está activo: no hay apps en las
 tiendas (17.14). Se nombra en la política el día que se encienda.
+
+
+## Cambio de alcance de producto — revisión pendiente (2026-11-29)
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora D01–D15. No modifica las políticas publicadas ni autoriza nuevos tratamientos de datos. Antes de activar cualquier dominio que procese datos adicionales (estado cognitivo, eventos de ayuda, experimentos, credenciales, comunidad, perfil profesional, analítica, modelos o integraciones), revisar finalidad/base jurídica, categorías y destinatarios, transferencias, minimización, retención, derechos, exportación/borrado, seguridad y contratos con proveedores; solicitar revisión profesional donde corresponda.
+
+La fuente legal publicada sigue siendo la identificada arriba en las claves `legal.*` de i18n. Los documentos marcados DRAFT o NO FIABLE no son política vigente ni asesoría. No modificar textos publicados ni documentos contractuales automáticamente a partir del catálogo.

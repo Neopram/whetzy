@@ -13,15 +13,17 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
 import sqlalchemy as sa
-from alembic.operations import Operations
-from alembic.runtime.migration import MigrationContext
 
 from app.models.bkt import SkillBKTParams
+from alembic.operations import Operations
+from alembic.runtime.migration import MigrationContext
 
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
+CURRENT_ADDED_TIP = "20261130_admin_failure_audit"
 
 
 def _migracion():
@@ -50,17 +52,19 @@ def test_la_cadena_de_revisiones() -> None:
     assert mod.down_revision == HEAD
 
 
-def test_la_migracion_va_encima_de_la_cabeza_anterior() -> None:
-    """La cabeza del grafo es única y es la nueva: si otra migración apuntaba
-    a `20261113_questions_is_active`, el grafo tendría dos cabezas."""
+def test_la_revision_bkt_sigue_en_el_grafo_y_la_punta_anadida_resuelve() -> None:
+    """Alembic resolves the new evidence chain as the unique repository head."""
     from alembic.config import Config
     from alembic.script import ScriptDirectory
 
     cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
     cfg.set_main_option("script_location", str(Path(__file__).resolve().parents[1] / "alembic"))
     script = ScriptDirectory.from_config(cfg)
-    heads = script.get_heads()
-    assert heads == [NEW_REVISION], f"cabezas del grafo: {heads}"
+    assert script.get_revision(NEW_REVISION) is not None
+    latest = script.get_revision(CURRENT_ADDED_TIP)
+    assert latest is not None
+    assert latest.down_revision == "20261130_provider_event_log"
+    assert script.get_current_head() == CURRENT_ADDED_TIP
 
 
 def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
@@ -72,7 +76,12 @@ def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:
         assert "skill_bkt_params" in insp.get_table_names()
 
         cols = {c["name"]: c for c in insp.get_columns("skill_bkt_params")}
-        assert set(cols) == set(SkillBKTParams.__table__.columns.keys())
+        # This historical revision creates only the original parameter
+        # schema; provenance is added by 20261130_bkt_parameter_provenance.
+        assert set(cols) == {
+            "skill_id", "p_l0", "p_t", "p_g", "p_s",
+            "p_dk_known", "p_dk_unknown", "source", "updated_at",
+        }
 
         # La clave primaria es `skill_id`: una fila por skill, sin id propio.
         pk = insp.get_pk_constraint("skill_bkt_params")
@@ -108,3 +117,63 @@ def test_downgrade_borra_la_tabla_y_no_toca_las_demas() -> None:
         insp = sa.inspect(conn)
         assert "skill_bkt_params" not in insp.get_table_names()
         assert conn.execute(sa.text("SELECT id FROM otra")).scalar_one() == 1
+
+
+def _migracion_provenance():
+    spec = importlib.util.spec_from_file_location(
+        "bkt_parameter_provenance_mig", VERSIONS / "20261130_bkt_parameter_provenance.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_provenance_migration_marks_legacy_rows_without_inventing_calibration() -> None:
+    mod = _migracion_provenance()
+    with sa.create_engine("sqlite://").begin() as conn:
+        conn.execute(sa.text(
+            "CREATE TABLE skill_bkt_params (skill_id VARCHAR(64) PRIMARY KEY, source VARCHAR(16) NOT NULL)"
+        ))
+        conn.execute(sa.text(
+            "INSERT INTO skill_bkt_params (skill_id, source) VALUES "
+            "('prior-skill', 'prior'), ('calibrated-skill', 'calibrated')"
+        ))
+        _correr(conn, mod.upgrade)
+        rows = conn.execute(sa.text(
+            "SELECT skill_id, parameter_version, provenance, calibration_sample_size, "
+            "calibration_user_count, calibrated_at FROM skill_bkt_params ORDER BY skill_id"
+        )).all()
+        assert rows[0][1] == "bkt-calibrated-legacy-unverified"
+        assert rows[1][1] == "bkt-prior-legacy-unverified"
+        assert all(row[3] is None and row[4] is None and row[5] is None for row in rows)
+        assert all("legacy_unverified" in row[2] for row in rows)
+        _correr(conn, mod.downgrade)
+        cols = {column["name"] for column in sa.inspect(conn).get_columns("skill_bkt_params")}
+        assert cols == {"skill_id", "source"}
+
+
+def test_provenance_downgrade_refuses_to_discard_new_evidence() -> None:
+    mod = _migracion_provenance()
+    with sa.create_engine("sqlite://").begin() as conn:
+        conn.execute(sa.text(
+            "CREATE TABLE skill_bkt_params (skill_id VARCHAR(64) PRIMARY KEY, source VARCHAR(16) NOT NULL)"
+        ))
+        conn.execute(sa.text(
+            "INSERT INTO skill_bkt_params (skill_id, source) VALUES ('skill-a', 'prior')"
+        ))
+        _correr(conn, mod.upgrade)
+        conn.execute(
+            sa.text(
+                "UPDATE skill_bkt_params SET parameter_version=:version, "
+                "provenance=:provenance, calibration_sample_size=120, "
+                "calibration_user_count=24, calibrated_at='2026-11-29T10:00:00' "
+                "WHERE skill_id='skill-a'"
+            ),
+            {
+                "version": "bkt-calibrated-v1",
+                "provenance": '{"status":"verified","method":"offline-fit-v1"}',
+            },
+        )
+        with pytest.raises(RuntimeError, match="refusing to discard it"):
+            _correr(conn, mod.downgrade)

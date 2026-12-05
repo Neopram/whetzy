@@ -21,15 +21,16 @@ from app.core.security import (
     user_has_2fa,
 )
 from app.core.security_middleware import client_ip
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionFailure, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
 from app.models.economy import CreditLedger, CreditReasonEnum, Referral
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import account_lifecycle, admin_log
+from app.services import account_deletion, account_lifecycle, admin_log
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -348,15 +349,16 @@ async def get_content_gaps(
     # 47.9: el recuento era un 0 fijo. Preguntas de práctica con enunciado en el
     # idioma pedido; el banco reservado del simulacro no cuenta (ADR-53 §4).
     text_col = Question.question_es if language == "es" else Question.question_en
-    counts = dict(
-        (
+    counts: dict[str, int] = {
+        row[0]: row[1]
+        for row in (
             await db.execute(
                 select(Question.skill_id, func.count(Question.id))
                 .where(Question.pool == "practica", func.length(text_col) > 0)
                 .group_by(Question.skill_id)
             )
         ).all()
-    )
+    }
 
     return {
         "language": language,
@@ -527,31 +529,37 @@ async def cancel_gdpr_deletion(
     suspendida sigue suspendida: cancelar el borrado no levanta la suspensión
     (P0-A, regla del dueño del 2026-11-01).
     """
-    result = await db.execute(
-        select(GDPRRequest).where(
+    # Keep the same lock order as account deletion, login restoration and purge:
+    # users first, then GDPR requests.
+    user = await account_deletion.lock_user_for_lifecycle(db, user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    pending_result = await db.execute(
+        select(GDPRRequest)
+        .where(
             GDPRRequest.user_id == user_id,
             GDPRRequest.request_type == "deletion",
             GDPRRequest.status == "pending",
         )
+        .order_by(desc(GDPRRequest.created_at), desc(GDPRRequest.id))
+        .with_for_update()
     )
-    pending = result.scalar_one_or_none()
-
-    if not pending:
+    pending_rows = list(pending_result.scalars().all())
+    if not pending_rows:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No pending deletion request found",
         )
 
-    pending.status = "cancelled"
-    pending.completed_at = datetime.now(UTC)
+    pending = pending_rows[0]
+    cancelled_at = datetime.now(UTC)
+    for row in pending_rows:
+        row.status = "cancelled"
+        row.completed_at = cancelled_at
     # Cancelar la baja devuelve la cuenta, salvo que además esté suspendida:
     # una suspensión solo la levanta «Reactivar» (account_lifecycle decide).
-    user = await db.get(User, user_id)
-    state_label = None
-    reactivated = False
-    if user is not None:
-        state = await account_lifecycle.after_deletion_cancelled(db, user)
-        state_label, reactivated = state.label, state.active
+    state = await account_lifecycle.after_deletion_cancelled(db, user)
+    state_label, reactivated = state.label, state.active
     await admin_log.record(
         db, actor_id=owner.id, action="cancel_deletion", target_user_id=user_id,
         reason=payload.reason,
@@ -561,6 +569,95 @@ async def cancel_gdpr_deletion(
     await db.commit()
 
     return {"id": str(pending.id), "status": "cancelled", "reactivated": reactivated}
+
+
+@router.get("/billing/provider-events", dependencies=[Depends(require_owner)])
+async def list_billing_provider_events(
+    event_status: Literal["manual_review", "reviewed"] = Query(default="manual_review"),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner-only queue of minimal Stripe/RevenueCat event metadata.
+
+    It deliberately does not return webhook bodies, customer email, card data or
+    provider credentials. 'reviewed' means a human inspected the event, not that
+    an external refund/cancellation was performed.
+    """
+    base = select(BillingProviderEvent).where(BillingProviderEvent.status == event_status)
+    total = await db.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.status == event_status
+        )
+    ) or 0
+    rows = (
+        await db.execute(
+            base.order_by(
+                BillingProviderEvent.processed_at.desc(),
+                BillingProviderEvent.id.desc(),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "events": [
+            {
+                "id": str(row.id),
+                "provider": row.provider,
+                "event_id": row.event_id,
+                "event_type": row.event_type,
+                "user_id": str(row.user_id),
+                "entity_id": row.entity_id,
+                "occurred_at": row.occurred_at.isoformat(),
+                "processed_at": row.processed_at.isoformat(),
+                "status": row.status,
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
+    }
+
+
+@router.post("/billing/provider-events/{provider_event_id}/review")
+async def mark_billing_provider_event_reviewed(
+    provider_event_id: uuid.UUID,
+    payload: ReasonRequest,
+    request: Request,
+    owner: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Mark one manual-review event as inspected; never executes a payment action."""
+    event = await db.scalar(
+        select(BillingProviderEvent)
+        .where(BillingProviderEvent.id == provider_event_id)
+        .with_for_update()
+    )
+    if event is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Billing event not found")
+    if event.status != "manual_review":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Billing event is not pending review")
+
+    event.status = "reviewed"
+    await admin_log.record(
+        db,
+        actor_id=owner.id,
+        action="review_billing_provider_event",
+        target_user_id=event.user_id,
+        reason=payload.reason,
+        data={
+            "provider": event.provider,
+            "event_id": event.event_id,
+            "event_type": event.event_type,
+            "entity_id": event.entity_id,
+            "review_status": "reviewed",
+        },
+        ip=client_ip(request),
+    )
+    await db.commit()
+    return {"id": str(event.id), "event_id": event.event_id, "status": event.status}
 
 
 def _billing_mode() -> str:
@@ -1707,4 +1804,44 @@ async def admin_update_payout_status(
         "old_status": old_status,
         "new_status": new_status,
         "payout_date": payout.payout_date.isoformat() if payout.payout_date else None,
+    }
+
+
+@router.get("/action-failures", dependencies=[Depends(require_owner)])
+async def list_admin_action_failures(
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner + 2FA view of independent admin 5xx evidence; never returns request payloads."""
+    total = await db.scalar(
+        select(func.count()).select_from(AdminActionFailure)
+    ) or 0
+    rows = (
+        await db.execute(
+            select(AdminActionFailure)
+            .order_by(
+                desc(AdminActionFailure.created_at),
+                desc(AdminActionFailure.id),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "items": [
+            {
+                "id": str(row.id),
+                "request_id": row.request_id,
+                "method": row.method,
+                "route": row.route,
+                "status_code": row.status_code,
+                "error_type": row.error_type,
+                "created_at": row.created_at.isoformat(),
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
     }

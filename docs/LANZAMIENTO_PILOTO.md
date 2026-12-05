@@ -122,3 +122,8 @@ test en rojo antes) y haz solo los <K> primeros. Reglas: rama nueva desde master
 a master ni fusionar (ADR-45), sin analítica nueva (31.5). Informe con [Verified]/[Likely]/
 [Guessing] y qué debe comprobar otra sesión antes de que yo fusione. Luego para.
 ```
+
+
+## Medición del piloto — D06/D15 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora investigación del aprendizaje (D06) e inteligencia de producto (D15). En el piloto, recoger feedback con propósito claro y minimización; separar activación/UX de retención, transferencia y autonomía; no capturar código, conversaciones o datos sensibles por defecto; no declarar causalidad ni superioridad a partir de una cohorte pequeña. Mantener la invitación voluntaria y no cambiar la promesa del producto.

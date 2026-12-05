@@ -93,11 +93,13 @@ async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_sessi
     base = {"skill_id": "t_pg_s1", "title_es": "L", "title_en": "L", "body_es": "b",
             "body_en": "b", "source": "test"}
     await _upsert_lesson(db_session, {**base, "id": "l_sql", "example_code": "SELECT 1;",
-                                      "language": "sql", "order": 1})
+                                      "language": "sql", "order": "21"})
     await _upsert_lesson(db_session, {**base, "id": "l_sh", "example_code": "ls",
                                       "language": "shell", "order": 2})
     await db_session.commit()
-    assert (await db_session.get(Lesson, "l_sql")).code_runtime == "sql"
+    sql_lesson = await db_session.get(Lesson, "l_sql")
+    assert sql_lesson.code_runtime == "sql"
+    assert sql_lesson.order == 21
 
     r = await client.get("/api/v1/lessons/t_pg_s1")
     assert r.status_code == 200, r.text

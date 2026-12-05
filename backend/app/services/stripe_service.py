@@ -50,6 +50,10 @@ def create_checkout_session(user: User, price_id: str) -> str:
     """
     if not _configured():
         raise RuntimeError("Stripe not configured: set STRIPE_SECRET_KEY")
+    if price_id not in _price_map():
+        # Never let an authenticated client choose an arbitrary Stripe Price.
+        # Only the catalog prices explicitly configured by the Owner are valid.
+        raise ValueError("Unrecognized Stripe price ID")
 
     stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -67,6 +71,7 @@ def create_checkout_session(user: User, price_id: str) -> str:
         success_url=settings.STRIPE_SUCCESS_URL + "?session_id={CHECKOUT_SESSION_ID}",
         cancel_url=settings.STRIPE_CANCEL_URL,
         metadata={"user_id": str(user.id)},
+        subscription_data={"metadata": {"user_id": str(user.id)}},
     )
     # Persist customer_id even before checkout completes; idempotent on retry
     user.stripe_customer_id = customer_id
@@ -82,7 +87,7 @@ def verify_webhook(payload: bytes, sig_header: str) -> dict[str, Any]:
     if not settings.STRIPE_WEBHOOK_SECRET:
         raise RuntimeError("Stripe webhook secret not configured: set STRIPE_WEBHOOK_SECRET")
     stripe.api_key = settings.STRIPE_SECRET_KEY
-    event = stripe.Webhook.construct_event(
+    event = stripe.Webhook.construct_event(  # type: ignore[no-untyped-call]
         payload, sig_header, settings.STRIPE_WEBHOOK_SECRET
     )
     # Desde stripe 15 sus objetos no son dict: `dict(event)` lanza TypeError.
@@ -90,47 +95,79 @@ def verify_webhook(payload: bytes, sig_header: str) -> dict[str, Any]:
     return data
 
 
-def apply_subscription_event(user: User, event: dict[str, Any]) -> None:
-    """Update *user* subscription state from a Stripe webhook event (in-place).
+def other_rail_is_live(user: User) -> bool:
+    """Return True when a different provider currently owns active entitlement.
 
-    Handles:
-    - ``checkout.session.completed``   → activate subscription
-    - ``customer.subscription.updated``→ update status/tier/expiry
-    - ``customer.subscription.deleted``→ cancel subscription
+    Stripe is a legacy fallback for this deployment. It must not replace a
+    still-live Paddle or RevenueCat subscription; expired/ended plans do not
+    block an otherwise legitimate transition.
     """
+    if user.subscription_provider in (None, "stripe") or not user.is_premium:
+        return False
+    expires = user.subscription_expires_at
+    if expires is None:
+        return True
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=UTC)
+    return expires > datetime.now(UTC)
+
+
+def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
+    """Apply a Stripe webhook only when it belongs to a configured Whetzy plan."""
     event_type: str = event["type"]
     data_object: dict[str, Any] = event["data"]["object"]
 
     if event_type == "checkout.session.completed":
         sub_id: str = data_object.get("subscription", "")
         if not sub_id:
-            return
+            return False
         stripe.api_key = settings.STRIPE_SECRET_KEY
         sub = stripe.Subscription.retrieve(sub_id)
-        _set_subscription(user, sub.to_dict())
+        return _set_subscription(user, sub.to_dict())
 
-    elif event_type in ("customer.subscription.updated", "customer.subscription.created"):
-        _set_subscription(user, data_object)
+    if event_type in ("customer.subscription.updated", "customer.subscription.created"):
+        return _set_subscription(user, data_object)
 
-    elif event_type == "customer.subscription.deleted":
+    if event_type == "customer.subscription.deleted":
+        sub_id = data_object.get("id")
+        if not isinstance(sub_id, str) or not sub_id:
+            return False
+        if user.stripe_subscription_id not in (None, sub_id):
+            # A deleted old subscription must never cancel the current one.
+            return False
         user.subscription_status = "canceled"
         user.is_premium = False
-        user.stripe_subscription_id = data_object.get("id") or user.stripe_subscription_id
+        user.stripe_subscription_id = sub_id
+        user.subscription_provider = "stripe"
+        return True
+
+    return False
 
 
-def _set_subscription(user: User, sub: dict[str, Any]) -> None:
+def _set_subscription(user: User, sub: dict[str, Any]) -> bool:
     tier_map = _price_map()
-    user.stripe_subscription_id = sub["id"]
-    user.subscription_status = sub["status"]
-    user.subscription_provider = "stripe"
-    user.is_premium = sub["status"] in ("active", "trialing")
-
-    # Derive tier from first line item price
     items = sub.get("items", {}).get("data", [])
-    price_id = items[0]["price"]["id"] if items else None
-    user.subscription_tier = tier_map.get(price_id or "", None) if price_id else None
+    first_item = items[0] if items and isinstance(items[0], dict) else {}
+    price_data = first_item.get("price") if isinstance(first_item, dict) else None
+    price_id = price_data.get("id") if isinstance(price_data, dict) else None
+    tier = tier_map.get(str(price_id or ""))
+    if tier is None:
+        # Never grant a premium flag for an unknown/unconfigured Stripe price.
+        return False
+
+    sub_id = sub.get("id")
+    sub_status = sub.get("status")
+    if not isinstance(sub_id, str) or not sub_id or not isinstance(sub_status, str):
+        return False
+
+    user.stripe_subscription_id = sub_id
+    user.subscription_status = sub_status
+    user.subscription_provider = "stripe"
+    user.subscription_tier = tier
+    user.is_premium = sub_status in ("active", "trialing")
 
     # current_period_end is a Unix timestamp
     period_end = sub.get("current_period_end")
     if period_end:
         user.subscription_expires_at = datetime.fromtimestamp(int(period_end), tz=UTC)
+    return True

@@ -37,10 +37,38 @@ test.describe('duel', () => {
     // Challenge accepted -> straight into the 5-question duel quiz.
     await expect(page.locator('text=/Pregunta 1 de 5/')).toBeVisible({ timeout: 15_000 });
 
-    // Las opciones llevan `data-testid="duel-option"`: «el primer botón de la
-    // pantalla» dejó de ser una opción cuando la franja de verificar el correo
-    // (45.3) entró en el armazón.
-    for (let i = 0; i < 5; i++) {
+    // Simulate the hardest retry case: the server commits the answer, but
+    // the browser never receives its HTTP response. The same choice must replay
+    // the original result, without duplicating evidence or unlocking early.
+    const answerBodies: string[] = [];
+    await page.route('**/api/v1/duels/*/answer', async (route) => {
+      answerBodies.push(route.request().postData() ?? '');
+      if (answerBodies.length === 1) {
+        await route.fetch(); // The server commits; only the browser response is lost.
+        await route.abort();
+      } else {
+        await route.continue();
+      }
+    });
+
+    const firstOption = page.getByTestId('duel-option').first();
+    await firstOption.click();
+    await expect(page.getByRole('alert')).toContainText('No pudimos confirmar que la respuesta se guardara');
+    await expect(page.getByRole('button', { name: /Siguiente|Finalizar/ })).not.toBeVisible();
+
+    await firstOption.click(); // Same option: the API must return the stored answer.
+    const firstNext = page.getByRole('button', { name: /Siguiente|Finalizar/ });
+    await expect(firstNext).toBeVisible({ timeout: 10_000 });
+
+    const firstPayload = JSON.parse(answerBodies[0]) as { question_id: string; selected_index: number };
+    const retryPayload = JSON.parse(answerBodies[1]) as { question_id: string; selected_index: number };
+    expect(retryPayload).toMatchObject({
+      question_id: firstPayload.question_id,
+      selected_index: firstPayload.selected_index,
+    });
+
+    await firstNext.click();
+    for (let i = 1; i < 5; i++) {
       await page.getByTestId('duel-option').first().click();
       const nextOrFinish = page.getByRole('button', { name: /Siguiente|Finalizar/ });
       await expect(nextOrFinish).toBeVisible({ timeout: 10_000 });

@@ -26,12 +26,12 @@ from app.models.user import User
 from tests.admin_signer import AdminSigner
 
 AUTH = "/api/v1/auth"
-SECRET = "JBSWY3DPEHPK3PXP"
+SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 _ip = itertools.count(1)
 
 
 def _xff(ip: str | None = None) -> dict[str, str]:
-    return {"X-Forwarded-For": ip or f"198.51.100.{next(_ip) % 250 + 1}"}
+    return {"X-Real-IP": ip or f"198.51.100.{next(_ip) % 250 + 1}"}
 
 
 @pytest.fixture

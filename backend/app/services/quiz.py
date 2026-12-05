@@ -15,9 +15,8 @@ import logging
 import random
 import uuid
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from typing import Any
-
-logger = logging.getLogger("whetzy.quiz")
 
 from fastapi import HTTPException, status
 from sqlalchemy import and_, func, or_, select
@@ -27,6 +26,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
 from app.models.content import Module, Question, Skill, Track
+from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
 from app.schemas.content import QuestionPublic
@@ -53,8 +53,12 @@ from app.services.engine import (
 )
 from app.services.engine.domain_thresholds import is_mastered
 from app.services.engine.evidence_policy import EvidenceSource
+from app.services.engine.elo import MAX_RATING, MIN_RATING
 from app.services.gamification import apply_quiz_event, get_or_create_current_entry
 from app.services.widgets import checkers as widget_checkers
+from app.services.timed_exam_snapshots import build_question_snapshot
+
+logger = logging.getLogger("whetzy.quiz")
 
 bkt = BKTModel()
 elo = EloRating()
@@ -85,6 +89,31 @@ def guess_rate(question: Question) -> float | None:
 
 def _now() -> datetime:
     return datetime.now(UTC)
+
+
+async def _assistance_context_at(
+    db: AsyncSession,
+    user_id: uuid.UUID,
+    question_id: str,
+    received_at: datetime,
+) -> dict[str, bool]:
+    """Return only assistance delivered no later than server receipt of the answer."""
+    kinds = set(
+        (
+            await db.scalars(
+                select(LearningAssistanceEvent.kind).where(
+                    LearningAssistanceEvent.user_id == user_id,
+                    LearningAssistanceEvent.question_id == question_id,
+                    LearningAssistanceEvent.created_at <= received_at,
+                )
+            )
+        ).all()
+    )
+    return {
+        "hints_used": "hint" in kinds,
+        "tutor_used": "tutor" in kinds,
+        "solution_seen": "solution" in kinds,
+    }
 
 
 def _ensure_aware(dt: datetime | None) -> datetime | None:
@@ -147,6 +176,8 @@ def _apply_engines(
     *,
     source: EvidenceSource,
     declared_unknown: bool = False,
+    transition_out: dict[str, Any] | None = None,
+    assistance_context: dict[str, bool] | None = None,
 ) -> tuple[int, float]:
     """THE Elo/BKT/FSRS update for one answer, whatever its source (42.9).
 
@@ -158,11 +189,26 @@ def _apply_engines(
     its own (ADR-63 §3-4). Returns the FSRS grade and Elo's expected score.
     """
     p_known_before = state.p_known
+    elo_user_before = state.elo_rating
+    elo_item_before = question.elo_rating
+    elo_user_interactions_before = state.attempts
+    elo_item_interactions_before = question.elo_updates
+    elo_user_entity = EloEntity(
+        rating=state.elo_rating, interactions=state.attempts
+    )
+    elo_item_entity = EloEntity(
+        rating=question.elo_rating, interactions=question.elo_updates
+    )
+    bkt_correct_before = state.correct_count
+    bkt_unknown_before = state.unknown_count
+    bkt_practice_before = state.practice_attempts
+    elo_user_k = elo_user_entity.k
+    elo_item_k = elo_item_entity.k
+    bkt_params = bkt.get_params(question.skill_id)
+    bkt_p_guess_override = None if declared_unknown else guess_rate(question)
 
     # --- Elo: two-sided update between user's per-skill ability and item difficulty ---
-    user_entity = EloEntity(rating=state.elo_rating, interactions=state.attempts)
-    item_entity = EloEntity(rating=question.elo_rating, interactions=question.elo_updates)
-    user_entity, item_entity, expected_p = elo.update(user_entity, item_entity, correct)
+    user_entity, item_entity, expected_p = elo.update(elo_user_entity, elo_item_entity, correct)
     state.elo_rating = user_entity.rating
     if not declared_unknown:
         question.elo_rating = item_entity.rating
@@ -182,7 +228,7 @@ def _apply_engines(
         bkt.update_unknown(bkt_state)
         state.unknown_count += 1
     else:
-        bkt.update(bkt_state, correct, p_guess=guess_rate(question))
+        bkt.update(bkt_state, correct, p_guess=bkt_p_guess_override)
     state.p_known = evidence_policy.bound(source, p_known_before, bkt_state.p_known)
     state.attempts = bkt_state.attempts
     state.correct_count = bkt_state.correct
@@ -209,10 +255,113 @@ def _apply_engines(
     fsrs_grade = grade
     if card.state == "review" and card.last_review is not None and (now - card.last_review).days < 1:
         fsrs_grade = min(grade, 3)
-    card, _log = fsrs.review(card, fsrs_grade, now)
-    state.fsrs_stability = card.stability
-    state.fsrs_difficulty = card.difficulty
-    state.fsrs_due = card.due
+    fsrs_before = {
+        "stability": state.fsrs_stability,
+        "difficulty": state.fsrs_difficulty,
+        "due": _ensure_aware(state.fsrs_due).isoformat() if state.fsrs_due else None,
+        "last_review": _ensure_aware(state.updated_at).isoformat() if state.updated_at else None,
+        "reps": card.reps,
+        "lapses": card.lapses,
+        "elapsed_days": card.elapsed_days,
+        "scheduled_days": card.scheduled_days,
+        "state": card.state,
+    }
+    updated_card, _log = fsrs.review(card, fsrs_grade, now)
+    state.fsrs_stability = updated_card.stability
+    state.fsrs_difficulty = updated_card.difficulty
+    state.fsrs_due = updated_card.due
+    if transition_out is not None:
+        transition_out.update({
+            "snapshot_version": 1,
+            "captured_at": now.isoformat(),
+            "source": source,
+            "declared_unknown": declared_unknown,
+            "assistance_context": (
+                dict(assistance_context)
+                if assistance_context is not None
+                else {"status": "not_captured"}
+            ),
+            "calibration_eligible": (
+                source == "practice"
+                and not declared_unknown
+                and isinstance(assistance_context, dict)
+                and set(assistance_context) == {"hints_used", "tutor_used", "solution_seen"}
+                and all(value is False for value in assistance_context.values())
+            ),
+            "outcome": {"correct": correct, "response_time_ms": response_time_ms},
+            "question": {
+                "id": question.id,
+                "skill_id": question.skill_id,
+                "expected_time_ms": expected_time_ms,
+                "guess_rate_override": bkt_p_guess_override,
+            },
+            "bkt": {
+                "version": "bkt-hmm-v1",
+                "params": {
+                    "p_l0": bkt_params.p_l0, "p_t": bkt_params.p_t,
+                    "p_g": bkt_params.p_g, "p_s": bkt_params.p_s,
+                    "p_dk_known": bkt_params.p_dk_known,
+                    "p_dk_unknown": bkt_params.p_dk_unknown,
+                },
+                "parameter_metadata": bkt.get_param_metadata(question.skill_id),
+                "p_known_before": p_known_before,
+                "p_known_unbounded_after": bkt_state.p_known,
+                "p_known_after_policy_bound": state.p_known,
+                "p_guess_override": bkt_p_guess_override,
+                "attempts_before": elo_user_interactions_before,
+                "attempts_after": state.attempts,
+                "correct_before": bkt_correct_before,
+                "correct_after": state.correct_count,
+                "unknown_before": bkt_unknown_before,
+                "unknown_after": state.unknown_count,
+                "practice_attempts_before": bkt_practice_before,
+                "practice_attempts_after": state.practice_attempts,
+            },
+            "elo": {
+                "version": "two-sided-dynamic-k-v1",
+                "scale": elo.scale,
+                "rating_min": MIN_RATING,
+                "rating_max": MAX_RATING,
+                "user": {
+                    "rating_before": elo_user_before, "rating_after": state.elo_rating,
+                    "interactions_before": elo_user_interactions_before,
+                    "k_init": elo_user_entity.k_init,
+                    "k_stable": elo_user_entity.k_stable,
+                    "k_decay_n": elo_user_entity.k_decay_n,
+                    "k_effective": elo_user_k,
+                },
+                "item": {
+                    "rating_before": elo_item_before,
+                    "rating_after": question.elo_rating if not declared_unknown else elo_item_before,
+                    "interactions_before": elo_item_interactions_before,
+                    "interactions_after": question.elo_updates,
+                    "k_init": elo_item_entity.k_init,
+                    "k_stable": elo_item_entity.k_stable,
+                    "k_decay_n": elo_item_entity.k_decay_n,
+                    "k_effective": elo_item_k,
+                },
+                "expected_probability": expected_p,
+            },
+            "fsrs": {
+                "version": "fsrs-6-local-v1",
+                "weights": list(fsrs.w),
+                "desired_retention": fsrs.desired_retention,
+                "maximum_interval": fsrs.maximum_interval,
+                "grade_base": grade,
+                "grade_effective": fsrs_grade,
+                "same_day_cap_applied": fsrs_grade != grade,
+                "before": fsrs_before,
+                "after": {
+                    "stability": updated_card.stability,
+                    "difficulty": updated_card.difficulty,
+                    "due": updated_card.due.isoformat() if updated_card.due else None,
+                    "review_grade": _log.grade,
+                    "elapsed_days": _log.elapsed_days,
+                    "scheduled_days": _log.scheduled_days,
+                    "retrievability": _log.retrievability,
+                },
+            },
+        })
     return grade, expected_p
 
 
@@ -225,9 +374,18 @@ async def apply_evidence(
     *,
     source: EvidenceSource,
     now: datetime | None = None,
+    transition_out: dict[str, Any] | None = None,
+    assistance_context: dict[str, bool] | None = None,
 ) -> float:
     """One answer with no `Response` row behind it (duels have no StudySession,
-    and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`."""
+    and `session_id` is NOT NULL). Callers commit. Returns the new `p_known`.
+
+    When supplied, `transition_out` receives the same immutable BKT/Elo/FSRS
+    replay payload persisted by quiz responses, so non-Quiz evidence is auditable.
+    `assistance_context` is server-owned audit data, never a client assertion.
+    Calibration eligibility is granted only when all three assistance flags
+    are explicitly false; omitted context remains ineligible.
+    """
     state = await _get_or_create_skill_state(db, user_id, question.skill_id)
     # G1 (BUILD-08): make sure the engine knows this skill's own BKT
     # parameters before the update. `ensure_params` is a dict lookup once the
@@ -236,7 +394,9 @@ async def apply_evidence(
     await ensure_params(db, bkt, question.skill_id)
     _apply_engines(
         state, question, correct, response_time_ms,
-        question.expected_time_ms or response_time_ms, now or _now(), source=source,
+        question.expected_time_ms or response_time_ms, now or _now(),
+        source=source, transition_out=transition_out,
+        assistance_context=assistance_context,
     )
     await db.flush()
     return state.p_known
@@ -609,6 +769,7 @@ async def start_session(
         skill_id=req.skill_id,
         module_id=req.module_id,
         domain_id=req.domain_id,
+        assistance_audit_version=1 if req.mode in {"study", "review"} else None,
     )
     db.add(session)
     await db.flush()
@@ -650,6 +811,11 @@ async def start_session(
                 )
 
     session.current_question_id = question_public.id if question_public else None
+    session.current_question_snapshot = (
+        await build_question_snapshot(db, question_public.id) if question_public else None
+    )
+    if session.current_question_snapshot is not None:
+        question_public = QuestionPublic.model_validate(session.current_question_snapshot["public"])
     session.current_selection = selection_label(reason) if question_public and reason else None
     reviews_due = await count_due_reviews(db, user)
     await db.commit()
@@ -783,6 +949,10 @@ async def _current_combo(db: AsyncSession, session_id: uuid.UUID) -> int:
 async def submit_answer(
     db: AsyncSession, user: User, req: QuizAnswerRequest
 ) -> QuizAnswerResponse:
+    # Capture the server-side answer arrival boundary before DB/CPU work. A tutor
+    # response delivered while this request is being processed must not
+    # retroactively turn the already-submitted answer into assisted evidence.
+    answer_received_at = _now()
     # Idempotency: if the client resends an answer with the same event_id,
     # return the cached result instead of double-counting (33.2).
     if req.event_id:
@@ -798,31 +968,36 @@ async def submit_answer(
             owner = await db.scalar(
                 select(StudySession.user_id).where(StudySession.id == dup.session_id)
             )
-            if owner != user.id:
+            if owner != user.id or dup.session_id != req.session_id:
                 raise HTTPException(status_code=409, detail="event_id already used")
-            q = (await db.execute(select(Question).where(Question.id == dup.question_id))).scalar_one()
-            state = await _get_or_create_skill_state(db, user.id, q.skill_id)
-            return QuizAnswerResponse(
-                correct=dup.correct,
-                correct_index=q.correct_index,
-                explanation_es=q.explanation_es or "",
-                explanation_en=q.explanation_en or "",
-                source=q.source,
-                grade=dup.grade,
-                xp_earned=0,
-                combo=0,
-                user_elo=state.elo_rating,
-                skill_mastery={q.skill_id: state.p_known},
-                session_accuracy=0.0,
-                widget_target=_widget_target(q),
-            )
+            if dup.result_snapshot is None:
+                raise HTTPException(
+                    status_code=409,
+                    detail="legacy event has no immutable replay payload; start a new session",
+                )
+            return QuizAnswerResponse.model_validate(dup.result_snapshot).model_copy(update={"events": []})
 
     session_result = await db.execute(
-        select(StudySession).where(StudySession.id == req.session_id, StudySession.user_id == user.id)
+        select(StudySession).where(StudySession.id == req.session_id, StudySession.user_id == user.id).with_for_update()
     )
     session = session_result.scalar_one_or_none()
     if session is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Session not found")
+    # Recheck after acquiring the session row lock. A concurrent request with
+    # the same event_id may have committed while this request was waiting.
+    if req.event_id:
+        committed = await db.scalar(
+            select(Response).where(Response.event_id == req.event_id)
+        )
+        if committed is not None:
+            if committed.session_id != session.id:
+                raise HTTPException(status_code=409, detail="event_id already used")
+            if committed.result_snapshot is None:
+                raise HTTPException(
+                    status_code=409,
+                    detail="legacy event has no immutable replay payload; start a new session",
+                )
+            return QuizAnswerResponse.model_validate(committed.result_snapshot).model_copy(update={"events": []})
     if session.ended_at is not None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Session already ended")
     # S.4: solo se acepta la pregunta que esta sesión acaba de servir, y solo
@@ -835,10 +1010,38 @@ async def submit_answer(
             "question_id is not the one this session served (or it was already answered)",
         )
 
+    snapshot = session.current_question_snapshot
+    if (
+        not snapshot
+        or snapshot.get("snapshot_version") != 1
+        or snapshot.get("id") != req.question_id
+    ):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "this legacy session has no verifiable delivery snapshot; start a new session",
+        )
     question_result = await db.execute(select(Question).where(Question.id == req.question_id))
     question = question_result.scalar_one_or_none()
     if question is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Question not found")
+
+    public = snapshot["public"]
+    grader = snapshot["grader"]
+    evidence = snapshot["evidence"]
+    question_for_engine = SimpleNamespace(
+        id=question.id,
+        skill_id=evidence["skill_id"],
+        type=public["type"],
+        options_es=public.get("options_es"),
+        options_en=public.get("options_en"),
+        correct_index=grader.get("correct_index"),
+        guessing=evidence["guessing"],
+        discrimination=evidence["discrimination"],
+        elo_rating=evidence["elo_rating"],
+        elo_updates=evidence["elo_updates"],
+        expected_time_ms=evidence["expected_time_ms"],
+        difficulty_tier=evidence["difficulty_tier"],
+    )
 
     declared_unknown = req.declared_unknown
     if declared_unknown:
@@ -846,57 +1049,60 @@ async def submit_answer(
         # answer either: it carries no guessing and no slip, so the models below
         # treat it through a separate path.
         correct = False
-    elif question.type in _EXEC_TYPES:
-        # Some exec questions ask the learner to print a message, and the message
-        # is legitimately different per language ("Cannot divide by zero" vs "No
-        # se puede dividir entre cero"). Grading against the Spanish string no
-        # matter who is answering marked correct English work as wrong, while
-        # the client — which compares against the learner's own language — said
-        # it was right. Grade against the language the learner is actually using.
-        expected = question.correct_answer_es
-        if user.language == "en" and question.correct_answer_en is not None:
-            expected = question.correct_answer_en
-        # The server grades; it never takes the client's word for it. Until
-        # 2026-10-01 the web client sent no exec_output at all, so every one of
-        # these answers fell into a fallback that trusted `selected_index == 1`:
-        # anyone could mark any executable exercise as solved straight from the
-        # API (seen in production: q130103_fbe001 at 20:43:49 UTC). Missing
-        # evidence now counts as a wrong answer.
-        submitted = req.answer_text if question.type == "fill_blank" else req.exec_output
+    elif public["type"] in _EXEC_TYPES:
+        expected = grader.get("correct_answer_es")
+        if user.language == "en" and grader.get("correct_answer_en") is not None:
+            expected = grader.get("correct_answer_en")
+        submitted = req.answer_text if public["type"] == "fill_blank" else req.exec_output
         if expected is None or submitted is None:
             logger.warning(
                 "%s question %s answered without %s — graded as wrong",
-                question.type,
-                question.id,
-                "answer_text" if question.type == "fill_blank" else "exec_output",
+                public["type"], question.id,
+                "answer_text" if public["type"] == "fill_blank" else "exec_output",
             )
             correct = False
-        elif question.type == "fill_blank":
-            # Same rule the client shows: trimmed, case-insensitive text.
+        elif public["type"] == "fill_blank":
             correct = submitted.strip().casefold() == expected.strip().casefold()
         else:
             correct = submitted.strip() == expected.strip()
-    elif question.type == "interactive":
-        # 40.1: the server re-runs the checker on the widget's state; the
-        # client's own verdict is never sent, let alone trusted.
+    elif public["type"] == "interactive":
         if req.widget_state is None:
             logger.warning("interactive question %s answered without widget_state — graded as wrong", question.id)
-        correct = widget_checkers.check(question.interactive, req.widget_state)
+        correct = widget_checkers.check(grader.get("interactive"), req.widget_state)
     else:
-        correct = req.selected_index is not None and req.selected_index == question.correct_index
+        correct = req.selected_index is not None and req.selected_index == grader.get("correct_index")
     now = _now()
 
-    state = await _get_or_create_skill_state(db, user.id, question.skill_id)
+    state = await _get_or_create_skill_state(db, user.id, evidence["skill_id"])
 
     p_known_before = state.p_known
     elo_before = state.elo_rating
     fsrs_r_before = retrievability_before(state, now)
     # G1 (BUILD-08): per-skill BKT parameters before the update.
-    await ensure_params(db, bkt, question.skill_id)
+    await ensure_params(db, bkt, evidence["skill_id"])
+    engine_transition: dict[str, Any] = {}
+    assistance_context = None
+    if session.assistance_audit_version == 1:
+        # Query all prior deliveries for this learner/item, not only this
+        # session: a tutor explanation requested before opening practice still
+        # contaminates the later answer. The cutoff is the answer request's
+        # server-receipt time, not the later engine-processing timestamp.
+        # QuestionPublic omits answer keys and explanations and there are no
+        # learner hint/solution delivery routes. Any future surface must emit
+        # a server event before this audit version can be considered complete.
+        assistance_context = await _assistance_context_at(
+            db, user.id, question.id, answer_received_at
+        )
     grade, expected_p = _apply_engines(
-        state, question, correct, req.response_time_ms, question.expected_time_ms, now,
+        state, question_for_engine, correct, req.response_time_ms, evidence["expected_time_ms"], now,
         source="practice", declared_unknown=declared_unknown,
+        transition_out=engine_transition,
+        assistance_context=assistance_context,
     )
+
+    # Keep the reason for the question being answered before the next-question
+    # selector overwrites the session field below.
+    answered_selection = session.current_selection
 
     # --- Persist the raw response event ---
     response = Response(
@@ -905,7 +1111,8 @@ async def submit_answer(
         correct=correct,
         grade=grade,
         response_time_ms=req.response_time_ms,
-        question_version=question.content_version,
+        question_version=evidence["content_version"],
+        question_snapshot=snapshot,
         declared_unknown=declared_unknown,
         event_id=req.event_id,
         p_known_before=p_known_before,
@@ -913,8 +1120,9 @@ async def submit_answer(
         elo_before=elo_before,
         elo_after=state.elo_rating,
         expected_p=expected_p,
-        selection_policy=session.current_selection,
+        selection_policy=answered_selection,
         fsrs_r_before=fsrs_r_before,
+        engine_transition_snapshot=engine_transition,
     )
     db.add(response)
     await db.flush()
@@ -969,7 +1177,7 @@ async def submit_answer(
     # respondida sin lección vista (§7 de 43.5, 2026-10-17).
     if not quota_reached and pool != "needs_lesson":
         next_skill_id, strategy = await _select_skill(db, user, candidate_skill_ids)
-        next_skill_id = next_skill_id or question.skill_id
+        next_skill_id = next_skill_id or evidence["skill_id"]
         served = set(
             (await db.execute(select(Response.question_id).where(Response.session_id == session.id)))
             .scalars()
@@ -983,6 +1191,11 @@ async def submit_answer(
                 db, user, next_skill_id, exclude_question_ids={question.id}
             )
     next_question_public = await _to_question_public(next_question) if next_question else None
+    next_question_snapshot = (
+        await build_question_snapshot(db, next_question.id) if next_question else None
+    )
+    if next_question_snapshot is not None:
+        next_question_public = QuestionPublic.model_validate(next_question_snapshot["public"])
     next_reason: SelectionReason | None = None
     if next_question:
         next_reason = SelectionReason(
@@ -995,8 +1208,16 @@ async def submit_answer(
     session_accuracy = session.correct_count / max(1, session.questions_answered)
 
     session.current_question_id = next_question.id if next_question else None
+    session.current_question_snapshot = next_question_snapshot
     session.current_selection = selection_label(next_reason) if next_reason else None
-    missions_done, badges_new = await apply_quiz_event(db, user, correct, xp, combo)
+    was_due_review = (
+        session.mode == "review"
+        and bool(answered_selection)
+        and answered_selection.startswith("spaced_repetition_due")
+    )
+    missions_done, badges_new = await apply_quiz_event(
+        db, user, correct, xp, combo, review_due=was_due_review
+    )
     events = _fx_events(
         combo=combo,
         level_before=level_before,
@@ -1007,27 +1228,43 @@ async def submit_answer(
         badges_new=badges_new,
         freeze_used=freeze_used,
     )
-    await db.commit()
-
-    return QuizAnswerResponse(
+    result = QuizAnswerResponse(
         correct=correct,
-        correct_index=question.correct_index,
-        explanation_es=question.explanation_es,
-        explanation_en=question.explanation_en,
-        source=question.source,
+        correct_index=grader.get("correct_index"),
+        explanation_es=grader.get("explanation_es") or "",
+        explanation_en=grader.get("explanation_en") or "",
+        source=evidence.get("source"),
         grade=grade,
         xp_earned=xp,
         combo=combo,
         user_elo=state.elo_rating,
         next_review=state.fsrs_due.isoformat() if state.fsrs_due else None,
-        skill_mastery={question.skill_id: state.p_known},
+        skill_mastery={evidence["skill_id"]: state.p_known},
         session_accuracy=round(session_accuracy, 4),
         next_question=next_question_public,
         next_selection_reason=next_reason,
         quota_reached=quota_reached,
         events=events,
-        widget_target=_widget_target(question),
+        widget_target=(grader.get("interactive") or {}).get("target"),
     )
+    response.result_snapshot = result.model_dump(mode="json")
+    # Persist the learned item difficulty only if the authored item contract
+    # and Elo prior still match the delivered revision; never overwrite a new edit.
+    if (
+        question.skill_id == evidence["skill_id"]
+        and question.content_version == evidence["content_version"]
+        and question.type == public["type"]
+        and question.discrimination == evidence["discrimination"]
+        and question.guessing == evidence["guessing"]
+        and question.expected_time_ms == evidence["expected_time_ms"]
+        and question.options_es == public.get("options_es")
+        and question.elo_rating == evidence["elo_rating"]
+        and question.elo_updates == evidence["elo_updates"]
+    ):
+        question.elo_rating = question_for_engine.elo_rating
+        question.elo_updates = question_for_engine.elo_updates
+    await db.commit()
+    return result
 
 
 async def end_session(db: AsyncSession, user: User, req: QuizEndRequest) -> QuizEndResponse:
@@ -1065,6 +1302,8 @@ async def apply_exam_evidence(
     correct: bool,
     *,
     response_time_ms: int,
+    frozen: dict[str, Any] | None = None,
+    transition_out: dict[str, Any] | None = None,
 ) -> float:
     """Feeds one exam answer to the engine exactly as a quiz answer is fed (17.2).
 
@@ -1100,11 +1339,34 @@ async def apply_exam_evidence(
 
     Returns the skill's mastery after the update.
     """
-    state = await _get_or_create_skill_state(db, user.id, question.skill_id)
+    # A timed exam passes the exact item parameters and skill mapping captured
+    # at delivery. The lightweight proxy is deliberately not attached to the ORM:
+    # an old sitting must not overwrite a newly edited question's live Elo state.
+    if frozen is not None:
+        evidence = frozen["evidence"]
+        public = frozen["public"]
+        question_for_engine = SimpleNamespace(
+            id=question.id,
+            skill_id=evidence["skill_id"],
+            type=public["type"],
+            options_es=public.get("options_es"),
+            options_en=public.get("options_en"),
+            correct_index=frozen["grader"]["correct_index"],
+            guessing=evidence["guessing"],
+            discrimination=evidence["discrimination"],
+            elo_rating=evidence["elo_rating"],
+            elo_updates=evidence["elo_updates"],
+            expected_time_ms=evidence["expected_time_ms"],
+            difficulty_tier=evidence["difficulty_tier"],
+        )
+    else:
+        question_for_engine = question
+    state = await _get_or_create_skill_state(db, user.id, question_for_engine.skill_id)
     # G1 (BUILD-08): per-skill BKT parameters before the update.
-    await ensure_params(db, bkt, question.skill_id)
+    await ensure_params(db, bkt, question_for_engine.skill_id)
     _apply_engines(
-        state, question, correct, response_time_ms, question.expected_time_ms, _now(),
-        source="test_out",
+        state, question_for_engine, correct, response_time_ms,
+        question_for_engine.expected_time_ms, _now(), source="test_out",
+        transition_out=transition_out,
     )
     return state.p_known

@@ -74,3 +74,8 @@ no depende de ellas (esquema, checkers en servidor, tests).
   PR hasta que 46.6 cierre 40.13 con su tabla.
 - Si algo del plan resulta falso contra el código (una ruta, una línea, un supuesto), lo corriges en
   `docs/PLAN_UI_AVANZADA.md` en el mismo PR y lo dices en «Fuera de alcance»; no lo ejecutas tal cual.
+
+
+## Superseding instruction for the current integration branch — 2026-11-29
+
+This prompt's per-series instruction to merge `origin/master` before each push does **not** apply automatically to the current integration branch `feat/whetzy-clean-transform-2026-11-28` / PR #489. Preserve the existing branch and reviewable PR. Re-check the live base/head comparison before any sync; do not merge master, merge PRs, or deploy unless the Owner explicitly authorizes that step after final validation. See `docs/TRANSFORMATION_RECONCILIATION_2026-11-28.md` and the D01–D15 catalog. Historical instructions remain for their original isolated branches only.

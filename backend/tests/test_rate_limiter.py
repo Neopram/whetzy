@@ -122,3 +122,49 @@ async def test_redis_event_loop_closed_tambien_limita_en_memoria():
 
     resultados = [await limiter.is_allowed("login:9.9.9.9", 3, 60) for _ in range(5)]
     assert resultados == [True, True, True, False, False]
+
+
+@pytest.mark.parametrize("environment", ["staging", "production"])
+def test_deployed_factory_uses_postgres_even_when_redis_is_empty(monkeypatch, environment):
+    from app.core.config import settings
+    from app.core.rate_limiter import PostgresRateLimiter
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", environment)
+    monkeypatch.setattr(settings, "REDIS_URL", "")
+    assert isinstance(get_rate_limiter(redis_url=""), PostgresRateLimiter)
+
+
+@pytest.mark.asyncio
+async def test_postgres_rate_limiter_fails_closed_when_shared_store_is_unavailable(monkeypatch):
+    from app.core.rate_limiter import PostgresRateLimiter, RateLimitStoreUnavailable
+
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
+
+    monkeypatch.setattr("app.core.rate_limiter.consume_rate_limit_bucket", unavailable)
+    limiter = PostgresRateLimiter()
+    with pytest.raises(RateLimitStoreUnavailable):
+        await limiter.is_allowed("203.0.113.2:auth", limit=3, window_seconds=60)
+
+
+@pytest.mark.asyncio
+async def test_postgres_rate_limiter_uses_environment_scoped_atomic_store(monkeypatch):
+    from app.core.config import settings
+    from app.core.rate_limiter import PostgresRateLimiter
+
+    calls = []
+
+    async def consume(environment, key, limit, window_seconds):
+        calls.append((environment, key, limit, window_seconds))
+        return len(calls) <= limit
+
+    monkeypatch.setattr(settings, "ENVIRONMENT", "staging")
+    monkeypatch.setattr("app.core.rate_limiter.consume_rate_limit_bucket", consume)
+    limiter = PostgresRateLimiter()
+
+    assert await limiter.is_allowed("203.0.113.2:auth", 2, 60)
+    assert await limiter.is_allowed("203.0.113.2:auth", 2, 60)
+    assert calls == [
+        ("staging", "203.0.113.2:auth", 2, 60),
+        ("staging", "203.0.113.2:auth", 2, 60),
+    ]

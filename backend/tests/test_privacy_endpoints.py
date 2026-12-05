@@ -12,6 +12,9 @@ async def test_ccpa_disclosure_public(client: AsyncClient) -> None:
     assert "categories_collected" in data
     assert "sale_of_data" in data
     assert len(data["categories_collected"]) >= 1
+    disclosed = " ".join(data["categories_shared"])
+    assert "Paddle" in disclosed
+    assert "Stripe" not in disclosed
 
 
 @pytest.mark.asyncio

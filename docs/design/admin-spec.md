@@ -104,3 +104,8 @@ Phase 1: Create audit_log, login_attempts, user_sessions tables
 Phase 2: Deploy API endpoints with sample data
 Phase 3: Route guard + React UI; owner role check
 Phase 4: Enable revenue tracking (Stripe integration)
+
+
+## D09/D11/D13 — alcance de gobierno — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` define gobierno de IA, unit economics y antiabuso. Los paneles administrativos deben mostrar procedencia/frescura y separar métricas agregadas de datos personales; toda acción sensible debe tener autorización, razón, auditoría y revisión; no exponer credenciales ni prompts de alumnos. Las cifras de negocio deben conciliar pagos, fees, impuestos y costes reales. Este anexo no autoriza nuevas acciones administrativas ni cambia permisos.

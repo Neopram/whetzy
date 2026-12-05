@@ -11,7 +11,7 @@ oauth, payment— que tenian migraciones aplicadas y datos en produccion.
 """
 
 from app.core.db import Base
-from app.models.admin import AdminActionLog, GDPRRequest
+from app.models.admin import AdminActionFailure, AdminActionLog, GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.antifraud import DeviceFingerprint, FraudReviewQueue
 from app.models.auth import AuditLog, LoginAttempt, RefreshToken, User2FA, UserSession
@@ -40,6 +40,7 @@ from app.models.instructor import (
     InstructorPayout,
 )
 from app.models.job import Job
+from app.models.learning_assistance import LearningAssistanceEvent
 from app.models.lesson_completion import LessonCompletion
 from app.models.lesson_view import LessonView
 from app.models.llm_call import LLMCall
@@ -55,19 +56,24 @@ from app.models.payment import (
     PaymentWebhook,
     StripeCustomer,
 )
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.project import Project, ProjectStep, ProjectSubmission
 from app.models.push_subscription import PushSubscription
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
+from app.models.shared_controls import AdminRequestNonce, LLMDailyBudget
 from app.models.tutor_usage import TutorUsage
 from app.models.user import User, UserBadge, UserSkillState
 
 __all__ = [
+    "AdminActionFailure",
     "AdminActionLog",
+    "AdminRequestNonce",
     "AnalyticsEvent",
     "AuditLog",
     "Badge",
     "Base",
+    "BillingProviderEvent",
     "Bootcamp",
     "BootcampEnrollment",
     "BootcampWeek",
@@ -93,8 +99,10 @@ __all__ = [
     "InstructorPayoutMethod",
     "Job",
     "LLMCall",
+    "LLMDailyBudget",
     "League",
     "LeagueEntry",
+    "LearningAssistanceEvent",
     "LessonCompletion",
     "LessonView",
     "LoginAttempt",

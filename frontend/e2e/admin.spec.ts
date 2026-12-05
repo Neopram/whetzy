@@ -120,6 +120,43 @@ test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', as
 
 });
 
+test('Ingresos permite revisar conflictos de billing sin ejecutar operaciones externas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await registerUser(page, { username: uniqueUsername('e2e_bill_review_'), displayName: 'Dueño' });
+  await serveAdminBodies(page);
+
+  const sent: { url: string; body: unknown }[] = [];
+  await page.route('**/api/v1/admin/billing/provider-events/*/review', async (route) => {
+    sent.push({ url: route.request().url(), body: route.request().postDataJSON() });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: '8d0b1c8b-2e78-44aa-81e6-40da3f509d17',
+        event_id: 'evt_admin_contract_review',
+        status: 'reviewed',
+      }),
+    });
+  });
+
+  await page.goto('/admin');
+  await openAdminModule(page, 'overview');
+  await openAdminTab(page, 'Ingresos');
+  await expect(page.getByRole('heading', { name: 'Conflictos entre proveedores' })).toBeVisible();
+  await expect(page.getByText('INITIAL_PURCHASE')).toBeVisible();
+  await expect(page.getByText(/no reembolsa ni cancela suscripciones/i)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Revisar', exact: true }).click();
+  await page.getByLabel('Motivo / resultado de la revisión').fill('Revisado manualmente fuera del proveedor');
+  await page.getByRole('button', { name: 'Guardar revisión' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Revisión registrada en el registro administrativo.' })).toBeVisible();
+
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url).toContain('/admin/billing/provider-events/8d0b1c8b-2e78-44aa-81e6-40da3f509d17/review');
+  expect(sent[0].body).toEqual({ reason: 'Revisado manualmente fuera del proveedor' });
+});
+
+
 // 47.9: cada pestaña del panel, con datos de forma real, sin violaciones de axe y
 // sin desbordar a 390 px.
 for (const width of [390, 1280]) {

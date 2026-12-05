@@ -43,3 +43,8 @@ Lo que **sigue siendo válido**: el marco competitivo (distribución 34 %, techo
 sin usuarios), las proyecciones de ingresos por escala (dependen de conversión, no
 del estado del código), la secuencia Tier 1 → distribución → Tier 2 → Tier 3, y la
 conclusión de que la única variable que mueve el marcador es la distribución.
+
+
+## Referencia estratégica vigente — 2026-11-29
+
+El alcance actualizado de producto está en `../WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` y el plan de doce oleadas en `../WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md`. Los análisis históricos de esta carpeta siguen sin ser normativos y no deben prevalecer sobre el ledger, ADRs, auditoría de código o fuentes actuales.

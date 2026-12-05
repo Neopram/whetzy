@@ -52,10 +52,10 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
             ("módulos", r"(\| Módulos \(unidad de presentación[^|\n]*\| \*\*)\d+(\*\* \|)", (str(cu),)),
             ("skills", r"(\| Skills \| \*\*)\d+(\*\* \|)", (str(sk),)),
             ("preguntas", r"(\| Preguntas \| \*\*)[\d.]+(\*\* \|)", (es(q),)),
-            ("lecciones", r"(\| Lecciones \| \*\*)\d+(\*\* \(una por skill: las )\d+( skills tienen lección\))", (str(le), str(sk))),
-            ("glosario", r"(\| Glosario \| \*\*)[\d.]+(\*\* \|)", (es(gl),)),
-            ("lección por skill", r"(\| Lección por skill [^|\n]*\| )\d+/\d+( skills con lección \|)", (f"{le}/{sk}",)),
-            ("práctica", r"(\| Práctica adaptativa \(quiz\) \| ✅ )[\d.]+( Q · )[\d,]+( por skill \|)", (es(q), por_skill(q, sk))),
+            ("lecciones", r"(\| Lecciones \| \*\*)\d+( archivos JSON\*\*)", (str(le),)),
+            ("glosario", r"(\| Glosario \| \*\*)[\d.]+(\*\*[^|\n]*\|)", (es(gl),)),
+            ("lección por skill", r"(\| Lección por skill [^|\n]*\| Pendiente de verificar asociación y calidad; existen )\d+( archivos JSON de lección \|)", (str(le),)),
+            ("práctica", r"(\| Práctica adaptativa \(quiz\) \| )[\d.]+( Q \(snapshot de #[^;]+; recuento local pendiente\) \|)", (es(q),)),
             ("glosario (resumen)", r"(\| Glosario \| )[\d.]+( términos \|)", (es(gl),)),
             ("total Whetzy", r"(\| \*\*Whetzy\*\* \|[^|\n]*· )\d+( skills · )[\d.]+( preguntas \|)", (str(sk), es(q))),
         ],
@@ -69,8 +69,10 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
         "docs/AUTONOMOUS_STATE.md": [
             (
                 "Contenido",
-                r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* / )\d+( tracks / )\d+( skills / \*\*)\d+"
-                r"( lecciones \(100 %\)\*\* / \*\*)[\d.]+( términos glosario\*\*)",
+                (
+                    r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* / )\d+( tracks / )\d+( skills / \*\*)\d+"
+                    r"( lecciones \(100 %\)\*\* / \*\*)[\d.]+( términos glosario\*\*)"
+                ),
                 (es(q), str(tr), str(sk), str(le), es(gl)),
             ),
             ("Alembic HEAD", r"(\| Alembic HEAD \| `)[^`\n]+(` \()\d+( migraciones\) \|)", (s["alembic_head"], str(s["migrations"]))),

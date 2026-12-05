@@ -1,14 +1,14 @@
 """Quitar un track de `tracks.json` lo retira; nunca borra el historial (S.12).
 
 `content_loader` borraba en cada arranque los tracks que ya no estaban
-declarados, y el borrado iba en cascada (`ondelete="CASCADE"`) desde `tracks`
-hasta módulos, skills y preguntas, y de ahí hasta `responses`, los intentos de
-examen, los certificados y las compras de certificación. En Postgres eso es
-una línea de JSON borrando el historial de cada alumno de ese track.
+declarados. El borrado en cascada desde `tracks` llega a módulos, skills y
+preguntas, pero `responses.question_id` ahora usa RESTRICT: si hay una respuesta,
+la eliminación física se bloquea y el historial no desaparece. La retirada lógica
+sigue siendo la operación de catálogo soportada.
 
 El motor de los tests es SQLite, que no aplica las claves foráneas si no se
-le pide: aquí se activa `PRAGMA foreign_keys=ON` para que el `CASCADE` haga lo
-mismo que en producción y el test pueda ponerse en rojo de verdad.
+le pide: aquí se activa `PRAGMA foreign_keys=ON` para que RESTRICT y las demás
+claves foráneas se apliquen como en producción y el test pueda ponerse en rojo.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 from sqlalchemy import event, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.db import Base
@@ -218,3 +219,23 @@ async def test_practica_y_repaso_no_sirven_preguntas_de_un_track_retirado(
 
     question, _ = await _select_question(db_session, user, "sk010101")
     assert question is None
+
+
+@pytest.mark.asyncio
+async def test_question_with_response_history_cannot_be_physically_deleted(
+    fk_session: tuple[AsyncSession, list[str]], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    db, _statements = fk_session
+    monkeypatch.setenv("CONTENT_DIR", str(tmp_path))
+    _write_content(tmp_path, ["track99"])
+    await load_content(db)
+    await _student_history(db, "track99", "q990101_001")
+
+    question = await db.get(Question, "q990101_001")
+    assert question is not None
+    with pytest.raises(IntegrityError):
+        await db.delete(question)
+        await db.flush()
+    await db.rollback()
+
+    assert await db.scalar(select(func.count()).select_from(Response)) == 1

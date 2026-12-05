@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime
+from types import SimpleNamespace
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
@@ -11,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
 from app.core.security import get_current_user
-from app.models.content import Domain, Question, Skill, Track
+from app.models.content import Domain, Skill, Track
 from app.models.exam import Certificate, MockExamAttempt
 from app.models.user import User, UserSkillState
 from app.schemas.content import QuestionPublic
@@ -41,6 +43,7 @@ from app.services.domain_mastery import (
     is_domain_ready,
     is_ready_for_simulacro,
 )
+from app.services.timed_exam_snapshots import snapshot_by_id
 
 router = APIRouter()
 
@@ -78,12 +81,12 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
     # use, so this is a difference that only shows up in production.
     await db.commit()
 
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    # Return them in the drawn order, not whatever order the database chose.
-    by_id = {q.id: q for q in questions}
-    ordered = [by_id[qid] for qid in attempt.question_ids if qid in by_id]
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+    if frozen is None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "new timed exam attempt is missing its delivery snapshot",
+        )
 
     return MockExamStartResponse(
         attempt_id=attempt.id,
@@ -91,7 +94,7 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
         duration_minutes=attempt.duration_minutes,
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
-        questions=[QuestionPublic.model_validate(q) for q in ordered],
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
     )
 
 
@@ -118,8 +121,9 @@ async def submit_mock_exam(
     certificate_public = None
     if attempt.kind == certification_service.KIND_CERTIFYING:
         report = certification_service.add_verdict(report, attempt)
-        certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
-        certificate_public = await _certificate_public(db, certificate) if certificate else None
+        if report.get("evidence_eligible", False):
+            certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+            certificate_public = await _certificate_public(db, certificate) if certificate else None
 
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)
@@ -164,11 +168,12 @@ async def _start_and_serialise(
     # an uncommitted attempt is gone by the time the learner answers.
     await db.commit()
 
-    questions = (
-        await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-    ).all()
-    by_id = {q.id: q for q in questions}
-    ordered = [by_id[qid] for qid in attempt.question_ids if qid in by_id]
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+    if frozen is None:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "new timed exam attempt is missing its delivery snapshot",
+        )
 
     return TrackExamStartResponse(
         attempt_id=attempt.id,
@@ -179,7 +184,7 @@ async def _start_and_serialise(
         pass_pct=attempt.pass_pct or track_exam_service.DEFAULT_PASS_PCT,
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
-        questions=[QuestionPublic.model_validate(q) for q in ordered],
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
     )
 
 
@@ -382,35 +387,48 @@ async def submit_track_exam(
     report = await track_exam_service.score_attempt(db, attempt, answers)
 
     mastery_updated: dict[str, float] = {}
+    engine_transitions: list[dict[str, Any]] = []
     if attempt.kind == track_exam_service.KIND_TEST_OUT and report["passed"] and not expired:
         # Only a passed, on-time test-out moves mastery. A failed one is still a
         # sitting the learner did, but letting it push mastery *down* would
         # punish trying to skip ahead - and an expired one says nothing about
         # what they know, only about the clock.
-        questions = (
-            await db.scalars(select(Question).where(Question.id.in_(attempt.question_ids)))
-        ).all()
-        by_id = {q.id: q for q in questions}
-        for question_id in attempt.question_ids:
-            question = by_id.get(question_id)
-            if question is None:
-                continue
-            chosen = answers.get(question_id)
-            correct = chosen is not None and chosen == question.correct_index
-            mastery_updated[question.skill_id] = await quiz_service.apply_exam_evidence(
-                db,
-                current_user,
-                question,
-                correct,
-                # The exam clock is per-sitting, not per-question, so there is no
-                # honest per-question timing to hand FSRS. The expected time is
-                # the neutral choice: it grades the answer on correctness alone
-                # instead of inventing a speed the learner never demonstrated.
-                response_time_ms=question.expected_time_ms,
-            )
+        frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+        if frozen is not None:
+            for question_id in attempt.question_ids:
+                item = frozen[question_id]
+                # The snapshot is sufficient for the engine; do not require a
+                # mutable Question row to survive for an already-started exam.
+                question = SimpleNamespace(id=question_id)
+                chosen = answers.get(question_id)
+                evidence = item["evidence"]
+                correct = chosen is not None and chosen == item["grader"]["correct_index"]
+                transition: dict[str, Any] = {}
+                mastery_updated[evidence["skill_id"]] = await quiz_service.apply_exam_evidence(
+                    db,
+                    current_user,
+                    question,
+                    correct,
+                    response_time_ms=evidence["expected_time_ms"],
+                    frozen=item,
+                    transition_out=transition,
+                )
+                engine_transitions.append({
+                    "question_id": question_id,
+                    "skill_id": evidence["skill_id"],
+                    "transition": transition,
+                })
 
-    certificate = await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+    certificate = (
+        await track_exam_service.issue_certificate(db, attempt, report, expired=expired)
+        if report.get("evidence_eligible", False) else None
+    )
     certificate_public = await _certificate_public(db, certificate) if certificate else None
+
+    # Test-out engine transitions are private audit evidence, separate from
+    # the learner-facing report. Track finals do not mutate mastery here.
+    if engine_transitions:
+        attempt.engine_transition_ledger = engine_transitions
 
     attempt.report = report
     attempt.submitted_at = datetime.now(UTC)

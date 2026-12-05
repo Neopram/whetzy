@@ -6,8 +6,8 @@ Bilingual (ES/EN, natively authored) school of computing: Python, software
 engineering, AI/ML, SQL, cybersecurity, cloud certifications. A layered adaptive
 engine (BKT + FSRS + Elo; DKT only offline since 51.6; Thompson sampling only in the placement
 test) picks the skill by mastery and the question by Elo, gated by mastery-verified prerequisites. Code
-runs in the browser (Python via Pyodide, SQL via sql.js, JavaScript in a Worker
-sandbox) — no execution server.
+runs in the browser (Python via Pyodide, SQL via sql.js, JavaScript in a
+CSP-restricted dedicated Worker as defense in depth) — no execution server.
 
 ## Stack
 - **Frontend:** React + TypeScript + Vite (PWA, Capacitor). Light-first, sky-blue identity. Hosted on Cloudflare Pages (`whetzy.com`).
@@ -54,10 +54,33 @@ docker-compose.yml, .github/workflows/ci.yml, .env.example
 ```
 
 ## Status
-Start at `docs/README.md`. The source of truth for progress and human blockers is
+Start at `AGENTS.md` for coding-agent sessions and run `python scripts/session_start.py` before making changes. The canonical, model-agnostic prompt is `docs/PROMPT_CONTROL_TOTAL.md`; the source of truth for progress and human blockers is
 `docs/AUTONOMOUS_STATE.md`; the scope is `docs/CATALOGO_MAESTRO.md`; the honest
 competitive position (fixed weights, latest recalculation in §14) is
 `docs/competitive-teardown.md`. `docs/STATUS.md` is a historical per-session log.
 
 ## License
 Code: proprietary, all rights reserved. Original educational content in `content/`: CC BY-NC-ND 4.0 (`LICENSE` §2). Third-party material keeps its own licence (`content/sources/index.json`). Details in [`LICENSE`](LICENSE).
+
+
+## Product capability roadmap
+
+The detailed scope for Whetzy's world-class transformation is maintained in [docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md), alongside the [transformation plan](docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md). These are strategic references, not implementation or release claims. The execution ledger remains authoritative.
+
+
+## Engineering governance
+
+The Founder execution protocol and acceptance maps are maintained in:
+- [Non-destructive execution protocol](docs/FINAL_EXECUTION_PROTOCOL.md)
+- [Product invariants](docs/PRODUCT_INVARIANTS.md)
+- [UX acceptance gates](docs/UX_ACCEPTANCE_GATES.md)
+- [Evidence-based technical debt register](docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md)
+
+These are criteria and traceability references, not release claims. The ledger remains the source of progress and ADRs remain the source of approved decisions.
+
+
+## Current engineering status — 2026-11-30
+
+The browser JavaScript runtime uses a dedicated Worker with a response CSP; this is defense in depth, not a VM or proof of strong isolation. Python/SQL/JavaScript remain client-side practice runtimes; only SQL project submissions currently have server-side execution verification. Project Python/JavaScript completion is not awarded from a client-supplied boolean.
+
+The current transformation branch and acceptance gates are documented in the world-class transformation plan, scorecard snapshot and technical-debt register. These are engineering status references, not deployment claims: the latest PR CI run at the current code cut did not receive a runner, so no tests were executed. Do not treat the feature branch as production state.

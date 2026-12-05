@@ -8,6 +8,7 @@
   (~29.500 tokens). `python scripts/ledger.py next` responde «qué toca ahora» en ~114;
   `show <ID>`, `series <N>`, `blocked`, `inv`, `stats`. Parsea el ledger, no lo duplica:
   la fuente de verdad sigue siendo el markdown (ADR-40)
+- Cursor exacto de ejecución entre sesiones: `docs/SESSION_CHECKPOINT.json`; antes de elegir una tarea ejecuta `python scripts/session_checkpoint.py resume`. Después de cada subpaso verificable, guarda con `python scripts/session_checkpoint.py save --task <ID> --substep "..." --next-action "..." --verification "..." --commit`. El checkpoint no sustituye al ledger ni a las ADR; rechaza `master`, ramas equivocadas y cambios sin commit salvo `--allow-dirty` explícito. Tras guardar, publica el commit en la misma rama de la PR con `git push origin HEAD`; si se rechaza, no fuerces: haz fetch y reconcilia.
 - Alcance del producto (tracks, certificaciones, fuentes, volúmenes, puerta de calidad): `docs/CATALOGO_MAESTRO.md`.
   Plan del catálogo (ADR-54, 2026-10-01): forma única por track, 32 skills × 10 preguntas
   (≥ 3 ejecutables) con 1 lección y 1 término por skill; certificaciones con práctica
@@ -16,6 +17,7 @@
   producción: `docs/PLAN_CONTENIDO.md`. Cobertura:
   `python scripts/catalog_coverage.py` (metas en `scripts/metas_catalogo.json`)
 - Estado narrativo e histórico: `docs/STATUS.md` (registro por sesión; no se reescribe hacia atrás)
+- Entrada de agentes: `AGENTS.md` (obligatoria); prompt maestro canónico: `docs/PROMPT_CONTROL_TOTAL.md`; arranque integral: `python scripts/session_start.py`.
 - Prompt operativo: `docs/ORCHESTRATOR.md`
 - Posición competitiva con pesos fijos: `docs/competitive-teardown.md` (última: §14 ADR-53; §12 captura en vivo, sin re-puntuar) y mercado verificado con URL y fecha en `docs/COMPETENCIA.md` §A
 - Decisiones irreversibles: `docs/DECISIONS.md` (ADR-11 fuentes, ADR-12 herramientas, ADR-13 social login, ADR-40 memoria en el repo, ADR-41 precios del dueño, **ADR-45 rama + PR y `master` solo por el dueño, ADR-46 corpus abierto fuera del repo y guarda 37.0 (su meta de volumen, sustituida: hoy manda ADR-54), ADR-47 valores por defecto de la cola humana, ADR-48 un plan = una fila, ADR-49 Pro Max = tutor ilimitado y certificación 39,99 $ pago único, ADR-50 aprobación en bloque del 2026-09-26 (Free, analítica propia, Sentry, correo, staging), ADR-53 plan por cobertura (sustituido por ADR-54), ADR-54 catálogo uniforme 32 × 10 (la meta vigente), ADR-55 la fuente legal es lo publicado (claves i18n `legal.*`), ADR-56 fin de la pausa, ADR-58 los créditos no compran simulacros ni cursos (el plan decide) y privacidad con IP y navegador a 90 días, ADR-59 autoría de contenido: escribe Sonnet 5 desde la fuente, por `Workflow`, en paralelo al piloto, ADR-60 Knowledge/Retention/Readiness y Career Path, ADR-61 decisiones del dueño tras la auditoría del 2026-10-09 (transcrita; su fidelidad sigue en H.54), ADR-82 serie 52 (dirección gráfica 52.0), ADR-85 vuelve el contenido nuevo, por lotes, ADR-86 serie 53: la interfaz idéntica a las maquetas neón de `docs/design/neon/` (sustituye ADR-82 #3 y #4 en lo visual), ADR-92 lección larga firmada el 2026-11-06 (campo nuevo, la corta intacta; piloto de 10 con Sonnet antes de producir), ADR-99 aceptación en bloque del 2026-11-06 de las 18 decisiones del plan de contenido (ADR-90 retirada, ADR-91 solo track01–03, ids de modelos, orden y topes de 37.6)**)
@@ -67,7 +69,7 @@
 - Fuentes de contenido: **solo gratuitas y legales** (ADR-11) — reutilizar MIT/Apache/BSD/CC BY/CC0/PSF/dominio público; CC BY-SA **no** se reutiliza (ADR-47, valor por defecto de H.LIC); CC BY-NC y propietario se cita, nunca se copia. Biblioteca: `docs/CATALOGO_MAESTRO.md` §2.1
 - Social login: si existe cualquier OAuth, **Sign in with Apple es obligatorio** antes de enviar a App Store (4.8, ADR-13)
 - DB local: Docker `:5433`, `neurium` / `neurium_dev` / db `neurium`
-- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261113_questions_is_active` (78 migraciones)
+- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261130_admin_failure_audit` (94 migraciones documentadas en la rama #489; grafo AST y `ScriptDirectory` esperan esta punta, sin validación dinámica; PostgreSQL `alembic_version` sin verificar; migraciones no aplicadas; no aplicar desde esta PR).
 - LLM: `qwen/qwen3.8-27b` en Groq
 - OpenAPI en `/api/v1/openapi.json`; `POST /quiz/start` devuelve el id en `.question.id`
 
@@ -100,3 +102,26 @@ ejecutable o no pasó. Documentación en español; contenido y UI en ES y EN nat
 El schema de `tracks.json` es `name_es/name_en/order/color/icon` (nunca `title_*`):
 el loader hace `data["name_es"]` y revienta con otra forma.
 
+
+
+## Product capability catalog guardrail (2026-11-29)
+
+Before expanding Whetzy scope, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Treat D01–D15 as audit domains, not as proof that features are missing. Reconcile against code, existing tasks, contracts, tests and `docs/AUTONOMOUS_STATE.md`; do not create duplicate ledger IDs or new infrastructure without an ADR. Never mark a capability complete from documentation alone. Preserve the branch/PR workflow and do not merge/deploy before executable validation and release approval.
+
+
+## Founder directive — non-destructive evolution (2026-11-29)
+
+Mandatory references:
+- docs/FINAL_EXECUTION_PROTOCOL.md — execution, CI, timeout/retry, release and Whetzy–WI boundary.
+- docs/PRODUCT_INVARIANTS.md — approved rules mapped to code and required evidence.
+- docs/UX_ACCEPTANCE_GATES.md — journeys, responsive, WCAG 2.2 AA, performance and user research acceptance.
+- docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md — findings with severity, owner, dependency and acceptance test.
+
+Rules:
+- Preserve existing work. No destructive reset, force push, branch deletion, blind cherry-pick or broad rewrite.
+- Work in a reviewable branch/PR. The Owner alone merges master and authorizes production.
+- A written test or workflow without runner steps is not a passed test.
+- A timed-out POST can have an unknown server outcome. Never retry quiz, payment or other non-idempotent mutations automatically; reconcile first.
+- Keep Whetzy operational without WI. No shared runtime, database schema, deploy or secrets; only approved aggregate/read-only integrations.
+- Update the existing ledger task when a task already covers the work. Do not create duplicate IDs or change the approved series scope merely to raise a completion percentage.
+- No global average completion percentage. Report implementation, integration, testing, security, operations and deployment separately.

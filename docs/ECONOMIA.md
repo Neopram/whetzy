@@ -443,3 +443,8 @@ y un plan de liquidez con capital propio — ambos son HUMAN-BLOCKED con € (AD
 | 29.10 | Credenciales verificables Open Badges 3.0 (+ cNFT tras H.27) |
 | 29.11 | Cláusulas legales de créditos, referidos y antifraude → 21.7 / 21.3 |
 | 29.12 | Scorecard: métricas §7 en admin; verificación adversaria de toda la serie |
+
+
+## D11 — Unit Economics y sostenibilidad — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza D11. La evaluación económica debe conciliar ingresos brutos, fees de pago, impuestos, reembolsos, chargebacks, costes de tutor/modelos, infraestructura y soporte. Separar métricas por plan, mercado, certificación y cohorte; no presentar saldo de créditos, volumen de ventas o conversión aislada como rentabilidad. Se conservan las decisiones de negocio vigentes y no se cambia pricing ni entitlements.

@@ -14,7 +14,8 @@ class TrackRead(BaseModel):
     order: int
     icon: str
     color: str
-    total_questions: int
+    # Catalog bank size is omitted for Free (ADR-98); exam metadata stays visible.
+    total_questions: int | None
 
     # Certification tracks only. A learning track leaves these null, which is
     # how the client knows not to offer a mock exam for it rather than keeping
@@ -54,6 +55,7 @@ class GlossaryTermRead(BaseModel):
 
     id: str
     track_id: str
+    skill_id: str | None = None
     term_es: str
     term_en: str
     definition_es: str

@@ -36,9 +36,17 @@ from app.services.job_worker import (
 _TEST_TYPE = "test_cuenta_ejecuciones"
 
 
-def test_la_consulta_de_reclamo_bloquea_y_salta_lo_bloqueado() -> None:
-    sql = str(claim_query(10).compile(dialect=postgresql.dialect()))
+def test_la_consulta_de_reclamo_bloquea_y_reclama_un_solo_trabajo() -> None:
+    sql = str(
+        claim_query(1).compile(
+            dialect=postgresql.dialect(),
+            compile_kwargs={"literal_binds": True},
+        )
+    )
     assert "FOR UPDATE SKIP LOCKED" in sql, sql
+    assert "LIMIT 1" in sql, sql
+    with pytest.raises(ValueError, match="single-job claim"):
+        claim_query(10)
 
 
 async def _user(db: AsyncSession) -> User:
@@ -63,10 +71,17 @@ async def test_un_lote_reclamado_ya_no_esta_en_cola(db_session: AsyncSession) ->
         db_session.add(Job(id=job_id, user_id=user.id, job_type=_TEST_TYPE, payload={}))
     await db_session.commit()
 
-    first = await claim_pending_jobs(db_session, max_jobs=10)
-    assert len(first) == 3
-    assert {j.status for j in first} == {"running"}
-    assert await claim_pending_jobs(db_session, max_jobs=10) == []
+    with pytest.raises(ValueError, match="max_jobs=1"):
+        await claim_pending_jobs(db_session, max_jobs=10)
+
+    claimed = []
+    for _ in range(3):
+        batch = await claim_pending_jobs(db_session, max_jobs=1)
+        assert len(batch) == 1
+        claimed.extend(batch)
+    assert {job.id for job in claimed} == {1, 2, 3}
+    assert {job.status for job in claimed} == {"running"}
+    assert await claim_pending_jobs(db_session, max_jobs=1) == []
 
 
 @pytest.mark.asyncio
@@ -94,7 +109,7 @@ async def test_dos_workers_a_la_vez_no_repiten_ningun_trabajo() -> None:
 
         async def _worker() -> None:
             async with factory() as db:
-                while await process_pending_jobs(db, max_jobs=5):
+                while await process_pending_jobs(db, max_jobs=1):
                     pass
 
         await asyncio.gather(_worker(), _worker())

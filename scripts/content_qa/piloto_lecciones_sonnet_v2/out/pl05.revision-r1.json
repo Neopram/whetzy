@@ -1,0 +1,56 @@
+{
+ "lesson": "pl05",
+ "reviewer": "r1",
+ "defectos": [
+  {
+   "severidad": "minor",
+   "bloque": "visual",
+   "cita_leccion": "Recorrer sin gastar memoria",
+   "motivo": "Exagera lo que dice la fuente: el bucle es eficiente en memoria, no gasta cero memoria; un alumno puede aprender que no consume nada.",
+   "evidencia": "f08: 'This is memory efficient, fast, and leads to simple code'."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "visual",
+   "cita_leccion": "Las cuatro formas de leer",
+   "motivo": "El título dice cuatro formas pero la tabla tiene cinco filas (alt_es dice 'cinco formas'); el resumen vuelve a decir cuatro.",
+   "evidencia": "Tabla con filas f.read(), f.read(5), f.readline(), bucle, list(f); alt_es: 'cinco formas de leer'."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto",
+   "cita_leccion": "Un objeto de fichero recuerda por dónde va. Cada lectura continúa donde terminó la anterior",
+   "motivo": "La idea de que la posición se avanza con cada lectura y por eso la segunda lectura da vacío no está dicha en f07/f08 (solo se muestran los ejemplos y tell/seek). Es inferencia razonable, no respaldo literal.",
+   "evidencia": "f08 solo dice 'If the end of the file has been reached, f.read() will return an empty string' y describe tell/seek; no afirma el avance de posición por lectura."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto",
+   "cita_leccion": "En modo binario no puedes indicar codificación, porque no hay texto que codificar.",
+   "motivo": "La causa añadida no está en la fuente.",
+   "evidencia": "f07: 'You can not specify encoding when opening file in binary mode.' sin motivo."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto",
+   "cita_leccion": "puedes comprobarlo incluso fuera del bloque, porque el nombre sigue existiendo",
+   "motivo": "Explicación del porqué no respaldada por los fragmentos (cierta, pero no está).",
+   "evidencia": "f07 solo muestra '>>> f.closed True' tras el with."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "resumen",
+   "cita_leccion": "Escribe siempre la codificación utf-8 en modo texto",
+   "motivo": "Pierde el matiz de la fuente (salvo que se sepa que se necesita otra), que el bloque concepto sí recoge.",
+   "evidencia": "f07: 'encoding=\"utf-8\" is recommended unless you know that you need to use a different encoding.'"
+  },
+  {
+   "severidad": "minor",
+   "bloque": "mini_preguntas",
+   "cita_leccion": "q010901013: un fichero contiene dos líneas: a y b ... 'a\\n''b\\n'",
+   "motivo": "La respuesta supone que la última línea termina en salto, justo el matiz que la lección enseña que puede faltar; el enunciado no lo fija.",
+   "evidencia": "Si el fichero es 'a\\nb' la salida real es 'a\\n''b'; la lección dice que el salto solo falta en la última línea si el fichero no termina en salto."
+  }
+ ],
+ "veredicto": "Los tres códigos (c1,c2,c3) se ejecutan en python3.12 y 3.13 con salida idéntica a salida_esperada y coherente con los textos; check_leccion.py da OK. No hay blockers ni majors: hechos respaldados por f07/f08 salvo matices menores de redacción, exageración en la tabla ('sin gastar memoria') y un enunciado de mini-pregunta ambiguo."
+}

@@ -61,7 +61,7 @@ def test_referral_program_loop_is_started() -> None:
     from pathlib import Path
 
     main = (Path(__file__).resolve().parents[2] / "app" / "main.py").read_text(encoding="utf-8")
-    assert "asyncio.create_task(referral_program_loop(" in main
+    assert 'track_background_task(background_tasks, referral_program_loop(AsyncSessionLocal), name="referral-program")' in main
 
     economy = (
         Path(__file__).resolve().parents[2] / "app" / "services" / "economy.py"
