@@ -89,7 +89,7 @@ class SharedControlStore:
                 .returning(table.c.nonce_hash)
             )
             claimed = (await session.execute(statement)).scalar_one_or_none()
-                return claimed is not None
+            return claimed is not None
 
     async def take_daily_llm_budget(
         self,
@@ -130,7 +130,7 @@ class SharedControlStore:
             )
             async with session.begin():
                 consumed = (await session.execute(statement)).scalar_one_or_none()
-                return consumed is not None
+            return consumed is not None
 
 
     async def consume_rate_limit_bucket(
