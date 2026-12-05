@@ -57,7 +57,7 @@ def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
         if not math.isfinite(numeric_probability) or not 0.0 <= numeric_probability <= 1.0:
             raise ValueError(f"probabilidad fuera de [0, 1]: {probability!r}")
         if not isinstance(observed, bool):
-            raise ValueError(f"resultado observado debe ser booleano: {observed!r}")
+            raise TypeError(f"resultado observado debe ser booleano: {observed!r}")
 
 
 def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
