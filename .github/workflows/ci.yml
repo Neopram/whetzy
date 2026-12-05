@@ -78,6 +78,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pip-audit pytest-cov mypy==2.3.1 ruff==0.16.8 types-passlib
 
+      # WAOS regression suites run after backend dependencies are installed.
+      # Keep working-directory at the repository root: these tests live in /tests.
+      - name: WAOS governance, orchestration, evidence and connector regressions
+        working-directory: .
+        run: |
+          python -m pytest \
+            tests/test_agent_os_governance.py \
+            tests/test_agent_os_orchestrator.py \
+            tests/test_agent_os_evidence.py \
+            tests/test_agent_os_connectors.py \
+            -q
+
       - name: Track30 release gate (offline structural and citation integrity)
         working-directory: .
         run: python scripts/check_track30_release_gate.py
