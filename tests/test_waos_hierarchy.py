@@ -75,7 +75,7 @@ def test_rejects_budget_overrun():
 
 def test_rejects_depth_excess():
     spec = load()
-    spec["budget"]["max_depth"] = 2
+    spec["budget"]["max_depth"] = 1
     rejects(spec, "max_depth")
 
 
