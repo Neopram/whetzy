@@ -21,7 +21,7 @@ def _datetime(value: str | None) -> datetime | None:
     if not isinstance(value, str):
         raise TransitionReplayError("snapshot datetime must be an ISO string")
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value)
     except ValueError as exc:
         raise TransitionReplayError("invalid ISO datetime in transition snapshot") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
