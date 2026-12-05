@@ -13,12 +13,10 @@ from __future__ import annotations
 
 import logging
 import random
-from types import SimpleNamespace
 import uuid
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from typing import Any
-
-logger = logging.getLogger("whetzy.quiz")
 
 from fastapi import HTTPException, status
 from sqlalchemy import and_, func, or_, select
@@ -59,6 +57,8 @@ from app.services.engine.elo import MAX_RATING, MIN_RATING
 from app.services.gamification import apply_quiz_event, get_or_create_current_entry
 from app.services.widgets import checkers as widget_checkers
 from app.services.timed_exam_snapshots import build_question_snapshot
+
+logger = logging.getLogger("whetzy.quiz")
 
 bkt = BKTModel()
 elo = EloRating()
