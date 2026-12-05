@@ -144,7 +144,7 @@ async def execute_job(job: Job, db: AsyncSession) -> dict[str, Any]:
             type(exc).__name__,
         )
         raise
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
         # Provider/DB exception messages may contain credentials or personal data.
         logger.error(
             "Job %d (%s) handler raised; outcome requires reconciliation (error_type=%s)",
@@ -217,7 +217,7 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
         # overwriting a successor worker's claim after rollback releases locks.
         try:
             await asyncio.shield(_release_unstarted_claims(db, claim_tokens))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
             await db.rollback()
             logger.error(
                 "Could not release unstarted job claims during shutdown (error_type=%s)",
@@ -229,7 +229,7 @@ async def claim_pending_jobs(db: AsyncSession, max_jobs: int = 1) -> list[Job]:
         # release only rows still owned by this exact claim.
         try:
             await _release_unstarted_claims(db, claim_tokens)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
             await db.rollback()
             logger.error(
                 "Could not release unstarted job claims after commit failure (error_type=%s)",
@@ -510,7 +510,7 @@ async def process_pending_jobs(
                         detail="worker interrupted the handler",
                     )
                 )
-            except Exception as persist_exc:
+            except Exception as persist_exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                 await db.rollback()
                 logger.error(
                     "Could not persist cancelled job outcome for %d (error_type=%s)",
@@ -530,7 +530,7 @@ async def process_pending_jobs(
                     result=None,
                     error=exc.code,
                 )
-            except Exception as persist_exc:
+            except Exception as persist_exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                 await db.rollback()
                 logger.error(
                     "Could not persist rejected job %d (error_type=%s)",
@@ -538,7 +538,7 @@ async def process_pending_jobs(
                     type(persist_exc).__name__,
                 )
                 raise
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
             # A handler can perform an external side effect and then raise. Do
             # not label it as a safely retryable failure.
             logger.error(
@@ -562,7 +562,7 @@ async def process_pending_jobs(
                     ),
                     detail=type(exc).__name__,
                 )
-            except Exception as persist_exc:
+            except Exception as persist_exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                 await db.rollback()
                 logger.error(
                     "Could not persist unknown outcome for job %d (error_type=%s)",
@@ -603,7 +603,7 @@ async def process_pending_jobs(
                             detail="handler returned but terminal commit was interrupted",
                         )
                     )
-                except Exception as persist_exc:
+                except Exception as persist_exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                     await db.rollback()
                     logger.error(
                         "Could not persist terminal-commit cancellation for job %d (error_type=%s)",
@@ -611,7 +611,7 @@ async def process_pending_jobs(
                         type(persist_exc).__name__,
                     )
                 raise
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                 # The COMMIT may have succeeded even if its acknowledgement was
                 # lost. The status='running' guard ensures we never overwrite a
                 # committed 'done' state; if still running, mark it unknown.
@@ -629,7 +629,7 @@ async def process_pending_jobs(
                         reason_code="job_terminal_commit_outcome_unknown",
                         detail=type(exc).__name__,
                     )
-                except Exception as persist_exc:
+                except Exception as persist_exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.
                     await db.rollback()
                     logger.error(
                         "Could not reconcile terminal commit for job %d (error_type=%s)",
@@ -658,7 +658,7 @@ async def job_worker_loop(db_factory: Callable[..., Any], poll_interval: int = 5
         except asyncio.CancelledError:
             logger.info("Job worker shutting down")
             break
-        except Exception as exc:  # el bucle del worker sobrevive a cualquier error
+        except Exception as exc:  # noqa: BLE001 -- worker must contain arbitrary handler and persistence failures.  # el bucle del worker sobrevive a cualquier error
             logger.error("Job worker error (error_type=%s)", type(exc).__name__)
             await asyncio.sleep(poll_interval * 2)  # Back off on error
 
