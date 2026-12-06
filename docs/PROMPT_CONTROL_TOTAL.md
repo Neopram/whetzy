@@ -131,3 +131,17 @@ Otra sesión debe poder leer \`AGENTS.md\`, este prompt, \`docs/ORCHESTRATOR.md\
 - cuál es la siguiente acción segura.
 
 La continuidad no se demuestra diciendo que existe documentación. Se demuestra cuando una sesión nueva puede recuperar el estado, detectar una discrepancia y continuar correctamente sin información del chat.
+
+---
+
+## 9. Modular Agent Operating System
+
+For bounded multi-role engineering work, read `docs/AGENT_OS/README.md` and validate the task contract before compiling a prompt:
+
+```bash
+python scripts/agent_os.py validate
+python scripts/agent_os.py render --manifest docs/AGENT_OS/tasks/example.json
+python scripts/agent_os.py test
+```
+
+Do not paste a 30,000-line library into every context. Compile the smallest relevant prompt from the pinned task manifest and selected roles. Role metadata is not permission. The current version validates and renders prompts offline; it does not call models, execute arbitrary shell, install connectors, merge, deploy or spend.
