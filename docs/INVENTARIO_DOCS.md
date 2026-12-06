@@ -16,26 +16,30 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 281 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 297 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
-| normativo-vivo | 29 |
-| referencia-viva | 115 |
-| histórico | 93 |
+| normativo-vivo | 31 |
+| referencia-viva | 116 |
+| histórico | 94 |
 | legal | 39 |
 | obsoleto | 6 |
 | operativo-vivo | 3 |
 | auditoría-viva | 6 |
 | seguridad-viva | 1 |
 | checkpoint-histórico | 1 |
-| **Total** | **293** |
+| **Total** | **297** |
 
 ## Raíz del repo y otras carpetas
 
 | Documento | Clase | Por qué | Acción | Último commit |
 |---|---|---|---|---|
 | `CLAUDE.md` | normativo-vivo | instrucciones del proyecto; check_docs vigila HEAD de Alembic y la pausa | se queda; ruta de AUDITORIA_EXTERNA actualizada | 2026-11-29 |
+| `.github/copilot-instructions.md` | normativo-vivo | instrucciones de Copilot para entrar en WAOS y respetar los límites de herramientas | mantener alineado con AGENTS.md y docs/AGENT_OS/README.md | 2026-12-04 |
+| `AGENTS.md` | normativo-vivo | punto de entrada para agentes de código, preflight WAOS y límites de ejecución | mantener sincronizado con Prompt Control Total y las protecciones de rama | 2026-12-04 |
+| `docs/AGENT_OS/GENERATION_1_EXPANSION.md` | histórico | registro fechado del alcance y la implementación de la expansión WAOS de generación 1 | preservar como historial; consultar estado actual en PR y CI exact-SHA | 2026-12-04 |
+| `docs/AGENT_OS/README.md` | referencia-viva | arquitectura, uso, generaciones y límites del sistema de operación de prompts WAOS | actualizar con versiones, evidencia exact-SHA y controles vigentes | 2026-12-04 |
 | `docs/FINAL_EXECUTION_PROTOCOL.md` | normativo-vivo | orden de ejecución no destructiva, estados de evidencia, release gates y boundary Whetzy–WI | se queda; norma de ejecución en la rama #489 | 2026-11-29 |
 | `docs/PRODUCT_INVARIANTS.md` | referencia-viva | reglas no negociables de producto, academia, pagos, seguridad y privacidad mapeadas a código/evidencia | se queda; actualizar por invariant ID y SHA | 2026-11-29 |
 | `docs/UX_ACCEPTANCE_GATES.md` | referencia-viva | journeys, estados, responsive, WCAG 2.2 AA, rendimiento e investigación de usuario | se queda; criterios de aceptación, no pruebas pasadas | 2026-11-29 |
