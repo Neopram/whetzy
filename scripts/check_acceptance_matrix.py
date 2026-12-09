@@ -31,6 +31,8 @@ def validate_payload(payload: Any) -> dict[str, int | str]:
         raise MatrixValidationError("fixture_catalog must reference the synthetic fixture registry")
     if payload.get("test_evidence_schema") != "docs/testing/test-evidence.schema.json":
         raise MatrixValidationError("test_evidence_schema must reference the exact-SHA evidence schema")
+    if payload.get("final_evidence_bundle_schema") != "docs/testing/final-evidence-bundle.schema.json":
+        raise MatrixValidationError("final_evidence_bundle_schema must reference the frozen final dossier schema")
     gate = payload.get("final_gate")
     if not isinstance(gate, dict):
         raise MatrixValidationError("final_gate must be an object")
