@@ -188,3 +188,6 @@ La inspección de `backend/tests/integration/test_tutor.py` confirmó que QA-13-
 
 
 La cobertura del proveedor LLM ya incluye `backend/tests/unit/test_llm_guard.py`, `backend/tests/unit/test_llm_telemetry.py` y `backend/tests/integration/test_tutor_quota.py`: los dobles sintéticos cubren timeout/transporte/429/5xx, fallback, 4xx que no deben ocultarse, límite de llamadas, coste/uso y registros sin prompts ni datos personales. QA-13-004 queda enlazado a esa cobertura existente; no se crea una segunda suite para la misma política. Todo permanece `NOT_RUN`.
+
+
+El dossier final exige que los `ci_runs` sean del workflow canónico `CI`, no basta una ejecución exitosa de otro workflow o una publicación de Pages. La evidencia debe corresponder al mismo SHA congelado y a su run verificable.
