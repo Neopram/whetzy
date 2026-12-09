@@ -138,6 +138,20 @@ class FinalEvidenceBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(FinalEvidenceError, "open_blockers"):
             validate_bundle(catalog, bundle)
 
+    def test_owner_decision_cannot_approve_an_unknown_case(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["owner_decisions"][0]["case_ids"] = ["QA-99-999"]
+        with self.assertRaisesRegex(FinalEvidenceError, "valid catalogue case_ids"):
+            validate_bundle(catalog, bundle)
+
+    def test_duplicate_owner_decision_id_is_rejected(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["owner_decisions"].append(copy.deepcopy(bundle["owner_decisions"][0]))
+        with self.assertRaisesRegex(FinalEvidenceError, "duplicate Owner decision id"):
+            validate_bundle(catalog, bundle)
+
     def test_deferred_mode_cannot_be_submitted_as_final_bundle(self):
         catalog = _catalog()
         bundle = _valid_bundle(catalog)
