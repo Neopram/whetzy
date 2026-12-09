@@ -121,18 +121,22 @@ def validate_bundle(catalog: Any, bundle: Any) -> dict[str, int | str]:
     if not isinstance(decisions, list):
         raise FinalEvidenceError("owner_decisions must be a list")
     approved_case_decisions: set[str] = set()
+    seen_decision_ids: set[str] = set()
     for decision in decisions:
         if not isinstance(decision, dict):
             raise FinalEvidenceError("owner decision records must be objects")
         if decision.get("commit_sha") != final_sha or decision.get("approved") is not True:
             raise FinalEvidenceError("Owner decisions must be approved and bound to the final SHA")
-        _required_text(decision.get("decision_id"), "decision_id")
+        decision_id = _required_text(decision.get("decision_id"), "decision_id")
+        if decision_id in seen_decision_ids:
+            raise FinalEvidenceError(f"duplicate Owner decision id: {decision_id}")
+        seen_decision_ids.add(decision_id)
         _required_text(decision.get("reference"), "Owner decision reference")
         if decision.get("approver_role") != "Owner":
             raise FinalEvidenceError("reserved decisions require the Owner role")
         case_ids = decision.get("case_ids")
-        if not isinstance(case_ids, list) or not case_ids:
-            raise FinalEvidenceError("Owner decision must name its case_ids")
+        if not isinstance(case_ids, list) or not case_ids or not all(isinstance(item, str) and item in expected for item in case_ids):
+            raise FinalEvidenceError("Owner decision must name valid catalogue case_ids")
         approved_case_decisions.update(case_ids)
 
     status_counts: Counter[str] = Counter()
