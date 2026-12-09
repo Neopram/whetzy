@@ -194,3 +194,6 @@ El dossier final exige que los `ci_runs` sean del workflow canónico `CI`, no ba
 
 
 La suite `frontend/e2e/keyboard-journeys.spec.ts` añade un recorrido de registro desde `Tab` en el documento hasta el envío con `Enter`, verificando orden de foco y `:focus-visible` en pestañas, campos, selector de idioma, consentimiento de edad y CTA. No cubre aún restauración de foco de diálogos; esa brecha no se declara cerrada. La prueba está escrita y continúa `NOT_RUN`.
+
+
+La cobertura frontend de plazos y resultados ambiguos ya está en `frontend/src/test/services.api.test.ts`: límites en headers y lectura JSON, señales de cancelación externas, transporte que ignora AbortSignal, timeouts de cuerpos de error/refresh, y regla de no reintentar mutaciones cuyo resultado es desconocido. `api.sessionAndNetwork.test.ts` separa caída de red y sesión caducada. QA-14-004 queda enlazado a esa cobertura existente; sigue `NOT_RUN`.
