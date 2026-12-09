@@ -52,6 +52,7 @@ Inventario aproximado del árbol remoto: 285 archivos backend \`test_*.py\`, 8 s
 - #498: trust boundary de X-Real-IP necesita confirmar callers privados; no es autenticación.
 - #499: retención y pseudonimización de IP requiere política, límites y control de acceso.
 - Track30 permanece NO_GO hasta revisión editorial/originalidad independiente de 32 lecciones y 420 preguntas.
+- Dependencias frontend: el corte integrado auditó 7 vulnerabilidades (1 crítica, 3 altas y 3 moderadas). Se restauran los pins conocidos de la PR fuente #489 (cross-spawn 7.1.2, DOMPurify 3.5.0, glob 14.0.7, minimatch 11.0.9, rimraf 6.1.4, tar 8.0.4 y ws 8.23.1) junto con sus integrities; se añade guardia estática manifiesto↔lockfile. No se ha ejecutado npm install ni npm audit, por lo que la remediación permanece NOT VERIFIED.
 - El CI del SHA integrado identificó tres documentos no indexados: planner jerárquico, registro de horas y método AXIOM; se incorporan al inventario.
 - El checkpoint #516 apuntaba a #489. Se reconcilia con la rama/PR autorizada, el SHA integrado y el modo diferido.
 

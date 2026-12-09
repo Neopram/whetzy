@@ -413,7 +413,7 @@
       "name": "Supply chain, secrets and licensing",
       "wave": "W1/W8",
       "risk": "CRITICAL",
-      "state": "Current npm audit is a blocker",
+      "state": "SECURITY_OVERRIDES_AND_STATIC_GUARD_AUTHORED_NOT_AUDITED",
       "existing_paths": [
         "frontend/package.json",
         "frontend/package-lock.json",
@@ -424,7 +424,9 @@
         "SBOM and transitive licenses",
         "Secret scan policy",
         "Pinned Actions and dependency provenance",
-        "No disallowed third-party build origins"
+        "No disallowed third-party build origins",
+        "Exact npm override pins and matching lockfile integrity metadata are guarded before npm audit.",
+        "cross-spawn, DOMPurify, glob, minimatch, rimraf, tar and ws stay at the approved patched versions."
       ],
       "final_execution_gate": "FINAL"
     },

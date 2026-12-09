@@ -68,6 +68,7 @@ jobs:
         working-directory: .
         run: |
           python scripts/agent_os.py validate
+          python scripts/check_frontend_security_pins.py
           python scripts/check_acceptance_matrix.py
           python scripts/agent_os.py test
           python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/example.json
@@ -98,6 +99,7 @@ jobs:
             tests/test_agent_os_evidence.py \
             tests/test_agent_os_connectors.py \
             tests/test_acceptance_matrix.py \
+            tests/test_frontend_security_pins.py \
             -q
 
       - name: WAOS mass prompt-script campaign validation and compilation
@@ -229,6 +231,9 @@ jobs:
 
       - name: Install deps
         run: npm ci
+      - name: Verify pinned frontend security dependencies
+        working-directory: .
+        run: python scripts/check_frontend_security_pins.py
 
       - name: Dependency audit (npm audit)
         # --audit-level=high fails on HIGH or CRITICAL vulns.
