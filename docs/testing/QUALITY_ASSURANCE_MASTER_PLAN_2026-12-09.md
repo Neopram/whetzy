@@ -157,3 +157,12 @@ L. Revisión adversaria, editorial/legal/accesibilidad humana y aprobación expl
 La aceptación solo es válida si todos los resultados pertenecen al mismo SHA final; cada suite definida tiene PASS o excepción documentada/aprobada; no quedan P0/P1 abiertos sin decisión explícita; #492 supera la revisión multi-browser y de recursos; Track30 recibe revisión editorial independiente; restore/rollback se demuestran en staging; y el Owner aprueba el dossier. Ningún agente puede autoaprobar su trabajo.
 
 **Estado al corte:** matriz y mecanismo diferido en construcción; nuevas pruebas añadidas en esta tanda; no se ejecutó ninguna prueba, build ni auditoría; PR #516 sigue Draft y NO-GO para release.
+
+
+## 11. Catálogo de casos y fixtures — 2026-12-09
+
+El catálogo `docs/testing/test-cases.v1.json` transforma las 24 familias QA en 95 contratos de caso con ID estable, tipo de prueba, prioridad, ruta destino, fixture sintético, aceptación y gate final. `docs/testing/fixture-catalog.v1.json` registra 26 contratos de datos de prueba; todos excluyen PII real, secretos live y proveedores live. `test-case.schema.json` y `test-evidence.schema.json` fijan los contratos de catálogo y de evidencia exact-SHA.
+
+El script `scripts/check_test_case_catalog.py` valida consistencia estática: IDs únicos, cobertura de las 24 familias, fixtures aplicables, rutas seguras, bloqueos del Owner y ausencia de evidencia de ejecución inventada. Su salida `NO_TESTS_EXECUTED` significa que solo se leyó metadata JSON. `tests/test_test_case_catalog.py` añade regresiones positivas y negativas para el validador; está escrito y permanece sin ejecutar.
+
+El catálogo distingue `EXISTING_NOT_RUN`, `TO_AUTHOR`, `OWNER_DECISION_REQUIRED` e `INDEPENDENT_REVIEW_REQUIRED`. No se considera que un caso tenga implementación ejecutable por el mero hecho de existir su contrato. En particular, RevenueCat TRANSFER/orphan, confianza de proxy privado, retención de IP, cuota de memoria del sandbox y revisión Track30 permanecen bloqueados por decisión o revisión externa.
