@@ -170,14 +170,17 @@
         "CI includes the validator and its regression test for final mode.",
         "No current workflow is triggered.",
         "The case-level registry contains at least 96 unique cases across all 24 QA families and references only registered synthetic fixtures.",
-        "The evidence schema never treats NOT_RUN, SKIP, BLOCKED or FLAKY as PASS; PASS requires exact SHA, command and workflow run."
+        "The evidence schema never treats NOT_RUN, SKIP, BLOCKED or FLAKY as PASS; PASS requires exact SHA, command and workflow run.",
+        "Final evidence bundle validator rejects mixed SHAs, missing case records, non-PASS states, absent independent review, missing Owner decisions, open blockers and unbound Owner approval.",
+        "The evidence gate reports completeness only and cannot merge, deploy or approve a production action."
       ],
       "expected_evidence": [
         "Validator source",
         "Negative/positive test cases",
         "Workflow diff showing future final-stage wiring",
         "96-case registry, 26-fixture catalogue and JSON schemas.",
-        "Static catalogue validator and negative/positive regression tests."
+        "Static catalogue validator and negative/positive regression tests.",
+        "scripts/check_final_evidence_bundle.py and adversarial tests in tests/test_final_evidence_bundle.py."
       ],
       "stop_conditions": [
         "Manifest can authorize merge/deploy before pass",
@@ -217,7 +220,8 @@
       "acceptance": [
         "Every required family has an exact-final-SHA outcome or approved exception.",
         "No P0/P1 release blocker remains without explicit owner decision.",
-        "Release remains NO-GO until owner sign-off."
+        "Release remains NO-GO until owner sign-off.",
+        "The exact-SHA evidence bundle is complete; automated, operational and independent human evidence remain distinct."
       ],
       "expected_evidence": [
         "Exact-SHA CI run IDs and artifacts",
