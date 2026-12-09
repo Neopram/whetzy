@@ -182,3 +182,6 @@ El spec \`frontend/e2e/js-sandbox-isolation.spec.ts\` ahora incluye comprobacion
 
 
 La prueba `backend/tests/unit/test_calibration_holdout.py` cubre que la división SHA-256 por alumno sea determinista y disjunta, que todas las secuencias de un alumno permanezcan en el mismo bucket y que muestras insuficientes no produzcan parámetros ajustados. Sus fixtures son sintéticos y no acceden a la base de datos. Estado: escrito, `NOT_RUN`.
+
+
+La inspección de `backend/tests/integration/test_tutor.py` confirmó que QA-13-002 ya tiene una regresión adversarial que inserta instrucciones maliciosas en un fragmento recuperado y exige que el system prompt lo clasifique como datos no confiables. La misma suite cubre el filtrado de un turno `system` en el historial y la honestidad de `grounded=false` cuando no existe índice o la fuente está en blanco. Los casos QA-13-002 y QA-13-003 apuntan ahora a esa implementación existente; siguen `NOT_RUN`.
