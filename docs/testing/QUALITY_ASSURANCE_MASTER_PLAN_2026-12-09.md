@@ -179,3 +179,6 @@ El esquema `docs/testing/final-evidence-bundle.schema.json` define la estructura
 
 
 El spec \`frontend/e2e/js-sandbox-isolation.spec.ts\` ahora incluye comprobaciones para cookies, \`localStorage\`, \`sessionStorage\`, ausencia de \`document/window/parent/top/opener\` y bloqueo de intentos de navegación padre/top. \`playwright.config.ts\` y el workflow ya permiten incluir Firefox y WebKit únicamente mediante el input de aceptación final \`final_browser_matrix\`; el camino PR normal continúa Chromium. Los casos QA-10-003, QA-17-002 y QA-17-003 se clasifican como \`EXISTING_NOT_RUN\`. No se ejecutó Playwright ni se afirma aislamiento probado; la cuota dura de memoria continúa bloqueada por falta de un contrato de runtime.
+
+
+La prueba `backend/tests/unit/test_calibration_holdout.py` cubre que la división SHA-256 por alumno sea determinista y disjunta, que todas las secuencias de un alumno permanezcan en el mismo bucket y que muestras insuficientes no produzcan parámetros ajustados. Sus fixtures son sintéticos y no acceden a la base de datos. Estado: escrito, `NOT_RUN`.
