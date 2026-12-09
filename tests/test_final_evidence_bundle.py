@@ -117,6 +117,27 @@ class FinalEvidenceBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(FinalEvidenceError, "lacks a scoped independent review"):
             validate_bundle(catalog, bundle)
 
+    def test_independent_review_cannot_cover_an_automated_case(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["independent_reviews"][0]["case_ids"] = ["QA-01-001"]
+        with self.assertRaisesRegex(FinalEvidenceError, "valid independent-review case_ids"):
+            validate_bundle(catalog, bundle)
+
+    def test_owner_decision_cannot_approve_an_ordinary_test_case(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["owner_decisions"][0]["case_ids"] = ["QA-01-001"]
+        with self.assertRaisesRegex(FinalEvidenceError, "valid Owner-blocked catalogue case_ids"):
+            validate_bundle(catalog, bundle)
+
+    def test_non_string_status_is_rejected_without_type_error(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["cases"][0]["status"] = []
+        with self.assertRaisesRegex(FinalEvidenceError, "status must be a string"):
+            validate_bundle(catalog, bundle)
+
     def test_owner_decision_is_required_for_owner_blocked_cases(self):
         catalog = _catalog()
         bundle = _valid_bundle(catalog)
