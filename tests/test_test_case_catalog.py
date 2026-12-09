@@ -66,6 +66,20 @@ class TestCaseCatalogContractTests(unittest.TestCase):
         with self.assertRaisesRegex(TestCaseCatalogError, "fabricated execution evidence"):
             validate_payloads(matrix, catalog, fixtures)
 
+    def test_matrix_case_count_must_match_case_catalogue(self):
+        matrix, catalog, fixtures = _payloads()
+        matrix = copy.deepcopy(matrix)
+        matrix["test_case_count"] -= 1
+        with self.assertRaisesRegex(TestCaseCatalogError, "test_case_count"):
+            validate_payloads(matrix, catalog, fixtures)
+
+    def test_matrix_fixture_count_must_match_fixture_catalogue(self):
+        matrix, catalog, fixtures = _payloads()
+        matrix = copy.deepcopy(matrix)
+        matrix["fixture_count"] -= 1
+        with self.assertRaisesRegex(TestCaseCatalogError, "fixture_count"):
+            validate_payloads(matrix, catalog, fixtures)
+
     def test_owner_blocked_case_requires_explicit_decision_reference(self):
         matrix, catalog, fixtures = _payloads()
         catalog = copy.deepcopy(catalog)
