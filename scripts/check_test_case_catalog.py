@@ -109,6 +109,10 @@ def validate_payloads(
         raise TestCaseCatalogError("at least 80 concrete test cases must be declared")
     if catalog.get("total_cases") != len(cases):
         raise TestCaseCatalogError("total_cases does not equal the case catalogue length")
+    if matrix.get("test_case_count") != len(cases):
+        raise TestCaseCatalogError("acceptance matrix test_case_count does not match the case catalogue")
+    if matrix.get("fixture_count") != len(fixture_items):
+        raise TestCaseCatalogError("acceptance matrix fixture_count does not match the fixture catalogue")
 
     seen: set[str] = set()
     counts: Counter[str] = Counter()
