@@ -37,6 +37,12 @@ class AcceptanceMatrixTests(unittest.TestCase):
         with self.assertRaisesRegex(MatrixValidationError, "case_catalog"):
             validate_payload(payload)
 
+    def test_final_evidence_bundle_schema_reference_is_required(self):
+        payload = self._payload()
+        payload.pop("final_evidence_bundle_schema")
+        with self.assertRaisesRegex(MatrixValidationError, "final_evidence_bundle_schema"):
+            validate_payload(payload)
+
     def test_deferred_mode_must_forbid_execution(self):
         payload = self._payload()
         payload["deferred_mode_contract"]["forbidden"].remove("execute_tests")
