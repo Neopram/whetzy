@@ -161,8 +161,11 @@ La aceptación solo es válida si todos los resultados pertenecen al mismo SHA f
 
 ## 11. Catálogo de casos y fixtures — 2026-12-09
 
-El catálogo `docs/testing/test-cases.v1.json` transforma las 24 familias QA en 95 contratos de caso con ID estable, tipo de prueba, prioridad, ruta destino, fixture sintético, aceptación y gate final. `docs/testing/fixture-catalog.v1.json` registra 26 contratos de datos de prueba; todos excluyen PII real, secretos live y proveedores live. `test-case.schema.json` y `test-evidence.schema.json` fijan los contratos de catálogo y de evidencia exact-SHA.
+El catálogo `docs/testing/test-cases.v1.json` transforma las 24 familias QA en 96 contratos de caso con ID estable, tipo de prueba, prioridad, ruta destino, fixture sintético, aceptación y gate final. `docs/testing/fixture-catalog.v1.json` registra 26 contratos de datos de prueba; todos excluyen PII real, secretos live y proveedores live. `test-case.schema.json` y `test-evidence.schema.json` fijan los contratos de catálogo y de evidencia exact-SHA.
 
 El script `scripts/check_test_case_catalog.py` valida consistencia estática: IDs únicos, cobertura de las 24 familias, fixtures aplicables, rutas seguras, bloqueos del Owner y ausencia de evidencia de ejecución inventada. Su salida `NO_TESTS_EXECUTED` significa que solo se leyó metadata JSON. `tests/test_test_case_catalog.py` añade regresiones positivas y negativas para el validador; está escrito y permanece sin ejecutar.
 
 El catálogo distingue `EXISTING_NOT_RUN`, `TO_AUTHOR`, `OWNER_DECISION_REQUIRED` e `INDEPENDENT_REVIEW_REQUIRED`. No se considera que un caso tenga implementación ejecutable por el mero hecho de existir su contrato. En particular, RevenueCat TRANSFER/orphan, confianza de proxy privado, retención de IP, cuota de memoria del sandbox y revisión Track30 permanecen bloqueados por decisión o revisión externa.
+
+
+La familia QA-11 incorpora `backend/tests/unit/test_offline_eval_properties.py`: invariantes deterministas de AUC ante permutaciones e inversión de clases, cobertura de bins, cotas de ECE/Brier, extremos de probabilidad y muestra vacía. Son datos sintéticos con semilla fija; el archivo se registra como `EXISTING_NOT_RUN` y no se ejecutó.
