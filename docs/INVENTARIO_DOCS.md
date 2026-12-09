@@ -430,7 +430,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 ## Catálogo de pruebas — 2026-12-09
 
 | `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-09 |
-| `docs/testing/test-cases.v1.json` | operativo-vivo | 95 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | ampliar sin duplicar IDs; ejecutar solo en el gate final | 2026-12-09 |
+| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | ampliar sin duplicar IDs; ejecutar solo en el gate final | 2026-12-09 |
 | `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 26 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | conservar determinismo, aislamiento, ámbito por familia y reset seguro | 2026-12-09 |
 | `docs/testing/test-case.schema.json` | contrato | esquema JSON para validar el catálogo de casos QA | versionar de forma compatible y mantenerlo alineado con el validador | 2026-12-09 |
 | `docs/testing/test-evidence.schema.json` | contrato | esquema JSON para evidencias NOT_RUN/PASS/FAIL vinculadas a SHA y run | nunca aceptar PASS sin comando, SHA y workflow_run_id verificables | 2026-12-09 |
@@ -440,3 +440,4 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `backend/tests/unit/test_offline_eval_properties.py` | test | propiedades deterministas de AUC/ECE/Brier y límites de calibración con fixtures sintéticos | ampliar solo con contratos académicos explícitos; validar en la fase final | 2026-12-09 |
 | `scripts/check_final_evidence_bundle.py` | guardia de release | valida cobertura, SHA, CI, revisiones independientes, Owner decisions y ausencia de bloqueos en dossier final | ejecutar solo en modo final y con evidencia remota autenticada; no realiza merge/deploy | 2026-12-09 |
 | `tests/test_final_evidence_bundle.py` | test | regresiones positivas y adversarias para la aceptación del dossier exact-SHA | ejecutar únicamente en la fase final | 2026-12-09 |
+| `docs/testing/final-evidence-bundle.schema.json` | contrato | dossier final congelado con CI, casos, revisiones independientes y decisiones Owner | validar todo contra un único SHA; el resultado no autoriza merge/deploy | 2026-12-09 |
