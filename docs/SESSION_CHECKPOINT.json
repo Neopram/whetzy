@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run.",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution.",
   "next_action": "Continue authoring remaining missing test suites, fixtures and contracts from docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits, planners or CI. When all implementation, contracts, fixtures, docs and tests exist, set validation_mode=final, remove [skip ci], freeze a candidate SHA and run the complete matrix.",
-  "anchor_sha": "18e9afd69d9aeebe97b1508b1dcc1d00fe806169",
+  "anchor_sha": "c2a4bed9c9514b453a0361e246b6c2eedf65008f",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-09",
   "completed_steps": [
@@ -167,7 +167,8 @@
     "STATIC_REVIEW: session_start fallback and canonical prompt now consistently select PR #516 and preserve PR #489.",
     "STATIC_FIX_AUTHORED: offline_eval invalid type exceptions aligned to the existing ValueError contract; no coercion of bool/string added.",
     "STATIC_FIX_AUTHORED: figures.py Whetzy total resolver now preserves annotated cell suffix; focused preservation regression authored.",
-    "TEST_EXECUTION: NOT_RUN by Owner instruction."
+    "TEST_EXECUTION: NOT_RUN by Owner instruction.",
+    "STATIC_REVIEW: catalogue regression assertion is valid Python source by inspection; test NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,

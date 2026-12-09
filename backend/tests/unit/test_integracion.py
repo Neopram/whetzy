@@ -206,7 +206,7 @@ class TestCifras:
         updated = ruta.read_text(encoding="utf-8")
         fila_actualizada = next(line for line in updated.splitlines() if line.startswith("| **Whetzy** |"))
         assert "924 skills · 14.141 preguntas (snapshot de #476)" in fila_actualizada
-        assert fila_actualizada.endswith("| skill | \`catalog_coverage.py\` |")
+        assert fila_actualizada.replace("`", "").endswith("| skill | catalog_coverage.py |")
         assert "(snapshot de #476)" in updated
 
     def test_quita_filas_duplicadas_del_ledger(self, arbol: Path):
