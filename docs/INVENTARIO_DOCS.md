@@ -16,20 +16,20 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 297 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 301 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 31 |
-| referencia-viva | 116 |
+| referencia-viva | 117 |
 | histórico | 94 |
 | legal | 39 |
 | obsoleto | 6 |
-| operativo-vivo | 3 |
-| auditoría-viva | 6 |
+| operativo-vivo | 5 |
+| auditoría-viva | 7 |
 | seguridad-viva | 1 |
 | checkpoint-histórico | 1 |
-| **Total** | **297** |
+| **Total** | **301** |
 
 ## Raíz del repo y otras carpetas
 
@@ -38,6 +38,8 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | `CLAUDE.md` | normativo-vivo | instrucciones del proyecto; check_docs vigila HEAD de Alembic y la pausa | se queda; ruta de AUDITORIA_EXTERNA actualizada | 2026-11-29 |
 | `.github/copilot-instructions.md` | normativo-vivo | instrucciones de Copilot para entrar en WAOS y respetar los límites de herramientas | mantener alineado con AGENTS.md y docs/AGENT_OS/README.md | 2026-12-04 |
 | `AGENTS.md` | normativo-vivo | punto de entrada para agentes de código, preflight WAOS y límites de ejecución | mantener sincronizado con Prompt Control Total y las protecciones de rama | 2026-12-04 |
+| `Horas/trabajo.md` | operativo-vivo | registro de horas y scorecard fechado; evidencia de actividad, no estado autoritativo de tareas | conservar como registro; no inferir aceptación de producto ni release | 2026-11-29 |
+| `WHETZY_AXIOM_INSPIRED_ASSURANCE_METHOD.md` | auditoría-viva | método AXIOM adaptado a Whetzy, gates, revisión adversaria y evidencia | mantener los gates; actualizar solo con resultados exact-SHA | 2026-12-04 |
 | `docs/AGENT_OS/GENERATION_1_EXPANSION.md` | histórico | registro fechado del alcance y la implementación de la expansión WAOS de generación 1 | preservar como historial; consultar estado actual en PR y CI exact-SHA | 2026-12-04 |
 | `docs/AGENT_OS/README.md` | referencia-viva | arquitectura, uso, generaciones y límites del sistema de operación de prompts WAOS | actualizar con versiones, evidencia exact-SHA y controles vigentes | 2026-12-04 |
 | `docs/FINAL_EXECUTION_PROTOCOL.md` | normativo-vivo | orden de ejecución no destructiva, estados de evidencia, release gates y boundary Whetzy–WI | se queda; norma de ejecución en la rama #489 | 2026-11-29 |
@@ -415,6 +417,8 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 | `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` | auditoría-viva | estructura, cobertura declarada, gates, artefactos y bloqueos de ejecución del workflow CI | actualizar con logs y SHA real; no equiparar YAML completo con CI operativo | 2026-11-30 |
 | `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md` | seguridad-viva | threat model del playground, riesgo same-origin Worker/IndexedDB/CacheStorage y plan de aceptación | P0 abierto; requiere decisión supersedente ADR-10 y pruebas Chromium/Firefox/WebKit exact-SHA | 2026-11-30 |
+| `docs/AGENT_OS/PROMPT_SCRIPTS/HIERARCHICAL_PLANNER.md` | referencia-viva | contrato del planificador jerárquico WAOS; describe DAG, límites y validación, no ejecución autónoma | mantener sincronizado con `scripts/waos_hierarchy.py` y sus regresiones | 2026-12-05 |
+| `docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md` | operativo-vivo | matriz integral de aceptación y plan para construir todas las pruebas sin ejecutarlas antes del gate final | actualizar el estado por SHA; nunca convertir pruebas escritas en PASS | 2026-12-09 |
 
 | `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md` | auditoría-viva | inventario Python/npm, lockfiles, Actions refs, .env y hallazgos de supply chain | completar scanner de secretos, licencias transitivas y pinning solo tras revisión; no cambiar dependencias a ciegas | 2026-11-30 |
 

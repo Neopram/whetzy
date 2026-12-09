@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "whetzy.qa.final-acceptance-authoring",
+  "target_repo": "Neopram/whetzy",
+  "base_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
+  "budget": {
+    "max_iterations": 20,
+    "max_tokens": 220000,
+    "max_seconds": 14400,
+    "max_tool_calls": 500
+  },
+  "tasks": [
+    {
+      "id": "qa-reconcile-inventory",
+      "objective": "Reconcile the repository acceptance matrix against existing tests, ADRs, ledger tasks, product code paths and known exact-SHA evidence.",
+      "depends_on": [],
+      "roles": [
+        "mission-architect",
+        "reverse-engineer",
+        "knowledge-curator"
+      ],
+      "packages": [
+        "full-audit",
+        "reverse-engineering",
+        "documentation"
+      ],
+      "budget": {
+        "max_iterations": 4,
+        "max_tokens": 45000,
+        "max_seconds": 3600,
+        "max_tool_calls": 100
+      },
+      "write_scope": false,
+      "approval": {
+        "owner_required": false,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Every family links to current code paths and existing suites.",
+        "Written tests, executed tests and independent reviews remain distinct."
+      ],
+      "expected_evidence": [
+        "Exact baseline SHA",
+        "Coverage map with source paths and ledger links",
+        "Unresolved and human-blocked criteria"
+      ],
+      "stop_conditions": [
+        "PR or branch baseline drift",
+        "Sensitive data or secrets discovered",
+        "Missing source of truth"
+      ]
+    },
+    {
+      "id": "qa-backend-test-authoring",
+      "objective": "Author missing backend unit, integration, PostgreSQL concurrency, migration and worker regression tests without executing any test command.",
+      "depends_on": [
+        "qa-reconcile-inventory"
+      ],
+      "roles": [
+        "principal-engineer",
+        "backend-specialist",
+        "database-architect",
+        "test-architect"
+      ],
+      "packages": [
+        "architecture",
+        "development",
+        "testing"
+      ],
+      "budget": {
+        "max_iterations": 5,
+        "max_tokens": 65000,
+        "max_seconds": 4200,
+        "max_tool_calls": 140
+      },
+      "write_scope": true,
+      "approval": {
+        "owner_required": true,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "New cases cover positive, negative, boundary, concurrency and failure scenarios.",
+        "Fixtures use disposable synthetic data and do not call live payment rails.",
+        "No test command or CI workflow is run in deferred mode."
+      ],
+      "expected_evidence": [
+        "Changed-file diff",
+        "Test inventory and fixture map",
+        "NOT_RUN declaration bound to construction SHA"
+      ],
+      "stop_conditions": [
+        "Production database or live provider access required",
+        "Migration changes lack approved contract",
+        "Path scope or diff budget exceeded"
+      ]
+    },
+    {
+      "id": "qa-frontend-sandbox-authoring",
+      "objective": "Author browser-boundary regressions for the JavaScript sandbox and configure an opt-in Firefox/WebKit final-acceptance matrix.",
+      "depends_on": [
+        "qa-reconcile-inventory"
+      ],
+      "roles": [
+        "frontend-specialist",
+        "security-guardian",
+        "test-architect"
+      ],
+      "packages": [
+        "development",
+        "security-audit",
+        "testing"
+      ],
+      "budget": {
+        "max_iterations": 4,
+        "max_tokens": 50000,
+        "max_seconds": 3600,
+        "max_tool_calls": 100
+      },
+      "write_scope": true,
+      "approval": {
+        "owner_required": true,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Sandbox denies host origin storage, cookies and browsing-context access.",
+        "Firefox/WebKit suites remain opt-in for final acceptance only.",
+        "Tests do not claim a memory quota unless a real quota contract exists."
+      ],
+      "expected_evidence": [
+        "Playwright specs and config diff",
+        "Threat-to-test crosswalk for issue #492",
+        "NOT_RUN declaration bound to construction SHA"
+      ],
+      "stop_conditions": [
+        "Sandbox change conflicts with ADR without owner-approved amendment",
+        "Any weakening of CSP or isolation"
+      ]
+    },
+    {
+      "id": "qa-matrix-validator-and-governance",
+      "objective": "Create a deterministic standard-library validator for the machine-readable acceptance matrix and wire its tests into final CI without executing them now.",
+      "depends_on": [
+        "qa-reconcile-inventory"
+      ],
+      "roles": [
+        "test-architect",
+        "documentation-engineer",
+        "verification-engineer"
+      ],
+      "packages": [
+        "testing",
+        "documentation",
+        "ci-repair"
+      ],
+      "budget": {
+        "max_iterations": 4,
+        "max_tokens": 40000,
+        "max_seconds": 3000,
+        "max_tool_calls": 100
+      },
+      "write_scope": true,
+      "approval": {
+        "owner_required": true,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Validator rejects duplicate family IDs and missing final gates.",
+        "CI includes the validator and its regression test for final mode.",
+        "No current workflow is triggered."
+      ],
+      "expected_evidence": [
+        "Validator source",
+        "Negative/positive test cases",
+        "Workflow diff showing future final-stage wiring"
+      ],
+      "stop_conditions": [
+        "Manifest can authorize merge/deploy before pass",
+        "Workflow is triggered during deferred construction"
+      ]
+    },
+    {
+      "id": "qa-final-independent-acceptance",
+      "objective": "After the Owner switches the checkpoint to final mode, freeze one candidate SHA and execute the full acceptance matrix with independent review and a release dossier.",
+      "depends_on": [
+        "qa-backend-test-authoring",
+        "qa-frontend-sandbox-authoring",
+        "qa-matrix-validator-and-governance"
+      ],
+      "roles": [
+        "verification-engineer",
+        "adversarial-auditor",
+        "security-guardian",
+        "independent-reviewer"
+      ],
+      "packages": [
+        "testing",
+        "adversarial-review",
+        "release-readiness"
+      ],
+      "budget": {
+        "max_iterations": 3,
+        "max_tokens": 20000,
+        "max_seconds": 3600,
+        "max_tool_calls": 80
+      },
+      "write_scope": false,
+      "approval": {
+        "owner_required": true,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Every required family has an exact-final-SHA outcome or approved exception.",
+        "No P0/P1 release blocker remains without explicit owner decision.",
+        "Release remains NO-GO until owner sign-off."
+      ],
+      "expected_evidence": [
+        "Exact-SHA CI run IDs and artifacts",
+        "Independent adversarial report",
+        "Owner approval record"
+      ],
+      "stop_conditions": [
+        "Any CI job pending or failed",
+        "P0 sandbox or Track30 gate not independently accepted",
+        "Evidence SHA mismatch"
+      ]
+    }
+  ]
+}

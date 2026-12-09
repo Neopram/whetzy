@@ -22,7 +22,7 @@ from typing import Any
 
 DEFAULT_CHECKPOINT = Path("docs/SESSION_CHECKPOINT.json")
 EXPECTED_REPOSITORY = "Neopram/whetzy"
-DEFAULT_PR = 489
+DEFAULT_PR = 516
 SCHEMA_VERSION = 1
 COMMIT_MESSAGE = "chore: checkpoint Whetzy session continuity"
 STATUSES = {"in_progress", "blocked", "completed"}
@@ -132,6 +132,9 @@ def validate_payload(payload: Any) -> None:
         raise CheckpointError("last_ci_run must be null or an object.")
     if not isinstance(payload["owner_note"], str):
         raise CheckpointError("owner_note must be a string.")
+    validation_mode = payload.get("validation_mode", "final")
+    if validation_mode not in {"final", "deferred"}:
+        raise CheckpointError("validation_mode must be 'final' or 'deferred'.")
 
 
 def _atomic_json_write(path: Path, payload: dict[str, Any]) -> None:
@@ -223,6 +226,7 @@ def cmd_save(args: argparse.Namespace) -> int:
         "verification": _dedupe(verification),
         "last_ci_run": ci_run,
         "owner_note": args.owner_note if args.owner_note is not None else (existing or {}).get("owner_note", ""),
+        "validation_mode": args.validation_mode or (existing or {}).get("validation_mode", "final"),
     }
     validate_payload(payload)
     _atomic_json_write(path, payload)
@@ -327,6 +331,7 @@ def build_parser() -> argparse.ArgumentParser:
     save.add_argument("--next-action", required=True, help="one concrete command/action to execute next")
     save.add_argument("--status", choices=sorted(STATUSES), default="in_progress")
     save.add_argument("--pr-number", type=int, default=DEFAULT_PR)
+    save.add_argument("--validation-mode", choices=["final", "deferred"], help="defer validation until final acceptance")
     save.add_argument("--completed", action="append", help="completed checkpoint step; repeatable")
     save.add_argument("--pending", action="append", help="replace pending actions; repeatable")
     save.add_argument("--clear-pending", action="store_true", help="clear the prior pending-action list")

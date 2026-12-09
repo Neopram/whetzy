@@ -11,6 +11,7 @@ This repository is evidence-governed. A coding session must reconstruct the proj
    - `WAITING_CI`: read-only work only. Inspect the active exact-HEAD run; do not commit or push while it is running.
    - `RECONCILIATION_REQUIRED`: inspect every commit after the checkpoint commit, reconcile code/docs/evidence/ledger, then save a new checkpoint. Do not edit the active workstream until reconciliation is explicit.
    - `REMOTE_UNVERIFIED`: verify PR head and exact-SHA CI through an available GitHub connection. Without remote verification, do not claim remote status or push.
+   - `VALIDATION_DEFERRED`: explicit test-authoring mode recorded in the checkpoint and acceptance matrix. It permits bounded edits/commits/pushes on the approved PR branch only; skipped checks remain pending, and this state never authorizes merge or deploy. Switch to `final` only after all implementation, contracts, fixtures and tests exist.
    - `STOP`: do not mutate files, branches, commits or remote resources. Explain the blocker and recover safely.
 4. Only after the preflight is understood, follow `docs/ORCHESTRATOR.md`, `CLAUDE.md` when using Claude Code, the relevant ADRs, and `python scripts/ledger.py next`.
 5. For bounded multi-role engineering work, read `docs/AGENT_OS/README.md`, validate its task contract, and render only the relevant prompt modules.

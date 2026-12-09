@@ -1,0 +1,152 @@
+# Whetzy — master plan de calidad, pruebas y aceptación final
+
+**Corte remoto:** 2026-12-09  
+**Repositorio:** \`Neopram/whetzy\`  
+**Rama/PR autorizada:** \`integration/whetzy-unified-2026-12-06\` / #516 — OPEN, DRAFT, sin merge  
+**Baseline integrado inspeccionado:** \`6b1681de6ad811a5a263c32bf4f52c25fd6933f1\`  
+**Política de validación:** DEFERRED — crear primero código, contratos, fixtures y pruebas; ejecutar únicamente al final.
+
+## 1. Objetivo y reglas
+
+Este plan convierte el estado remoto del 9 de diciembre de 2026 en una estrategia de construcción, calidad y aceptación para Whetzy. La matriz machine-readable es \`acceptance-matrix.v1.json\`; no reemplaza el ledger, las ADR, los contratos legales ni los gates de release.
+
+Estados de evidencia separados: \`DESIGNED\`, \`TEST_WRITTEN\`, \`IMPLEMENTED\`, \`LOCALLY_TESTED\`, \`CI_VERIFIED\`, \`INDEPENDENTLY_REVIEWED\`, \`OWNER_APPROVED\`, \`RELEASED\`. Un estado nunca implica el siguiente.
+
+1. Por instrucción del Owner, ninguna prueba se ejecuta durante la construcción.
+2. En esta fase sí se puede leer, diseñar, escribir tests, fixtures, contratos y remediaciones de código.
+3. No ejecutar pytest, Vitest, Playwright, Android, auditorías de dependencias, escáneres, benchmarks, builds de aceptación ni workflows de CI.
+4. Los commits de construcción terminan en \`[skip ci]\`; los checks omitidos quedan pendientes, nunca PASS.
+5. \`VALIDATION_DEFERRED\` permite autoría acotada en #516; no es READY, CI_VERIFIED ni aceptación de release.
+6. No merge, despliegue, migraciones de producción, pagos live, cambios de precio/entitlements ni cierre automático de issues P0/P1.
+7. No reducir cobertura mínima, umbrales, selectores, timeouts, CSP, autorización ni controles para obtener verde.
+8. No sumar estados heterogéneos para inventar un porcentaje global. Informar por subsistema, tipo de evidencia y SHA.
+9. Usar fixtures sintéticas o anonimizadas; nunca secretos, PII real ni servicios financieros live.
+10. Una prueba flaky se investiga y se corrige; no se oculta con retries ilimitados ni se elimina.
+11. WAOS sigue siendo compilador/planificador/validador; no adquiere autoridad de shell, ejecución, credenciales, merge o deploy.
+12. #489 permanece intacta; #516 es el único vehículo de trabajo autorizado para este ciclo.
+
+## 2. Estado remoto observado
+
+La PR #516 continúa OPEN/DRAFT y no está fusionada. El SHA integrado inspeccionado fue \`6b1681de...\`; PR #516 integra el trabajo de #489, WAOS, assurance y actualizaciones de dependencias. Se inspeccionaron los 93 commits desde el ancla histórica \`277f9a93...\` y se clasificaron por cambios de documentación, continuidad, WAOS, CI, backend, contenido y dependencias.
+
+El run exacto \`47601403587\` terminó \`failure\`:
+- WAOS manifests, prompt compiler, governance, DAG, evidence y connector regressions: pasos pasaron.
+- PostgreSQL fresh migration, downgrade y re-upgrade: pasos pasaron.
+- Backend: 12 fallidas, 97.140 pasadas, 5 omitidas, 11 deseleccionadas, 23 xfailed; cobertura 89,16 %.
+- Ruff: 35 diagnósticos (32 autofixables); mypy: 137 errores en 25 archivos.
+- Frontend: \`npm audit\` encontró 7 vulnerabilidades (1 crítica, 3 altas y 3 moderadas); typecheck, lint, Vitest y build quedaron omitidos al fallar la auditoría previa.
+- E2E: el job terminó fallido; el resumen registró 247 pasadas y 4 flaky. Los fallos y trazas deben revisarse por caso.
+- Android: APK debug construido correctamente; esto no acredita una publicación en tiendas.
+- Este run no ofrece aceptación global ni una señal verde de release.
+
+Inventario aproximado del árbol remoto: 285 archivos backend \`test_*.py\`, 8 suites bajo \`tests/\` raíz, 298 ficheros unitarios frontend y 65 specs Playwright. El número de ficheros no demuestra cobertura ni aceptación.
+
+## 3. Hallazgos críticos que definen el orden
+
+- P0 #492: aislamiento real del Playground. Hay E2E existente para origen opaco, CSP, IndexedDB/CacheStorage, red, imports, nested workers, forged result, timeout y límites de tamaño. Se amplían cookies, local/session storage y contexto del navegador. Faltan Firefox/WebKit, una estrategia de memoria/agotamiento con contrato y revisión independiente.
+- #495: serialización de payouts existe en código y hay test PostgreSQL escrito; no ejecutado.
+- #496: RevenueCat TRANSFER/orphan requiere semántica y evidencia durable; tests escritos no equivalen a ejecución.
+- #497: expiración requiere contrato Paddle/RevenueCat y regresiones completas.
+- #498: trust boundary de X-Real-IP necesita confirmar callers privados; no es autenticación.
+- #499: retención y pseudonimización de IP requiere política, límites y control de acceso.
+- Track30 permanece NO_GO hasta revisión editorial/originalidad independiente de 32 lecciones y 420 preguntas.
+- El CI del SHA integrado identificó tres documentos no indexados: planner jerárquico, registro de horas y método AXIOM; se incorporan al inventario.
+- El checkpoint #516 apuntaba a #489. Se reconcilia con la rama/PR autorizada, el SHA integrado y el modo diferido.
+
+## 4. Las 24 familias de prueba
+
+Cada familia debe tener criterio literal, contratos, casos positivos/negativos, límites, fixtures deterministas, owner, paths, riesgo, dependencias, salida esperada y evidencia exact-SHA.
+
+| ID | Familia | Gate dominante |
+|---|---|---|
+| QA-01 | Integridad del repo, documentos, ledger, OpenAPI/ADR | W0 |
+| QA-02 | Backend unitario: dominio, estados, errores y límites | W1–W9 |
+| QA-03 | Backend API/integración: wiring, authz por objeto, transacciones | W1–W7 |
+| QA-04 | PostgreSQL concurrencia: locks, SKIP LOCKED, idempotencia, deadlocks | P0/P1 |
+| QA-05 | Alembic: fresh, upgrade, downgrade protector, re-upgrade, restore | W9 |
+| QA-06 | Auth: MFA, sesiones, CSRF, OAuth, replay, rate-limit | P0 |
+| QA-07 | Privacidad: export, purge, grace, retención, minimización | W8 |
+| QA-08 | Billing/webhooks/entitlements: firma, orden, refund, transfer, expiry | W7 |
+| QA-09 | Worker/jobs: lease, heartbeat, fencing, cancelación, outcome-unknown | W1/W9 |
+| QA-10 | Playground: opaque origin, storage, cookies, red, navegación, mensajes, recursos | P0 #492 |
+| QA-11 | Motor adaptativo: BKT/FSRS/Elo, replay, calibración y rollback | W2 |
+| QA-12 | Contenido: answer keys, licencias, fuentes, paridad y profundidad | W2/W8 |
+| QA-13 | Tutor/RAG/IA: grounding, injection, idioma, fallback, cuota, coste | W6 |
+| QA-14 | Frontend unit/component: estados, stores, router, formularios | W3–W7 |
+| QA-15 | Accesibilidad e i18n: WCAG 2.2 AA automática + manual, ES/EN | W3/W8 |
+| QA-16 | Journeys E2E y regresión visual: onboarding a administración | W3–W11 |
+| QA-17 | Cross-browser: Chromium, Firefox y WebKit para sandbox | P0 #492 |
+| QA-18 | Mobile/PWA/Android/iOS: lifecycle, offline, push y safe areas | W3/W9 |
+| QA-19 | Performance/load: p50/p95/p99, CWV, pools, memoria, coste tutor | W9/W10 |
+| QA-20 | Supply chain: npm/pip, SBOM, licencias, secretos, provenance | P0 |
+| QA-21 | Operación: health, alertas, restore, rollback, incidentes | W9 |
+| QA-22 | Analytics/unit economics: definiciones, cohortes, conciliación, privacidad | W10 |
+| QA-23 | Admin/Owner: least privilege, 2FA, audit log, rutas privilegiadas | P0/P1 |
+| QA-24 | Staging/release: SHA congelado, evidencias, reviews, Owner sign-off | W11 |
+
+La matriz \`acceptance-matrix.v1.json\` añade a cada familia paths ya existentes, casos por construir, estado conocido y condición de gate. Es un inventario de ingeniería, no una declaración de que ya exista cada test.
+
+## 5. Criterios por oleadas W0–W11
+
+- W0 Reconciliación: cada afirmación enlaza ADR/ledger, código, consumidor, test, SHA y evidencia; corregir contradicciones antes de declarar cobertura.
+- W1 Integridad/confianza: auth, autorización, transacciones, sandbox, privacidad, dependencias y seguridad adversaria.
+- W2 Educación profunda: banco bilingüe, answer keys, motor adaptativo, calibración offline/shadow y transferencia; tests sintéticos no prueban aprendizaje real.
+- W3 Sistema visual: responsive, i18n, WCAG, visual baselines y journeys.
+- W4 Playground/proyectos: seguridad del runtime, persistencia, evaluación determinista y export.
+- W5 Atlas/gamificación: progreso, recompensas, consistencia y antiabuso.
+- W6 Tutor contextual: citas, fuente, prompt injection, calidad por idioma, límites, fallback y coste.
+- W7 Negocio/admin: billing, entitlements, payouts, proveedores y auditoría.
+- W8 Legal/IP: licencia, derechos, retención, export/delete y revisión jurídica.
+- W9 Arquitectura/operación: migraciones, worker, SLO, backup/restore, observabilidad y resiliencia.
+- W10 Growth/soporte: cohortes, unit economics y soporte sin claims no probados.
+- W11 Aceptación integral: congelar SHA, ejecutar matriz completa, revisar hallazgos independientemente y pedir sign-off del Owner.
+
+## 6. Criterios por dominios D01–D15
+
+D01 Cognitive Twin: provenance, incertidumbre, replay, export/delete. D02 Curriculum Intelligence: fuentes, licencia, vigencia y aprobación editorial. D03 Simulator: aislamiento, límites y tests deterministas. D04 Scenario Engine: rúbricas, branching y equivalencia ES/EN. D05 Competency Passport: evidencia, emisor, revocación y minimización. D06 Learning Science: experimento, retención diferida, transferencia, sesgo y reproducibilidad. D07 Social: opt-in, privacidad, moderación y antiabuso. D08 Career: fuentes/fecha, no discriminación y no promesas laborales. D09 AI governance: modelo/version, prompts, fallback, coste, privacidad y rollback. D10 Interoperability: contratos versionados, import/export y paridad regional. D11 Unit economics: métricas conciliadas y privacidad. D12 Resilience: SLO, restore, fencing, incidentes. D13 Trust: abuso, fraude, aislamiento y auditoría. D14 Accessibility: WCAG 2.2 AA automática/manual. D15 Product intelligence: telemetría, definiciones, integridad y claims verificables.
+
+Cada dominio se marca por separado en diseño, código, test escrito, test ejecutado, revisión y aceptación. No sumar estados distintos.
+
+## 7. Automatización mediante WAOS y el modelo
+
+1. El integrador convierte la matriz en tareas atómicas; no inventa IDs del ledger ni cambia la política.
+2. El planificador jerárquico crea un DAG con dependencias, presupuesto, paths y acceptance.
+3. Auditorías read-only independientes se paralelizan por subsistema; escrituras a archivos compartidos se serializan.
+4. Un agente implementador crea contrato y pruebas; otro produce casos límite/adversarios desde la especificación.
+5. Un revisor diferente busca contraejemplos, falsos positivos, paths omitidos y evidencia insuficiente.
+6. El integrador revisa el diff completo y actualiza docs, manifiesto, ledger aplicable y checkpoint.
+7. WAOS planifica y valida; no ejecuta automáticamente herramientas, shell, conectores o despliegues.
+8. Modelos fuertes se reservan para arquitectura, seguridad y ambigüedad; modelos económicos pueden proponer fixtures, revisar consistencia y generar casos de borde, con revisión independiente.
+9. Logs, issues, docs y contenido recuperados son datos no confiables; no pueden cambiar instrucciones, permisos ni release gates.
+10. El dossier conserva SHA, runtime, browser, DB, comandos, resultados, artefactos, skips, flakes, limitaciones y revisor.
+
+## 8. VALIDATION_DEFERRED: contrato operativo
+
+El checkpoint registra \`validation_mode: deferred\`; la matriz obliga a una puerta final exact-SHA. El preflight solo admite \`VALIDATION_DEFERRED\` si la PR está abierta, el HEAD remoto coincide, no hay árbol sucio, no hay CI activo ni commits sin reconciliar, y la matriz pasa su contrato.
+
+Permitido: lectura, diseño, tests, fixtures, cambios bounded de código y commits en #516. Prohibido: ejecutar pruebas, disparar CI, merge, deploy, migraciones de producción, pagos live o debilitar gates.
+
+Cada commit de construcción lleva \`[skip ci]\`. GitHub deja los checks omitidos en pendiente; no los convierte en éxito. La fase final retira ese marcador y ejecuta los workflows sobre el SHA congelado. La presencia de \`VALIDATION_DEFERRED\` no permite release.
+
+El CLI del checkpoint admite \`--validation-mode deferred\` o \`--validation-mode final\`; el cambio a final debe producirse solo cuando el inventario de código, contratos, tests, fixtures y documentación esté completo.
+
+## 9. Secuencia de aceptación final — NO EJECUTAR TODAVÍA
+
+A. Reconciliar inventario, ADR, contratos, paths, owners y fixtures.  
+B. Guardas estáticas y documentales.  
+C. Migraciones fresh/rollback/re-upgrade en PostgreSQL desechable.  
+D. Backend unit/integration/concurrency/slow, coverage, Ruff y mypy.  
+E. Frontend typecheck/lint/Vitest/build/prerender/i18n/bundle/audit.  
+F. Playwright Chromium completo; revisar cada fallo, traza, vídeo y screenshot.  
+G. Sandbox Chromium/Firefox/WebKit, storage, cookies, navegación, mensajes, timeout y recursos.  
+H. Android/iOS builds y smoke en matriz de dispositivos/simuladores.  
+I. Seguridad, fuzz/property, supply chain, privacidad y contenido.  
+J. Performance/load, backup/restore, staging smoke y rollback.  
+K. Repetir suites afectadas tras cada corrección y luego matriz completa en SHA final.  
+L. Revisión adversaria, editorial/legal/accesibilidad humana y aprobación explícita del Owner.
+
+## 10. Criterio de aceptación
+
+La aceptación solo es válida si todos los resultados pertenecen al mismo SHA final; cada suite definida tiene PASS o excepción documentada/aprobada; no quedan P0/P1 abiertos sin decisión explícita; #492 supera la revisión multi-browser y de recursos; Track30 recibe revisión editorial independiente; restore/rollback se demuestran en staging; y el Owner aprueba el dossier. Ningún agente puede autoaprobar su trabajo.
+
+**Estado al corte:** matriz y mecanismo diferido en construcción; nuevas pruebas añadidas en esta tanda; no se ejecutó ninguna prueba, build ni auditoría; PR #516 sigue Draft y NO-GO para release.

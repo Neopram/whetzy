@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "repository": "Neopram/whetzy",
+  "baseline_branch": "integration/whetzy-unified-2026-12-06",
+  "baseline_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
+  "created_at": "2026-12-09",
+  "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
+  "final_gate": {
+    "required": true,
+    "run_all_suites_on_exact_final_sha": true,
+    "merge_or_deploy_before_pass": false,
+    "independent_review_required": true,
+    "owner_approval_required": true,
+    "skipped_checks_are_never_pass": true
+  },
+  "deferred_mode_contract": {
+    "checkpoint_field": "validation_mode",
+    "checkpoint_value": "deferred",
+    "preflight_state": "VALIDATION_DEFERRED",
+    "allowed": [
+      "read",
+      "design",
+      "write_tests",
+      "write_fixtures",
+      "bounded_code_changes",
+      "commit_to_approved_pr_branch"
+    ],
+    "forbidden": [
+      "execute_tests",
+      "trigger_ci",
+      "merge",
+      "deploy",
+      "production_migrations",
+      "live_payments",
+      "weaken_release_gates"
+    ],
+    "construction_commit_suffix": "[skip ci]",
+    "final_transition": "Set validation_mode=final, remove [skip ci], freeze the candidate SHA and execute the full acceptance matrix."
+  },
+  "families": [
+    {
+      "id": "QA-01",
+      "name": "Repo/docs/ledger/API/ADR integrity",
+      "wave": "W0",
+      "risk": "HIGH",
+      "state": "Existing guards plus traceability gaps",
+      "existing_paths": [
+        "scripts/check_docs.py",
+        "scripts/ledger.py",
+        "scripts/check_question_bank.py"
+      ],
+      "planned_cases": [
+        "Markdown inventory and links",
+        "Ledger parse and phase consistency",
+        "API.md ↔ OpenAPI route parity",
+        "ADR → code → consumer → test → evidence traceability"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-02",
+      "name": "Backend unit contracts",
+      "wave": "W1-W9",
+      "risk": "HIGH",
+      "state": "Large existing suite, not accepted",
+      "existing_paths": [
+        "backend/tests/unit/"
+      ],
+      "planned_cases": [
+        "Boundary and invalid-type parametrization",
+        "State transitions and rollback invariants",
+        "Idempotent replay without duplicate side effects",
+        "Timezone/currency limits and fail-closed paths"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-03",
+      "name": "Backend API and integration",
+      "wave": "W1-W7",
+      "risk": "HIGH",
+      "state": "Large existing suite, not accepted",
+      "existing_paths": [
+        "backend/tests/integration/"
+      ],
+      "planned_cases": [
+        "FastAPI dependency wiring",
+        "Object-level authorization and account isolation",
+        "Transaction boundaries and concurrent requests",
+        "Error schema and API compatibility"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-04",
+      "name": "PostgreSQL concurrency and locking",
+      "wave": "W1-W7",
+      "risk": "CRITICAL",
+      "state": "Postgres regressions written, not executed",
+      "existing_paths": [
+        "backend/tests/integration/test_instructor_payout_concurrency_pg.py",
+        "backend/tests/integration/test_shared_controls_postgres.py"
+      ],
+      "planned_cases": [
+        "Two sessions competing on one instructor",
+        "Wallet/quota/job lease races",
+        "SKIP LOCKED, uniqueness, deadlocks and idempotency",
+        "No live payment rails"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-05",
+      "name": "Alembic migrations and recovery",
+      "wave": "W9",
+      "risk": "CRITICAL",
+      "state": "Partial exact-SHA evidence",
+      "existing_paths": [
+        "backend/alembic/versions/",
+        "backend/tests/"
+      ],
+      "planned_cases": [
+        "Empty PostgreSQL upgrade",
+        "Supported predecessor upgrade",
+        "Protective downgrade and re-upgrade",
+        "Single-head, FK/index/data checks",
+        "Backup restore and rollback drill"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-06",
+      "name": "Authentication and authorization",
+      "wave": "W1",
+      "risk": "CRITICAL",
+      "state": "Static review plus tests; runtime review required",
+      "existing_paths": [
+        "backend/tests/authz_matrix.json",
+        "backend/tests/integration/test_auth.py",
+        "backend/tests/integration/test_p0b_auth_hardening.py"
+      ],
+      "planned_cases": [
+        "Every route by role",
+        "Object-level authorization",
+        "MFA, replay, recovery and session revocation",
+        "CSRF, origin, OAuth and refresh-token replay",
+        "Rate-limit bypass and fail-closed store"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-07",
+      "name": "GDPR, privacy and retention",
+      "wave": "W8",
+      "risk": "CRITICAL",
+      "state": "Implementation partial; legal review required",
+      "existing_paths": [
+        "backend/tests/integration/test_export.py",
+        "backend/tests/integration/test_export_complete.py",
+        "backend/tests/integration/test_account_lifecycle.py"
+      ],
+      "planned_cases": [
+        "Complete export classification",
+        "Deletion grace, purge, recovery and idempotence",
+        "Retention and expiry policies",
+        "Pseudonymization and access control",
+        "No third-party data or secrets in exports/logs"
+      ],
+      "final_execution_gate": "FINAL_AND_LEGAL_REVIEW"
+    },
+    {
+      "id": "QA-08",
+      "name": "Billing, provider webhooks and entitlements",
+      "wave": "W7",
+      "risk": "CRITICAL",
+      "state": "Partial regressions written, not executed",
+      "existing_paths": [
+        "backend/tests/integration/test_billing.py",
+        "backend/tests/integration/test_revenuecat_webhook.py"
+      ],
+      "planned_cases": [
+        "Bad/missing signatures",
+        "Duplicate, reordered and concurrent events",
+        "Missing/past subscription expiry",
+        "RevenueCat TRANSFER/orphan events",
+        "Refund/revoke and entitlement rollback",
+        "Sandbox only"
+      ],
+      "final_execution_gate": "FINAL_AND_OWNER_APPROVAL"
+    },
+    {
+      "id": "QA-09",
+      "name": "Workers, jobs and idempotency",
+      "wave": "W1/W9",
+      "risk": "HIGH",
+      "state": "Implemented but unverified",
+      "existing_paths": [
+        "backend/tests/unit/test_job_worker_claim.py",
+        "backend/app/services/job_worker.py"
+      ],
+      "planned_cases": [
+        "Lease expiry and heartbeat",
+        "Fencing rejects stale worker",
+        "Cancellation and process restart",
+        "outcome_unknown never auto-retries a side effect",
+        "Dead-letter/reconciliation contract"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-10",
+      "name": "Playground and code-execution sandbox",
+      "wave": "W4",
+      "risk": "CRITICAL_P0",
+      "state": "Existing browser tests expanded; independent review remains",
+      "existing_paths": [
+        "frontend/e2e/js-sandbox-isolation.spec.ts",
+        "frontend/src/test/hooks.useRuntime.test.tsx",
+        "frontend/public/js-sandbox-frame.html"
+      ],
+      "planned_cases": [
+        "Opaque origin, IndexedDB and CacheStorage separation",
+        "Cookie/local/session storage denial",
+        "No parent/top/opener, DOM or host navigation",
+        "Network/import/nested-worker denial",
+        "MessagePort forgery/replay denial",
+        "Timeout, worker termination and recovery",
+        "Source/output bounds",
+        "Resource/memory exhaustion after quota contract"
+      ],
+      "final_execution_gate": "FINAL_3_BROWSERS_AND_SECURITY_REVIEW"
+    },
+    {
+      "id": "QA-11",
+      "name": "Adaptive learning models",
+      "wave": "W2",
+      "risk": "HIGH",
+      "state": "Implementation partial; evaluation required",
+      "existing_paths": [
+        "backend/app/ml/offline_eval.py",
+        "backend/app/services/engine/",
+        "backend/tests/integration/test_ml_rollback.py"
+      ],
+      "planned_cases": [
+        "BKT/FSRS/Elo invariants",
+        "Replay exactness and provenance",
+        "Frozen snapshots and deterministic seeds",
+        "Calibration holdout split by learner",
+        "Uncertainty, assistance and missing telemetry",
+        "Offline/shadow promotion and rollback"
+      ],
+      "final_execution_gate": "FINAL_AND_ACADEMIC_REVIEW"
+    },
+    {
+      "id": "QA-12",
+      "name": "Content, curriculum and licensing",
+      "wave": "W2/W8",
+      "risk": "CRITICAL",
+      "state": "Structural guards exist; editorial gate remains open",
+      "existing_paths": [
+        "backend/tests/content/",
+        "scripts/check_question_bank.py",
+        "scripts/check_source_licenses.py",
+        "content/release_gates.json"
+      ],
+      "planned_cases": [
+        "Answer-key independent recomputation",
+        "Source URL/license/attribution",
+        "ES/EN pedagogical equivalence",
+        "Filler, duplicates, ambiguity and stale technology",
+        "Executable reference code and counterexample",
+        "Track30 independent review"
+      ],
+      "final_execution_gate": "FINAL_AND_EDITORIAL_LICENSE_SIGNOFF"
+    },
+    {
+      "id": "QA-13",
+      "name": "AI tutor, RAG and model governance",
+      "wave": "W6",
+      "risk": "HIGH",
+      "state": "Tests exist; evaluation incomplete",
+      "existing_paths": [
+        "backend/tests/integration/test_tutor.py",
+        "backend/tests/integration/test_tutor_memory.py",
+        "backend/tests/integration/test_rag_self_retrieval.py"
+      ],
+      "planned_cases": [
+        "Grounded citations and no-source fallback",
+        "Prompt injection from user and retrieved content",
+        "Language fidelity ES/EN",
+        "Provider timeout, quota, cost cap and fallback",
+        "Offline fixed evaluation dataset",
+        "Model/version provenance and rollback"
+      ],
+      "final_execution_gate": "FINAL_OFFLINE_THEN_APPROVED_CANARY"
+    },
+    {
+      "id": "QA-14",
+      "name": "Frontend unit and component",
+      "wave": "W3-W7",
+      "risk": "HIGH",
+      "state": "298 test files; exact-SHA acceptance absent",
+      "existing_paths": [
+        "frontend/src/test/"
+      ],
+      "planned_cases": [
+        "Loading/empty/error/success states",
+        "Form and keyboard behavior",
+        "Store and router transitions",
+        "No secret/PII in client logs",
+        "Accessible component semantics"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-15",
+      "name": "Accessibility and internationalization",
+      "wave": "W3/W8",
+      "risk": "HIGH",
+      "state": "Partial automation; manual gates incomplete",
+      "existing_paths": [
+        "frontend/e2e/accessibility.spec.ts",
+        "frontend/e2e/axe-rutas.spec.ts"
+      ],
+      "planned_cases": [
+        "WCAG 2.2 AA automated checks",
+        "Keyboard-only journeys and focus behavior",
+        "Screen reader names and announcements",
+        "Contrast, zoom/reflow and reduced motion",
+        "ES/EN parity and equivalent content"
+      ],
+      "final_execution_gate": "FINAL_AND_MANUAL_A11Y_REVIEW"
+    },
+    {
+      "id": "QA-16",
+      "name": "E2E and visual journeys",
+      "wave": "W3-W11",
+      "risk": "HIGH",
+      "state": "65 Playwright specs; CI failures/open flakes",
+      "existing_paths": [
+        "frontend/e2e/"
+      ],
+      "planned_cases": [
+        "Registration and onboarding",
+        "Study/lesson/practice/quiz/exam flows",
+        "Progress and adaptive placement",
+        "Tutor, playground and project journey",
+        "Billing/admin/Owner journeys",
+        "Visual baseline and CLS geometry"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-17",
+      "name": "Cross-browser security matrix",
+      "wave": "W4",
+      "risk": "CRITICAL_P0",
+      "state": "Firefox/WebKit projects added opt-in",
+      "existing_paths": [
+        "frontend/e2e/js-sandbox-isolation.spec.ts",
+        "frontend/playwright.config.ts"
+      ],
+      "planned_cases": [
+        "Chromium, Firefox and WebKit isolation",
+        "Storage/cookies/navigation/CSP parity",
+        "Worker timeout and result transport parity"
+      ],
+      "final_execution_gate": "WHETZY_FINAL_BROWSER_MATRIX=1"
+    },
+    {
+      "id": "QA-18",
+      "name": "Mobile native and PWA",
+      "wave": "W3/W9",
+      "risk": "HIGH",
+      "state": "Android debug build only; store/device acceptance missing",
+      "existing_paths": [
+        "frontend/android/",
+        "frontend/ios/",
+        "frontend/e2e/offline.spec.ts"
+      ],
+      "planned_cases": [
+        "Android release-build/device smoke",
+        "iOS simulator/device build",
+        "Offline queue/cache semantics",
+        "Keyboard, viewport and safe-area behavior",
+        "Push permission lifecycle"
+      ],
+      "final_execution_gate": "FINAL_DEVICE_MATRIX"
+    },
+    {
+      "id": "QA-19",
+      "name": "Performance and load",
+      "wave": "W9/W10",
+      "risk": "HIGH",
+      "state": "Baseline requires refresh",
+      "existing_paths": [
+        "backend/tests/load/baseline.js",
+        "frontend/e2e/perf-budget.spec.ts"
+      ],
+      "planned_cases": [
+        "API p50/p95/p99 under concurrency",
+        "DB pool saturation and recovery",
+        "LCP/INP/CLS on target devices",
+        "Tutor latency/token/cost envelopes",
+        "Memory and CPU boundedness"
+      ],
+      "final_execution_gate": "FINAL_STAGING"
+    },
+    {
+      "id": "QA-20",
+      "name": "Supply chain, secrets and licensing",
+      "wave": "W1/W8",
+      "risk": "CRITICAL",
+      "state": "Current npm audit is a blocker",
+      "existing_paths": [
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "backend/requirements.txt"
+      ],
+      "planned_cases": [
+        "npm audit and pip-audit clean or dated approved exception",
+        "SBOM and transitive licenses",
+        "Secret scan policy",
+        "Pinned Actions and dependency provenance",
+        "No disallowed third-party build origins"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-21",
+      "name": "Observability, backups and recovery",
+      "wave": "W9",
+      "risk": "HIGH",
+      "state": "Docs/implementation partial; runtime gaps",
+      "existing_paths": [
+        "scripts/test_db_restore_error_handling.sh",
+        "docs/RUNBOOK.md",
+        "docs/RELEASE.md"
+      ],
+      "planned_cases": [
+        "Health/readiness and structured error correlation",
+        "Audit-log failure visibility",
+        "Backup restore verification",
+        "Rollback and recovery after partial failure",
+        "SLO alerts and incident runbook"
+      ],
+      "final_execution_gate": "FINAL_STAGING"
+    },
+    {
+      "id": "QA-22",
+      "name": "Analytics and unit economics",
+      "wave": "W10",
+      "risk": "MEDIUM",
+      "state": "Partial; no business acceptance",
+      "existing_paths": [
+        "backend/tests/integration/test_analytics.py",
+        "backend/tests/integration/test_analytics_dashboard.py"
+      ],
+      "planned_cases": [
+        "Metric definitions and source freshness",
+        "Cohort and funnel calculations",
+        "Revenue/fees/refunds reconciliation",
+        "Privacy aggregation and small-cohort suppression"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-23",
+      "name": "Admin, Owner actions and audit",
+      "wave": "W1/W7",
+      "risk": "HIGH",
+      "state": "Tests exist; exact-SHA review incomplete",
+      "existing_paths": [
+        "backend/tests/integration/test_admin_contract.py",
+        "backend/tests/integration/test_admin_action_log_context.py",
+        "backend/tests/integration/test_admin_failure_audit.py"
+      ],
+      "planned_cases": [
+        "Least privilege per endpoint and object",
+        "Owner 2FA for reserved actions",
+        "Failed and successful action audit",
+        "No secret serialization",
+        "Adversarial token/CSRF/replay"
+      ],
+      "final_execution_gate": "FINAL"
+    },
+    {
+      "id": "QA-24",
+      "name": "Integrated staging and release",
+      "wave": "W11",
+      "risk": "CRITICAL",
+      "state": "Blocked",
+      "existing_paths": [
+        "docs/RELEASE_READINESS_2026-11-30.md",
+        "docs/PROTOCOLO_VERIFICACION.md",
+        "docs/AGENT_OS/evidence.schema.json"
+      ],
+      "planned_cases": [
+        "Single frozen SHA across reports",
+        "Every acceptance claim linked to evidence",
+        "Independent adversarial review",
+        "Staging smoke/backup/restore/rollback",
+        "Legal/editorial/accessibility review",
+        "Explicit Owner sign-off"
+      ],
+      "final_execution_gate": "FINAL_OWNER_APPROVAL"
+    }
+  ]
+}

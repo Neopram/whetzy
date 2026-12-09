@@ -73,5 +73,27 @@ class SessionStartReadinessTests(unittest.TestCase):
         self.assertEqual(result["status"], "STOP")
 
 
+    def test_deferred_validation_allows_authoring_but_never_release(self) -> None:
+        result = self.evaluate(runs=[], validation_deferred=True, deferred_contract_valid=True)
+        self.assertEqual(result["status"], "VALIDATION_DEFERRED")
+        self.assertTrue(result["safe_to_edit"])
+        self.assertTrue(result["safe_to_commit_or_push"])
+        self.assertFalse(result["safe_to_merge_or_deploy"])
+
+    def test_deferred_validation_without_contract_is_a_hard_stop(self) -> None:
+        result = self.evaluate(runs=[], validation_deferred=True, deferred_contract_valid=False)
+        self.assertEqual(result["status"], "STOP")
+        self.assertFalse(result["safe_to_edit"])
+        self.assertFalse(result["safe_to_commit_or_push"])
+
+    def test_deferred_mode_does_not_override_active_ci_or_reconciliation(self) -> None:
+        active = self.evaluate(runs=[{"head_sha":"abc123","status":"in_progress"}],
+                                validation_deferred=True, deferred_contract_valid=True)
+        unreconciled = self.evaluate(runs=[], commits_after_checkpoint=["def456"],
+                                     validation_deferred=True, deferred_contract_valid=True)
+        self.assertEqual(active["status"], "WAITING_CI")
+        self.assertEqual(unreconciled["status"], "RECONCILIATION_REQUIRED")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

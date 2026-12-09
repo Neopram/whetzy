@@ -70,6 +70,7 @@ Frontend: React + Capacitor.
 | Localizar reglas no negociables y la evidencia de código/pruebas | PRODUCT_INVARIANTS.md |
 | Aceptar UX, responsive, WCAG 2.2 AA, journeys y rendimiento | UX_ACCEPTANCE_GATES.md |
 | Consultar deuda con severidad, owner, dependencias y aceptación | TECHNICAL_DEBT_REGISTER_2026-11-29.md |
+| Construir y aceptar todas las familias de pruebas, matriz machine-readable y ejecución final-only | [testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md](testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md) y [testing/acceptance-matrix.v1.json](testing/acceptance-matrix.v1.json) |
 
 Estos documentos son criterios y registros de referencia; el ledger sigue siendo la única fuente de estados y los ADR la fuente de decisiones.
 

@@ -29,6 +29,7 @@ type RuntimeResult = { output: string; error: string | null; timedOut: boolean }
 async function withMockedSandboxFrame<T>(
   response: RuntimeResult,
   action: () => Promise<T>,
+  inspectFrame?: (frame: HTMLIFrameElement, postMessageArgs?: unknown[]) => void,
 ): Promise<T> {
   const hostPort = {
     onmessage: null as ((event: MessageEvent<RuntimeResult>) => void) | null,
@@ -44,10 +45,12 @@ async function withMockedSandboxFrame<T>(
   const append = vi.spyOn(document.body, 'append').mockImplementation((...nodes: (Node | string)[]) => {
     const frame = nodes.find((node) => typeof node !== 'string' && node instanceof HTMLIFrameElement) as HTMLIFrameElement | undefined;
     if (!frame) return;
+    inspectFrame?.(frame);
     Object.defineProperty(frame, 'contentWindow', {
       configurable: true,
       value: {
-        postMessage: () => {
+        postMessage: (...args: unknown[]) => {
+          inspectFrame?.(frame, args);
           queueMicrotask(() => hostPort.onmessage?.({ data: response } as MessageEvent<RuntimeResult>));
         },
       },
@@ -119,6 +122,27 @@ describe('useRuntime', () => {
     expect(result.current.status).toBe('ready');
     expect(pyodideMock).toHaveBeenCalledWith(true);
     expect(sqlRuntimeMock).toHaveBeenCalledWith(true);
+  });
+
+
+  it('creates an opaque sandbox frame and transfers one result port', async () => {
+    const { result } = renderHook(() => useRuntime('js'));
+    let frame: HTMLIFrameElement | undefined;
+    let args: unknown[] | undefined;
+    const response = await withMockedSandboxFrame(
+      { output: 'isolated', error: null, timedOut: false },
+      () => result.current.runCode('console.log("isolated")'),
+      (observed, messageArgs) => { frame = observed; if (messageArgs) args = messageArgs; },
+    );
+    expect(response.output).toBe('isolated');
+    expect(frame?.getAttribute('sandbox')).toBe('allow-scripts');
+    expect(frame?.getAttribute('sandbox')).not.toContain('allow-same-origin');
+    expect(frame?.getAttribute('sandbox')).not.toContain('allow-top-navigation');
+    expect(frame?.referrerPolicy).toBe('no-referrer');
+    expect(frame?.title).toBe('Isolated JavaScript exercise');
+    expect(new URL(frame?.src ?? 'http://localhost/').pathname).toBe('/js-sandbox-frame.html');
+    expect(args?.[1]).toBe('*');
+    expect(args?.[2]).toHaveLength(1);
   });
 
   it('js runCode devuelve lo que el codigo imprime por console', async () => {

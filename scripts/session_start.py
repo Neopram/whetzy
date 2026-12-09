@@ -36,6 +36,22 @@ def _run(command: Sequence[str], cwd: Path, timeout: int = 30) -> subprocess.Com
         return subprocess.CompletedProcess(list(command), 124, stdout, stderr or "command timed out")
 
 
+
+def _deferred_validation_contract(root: Path) -> bool:
+    """Accept deferred authoring only when its explicit final gate is valid."""
+    manifest = root / "docs" / "testing" / "acceptance-matrix.v1.json"
+    try:
+        payload = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    gate = payload.get("final_gate", {})
+    return (
+        payload.get("execution_policy") == "DEFERRED_UNTIL_FINAL_ACCEPTANCE"
+        and gate.get("required") is True
+        and gate.get("run_all_suites_on_exact_final_sha") is True
+        and gate.get("merge_or_deploy_before_pass") is False
+    )
+
 def _git(root: Path, *args: str) -> str:
     result = _run(["git", *args], root)
     if result.returncode:
@@ -109,9 +125,13 @@ def classify_state(
     upstream: dict[str, Any] | None,
     remote_pr: dict[str, Any] | None,
     runs: list[dict[str, Any]] | None,
+    validation_deferred: bool = False,
+    deferred_contract_valid: bool = False,
 ) -> dict[str, Any]:
     blockers: list[str] = []
     warnings: list[str] = []
+    if validation_deferred and not deferred_contract_valid:
+        blockers.append("deferred validation mode requires the valid final-only acceptance matrix")
 
     if not branch:
         blockers.append("detached HEAD: there is no active branch")
@@ -162,15 +182,20 @@ def classify_state(
         status = "RECONCILIATION_REQUIRED"
     elif remote_pr is None or runs is None:
         status = "REMOTE_UNVERIFIED"
+    elif validation_deferred and not exact_runs_found:
+        # Skipped CI is not evidence; this is authoring-only.
+        status = "VALIDATION_DEFERRED"
     elif not exact_runs_found:
         status = "CI_NOT_FOUND"
     else:
         status = "READY"
 
+    authoring_allowed = status in {"READY", "VALIDATION_DEFERRED"}
     return {
         "status": status,
-        "safe_to_edit": status == "READY",
-        "safe_to_commit_or_push": status == "READY",
+        "safe_to_edit": authoring_allowed,
+        "safe_to_commit_or_push": authoring_allowed,
+        "safe_to_merge_or_deploy": False,
         "blockers": blockers,
         "warnings": warnings,
         "active_exact_head_runs": [
@@ -265,6 +290,8 @@ def main(argv: list[str] | None = None) -> int:
         upstream=upstream,
         remote_pr=remote_pr,
         runs=remote_runs,
+        validation_deferred=checkpoint_payload.get("validation_mode", "final") == "deferred",
+        deferred_contract_valid=_deferred_validation_contract(root),
     )
 
     missing_paths = [path for path in REQUIRED_PATHS if not (root / path).is_file()]
@@ -275,8 +302,9 @@ def main(argv: list[str] | None = None) -> int:
         readiness["blockers"].append("ledger query failed: " + " | ".join(ledger["errors"]))
     if readiness["blockers"]:
         readiness["status"] = "STOP"
-    readiness["safe_to_edit"] = readiness["status"] == "READY"
+    readiness["safe_to_edit"] = readiness["status"] in {"READY", "VALIDATION_DEFERRED"}
     readiness["safe_to_commit_or_push"] = readiness["safe_to_edit"]
+    readiness["safe_to_merge_or_deploy"] = False
 
     report = {
         "repository": repository,

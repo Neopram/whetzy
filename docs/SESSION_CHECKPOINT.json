@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "repository": "Neopram/whetzy",
-  "pr_number": 489,
-  "branch": "feat/whetzy-clean-transform-2026-11-28",
+  "pr_number": 516,
+  "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
-  "active_task": "P0-CONTINUITY / Session Continuity System",
-  "substep": "Read-only audit completed on 2026-12-04. Added universal agent entry instructions, refreshed canonical prompt while archiving its historical version, added a single-command preflight that checks local Git/checkpoint/upstream, optional GitHub PR and exact-HEAD CI via gh, ledger state and required files, added readiness regression tests, and wired those tests into CI. This commit is the first implementation batch; exact-SHA CI validation is pending.",
-  "next_action": "After CI for the continuity implementation commit is terminal, run python scripts/session_start.py in a clone with gh auth and confirm expected status/remote checks. Fix any defects revealed by its own CI/tests. Then continue remediating exact-SHA run 47400349900: six backend test failures, 51 Ruff diagnostics, 137 mypy errors, and six Playwright failures / six flaky tests; do not relax Track30 or sandbox gates.",
-  "anchor_sha": "277f9a93c738888baca9549a371da380f56df7be",
+  "active_task": "W0 / QA Master Plan — test construction with final-only execution",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions.",
+  "next_action": "Continue authoring remaining missing test suites, fixtures and contracts listed in docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits or CI. When all product code, contracts, fixtures, docs and tests exist, save validation_mode=final, remove [skip ci], freeze one candidate SHA and run the complete matrix.",
+  "anchor_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-09",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -78,7 +78,10 @@
     "Resolve Playwright failures: admin provider-event INITIAL_PURCHASE visibility, certifying-exam price-copy mismatch, Hoy/skeleton CLS regressions, mobile landing geometry timeouts, and first-minute CTA viewport issue; inspect artifact 15880740880.",
     "Keep Track30 NO_GO until independent review/sign-off of 32 lessons and 420 questions.",
     "Keep Issue #492 OPEN/P0 until adversarial isolation evidence, Firefox/WebKit coverage or approved exception, resource-exhaustion assessment and independent security review.",
-    "Keep PR #489 OPEN/DRAFT/unmerged; no merge, production deploy, production migrations, payment activation, pricing or entitlement changes."
+    "Keep PR #489 OPEN/DRAFT/unmerged; no merge, production deploy, production migrations, payment activation, pricing or entitlement changes.",
+    "Author missing unit/integration/property/fuzz/security/accessibility/content/AI/performance/mobile/operations suites from acceptance matrix.",
+    "Resolve known dependency, backend, frontend and E2E CI failures without weakening gates.",
+    "Keep issue #492 P0 and Track30 NO_GO until exact-SHA evidence and independent review."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -112,7 +115,16 @@
     "scripts/test_session_start.py",
     "docs/PROMPT_CONTROL_TOTAL.md",
     "docs/archive/PROMPT_CONTROL_TOTAL_v2_2026-09-24.md",
-    "README.md"
+    "README.md",
+    "docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md",
+    "docs/testing/acceptance-matrix.v1.json",
+    "docs/AGENT_OS/missions/quality-assurance-final.json",
+    "scripts/check_acceptance_matrix.py",
+    "tests/test_acceptance_matrix.py",
+    "frontend/e2e/js-sandbox-isolation.spec.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/test/hooks.useRuntime.test.tsx",
+    "docs/INVENTARIO_DOCS.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -143,13 +155,16 @@
     "STATIC ROOT-CAUSE CONFIRMATION: SHA-256 over the literal inline script (including outer newlines) differs from the old trim-based hash; exact raw hash is now pinned identically in Cloudflare and Vite.",
     "STATIC PATCH: Playwright assertion now hashes raw script text. Runtime browser execution and CI are pending; sandbox fix is NOT yet marked PASS.",
     "REMOTE PASS: exact-SHA CI run 47400349900 completed for SHA 277f9a93c738888baca9549a371da380f56df7be. Frontend and Android SUCCESS; PostgreSQL fresh and rollback/re-upgrade SUCCESS; Track30 structural guard SUCCESS; docs/ledger/source-license combined step failed only at Track30 NO_GO; backend pytest 6 failed / 97,146 passed / 5 skipped / 11 deselected / 23 xfailed, coverage 89.17%; slow tests 10/10 PASS; Ruff 51 diagnostics; mypy 137 errors across 25 files; E2E 6 failed / 6 flaky / 247 passed. Run URL: https://github.com/Neopram/whetzy/actions/runs/47400349900.",
-    "ARTIFACT: Playwright report artifact ID 15880740880, 363503284 bytes, digest sha256:eb29ca0ac4cb88a755c3410dc961046fbf1fb3d6b784fc05bc98add414e69f9b; Android debug APK artifact 15876309319."
+    "ARTIFACT: Playwright report artifact ID 15880740880, 363503284 bytes, digest sha256:eb29ca0ac4cb88a755c3410dc961046fbf1fb3d6b784fc05bc98add414e69f9b; Android debug APK artifact 15876309319.",
+    "RECONCILIATION_READ_ONLY: inspected each of 93 commits after anchor 277f9a93 through integration SHA 6b1681de.",
+    "CI_47601403587: exact integration SHA; backend/frontend/E2E failed, Android passed; no new tests executed in this session.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; final-only policy activated."
   ],
   "last_ci_run": {
-    "run_id": "47400349900",
-    "associated_head_sha": "277f9a93c738888baca9549a371da380f56df7be",
-    "observed_status": "completed_failure",
-    "note": "Exact-SHA run completed. Frontend/Android/PG lifecycle/slow tests passed. Backend lint/type/test and E2E failed as itemized in verification; Track30 review remains intentionally NO_GO."
+    "run_id": 47601403587,
+    "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
+    "observed_status": "failure"
   },
-  "owner_note": "PR #489 remains OPEN/DRAFT/unmerged. The checkpoint records the new continuity implementation as a pending-validation batch, not as verified. No merge, production deployment, master mutation, production migration, provider activation, or pricing/entitlement changes. Track30 NO_GO; Issue #492 OPEN/P0."
+  "owner_note": "Owner instruction 2026-12-09: create all test families before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 remains Draft; no merge/deploy.",
+  "validation_mode": "deferred"
 }

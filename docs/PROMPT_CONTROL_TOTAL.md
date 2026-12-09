@@ -48,6 +48,7 @@ El comando es de solo lectura. Comprueba el repositorio, rama, HEAD, árbol de t
 - \`WAITING_CI\`: existe una ejecución activa sobre el HEAD exacto. Solo lectura e inspección; no hagas commits ni pushes que cancelen esa ejecución.
 - \`RECONCILIATION_REQUIRED\`: hay commits posteriores al último commit del checkpoint. Inspecciona todos, clasifica los cambios y reconcilia código, pruebas, documentos y ledger antes de continuar.
 - \`REMOTE_UNVERIFIED\`: el estado de GitHub no pudo comprobarse. Usa una conexión GitHub disponible para verificar PR y CI. Si no existe, no inventes estado remoto ni publiques cambios.
+- \`VALIDATION_DEFERRED\`: el Owner ordenó construir primero las suites. Solo se admite si \`SESSION_CHECKPOINT.json\` marca \`validation_mode: deferred\` y \`docs/testing/acceptance-matrix.v1.json\` exige gate final exact-SHA. Permite autoría acotada en la rama aprobada; checks omitidos quedan pendientes y no hay merge/deploy. Al completar toda la construcción, cambiar a \`final\`, retirar \`[skip ci]\` y ejecutar la matriz completa.
 - \`STOP\`: rama incorrecta, árbol sucio, PR divergente/cerrada, upstream no reconciliable, archivos esenciales ausentes u otro bloqueo duro. No mutar hasta resolverlo de forma segura.
 
 No interpretes \`RESUME_OK\` del checkpoint como permiso suficiente para editar. El resultado integral de \`session_start.py\` gobierna el preflight.
