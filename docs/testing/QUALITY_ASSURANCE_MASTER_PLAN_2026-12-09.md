@@ -205,3 +205,14 @@ QA-15-003 apunta ahora a cobertura existente: `frontend/src/components/common/Fo
 ## Reconciliación de pruebas existentes — 2026-12-09
 
 Una inspección adicional del árbol real ha evitado crear tres suites duplicadas: QA-01-003 queda vinculado al guard `scripts/check_api_docs.py`; QA-05-004 a la prueba AST `backend/tests/test_alembic_revision_graph.py`; y QA-11-003 a `backend/tests/unit/test_bkt_calibration.py`, que ya rechaza calibración sin auditoría de asistencia y snapshots manipulados. Se corrigieron además dos rutas de referencia de MFA (`backend/tests/unit/test_2fa_login.py` y `backend/tests/test_auth_hardening.py`) que no coincidían con el árbol real. Todo permanece `NOT_RUN`.
+
+
+## Reconciliación adicional de suites existentes — 2026-12-09
+
+- QA-03-003 se acota a la regresión real `backend/tests/unit/test_validation_errors.py`: error 422 no refleja la contraseña enviada y `ValueError` de validación no se convierte en 500. No se afirma todavía una matriz completa para 401/403/409/503.
+- QA-04-003 se acota a dos carreras PostgreSQL reales en `backend/tests/unit/test_financial_concurrency_pg.py`: evitar sobregiro de créditos y respetar `max_uses=1` de promociones. No se reclama cobertura de referral/mission que el archivo no contiene.
+- QA-07-003 usa `backend/tests/unit/test_account_deletion_race_pg.py` para solicitudes de borrado concurrentes y carrera restore/purge.
+- QA-09-003 usa `backend/tests/test_job_leases.py` para lease expiry, heartbeat, cancellation, timeout y fencing sin requeue ciego.
+- QA-20-003 queda vinculado a los pasos `pip-audit` y `npm audit` del workflow; los hallazgos siguen sujetos al resultado del SHA final y a excepciones aprobadas.
+
+Estos casos ya tienen una suite o guardia candidata; todos siguen `NOT_RUN`.
