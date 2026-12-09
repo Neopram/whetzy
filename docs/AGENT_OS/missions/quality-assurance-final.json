@@ -169,18 +169,19 @@
         "Validator rejects duplicate family IDs and missing final gates.",
         "CI includes the validator and its regression test for final mode.",
         "No current workflow is triggered.",
-        "The case-level registry contains at least 96 unique cases across all 24 QA families and references only registered synthetic fixtures.",
+        "The case-level registry contains at least 97 unique cases across all 24 QA families and references only registered synthetic fixtures.",
         "The evidence schema never treats NOT_RUN, SKIP, BLOCKED or FLAKY as PASS; PASS requires exact SHA, command and workflow run.",
         "Final evidence bundle validator rejects mixed SHAs, missing case records, non-PASS states, absent independent review, missing Owner decisions, open blockers and unbound Owner approval.",
-        "The evidence gate reports completeness only and cannot merge, deploy or approve a production action."
+        "The evidence gate reports completeness only and cannot merge, deploy or approve a production action.",
+        "The matrix-declared case and fixture counts equal the canonical case and fixture registries."
       ],
       "expected_evidence": [
         "Validator source",
         "Negative/positive test cases",
         "Workflow diff showing future final-stage wiring",
-        "96-case registry, 26-fixture catalogue and JSON schemas.",
         "Static catalogue validator and negative/positive regression tests.",
-        "scripts/check_final_evidence_bundle.py and adversarial tests in tests/test_final_evidence_bundle.py."
+        "scripts/check_final_evidence_bundle.py and adversarial tests in tests/test_final_evidence_bundle.py.",
+        "97-case registry, 26-fixture catalogue and final evidence bundle schema."
       ],
       "stop_conditions": [
         "Manifest can authorize merge/deploy before pass",
