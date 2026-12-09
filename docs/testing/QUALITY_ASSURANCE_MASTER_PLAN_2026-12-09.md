@@ -169,3 +169,7 @@ El catálogo distingue `EXISTING_NOT_RUN`, `TO_AUTHOR`, `OWNER_DECISION_REQUIRED
 
 
 La familia QA-11 incorpora `backend/tests/unit/test_offline_eval_properties.py`: invariantes deterministas de AUC ante permutaciones e inversión de clases, cobertura de bins, cotas de ECE/Brier, extremos de probabilidad y muestra vacía. Son datos sintéticos con semilla fija; el archivo se registra como `EXISTING_NOT_RUN` y no se ejecutó.
+
+## 12. Dossier final exact-SHA
+
+`tests/test_final_evidence_bundle.py` y `scripts/check_final_evidence_bundle.py` fijan el contrato de aceptación: los 97 casos del catálogo deben presentar PASS sobre un único SHA congelado; los tests automatizados enlazan un run CI exitoso; las revisiones independientes y decisiones Owner deben referirse al mismo SHA y cubrir sus casos; no se admiten SKIP, FLAKY, FAIL, NOT_RUN ni bloqueos abiertos. El verificador devuelve únicamente `ACCEPTANCE_EVIDENCE_COMPLETE_NO_DEPLOY`: nunca fusiona, despliega ni activa proveedores. El ejemplo positivo usado por las regresiones es totalmente sintético y no constituye evidencia real.
