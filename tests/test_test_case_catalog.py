@@ -26,7 +26,7 @@ class TestCaseCatalogContractTests(unittest.TestCase):
         matrix, catalog, fixtures = _payloads()
         summary = validate_payloads(matrix, catalog, fixtures)
         self.assertEqual(summary["families"], 24)
-        self.assertEqual(summary["cases"], 95)
+        self.assertEqual(summary["cases"], 96)
         self.assertGreaterEqual(summary["fixtures"], 20)
         self.assertEqual(summary["execution_policy"], "DEFERRED_UNTIL_FINAL_ACCEPTANCE")
 
