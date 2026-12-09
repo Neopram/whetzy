@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution. Restored seven known patched npm overrides and exact lock metadata from preserved source PR #489 without replacing the integrated lockfile; added a static dependency-pin guard and regression tests. No install or audit executed. Static compatibility correction: frontend engine metadata now requires Node.js >=22.0.0, matching CI and pinned tar 8.0.4; added a regression to prevent lowering this contract. No install or test run. Authored low-risk Ruff remediations and tightened content_loader lesson-order type contracts; added rejection regressions for booleans/non-integer types and malformed numeric strings. None of the affected tests were executed. Authored strict-mypy repairs for optional FSRS timestamps, replay boolean typing, snapshot payload typing, response correctness, Paddle datetime variable, Stripe webhook/deleted subscription types, public project completion filtering and duplicate duel variable. No mypy command/tests executed.",
-  "next_action": "Continue authoring and reconciling outstanding tests/contracts. Keep all test/build/audit/CI commands deferred until implementation is complete. Address remaining Ruff and strict-mypy findings module-by-module without suppressions.",
-  "anchor_sha": "00e62b1902ff926c74918fdbff4fd04b6e3fc794",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution. Restored seven known patched npm overrides and exact lock metadata from preserved source PR #489 without replacing the integrated lockfile; added a static dependency-pin guard and regression tests. No install or audit executed. Static compatibility correction: frontend engine metadata now requires Node.js >=22.0.0, matching CI and pinned tar 8.0.4; added a regression to prevent lowering this contract. No install or test run. Authored low-risk Ruff remediations and tightened content_loader lesson-order type contracts; added rejection regressions for booleans/non-integer types and malformed numeric strings. None of the affected tests were executed. Authored strict-mypy repairs for optional FSRS timestamps, replay boolean typing, snapshot payload typing, response correctness, Paddle datetime variable, Stripe webhook/deleted subscription types, public project completion filtering and duplicate duel variable. No mypy command/tests executed. Case-level QA expansion authored after the previous checkpoint: 96 unique case contracts across all 24 QA families; 26 synthetic-only fixture contracts; JSON Schemas for case registry and exact-SHA evidence; static validator and negative/positive regression suite; linked final-CI metadata guards; deterministic offline-evaluation property tests. All case execution statuses remain NOT_RUN. Static remote JSON/reference review found no dangling fixture references, no family undercoverage, no non-NOT_RUN claims, and no fixture allowing real PII, live secrets or live providers. No project validator, tests, build, linters, audit or workflow was executed.",
+  "next_action": "Continue static repository inspection and authoring of remaining TO_AUTHOR cases and source-level quality corrections. Keep validation_mode=deferred and all project tests/builds/audits/CI unexecuted. Reconcile this checkpoint after each bounded authoring batch; only transition to final mode when the test catalogue, executable suites, fixtures, code, ledger, ADR and documentation are complete.",
+  "anchor_sha": "eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-09",
   "completed_steps": [
@@ -69,19 +69,23 @@
     "Corrected the integration test harness to configure local git identity for the orchestrator and updated catalogue count patterns/expectations to the current CATALOGO_MAESTRO table wording.",
     "Reworked CSP test scope: app-wide and checkout policies must permit the configured API origin, while opaque-origin JS sandbox and workers must continue to deny that origin.",
     "Audited cross-session continuity gaps: root AGENTS.md absent; historical master prompt contained superseded setup phases; no one-command session preflight or readiness tests; checkpoint resume did not verify GitHub PR/CI and only warned about later commits.",
-    "Completed exact-SHA CI run 47400349900 diagnostics: frontend and Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS; backend pytest 6 failures / 97,146 passes / 89.17% coverage; slow suite 10/10 PASS; Ruff 51 diagnostics; mypy 137 errors / 25 files; E2E 6 failed, 6 flaky, 247 passed; Track30 source-license gate intentionally NO_GO."
+    "Completed exact-SHA CI run 47400349900 diagnostics: frontend and Android PASS; PostgreSQL fresh/rollback/re-upgrade PASS; backend pytest 6 failures / 97,146 passes / 89.17% coverage; slow suite 10/10 PASS; Ruff 51 diagnostics; mypy 137 errors / 25 files; E2E 6 failed, 6 flaky, 247 passed; Track30 source-license gate intentionally NO_GO.",
+    "Authored a 96-case QA catalogue covering all 24 acceptance families with stable case IDs, target paths, fixtures, explicit acceptance criteria, gates and owner/reviewer block states.",
+    "Authored 26 synthetic-only fixture contracts; prohibited real PII, live secrets and live provider calls.",
+    "Added JSON Schemas for the case catalogue and exact-SHA test evidence; PASS requires executed status, command and workflow run identifier.",
+    "Added a standard-library static QA case catalogue validator and positive/negative contract regressions; added both to final CI wiring only.",
+    "Added deterministic property-style offline evaluation tests for AUC permutation/complement invariance, reliability bins, ECE/Brier bounds, probability extremes, empty samples and input immutability.",
+    "Updated acceptance matrix, QA master plan, WAOS final mission and document inventory to the case-level registry; all authored cases remain NOT_RUN."
   ],
   "pending_actions": [
-    "Validate the newly added session_start.py and its readiness tests on the exact new SHA; inspect CI logs and correct any defects without weakening gates.",
-    "Resolve the six backend pytest failures from exact logs: test_prueba_de_nivel_20.py KeyError t_sintier_m1s1; five TestCifras glossary pattern mismatches in docs/CATALOGO_MAESTRO.md.",
-    "Resolve 51 Ruff diagnostics and 137 strict mypy errors across 25 files without blanket ignores, relaxed strictness or suppressions.",
-    "Resolve Playwright failures: admin provider-event INITIAL_PURCHASE visibility, certifying-exam price-copy mismatch, Hoy/skeleton CLS regressions, mobile landing geometry timeouts, and first-minute CTA viewport issue; inspect artifact 15880740880.",
-    "Keep Track30 NO_GO until independent review/sign-off of 32 lessons and 420 questions.",
-    "Keep Issue #492 OPEN/P0 until adversarial isolation evidence, Firefox/WebKit coverage or approved exception, resource-exhaustion assessment and independent security review.",
-    "Keep PR #489 OPEN/DRAFT/unmerged; no merge, production deploy, production migrations, payment activation, pricing or entitlement changes.",
-    "Author missing unit/integration/property/fuzz/security/accessibility/content/AI/performance/mobile/operations suites from acceptance matrix.",
-    "Resolve known dependency, backend, frontend and E2E CI failures without weakening gates.",
-    "Keep issue #492 P0 and Track30 NO_GO until exact-SHA evidence and independent review."
+    "Continue authoring executable suites and deterministic fixtures for all cases currently marked TO_AUTHOR; reconcile every target path with the actual code and existing ledger/ADR before adding redundant tests.",
+    "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
+    "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
+    "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
+    "Keep issue #492 OPEN/P0 until the opaque-origin browser isolation, storage/cookie/navigation/message checks, resource contract and independent review are accepted on a final SHA.",
+    "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
+    "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
+    "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -146,7 +150,14 @@
     "backend/app/services/paddle_billing.py",
     "backend/app/api/v1/endpoints/profiles.py",
     "backend/app/api/v1/endpoints/billing.py",
-    "backend/app/api/v1/endpoints/duels.py"
+    "backend/app/api/v1/endpoints/duels.py",
+    "docs/testing/test-cases.v1.json",
+    "docs/testing/fixture-catalog.v1.json",
+    "docs/testing/test-case.schema.json",
+    "docs/testing/test-evidence.schema.json",
+    "scripts/check_test_case_catalog.py",
+    "tests/test_test_case_catalog.py",
+    "backend/tests/unit/test_offline_eval_properties.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -194,13 +205,19 @@
     "STATIC_RUFF_FIX_AUTHORED: removed unused noqa, redundant explicit None, naive test datetime, lambda and explicit UTF-8 argument; not linted or executed.",
     "STATIC_TYPE_CONTRACT_AUTHORED: lesson order rejects bool/non-int with TypeError and malformed decimal strings with ValueError; regression tests authored, NOT RUN.",
     "STATIC_MYPY_FIX_AUTHORED: corrected optional values/return types with explicit guards and renamed shadowed variables; mypy NOT RUN.",
-    "No blanket type: ignore additions, strictness reductions or behavior-gate weakening."
+    "No blanket type: ignore additions, strictness reductions or behavior-gate weakening.",
+    "AUTHORING ONLY: 96 case contracts / 24 QA families / 26 synthetic fixture contracts are present in the remote repository; each case is NOT_RUN.",
+    "STATIC REFERENCE REVIEW: all 96 case fixture references resolve, fixture family scope is valid, every QA family has at least three cases, and fixture flags exclude real PII, live secrets and live providers.",
+    "AUTHORING ONLY: case/evidence schemas, static catalogue validator and regression tests added; workflow wiring targets final validation. No validator or regression test was run.",
+    "AUTHORING ONLY: offline evaluation property regressions authored with deterministic synthetic data; NOT_RUN.",
+    "REMOTE OBSERVATION: exact HEAD eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 has no pull_request workflow run; PR #516 remains OPEN/DRAFT/unmerged.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, build, linter, dependency audit, migration or workflow was executed in this authoring batch."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: create all test families before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 remains Draft; no merge/deploy.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry currently contains 96 cases across 24 families; all remain NOT_RUN.",
   "validation_mode": "deferred"
 }
