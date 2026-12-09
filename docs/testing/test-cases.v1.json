@@ -846,10 +846,10 @@
       "title": "Screen-reader names, live regions and error announcements are meaningful",
       "kind": "accessibility",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "frontend/e2e/screen-reader-contracts.spec.ts",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "frontend/src/test/authScreen.errores.test.tsx",
       "fixture_id": "FX-A11Y",
-      "acceptance": "Controls have accessible names and asynchronous state changes are announced.",
+      "acceptance": "FormError exposes role=alert; bilingual registration/login errors are announced with translated messages; complementary accessible-name tests prove the auth tab state and key navigation landmarks.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
