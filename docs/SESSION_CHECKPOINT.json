@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions.",
-  "next_action": "Continue authoring remaining missing test suites, fixtures and contracts listed in docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits or CI. When all product code, contracts, fixtures, docs and tests exist, save validation_mode=final, remove [skip ci], freeze one candidate SHA and run the complete matrix.",
-  "anchor_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed.",
+  "next_action": "Continue authoring remaining missing test suites, fixtures and contracts listed in docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits, planners or CI. When all product code, contracts, fixtures, docs and tests exist, save validation_mode=final, remove [skip ci], freeze one candidate SHA and run the complete matrix.",
+  "anchor_sha": "cd617be4a24214700551c6a6e1bdb4d1b69a77ca",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-09",
   "completed_steps": [
@@ -158,7 +158,8 @@
     "ARTIFACT: Playwright report artifact ID 15880740880, 363503284 bytes, digest sha256:eb29ca0ac4cb88a755c3410dc961046fbf1fb3d6b784fc05bc98add414e69f9b; Android debug APK artifact 15876309319.",
     "RECONCILIATION_READ_ONLY: inspected each of 93 commits after anchor 277f9a93 through integration SHA 6b1681de.",
     "CI_47601403587: exact integration SHA; backend/frontend/E2E failed, Android passed; no new tests executed in this session.",
-    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; final-only policy activated."
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; final-only policy activated.",
+    "STATIC_REVIEW: WAOS aggregate mission budget now exceeds the sum of bounded task budgets; planner NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
