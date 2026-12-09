@@ -14,7 +14,6 @@ from app.main import app
 
 async def test_readiness_returns_ready_when_disposable_database_is_available(
     client: AsyncClient,
-    db_session,
 ) -> None:
     response = await client.get("/health/ready")
 
