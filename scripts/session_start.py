@@ -275,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
 
     expected_branch = str(checkpoint_payload.get("branch", checkpoint_resume.get("branch", "")))
     repository = str(checkpoint_payload.get("repository", "Neopram/whetzy"))
-    pr_number = int(checkpoint_payload.get("pr_number", 489))
+    pr_number = int(checkpoint_payload.get("pr_number", 516))
     upstream = _upstream_state(root)
     remote, remote_error = _remote_snapshot(root, repository, pr_number, head, args.no_remote)
     remote_pr = remote.get("pr") if remote else None

@@ -97,7 +97,7 @@ Si una prueba falla, conserva el fallo. No reduzcas thresholds, ignores reglas, 
 - Para todo DONE aplica \`docs/PROTOCOLO_VERIFICACION.md\`, incluido el verificador adversario.
 - Track30 permanece NO_GO hasta la revisión independiente de 32 lecciones y 420 preguntas.
 - Issue #492 permanece OPEN/P0 hasta superar las pruebas adversarias de aislamiento y la matriz de navegadores requerida.
-- La PR #489 es un vehículo de integración, no una aprobación de lanzamiento.
+- La PR #516 es el vehículo de integración autorizado para este corte; la PR #489 se conserva intacta como rama fuente. Ninguna PR es aprobación de lanzamiento.
 
 ## 7. Checkpoint y fin de sesión
 
