@@ -36,7 +36,7 @@ def _safe_repo_path(value: Any, label: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise TestCaseCatalogError(f"{label} must be a non-empty repository-relative path")
     path = Path(value)
-    if path.is_absolute() or "\\\\" in value or ".." in path.parts:
+    if path.is_absolute() or "\\" in value or re.match(r"^[A-Za-z]:", value) or ".." in path.parts:
         raise TestCaseCatalogError(f"{label} must not escape the repository: {value!r}")
     return value
 
@@ -78,6 +78,8 @@ def validate_payloads(
         raise TestCaseCatalogError("acceptance matrix family IDs must be unique and valid")
 
     fixture_items = fixture_catalog.get("fixtures")
+    if fixture_catalog.get("schema_version") != 1 or fixture_catalog.get("repository") != "Neopram/whetzy":
+        raise TestCaseCatalogError("invalid fixture catalogue schema or repository")
     if fixture_catalog.get("policy") != "SYNTHETIC_ONLY_NO_LIVE_SERVICES":
         raise TestCaseCatalogError("fixtures must use the synthetic-only/no-live-services policy")
     if not isinstance(fixture_items, list) or not fixture_items:
