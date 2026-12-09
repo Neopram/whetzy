@@ -140,8 +140,13 @@ def validate_bundle(catalog: Any, bundle: Any) -> dict[str, int | str]:
         if decision.get("approver_role") != "Owner":
             raise FinalEvidenceError("reserved decisions require the Owner role")
         case_ids = decision.get("case_ids")
-        if not isinstance(case_ids, list) or not case_ids or not all(isinstance(item, str) and item in expected for item in case_ids):
-            raise FinalEvidenceError("Owner decision must name valid catalogue case_ids")
+        if not isinstance(case_ids, list) or not case_ids or not all(
+            isinstance(item, str)
+            and item in expected
+            and expected[item].get("state") == "OWNER_DECISION_REQUIRED"
+            for item in case_ids
+        ):
+            raise FinalEvidenceError("Owner decision must name valid Owner-blocked catalogue case_ids")
         approved_case_decisions.update(case_ids)
 
     status_counts: Counter[str] = Counter()
