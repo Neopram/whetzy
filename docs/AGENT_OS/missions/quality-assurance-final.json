@@ -81,12 +81,14 @@
       "acceptance": [
         "New cases cover positive, negative, boundary, concurrency and failure scenarios.",
         "Fixtures use disposable synthetic data and do not call live payment rails.",
-        "No test command or CI workflow is run in deferred mode."
+        "No test command or CI workflow is run in deferred mode.",
+        "Property-style engine metric tests use deterministic synthetic samples and do not call production or external services."
       ],
       "expected_evidence": [
         "Changed-file diff",
         "Test inventory and fixture map",
-        "NOT_RUN declaration bound to construction SHA"
+        "NOT_RUN declaration bound to construction SHA",
+        "Authored property-style regression suites with fixed seeds and explicit edge cases; NOT_RUN."
       ],
       "stop_conditions": [
         "Production database or live provider access required",
@@ -166,12 +168,16 @@
       "acceptance": [
         "Validator rejects duplicate family IDs and missing final gates.",
         "CI includes the validator and its regression test for final mode.",
-        "No current workflow is triggered."
+        "No current workflow is triggered.",
+        "The case-level registry contains at least 96 unique cases across all 24 QA families and references only registered synthetic fixtures.",
+        "The evidence schema never treats NOT_RUN, SKIP, BLOCKED or FLAKY as PASS; PASS requires exact SHA, command and workflow run."
       ],
       "expected_evidence": [
         "Validator source",
         "Negative/positive test cases",
-        "Workflow diff showing future final-stage wiring"
+        "Workflow diff showing future final-stage wiring",
+        "96-case registry, 26-fixture catalogue and JSON schemas.",
+        "Static catalogue validator and negative/positive regression tests."
       ],
       "stop_conditions": [
         "Manifest can authorize merge/deploy before pass",
