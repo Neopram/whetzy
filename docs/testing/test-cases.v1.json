@@ -804,10 +804,10 @@
       "title": "API timeout and cancellation leave UI outcome explicit and recoverable",
       "kind": "integration",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "frontend/src/test/api-timeout-contract.test.ts",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "frontend/src/test/services.api.test.ts",
       "fixture_id": "FX-FRONTEND",
-      "acceptance": "Unknown mutation outcomes are not auto-replayed or shown as confirmed success.",
+      "acceptance": "Synthetic fetch tests prove request deadlines cover headers and JSON body, timeout outcomes remain unknown, non-idempotent mutations are not retried, caller cancellation stays distinct from network failure, and stalled error/refresh bodies do not silently become success.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
