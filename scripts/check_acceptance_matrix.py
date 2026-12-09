@@ -25,6 +25,12 @@ def validate_payload(payload: Any) -> dict[str, int | str]:
         raise MatrixValidationError("baseline_sha must be a full lowercase Git SHA")
     if payload.get("execution_policy") != "DEFERRED_UNTIL_FINAL_ACCEPTANCE":
         raise MatrixValidationError("execution_policy must defer all suites until final acceptance")
+    if payload.get("case_catalog") != "docs/testing/test-cases.v1.json":
+        raise MatrixValidationError("case_catalog must reference the case-level test registry")
+    if payload.get("fixture_catalog") != "docs/testing/fixture-catalog.v1.json":
+        raise MatrixValidationError("fixture_catalog must reference the synthetic fixture registry")
+    if payload.get("test_evidence_schema") != "docs/testing/test-evidence.schema.json":
+        raise MatrixValidationError("test_evidence_schema must reference the exact-SHA evidence schema")
     gate = payload.get("final_gate")
     if not isinstance(gate, dict):
         raise MatrixValidationError("final_gate must be an object")
