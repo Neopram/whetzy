@@ -748,10 +748,10 @@
       "title": "Provider timeout, quota and cost limit lead to bounded safe fallback",
       "kind": "recovery",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_tutor_provider_failures.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_llm_guard.py",
       "fixture_id": "FX-RAG-ATTACKS",
-      "acceptance": "Retries are bounded, cost budgets hold and the user receives a truthful status.",
+      "acceptance": "Synthetic provider tests prove bounded fallback on timeout, transport error, 429/5xx and exhausted daily budget; client 4xx propagate; telemetry tests verify usage, cost, error categories and no prompt/PII retention.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
