@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved.",
-  "next_action": "Continue authoring remaining missing test suites, fixtures and contracts listed in docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits, planners or CI. When all product code, contracts, fixtures, docs and tests exist, save validation_mode=final, remove [skip ci], freeze one candidate SHA and run the complete matrix.",
-  "anchor_sha": "677293d52ec4aaf176199db33505001d9ccc1e71",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run.",
+  "next_action": "Continue authoring remaining missing test suites, fixtures and contracts from docs/testing/acceptance-matrix.v1.json. Do not execute pytest, Vitest, Playwright, builds, audits, planners or CI. When all implementation, contracts, fixtures, docs and tests exist, set validation_mode=final, remove [skip ci], freeze a candidate SHA and run the complete matrix.",
+  "anchor_sha": "18e9afd69d9aeebe97b1508b1dcc1d00fe806169",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-09",
   "completed_steps": [
@@ -124,7 +124,11 @@
     "frontend/e2e/js-sandbox-isolation.spec.ts",
     "frontend/playwright.config.ts",
     "frontend/src/test/hooks.useRuntime.test.tsx",
-    "docs/INVENTARIO_DOCS.md"
+    "docs/INVENTARIO_DOCS.md",
+    "backend/app/ml/offline_eval.py",
+    "backend/tests/unit/test_offline_eval.py",
+    "scripts/integracion/figuras.py",
+    "backend/tests/unit/test_integracion.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -160,7 +164,10 @@
     "CI_47601403587: exact integration SHA; backend/frontend/E2E failed, Android passed; no new tests executed in this session.",
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; final-only policy activated.",
     "STATIC_REVIEW: WAOS aggregate mission budget now exceeds the sum of bounded task budgets; planner NOT_RUN.",
-    "STATIC_REVIEW: session_start fallback and canonical prompt now consistently select PR #516 and preserve PR #489."
+    "STATIC_REVIEW: session_start fallback and canonical prompt now consistently select PR #516 and preserve PR #489.",
+    "STATIC_FIX_AUTHORED: offline_eval invalid type exceptions aligned to the existing ValueError contract; no coercion of bool/string added.",
+    "STATIC_FIX_AUTHORED: figures.py Whetzy total resolver now preserves annotated cell suffix; focused preservation regression authored.",
+    "TEST_EXECUTION: NOT_RUN by Owner instruction."
   ],
   "last_ci_run": {
     "run_id": 47601403587,

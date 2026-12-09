@@ -43,7 +43,7 @@
       "name": "Repo/docs/ledger/API/ADR integrity",
       "wave": "W0",
       "risk": "HIGH",
-      "state": "Existing guards plus traceability gaps",
+      "state": "CATALOGUE_RESOLVER_FIX_AUTHORED_NOT_RUN",
       "existing_paths": [
         "scripts/check_docs.py",
         "scripts/ledger.py",
@@ -53,7 +53,8 @@
         "Markdown inventory and links",
         "Ledger parse and phase consistency",
         "API.md ↔ OpenAPI route parity",
-        "ADR → code → consumer → test → evidence traceability"
+        "ADR → code → consumer → test → evidence traceability",
+        "Annotated same-cell catalogue labels remain intact when only tracked metrics are updated."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -62,7 +63,7 @@
       "name": "Backend unit contracts",
       "wave": "W1-W9",
       "risk": "HIGH",
-      "state": "Large existing suite, not accepted",
+      "state": "KNOWN_CI_TYPE_CONTRACT_FIX_AUTHORED_NOT_RUN",
       "existing_paths": [
         "backend/tests/unit/"
       ],
@@ -70,7 +71,8 @@
         "Boundary and invalid-type parametrization",
         "State transitions and rollback invariants",
         "Idempotent replay without duplicate side effects",
-        "Timezone/currency limits and fail-closed paths"
+        "Timezone/currency limits and fail-closed paths",
+        "Invalid probability/outcome types must raise the declared ValueError contract without coercing booleans or strings."
       ],
       "final_execution_gate": "FINAL"
     },

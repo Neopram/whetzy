@@ -49,7 +49,7 @@ def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
     """Reject malformed predictions and outcomes instead of reporting metrics."""
     for probability, observed in pairs:
         if isinstance(probability, bool) or not isinstance(probability, (int, float)):
-            raise TypeError(f"probabilidad no numérica: {probability!r}")
+            raise ValueError(f"probabilidad no numérica: {probability!r}")
         try:
             numeric_probability = float(probability)
         except (OverflowError, ValueError):
@@ -57,7 +57,7 @@ def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
         if not math.isfinite(numeric_probability) or not 0.0 <= numeric_probability <= 1.0:
             raise ValueError(f"probabilidad fuera de [0, 1]: {probability!r}")
         if not isinstance(observed, bool):
-            raise TypeError(f"resultado observado debe ser booleano: {observed!r}")
+            raise ValueError(f"resultado observado debe ser booleano: {observed!r}")
 
 
 def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:

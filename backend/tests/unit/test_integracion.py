@@ -195,6 +195,20 @@ class TestCifras:
         with pytest.raises(rs.FormatoInesperado):
             figuras.aplicar(arbol, SNAP, escribir=True)
 
+    def test_total_whetzy_actualiza_cifras_y_conserva_anotacion_de_la_celda(self, arbol: Path):
+        ruta = arbol / "docs/CATALOGO_MAESTRO.md"
+        original = ruta.read_text(encoding="utf-8")
+        fila_original = next(line for line in original.splitlines() if line.startswith("| **Whetzy** |"))
+        assert "(snapshot de #476)" in fila_original
+
+        figuras.aplicar(arbol, SNAP, escribir=True)
+
+        updated = ruta.read_text(encoding="utf-8")
+        fila_actualizada = next(line for line in updated.splitlines() if line.startswith("| **Whetzy** |"))
+        assert "924 skills · 14.141 preguntas (snapshot de #476)" in fila_actualizada
+        assert fila_actualizada.endswith("| skill | \`catalog_coverage.py\` |")
+        assert "(snapshot de #476)" in updated
+
     def test_quita_filas_duplicadas_del_ledger(self, arbol: Path):
         ruta = arbol / "docs/AUTONOMOUS_STATE.md"
         txt = ruta.read_text(encoding="utf-8")

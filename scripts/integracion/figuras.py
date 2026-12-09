@@ -57,7 +57,7 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
             ("lección por skill", r"(\| Lección por skill [^|\n]*\| Pendiente de verificar asociación y calidad; existen )\d+( archivos JSON de lección \|)", (str(le),)),
             ("práctica", r"(\| Práctica adaptativa \(quiz\) \| )[\d.]+( Q \(snapshot de #[^;]+; recuento local pendiente\) \|)", (es(q),)),
             ("glosario (resumen)", r"(\| Glosario \| )[\d.]+( términos \|)", (es(gl),)),
-            ("total Whetzy", r"(\| \*\*Whetzy\*\* \|[^|\n]*· )\d+( skills · )[\d.]+( preguntas \|)", (str(sk), es(q))),
+            ("total Whetzy", r"(\| \*\*Whetzy\*\* \|[^|\n]*· )\d+( skills · )[\d.]+( preguntas[^|\n]*\|)", (str(sk), es(q))),
         ],
         "docs/ARCHITECTURE.md": [
             (
