@@ -35,6 +35,7 @@ class TestCaseCatalogContractTests(unittest.TestCase):
         catalog = copy.deepcopy(catalog)
         catalog["cases"].append(copy.deepcopy(catalog["cases"][0]))
         catalog["total_cases"] += 1
+        matrix["test_case_count"] += 1
         with self.assertRaisesRegex(TestCaseCatalogError, "duplicate case_id"):
             validate_payloads(matrix, catalog, fixtures)
 
