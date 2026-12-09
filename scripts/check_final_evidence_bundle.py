@@ -74,7 +74,9 @@ def validate_bundle(catalog: Any, bundle: Any) -> dict[str, int | str]:
             raise FinalEvidenceError(f"workflow run {run_id} belongs to another SHA")
         if run.get("conclusion") != "success":
             raise FinalEvidenceError(f"workflow run {run_id} is not successful")
-        _required_text(run.get("workflow"), f"workflow run {run_id}.workflow")
+        workflow_name = _required_text(run.get("workflow"), f"workflow run {run_id}.workflow")
+        if workflow_name != "CI":
+            raise FinalEvidenceError(f"workflow run {run_id} is not the required CI workflow")
         runs[run_id] = run
 
     evidence = bundle.get("cases")
