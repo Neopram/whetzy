@@ -135,6 +135,8 @@ async def stripe_webhook(
         logger.warning("Stripe webhook signature invalid: %s", exc)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid signature") from exc
 
+    if not isinstance(event, dict):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid Stripe event payload")
     raw_event_id = event.get("id")
     raw_event_type = event.get("type")
     raw_created = event.get("created")

@@ -433,7 +433,7 @@ async def answer_duel(
             correct_index=question.correct_index,
             explanation_es=question.explanation_es,
             explanation_en=question.explanation_en,
-            rival=rival,
+            rival=rival_answer,
         )
 
     my_completed_at = duel.challenger_completed_at if is_challenger else duel.opponent_completed_at
@@ -504,13 +504,13 @@ async def answer_duel(
         duel.opponent_completed_at is not None if is_challenger else duel.challenger_completed_at is not None
     )
 
-    rival: DuelRivalAnswer | None = None
+    rival_answer: DuelRivalAnswer | None = None
     if opponent_completed:
         rival_answers = (duel.opponent_answers if is_challenger else duel.challenger_answers) or []
         theirs = next((a for a in rival_answers if a["question_id"] == payload.question_id), None)
         if theirs is not None:
             # Solo acierto y tiempo: la opción que eligió (`selected_index`) no sale.
-            rival = DuelRivalAnswer.model_validate(theirs)
+            rival_answer = DuelRivalAnswer.model_validate(theirs)
 
     return DuelAnswerResponse(
         duel_id=str(duel.id),

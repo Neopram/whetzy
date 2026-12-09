@@ -255,11 +255,13 @@ def _apply_engines(
     fsrs_grade = grade
     if card.state == "review" and card.last_review is not None and (now - card.last_review).days < 1:
         fsrs_grade = min(grade, 3)
+    fsrs_due_before = _ensure_aware(state.fsrs_due) if state.fsrs_due is not None else None
+    last_review_before = _ensure_aware(state.updated_at) if state.updated_at is not None else None
     fsrs_before = {
         "stability": state.fsrs_stability,
         "difficulty": state.fsrs_difficulty,
-        "due": _ensure_aware(state.fsrs_due).isoformat() if state.fsrs_due else None,
-        "last_review": _ensure_aware(state.updated_at).isoformat() if state.updated_at else None,
+        "due": fsrs_due_before.isoformat() if fsrs_due_before is not None else None,
+        "last_review": last_review_before.isoformat() if last_review_before is not None else None,
         "reps": card.reps,
         "lapses": card.lapses,
         "elapsed_days": card.elapsed_days,

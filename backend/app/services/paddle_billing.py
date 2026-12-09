@@ -236,7 +236,7 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         period_end = parse_ts(data.get("canceled_at")) or datetime.now(UTC)
         user.subscription_status = "canceled" if status != "paused" else "paused"
         user.is_premium = False
-        user.subscription_expires_at = period_end
+        user.subscription_expires_at = billing_period_end
         return True
 
     # Paddle may report past_due while retrying collection. Preserve the
@@ -260,9 +260,9 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
     if tier is None:
         return False
 
-    period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
+    billing_period_end = parse_ts((data.get("current_billing_period") or {}).get("ends_at"))
     # Defense in depth for callers that do not invoke subscription_conflict_reason.
-    if period_end is None or period_end <= datetime.now(UTC):
+    if billing_period_end is None or billing_period_end <= datetime.now(UTC):
         logger.error(
             "paddle_subscription_missing_valid_period_end user=%s sub=%s",
             user.id,

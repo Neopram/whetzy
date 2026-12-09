@@ -245,6 +245,8 @@ def _bkt_pair_from_snapshot(
         return None
     if not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
         return None
+    if not isinstance(response_correct, bool):
+        return None
     return probability, response_correct
 
 

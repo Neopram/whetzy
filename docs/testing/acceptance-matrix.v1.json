@@ -63,7 +63,7 @@
       "name": "Backend unit contracts",
       "wave": "W1-W9",
       "risk": "HIGH",
-      "state": "KNOWN_CI_FIXES_AND_RUFF_REMEDIATIONS_AUTHORED_NOT_RUN",
+      "state": "CI_FAILURES_AND_STATIC_MYPY_REPAIRS_AUTHORED_NOT_RUN",
       "existing_paths": [
         "backend/tests/unit/"
       ],
@@ -74,7 +74,9 @@
         "Timezone/currency limits and fail-closed paths",
         "Invalid probability/outcome types must raise the declared ValueError contract without coercing booleans or strings.",
         "Lesson order rejects boolean and non-integer types with TypeError while malformed numeric strings produce ValueError.",
-        "No implicit coercion of booleans, floats or malformed strings into integer database fields."
+        "No implicit coercion of booleans, floats or malformed strings into integer database fields.",
+        "Optional FSRS dates produce explicit false/None rather than unguarded .isoformat calls.",
+        "Webhook event payloads, persisted snapshots and completion timestamps are runtime-type guarded."
       ],
       "final_execution_gate": "FINAL"
     },

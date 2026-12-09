@@ -130,7 +130,10 @@ async def build_question_snapshot(db: AsyncSession, question_id: str) -> dict[st
     if module is None:
         raise ValueError(f"cannot snapshot question with missing module: {question_id}")
     attempt = await build_attempt_snapshot(db, module.track_id, [question_id])
-    return attempt["questions"][0]
+    questions_snapshot = attempt.get("questions")
+    if not isinstance(questions_snapshot, list) or not questions_snapshot or not isinstance(questions_snapshot[0], dict):
+        raise ValueError(f"attempt snapshot has no question payload: {question_id}")
+    return {str(key): value for key, value in questions_snapshot[0].items()}
 
 
 def snapshot_questions(snapshot: dict[str, Any] | None) -> list[dict[str, Any]] | None:

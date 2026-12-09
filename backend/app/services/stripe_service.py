@@ -87,7 +87,7 @@ def verify_webhook(payload: bytes, sig_header: str) -> dict[str, Any]:
     if not settings.STRIPE_WEBHOOK_SECRET:
         raise RuntimeError("Stripe webhook secret not configured: set STRIPE_WEBHOOK_SECRET")
     stripe.api_key = settings.STRIPE_SECRET_KEY
-    event = stripe.Webhook.construct_event(  # type: ignore[no-untyped-call]
+    event = stripe.Webhook.construct_event(
         payload, sig_header, settings.STRIPE_WEBHOOK_SECRET
     )
     # Desde stripe 15 sus objetos no son dict: `dict(event)` lanza TypeError.
@@ -129,15 +129,15 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
         return _set_subscription(user, data_object)
 
     if event_type == "customer.subscription.deleted":
-        sub_id = data_object.get("id")
-        if not isinstance(sub_id, str) or not sub_id:
+        deleted_subscription_id = data_object.get("id")
+        if not isinstance(deleted_subscription_id, str) or not deleted_subscription_id:
             return False
-        if user.stripe_subscription_id not in (None, sub_id):
+        if user.stripe_subscription_id not in (None, deleted_subscription_id):
             # A deleted old subscription must never cancel the current one.
             return False
         user.subscription_status = "canceled"
         user.is_premium = False
-        user.stripe_subscription_id = sub_id
+        user.stripe_subscription_id = deleted_subscription_id
         user.subscription_provider = "stripe"
         return True
 

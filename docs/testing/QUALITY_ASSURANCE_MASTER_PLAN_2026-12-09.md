@@ -58,6 +58,8 @@ Inventario aproximado del árbol remoto: 285 archivos backend \`test_*.py\`, 8 s
 - El CI del SHA integrado identificó tres documentos no indexados: planner jerárquico, registro de horas y método AXIOM; se incorporan al inventario.
 - El checkpoint #516 apuntaba a #489. Se reconcilia con la rama/PR autorizada, el SHA integrado y el modo diferido.
 
+**Strict typing remediations authored:** optional replay/FSRS datetimes now use explicit guards; snapshot/metric payloads validate `dict`/`bool` before returning; Stripe subscription identifiers are separately named and checked; public projects without `completed_at` are excluded from the public-completed projection; webhook payloads must be dictionaries; duplicate duel locals are renamed. These are source-level corrections only and have NOT been checked by mypy or tests.
+
 ## 4. Las 24 familias de prueba
 
 Cada familia debe tener criterio literal, contratos, casos positivos/negativos, límites, fixtures deterministas, owner, paths, riesgo, dependencias, salida esperada y evidencia exact-SHA.

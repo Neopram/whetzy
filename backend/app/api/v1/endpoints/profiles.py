@@ -97,6 +97,7 @@ async def get_public_profile(
             completed_at=submission.completed_at,
         )
         for submission, project in project_rows.all()
+        if submission.completed_at is not None
     ]
 
     response.headers["Cache-Control"] = "public, max-age=300"

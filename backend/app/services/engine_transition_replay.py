@@ -34,7 +34,7 @@ def _close(left: Any, right: Any, *, abs_tol: float = 1e-9) -> bool:
         if not isinstance(right, (int, float)) or isinstance(right, bool):
             return False
         return math.isclose(float(left), float(right), rel_tol=1e-9, abs_tol=abs_tol)
-    return left == right
+    return bool(left == right)
 
 
 def _require_keys(value: Any, required: set[str], label: str) -> dict[str, Any]:
@@ -455,7 +455,7 @@ def replay_engine_transition(snapshot: dict[str, Any]) -> dict[str, Any]:
         "elo_item_interactions": persisted_item_interactions == item_data["interactions_after"],
         "fsrs_stability": _close(replayed_card.stability, after["stability"]),
         "fsrs_difficulty": _close(replayed_card.difficulty, after["difficulty"]),
-        "fsrs_due": replayed_card.due.isoformat() == after["due"],
+        "fsrs_due": replayed_card.due is not None and replayed_card.due.isoformat() == after["due"],
         "fsrs_effective_grade": replay_log.grade == effective_grade == after["review_grade"],
         "fsrs_elapsed_days": replay_log.elapsed_days == after["elapsed_days"],
         "fsrs_scheduled_days": replay_log.scheduled_days == after["scheduled_days"],
