@@ -200,3 +200,8 @@ La cobertura frontend de plazos y resultados ambiguos ya está en `frontend/src/
 
 
 QA-15-003 apunta ahora a cobertura existente: `frontend/src/components/common/FormError.tsx` usa `role="alert"`; `frontend/src/test/authScreen.errores.test.tsx` espera los mensajes por `getByRole('alert')` en ES/EN; `frontend/src/test/a11y.nombres.test.tsx` verifica nombres y estado `aria-pressed` de pestañas y navegación. Esta cobertura automatizada no reemplaza una prueba con lector de pantalla real ni la revisión manual WCAG; QA-15-004 permanece `INDEPENDENT_REVIEW_REQUIRED`.
+
+
+## Reconciliación de pruebas existentes — 2026-12-09
+
+Una inspección adicional del árbol real ha evitado crear tres suites duplicadas: QA-01-003 queda vinculado al guard `scripts/check_api_docs.py`; QA-05-004 a la prueba AST `backend/tests/test_alembic_revision_graph.py`; y QA-11-003 a `backend/tests/unit/test_bkt_calibration.py`, que ya rechaza calibración sin auditoría de asistencia y snapshots manipulados. Se corrigieron además dos rutas de referencia de MFA (`backend/tests/unit/test_2fa_login.py` y `backend/tests/test_auth_hardening.py`) que no coincidían con el árbol real. Todo permanece `NOT_RUN`.
