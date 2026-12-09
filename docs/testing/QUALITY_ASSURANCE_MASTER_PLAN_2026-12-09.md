@@ -197,3 +197,6 @@ La suite `frontend/e2e/keyboard-journeys.spec.ts` añade un recorrido de registr
 
 
 La cobertura frontend de plazos y resultados ambiguos ya está en `frontend/src/test/services.api.test.ts`: límites en headers y lectura JSON, señales de cancelación externas, transporte que ignora AbortSignal, timeouts de cuerpos de error/refresh, y regla de no reintentar mutaciones cuyo resultado es desconocido. `api.sessionAndNetwork.test.ts` separa caída de red y sesión caducada. QA-14-004 queda enlazado a esa cobertura existente; sigue `NOT_RUN`.
+
+
+QA-15-003 apunta ahora a cobertura existente: `frontend/src/components/common/FormError.tsx` usa `role="alert"`; `frontend/src/test/authScreen.errores.test.tsx` espera los mensajes por `getByRole('alert')` en ES/EN; `frontend/src/test/a11y.nombres.test.tsx` verifica nombres y estado `aria-pressed` de pestañas y navegación. Esta cobertura automatizada no reemplaza una prueba con lector de pantalla real ni la revisión manual WCAG; QA-15-004 permanece `INDEPENDENT_REVIEW_REQUIRED`.
