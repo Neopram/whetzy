@@ -163,7 +163,7 @@ class FinalEvidenceBundleTests(unittest.TestCase):
         catalog = _catalog()
         bundle = _valid_bundle(catalog)
         bundle["owner_decisions"][0]["case_ids"] = ["QA-99-999"]
-        with self.assertRaisesRegex(FinalEvidenceError, "valid catalogue case_ids"):
+        with self.assertRaisesRegex(FinalEvidenceError, "valid Owner-blocked catalogue case_ids"):
             validate_bundle(catalog, bundle)
 
     def test_duplicate_owner_decision_id_is_rejected(self):
