@@ -188,7 +188,8 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
   });
 
 
-  test('cannot access host cookies, local/session storage or host browsing context', async ({ page }) => {
+  test('cannot access host cookies, local/session storage or host browsing context',
+    async ({ page }) => {
     await page.goto('/');
     const key = 'whetzy-sandbox-boundary-' + Date.now();
     const secret = 'host-origin-secret-marker';
@@ -206,19 +207,30 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
         "console.log('parent=' + typeof parent);",
         "console.log('top=' + typeof top);",
         "console.log('opener=' + typeof opener);",
-        "let parentNavigation = 'blocked'; try { parent.location = 'https://whetzy.invalid/'; parentNavigation = 'open'; } catch {}",
-        "let topNavigation = 'blocked'; try { top.location = 'https://whetzy.invalid/'; topNavigation = 'open'; } catch {}",
-        "console.log('parent-navigation=' + parentNavigation);",
-        "console.log('top-navigation=' + topNavigation);",
-        `const probeKey = ${JSON.stringify(key)};`,
-        `const marker = ${JSON.stringify(secret)};`,
+        "let parentNavigation = 'blocked';",
+        "try { parent.location = 'https://whetzy.invalid/';",
+        "parentNavigation = 'open'; } catch {}",
+        "let topNavigation = 'blocked';",
+        "try { top.location = 'https://whetzy.invalid/';",
+        "topNavigation = 'open'; } catch {}",
         "let cookieResult = 'cookie-api-unavailable';",
-        "try { if (typeof cookieStore !== 'undefined') { const c = await cookieStore.get(probeKey); cookieResult = c?.value === marker ? 'cookie-readable' : 'cookie-no-marker'; } } catch { cookieResult = 'cookie-blocked'; }",
+        "try {",
+        "  if (typeof cookieStore !== 'undefined') {",
+        "    const cookie = await cookieStore.get(probeKey);",
+        "    cookieResult = cookie?.value === marker",
+        "      ? 'cookie-readable'",
+        "      : 'cookie-no-marker';",
+        "  }",
+        "} catch { cookieResult = 'cookie-blocked'; }",
         "console.log(cookieResult);",
       ].join('\\n'));
       expect(result.error).toBeNull();
       expect(result.timedOut).toBe(false);
-      for (const api of ['document=undefined','window=undefined','localStorage=undefined','sessionStorage=undefined','parent=undefined','top=undefined','opener=undefined']) expect(result.output).toContain(api);
+      const unavailableApis = [
+        'document=undefined', 'window=undefined', 'localStorage=undefined',
+        'sessionStorage=undefined', 'parent=undefined', 'top=undefined', 'opener=undefined',
+      ];
+      for (const api of unavailableApis) expect(result.output).toContain(api);
       expect(result.output).toContain('parent-navigation=blocked');
       expect(result.output).toContain('top-navigation=blocked');
       expect(result.output).toMatch(/cookie-(blocked|no-marker|api-unavailable)/);
