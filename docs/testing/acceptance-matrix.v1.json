@@ -63,7 +63,7 @@
       "name": "Backend unit contracts",
       "wave": "W1-W9",
       "risk": "HIGH",
-      "state": "KNOWN_CI_TYPE_CONTRACT_FIX_AUTHORED_NOT_RUN",
+      "state": "KNOWN_CI_FIXES_AND_RUFF_REMEDIATIONS_AUTHORED_NOT_RUN",
       "existing_paths": [
         "backend/tests/unit/"
       ],
@@ -72,7 +72,9 @@
         "State transitions and rollback invariants",
         "Idempotent replay without duplicate side effects",
         "Timezone/currency limits and fail-closed paths",
-        "Invalid probability/outcome types must raise the declared ValueError contract without coercing booleans or strings."
+        "Invalid probability/outcome types must raise the declared ValueError contract without coercing booleans or strings.",
+        "Lesson order rejects boolean and non-integer types with TypeError while malformed numeric strings produce ValueError.",
+        "No implicit coercion of booleans, floats or malformed strings into integer database fields."
       ],
       "final_execution_gate": "FINAL"
     },

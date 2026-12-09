@@ -495,7 +495,7 @@ async def test_payout_selection_uses_skip_locked_for_multi_worker_safety() -> No
 
     class _Rows:
         def scalars(self):
-            return SimpleNamespace(all=lambda: [])
+            return SimpleNamespace(all=list)
 
     db = SimpleNamespace(execute=AsyncMock(return_value=_Rows()), flush=AsyncMock())
     result = await process_monthly_payouts(db, datetime(2026, 11, 15, 3, tzinfo=UTC))

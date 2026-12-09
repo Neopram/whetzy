@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution. Restored seven known patched npm overrides and exact lock metadata from preserved source PR #489 without replacing the integrated lockfile; added a static dependency-pin guard and regression tests. No install or audit executed. Static compatibility correction: frontend engine metadata now requires Node.js >=22.0.0, matching CI and pinned tar 8.0.4; added a regression to prevent lowering this contract. No install or test run.",
-  "next_action": "Continue constructing missing test/implementation contracts from the QA matrix and remediate remaining Ruff/mypy/E2E defects. Do not execute tests, builds, npm install/audit, static scanners or CI until all work is authored and reconciled.",
-  "anchor_sha": "1c5dbeec4cb8bd1616387776f1c4a9f0317a5624",
+  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution. Restored seven known patched npm overrides and exact lock metadata from preserved source PR #489 without replacing the integrated lockfile; added a static dependency-pin guard and regression tests. No install or audit executed. Static compatibility correction: frontend engine metadata now requires Node.js >=22.0.0, matching CI and pinned tar 8.0.4; added a regression to prevent lowering this contract. No install or test run. Authored low-risk Ruff remediations and tightened content_loader lesson-order type contracts; added rejection regressions for booleans/non-integer types and malformed numeric strings. None of the affected tests were executed.",
+  "next_action": "Continue authoring and reconciling outstanding tests/contracts. Keep all test/build/audit/CI commands deferred until implementation is complete. Address remaining Ruff and strict-mypy findings module-by-module without suppressions.",
+  "anchor_sha": "84eaf884b689d96b46ace4779abc686cd13e7dc1",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-09",
   "completed_steps": [
@@ -130,7 +130,13 @@
     "scripts/integracion/figuras.py",
     "backend/tests/unit/test_integracion.py",
     "scripts/check_frontend_security_pins.py",
-    "tests/test_frontend_security_pins.py"
+    "tests/test_frontend_security_pins.py",
+    "backend/app/services/content_loader.py",
+    "backend/tests/integration/test_playground_contextual.py",
+    "backend/app/services/job_worker.py",
+    "backend/tests/test_background.py",
+    "backend/tests/test_job_leases.py",
+    "backend/tests/unit/test_shared_controls.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -174,7 +180,9 @@
     "STATIC_DEPENDENCY_REPAIR_AUTHORED: restored cross-spawn 7.1.2, dompurify 3.5.0, glob 14.0.7, minimatch 11.0.9, rimraf 6.1.4, tar 8.0.4 and ws 8.23.1 with corresponding lockfile metadata.",
     "STATIC_DEPENDENCY_GUARD_AUTHORED: manifest/lockfile alignment validator and negative regressions added; not executed.",
     "NPM_INSTALL_AUDIT: NOT_RUN by Owner instruction.",
-    "STATIC_COMPATIBILITY_FIX_AUTHORED: package.json and lock root declare Node >=22, matching tar 8.0.4 and CI; regression test NOT RUN."
+    "STATIC_COMPATIBILITY_FIX_AUTHORED: package.json and lock root declare Node >=22, matching tar 8.0.4 and CI; regression test NOT RUN.",
+    "STATIC_RUFF_FIX_AUTHORED: removed unused noqa, redundant explicit None, naive test datetime, lambda and explicit UTF-8 argument; not linted or executed.",
+    "STATIC_TYPE_CONTRACT_AUTHORED: lesson order rejects bool/non-int with TypeError and malformed decimal strings with ValueError; regression tests authored, NOT RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,

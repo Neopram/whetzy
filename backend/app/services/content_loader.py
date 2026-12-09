@@ -344,7 +344,7 @@ async def _upsert_lesson(db: AsyncSession, data: dict[str, Any]) -> bool:
     lesson.source = data["source"]
     raw_order = data.get("order", 1)
     if isinstance(raw_order, bool) or not isinstance(raw_order, (int, str)):
-        raise ValueError(f"lesson {data['id']}: order must be an integer")
+        raise TypeError(f"lesson {data['id']}: order must be an integer")
     if isinstance(raw_order, str) and not raw_order.isdecimal():
         raise ValueError(f"lesson {data['id']}: order must be an integer")
     lesson.order = int(raw_order)

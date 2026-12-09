@@ -494,7 +494,6 @@ async def test_failed_done_commit_is_marked_unknown_when_row_remains_running(mon
         commit_calls += 1
         if commit_calls == 1:
             raise RuntimeError("connection_lost_before_commit")
-        return None
 
     monkeypatch.setattr(job_worker, "claim_pending_jobs", claim_one)
     db = SimpleNamespace(

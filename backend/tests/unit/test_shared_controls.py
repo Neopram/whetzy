@@ -166,7 +166,7 @@ async def test_rate_limit_bucket_stores_hmac_not_raw_or_plain_ip_hash(
     async with store._session_factory() as session:
         row = (await session.scalars(select(SharedRateLimitBucket))).one()
 
-    material = f"{environment}:{window_seconds}:{key}".encode("utf-8")
+    material = f"{environment}:{window_seconds}:{key}".encode()
     expected = hmac.new(
         settings.SECRET_KEY.encode("utf-8"), material, hashlib.sha256
     ).hexdigest()

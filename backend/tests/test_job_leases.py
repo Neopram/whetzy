@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -86,7 +86,7 @@ async def test_expired_leases_become_unknown_failures_never_queued() -> None:
         commit=AsyncMock(),
         rollback=AsyncMock(),
     )
-    cutoff = datetime(2026, 11, 29, 15, 0, 0)
+    cutoff = datetime(2026, 11, 29, 15, 0, 0, tzinfo=UTC)
 
     recovered = await job_worker.recover_expired_job_leases(session, now=cutoff)
 

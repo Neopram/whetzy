@@ -39,6 +39,8 @@ El run exacto \`47601403587\` terminó \`failure\`:
 - Android: APK debug construido correctamente; esto no acredita una publicación en tiendas.
 - Este run no ofrece aceptación global ni una señal verde de release.
 
+**Additional static quality work authored:** `content_loader` now distinguishes unsupported Python types (`TypeError`) from malformed integer strings (`ValueError`), with parameterized regressions for both; Ruff cleanup removes unused noqa directives, an explicit `return None`, naive UTC fixture time, an unnecessary lambda, and redundant UTF-8 encoding arguments. None of these tests or checks has been run.
+
 **Remediation authored in this construction phase:** the `offline_eval` invalid-type exception class now matches its pre-existing test contract without coercion; the catalogue metric resolver allows annotations after the numeric value in the same table cell and adds a suffix-preservation regression. Both remain TEST_WRITTEN / IMPLEMENTED but NOT RUN.
 
 Inventario aproximado del árbol remoto: 285 archivos backend \`test_*.py\`, 8 suites bajo \`tests/\` raíz, 298 ficheros unitarios frontend y 65 specs Playwright. El número de ficheros no demuestra cobertura ni aceptación.
