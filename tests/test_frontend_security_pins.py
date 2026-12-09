@@ -38,6 +38,13 @@ class FrontendSecurityPinTests(unittest.TestCase):
         with self.assertRaisesRegex(SecurityPinError, "version mismatch"):
             validate_security_pins(package, lock)
 
+    def test_node_engine_declares_the_minimum_required_by_the_pinned_toolchain(self):
+        package, lock = _load()
+        package = copy.deepcopy(package)
+        package["engines"]["node"] = ">=20.19.0"
+        with self.assertRaisesRegex(SecurityPinError, "Node.js engine must be >=22.0.0"):
+            validate_security_pins(package, lock)
+
     def test_lockfile_transitive_graph_must_follow_patched_glob_and_minimatch(self):
         package, lock = _load()
         lock = copy.deepcopy(lock)

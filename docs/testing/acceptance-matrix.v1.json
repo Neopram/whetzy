@@ -413,7 +413,7 @@
       "name": "Supply chain, secrets and licensing",
       "wave": "W1/W8",
       "risk": "CRITICAL",
-      "state": "SECURITY_OVERRIDES_AND_STATIC_GUARD_AUTHORED_NOT_AUDITED",
+      "state": "SECURITY_OVERRIDES_AND_NODE_ENGINE_GUARD_AUTHORED_NOT_AUDITED",
       "existing_paths": [
         "frontend/package.json",
         "frontend/package-lock.json",
@@ -426,7 +426,8 @@
         "Pinned Actions and dependency provenance",
         "No disallowed third-party build origins",
         "Exact npm override pins and matching lockfile integrity metadata are guarded before npm audit.",
-        "cross-spawn, DOMPurify, glob, minimatch, rimraf, tar and ws stay at the approved patched versions."
+        "cross-spawn, DOMPurify, glob, minimatch, rimraf, tar and ws stay at the approved patched versions.",
+        "The declared Node.js minimum matches the actual pinned CLI, test runner and tar dependency engine requirement."
       ],
       "final_execution_gate": "FINAL"
     },

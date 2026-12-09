@@ -25,6 +25,8 @@ docker compose up --build
 The API boots, ingests `content/` and seeds gamification automatically.
 
 ## Run locally (without Docker)
+
+**Frontend toolchain:** Node.js 22 or newer is required by the pinned Capacitor/Vitest tooling and the security-maintained dependency set.
 Backend (Python 3.12):
 ```bash
 cd backend

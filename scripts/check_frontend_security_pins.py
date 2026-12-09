@@ -29,6 +29,9 @@ class SecurityPinError(ValueError):
 def validate_security_pins(package: Any, lock: Any) -> dict[str, int]:
     if not isinstance(package, dict) or not isinstance(lock, dict):
         raise SecurityPinError("package and lock roots must be JSON objects")
+    engines = package.get("engines", {})
+    if not isinstance(engines, dict) or engines.get("node") != ">=22.0.0":
+        raise SecurityPinError("frontend Node.js engine must be >=22.0.0 for the pinned toolchain/tar release")
     overrides = package.get("overrides")
     if not isinstance(overrides, dict):
         raise SecurityPinError("package.json overrides must be an object")
@@ -59,6 +62,8 @@ def validate_security_pins(package: Any, lock: Any) -> dict[str, int]:
         if not str(entry.get("integrity", "")).startswith("sha512-"):
             raise SecurityPinError(f"{key} must have SHA-512 tarball integrity metadata")
 
+    if packages["node_modules/tar"].get("engines", {}).get("node") != ">=22":
+        raise SecurityPinError("pinned tar release requires Node.js >=22")
     glob = packages["node_modules/glob"]
     if glob.get("dependencies", {}).get("path-scurry") != "^3.0.0":
         raise SecurityPinError("glob must use path-scurry ^3.0.0")
