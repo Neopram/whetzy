@@ -18,7 +18,12 @@ def _catalog():
 
 
 def _valid_bundle(catalog):
-    ci_runs = [{"run_id": 70001, "commit_sha": FINAL_SHA, "workflow": "CI", "conclusion": "success"}]
+    ci_runs = [{
+        "run_id": 70001,
+        "commit_sha": FINAL_SHA,
+        "workflow": "CI",
+        "conclusion": "success",
+    }]
     reviews = []
     decisions = []
     records = []
