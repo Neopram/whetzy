@@ -835,7 +835,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/e2e/keyboard-journeys.spec.ts",
       "fixture_id": "FX-A11Y",
-      "acceptance": "A keyboard-only registration journey advances focus through all form fields, language controls and consent; submits with Enter; and reaches onboarding without pointer input.",
+      "acceptance": "A keyboard-only registration journey starts from the document with Tab, follows the expected order through tabs, form fields, language controls, age consent and submit; each stop exposes :focus-visible; Enter submits and reaches onboarding.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
