@@ -161,7 +161,7 @@ La aceptación solo es válida si todos los resultados pertenecen al mismo SHA f
 
 ## 11. Catálogo de casos y fixtures — 2026-12-09
 
-El catálogo `docs/testing/test-cases.v1.json` transforma las 24 familias QA en 96 contratos de caso con ID estable, tipo de prueba, prioridad, ruta destino, fixture sintético, aceptación y gate final. `docs/testing/fixture-catalog.v1.json` registra 26 contratos de datos de prueba; todos excluyen PII real, secretos live y proveedores live. `test-case.schema.json` y `test-evidence.schema.json` fijan los contratos de catálogo y de evidencia exact-SHA.
+El catálogo `docs/testing/test-cases.v1.json` transforma las 24 familias QA en 97 contratos de caso con ID estable, tipo de prueba, prioridad, ruta destino, fixture sintético, aceptación y gate final. `docs/testing/fixture-catalog.v1.json` registra 26 contratos de datos de prueba; todos excluyen PII real, secretos live y proveedores live. `test-case.schema.json` y `test-evidence.schema.json` fijan los contratos de catálogo y de evidencia exact-SHA.
 
 El script `scripts/check_test_case_catalog.py` valida consistencia estática: IDs únicos, cobertura de las 24 familias, fixtures aplicables, rutas seguras, bloqueos del Owner y ausencia de evidencia de ejecución inventada. Su salida `NO_TESTS_EXECUTED` significa que solo se leyó metadata JSON. `tests/test_test_case_catalog.py` añade regresiones positivas y negativas para el validador; está escrito y permanece sin ejecutar.
 
@@ -173,3 +173,6 @@ La familia QA-11 incorpora `backend/tests/unit/test_offline_eval_properties.py`:
 ## 12. Dossier final exact-SHA
 
 `tests/test_final_evidence_bundle.py` y `scripts/check_final_evidence_bundle.py` fijan el contrato de aceptación: los 97 casos del catálogo deben presentar PASS sobre un único SHA congelado; los tests automatizados enlazan un run CI exitoso; las revisiones independientes y decisiones Owner deben referirse al mismo SHA y cubrir sus casos; no se admiten SKIP, FLAKY, FAIL, NOT_RUN ni bloqueos abiertos. El verificador devuelve únicamente `ACCEPTANCE_EVIDENCE_COMPLETE_NO_DEPLOY`: nunca fusiona, despliega ni activa proveedores. El ejemplo positivo usado por las regresiones es totalmente sintético y no constituye evidencia real.
+
+
+El esquema `docs/testing/final-evidence-bundle.schema.json` define la estructura del dossier congelado: run CI exact-SHA, evidencia por caso, revisiones independientes, decisiones reservadas y aprobación Owner. El validador del dossier verifica también que cada revisión cubra únicamente casos de revisión independiente y que cada decisión Owner se refiera a casos existentes. El resultado representa completitud de evidencia, no permiso de despliegue.
