@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-09",
-  "total_cases": 96,
+  "total_cases": 97,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1357,6 +1357,20 @@
       "final_execution_gate": "FINAL_OWNER_APPROVAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": "Owner release approval"
+    },
+    {
+      "case_id": "QA-24-005",
+      "family_id": "QA-24",
+      "title": "Final evidence dossier enforces exact-SHA automated and human acceptance",
+      "kind": "release",
+      "priority": "CRITICAL",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "tests/test_final_evidence_bundle.py",
+      "fixture_id": "FX-RELEASE",
+      "acceptance": "The dossier validator requires every catalogue case to PASS on one frozen SHA, validates CI run linkage, blocks SKIP/FLAKY/FAIL, requires independent review and Owner decisions, rejects open blockers, and never merges or deploys.",
+      "final_execution_gate": "FINAL_OWNER_APPROVAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
     }
   ]
 }
