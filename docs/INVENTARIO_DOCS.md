@@ -438,3 +438,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `tests/test_test_case_catalog.py` | test | regresiones positivas/negativas del contrato de catálogo y fixtures | no ejecutar hasta pasar a validation_mode=final | 2026-12-09 |
 
 | `backend/tests/unit/test_offline_eval_properties.py` | test | propiedades deterministas de AUC/ECE/Brier y límites de calibración con fixtures sintéticos | ampliar solo con contratos académicos explícitos; validar en la fase final | 2026-12-09 |
+| `scripts/check_final_evidence_bundle.py` | guardia de release | valida cobertura, SHA, CI, revisiones independientes, Owner decisions y ausencia de bloqueos en dossier final | ejecutar solo en modo final y con evidencia remota autenticada; no realiza merge/deploy | 2026-12-09 |
+| `tests/test_final_evidence_bundle.py` | test | regresiones positivas y adversarias para la aceptación del dossier exact-SHA | ejecutar únicamente en la fase final | 2026-12-09 |
