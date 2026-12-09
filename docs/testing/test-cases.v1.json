@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-09",
-  "total_cases": 95,
+  "total_cases": 96,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -626,6 +626,20 @@
       "target_path": "backend/tests/integration/test_ml_rollback.py",
       "fixture_id": "FX-ADAPTIVE",
       "acceptance": "A rejected model candidate cannot overwrite the previous serving model.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-11-005",
+      "family_id": "QA-11",
+      "title": "Offline evaluation metrics preserve deterministic generated-data invariants",
+      "kind": "property",
+      "priority": "HIGH",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_offline_eval_properties.py",
+      "fixture_id": "FX-ADAPTIVE",
+      "acceptance": "Generated synthetic samples preserve AUC permutation invariance, AUC complement symmetry, reliability-table coverage, bounded ECE/Brier, exact probability extremes and empty-sample semantics.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
