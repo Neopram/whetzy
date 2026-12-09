@@ -40,7 +40,7 @@ def test_auc_complement_is_symmetric_when_observed_classes_are_inverted(seed: in
 
 
 @pytest.mark.parametrize("seed", range(10))
-@pytest.mark.parametrize("bins", [1, 2, 7, 10,  20])
+@pytest.mark.parametrize("bins", [1, 2, 7, 10, 20])
 def test_reliability_table_partitions_all_rows_and_stays_in_probability_bounds(
     seed: int,
     bins: int,
