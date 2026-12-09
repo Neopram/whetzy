@@ -185,3 +185,6 @@ La prueba `backend/tests/unit/test_calibration_holdout.py` cubre que la divisió
 
 
 La inspección de `backend/tests/integration/test_tutor.py` confirmó que QA-13-002 ya tiene una regresión adversarial que inserta instrucciones maliciosas en un fragmento recuperado y exige que el system prompt lo clasifique como datos no confiables. La misma suite cubre el filtrado de un turno `system` en el historial y la honestidad de `grounded=false` cuando no existe índice o la fuente está en blanco. Los casos QA-13-002 y QA-13-003 apuntan ahora a esa implementación existente; siguen `NOT_RUN`.
+
+
+La cobertura del proveedor LLM ya incluye `backend/tests/unit/test_llm_guard.py`, `backend/tests/unit/test_llm_telemetry.py` y `backend/tests/integration/test_tutor_quota.py`: los dobles sintéticos cubren timeout/transporte/429/5xx, fallback, 4xx que no deben ocultarse, límite de llamadas, coste/uso y registros sin prompts ni datos personales. QA-13-004 queda enlazado a esa cobertura existente; no se crea una segunda suite para la misma política. Todo permanece `NOT_RUN`.
