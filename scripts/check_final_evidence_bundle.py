@@ -113,8 +113,13 @@ def validate_bundle(catalog: Any, bundle: Any) -> dict[str, int | str]:
         _required_text(review.get("reviewer_role"), f"review {review_id}.reviewer_role")
         _required_text(review.get("reference"), f"review {review_id}.reference")
         scope = review.get("case_ids")
-        if not isinstance(scope, list) or not scope:
-            raise FinalEvidenceError(f"review {review_id} must declare case_ids")
+        if not isinstance(scope, list) or not scope or not all(
+            isinstance(item, str)
+            and item in expected
+            and expected[item].get("state") == "INDEPENDENT_REVIEW_REQUIRED"
+            for item in scope
+        ):
+            raise FinalEvidenceError(f"review {review_id} must declare valid independent-review case_ids")
         review_by_id[review_id] = review
 
     decisions = bundle.get("owner_decisions", [])
@@ -145,6 +150,8 @@ def validate_bundle(catalog: Any, bundle: Any) -> dict[str, int | str]:
     for case_id, record in records.items():
         case = expected[case_id]
         status = record.get("status")
+        if not isinstance(status, str):
+            raise FinalEvidenceError(f"{case_id} status must be a string")
         if status not in PASS_STATUSES:
             if status in NON_PASS_STATUSES:
                 raise FinalEvidenceError(f"{case_id} has non-accepted status {status}")
