@@ -65,7 +65,9 @@ def test_user_holdout_is_deterministic_for_identical_keys() -> None:
     second_train, second_validation = _split_by_user(sequences)
 
     assert [item.user_key for item in first_train] == [item.user_key for item in second_train]
-    assert [item.user_key for item in first_validation] == [item.user_key for item in second_validation]
+    first_validation_users = [item.user_key for item in first_validation]
+    second_validation_users = [item.user_key for item in second_validation]
+    assert first_validation_users == second_validation_users
 
 
 def test_insufficient_sample_does_not_fit_or_promote_parameters() -> None:
@@ -90,7 +92,11 @@ def test_invalid_sequences_are_excluded_from_calibration_sample() -> None:
     empty_key = Sequence(user_key="", observations=valid.observations)
     wrong_observation = Sequence(
         user_key="wrong-observation",
-        observations=(Observation(True, 0.2, 0.1), "not-an-observation", Observation(False, 0.2, 0.1)),  # type: ignore[arg-type]
+        observations=(
+            Observation(True, 0.2, 0.1),
+            "not-an-observation",
+            Observation(False, 0.2, 0.1),
+        ),  # type: ignore[arg-type]
     )
 
     result = fit_parameters(
