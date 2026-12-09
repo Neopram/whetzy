@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whetzy.com/schemas/final-evidence-bundle.v1.schema.json",
+  "title": "Whetzy frozen final acceptance evidence bundle",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repository",
+    "validation_mode",
+    "frozen",
+    "final_sha",
+    "ci_runs",
+    "cases",
+    "independent_reviews",
+    "owner_decisions",
+    "open_blockers",
+    "owner_approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "repository": {
+      "const": "Neopram/whetzy"
+    },
+    "validation_mode": {
+      "const": "final"
+    },
+    "frozen": {
+      "const": true
+    },
+    "final_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "ci_runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "commit_sha",
+          "workflow",
+          "conclusion"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "workflow": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conclusion": {
+            "const": "success"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 97,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "status",
+          "commit_sha",
+          "verification_type",
+          "execution_status"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^QA-[0-9]{2}-[0-9]{3}$"
+          },
+          "status": {
+            "const": "PASS"
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "verification_type": {
+            "type": "string",
+            "enum": [
+              "automated",
+              "independent_review",
+              "operational"
+            ]
+          },
+          "execution_status": {
+            "type": "string",
+            "enum": [
+              "EXECUTED",
+              "REVIEWED"
+            ]
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workflow_run_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "review_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifacts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "verification_type": {
+                  "const": "automated"
+                }
+              },
+              "required": [
+                "verification_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "command",
+                "workflow_run_id"
+              ],
+              "properties": {
+                "execution_status": {
+                  "const": "EXECUTED"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "verification_type": {
+                  "const": "independent_review"
+                }
+              },
+              "required": [
+                "verification_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "review_id"
+              ],
+              "properties": {
+                "execution_status": {
+                  "const": "REVIEWED"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "verification_type": {
+                  "const": "operational"
+                }
+              },
+              "required": [
+                "verification_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "command",
+                "artifacts"
+              ],
+              "properties": {
+                "execution_status": {
+                  "const": "EXECUTED"
+                }
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "independent_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "review_id",
+          "commit_sha",
+          "reviewer_role",
+          "independent",
+          "decision",
+          "case_ids",
+          "reference"
+        ],
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "reviewer_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "independent": {
+            "const": true
+          },
+          "decision": {
+            "const": "APPROVED"
+          },
+          "case_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^QA-[0-9]{2}-[0-9]{3}$"
+            }
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "owner_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "commit_sha",
+          "approved",
+          "approver_role",
+          "case_ids",
+          "reference"
+        ],
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "approved": {
+            "const": true
+          },
+          "approver_role": {
+            "const": "Owner"
+          },
+          "case_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^QA-[0-9]{2}-[0-9]{3}$"
+            }
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_blockers": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "owner_approval": {
+      "type": "object",
+      "required": [
+        "commit_sha",
+        "approved",
+        "approver_role",
+        "reference"
+      ],
+      "properties": {
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "approved": {
+          "const": true
+        },
+        "approver_role": {
+          "const": "Owner"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
