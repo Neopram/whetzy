@@ -94,6 +94,13 @@ class FinalEvidenceBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(FinalEvidenceError, "belongs to another SHA"):
             validate_bundle(catalog, bundle)
 
+    def test_successful_non_ci_workflow_cannot_satisfy_release(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["ci_runs"][0]["workflow"] = "Cloudflare Pages"
+        with self.assertRaisesRegex(FinalEvidenceError, "not the required CI workflow"):
+            validate_bundle(catalog, bundle)
+
     def test_missing_case_evidence_is_rejected(self):
         catalog = _catalog()
         bundle = _valid_bundle(catalog)
