@@ -1154,10 +1154,10 @@
       "title": "Health/readiness distinguish live service health from dependency readiness",
       "kind": "contract",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/integration/test_health_readiness.py",
       "fixture_id": "FX-OPS",
-      "acceptance": "A failed dependency cannot be reported as ready; probes expose no secrets.",
+      "acceptance": "A healthy disposable database makes /health/ready return ready; when the database dependency fails, /health/live remains ok while /health/ready returns 503 with a non-sensitive error body; legacy /health remains a liveness-only response.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
