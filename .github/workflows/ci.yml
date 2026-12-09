@@ -70,6 +70,7 @@ jobs:
           python scripts/agent_os.py validate
           python scripts/check_frontend_security_pins.py
           python scripts/check_acceptance_matrix.py
+          python scripts/check_test_case_catalog.py
           python scripts/agent_os.py test
           python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/example.json
           python scripts/agent_os_orchestrator.py --mission docs/AGENT_OS/missions/quality-assurance-final.json
@@ -100,6 +101,7 @@ jobs:
             tests/test_agent_os_connectors.py \
             tests/test_acceptance_matrix.py \
             tests/test_frontend_security_pins.py \
+            tests/test_test_case_catalog.py \
             -q
 
       - name: WAOS mass prompt-script campaign validation and compilation
