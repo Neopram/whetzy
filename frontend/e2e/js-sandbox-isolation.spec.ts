@@ -209,7 +209,7 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
         "let parentNavigation = 'blocked'; try { parent.location = 'https://whetzy.invalid/'; parentNavigation = 'open'; } catch {}",
         "let topNavigation = 'blocked'; try { top.location = 'https://whetzy.invalid/'; topNavigation = 'open'; } catch {}",
         "console.log('parent-navigation=' + parentNavigation);",
-        "console.log('top-navigation=' + topNavigation);"
+        "console.log('top-navigation=' + topNavigation);",
         `const probeKey = ${JSON.stringify(key)};`,
         `const marker = ${JSON.stringify(secret)};`,
         "let cookieResult = 'cookie-api-unavailable';",
