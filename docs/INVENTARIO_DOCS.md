@@ -436,3 +436,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/testing/test-evidence.schema.json` | contrato | esquema JSON para evidencias NOT_RUN/PASS/FAIL vinculadas a SHA y run | nunca aceptar PASS sin comando, SHA y workflow_run_id verificables | 2026-12-09 |
 | `scripts/check_test_case_catalog.py` | guardia | validador estático de IDs, familias, fixtures sintéticos, bloqueos y ejecución diferida | ejecutar en la fase final; durante construcción solo autoría | 2026-12-09 |
 | `tests/test_test_case_catalog.py` | test | regresiones positivas/negativas del contrato de catálogo y fixtures | no ejecutar hasta pasar a validation_mode=final | 2026-12-09 |
+
+| `backend/tests/unit/test_offline_eval_properties.py` | test | propiedades deterministas de AUC/ECE/Brier y límites de calibración con fixtures sintéticos | ampliar solo con contratos académicos explícitos; validar en la fase final | 2026-12-09 |
