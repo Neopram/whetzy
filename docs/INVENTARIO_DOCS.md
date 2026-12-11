@@ -452,7 +452,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/test/component-state-contracts.test.tsx` | test | contratos de accesibilidad para estados de carga/vacío/error/éxito, acción vacía, reintento ES/EN y etiqueta visible del estado | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` |
 | `backend/tests/unit/test_quiz_engine_transition.py` | test | replay versionado BKT/Elo/FSRS, tipos de snapshot, timestamps opcionales y captura timezone-aware obligatoria | escrito/ampliado; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
 | `frontend/src/test/store-idempotency.test.ts` | test | idempotencia de setActiveTrack: repetir target activo no duplica PATCH; cambio de target produce uno | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` | 2026-12-11 |
-| `frontend/e2e/admin.spec.ts` | E2E | deep-link /admin para alumno: deniega antes de cualquier petición /api/v1/admin/*; `NOT_RUN` | 2026-12-11 |
+| `frontend/e2e/admin.spec.ts` | E2E | deep-link /admin: visitante anónimo entra en autenticación; alumno autenticado recibe denegación; ambos sin peticiones /api/v1/admin/*; `NOT_RUN` | 2026-12-11 |
 | `frontend/src/test/route-authorization.test.tsx` | test | seis regresiones: Owner, alumno, creador, revocación en vivo y permiso Instructor; `NOT_RUN` | 2026-12-11 |
 | `frontend/src/pages/AdminRoute.tsx` | guardia de ruta | /admin exige sesión hidratada e isOwner antes de montar CommandCenter; backend mantiene owner + 2FA | 2026-12-11 |
 
