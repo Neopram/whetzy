@@ -447,3 +447,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/test/component-state-contracts.test.tsx` | test | contratos de accesibilidad para estados de carga/vacío/error/éxito, acción vacía, reintento ES/EN y etiqueta visible del estado | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` |
 | `backend/tests/unit/test_quiz_engine_transition.py` | test | replay versionado BKT/Elo/FSRS, tipos de snapshot, timestamps opcionales y captura timezone-aware obligatoria | escrito/ampliado; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
 | `frontend/src/test/store-idempotency.test.ts` | test | idempotencia de setActiveTrack: repetir target activo no duplica PATCH; cambio de target produce uno | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` | 2026-12-11 |
+
+| `backend/tests/test_project_endpoints.py` | test | flujo de proyectos y autorización por propietario de ProjectSubmission (lectura de progreso y envío de pasos) | escrito; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
