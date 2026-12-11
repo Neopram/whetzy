@@ -483,7 +483,13 @@ function App() {
     // Admin deep links must pass the same server-hydrated session check as the app.
     // The AdminRoute then applies the client owner boundary; backend endpoints
     // independently continue to enforce owner + 2FA.
-    return <Screen><AdminRoute /></Screen>;
+    return (
+      <Screen>
+        <Suspense fallback={<BootSplash />}>
+          <AdminRoute />
+        </Suspense>
+      </Screen>
+    );
   }
 
   if (showOnboarding) {
