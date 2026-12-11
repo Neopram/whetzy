@@ -78,7 +78,7 @@ const EvidenceScreen = lazy(() =>
 const ReadinessScreen = lazy(() =>
   import('./pages/ReadinessScreen').then((m) => ({ default: m.ReadinessScreen }))
 );
-const AdminScreen = lazy(() => import('./pages/AdminScreen').then((m) => ({ default: m.AdminScreen })));
+const AdminRoute = lazy(() => import('./pages/AdminRoute').then((m) => ({ default: m.AdminRoute })));
 const InstructorScreen = lazy(() => import('./pages/InstructorScreen'));
 const MarketplaceScreen = lazy(() => import('./pages/MarketplaceScreen').then((m) => ({ default: m.MarketplaceScreen })));
 const WalletScreen = lazy(() => import('./pages/WalletScreen'));
@@ -149,16 +149,6 @@ function StandalonePage({ path }: { path: string }) {
   if (path === '/refund') return <Screen><LegalScreen doc="refund" /></Screen>;
   if (path === '/evidence') return <Screen><EvidenceScreen /></Screen>;
   if (path === '/landing') return <Screen><LandingPage /></Screen>;
-
-  if (path === '/admin') {
-    return (
-      <Screen>
-        <Suspense fallback={<BootSplash />}>
-          <AdminScreen />
-        </Suspense>
-      </Screen>
-    );
-  }
 
   return <Screen><LandingPage /></Screen>;
 }
@@ -499,6 +489,13 @@ function App() {
     return <BootSplash />;
   }
 
+  if (path === '/admin') {
+    // Admin deep links must pass the same server-hydrated session check as the app.
+    // The AdminRoute then applies the client owner boundary; backend endpoints
+    // independently continue to enforce owner + 2FA.
+    return <Screen><AdminRoute /></Screen>;
+  }
+
   if (showOnboarding) {
     return (
       <>
@@ -556,7 +553,7 @@ function App() {
         ) : (
           <TracksScreen />
         );
-      case 'admin': return <AdminScreen />;
+      case 'admin': return <AdminRoute />;
       case 'instructor': return <InstructorScreen />;
       case 'marketplace': return <MarketplaceScreen />;
       case 'wallet': return <WalletScreen />;
