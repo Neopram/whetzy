@@ -762,10 +762,10 @@
       "title": "Loading, empty, error and success component states render accessibly",
       "kind": "component",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/src/test/component-state-contracts.test.tsx",
       "fixture_id": "FX-FRONTEND",
-      "acceptance": "Each state has stable role/name/announcement and no false success.",
+      "acceptance": "LoadingState exposes a polite atomic status region containing the supplied message; EmptyState exposes a level-three heading and operable action while hiding decorative emoji; ErrorState exposes role=alert and a localized retry action; StatusChip keeps a visible text label and explicit data-status. No component turns an empty or failed state into success.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
