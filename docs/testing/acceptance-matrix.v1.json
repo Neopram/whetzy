@@ -414,18 +414,20 @@
       "name": "Mobile native and PWA",
       "wave": "W3/W9",
       "risk": "HIGH",
-      "state": "Android debug build only; store/device acceptance missing",
+      "state": "PWA offline queue and mobile viewport emulation authored; Android/iOS native device lifecycle and store/device acceptance remain open.",
       "existing_paths": [
         "frontend/android/",
         "frontend/ios/",
-        "frontend/e2e/offline.spec.ts"
+        "frontend/e2e/offline.spec.ts",
+        "frontend/e2e/mobile-viewport-accessibility.spec.ts"
       ],
       "planned_cases": [
         "Android release-build/device smoke",
         "iOS simulator/device build",
         "Offline queue/cache semantics",
         "Keyboard, viewport and safe-area behavior",
-        "Push permission lifecycle"
+        "Push permission lifecycle",
+        "QA-18-004: touch-enabled 320/390 portrait and 844 landscape auth/home viewport, no horizontal overflow, 16px inputs and 44px primary action; NOT_RUN"
       ],
       "final_execution_gate": "FINAL_DEVICE_MATRIX"
     },
