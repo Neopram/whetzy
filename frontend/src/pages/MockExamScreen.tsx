@@ -83,6 +83,8 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   const submittingRef = useRef(false);
   const progressVersionRef = useRef(0);
   const progressQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
 
   const persistProgress = useCallback((
     attemptId: string,
@@ -114,7 +116,8 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
           if (!alive) return;
           setMode(candidate === 'certifying' ? 'certifying' : 'mock');
           setExam(restored);
-          setAnswers(restored.saved_answers ?? {});
+          answersRef.current = restored.saved_answers ?? {};
+          setAnswers(answersRef.current);
           setIndex(restored.current_index ?? 0);
           progressVersionRef.current = restored.progress_version ?? 0;
           progressQueueRef.current = Promise.resolve();
@@ -145,7 +148,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
     setPhase('grading');
     try {
       await progressQueueRef.current.catch(() => undefined);
-      const res = await exams.submitMock(exam.attempt_id, answers);
+      const res = await exams.submitMock(exam.attempt_id, answersRef.current);
       setReport(res.report);
       setExpired(res.expired);
       setCertificate(res.certificate ?? null);
@@ -184,6 +187,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
       try {
         const res = next === 'certifying' ? await exams.startCertifying(trackId) : await exams.startMock(trackId);
         setExam(res);
+        answersRef.current = {};
         setAnswers({});
         setIndex(0);
         progressVersionRef.current = 0;
@@ -204,19 +208,20 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
 
   const choose = useCallback(
     (questionId: string, option: number) => {
-      const nextAnswers = { ...answers, [questionId]: option };
+      const nextAnswers = { ...answersRef.current, [questionId]: option };
+      answersRef.current = nextAnswers;
       setAnswers(nextAnswers);
       setError(null);
       if (exam) persistProgress(exam.attempt_id, nextAnswers, index);
     },
-    [answers, exam, index, persistProgress],
+    [exam, index, persistProgress],
   );
 
   const goTo = useCallback((nextIndex: number) => {
     const bounded = Math.min(Math.max(0, nextIndex), Math.max(0, questions.length - 1));
     setIndex(bounded);
-    if (exam) persistProgress(exam.attempt_id, answers, bounded);
-  }, [questions.length, exam, answers, persistProgress]);
+    if (exam) persistProgress(exam.attempt_id, answersRef.current, bounded);
+  }, [questions.length, exam, persistProgress]);
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
   const reduce = useStillMotion();
