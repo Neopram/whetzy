@@ -1378,10 +1378,10 @@
       "title": "Timed exam reconnect resumes the same attempt, deadline and saved answers",
       "kind": "integration_e2e",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_exam_resume.py; frontend/e2e/timed-exam-recovery.spec.ts",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/alembic/versions/20261211_exam_progress.py; backend/app/models/exam.py; backend/app/schemas/exam.py; backend/app/api/v1/endpoints/exams.py; backend/tests/integration/test_exam_resume.py; frontend/src/services/api.ts; frontend/src/hooks/useTimedExam.ts; frontend/src/pages/MockExamScreen.tsx; frontend/src/pages/TrackExamScreen.tsx; frontend/src/test/hooks.useTimedExam.test.tsx; frontend/src/test/api.wrappers.test.ts; frontend/e2e/timed-exam-recovery.spec.ts",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "After starting a timed mock or track exam, a reload/network interruption and re-authentication by the same learner must recover the same in-progress attempt id, immutable delivered question snapshot, original server expires_at/deadline, current question index and all previously selected answers. Recovery must not create a second attempt, extend/reset the timer, expose another user's attempt, accept answers after expiry as on-time, or duplicate scoring/certificate/learning-reward/audit side effects on retry. API contract must explicitly distinguish in-progress resume from final report retrieval. The current GET /mock/{attempt_id} returns 409 while in progress, no corresponding track-attempt resume route exists, and selected answers/index remain in component state; this case is TO_AUTHOR until recovery is implemented.",
+      "acceptance": "After starting a timed mock, certifying mock, track final or test-out, the authenticated owner can resume the newest matching in-progress attempt and recover the same attempt_id, immutable question snapshot, original server expires_at, current question index and saved selected answers after reload. PUT progress persists a full answer map/index with optimistic expected_version; stale writes return 409, other owners receive 404, undelivered question IDs/out-of-range index receive 422, and expired/finished attempts cannot be mutated. Client screens restore the same attempt and serialize saves; final submit remains one-time (409 on duplicate) and existing expired-submit/report/certificate contracts remain in place. Backend integration, hook/API wrapper and browser reload E2E contracts are authored and NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
