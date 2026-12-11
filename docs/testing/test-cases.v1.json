@@ -1001,9 +1001,9 @@
       "kind": "mobile",
       "priority": "HIGH",
       "state": "TO_AUTHOR",
-      "target_path": "frontend/android/",
+      "target_path": "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java; frontend/android/",
       "fixture_id": "FX-MOBILE",
-      "acceptance": "Install, resume, back navigation, push permission and safe-area behavior are evidenced.",
+      "acceptance": "Android instrumentation now verifies MainActivity launches and that the custom whetzy:// plus HTTPS whetzy.com/www.whetzy.com app links resolve to MainActivity. Remaining native acceptance still requires back-stack/resume behavior, notification permission decision states, safe-area/keyboard behavior and real-device evidence; this case remains TO_AUTHOR until those contracts exist.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
