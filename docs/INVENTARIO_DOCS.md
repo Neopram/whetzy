@@ -449,3 +449,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/test/store-idempotency.test.ts` | test | idempotencia de setActiveTrack: repetir target activo no duplica PATCH; cambio de target produce uno | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` | 2026-12-11 |
 
 | `backend/tests/test_project_endpoints.py` | test | flujo de proyectos y autorización por propietario de ProjectSubmission (lectura de progreso y envío de pasos) | escrito; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
+
+| `backend/tests/unit/test_paddle_billing.py` | test | firma, idempotencia, orden y atomicidad transaccional del webhook Paddle; fallo parcial revierte ledger/compra y permite reintento | escrito; `NOT_RUN`; solo aceptación final; proveedor simulado | 2026-12-11 |
