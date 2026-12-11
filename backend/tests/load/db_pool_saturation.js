@@ -60,10 +60,10 @@ export function setup() {
   return { baseUrl: BASE_URL };
 }
 
-function probe(data, path, tag) {
+function probe(data, path, tag, phase) {
   const response = http.get(`${data.baseUrl}${path}`, {
     timeout: TIMEOUT,
-    tags: { phase: __VU === 0 ? 'recovery' : 'pressure', endpoint: tag },
+    tags: { phase, endpoint: tag },
   });
   routeLatency.add(response.timings.duration, { endpoint: tag });
   routeFailures.add(response.status !== 200, { endpoint: tag });
@@ -72,16 +72,16 @@ function probe(data, path, tag) {
 
 export default function (data) {
   group('DB pool pressure — read only', () => {
-    probe(data, '/health/ready', 'health_ready');
-    probe(data, '/api/v1/content/tracks', 'content_tracks');
+    probe(data, '/health/ready', 'health_ready', 'pressure');
+    probe(data, '/api/v1/content/tracks', 'content_tracks', 'pressure');
   });
   sleep(0.05);
 }
 
 export function recovery(data) {
   group('post-pressure recovery — read only', () => {
-    probe(data, '/health/ready', 'health_ready_recovery');
-    probe(data, '/api/v1/content/tracks', 'content_tracks_recovery');
+    probe(data, '/health/ready', 'health_ready_recovery', 'recovery');
+    probe(data, '/api/v1/content/tracks', 'content_tracks_recovery', 'recovery');
   });
   sleep(1);
 }
