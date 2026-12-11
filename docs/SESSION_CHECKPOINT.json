@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundaries: browser E2E does not yet cover test-out or logout/login; backend integration covers test-out. Recovery guarantees server-acknowledged progress only; no local offline outbox exists, so an unacknowledged in-flight selection may be lost on hard reload. Concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed. QA-19 partial: inspected and superseded malformed legacy k6 baseline with guarded read-only API latency and DB pool pressure/recovery scripts; added local-only fake-provider tutor harness and privacy-safe SQL report. QA-19-001/002 now EXISTING_NOT_RUN; QA-19-003 remains TO_AUTHOR pending verified LLM price and Owner-approved per-operation budget; QA-19-004 existing LCP/DOM interactive test clarified (not INP/CLS/memory). FX-PERFORMANCE is EXISTING_SYNTHETIC_CANDIDATE. No k6, SQL, fake provider, tests, builds or workflows executed.",
+  "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundaries: browser E2E does not yet cover test-out or logout/login; backend integration covers test-out. Recovery guarantees server-acknowledged progress only; no local offline outbox exists, so an unacknowledged in-flight selection may be lost on hard reload. Concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed. QA-19 partial: inspected and superseded malformed legacy k6 baseline with guarded read-only API latency and DB pool pressure/recovery scripts; added local-only fake-provider tutor harness and privacy-safe SQL report. QA-19-001/002 now EXISTING_NOT_RUN; QA-19-003 remains TO_AUTHOR pending verified LLM price and Owner-approved per-operation budget; QA-19-004 existing LCP/DOM interactive test clarified (not INP/CLS/memory). FX-PERFORMANCE is EXISTING_SYNTHETIC_CANDIDATE; legacy backend/tests/load/baseline.js now re-exports guarded api_latency.js, and docs/capacity.md no longer recommends production/1,000-VU load tests. No k6, SQL, fake provider, tests, builds or workflows executed.",
   "next_action": "Continue QA-18 native coverage where a real harness exists: Android WebView/system-back integration remains open; iOS still needs a real XCTest/XCUITest target. Native push permission remains deferred until FCM is actually wired. QA-19-003 requires a verified price entry and Owner-approved per-operation cost/latency limits before threshold assertions; QA-19-004 needs INP/CLS/memory instrumentation and approved target-device budgets. Then QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, k6, SQL, fake provider, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
-  "anchor_sha": "2041ef51949c97d05d829dcb237693f1d2f764d2",
+  "anchor_sha": "cdfaed44e983a138c072b520d3ff7c75eee5dd49",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -140,7 +140,8 @@
     "Added AndroidX Test Core 1.6.1 and authored NativeLifecycleTest.java using ActivityScenario to exercise MainActivity CREATED→RESUMED and recreation. QA-18-002 remains TO_AUTHOR for real WebView system-back and device evidence; QA-18-003 remains TO_AUTHOR pending an actual iOS test target.",
     "Inspected legacy k6 baseline and rejected it as unsafe/incorrect (malformed quoting, stale routes, live tutor calls); authored guarded read-only API latency and DB pool pressure/recovery workloads.",
     "Authored loopback-only fake tutor provider, five-call local k6 harness and SQL telemetry report. Documented that llm_prices.json has no verified prices and per-operation budgets require Owner approval.",
-    "Reconciled QA-19-001/002 to EXISTING_NOT_RUN, retained QA-19-003 TO_AUTHOR pending price/budget decision, clarified QA-19-004 actual LCP/DOM interactive coverage, and promoted FX-PERFORMANCE to EXISTING_SYNTHETIC_CANDIDATE."
+    "Reconciled QA-19-001/002 to EXISTING_NOT_RUN, retained QA-19-003 TO_AUTHOR pending price/budget decision, clarified QA-19-004 actual LCP/DOM interactive coverage, and promoted FX-PERFORMANCE to EXISTING_SYNTHETIC_CANDIDATE.",
+    "Retired unsafe legacy k6 baseline by making baseline.js a compatibility re-export of guarded api_latency.js; replaced docs/capacity.md production URL/1,000-VU guidance and inventoried the change."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -151,7 +152,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11 after QA-16-005 implementation: 98 cases total (74 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11 after QA-16/QA-19 authoring: 98 cases total (76 EXISTING_NOT_RUN, 11 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (14 EXISTING_SYNTHETIC_CANDIDATE, 9 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -271,7 +272,9 @@
     "backend/tests/load/tutor_budget.js",
     "backend/tests/load/fake_openai_server.py",
     "backend/tests/load/tutor_budget_report.sql",
-    "backend/tests/load/README.md"
+    "backend/tests/load/README.md",
+    "backend/tests/load/baseline.js",
+    "docs/capacity.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -381,13 +384,14 @@
     "AUTHORING_ONLY 2026-12-11: QA-16-005 backend suite now includes test-out resume by module ID and rejects negative/boolean selected indexes. All tests remain NOT_RUN.",
     "LIMITATION_RECORDED: no offline outbox; unacknowledged in-flight progress is not guaranteed across hard reload. Browser E2E keeps the existing auth session; logout/login journey remains future coverage.",
     "AUTHORING_ONLY 2026-12-11: Android Activity lifecycle instrumentation authored; Android Gradle dependencies changed but no Gradle sync/build/test executed. Native FCM permissions explicitly deferred as the feature is not wired.",
-    "AUTHORING_ONLY 2026-12-11: QA-19 k6 and fake-provider harnesses authored but NOT_RUN. All scripts reject production targets; tutor load requires loopback fake provider and disposable credentials."
+    "AUTHORING_ONLY 2026-12-11: QA-19 k6 and fake-provider harnesses authored but NOT_RUN. All scripts reject production targets; tutor load requires loopback fake provider and disposable credentials.",
+    "SAFETY_RECONCILIATION 2026-12-11: legacy k6 baseline no longer targets production or invokes live tutor calls; capacity runbook replaced with explicit disposable-only guardrails."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 98 cases across 24 families: 74 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-005 is now EXISTING_NOT_RUN; QA-16-002/003/004 and QA-18-004 also have written journeys but remain NOT_RUN; native Android/iOS device acceptance remains open. validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 98 cases across 24 families: 76 EXISTING_NOT_RUN, 11 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 14 EXISTING_SYNTHETIC_CANDIDATE, 9 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-005 is EXISTING_NOT_RUN; QA-19-001/002 are EXISTING_NOT_RUN; QA-19-003 remains TO_AUTHOR pending verified price and Owner-approved budget. QA-18 native Android/iOS acceptance remains open. validation_mode=deferred.",
   "validation_mode": "deferred"
 }
