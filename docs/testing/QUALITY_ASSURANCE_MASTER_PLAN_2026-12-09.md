@@ -234,7 +234,7 @@ Se inspeccionó `frontend/src/stores/useAppStore.ts`: repetir `setActiveTrack(id
 
 La inspección estática de `tests/test_final_evidence_bundle.py` confirmó que los dos contratos catalogados como `TO_AUTHOR` ya tienen cobertura sintética implementada: SHA completo compartido entre registros y rechazo de evidencia de otro SHA; y rechazo de cobertura incompleta, estados `SKIP`/`FLAKY`, workflows distintos de CI, CI fallido, revisiones fuera de alcance, decisiones Owner inválidas y bloqueadores abiertos. No se creó una suite duplicada. Ambos casos pasan a `EXISTING_NOT_RUN`, con target `tests/test_final_evidence_bundle.py`; el fixture `FX-RELEASE` pasa a `EXISTING_SYNTHETIC_CANDIDATE` porque la factory de test genera SHA, CI run, review y decisiones completamente sintéticos. Ningún test ni validador fue ejecutado. La familia QA-24 permanece BLOCKED y no constituye autorización de release.
 
-Conteo tras las reconciliaciones de esta sesión: 97 casos totales; 63 `EXISTING_NOT_RUN`, 23 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 26 totales; 12 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
+Conteo tras las reconciliaciones de esta sesión: 97 casos totales; 64 `EXISTING_NOT_RUN`, 22 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 26 totales; 12 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
 
 
 La misma suite recibió tres regresiones adversarias adicionales: rechazar `true` como `run_id` (aunque Python lo trate como subtipo de `int`), rechazar IDs de workflow duplicados y rechazar registros de evidencia de caso duplicados. Se añadieron como tests escritos, todos `NOT_RUN`; no se ejecutó `unittest`, pytest ni el validador.
@@ -268,3 +268,6 @@ Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004 elevan las su
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
 
 La ruta catalogada `scripts/test_db_restore_roundtrip.sh` no existe en la rama; el script real es `scripts/db_restore_test.sh`. Su inspección estática confirma creación de una base efímera, restauración del dump, comparación de filas de `users`, `questions`, `tracks`, `modules`, `skills` y `study_sessions`, y rechazo de un dump truncado. Se corrigió el target y se estrechó el criterio para no afirmar checksums de filas ni invariantes de toda la aplicación que el script no calcula. QA-21-002 queda `EXISTING_NOT_RUN`; el script no se ejecutó y no se conectó a ninguna base.
+
+
+El target de QA-21-002 queda reconciliado a `scripts/db_restore_test.sh`; tras esta inspección, los conteos acumulados son 64 casos con suite existente no ejecutada y 22 pendientes de autoría. Los gates de Owner y revisión independiente no cambian.
