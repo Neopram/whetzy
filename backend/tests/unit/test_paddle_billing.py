@@ -375,10 +375,16 @@ def test_no_waiver_in_custom_data_records_nothing(user) -> None:
 
 
 @pytest.mark.asyncio
-async def test_webhook_rejects_a_bad_signature(client, user) -> None:
+async def test_webhook_rejects_a_bad_signature_without_recording_or_applying_it(
+    client, db_session, user
+) -> None:
     body = _event("subscription.created", _sub(user.id))
     r = await client.post(WEBHOOK, content=body, headers={"Paddle-Signature": _sign(body, secret="x")})
     assert r.status_code == 401
+    assert (await db_session.scalar(select(func.count()).select_from(PaddleEvent))) == 0
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
 
 
 @pytest.mark.asyncio
