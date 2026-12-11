@@ -516,6 +516,40 @@ async def test_a_late_submission_is_graded_but_marked_expired(
 
 
 @pytest.mark.asyncio
+
+@pytest.mark.asyncio
+async def test_expired_attempt_is_final_once_and_its_report_can_be_recovered_unchanged(
+    client: AsyncClient, auth_headers: dict[str, str], cert_seed: dict, db_session: AsyncSession
+) -> None:
+    start = await client.post(
+        f"{BASE}/mock/start", json={"track_id": cert_seed["track_id"]}, headers=auth_headers
+    )
+    assert start.status_code == 201
+    attempt_id = uuid.UUID(start.json()["attempt_id"])
+
+    attempt = await db_session.get(MockExamAttempt, attempt_id)
+    assert attempt is not None
+    attempt.expires_at = datetime.now(UTC) - timedelta(minutes=1)
+    await db_session.flush()
+
+    first = await client.post(
+        f"{BASE}/mock/{attempt_id}/submit", json={"answers": []}, headers=auth_headers
+    )
+    assert first.status_code == 200
+    assert first.json()["status"] == "expired"
+    assert first.json()["expired"] is True
+
+    duplicate = await client.post(
+        f"{BASE}/mock/{attempt_id}/submit", json={"answers": []}, headers=auth_headers
+    )
+    assert duplicate.status_code == 409, "an expired sitting must not be rescored"
+
+    recovered = await client.get(f"{BASE}/mock/{attempt_id}", headers=auth_headers)
+    assert recovered.status_code == 200
+    assert recovered.json()["status"] == "expired"
+    assert recovered.json()["expired"] is True
+    assert recovered.json()["report"] == first.json()["report"]
+
 async def test_an_attempt_cannot_be_submitted_twice(
     client: AsyncClient, auth_headers: dict[str, str], cert_seed: dict
 ) -> None:
