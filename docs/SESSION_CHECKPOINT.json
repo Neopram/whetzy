@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-05-002, QA-12-001 and QA-12-003 authored and documented, all NOT_RUN. QA-12-001: ten curated answer references across five registered sources/four answer modes; independent option-index, free-text and stdout checks; explanation/source/license checks; wrong-index and wrong-answer mutations. QA-12-003: eight ES/EN pairs across three tracks/seven curriculum skills/four answer modes; tests skill mapping, effective difficulty, semantic anchors and negation, all option/distractor pair positions, accepted answers and identical code/output snippets; mutations cover dropped English negation, swapped distractor, changed difficulty and answer drift. Both suites use independent reference JSON files, do not invoke production grading/loader functions, do not fetch network or execute question code. QA-12-003 accounts for Track30 difficulty default medium as implemented in content_loader. Updated QA-12 case catalog, FX-CONTENT contract, QA-12 matrix, master plan and document inventory. Counts: 97 cases = 68 EXISTING_NOT_RUN / 18 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixtures = 13/10/3/1. All tests remain NOT_RUN; validation_mode deferred.",
-  "next_action": "Continue with QA-14-003 frontend route authorization. Inspect router definitions, route guards, feature/role gates and direct-URL navigation paths; author a source-backed route inventory and tests that prove protected pages redirect/deny on direct navigation and role changes, while public routes stay accessible. Cover both client route metadata and backend API enforcement without assuming a frontend guard replaces server authorization. Then continue QA-16 full learning/exam/admin journeys and QA-18/19 mobile/performance. Keep validation_mode=deferred; do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until all planned artifacts and independent reviews are ready and final validation is explicitly authorized.",
-  "anchor_sha": "051ee9f12492e4080fa5a82fd6c0911ed370bc88",
+  "substep": "2026-12-11: QA-14-003 frontend route authorization authored and wired, all NOT_RUN. Removed the early /admin return that previously mounted AdminScreen before authState hydration. /admin now passes through hydrateFromApi (/auth/me); anonymous users remain in the AuthScreen flow, then AdminRoute requires user.isOwner before AdminScreen/CommandCenter mounts. The same boundary is used for currentScreen=admin. useScreenHistory is explicitly disabled on /admin so it cannot replace the protected deep-link URL with '/'. InstructorScreen's canCreateCourses guard is retained and covered. Added frontend/src/pages/AdminRoute.tsx, six unit contracts in frontend/src/test/route-authorization.test.tsx (learner denied, owner allowed, live role revocation, creator-vs-owner distinction, Instructor deny/allow) and browser E2E cases in frontend/e2e/admin.spec.ts (anonymous auth flow and learner denial, both with zero /api/v1/admin/* calls). Backend endpoint owner+2FA checks remain authoritative and are not replaced. Updated QA-14-003 case, FX-FRONTEND, QA-14 acceptance family, QA master plan, document inventory and frontend architecture map. Counts: 97 cases = 69 EXISTING_NOT_RUN / 17 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixtures = 13/10/3/1. No test, E2E, typecheck, lint, build, audit, migration or workflow was executed.",
+  "next_action": "Continue with QA-16 full learning/exam/admin journeys. Inspect existing frontend E2E and backend integration contracts first; author end-to-end learner onboarding → study session → quiz/answer persistence → mastery/progress update, exam lifecycle/timeout/recovery, and admin owner/2FA/audit journeys using disposable identities and synthetic API/data fixtures. Keep separate assertions for frontend navigation, backend authorization, transactional persistence, idempotency, and auditable outcomes. Record gaps where an external provider, Owner policy, independent review or real-browser evidence is required. Then author QA-18 mobile/PWA lifecycle and QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. Keep validation_mode=deferred; do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until all planned artifacts and independent reviews are ready and final validation is explicitly authorized.",
+  "anchor_sha": "351eccf648dda41be05afbad8dbfae723037b7ab",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -108,7 +108,14 @@
     "Authored QA-12-001 test: recompute ES/EN option positions, compare free-text/expected stdout to independent values, check bilingual rationale and source-license metadata, and include wrong-index/free-answer adversarial mutations; NOT_RUN.",
     "Authored QA-12-003 bilingual equivalence fixture for eight question pairs across three tracks and seven curriculum skills; explicit objective, effective difficulty, semantic anchors, aligned answer options/distractors and executable code/output contract.",
     "Authored QA-12-003 test with mutation cases for dropped English negation, swapped distractor, changed difficulty and free-answer drift; no machine translation, production loader/grader import, network fetch or question-code execution; NOT_RUN.",
-    "Updated FX-CONTENT, QA-12-001/003 records, QA-12 acceptance family, QA master plan, document inventory and checkpoint; QA totals 68/18/8/3, fixtures 13/10/3/1."
+    "Updated FX-CONTENT, QA-12-001/003 records, QA-12 acceptance family, QA master plan, document inventory and checkpoint; QA totals 68/18/8/3, fixtures 13/10/3/1.",
+    "Removed the pre-auth /admin return from frontend/src/App.tsx; direct Admin navigation now passes through App's server-backed /auth/me hydration state machine before route rendering.",
+    "Added frontend/src/pages/AdminRoute.tsx to deny non-Owner roles before mounting AdminScreen/CommandCenter; the route also protects currentScreen=admin, while backend endpoints retain independent Owner + 2FA authorization.",
+    "Excluded /admin from useScreenHistory so session hydration cannot rewrite the protected URL to '/' before the route guard resolves.",
+    "Added six frontend unit contracts in frontend/src/test/route-authorization.test.tsx: ordinary learner denied, Owner allowed, live Owner revocation unmounts Admin, creator is not Owner, and Instructor deny/allow via canCreateCourses.",
+    "Updated frontend/e2e/admin.spec.ts with anonymous and authenticated-non-owner direct /admin navigation cases; each asserts zero /api/v1/admin/* requests before showing the auth or denial UI.",
+    "Updated QA-14-003 to EXISTING_NOT_RUN, extended FX-FRONTEND and QA-14 acceptance, and reconciled QA master plan, document inventory and WHETZY_FRONTEND_MAP.md.",
+    "Static source review confirmed the direct route branch is after authState checking, the legacy early AdminScreen branch is gone, the lazy AdminRoute retains a Suspense boundary, and /admin is excluded from screen history. No tests were run."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 20 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -119,7 +126,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (68 EXISTING_NOT_RUN, 18 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (69 EXISTING_NOT_RUN, 17 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -206,7 +213,12 @@
     "backend/tests/content/test_answer_key_independent.py",
     "backend/tests/content/fixtures/answer_key_reference.sample.json",
     "backend/tests/content/test_bilingual_equivalence.py",
-    "backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json"
+    "backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json",
+    "frontend/src/App.tsx",
+    "frontend/src/pages/AdminRoute.tsx",
+    "frontend/src/test/route-authorization.test.tsx",
+    "frontend/e2e/admin.spec.ts",
+    "WHETZY_FRONTEND_MAP.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -292,6 +304,14 @@
     "CONTENT_CONTRACT: omitted Track30 difficulty_tier values are treated as the documented medium default from content_loader; no missing tier was invented.",
     "CATALOG_RECONCILIATION: 97 QA cases = 68 EXISTING_NOT_RUN / 18 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixture contracts = 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no pytest, content or license script, validator, linter, build, audit, migration or workflow was run.",
+    "CHECKPOINT_ANCHOR: exact implementation/documentation HEAD before this checkpoint-only commit; validation_mode remains deferred.",
+    "AUTHORING_ONLY: QA-14-003 direct-route guard, six unit contracts and two Playwright deep-link cases authored; NOT_RUN.",
+    "ROUTE_CONTRACT: /admin no longer bypasses /auth/me; non-owner route UI denied before CommandCenter mount; live role downgrade unmounts Admin; instructor capability gate is covered.",
+    "BROWSER_CONTRACT: anonymous and authenticated non-owner direct /admin navigation expect zero /api/v1/admin/* requests; Playwright NOT_RUN.",
+    "SERVER_AUTHORIZATION: backend owner+2FA endpoint enforcement remains separate and authoritative; no claim that client route guards secure API data.",
+    "NAVIGATION_CONTRACT: useScreenHistory disabled for /admin so protected pathname survives auth hydration.",
+    "CATALOG_RECONCILIATION: 97 cases = 69 EXISTING_NOT_RUN / 17 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixtures = 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no Vitest, Playwright, typecheck, lint, build, audit, migration, workflow or deployment performed.",
     "CHECKPOINT_ANCHOR: exact implementation/documentation HEAD before this checkpoint-only commit; validation_mode remains deferred."
   ],
   "last_ci_run": {
