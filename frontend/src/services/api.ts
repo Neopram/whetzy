@@ -1502,6 +1502,9 @@ export interface MockExamStartResponse {
    *  lives in the client is only timed until someone reloads. */
   expires_at: string;
   questions: QuestionPublic[];
+  saved_answers?: Record<string, number>;
+  current_index?: number;
+  progress_version?: number;
 }
 
 export interface MockExamDomainResult {
@@ -1577,6 +1580,9 @@ export interface TrackExamStartResponse {
   started_at: string;
   expires_at: string;
   questions: QuestionPublic[];
+  saved_answers?: Record<string, number>;
+  current_index?: number;
+  progress_version?: number;
 }
 
 export interface TrackExamSkillResult {
@@ -1617,7 +1623,41 @@ export interface TrackExamSubmitResponse {
   mastery_updated: Record<string, number>;
 }
 
+export interface ExamProgressResponse {
+  answers: Record<string, number>;
+  current_index: number;
+  progress_version: number;
+}
+
 export const exams = {
+  async resumeMock(trackId: string, kind: 'certification' | 'certifying' = 'certification') {
+    const query = new URLSearchParams({ track_id: trackId, kind });
+    return request<MockExamStartResponse>(`/exams/mock/active?${query.toString()}`);
+  },
+
+  async resumeTrack(options: { trackId?: string; moduleId?: string; kind: 'track_final' | 'test_out' }) {
+    const query = new URLSearchParams({ kind: options.kind });
+    if (options.trackId) query.set('track_id', options.trackId);
+    if (options.moduleId) query.set('module_id', options.moduleId);
+    return request<TrackExamStartResponse>(`/exams/track/active?${query.toString()}`);
+  },
+
+  async saveProgress(
+    attemptId: string,
+    answers: Record<string, number>,
+    currentIndex: number,
+    expectedVersion: number,
+  ) {
+    return request<ExamProgressResponse>(`/exams/attempts/${attemptId}/progress`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        answers,
+        current_index: currentIndex,
+        expected_version: expectedVersion,
+      }),
+    });
+  },
+
   async startMock(trackId: string) {
     return request<MockExamStartResponse>('/exams/mock/start', {
       method: 'POST',
