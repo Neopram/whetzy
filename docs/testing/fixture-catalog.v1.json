@@ -449,7 +449,7 @@
     {
       "fixture_id": "FX-RELEASE",
       "name": "Exact-SHA acceptance evidence bundle",
-      "status": "TO_AUTHOR",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
       "applicable_families": [
         "QA-24"
       ],
@@ -462,7 +462,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Deterministic synthetic evidence bundle is generated inline by tests/test_final_evidence_bundle.py (full fake SHA, fake CI run, fake review/Owner records and adversarial mutations); no live workflow, real approval or production evidence is used."
     },
     {
       "fixture_id": "FX-EDITORIAL",
