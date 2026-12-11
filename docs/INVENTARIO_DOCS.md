@@ -485,3 +485,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `backend/tests/load/fake_openai_server.py` | fixture server | loopback-only fake OpenAI-compatible provider, fixed 128/32/160 token usage, requires qa-local-fake key; no external calls or prompt logging | 2026-12-11 |
 | `backend/tests/load/tutor_budget_report.sql` | report SQL | p50/p95/p99, tokens and verified cost from llm_calls plus per-user tutor_usage; no prompt/user ID in provider telemetry | 2026-12-11 |
 | `backend/tests/load/README.md` | runbook | disposable target guardrails, declared workloads, no production use, tutor fake-provider setup and no-SLA/no-price boundary | 2026-12-11 |
+| `backend/tests/load/baseline.js` | k6 compatibility entrypoint | re-exports guarded read-only `api_latency.js`; retired malformed 1,000-VU mixed/live-tutor workload | 2026-12-11 |
+| `docs/capacity.md` | runbook | removes unsafe production URL/1,000-VU load instructions; points to guarded disposable k6 workloads and no-SLA/no-price boundary | 2026-12-11 |
