@@ -49,3 +49,26 @@ k6 run backend/tests/load/api_latency.js
 Record the exact commit SHA, disposable DB state, runtime, CPU/memory limits,
 configured `DATABASE_POOL_SIZE`/`DATABASE_MAX_OVERFLOW`, k6 version and
 workload parameters with any final evidence bundle.
+
+## Tutor latency and usage (local fake provider only)
+
+`tutor_budget.js` is intentionally stricter than the other workloads: it accepts
+only localhost/127.0.0.1, a disposable Plus-user bearer token and a synthetic
+non-reserved question ID. It sends five calls (below the default daily limit of
+20) and refuses staging/production targets.
+
+For a no-cost provider fixture, start `fake_openai_server.py` on loopback and
+configure the local backend with `GROQ_API_KEY=qa-local-fake`,
+`GROQ_BASE_URL=http://127.0.0.1:8001/v1` and
+`GROQ_MODEL=whetzy-qa-fake`. The fake returns fixed synthetic usage
+(128 prompt + 32 completion tokens); it does not persist prompts or call a
+third party. Set `WHETZY_TUTOR_PROVIDER=local-fake` as an explicit operator
+acknowledgement before running the script.
+
+Afterward, use `tutor_budget_report.sql` against the disposable DB with exact
+run timestamps and UTC day. `llm_calls` deliberately contains no user ID or
+prompt; `tutor_usage` contains per-user totals. The checked-in
+`backend/data/llm_prices.json` has no verified price entries, so cost remains
+NULL and must not be presented as zero or estimated. QA-19-003 stays open until
+a verified price source and an Owner-approved per-operation cost/latency budget
+exist. No provider or k6 script has been executed.
