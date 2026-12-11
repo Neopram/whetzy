@@ -903,9 +903,9 @@
       "kind": "e2e",
       "priority": "HIGH",
       "state": "EXISTING_NOT_RUN",
-      "target_path": "frontend/e2e/placement-exam-snapshots.spec.ts",
+      "target_path": "frontend/e2e/placement-exam-snapshots.spec.ts; backend/tests/integration/test_mock_exam.py; backend/tests/integration/test_track_exam.py",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "Placement accepts only the 20 sequentially delivered question IDs and returns the frozen_v1 snapshot; the mock exam starts from a frozen 65-question delivery, accepts only IDs from that delivery, and reports the persisted answered/unanswered counts and evidence eligibility. This is snapshot coverage, not a timed-expiry or recovery rehearsal.",
+      "acceptance": "Placement accepts only the 20 sequentially delivered question IDs and returns the frozen_v1 snapshot; the mock exam starts from a frozen 65-question delivery and accepts only delivered IDs. Backend contracts also cover late submissions being graded but marked expired, no certificate for an expired track exam, rejection of duplicate finalization, immutable stored report reread, and cross-user attempt isolation. Browser-level resume/reconnect after reload is not established; no active-attempt resume endpoint was found in the inspected exam router.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
