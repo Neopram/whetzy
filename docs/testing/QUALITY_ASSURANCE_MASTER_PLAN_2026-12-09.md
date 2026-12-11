@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001 y QA-12-003, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 68 casos con suite existente catalogada y no ejecutada. Las regresiones nuevas usan registros sintéticos, diez claves contrastadas con referencias independientes y ocho pares ES/EN revisados mediante anclas semánticas, skill curricular, dificultad efectiva y alineación de distractores; no invocan servicios externos ni ejecutan código de preguntas. La batería continúa incompleta: 18 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001, QA-12-003 y QA-14-003, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 69 casos con suite existente catalogada y no ejecutada. Las regresiones nuevas incluyen protecciones de downgrade, diez claves contrastadas con referencias independientes, ocho pares ES/EN y una guarda de ruta Admin que exige sesión hidratada e isOwner antes de montar el Command Center; los controles de API y 2FA siguen siendo independientes en backend. La batería continúa incompleta: 17 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
@@ -314,3 +314,16 @@ El contrato no depende de traducción automática ni de igualdad literal de los 
 QA-12-003 pasa a EXISTING_NOT_RUN. FX-CONTENT registra ambas muestras; el inventario total de fixtures permanece 27. Todos los casos siguen NOT_RUN y no se ejecutó pytest, scripts de contenido/licencias, validators, builds ni GitHub Actions.
 
 Conteo actualizado: 97 casos — 68 EXISTING_NOT_RUN, 18 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
+
+
+## QA-14-003 — autorización de navegación directa y pantallas de rol (2026-12-11)
+
+La inspección de frontend/src/App.tsx encontró que /admin devolvía AdminScreen antes de entrar en la máquina de estados `checking | retrying | unauthed | authed`. El Command Center esperaba a que una llamada a `/api/v1/admin/ops/health` devolviera 401/403 para sustituir el escritorio por una vista de prohibición. El backend protegía la información, pero la ruta cliente no exigía sesión ni rol antes de montar el panel, y el E2E previo verificaba el 403 del endpoint en vez de la denegación de navegación.
+
+Se eliminó el retorno anticipado de /admin y se movió su resolución después de la hidratación `/auth/me` de App. El nuevo componente frontend/src/pages/AdminRoute.tsx consulta `user.isOwner`: solo el Owner monta AdminScreen/CommandCenter; un creador o alumno recibe la vista traducida de acceso denegado sin lanzar consultas administrativas. La misma guarda se utiliza en la entrada `currentScreen === 'admin'`. El endpoint sigue exigiendo owner + 2FA en backend; la guarda de cliente solo reduce exposición de UI y no sustituye la autorización del servidor. La entrada anónima sigue mostrando AuthScreen y, tras el login, la hidratación vuelve a resolver /admin.
+
+Se añadió frontend/src/test/route-authorization.test.tsx con seis contratos: usuario normal bloqueado, Owner permitido, revocación del Owner en vivo que desmonta el Command Center, creador no Owner bloqueado en Admin y los dos estados de Instructor para `canCreateCourses`. Se actualizó frontend/e2e/admin.spec.ts: el alumno registrado que navega directamente a /admin debe ver el mensaje de denegación sin que ocurra ninguna petición `/api/v1/admin/*`. Las pruebas de backend existentes siguen acreditando los 401/403 y 2FA de los endpoints.
+
+QA-14-003 pasa a EXISTING_NOT_RUN. FX-FRONTEND declara estados sintéticos in-memory y el contador de peticiones del E2E, sin credenciales/tokens/PII. Todos los tests permanecen NOT_RUN; no se ejecutó Vitest, Playwright, typecheck, lint, build ni GitHub Actions.
+
+Conteo actualizado: 97 casos — 69 EXISTING_NOT_RUN, 17 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
