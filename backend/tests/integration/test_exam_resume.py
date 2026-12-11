@@ -206,6 +206,40 @@ async def test_track_final_attempt_resumes_with_persisted_progress(
 
 
 @pytest.mark.asyncio
+async def test_module_test_out_resumes_by_module_without_client_supplied_track_id(
+    client: AsyncClient,
+    auth_headers: dict[str, str],
+    resumable_exam_tracks: dict[str, str],
+) -> None:
+    module_id = "resume_track_module_1"
+    started = await client.post(f"{BASE}/module/{module_id}/test-out/start", headers=auth_headers)
+    assert started.status_code == 201, started.text
+    original = started.json()
+    question_id = original["questions"][0]["id"]
+
+    saved = await client.put(
+        f"{BASE}/attempts/{original['attempt_id']}/progress",
+        json={"answers": {question_id: 2}, "current_index": 4, "expected_version": 0},
+        headers=auth_headers,
+    )
+    assert saved.status_code == 200, saved.text
+
+    resumed = await client.get(
+        f"{BASE}/track/active?kind=test_out&module_id={module_id}",
+        headers=auth_headers,
+    )
+    assert resumed.status_code == 200, resumed.text
+    recovered = resumed.json()
+    assert recovered["attempt_id"] == original["attempt_id"]
+    assert recovered["track_id"] == resumable_exam_tracks["track_id"]
+    assert recovered["module_id"] == module_id
+    assert recovered["kind"] == "test_out"
+    assert recovered["expires_at"] == original["expires_at"]
+    assert recovered["saved_answers"] == {question_id: 2}
+    assert recovered["current_index"] == 4
+
+
+@pytest.mark.asyncio
 async def test_progress_is_owner_scoped_and_rejects_stale_versions(
     client: AsyncClient,
     auth_headers: dict[str, str],
