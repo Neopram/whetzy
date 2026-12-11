@@ -790,10 +790,10 @@
       "title": "Route guards reject unauthorized UI access without relying on hidden buttons",
       "kind": "security",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/src/test/route-authorization.test.tsx",
       "fixture_id": "FX-FRONTEND",
-      "acceptance": "Protected screens remain inaccessible when a user deep-links directly.",
+      "acceptance": "A direct request to /admin passes through the App /auth/me hydration gate before any AdminScreen component mounts. Anonymous users receive the auth flow; authenticated non-owners/creators are denied by AdminRoute without mounting CommandCenter or issuing /api/v1/admin/* requests; an Owner sees the AdminScreen; loss of isOwner in the live store immediately unmounts it. InstructorScreen independently denies accounts without canCreateCourses. Existing backend authorization tests remain responsible for endpoint-level owner/2FA enforcement; client guards are not an authorization substitute. Unit and browser E2E suites are authored but NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
