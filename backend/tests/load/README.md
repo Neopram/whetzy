@@ -44,6 +44,11 @@ WHETZY_LOAD_TEST_ENV=local-disposable \
 WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \
 BASE_URL=http://127.0.0.1:8000 \
 k6 run backend/tests/load/api_latency.js
+
+WHETZY_LOAD_TEST_ENV=local-disposable \\
+WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \\
+BASE_URL=http://127.0.0.1:8000 \\
+k6 run backend/tests/load/db_pool_saturation.js
 ```
 
 Record the exact commit SHA, disposable DB state, runtime, CPU/memory limits,
