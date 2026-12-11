@@ -346,3 +346,17 @@ Se revisó el recorrido frontend existente en frontend/e2e/admin.spec.ts: las pr
 QA-16-002, QA-16-003 y QA-16-004 pasan a EXISTING_NOT_RUN. FX-ADAPTIVE y FX-ADMIN se amplían con los datos/actores sintéticos; no se crea un nuevo fixture global ni se mezcla información real. Todos los E2E y backend tests permanecen NOT_RUN: no se ejecutó Playwright, pytest, validators, typecheck, lint, build, DB audit, migración ni GitHub Actions.
 
 Conteo actualizado: 97 casos — 72 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
+
+
+## QA-16 — recorridos completos de aprendizaje, exámenes y administración (2026-12-11)
+
+La reconciliación de la rama encontró artefactos de journey añadidos después del ancla anterior que aún figuraban como `TO_AUTHOR` en el catálogo. Se inspeccionaron los contratos y se reutilizaron; no se crearon suites duplicadas.
+
+- **QA-16-002 — aprendizaje:** `frontend/e2e/learning-complete-journey.spec.ts` registra una identidad desechable, marca una lección como vista, ejecuta una sesión de práctica de diez preguntas y observa las llamadas reales `/quiz/start`, diez `/quiz/answer` y `/quiz/end`. Comprueba un único `session_id`, resultados por respuesta, total final y deltas persistidos exactos en dashboard y skill practice attempts. Es cobertura E2E escrita, no ejecutada.
+- **QA-16-003 — placement/examen:** `frontend/e2e/placement-exam-snapshots.spec.ts` comprueba veinte IDs de placement entregados secuencialmente y un snapshot `frozen_v1`; el simulacro usa una entrega congelada de 65 preguntas, envía solo IDs entregados y verifica 3 contestadas/62 sin contestar, resultado y elegibilidad. Esto acredita integridad del snapshot y persistencia del resultado; **no** acredita todavía expiración real del temporizador, reconexión, recuperación tras cierre del navegador ni reanudación de examen.
+- **QA-16-004 — Owner/admin:** `frontend/e2e/admin.spec.ts` cubre búsqueda de usuario, regalo de plan y revisión de conflicto de billing con respuestas administrativas sintéticas, sin efectos externos. `backend/tests/integration/test_admin_owner_journey.py` añade el recorrido persistido: Owner+2FA concede un plan sintético y el mismo evento aparece en `AdminActionLog` y en la lectura del registro; usuario no Owner y Owner sin 2FA reciben 403 y no dejan entitlement ni audit event. La UI mockeada no sustituye la prueba backend.
+- QA-16-001 onboarding continúa como cobertura existente independiente.
+
+Los tres casos 002/003/004 pasan a `EXISTING_NOT_RUN`; los artefactos y fixtures son sintéticos y no incluyen PII real, credenciales live ni llamadas a proveedores. La matriz conserva separados los límites de browser, API, persistencia y 2FA. La extensión pendiente de QA-16 es el ciclo de examen cronometrado: timeout server-side, intento parcial, reentrada/reconexión, recuperación tras interrupción y ausencia de doble calificación/duplicación de eventos; debe inspeccionarse primero el contrato de `timed_exam_snapshots` y los endpoints actuales antes de añadir casos. Ningún test, Playwright, typecheck, lint, build, auditoría, migración ni workflow se ejecutó.
+
+Conteo actualizado: **97 casos — 72 EXISTING_NOT_RUN / 14 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED**. Fixtures: **27 — 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED**.
