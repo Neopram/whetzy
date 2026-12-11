@@ -6,8 +6,8 @@
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
   "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundaries: browser E2E does not yet cover test-out or logout/login; backend integration covers test-out. Recovery guarantees server-acknowledged progress only; no local offline outbox exists, so an unacknowledged in-flight selection may be lost on hard reload. Concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed.",
-  "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, create a real XCTest/XCUITest target before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from Playwright viewport emulation. Then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
-  "anchor_sha": "bcc0900ea5b91d3cd2cb5afb2044e07db61d8049",
+  "next_action": "Continue QA-18 only where the product and native harness exist: design a deterministic Android WebView/system-back instrumentation contract without claiming physical-device behavior from a mocked Capacitor plugin; retain real-device keyboard/safe-area checks as device-matrix evidence. Do not author native push permission tests until FCM registration, google-services.json, manifest permission and user-consent flow are implemented. For iOS, create a real XCTest/XCUITest target before adding tests; do not add orphan test files. Then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
+  "anchor_sha": "205d3d718c82a86206520b16e89cd4669f14c41d",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -135,7 +135,9 @@
     "Authored five synthetic backend resume integration tests, hook restoration/version-order test, API wrapper contracts and two real-browser reload E2E journeys. All remain NOT_RUN.",
     "Updated API documentation and user-only authorization matrix for the three new resume/progress routes; reconciled QA-16-005 to EXISTING_NOT_RUN.",
     "Extended QA-16-005 backend coverage with a dedicated module test-out resume case using module_id lookup and no client-supplied track_id; added negative/boolean answer-index rejection assertions.",
-    "Documented that reload recovery is guaranteed for server-acknowledged progress only; no offline outbox or browser logout/login journey is claimed."
+    "Documented that reload recovery is guaranteed for server-acknowledged progress only; no offline outbox or browser logout/login journey is claimed.",
+    "Inspected native push implementation boundary: usePushNotifications is Web Push only; RUNBOOK records native FCM/google-services.json unconnected and Android manifest lacks POST_NOTIFICATIONS. Deferred native permission tests rather than testing an unimplemented capability.",
+    "Added AndroidX Test Core 1.6.1 and authored NativeLifecycleTest.java using ActivityScenario to exercise MainActivity CREATED→RESUMED and recreation. QA-18-002 remains TO_AUTHOR for real WebView system-back and device evidence; QA-18-003 remains TO_AUTHOR pending an actual iOS test target."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -256,7 +258,11 @@
     "frontend/src/test/api.wrappers.test.ts",
     "frontend/e2e/timed-exam-recovery.spec.ts",
     "backend/tests/authz_matrix.json",
-    "docs/API.md"
+    "docs/API.md",
+    "frontend/android/variables.gradle",
+    "frontend/android/app/build.gradle",
+    "frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java",
+    "docs/RUNBOOK.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -364,7 +370,8 @@
     "MIGRATION_CHAIN: 20261211_exam_progress follows 20261130_admin_failure_audit, the last migration in the inspected branch chain; upgrade/downgrade SQL has not been executed.",
     "CHECKPOINT_RECONCILIATION 2026-12-11: QA-16-005 moved TO_AUTHOR → EXISTING_NOT_RUN after implementation and backend/hook/API/E2E test authoring. Execution remains NOT_RUN.",
     "AUTHORING_ONLY 2026-12-11: QA-16-005 backend suite now includes test-out resume by module ID and rejects negative/boolean selected indexes. All tests remain NOT_RUN.",
-    "LIMITATION_RECORDED: no offline outbox; unacknowledged in-flight progress is not guaranteed across hard reload. Browser E2E keeps the existing auth session; logout/login journey remains future coverage."
+    "LIMITATION_RECORDED: no offline outbox; unacknowledged in-flight progress is not guaranteed across hard reload. Browser E2E keeps the existing auth session; logout/login journey remains future coverage.",
+    "AUTHORING_ONLY 2026-12-11: Android Activity lifecycle instrumentation authored; Android Gradle dependencies changed but no Gradle sync/build/test executed. Native FCM permissions explicitly deferred as the feature is not wired."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
