@@ -430,13 +430,15 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 ## Catálogo de pruebas — 2026-12-09
 
 | `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-11 |
-| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 66 existentes y 20 pendientes de autoría; ejecutar solo en el gate final | 2026-12-11 |
+| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 67 existentes y 19 pendientes de autoría; ejecutar solo en el gate final | 2026-12-11 |
 | `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 27 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | 13 candidatos existentes y 10 pendientes de autoría; conservar determinismo y reset seguro | 2026-12-11 |
 | `docs/testing/test-case.schema.json` | contrato | esquema JSON para validar el catálogo de casos QA | versionar de forma compatible y mantenerlo alineado con el validador | 2026-12-09 |
 | `docs/testing/test-evidence.schema.json` | contrato | esquema JSON para evidencias NOT_RUN/PASS/FAIL vinculadas a SHA y run | nunca aceptar PASS sin comando, SHA y workflow_run_id verificables | 2026-12-09 |
 | `scripts/check_test_case_catalog.py` | guardia | validador estático de IDs, familias, fixtures sintéticos, bloqueos y ejecución diferida | ejecutar en la fase final; durante construcción solo autoría | 2026-12-09 |
 | `tests/test_test_case_catalog.py` | test | regresiones positivas/negativas del contrato de catálogo y fixtures | no ejecutar hasta pasar a validation_mode=final | 2026-12-09 |
 | `backend/tests/test_migration_protection.py` | test | regresiones sintéticas adversarias: cada downgrade protegido rechaza evidencia persistida antes de invocar DDL; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/content/test_answer_key_independent.py` | test de contenido | muestra de diez claves contrastadas con referencias, explicaciones bilingües y registro de licencias; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/content/fixtures/answer_key_reference.sample.json` | fixture de contenido | diez referencias independientes, cinco fuentes/licencias y cuatro modos de respuesta; no ejecuta código | 2026-12-11 |
 
 | `backend/tests/unit/test_offline_eval_properties.py` | test | propiedades deterministas de AUC/ECE/Brier y límites de calibración con fixtures sintéticos | ampliar solo con contratos académicos explícitos; validar en la fase final | 2026-12-09 |
 | `scripts/check_final_evidence_bundle.py` | guardia de release | valida cobertura, SHA, CI, revisiones independientes, Owner decisions y ausencia de bloqueos en dossier final | ejecutar solo en modo final y con evidencia remota autenticada; no realiza merge/deploy | 2026-12-09 |
