@@ -360,7 +360,7 @@
       "name": "E2E and visual journeys",
       "wave": "W3-W11",
       "risk": "HIGH",
-      "state": "Learning, frozen delivery, expiry/partial/idempotent finalization and Owner/audit journeys authored; timed-exam reconnect recovery remains TO_AUTHOR",
+      "state": "Learning, frozen delivery, expiry/partial/idempotent finalization, Owner/audit and timed-exam reload recovery are authored; all execution remains NOT_RUN.",
       "existing_paths": [
         "frontend/e2e/",
         "frontend/e2e/onboarding.spec.ts",
@@ -379,7 +379,12 @@
         "backend/tests/integration/test_admin_user_actions.py",
         "backend/tests/integration/test_admin_owner_journey.py",
         "backend/tests/integration/test_exam_resume.py (TO_AUTHOR)",
-        "frontend/e2e/timed-exam-recovery.spec.ts (TO_AUTHOR)"
+        "frontend/e2e/timed-exam-recovery.spec.ts (TO_AUTHOR)",
+        "backend/tests/integration/test_exam_resume.py",
+        "frontend/e2e/timed-exam-recovery.spec.ts",
+        "backend/alembic/versions/20261211_exam_progress.py",
+        "backend/app/api/v1/endpoints/exams.py",
+        "frontend/src/hooks/useTimedExam.ts"
       ],
       "planned_cases": [
         "Registration and onboarding",
@@ -391,7 +396,7 @@
         "QA-16-002: lesson gate -> ten practice answers -> committed end-session -> progress dashboard + skill practice-attempt ledger delta; NOT_RUN.",
         "QA-16-003: placement 20-question delivered-ID chain + frozen result; 65-question mock exam delivered-ID set -> partial submit -> 3/62 report; backend mutable-source snapshot tests reused; NOT_RUN.",
         "QA-16-004: Owner UI plan grant and billing provider-event review with external calls stubbed; backend owner+2FA grant-plan/audit-log persistence and denied-actor no-side-effect journey; NOT_RUN.",
-        "QA-16-005: implement and test in-progress timed-exam recovery after reload/reconnect, preserving attempt id, frozen questions, original deadline, current position and saved answers without duplicate attempts or side effects; current API/UI do not yet support it."
+        "QA-16-005: same mock/track attempt, frozen delivery, original deadline, saved answers/index restored after reload; owner/version/expiry/duplicate-submit guards; backend + browser E2E authored, NOT_RUN."
       ],
       "final_execution_gate": "FINAL"
     },
