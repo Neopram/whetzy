@@ -287,8 +287,20 @@ async def test_progress_rejects_unserved_question_and_out_of_range_position(
         json={"answers": {}, "current_index": 20, "expected_version": 0},
         headers=auth_headers,
     )
+    invalid_negative_answer = await client.put(
+        f"{BASE}/attempts/{attempt_id}/progress",
+        json={"answers": {started["questions"][0]["id"]: -1}, "current_index": 0, "expected_version": 0},
+        headers=auth_headers,
+    )
+    invalid_boolean_answer = await client.put(
+        f"{BASE}/attempts/{attempt_id}/progress",
+        json={"answers": {started["questions"][0]["id"]: True}, "current_index": 0, "expected_version": 0},
+        headers=auth_headers,
+    )
     assert invalid_question.status_code == 422
     assert invalid_position.status_code == 422
+    assert invalid_negative_answer.status_code == 422
+    assert invalid_boolean_answer.status_code == 422
 
     unchanged = await client.get(
         f"{BASE}/mock/active?track_id={resumable_exam_tracks['cert_track_id']}&kind=certification",
