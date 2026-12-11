@@ -360,9 +360,24 @@
       "name": "E2E and visual journeys",
       "wave": "W3-W11",
       "risk": "HIGH",
-      "state": "65 Playwright specs; CI failures/open flakes",
+      "state": "Learner progress journey, placement/exam snapshot bridge and Owner/audit journey authored or reconciled; all NOT_RUN",
       "existing_paths": [
-        "frontend/e2e/"
+        "frontend/e2e/",
+        "frontend/e2e/onboarding.spec.ts",
+        "frontend/e2e/quiz.spec.ts",
+        "frontend/e2e/learning-complete-journey.spec.ts",
+        "frontend/e2e/placement.spec.ts",
+        "frontend/e2e/mock-exam.spec.ts",
+        "frontend/e2e/placement-exam-snapshots.spec.ts",
+        "frontend/e2e/track-exam.spec.ts",
+        "frontend/e2e/admin.spec.ts",
+        "backend/tests/integration/test_quiz.py",
+        "backend/tests/integration/test_mock_exam.py",
+        "backend/tests/integration/test_track_exam.py",
+        "backend/tests/integration/test_placement.py",
+        "backend/tests/integration/test_admin_users.py",
+        "backend/tests/integration/test_admin_user_actions.py",
+        "backend/tests/integration/test_admin_owner_journey.py"
       ],
       "planned_cases": [
         "Registration and onboarding",
@@ -370,7 +385,10 @@
         "Progress and adaptive placement",
         "Tutor, playground and project journey",
         "Billing/admin/Owner journeys",
-        "Visual baseline and CLS geometry"
+        "Visual baseline and CLS geometry",
+        "QA-16-002: lesson gate -> ten practice answers -> committed end-session -> progress dashboard + skill practice-attempt ledger delta; NOT_RUN.",
+        "QA-16-003: placement 20-question delivered-ID chain + frozen result; 65-question mock exam delivered-ID set -> partial submit -> 3/62 report; backend mutable-source snapshot tests reused; NOT_RUN.",
+        "QA-16-004: Owner UI plan grant and billing provider-event review with external calls stubbed; backend owner+2FA grant-plan/audit-log persistence and denied-actor no-side-effect journey; NOT_RUN."
       ],
       "final_execution_gate": "FINAL"
     },
