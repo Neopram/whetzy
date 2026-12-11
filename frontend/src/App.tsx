@@ -242,16 +242,6 @@ function App() {
   // to miss the exact-match and hydrate the register form instead.
   if (path === '/landing' && !native) return <Screen><LandingPage /></Screen>;
 
-  if (path === '/admin') {
-    return (
-      <Screen>
-        <Suspense fallback={<BootSplash />}>
-          <AdminScreen />
-        </Suspense>
-      </Screen>
-    );
-  }
-
   // Pago con Paddle (H.29): página aparte con sus propias cabeceras
   // (public/_headers), porque el iframe de Paddle no carga bajo el COEP que el
   // resto de la app necesita para Pyodide. Pide sesión por su cuenta.
