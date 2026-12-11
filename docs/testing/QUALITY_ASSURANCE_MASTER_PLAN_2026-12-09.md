@@ -238,3 +238,8 @@ Conteo del catálogo tras esta reconciliación: 97 casos totales; 59 `EXISTING_N
 
 
 La misma suite recibió tres regresiones adversarias adicionales: rechazar `true` como `run_id` (aunque Python lo trate como subtipo de `int`), rechazar IDs de workflow duplicados y rechazar registros de evidencia de caso duplicados. Se añadieron como tests escritos, todos `NOT_RUN`; no se ejecutó `unittest`, pytest ni el validador.
+
+
+## QA-03-002 — autorización por propietario de entregas de proyecto (2026-12-11)
+
+La inspección de `backend/app/api/v1/endpoints/project.py` confirmó que las consultas de progreso y envío filtran por `project_id` Y `current_user.id`. La suite existente `backend/tests/test_project_endpoints.py` cubría el flujo legítimo, pero no intentaba acceso con un segundo token válido. Se añadió una regresión con dos cuentas sintéticas: el segundo usuario recibe 404 al leer el progreso y al enviar un paso; después se comprueba que el propietario conserva acceso y que `current_step`, `step_code` y `completed` no cambiaron. No se crea una suite duplicada. QA-03-002 pasa a `EXISTING_NOT_RUN`; la prueba no se ha ejecutado y no demuestra autorización por objeto en todas las demás superficies de Whetzy.
