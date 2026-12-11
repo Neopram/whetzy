@@ -454,8 +454,8 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/test/store-idempotency.test.ts` | test | idempotencia de setActiveTrack: repetir target activo no duplica PATCH; cambio de target produce uno | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` | 2026-12-11 |
 | `frontend/e2e/admin.spec.ts` | E2E | deep-link /admin: visitante anónimo entra en autenticación; alumno autenticado recibe denegación; ambos sin peticiones /api/v1/admin/*; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_admin_owner_journey.py` | integración | Owner + 2FA concede plan y deja audit event persistido/visible; alumno y Owner sin 2FA no cambian cuenta ni log; `NOT_RUN` | 2026-12-11 |
-| `frontend/e2e/timed-exam-recovery.spec.ts` | E2E planificado | `QA-16-005 TO_AUTHOR`: reload/reconnect del mismo intento sin perder respuestas ni resetear reloj | 2026-12-11 |
-| `backend/tests/integration/test_exam_resume.py` | test planificado | `QA-16-005 TO_AUTHOR`: recuperar intento activo con snapshot/deadline/respuestas; aún no existe contrato API | 2026-12-11 |
+| `frontend/e2e/timed-exam-recovery.spec.ts` | E2E | QA-16-005: reload real de mock y track final; mismo attempt_id, deadline, preguntas y respuestas; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/integration/test_exam_resume.py` | integración | cinco contratos sintéticos de resume mock/track, snapshot/deadline, respuestas/índice, ownership, versión optimista, rechazo de IDs inválidos y bloqueo tras submit; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_track_exam.py` | integración | intento de track final expirado rechaza segundo submit con 409; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_mock_exam.py` | integración | expiración, rechazo de rescore y recuperación idéntica del reporte expired; `NOT_RUN` | 2026-12-11 |
 | `frontend/e2e/placement-exam-snapshots.spec.ts` | E2E | placement 20 ids únicos en secuencia; mock 65 ids congelados, respuestas de set servido y reporte 3/62; `NOT_RUN` | 2026-12-11 |
@@ -475,3 +475,6 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `backend/tests/integration/test_track_exam.py` | integración | examen final/test-out: expiración sin certificado, rechazo de doble submit, snapshot de entrega y atribución de evidencia; `NOT_RUN` | 2026-12-11 |
 | `frontend/e2e/mobile-viewport-accessibility.spec.ts` | E2E móvil | tres viewports touch-enabled, overflow auth/home, inputs ≥16px, CTA ≥44px, viewport-fit/safe-area token y foco visible; no emula teclado físico ni WebView nativo; `NOT_RUN` | 2026-12-11 |
 | `frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java` | Android instrumentation | lanzamiento de MainActivity y resolución de intent filters custom/HTTPS; back/resume y permisos Push aún pendientes; `NOT_RUN` | 2026-12-11 |
+| `backend/alembic/versions/20261211_exam_progress.py` | migración | añade saved_answers/current_index/progress_version; downgrade bloqueado si existe progreso versionado; pendiente de ejecución | 2026-12-11 |
+| `frontend/src/hooks/useTimedExam.ts` | hook | recupera intento activo, restaura answers/index y serializa guardados con expected_version; pruebas `NOT_RUN` | 2026-12-11 |
+| `frontend/src/test/hooks.useTimedExam.test.tsx` | test | recuperación del estado y orden/versionado de guardados; `NOT_RUN` | 2026-12-11 |
