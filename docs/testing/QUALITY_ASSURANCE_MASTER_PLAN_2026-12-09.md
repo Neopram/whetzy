@@ -234,7 +234,7 @@ Se inspeccionó `frontend/src/stores/useAppStore.ts`: repetir `setActiveTrack(id
 
 La inspección estática de `tests/test_final_evidence_bundle.py` confirmó que los dos contratos catalogados como `TO_AUTHOR` ya tienen cobertura sintética implementada: SHA completo compartido entre registros y rechazo de evidencia de otro SHA; y rechazo de cobertura incompleta, estados `SKIP`/`FLAKY`, workflows distintos de CI, CI fallido, revisiones fuera de alcance, decisiones Owner inválidas y bloqueadores abiertos. No se creó una suite duplicada. Ambos casos pasan a `EXISTING_NOT_RUN`, con target `tests/test_final_evidence_bundle.py`; el fixture `FX-RELEASE` pasa a `EXISTING_SYNTHETIC_CANDIDATE` porque la factory de test genera SHA, CI run, review y decisiones completamente sintéticos. Ningún test ni validador fue ejecutado. La familia QA-24 permanece BLOCKED y no constituye autorización de release.
 
-Conteo del catálogo tras esta reconciliación: 97 casos totales; 59 `EXISTING_NOT_RUN`, 27 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 26 totales; 12 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
+Conteo tras las reconciliaciones de esta sesión: 97 casos totales; 63 `EXISTING_NOT_RUN`, 23 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 26 totales; 12 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
 
 
 La misma suite recibió tres regresiones adversarias adicionales: rechazar `true` como `run_id` (aunque Python lo trate como subtipo de `int`), rechazar IDs de workflow duplicados y rechazar registros de evidencia de caso duplicados. Se añadieron como tests escritos, todos `NOT_RUN`; no se ejecutó `unittest`, pytest ni el validador.
@@ -258,3 +258,8 @@ La inspección de `backend/app/ml/registry.py` mostró que `_load_sync` carga el
 ## QA-08-002 — firma Paddle rechazada antes de cualquier efecto (2026-12-11)
 
 La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de firma incorrecta, cuerpo alterado, timestamp vencido, cabecera ausente y formato malformado; también tenía una prueba HTTP de firma incorrecta. Se reforzó esta última para comprobar que la respuesta 401 no deja fila en `PaddleEvent` y no activa la suscripción del usuario sintético. No se crea un segundo fichero de pruebas. QA-08-002 queda `EXISTING_NOT_RUN`. El alcance queda deliberadamente acotado a Paddle; no afirma cobertura de firmas de proveedores distintos.
+
+
+## Estado acumulado de autoría — 2026-12-11
+
+Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004 elevan las suites existentes catalogadas a 63 sin ejecutar ninguna. Los cuatro casos usan exclusivamente cuentas, firmas, eventos, checkpoints y payloads sintéticos; no invocan servicios externos. La batería continúa incompleta: 23 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
