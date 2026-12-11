@@ -39,6 +39,7 @@ export interface TimedExamSubmission<TReport> {
 interface Options<TQuestion, TSitting extends TimedExamSitting<TQuestion>, TReport> {
   start: () => Promise<TSitting>;
   resume?: () => Promise<TSitting>;
+  resumeKey?: string;
   saveProgress?: (
     attemptId: string,
     answers: Record<string, number>,
@@ -51,7 +52,7 @@ interface Options<TQuestion, TSitting extends TimedExamSitting<TQuestion>, TRepo
 }
 
 export function useTimedExam<TQuestion extends { id: string }, TSitting extends TimedExamSitting<TQuestion>, TReport>(
-  { start: startFn, resume: resumeFn, saveProgress: saveProgressFn, submit: submitFn, errorMessage }: Options<TQuestion, TSitting, TReport>,
+  { start: startFn, resume: resumeFn, resumeKey, saveProgress: saveProgressFn, submit: submitFn, errorMessage }: Options<TQuestion, TSitting, TReport>,
 ) {
   const [phase, setPhase] = useState<ExamPhase>('intro');
   const [sitting, setSitting] = useState<TSitting | null>(null);
@@ -65,6 +66,7 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
   // Guards the auto-submit so a re-render at the deadline cannot fire it twice.
   const submittingRef = useRef(false);
   const progressVersionRef = useRef(0);
+  const resumedKeyRef = useRef<string | null>(null);
   const progressQueueRef = useRef<Promise<void>>(Promise.resolve());
   // The countdown effect closes over `answers`; without a ref, the interval
   // captured at mount would submit the answer set as it was a minute ago.
@@ -151,7 +153,8 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
   // A reload resumes the newest active attempt from the authenticated server;
   // 404 simply means there is no sitting to restore for this screen.
   useEffect(() => {
-    if (!resumeFn) return;
+    if (!resumeFn || resumedKeyRef.current === (resumeKey ?? 'default')) return;
+    resumedKeyRef.current = resumeKey ?? 'default';
     let alive = true;
     setPhase('grading');
     void resumeFn().then((res) => {
@@ -170,7 +173,7 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
       if (!(err instanceof ApiError && err.status === 404)) setError(errorMessage);
     });
     return () => { alive = false; };
-  }, [resumeFn, errorMessage]);
+  }, [resumeFn, resumeKey, errorMessage]);
 
   const choose = useCallback((questionId: string, option: number) => {
     const nextAnswers = { ...answersRef.current, [questionId]: option };
