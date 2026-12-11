@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: reconciled all 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c (19 changed paths); confirmed docs/AUTONOMOUS_STATE.md unchanged and no master/production mutation. Authored QA-14-001 component-state suite plus accessible LoadingState/EmptyState semantics (f76bdb768e7d), and QA-02-003 optional FSRS timestamp/replay cases in the existing transition suite (a9a0b7c2f254). Both cases are EXISTING_NOT_RUN. Static repository review only. No tests, validators, builds, dependency audits, migrations or workflows executed.",
-  "next_action": "Continue the 30 remaining TO_AUTHOR test cases and 11 TO_AUTHOR fixture contracts in bounded batches. Inspect current source and existing suites before adding anything; update target paths and acceptance oracles precisely. Preserve all OWNER_DECISION_REQUIRED and INDEPENDENT_REVIEW_REQUIRED blockers, #492 P0 and Track30 NO_GO. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or GitHub Actions until all code, contracts, fixtures, docs, ledger and ADR reconciliation are complete and the final gate is explicitly authorized.",
-  "anchor_sha": "a9a0b7c2f25470b0ac01c0b4605997c91e0f8198",
+  "substep": "2026-12-11: reconciled all 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c (19 changed paths); confirmed docs/AUTONOMOUS_STATE.md unchanged and no master/production mutation. Authored QA-14-001 component-state suite plus accessible LoadingState/EmptyState semantics (f76bdb768e7d), QA-02-003 optional FSRS timestamp/replay cases in the existing transition suite (a9a0b7c2f254), and QA-14-002 store idempotency regression plus setActiveTrack duplicate-PATCH correction (102c5efb7b5a). These cases are EXISTING_NOT_RUN. Static repository review only. No tests, validators, builds, dependency audits, migrations or workflows executed.",
+  "next_action": "Continue the 29 remaining TO_AUTHOR test cases and 11 TO_AUTHOR fixture contracts in bounded batches. Inspect current source and existing suites before adding anything; update target paths and acceptance oracles precisely. Preserve all OWNER_DECISION_REQUIRED and INDEPENDENT_REVIEW_REQUIRED blockers, #492 P0 and Track30 NO_GO. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or GitHub Actions until all code, contracts, fixtures, docs, ledger and ADR reconciliation are complete and the final gate is explicitly authorized.",
+  "anchor_sha": "102c5efb7b5a32bf2cd74b4a9690bb6589e23399",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -78,7 +78,8 @@
     "Updated acceptance matrix, QA master plan, WAOS final mission and document inventory to the case-level registry; all authored cases remain NOT_RUN.",
     "Reconciled the 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c; inspected the affected files and confirmed the authoritative task ledger was not changed in this batch.",
     "Authored QA-14-001 frontend component-state contract tests and corresponding accessibility corrections for LoadingState live announcements and decorative EmptyState emoji; catalogue state is EXISTING_NOT_RUN.",
-    "Authored QA-02-003 timestamp boundary regressions in the existing adaptive transition replay suite; optional FSRS timestamps remain nullable while captured_at must be present and timezone-aware. Catalogue case state is EXISTING_NOT_RUN."
+    "Authored QA-02-003 timestamp boundary regressions in the existing adaptive transition replay suite; optional FSRS timestamps remain nullable while captured_at must be present and timezone-aware. Catalogue case state is EXISTING_NOT_RUN.",
+    "Authored QA-14-002 active-track store idempotency regressions and corrected setActiveTrack to avoid duplicate PATCH mutations for an already-active identity; target-path regression suite remains NOT_RUN."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for all cases currently marked TO_AUTHOR; reconcile every target path with the actual code and existing ledger/ADR before adding redundant tests.",
@@ -164,7 +165,9 @@
     "frontend/src/components/common/LoadingState.tsx",
     "frontend/src/components/common/EmptyState.tsx",
     "frontend/src/test/component-state-contracts.test.tsx",
-    "backend/tests/unit/test_quiz_engine_transition.py"
+    "backend/tests/unit/test_quiz_engine_transition.py",
+    "frontend/src/stores/useAppStore.ts",
+    "frontend/src/test/store-idempotency.test.ts"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -221,13 +224,14 @@
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, build, linter, dependency audit, migration or workflow was executed in this authoring batch.",
     "REMOTE_STATIC 2026-12-11: PR #516 remains OPEN/DRAFT/unmerged at f76bdb768e7dc183eac7eb38678d569179179270; exact-SHA pull_request workflow list is empty; no CI was started.",
     "AUTHORING_ONLY: QA-14-001 source/test/documentation authored; test execution NOT_RUN by Owner instruction.",
-    "AUTHORING_ONLY: QA-02-003 regression cases added to existing suite; execution_status remains NOT_RUN."
+    "AUTHORING_ONLY: QA-02-003 regression cases added to existing suite; execution_status remains NOT_RUN.",
+    "AUTHORING_ONLY: QA-14-002 store idempotency contract added; tests and API calls NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: QA-14-001 and QA-02-003 are EXISTING_NOT_RUN; 30 cases remain TO_AUTHOR, with Owner/reviewer blockers preserved. validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: QA-14-001, QA-02-003 and QA-14-002 are EXISTING_NOT_RUN; 29 cases remain TO_AUTHOR, with Owner/reviewer blockers preserved. validation_mode=deferred.",
   "validation_mode": "deferred"
 }
