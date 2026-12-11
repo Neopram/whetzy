@@ -113,6 +113,7 @@ export function TrackExamScreen({
   const exam = useTimedExam<QuestionPublic, TrackExamStartResponse, TrackExamSubmitResponse>({
     start,
     resume,
+    resumeKey: `${kind}:${targetId}`,
     saveProgress,
     submit,
     errorMessage: t('mockExam.errorGeneric'),
