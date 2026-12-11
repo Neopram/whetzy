@@ -132,6 +132,11 @@ async def test_failed_checkpoint_load_preserves_the_current_serving_model_and_pr
     candidate_checkpoint = tmp_path / "v2"
     current_checkpoint.mkdir()
     candidate_checkpoint.mkdir()
+    (current_checkpoint / "metadata.json").write_text(
+        json.dumps({"n_skills": 2, "hidden": 16, "val_auc": 0.66, "source_sha": "a" * 40}),
+        encoding="utf-8",
+    )
+    (current_checkpoint / "model.pt").write_bytes(b"previous-serving-checkpoint")
     (candidate_checkpoint / "metadata.json").write_text(
         json.dumps({"n_skills": 3, "hidden": 24, "val_auc": 0.41}),
         encoding="utf-8",
@@ -160,4 +165,4 @@ async def test_failed_checkpoint_load_preserves_the_current_serving_model_and_pr
             "source_sha": "a" * 40,
         }
         assert info["checkpoint"] == str(current_checkpoint)
-        assert info["available_versions"] == [2]
+        assert info["available_versions"] == [1, 2]
