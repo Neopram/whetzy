@@ -14,6 +14,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/v1/chat/completions":
             self.send_error(404)
             return
+        if self.headers.get("Authorization") != "Bearer qa-local-fake":
+            self.send_error(401)
+            return
         length = int(self.headers.get("Content-Length", "0"))
         if length < 1 or length > 256_000:
             self.send_error(413)
