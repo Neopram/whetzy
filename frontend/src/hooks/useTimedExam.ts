@@ -17,6 +17,7 @@
  * come with this hook are what will make that swap safe later.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ApiError } from '../services/api';
 
 export type ExamPhase = 'intro' | 'running' | 'grading' | 'result';
 
@@ -25,6 +26,9 @@ export interface TimedExamSitting<TQuestion> {
   attempt_id: string;
   expires_at: string;
   questions: TQuestion[];
+  saved_answers?: Record<string, number>;
+  current_index?: number;
+  progress_version?: number;
 }
 
 export interface TimedExamSubmission<TReport> {
@@ -34,13 +38,20 @@ export interface TimedExamSubmission<TReport> {
 
 interface Options<TQuestion, TSitting extends TimedExamSitting<TQuestion>, TReport> {
   start: () => Promise<TSitting>;
+  resume?: () => Promise<TSitting>;
+  saveProgress?: (
+    attemptId: string,
+    answers: Record<string, number>,
+    currentIndex: number,
+    expectedVersion: number,
+  ) => Promise<{ progress_version: number }>;
   submit: (attemptId: string, answers: Record<string, number>) => Promise<TimedExamSubmission<TReport>>;
   /** Shown when either call fails. The caller owns the wording and the language. */
   errorMessage: string;
 }
 
 export function useTimedExam<TQuestion extends { id: string }, TSitting extends TimedExamSitting<TQuestion>, TReport>(
-  { start: startFn, submit: submitFn, errorMessage }: Options<TQuestion, TSitting, TReport>,
+  { start: startFn, resume: resumeFn, saveProgress: saveProgressFn, submit: submitFn, errorMessage }: Options<TQuestion, TSitting, TReport>,
 ) {
   const [phase, setPhase] = useState<ExamPhase>('intro');
   const [sitting, setSitting] = useState<TSitting | null>(null);
@@ -53,10 +64,31 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
 
   // Guards the auto-submit so a re-render at the deadline cannot fire it twice.
   const submittingRef = useRef(false);
+  const progressVersionRef = useRef(0);
+  const progressQueueRef = useRef<Promise<void>>(Promise.resolve());
   // The countdown effect closes over `answers`; without a ref, the interval
   // captured at mount would submit the answer set as it was a minute ago.
   const answersRef = useRef(answers);
   answersRef.current = answers;
+
+  const persistProgress = useCallback((
+    attemptId: string,
+    nextAnswers: Record<string, number>,
+    nextIndex: number,
+  ) => {
+    if (!saveProgressFn) return;
+    const operation = progressQueueRef.current.catch(() => undefined).then(async () => {
+      const saved = await saveProgressFn(
+        attemptId,
+        nextAnswers,
+        nextIndex,
+        progressVersionRef.current,
+      );
+      progressVersionRef.current = saved.progress_version;
+    });
+    progressQueueRef.current = operation;
+    void operation.catch(() => setError(errorMessage));
+  }, [saveProgressFn, errorMessage]);
 
   const questions = useMemo(() => sitting?.questions ?? [], [sitting]);
   const current = questions[index];
@@ -66,6 +98,7 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
     submittingRef.current = true;
     setPhase('grading');
     try {
+      await progressQueueRef.current.catch(() => undefined);
       const res = await submitFn(sitting.attempt_id, answersRef.current);
       setReport(res.report);
       setExpired(res.expired);
@@ -103,7 +136,10 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
       setReport(null);
       setExpired(false);
       setAnswers({});
+      answersRef.current = {};
       setIndex(0);
+      progressVersionRef.current = 0;
+      progressQueueRef.current = Promise.resolve();
       submittingRef.current = false;
       setPhase('running');
     } catch {
@@ -112,15 +148,47 @@ export function useTimedExam<TQuestion extends { id: string }, TSitting extends 
     }
   }, [startFn, errorMessage]);
 
+  // A reload resumes the newest active attempt from the authenticated server;
+  // 404 simply means there is no sitting to restore for this screen.
+  useEffect(() => {
+    if (!resumeFn) return;
+    let alive = true;
+    setPhase('grading');
+    void resumeFn().then((res) => {
+      if (!alive) return;
+      setSitting(res);
+      const restoredAnswers = res.saved_answers ?? {};
+      answersRef.current = restoredAnswers;
+      setAnswers(restoredAnswers);
+      setIndex(res.current_index ?? 0);
+      progressVersionRef.current = res.progress_version ?? 0;
+      submittingRef.current = false;
+      setPhase('running');
+    }).catch((err: unknown) => {
+      if (!alive) return;
+      setPhase('intro');
+      if (!(err instanceof ApiError && err.status === 404)) setError(errorMessage);
+    });
+    return () => { alive = false; };
+  }, [resumeFn, errorMessage]);
+
   const choose = useCallback((questionId: string, option: number) => {
-    setAnswers(prev => ({ ...prev, [questionId]: option }));
-  }, []);
+    const nextAnswers = { ...answersRef.current, [questionId]: option };
+    answersRef.current = nextAnswers;
+    setAnswers(nextAnswers);
+    setError(null);
+    if (sitting) persistProgress(sitting.attempt_id, nextAnswers, index);
+  }, [sitting, index, persistProgress]);
 
   // Salta a cualquier pregunta (la cuadrícula de ExamSitting), sin salirse de
   // la primera ni de la última.
   const goTo = useCallback(
-    (i: number) => setIndex(Math.min(Math.max(0, i), Math.max(0, questions.length - 1))),
-    [questions.length],
+    (i: number) => {
+      const nextIndex = Math.min(Math.max(0, i), Math.max(0, questions.length - 1));
+      setIndex(nextIndex);
+      if (sitting) persistProgress(sitting.attempt_id, answersRef.current, nextIndex);
+    },
+    [questions.length, sitting, persistProgress],
   );
 
   return {
