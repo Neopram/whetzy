@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: continued on Neopram/whetzy PR #516 branch integration/whetzy-unified-2026-12-06; reconciled 8 commits after prior cursor checkpoint de33f72138d49f256d710245054ef5813a86438c (ahead 8, behind 0; no divergence). Authored QA-04-004 in backend/tests/integration/test_transaction_recovery_pg.py: a SQLite-backed cancellation regression flushes a synthetic AnalyticsEvent, cancels the worker and requires rollback plus durable failed/job_execution_cancelled_outcome_unknown state; a PostgreSQL-only test uses two independent sessions and reverse-order FOR UPDATE locks to force one SQLSTATE 40P01 deadlock victim, roll back its staged InstructorPayout, and leave exactly one winner row. The PostgreSQL test is skipped unless WHETZY_PG_TEST_URL is configured. Updated the QA case catalogue, concurrency fixture notes, acceptance matrix, master plan and document inventory. QA-04-004 is EXISTING_NOT_RUN. No tests, validators, linters, builds, audits, migrations or workflows executed. Current implementation and QA documentation anchor before this checkpoint: 301983b90f9fe568239e75cf7901c8f21aa8d03a.",
-  "next_action": "Continue authoring the 21 remaining test cases marked TO_AUTHOR and 10 fixture contracts marked TO_AUTHOR in bounded batches. Prioritize QA-05-002 protected migration downgrade and QA-12-001 independent answer-key recomputation, then QA-12-003 bilingual pedagogical equivalence, QA-14-003 frontend route authorization, QA-16-002/003/004 critical journeys, QA-18/19 mobile and performance, supply-chain provenance and operations. Inspect actual source, existing suites, fixture contracts and relevant ADR/ledger before implementation; do not create speculative endpoints or weaken product/security policy. Keep QA-10/#492 P0 blocked until browser-origin isolation is proven across supported browsers and independently reviewed. Preserve eight OWNER_DECISION_REQUIRED cases, three INDEPENDENT_REVIEW_REQUIRED cases, Track30 NO_GO and all existing legal/privacy/provider blockers. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or workflows until all implementation, test authoring, fixtures, docs, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
-  "anchor_sha": "301983b90f9fe568239e75cf7901c8f21aa8d03a",
+  "substep": "2026-12-11: authored QA-05-002 on Neopram/whetzy PR #516. Added backend/tests/test_migration_protection.py with 11 synthetic refusal scenarios across nine guarded migrations: revoked certification purchases, admin action audit context, admin failure evidence, BKT provenance, engine transition snapshots, exam question snapshots, learning-assistance event/session evidence, session delivery snapshots and test-out engine ledger. The DDL operation spy requires each downgrade to raise before any Alembic schema operation. Reused the existing provider-event and job-claim migration regression suites rather than duplicating them. Updated the QA case catalogue (QA-05-002 -> EXISTING_NOT_RUN), added FX-MIGRATION-DOWNGRADE-GUARDS as EXISTING_SYNTHETIC_CANDIDATE, updated the QA-05 acceptance family, master plan and document inventory. The real disposable PostgreSQL migration fixture remains TO_AUTHOR; no database downgrade/upgrade or restore rehearsal was run. All tests remain NOT_RUN.",
+  "next_action": "Continue with QA-12-001 independent answer-key recomputation. Inspect the content question schemas, answer-key derivation rules, source/licensing metadata and existing content QA suites before authoring; use deterministic synthetic question records and an independent recomputation oracle, and do not infer missing answer keys. Then update QA-12-003 bilingual pedagogical equivalence only after reviewing the actual ES/EN content pairing contract. Keep validation_mode=deferred and do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until the full authored project, fixtures, documentation, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
+  "anchor_sha": "ac476323b34f63a0b69e6767c1033d3ca1cf1c2f",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -94,10 +94,14 @@
     "Reconciled 8 commits after the prior checkpoint cursor de33f72138d49f256d710245054ef5813a86438c; branch comparison reported ahead_by=8, behind_by=0 and no divergence.",
     "Authored QA-04-004 cancellation regression: worker handler flushes a synthetic AnalyticsEvent then receives cancellation; contract requires no event row, durable failed job state, outcome-unknown marker and no requeue; NOT_RUN.",
     "Authored QA-04-004 PostgreSQL deadlock regression: two independent transactions acquire instructor-row locks in reverse order, one must receive SQLSTATE 40P01 and roll back its staged payout while the winner commits exactly one durable payout; gated by WHETZY_PG_TEST_URL; NOT_RUN.",
-    "Updated QA-04-004 case mapping, FX-PG-CONCURRENCY synthetic fixture notes, QA-04 acceptance matrix, QA master plan and document inventory; counts now 65 EXISTING_NOT_RUN, 21 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED."
+    "Updated QA-04-004 case mapping, FX-PG-CONCURRENCY synthetic fixture notes, QA-04 acceptance matrix, QA master plan and document inventory; counts now 65 EXISTING_NOT_RUN, 21 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED.",
+    "Authored QA-05-002 in backend/tests/test_migration_protection.py: 11 synthetic refusal scenarios cover nine protected downgrade migrations and assert no Alembic DDL operation occurs before the refusal; NOT_RUN.",
+    "Reused existing backend/tests/test_provider_event_migration.py and backend/tests/test_job_claim_token_migration.py for provider-event and worker-lease downgrade guards; avoided duplicate suites; NOT_RUN.",
+    "Added FX-MIGRATION-DOWNGRADE-GUARDS as a synthetic-only candidate fixture; retained FX-MIGRATION as TO_AUTHOR because real disposable DB migration rehearsal and restore coverage remain pending.",
+    "Updated QA-05-002 catalogue state, QA-05 acceptance family, fixture count, QA master plan and document inventory."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for the 21 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect actual target paths and existing tests/ledger/ADR before additions and prefer precise extensions over duplication.",
+    "Continue authoring executable suites and deterministic fixtures for the 20 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
@@ -105,7 +109,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (65 EXISTING_NOT_RUN, 21 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 26 fixture contracts (12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (66 EXISTING_NOT_RUN, 20 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -187,7 +191,8 @@
     "tests/test_final_evidence_bundle.py",
     "backend/tests/test_project_endpoints.py",
     "backend/tests/unit/test_model_registry.py",
-    "backend/tests/integration/test_transaction_recovery_pg.py"
+    "backend/tests/integration/test_transaction_recovery_pg.py",
+    "backend/tests/test_migration_protection.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -256,7 +261,12 @@
     "CHECKPOINT_ANCHOR: points to the exact implementation/QA documentation HEAD before the continuity-only checkpoint commits; validation_mode remains deferred.",
     "AUTHORING_ONLY: QA-04-004 cancellation and PostgreSQL deadlock recovery tests authored; NOT_RUN.",
     "REMOTE_STATIC 2026-12-11: 8 commits after prior cursor checkpoint; ahead_by=8, behind_by=0; branch has no divergence.",
-    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, validator, linter, build, dependency audit, migration or GitHub Actions workflow executed."
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, validator, linter, build, dependency audit, migration or GitHub Actions workflow executed.",
+    "AUTHORING_ONLY: QA-05-002 synthetic protected-downgrade guard regressions authored across nine migration modules; 11 refusal scenarios; NOT_RUN.",
+    "AUTHORING_ONLY: reused existing provider-event and job-claim migration guard suites; NOT_RUN.",
+    "CATALOG_RECONCILIATION: QA-05-002 now EXISTING_NOT_RUN; QA case states 66 EXISTING_NOT_RUN / 20 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no pytest, validator, linter, build, dependency audit, database migration, restore rehearsal or GitHub Actions workflow executed.",
+    "CHECKPOINT_ANCHOR: points to the exact implementation and QA documentation HEAD before this continuity-only checkpoint commit; validation_mode remains deferred."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
