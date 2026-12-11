@@ -81,6 +81,14 @@ class MockExamAttempt(Base):
     # NULL is reserved for legacy attempts; never synthesize a snapshot on submit.
     question_snapshots: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
+    # Learner progress is persisted after each answer/navigation action so a
+    # reload resumes the same sitting without changing its frozen draw/deadline.
+    saved_answers: Mapped[dict[str, int]] = mapped_column(JSON, nullable=False, default=dict)
+    current_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    # Optimistic concurrency prevents two tabs from silently overwriting one
+    # another's progress. Each accepted update increments this version.
+    progress_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+
     # The graded report, stored so a finished attempt can be reread without
     # rescoring (and so the numbers a learner was shown never change later).
     report: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
