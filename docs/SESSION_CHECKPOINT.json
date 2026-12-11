@@ -7,7 +7,7 @@
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
   "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundary: browser E2E does not yet cover test-out; concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed.",
   "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, create a real XCTest/XCUITest target before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from Playwright viewport emulation. Then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
-  "anchor_sha": "072e4bc152564bcbc9ba1007dd0e5979e862d8f1",
+  "anchor_sha": "91db6b39caf5fe85aba410f313f639f7e200dc5a",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -144,7 +144,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11: 98 cases total (73 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11 after QA-16-005 implementation: 98 cases total (74 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -356,16 +356,17 @@
     "CHECKPOINT_RECONCILIATION 2026-12-11: QA-18-004 moved to EXISTING_NOT_RUN; QA catalogue counts reconciled to 73/13/8/3; FX-MOBILE remains TO_AUTHOR for native Android/iOS device fixture coverage. All execution remains NOT_RUN.",
     "AUTHORING_ONLY 2026-12-11: Android native entry-point instrumentation authored but NOT compiled or run; no native build, install, iOS test target creation, test execution or workflow performed.",
     "TIMED_EXAM: expiry, partial submission, duplicate-submit rejection and immutable completed mock report have existing/new integration coverage; all NOT_RUN.",
-    "RECOVERY_GAP: reload/reconnect of an in-progress timed exam is not supported by the current API/UI and is explicitly tracked as QA-16-005 TO_AUTHOR.",
+    "HISTORICAL_RECOVERY_GAP (superseded): reload/reconnect of an in-progress timed exam was unsupported before QA-16-005 implementation; see current resume routes and tests.",
     "TEST_EXECUTION: NOT_RUN by Owner instruction; no pytest, E2E, build, validator, lint, audit, migration or workflow executed.",
     "AUTHORING_ONLY 2026-12-11: QA-16-005 resume implementation and tests authored; static source edits only. No tests, builds, migration, schema validation, lint, typecheck, audit or GitHub Actions executed.",
-    "MIGRATION_CHAIN: 20261211_exam_progress follows 20261130_admin_failure_audit, the last migration in the inspected branch chain; upgrade/downgrade SQL has not been executed."
+    "MIGRATION_CHAIN: 20261211_exam_progress follows 20261130_admin_failure_audit, the last migration in the inspected branch chain; upgrade/downgrade SQL has not been executed.",
+    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-16-005 moved TO_AUTHOR → EXISTING_NOT_RUN after implementation and backend/hook/API/E2E test authoring. Execution remains NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: 73 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-002/003/004 and QA-18-004 have written journeys but remain NOT_RUN; native Android/iOS device acceptance remains open. validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 98 cases across 24 families: 74 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-005 is now EXISTING_NOT_RUN; QA-16-002/003/004 and QA-18-004 also have written journeys but remain NOT_RUN; native Android/iOS device acceptance remains open. validation_mode=deferred.",
   "validation_mode": "deferred"
 }
