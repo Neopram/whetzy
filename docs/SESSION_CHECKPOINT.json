@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-18-001 PWA offline journey exists in frontend/e2e/offline.spec.ts; QA-18-004 mobile viewport/touch contracts authored in frontend/e2e/mobile-viewport-accessibility.spec.ts for 320×640, 390×844 and 844×390 touch-enabled contexts. It checks auth/home overflow, ≥16px inputs, ≥44px primary CTA, viewport-fit=cover, safe-bottom token declaration and focused-field viewport bounds. It does not emulate physical keyboard, real notch/home-indicator insets or native WebView. QA-18-002 Android and QA-18-003 iOS remain TO_AUTHOR because no instrumented Android suite or XCTest/XCUITest target was found. All tests remain NOT_RUN; no installation, build, validator, audit or workflow executed.",
-  "next_action": "Continue QA-18 native coverage: inspect Android/iOS project test-target structure and author Android instrumentation plus iOS XCTest/XCUITest contracts only where the existing native project can support them without unverified build assumptions. Cover app launch/resume, deep-link routing, system back, push-permission decision states and safe-area/keyboard lifecycle; keep real-device evidence separate from emulation. Then proceed to QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until the final acceptance phase is explicitly authorized.",
-  "anchor_sha": "88ada4718d48f71b2737e8a11b8738c3d8bfbe86",
+  "substep": "2026-12-11: QA-18-001 PWA offline journey exists in frontend/e2e/offline.spec.ts; QA-18-004 mobile viewport/touch contracts authored in frontend/e2e/mobile-viewport-accessibility.spec.ts for 320×640, 390×844 and 844×390 touch-enabled contexts. It checks auth/home overflow, ≥16px inputs, ≥44px primary CTA, viewport-fit=cover, safe-bottom token declaration and focused-field viewport bounds. It does not emulate physical keyboard, real notch/home-indicator insets or native WebView. QA-18-002 remains TO_AUTHOR after a partial Android instrumentation slice was added for MainActivity launch and custom/HTTPS deep-link resolution; back/resume and push permission remain pending. QA-18-003 remains TO_AUTHOR because the Xcode project has only an App target and no XCTest/XCUITest target. All tests remain NOT_RUN; no installation, build, validator, audit or workflow executed.",
+  "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, decide/author a real XCTest/XCUITest target in the Xcode project before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from the Playwright viewport emulation. Then proceed to QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until the final acceptance phase is explicitly authorized.",
+  "anchor_sha": "d004d29f5fb9c4e039c8520219fabf46021287da",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -122,7 +122,9 @@
     "Inspected timed exam routes and backend integration suites. Confirmed mock/track exam expiry handling, partial submissions, duplicate-submit 409, report reread immutability and ownership isolation are already covered by NOT_RUN tests; no duplicate tests authored.",
     "Reconciled QA-16-003 target paths and acceptance with the existing placement/mock-exam browser journeys plus backend timed-exam integration suites. Documented active-attempt browser resume after reload as a product/API gap: no in-progress attempt retrieval route exists in the inspected router.",
     "Inspected PWA offline queue, service worker, viewport metadata, safe-area CSS, Capacitor configuration and Android/iOS project files; distinguished browser coverage from native-device evidence.",
-    "Authored frontend/e2e/mobile-viewport-accessibility.spec.ts for touch-enabled compact portrait, large portrait and landscape viewports; updated QA-18-004, FX-MOBILE strategy/note, acceptance family, QA master plan, document inventory and checkpoint. Test NOT_RUN."
+    "Authored frontend/e2e/mobile-viewport-accessibility.spec.ts for touch-enabled compact portrait, large portrait and landscape viewports; updated QA-18-004, FX-MOBILE strategy/note, acceptance family, QA master plan, document inventory and checkpoint. Test NOT_RUN.",
+    "Inspected native test harnesses: Android Gradle already declares AndroidJUnitRunner/AndroidX test dependencies but had no androidTest source; iOS Xcode project contains only the App target and no XCTest/XCUITest target.",
+    "Authored partial Android NativeEntryPointTest.java for MainActivity launch and custom/HTTPS app-link intent resolution. QA-18-002 remains TO_AUTHOR for back/resume, Push permission, keyboard/safe-area and real-device evidence; QA-18-003 remains TO_AUTHOR pending an actual iOS test target."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -226,7 +228,8 @@
     "frontend/src/test/route-authorization.test.tsx",
     "frontend/e2e/admin.spec.ts",
     "WHETZY_FRONTEND_MAP.md",
-    "frontend/e2e/mobile-viewport-accessibility.spec.ts"
+    "frontend/e2e/mobile-viewport-accessibility.spec.ts",
+    "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -325,7 +328,8 @@
     "REMOTE_STATIC: latest authored documentation commit before this checkpoint is b3ed0d7e48a3c2cdd7918587540d7fd5c1c2690d; this checkpoint commit is continuity-only. Branch comparison from prior anchor 351eccf648dda41be05afbad8dbfae723037b7ab reported 9 commits ahead, 0 behind before the QA-16 documentation reconciliation.",
     "AUTHORING_ONLY 2026-12-11: QA-16-003 lifecycle evidence reconciled with existing backend mock/track exam suites; late-submit expiry, duplicate-submit rejection, immutable report reread and cross-user isolation are existing NOT_RUN coverage. Browser active-attempt resume is not implemented in the inspected route surface. No test or workflow executed.",
     "AUTHORING_ONLY 2026-12-11: QA-18-004 mobile viewport E2E authored for three touch-enabled browser viewports; native Android/iOS lifecycle remains uncovered. No Playwright, build, native sync, install, validator, audit or workflow executed.",
-    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-18-004 moved to EXISTING_NOT_RUN; QA catalogue counts reconciled to 73/13/8/3; FX-MOBILE remains TO_AUTHOR for native Android/iOS device fixture coverage. All execution remains NOT_RUN."
+    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-18-004 moved to EXISTING_NOT_RUN; QA catalogue counts reconciled to 73/13/8/3; FX-MOBILE remains TO_AUTHOR for native Android/iOS device fixture coverage. All execution remains NOT_RUN.",
+    "AUTHORING_ONLY 2026-12-11: Android native entry-point instrumentation authored but NOT compiled or run; no native build, install, iOS test target creation, test execution or workflow performed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
