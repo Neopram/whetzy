@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004 y QA-12-001, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 67 casos con suite existente catalogada y no ejecutada. Las regresiones usan exclusivamente registros sintéticos y una muestra de diez claves de contenido contrastadas contra referencias independientes y metadatos de licencia; no invocan servicios externos ni ejecutan código de preguntas. La batería continúa incompleta: 19 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001 y QA-12-003, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 68 casos con suite existente catalogada y no ejecutada. Las regresiones nuevas usan registros sintéticos, diez claves contrastadas con referencias independientes y ocho pares ES/EN revisados mediante anclas semánticas, skill curricular, dificultad efectiva y alineación de distractores; no invocan servicios externos ni ejecutan código de preguntas. La batería continúa incompleta: 18 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
@@ -301,3 +301,16 @@ El fixture no importa el grader de producción, no hace fetch de red y no ejecut
 QA-12-001 pasa a EXISTING_NOT_RUN. FX-CONTENT documenta el manifest real, pero continúa como EXISTING_SYNTHETIC_CANDIDATE; la auditoría editorial independiente, la equivalencia pedagógica ES/EN de QA-12-003 y la sign-off global de Track30 siguen abiertas. Todos los casos permanecen NOT_RUN y no se ejecutó pytest, scripts de contenido/licencias, validators, builds ni GitHub Actions.
 
 Conteo actualizado: 97 casos — 67 EXISTING_NOT_RUN, 19 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
+
+
+## QA-12-003 — equivalencia pedagógica ES/EN (2026-12-11)
+
+Se creó backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json con ocho pares de preguntas de tres tracks y siete skills curriculares: Manifiesto Ágil, Scrum, autenticación de sesión, JWT, OAuth2, variables y bucle for. La referencia identifica el objetivo de aprendizaje en ambos idiomas, skill y nombre curricular esperado, tipo y dificultad efectiva. Para preguntas antiguas de Track30 que no declaran difficulty_tier en el JSON se respeta el contrato observado en content_loader: el cargador persiste difficulty_tier o usa medium como valor por defecto; no se inventan niveles editoriales.
+
+La suite backend/tests/content/test_bilingual_equivalence.py comprueba que cada par conserve el mismo skill y objetivo curricular, dificultad efectiva, anclas de enunciado/explicación y significado de opciones/distractores en idéntica posición; para respuestas libres exige equivalencia del accepted answer y para preguntas ejecutables compara el código embebido y la salida esperada sin ejecutar el código. Las mutaciones negativas cubren pérdida de negación en inglés, permuta de distractores, cambio de dificultad y deriva de respuesta libre.
+
+El contrato no depende de traducción automática ni de igualdad literal de los enunciados. La muestra comprueba invariantes curados y detecta regresiones concretas; no puede certificar por sí sola la naturalidad, claridad, ausencia de ambigüedad o equivalencia pedagógica de todo el banco. La revisión editorial bilingüe independiente y el sign-off de licencias siguen siendo gates separados.
+
+QA-12-003 pasa a EXISTING_NOT_RUN. FX-CONTENT registra ambas muestras; el inventario total de fixtures permanece 27. Todos los casos siguen NOT_RUN y no se ejecutó pytest, scripts de contenido/licencias, validators, builds ni GitHub Actions.
+
+Conteo actualizado: 97 casos — 68 EXISTING_NOT_RUN, 18 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
