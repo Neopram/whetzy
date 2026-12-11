@@ -910,3 +910,5 @@ El collector no ofrece un modo de row-lock y no bloquea las filas Question. Los 
 ### Restore error propagation correction — 2026-11-30
 
 `scripts/db_restore.sh` ya no silencia errores de `pg_restore`: filtra solo la advertencia de compatibilidad `transaction_timeout`, conserva `PIPESTATUS[0]` y aborta antes de la verificación SQL si el restore falla. La regresión automatizada está en `scripts/test_db_restore_error_handling.sh` y se ejecuta en el job backend de CI. **El test todavía no tiene resultado ejecutado**; el restore drill real y la validación de backups siguen pendientes. No ejecutar restore sobre producción para validar esta corrección.
+
+QA-18: `NativeLifecycleTest.java` comprueba únicamente el ciclo de vida del Activity nativo; no equivale a recuperar estado JavaScript tras process death. El plugin de push nativo no está cableado: `usePushNotifications` es Web Push y no debe solicitarse `POST_NOTIFICATIONS` hasta que FCM y su flujo de consentimiento existan.
