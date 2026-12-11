@@ -414,12 +414,13 @@
       "name": "Mobile native and PWA",
       "wave": "W3/W9",
       "risk": "HIGH",
-      "state": "PWA offline queue and mobile viewport emulation authored; Android/iOS native device lifecycle and store/device acceptance remain open.",
+      "state": "PWA offline and mobile viewport contracts authored; Android host/deep-link instrumentation partially authored; Android lifecycle/permission and iOS native test target/device acceptance remain open.",
       "existing_paths": [
         "frontend/android/",
         "frontend/ios/",
         "frontend/e2e/offline.spec.ts",
-        "frontend/e2e/mobile-viewport-accessibility.spec.ts"
+        "frontend/e2e/mobile-viewport-accessibility.spec.ts",
+        "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java"
       ],
       "planned_cases": [
         "Android release-build/device smoke",
