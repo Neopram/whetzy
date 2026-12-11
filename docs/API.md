@@ -131,6 +131,9 @@ are blueprinted and in what passing earns.
 POST /exams/mock/start                      → certification mock (10.3), body {track_id}
 POST /exams/mock/{attempt_id}/submit        → per-domain report; pass/fail + certificate only for a certifying sitting
 GET  /exams/mock/{attempt_id}               → rereads a graded attempt
+GET  /exams/mock/active?track_id=...&kind=... → restores the newest owned in-progress mock/certifying attempt, original deadline and frozen delivery
+GET  /exams/track/active?kind=...&track_id=...&module_id=... → restores the newest owned in-progress track final/test-out (module_id required for test_out)
+PUT  /exams/attempts/{attempt_id}/progress   → replaces saved answers + current question index; requires expected_version (409 on stale write)
 
 GET  /exams/track/{track_id}/blueprint      → questions, minutes, pass mark (before committing)
 POST /exams/track/{track_id}/start          → course final exam (17.2)
@@ -150,6 +153,8 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 | Endpoint | Gotcha |
 |---|---|
 | `POST /exams/track/{...}/submit` | The path parameter is the **attempt id**, not the track id |
+| `GET /exams/mock/active`, `GET /exams/track/active` | Authenticated owner only; returns only an `in_progress` attempt and the original `expires_at`; 404 when none exists; never returns another user's attempt |
+| `PUT /exams/attempts/{attempt_id}/progress` | Full replacement with optimistic `expected_version`; 404 for another owner, 409 for stale version/finished/expired attempt, 422 for undelivered question IDs or invalid position; server never accepts client-supplied question snapshots/deadlines |
 | `POST /exams/track/{track_id}/start` | 400 on a certification track — use `/exams/mock/start` instead |
 | `POST /exams/mock/{...}/submit` | Never a scaled score. A plain mock has no pass; a certifying sitting (`kind=certifying`) adds `passed`, `pass_pct`, `pass_note_*` and, if passed on time, `certificate` |
 | `POST /exams/certification/{track_id}/start` | 402 `certification_purchase_required` only with `CERTIFICATION_PAYWALL=true` and no purchase; one purchase covers every retake (ADR-49) |
