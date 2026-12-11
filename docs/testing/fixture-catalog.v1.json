@@ -296,7 +296,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E uses a disposable registered learner and asserts direct /admin navigation is denied before any /api/v1/admin/* request. Backend endpoint guards are tested separately; this fixture does not mock or replace server-side authorization or 2FA."
+      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E covers anonymous /admin deep links (auth form, zero admin API calls) and a disposable registered learner (owner-only denial, zero admin API calls). Backend endpoint guards are tested separately; this fixture does not mock or replace server-side authorization or 2FA."
     },
     {
       "fixture_id": "FX-A11Y",
