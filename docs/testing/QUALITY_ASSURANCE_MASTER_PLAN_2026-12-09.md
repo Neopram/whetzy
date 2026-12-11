@@ -248,3 +248,8 @@ La inspección de `backend/app/api/v1/endpoints/project.py` confirmó que las co
 ## QA-03-004 — atomicidad del webhook Paddle de certificación (2026-12-11)
 
 La ruta `backend/app/api/v1/endpoints/webhooks.py` inserta y hace flush de `PaddleEvent` antes de aplicar el efecto; el contrato del modelo exige que el ledger y el efecto se confirmen en una sola transacción. Se añadió a la suite existente `backend/tests/unit/test_paddle_billing.py` una regresión adversaria que sustituye temporalmente `grant_paddle` por un doble que modifica una cuenta sintética, inserta una compra sintética, hace flush y falla. El primer request debe devolver 500 y dejar cero filas del evento y de la compra, sin conservar la mutación de cuenta. Después se restaura el servicio real y se reenvía exactamente el mismo evento: debe procesarse una vez. QA-03-004 pasa a `EXISTING_NOT_RUN`, fixture `FX-BILLING`; no se ejecutó ningún test y no se llamó a Paddle.
+
+
+## QA-11-004 — conservar el checkpoint DKT que sigue sirviendo ante rollback fallido (2026-12-11)
+
+La inspección de `backend/app/ml/registry.py` mostró que `_load_sync` carga el artefacto antes de sustituir `_model`, `_version`, `_metadata` y `_checkpoint_dir`. La suite `backend/tests/unit/test_model_registry.py` solo comprobaba que una versión inexistente falla; no verificaba que un artefacto corrupto preserve el modelo anterior. Se añadió una prueba con dos directorios de checkpoint sintéticos, un modelo activo centinela y un cargador Torch falso que falla al leer el candidato. El oráculo exige conservar objeto activo, versión, metadata con `source_sha`, ruta del checkpoint y descubrimiento de versiones. QA-11-004 queda `EXISTING_NOT_RUN`; la prueba no carga pesos reales ni llama a un proveedor/modelo externo.
