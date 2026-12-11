@@ -453,3 +453,5 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `backend/tests/unit/test_paddle_billing.py` | test | firma Paddle (secreto, cuerpo, timestamp y cabecera) y rechazo HTTP sin escribir el ledger ni conceder entitlement | escrito; `NOT_RUN`; solo fixtures sintéticas | 2026-12-11 |
 
 | `backend/tests/unit/test_model_registry.py` | test | descubrimiento/versionado de checkpoints DKT y preservación del modelo servido y su provenance ante carga fallida del candidato | escrito; `NOT_RUN`; artefactos sintéticos sin pesos reales | 2026-12-11 |
+
+| `backend/tests/integration/test_transaction_recovery_pg.py` | test de recuperación | cancelación de worker revierte efecto DB no confirmado y deja outcome unknown; deadlock PostgreSQL SQLSTATE 40P01 revierte el payout del perdedor y deja un único commit ganador | escrito; `NOT_RUN`; SQLite efímero + PostgreSQL desechable `WHETZY_PG_TEST_URL` | 2026-12-11 |
