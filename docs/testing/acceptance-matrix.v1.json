@@ -270,14 +270,16 @@
       "name": "Content, curriculum and licensing",
       "wave": "W2/W8",
       "risk": "CRITICAL",
-      "state": "Independent answer-key sample authored; bilingual equivalence and full editorial/license sign-off remain open",
+      "state": "Independent answer-key and bilingual-equivalence samples authored; full-corpus editorial/license sign-off remains open",
       "existing_paths": [
         "backend/tests/content/",
         "scripts/check_question_bank.py",
         "scripts/check_source_licenses.py",
         "content/release_gates.json",
         "backend/tests/content/test_answer_key_independent.py",
-        "backend/tests/content/fixtures/answer_key_reference.sample.json"
+        "backend/tests/content/fixtures/answer_key_reference.sample.json",
+        "backend/tests/content/test_bilingual_equivalence.py",
+        "backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json"
       ],
       "planned_cases": [
         "Answer-key independent recomputation",
@@ -286,7 +288,8 @@
         "Filler, duplicates, ambiguity and stale technology",
         "Executable reference code and counterexample",
         "Track30 independent review",
-        "QA-12-001: ten curated answer references across five registered sources/four answer modes; independent option-index and free-answer/output oracle; source/license and rationale checks; NOT_RUN."
+        "QA-12-001: ten curated answer references across five registered sources/four answer modes; independent option-index and free-answer/output oracle; source/license and rationale checks; NOT_RUN.",
+        "QA-12-003: eight curated ES/EN pairs across three tracks/seven skills; same curriculum skill, effective difficulty, semantic anchors, aligned distractors, answer semantics and code/output payload; mutation controls; NOT_RUN."
       ],
       "final_execution_gate": "FINAL_AND_EDITORIAL_LICENSE_SIGNOFF"
     },
