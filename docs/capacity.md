@@ -349,75 +349,31 @@ async def process_pending_jobs():
 
 ## Load Testing (k6)
 
-### Baseline Test
+The former 1,000-VU mixed baseline is retired. It used stale routes, had malformed
+JavaScript quoting and included live tutor-provider requests. The compatibility
+entry point `backend/tests/load/baseline.js` now re-exports the guarded
+read-only API workload; it cannot be used against production.
 
-Create `backend/tests/load/baseline.js`:
+See `backend/tests/load/README.md` for the exact workloads and safety gates:
 
-```javascript
-import http from 'http';
-import { check, group, sleep } from 'k6';
+- `api_latency.js`: 10 VUs, read-only health/content/glossary endpoints, route
+  latency/error metrics and p50/p95/p99.
+- `db_pool_saturation.js`: 40-VU read-only pressure profile followed by a
+  recovery probe. It does not create jobs, payments, tutor calls or learning
+  mutations, and does not claim that every pool configuration saturates.
+- `tutor_budget.js`: five local-only calls against a loopback fake provider,
+  with synthetic tokens and SQL telemetry reporting. No real provider is used.
 
-export const options = {
-  stages: [
-    { duration: '2m', target: 100 },    // Ramp-up to 100 VUs over 2 min
-    { duration: '5m', target: 1000 },   // Climb to 1,000 VUs
-    { duration: '2m', target: 0 },      // Ramp-down to 0
-  ],
-  thresholds: {
-    http_req_duration: ['p(95)<500', 'p(99)<1000'],  // 95th percentile <500ms
-    http_req_failed: ['rate<0.1'],  // Error rate <10%
-  },
-};
+**Mandatory safety gate:** scripts require an explicit disposable-local target
+or an exact-host isolated-staging allowlist plus
+`WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY`. Production hostnames
+(`*.whetzy.com`, Railway and Render) are rejected. Never point a load test at
+production or a shared database.
 
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000';
-
-export default function () {
-  group('Health check', () => {
-    let res = http.get(`${BASE_URL}/health`);
-    check(res, { 'health is 200': (r) => r.status === 200 });
-  });
-
-  group('Get glossary (paginated)', () => {
-    let res = http.get(`${BASE_URL}/api/v1/glossary?limit=50`);
-    check(res, { 'glossary is 200': (r) => r.status === 200 });
-  });
-
-  group('Get tracks', () => {
-    let res = http.get(`${BASE_URL}/api/v1/tracks`);
-    check(res, { 'tracks is 200': (r) => r.status === 200 });
-  });
-
-  sleep(1);
-}
-```
-
-### Run Locally
-
-```bash
-# Install k6
-brew install k6  # macOS
-# or: https://k6.io/docs/getting-started/installation/
-
-# Run test
-k6 run backend/tests/load/baseline.js --vus 100 --duration 60s
-
-# Or with a specific base URL
-BASE_URL=https://api.whetzy.com k6 run baseline.js
-```
-
-### Metrics to Monitor
-
-- **http_req_duration**: Response time (p50, p95, p99)
-- **http_req_failed**: Percentage of failed requests
-- **http_reqs**: Total requests per second (throughput)
-- **vus**: Virtual users active at each stage
-
-**Expected results** (baseline, 1,000 VUs):
-- p95 latency: <500ms (API is responsive)
-- Error rate: <1% (requests succeeding)
-- Throughput: ~160 req/sec (2 workers, with 50ms avg response time)
-
----
+No numeric SLA is asserted until the Owner approves a workload-specific target.
+The checked-in LLM price catalogue is empty, so tutor cost remains NULL until a
+verified price source exists; do not report a fabricated zero or estimate.
+All load scripts are authored but NOT_RUN under deferred validation.
 
 ## Backup & Disaster Recovery
 
