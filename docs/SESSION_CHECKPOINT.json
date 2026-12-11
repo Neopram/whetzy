@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: reconciled all 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c (19 changed paths); confirmed docs/AUTONOMOUS_STATE.md unchanged and no master/production mutation. Authored QA-14-001 component-state suite plus accessible LoadingState/EmptyState semantics (f76bdb768e7d), QA-02-003 optional FSRS timestamp/replay cases in the existing transition suite (a9a0b7c2f254), and QA-14-002 store idempotency regression plus setActiveTrack duplicate-PATCH correction (102c5efb7b5a). These cases are EXISTING_NOT_RUN. Static repository review only. No tests, validators, builds, dependency audits, migrations or workflows executed.",
-  "next_action": "Continue the 29 remaining TO_AUTHOR test cases and 11 TO_AUTHOR fixture contracts in bounded batches. Inspect current source and existing suites before adding anything; update target paths and acceptance oracles precisely. Preserve all OWNER_DECISION_REQUIRED and INDEPENDENT_REVIEW_REQUIRED blockers, #492 P0 and Track30 NO_GO. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or GitHub Actions until all code, contracts, fixtures, docs, ledger and ADR reconciliation are complete and the final gate is explicitly authorized.",
-  "anchor_sha": "102c5efb7b5a32bf2cd74b4a9690bb6589e23399",
+  "substep": "2026-12-11: resumed on the correct repository Neopram/whetzy and reconciled the branch after the prior checkpoint. Compared e7d41b28ba786eab905f18bb8576818abaace46c to the integration branch (6 later commits; no divergence) and inspected the checkpoint, QA plan, case/fixture catalogues, acceptance matrix, inventory and authored QA-14/QA-02/QA-14 source/test diffs. Confirmed anchor 102c5efb7b5a32bf2cd74b4a9690bb6589e23399 plus one checkpoint-only commit before this batch. Reconciled QA-24-001/002 to the existing exact-SHA suite, authored three additional adversarial regressions (boolean run_id, duplicate CI run ID, duplicate case evidence), marked FX-RELEASE as an existing synthetic fixture, and updated the catalogue, QA plan, matrix and document inventory. Current pre-checkpoint branch HEAD: f71ecdc68c82528d9d6d4d466b18cfc9d92f3bb2. All new/linked cases remain NOT_RUN. No tests, validators, builds, audits, migrations or workflows executed.",
+  "next_action": "Continue authoring the 27 remaining TO_AUTHOR test cases and 10 TO_AUTHOR fixture contracts in bounded batches. Inspect current source, existing suites, schemas and ADR/ledger before adding anything; prefer extending a precise existing suite over duplicating it. Prioritize the unblocked high-risk contracts (object authorization, transaction atomicity/recovery, migration protection, webhook signature verification, adaptive rollback, bilingual/content checks, and P0 browser isolation) while keeping resource-limit and provider-transfer oracles blocked where Owner decisions are required. Preserve all OWNER_DECISION_REQUIRED and INDEPENDENT_REVIEW_REQUIRED blockers, #492 P0 and Track30 NO_GO. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or GitHub Actions until all code, contracts, fixtures, docs, ledger and ADR reconciliation are complete and the final gate is explicitly authorized.",
+  "anchor_sha": "f71ecdc68c82528d9d6d4d466b18cfc9d92f3bb2",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -79,17 +79,21 @@
     "Reconciled the 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c; inspected the affected files and confirmed the authoritative task ledger was not changed in this batch.",
     "Authored QA-14-001 frontend component-state contract tests and corresponding accessibility corrections for LoadingState live announcements and decorative EmptyState emoji; catalogue state is EXISTING_NOT_RUN.",
     "Authored QA-02-003 timestamp boundary regressions in the existing adaptive transition replay suite; optional FSRS timestamps remain nullable while captured_at must be present and timezone-aware. Catalogue case state is EXISTING_NOT_RUN.",
-    "Authored QA-14-002 active-track store idempotency regressions and corrected setActiveTrack to avoid duplicate PATCH mutations for an already-active identity; target-path regression suite remains NOT_RUN."
+    "Authored QA-14-002 active-track store idempotency regressions and corrected setActiveTrack to avoid duplicate PATCH mutations for an already-active identity; target-path regression suite remains NOT_RUN.",
+    "Reconciled the six commits after the previously recorded e7d41b28 checkpoint against the live #516 branch; inspected the three QA-14/QA-02/QA-14 authoring commits and the associated checkpoint, plan, acceptance matrix and inventory changes. No branch divergence found.",
+    "Reclassified QA-24-001 and QA-24-002 as EXISTING_NOT_RUN after confirming exact-SHA consistency and non-PASS/missing-evidence rejection coverage in tests/test_final_evidence_bundle.py; linked FX-RELEASE to its synthetic in-test bundle factory.",
+    "Added three adversarial release-evidence regressions for boolean run_id, duplicate workflow run IDs and duplicate case evidence records; updated the case catalogue, fixture catalogue, QA master plan, acceptance matrix and document inventory. All remain NOT_RUN."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for all cases currently marked TO_AUTHOR; reconcile every target path with the actual code and existing ledger/ADR before adding redundant tests.",
+    "Continue authoring executable suites and deterministic fixtures for the 27 cases still marked TO_AUTHOR and 10 fixtures still marked TO_AUTHOR; reconcile every target path with actual code and existing tests/ledger/ADR before adding anything redundant.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
     "Keep issue #492 OPEN/P0 until the opaque-origin browser isolation, storage/cookie/navigation/message checks, resource contract and independent review are accepted on a final SHA.",
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
-    "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final."
+    "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
+    "QA-24 reconciliation: 97 cases total; 59 EXISTING_NOT_RUN, 27 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 26 total; 12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -167,7 +171,8 @@
     "frontend/src/test/component-state-contracts.test.tsx",
     "backend/tests/unit/test_quiz_engine_transition.py",
     "frontend/src/stores/useAppStore.ts",
-    "frontend/src/test/store-idempotency.test.ts"
+    "frontend/src/test/store-idempotency.test.ts",
+    "tests/test_final_evidence_bundle.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -225,7 +230,10 @@
     "REMOTE_STATIC 2026-12-11: PR #516 remains OPEN/DRAFT/unmerged at f76bdb768e7dc183eac7eb38678d569179179270; exact-SHA pull_request workflow list is empty; no CI was started.",
     "AUTHORING_ONLY: QA-14-001 source/test/documentation authored; test execution NOT_RUN by Owner instruction.",
     "AUTHORING_ONLY: QA-02-003 regression cases added to existing suite; execution_status remains NOT_RUN.",
-    "AUTHORING_ONLY: QA-14-002 store idempotency contract added; tests and API calls NOT_RUN."
+    "AUTHORING_ONLY: QA-14-002 store idempotency contract added; tests and API calls NOT_RUN.",
+    "AUTHORING_ONLY: three additional exact-SHA evidence bundle negative tests authored; NOT_RUN.",
+    "REMOTE_STATIC: branch tip before checkpoint update matched f71ecdc68c82528d9d6d4d466b18cfc9d92f3bb2; no unreviewed commits after this batch.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, validator, linter, build, dependency audit, migration or GitHub Actions workflow executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
