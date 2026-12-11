@@ -123,17 +123,19 @@
       "name": "Alembic migrations and recovery",
       "wave": "W9",
       "risk": "CRITICAL",
-      "state": "Partial exact-SHA evidence",
+      "state": "Protected downgrade regression authored; disposable database migration rehearsal remains NOT_RUN",
       "existing_paths": [
         "backend/alembic/versions/",
-        "backend/tests/"
+        "backend/tests/",
+        "backend/tests/test_migration_protection.py"
       ],
       "planned_cases": [
         "Empty PostgreSQL upgrade",
         "Supported predecessor upgrade",
         "Protective downgrade and re-upgrade",
         "Single-head, FK/index/data checks",
-        "Backup restore and rollback drill"
+        "Backup restore and rollback drill",
+        "Source-level protected-downgrade guard matrix covers revocation, admin audit/failure evidence, BKT provenance, engine/exam/session snapshots, learning-assistance evidence and test-out ledger; all NOT_RUN."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -529,5 +531,5 @@
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
   "test_case_count": 97,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
-  "fixture_count": 26
+  "fixture_count": 27
 }
