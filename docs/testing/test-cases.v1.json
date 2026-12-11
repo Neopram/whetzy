@@ -619,13 +619,13 @@
     {
       "case_id": "QA-11-004",
       "family_id": "QA-11",
-      "title": "Promotion and rollback preserve provenance and prior serving parameters",
+      "title": "Failed DKT checkpoint rollback preserves the previously serving model and provenance",
       "kind": "recovery",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_ml_rollback.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_model_registry.py",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "A rejected model candidate cannot overwrite the previous serving model.",
+      "acceptance": "When a discovered candidate checkpoint fails while loading its model artifact, rollback raises without replacing the active model object, active version, metadata/source provenance or checkpoint path; both versions remain discoverable for explicit recovery.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
