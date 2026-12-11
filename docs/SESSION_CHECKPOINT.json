@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-16 timed exam lifecycle audit completed. Existing server contracts cover server-derived deadline, late submission marked expired, partial answers, duplicate-submit 409 and immutable mock result reread; added an integrated mock case combining expired finalization + 409 duplicate + identical GET report, and strengthened track expiry test to reject a second submit. Inspected recovery: active mock GET /mock/{attempt_id} returns 409 until a report exists; no in-progress track GET route; MockExamScreen and useTimedExam keep attempt answers/index in component state. Persisted snapshot alone does not permit reload recovery. Registered QA-16-005 TO_AUTHOR for implementing a resume API plus persistence of same attempt ID, frozen questions, original deadline, current position and saved answers, with owner isolation and no duplicate side effects. QA-16-002/003/004 remain EXISTING_NOT_RUN; expiry/partial/idempotency test additions remain NOT_RUN. Case count 98 = 73 EXISTING_NOT_RUN / 14 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. QA-18 partial native/viewport work remains recorded in this checkpoint; validation stays deferred.",
-  "next_action": "Resolve QA-16-005 before treating the timed-exam journey as complete: define and implement an explicit authenticated resume contract for in-progress mock/track attempts, persist submitted selections/current position, recover the original frozen snapshot/deadline after browser reload or reconnect, and enforce owner isolation plus one-time finalization. Then author backend/tests/integration/test_exam_resume.py and frontend/e2e/timed-exam-recovery.spec.ts; do not mark the case existing until implementation and its tests are present. After that continue QA-18 Android lifecycle/permissions and iOS XCTest target, then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Keep validation_mode=deferred; run no test, build, validator, audit, migration or workflow.",
-  "anchor_sha": "d004d29f5fb9c4e039c8520219fabf46021287da",
+  "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundary: browser E2E does not yet cover test-out; concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed.",
+  "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, create a real XCTest/XCUITest target before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from Playwright viewport emulation. Then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
+  "anchor_sha": "072e4bc152564bcbc9ba1007dd0e5979e862d8f1",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -129,7 +129,11 @@
     "Added backend/tests/integration/test_mock_exam.py integrated expired finalization contract: late submit is persisted expired, duplicate submit returns 409 and GET returns the identical frozen report; NOT_RUN.",
     "Strengthened backend/tests/integration/test_track_exam.py late-finalization contract so an expired sitting's duplicate submit also returns 409; NOT_RUN.",
     "Registered QA-16-005 as TO_AUTHOR because active-attempt recovery is not implemented: mock result GET returns 409 before submission, no track resume GET exists, and selected answers/index remain component-local.",
-    "Updated FX-ADAPTIVE note, QA-16 acceptance family, case catalogue, master plan and document inventory; case total 98 with 73/14/8/3 states."
+    "Updated FX-ADAPTIVE note, QA-16 acceptance family, case catalogue, master plan and document inventory; case total 98 with 73/14/8/3 states.",
+    "Implemented QA-16-005 persistence fields and migration with downgrade protection; added owner-scoped mock/track active-resume endpoints and optimistic-version progress update endpoint.",
+    "Integrated reload restoration and serialized answer/index persistence into MockExamScreen and useTimedExam/TrackExamScreen; added API wrappers.",
+    "Authored five synthetic backend resume integration tests, hook restoration/version-order test, API wrapper contracts and two real-browser reload E2E journeys. All remain NOT_RUN.",
+    "Updated API documentation and user-only authorization matrix for the three new resume/progress routes; reconciled QA-16-005 to EXISTING_NOT_RUN."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -236,7 +240,21 @@
     "frontend/e2e/mobile-viewport-accessibility.spec.ts",
     "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java",
     "backend/tests/integration/test_mock_exam.py",
-    "backend/tests/integration/test_track_exam.py"
+    "backend/tests/integration/test_track_exam.py",
+    "backend/alembic/versions/20261211_exam_progress.py",
+    "backend/app/models/exam.py",
+    "backend/app/schemas/exam.py",
+    "backend/app/api/v1/endpoints/exams.py",
+    "backend/tests/integration/test_exam_resume.py",
+    "frontend/src/services/api.ts",
+    "frontend/src/hooks/useTimedExam.ts",
+    "frontend/src/pages/MockExamScreen.tsx",
+    "frontend/src/pages/TrackExamScreen.tsx",
+    "frontend/src/test/hooks.useTimedExam.test.tsx",
+    "frontend/src/test/api.wrappers.test.ts",
+    "frontend/e2e/timed-exam-recovery.spec.ts",
+    "backend/tests/authz_matrix.json",
+    "docs/API.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -339,7 +357,9 @@
     "AUTHORING_ONLY 2026-12-11: Android native entry-point instrumentation authored but NOT compiled or run; no native build, install, iOS test target creation, test execution or workflow performed.",
     "TIMED_EXAM: expiry, partial submission, duplicate-submit rejection and immutable completed mock report have existing/new integration coverage; all NOT_RUN.",
     "RECOVERY_GAP: reload/reconnect of an in-progress timed exam is not supported by the current API/UI and is explicitly tracked as QA-16-005 TO_AUTHOR.",
-    "TEST_EXECUTION: NOT_RUN by Owner instruction; no pytest, E2E, build, validator, lint, audit, migration or workflow executed."
+    "TEST_EXECUTION: NOT_RUN by Owner instruction; no pytest, E2E, build, validator, lint, audit, migration or workflow executed.",
+    "AUTHORING_ONLY 2026-12-11: QA-16-005 resume implementation and tests authored; static source edits only. No tests, builds, migration, schema validation, lint, typecheck, audit or GitHub Actions executed.",
+    "MIGRATION_CHAIN: 20261211_exam_progress follows 20261130_admin_failure_audit, the last migration in the inspected branch chain; upgrade/downgrade SQL has not been executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
