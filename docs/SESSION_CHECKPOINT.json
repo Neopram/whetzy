@@ -5,8 +5,8 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-18-001 PWA offline journey exists in frontend/e2e/offline.spec.ts; QA-18-004 mobile viewport/touch contracts authored in frontend/e2e/mobile-viewport-accessibility.spec.ts for 320×640, 390×844 and 844×390 touch-enabled contexts. It checks auth/home overflow, ≥16px inputs, ≥44px primary CTA, viewport-fit=cover, safe-bottom token declaration and focused-field viewport bounds. It does not emulate physical keyboard, real notch/home-indicator insets or native WebView. QA-18-002 remains TO_AUTHOR after a partial Android instrumentation slice was added for MainActivity launch and custom/HTTPS deep-link resolution; back/resume and push permission remain pending. QA-18-003 remains TO_AUTHOR because the Xcode project has only an App target and no XCTest/XCUITest target. All tests remain NOT_RUN; no installation, build, validator, audit or workflow executed.",
-  "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, decide/author a real XCTest/XCUITest target in the Xcode project before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from the Playwright viewport emulation. Then proceed to QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until the final acceptance phase is explicitly authorized.",
+  "substep": "2026-12-11: QA-16 timed exam lifecycle audit completed. Existing server contracts cover server-derived deadline, late submission marked expired, partial answers, duplicate-submit 409 and immutable mock result reread; added an integrated mock case combining expired finalization + 409 duplicate + identical GET report, and strengthened track expiry test to reject a second submit. Inspected recovery: active mock GET /mock/{attempt_id} returns 409 until a report exists; no in-progress track GET route; MockExamScreen and useTimedExam keep attempt answers/index in component state. Persisted snapshot alone does not permit reload recovery. Registered QA-16-005 TO_AUTHOR for implementing a resume API plus persistence of same attempt ID, frozen questions, original deadline, current position and saved answers, with owner isolation and no duplicate side effects. QA-16-002/003/004 remain EXISTING_NOT_RUN; expiry/partial/idempotency test additions remain NOT_RUN. Case count 98 = 73 EXISTING_NOT_RUN / 14 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. QA-18 partial native/viewport work remains recorded in this checkpoint; validation stays deferred.",
+  "next_action": "Resolve QA-16-005 before treating the timed-exam journey as complete: define and implement an explicit authenticated resume contract for in-progress mock/track attempts, persist submitted selections/current position, recover the original frozen snapshot/deadline after browser reload or reconnect, and enforce owner isolation plus one-time finalization. Then author backend/tests/integration/test_exam_resume.py and frontend/e2e/timed-exam-recovery.spec.ts; do not mark the case existing until implementation and its tests are present. After that continue QA-18 Android lifecycle/permissions and iOS XCTest target, then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Keep validation_mode=deferred; run no test, build, validator, audit, migration or workflow.",
   "anchor_sha": "d004d29f5fb9c4e039c8520219fabf46021287da",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
@@ -124,7 +124,12 @@
     "Inspected PWA offline queue, service worker, viewport metadata, safe-area CSS, Capacitor configuration and Android/iOS project files; distinguished browser coverage from native-device evidence.",
     "Authored frontend/e2e/mobile-viewport-accessibility.spec.ts for touch-enabled compact portrait, large portrait and landscape viewports; updated QA-18-004, FX-MOBILE strategy/note, acceptance family, QA master plan, document inventory and checkpoint. Test NOT_RUN.",
     "Inspected native test harnesses: Android Gradle already declares AndroidJUnitRunner/AndroidX test dependencies but had no androidTest source; iOS Xcode project contains only the App target and no XCTest/XCUITest target.",
-    "Authored partial Android NativeEntryPointTest.java for MainActivity launch and custom/HTTPS app-link intent resolution. QA-18-002 remains TO_AUTHOR for back/resume, Push permission, keyboard/safe-area and real-device evidence; QA-18-003 remains TO_AUTHOR pending an actual iOS test target."
+    "Authored partial Android NativeEntryPointTest.java for MainActivity launch and custom/HTTPS app-link intent resolution. QA-18-002 remains TO_AUTHOR for back/resume, Push permission, keyboard/safe-area and real-device evidence; QA-18-003 remains TO_AUTHOR pending an actual iOS test target.",
+    "Audited server-side timed exam contracts: confirmed persisted server deadline/frozen question snapshots, late-submit expired status, partial submit, sequential duplicate-submit 409 and mock report reread.",
+    "Added backend/tests/integration/test_mock_exam.py integrated expired finalization contract: late submit is persisted expired, duplicate submit returns 409 and GET returns the identical frozen report; NOT_RUN.",
+    "Strengthened backend/tests/integration/test_track_exam.py late-finalization contract so an expired sitting's duplicate submit also returns 409; NOT_RUN.",
+    "Registered QA-16-005 as TO_AUTHOR because active-attempt recovery is not implemented: mock result GET returns 409 before submission, no track resume GET exists, and selected answers/index remain component-local.",
+    "Updated FX-ADAPTIVE note, QA-16 acceptance family, case catalogue, master plan and document inventory; case total 98 with 73/14/8/3 states."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -135,7 +140,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11 after QA-16/QA-18 reconciliation: 97 cases total (73 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11: 98 cases total (73 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -229,7 +234,9 @@
     "frontend/e2e/admin.spec.ts",
     "WHETZY_FRONTEND_MAP.md",
     "frontend/e2e/mobile-viewport-accessibility.spec.ts",
-    "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java"
+    "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java",
+    "backend/tests/integration/test_mock_exam.py",
+    "backend/tests/integration/test_track_exam.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -329,7 +336,10 @@
     "AUTHORING_ONLY 2026-12-11: QA-16-003 lifecycle evidence reconciled with existing backend mock/track exam suites; late-submit expiry, duplicate-submit rejection, immutable report reread and cross-user isolation are existing NOT_RUN coverage. Browser active-attempt resume is not implemented in the inspected route surface. No test or workflow executed.",
     "AUTHORING_ONLY 2026-12-11: QA-18-004 mobile viewport E2E authored for three touch-enabled browser viewports; native Android/iOS lifecycle remains uncovered. No Playwright, build, native sync, install, validator, audit or workflow executed.",
     "CHECKPOINT_RECONCILIATION 2026-12-11: QA-18-004 moved to EXISTING_NOT_RUN; QA catalogue counts reconciled to 73/13/8/3; FX-MOBILE remains TO_AUTHOR for native Android/iOS device fixture coverage. All execution remains NOT_RUN.",
-    "AUTHORING_ONLY 2026-12-11: Android native entry-point instrumentation authored but NOT compiled or run; no native build, install, iOS test target creation, test execution or workflow performed."
+    "AUTHORING_ONLY 2026-12-11: Android native entry-point instrumentation authored but NOT compiled or run; no native build, install, iOS test target creation, test execution or workflow performed.",
+    "TIMED_EXAM: expiry, partial submission, duplicate-submit rejection and immutable completed mock report have existing/new integration coverage; all NOT_RUN.",
+    "RECOVERY_GAP: reload/reconnect of an in-progress timed exam is not supported by the current API/UI and is explicitly tracked as QA-16-005 TO_AUTHOR.",
+    "TEST_EXECUTION: NOT_RUN by Owner instruction; no pytest, E2E, build, validator, lint, audit, migration or workflow executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
