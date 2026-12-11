@@ -450,6 +450,6 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 | `backend/tests/test_project_endpoints.py` | test | flujo de proyectos y autorización por propietario de ProjectSubmission (lectura de progreso y envío de pasos) | escrito; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
 
-| `backend/tests/unit/test_paddle_billing.py` | test | firma, idempotencia, orden y atomicidad transaccional del webhook Paddle; fallo parcial revierte ledger/compra y permite reintento | escrito; `NOT_RUN`; solo aceptación final; proveedor simulado | 2026-12-11 |
+| `backend/tests/unit/test_paddle_billing.py` | test | firma Paddle (secreto, cuerpo, timestamp y cabecera) y rechazo HTTP sin escribir el ledger ni conceder entitlement | escrito; `NOT_RUN`; solo fixtures sintéticas | 2026-12-11 |
 
 | `backend/tests/unit/test_model_registry.py` | test | descubrimiento/versionado de checkpoints DKT y preservación del modelo servido y su provenance ante carga fallida del candidato | escrito; `NOT_RUN`; artefactos sintéticos sin pesos reales | 2026-12-11 |
