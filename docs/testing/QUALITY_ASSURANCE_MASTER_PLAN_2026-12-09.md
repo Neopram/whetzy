@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001, QA-12-003 y QA-14-003, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 69 casos con suite existente catalogada y no ejecutada. Las regresiones nuevas incluyen protecciones de downgrade, diez claves contrastadas con referencias independientes, ocho pares ES/EN y una guarda de ruta Admin que exige sesión hidratada e isOwner antes de montar el Command Center; los controles de API y 2FA siguen siendo independientes en backend. La batería continúa incompleta: 17 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001, QA-12-003, QA-14-003 y QA-16-002/003/004, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 72 casos con suite existente catalogada y no ejecutada. Las regresiones incluyen protecciones de downgrade, referencias independientes de answer keys, equivalencia ES/EN, guardas de ruta y tres recorridos completos de aprendizaje, snapshots de placement/examen y Owner/audit; el contenido de preguntas y las APIs se mantienen sintéticos. La batería continúa incompleta: 14 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
@@ -327,3 +327,22 @@ Se añadió frontend/src/test/route-authorization.test.tsx con seis contratos: u
 QA-14-003 pasa a EXISTING_NOT_RUN. FX-FRONTEND declara estados sintéticos in-memory y el contador de peticiones del E2E, sin credenciales/tokens/PII. Todos los tests permanecen NOT_RUN; no se ejecutó Vitest, Playwright, typecheck, lint, build ni GitHub Actions.
 
 Conteo actualizado: 97 casos — 69 EXISTING_NOT_RUN, 17 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
+
+
+## QA-16-002/003/004 — recorridos completos de aprendizaje, exámenes y Owner (2026-12-11)
+
+### QA-16-002 — lección, práctica, persistencia y progreso
+
+Se creó frontend/e2e/learning-complete-journey.spec.ts. El recorrido registra un alumno sintético, satisface el lesson gate, inicia una práctica de diez preguntas y captura en el navegador los cuerpos/respuestas POST de /quiz/start, /quiz/answer y /quiz/end. Exige un único session_id común, diez respuestas con contrato estructurado, un resumen de fin de sesión con diez preguntas y la suma de correctas derivada de las diez respuestas. Después consulta /progress/dashboard y /progress/skills desde el mismo contexto autenticado: el total de sesiones aumenta en uno, las preguntas contestadas en diez y la suma de practice_attempts en diez. La prueba enlaza UI, API y ledger de progreso; el oráculo del grading permanece en los tests de snapshot de backend. NOT_RUN.
+
+### QA-16-003 — cadena de entrega y snapshots de placement/examen
+
+Se creó frontend/e2e/placement-exam-snapshots.spec.ts con dos escenarios. Placement registra el id inicial del POST /placement/start y comprueba que cada uno de los veinte POST /placement/answer use exactamente el id entregado más recientemente; los veinte ids son únicos. El GET /placement/result del mismo session_id debe declarar total_questions=20, snapshot_status=frozen_v1 y evidence_eligible=true. El segundo escenario captura el conjunto completo de 65 ids de /exams/mock/start y el POST de entrega parcial: cada una de las tres respuestas pertenece al conjunto servido, sin duplicados, y el reporte declara 65 preguntas, 3 contestadas, 62 sin responder y snapshot_status=frozen_v1/evidence_eligible=true. Se reutilizan las regresiones backend existentes: backend/tests/integration/test_quiz.py muta la clave/skill tras la entrega de práctica; test_mock_exam.py muta correct_index y dominio después de servir el simulacro; test_track_exam.py muta respuesta, texto y skill y comprueba que la evidencia se atribuya al skill original. Los E2E de placement, mock y track siguen separados; no se presume que el E2E ejecute mutaciones de base de datos. NOT_RUN.
+
+### QA-16-004 — Owner, billing y auditoría
+
+Se revisó el recorrido frontend existente en frontend/e2e/admin.spec.ts: las pruebas de panel usan un /auth/me sintético con is_owner=true exclusivamente en el navegador E2E, el usuario concede un plan y el panel Ingresos revisa un conflicto de provider-event con operaciones externas stubbed; el visitante/anónimo y el alumno se mantienen cubiertos por QA-14-003. Se creó backend/tests/integration/test_admin_owner_journey.py: con owner2fa un grant_plan actualiza la cuenta y produce exactamente el evento administrativo esperado en la base y en GET /admin/action-log (actor, destino, razón, tier/days); los actores `user` y `owner` sin 2FA reciben 403 y no producen ni entitlement ni evento de auditoría. Se enlazan además test_admin_users.py (ficha `view`, registro ordenado y denegación del action log) y test_admin_user_actions.py (motivo obligatorio, no-owner/2FA, y cinco acciones con audit log). El helper sintético de E2E no altera la autorización del servidor: owner+2FA sigue comprobándose con integración backend. NOT_RUN.
+
+QA-16-002, QA-16-003 y QA-16-004 pasan a EXISTING_NOT_RUN. FX-ADAPTIVE y FX-ADMIN se amplían con los datos/actores sintéticos; no se crea un nuevo fixture global ni se mezcla información real. Todos los E2E y backend tests permanecen NOT_RUN: no se ejecutó Playwright, pytest, validators, typecheck, lint, build, DB audit, migración ni GitHub Actions.
+
+Conteo actualizado: 97 casos — 72 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED y 3 INDEPENDENT_REVIEW_REQUIRED. Fixtures: 27 — 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED y 1 INDEPENDENT_REVIEW_REQUIRED.
