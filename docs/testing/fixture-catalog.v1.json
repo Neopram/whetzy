@@ -296,7 +296,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E covers anonymous /admin deep links (auth form, zero admin API calls) and a disposable registered learner (owner-only denial, zero admin API calls). Backend endpoint guards are tested separately; this fixture does not mock or replace server-side authorization or 2FA."
+      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E covers anonymous /admin deep links and learner denial with zero admin API calls, plus the complete lesson→10-answer practice→persisted dashboard/skills journey and placement/65-question mock-exam delivery snapshots. All identities and content are disposable/synthetic; backend persistence and authorization are separately covered and are not replaced by UI mocks."
     },
     {
       "fixture_id": "FX-A11Y",
@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "The browser E2E in frontend/e2e/admin.spec.ts intercepts /auth/me to return is_owner=true only for the synthetic UI journey; provider-event review is stubbed so no external Paddle operation is called. backend/tests/integration/test_admin_owner_journey.py ties grant_plan to the persisted entitlement and action-log entry, and proves learner/Owner-without-2FA rejection leaves no business/audit side effect. Existing admin_users/user_actions tests cover view/unlock audit and 2FA denial."
+      "note": "Backend integration fixture creates a disposable target user and exercises Owner+2FA plan grant, committed AdminActionLog retrieval, and 403/no-side-effect rejection for a non-Owner and an Owner without 2FA. frontend/e2e/admin.spec.ts separately exercises user search/plan-grant UI and provider-conflict review with synthetic admin responses; no provider refund, cancellation, payment or external mutation is invoked."
     },
     {
       "fixture_id": "FX-RELEASE",
