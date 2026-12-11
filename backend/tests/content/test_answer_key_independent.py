@@ -71,8 +71,11 @@ def _assert_case_matches_independent_reference(
     expected_es = case["expected_answer_es"]
     expected_en = case["expected_answer_en"]
 
-    if mode == "option":
-        assert question.get("type") in {"mcq", "multiple_choice", "true_false"}
+    if mode in {"option", "true_false"}:
+        if mode == "true_false":
+            assert question.get("type") == "true_false"
+        else:
+            assert question.get("type") in {"mcq", "multiple_choice"}
         options_es = question.get("options_es")
         options_en = question.get("options_en")
         assert isinstance(options_es, list) and options_es
