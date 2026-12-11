@@ -193,5 +193,27 @@ class FinalEvidenceBundleTests(unittest.TestCase):
             validate_bundle(catalog, bundle)
 
 
+    def test_boolean_workflow_run_id_is_rejected(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["ci_runs"][0]["run_id"] = True
+        with self.assertRaisesRegex(FinalEvidenceError, "positive integer"):
+            validate_bundle(catalog, bundle)
+
+    def test_duplicate_workflow_run_id_is_rejected(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["ci_runs"].append(copy.deepcopy(bundle["ci_runs"][0]))
+        with self.assertRaisesRegex(FinalEvidenceError, "duplicate workflow run_id"):
+            validate_bundle(catalog, bundle)
+
+    def test_duplicate_case_evidence_record_is_rejected(self):
+        catalog = _catalog()
+        bundle = _valid_bundle(catalog)
+        bundle["cases"].append(copy.deepcopy(bundle["cases"][0]))
+        with self.assertRaisesRegex(FinalEvidenceError, "duplicate case evidence record"):
+            validate_bundle(catalog, bundle)
+
+
 if __name__ == "__main__":
     unittest.main()
