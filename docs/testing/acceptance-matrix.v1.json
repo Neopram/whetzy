@@ -270,12 +270,14 @@
       "name": "Content, curriculum and licensing",
       "wave": "W2/W8",
       "risk": "CRITICAL",
-      "state": "Structural guards exist; editorial gate remains open",
+      "state": "Independent answer-key sample authored; bilingual equivalence and full editorial/license sign-off remain open",
       "existing_paths": [
         "backend/tests/content/",
         "scripts/check_question_bank.py",
         "scripts/check_source_licenses.py",
-        "content/release_gates.json"
+        "content/release_gates.json",
+        "backend/tests/content/test_answer_key_independent.py",
+        "backend/tests/content/fixtures/answer_key_reference.sample.json"
       ],
       "planned_cases": [
         "Answer-key independent recomputation",
@@ -283,7 +285,8 @@
         "ES/EN pedagogical equivalence",
         "Filler, duplicates, ambiguity and stale technology",
         "Executable reference code and counterexample",
-        "Track30 independent review"
+        "Track30 independent review",
+        "QA-12-001: ten curated answer references across five registered sources/four answer modes; independent option-index and free-answer/output oracle; source/license and rationale checks; NOT_RUN."
       ],
       "final_execution_gate": "FINAL_AND_EDITORIAL_LICENSE_SIGNOFF"
     },
