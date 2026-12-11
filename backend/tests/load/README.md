@@ -45,17 +45,20 @@ WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \
 BASE_URL=http://127.0.0.1:8000 \
 k6 run backend/tests/load/api_latency.js
 
-WHETZY_LOAD_TEST_ENV=local-disposable \\
-WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \\
-BASE_URL=http://127.0.0.1:8000 \\
+WHETZY_LOAD_TEST_ENV=local-disposable \
+WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \
+BASE_URL=http://127.0.0.1:8000 \
 k6 run backend/tests/load/db_pool_saturation.js
 
-WHETZY_LOAD_TEST_ENV=local-disposable \\
-WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \\
-WHETZY_TUTOR_PROVIDER=local-fake \\
-WHETZY_TUTOR_TEST_TOKEN='<disposable-plus-token>' \\
-WHETZY_TUTOR_TEST_QUESTION_ID='<synthetic-question-id>' \\
-BASE_URL=http://127.0.0.1:8000 \\
+# In a separate local terminal, start the fake provider first:
+python backend/tests/load/fake_openai_server.py
+
+WHETZY_LOAD_TEST_ENV=local-disposable \
+WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \
+WHETZY_TUTOR_PROVIDER=local-fake \
+WHETZY_TUTOR_TEST_TOKEN='<disposable-plus-token>' \
+WHETZY_TUTOR_TEST_QUESTION_ID='<synthetic-question-id>' \
+BASE_URL=http://127.0.0.1:8000 \
 k6 run backend/tests/load/tutor_budget.js
 ```
 
