@@ -81,7 +81,7 @@ export function handleSummary(data) {
   return {
     stdout: JSON.stringify({
       workload: '10 VUs; 1m ramp + 3m hold + 1m ramp-down; read-only public routes',
-      startedAt: data.state.testRunDurationMs,
+      durationMs: data.state.testRunDurationMs,
       httpReqDurationMs: {
         p50: duration.med ?? null,
         p95: duration['p(95)'] ?? null,
