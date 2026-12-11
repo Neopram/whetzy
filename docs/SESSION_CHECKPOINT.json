@@ -7,7 +7,7 @@
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
   "substep": "2026-12-11: QA-16-005 implementation authored. Added saved_answers/current_index/progress_version columns + protected migration; owner-scoped GET active routes for mock/certifying and track-final/test-out; versioned PUT progress with row lock, ownership, snapshot, delivered-ID, position and expiry checks. MockExamScreen and useTimedExam/TrackExamScreen restore same attempt/deadline/questions/answers/index after reload and serialize progress writes. Added 5 backend integration contracts, hook restoration/version queue test, API wrapper tests and 2 browser reload E2E journeys (mock + track final). QA-16-005 now EXISTING_NOT_RUN. Known boundary: browser E2E does not yet cover test-out; concurrent tabs are rejected on stale version, not merged. Case count 98 = 74 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. All tests remain NOT_RUN; no builds/migrations/workflows executed.",
   "next_action": "Continue QA-18 native coverage: extend Android instrumentation for back-stack behavior, background/foreground resume and PushNotifications permission states only where deterministic OS permission controls are available; keep app-link autoVerify/Digital Asset Links and real-device evidence separate. For iOS, create a real XCTest/XCUITest target before adding tests; do not add orphan test files. Cover keyboard/safe-area behavior on actual devices and distinguish it from Playwright viewport emulation. Then QA-19 performance/resource tests, QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until final acceptance is explicitly authorized.",
-  "anchor_sha": "91db6b39caf5fe85aba410f313f639f7e200dc5a",
+  "anchor_sha": "38e3ea1ecac5825bcd727a0dcaf2d72388d378e1",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -133,7 +133,8 @@
     "Implemented QA-16-005 persistence fields and migration with downgrade protection; added owner-scoped mock/track active-resume endpoints and optimistic-version progress update endpoint.",
     "Integrated reload restoration and serialized answer/index persistence into MockExamScreen and useTimedExam/TrackExamScreen; added API wrappers.",
     "Authored five synthetic backend resume integration tests, hook restoration/version-order test, API wrapper contracts and two real-browser reload E2E journeys. All remain NOT_RUN.",
-    "Updated API documentation and user-only authorization matrix for the three new resume/progress routes; reconciled QA-16-005 to EXISTING_NOT_RUN."
+    "Updated API documentation and user-only authorization matrix for the three new resume/progress routes; reconciled QA-16-005 to EXISTING_NOT_RUN.",
+    "Extended QA-16-005 backend coverage with a dedicated module test-out resume case using module_id lookup and no client-supplied track_id; added negative/boolean answer-index rejection assertions."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -360,7 +361,8 @@
     "TEST_EXECUTION: NOT_RUN by Owner instruction; no pytest, E2E, build, validator, lint, audit, migration or workflow executed.",
     "AUTHORING_ONLY 2026-12-11: QA-16-005 resume implementation and tests authored; static source edits only. No tests, builds, migration, schema validation, lint, typecheck, audit or GitHub Actions executed.",
     "MIGRATION_CHAIN: 20261211_exam_progress follows 20261130_admin_failure_audit, the last migration in the inspected branch chain; upgrade/downgrade SQL has not been executed.",
-    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-16-005 moved TO_AUTHOR → EXISTING_NOT_RUN after implementation and backend/hook/API/E2E test authoring. Execution remains NOT_RUN."
+    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-16-005 moved TO_AUTHOR → EXISTING_NOT_RUN after implementation and backend/hook/API/E2E test authoring. Execution remains NOT_RUN.",
+    "AUTHORING_ONLY 2026-12-11: QA-16-005 backend suite now includes test-out resume by module ID and rejects negative/boolean selected indexes. All tests remain NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
