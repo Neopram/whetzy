@@ -287,7 +287,7 @@
         "QA-14",
         "QA-16"
       ],
-      "strategy": "Deterministic loading/empty/error/success payloads and synthetic auth states.",
+      "strategy": "Deterministic in-memory Zustand user states (anonymous/default, authenticated learner, creator without Owner, Owner, revoked Owner) plus API request counters; no real user, token, account, cookie or provider payload.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -296,7 +296,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E uses a disposable registered learner and asserts direct /admin navigation is denied before any /api/v1/admin/* request. Backend endpoint guards are tested separately; this fixture does not mock or replace server-side authorization or 2FA."
     },
     {
       "fixture_id": "FX-A11Y",
