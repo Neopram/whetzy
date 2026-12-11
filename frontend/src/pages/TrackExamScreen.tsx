@@ -91,6 +91,20 @@ export function TrackExamScreen({
   // certificate and the mastery the sitting moved are part of the result a
   // learner is shown, and threading them separately would mean two sources of
   // truth for one submission.
+  const resume = useCallback(
+    () => exams.resumeTrack({
+      kind,
+      ...(kind === 'track_final' ? { trackId: targetId } : { moduleId: targetId }),
+    }),
+    [kind, targetId],
+  );
+
+  const saveProgress = useCallback(
+    (attemptId: string, answers: Record<string, number>, currentIndex: number, expectedVersion: number) =>
+      exams.saveProgress(attemptId, answers, currentIndex, expectedVersion),
+    [],
+  );
+
   const submit = useCallback(async (attemptId: string, answers: Record<string, number>) => {
     const res = await exams.submitTrackExam(attemptId, answers);
     return { report: res, expired: res.expired };
@@ -98,6 +112,8 @@ export function TrackExamScreen({
 
   const exam = useTimedExam<QuestionPublic, TrackExamStartResponse, TrackExamSubmitResponse>({
     start,
+    resume,
+    saveProgress,
     submit,
     errorMessage: t('mockExam.errorGeneric'),
   });
