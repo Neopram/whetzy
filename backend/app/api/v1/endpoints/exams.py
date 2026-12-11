@@ -174,7 +174,7 @@ async def save_exam_progress(
     for question_id, selected_index in payload.answers.items():
         public = frozen[question_id]["public"]
         options = public.get("options_es") or public.get("options_en") or []
-        if options and selected_index >= len(options):
+        if selected_index < 0 or selected_index > 9 or (options and selected_index >= len(options)):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "selected option is out of range")
 
     attempt.saved_answers = dict(payload.answers)
