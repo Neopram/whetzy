@@ -24,4 +24,4 @@ ORDER BY provider, model, outcome;
 SELECT user_id, day, explanations, tokens_used
 FROM tutor_usage
 WHERE user_id = :user_id
-  AND day = CAST(:started_at AS date);
+  AND day = :utc_day;
