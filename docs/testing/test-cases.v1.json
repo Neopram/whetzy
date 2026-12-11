@@ -650,10 +650,10 @@
       "title": "Answer keys are independently recomputed for the sampled content corpus",
       "kind": "content",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/content/test_answer_key_independent.py",
       "fixture_id": "FX-CONTENT",
-      "acceptance": "Reference solutions, explanations and accepted answers agree without trusting the stored key.",
+      "acceptance": "A ten-question sample across five source-registry entries and four answer modes (option, true/false, free text and expected stdout) matches a separately authored reference manifest. Option indices are recomputed by locating the reference answer in both locale option lists; free-text/output values are compared to reference values; rationale tokens and source/license metadata are checked. The production quiz/exam grader is not used as the oracle, no source is fetched live and question code is not executed. This is a sample regression, not full-corpus editorial approval.",
       "final_execution_gate": "FINAL_AND_EDITORIAL_LICENSE_SIGNOFF",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
