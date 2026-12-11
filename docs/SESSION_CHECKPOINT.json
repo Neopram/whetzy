@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: continued on Neopram/whetzy PR #516 branch integration/whetzy-unified-2026-12-06; reconciled 30 commits after prior checkpoint c3340b055924ff36a58fdfa651c9b6abaed6c169 (ahead 30, behind 0) and inspected exact source/tests before authoring. Added QA-03-002 project submission cross-user read/write denial in backend/tests/test_project_endpoints.py; QA-03-004 Paddle certification webhook partial-write rollback and same-event retry in backend/tests/unit/test_paddle_billing.py; QA-08-002 strengthened Paddle signature rejection to assert no event-ledger/entitlement side effects; QA-11-004 failed DKT candidate checkpoint load preserves the active model/version/metadata/source provenance in backend/tests/unit/test_model_registry.py. Reconciled QA-21-002 to the actual scripts/db_restore_test.sh target and narrowed its acceptance to ephemeral restore, core-table row-count parity and truncated-dump rejection (no checksum claim). Updated case catalogue, fixture notes, acceptance matrix, QA master plan and document inventory. All linked/new suites remain NOT_RUN; static source inspection only. No tests, validators, linters, builds, dependency audits, migrations or GitHub Actions executed. Current implementation/QA documentation anchor before checkpoint-only cursor commits: 4fd1539ddc98082ee388775d64e132217cf019e0. The immediately prior checkpoint commit 30ce3ce71d3e0c1d1c089113ac2e0a42fcd9fa2d only persisted the continuity record and is reconciled as documentation-only.",
-  "next_action": "Continue authoring the 22 remaining test cases marked TO_AUTHOR and 10 fixture contracts marked TO_AUTHOR in bounded batches. Prioritize unblocked QA-04-004 cancellation/deadlock recovery, QA-05-002 protected migration downgrade, QA-12-001 independent answer-key recomputation, QA-12-003 bilingual pedagogical equivalence, then route authorization and critical learner/admin journeys. Inspect actual source, existing suites, fixture contracts and relevant ADR/ledger before implementation; do not create speculative endpoints or weaken product/security policy. Keep QA-10/#492 P0 blocked until browser-origin isolation is proven across supported browsers and independently reviewed. Preserve eight OWNER_DECISION_REQUIRED cases, three INDEPENDENT_REVIEW_REQUIRED cases, Track30 NO_GO and all existing legal/privacy/provider blockers. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or workflows until all implementation, test authoring, fixtures, docs, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
-  "anchor_sha": "4fd1539ddc98082ee388775d64e132217cf019e0",
+  "substep": "2026-12-11: continued on Neopram/whetzy PR #516 branch integration/whetzy-unified-2026-12-06; reconciled 8 commits after prior cursor checkpoint de33f72138d49f256d710245054ef5813a86438c (ahead 8, behind 0; no divergence). Authored QA-04-004 in backend/tests/integration/test_transaction_recovery_pg.py: a SQLite-backed cancellation regression flushes a synthetic AnalyticsEvent, cancels the worker and requires rollback plus durable failed/job_execution_cancelled_outcome_unknown state; a PostgreSQL-only test uses two independent sessions and reverse-order FOR UPDATE locks to force one SQLSTATE 40P01 deadlock victim, roll back its staged InstructorPayout, and leave exactly one winner row. The PostgreSQL test is skipped unless WHETZY_PG_TEST_URL is configured. Updated the QA case catalogue, concurrency fixture notes, acceptance matrix, master plan and document inventory. QA-04-004 is EXISTING_NOT_RUN. No tests, validators, linters, builds, audits, migrations or workflows executed. Current implementation and QA documentation anchor before this checkpoint: 301983b90f9fe568239e75cf7901c8f21aa8d03a.",
+  "next_action": "Continue authoring the 21 remaining test cases marked TO_AUTHOR and 10 fixture contracts marked TO_AUTHOR in bounded batches. Prioritize QA-05-002 protected migration downgrade and QA-12-001 independent answer-key recomputation, then QA-12-003 bilingual pedagogical equivalence, QA-14-003 frontend route authorization, QA-16-002/003/004 critical journeys, QA-18/19 mobile and performance, supply-chain provenance and operations. Inspect actual source, existing suites, fixture contracts and relevant ADR/ledger before implementation; do not create speculative endpoints or weaken product/security policy. Keep QA-10/#492 P0 blocked until browser-origin isolation is proven across supported browsers and independently reviewed. Preserve eight OWNER_DECISION_REQUIRED cases, three INDEPENDENT_REVIEW_REQUIRED cases, Track30 NO_GO and all existing legal/privacy/provider blockers. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or workflows until all implementation, test authoring, fixtures, docs, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
+  "anchor_sha": "301983b90f9fe568239e75cf7901c8f21aa8d03a",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -90,10 +90,14 @@
     "Authored QA-11-004 corrupt candidate DKT checkpoint rollback regression preserving active model object, version, metadata/source provenance and checkpoint path; NOT_RUN.",
     "Reconciled QA-21-002 target from non-existent scripts/test_db_restore_roundtrip.sh to scripts/db_restore_test.sh; acceptance narrowed to ephemeral restore, selected core-table row-count parity and truncated-dump rejection; no execution.",
     "Updated QA case catalogue, adaptive/billing/identity fixture notes, acceptance matrix, QA master plan and document inventory; current case states: 64 EXISTING_NOT_RUN, 22 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED; fixture states: 12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED.",
-    "Corrected the session cursor anchor to the actual implementation/QA documentation HEAD 4fd1539ddc98082ee388775d64e132217cf019e0; the following checkpoint persistence commit is documentation-only and does not represent additional application or test changes."
+    "Corrected the session cursor anchor to the actual implementation/QA documentation HEAD 4fd1539ddc98082ee388775d64e132217cf019e0; the following checkpoint persistence commit is documentation-only and does not represent additional application or test changes.",
+    "Reconciled 8 commits after the prior checkpoint cursor de33f72138d49f256d710245054ef5813a86438c; branch comparison reported ahead_by=8, behind_by=0 and no divergence.",
+    "Authored QA-04-004 cancellation regression: worker handler flushes a synthetic AnalyticsEvent then receives cancellation; contract requires no event row, durable failed job state, outcome-unknown marker and no requeue; NOT_RUN.",
+    "Authored QA-04-004 PostgreSQL deadlock regression: two independent transactions acquire instructor-row locks in reverse order, one must receive SQLSTATE 40P01 and roll back its staged payout while the winner commits exactly one durable payout; gated by WHETZY_PG_TEST_URL; NOT_RUN.",
+    "Updated QA-04-004 case mapping, FX-PG-CONCURRENCY synthetic fixture notes, QA-04 acceptance matrix, QA master plan and document inventory; counts now 65 EXISTING_NOT_RUN, 21 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for the 22 test cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect actual target paths and existing tests/ledger/ADR before adding tests, prefer precise extensions over duplication.",
+    "Continue authoring executable suites and deterministic fixtures for the 21 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect actual target paths and existing tests/ledger/ADR before additions and prefer precise extensions over duplication.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
@@ -101,7 +105,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (64 EXISTING_NOT_RUN, 22 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 26 fixture contracts (12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (65 EXISTING_NOT_RUN, 21 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 26 fixture contracts (12 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -182,7 +186,8 @@
     "frontend/src/test/store-idempotency.test.ts",
     "tests/test_final_evidence_bundle.py",
     "backend/tests/test_project_endpoints.py",
-    "backend/tests/unit/test_model_registry.py"
+    "backend/tests/unit/test_model_registry.py",
+    "backend/tests/integration/test_transaction_recovery_pg.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -248,7 +253,10 @@
     "AUTHORING_ONLY: project submission ownership, Paddle webhook rollback/retry, Paddle signature fail-closed and DKT rollback-preservation regressions authored; NOT_RUN.",
     "RECONCILIATION_ONLY: QA-21-002 now points to scripts/db_restore_test.sh, with acceptance narrowed to the guarantees actually present in source; NOT_RUN.",
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, validator, linter, build, dependency audit, migration or GitHub Actions workflow executed.",
-    "CHECKPOINT_ANCHOR: points to the exact implementation/QA documentation HEAD before the continuity-only checkpoint commits; validation_mode remains deferred."
+    "CHECKPOINT_ANCHOR: points to the exact implementation/QA documentation HEAD before the continuity-only checkpoint commits; validation_mode remains deferred.",
+    "AUTHORING_ONLY: QA-04-004 cancellation and PostgreSQL deadlock recovery tests authored; NOT_RUN.",
+    "REMOTE_STATIC 2026-12-11: 8 commits after prior cursor checkpoint; ahead_by=8, behind_by=0; branch has no divergence.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, validator, linter, build, dependency audit, migration or GitHub Actions workflow executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
