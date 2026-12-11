@@ -504,6 +504,23 @@
         "isolated_staging_when_approved"
       ],
       "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-MIGRATION-DOWNGRADE-GUARDS",
+      "name": "Synthetic protected-evidence rows for Alembic downgrade guards",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-05"
+      ],
+      "strategy": "Deterministic in-process SQL result and Alembic-operation doubles return protected evidence for each guarded downgrade; assert the migration refuses before any DDL call. No database, file dump, network, live provider, or production-like credential is used.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable"
+      ],
+      "note": "Supports QA-05-002 source-level downgrade-guard contracts only. It does not replace the separate disposable PostgreSQL fixture and end-to-end migration rehearsal for QA-05-001/003 and QA-21."
     }
   ]
 }
