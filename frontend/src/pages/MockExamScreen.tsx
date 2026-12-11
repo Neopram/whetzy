@@ -159,7 +159,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
       setPhase('running');
       setError(t('mockExam.errorGeneric'));
     }
-  }, [exam, answers, t]);
+  }, [exam, t]);
 
   // The countdown is derived from the server's deadline on every tick rather
   // than decremented locally: a background tab throttles timers, and a clock
