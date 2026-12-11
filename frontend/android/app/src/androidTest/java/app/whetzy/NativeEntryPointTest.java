@@ -30,7 +30,7 @@ public final class NativeEntryPointTest {
 
     @Test
     public void mainActivityCanLaunchAsTheNativeHost() {
-        var instrumentation = InstrumentationRegistry.getInstrumentation();
+        android.app.Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
         Context target = instrumentation.getTargetContext();
         Intent launch = new Intent(target, MainActivity.class);
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
