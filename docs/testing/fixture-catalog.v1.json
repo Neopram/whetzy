@@ -344,7 +344,7 @@
       "applicable_families": [
         "QA-18"
       ],
-      "strategy": "Synthetic offline cache, permission state, viewport and app lifecycle transitions.",
+      "strategy": "Synthetic offline IndexedDB queue, disposable learner accounts, touch-enabled Playwright mobile contexts at compact/large portrait and landscape viewports, and documented native Android/iOS device matrix; no real user, token or provider payload.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -353,7 +353,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Existing PWA offline E2E uses a disposable learner and browser network emulation to verify queued answers flush after reconnect. frontend/e2e/mobile-viewport-accessibility.spec.ts adds touch-enabled viewport contracts at 320×640, 390×844 and 844×390 for overflow, 16px inputs, primary touch target, viewport-fit and safe-area token declaration. Native Android permission/back/resume and iOS simulator/device lifecycle fixtures remain TO_AUTHOR; browser emulation does not prove physical keyboard, non-zero safe-area insets or native lifecycle."
     },
     {
       "fixture_id": "FX-PERFORMANCE",
