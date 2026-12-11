@@ -253,3 +253,8 @@ La ruta `backend/app/api/v1/endpoints/webhooks.py` inserta y hace flush de `Padd
 ## QA-11-004 — conservar el checkpoint DKT que sigue sirviendo ante rollback fallido (2026-12-11)
 
 La inspección de `backend/app/ml/registry.py` mostró que `_load_sync` carga el artefacto antes de sustituir `_model`, `_version`, `_metadata` y `_checkpoint_dir`. La suite `backend/tests/unit/test_model_registry.py` solo comprobaba que una versión inexistente falla; no verificaba que un artefacto corrupto preserve el modelo anterior. Se añadió una prueba con dos directorios de checkpoint sintéticos, un modelo activo centinela y un cargador Torch falso que falla al leer el candidato. El oráculo exige conservar objeto activo, versión, metadata con `source_sha`, ruta del checkpoint y descubrimiento de versiones. QA-11-004 queda `EXISTING_NOT_RUN`; la prueba no carga pesos reales ni llama a un proveedor/modelo externo.
+
+
+## QA-08-002 — firma Paddle rechazada antes de cualquier efecto (2026-12-11)
+
+La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de firma incorrecta, cuerpo alterado, timestamp vencido, cabecera ausente y formato malformado; también tenía una prueba HTTP de firma incorrecta. Se reforzó esta última para comprobar que la respuesta 401 no deja fila en `PaddleEvent` y no activa la suscripción del usuario sintético. No se crea un segundo fichero de pruebas. QA-08-002 queda `EXISTING_NOT_RUN`. El alcance queda deliberadamente acotado a Paddle; no afirma cobertura de firmas de proveedores distintos.
