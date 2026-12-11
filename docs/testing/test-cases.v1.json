@@ -143,13 +143,13 @@
     {
       "case_id": "QA-03-002",
       "family_id": "QA-03",
-      "title": "Object-level authorization blocks cross-user and cross-tenant reads/writes",
+      "title": "Project submission reads and writes are scoped to the authenticated owner",
       "kind": "security",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_object_authorization.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/test_project_endpoints.py",
       "fixture_id": "FX-USER-TENANT",
-      "acceptance": "A valid account token cannot access another user's object by changing its identifier.",
+      "acceptance": "A second valid user token cannot retrieve another learner's project progress or submit code against that learner's ProjectSubmission; the owner retains access and the stored step/state remains unchanged.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
