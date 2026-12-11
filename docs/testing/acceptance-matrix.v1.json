@@ -113,7 +113,8 @@
         "Two sessions competing on one instructor",
         "Wallet/quota/job lease races",
         "SKIP LOCKED, uniqueness, deadlocks and idempotency",
-        "No live payment rails"
+        "No live payment rails",
+        "Authored QA-04-004: cancelled worker transaction rolls back pending DB effects and records unknown outcome; a real disposable PostgreSQL reverse-lock deadlock rolls back one staged payout and leaves one committed winner (NOT_RUN)."
       ],
       "final_execution_gate": "FINAL"
     },
