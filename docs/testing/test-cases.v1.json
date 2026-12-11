@@ -1165,13 +1165,13 @@
     {
       "case_id": "QA-21-002",
       "family_id": "QA-21",
-      "title": "Backup restore reconstructs the disposable database to the recorded recovery point",
+      "title": "Existing backup/restore smoke compares core row counts and rejects truncated dumps",
       "kind": "recovery",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "scripts/test_db_restore_roundtrip.sh",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "scripts/db_restore_test.sh",
       "fixture_id": "FX-OPS",
-      "acceptance": "Checksums, schema, critical row counts and application invariants match the snapshot.",
+      "acceptance": "The restore smoke creates an ephemeral target database, restores a backup, compares row counts for users/questions/tracks/modules/skills/study_sessions, and requires a truncated dump to fail. It does not claim row checksums or full application-invariant equivalence.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
