@@ -125,7 +125,7 @@
     "Authored frontend/e2e/mobile-viewport-accessibility.spec.ts for touch-enabled compact portrait, large portrait and landscape viewports; updated QA-18-004, FX-MOBILE strategy/note, acceptance family, QA master plan, document inventory and checkpoint. Test NOT_RUN."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for the 14 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
+    "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
@@ -133,7 +133,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11 after QA-16 reconciliation: 97 cases total (72 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11 after QA-16/QA-18 reconciliation: 97 cases total (73 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -324,13 +324,14 @@
     "AUTHORING_ONLY 2026-12-11: QA-16-002/003/004 reconciled to existing frontend E2E and backend integration artifacts; catalog/fixture/plan/inventory/checkpoint updated. Static source inspection only. No tests, Playwright, typecheck, lint, build, audit, migration or workflow executed.",
     "REMOTE_STATIC: latest authored documentation commit before this checkpoint is b3ed0d7e48a3c2cdd7918587540d7fd5c1c2690d; this checkpoint commit is continuity-only. Branch comparison from prior anchor 351eccf648dda41be05afbad8dbfae723037b7ab reported 9 commits ahead, 0 behind before the QA-16 documentation reconciliation.",
     "AUTHORING_ONLY 2026-12-11: QA-16-003 lifecycle evidence reconciled with existing backend mock/track exam suites; late-submit expiry, duplicate-submit rejection, immutable report reread and cross-user isolation are existing NOT_RUN coverage. Browser active-attempt resume is not implemented in the inspected route surface. No test or workflow executed.",
-    "AUTHORING_ONLY 2026-12-11: QA-18-004 mobile viewport E2E authored for three touch-enabled browser viewports; native Android/iOS lifecycle remains uncovered. No Playwright, build, native sync, install, validator, audit or workflow executed."
+    "AUTHORING_ONLY 2026-12-11: QA-18-004 mobile viewport E2E authored for three touch-enabled browser viewports; native Android/iOS lifecycle remains uncovered. No Playwright, build, native sync, install, validator, audit or workflow executed.",
+    "CHECKPOINT_RECONCILIATION 2026-12-11: QA-18-004 moved to EXISTING_NOT_RUN; QA catalogue counts reconciled to 73/13/8/3; FX-MOBILE remains TO_AUTHOR for native Android/iOS device fixture coverage. All execution remains NOT_RUN."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: 72 EXISTING_NOT_RUN, 14 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-002/003/004 have written journeys but remain NOT_RUN. validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: 73 EXISTING_NOT_RUN, 13 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-002/003/004 and QA-18-004 have written journeys but remain NOT_RUN; native Android/iOS device acceptance remains open. validation_mode=deferred.",
   "validation_mode": "deferred"
 }
