@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: authored QA-05-002 on Neopram/whetzy PR #516. Added backend/tests/test_migration_protection.py with 11 synthetic refusal scenarios across nine guarded migrations: revoked certification purchases, admin action audit context, admin failure evidence, BKT provenance, engine transition snapshots, exam question snapshots, learning-assistance event/session evidence, session delivery snapshots and test-out engine ledger. The DDL operation spy requires each downgrade to raise before any Alembic schema operation. Reused the existing provider-event and job-claim migration regression suites rather than duplicating them. Updated the QA case catalogue (QA-05-002 -> EXISTING_NOT_RUN), added FX-MIGRATION-DOWNGRADE-GUARDS as EXISTING_SYNTHETIC_CANDIDATE, updated the QA-05 acceptance family, master plan and document inventory. The real disposable PostgreSQL migration fixture remains TO_AUTHOR; no database downgrade/upgrade or restore rehearsal was run. All tests remain NOT_RUN.",
+  "substep": "2026-12-11: authored QA-05-002 on Neopram/whetzy PR #516. Added backend/tests/test_migration_protection.py with 11 synthetic refusal scenarios across nine guarded migrations: revoked certification purchases, admin action audit context, admin failure evidence, BKT provenance, engine transition snapshots, exam question snapshots, learning-assistance event/session evidence, session delivery snapshots and test-out engine ledger. The DDL operation spy requires each downgrade to raise before any Alembic schema operation. Reused the existing provider-event and job-claim migration regression suites rather than duplicating them. Updated the QA case catalogue (QA-05-002 -> EXISTING_NOT_RUN), added FX-MIGRATION-DOWNGRADE-GUARDS as EXISTING_SYNTHETIC_CANDIDATE, updated the QA-05 acceptance family, master plan and document inventory. The real disposable PostgreSQL migration fixture remains TO_AUTHOR; no database downgrade/upgrade or restore rehearsal was run. All tests remain NOT_RUN. Corrected the QA master plan's cumulative authoring totals in both dated summary references to 66 EXISTING_NOT_RUN and 20 TO_AUTHOR; fixture totals remain 27 (13 synthetic candidates, 10 to author, 3 Owner decisions, 1 independent review).",
   "next_action": "Continue with QA-12-001 independent answer-key recomputation. Inspect the content question schemas, answer-key derivation rules, source/licensing metadata and existing content QA suites before authoring; use deterministic synthetic question records and an independent recomputation oracle, and do not infer missing answer keys. Then update QA-12-003 bilingual pedagogical equivalence only after reviewing the actual ES/EN content pairing contract. Keep validation_mode=deferred and do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until the full authored project, fixtures, documentation, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
-  "anchor_sha": "ac476323b34f63a0b69e6767c1033d3ca1cf1c2f",
+  "anchor_sha": "77352b506cc0cc6b81f41a1c9f96cf1b7e9d6e80",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -98,7 +98,8 @@
     "Authored QA-05-002 in backend/tests/test_migration_protection.py: 11 synthetic refusal scenarios cover nine protected downgrade migrations and assert no Alembic DDL operation occurs before the refusal; NOT_RUN.",
     "Reused existing backend/tests/test_provider_event_migration.py and backend/tests/test_job_claim_token_migration.py for provider-event and worker-lease downgrade guards; avoided duplicate suites; NOT_RUN.",
     "Added FX-MIGRATION-DOWNGRADE-GUARDS as a synthetic-only candidate fixture; retained FX-MIGRATION as TO_AUTHOR because real disposable DB migration rehearsal and restore coverage remain pending.",
-    "Updated QA-05-002 catalogue state, QA-05 acceptance family, fixture count, QA master plan and document inventory."
+    "Updated QA-05-002 catalogue state, QA-05 acceptance family, fixture count, QA master plan and document inventory.",
+    "Reconciled both cumulative count references in docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md to 66 existing suites and 20 remaining authoring cases; all execution states remain deferred."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 20 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -266,7 +267,8 @@
     "AUTHORING_ONLY: reused existing provider-event and job-claim migration guard suites; NOT_RUN.",
     "CATALOG_RECONCILIATION: QA-05-002 now EXISTING_NOT_RUN; QA case states 66 EXISTING_NOT_RUN / 20 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no pytest, validator, linter, build, dependency audit, database migration, restore rehearsal or GitHub Actions workflow executed.",
-    "CHECKPOINT_ANCHOR: points to the exact implementation and QA documentation HEAD before this continuity-only checkpoint commit; validation_mode remains deferred."
+    "CHECKPOINT_ANCHOR: points to the exact implementation and QA documentation HEAD before this continuity-only checkpoint commit; validation_mode remains deferred.",
+    "DOC_RECONCILIATION: all QA master plan cumulative totals now agree with the 97-case catalogue (66/20/8/3) and 27-fixture catalogue (13/10/3/1)."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
