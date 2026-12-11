@@ -23,6 +23,7 @@ from app.models.analytics import AnalyticsEvent
 from app.models.content import Track
 from app.models.exam import CertificationPurchase
 from app.models.paddle_event import PaddleEvent
+from app.models.user import User
 from app.services import account_deletion, paddle_billing
 
 SECRET = "pdl_ntfset_test_secret"
@@ -1241,3 +1242,74 @@ def test_active_recurring_subscription_without_future_period_end_is_rejected(
     ) is False
     assert user.is_premium is False
     assert user.subscription_provider is None
+
+
+
+@pytest.mark.asyncio
+async def test_failed_certification_webhook_rolls_back_event_and_partial_effect_then_retries(
+    client, db_session, user, monkeypatch
+) -> None:
+    """The event ledger and certification grant must commit or roll back together."""
+    from decimal import Decimal
+
+    from app.services import certification as certification_service
+
+    track_id = "trk_atomic_webhook"
+    db_session.add(
+        Track(id=track_id, name_es="C", name_en="C", order=94, is_certification=True)
+    )
+    await db_session.commit()
+
+    data = {
+        "id": "txn_atomic_webhook",
+        "status": "completed",
+        "subscription_id": None,
+        "items": [{"price": {"id": CERT}}],
+        "custom_data": {"user_id": str(user.id), "track_id": track_id},
+    }
+    body = _event("transaction.completed", data, event_id="evt_atomic_webhook")
+    original_grant = certification_service.grant_paddle
+
+    async def fail_after_partial_effect(db, user_id, requested_track_id, txn_id):
+        target = await db.get(User, user_id)
+        assert target is not None
+        target.display_name = "PARTIAL-WEBHOOK-MUTATION"
+        db.add(
+            CertificationPurchase(
+                user_id=user_id,
+                track_id=requested_track_id,
+                price_usd=Decimal("10.00"),
+                source="paddle",
+                external_ref=txn_id,
+            )
+        )
+        await db.flush()
+        raise RuntimeError("synthetic failure after partial database writes")
+
+    monkeypatch.setattr(certification_service, "grant_paddle", fail_after_partial_effect)
+    failed = await _post(client, body)
+    assert failed.status_code == 500
+    assert (await db_session.scalar(select(func.count()).select_from(PaddleEvent))) == 0
+    assert (
+        await db_session.scalar(
+            select(func.count()).select_from(CertificationPurchase).where(
+                CertificationPurchase.external_ref == "txn_atomic_webhook"
+            )
+        )
+    ) == 0
+    await db_session.refresh(user)
+    assert user.display_name != "PARTIAL-WEBHOOK-MUTATION"
+
+    # A retry of the same provider event must still be processable: the failed
+    # attempt must not have left a deduplication marker behind.
+    monkeypatch.setattr(certification_service, "grant_paddle", original_grant)
+    retried = await _post(client, body)
+    assert retried.status_code == 200, retried.text
+    assert (await db_session.scalar(select(func.count()).select_from(PaddleEvent))) == 1
+    assert (
+        await db_session.scalar(
+            select(func.count()).select_from(CertificationPurchase).where(
+                CertificationPurchase.external_ref == "txn_atomic_webhook"
+            )
+        )
+    ) == 1
