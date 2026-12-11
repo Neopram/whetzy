@@ -1001,9 +1001,9 @@
       "kind": "mobile",
       "priority": "HIGH",
       "state": "TO_AUTHOR",
-      "target_path": "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java; frontend/android/",
+      "target_path": "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java; frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java; frontend/android/app/build.gradle; frontend/android/variables.gradle; frontend/android/app/src/main/AndroidManifest.xml",
       "fixture_id": "FX-MOBILE",
-      "acceptance": "Android instrumentation now verifies MainActivity launches and that the custom whetzy:// plus HTTPS whetzy.com/www.whetzy.com app links resolve to MainActivity. Remaining native acceptance still requires back-stack/resume behavior, notification permission decision states, safe-area/keyboard behavior and real-device evidence; this case remains TO_AUTHOR until those contracts exist.",
+      "acceptance": "Android instrumentation verifies MainActivity launch, custom/HTTPS intent-filter resolution and Activity host lifecycle CREATED→RESUMED plus recreation. This does not yet verify the JavaScript backButton listener in a real WebView, post-process-death restoration of app state, physical keyboard/safe-area behavior or native push permissions. Native FCM is not wired: usePushNotifications is Web Push only, no google-services.json is present and POST_NOTIFICATIONS is not declared; do not author permission tests until native push is an implemented product capability.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
