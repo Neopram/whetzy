@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from app.schemas.content import QuestionPublic
 
@@ -36,9 +36,9 @@ class MockExamAnswer(BaseModel):
 class ExamProgressUpdate(BaseModel):
     """Full replacement of an owned in-progress sitting's saved client state."""
 
-    answers: dict[str, int] = Field(default_factory=dict)
-    current_index: int = Field(ge=0)
-    expected_version: int = Field(ge=0)
+    answers: dict[str, StrictInt] = Field(default_factory=dict)
+    current_index: StrictInt = Field(ge=0)
+    expected_version: StrictInt = Field(ge=0)
 
 
 class ExamProgressResponse(BaseModel):
