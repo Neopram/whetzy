@@ -1,196 +1,11 @@
-# Whetzy — Operations Runbook
+> **Client IP / rate-limit identity — 2026-11-30:** The production API `api.whetzy.com` is a Railway CNAME configured DNS-only in Cloudflare (see §C below). Resolve client identity from Railway's overwritten `X-Real-IP` header; do not parse `X-Forwarded-For` hop counts. Missing/malformed `X-Real-IP` falls back to the immediate socket peer, never to the forwarded chain. Railway documents that its public edge overwrites `X-Real-IP` and recommends it for rate limiting; private-network requests bypass that edge, so this header is not an authentication mechanism. See [Railway ingress guidance](https://station.railway.com/questions/express-trust-proxy-1-can-railway-ingress-prevent-x-forwarded-for-spoofing) and the [Railway networking documentation](https://docs.railway.com/networking/edge-networking).
 
-## Deploy to Cloudflare Pages (frontend)
+Current Alembic HEAD: `20261130_admin_failure_audit` (94 migrations; source graph expectation updated in the current PR head, but the graph test and PostgreSQL migration cycle have not executed; deployed PostgreSQL state remains unverified).
+Observed recent chain: `20261128_shared_controls` → `20261128_glossary_skill_id` → `20261129_cert_price_numeric` → `20261129_credit_ledger_lot_idx` → `20261129_cert_purchase_revoked` → `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance` → `20261130_learning_assistance_events` → `20261130_admin_action_log_context` → `20261130_job_claim_token` → `20261130_provider_event_log` → `20261130_admin_failure_audit`.
+The expected head is a source-level expectation only. Do not treat it as runtime validation: CI still has no executed job steps, PostgreSQL `alembic_version` remains unknown, and no migration has been applied.
+The #408/#409 changes were selectively rescued from closed, unmerged PRs and rebased onto #489. The 89-revision static audit described in older entries is a historical checkpoint, not the current inventory. The current #489 source inventory has 94 Alembic revision files and the expected source head is `20261130_admin_failure_audit` (after `20261130_provider_event_log`, itself after `20261130_job_claim_token`). The graph AST and Alembic ScriptDirectory expectations were corrected in the branch, but are not executed. The deployed PostgreSQL `alembic_version` and runtime upgrade/downgrade remain unverified. Before release: fresh upgrade, protected downgrade/re-upgrade and PostgreSQL validation.
 
-**Correction 2026-09-24: Cloudflare Pages IS connected to Git.** Every push to a branch gets a preview build (the `cloudflare-workers-and-pages` bot comments the URL on the PR, e.g. `https://claude-trusting-franklin-2ww.whetzy.pages.dev` for PR #6) and a `Cloudflare Pages` check. Verified 2026-09-24 from the owner's build log: a push to `master` triggers the Production build, which runs `npx tsc -b && npx vite build` with a dashboard variable `VITE_API_URL=https://whetzy.com` — the origin of the login 405. Since then the build no longer depends on either: `vite.config.ts` takes `VITE_API_URL` **only** from `frontend/.env.production` (a different env value is ignored with a `[require-api-url] Ignorando…` warning in the log) and pre-renders the landing inside any `vite build`. Deleting that dashboard variable is still recommended so nobody is misled by it. Manual deploy still works, from `frontend/`:
-
-```bash
-npm run build
-npx wrangler pages deploy dist --project-name whetzy --branch main
-```
-
-Then, **always**:
-
-```bash
-git fetch origin
-node scripts/check-deployed.mjs                 # must print PASS for https://whetzy.com vs origin/master
-node scripts/check-deployed.mjs --sha <commit>  # or against an exact commit (a preview: pass its URL too)
-```
-
-Since 2026-10-02 every build embeds its commit in `<meta name="whetzy-build">` (Cloudflare's
-`CF_PAGES_COMMIT_SHA`; locally `git rev-parse HEAD`, with `-dirty` if the tree has uncommitted
-changes) and the first check compares it with the expected commit: an old deploy that still has
-every other trait of the current build now fails. Any `vite build` also runs `tsc -b` first
-(ledger 30.5), so the dashboard command no longer decides whether types are checked.
-
-A deploy is not done until that passes. On 2026-09-24 the page loaded fine while login was dead: the bundle had `https://whetzy.com` as its API (405 on login) and a Pages Function answered 200 "Autenticado correctamente" to any POST on `/api/*`. Two checks now catch exactly that (ledger 30.0). The API origin lives in `frontend/.env.production` and `vite.config.ts` refuses to build if it is the frontend's own domain or does not end in `/api/v1`.
-
-First time per machine requires `npx wrangler login` (opens browser OAuth). The `--branch main` flag sends it to Production (whetzy.com). Verified 2026-09-18 (H.11 closed, sesión bc): 153 files, deploy `8c077b9a.whetzy.pages.dev`.
-
----
-
-## Deploy to Railway (backend)
-
-**Deploy is AUTOMATIC** — Railway deploys from `master` automatically (verified 2026-09-16, H.16). After a commit reaches `master` (the owner merges, ADR-45), Railway runs migrations and content_loader without manual intervention.
-
-To monitor deployment:
-1. Check Railway dashboard for build status
-2. Run the post-deploy smoke tests:
-   ```bash
-   ./scripts/smoke_post_deploy.sh
-   # With QA login (optional):
-   QA_EMAIL=qa@example.com QA_PASSWORD=secret ./scripts/smoke_post_deploy.sh
-   ```
-   The script checks `/health/ready`, OpenAPI, auth, tracks, latency, and
-   optionally logs in with a QA account to verify `/quiz/start` end-to-end.
-   A deploy is not done until it prints `RESULT: PASS`.
-
-### Recovering from "Application not found" (incident H.1)
-
-`GET /health` returning `404 {"message":"Application not found"}` with the
-header `x-railway-fallback: true` is **not** stale code. It means Railway has
-no deployment behind the domain at all — the service is stopped, deleted, or
-the domain was unlinked. No amount of pushing to `master` fixes it; the fix is
-in the Railway dashboard.
-
-1. railway.app → does the backend service still exist?
-   - **Exists but stopped/crashed** → restart it, then read the deploy logs.
-   - **Deleted** → recreate from the repo root `Dockerfile` (Railway must
-     auto-detect Docker; if it falls back to Railpack the build fails).
-   - **Exists and running but the domain 404s** → the domain is unlinked:
-     re-attach `api.whetzy.com` (custom domain, CNAME in Cloudflare, DNS only) and
-     `api-production-9751.up.railway.app` to the service.
-2. Required env vars (see `.env.example`): `SECRET_KEY`, `DATABASE_URL`,
-   `ENVIRONMENT=production`, `BACKEND_CORS_ORIGINS`. `GROQ_API_KEY` is
-   optional — without it the tutor answers from the canonical explanation
-   instead of the LLM, which degrades gracefully and does not block startup.
-3. Deploy the latest `master`.
-4. Verify, in this order:
-   ```bash
-   curl https://api.whetzy.com/health
-   curl -s https://api.whetzy.com/api/v1/openapi.json | head -c 200
-   ```
-   `/health` must return `{"status":"healthy"}` and the OpenAPI document must
-   list **164** paths.
-5. In the deploy logs, confirm `start.sh` got through all four stages:
-   `alembic upgrade head` → `content loaded` → `gamification seeded` →
-   `launching gunicorn`. Content load should report **0 skipped** questions;
-   if it exits with code 1, a JSON file has a syntax error or references an
-   unknown skill_id — check the deploy log for the traceback.
-
-**Note on question count:** the bank grows over time. Verify the loaded count
-matches `check_question_bank.py` output (currently 12166), not a hardcoded
-number. Any non-zero `skipped` count means a question references a skill_id
-that does not exist in `curriculum/tracks.json`.
-
-### Pre-deploy de Railway (D-4, preparado el 2026-10-12, lo activa el dueño)
-
-Las tareas de arranque (alembic, `content_loader`, `bootstrap_owner`, seed) viven en
-`backend/scripts/boot_tasks.sh`. Hoy las sigue llamando `start.sh`. Para que una migración rota
-pare el deploy **antes** de apagar la versión anterior, en Railway → servicio `api`:
-
-1. **Settings → Deploy → Pre-deploy command**: `bash scripts/boot_tasks.sh`.
-2. **Variables**: `BOOT_TASKS_IN_PREDEPLOY=1`.
-
-Con las dos, `start.sh` solo comprueba que el esquema está en la cabeza y arranca gunicorn. Si la
-variable está puesta y el pre-deploy no, `start.sh` lo detecta (esquema fuera de la cabeza) y corre
-las tareas él mismo: nunca arranca sobre un esquema viejo. Desde que se active, cada migración
-tiene que ser compatible con la versión anterior del código (solo añadir; quitar en un deploy
-posterior), porque corre mientras esa versión sigue sirviendo.
-
-## Prueba de arranque y de build web (obligatorias antes de push, desde 2026-09-26)
-
-**Por qué.** El 2026-09-26 `ec97405` llegó a `master` con contenido que el loader no sabía leer. `start.sh` corre con `set -e`, el contenedor murió antes de gunicorn y la API dio 502 de 09:35 a 10:48 UTC (logs de Railway, deploy `620edcd3`: `KeyError: 'order'` en bucle). Los recuentos de `check_docs` estaban en verde: contar no es cargar. El mismo día, el build de Cloudflare Pages falló en Node 20.19 (`navigator is not defined`) mientras en local, con Node 22, pasaba.
-
-**Arranque (content/ o backend/).** Sin Docker, con Postgres 16 del sistema:
-
-```bash
-D=/var/tmp/pgw; mkdir -p $D && chown postgres $D
-su postgres -c "/usr/lib/postgresql/16/bin/initdb -D $D/data -A trust -U postgres"
-su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D $D/data -o '-p 5433 -k /tmp' -l $D/log start"
-psql -h /tmp -p 5433 -U postgres -c "create user neurium with password 'neurium_dev' superuser;" -c "create database neurium owner neurium;"
-cd backend && export DATABASE_URL=postgresql+asyncpg://neurium:neurium_dev@localhost:5433/neurium SECRET_KEY=x ENVIRONMENT=development OWNER_EMAIL=owner@example.test OWNER_PASSWORD='Local-test-pass-123!'
-alembic upgrade head && python -m app.services.content_loader && python -m app.services.bootstrap_owner && python -m app.services.seed
-```
-
-Después `gunicorn app.main:app --workers 1 --worker-class uvicorn.workers.UvicornWorker --bind 127.0.0.1:8765` y `/health` = 200. No pongas la base en un directorio cuyos permisos puedan cambiar (el scratchpad de una sesión): Postgres se cae.
-
-**Build web (frontend/).** Checkout limpio (`git worktree add`), `npm ci` y el build con la versión de `.nvmrc`:
-
-```bash
-npx -y -p node@20.19.0 -- sh -c 'node node_modules/typescript/bin/tsc -b && node node_modules/vite/bin/vite.js build'
-```
-
-Tiene que existir `dist/landing/index.html` con `data-lcp="hero"`. Un `node_modules/` o `dist/` viejos esconden fallos (dependabot subió `@vitejs/plugin-react` a 6.x, que exige Vite 8, y pyodide a 314.x, sin `pyodide.asm.js`).
-
-**Verificar un despliegue.** Conector Railway: `list-deployments` (último en `SUCCESS`) y `get-logs` con filtro `"[start]" OR "[owner]" OR "Content loaded" OR "Traceback"`; luego `node frontend/scripts/check-deployed.mjs` (desde `frontend/`).
-
-## Contenido reescrito por agentes (desde 2026-09-26)
-
-**Herramientas** en `scripts/content_qa/` (tabla en su README). Se ejecutan desde la raíz del repo y los agentes no las editan: el 26-09 un agente sobrescribió el validador del scratchpad.
-
-**Proceso por lote**, sin excepciones:
-
-1. **Escritor** Sonnet 5 (ADR-59, 2026-10-03), por fichero (o 10 lecciones), que escribe **desde un fragmento de fuente `reusar`** (`PLAN_CONTENIDO.md` §3) solo en el scratchpad, nunca en el repo.
-2. **Revisor** Sonnet 5 distinto, que revisa **todas** las piezas, que no escribe y devuelve problemas con la corrección.
-3. **Corrector** Sonnet 5 que aplica la revisión y vuelve a validar.
-4. **Comprobación propia** antes de copiar al repo:
-   - `validate_lessons.py` en OK;
-   - `check_key_drift.py` y `check_expl_key.py` sin sospechosos sin explicar. Son sospechas, no veredictos: se leen una a una;
-   - `check_only_fields.py --fields ...` si el encargo era tocar solo unos campos;
-   - `check_urls.py` sin fallos. Un 403 se abre a mano con WebFetch;
-   - lectura de al menos dos piezas enteras.
-5. `pytest tests/content`, prueba de arranque de arriba y un commit por track.
-
-**Fallos observados, cada uno con su defensa:**
-
-- **Haiku** escribió lecciones con relleno sin sentido y errores técnicos (7 de 10 en el piloto de track28). Por eso la enmienda a ADR-50 pasó la autoría a Sonnet; ADR-52 (2026-09-27, dueño) la devolvió a Haiku; el piloto de 39.37 volvió a superar el umbral y ADR-59 (2026-10-03, dueño) la deja en Sonnet 5, escribiendo desde la fuente. Sigue el piloto de 10 ítems: más de 3 con `blocker`/`major` para el bloque y lo decide el dueño.
-- **El reescritor movió la clave** a otra ranura (track28, track29, `mod3002` entero) y dijo «todo correcto». Defensa: `check_key_drift.py`. Si una posición del repo rota 0,1,2,3…, `rebalance_positions.py`.
-- **Los agentes inventan URLs** (404 en las lecciones NoSQL de track27) y copian datos personales del contexto (el correo del dueño en `l260101`). Defensas: `check_urls.py` y `test_no_personal_data.py`. Los ejemplos usan `ada@example.com`.
-- **No se toca un fichero que un workflow está leyendo**: un `git stash` a mitad cambió la base de un agente y su salida mezcló dos versiones.
-- **`content_loader` nunca borra preguntas**: se arregla en su sitio sin renombrar ids; un id nuevo deja la vieja viva en producción.
-- **Lecciones SQL**: el test las ejecuta con SQLite, así que no se usa sintaxis solo de PostgreSQL en el ejemplo (o se explica en el texto sin ejecutarla).
-- **`logging` escribe en stderr**: no cuenta como salida del ejemplo; `logging.basicConfig(stream=sys.stdout)` si la salida es parte de la lección.
-
-- **Los revisores también fallan en las dos direcciones** (noche del 26-09): dejaron pasar que un /24 de Google Cloud da 254 IP utilizables (son 252: Google reserva las dos primeras y las dos últimas) y tacharon de «inventada» una frase que está literal en `docs.python.org/3/library/exceptions.html`. Defensa: la lectura propia de al menos dos piezas por lote no es opcional, y cualquier cifra de nube se contrasta con la página oficial.
-- **Opciones de preguntas (39.28): parche, no fichero.** El agente escribe `qpatch/<track>/<módulo>.pN.json` con solo `options_es`/`options_en` de las preguntas que toca; un script lo aplica sobre la copia original y lo comprueba (coletillas, número de opciones, repetidas, clave movida por similitud, correcta más larga). Así no puede cambiar ids, claves ni explicaciones aunque quiera. Las claves falsas que aparezcan se corrigen aparte, a mano y con la fuente abierta, después de aplicar los parches.
-- **El límite de uso de la cuenta mata a los subagentes a mitad** (26-09, 20:20 UTC): los workflows devuelven `null` por agente. Se reanudan con `resumeFromRunId` y los mismos `args`: lo terminado sale de caché y lo cortado se repite desde el principio (sobrescribe sus ficheros a medias). No lances más de 6-7 workflows a la vez.
-- **Coletillas: la lista no está cerrada.** La tercera familia salió minando el banco (colas de 2-6 palabras frecuentes en incorrectas y casi nunca en correctas). Antes de dar un track por limpio, repite esa minería; la guarda solo ve lo que conoce.
-
-## Suite backend: tiempos y entorno (26-09)
-
-- La suite sin `tests/content` tarda ~37 min en este contenedor; ~28 min son de `tests/integration/test_rag_self_retrieval.py::test_index_memory_bounded_and_hits_self_retrieval_bar`, cuadrático en el tamaño del banco (11 000 preguntas × 2 idiomas × 12 000 documentos). No está colgada: `py-spy dump --pid N` lo muestra en `rag.py:190`.
-- En un contenedor nuevo: `SETUPTOOLS_USE_DISTUTILS=stdlib pip install http-ece` antes de `pip install -r requirements.txt`, y `pip install --ignore-installed cryptography` si pip no puede desinstalar la de Debian.
-- El hook exige la ruff de CI (0.16.8). Si el PATH trae otra antes (`/root/.local/bin`), empuja con `PATH=/usr/local/bin:$PATH git push`.
-- Playwright con el Chromium preinstalado de otra versión: un `playwright.sandbox.config.ts` local (sin commitear) que herede de `playwright.config.ts` y ponga `launchOptions.executablePath` a `/opt/pw-browsers/chromium-*/chrome-linux/chrome`.
-
-## LLM: techo diario y respaldo (39.11, 39.12)
-
-- `LLM_DAILY_CALL_LIMIT` (por defecto 2000): llamadas al LLM por día UTC **y por proceso** (Railway corre 2 workers de gunicorn y no hay Redis: el techo real es el doble). Al superarlo el tutor responde con el contexto de la pregunta y el log dice `llm_daily_budget_exhausted`. `0` = sin techo.
-- `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL`: proveedor compatible con OpenAI que entra si Groq da timeout, error de red, 5xx o 429. Vacíos = sin respaldo; entonces se responde con el contexto. Un 4xx distinto de 429 (clave mala, petición mal formada) **no** se esconde.
-- El campo `provider` de `POST /tutor/explain` dice quién respondió: `groq`, `fallback-llm` o `fallback` (contexto).
-
-## DB migrations
-
-```bash
-# Never use Base.metadata.create_all in production.
-# Generate a new migration:
-cd backend
-alembic revision --autogenerate -m "describe_the_change"
-
-# Apply locally:
-alembic upgrade head
-
-# Check current revision:
-alembic current
-
-# Rollback one step:
-alembic downgrade -1
-```
-
-Current Alembic HEAD: `20261113_questions_is_active` (78 migrations, single head —
-verified 2026-11-06 with `alembic heads` and `ls backend/alembic/versions/*.py | wc -l`; chains
-after `20261101_llm_calls` (76), which chains after `20261101_whetzy2036_base` (75), which chains after `20261028_response_selection` (74),
+Historical chain below remains a snapshot of the earlier `20261113_questions_is_active` cut:
 which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
 after `20261010_tutor_tokens`, which chains after `20261010_oauth_pkce` (#177: both were
 born from the same parent and their merges left two heads, which took production down on
@@ -550,8 +365,11 @@ dicen «El back-office exige la verificación en dos pasos» y el backend respon
 `2fa_required`. La 2FA se activa en Yo → Perfil (alta con QR).
 
 Cada vez que abres una ficha y cada acción que haces quedan en el **Registro**
-(`admin_action_log`): quién, a quién, qué, por qué, cuándo y desde qué IP. No se puede
-borrar ni editar. Escribe el motivo como lo leería el alumno si pidiera sus datos.
+(`admin_action_log`): quién, a quién, qué, resultado, cuándo y un request_id para
+correlacionarlo con los logs operativos. La IP y el request_id se minimizan a los
+90 días; al purgar una cuenta se desvinculan las identidades y se limpian los datos
+libres de esa cuenta. El registro es append-only: no se edita ni se borra como una
+acción ordinaria. Escribe el motivo como lo leería el alumno si pidiera sus datos.
 
 | El alumno escribe… | Qué miras en la ficha | Qué haces |
 |---|---|---|
@@ -580,7 +398,7 @@ management»): `GET /admin/users ?q&page`, `GET /admin/users/{id}`,
 | «No me llega el correo de verificación» | El alumno pulsa «Reenviar» en la franja de la app (45.3; 60 s entre envíos) y mira en spam. Si sigue sin llegar: logs de Railway (`email_sent ... subject='Verifica tu email en Whetzy'` o `email_failed`) y el panel de Resend (entregado, rebotado, bloqueado) |
 | AI tutor returns `provider=fallback` | GROQ_API_KEY not set or invalid |
 | RAG not used (`grounded=false`) | BM25 index not built yet — it starts async in `main.py`; check logs for `rag_ready` |
-| Rate limit 429 in tests | Each test must use a unique X-Forwarded-For header |
+| Rate limit 429 in tests | Each test must use a unique X-Real-IP header (Railway ingress identity) |
 | Alembic error "target database is not up to date" | Run `alembic upgrade head` |
 
 ## App iOS: lo que hay y qué falta para probarla en un iPhone (D.2, 2026-10-20)
@@ -826,3 +644,271 @@ What was done to fix it. Link to the PR/commit.
 |------|----------|-------|----------|------------|
 | 2026-09-18 | SEV-1 | Backend 502 for 2h30m (22.0) | 2h 30m | Recovery: redeployed with correct Alembic head |
 | 2026-09-24 | SEV-1 | Login broken in production (30.0) | ~4h | Root cause: Cloudflare Pages dashboard variable overrode .env.production API URL |
+
+
+## D12 — Resilience and capability operations — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` formaliza D12. Para cada nuevo dominio que afecte producción, actualizar runbook, owner operativo, alertas, SLO/SLI, límites de coste, backup/restore, RPO/RTO y rollback. Un backup no está verificado hasta restaurarlo; una alerta sin acción y responsable no es un control operativo. No se crean servicios adicionales sin ADR y coste justificado.
+
+
+### Estado de migraciones de transformación (2026-11-30)
+
+La cadena reciente observada en la rama incluye `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` (87 ficheros Alembic). No se ha ejecutado `alembic heads`, no se ha validado PostgreSQL `alembic_version` y no se ha aplicado ninguna de estas migraciones. Antes de promover: comprobar todos los heads, ejecutar upgrade/downgrade en DB desechable y validar upgrade real con backup y rollback aprobado.
+
+### Replay determinista de una transición adaptativa (rama #489)
+
+El servicio interno `app.services.engine_transition_replay.replay_engine_transition(snapshot)` recibe el JSON `Response.engine_transition_snapshot` y devuelve `replay_status=verified` solo cuando coinciden todas las comprobaciones BKT/Elo/FSRS; `mismatch` incluye checks individuales. No consulta parámetros actuales. No ejecutar replay de snapshots históricos incompletos ni rellenarlos con defaults: debe fallar cerrado. El helper todavía no es endpoint ni job operativo. Antes de promoverlo, ejecutar sus tests unitarios/integración y validar con respuestas reales de entorno no productivo.
+
+
+### Ledger de transición para duelos (2026-11-29)
+
+Los duelos no tienen `Response` porque `responses.session_id` es obligatorio. El endpoint persiste el evento en el JSON de `Duel`; ahora ese evento incluye `engine_transition_snapshot` con la captura inmutable BKT/Elo/FSRS. La prueba `test_duel_answer_updates_skill_state` valida el retry idempotente, el único incremento de intentos y el replay independiente del snapshot persistido.
+
+No tratar esto como cobertura completa de evidencia no-Quiz: verificar test-outs y otros caminos antes de cerrar el ledger. Placement requiere una captura/reconstrucción IRT versionada por paso; el replay de BKT/Elo/FSRS no sustituye el replay de CAT/IRT. Pruebas escritas, no ejecutadas; CI no asigna runners. No ejecutar migraciones ni promover hasta validar en PostgreSQL desechable y CI funcional.
+
+
+### Ledger test-out y replay de Placement
+
+Los test-outs aprobados y en plazo no tienen filas `Response`; sus transiciones BKT/Elo/FSRS se guardan por pregunta en la columna privada `MockExamAttempt.engine_transition_ledger`, separada del informe visible al alumno. Export y purga de este ledger tienen regresiones escritas; aún no ejecutadas.
+
+Placement persiste por respuesta un ordinal `selection_policy=placement:v1:step:NNN`, un snapshot de selección CAT y `result_snapshot.placement_replay` con EAP congelado. `replay_placement_sitting` verifica la selección frente al ítem respondido, historial, módulos, frontera y posterior EAP previo. El pool almacenado es el filtrado por banda y su replay no demuestra que la consulta viva fuese exhaustiva. Antes de promover, ejecutar pruebas, probar snapshots legacy y verificar que las sesiones nuevas y reanudadas conservan el orden.
+
+
+### Ledger privado de test-out — migración pendiente
+
+Los snapshots de motor del test-out se guardan en `mock_exam_attempts.engine_transition_ledger`, separado del informe público. Migración `20261130_test_out_engine_ledger` enlazada después de `20261130_engine_transition_snapshots`; downgrade bloquea la pérdida de filas con evidencia. Antes de promover, incluir esta columna en exportación/retención/purga y ejecutar upgrade/downgrade/re-upgrade en PostgreSQL desechable.
+
+
+CI HEAD `0ba79373` / run `46252802340`: backend, frontend, Android y E2E terminaron sin runner (`runner_id=0`, `steps=[]`). No se ejecutó ninguna suite. Además, el snapshot BKT ahora congela `p_guess_override` para que replay de MCQ/test-out tenga todas sus entradas. No declarar PASS.
+
+
+### Provenance BKT
+
+`skill_bkt_params` conserva versión y provenance. `bkt-content-prior-v1` registra preguntas activas, entradas y fórmula; filas legacy se marcan `legacy_unverified` sin inventar muestra/fecha. En la rama #489 ya existe un pipeline dry-run-first en `app.services.engine.bkt_calibration`: ajusta solo `p_l0/p_t`, separa usuarios mediante SHA-256, exige 200 respuestas, 30 usuarios, 25 train, 5 holdout y mejora mínima 0,005 nats/respuesta. La promoción es explícita y no sobrescribe una calibración existente. El loader revalida provenance y el collector reproduce cada posterior BKT contra outcome, guess override, slip y learning rate antes de admitir una observación.
+
+
+### Último CI y cadena de migraciones
+
+Run `46253263996` en HEAD `c546afde`: los cuatro jobs terminaron con `runner_id=0` y `steps=[]`; no hubo ejecución. La secuencia de snapshots continúa con `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`. Sigue pendiente inspeccionar `alembic heads`, ejecutar upgrade/downgrade/re-upgrade en SQLite y PostgreSQL desechable y comprobar la base PostgreSQL real antes de cualquier promoción.
+
+
+### Placement CAT: selección reproducible
+
+Cada pregunta entregada incorpora placement.selection: candidatos considerados tras el filtro de banda, congelados y ordenados, parámetros IRT, banda/módulo, política, contadores de uso por módulo, scores Fisher, resultado y semilla para la fase estratificada. sha256-rejection-v1 deriva un índice reproducible a partir de una semilla criptográfica de 128 bits y evita depender de random global o del runtime de Python. verify_cat_selection() valida la decisión histórica. Límite: verifica consistencia respecto al pool almacenado, no la exhaustividad de la consulta de elegibilidad en vivo.
+
+El ledger de test-out se exporta como parte de mock_exam_attempts y se elimina con esa fila en _OWNED_TABLES; hay pruebas de regresión escritas para ambos recorridos. No se declaran ejecutadas.
+
+
+Última evidencia CI sobre HEAD cadf459: run 46259305144, intento 2. Los cuatro jobs finalizaron sin runner (runner_id=0, steps=[]); no se ejecutó código. No registrar PASS.
+
+
+
+## BKT parameter maintenance and calibration
+
+- Refresh content-derived priors (dry run): `cd backend && python ../scripts/refresh_bkt_params.py --dry-run`. The write form uses `refresh_all_skill_params()`, which records the parameter version and exact content provenance; it never overwrites rows marked calibrated.
+- Evaluate one skill without writing: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. The CLI is dry-run by default and reports sample counts, train/holdout split, fitted p_l0/p_t and validation log-likelihood.
+- Promotion is explicit: add `--promote` only after review. The service requires ≥200 eligible responses, ≥30 users, ≥25 training users, ≥5 holdout users, and ≥0.005 nats/response holdout gain. It refuses to overwrite an existing calibrated row.
+- Eligibility is fail-closed: each event needs an immutable transition snapshot, verified parameter provenance, a contiguous first-attempt practice sequence, and server-owned assistance context captured for a study/review session with `assistance_audit_version=1`. `submit_answer()` reads `LearningAssistanceEvent` by learner/question with the cutoff `answer_received_at`; the tutor endpoint writes an event only after a real non-degraded explanation is delivered. A tutor event, missing context, declared-unknown answer, or any future hint/solution event excludes that observation. No client-supplied flags are trusted. Never bypass this gate or manually set source=calibrated.
+- A successful promotion writes the fitted p_l0/p_t while preserving content-derived p_g/p_s and explicit-unknown parameters, plus a SHA-256 sample digest and validation report. No production calibration is claimed until eligible real data exists and the command has been reviewed.
+
+
+## Snapshot histórico de migraciones — 2026-11-29 (superado por la reconciliación de PR #489)
+
+Última revisión añadida: `20261130_bkt_parameter_provenance` (89 archivos). La inspección estática de todos los encabezados revision/down_revision encontró una sola cadena, que termina en esa revisión. Se añadieron dos guardas: un test AST que detecta IDs duplicados, padres ausentes, ciclos y múltiples heads, y un test Alembic `ScriptDirectory.get_current_head()`. No se han ejecutado por el bloqueo de runners. El estado de `alembic_version` desplegado y las migraciones PostgreSQL siguen sin verificar.
+
+Cadena final: `20261130_exam_question_snapshots` → `20261130_session_delivery_snapshots` → `20261130_engine_transition_snapshots` → `20261130_test_out_engine_ledger` → `20261130_bkt_parameter_provenance`.
+
+
+### Privacidad de duelos compartidos
+
+El ledger de cada respuesta de duelo se guarda en el JSON privado de la respuesta del participante. La exportación devuelve solo el lado del titular. Al purgar una cuenta, se conserva el duelo para el otro alumno, pero se limpia únicamente el array de respuestas del eliminado, su timestamp de finalización y winner_id si era suyo; el ledger y los tiempos del oponente permanecen. Hay pruebas de ambos roles y de exportación; aún no ejecutadas.
+
+### Calibración BKT: gate operativo
+
+CLI dry-run: `cd backend && python ../scripts/calibrate_bkt_params.py --skill-id <skill-id>`. La promoción `--promote` requiere muestra mínima, split por usuario, mejora holdout, versión/digest de provenance y contexto server-owned explícitamente ausente. Las sesiones study/review nuevas se marcan con `assistance_audit_version=1`; los eventos tutor entregados antes de responder excluyen la respuesta. Aún no se declara calibración productiva: hay que obtener suficientes respuestas reales elegibles, revisar el dry-run, ejecutar promoción en un entorno autorizado y comprobar métricas independientes. No manipular source manualmente.
+
+
+Static graph status: the 89 revision headers were inspected; source metadata forms one linear chain ending at 20261130_bkt_parameter_provenance. Tests now assert a single acyclic head and Alembic ScriptDirectory.get_current_head(); not executed. PostgreSQL upgrade/downgrade and deployed alembic_version remain unverified.
+
+
+### Replay operativo de Placement (solo lectura)
+
+Ejecutar: `cd backend && python ../scripts/replay_placement_session.py --session-id <UUID>`. El servicio `replay_placement_session()` reconstruye el replay desde las filas persistidas, no desde fixtures manuales: comprueba orden/ordinal, snapshot de pregunta, CAT candidate pool, pregunta respondida, resultado correcto, historial administrado, balance de módulos, frontera y EAP anterior. Si la sesión está en curso también verifica la pregunta pendiente; devuelve `partial_verified`. Solo devuelve `verified` para una sesión cerrada con todos los pasos comprobables. Es estrictamente read-only; no corrige ni reescribe datos. Legacy snapshots ausentes devuelven `unreplayable`.
+
+
+**Límite de auditoría:** el replay CAT/EAP demuestra consistencia con los snapshots almacenados, no exhaustividad del pool vivo ni resistencia criptográfica a un administrador que pueda reescribir base de datos y hashes. No llamarlo tamper-proof o no repudiable. Para eso se requiere firma/HMAC con clave externa a la base, rotación, control de acceso y verificación independiente.
+
+
+## Estado consolidado de migraciones — 2026-11-29
+
+Este párrafo es una **fotografía histórica** del corte de 91/92 revisiones, conservada para explicar cómo evolucionó la cadena. No representa el head actual.
+
+La punta fuente vigente de PR #489 se mantiene arriba, al inicio del Runbook: `20261130_job_claim_token` → `20261130_provider_event_log` → `20261130_admin_failure_audit`; 94 archivos Alembic observados en el árbol actual. La expectativa del test AST/ScriptDirectory se actualizó a `20261130_admin_failure_audit`. Nada de esto significa que se haya ejecutado `alembic heads`, `upgrade`, `downgrade` o `re-upgrade`, ni prueba la versión de PostgreSQL desplegada. No promover hasta verificar en base desechable y con respaldo aprobado.
+
+
+## Estado fuente esperado de migraciones en PR #489 — corte actualizado 2026-11-29
+
+**Nota histórica de continuidad:** este bloque se redactó cuando el test estático esperaba `20261130_job_claim_token`. Esa expectativa quedó supersedida después por `20261130_provider_event_log` y `20261130_admin_failure_audit`. La referencia vigente es el resumen inicial de este Runbook; este párrafo no debe usarse como dato actual.
+
+La ejecución dinámica sigue pendiente: no se ha ejecutado `alembic heads`, upgrade, downgrade ni re-upgrade en SQLite/PostgreSQL desde esta oleada. No se ha leído ni certificado la versión de Alembic desplegada. Ejecutar primero con base desechable y conservar el reporte; no aplicar a producción como parte de esta PR.
+
+## Timeouts del cliente y recuperación de operaciones inciertas
+
+El frontend limita requests a 30 s por defecto, 45 s para tutor y 60 s para exportación, también durante el parseo del body JSON. Si el cliente agota el tiempo tras enviar una mutación, el resultado se considera desconocido: actualizar/reconciliar antes de repetir. No interpretar un timeout como evento offline guardado. Para respuestas de Quiz se aplica esta regla; no se envía un segundo POST automáticamente.
+
+Los timeouts del cliente no sustituyen statement/query timeout de PostgreSQL, timeout de worker/job, límite del proveedor AI ni idempotencia server-side. Esos controles deben probarse por separado. Las pruebas del cliente están escritas y pendientes de ejecución.
+
+
+## Addendum 2026-11-29 — timeout de lectura JSON
+
+Se corrigió `fetchJsonWithTimeout()`: el catch del parseo JSON ya no absorbe AbortError cuando el AbortSignal está cancelado. Un timeout durante la lectura del body puede alcanzar `withRequestTimeout()` y convertirse en `ApiError(408)` con `outcome=unknown`. Un body vacío/no JSON no causado por abort sigue siendo tolerado. La regresión está en `frontend/src/test/services.api.test.ts`; está escrita y pendiente de ejecución. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Revisión adicional — refresh y cuerpos de error
+
+La misma regla de propagación de AbortError se aplica también al JSON de refresh de sesión, a los cuerpos de respuestas HTTP no exitosas y al login. Un refresh con body bloqueado no puede clasificarse como renovado; un body de error bloqueado no debe ocultar un timeout como HTTP ordinario. Las regresiones están escritas en `frontend/src/test/services.api.test.ts`; ejecución pendiente. Ver `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+## Addendum 2026-11-29 — hard deadline and worker cancellation
+
+The common API deadline now uses an explicit promise race in addition to AbortController. This ensures the caller settles even if a custom/test transport ignores AbortSignal. Caller cancellation remains an AbortError and is not converted into a network failure. Timeouts remain ApiError 408 / outcome unknown; a mutation is not automatically repeated.
+
+The job worker now claims one job per default iteration. If shutdown/cancellation interrupts an executing job or its terminal-state commit, it attempts to persist status=failed and error code `job_execution_cancelled_outcome_unknown`, clears result and re-raises cancellation. This is intentionally not an automatic retry: side effects must be reconciled first. Regression tests are written in `frontend/src/test/services.api.test.ts` and `backend/tests/test_background.py`, not executed. See `docs/CONTINUITY_2026-11-29_API_WORKER.md`.
+
+
+### Claim interrumpido antes del handler
+
+Si el commit de claim falla o se cancela antes de ejecutar el handler, el worker hace rollback e intenta devolver las filas no iniciadas a `queued`. Esto es seguro porque todavía no se han producido efectos del handler. Es distinto de una cancelación durante la ejecución: en ese caso se guarda `failed` / `job_execution_cancelled_outcome_unknown` y nunca se reencola automáticamente. Ambos caminos tienen tests escritos/no ejecutados.
+
+
+### Liberación de claim con concurrencia
+
+Si se interrumpe el commit del claim, la limpieza posterior usa `UPDATE ... WHERE id IN (...) AND status='running' AND started_at=<timestamp del claim>`. No sustituir por asignaciones ORM incondicionales tras `rollback()`: otro worker podría haber obtenido la fila entre el rollback y la limpieza. Si la actualización condicional no encuentra la marca original, no debe tocar la fila sucesora. Las pruebas de ambas rutas están escritas; ejecución pendiente.
+
+
+### Claim ownership token — revisión posterior
+
+La migración `20261130_job_claim_token` añade `jobs.claim_token UUID NULL`. Los workers nuevos generan un UUID nuevo por job al reclamar. Todas las liberaciones y transiciones terminales comparan `id + status=running + claim_token`; no uses únicamente `started_at` como identidad de propiedad. El token se limpia al devolver un claim no iniciado a `queued` o al guardar un estado terminal.
+
+El downgrade se niega a quitar la columna mientras cualquier token no nulo permanezca. Ejecutar downgrade solo sobre una base desechable y después de confirmar cero claims; no aplicar migraciones en producción desde una PR.
+
+Un handler que falla después de comenzar puede haber completado un efecto externo: estado `failed` con `job_execution_outcome_unknown`, sin requeue. Un ACK perdido al confirmar `done` se reconcilia mediante el token: si el commit original llegó a persistirse, el UPDATE de recuperación no coincide y no sobrescribe el estado.
+
+Las filas `running` legacy sin token quedan sin recuperación automática y necesitan revisión operativa. Aún faltan lease/heartbeat y conciliación idempotente por handler. Tests y migración escritos/no ejecutados.
+
+
+### Inspección read-only de jobs antiguos
+
+Antes de cualquier recuperación manual, inspeccionar sin payload ni datos de usuario:
+
+```sql
+SELECT id, job_type, status, started_at,
+       CASE WHEN claim_token IS NULL THEN 'legacy/no-token'
+            ELSE 'uuid-claimed' END AS claim_state
+FROM jobs
+WHERE status = 'running'
+  AND (started_at IS NULL OR started_at <= now() - interval '15 minutes')
+ORDER BY started_at NULLS FIRST, id
+LIMIT 50;
+```
+
+Los 15 minutos son solo un filtro de triage, no un timeout contractual. Ajustarlo a la duración real del handler. No reencolar ni cambiar el estado con esta consulta: revisar logs y reconciliar efectos externos antes de decidir.
+
+
+### Minimización de mensajes de error del worker
+
+Los errores de ejecución y confirmación de job almacenan el código de resultado y el tipo de excepción, no el texto libre de proveedor/DB. Los logs siguen la misma regla: nunca añadir `str(exc)`, tokens o payloads de usuario al error del job. Para depurar, usar el ID del job y la correlación restringida de proveedor/infraestructura; no ampliar el mensaje persistido con datos secretos.
+
+
+### Claim unitario — contrato vigente desde 2026-11-29
+
+El worker reclama exactamente una fila por ciclo. `claim_query()` y `claim_pending_jobs()` rechazan `max_jobs>1` antes de consultar la base; no se forman tails running sin heartbeat simultáneo. La cancelación del handler en curso se registra como resultado desconocido y no se reintenta automáticamente. Regresión vigente: `test_worker_rejects_multi_job_claim_without_batch_lease_heartbeats`. La solución intermedia de liberar tails por lote fue retirada y no debe usarse como instrucción operativa.
+
+
+## Worker de jobs — leases y reconciliación de trabajos expirados
+
+La rama de transformación #489 incorpora ownership por UUID con lease. Valores operativos actuales del código: lease inicial de 120 s, heartbeat cada 30 s y deadline de renovación de 15 s. El heartbeat usa una sesión de base independiente.
+
+- Renovación válida: `id + status=running + claim_token + lease_expires_at > now`.
+- Si el lease vence, el reaper ejecuta `recover_expired_job_leases()` y cambia el job a `failed` con `job_lease_expired_outcome_unknown`. No lo reencola.
+- Un handler que pierde lease se cancela y su resultado es incierto. La cancelación no prueba que un proveedor externo haya revertido una operación ya aceptada.
+- Los jobs terminales limpian claim token, heartbeat y expiración. El downgrade de `20261130_job_claim_token` se niega mientras exista cualquier evidencia no nula en esos campos.
+- Los jobs legacy `running` sin UUID o lease no son recuperados automáticamente. Inspección read-only sugerida (no incluye payload ni datos de usuario):
+
+```sql
+SELECT id, job_type, status, started_at,
+       CASE WHEN claim_token IS NULL THEN 'legacy/no-token'
+            ELSE 'uuid-claimed' END AS claim_state,
+       heartbeat_at, lease_expires_at
+FROM jobs
+WHERE status = 'running'
+  AND (claim_token IS NULL OR lease_expires_at IS NULL
+       OR lease_expires_at <= now())
+ORDER BY started_at NULLS FIRST, id
+LIMIT 50;
+```
+
+No convertir manualmente esos registros a `queued` sin revisar logs, idempotencia y estado del proveedor. Registrar la decisión, referencia externa y persona que autorizó cualquier reintento.
+
+Índices añadidos para reaper y polling: `ix_jobs_status_lease_expires_at` y `ix_jobs_status_created_at_id`. Las pruebas de modelo/servicio y migración están escritas; siguen pendientes ejecución real en CI y validación PostgreSQL disposable.
+
+
+### Restricción de claim unitario
+
+La implementación actual solo admite un job por claim (`max_jobs=1`). Las llamadas con lotes mayores fallan antes de consultar la base. No se aumenta el lote hasta que el worker tenga heartbeat concurrente para cada lease pendiente; el procesamiento secuencial de un lote con leases iniciados en el mismo instante puede expirar trabajos que todavía no empezaron.
+
+### Liquidaciones de instructores
+
+`run_payouts` recibe la fecha UTC real y no puede falsear el día 15. `process_monthly_payouts` solo cambia filas elegibles de `pending` a `processing`, con mínimo de 50 € y row-lock `FOR UPDATE SKIP LOCKED`. No realiza transferencias ni pagos al proveedor; el titular revisa y ejecuta el pago por separado. El worker no debe convertirse en ejecutor de transferencias sin una nueva aprobación, clave de idempotencia externa, reconciliación de webhook y aprobación humana.
+
+
+### Claim sin UUID de propiedad
+
+La versión de la rama #489 falla de forma explícita una fila que se encuentre `running` sin `claim_token`: intenta marcarla `failed` con `job_claim_token_missing` mediante UPDATE condicional (`id + status=running + claim_token IS NULL`). Si el UPDATE no afecta exactamente una fila, no altera la fila sucesora. El handler no se ejecuta. Esto no sustituye la reconciliación de filas legacy que ya existan en producción; antes de una migración/deploy, inspeccionar registros y revisar efectos externos.
+
+
+### Deadlines de jobs
+
+Los handlers se registran con timeout positivo. Valores actuales de la rama #489:
+
+| Handler | Deadline | Resultado al agotarse |
+|---|---:|---|
+| Default | 900 s | failed / job_handler_timeout_outcome_unknown |
+| reactivation_check | Deshabilitado en la cola | failed / job_type_disabled |
+| run_payouts | 120 s | failed / job_handler_timeout_outcome_unknown |
+
+Un timeout del propio scope del worker se distingue de un TimeoutError del proveedor. Los dos requieren reconciliación, pero conservan códigos/causas distintos. No reencolar automáticamente. Todo handler debe propagar CancelledError; si suprime cancelaciones, el worker no puede garantizar la detención inmediata. Ningún timeout revierte una operación externa ya aceptada.
+
+
+### Lease ausente o inválido
+
+Un job `running` con claim UUID pero `lease_expires_at` nulo se considera inválido: el reaper lo marca `failed / job_lease_expired_outcome_unknown` para reconciliación manual. Una transición a `done` requiere expiración no nula y estrictamente futura. No se acepta un UUID por sí solo como autorización de éxito.
+
+
+### Calibración BKT — enmienda de integridad 2026-11-29
+
+El collector admite únicamente sesiones con `assistance_audit_version=1`; los snapshots legacy se excluyen aunque declaren asistencia ausente. Recalcula cada transición congelada a partir de outcome, `p_known_before`, `p_guess_override`, `p_s` y `p_t`, y descarta posterior incoherente. El loader/registry marca `unverified` cualquier calibración con conteos booleanos/inconsistentes, muestra/holdout incongruentes, mejora que no se derive de las log-verosimilitudes o parámetros fuera de los límites del grid. La promoción inicial se serializa bloqueando la fila Skill. Estos controles tienen regresiones escritas; aún no ejecutadas.
+
+### Replay Placement — enmienda CAT/EAP
+
+El replay combinado compara la configuración EAP con la configuración CAT y los parámetros exactos (dificultad, discriminación, guessing y skills) del candidato seleccionado. No declarar un sitting verified solo con dos replays independientes. El límite de exhaustividad del pool vivo y la posibilidad de modificación privilegiada de la misma base siguen aplicando.
+
+
+### BKT prior por skill — restauración del pipeline y gates de contenido
+
+El pipeline de derivación `SkillPopulation`/`collect_populations`/`derive_params` está restaurado en la rama #489 después de detectarse que sus nombres seguían exportados pero sus definiciones faltaban. Colecta solo preguntas activas `pool=practica`, congela por item tipo/opciones/discriminación/P(G)/P(S), y revalida esas entradas y sus agregados al cargar el registry. Los refresh bloquean la Skill y la fila de parámetros en orden estable; el bulk comprueba que todos los IDs de skill existen. `ensure_params` no cachea defaults cuando no hay población activa. Tests de import/export y manipulación de provenance añadidos; pendientes de ejecución real.
+
+
+### Concurrencia de refresh de priors BKT
+
+El refresh bulk descubre las skills, bloquea las filas Skill ordenadas y solo entonces vuelve a consultar/derivar la población en una única lectura MVCC. No aplica `FOR UPDATE` a las filas Question: evita bloquear ediciones de contenido durante el cálculo. Si cambia el conjunto de skills entre la detección y la lectura, el refresh aborta para reintento; no persiste un conjunto parcial. El orden de locks es Skill padre → `skill_bkt_params`, compartido con la promoción inicial de calibración.
+
+
+El collector no ofrece un modo de row-lock y no bloquea las filas Question. Los refresh de escritura serializan operaciones entre sí mediante el lock de Skill padre, y las evaluaciones/dry-run son lecturas no bloqueantes.
+
+
+### Restore error propagation correction — 2026-11-30
+
+`scripts/db_restore.sh` ya no silencia errores de `pg_restore`: filtra solo la advertencia de compatibilidad `transaction_timeout`, conserva `PIPESTATUS[0]` y aborta antes de la verificación SQL si el restore falla. La regresión automatizada está en `scripts/test_db_restore_error_handling.sh` y se ejecuta en el job backend de CI. **El test todavía no tiene resultado ejecutado**; el restore drill real y la validación de backups siguen pendientes. No ejecutar restore sobre producción para validar esta corrección.
+
+QA-18: `NativeLifecycleTest.java` comprueba únicamente el ciclo de vida del Activity nativo; no equivale a recuperar estado JavaScript tras process death. El plugin de push nativo no está cableado: `usePushNotifications` es Web Push y no debe solicitarse `POST_NOTIFICATIONS` hasta que FCM y su flujo de consentimiento existan.

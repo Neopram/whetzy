@@ -326,3 +326,8 @@ alguien que revise la guía de la AEPD literalmente podría objetarlo.
 
 **Estado**: DRAFT — 7 propuestas con 2 opciones cada una, ninguna aplicada a `common.json`.
 Pendiente de `NECESITO (dueño)` en el #89 y, donde aplique, de H.20 (revisión profesional).
+
+
+## Addendum de alcance — D01–D15 — 2026-11-29
+
+El nuevo catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade disparadores de revisión que no estaban cubiertos explícitamente en este corte: perfil cognitivo longitudinal; eventos de asistencia/autonomía; experimentación educativa; credenciales verificables; escenarios y proyectos profesionales; comunidad/UGC; perfilado de carrera; gobernanza y proveedores de IA; interoperabilidad LMS; analítica de producto; antifraude; accesibilidad. Antes de implementar cualquiera, revisar el mapa de datos, finalidad/base, destinatarios, retención, derechos, export/delete, transferencias, evaluación de impacto cuando proceda y actualización bilingüe de los textos publicados. Este addendum no cambia las políticas ni resuelve las siete propuestas pendientes de este documento; sigue siendo DRAFT y requiere decisión del Owner/revisión profesional.

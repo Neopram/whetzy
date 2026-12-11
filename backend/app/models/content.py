@@ -147,6 +147,10 @@ class GlossaryTerm(Base):
     track_id: Mapped[str] = mapped_column(
         ForeignKey("tracks.id", ondelete="CASCADE"), nullable=False, index=True
     )
+    # Optional skill-level association; NULL preserves legacy track-wide terms.
+    skill_id: Mapped[str | None] = mapped_column(
+        ForeignKey("skills.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     term_es: Mapped[str] = mapped_column(String(200), nullable=False)
     term_en: Mapped[str] = mapped_column(String(200), nullable=False)
     definition_es: Mapped[str] = mapped_column(Text, nullable=False)

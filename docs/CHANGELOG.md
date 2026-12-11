@@ -5,6 +5,47 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-29 (gobernanza evolutiva y estabilidad de solicitudes)
+
+**ES**
+- Se incorpora un protocolo de ejecución no destructivo y la frontera Whetzy–WI: repositorios independientes, sin dependencia runtime ni integración privilegiada implícita.
+- Se añaden registros de invariantes de producto, gates UX/WCAG 2.2 AA y deuda técnica basada en evidencia.
+- El cliente API acota requests (30 s general, 45 s tutor, 60 s export), incluida la lectura del body. Los timeouts de mutaciones se tratan como resultado incierto; Quiz no duplica el envío ni lo presenta como guardado offline.
+- Se añaden pruebas para fetch/body colgados y refresh temporal; están escritas, no ejecutadas.
+- Se corrige el puntero documental del head Alembic de la rama a 20261130_admin_action_log_context; no se afirma validación en PostgreSQL.
+- No cambia master, no se fusiona PR, no se despliegan servicios ni se aplican migraciones de producción.
+
+**EN**
+- Added a non-destructive execution protocol and Whetzy–WI boundary: independently deployable repositories with no mandatory runtime coupling or implicit privileged integration.
+- Added product invariants, UX/WCAG 2.2 AA acceptance gates and an evidence-based technical debt register.
+- Bounded frontend API requests (30 s default, 45 s tutor, 60 s export), including response-body parsing. Ambiguous mutation timeouts are not retried or mislabeled as offline-saved.
+- Added tests for stalled fetch/body and transient auth refresh; tests are written, not executed.
+- Updated the branch's documented Alembic source head to 20261130_admin_action_log_context; PostgreSQL runtime validation is still pending.
+- No master merge, production deployment or production migration was performed.
+
+---
+
+## [Unreleased] — 2026-11-28 (auditoría de catálogo y glosario por skill)
+
+**ES**
+- El glosario admite una asociación opcional `skill_id`; la migración es compatible con los términos históricos por track (`skill_id = NULL`).
+- El loader valida que la skill exista y pertenezca al mismo track; el API y el cliente exponen la asociación sin romper términos legacy.
+- `scripts/audit_catalog_skill_coverage.py` mide preguntas bilingües, lecciones y mapping de glosario por skill; `--require-skill-glossary` activa el gate estricto cuando todos los tracks estén migrados.
+- Se añadieron asociaciones revisadas en 12 tracks y se corrigieron duplicados/definiciones de glosario; el informe de reconciliación registra el mapping parcial y los gates pendientes.
+- La migración y las suites todavía no se han ejecutado porque GitHub Actions falla antes de asignar runner. No es un PASS ni un fallo funcional.
+
+**EN**
+- Glossary terms now support an optional `skill_id`; historical track-wide entries remain compatible with `skill_id = NULL`.
+- The loader validates that a mapped skill exists and belongs to the same track; API and frontend expose the optional association.
+- The per-skill catalog auditor measures bilingual questions, lessons, and glossary mappings. Strict enforcement is available once every track has been mapped.
+- Selected glossary definitions and duplicate entries were corrected; remaining partial mappings and QA gates are documented.
+- Migration and suites have not run because GitHub Actions fails before runner assignment. No PASS is claimed.
+
+**Actualización del mismo corte — 2026-11-28:** la cobertura de glosario se completó después del primer snapshot: 35/35 tracks y 963/963 skills tienen al menos un término asociado; 0 referencias inválidas o cruzadas. De 1.554 términos, 1.067 se vinculan a una skill y 487 permanecen intencionalmente a nivel de track. El gate estricto exige cobertura de todas las skills, no asignar artificialmente los términos transversales.
+
+
+---
+
 ## [Unreleased] — 2026-11-08 (caja de herramientas para integrar PR en uno solo; la app no cambia)
 
 **ES**
@@ -30,6 +71,8 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `puertas` añade «cargador real contra Postgres»: crea una base desechable en el Postgres local de
   `INTEGRAR_PG_URL`, corre `alembic upgrade head` y `content_loader`, y se niega con cualquier host que no sea local.
   Es la puerta que habría parado el despliegue roto de #460.
+
+**Estado de entrega al 2026-11-28:** los scripts `scripts/integracion/` y su suite de tests están actualmente en el PR draft #481, no en master. Este bloque describe esa herramienta propuesta; no debe interpretarse como capacidad ya entregada en producción.
 
 **EN**
 
@@ -1562,3 +1605,52 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - **1.3.0**: social login (GitHub + Google web; Sign in with Apple tras H.2), bootcamps, playground libre, TTFQ medido en prod (Serie 19 / 11.6).
 - **1.4.0**: Linux, Algoritmos y Redes (18.4, con Erickson y Peterson/Davie CC BY), certificaciones P1 (18.5).
 - **2.0.0**: proyectos multi-paso con tests en runtime (18.8), vídeos Manim + Remotion (19.10), resto del catálogo de 27 tracks.
+
+
+**Integración #481 — 2026-11-28:** se preservaron 46 artefactos de QA del piloto Sonnet v2 como evidencia NO-GO; se incorporaron los gates de integración, compatibilidad Windows, pruebas deterministas de XP y correcciones de seguridad para refresh legacy y expiración de entitlements. Las dependencias de #489 ya eran más recientes que las de #481. El reporte de pruebas de #481 no se atribuye al HEAD integrador.
+
+
+### 2026-11-29 — remediación de confianza y rescate selectivo de PRs cerradas
+
+- **#407:** accesibilidad de inputs de respuesta y foco visible en el buscador de Rutas; se elimina el claim “sin límite/unlimited” del plan Free sin cambiar sus derechos.
+- **#410 / ADR-98:** el tamaño del banco deja de ser un claim público para Free/anónimos; `total_questions` nullable en la API; el API conserva la cantidad y duración del examen para el flujo del simulacro; no se muestran como cifras en las listas del catálogo Free.
+- **#408/#409:** precios de compra como Decimal, índice parcial del ledger y revocación auditable de compras con protección frente a webhook repetido tras reembolso.
+- Integridad de progreso en proyectos, duelos, preferencias push, estados públicos de verificación, tutor contextual, transparencia de Evidence/Status y primera adaptación de misiones.
+
+Todo está en la rama #489 y pendiente de ejecución de suites, migraciones y revisión final. No equivale a aceptación ni release.
+
+## [Unreleased] — 2026-11-29 (deadlines por superficie y baja Push segura)
+
+**ES**
+- Se extienden los budgets HTTP a flags de experimentos, Web Push, newsletter, analítica de campaña y health status; la lectura JSON también está bajo deadline.
+- Newsletter diferencia un timeout con resultado incierto y evita sugerir un reenvío a ciegas.
+- Perfil confirma la baja de Push antes de apagar la preferencia; un DELETE no confirmado conserva el estado y permite reintentar.
+- Se añaden pruebas para flags/health/newsletter/push y el orden de baja en Perfil; escritas, no ejecutadas.
+
+**EN**
+- Added bounded deadlines to experiment flags, Web Push, newsletter, campaign analytics and health status; response-body parsing is included.
+- Newsletter distinguishes an uncertain timeout from a confirmed registration and avoids a blind resend.
+- Profile confirms Push unsubscription before disabling the preference; an unconfirmed DELETE preserves the previous state for retry.
+- Added timeout and ordering regression tests; written, not executed.
+
+### Actualización de validación — estabilidad frontend y worker (2026-11-29)
+
+- El cliente API y rutas no estándar de flags/push/newsletter/telemetría/health tienen deadlines explícitos y manejo de resultado incierto/cancelación.
+- Perfil confirma la baja de Push antes de guardar la preferencia apagada; las operaciones de navegador que no aceptan AbortSignal tienen cleanup de suscripciones tardías.
+- Worker opera con lote de uno; cancela de forma fail-closed y distingue claim cancelado de handler interrumpido; no hay retry automático de outcome_unknown.
+- Se añadieron tests de regresión; están escritos, no ejecutados por el bloqueo de GitHub Actions sin steps.
+- CI exacto del corte: run 46272384695, cuatro jobs sin steps.
+
+
+---
+## [Unreleased] — 2026-11-30 (aprobación del alcance World-Class Whetzy, ADR-101)
+
+**ES**
+- Se aprueba como alcance estratégico de roadmap D01–D15, Whetzy Cognitive Engine (7 motores; C0–C10), expansiones de producto y nueve dimensiones nuevas de assurance.
+- Se integra el inventario en las doce oleadas W0–W11 sin crear series paralelas ni alterar estados del ledger.
+- Se documentan límites explícitos: aprobación de alcance no equivale a implementación, nuevas dependencias, cambios comerciales, producción, merge o deploy.
+
+**EN**
+- Approved D01–D15, Whetzy Cognitive Engine, product expansions and nine new assurance dimensions as strategic roadmap scope.
+- Integrated the scope into existing W0–W11 waves without creating parallel workstreams or changing ledger states.
+- Scope approval does not authorize implementation, new dependencies, commercial changes, production changes, merge or deployment.

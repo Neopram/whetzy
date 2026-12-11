@@ -9,7 +9,17 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, TIMESTAMP, BigInteger, ForeignKey, String, Text, func
+from sqlalchemy import (
+    JSON,
+    TIMESTAMP,
+    BigInteger,
+    ForeignKey,
+    Index,
+    String,
+    Text,
+    Uuid,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,6 +34,10 @@ class Job(Base):
     """Background job for async processing: email, exports, model training, etc."""
 
     __tablename__ = "jobs"
+    __table_args__ = (
+        Index("ix_jobs_status_lease_expires_at", "status", "lease_expires_at"),
+        Index("ix_jobs_status_created_at_id", "status", "created_at", "id"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     user_id: Mapped[uuid.UUID] = mapped_column(
@@ -57,6 +71,11 @@ class Job(Base):
         nullable=False,
     )
     started_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
+    # Per-claim ownership token: unlike timestamps, random UUIDs do not collide
+    # when a cancelled worker and its successor claim the same row concurrently.
+    claim_token: Mapped[uuid.UUID | None] = mapped_column(Uuid(as_uuid=True), nullable=True)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
+    lease_expires_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(TIMESTAMP, nullable=True)
 
     def __repr__(self) -> str:

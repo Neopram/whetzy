@@ -48,6 +48,8 @@ class ModuleSkipRecommendation(BaseModel):
 
 class PlacementResultResponse(BaseModel):
     session_id: uuid.UUID
+    snapshot_status: str = "legacy_unverifiable"
+    evidence_eligible: bool = False
     track_id: str
     ability_estimate: float
     ability_se: float

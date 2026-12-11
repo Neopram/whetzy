@@ -34,7 +34,7 @@
       "term_en": "Port",
       "definition_es": "Número (0-65535) que identifica un servicio específico en una máquina. Puertos 0-1023 son well-known (HTTP 80, HTTPS 443, SSH 22, DNS 53).",
       "definition_en": "Number (0-65535) identifying a specific service on a machine. Ports 0-1023 are well-known (HTTP 80, HTTPS 443, SSH 22, DNS 53).",
-      "skill_id": "sk170103",
+      "skill_id": "sk170301",
       "track_id": "track17"
     },
     {
@@ -52,7 +52,7 @@
       "term_en": "Packet",
       "definition_es": "Unidad básica de datos transmitida en una red. Contiene cabeceras de capa 3 (IP) y datos útiles. En TCP se llama segmento, en UDP datagrama.",
       "definition_en": "Basic unit of data transmitted on a network. Contains layer 3 (IP) headers and payload. Called segment in TCP, datagram in UDP.",
-      "skill_id": "sk170101",
+      "skill_id": "sk170302",
       "track_id": "track17"
     },
     {
@@ -61,7 +61,7 @@
       "term_en": "Router",
       "definition_es": "Dispositivo de capa 3 que reenvía paquetes entre redes diferentes basándose en direcciones IP de destino. Crea la topología de internet.",
       "definition_en": "Layer 3 device that forwards packets between different networks based on destination IP addresses. Creates internet topology.",
-      "skill_id": "sk170101",
+      "skill_id": "sk170102",
       "track_id": "track17"
     },
     {
@@ -106,8 +106,68 @@
       "term_en": "Latency",
       "definition_es": "Tiempo que tarda un paquete en viajar de origen a destino. Medida en milisegundos. Afectada por distancia, velocidad de luz y congestión de red.",
       "definition_en": "Time taken for a packet to travel from source to destination. Measured in milliseconds. Affected by distance, speed of light, and network congestion.",
-      "skill_id": "sk170301",
+      "skill_id": "sk170304",
       "track_id": "track17"
+    },
+    {
+      "id": "gl17_13",
+      "track_id": "track17",
+      "skill_id": "sk170103",
+      "term_es": "TCP y UDP",
+      "term_en": "TCP and UDP",
+      "definition_es": "Protocolos de transporte. TCP ofrece un flujo fiable y ordenado con control de congestión; UDP envía datagramas sin garantizar entrega ni orden, por lo que la aplicación debe gestionar las garantías que necesite.",
+      "definition_en": "Transport protocols. TCP provides a reliable, ordered stream with congestion control; UDP sends datagrams without guaranteeing delivery or ordering, so the application must implement any guarantees it needs.",
+      "source": "RFC 9293 and RFC 768 — https://www.rfc-editor.org/"
+    },
+    {
+      "id": "gl17_14",
+      "track_id": "track17",
+      "skill_id": "sk170202",
+      "term_es": "SMTP, IMAP y POP3",
+      "term_en": "SMTP, IMAP, and POP3",
+      "definition_es": "Protocolos de correo electrónico: SMTP se utiliza para enviar y retransmitir mensajes; IMAP y POP3 permiten acceder a mensajes almacenados, con modelos distintos de sincronización y descarga.",
+      "definition_en": "Email protocols: SMTP is used to send and relay messages; IMAP and POP3 provide access to stored messages with different synchronization and download models.",
+      "source": "RFC Editor — https://www.rfc-editor.org/"
+    },
+    {
+      "id": "gl17_15",
+      "track_id": "track17",
+      "skill_id": "sk170203",
+      "term_es": "SSH, FTP y Telnet",
+      "term_en": "SSH, FTP, and Telnet",
+      "definition_es": "Protocolos de acceso y transferencia remota. SSH proporciona un canal cifrado; FTP separa control y datos y no cifra por defecto; Telnet transmite texto sin cifrar y no debe usarse para administración sensible.",
+      "definition_en": "Remote access and file-transfer protocols. SSH provides an encrypted channel; FTP separates control and data and is not encrypted by default; Telnet sends plaintext and should not be used for sensitive administration.",
+      "source": "OpenSSH and RFC Editor — https://www.openssh.com/"
+    },
+    {
+      "id": "gl17_16",
+      "track_id": "track17",
+      "skill_id": "sk170204",
+      "term_es": "WebSocket y REST",
+      "term_en": "WebSocket and REST",
+      "definition_es": "WebSocket mantiene una conexión bidireccional persistente para intercambiar mensajes; REST organiza recursos y operaciones mediante las semánticas de HTTP. Resuelven necesidades de comunicación distintas y no son intercambiables por defecto.",
+      "definition_en": "WebSocket maintains a persistent bidirectional connection for exchanging messages; REST organizes resources and operations using HTTP semantics. They address different communication needs and are not interchangeable by default.",
+      "source": "MDN Web Docs — https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+    },
+    {
+      "id": "gl17_17",
+      "track_id": "track17",
+      "skill_id": "sk170303",
+      "term_es": "Módulo ipaddress",
+      "term_en": "ipaddress module",
+      "definition_es": "Módulo de la biblioteca estándar de Python para representar, validar, comparar y consultar direcciones y redes IPv4 e IPv6 sin manipularlas como cadenas arbitrarias.",
+      "definition_en": "Python standard-library module for representing, validating, comparing, and querying IPv4 and IPv6 addresses and networks without treating them as arbitrary strings.",
+      "source": "Python documentation — https://docs.python.org/3/library/ipaddress.html"
+    },
+    {
+      "id": "gl17_18",
+      "track_id": "track17",
+      "skill_id": "sk170304",
+      "term_es": "urllib",
+      "term_en": "urllib",
+      "definition_es": "Paquete de la biblioteca estándar de Python que ofrece herramientas para trabajar con URL y realizar solicitudes HTTP de bajo nivel, incluida la lectura de respuestas mediante urllib.request.",
+      "definition_en": "Python standard-library package that provides tools for working with URLs and making low-level HTTP requests, including reading responses through urllib.request.",
+      "source": "Python documentation — https://docs.python.org/3/library/urllib.html"
     }
   ]
 }

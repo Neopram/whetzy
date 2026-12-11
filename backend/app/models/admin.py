@@ -35,12 +35,21 @@ class GDPRRequest(Base):
     )
 
 
+def _current_request_id() -> str | None:
+    """Capture the validated HTTP correlation id; none outside a request."""
+    from app.core.logging import get_request_id
+
+    value = get_request_id()
+    return value if value != "-" else None
+
+
 class AdminActionLog(Base):
     """Registro de administración (44.1, `docs/PLAN_BACKOFFICE.md` B6).
 
     Una fila por cada vez que el dueño abre la ficha de alguien (`view`) o actúa
-    sobre su cuenta (44.2). Solo se añade: ninguna ruta lo edita ni lo borra. Si
-    se borra el actor o el afectado, la fila queda con el id a NULL y su rastro.
+    sobre su cuenta (44.2). Solo se añade: ninguna ruta la edita ni la borra. Si
+    se purga el actor o el afectado, la acción mínima queda sin identidades, payload
+    ni metadatos de red/correlación.
     """
 
     __tablename__ = "admin_action_log"
@@ -53,10 +62,34 @@ class AdminActionLog(Base):
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
     )
     action: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    # A row is written in the same transaction as the committed admin action.
+    result: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="success", server_default="success"
+    )
+    # Captured automatically at INSERT from the validated RequestIDMiddleware context.
+    request_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, default=_current_request_id, index=True
+    )
     # Obligatorio en las acciones (44.2); `view` no lo lleva.
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True), nullable=True)
     ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
+    )
+
+
+class AdminActionFailure(Base):
+    """Independent record of failed admin requests; never shares the action transaction."""
+
+    __tablename__ = "admin_action_failures"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    request_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    method: Mapped[str] = mapped_column(String(16), nullable=False)
+    route: Mapped[str] = mapped_column(String(255), nullable=False)
+    status_code: Mapped[int] = mapped_column(Integer, nullable=False)
+    error_type: Mapped[str] = mapped_column(String(128), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )

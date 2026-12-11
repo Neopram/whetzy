@@ -1,0 +1,368 @@
+{
+ "id": "pl07",
+ "skill_id": "sk011101",
+ "fuente_fichero": "Doc/tutorial/classes.rst",
+ "titulo_es": "Clases y objetos",
+ "titulo_en": "Classes and objects",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f07",
+    "f10"
+   ],
+   "titulo_es": "Dos listas de reproducción que no se pisan",
+   "titulo_en": "Two playlists that never step on each other",
+   "texto_es": "Quieres llevar la cuenta de varias listas de reproducción. Cada lista tiene su nombre y sus canciones, y quieres poder añadir temas a una sin tocar las demás. Además, te gustaría saber cuántas listas has creado en total y que todas compartan una etiqueta común, por ejemplo el tipo de contenido. Una clase te deja describir una sola vez la forma de una lista de reproducción y fabricar tantas como necesites, cada una con su propio estado. En esta lección construyes esa clase paso a paso: cómo se define, qué es el objeto clase, cómo se crean las instancias, qué hace un método con la instancia y qué datos se comparten y cuáles no. Al final, un programa comprobará que la otra lista queda intacta y que el contador global vale dos.",
+   "texto_en": "You want to keep track of several playlists. Each playlist has its own name and its own songs, and you want to add tracks to one of them without touching the others. You would also like to know how many playlists you have created in total, and to have all of them share a common label, for instance the kind of content. A class lets you describe the shape of a playlist once and build as many as you need, each with its own state. In this lesson you build that class step by step: how it is defined, what the class object is, how instances are created, what a method does with the instance, and which data is shared and which is not. At the end, a program will check that the other playlist stays untouched and that the global counter equals two."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f06"
+   ],
+   "titulo_es": "Qué ocurre al definir una clase",
+   "titulo_en": "What happens when you define a class",
+   "texto_es": "La forma más sencilla de definir una clase es la palabra class, un nombre y un bloque indentado de sentencias. Igual que una definición con def, una definición de clase solo tiene efecto cuando el intérprete la ejecuta. Eso implica que podrías colocarla dentro de un if o dentro de una función, y que la clase no existe hasta que la ejecución pasa por esa línea. Si intentas usar el nombre antes, obtienes un error de nombre no definido.\n\nEl mecanismo tiene tres momentos. Primero, al entrar en el bloque, Python crea un espacio de nombres nuevo y lo usa como ámbito local: toda asignación dentro del bloque deja su nombre ahí, y una definición de función liga allí el nombre de la función. Segundo, al salir del bloque de forma normal, Python crea un objeto clase, que es básicamente un envoltorio alrededor del contenido de ese espacio de nombres. Tercero, se restablece el ámbito local que estaba activo justo antes de la definición, y en él el nombre de la clase queda ligado al objeto clase recién creado.",
+   "texto_en": "The simplest way to define a class is the word class, a name and an indented block of statements. Just like a definition made with def, a class definition only has an effect once the interpreter executes it. That means you could place it inside an if or inside a function, and that the class does not exist until execution passes through that line. If you try to use the name earlier, you get an undefined-name error.\n\nThe mechanism has three moments. First, when the block is entered, Python creates a new namespace and uses it as the local scope: every assignment inside the block leaves its name there, and a function definition binds the function's name there. Second, when the block is left in the normal way, Python creates a class object, which is basically a wrapper around the contents of that namespace. Third, the local scope that was active right before the definition is restored, and in it the class name is bound to the freshly created class object."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f07"
+   ],
+   "titulo_es": "El objeto clase: atributos e instanciación",
+   "titulo_en": "The class object: attributes and instantiation",
+   "texto_es": "Con un objeto clase puedes hacer dos cosas: consultar sus atributos e instanciarlo. Las consultas usan la sintaxis de punto de siempre, objeto.nombre. Los nombres válidos son los que estaban en el espacio de nombres de la clase en el momento de crearse el objeto. Si el bloque definió un número y una función, ambos nombres se pueden consultar a través de la clase: el primero devuelve el número y el segundo un objeto función. Los atributos de clase también admiten asignación, así que puedes cambiar su valor desde fuera. El atributo especial __doc__ devuelve el docstring de la clase.\n\nLa instanciación se escribe como una llamada a función. Imagina que el objeto clase es una función sin parámetros que devuelve una instancia nueva. La llamada produce un objeto vacío, pero lo habitual es querer un estado inicial. Para eso la clase define un método especial llamado __init__. Cuando existe, Python lo invoca automáticamente sobre la instancia recién creada.\n\nEl método __init__ también puede tener parámetros, lo que da más flexibilidad. En ese caso, los argumentos que pones al llamar a la clase se le pasan tal cual. Una clase cuyo __init__ pide un nombre se instancia entonces con un nombre entre paréntesis, y dentro del método ese valor se guarda en la instancia.",
+   "texto_en": "You can do two things with a class object: look up its attributes and instantiate it. Lookups use the usual dot syntax, object.name. The valid names are those that were in the class namespace at the moment the class object was created. If the block defined a number and a function, both names can be looked up through the class: the first returns the number and the second returns a function object. Class attributes also accept assignment, so you can change their value from outside. The special attribute __doc__ returns the class docstring.\n\nInstantiation is written as a function call. Picture the class object as a function with no parameters that hands back a new instance. The call produces an empty object, but usually you want an initial state. For that, the class defines a special method named __init__. When it exists, Python invokes it automatically on the newly created instance.\n\nThe __init__ method can also have parameters, which adds flexibility. In that case, the arguments you put when calling the class are handed to it as they are. A class whose __init__ asks for a name is then instantiated with a name in parentheses, and inside the method that value is stored on the instance."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f08",
+    "f09"
+   ],
+   "titulo_es": "Instancias: atributos de datos y métodos",
+   "titulo_en": "Instances: data attributes and methods",
+   "texto_es": "Lo único que entiende una instancia son las referencias a atributos, y los nombres válidos son de dos clases: atributos de datos y métodos.\n\nLos atributos de datos no se declaran. Igual que ocurre con las variables locales, aparecen en el momento en que se les asigna un valor por primera vez. Puedes asignar un contador a una instancia, duplicarlo dentro de un bucle hasta superar cierto límite, mostrarlo y después borrarlo con del, y no queda rastro de él.\n\nUn método es una función ligada a su objeto. Qué métodos tiene una instancia depende de su clase: todo atributo de clase que sea un objeto función define el método correspondiente en las instancias. Pero el método de una instancia no es el mismo objeto que la función de la clase; el primero es un objeto método y el segundo un objeto función. Puedes llamarlo al instante o guardarlo en una variable y llamarlo más tarde.\n\nAquí surge la pregunta clave. La función se definió con un parámetro, pero la llamada a través de la instancia no lleva ningún argumento. ¿Por qué no falla? Porque una llamada a método envía siempre la instancia como primer argumento de la función. Llamar al método sobre la instancia equivale a llamar a la función desde la clase pasándole esa instancia en primer lugar. En general, un método con n argumentos equivale a la función con la instancia insertada delante de ellos.",
+   "texto_en": "The only thing an instance understands is attribute references, and the valid names come in two kinds: data attributes and methods.\n\nData attributes are not declared. As with local variables, they appear the moment a value is assigned to them for the first time. You can assign a counter to an instance, double it inside a loop until it passes some limit, display it and then delete it with del, and no trace of it remains.\n\nA method is a function tied to its object. Which methods an instance has depends on its class: every class attribute that is a function object defines the matching method on the instances. But an instance's method is not the same object as the class's function; the first is a method object and the second is a function object. You can call it at once or store it in a variable and call it later.\n\nHere comes the key question. The function was defined with one parameter, yet the call through the instance carries no argument. Why does it not fail? Because a method call always sends the instance along as the function's first argument. Calling the method on the instance is equivalent to calling the function from the class and passing that instance first. In general, a method with n arguments is equivalent to the function with the instance inserted in front of them."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f10"
+   ],
+   "titulo_es": "Variables de clase y variables de instancia",
+   "titulo_en": "Class variables and instance variables",
+   "texto_es": "La regla general es esta: las variables de instancia guardan datos propios de cada instancia, y las variables de clase guardan atributos y métodos compartidos por todas las instancias. En la clase Playlist de la lección, kind y total están en el bloque de la clase, mientras que name y songs se asignan sobre self dentro de __init__. Si preguntas kind a cualquier lista, obtienes la misma respuesta; si preguntas name, obtienes el de esa lista concreta.\n\nEl contador total se actualiza escribiendo el nombre de la clase delante, porque es el objeto donde vive el atributo, y los atributos de clase aceptan asignación. Así cada nueva instancia suma uno al mismo contador compartido.\n\nHay una trampa con los objetos mutables, como las listas y los diccionarios. Si declaras una lista en el bloque de la clase, existe una sola lista, y todas las instancias trabajan sobre ella. Un cambio hecho desde una instancia lo ve cualquier otra. Por eso la lista de canciones se crea dentro de __init__: cada llamada fabrica una lista vacía nueva para su instancia.",
+   "texto_en": "The general rule is this: instance variables hold data that belongs to each instance, and class variables hold attributes and methods shared by every instance. In the lesson's Playlist class, kind and total sit in the class block, whereas name and songs are assigned on self inside __init__. If you ask any playlist for kind, you get the same answer; if you ask for name, you get the one for that particular playlist.\n\nThe total counter is updated by writing the class name in front, because that is the object where the attribute lives, and class attributes accept assignment. This way every new instance adds one to the same shared counter.\n\nThere is a trap with mutable objects, such as lists and dictionaries. If you declare a list in the class block, only one list exists, and every instance works on it. A change made from one instance is seen by all the others. That is why the song list is created inside __init__: each call builds a new empty list for its own instance."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f07",
+    "f09",
+    "f10"
+   ],
+   "titulo_es": "La clase Playlist, paso a paso",
+   "titulo_en": "The Playlist class, step by step",
+   "intro_es": "Este programa resuelve el escenario: dos listas con nombre y canciones propias, una etiqueta compartida y un contador global de listas creadas. Lo recorremos en seis pasos.",
+   "intro_en": "This program solves the scenario: two playlists with their own name and songs, a shared label and a global counter of created playlists. We walk through it in six steps.",
+   "pasos": [
+    {
+     "es": "Paso 1. La cabecera class Playlist abre el bloque y, al ejecutarse, crea un espacio de nombres. Las dos primeras asignaciones, kind y total, son variables de clase: existen una sola vez y las ven todas las listas.",
+     "en": "Step 1. The class Playlist header opens the block and, when executed, creates a namespace. The first two assignments, kind and total, are class variables: they exist only once and every playlist sees them.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Paso 2. El método __init__ recibe la instancia nueva en self y un nombre. Guarda el nombre en self.name y crea una lista vacía en self.songs, de modo que cada lista de reproducción tenga la suya propia.",
+     "en": "Step 2. The __init__ method receives the new instance in self and a name. It stores the name in self.name and creates an empty list in self.songs, so each playlist gets its own.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Paso 3. La última línea de __init__ suma uno a Playlist.total. Se usa el nombre de la clase porque el contador es un atributo de clase compartido, y se actualiza una vez por cada instancia creada.",
+     "en": "Step 3. The last line of __init__ adds one to Playlist.total. The class name is used because the counter is a shared class attribute, and it is updated once per instance created.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Paso 4. El método add recibe la instancia en self y una canción, y la añade a self.songs. Como esa lista es de la instancia, añadir a una lista no afecta a las demás.",
+     "en": "Step 4. The add method receives the instance in self and a song, and appends it to self.songs. Since that list belongs to the instance, adding to one playlist does not affect the others.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Paso 5. Playlist('Gym') y Playlist('Study') son dos instanciaciones: cada una crea una instancia y ejecuta __init__ con su nombre. Después a.add('Run') equivale a Playlist.add(a, 'Run'), y lo mismo con las otras dos canciones de a y la de b.",
+     "en": "Step 5. Playlist('Gym') and Playlist('Study') are two instantiations: each creates an instance and runs __init__ with its name. Then a.add('Run') is equivalent to Playlist.add(a, 'Run'), and the same goes for the other song added to a and the one added to b.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Paso 6. Las cuatro líneas de print muestran el resultado: cada lista conserva sus canciones sin mezclarlas, ambas devuelven la misma etiqueta compartida, y el contador de clase vale 2 porque se crearon dos instancias.",
+     "en": "Step 6. The four print lines show the result: each playlist keeps its own songs without mixing them, both return the same shared label, and the class counter is 2 because two instances were created.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Variable de clase frente a variable de instancia",
+   "titulo_en": "Class variable versus instance variable",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Aspecto",
+       "en": "Aspect"
+      },
+      {
+       "es": "Variable de clase",
+       "en": "Class variable"
+      },
+      {
+       "es": "Variable de instancia",
+       "en": "Instance variable"
+      }
+     ],
+     "filas": [
+      [
+       {
+        "es": "Dónde se crea",
+        "en": "Where it is created"
+       },
+       {
+        "es": "En el bloque de la clase",
+        "en": "In the class block"
+       },
+       {
+        "es": "Sobre self, dentro de __init__",
+        "en": "On self, inside __init__"
+       }
+      ],
+      [
+       {
+        "es": "Cuántas copias hay",
+        "en": "How many copies exist"
+       },
+       {
+        "es": "Una sola, compartida por todas",
+        "en": "Just one, shared by all"
+       },
+       {
+        "es": "Una por cada instancia",
+        "en": "One per instance"
+       }
+      ],
+      [
+       {
+        "es": "En la clase Playlist",
+        "en": "In the Playlist class"
+       },
+       {
+        "es": "kind, total",
+        "en": "kind, total"
+       },
+       {
+        "es": "name, songs",
+        "en": "name, songs"
+       }
+      ],
+      [
+       {
+        "es": "Si es una lista",
+        "en": "If it is a list"
+       },
+       {
+        "es": "Todas las instancias ven los cambios",
+        "en": "Every instance sees the changes"
+       },
+       {
+        "es": "Cada instancia tiene la suya",
+        "en": "Each instance has its own"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla con tres columnas que compara las variables de clase con las de instancia: dónde se crean, cuántas copias existen, cuáles son en la clase Playlist y qué pasa si el valor es una lista.",
+   "alt_en": "Three-column table comparing class variables with instance variables: where they are created, how many copies exist, which ones they are in the Playlist class and what happens if the value is a list."
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué pasa al llamar a un método",
+   "titulo_en": "What happens when a method is called",
+   "visual": {
+    "forma": "flujo",
+    "datos": {
+     "nodos": [
+      {
+       "id": "n1",
+       "texto": {
+        "es": "a.add('Run')",
+        "en": "a.add('Run')"
+       }
+      },
+      {
+       "id": "n2",
+       "texto": {
+        "es": "Objeto método: la instancia a y la función add empaquetadas",
+        "en": "Method object: instance a and function add packed together"
+       }
+      },
+      {
+       "id": "n3",
+       "texto": {
+        "es": "Lista nueva de argumentos: a, 'Run'",
+        "en": "New argument list: a, 'Run'"
+       }
+      },
+      {
+       "id": "n4",
+       "texto": {
+        "es": "Se ejecuta Playlist.add(a, 'Run')",
+        "en": "Playlist.add(a, 'Run') runs"
+       }
+      }
+     ],
+     "aristas": [
+      [
+       "n1",
+       "n2",
+       {
+        "es": "Python busca add en la clase",
+        "en": "Python searches the class for add"
+       }
+      ],
+      [
+       "n2",
+       "n3",
+       {
+        "es": "se llama al objeto método",
+        "en": "the method object is called"
+       }
+      ],
+      [
+       "n3",
+       "n4",
+       {
+        "es": "la instancia va primero",
+        "en": "the instance goes first"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Diagrama de flujo de cuatro nodos: la llamada a.add('Run') se convierte en un objeto método, después en una lista de argumentos que empieza por a, y finalmente en la ejecución de la función de la clase.",
+   "alt_en": "Four-node flow diagram: the call a.add('Run') becomes a method object, then an argument list that starts with a, and finally the execution of the class's function."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f06",
+    "f08",
+    "f09",
+    "f10"
+   ],
+   "titulo_es": "Cuatro errores típicos",
+   "titulo_en": "Four typical mistakes",
+   "items": [
+    {
+     "es": "Error 1: declarar la lista de canciones en el bloque de la clase. Existe una sola lista, así que una canción añadida a una playlist aparece en todas. El programa lo demuestra: se añade a la lista a y se consulta la lista b, que ya no está vacía. La corrección es crear la lista en __init__ sobre self.",
+     "en": "Mistake 1: declaring the song list in the class block. Only one list exists, so a song added to one playlist shows up in all of them. The program demonstrates it: a song is added through a and then b is queried, and it is no longer empty. The fix is to create the list in __init__ on self.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Error 2: llamar a un método a través de la clase sin pasarle la instancia. La función espera un argumento y no lo recibe, así que Python lanza TypeError. A través de la instancia no hace falta darlo, porque viaja solo; a través de la clase, hay que darlo tú. El programa muestra además el docstring y un atributo de clase reasignado.",
+     "en": "Mistake 2: calling a method through the class without passing the instance. The function expects an argument and does not get it, so Python raises TypeError. Through the instance you do not need to give it, because it travels on its own; through the class, you must give it yourself. The program also shows the docstring and a reassigned class attribute.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Error 3: usar la clase antes de que se ejecute su definición. Como el bloque se ejecuta en el momento de pasar por él, el nombre no existe antes y salta NameError. El programa lo atrapa, define después la clase, y se ve que su bloque se ejecuta justo en ese momento.",
+     "en": "Mistake 3: using the class before its definition is executed. Since the block runs at the moment execution passes through it, the name does not exist earlier and NameError is raised. The program catches it, defines the class afterwards, and you can see its block run at that exact moment.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Error 4: consultar un atributo de datos que ya no existe, por ejemplo tras borrarlo con del. Los atributos de datos solo existen desde que se asignan, y una vez borrados no dejan huella, así que leerlos provoca AttributeError.",
+     "en": "Mistake 4: reading a data attribute that no longer exists, for example after deleting it with del. Data attributes only exist from the moment they are assigned, and once deleted they leave no trace, so reading them raises AttributeError.",
+     "codigo_ref": "c4"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q011101012",
+    "q011101003"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f06",
+    "f07",
+    "f08",
+    "f09",
+    "f10"
+   ],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "Una definición de clase se ejecuta como cualquier otra sentencia: crea un espacio de nombres, y al salir del bloque liga el nombre de la clase a un objeto clase.",
+    "El objeto clase permite consultar y asignar atributos con la sintaxis de punto, y se llama como una función para crear instancias.",
+    "Si la clase define __init__, se ejecuta automáticamente al instanciar, y recibe los argumentos que pasaste a la clase.",
+    "Los atributos de datos de una instancia nacen al asignarlos por primera vez; no hace falta declararlos.",
+    "Un método recibe la instancia como primer argumento: llamarlo sobre la instancia equivale a llamar a la función de la clase pasándole esa instancia al principio.",
+    "Las variables de clase se comparten entre todas las instancias; las variables de instancia son propias de cada una.",
+    "Un objeto mutable como una lista no debe vivir en la clase si cada instancia necesita el suyo: créalo en __init__."
+   ],
+   "puntos_en": [
+    "A class definition is executed like any other statement: it creates a namespace, and when the block ends it binds the class name to a class object.",
+    "The class object lets you look up and assign attributes with dot syntax, and it is called like a function to create instances.",
+    "If the class defines __init__, it runs automatically on instantiation and receives the arguments you passed to the class.",
+    "An instance's data attributes are born the first time they are assigned; there is no need to declare them.",
+    "A method receives the instance as its first argument: calling it on the instance is equivalent to calling the class's function with that instance placed first.",
+    "Class variables are shared among all instances; instance variables belong to each one.",
+    "A mutable object such as a list must not live in the class if each instance needs its own: create it in __init__."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "Python 3.12 Tutorial: Classes",
+     "url": "https://docs.python.org/3.12/tutorial/classes.html"
+    },
+    {
+     "titulo": "Python 3.12 Tutorial: Class and Instance Variables",
+     "url": "https://docs.python.org/3.12/tutorial/classes.html#class-and-instance-variables"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "class Playlist:\n    kind = 'music'\n    total = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n        Playlist.total += 1\n\n    def add(self, song):\n        self.songs.append(song)\n\n\na = Playlist('Gym')\nb = Playlist('Study')\na.add('Run')\na.add('Sprint')\nb.add('Rain')\nprint(a.name, a.songs)\nprint(b.name, b.songs)\nprint(a.kind, b.kind)\nprint(Playlist.total)\n",
+   "salida_esperada": "Gym ['Run', 'Sprint']\nStudy ['Rain']\nmusic music\n2"
+  },
+  {
+   "id": "c2",
+   "codigo": "class Playlist:\n    songs = []\n\n    def __init__(self, name):\n        self.name = name\n\n    def add(self, song):\n        self.songs.append(song)\n\n\na = Playlist('Gym')\nb = Playlist('Study')\na.add('Run')\nprint(b.songs)\n",
+   "salida_esperada": "['Run']"
+  },
+  {
+   "id": "c3",
+   "codigo": "class Lamp:\n    \"\"\"A simple lamp\"\"\"\n    watts = 40\n\n    def describe(self):\n        return 'lamp'\n\n\nprint(Lamp.watts)\nprint(Lamp.__doc__)\nLamp.watts = 60\nx = Lamp()\nprint(x.watts)\ntry:\n    Lamp.describe()\nexcept TypeError:\n    print('TypeError')\nprint(x.describe(), Lamp.describe(x))\n",
+   "salida_esperada": "40\nA simple lamp\n60\nTypeError\nlamp lamp"
+  },
+  {
+   "id": "c4",
+   "codigo": "class Box:\n    pass\n\n\nx = Box()\nx.counter = 1\nwhile x.counter < 10:\n    x.counter = x.counter * 2\nprint(x.counter)\ndel x.counter\ntry:\n    print(x.counter)\nexcept AttributeError:\n    print('AttributeError')\n",
+   "salida_esperada": "16\nAttributeError"
+  },
+  {
+   "id": "c5",
+   "codigo": "try:\n    p = Late()\nexcept NameError:\n    print('NameError')\n\n\nclass Late:\n    print('body runs now')\n\n\np = Late()\nprint('ok')\n",
+   "salida_esperada": "NameError\nbody runs now\nok"
+  }
+ ]
+}

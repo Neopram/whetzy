@@ -16,6 +16,7 @@ from sqlalchemy import (
     Integer,
     String,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -101,6 +102,14 @@ class CreditLedger(Base):
         CheckConstraint("amount != 0", name="ck_credit_nonzero"),
         Index("ix_credit_user_created", "user_id", "created_at"),
         Index("ix_credit_expires", "expires_at"),
+        # Partial index matches the grouped lot-balance query and grows only
+        # with rows that actually belong to an expiry lot.
+        Index(
+            "ix_credit_ledger_lot_id",
+            "lot_id",
+            postgresql_where=text("lot_id IS NOT NULL"),
+            sqlite_where=text("lot_id IS NOT NULL"),
+        ),
     )
 
 

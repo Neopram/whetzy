@@ -121,6 +121,10 @@ async def register(
             detail="Age confirmation is required (must be 16 or older)",
         )
 
+    # Do not create an account that can never receive its verification link.
+    # In production the helper rejects the log-only fallback with a 503.
+    require_outbound_email()
+
     # 43.2: el 409 dice qué campo choca (la UI lo traduce), y el email se
     # compara sin caja: las cuentas de antes guardaban la caja original.
     if await _user_by_email(db, payload.email) is not None:
@@ -194,6 +198,10 @@ async def complete_login(
     Si la cuenta estaba en la gracia de un borrado, se recupera aquí, con el
     login ya completo (B2); `restore_if_pending` no hace nada con una activa."""
     await account_deletion.restore_if_pending(db, user)
+    if not user.is_active:
+        # The account may have crossed the purge boundary while login/2FA was
+        # in progress. Never mint a session when the locked re-check refused it.
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user")
     await record_login_attempt(email, client_ip, True, db)
     # B8: los tokens llevan la sesión; revocarla en Ajustes los corta.
     sid = await create_session(user.id, client_ip, user_agent, db)
@@ -323,6 +331,18 @@ async def refresh(
     if not refresh_tok:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing refresh token")
     token_data = verify_token(refresh_tok, expected_type="refresh")
+    if not token_data.sid:
+        await log_audit_event(
+            None,
+            "refresh_failed",
+            ip=client_ip,
+            user_agent=user_agent,
+            result="failed",
+            error_message="Refresh token missing session id",
+            db=db,
+        )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+
 
     try:
         user_id = uuid.UUID(token_data.sub) if token_data.sub else None
@@ -592,17 +612,27 @@ async def verify_email(
             detail="Invalid or expired verification link",
         )
 
-    result2 = await db.execute(select(User).where(User.id == evt.user_id))
+    # Lock the account before claiming a token. This gives verification and
+    # resend the same lock order (user first, token rows second), preventing two
+    # different links from racing each other or a concurrent resend.
+    result2 = await db.execute(
+        select(User).where(User.id == evt.user_id).with_for_update()
+    )
     user = result2.scalar_one_or_none()
     if user is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token")
 
-    # 45.4: dos clics a la vez con el mismo enlace leían los dos «sin usar» y
-    # «sin verificar» antes de que el otro guardara, y salían dos bienvenidas.
-    # Los dos UPDATE condicionales son atómicos: solo uno gana cada fila.
+    # Claim only if the token is still unused and unexpired after acquiring the
+    # account lock. A link that expires while waiting cannot be redeemed.
     claimed = await db.execute(
         update(EmailVerificationToken)
-        .where(EmailVerificationToken.id == evt.id, EmailVerificationToken.used.is_(False))
+        .where(
+            EmailVerificationToken.id == evt.id,
+            EmailVerificationToken.user_id == user.id,
+            EmailVerificationToken.used.is_(False),
+            EmailVerificationToken.expires_at > now,
+        )
+        .execution_options(synchronize_session=False)
         .values(used=True)
     )
     if claimed.rowcount != 1:  # type: ignore[attr-defined]
@@ -617,6 +647,16 @@ async def verify_email(
         .values(email_verified=True)
     )
     first_time = verified_now.rowcount == 1  # type: ignore[attr-defined]
+    # The first successful verification consumes every sibling link. The user
+    # row lock makes this safe against concurrent verification/resend requests.
+    await db.execute(
+        update(EmailVerificationToken)
+        .where(
+            EmailVerificationToken.user_id == user.id,
+            EmailVerificationToken.used.is_(False),
+        )
+        .values(used=True)
+    )
     await db.commit()
     await db.refresh(user)
     if first_time:
@@ -634,7 +674,8 @@ class ResendVerificationRequest(BaseModel):
 def require_outbound_email() -> None:
     """H.30: in production with no provider, the `log` fallback sends nothing.
 
-    Answering 200 there told users a link was on its way when none ever would be.
+    Registration, verification resend and password-reset flows must not claim
+    an email will arrive when the only effective provider is the log fallback.
     The check depends only on server configuration, never on the email asked
     for, so it reveals nothing about which accounts exist.
     """
@@ -660,19 +701,31 @@ async def resend_verification(
     return {"message": "If that email is registered and unverified, a new link has been sent."}
 
 
-async def send_verification_link(db: AsyncSession, user: User) -> None:
+async def send_verification_link(db: AsyncSession, user: User) -> bool:
     """Invalida los enlaces sin usar y manda uno nuevo de 24 h.
 
-    La usan «reenviar» del alumno y la acción del back-office (44.2).
+    La usan «reenviar» del alumno y la acción del back-office (44.2). El bloqueo
+    por usuario serializa reenvíos concurrentes en PostgreSQL: solo queda vigente
+    el último token emitido. El estado se refresca tras el lock para no emitir
+    un enlace si una verificación concurrente ya completó la cuenta.
     """
-    existing = await db.execute(
-        select(EmailVerificationToken).where(
-            EmailVerificationToken.user_id == user.id,
-            EmailVerificationToken.used == False,
-        )
+    locked = await db.scalar(
+        select(User)
+        .where(User.id == user.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
     )
-    for tok in existing.scalars().all():
-        tok.used = True
+    if locked is None or not locked.is_active or locked.email_verified:
+        return False
+    user = locked
+    await db.execute(
+        update(EmailVerificationToken)
+        .where(
+            EmailVerificationToken.user_id == user.id,
+            EmailVerificationToken.used.is_(False),
+        )
+        .values(used=True)
+    )
 
     raw_token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
@@ -687,6 +740,7 @@ async def send_verification_link(db: AsyncSession, user: User) -> None:
     email_svc.send_email_verification(
         to=user.email, name=user.display_name, token=raw_token, lang=user.language
     )
+    return True
 
 
 @router.post("/forgot-password", status_code=status.HTTP_200_OK)
@@ -699,6 +753,18 @@ async def forgot_password(
     user = await _user_by_email(db, payload.email)
 
     if user and user.is_active:
+        # A reset link supersedes every older outstanding link for this account.
+        # Locking the user serializes two simultaneous forgot-password requests
+        # on PostgreSQL, so only the newest issued token remains usable.
+        await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+        await db.execute(
+            update(PasswordResetToken)
+            .where(
+                PasswordResetToken.user_id == user.id,
+                PasswordResetToken.used.is_(False),
+            )
+            .values(used=True)
+        )
         raw_token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
         expires_at = datetime.now(UTC) + timedelta(hours=1)
@@ -747,7 +813,11 @@ async def reset_password(
             detail="Invalid or expired reset token",
         )
 
-    result2 = await db.execute(select(User).where(User.id == prt.user_id))
+    # Serialize every reset for one account. On PostgreSQL this prevents two
+    # different still-valid links from being redeemed concurrently.
+    result2 = await db.execute(
+        select(User).where(User.id == prt.user_id).with_for_update()
+    )
     user = result2.scalar_one_or_none()
     if user is None or not user.is_active:
         raise HTTPException(
@@ -755,10 +825,39 @@ async def reset_password(
             detail="Invalid or expired reset token",
         )
 
+    # Claim the token with a conditional UPDATE instead of relying on the
+    # earlier SELECT. A concurrent/replayed request can only win once.
+    claimed = await db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.id == prt.id,
+            PasswordResetToken.user_id == user.id,
+            PasswordResetToken.used.is_(False),
+            PasswordResetToken.expires_at > now,
+        )
+        .execution_options(synchronize_session=False)
+        .values(used=True)
+    )
+    if claimed.rowcount != 1:  # type: ignore[attr-defined]
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset token",
+        )
+
+    # A successful reset invalidates every other outstanding link as well.
+    await db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.id,
+            PasswordResetToken.id != prt.id,
+            PasswordResetToken.used.is_(False),
+        )
+        .values(used=True)
+    )
     user.hashed_password = get_password_hash(payload.new_password)
-    # Invalidate all existing tokens (ASVS V3.3).
+    # Invalidate all existing sessions and refresh tokens (ASVS V3.3).
     user.jwt_version = user.jwt_version + 1
-    prt.used = True
     await db.commit()
     from app.services import email as email_svc
 

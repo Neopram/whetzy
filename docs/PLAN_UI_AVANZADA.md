@@ -463,3 +463,8 @@ en el código de `master` `fd8f20f`; el estado de las filas lo dice el ledger.
 - **Regresión visual (46.5):** `e2e/visual.spec.ts` pasó de 8 pantallas y 64 capturas a más de 20 pantallas y **288 capturas**
   (× 390/1280 × ES/EN × oscuro/claro; hay 288 PNG en `e2e/__screenshots__/linux/`). Con `WHETZY_VISUAL_AXE=1` cada
   pantalla pasa además axe con la API simulada, sin backend.
+
+
+## Alcance transversal — D07/D14/D15
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora aprendizaje social opt-in (D07), accesibilidad WCAG 2.2 AA como objetivo (D14) e inteligencia de producto con privacidad (D15). La evaluación UX debe incluir teclado, foco, lector de pantalla, subtítulos, reducción de movimiento, estados vacíos/error y journeys móviles completos. Ninguna métrica de engagement debe desplazar las métricas de aprendizaje durable.

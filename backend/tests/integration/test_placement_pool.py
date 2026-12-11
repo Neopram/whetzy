@@ -95,6 +95,19 @@ async def test_la_prueba_sirve_una_pregunta_con_opciones(client, auth_headers, t
     assert pregunta["type"] in _TIPOS_RESPONDIBLES
 
 
+async def test_no_se_inicia_placement_en_un_track_retirado(
+    client, auth_headers, db_session, track_mixto
+) -> None:
+    track = await db_session.get(Track, track_mixto)
+    track.is_active = False
+    await db_session.commit()
+
+    response = await client.post(
+        f"{PLACEMENT}/start", json={"track_id": track_mixto}, headers=auth_headers
+    )
+    assert response.status_code == 404
+
+
 async def test_un_track_sin_preguntas_respondibles_lo_dice(client, auth_headers, db_session) -> None:
     track = Track(
         id="track_solo_exec", name_es="T", name_en="T", order=97,
@@ -134,6 +147,35 @@ async def test_una_pregunta_reservada_para_simulacro_no_entra_en_el_pool(
     items = await _track_item_pool(db_session, track_mixto)
 
     assert "q_pool_reservada" not in {i.item_id for i in items}
+
+
+async def test_preguntas_inactivas_no_se_sirven_pero_siguen_disponibles_para_replay(
+    db_session, track_mixto
+) -> None:
+    inactive = _pregunta("q_pool_inactiva", "sk_pool", "mcq")
+    inactive.is_active = False
+    db_session.add(inactive)
+    await db_session.commit()
+
+    selectable = await _track_item_pool(db_session, track_mixto)
+    historical = await _track_item_pool(db_session, track_mixto, include_historical=True)
+
+    assert "q_pool_inactiva" not in {item.item_id for item in selectable}
+    assert "q_pool_inactiva" in {item.item_id for item in historical}
+
+
+async def test_track_retirado_no_ofrece_nuevas_preguntas(
+    db_session, track_mixto
+) -> None:
+    track = await db_session.get(Track, track_mixto)
+    track.is_active = False
+    await db_session.commit()
+
+    selectable = await _track_item_pool(db_session, track_mixto)
+    historical = await _track_item_pool(db_session, track_mixto, include_historical=True)
+
+    assert selectable == []
+    assert len(historical) == 9
 
 
 async def test_una_true_false_sin_opciones_no_entra_en_el_pool(db_session, track_mixto) -> None:

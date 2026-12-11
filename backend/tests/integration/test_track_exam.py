@@ -36,6 +36,7 @@ from app.models.content import Module, Question, Skill, Track
 from app.models.exam import Certificate, MockExamAttempt
 from app.models.user import User, UserSkillState
 from app.services import track_exam as track_exam_service
+from app.services.engine_transition_replay import replay_engine_transition
 
 BASE = "/api/v1/exams"
 
@@ -398,6 +399,10 @@ async def test_late_submission_is_graded_but_marked_expired(
     # Graded rather than discarded - the work was done - but never cashed in.
     assert body["report"]["raw_pct"] == 100.0
     assert body["certificate"] is None, "an expired sitting must not earn a certificate"
+    duplicate = await client.post(
+        f"{BASE}/track/{attempt_id}/submit", json={"answers": answers}, headers=auth_headers
+    )
+    assert duplicate.status_code == 409, "an expired track final must not be rescored"
 
 
 @pytest.mark.asyncio
@@ -821,3 +826,94 @@ async def test_a_certification_mock_cannot_be_submitted_to_the_track_route(
     )
     assert res.status_code == 400
     assert "certification mock" in res.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_track_final_grades_and_attributes_evidence_from_delivery_snapshot(
+    client: AsyncClient, auth_headers: dict[str, str], track_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    """Edits after delivery cannot rewrite the paper or move evidence to another skill."""
+    started = await client.post(f"{BASE}/track/{track_seed['track_id']}/start", headers=auth_headers)
+    assert started.status_code == 201, started.text
+    attempt_id = uuid.UUID(started.json()["attempt_id"])
+    attempt = await db_session.get(MockExamAttempt, attempt_id)
+    assert attempt is not None and attempt.question_snapshots is not None
+    frozen = {item["id"]: item for item in attempt.question_snapshots["questions"]}
+    first_id = attempt.question_ids[0]
+    first = await db_session.get(Question, first_id)
+    assert first is not None
+    original_skill = frozen[first_id]["evidence"]["skill_id"]
+    replacement_skill = next(s for s in track_seed["skill_ids"] if s != original_skill)
+    original_text = frozen[first_id]["public"]["question_en"]
+
+    first.correct_index = (frozen[first_id]["grader"]["correct_index"] + 1) % 4
+    first.question_en = "Edited after delivery"
+    first.skill_id = replacement_skill
+    await db_session.flush()
+
+    answers = [
+        {"question_id": qid, "selected_index": frozen[qid]["grader"]["correct_index"]}
+        for qid in attempt.question_ids
+    ]
+    submitted = await client.post(
+        f"{BASE}/track/{attempt_id}/submit",
+        json={"answers": answers},
+        headers=auth_headers,
+    )
+    assert submitted.status_code == 200, submitted.text
+    report = submitted.json()["report"]
+    assert report["raw_pct"] == 100.0
+    assert report["snapshot_status"] == "frozen_v1"
+    assert report["evidence_eligible"] is True
+    assert original_text != "Edited after delivery"
+    counts: dict[str, int] = {}
+    for qid in attempt.question_ids:
+        skill_id = frozen[qid]["evidence"]["skill_id"]
+        counts[skill_id] = counts.get(skill_id, 0) + 1
+    reported = {row["skill_id"]: row["total"] for row in report["per_skill"]}
+    assert reported == counts
+
+
+@pytest.mark.asyncio
+async def test_passed_test_out_routes_frozen_evidence_to_original_skill_after_reassignment(
+    client: AsyncClient, auth_headers: dict[str, str], track_seed: dict,
+    db_session: AsyncSession,
+) -> None:
+    module_id = track_seed["module_ids"][0]
+    started = await client.post(f"{BASE}/module/{module_id}/test-out/start", headers=auth_headers)
+    assert started.status_code == 201, started.text
+    attempt = await db_session.get(MockExamAttempt, uuid.UUID(started.json()["attempt_id"]))
+    assert attempt is not None and attempt.question_snapshots is not None
+    frozen = {item["id"]: item for item in attempt.question_snapshots["questions"]}
+    first_id = attempt.question_ids[0]
+    original_skill = frozen[first_id]["evidence"]["skill_id"]
+    replacement_skill = next(s for s in track_seed["skill_ids"] if s != original_skill)
+    question = await db_session.get(Question, first_id)
+    assert question is not None
+    question.correct_index = (frozen[first_id]["grader"]["correct_index"] + 1) % 4
+    question.skill_id = replacement_skill
+    await db_session.flush()
+
+    answers = [
+        {"question_id": qid, "selected_index": frozen[qid]["grader"]["correct_index"]}
+        for qid in attempt.question_ids
+    ]
+    submitted = await client.post(
+        f"{BASE}/track/{attempt.id}/submit", json={"answers": answers}, headers=auth_headers
+    )
+    assert submitted.status_code == 200, submitted.text
+    body = submitted.json()
+    assert body["report"]["passed"] is True
+    assert body["report"]["snapshot_status"] == "frozen_v1"
+    assert original_skill in body["mastery_updated"]
+
+    persisted_attempt = await db_session.get(MockExamAttempt, attempt.id)
+    assert persisted_attempt is not None and persisted_attempt.report is not None
+    transitions = persisted_attempt.engine_transition_ledger
+    assert len(transitions) == len(attempt.question_ids)
+    by_question = {event["question_id"]: event for event in transitions}
+    for question_id in attempt.question_ids:
+        replay = replay_engine_transition(by_question[question_id]["transition"])
+        assert replay["replay_status"] == "verified"
+        assert replay["passed_checks"] == replay["total_checks"]

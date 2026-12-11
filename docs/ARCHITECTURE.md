@@ -32,7 +32,7 @@ app/
 │   ├── quiz.py           # start, answer, end, review-due
 │   ├── progress.py       # dashboard, skills, curriculum, completion estimate, churn risk
 │   ├── placement.py      # adaptive placement test
-│   ├── glossary.py       # bilingual glossary by track
+│   ├── glossary.py       # bilingual glossary by track; optional skill_id mapping
 │   ├── duels.py          # async 1v1 duels (challenge, join, answer, result)
 │   ├── exams.py          # timed certification mock exam + per-domain report
 │   ├── tutor.py          # Groq explanations + BM25 RAG context
@@ -89,8 +89,7 @@ For each quiz question:
 3. **FSRS** — schedules future reviews (spaced repetition)
 
 These are pure functions in `services/engine/` — no DB I/O, fully unit-tested.
-quiz.py calls BKT/Elo/FSRS directly. The unwired `AdaptiveScheduler` and Thompson bandit
-were removed on 2026-10-13: nothing in the API used them.
+quiz.py calls BKT/Elo/FSRS directly in the main quiz loop. Thompson Sampling is used in the placement CAT path only; it is not the selector for ordinary quiz questions. DKT remains offline for training/evaluation and is not the live skill selector since 51.6.
 
 ## Data model (key tables)
 
@@ -115,8 +114,8 @@ were removed on 2026-10-13: nothing in the API used them.
 ## Content
 
 Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
-row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **14,021 questions / 35 tracks /
-912 skills / 912 lessons / 1,335 glossary terms**, every question with a canonical
+row of `docs/AUTONOMOUS_STATE.md`); as of 2026-11-30: **14,531 questions / 35 tracks /
+963 skills / 963 lessons (963 lesson files; skill mapping pending) / 1,555 glossary terms**, every question with a canonical
 `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
 carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
 Executable questions (`fill_blank_exec` / `fix_bug` / `sql_exec` / `js_exec`) have
@@ -234,3 +233,32 @@ grep -n "Content-Security-Policy" backend/app/core/security_middleware.py
 # Cookies: solo las de core/cookies.py (HttpOnly, 22.15)
 grep -rn "set_cookie" backend/app/
 ```
+
+
+## Whetzy Cognitive Engine — dirección objetivo (2026-11-29)
+
+La evolución propuesta del motor se especifica en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). No describe código desplegado: define una capa longitudinal que coordinaría conocimiento, memoria, psicometría, Skill Graph, decisión adaptativa, experimentación y readiness. BKT/FSRS/Elo/IRT actuales siguen siendo el baseline; las primeras fases son de auditoría y modo sombra. La arquitectura no autoriza cambios de fórmulas, parámetros, migraciones, datos de alumnos ni producción.
+
+### Nota de precisión psicométrica — 2026-11-29
+
+El CAT de placement implementa probabilidad de respuesta 3PL, EAP y selección con Thompson Sampling/Fisher. La dificultad se deriva actualmente de Elo; Question.discrimination y Question.guessing tienen defaults 1.0/0.2; la calibración JMLE disponible es offline y no persiste parámetros. Fisher usa una aproximación 2PL que ignora guessing. No describir el banco como empíricamente calibrado en IRT hasta que exista evidencia y promoción real de parámetros.
+
+También se identificó que offline_eval.bkt_prediction usa un BKTModel vacío con defaults y no reconstruye los parámetros por skill ni el guessing efectivo del ítem que usó quiz.py. La métrica BKT de Academic Intelligence necesita un snapshot de predicción/parametrización para servir como baseline fiable. Detalle y plan de remediación: WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md §19.
+
+
+
+## Capability architecture — 2026-11-29
+
+The product-wide capability scope is catalogued in [WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md](WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md). It spans cognitive evidence, curriculum intelligence, professional simulation, assessment scenarios, competency credentials, learning science, community, career intelligence, AI governance, interoperability, unit economics, resilience, anti-abuse, accessibility, and product intelligence.
+
+This is a capability map, not a deployment topology. It does not authorize new databases, queues, model vendors, services, or server-side code execution. Existing FastAPI/PostgreSQL and browser execution remain the baseline unless an ADR documents a concrete need, security review, migration/rollback plan, and operating cost. Each capability must be reconciled with current modules and the execution ledger before implementation.
+
+
+
+## Reconciliación vigente de riesgos y límite interrepositorio — 2026-11-29
+
+Los hallazgos históricos de seguridad, pagos, infraestructura, CI y operaciones en este documento son snapshots de su fecha; no deben tratarse como diagnóstico actual sin revalidación en el SHA de release. La auditoría más reciente se mantiene en TECHNICAL_DEBT_REGISTER_2026-11-29.md. Las reglas operativas y las fronteras entre servicios se rigen por FINAL_EXECUTION_PROTOCOL.md.
+
+Whetzy debe funcionar aunque WI esté caído o desconectado. No comparte runtime, base de datos, secretos, despliegue ni dependencia obligatoria con WI. La conexión autorizada comienza con información agregada/read-only y con acceso mínimo. Ningún agente obtiene credenciales del Owner o datos personales de alumnos por defecto.
+
+La documentación de arquitectura, modelos, motor y seguridad no demuestra por sí sola el estado desplegado. Para elevar una afirmación a VERIFIED/DEPLOYED se requiere evidencia en SHA, entorno y runtime.

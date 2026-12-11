@@ -24,7 +24,7 @@ from app.services import account_deletion, account_lifecycle
 
 AUTH = "/api/v1/auth"
 USERS = "/api/v1/admin/users"
-SECRET = "JBSWY3DPEHPK3PXP"
+SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 _ip = itertools.count(1)
 
 

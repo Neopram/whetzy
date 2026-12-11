@@ -97,7 +97,7 @@ POST /duels/challenge                → {duel_id, questions[]} 🔒  — 409 {c
                                      when either player can't practise the skill yet (43.5, D7)
 GET  /duels/my                       → list of my duels 🔒
 GET  /duels/{duel_id}/join           → join a duel (returns questions) 🔒
-POST /duels/{duel_id}/answer         → {answered, completed} 🔒
+POST /duels/{duel_id}/answer         → {duel_id, answers_so_far, completed, correct, explanation, rival?} 🔒; replay of the same question+choice is idempotent, a different choice returns 409.
 GET  /duels/{duel_id}/result         → {status, winner_id, scores} 🔒
 ```
 
@@ -131,6 +131,9 @@ are blueprinted and in what passing earns.
 POST /exams/mock/start                      → certification mock (10.3), body {track_id}
 POST /exams/mock/{attempt_id}/submit        → per-domain report; pass/fail + certificate only for a certifying sitting
 GET  /exams/mock/{attempt_id}               → rereads a graded attempt
+GET  /exams/mock/active?track_id=...&kind=... → restores the newest owned in-progress mock/certifying attempt, original deadline and frozen delivery
+GET  /exams/track/active?kind=...&track_id=...&module_id=... → restores the newest owned in-progress track final/test-out (module_id required for test_out)
+PUT  /exams/attempts/{attempt_id}/progress   → replaces saved answers + current question index; requires expected_version (409 on stale write)
 
 GET  /exams/track/{track_id}/blueprint      → questions, minutes, pass mark (before committing)
 POST /exams/track/{track_id}/start          → course final exam (17.2)
@@ -150,6 +153,8 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 | Endpoint | Gotcha |
 |---|---|
 | `POST /exams/track/{...}/submit` | The path parameter is the **attempt id**, not the track id |
+| `GET /exams/mock/active`, `GET /exams/track/active` | Authenticated owner only; returns only an `in_progress` attempt and the original `expires_at`; 404 when none exists; never returns another user's attempt |
+| `PUT /exams/attempts/{attempt_id}/progress` | Full replacement with optimistic `expected_version`; 404 for another owner, 409 for stale version/finished/expired attempt, 422 for undelivered question IDs or invalid position; server never accepts client-supplied question snapshots/deadlines |
 | `POST /exams/track/{track_id}/start` | 400 on a certification track — use `/exams/mock/start` instead |
 | `POST /exams/mock/{...}/submit` | Never a scaled score. A plain mock has no pass; a certifying sitting (`kind=certifying`) adds `passed`, `pass_pct`, `pass_note_*` and, if passed on time, `certificate` |
 | `POST /exams/certification/{track_id}/start` | 402 `certification_purchase_required` only with `CERTIFICATION_PAYWALL=true` and no purchase; one purchase covers every retake (ADR-49) |
@@ -164,10 +169,10 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 ## Glossary endpoints
 
 ```
-GET  /glossary/{track_id}  → [{term_es, term_en, definition_es, definition_en}]
+GET  /glossary/{track_id}  → [{id, track_id, skill_id, term_es, term_en, definition_es, definition_en, source, order}]
 ```
 
-`track_id` is a string like `"track01"`. Unauthenticated.
+`track_id` is a string like `"track01"`. Unauthenticated. `skill_id` is nullable: a value links a term to one curriculum skill; `null` preserves legacy track-wide reference terms. The endpoint still returns the track's terms; the client filters skill-linked terms for the active skill.
 
 ## Public profile endpoint
 
@@ -199,7 +204,8 @@ GET  /projects                         → [{id, slug, track_id, runtime, name_e
 GET  /projects/{slug}                  → {…project, steps: [{id, step_number, title_es, title_en, instructions_es, instructions_en, starter_code, test_code}]}
 POST /projects/{slug}/start            → {id, project_id, current_step, completed, started_at, completed_at} 🔒  201 | 409 already started
 GET  /projects/{slug}/progress         → {id, project_id, current_step, completed, started_at, completed_at} 🔒  404 if not started
-POST /projects/{slug}/submit-step      → {id, project_id, current_step, completed, started_at, completed_at} 🔒  body: {step_number, passed}
+POST /projects/{slug}/submit-step      → {submission, step_passed, error, timed_out} 🔒  body: {step_number, code, passed?}
+SQL: el servidor ejecuta los tests. Python/JS: guarda el código, pero ignora el resultado del navegador y devuelve error=server_verification_unavailable; no avanza el paso ni completa el proyecto sin verificación confiable.
 ```
 
 List and detail are unauthenticated; start, progress and submit-step require login.
@@ -241,7 +247,8 @@ GET  /reports/question/{question_id}        → get reports for a question (admi
 GET    /push/vapid-key            → {public_key} — VAPID public key for ServiceWorker
 POST   /push/subscribe            → subscribe to web push 🔒
 DELETE /push/subscribe            → unsubscribe 🔒
-PATCH  /push/preferences          → update notification preferences 🔒
+GET    /push/preferences          → {push_streak_enabled} 🔒
+PATCH  /push/preferences          → {push_streak_enabled} 🔒  body: {streak_enabled}
 POST   /push/streak-reminder      → trigger a streak reminder; requires a request signed with HMAC (`X-Admin-Timestamp`, `X-Admin-Nonce`, `X-Admin-Signature`; `scripts/admin_request.py`), not a plain `X-Admin-Key`; not a user session
 ```
 
@@ -412,7 +419,10 @@ POST /admin/gdpr/deletions/{user_id}/cancel → cancel deletion request
 GET  /admin/users ?q&page                → {items[], page, page_size: 20, total} 🔒 owner con 2FA (403 `2fa_required` sin ella) — busca por email, usuario o prefijo de id (`q` ≥ 3 caracteres, 422 si no); cada item: id, username, `email_masked` (`fe***@gmail.com`), created_at, status (active|suspended). No queda en el registro (44.1)
 GET  /admin/users/{user_id}              → {account, plan, progress, security, gdpr} 🔒 owner con 2FA — la ficha (PLAN_BACKOFFICE B3), con el email completo y sin contraseñas; abrirla escribe una fila `view` en `admin_action_log`; 404 si no existe (44.1)
 POST /admin/users/{user_id}/actions/{action} → {ok, action, data} 🔒 owner con 2FA — B4 (44.2): `resend_verification` (409 si ya está verificado; 503 sin proveedor de correo en producción), `close_sessions` (`jwt_version` + refrescos revocados), `unlock` (borra sus intentos fallidos; `data.cleared`), `grant_plan` (`tier` plus|pro, `days` 1–90), `suspend` (cierra también las sesiones; 409 contra uno mismo) y `reactivate`. Body `{reason}` obligatorio (422 vacío o en blanco); cada una deja fila en `admin_action_log` con motivo y datos; acción desconocida o usuario inexistente 404
-GET  /admin/action-log ?page              → {items[], page, page_size: 20, total} 🔒 owner con 2FA — el registro de administración (pestaña «Registro», 44.3), del más nuevo al más viejo: id, created_at, action, reason, data, actor_username, target_user_id, target_username
+GET  /admin/action-log ?page              → {items[], page, page_size: 20, total} 🔒 owner con 2FA — el registro de administración (pestaña «Registro», 44.3), del más nuevo al más viejo: id, created_at, action, result, request_id, reason, data, actor_username, target_user_id, target_username; request_id correlaciona el cambio con logs operativos y se minimiza a los 90 días
+GET  /admin/action-failures ?limit&offset → {items[], total, limit, offset} 🔒 owner con 2FA — evidencia mínima de errores 5xx de acciones administrativas: request_id, method, route template, status_code, error_type, created_at; nunca incluye payloads ni datos sensibles
+GET  /admin/billing/provider-events → {events[], total, limit, offset} 🔒 owner con 2FA — query `event_status=manual_review|reviewed&limit&offset`; metadatos mínimos de eventos Stripe/RevenueCat; no devuelve webhook bodies, email, datos de tarjeta ni credenciales
+POST /admin/billing/provider-events/{provider_event_id}/review → {id, event_id, status: reviewed} 🔒 owner con 2FA — body {reason} obligatorio; marca el evento como inspeccionado y deja registro administrativo. No ejecuta reembolso ni cancelación externa; 404 si no existe, 409 si ya no está pendiente
 GET  /admin/moderation/reports ?state=open|resolved&page → {items[], open_count, total, page, page_size: 20} 🔒 owner con 2FA — bandeja de reportes entre usuarios (App Store 1.2), del más nuevo al más viejo; `total` del estado pedido, `open_count` de abiertos; cada item: id, reason, context, created_at, resolved_at, reporter {id, username}, reported {id, username, display_name, status, open_reports}
 POST /admin/moderation/reports/{report_id}/resolve → {ok, id, resolved_at} 🔒 owner con 2FA — body `{reason}` obligatorio (422 en blanco); fila `resolve_report` en `admin_action_log` con `data.report_id`; 404 si no existe, 409 `already_resolved`
 ```
@@ -509,3 +519,17 @@ Verified locally on `claude/ultracode-0-docs-sync` (base `0de27ad`):
 
 
 
+
+
+## Addendum — API inventory and D01–D15 — 2026-11-29
+
+The path/method counts above are a historical snapshot from branch `claude/ultracode-0-docs-sync` at commit `0de27ad`; they are not a current route count for PR #489. Regenerate OpenAPI and compare router files on the candidate SHA before using the totals operationally. The D01–D15 catalog in `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` does not add endpoints. Evidence snapshots, assistance events, credentials, experiments or LMS integrations require versioned API contracts, authorization, privacy/export/delete and backward-compatibility review before implementation.
+
+
+## Timeout del cliente API — contrato operativo de frontend
+
+El cliente impone deadlines de 30 s por defecto, 45 s para rutas de tutor y 60 s para exportación. El tiempo cubre recepción de respuesta y parseo del body. El timeout genera una señal local de resultado incierto (outcome unknown), no prueba que el servidor cancelara o revirtiera la operación.
+
+Para POST de Quiz, un timeout no se encola como respuesta offline y no se reenvía automáticamente. El frontend pide actualizar/reconciliar estado antes de otro intento. Los consumidores de pagos, certificados, duelos y demás mutaciones necesitan sus propias claves de idempotencia server-side y pruebas de reconciliación.
+
+Este contrato no reemplaza timeouts de DB/provider/worker ni confirma ejecución. Tests de fetch colgado, body colgado y refresh transitorio están escritos, no ejecutados en CI.

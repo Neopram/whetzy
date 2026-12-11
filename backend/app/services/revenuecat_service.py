@@ -36,11 +36,19 @@ logger = logging.getLogger("whetzy.revenuecat")
 
 # Lifecycle events that mean "the entitlement is active, (re)apply it".
 _ACTIVATING_EVENTS = frozenset(
-    {"INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "SUBSCRIPTION_EXTENDED"}
+    {
+        "INITIAL_PURCHASE",
+        "RENEWAL",
+        "PRODUCT_CHANGE",
+        "UNCANCELLATION",
+        "SUBSCRIPTION_EXTENDED",
+        "REFUND_REVERSED",
+    }
 )
-# CANCELLATION turns off auto-renew but access continues until expiration_at_ms
-# — handled by the same lapsed-subscription check user_meets_tier already does
-# (39.31), so it only needs the status label, not an immediate downgrade.
+# A normal cancellation only turns off renewal; access remains through the
+# already-paid period. CUSTOMER_SUPPORT is different: RevenueCat defines it
+# as a refund of the latest period, so the refunded entitlement is removed.
+# BILLING_ERROR is recorded as past_due; expiry still governs access.
 _CANCELLING_EVENTS = frozenset({"CANCELLATION"})
 # The entitlement is actually gone.
 _EXPIRING_EVENTS = frozenset({"EXPIRATION"})
@@ -86,20 +94,36 @@ def verify_webhook(payload: bytes, authorization_header: str | None) -> dict[str
     return event
 
 
+def resolve_user_ids(event: dict[str, Any]) -> list[uuid.UUID]:
+    """Resolve RevenueCat identity across the current ID, original ID and aliases.
+
+    RevenueCat documents all three identity fields; after an alias/transfer the
+    last-seen app_user_id need not be the original Whetzy UUID.
+    """
+    raw_aliases = event.get("aliases")
+    candidates = [event.get("app_user_id"), event.get("original_app_user_id")]
+    if isinstance(raw_aliases, list):
+        candidates.extend(raw_aliases)
+    resolved: list[uuid.UUID] = []
+    for raw in candidates:
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        try:
+            candidate = uuid.UUID(raw.strip())
+        except ValueError:
+            continue
+        if candidate not in resolved:
+            resolved.append(candidate)
+    return resolved
+
+
 def resolve_user_id(event: dict[str, Any]) -> uuid.UUID | None:
-    """RevenueCat's app_user_id is the Whetzy user id (set at SDK init on the
-    client, `Purchases.configure(apiKey, appUserID: user.id)`) — no separate
-    id mapping to store or look up, unlike Stripe's own customer_id."""
-    raw = event.get("app_user_id")
-    if not raw:
-        return None
-    try:
-        return uuid.UUID(str(raw))
-    except ValueError:
-        return None
+    """Compatibility helper: return the first UUID-shaped RevenueCat identity."""
+    candidates = resolve_user_ids(event)
+    return candidates[0] if candidates else None
 
 
-def _other_rail_is_live(user: User) -> bool:
+def other_rail_is_live(user: User) -> bool:
     """¿Paga hoy este usuario por otro raíl (Paddle, Stripe)?
 
     Cada raíl solo gobierna lo suyo. Antes ningún manejador miraba
@@ -118,12 +142,28 @@ def _other_rail_is_live(user: User) -> bool:
     return True
 
 
+def subscription_expiration(event: dict[str, Any]) -> datetime | None:
+    """Return a valid future expiry for a recurring Whetzy subscription event.
+
+    The entitlement resolver intentionally treats ``None`` as unbounded for
+    grandfathered/manual accounts. A provider event for one of our recurring
+    Pro/Pro Max plans must therefore supply a valid future expiration.
+    """
+    raw = event.get("expiration_at_ms")
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return None
+    try:
+        expires = datetime.fromtimestamp(raw / 1000, tz=UTC)
+    except (OverflowError, OSError, ValueError):
+        return None
+    return expires if expires > datetime.now(UTC) else None
+
 def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
     """Update *user* subscription state from a RevenueCat webhook event (in-place).
 
     Devuelve False si el evento se ignoró porque el usuario paga por otro raíl."""
     event_type: str = event.get("type", "")
-    if _other_rail_is_live(user):
+    if other_rail_is_live(user):
         logger.warning(
             "revenuecat_%s ignorado: user=%s paga por %s (no se pisa)",
             event_type.lower() or "evento", user.id, user.subscription_provider,
@@ -136,19 +176,43 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
         tier = next((tier_map[e] for e in entitlement_ids if e in tier_map), None)
         if tier is None:
             return False  # entitlement we don't sell/recognize — leave the user alone
+        expires = subscription_expiration(event)
+        if expires is None:
+            logger.error(
+                "revenuecat_subscription_missing_valid_expiry user=%s event=%s",
+                user.id,
+                event.get("id"),
+            )
+            return False
         user.subscription_tier = tier
         user.subscription_status = "active"
         user.subscription_provider = "revenuecat"
         user.is_premium = True
-        expiration_ms = event.get("expiration_at_ms")
-        if expiration_ms:
-            user.subscription_expires_at = datetime.fromtimestamp(int(expiration_ms) / 1000, tz=UTC)
+        user.subscription_expires_at = expires
 
     elif event_type in _CANCELLING_EVENTS:
-        user.subscription_status = "canceled"
-        # Deliberately no is_premium/tier change: access continues until
-        # subscription_expires_at, same grace period Stripe's cancel-at-
-        # period-end flow gives (user_meets_tier already enforces the cutoff).
+        cancel_reason = event.get("cancel_reason")
+        if cancel_reason == "CUSTOMER_SUPPORT":
+            # RevenueCat uses this reason for a refund of the latest period.
+            # A refund does not necessarily disable auto-renewal, but the
+            # refunded period must not keep granting access. A later
+            # REFUND_REVERSED or RENEWAL event may reinstate a valid entitlement.
+            user.subscription_status = "refunded"
+            user.is_premium = False
+            user.subscription_expires_at = datetime.now(UTC)
+            logger.warning(
+                "revenuecat_subscription_period_refunded user=%s event=%s",
+                user.id,
+                event.get("id"),
+            )
+        elif cancel_reason == "BILLING_ERROR":
+            # A failed renewal is not an expiration; access remains bounded by
+            # the last known subscription/grace-period expiration.
+            user.subscription_status = "past_due"
+        else:
+            # UNSUBSCRIBE and other cancellation reasons turn off renewal;
+            # already-paid access continues until subscription_expires_at.
+            user.subscription_status = "canceled"
 
     elif event_type in _EXPIRING_EVENTS:
         user.subscription_status = "expired"

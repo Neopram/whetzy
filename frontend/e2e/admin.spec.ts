@@ -13,6 +13,17 @@ const BODIES: Record<string, unknown> = JSON.parse(
 ).bodies;
 
 async function serveAdminBodies(page: import('@playwright/test').Page) {
+  // Owner-screen E2Es test the rendered client journey with synthetic admin
+  // responses. Elevate only the /auth/me response in this browser context;
+  // the real backend remains untouched, and backend integration tests continue
+  // to prove that actual owner + 2FA credentials are required by every endpoint.
+  await page.route('**/api/v1/auth/me', async (route) => {
+    const response = await route.fetch();
+    if (!response.ok()) return route.fulfill({ response });
+    const body = await response.json() as Record<string, unknown>;
+    return route.fulfill({ response, json: { ...body, is_owner: true } });
+  });
+
   await page.route('**/api/v1/admin/**', (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname.slice(url.pathname.indexOf('/admin/'));
@@ -103,22 +114,213 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', async ({ page }) => {
+test('un visitante anónimo que abre /admin recibe autenticación antes de montar el panel', async ({ page }) => {
+  const adminRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/api/v1/admin/')) adminRequests.push(url.pathname);
+  });
+
+  await page.goto('/admin');
+  await expect(page.getByRole('button', { name: 'Iniciar sesión' })).toBeVisible({ timeout: 15_000 });
+  expect(adminRequests).toEqual([]);
+});
+
+test('un alumno no ve «Admin» en su perfil y el deep-link queda bloqueado por la ruta', async ({ page }) => {
   await registerUser(page, { username: uniqueUsername('e2e_alu_'), displayName: 'Alumno' });
   await page.getByRole('button', { name: 'Yo', exact: true }).click();
   await expect(page.getByRole('button', { name: /Panel de administración|Admin/ })).toHaveCount(0);
 
-  // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada) y
-  // la pantalla lo dice en vez de ofrecer pestañas y «Reintentar» (34.8).
-  // El Command Center no pide métricas hasta que se abre un módulo: lo primero que pide es
-  // el estado del servicio, y ese ya llega con el 403.
-  const estado = page.waitForResponse((r) => r.url().includes('/api/v1/admin/ops/health'));
+  // La navegación directa pasa primero por la hidratación de /auth/me y la
+  // guarda del cliente. Un alumno no debe montar el Command Center ni llegar
+  // a disparar consultas administrativas; las pruebas del backend siguen
+  // cubriendo independientemente los 401/403 de cada endpoint protegido.
+  const adminRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/api/v1/admin/')) adminRequests.push(url.pathname);
+  });
   await page.goto('/admin');
-  expect((await estado).status()).toBe(403);
   await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
+  expect(adminRequests).toEqual([]);
   await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
 
 });
+
+test('Ingresos permite revisar conflictos de billing sin ejecutar operaciones externas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await registerUser(page, { username: uniqueUsername('e2e_bill_review_'), displayName: 'Dueño' });
+  await serveAdminBodies(page);
+
+  const sent: { url: string; body: unknown }[] = [];
+  await page.route('**/api/v1/admin/billing/provider-events/*/review', async (route) => {
+    sent.push({ url: route.request().url(), body: route.request().postDataJSON() });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: '8d0b1c8b-2e78-44aa-81e6-40da3f509d17',
+        event_id: 'evt_admin_contract_review',
+        status: 'reviewed',
+      }),
+    });
+  });
+
+  await page.goto('/admin');
+  await openAdminModule(page, 'overview');
+  await openAdminTab(page, 'Ingresos');
+  await expect(page.getByRole('heading', { name: 'Conflictos entre proveedores' })).toBeVisible();
+  await expect(page.getByText('INITIAL_PURCHASE')).toBeVisible();
+  await expect(page.getByText(/no reembolsa ni cancela suscripciones/i)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Revisar', exact: true }).click();
+  await page.getByLabel('Motivo / resultado de la revisión').fill('Revisado manualmente fuera del proveedor');
+  await page.getByRole('button', { name: 'Guardar revisión' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Revisión registrada en el registro administrativo.' })).toBeVisible();
+
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url).toContain('/admin/billing/provider-events/8d0b1c8b-2e78-44aa-81e6-40da3f509d17/review');
+  expect(sent[0].body).toEqual({ reason: 'Revisado manualmente fuera del proveedor' });
+});
+
+
+// 47.9: cada pestaña del panel, con datos de forma real, sin violaciones de axe y
+// sin desbordar a 390 px.
+for (const width of [390, 1280]) {
+  test(`panel del dueño: cada pestaña pinta sus datos, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_pan_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await openAdminModule(page, 'overview');
+    await expect(page.getByTestId(/^kpi-/).first()).toBeVisible();
+    for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes']) {
+      await openAdminTab(page, tab);
+      await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+      await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+      await waitForAnimations(page);
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(axe.violations, `${tab}: ${formatViolations(axe.violations)}`).toHaveLength(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tab).toBe(true);
+    }
+  });
+}
+
+// Slice 2 (Content Studio, solo lectura): el árbol, el inspector con la validación y la vista
+// previa del alumno, con la misma regla que las demás pantallas del panel: axe limpio y sin
+// desbordar a 390 px. Los datos son los del contrato compartido (`adminBodies.json`).
+for (const width of [390, 1280]) {
+  test(`Content Studio: árbol, inspector y vista previa, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_studio_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    // El borrador: validar y pedir el parche son cálculos del servidor; aquí responden fixtures.
+    await page.route('**/api/v1/admin/content/studio/validate', (r) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ checked: true, reason: null, issues: [] }) }));
+    await page.route('**/api/v1/admin/content/studio/diff', (r) =>
+      r.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({
+          patch: '--- a/content/x.json\n+++ b/content/x.json\n@@ -1 +1 @@\n-a\n+b\n',
+          changes: [{ index: 0, id: 'q010101001', fields: ['source'], bumps_version: false, effects: { in_database: true, from_version: 2, to_version: 2, responses: 64, elo_updates: 64, notes: [] } }],
+        }),
+      }));
+    await openAdminModule(page, 'contentStudio');
+    await page.locator('[data-studio-file^="questions/"]').first().click();
+    await page.locator('[data-studio-item]').first().click();
+    await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    // Con el formulario del borrador y el parche a la vista: la parte más densa de la pantalla.
+    await page.getByRole('button', { name: 'Editar este elemento' }).click();
+    await page.getByLabel('Fuente', { exact: true }).fill('otra fuente');
+    await page.getByRole('button', { name: 'Preparar parche' }).click();
+    await expect(page.locator('[data-patch-text]')).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // Nada de lo que hay en las ventanas guarda ni publica. Se mira dentro de <main>: el botón de la
+    // ventana en el dock se llama «… Cambios sin guardar» mientras hay borrador, y eso no es una acción.
+    await expect(page.getByRole('main').getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
+  });
+}
+
+// Slice 5 (Academic Intelligence, solo lectura): calibración y preguntas por versión. Mismas
+// reglas que el resto del panel: axe limpio, sin desbordar a 390 px, sin NaN ni undefined.
+for (const width of [390, 1280]) {
+  test(`Academic Intelligence: calibración y preguntas, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_acad_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await openAdminModule(page, 'academic');
+    await expect(page.getByRole('heading', { name: 'Preguntas que se apartan de lo esperado' }).first()).toBeVisible();
+    await expect(page.getByText(/Muestra insuficiente/).first()).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
+
+  await registerUser(page, { username: uniqueUsername('e2e_alu_'), displayName: 'Alumno' });
+  await page.getByRole('button', { name: 'Yo', exact: true }).click();
+  await expect(page.getByRole('button', { name: /Panel de administración|Admin/ })).toHaveCount(0);
+
+  // La navegación directa pasa primero por la hidratación de /auth/me y la
+  // guarda del cliente. Un alumno no debe montar el Command Center ni llegar
+  // a disparar consultas administrativas; las pruebas del backend siguen
+  // cubriendo independientemente los 401/403 de cada endpoint protegido.
+  const adminRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/api/v1/admin/')) adminRequests.push(url.pathname);
+  });
+  await page.goto('/admin');
+  await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
+  expect(adminRequests).toEqual([]);
+  await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
+
+});
+
+test('Ingresos permite revisar conflictos de billing sin ejecutar operaciones externas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await registerUser(page, { username: uniqueUsername('e2e_bill_review_'), displayName: 'Dueño' });
+  await serveAdminBodies(page);
+
+  const sent: { url: string; body: unknown }[] = [];
+  await page.route('**/api/v1/admin/billing/provider-events/*/review', async (route) => {
+    sent.push({ url: route.request().url(), body: route.request().postDataJSON() });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: '8d0b1c8b-2e78-44aa-81e6-40da3f509d17',
+        event_id: 'evt_admin_contract_review',
+        status: 'reviewed',
+      }),
+    });
+  });
+
+  await page.goto('/admin');
+  await openAdminModule(page, 'overview');
+  await openAdminTab(page, 'Ingresos');
+  await expect(page.getByRole('heading', { name: 'Conflictos entre proveedores' })).toBeVisible();
+  await expect(page.getByText('INITIAL_PURCHASE')).toBeVisible();
+  await expect(page.getByText(/no reembolsa ni cancela suscripciones/i)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Revisar', exact: true }).click();
+  await page.getByLabel('Motivo / resultado de la revisión').fill('Revisado manualmente fuera del proveedor');
+  await page.getByRole('button', { name: 'Guardar revisión' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Revisión registrada en el registro administrativo.' })).toBeVisible();
+
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url).toContain('/admin/billing/provider-events/8d0b1c8b-2e78-44aa-81e6-40da3f509d17/review');
+  expect(sent[0].body).toEqual({ reason: 'Revisado manualmente fuera del proveedor' });
+});
+
 
 // 47.9: cada pestaña del panel, con datos de forma real, sin violaciones de axe y
 // sin desbordar a 390 px.

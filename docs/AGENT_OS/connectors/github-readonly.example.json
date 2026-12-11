@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "connector_id": "github-readonly-example",
+  "provider": "github",
+  "enabled": false,
+  "auth_mode": "oauth2",
+  "capabilities": [
+    "repository.read",
+    "pull_request.read",
+    "workflow.read"
+  ],
+  "scopes": [
+    "repo:read",
+    "pull_request:read",
+    "actions:read"
+  ],
+  "operations": [
+    "repository.read",
+    "pull_request.read",
+    "workflow.read"
+  ],
+  "allowed_domains": [
+    "api.github.com"
+  ],
+  "data_class": "INTERNAL",
+  "risk_level": "low",
+  "rate_limit": {
+    "max_requests_per_minute": 30,
+    "max_payload_bytes": 1048576,
+    "timeout_seconds": 20
+  },
+  "approval": {
+    "owner_required": false,
+    "independent_review_required": false
+  }
+}

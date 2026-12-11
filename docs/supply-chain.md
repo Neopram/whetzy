@@ -149,3 +149,8 @@ blocking) and the owner merging by hand (ADR-45).
 5. The owner merges (ADR-45); master deploys automatically to production
 
 **Resource**: [CVE Details](https://www.cvedetails.com), [OWASP Dependency Check](https://owasp.org/www-project-dependency-check/), [Snyk](https://snyk.io)
+
+
+## D09/D13 — gobernanza de modelos y cadena de suministro — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` exige inventario de modelos/proveedores y evaluación de dependencias por licencia, mantenimiento, CVEs, SBOM, coste, datos enviados y estrategia de salida. La mención de una librería o repositorio en el catálogo no autoriza su instalación. Toda dependencia nueva requiere justificación, revisión y pruebas; no confiar en badges o popularidad como prueba de seguridad.

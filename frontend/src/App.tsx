@@ -78,7 +78,7 @@ const EvidenceScreen = lazy(() =>
 const ReadinessScreen = lazy(() =>
   import('./pages/ReadinessScreen').then((m) => ({ default: m.ReadinessScreen }))
 );
-const AdminScreen = lazy(() => import('./pages/AdminScreen').then((m) => ({ default: m.AdminScreen })));
+const AdminRoute = lazy(() => import('./pages/AdminRoute').then((m) => ({ default: m.AdminRoute })));
 const InstructorScreen = lazy(() => import('./pages/InstructorScreen'));
 const MarketplaceScreen = lazy(() => import('./pages/MarketplaceScreen').then((m) => ({ default: m.MarketplaceScreen })));
 const WalletScreen = lazy(() => import('./pages/WalletScreen'));
@@ -149,16 +149,6 @@ function StandalonePage({ path }: { path: string }) {
   if (path === '/refund') return <Screen><LegalScreen doc="refund" /></Screen>;
   if (path === '/evidence') return <Screen><EvidenceScreen /></Screen>;
   if (path === '/landing') return <Screen><LandingPage /></Screen>;
-
-  if (path === '/admin') {
-    return (
-      <Screen>
-        <Suspense fallback={<BootSplash />}>
-          <AdminScreen />
-        </Suspense>
-      </Screen>
-    );
-  }
 
   return <Screen><LandingPage /></Screen>;
 }
@@ -251,16 +241,6 @@ function App() {
   // never enter the session machine, and Cloudflare's 308 to /landing/ used
   // to miss the exact-match and hydrate the register form instead.
   if (path === '/landing' && !native) return <Screen><LandingPage /></Screen>;
-
-  if (path === '/admin') {
-    return (
-      <Screen>
-        <Suspense fallback={<BootSplash />}>
-          <AdminScreen />
-        </Suspense>
-      </Screen>
-    );
-  }
 
   // Pago con Paddle (H.29): página aparte con sus propias cabeceras
   // (public/_headers), porque el iframe de Paddle no carga bajo el COEP que el
@@ -463,7 +443,9 @@ function App() {
 
   // «Atrás» y recarga dentro de la app: cada pantalla principal tiene su URL
   // (lib/screenHistory.ts). Va aquí, encima de los returns, como el resto.
-  useScreenHistory(authState === 'authed' && !showOnboarding);
+  // /admin is a standalone protected URL, not a SCREEN_PATHS entry; do not let
+  // the in-app screen history replace it with '/' during auth hydration.
+  useScreenHistory(authState === 'authed' && !showOnboarding && path !== '/admin');
 
   function finishOnboarding() {
     try {
@@ -497,6 +479,19 @@ function App() {
 
   if (authState === 'checking' || authState === 'retrying') {
     return <BootSplash />;
+  }
+
+  if (path === '/admin') {
+    // Admin deep links must pass the same server-hydrated session check as the app.
+    // The AdminRoute then applies the client owner boundary; backend endpoints
+    // independently continue to enforce owner + 2FA.
+    return (
+      <Screen>
+        <Suspense fallback={<BootSplash />}>
+          <AdminRoute />
+        </Suspense>
+      </Screen>
+    );
   }
 
   if (showOnboarding) {
@@ -556,7 +551,7 @@ function App() {
         ) : (
           <TracksScreen />
         );
-      case 'admin': return <AdminScreen />;
+      case 'admin': return <AdminRoute />;
       case 'instructor': return <InstructorScreen />;
       case 'marketplace': return <MarketplaceScreen />;
       case 'wallet': return <WalletScreen />;

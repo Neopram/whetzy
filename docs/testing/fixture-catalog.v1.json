@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "repository": "Neopram/whetzy",
+  "policy": "SYNTHETIC_ONLY_NO_LIVE_SERVICES",
+  "rules": [
+    "Never use real learner, employee, payment, health or identity data.",
+    "Never copy production tokens, cookies, webhook secrets or credentials into fixtures.",
+    "Payment/provider fixtures are locally generated and synthetic; no provider endpoint is called.",
+    "PostgreSQL fixtures use disposable databases and unique schemas; production is forbidden.",
+    "A fixture requiring an Owner/legal decision stays blocked; the catalogue cannot invent policy.",
+    "Every fixture must be deterministic, versioned, attributable to test case IDs and safely resettable."
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "FX-DOCS",
+      "name": "Repository and documentation graph",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-01"
+      ],
+      "strategy": "Frozen manifest text, repository-relative paths and synthetic OpenAPI.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-USER-TENANT",
+      "name": "Synthetic users and ownership graph",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-02",
+        "QA-03",
+        "QA-06",
+        "QA-23"
+      ],
+      "strategy": "Deterministic student/admin/Owner accounts and cross-tenant records.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Synthetic student and second-account identities use isolated test database rows and generated tokens; cross-owner project submission access is exercised with no production identity or credential."
+    },
+    {
+      "fixture_id": "FX-PG-CONCURRENCY",
+      "name": "Disposable PostgreSQL concurrency dataset",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-07",
+        "QA-09"
+      ],
+      "strategy": "Disposable schema, independent sessions, barriers and deterministic clock.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Synthetic PostgreSQL race tests create uniquely identified disposable users/instructors/payouts with independent async sessions and explicit barriers; cancellation tests use the in-memory SQLite fixture. Cleanup is scoped to generated IDs. No production DB or real payment rails."
+    },
+    {
+      "fixture_id": "FX-MIGRATION",
+      "name": "Empty and versioned migration databases",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-05",
+        "QA-21"
+      ],
+      "strategy": "Fresh DB plus synthetic snapshots at supported migration boundaries.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-AUTH",
+      "name": "Authentication and session adversarial vectors",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-06",
+        "QA-23"
+      ],
+      "strategy": "Synthetic credentials, TOTP seeds, nonce/state replay and hostile CSRF origins.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-PRIVACY",
+      "name": "Synthetic data-subject lifecycle graph",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-07"
+      ],
+      "strategy": "Synthetic export/delete/grace/retention rows; no real user data.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-BILLING",
+      "name": "Synthetic provider lifecycle events",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-08"
+      ],
+      "strategy": "Locally signed fake events, fixed clocks, duplicate/out-of-order/refund/expiry.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-TRANSFER",
+      "name": "RevenueCat TRANSFER/orphan decision cases",
+      "status": "OWNER_DECISION_REQUIRED",
+      "applicable_families": [
+        "QA-08"
+      ],
+      "strategy": "Synthetic identifiers; test oracle blocked pending approved semantics.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-JOBS",
+      "name": "Worker claim and lease contention fixtures",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-04",
+        "QA-09",
+        "QA-21"
+      ],
+      "strategy": "Synthetic jobs, UUID claim tokens, independent sessions and controllable clocks.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-SANDBOX",
+      "name": "Host-origin storage and sandbox marker set",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-10",
+        "QA-17"
+      ],
+      "strategy": "Random per-test IndexedDB/CacheStorage marker names and synthetic values.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-RESOURCE",
+      "name": "Sandbox resource-exhaustion contract",
+      "status": "OWNER_DECISION_REQUIRED",
+      "applicable_families": [
+        "QA-10",
+        "QA-17",
+        "QA-19"
+      ],
+      "strategy": "CPU/memory/size scenarios; no quota asserted until a real contract exists.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-ADAPTIVE",
+      "name": "Frozen synthetic learner response snapshots",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-02",
+        "QA-11"
+      ],
+      "strategy": "Synthetic learners with frozen delivered question snapshots, deterministic answer maps, current question position and optimistic progress versions persisted to mock_exam_attempts; authenticated resume queries recover the same in-progress attempt, deadline and snapshot after browser reload. Browser journeys reload the real app and use the same test learner; no real learner data or live providers.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Used by learning-complete-journey.spec.ts, placement-exam-snapshots.spec.ts, backend snapshot tests and QA-16-005 recovery tests. backend/tests/integration/test_exam_resume.py covers mock and track-final resume, immutable question IDs/deadline, saved answers/index, owner isolation, stale-version rejection, invalid question/position rejection and finished-attempt mutation denial. frontend/e2e/timed-exam-recovery.spec.ts covers full page reload for mock and track-final; all suites remain NOT_RUN."
+    },
+    {
+      "fixture_id": "FX-CONTENT",
+      "name": "Synthetic question/lesson/source corpus",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-02",
+        "QA-12"
+      ],
+      "strategy": "Small bilingual question sample with independently curated answer references, ES/EN semantic-pair references, curriculum skill mapping, effective difficulty, rationale tokens, source-registry/license metadata and negative tampering cases.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Reference bytes are authored in backend/tests/content/fixtures/answer_key_reference.sample.json (ten answer-key examples) and backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json (eight ES/EN pairs). The samples cover five source-registry entries, three tracks, seven skills and four answer modes; checks include recomputed option positions, accepted answers, expected stdout, curriculum alignment, effective difficulty, bilingual rationale/option mapping and source/license metadata. They are curated regressions, not a full-bank audit or editorial/legal sign-off; broader content coverage and independent review remain pending."
+    },
+    {
+      "fixture_id": "FX-RAG-ATTACKS",
+      "name": "Prompt-injection and retrieval challenge corpus",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-13"
+      ],
+      "strategy": "Synthetic malicious prompts/passages, poisoned citations and no-source cases.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-FRONTEND",
+      "name": "Frontend state and API response fixtures",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-14",
+        "QA-16"
+      ],
+      "strategy": "Deterministic in-memory Zustand user states (anonymous/default, authenticated learner, creator without Owner, Owner, revoked Owner) plus API request counters; no real user, token, account, cookie or provider payload.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "The route-authorization suite controls user capabilities in the in-memory store and mocks only the AdminScreen/InstructorPanel child views. Browser E2E covers anonymous /admin deep links and learner denial with zero admin API calls, plus the complete lesson→10-answer practice→persisted dashboard/skills journey and placement/65-question mock-exam delivery snapshots. All identities and content are disposable/synthetic; backend persistence and authorization are separately covered and are not replaced by UI mocks."
+    },
+    {
+      "fixture_id": "FX-A11Y",
+      "name": "Accessibility route/state matrix",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-15",
+        "QA-16",
+        "QA-18"
+      ],
+      "strategy": "Synthetic routes, locales, viewport classes and keyboard/screen-reader scripts.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-BROWSER",
+      "name": "Browser capability and origin-isolation matrix",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-10",
+        "QA-17"
+      ],
+      "strategy": "Browser/version metadata and isolated test origins; no user cookies.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-MOBILE",
+      "name": "Mobile/PWA lifecycle fixtures",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-18"
+      ],
+      "strategy": "Synthetic offline IndexedDB queue, disposable learner accounts, touch-enabled Playwright mobile contexts at compact/large portrait and landscape viewports, and documented native Android/iOS device matrix; no real user, token or provider payload.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Existing PWA offline E2E uses a disposable learner and browser network emulation to verify queued answers flush after reconnect. frontend/e2e/mobile-viewport-accessibility.spec.ts adds touch-enabled viewport contracts at 320×640, 390×844 and 844×390 for overflow, 16px inputs, primary touch target, viewport-fit and safe-area token declaration. Android NativeEntryPointTest.java verifies native host launch and custom/HTTPS intent-filter resolution; NativeLifecycleTest.java adds Activity CREATED→RESUMED and recreation coverage. The JavaScript backButton listener is covered only by frontend unit tests, not a physical WebView; post-process-death JS state, physical keyboard and non-zero safe-area insets remain unverified. Native FCM is not wired (Web Push only; no google-services.json or POST_NOTIFICATIONS manifest permission), so native push-permission testing is out of scope until the product capability is implemented. iOS currently has only an App target and no XCTest/XCUITest target in project.pbxproj."
+    },
+    {
+      "fixture_id": "FX-PERFORMANCE",
+      "name": "Synthetic load and latency workload",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-19"
+      ],
+      "strategy": "Guarded k6 read-only API latency and DB-pool pressure/recovery workloads against disposable local or exact-host isolated staging; local-only tutor workload uses a loopback fake OpenAI-compatible provider, synthetic Plus learner/question, fixed token usage and SQL telemetry report. No production provider or PII.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "api_latency.js: 10 VUs, 1m ramp/3m hold/1m ramp-down, read-only health/content/glossary endpoints, p50/p95/p99 and route errors. db_pool_saturation.js: 40 VUs, 2m pressure and 1-VU recovery, read-only health/content endpoints; does not prove all pools saturate or job idempotency. tutor_budget.js: five local fake-provider calls; token/latency telemetry and cost report via tutor_budget_report.sql. Current llm_prices.json is empty and per-operation budgets await Owner approval. All workloads remain NOT_RUN."
+    },
+    {
+      "fixture_id": "FX-SUPPLYCHAIN",
+      "name": "Synthetic package and dependency manifests",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-20"
+      ],
+      "strategy": "Copied test manifests/lock snippets; no install or network audit.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-OPS",
+      "name": "Disposable backup/restore and incident snapshots",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-21"
+      ],
+      "strategy": "Disposable PostgreSQL dump, checksum, recovery point and failure injection plan.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-ANALYTICS",
+      "name": "Synthetic cohort and revenue ledger",
+      "status": "TO_AUTHOR",
+      "applicable_families": [
+        "QA-22"
+      ],
+      "strategy": "Synthetic events, refunds, fees, dates and small-cohort edge cases.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-ADMIN",
+      "name": "Privileged actions and audit-event fixtures",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-16",
+        "QA-23"
+      ],
+      "strategy": "Synthetic Owner/learner actors (including Owner without 2FA), isolated billing provider-event review response, synthetic target account, granted-plan mutation and audit-log event.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Backend integration fixture creates a disposable target user and exercises Owner+2FA plan grant, committed AdminActionLog retrieval, and 403/no-side-effect rejection for a non-Owner and an Owner without 2FA. frontend/e2e/admin.spec.ts separately exercises user search/plan-grant UI and provider-conflict review with synthetic admin responses; no provider refund, cancellation, payment or external mutation is invoked."
+    },
+    {
+      "fixture_id": "FX-RELEASE",
+      "name": "Exact-SHA acceptance evidence bundle",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-24"
+      ],
+      "strategy": "Synthetic SHA/run/artifact records for negative validator cases only.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Deterministic synthetic evidence bundle is generated inline by tests/test_final_evidence_bundle.py (full fake SHA, fake CI run, fake review/Owner records and adversarial mutations); no live workflow, real approval or production evidence is used."
+    },
+    {
+      "fixture_id": "FX-EDITORIAL",
+      "name": "Independent editorial and license review packet",
+      "status": "INDEPENDENT_REVIEW_REQUIRED",
+      "applicable_families": [
+        "QA-12",
+        "QA-24"
+      ],
+      "strategy": "Human review sample for Track30: 32 lessons and 420 questions.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-LEGAL",
+      "name": "Privacy, retention and legal decision register",
+      "status": "OWNER_DECISION_REQUIRED",
+      "applicable_families": [
+        "QA-07",
+        "QA-08",
+        "QA-22",
+        "QA-23",
+        "QA-24"
+      ],
+      "strategy": "Approved purpose, lawful basis, retention and provider contracts.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+    },
+    {
+      "fixture_id": "FX-MIGRATION-DOWNGRADE-GUARDS",
+      "name": "Synthetic protected-evidence rows for Alembic downgrade guards",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-05"
+      ],
+      "strategy": "Deterministic in-process SQL result and Alembic-operation doubles return protected evidence for each guarded downgrade; assert the migration refuses before any DDL call. No database, file dump, network, live provider, or production-like credential is used.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable"
+      ],
+      "note": "Supports QA-05-002 source-level downgrade-guard contracts only. It does not replace the separate disposable PostgreSQL fixture and end-to-end migration rehearsal for QA-05-001/003 and QA-21."
+    }
+  ]
+}

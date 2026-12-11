@@ -99,6 +99,8 @@ async def test_si_falla_la_retirada_del_plan_el_reintento_la_aplica(client, db_s
     assert (await _post(client, body)).status_code == 200
     await db_session.refresh(user)
     assert user.is_premium is False
-    assert (await db_session.scalars(
+    revoked_purchase = (await db_session.scalars(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_pg1")
-    )).first() is None
+    )).first()
+    assert revoked_purchase is not None
+    assert revoked_purchase.revoked_at is not None

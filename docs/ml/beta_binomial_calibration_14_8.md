@@ -141,3 +141,8 @@ en rojo (`test_p_pass_matches_monte_carlo_simulation`,
 3. **Endpoint público** (14.9, URL verificable): este módulo da el número;
    publicarlo con una URL estable y sin necesidad de login es la fila
    siguiente.
+
+
+## Relación con D05/D06 — 2026-11-29
+
+La validación de este predictor es sintética y no equivale a calibración con alumnos reales ni a credencial. El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` exige que readiness se comunique con incertidumbre y evidencia; nunca como garantía de aprobar. Mantener el bloqueo H.10 y la distinción entre predicción, dominio demostrado y resultado externo.

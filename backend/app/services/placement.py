@@ -9,14 +9,16 @@ horizontally scalable (no in-memory session affinity required).
 
 from __future__ import annotations
 
-import random
+import math
+import secrets
 import uuid
 from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import Any
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -31,8 +33,24 @@ from app.schemas.placement import (
     PlacementStartResponse,
 )
 from app.services.engine import IRTItem, PlacementEngine, PlacementState
+from app.services.engine.placement_replay import cat_rng_index
+from app.services.timed_exam_snapshots import build_question_snapshot
 
 ELO_TO_LOGIT_SCALE = 400.0 / 2.302585093  # 400 / ln(10), matches Elo<->IRT equivalence
+
+# Frozen per delivered item so historical EAP replay never inherits future defaults.
+PLACEMENT_REPLAY_VERSION = "cat-eap-grid-v1"
+PLACEMENT_ENGINE_CONFIG = {
+    "min_questions": 20,
+    "max_questions": 50,
+    "se_threshold": 0.30,
+    "skip_threshold": 0.70,
+    "skip_min_questions": 8,
+}
+
+
+def _placement_replay_metadata() -> dict[str, Any]:
+    return {"version": PLACEMENT_REPLAY_VERSION, "config": dict(PLACEMENT_ENGINE_CONFIG)}
 
 
 def _now() -> datetime:
@@ -72,33 +90,37 @@ class PoolItem:
     module_id: str
 
 
-async def _track_pool(db: AsyncSession, track_id: str) -> list[PoolItem]:
+async def _track_pool(
+    db: AsyncSession, track_id: str, *, include_historical: bool = False
+) -> list[PoolItem]:
     """Preguntas respondibles del track con su banda y su módulo.
 
     La banda es el `difficulty_tier` si el track tiene preguntas de las tres
     bandas, al menos `PER_BAND` de cada una. Si no, es el tercio del módulo
     dentro del track: 16 tracks del banco no traen tier y el loader les pone
     «medium» a todas, así que el tier no distingue nada.
+
+    By default this is the selectable pool: active tracks, active questions,
+    non-reserved items with an answer index. include_historical=True builds
+    the wider replay lookup so a retired/reserved item already answered is not
+    silently dropped from a placement session's reconstructed state.
     """
-    result = await db.execute(
+    query = (
         select(Question, Module.id, Module.order)
         .join(Skill, Skill.id == Question.skill_id)
         .join(Module, Module.id == Skill.module_id)
+        .join(Track, Track.id == Module.track_id)
         .where(Module.track_id == track_id)
-        .where(Question.type.in_(_TIPOS_RESPONDIBLES))
-        # El tipo no basta: 83 preguntas `true_false` llegaron al banco sin
-        # opciones y sin `correct_index`, con la respuesta como texto. El quiz
-        # y los duelos ya exigian el indice por esto mismo; filtrar solo por
-        # tipo las dejaba entrar aqui, y sin indice no hay nada que pulsar ni
-        # con que corregir. El contenido esta arreglado, pero la guarda se
-        # queda: es una linea contra una clase entera de fallo.
-        .where(Question.correct_index.is_not(None))
-        # `pool != "simulacro"`: la colocacion no es el simulacro de
-        # certificacion, asi que una pregunta reservada no puede aparecer
-        # aqui (37.18/ADR-53 §4) — misma exclusion incondicional que
-        # quiz.py/_select_question y duels.py/_pick_questions.
-        .where(Question.pool != "simulacro")
     )
+    if not include_historical:
+        query = query.where(
+            Track.is_active.is_(True),
+            Question.is_active.is_(True),
+            Question.type.in_(_TIPOS_RESPONDIBLES),
+            Question.correct_index.is_not(None),
+            Question.pool != "simulacro",
+        )
+    result = await db.execute(query)
     rows = result.all()
     module_order = sorted({(order, mid) for _, mid, order in rows})
     third = {mid: BANDS[i * len(BANDS) // len(module_order)] for i, (_, mid) in enumerate(module_order)}
@@ -120,8 +142,13 @@ async def _track_pool(db: AsyncSession, track_id: str) -> list[PoolItem]:
     ]
 
 
-async def _track_item_pool(db: AsyncSession, track_id: str) -> list[IRTItem]:
-    return [p.item for p in await _track_pool(db, track_id)]
+async def _track_item_pool(
+    db: AsyncSession, track_id: str, *, include_historical: bool = False
+) -> list[IRTItem]:
+    return [
+        p.item
+        for p in await _track_pool(db, track_id, include_historical=include_historical)
+    ]
 
 
 def _frontier_band(pool: dict[str, PoolItem], responses: list[tuple[str, bool]]) -> str:
@@ -145,24 +172,95 @@ def _by_band_distance(available: list[PoolItem], band: str) -> list[PoolItem]:
 
 
 def _next_item(
-    pool: list[PoolItem], engine: PlacementEngine, state: PlacementState
+    pool: list[PoolItem],
+    engine: PlacementEngine,
+    state: PlacementState,
+    *,
+    history_pool: list[PoolItem] | None = None,
+    selection_trace: dict[str, Any] | None = None,
 ) -> IRTItem | None:
     n = len(state.responses)
-    available = [p for p in pool if p.item.item_id not in state.administered_ids]
+    available = sorted(
+        (p for p in pool if p.item.item_id not in state.administered_ids),
+        key=lambda p: p.item.item_id,
+    )
     if n >= PLACEMENT_LENGTH or not available:
         return None
-    by_id = {p.item.item_id: p for p in pool}
+
+    by_id = {p.item.item_id: p for p in (history_pool or pool)}
+    used = Counter(by_id[qid].module_id for qid, _ in state.responses if qid in by_id)
+    item_data = lambda p: {
+        "item_id": p.item.item_id,
+        "band": p.band,
+        "module_id": p.module_id,
+        "difficulty": p.item.difficulty,
+        "discrimination": p.item.discrimination,
+        "guessing": p.item.guessing,
+        "skill_ids": list(p.item.skill_ids),
+    }
+    frontier_evidence = [
+        {
+            "question_id": question_id,
+            "band": by_id[question_id].band if question_id in by_id else None,
+            "correct": correct,
+        }
+        for question_id, correct in state.responses[:_STRATIFIED]
+    ]
+    decision: dict[str, Any] = {
+        "version": "cat-selection-v1",
+        "rng_algorithm": "sha256-rejection-v1",
+        "step": n + 1,
+        "engine_config": dict(PLACEMENT_ENGINE_CONFIG),
+        "module_usage": dict(sorted(used.items())),
+        "administered_ids": sorted(state.administered_ids),
+        "available_band_counts": dict(sorted(Counter(item.band for item in available).items())),
+        "ability_estimate_before": state.ability_estimate,
+        "frontier_evidence": frontier_evidence,
+    }
+
     if n < _STRATIFIED:
-        candidates = _by_band_distance(available, BANDS[n // PER_BAND])
-        # Repartidas por módulos: el que menos preguntas lleva en la prueba.
-        used = Counter(by_id[qid].module_id for qid, _ in state.responses if qid in by_id)
+        requested_band = BANDS[n // PER_BAND]
+        candidates = _by_band_distance(available, requested_band)
+        decision["available"] = [item_data(p) for p in candidates]
         fewest = min(used[p.module_id] for p in candidates)
-        return random.choice([p for p in candidates if used[p.module_id] == fewest]).item
-    candidates = _by_band_distance(available, _frontier_band(by_id, state.responses))
-    # Adaptativas: la más informativa para la theta de ahora, dentro de la banda.
-    return max(
-        candidates, key=lambda p: engine.fisher_information(state.ability_estimate, p.item)
-    ).item
+        candidates = [p for p in candidates if used[p.module_id] == fewest]
+        seed = secrets.randbits(128)
+        chosen_index = cat_rng_index(seed, len(candidates))
+        chosen = candidates[chosen_index]
+        decision.update({
+            "policy": "stratified-module-balance",
+            "requested_band": requested_band,
+            "minimum_module_usage": fewest,
+            "candidates": [p.item.item_id for p in candidates],
+            "rng_seed": seed,
+            "chosen_index": chosen_index,
+            "selected_item_id": chosen.item.item_id,
+        })
+    else:
+        requested_band = _frontier_band(by_id, state.responses)
+        candidates = _by_band_distance(available, requested_band)
+        decision["available"] = [item_data(p) for p in candidates]
+        scored = [
+            (engine.fisher_information(state.ability_estimate, p.item), p)
+            for p in candidates
+        ]
+        best_score = max(score for score, _ in scored)
+        best = [p for score, p in scored if math.isclose(score, best_score, rel_tol=1e-14, abs_tol=1e-14)]
+        chosen = best[0]
+        decision.update({
+            "policy": "fisher-information",
+            "requested_band": requested_band,
+            "candidate_scores": [
+                {"item_id": p.item.item_id, "fisher_information": score}
+                for score, p in scored
+            ],
+            "selected_item_id": chosen.item.item_id,
+        })
+
+    if selection_trace is not None:
+        selection_trace.clear()
+        selection_trace.update(decision)
+    return chosen.item
 
 
 async def _questions_by_id(db: AsyncSession, question_ids: list[str]) -> dict[str, Question]:
@@ -172,13 +270,51 @@ async def _questions_by_id(db: AsyncSession, question_ids: list[str]) -> dict[st
     return {q.id: q for q in result.scalars().all()}
 
 
+async def _session_history_pool(
+    db: AsyncSession, track_id: str, session_id: uuid.UUID
+) -> list[PoolItem]:
+    """Current historical pool with delivered items replaced by their frozen CAT parameters."""
+    by_id = {
+        item.item.item_id: item
+        for item in await _track_pool(db, track_id, include_historical=True)
+    }
+    responses = (
+        await db.scalars(
+            select(Response).where(Response.session_id == session_id).order_by(Response.selection_policy, Response.created_at, Response.id)
+        )
+    ).all()
+    for response in responses:
+        snapshot = response.question_snapshot
+        if not snapshot or snapshot.get("snapshot_version") != 1:
+            continue
+        evidence = snapshot["evidence"]
+        placement = snapshot.get("placement") or {}
+        if not evidence.get("module_id") or not placement.get("band"):
+            continue
+        frozen_item = IRTItem(
+            item_id=response.question_id,
+            difficulty=_elo_to_irt_difficulty(evidence["elo_rating"]),
+            discrimination=evidence["discrimination"],
+            guessing=evidence["guessing"],
+            skill_ids=[evidence["skill_id"]],
+        )
+        by_id[response.question_id] = PoolItem(
+            item=frozen_item,
+            band=placement["band"],
+            module_id=evidence["module_id"],
+        )
+    return list(by_id.values())
+
+
 async def _rebuild_state(
     db: AsyncSession, engine: PlacementEngine, session_id: uuid.UUID
 ) -> PlacementState:
     """Replay all persisted responses for this placement session through the
     engine to reconstruct ability_estimate/ability_se/skill_estimates."""
     result = await db.execute(
-        select(Response).where(Response.session_id == session_id).order_by(Response.created_at)
+        select(Response).where(Response.session_id == session_id).order_by(
+            Response.selection_policy, Response.created_at, Response.id
+        )
     )
     responses = result.scalars().all()
 
@@ -194,21 +330,22 @@ async def _rebuild_state(
 async def _get_track_or_404(db: AsyncSession, track_id: str) -> Track:
     result = await db.execute(select(Track).where(Track.id == track_id))
     track = result.scalar_one_or_none()
-    if track is None:
+    if track is None or not track.is_active:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Track not found")
     return track
 
 
 async def _get_session_or_404(
-    db: AsyncSession, user: User, session_id: uuid.UUID
+    db: AsyncSession, user: User, session_id: uuid.UUID, *, lock: bool = False
 ) -> StudySession:
-    result = await db.execute(
-        select(StudySession).where(
-            StudySession.id == session_id,
-            StudySession.user_id == user.id,
-            StudySession.mode == "placement",
-        )
+    query = select(StudySession).where(
+        StudySession.id == session_id,
+        StudySession.user_id == user.id,
+        StudySession.mode == "placement",
     )
+    if lock:
+        query = query.with_for_update()
+    result = await db.execute(query)
     session = result.scalar_one_or_none()
     if session is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Placement session not found")
@@ -216,6 +353,11 @@ async def _get_session_or_404(
 
 
 async def _session_track_id(db: AsyncSession, session: StudySession) -> str | None:
+    # New placement sessions persist their requested scope. The response join
+    # remains a compatibility fallback for sessions created before this field
+    # was populated.
+    if session.track_id is not None:
+        return session.track_id
     result = await db.execute(
         select(Module.track_id)
         .join(Skill, Skill.module_id == Module.id)
@@ -231,7 +373,7 @@ async def _session_track_id(db: AsyncSession, session: StudySession) -> str | No
 async def start_placement(db: AsyncSession, user: User, track_id: str) -> PlacementStartResponse:
     await _get_track_or_404(db, track_id)
 
-    session = StudySession(user_id=user.id, mode="placement")
+    session = StudySession(user_id=user.id, mode="placement", track_id=track_id)
     db.add(session)
     await db.flush()
 
@@ -249,7 +391,8 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
 
     engine = PlacementEngine(items=[p.item for p in pool])
     state = PlacementState()
-    first_item = _next_item(pool, engine, state)
+    first_selection: dict[str, Any] = {}
+    first_item = _next_item(pool, engine, state, selection_trace=first_selection)
 
     question_public = None
     if first_item:
@@ -258,6 +401,23 @@ async def start_placement(db: AsyncSession, user: User, track_id: str) -> Placem
         if q:
             question_public = QuestionPublic.model_validate(q)
 
+    first_pool_item = next(
+        (p for p in pool if first_item is not None and p.item.item_id == first_item.item_id),
+        None,
+    )
+    session.current_question_id = question_public.id if question_public else None
+    session.current_question_snapshot = (
+        await build_question_snapshot(db, question_public.id) if question_public else None
+    )
+    if session.current_question_snapshot is not None:
+        question_public = QuestionPublic.model_validate(session.current_question_snapshot["public"])
+    if session.current_question_snapshot is not None and first_pool_item is not None:
+        session.current_question_snapshot["placement"] = {
+            "band": first_pool_item.band,
+            "module_id": first_pool_item.module_id,
+            "replay": _placement_replay_metadata(),
+            "selection": first_selection,
+        }
     await db.commit()
 
     return PlacementStartResponse(
@@ -346,10 +506,8 @@ async def strong_module_ids(db: AsyncSession, user_id: uuid.UUID) -> set[str]:
     usuario (`_is_strong`, la misma regla que la siembra). H.60: desbloquean la
     práctica de sus skills sin marcar lecciones vistas."""
     rows = await db.execute(
-        select(StudySession.id, Skill.module_id, Response.correct)
+        select(StudySession.id, Response.correct, Response.question_snapshot)
         .join(Response, Response.session_id == StudySession.id)
-        .join(Question, Question.id == Response.question_id)
-        .join(Skill, Skill.id == Question.skill_id)
         .where(
             StudySession.user_id == user_id,
             StudySession.mode == "placement",
@@ -357,8 +515,14 @@ async def strong_module_ids(db: AsyncSession, user_id: uuid.UUID) -> set[str]:
         )
     )
     tally: dict[tuple[uuid.UUID, str], list[int]] = {}
-    for session_id, module_id, correct in rows.all():
-        counts = tally.setdefault((session_id, module_id), [0, 0])
+    for session_id, correct, snapshot in rows.all():
+        if not snapshot or snapshot.get("snapshot_version") != 1:
+            continue
+        evidence = snapshot.get("evidence") or {}
+        module_id = evidence.get("module_id")
+        if not module_id:
+            continue
+        counts = tally.setdefault((session_id, str(module_id)), [0, 0])
         counts[0] += 1 if correct else 0
         counts[1] += 1
     return {module_id for (_, module_id), (ok, n) in tally.items() if _is_strong(ok, n)}
@@ -382,9 +546,28 @@ async def answer_placement(
     selected_index: int | None,
     response_time_ms: int,
 ) -> PlacementAnswerResponse:
-    session = await _get_session_or_404(db, user, session_id)
+    session = await _get_session_or_404(db, user, session_id, lock=True)
     track_id = await _session_track_id(db, session)
 
+    # Accept only the item this placement session most recently delivered.
+    # This prevents clients from injecting out-of-track/reserved questions or
+    # replaying an already-consumed item through the answer endpoint.
+    if session.current_question_id != question_id:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "question_id is not the one this placement session served (or it was already answered)",
+        )
+
+    snapshot = session.current_question_snapshot
+    if (
+        not snapshot
+        or snapshot.get("snapshot_version") != 1
+        or snapshot.get("id") != question_id
+    ):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "this legacy placement session has no verifiable delivery snapshot; start a new test",
+        )
     question_result = await db.execute(select(Question).where(Question.id == question_id))
     question = question_result.scalar_one_or_none()
     if question is None:
@@ -399,44 +582,107 @@ async def answer_placement(
         )
         track_id = module_result.scalar_one()
 
-    correct = selected_index is not None and selected_index == question.correct_index
+    correct = selected_index is not None and selected_index == snapshot["grader"].get("correct_index")
 
-    db.add(
-        Response(
-            session_id=session.id,
-            question_id=question.id,
-            correct=correct,
-            grade=4 if correct else 1,
-            response_time_ms=response_time_ms,
-        )
+    response = Response(
+        session_id=session.id,
+        question_id=question.id,
+        correct=correct,
+        grade=4 if correct else 1,
+        response_time_ms=response_time_ms,
+        question_version=snapshot["evidence"]["content_version"],
+        question_snapshot=snapshot,
+        selection_policy=f"placement:v1:step:{session.questions_answered + 1:03d}",
     )
+    db.add(response)
     await db.flush()
 
-    pool = await _track_pool(db, track_id)
-    engine = PlacementEngine(items=[p.item for p in pool])
+    # Rebuild from every item that may have appeared historically, while only
+    # selecting the next item from the currently eligible active practice pool.
+    history_pool = await _session_history_pool(db, track_id, session.id)
+    available_pool = await _track_pool(db, track_id)
+    replay_meta = (snapshot.get("placement") or {}).get("replay") or {}
+    if replay_meta.get("version") != PLACEMENT_REPLAY_VERSION or not isinstance(replay_meta.get("config"), dict):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "placement replay version/config is unsupported; start a new placement session",
+        )
+    engine = PlacementEngine(items=[p.item for p in history_pool], **replay_meta["config"])
     state = await _rebuild_state(db, engine, session.id)
+    response.result_snapshot = {
+        "placement_replay": {
+            "version": PLACEMENT_REPLAY_VERSION,
+            "config": dict(replay_meta["config"]),
+            "step": session.questions_answered + 1,
+            "item": {
+                "item_id": question.id,
+                "difficulty": _elo_to_irt_difficulty(snapshot["evidence"]["elo_rating"]),
+                "discrimination": snapshot["evidence"]["discrimination"],
+                "guessing": snapshot["evidence"]["guessing"],
+                "skill_ids": [snapshot["evidence"]["skill_id"]],
+            },
+            "correct": correct,
+            "expected": {
+                "ability_estimate_after": state.ability_estimate,
+                "ability_se_after": state.ability_se,
+                "responses_after": len(state.responses),
+            },
+        }
+    }
 
-    next_item = _next_item(pool, engine, state)
+    next_selection: dict[str, Any] = {}
+    next_item = _next_item(
+        available_pool, engine, state, history_pool=history_pool,
+        selection_trace=next_selection,
+    )
     finished = next_item is None
     next_question_public = None
+    next_question_snapshot = None
     if next_item is not None:
         q = (await _questions_by_id(db, [next_item.item_id])).get(next_item.item_id)
         if q:
-            next_question_public = QuestionPublic.model_validate(q)
+            next_question_snapshot = await build_question_snapshot(db, q.id)
+            next_question_public = QuestionPublic.model_validate(next_question_snapshot["public"])
+            selected_pool_item = next((p for p in available_pool if p.item.item_id == q.id), None)
+            if selected_pool_item is not None:
+                next_question_snapshot["placement"] = {
+                    "band": selected_pool_item.band,
+                    "module_id": selected_pool_item.module_id,
+                    "replay": _placement_replay_metadata(),
+                    "selection": next_selection,
+                }
 
+    session.current_question_id = next_question_public.id if next_question_public else None
+    session.current_question_snapshot = next_question_snapshot
     session.questions_answered = len(state.responses)
     session.correct_count = sum(1 for _, c in state.responses if c)
     if finished and session.ended_at is None:
         session.ended_at = _now()
-        modules = await _track_modules(db, track_id)
-        await _seed_by_module(
-            db,
-            user.id,
-            modules={m.id: [sk.id for sk in m.skills] for m in modules},
-            answers={
-                sid: (c["correct"], c["total"]) for sid, c in state.skill_estimates.items()
-            },
-        )
+        frozen_responses = (
+            await db.scalars(
+                select(Response).where(Response.session_id == session.id)
+            )
+        ).all()
+        frozen_modules: dict[str, set[str]] = {}
+        for response in frozen_responses:
+            delivered = response.question_snapshot
+            if not delivered or delivered.get("snapshot_version") != 1:
+                continue
+            evidence = delivered["evidence"]
+            module_id = evidence.get("module_id")
+            skill_id = evidence.get("skill_id")
+            if module_id and skill_id:
+                frozen_modules.setdefault(str(module_id), set()).add(str(skill_id))
+        if frozen_modules:
+            await _seed_by_module(
+                db,
+                user.id,
+                modules={mid: sorted(skills) for mid, skills in frozen_modules.items()},
+                answers={
+                    sid: (counts["correct"], counts["total"])
+                    for sid, counts in state.skill_estimates.items()
+                },
+            )
 
     await db.commit()
 
@@ -454,32 +700,80 @@ async def get_placement_result(
     db: AsyncSession, user: User, session_id: uuid.UUID
 ) -> PlacementResultResponse:
     session = await _get_session_or_404(db, user, session_id)
+    response_count = await db.scalar(
+        select(func.count()).select_from(Response).where(Response.session_id == session.id)
+    )
+    if not response_count:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
     track_id = await _session_track_id(db, session)
     if track_id is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "No answers recorded for this session yet")
 
-    pool = await _track_pool(db, track_id)
+    pool = await _session_history_pool(db, track_id, session.id)
     engine = PlacementEngine(items=[p.item for p in pool])
     state = await _rebuild_state(db, engine, session.id)
     result = engine.get_placement_result(state)
 
     modules = await _track_modules(db, track_id)
+    module_catalog: dict[str, dict[str, Any]] = {
+        module.id: {
+            "id": module.id,
+            "name_es": module.name_es,
+            "name_en": module.name_en,
+            "order": module.order,
+            "skills": {skill.id for skill in module.skills},
+        }
+        for module in modules
+    }
+    delivered_responses = (
+        await db.scalars(
+            select(Response).where(Response.session_id == session.id)
+        )
+    ).all()
+    snapshot_complete = bool(delivered_responses) and all(
+        response.question_snapshot is not None
+        and response.question_snapshot.get("snapshot_version") == 1
+        for response in delivered_responses
+    )
+    for response in delivered_responses:
+        delivered = response.question_snapshot
+        if not delivered or delivered.get("snapshot_version") != 1:
+            continue
+        evidence = delivered["evidence"]
+        module_id = evidence.get("module_id")
+        skill_id = evidence.get("skill_id")
+        if not module_id or not skill_id:
+            continue
+        # The delivered relationship wins over a later editorial reassignment.
+        for data in module_catalog.values():
+            data["skills"].discard(str(skill_id))
+        module = module_catalog.setdefault(str(module_id), {
+            "id": str(module_id),
+            "name_es": evidence.get("module_name_es") or str(module_id),
+            "name_en": evidence.get("module_name_en") or str(module_id),
+            "order": evidence.get("module_order") or 0,
+            "skills": set(),
+        })
+        module["name_es"] = evidence.get("module_name_es") or module["name_es"]
+        module["name_en"] = evidence.get("module_name_en") or module["name_en"]
+        module["skills"].add(str(skill_id))
 
     recommendations: list[ModuleSkipRecommendation] = []
-    for module in modules:
-        skill_ids = [s.id for s in module.skills]
-        relevant = [state.skill_estimates[sid] for sid in skill_ids if sid in state.skill_estimates]
+    for module in sorted(module_catalog.values(), key=lambda item: (item["order"], item["id"])):
+        relevant = [
+            state.skill_estimates[sid]
+            for sid in module["skills"] if sid in state.skill_estimates
+        ]
         total = sum(r["total"] for r in relevant)
         correct = sum(r["correct"] for r in relevant)
         accuracy = correct / total if total else 0.0
         recommendations.append(
             ModuleSkipRecommendation(
-                module_id=module.id,
-                module_name_es=module.name_es,
-                module_name_en=module.name_en,
+                module_id=module["id"],
+                module_name_es=module["name_es"],
+                module_name_en=module["name_en"],
                 accuracy=round(accuracy, 3),
                 questions_seen=total,
-                # D4: el módulo arranca con ventaja (skills en SEED_STRONG).
                 can_skip=_is_strong(correct, total),
             )
         )
@@ -487,6 +781,8 @@ async def get_placement_result(
     return PlacementResultResponse(
         session_id=session.id,
         track_id=track_id,
+        snapshot_status="frozen_v1" if snapshot_complete else "legacy_unverifiable",
+        evidence_eligible=snapshot_complete,
         ability_estimate=result["ability_estimate"],
         ability_se=result["ability_se"],
         total_questions=result["total_questions"],

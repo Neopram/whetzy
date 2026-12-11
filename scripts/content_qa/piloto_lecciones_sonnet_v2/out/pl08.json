@@ -1,0 +1,349 @@
+{
+ "id": "pl08",
+ "skill_id": "sk011203",
+ "fuente_fichero": "Doc/tutorial/stdlib.rst",
+ "titulo_es": "Un primer recorrido por la biblioteca estándar: azar, fechas, rendimiento y calidad",
+ "titulo_en": "A first tour of the standard library: randomness, dates, performance and quality",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f07",
+    "f09",
+    "f12"
+   ],
+   "titulo_es": "Un asistente de estudio para el examen",
+   "titulo_en": "A study assistant for the exam",
+   "texto_es": "Faltan ocho días para tu examen de Python, el 9 de marzo de 2026, y hoy es 1 de marzo. Quieres una pequeña herramienta que resuelva cuatro cosas. Primero, contar cuántos días quedan y mostrar la fecha del examen con un formato cómodo. Segundo, sortear sin repetir tres temas de un total de ocho, para decidir qué repasar primero. Tercero, elegir al azar uno de los siete días de la semana como día de descanso. Cuarto, resumir las horas que has estudiado esta semana con una media y una mediana.\n\nAdemás quieres que la función que cuenta los días lleve dentro un ejemplo que Python pueda comprobar por su cuenta, de modo que si mañana la cambias y se rompe, te enteres sin tener que acordarte de probarla a mano. Y quieres saber qué herramienta compara la velocidad de dos variantes de tu código. Todo esto ya viene con Python, en su biblioteca estándar. La lección recorre las piezas y termina con un programa que resuelve el problema completo.",
+   "texto_en": "Your Python exam is eight days away, on 9 March 2026, and today is 1 March. You want a small tool that solves four things. First, count how many days are left and show the exam date in a friendly format. Second, draw three topics out of eight without repeating any, to decide what to review first. Third, pick one of the seven weekdays at random as a rest day. Fourth, summarize the hours you studied this week with a mean and a median.\n\nYou also want the function that counts days to carry an example inside it that Python can check on its own, so that if you change it tomorrow and break it, you find out without having to remember to test it by hand. And you want to know which tool compares the speed of two variants of your code. All of this already ships with Python, in its standard library. The lesson walks through the pieces and ends with a program that solves the whole problem."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f13"
+   ],
+   "titulo_es": "Qué significa «baterías incluidas»",
+   "titulo_en": "What «batteries included» means",
+   "texto_es": "Python sigue una filosofía conocida como «baterías incluidas»: además del lenguaje, trae de serie paquetes grandes y robustos para tareas habituales. El tutorial oficial pone varios ejemplos. El paquete `json` sabe leer este popular formato de intercambio de datos, el módulo `csv` lee y escribe ficheros de valores separados por comas, que entienden bases de datos y hojas de cálculo, y `sqlite3` envuelve una base de datos persistente. También hay módulos para correo (`email`), para llamadas a procedimientos remotos (`xmlrpc`) y para la internacionalización, como `gettext` y `locale`.\n\nLa regla de trabajo: antes de escribir una utilidad o buscar un paquete externo, comprueba si la biblioteca estándar ya la ofrece. Aquí veremos cuatro familias: cálculo y azar, fechas, medición de rendimiento y control de calidad.",
+   "texto_en": "Python follows a philosophy known as «batteries included»: besides the language, it ships with large, robust packages for common jobs. The official tutorial gives several examples. The `json` package can parse that popular data-interchange format, the `csv` module reads and writes comma-separated files, which databases and spreadsheets understand, and `sqlite3` wraps a persistent database. There are also modules for email (`email`), for remote procedure calls (`xmlrpc`) and for internationalization, such as `gettext` and `locale`.\n\nThe working rule: before you write a utility or look for an outside package, check whether the standard library already offers it. Here we will see four families: calculation and randomness, dates, performance measurement and quality control."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f07"
+   ],
+   "titulo_es": "Matemáticas, azar y estadística",
+   "titulo_en": "Mathematics, randomness and statistics",
+   "texto_es": "El módulo `math` te deja usar, desde Python, las funciones matemáticas de la biblioteca C que hay debajo, pensadas para flotantes. Con él calculas, por ejemplo, el coseno de un ángulo con `math.cos`, usando la constante `math.pi`, o un logaritmo en una base concreta con `math.log`. Fíjate en que el logaritmo de 1024 en base 2 sale como `10.0` y no como `10`: son funciones sobre flotantes y devuelven flotantes.\n\nEl módulo `random` ofrece herramientas para hacer selecciones al azar. `random.choice` toma una secuencia, como una lista de frutas, y devuelve un único elemento elegido al azar. `random.sample` extrae varios elementos de una vez y lo hace sin reemplazo: una vez que un elemento sale, no puede volver a salir en esa misma extracción. Por eso es la herramienta adecuada para un sorteo en el que nadie puede ganar dos veces. `random.random` devuelve un número flotante al azar y `random.randrange(6)` devuelve un entero elegido de `range(6)`, es decir, uno de los valores desde 0 hasta 5. Con `randrange(7)` obtienes un índice válido de una semana de siete días.\n\nUna idea importante: como el resultado cambia en cada ejecución, no puedes comprobarlo comparándolo con un valor fijo. Lo que sí puedes comprobar son las propiedades del resultado: cuántos elementos hay, si se repiten, si pertenecen al conjunto de partida. Esa es la técnica que usaremos en el ejemplo.\n\nEl módulo `statistics` calcula propiedades estadísticas básicas de datos numéricos: la media con `mean`, la mediana con `median` y la varianza con `variance`. Recibe una lista de números y devuelve un valor. El proyecto SciPy, fuera de la biblioteca estándar, tiene muchos más módulos numéricos.",
+   "texto_en": "The `math` module lets you use, from Python, the mathematical functions of the C library underneath, designed for floats. With it you compute, for example, the cosine of an angle with `math.cos`, using the constant `math.pi`, or a logarithm in a particular base with `math.log`. Notice that the base-2 logarithm of 1024 comes out as `10.0` and not as `10`: these are functions on floats and they return floats.\n\nThe `random` module offers tools for making random selections. `random.choice` takes a sequence, such as a list of fruits, and returns one single randomly chosen element. `random.sample` draws several elements at once and does so without replacement: once an element comes out, it cannot come out again in that same draw. That makes it the right tool for a raffle in which nobody can win twice. `random.random` returns a random float and `random.randrange(6)` returns an integer chosen from `range(6)`, that is, one of the values from 0 to 5. With `randrange(7)` you get a valid index into a seven-day week.\n\nAn important idea: since the result changes on every run, you cannot check it by comparing it with a fixed value. What you can check are properties of the result: how many elements there are, whether any repeat, whether they belong to the starting set. That is the technique we will use in the example.\n\nThe `statistics` module calculates basic statistical properties of numeric data: the mean with `mean`, the median with `median` and the variance with `variance`. It receives a list of numbers and returns a value. The SciPy project, outside the standard library, has many more numerical modules."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f09"
+   ],
+   "titulo_es": "Fechas y horas con datetime",
+   "titulo_en": "Dates and times with datetime",
+   "texto_es": "El módulo `datetime` ofrece clases para trabajar con fechas y horas, desde lo simple hasta lo complejo. Admite aritmética, aunque se centra en extraer con eficiencia los componentes de un objeto para darles formato. También admite objetos con zona horaria.\n\nPara el problema de las fechas nos bastan dos ideas. La primera es construir una fecha pasando año, mes y día: `date(1964, 7, 31)` es el 31 de julio de 1964. Con `date.today()` se obtiene la fecha de hoy, pero ese valor cambia cada día, así que en un programa que quieras reproducir (o comprobar con una prueba) conviene fijar las fechas a mano.\n\nLa segunda idea es que las fechas admiten aritmética de calendario. Si restas una fecha de otra, obtienes un objeto que representa la diferencia, y su atributo `days` te da el número de días. El tutorial lo ilustra restando un cumpleaños de la fecha de hoy para calcular una edad en días. Ese objeto no es un entero: para trabajar con un número tienes que leer `.days`.\n\nPara mostrar una fecha de forma legible usas el método `strftime` con una cadena de formato. Cada código que empieza por `%` se sustituye por una parte de la fecha: `%d` es el día del mes, `%m` el mes en número, `%Y` el año con cuatro cifras, `%y` con dos. Los códigos `%b`, `%B` y `%A` escriben el nombre abreviado del mes, el nombre completo y el día de la semana. Esos nombres son palabras, así que su texto puede depender de la configuración regional del sistema; para una salida idéntica en cualquier máquina, usa códigos numéricos. En nuestro programa usamos `%d/%m/%Y` y obtenemos `09/03/2026`.",
+   "texto_en": "The `datetime` module offers classes for working with dates and times, from the simple to the complex. It allows arithmetic, though it centers on efficiently extracting the components of an object to format them. It also allows time-zone-aware objects.\n\nFor the date part of our problem two ideas are enough. The first is building a date by passing year, month and day: `date(1964, 7, 31)` is 31 July 1964. `date.today()` gives today's date, but that value changes every day, so in a program you want to reproduce (or check with a test) it is wise to fix the dates by hand.\n\nThe second idea is that dates support calendar arithmetic. If you subtract one date from another, you get an object representing the difference, and its `days` attribute gives you the number of days. The tutorial illustrates this by subtracting a birthday from today's date to work out an age in days. That object is not an integer: to work with a number you have to read `.days`.\n\nTo show a date in a readable way you use the `strftime` method with a format string. Each code that starts with `%` is replaced by a part of the date: `%d` is the day of the month, `%m` the month as a number, `%Y` the four-digit year, `%y` the two-digit one. The codes `%b`, `%B` and `%A` write the abbreviated month name, the full month name and the weekday. Those names are words, so their text may depend on the system's regional settings; for identical output on any machine, use numeric codes. In our program we use `%d/%m/%Y` and get `09/03/2026`."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f11",
+    "f12"
+   ],
+   "titulo_es": "Medir el rendimiento y vigilar la calidad",
+   "titulo_en": "Measuring performance and guarding quality",
+   "texto_es": "A veces te interesa saber cuál de dos formas de resolver lo mismo es más rápida. Python trae una herramienta de medida para eso: el módulo `timeit`. Se usa creando un `Timer` con dos cadenas: la instrucción que quieres medir y una preparación inicial. El tutorial compara dos maneras de intercambiar dos variables, la clásica con una variable temporal y la que empaqueta y desempaqueta una tupla, y las mediciones muestran una ventaja modesta para la segunda. Lo útil es comparar variantes en las mismas condiciones, no memorizar cifras. Cuando necesitas más que un cronómetro, los módulos `profile` y `pstats` sirven para localizar las secciones críticas de bloques de código más grandes.\n\nPara la calidad, el tutorial propone escribir pruebas de cada función mientras se desarrolla y ejecutarlas con frecuencia. El módulo `doctest` recorre un módulo y valida las pruebas incrustadas en las docstrings. Crear una prueba es tan fácil como copiar una llamada típica con su resultado dentro de la docstring, tras el prompt `>>>`. Así la documentación incluye un ejemplo y `doctest` comprueba que el código sigue cumpliéndolo. Para lanzar la validación basta llamar a `doctest.testmod()`.\n\nEl módulo `unittest` es menos inmediato, pero permite mantener un conjunto de pruebas más completo en un fichero aparte. Se define una clase que hereda de `unittest.TestCase`, se escriben métodos de prueba que usan comprobaciones como `assertEqual` y `assertRaises`, y se llama a `unittest.main()`. Regla práctica: `doctest` para ejemplos breves que además documentan, `unittest` para baterías de casos más grandes.",
+   "texto_en": "Sometimes you want to know which of two ways of solving the same thing is faster. Python ships a measuring tool for that: the `timeit` module. You use it by creating a `Timer` with two strings: the statement you want to measure and an initial setup. The tutorial compares two ways of swapping two variables, the classic one with a temporary variable and the one that packs and unpacks a tuple, and the measurements show a modest advantage for the second. What is useful is comparing variants under the same conditions, not memorizing figures. When you need more than a stopwatch, the `profile` and `pstats` modules help locate the time-critical sections of larger blocks of code.\n\nFor quality, the tutorial proposes writing tests for each function as you develop it and running them frequently. The `doctest` module scans a module and validates the tests embedded in docstrings. Creating a test is as easy as copying a typical call with its result into the docstring, after the `>>>` prompt. So the documentation includes an example and `doctest` checks that the code still honors it. To launch the validation, calling `doctest.testmod()` is enough.\n\nThe `unittest` module is less immediate, but it lets you maintain a more comprehensive set of tests in a separate file. You define a class that inherits from `unittest.TestCase`, write test methods that use checks such as `assertEqual` and `assertRaises`, and call `unittest.main()`. A practical rule: `doctest` for short examples that also document, `unittest` for larger batteries of cases."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f07",
+    "f09",
+    "f12"
+   ],
+   "titulo_es": "El asistente de estudio completo",
+   "titulo_en": "The complete study assistant",
+   "intro_es": "Este programa resuelve el problema del escenario. Las fechas están fijadas a mano para que la salida sea siempre la misma. Como el sorteo cambia en cada ejecución, el programa no imprime los temas elegidos, sino propiedades que siempre se cumplen.",
+   "intro_en": "This program solves the problem from the scenario. The dates are fixed by hand so that the output is always the same. Since the draw changes on every run, the program does not print the chosen topics, but properties that always hold.",
+   "pasos": [
+    {
+     "es": "Importamos `random`, `statistics` y la clase `date` de `datetime`. Todo viene con Python, sin instalar nada.",
+     "en": "We import `random`, `statistics` and the `date` class from `datetime`. All of it ships with Python, with nothing to install.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La función `dias_hasta` resta dos fechas y devuelve el atributo `days` de la diferencia, es decir, un entero. Su docstring contiene una prueba: una llamada con fechas fijas y el resultado esperado, 8, tras el prompt `>>>`.",
+     "en": "The function `dias_hasta` subtracts two dates and returns the `days` attribute of the difference, that is, an integer. Its docstring contains a test: a call with fixed dates and the expected result, 8, after the `>>>` prompt.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Fijamos `hoy` y `examen` con `date(año, mes, día)` e imprimimos los días restantes (8) y la fecha del examen con `strftime`, que da `09/03/2026`.",
+     "en": "We fix `hoy` and `examen` with `date(year, month, day)` and print the remaining days (8) and the exam date via `strftime`, which gives `09/03/2026`.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "`random.sample(temas, 3)` extrae tres temas distintos de la lista de ocho. Imprimimos cuántos salieron (3), cuántos son distintos (3) y si todos pertenecen a la lista (`True`).",
+     "en": "`random.sample(temas, 3)` draws three distinct topics from the list of eight. We print how many came out (3), how many are distinct (3) and whether all belong to the list (`True`).",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "`random.choice(elegidos)` toma uno de los tres sorteados, y comprobamos que pertenece a ese grupo. Con `random.randrange(7)` elegimos el día de descanso y comprobamos que cae en `range(7)`. Ambas líneas imprimen `True`.",
+     "en": "`random.choice(elegidos)` takes one of the three drawn topics, and we check that it belongs to that group. With `random.randrange(7)` we pick the rest day and check that it falls in `range(7)`. Both lines print `True`.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Con `statistics.mean` y `statistics.median` resumimos las siete jornadas de estudio: media 2,29 (redondeada a dos decimales) y mediana 2,5.",
+     "en": "With `statistics.mean` and `statistics.median` we summarize the seven study days: mean 2.29 (rounded to two decimals) and median 2.5.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Al final importamos `doctest` y llamamos a `testmod()`, que busca las pruebas de las docstrings del módulo y las ejecuta. Si no hubo fallos, el programa imprime `doctest ok`.",
+     "en": "At the end we import `doctest` and call `testmod()`, which finds the docstring tests of the module and runs them. If there were no failures, the program prints `doctest ok`.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué módulo usar para cada tarea",
+   "titulo_en": "Which module to use for each task",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Módulo",
+       "en": "Module"
+      },
+      {
+       "es": "Para qué sirve",
+       "en": "What it is for"
+      },
+      {
+       "es": "Pieza clave",
+       "en": "Key piece"
+      }
+     ],
+     "filas": [
+      [
+       {
+        "es": "math",
+        "en": "math"
+       },
+       {
+        "es": "Funciones matemáticas sobre flotantes",
+        "en": "Math functions on floats"
+       },
+       {
+        "es": "cos, log, pi",
+        "en": "cos, log, pi"
+       }
+      ],
+      [
+       {
+        "es": "random",
+        "en": "random"
+       },
+       {
+        "es": "Selecciones al azar",
+        "en": "Random selections"
+       },
+       {
+        "es": "choice, sample, random, randrange",
+        "en": "choice, sample, random, randrange"
+       }
+      ],
+      [
+       {
+        "es": "statistics",
+        "en": "statistics"
+       },
+       {
+        "es": "Media, mediana y varianza de datos numéricos",
+        "en": "Mean, median and variance of numeric data"
+       },
+       {
+        "es": "mean, median, variance",
+        "en": "mean, median, variance"
+       }
+      ],
+      [
+       {
+        "es": "datetime",
+        "en": "datetime"
+       },
+       {
+        "es": "Fechas, horas y su aritmética",
+        "en": "Dates, times and their arithmetic"
+       },
+       {
+        "es": "date, strftime, days",
+        "en": "date, strftime, days"
+       }
+      ],
+      [
+       {
+        "es": "timeit",
+        "en": "timeit"
+       },
+       {
+        "es": "Comparar el rendimiento de variantes",
+        "en": "Compare the performance of variants"
+       },
+       {
+        "es": "Timer",
+        "en": "Timer"
+       }
+      ],
+      [
+       {
+        "es": "doctest",
+        "en": "doctest"
+       },
+       {
+        "es": "Validar pruebas escritas en las docstrings",
+        "en": "Validate tests written in docstrings"
+       },
+       {
+        "es": "testmod",
+        "en": "testmod"
+       }
+      ],
+      [
+       {
+        "es": "unittest",
+        "en": "unittest"
+       },
+       {
+        "es": "Pruebas más completas en un fichero aparte",
+        "en": "More comprehensive tests in a separate file"
+       },
+       {
+        "es": "TestCase, assertEqual",
+        "en": "TestCase, assertEqual"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de siete módulos de la biblioteca estándar con su utilidad y sus piezas clave: math, random, statistics, datetime, timeit, doctest y unittest.",
+   "alt_en": "Table of seven standard-library modules with their purpose and key pieces: math, random, statistics, datetime, timeit, doctest and unittest."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f07",
+    "f09",
+    "f11",
+    "f12"
+   ],
+   "titulo_es": "Errores típicos",
+   "titulo_en": "Typical mistakes",
+   "items": [
+    {
+     "es": "Esperar un entero de `math.log`. El logaritmo de 1024 en base 2 es `10.0`, un flotante. El coseno de pi/4 también es un flotante largo: redondéalo para mostrarlo.",
+     "en": "Expecting an integer from `math.log`. The base-2 logarithm of 1024 is `10.0`, a float. The cosine of pi/4 is also a long float: round it to show it.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Tratar la resta de dos fechas como un número. La diferencia no es un entero (`isinstance` da `False`); el número de días está en `.days`.",
+     "en": "Treating the subtraction of two dates as a number. The difference is not an integer (`isinstance` gives `False`); the number of days is in `.days`.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Creer que `random.sample` puede repetir elementos. Extrae sin reemplazo, así que los elementos de la muestra son distintos: aquí, diez de diez. Si necesitas una elección que pueda repetirse, llama a `random.choice` varias veces.",
+     "en": "Believing `random.sample` can repeat elements. It draws without replacement, so the elements of the sample are distinct: here, ten out of ten. If you need a choice that may repeat, call `random.choice` several times.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Comparar un resultado aleatorio con un valor fijo. Cambia en cada ejecución. Comprueba propiedades (cuántos hay, si se repiten, si pertenecen al conjunto), como hace el programa con `random.random`, que siempre devuelve un flotante.",
+     "en": "Comparing a random result with a fixed value. It changes on every run. Check properties (how many there are, whether they repeat, whether they belong to the set), as the program does with `random.random`, which always returns a float.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Tomar un tiempo de `timeit` como una verdad universal. Las cifras dependen de la máquina; el tutorial solo habla de una ventaja modesta. Compara variantes en las mismas condiciones y, si buscas qué parte de un programa grande es lenta, usa `profile` y `pstats`.",
+     "en": "Taking a `timeit` timing as a universal truth. Figures depend on the machine; the tutorial only speaks of a modest advantage. Compare variants under the same conditions and, if you are looking for which part of a large program is slow, use `profile` and `pstats`."
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q011203004",
+    "q011202004"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f07",
+    "f09",
+    "f11",
+    "f12",
+    "f13"
+   ],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "La biblioteca estándar sigue la filosofía de «baterías incluidas»: antes de escribir o instalar algo, mira si ya viene con Python.",
+    "`math` trabaja con flotantes (`math.log(1024, 2)` es `10.0`); `random.choice` toma un elemento, `random.sample` varios sin repetir, `random.randrange(6)` un entero de `range(6)`.",
+    "Un resultado aleatorio se comprueba por sus propiedades, no por un valor fijo.",
+    "`statistics` calcula la media, la mediana y la varianza de una lista de números.",
+    "Restar dos fechas da un objeto de diferencia cuyo atributo `days` es el número de días; `strftime` da formato a una fecha.",
+    "`timeit` compara variantes de código; `profile` y `pstats` localizan secciones críticas en bloques mayores.",
+    "`doctest.testmod()` valida las pruebas de las docstrings; `unittest` permite un conjunto de pruebas más completo en un fichero aparte."
+   ],
+   "puntos_en": [
+    "The standard library follows the «batteries included» philosophy: before writing or installing something, check whether it already ships with Python.",
+    "`math` works with floats (`math.log(1024, 2)` is `10.0`); `random.choice` takes one element, `random.sample` several without repeats, `random.randrange(6)` an integer from `range(6)`.",
+    "A random result is checked by its properties, not by a fixed value.",
+    "`statistics` calculates the mean, median and variance of a list of numbers.",
+    "Subtracting two dates gives a difference object whose `days` attribute is the number of days; `strftime` formats a date.",
+    "`timeit` compares code variants; `profile` and `pstats` locate time-critical sections in larger blocks.",
+    "`doctest.testmod()` validates docstring tests; `unittest` allows a more comprehensive set of tests in a separate file."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "Brief Tour of the Standard Library: Mathematics",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib.html#mathematics"
+    },
+    {
+     "titulo": "Brief Tour of the Standard Library: Dates and Times",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib.html#dates-and-times"
+    },
+    {
+     "titulo": "Brief Tour of the Standard Library: Performance Measurement",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib.html#performance-measurement"
+    },
+    {
+     "titulo": "Brief Tour of the Standard Library: Quality Control",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib.html#quality-control"
+    },
+    {
+     "titulo": "Brief Tour of the Standard Library: Batteries Included",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib.html#batteries-included"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "import random\nimport statistics\nfrom datetime import date\n\n\ndef dias_hasta(examen, hoy):\n    \"\"\"Dias que faltan desde hoy hasta el examen.\n\n    >>> dias_hasta(date(2026, 3, 9), date(2026, 3, 1))\n    8\n    \"\"\"\n    return (examen - hoy).days\n\n\nhoy = date(2026, 3, 1)\nexamen = date(2026, 3, 9)\nprint(dias_hasta(examen, hoy))\nprint(examen.strftime(\"%d/%m/%Y\"))\n\ntemas = [\"listas\", \"diccionarios\", \"funciones\", \"modulos\",\n         \"clases\", \"excepciones\", \"archivos\", \"bucles\"]\nelegidos = random.sample(temas, 3)\nprint(len(elegidos), len(set(elegidos)), set(elegidos) <= set(temas))\nprint(random.choice(elegidos) in elegidos)\n\ndescanso = random.randrange(7)\nprint(descanso in range(7))\n\nhoras = [2.5, 1.5, 3.0, 2.0, 1.0, 2.5, 3.5]\nprint(round(statistics.mean(horas), 2), statistics.median(horas))\n\nimport doctest\nresultado = doctest.testmod()\nprint(\"doctest ok\" if resultado.failed == 0 else \"doctest fallo\")\n",
+   "salida_esperada": "8\n09/03/2026\n3 3 True\nTrue\nTrue\n2.29 2.5\ndoctest ok"
+  },
+  {
+   "id": "c2",
+   "codigo": "import math\nimport random\nfrom datetime import date\n\nprint(math.log(1024, 2))\nprint(round(math.cos(math.pi / 4), 4))\ndiferencia = date(2026, 3, 9) - date(2026, 3, 1)\nprint(isinstance(diferencia, int), diferencia.days)\nmuestra = random.sample(range(100), 10)\nprint(len(muestra), len(set(muestra)))\nprint(isinstance(random.random(), float))\n",
+   "salida_esperada": "10.0\n0.7071\nFalse 8\n10 10\nTrue"
+  }
+ ]
+}

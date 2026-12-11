@@ -87,3 +87,8 @@ Rama + PR por oleada; `master` solo por el dueño (ADR-45). Nunca `--no-verify`.
 - **Frontend:** [`WHETZY_FRONTEND_MAP.md`](WHETZY_FRONTEND_MAP.md) y `docs/design/neon/README.md`.
 - **Producto/negocio:** [`WHETZY_BUSINESS_LOGIC.md`](WHETZY_BUSINESS_LOGIC.md) y `docs/CATALOGO_MAESTRO.md`.
 - **Operaciones:** [`WHETZY_DEPLOYMENT_AND_RECOVERY.md`](WHETZY_DEPLOYMENT_AND_RECOVERY.md) y `docs/RUNBOOK.md`.
+
+
+## Referencia transversal de alcance — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora quince dominios D01–D15 y sus criterios de auditoría/aceptación. Es una referencia de alcance, no un estado de implementación. Antes de crear trabajo, reconciliar con `docs/AUTONOMOUS_STATE.md`, decisiones ADR, código, contratos, pruebas ejecutadas y riesgos. Las doce oleadas existentes se conservan; no crear una serie paralela ni cambiar estados por documentación.

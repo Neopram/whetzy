@@ -7,7 +7,8 @@
     "term_en": "SELECT",
     "definition_es": "Cláusula SQL que especifica qué columnas o expresiones devolver de una base de datos. Es la parte fundamental de cualquier consulta que recupera datos de una o más tablas.",
     "definition_en": "SQL clause that specifies which columns or expressions to return from a database. It is the fundamental part of any query that retrieves data from one or more tables.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120101"
   },
   {
     "id": "g12_002",
@@ -27,7 +28,8 @@
     "term_en": "Alias",
     "definition_es": "Nombre alterno asignado a una columna o tabla en una consulta usando la palabra clave AS. Permite usar nombres más cortos o descriptivos en lugar de los nombres originales.",
     "definition_en": "Alternative name assigned to a column or table in a query using the AS keyword. It allows using shorter or more descriptive names instead of original names.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120102"
   },
   {
     "id": "g12_004",
@@ -37,7 +39,8 @@
     "term_en": "LIMIT",
     "definition_es": "Cláusula SQL que restringe el número máximo de filas devueltas por una consulta. Útil para controlar la cantidad de resultados y mejorar el rendimiento.",
     "definition_en": "SQL clause that restricts the maximum number of rows returned by a query. Useful for controlling result quantity and improving performance.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120103"
   },
   {
     "id": "g12_005",
@@ -57,7 +60,8 @@
     "term_en": "ORDER BY",
     "definition_es": "Cláusula SQL que ordena los resultados de una consulta según una o más columnas. Puede ordenar en forma ascendente ASC o descendente DESC.",
     "definition_en": "SQL clause that sorts query results based on one or more columns. Can sort in ascending (ASC) or descending (DESC) order.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120104"
   },
   {
     "id": "g12_007",
@@ -67,7 +71,8 @@
     "term_en": "WHERE",
     "definition_es": "Cláusula SQL que filtra las filas devueltas según una o más condiciones. Solo devuelve las filas que cumplen con todas las condiciones especificadas.",
     "definition_en": "SQL clause that filters returned rows based on one or more conditions. Only returns rows that meet all specified conditions.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120201"
   },
   {
     "id": "g12_008",
@@ -77,7 +82,8 @@
     "term_en": "Comparison operator",
     "definition_es": "Símbolo o palabra clave que compara dos valores en SQL. Incluye =, <>, <, >, <=, >= para evaluar relaciones entre datos.",
     "definition_en": "Symbol or keyword that compares two values in SQL. Includes =, <>, <, >, <=, >= to evaluate relationships between data.",
-    "source": "https://www.sqlite.org/lang_expr.html"
+    "source": "https://www.sqlite.org/lang_expr.html",
+    "skill_id": "sk120202"
   },
   {
     "id": "g12_009",
@@ -87,7 +93,8 @@
     "term_en": "LIKE",
     "definition_es": "Operador SQL para búsquedas de patrones en texto. Utiliza comodines como % para cualquier número de caracteres y _ para un solo carácter.",
     "definition_en": "SQL operator for pattern matching in text. Uses wildcards like % for any number of characters and _ for a single character.",
-    "source": "https://www.sqlite.org/lang_expr.html"
+    "source": "https://www.sqlite.org/lang_expr.html",
+    "skill_id": "sk120203"
   },
   {
     "id": "g12_010",
@@ -117,7 +124,8 @@
     "term_en": "NULL",
     "definition_es": "Valor especial en SQL que representa la ausencia de dato o valor desconocido. NULL no es lo mismo que cero o una cadena vacía.",
     "definition_en": "Special value in SQL representing the absence of data or unknown value. NULL is not the same as zero or empty string.",
-    "source": "https://www.sqlite.org/lang_expr.html"
+    "source": "https://www.sqlite.org/lang_expr.html",
+    "skill_id": "sk120204"
   },
   {
     "id": "g12_013",
@@ -147,7 +155,8 @@
     "term_en": "GROUP BY",
     "definition_es": "Cláusula SQL que agrupa filas con valores idénticos en columnas especificadas. Se usa con funciones de agregación para realizar cálculos por grupo.",
     "definition_en": "SQL clause that groups rows with identical values in specified columns. Used with aggregate functions to perform calculations per group.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120301"
   },
   {
     "id": "g12_016",
@@ -187,7 +196,8 @@
     "term_en": "HAVING",
     "definition_es": "Cláusula SQL que filtra grupos creados por GROUP BY según condiciones específicas. Funciona con resultados de agregación, a diferencia de WHERE.",
     "definition_en": "SQL clause that filters groups created by GROUP BY based on specific conditions. Works with aggregation results, unlike WHERE.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120302"
   },
   {
     "id": "g12_020",
@@ -207,7 +217,8 @@
     "term_en": "INNER JOIN",
     "definition_es": "Tipo de JOIN que devuelve solo las filas que tienen coincidencias en ambas tablas. Es el tipo de unión más restrictivo y común en consultas.",
     "definition_en": "Type of JOIN that returns only rows with matches in both tables. It is the most restrictive and common type of join in queries.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120303"
   },
   {
     "id": "g12_022",
@@ -217,7 +228,8 @@
     "term_en": "LEFT JOIN",
     "definition_es": "Tipo de JOIN que devuelve todas las filas de la tabla izquierda más las coincidencias de la tabla derecha. Las no coincidencias de la derecha tienen NULL.",
     "definition_en": "Type of JOIN that returns all rows from the left table plus matches from the right table. Unmatched right rows have NULL values.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120304"
   },
   {
     "id": "g12_023",
@@ -237,7 +249,8 @@
     "term_en": "Subquery",
     "definition_es": "Consulta SQL anidada dentro de otra consulta. Se también llamada inner query y se ejecuta primero para proporcionar datos a la consulta externa.",
     "definition_en": "SQL query nested within another query. Also called inner query and executes first to provide data to the outer query.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120401"
   },
   {
     "id": "g12_025",
@@ -247,7 +260,8 @@
     "term_en": "Correlated subquery",
     "definition_es": "Subconsulta que hace referencia a columnas de la consulta externa. Se ejecuta una vez para cada fila procesada por la consulta principal.",
     "definition_en": "Subquery that references columns from the outer query. Executes once for each row processed by the main query.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120402"
   },
   {
     "id": "g12_026",
@@ -267,7 +281,8 @@
     "term_en": "CTE",
     "definition_es": "Expresión de tabla común que define un resultado temporal nombrado. Se crea con WITH y luego se referencia en la consulta principal.",
     "definition_en": "Common table expression that defines a temporary named result. Created with WITH and then referenced in the main query.",
-    "source": "https://www.sqlite.org/lang_with.html"
+    "source": "https://www.sqlite.org/lang_with.html",
+    "skill_id": "sk120403"
   },
   {
     "id": "g12_028",
@@ -277,7 +292,8 @@
     "term_en": "WITH RECURSIVE",
     "definition_es": "Extensión de CTE que permite que una expresión de tabla común sea recursiva. Útil para consultas jerárquicas y de árbol.",
     "definition_en": "Extension of CTE that allows a common table expression to be recursive. Useful for hierarchical and tree queries.",
-    "source": "https://www.sqlite.org/lang_with.html"
+    "source": "https://www.sqlite.org/lang_with.html",
+    "skill_id": "sk120404"
   },
   {
     "id": "g12_029",
@@ -297,7 +313,8 @@
     "term_en": "ROW_NUMBER",
     "definition_es": "Función de ventana que asigna un número único y secuencial a cada fila. Útil para identificar posiciones dentro de un conjunto particionado.",
     "definition_en": "Window function that assigns a unique sequential number to each row. Useful for identifying positions within a partitioned set.",
-    "source": "https://www.sqlite.org/windowfunctions.html"
+    "source": "https://www.sqlite.org/windowfunctions.html",
+    "skill_id": "sk120501"
   },
   {
     "id": "g12_031",
@@ -327,7 +344,8 @@
     "term_en": "LAG",
     "definition_es": "Función de ventana que accede a datos de una fila anterior en el conjunto ordenado. Útil para cálculos comparativos con filas anteriores.",
     "definition_en": "Window function that accesses data from a previous row in the ordered set. Useful for comparative calculations with prior rows.",
-    "source": "https://www.sqlite.org/windowfunctions.html"
+    "source": "https://www.sqlite.org/windowfunctions.html",
+    "skill_id": "sk120502"
   },
   {
     "id": "g12_034",
@@ -347,7 +365,8 @@
     "term_en": "PARTITION BY",
     "definition_es": "Cláusula usada con funciones de ventana que divide los datos en particiones lógicas. Las funciones se ejecutan independientemente en cada partición.",
     "definition_en": "Clause used with window functions that divides data into logical partitions. Functions execute independently within each partition.",
-    "source": "https://www.sqlite.org/windowfunctions.html"
+    "source": "https://www.sqlite.org/windowfunctions.html",
+    "skill_id": "sk120503"
   },
   {
     "id": "g12_036",
@@ -357,7 +376,8 @@
     "term_en": "Index",
     "definition_es": "Estructura de datos que acelera la búsqueda de filas en una tabla. Los índices mejoran el rendimiento de consultas pero ralentizan inserciones y actualizaciones.",
     "definition_en": "Data structure that speeds up row retrieval in a table. Indexes improve query performance but slow down inserts and updates.",
-    "source": "https://www.sqlite.org/lang_createindex.html"
+    "source": "https://www.sqlite.org/lang_createindex.html",
+    "skill_id": "sk120504"
   },
   {
     "id": "g12_037",
@@ -367,7 +387,8 @@
     "term_en": "Type affinity",
     "definition_es": "Es el tipo de almacenamiento preferido de una columna de SQLite, deducido del nombre de tipo declarado en CREATE TABLE. Es una recomendación, no una obligación: la columna puede guardar valores de cualquier tipo.",
     "definition_en": "It is the preferred storage type of an SQLite column, derived from the type name declared in CREATE TABLE. It is a recommendation, not a requirement: the column can still hold values of any type.",
-    "source": "https://www.sqlite.org/datatype3.html"
+    "source": "https://www.sqlite.org/datatype3.html",
+    "skill_id": "sk120601"
   },
   {
     "id": "g12_038",
@@ -377,7 +398,8 @@
     "term_en": "ALTER TABLE",
     "definition_es": "Sentencia que modifica una tabla ya creada sin recrearla. En SQLite permite, entre otras cosas, renombrar la tabla, renombrar una columna, añadir una columna o eliminar una columna.",
     "definition_en": "Statement that modifies an existing table without recreating it. In SQLite it allows, among other things, renaming the table, renaming a column, adding a column or dropping a column.",
-    "source": "https://www.sqlite.org/lang_altertable.html"
+    "source": "https://www.sqlite.org/lang_altertable.html",
+    "skill_id": "sk120602"
   },
   {
     "id": "g12_039",
@@ -387,7 +409,8 @@
     "term_en": "Constraint",
     "definition_es": "Regla declarada en una tabla que SQLite comprueba al insertar o modificar filas y que rechaza los datos que no la cumplen. PRIMARY KEY, UNIQUE, NOT NULL y CHECK son los cuatro tipos más usados.",
     "definition_en": "A rule declared on a table that SQLite checks when rows are inserted or modified, rejecting data that does not meet it. PRIMARY KEY, UNIQUE, NOT NULL and CHECK are the four most common kinds.",
-    "source": "https://www.sqlite.org/lang_createtable.html"
+    "source": "https://www.sqlite.org/lang_createtable.html",
+    "skill_id": "sk120603"
   },
   {
     "id": "g12_040",
@@ -397,7 +420,8 @@
     "term_en": "Foreign key",
     "definition_es": "Restricción que obliga a que los valores de una o varias columnas de la tabla hija coincidan con una clave de la tabla padre, o sean NULL. Evita filas huérfanas, pero en SQLite solo actúa si se activa PRAGMA foreign_keys = ON.",
     "definition_en": "A constraint that forces the values of one or more child-table columns to match a key in the parent table, or be NULL. It prevents orphaned rows, but in SQLite it only works once PRAGMA foreign_keys = ON is enabled.",
-    "source": "https://www.sqlite.org/foreignkeys.html"
+    "source": "https://www.sqlite.org/foreignkeys.html",
+    "skill_id": "sk120604"
   },
   {
     "id": "g12_041",
@@ -407,7 +431,8 @@
     "term_en": "UPDATE",
     "definition_es": "Sentencia que cambia los valores de una o más columnas en las filas ya existentes de una tabla. Si lleva WHERE solo afecta a las filas que cumplen la condición; sin WHERE modifica todas.",
     "definition_en": "A statement that changes the values of one or more columns in the rows that already exist in a table. With a WHERE it affects only the rows meeting the condition; without one it modifies every row.",
-    "source": "https://www.sqlite.org/lang_update.html"
+    "source": "https://www.sqlite.org/lang_update.html",
+    "skill_id": "sk120701"
   },
   {
     "id": "g12_042",
@@ -417,7 +442,8 @@
     "term_en": "SAVEPOINT",
     "definition_es": "Marca con nombre dentro de una transacción que permite anidar trabajo y volver atrás con ROLLBACK TO sin cancelar toda la transacción. RELEASE la elimina y fusiona su trabajo con la transacción que la contiene.",
     "definition_en": "A named mark inside a transaction that lets you nest work and step back with ROLLBACK TO without cancelling the whole transaction. RELEASE removes it and merges its work into the enclosing transaction.",
-    "source": "https://www.sqlite.org/lang_savepoint.html"
+    "source": "https://www.sqlite.org/lang_savepoint.html",
+    "skill_id": "sk120702"
   },
   {
     "id": "g12_043",
@@ -427,7 +453,8 @@
     "term_en": "View",
     "definition_es": "Un SELECT guardado con un nombre que se usa en el FROM como si fuera una tabla. No almacena datos propios y, en SQLite, es de solo lectura.",
     "definition_en": "A SELECT saved under a name that is used in the FROM clause as if it were a table. It stores no data of its own and, in SQLite, it is read-only.",
-    "source": "https://www.sqlite.org/lang_createview.html"
+    "source": "https://www.sqlite.org/lang_createview.html",
+    "skill_id": "sk120703"
   },
   {
     "id": "g12_044",
@@ -437,7 +464,8 @@
     "term_en": "compound SELECT",
     "definition_es": "Consulta que une los resultados de dos o más SELECT sencillos con UNION, UNION ALL, INTERSECT o EXCEPT. Todos deben devolver el mismo número de columnas y solo el último admite ORDER BY.",
     "definition_en": "A query that joins the results of two or more simple SELECTs with UNION, UNION ALL, INTERSECT or EXCEPT. All must return the same number of columns and only the last may have an ORDER BY.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120704"
   },
   {
     "id": "g12_045",
@@ -447,7 +475,8 @@
     "term_en": "Self join",
     "definition_es": "Unión de una tabla consigo misma, en la que se usan dos alias distintos para tratar la misma tabla como si fueran dos. Se emplea para relacionar filas que apuntan a otras filas de la misma tabla, como empleado y jefe.",
     "definition_en": "A join of a table with itself, using two different aliases so the same table is treated as if it were two. It is used to relate rows that point to other rows of the same table, such as employee and manager.",
-    "source": "https://www.sqlite.org/lang_select.html"
+    "source": "https://www.sqlite.org/lang_select.html",
+    "skill_id": "sk120801"
   },
   {
     "id": "g12_046",
@@ -457,7 +486,8 @@
     "term_en": "CASE expression",
     "definition_es": "Expresión de SQL que evalúa condiciones de izquierda a derecha y devuelve el resultado del primer WHEN verdadero, o el del ELSE, o NULL si no hay ELSE. Hace el papel del if/else dentro de una consulta.",
     "definition_en": "An SQL expression that checks conditions from left to right and returns the result of the first true WHEN, or the ELSE result, or NULL when there is no ELSE. It plays the role of if/else inside a query.",
-    "source": "https://www.sqlite.org/lang_expr.html"
+    "source": "https://www.sqlite.org/lang_expr.html",
+    "skill_id": "sk120802"
   },
   {
     "id": "g12_047",
@@ -467,7 +497,8 @@
     "term_en": "Scalar function",
     "definition_es": "Función de SQL que recibe uno o varios valores de una fila y devuelve un único valor, como upper, substr o round. Se evalúa fila a fila y puede usarse en el SELECT, el WHERE o el ORDER BY.",
     "definition_en": "An SQL function that takes one or more values from a row and returns a single value, such as upper, substr or round. It is evaluated row by row and can be used in SELECT, WHERE or ORDER BY.",
-    "source": "https://www.sqlite.org/lang_corefunc.html"
+    "source": "https://www.sqlite.org/lang_corefunc.html",
+    "skill_id": "sk120803"
   },
   {
     "id": "g12_048",
@@ -477,6 +508,7 @@
     "term_en": "strftime",
     "definition_es": "Función de SQLite que da formato a un valor de fecha y hora según una cadena de códigos como %Y, %m o %d, y devuelve el resultado como texto.",
     "definition_en": "SQLite function that formats a date and time value according to a string of codes such as %Y, %m or %d, and returns the result as text.",
-    "source": "https://www.sqlite.org/lang_datefunc.html"
+    "source": "https://www.sqlite.org/lang_datefunc.html",
+    "skill_id": "sk120804"
   }
 ]

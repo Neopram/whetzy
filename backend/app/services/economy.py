@@ -928,7 +928,7 @@ class PromoCodeService:
                     .values(current_uses=PromoCode.current_uses + 1)
                     .execution_options(synchronize_session=False)
                 )
-                if claimed.rowcount != 1:  # type: ignore[attr-defined]
+                if claimed.rowcount != 1:
                     raise _PromoAgotado
                 lot = await CreditsService.grant_credits(
                     db,

@@ -162,3 +162,8 @@ experimento.
 3. Decisión del dueño: lanzar el experimento (crear la fila `Experiment` con
    `status="active"`) — no es una decisión reversible desde código, va a
    «Solo el dueño».
+
+
+## Relación con D06 y WCE — 2026-11-29
+
+Este experimento sigue PREPARADO / NO ACTIVADO y bloqueado por H.10. D06 del catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` exige retención, transferencia, autonomía, tamaño de muestra, sesgo y reproducibilidad además de AUC. No activar ni promover DKT por simulación o por esta especificación; la decisión requiere datos reales y aprobación del Owner.

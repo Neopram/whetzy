@@ -25,7 +25,12 @@ def _bearer(u):
 
 
 async def _session(db, user, mode="study"):
-    s = StudySession(user_id=user.id, mode=mode, started_at=datetime.now(UTC))
+    s = StudySession(
+        user_id=user.id,
+        mode=mode,
+        started_at=datetime.now(UTC),
+        assistance_audit_version=1 if mode != "placement" else None,
+    )
     db.add(s)
     await db.flush()
     return s
@@ -36,6 +41,36 @@ def _resp(session, qid, *, correct, version=1, expected=0.5, p_known=0.5, unknow
         session_id=session.id, question_id=qid, correct=correct, grade=3 if correct else 1,
         response_time_ms=4000, question_version=version, expected_p=expected,
         p_known_before=p_known, declared_unknown=unknown,
+        engine_transition_snapshot=(
+            {
+                "snapshot_version": 1,
+                "declared_unknown": False,
+                "source": "practice",
+                "calibration_eligible": True,
+                "assistance_context": {
+                    "hints_used": False,
+                    "tutor_used": False,
+                    "solution_seen": False,
+                },
+                "outcome": {"correct": correct},
+                "question": {"id": qid, "skill_id": "skill-test"},
+                "bkt": {
+                    "version": "bkt-hmm-v1",
+                    "p_known_before": p_known,
+                    "p_guess_override": None,
+                    "params": {
+                        "p_l0": 0.1,
+                        "p_t": 0.2,
+                        "p_g": 0.25,
+                        "p_s": 0.1,
+                        "p_dk_known": 0.05,
+                        "p_dk_unknown": 0.8,
+                    },
+                },
+            }
+            if not unknown
+            else None
+        ),
     )
 
 

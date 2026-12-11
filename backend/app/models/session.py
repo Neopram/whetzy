@@ -1,12 +1,18 @@
-"""Study sessions and individual question responses (the raw event log
-that all adaptive models — BKT, Elo, FSRS — are recalibrated from)."""
+"""Study sessions and individual question responses.
+
+Responses are an event log used by adaptive models and offline analysis.
+New rows can carry immutable question, result and engine-transition snapshots,
+including exact BKT/Elo/FSRS inputs and outputs. Response time remains
+client-reported. Assistance audit coverage is versioned per session; legacy
+sessions remain ineligible rather than treating missing telemetry as absence.
+"""
 
 from __future__ import annotations
 
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -43,16 +49,21 @@ class StudySession(Base):
     module_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     domain_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
-    # La pregunta que /quiz/start o el `next_question` de /quiz/answer acaban
-    # de servir — la única que /quiz/answer debe aceptar ahora (S.4, 2026-10-04).
-    # None cuando no queda ninguna por responder (cupo agotado, sin más en el
-    # alcance). Se actualiza a la siguiente tras cada respuesta, así que un
-    # `question_id` ya respondido deja de coincidir sin una columna aparte
-    # para "una vez": sirve para las dos partes del mismo hueco.
+    # La pregunta que quiz o placement acaba de servir — la única que sus
+    # endpoints de respuesta deben aceptar. None cuando no queda ninguna por
+    # responder. Se actualiza al siguiente ítem tras cada respuesta, así que
+    # una pregunta consumida deja de coincidir sin un contador aparte.
+    # 1 means the server-side assistance surfaces are audited for this session.
+    # NULL keeps legacy sessions out of unassisted calibration cohorts.
+    assistance_audit_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
     current_question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
     # «forced»…); pasa a `Response.selection_policy` al responderla.
     current_selection: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    # Exact learner-facing + private grading contract for the pending item.
+    # NULL is legacy/unverifiable; never create this at submit time.
+    current_question_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
     responses: Mapped[list[Response]] = relationship(
         back_populates="session", cascade="all, delete-orphan", order_by="Response.created_at"
@@ -71,10 +82,12 @@ class Response(Base):
         ForeignKey("study_sessions.id", ondelete="CASCADE"), nullable=False, index=True
     )
     question_id: Mapped[str] = mapped_column(
-        ForeignKey("questions.id", ondelete="CASCADE"), nullable=False, index=True
+        ForeignKey("questions.id", ondelete="RESTRICT", name="responses_question_id_fkey"), nullable=False, index=True
     )
     correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     grade: Mapped[int] = mapped_column(Integer, nullable=False)  # FSRS grade 1-4
+    # Client-reported duration from the quiz request; not independently timed
+    # or integrity-verified by the server. Do not treat as trusted telemetry.
     response_time_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -83,6 +96,12 @@ class Response(Base):
     # Which content_version of the question was active when this response was
     # recorded. Lets analytics distinguish answers to v1 from answers to v2.
     question_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    # Exact delivery snapshot copied from StudySession when the answer is accepted.
+    question_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    # Complete API result for exact event_id retries; NULL on legacy responses.
+    result_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    # Exact BKT/Elo/FSRS parameters and pre/post transition for reproducible audit.
+    engine_transition_snapshot: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
 
     # True when the learner pressed "I don't know" instead of answering. Kept
     # apart from `correct=False` so accuracy can be reported honestly and so

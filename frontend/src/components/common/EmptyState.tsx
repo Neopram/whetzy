@@ -20,7 +20,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.iconWrap}>
-        {typeof icon === 'string' ? <span className={styles.icon}>{icon}</span> : icon}
+        {typeof icon === 'string' ? (
+          <span className={styles.icon} aria-hidden="true">{icon}</span>
+        ) : icon}
       </div>
       <h3 className={styles.title}>{title}</h3>
       {description && <p className={styles.description}>{description}</p>}

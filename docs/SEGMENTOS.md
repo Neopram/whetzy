@@ -343,3 +343,8 @@ saldo y recompensas.
 
 **Reactivación (todos los segmentos):** a los 14 días sin entrar, código de 72 h con
 200 créditos por email en el idioma del usuario; 1 cada 60 días (29.7).
+
+
+## Addendum — D08 Career & Workforce Intelligence — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora rutas por objetivo profesional. Las recomendaciones deben partir de skills demostradas, mercado/fecha/geografía visibles y brechas explicables; no inferir empleabilidad ni salario garantizado. Los seis segmentos existentes siguen siendo hipótesis de producto hasta validarlos con usuarios reales.

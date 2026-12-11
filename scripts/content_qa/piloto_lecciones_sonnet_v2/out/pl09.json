@@ -1,0 +1,336 @@
+{
+ "id": "pl09",
+ "skill_id": "sk010802",
+ "fuente_fichero": "Doc/tutorial/stdlib2.rst",
+ "titulo_es": "Módulos de la biblioteca estándar: decimal y otras herramientas",
+ "titulo_en": "Standard-library modules: decimal and other tools",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f09"
+   ],
+   "titulo_es": "Un recibo que no cuadra por un céntimo",
+   "titulo_en": "A receipt that is off by a cent",
+   "texto_es": "Una cabina de llamadas cobra 70 céntimos por llamada y suma un 5 % de impuesto. Hoy un cliente ha hecho tres llamadas y quieres imprimir el recibo con el impuesto de cada llamada redondeado al céntimo, porque un ticket no puede mostrar fracciones de céntimo. Pruebas primero con números normales de Python y el resultado te parece raro: haciendo la cuenta a mano, cada llamada con impuesto debería quedar en 0,74, pero tu programa dice 0,73. Parece poca cosa, pero con cientos de llamadas al día la diferencia se acumula y la caja no cuadra.\n\nEn esta lección resuelves exactamente ese recibo con el módulo decimal y descubres por qué los dos cálculos se separan. Después haces un recorrido por otros módulos de la biblioteca estándar que atienden necesidades vecinas (colas, listas ordenadas, montículos, formato de texto y registro de mensajes), para que sepas cuál elegir según el problema que tengas delante.",
+   "texto_en": "A phone booth charges 70 cents per call and adds 5% tax. Today a customer made three calls and you want to print the receipt with the tax on each call rounded to the cent, because a ticket cannot show fractions of a cent. You first try ordinary Python numbers and the result looks odd: working it out by hand, each call with tax should come to 0.74, but your program says 0.73. It seems minor, but with hundreds of calls a day the difference piles up and the till does not balance.\n\nIn this lesson you solve exactly that receipt with the decimal module and find out why the two calculations drift apart. Then you tour other standard-library modules that serve neighbouring needs (queues, sorted lists, heaps, text formatting and message logging), so you know which one to pick for the problem in front of you."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f09"
+   ],
+   "titulo_es": "Decimal frente a float",
+   "titulo_en": "Decimal versus float",
+   "texto_es": "El módulo decimal aporta el tipo Decimal, pensado para la aritmética de coma flotante decimal. El tipo float que ya conoces usa coma flotante binaria, y ahí está la raíz del recibo que no cuadra: hay cantidades decimales que la representación binaria no puede guardar de forma exacta, y ese pequeño desajuste sale a la luz cuando redondeas al céntimo.\n\nLa documentación señala cinco situaciones en las que Decimal resulta especialmente útil. Primera: aplicaciones financieras y otros usos que exigen una representación decimal exacta. Segunda: control de la precisión. Tercera: control del redondeo, para cumplir requisitos legales o normativos. Cuarta: seguimiento de las cifras decimales significativas. Quinta: programas en los que el usuario espera que el resultado coincida con el cálculo hecho a mano. Tu cabina encaja en la primera y la tercera.\n\nFíjate en cómo se construyen los valores del ejemplo: Decimal('0.70') recibe el número escrito como texto. Así el valor que entra en el cálculo es justo el que tú has escrito, con sus dos cifras decimales. Para multiplicar y sumar usas los operadores de siempre, y para redondear, la función round con el número de decimales que quieres; sobre un Decimal devuelve otro Decimal.",
+   "texto_en": "The decimal module provides the Decimal type, designed for decimal floating-point arithmetic. The float type you already know uses binary floating point, and that is the root of the receipt that does not balance: some decimal quantities cannot be stored exactly in binary, and that tiny mismatch shows up when you round to the cent.\n\nThe documentation points out five situations where Decimal is especially useful. First: financial applications and other uses that demand an exact decimal representation. Second: control over precision. Third: rounding that you steer yourself, so legal or regulatory rules are met. Fourth: tracking significant decimal places. Fifth: programs where the user expects the result to match a calculation done by hand. Your phone booth fits the first and third.\n\nNotice how the values in the example are built: Decimal('0.70') receives the number written as text. That way the value entering the calculation is exactly the one you wrote, with its two decimal places. To multiply and add you use the usual operators, and to round you use the round function with the number of decimals you want; on a Decimal it returns another Decimal."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f09"
+   ],
+   "titulo_es": "Exactitud, cifras y precisión",
+   "titulo_en": "Exactness, digits and precision",
+   "texto_es": "Un Decimal conserva los ceros finales. Si multiplicas dos valores con dos cifras decimales cada uno, el resultado tiene cuatro cifras: 0.70 por 1.05 da 0.7350, con ese cero del final incluido. El módulo infiere la cifra significativa a partir de los factores, igual que harías tú sobre el papel. Por eso el recibo muestra 0.74 solo después de redondear a dos decimales.\n\nLa exactitud permite además operaciones que con float no son fiables. El resto de dividir 1.00 entre 0.10 es 0.00 con Decimal, mientras que con float sale 0.09999999999999995, un valor que ni se acerca a cero a efectos de una comparación. Lo mismo ocurre con las comparaciones: sumar diez veces Decimal('0.1') da exactamente Decimal('1.0'), y la comparación con igualdad es verdadera; sumar diez veces 0.1 como float no llega a 1.0 y la igualdad es falsa. Si tu programa decide algo con un ==, esa diferencia importa.\n\nPor último, tú controlas la precisión. El módulo calcula con toda la precisión que haga falta, y puedes fijar cuántas cifras quieres mediante getcontext().prec. Con prec igual a 36, la división de 1 entre 7 muestra treinta y seis cifras significativas de 0.142857 repetido. El ajuste vale para los cálculos posteriores.",
+   "texto_en": "A Decimal keeps trailing zeros. If you multiply two values with two decimal places each, the result has four places: 0.70 times 1.05 gives 0.7350, trailing zero included. The module infers the significant places from the factors, just as you would on paper. That is why the receipt shows 0.74 only after rounding to two decimals.\n\nExactness also allows operations that are not reliable with float. The remainder of dividing 1.00 by 0.10 is 0.00 with Decimal, whereas with float it comes out as 0.09999999999999995, a value nowhere near zero for the purposes of a comparison. The same goes for comparisons: adding Decimal('0.1') ten times gives exactly Decimal('1.0'), and the equality comparison is true; adding 0.1 ten times as a float does not reach 1.0 and the equality is false. If your program decides something with ==, that difference matters.\n\nFinally, you control the precision. The module computes with as much precision as needed, and you can fix how many digits you want through getcontext().prec. With prec set to 36, dividing 1 by 7 shows thirty-six significant digits of the repeating 0.142857. The setting applies to later calculations."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f09"
+   ],
+   "titulo_es": "El recibo de tres llamadas, con Decimal y con float",
+   "titulo_en": "The three-call receipt, with Decimal and with float",
+   "intro_es": "El programa calcula el impuesto de cada llamada de 70 céntimos con los dos tipos, redondea al céntimo y suma las tres llamadas. Así ves por qué el recibo con float no coincide con el hecho a mano.",
+   "intro_en": "The program computes the tax on each 70-cent call with both types, rounds to the cent and adds up the three calls. That way you see why the float receipt does not match the one done by hand.",
+   "pasos": [
+    {
+     "es": "Importas Decimal desde el módulo decimal. Es lo único que necesitas importar para este recibo.",
+     "en": "You import Decimal from the decimal module. It is the only import this receipt needs.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Creas la lista de cargos con tres valores Decimal('0.70') escritos como texto y guardas el factor del impuesto, Decimal('1.05'), en la variable iva.",
+     "en": "You create the list of charges with three Decimal('0.70') values written as text and store the tax factor, Decimal('1.05'), in the variable iva.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Con un generador recorres los cargos, multiplicas cada uno por iva, redondeas a dos decimales con round y sumas los resultados con sum. Cada llamada queda en 0.74 y el total en 2.22.",
+     "en": "With a generator you go through the charges, multiply each by iva, round to two decimals with round and add the results with sum. Each call comes to 0.74 and the total to 2.22.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Imprimes el valor de una llamada y el total Decimal. Las etiquetas del texto hacen que la salida se lea como un recibo.",
+     "en": "You print the value of one call and the Decimal total. The labels in the text make the output read like a receipt.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Repites la cuenta con float: un bucle de tres vueltas suma round(.70 * 1.05, 2) a una variable. Cada llamada sale en 0.73, no en 0.74.",
+     "en": "You repeat the calculation with float: a three-iteration loop adds round(.70 * 1.05, 2) to a variable. Each call comes out as 0.73, not 0.74.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Imprimes el valor de una llamada y el total float, redondeado de nuevo a dos decimales. El recibo float suma 2.19 frente a los 2.22 de Decimal: tres céntimos de diferencia en solo tres llamadas.",
+     "en": "You print the value of one call and the float total, rounded again to two decimals. The float receipt adds up to 2.19 against Decimal's 2.22: three cents of difference over only three calls.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f08"
+   ],
+   "titulo_es": "Otras estructuras de datos de la biblioteca",
+   "titulo_en": "Other data structures in the library",
+   "texto_es": "La lista integrada cubre muchas necesidades, pero a veces conviene otra implementación con un compromiso distinto de rendimiento. Cuatro módulos de la biblioteca estándar lo ofrecen.\n\nEl módulo array crea objetos array, parecidos a una lista pero que solo guardan datos homogéneos y los almacenan de forma más compacta. La documentación lo ilustra con el código de tipo \"H\": números sin signo de dos bytes cada uno, frente a los 16 bytes por elemento que ocupan los enteros de una lista normal. Con array('H', [4000, 10, 700, 22222]), sum devuelve 26932 y un corte como a[1:3] da otro array con los valores 10 y 700.\n\nEl módulo collections aporta deque, que se comporta como una lista con inserciones y extracciones más rápidas por la izquierda, aunque con búsquedas más lentas por el medio. Es buena opción para colas y para recorridos de árboles en anchura: añades al final con append y sacas del principio con popleft.\n\nEl módulo bisect trae funciones para mantener ordenada una lista. insort inserta un elemento en el lugar que le corresponde: al insertar (300, 'ruby') en una lista de pares ordenados por puntuación, queda entre el 200 y el 400.\n\nEl módulo heapq implementa montículos sobre listas normales. El valor más pequeño siempre está en la posición cero. Es útil si consultas el menor elemento una y otra vez y no quieres ordenar la lista entera cada vez. Se usa con heapify, heappush y heappop.",
+   "texto_en": "The built-in list covers many needs, but sometimes another implementation with a different performance trade-off is a better fit. Four standard-library modules offer one.\n\nThe array module creates array objects, similar to a list but storing only homogeneous data and storing it more compactly. The documentation illustrates it with the type code \"H\": unsigned numbers of two bytes each, against the 16 bytes per entry taken by the integers of a regular list. With array('H', [4000, 10, 700, 22222]), sum returns 26932 and a slice such as a[1:3] gives another array holding the values 10 and 700.\n\nThe collections module provides deque, which behaves like a list with faster insertions and removals on the left side, although with slower lookups in the middle. It is a good choice for queues and for breadth-first tree traversals: you add at the end with append and take from the front with popleft.\n\nThe bisect module has functions for keeping a list sorted. insort inserts an element at the place where it belongs: inserting (300, 'ruby') into a list of pairs ordered by score leaves it between the 200 and the 400.\n\nThe heapq module implements heaps on top of regular lists. The smallest value is always at position zero. It is useful if you keep asking for the smallest element and do not want to sort the whole list each time. It is used with heapify, heappush and heappop."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f02",
+    "f06"
+   ],
+   "titulo_es": "Dar formato al texto y registrar mensajes",
+   "titulo_en": "Formatting text and logging messages",
+   "texto_es": "Cuando lo que te importa es cómo se muestra la información, la biblioteca estándar tiene cuatro módulos de formato. reprlib ofrece una versión de repr con visualización abreviada para contenedores grandes o muy anidados: en vez de volcar cada elemento, corta con unos puntos suspensivos. pprint imprime estructuras con saltos de línea y sangría cuando no caben en una línea, de modo que se vea su forma; con width=30 reparte una lista anidada en varias líneas. textwrap ajusta párrafos a un ancho de pantalla; su función fill devuelve un único texto con saltos de línea, mientras que wrap devuelve una lista de líneas. Y locale accede a una base de datos de formatos propios de cada cultura, con la que puedes poner separadores de miles en un número usando el argumento grouping. El resultado de locale depende de la configuración regional del sistema donde se ejecuta, y por eso esta lección no incluye ningún programa que lo use.\n\nPara dejar constancia de lo que hace un programa existe logging, un sistema de registro completo y flexible. Reconoce cinco niveles de prioridad, de menor a mayor: DEBUG, INFO, WARNING, ERROR y CRITICAL. Por defecto se suprimen los mensajes informativos y de depuración, y la salida va al error estándar, no a la salida estándar. Los avisos, errores y críticos sí aparecen, con el formato nivel, nombre del registrador y mensaje: WARNING:root:... El sistema se puede configurar desde Python o cargar desde un archivo de configuración que edita el usuario, sin tocar la aplicación.",
+   "texto_en": "When what matters is how information is displayed, the standard library has four formatting modules. reprlib offers a version of repr with abbreviated display for large or deeply nested containers: instead of dumping every element, it cuts off with an ellipsis. pprint prints structures with line breaks and indentation when they do not fit on one line, so their shape is visible; with width=30 it spreads a nested list over several lines. textwrap fits paragraphs to a screen width; its fill function returns a single text with line breaks, whereas wrap returns a list of lines. And locale accesses a database of culture-specific formats, with which you can put thousands separators in a number using the grouping argument. The result of locale depends on the regional configuration of the system where it runs, which is why this lesson includes no program that uses it.\n\nTo keep a record of what a program does there is logging, a full-featured and flexible logging system. It recognizes five priority levels, from lowest to highest: DEBUG, INFO, WARNING, ERROR and CRITICAL. Out of the box, INFO and DEBUG messages are dropped, and what remains is written to standard error, not to standard output. Warnings, errors and critical messages do appear, in the format level, logger name and message: WARNING:root:... The system can be configured from Python or loaded from a configuration file edited by the user, without touching the application."
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué módulo elegir según la necesidad",
+   "titulo_en": "Which module to pick for each need",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Necesidad",
+       "en": "Need"
+      },
+      {
+       "es": "Módulo",
+       "en": "Module"
+      },
+      {
+       "es": "Qué aporta",
+       "en": "What it provides"
+      }
+     ],
+     "filas": [
+      [
+       {
+        "es": "Dinero y decimales exactos",
+        "en": "Money and exact decimals"
+       },
+       {
+        "es": "decimal",
+        "en": "decimal"
+       },
+       {
+        "es": "Tipo Decimal con precisión y redondeo controlados",
+        "en": "Decimal type with controlled precision and rounding"
+       }
+      ],
+      [
+       {
+        "es": "Muchos números pequeños",
+        "en": "Many small numbers"
+       },
+       {
+        "es": "array",
+        "en": "array"
+       },
+       {
+        "es": "Datos homogéneos guardados de forma más compacta",
+        "en": "Homogeneous data stored more compactly"
+       }
+      ],
+      [
+       {
+        "es": "Cola con salida por la izquierda",
+        "en": "Queue taking from the left"
+       },
+       {
+        "es": "collections (deque)",
+        "en": "collections (deque)"
+       },
+       {
+        "es": "Añadir y sacar rápido por la izquierda",
+        "en": "Fast adds and removals on the left"
+       }
+      ],
+      [
+       {
+        "es": "Mantener una lista ordenada",
+        "en": "Keep a list sorted"
+       },
+       {
+        "es": "bisect",
+        "en": "bisect"
+       },
+       {
+        "es": "insort coloca cada elemento en su sitio",
+        "en": "insort puts each element in its place"
+       }
+      ],
+      [
+       {
+        "es": "Consultar siempre el menor",
+        "en": "Always read the smallest"
+       },
+       {
+        "es": "heapq",
+        "en": "heapq"
+       },
+       {
+        "es": "El menor siempre queda en la posición cero",
+        "en": "The smallest always sits at position zero"
+       }
+      ],
+      [
+       {
+        "es": "Mostrar estructuras o párrafos",
+        "en": "Display structures or paragraphs"
+       },
+       {
+        "es": "reprlib, pprint, textwrap",
+        "en": "reprlib, pprint, textwrap"
+       },
+       {
+        "es": "Abreviar, sangrar y ajustar al ancho",
+        "en": "Abbreviate, indent and fit to a width"
+       }
+      ],
+      [
+       {
+        "es": "Dejar constancia de lo que ocurre",
+        "en": "Record what happens"
+       },
+       {
+        "es": "logging",
+        "en": "logging"
+       },
+       {
+        "es": "Cinco niveles de prioridad y salida configurable",
+        "en": "Five priority levels and configurable output"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de siete filas que asocia cada necesidad (dinero exacto, datos compactos, cola, lista ordenada, menor elemento, formato de texto y registro) con el módulo estándar que la resuelve y lo que aporta.",
+   "alt_en": "Seven-row table linking each need (exact money, compact data, queue, sorted list, smallest element, text formatting and logging) with the standard module that solves it and what it provides."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f09",
+    "f06",
+    "f08"
+   ],
+   "titulo_es": "Errores típicos al elegir y usar estos módulos",
+   "titulo_en": "Typical mistakes when choosing and using these modules",
+   "items": [
+    {
+     "es": "Calcular dinero con float y redondear al final. Como en el recibo, el impuesto de 70 céntimos queda en 0.73 en lugar de 0.74, y el desajuste crece con cada línea. Con importes que deben coincidir con el cálculo manual, usa Decimal y escribe cada importe como texto.",
+     "en": "Computing money with float and rounding at the end. As in the receipt, the tax on 70 cents ends up at 0.73 instead of 0.74, and the gap grows with every line. For amounts that must match the manual calculation, use Decimal and write each amount as text."
+    },
+    {
+     "es": "Decidir con == sobre números float. El programa de abajo muestra que sumar diez veces 0.1 no es igual a 1.0, mientras que con Decimal sí lo es, y que el resto de 1.00 entre 0.10 sale como 0.09999999999999995 con float.",
+     "en": "Deciding with == on float numbers. The program below shows that adding 0.1 ten times is not equal to 1.0, whereas with Decimal it is, and that the remainder of 1.00 by 0.10 comes out as 0.09999999999999995 with float.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Esperar que logging muestre todo. Por defecto los mensajes informativos y de depuración se suprimen, y los que sí salen van al error estándar. En el programa de abajo solo la última línea llega a la salida estándar; el aviso con WARNING:root: se escribe aparte, en el error estándar, y el mensaje informativo no aparece en ningún sitio.",
+     "en": "Expecting logging to show everything. Out of the box, INFO and DEBUG messages are dropped, and those that do come out go to standard error. In the program below only the last line reaches standard output; the WARNING:root: notice is written separately, to standard error, and the informational message appears nowhere.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Creer que un montículo es una lista ordenada. heapq garantiza que el menor está en la posición cero, nada más. Tras heapify y heappush, data[0] vale -5, pero comparar la lista con sorted(data) da False. Para tener la lista entera ordenada, usa bisect.insort.",
+     "en": "Believing a heap is a sorted list. heapq guarantees that the smallest is at position zero, nothing more. After heapify and heappush, data[0] is -5, but comparing the list with sorted(data) gives False. To keep the whole list sorted, use bisect.insort.",
+     "codigo_ref": "c4"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010802005"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f09",
+    "f08",
+    "f02",
+    "f06"
+   ],
+   "titulo_es": "Qué te llevas",
+   "titulo_en": "What you take away",
+   "puntos_es": [
+    "Decimal evita los desajustes de la coma flotante binaria: en el recibo, 0.74 por llamada y 2.22 en total, frente a 0.73 y 2.19 con float.",
+    "Escribe los importes como texto, redondea con round y recuerda que el producto de dos valores de dos decimales conserva cuatro cifras, como 0.7350.",
+    "getcontext().prec fija la precisión de los cálculos posteriores; con 36, 1 entre 7 muestra treinta y seis cifras significativas.",
+    "array guarda datos homogéneos de forma compacta, deque sirve de cola, bisect.insort mantiene una lista ordenada y heapq deja el menor en la posición cero.",
+    "reprlib, pprint y textwrap dan formato; locale depende de la configuración regional del sistema.",
+    "logging suprime INFO y DEBUG por defecto y escribe en el error estándar."
+   ],
+   "puntos_en": [
+    "Decimal avoids the mismatches of binary floating point: in the receipt, 0.74 per call and 2.22 in total, against 0.73 and 2.19 with float.",
+    "Write amounts as text, round with round and remember that the product of two two-decimal values keeps four places, like 0.7350.",
+    "getcontext().prec fixes the precision of later calculations; with 36, 1 divided by 7 shows thirty-six significant digits.",
+    "array stores homogeneous data compactly, deque works as a queue, bisect.insort keeps a list sorted and heapq leaves the smallest at position zero.",
+    "reprlib, pprint and textwrap format output; locale depends on the regional configuration of the system.",
+    "logging suppresses INFO and DEBUG by default and writes to standard error."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: Decimal Floating-Point Arithmetic",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib2.html#decimal-floating-point-arithmetic"
+    },
+    {
+     "titulo": "The Python Tutorial: Output Formatting",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib2.html#output-formatting"
+    },
+    {
+     "titulo": "The Python Tutorial: Logging",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib2.html#logging"
+    },
+    {
+     "titulo": "The Python Tutorial: Tools for Working with Lists",
+     "url": "https://docs.python.org/3.12/tutorial/stdlib2.html#tools-for-working-with-lists"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "from decimal import Decimal\n\ncargos = [Decimal('0.70'), Decimal('0.70'), Decimal('0.70')]\niva = Decimal('1.05')\n\ntotal_decimal = sum(round(c * iva, 2) for c in cargos)\nprint('Decimal por llamada:', round(Decimal('0.70') * iva, 2))\nprint('Decimal total:', total_decimal)\n\ntotal_float = 0\nfor _ in range(3):\n    total_float += round(.70 * 1.05, 2)\nprint('float por llamada:', round(.70 * 1.05, 2))\nprint('float total:', round(total_float, 2))\n",
+   "salida_esperada": "Decimal por llamada: 0.74\nDecimal total: 2.22\nfloat por llamada: 0.73\nfloat total: 2.19"
+  },
+  {
+   "id": "c2",
+   "codigo": "from decimal import Decimal, getcontext\n\nprint(Decimal('1.00') % Decimal('.10'))\nprint(1.00 % 0.10)\nprint(sum([Decimal('0.1')] * 10) == Decimal('1.0'))\nprint(0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0)\nprint(Decimal('0.70') * Decimal('1.05'))\ngetcontext().prec = 36\nprint(Decimal(1) / Decimal(7))",
+   "salida_esperada": "0.00\n0.09999999999999995\nTrue\nFalse\n0.7350\n0.142857142857142857142857142857142857"
+  },
+  {
+   "id": "c3",
+   "codigo": "import logging\n\nlogging.info('mensaje informativo')\nlogging.warning('config %s no encontrada', 'server.conf')\nprint('fin del programa')",
+   "salida_esperada": "fin del programa"
+  },
+  {
+   "id": "c4",
+   "codigo": "from heapq import heapify, heappush\n\ndata = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\nheapify(data)\nheappush(data, -5)\nprint(data[0])\nprint(data == sorted(data))",
+   "salida_esperada": "-5\nFalse"
+  }
+ ]
+}

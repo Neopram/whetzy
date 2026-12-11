@@ -53,10 +53,129 @@ export function isQuotaError(err: unknown): err is ApiError & { detail: QuotaErr
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
+// Requests are bounded so a provider/network/database stall cannot leave a
+// screen loading forever. A timeout is deliberately NOT retried: for POSTs,
+// the server may have committed the operation even when the response was lost.
+const DEFAULT_API_TIMEOUT_MS = 30_000;
+const TUTOR_API_TIMEOUT_MS = 45_000;
+const EXPORT_API_TIMEOUT_MS = 60_000;
+
+function timeoutForPath(path: string): number {
+  if (path.startsWith('/tutor/')) return TUTOR_API_TIMEOUT_MS;
+  if (path === '/export/data') return EXPORT_API_TIMEOUT_MS;
+  return DEFAULT_API_TIMEOUT_MS;
+}
+
+function createAbortError(reason?: unknown): Error {
+  if (reason instanceof Error) return reason;
+  return new DOMException('The operation was aborted by the caller.', 'AbortError');
+}
+
+async function withRequestTimeout<T>(
+  operation: (signal: AbortSignal) => Promise<T>,
+  timeoutMs: number,
+  externalSignal?: AbortSignal | null,
+): Promise<T> {
+  if (externalSignal?.aborted) throw createAbortError(externalSignal.reason);
+
+  const controller = new AbortController();
+  let timedOut = false;
+  let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+  let rejectTimeout: ((reason: unknown) => void) | undefined;
+  let rejectCallerAbort: ((reason: unknown) => void) | undefined;
+
+  const timeoutPromise = new Promise<never>((_resolve, reject) => {
+    rejectTimeout = reject;
+  });
+  const callerAbortPromise = new Promise<never>((_resolve, reject) => {
+    rejectCallerAbort = reject;
+  });
+  const abortFromCaller = () => {
+    controller.abort(externalSignal?.reason);
+    rejectCallerAbort?.(createAbortError(externalSignal?.reason));
+  };
+
+  externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+  timeoutHandle = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+    rejectTimeout?.(new Error('request_deadline_exceeded'));
+  }, timeoutMs);
+
+  try {
+    // Race the deadline as well as aborting fetch. This bounds callers even if
+    // a mocked/custom transport or a body reader fails to observe AbortSignal.
+    const operationPromise = Promise.resolve().then(() => {
+      if (controller.signal.aborted) {
+        throw createAbortError(externalSignal?.reason);
+      }
+      return operation(controller.signal);
+    });
+    return await Promise.race([operationPromise, timeoutPromise, callerAbortPromise]);
+  } catch (error) {
+    if (timedOut) {
+      throw new ApiError(
+        'Request timed out. Refresh to confirm the latest state before retrying.',
+        408,
+        { code: 'request_timeout', outcome: 'unknown', timeout_ms: timeoutMs },
+      );
+    }
+    throw error;
+  } finally {
+    if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
+    externalSignal?.removeEventListener('abort', abortFromCaller);
+  }
+}
+
+/** Detects a client timeout where the server-side outcome may be unknown. */
+export function isRequestTimeout(err: unknown): err is ApiError {
+  return (
+    err instanceof ApiError &&
+    err.status === 408 &&
+    typeof err.detail === 'object' &&
+    err.detail !== null &&
+    (err.detail as { code?: unknown }).code === 'request_timeout'
+  );
+}
+
 /** Origen de la API para cualquier `fetch` fuera de este modulo. Una ruta
  *  relativa ('/api/v1/...') en produccion va a Cloudflare, no al backend
  *  (incidente de login 2026-09-24); `test/api.baseUrl.test.ts` lo vigila. */
 export const API_BASE_URL = BASE_URL;
+
+/** A bounded JSON request for product surfaces that need a non-standard route.
+ *  The deadline covers both response headers and JSON body parsing. For a
+ *  mutation timeout, callers must reconcile state before attempting another
+ *  submission because the server may already have committed it.
+ */
+export interface TimedJsonResponse<T> {
+  response: Response;
+  data: T | null;
+}
+
+export async function fetchJsonWithTimeout<T = unknown>(
+  input: RequestInfo | URL,
+  init: RequestInit = {},
+  timeoutMs = DEFAULT_API_TIMEOUT_MS,
+): Promise<TimedJsonResponse<T>> {
+  const { signal: externalSignal, ...requestInit } = init;
+  return withRequestTimeout(async (signal) => {
+    const response = await fetch(input, { ...requestInit, signal });
+    let data: T | null = null;
+    if (response.status !== 204) {
+      try {
+        data = await response.json() as T;
+      } catch (error) {
+        // An abort is control flow, not an empty body. In particular, preserve
+        // the request deadline so withRequestTimeout can report outcome=unknown.
+        if (signal.aborted) throw error;
+        // Empty or non-JSON bodies are valid for some side-effect endpoints.
+        data = null;
+      }
+    }
+    return { response, data };
+  }, timeoutMs, externalSignal);
+}
 
 // Migration cleanup: remove legacy localStorage tokens from pre-cookie auth.
 // The backend now sets HttpOnly cookies; these keys are no longer written.
@@ -179,10 +298,14 @@ async function bridgeIfCookiesBlocked(body: unknown): Promise<void> {
   if (!t) return;
   forgetTokens();
   try {
-    const probe = await fetch(`${BASE_URL}/auth/me`, {
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-    });
+    const probe = await withRequestTimeout(
+      (signal) => fetch(`${BASE_URL}/auth/me`, {
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        signal,
+      }),
+      DEFAULT_API_TIMEOUT_MS,
+    );
     if (probe.status === 401) storeBridge(t);
   } catch {
     /* sin red: no se sabe; la cookie sigue siendo la vía */
@@ -215,67 +338,99 @@ export function setOnSessionExpired(cb: (() => void) | null): void {
  *  segundo llega con uno gastado, da 401 y `forgetTokens()` tira la sesión que
  *  el primero acababa de renovar. Ahora todas esperan al mismo, y se suelta al
  *  terminar (bien o mal) para que el próximo 401 vuelva a intentarlo. */
-let refreshInFlight: Promise<boolean> | null = null;
+type RefreshResult = 'refreshed' | 'unauthorized' | 'unavailable';
+let refreshInFlight: Promise<RefreshResult> | null = null;
 
-function tryRefresh(): Promise<boolean> {
+function tryRefresh(): Promise<RefreshResult> {
   refreshInFlight ??= doRefresh().finally(() => {
     refreshInFlight = null;
   });
   return refreshInFlight;
 }
 
-async function doRefresh(): Promise<boolean> {
+async function doRefresh(): Promise<RefreshResult> {
   try {
     // Sin cookie de refresh (Safari, 43.1) el refresh va en el cuerpo; el
     // backend acepta las dos vías (`auth.py`, `POST /auth/refresh`).
-    const res = await fetch(`${BASE_URL}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
-    });
+    const { response: res, body } = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        ...(refreshToken ? { body: JSON.stringify({ refresh_token: refreshToken }) } : {}),
+        signal,
+      });
+      const body = await response.json().catch((error: unknown) => {
+        if (signal.aborted) throw error;
+        return null;
+      });
+      return { response, body };
+    }, DEFAULT_API_TIMEOUT_MS);
+    if (res.status === 408 || res.status === 429 || res.status >= 500) return 'unavailable';
     if (!res.ok) {
       forgetTokens();
-      return false;
+      return 'unauthorized';
     }
-    const fresh = tokensOf(await res.json().catch(() => null));
+
+    const fresh = tokensOf(body);
     if (fresh && refreshToken) storeBridge(fresh); // solo si el puente estaba activo
-    return true;
+    return 'refreshed';
   } catch {
-    return false;
+    return 'unavailable';
   }
 }
 
 async function request<T>(path: string, options: RequestInit = {}, retry = true): Promise<T> {
   let res: Response;
+  let responseBody: unknown;
   try {
-    res = await fetch(`${BASE_URL}${path}`, {
-      ...options,
-      headers: { ...getHeaders(), ...options.headers },
-      credentials: 'include',
-    });
-  } catch {
-    // `fetch` rechaza sin respuesta cuando no hay red (sin wifi, DNS caído…),
-    // no cuando el servidor responde con un error — eso es la rama de abajo.
-    // Dejar escapar ese TypeError en bruto significaba que todo `err
-    // instanceof ApiError` del resto de la app (incluido el de App.tsx que
-    // decide si perder la red debe cerrar la sesión) daba `false`, así que
-    // `esTransitorio` — que existe justo para distinguir "no hay red" de "la
-    // sesión ya no vale" — nunca se llegaba a mirar: un wifi que se cae un
-    // segundo se trataba como un 401 de verdad y tiraba la sesión (0.13).
+    const result = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}${path}`, {
+        ...options,
+        headers: { ...getHeaders(), ...options.headers },
+        credentials: 'include',
+        signal,
+      });
+      const body = response.status === 204
+        ? undefined
+        : response.ok
+          ? await response.json()
+          : await response.json().catch((error: unknown) => {
+            if (signal.aborted) throw error;
+            return {};
+          });
+      return { response, body };
+    }, timeoutForPath(path), options.signal);
+    res = result.response;
+    responseBody = result.body;
+  } catch (error) {
+    // Preserve a bounded-request timeout as a distinct 408. Its server-side
+    // outcome may be unknown, so mutations must be reconciled, never retried.
+    if (
+      error instanceof ApiError ||
+      error instanceof SyntaxError ||
+      options.signal?.aborted ||
+      (error instanceof Error && error.name === 'AbortError')
+    ) throw error;
+    // `fetch` rejects without a response when the network is unavailable.
+    // Keep that distinct from an HTTP 401 so transient loss does not sign out.
     throw new ApiError('Network error', null);
   }
 
   if (res.status === 401 && retry && path !== '/auth/refresh') {
-    if (await tryRefresh()) {
+    const refreshResult = await tryRefresh();
+    if (refreshResult === 'refreshed') {
       return request<T>(path, options, false);
+    }
+    if (refreshResult === 'unavailable') {
+      throw new ApiError('Network error', null);
     }
     onSessionExpired?.();
     throw new ApiError('Unauthorized', 401);
   }
 
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
+    const body = (responseBody ?? {}) as { detail?: unknown };
     const detail: unknown = body.detail;
     // `detail` es casi siempre un string (FastAPI HTTPException), pero
     // content_quota.py (39.4) lo manda como objeto {code, kind, limit,
@@ -302,7 +457,7 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
   // 204 sin cuerpo (desbloquear, App Store 1.2): `res.json()` rechazaba y una
   // acción que había salido bien en el servidor se pintaba como fallo.
   if (res.status === 204) return undefined as T;
-  return res.json();
+  return responseBody as T;
 }
 
 export interface UserRead {
@@ -399,18 +554,32 @@ export const auth = {
     const form = new URLSearchParams();
     form.set('username', email);
     form.set('password', password);
-    const res = await fetch(`${BASE_URL}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: form.toString(),
-      credentials: 'include',
-    });
+    const { response: res, body: responseBody } = await withRequestTimeout(async (signal) => {
+      const response = await fetch(`${BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: form.toString(),
+        credentials: 'include',
+        signal,
+      });
+      const body = response.ok
+        ? await response.json()
+        : await response.json().catch((error: unknown) => {
+          if (signal.aborted) throw error;
+          return {};
+        });
+      return { response, body };
+    }, DEFAULT_API_TIMEOUT_MS);
     if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new ApiError(typeof body.detail === 'string' ? body.detail : 'Incorrect email or password', res.status, body.detail);
+      const body = responseBody as { detail?: unknown };
+      throw new ApiError(
+        typeof body.detail === 'string' ? body.detail : 'Incorrect email or password',
+        res.status,
+        body.detail,
+      );
     }
     // Con 2FA la contraseña sola no abre sesión: llega el reto del segundo paso.
-    const body = (await res.json()) as { access_token: string; refresh_token: string } | MfaChallenge;
+    const body = responseBody as { access_token: string; refresh_token: string } | MfaChallenge;
     await bridgeIfCookiesBlocked(body);
     return body;
   },
@@ -603,7 +772,8 @@ export interface QuizAnswerResponse {
 }
 
 export interface QuizEndResponse {
-  total_questions: number;
+  /** Catalog bank size; null when the user is not entitled to see catalog figures (ADR-98). */
+  total_questions: number | null;
   correct: number;
   accuracy: number;
   max_combo: number;
@@ -629,9 +799,16 @@ export const quiz = {
   /** Hoy por dominios (2026-10-26): `moduleId` o `domainId` acotan el quiz a un
    *  módulo o a un dominio del examen. Como mucho uno de los tres alcances
    *  (skill, módulo, dominio): el backend responde 422 con dos a la vez. */
-  async start(mode: string, trackId?: string, skillId?: string, scope: { moduleId?: string; domainId?: string } = {}) {
+  async start(
+    mode: string,
+    trackId?: string,
+    skillId?: string,
+    scope: { moduleId?: string; domainId?: string } = {},
+    requestOptions: Pick<RequestInit, 'signal'> = {},
+  ) {
     return request<QuizStartResponse>('/quiz/start', {
       method: 'POST',
+      signal: requestOptions.signal,
       body: JSON.stringify({
         mode,
         track_id: trackId ?? null,
@@ -824,6 +1001,7 @@ export const progress = {
 export interface GlossaryTerm {
   id: string;
   track_id: string;
+  skill_id: string | null;
   term_es: string;
   term_en: string;
   definition_es: string;
@@ -979,12 +1157,18 @@ export interface UserBadgeWithDetail {
 /** Ola 2: «¿Por qué?», «¿Cómo?» y «A fondo» (este, solo Pro Max). */
 export type TutorMode = 'why' | 'how' | 'deep';
 
+export interface TutorSource {
+  source: string;
+  kind: 'question' | 'glossary';
+}
+
 export interface ExplainResponse {
   explanation: string;
   provider: string;
   grounded: boolean;
   times_missed: number;
   mode?: TutorMode;
+  sources?: TutorSource[];
 }
 
 export const tutor = {
@@ -1291,7 +1475,8 @@ export interface TrackRead {
   order: number;
   icon: string;
   color: string;
-  total_questions: number;
+  /** Null for Free users: the API deliberately hides the practice-bank size. */
+  total_questions: number | null;
   /** Certification tracks only; null on a learning track. The client uses this
    *  to decide whether to offer a mock exam, instead of keeping its own list. */
   is_certification: boolean;
@@ -1317,6 +1502,9 @@ export interface MockExamStartResponse {
    *  lives in the client is only timed until someone reloads. */
   expires_at: string;
   questions: QuestionPublic[];
+  saved_answers?: Record<string, number>;
+  current_index?: number;
+  progress_version?: number;
 }
 
 export interface MockExamDomainResult {
@@ -1392,6 +1580,9 @@ export interface TrackExamStartResponse {
   started_at: string;
   expires_at: string;
   questions: QuestionPublic[];
+  saved_answers?: Record<string, number>;
+  current_index?: number;
+  progress_version?: number;
 }
 
 export interface TrackExamSkillResult {
@@ -1432,7 +1623,41 @@ export interface TrackExamSubmitResponse {
   mastery_updated: Record<string, number>;
 }
 
+export interface ExamProgressResponse {
+  answers: Record<string, number>;
+  current_index: number;
+  progress_version: number;
+}
+
 export const exams = {
+  async resumeMock(trackId: string, kind: 'certification' | 'certifying' = 'certification') {
+    const query = new URLSearchParams({ track_id: trackId, kind });
+    return request<MockExamStartResponse>(`/exams/mock/active?${query.toString()}`);
+  },
+
+  async resumeTrack(options: { trackId?: string; moduleId?: string; kind: 'track_final' | 'test_out' }) {
+    const query = new URLSearchParams({ kind: options.kind });
+    if (options.trackId) query.set('track_id', options.trackId);
+    if (options.moduleId) query.set('module_id', options.moduleId);
+    return request<TrackExamStartResponse>(`/exams/track/active?${query.toString()}`);
+  },
+
+  async saveProgress(
+    attemptId: string,
+    answers: Record<string, number>,
+    currentIndex: number,
+    expectedVersion: number,
+  ) {
+    return request<ExamProgressResponse>(`/exams/attempts/${attemptId}/progress`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        answers,
+        current_index: currentIndex,
+        expected_version: expectedVersion,
+      }),
+    });
+  },
+
   async startMock(trackId: string) {
     return request<MockExamStartResponse>('/exams/mock/start', {
       method: 'POST',
@@ -1735,14 +1960,24 @@ export const projects = {
     return request<ProjectSubmissionRead>(`/projects/${slug}/progress`);
   },
 
-  /** 43.6: en SQL el servidor ejecuta `code` y no mira `passed`; en Python/JS
-   *  `passed` es el resultado del navegador. Solo vale el paso actual (409). */
+  /** Legacy compatibility: the server ignores client `passed` as evidence.
+   *  SQL is verified server-side; Python/JS remain exploratory until a trusted
+   *  verifier is available. The submitted code is still persisted. */
   async submitStep(slug: string, stepNumber: number, code: string, passed: boolean) {
     return request<StepSubmitResult>(`/projects/${slug}/submit-step`, {
       method: 'POST',
       body: JSON.stringify({ step_number: stepNumber, code, passed }),
     });
   },
+};
+
+export const pushPreferences = {
+  get: () => request<{ push_streak_enabled: boolean }>('/push/preferences'),
+  update: (streakEnabled: boolean) =>
+    request<{ push_streak_enabled: boolean }>('/push/preferences', {
+      method: 'PATCH',
+      body: JSON.stringify({ streak_enabled: streakEnabled }),
+    }),
 };
 
 // ── Privacy (21.3) ──────────────────────────────────────────────────────────
@@ -1954,6 +2189,8 @@ export interface AdminLogItem {
   id: number;
   created_at: string;
   action: string;
+  result: string;
+  request_id: string | null;
   reason: string | null;
   data: Record<string, unknown> | null;
   actor_username: string | null;
@@ -2059,6 +2296,13 @@ export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
+export interface AdminBillingProviderEvent {
+  id: string; provider: 'stripe' | 'revenuecat'; event_id: string; event_type: string;
+  user_id: string; entity_id: string | null; occurred_at: string; processed_at: string; status: string;
+}
+export interface AdminBillingProviderEvents {
+  events: AdminBillingProviderEvent[]; total: number; limit: number; offset: number;
+}
 
 const seg = (s: AdminSegment) => `segment=${s}`;
 /** Cálculos sobre un borrador del Content Studio: son POST pero no guardan nada. */
@@ -2095,6 +2339,12 @@ export const adminData = {
   authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
+  providerEvents: () => request<AdminBillingProviderEvents>('/admin/billing/provider-events?event_status=manual_review'),
+  reviewProviderEvent: (id: string, reason: string) =>
+    request<{ id: string; event_id: string; status: string }>(
+      `/admin/billing/provider-events/${id}/review`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
   /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
   cancelDeletion: (userId: string, reason: string) =>
     request<{ id: string; status: string; reactivated: boolean }>(

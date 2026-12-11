@@ -111,3 +111,52 @@ La tabla completa de diferencias `ENVIRONMENT=production` frente a `development`
 2. **Bucles dentro del API:** un despliegue o reinicio los interrumpe; no hay cola persistente salvo la tabla `jobs`, que ningún código del repo alimenta (ver Automatizaciones).
 3. **Despliegue = migración:** `alembic upgrade head` corre en el arranque (o pre-deploy si el dueño lo configuró); una migración lenta retrasa el servicio (ver riesgos en [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md)).
 4. **Dos «verdades» de despliegue:** Railway despliega desde `master` (documentado en `docs/RUNBOOK.md:34`, no visible en el repo) y Cloudflare publica `master` a producción; cada rama genera un preview.
+
+---
+
+## Addendum 2026-11-29 — arquitectura cognitiva objetivo
+
+Whetzy Cognitive Engine (WCE) se define como evolución futura en docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Este documento sigue describiendo arquitectura observada en su corte original. WCE no está implementado ni activo; BKT/FSRS/Elo/IRT existentes permanecen como baseline y cualquier transición requiere modo sombra, evaluación y aprobación.
+
+
+
+## Product-wide architecture scope — 2026-11-29
+
+The fifteen-domain capability catalog is maintained in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. It is a logical capability map, not an instruction to create fifteen services. Keep the existing modular architecture as baseline; introduce a new bounded context, datastore, queue or provider only after a documented need, ADR, security/privacy review, migration/rollback plan and operating-cost analysis.
+
+
+## Snapshot de arquitectura observada — 2026-11-30 (PR #489)
+
+Este addendum supersede cualquier dato operativo o de esquema de la fotografía del 2026-11-02 cuando exista diferencia. El diagrama general de módulos se mantiene, pero la punta de código fuente y los controles descritos han evolucionado.
+
+| Área | Estado en el árbol de trabajo | Límite que no debe confundirse |
+|---|---|---|
+| Frontend | React/TypeScript/Vite; ES/EN; clientes API con deadlines; runtimes locales Python/Pyodide, SQL/sql.js y JavaScript Worker dedicado | El Worker JS tiene CSP de respuesta y retorno por MessagePort. No es una VM ni un aislamiento fuerte demostrado; no publicar secretos al ejercicio |
+| Proyectos | SQL verificado por un servicio aislado en servidor; Python/JavaScript se ejecutan localmente | `passed=true` del navegador no concede progreso para Python/JS; esos pasos permanecen sin verificación de servidor |
+| Motor académico | BKT, FSRS, Elo, Placement CAT/EAP, snapshots y replay versionados; calibración BKT dry-run-first | Replay prueba consistencia con snapshots persistidos, no exhaustividad del pool vivo ni resistencia a un administrador que reescriba la BD |
+| Backend y jobs | FastAPI/SQLAlchemy/PostgreSQL; worker con claim UUID, lease, heartbeat y fencing; timeouts y estado `outcome_unknown` | El worker no vuelve a encolar automáticamente side-effects inciertos; varios handlers siguen deshabilitados. `run_payouts` prepara filas, no transfiere fondos |
+| Pagos | Paddle es el rail web elegido; conflictos entre rails se almacenan en ledger mínimo y pasan a revisión Owner | Stripe heredado está desactivado por defecto; RevenueCat no se activa hasta compras en apps. No se verificaron claves/estado productivo ni operaciones externas |
+| Auditoría y privacidad | `admin_action_log` para acciones exitosas; `admin_action_failures` para excepciones y HTTP 5xx de rutas admin, sesión independiente, retención 90 días | No cubre todos los 4xx ni cada error externo. TTL del evento exitoso y decisiones legales siguen pendientes |
+| Migraciones | 94 archivos Alembic fuente; cadena actual termina en `20261130_admin_failure_audit` | El test estático espera esa punta, pero no se ha ejecutado. PostgreSQL deployed `alembic_version` permanece desconocido |
+
+### Evidencia exacta de CI de este corte
+
+PR #489 está OPEN / DRAFT / unmerged. En el SHA `9e5c522cf0b5a5a329e2998653ba30528944ec00`, run [46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879) terminó los cuatro jobs en 1–2 segundos con `runner_id=0`, runner vacío y `steps=[]`. No hubo checkout, build ni tests. No se clasifica como PASS ni como fallo funcional del código.
+
+### Estado de entorno y autorización
+
+El repositorio remoto informa `master.protected=false`. La conexión no pudo leer branch protection y el endpoint de rulesets devuelve una restricción de plan/repositorio privado. No se ha modificado plan, visibilidad, protección, `master`, producción o base desplegada. Este documento describe código de rama, no garantiza que sus cambios estén desplegados.
+
+
+## Estado de arquitectura — reconciliación de corte 2026-11-30
+
+**Corte de código:** `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2` (PR #489, rama feature, no integrado). Este addendum supersede la fila de pagos, la punta de migraciones y la descripción de workers de la fotografía de noviembre 2.
+
+- El árbol de la rama contiene 94 archivos Alembic y su punta fuente es `20261130_admin_failure_audit`, después de `20261130_provider_event_log` y `20261130_job_claim_token`. El test AST/ScriptDirectory apunta a esa punta. No se han ejecutado Alembic heads ni migraciones PostgreSQL; no se conoce aquí el `alembic_version` desplegado.
+- Pago web: Paddle. Stripe está en modo legacy y deshabilitado por defecto por `STRIPE_LEGACY_BILLING_ENABLED=false`. RevenueCat sigue inactivo hasta activar compras de tiendas. No se han inspeccionado secretos/variables productivas ni ejecutado transacciones externas.
+- El runtime JavaScript activo es `/js-worker.js`, no el Blob Worker de las fotografías anteriores. Tiene CSP propia, retorno por MessagePort y límites a conexiones/importaciones/workers hijos. Python y SQL continúan cargándose localmente; CSP no los convierte en una VM.
+- Proyectos: SQL tiene verificación en servidor. Python/JavaScript son ejercicios locales y el backend no concede progreso por `passed=true` del navegador.
+- El worker persistente usa claim UUID, heartbeat, lease y fencing; efectos externos inciertos se marcan para reconciliación manual, no se reencolan automáticamente. `run_payouts` prepara filas, no ejecuta transferencias. El marketplace/payout permanece desactivado.
+- Auditoría: `admin_action_log` registra acciones exitosas; `admin_action_failures` persiste excepciones/HTTP 5xx administrativas en una transacción independiente y tiene purga a 90 días. No cubre cada 4xx ni todos los errores de proveedores.
+
+**Validación:** run [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) corresponde al SHA `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`; backend, frontend, E2E y Android acabaron sin runner (`runner_id=0`, `steps=[]`). No hubo checkout, compilación ni tests. La implementación descrita en esta rama no equivale a despliegue o aceptación.

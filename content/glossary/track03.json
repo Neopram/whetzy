@@ -7,7 +7,8 @@
       "term_en": "GIL (Global Interpreter Lock)",
       "definition_es": "Cerrojo de CPython que permite ejecutar bytecode de Python en un solo hilo a la vez. Protege el conteo de referencias, pero impide el paralelismo real de CPU con hilos; PEP 703 propone hacerlo opcional.",
       "definition_en": "A CPython lock that allows only one thread to execute Python bytecode at a time. It protects reference counting but prevents true CPU parallelism with threads; PEP 703 proposes making it optional.",
-      "source": "CPython docs 3.13 — Glossary (“global interpreter lock”); PEP 703"
+      "source": "CPython docs 3.13 — Glossary (“global interpreter lock”); PEP 703",
+      "skill_id": "sk030101"
     },
     {
       "id": "gl03_02",
@@ -15,7 +16,8 @@
       "term_en": "async / await",
       "definition_es": "Sintaxis de concurrencia cooperativa: una función `async def` es una corrutina y `await` cede el control al event loop en un punto de suspensión. Es concurrencia de un solo hilo, no paralelismo.",
       "definition_en": "Cooperative-concurrency syntax: an `async def` function is a coroutine and `await` yields control to the event loop at a suspension point. It is single-threaded concurrency, not parallelism.",
-      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — asyncio"
+      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — asyncio",
+      "skill_id": "sk030201"
     },
     {
       "id": "gl03_03",
@@ -23,7 +25,8 @@
       "term_en": "Event loop",
       "definition_es": "Núcleo de asyncio que planifica y ejecuta tareas y callbacks en un solo hilo. Una llamada bloqueante (p. ej. `time.sleep`) congela todo el loop; hay que usar equivalentes `await`-ables.",
       "definition_en": "The core of asyncio that schedules and runs tasks and callbacks on a single thread. A blocking call (e.g. `time.sleep`) freezes the whole loop; use awaitable equivalents instead.",
-      "source": "CPython docs 3.13 — asyncio § Event Loop"
+      "source": "CPython docs 3.13 — asyncio § Event Loop",
+      "skill_id": "sk030202"
     },
     {
       "id": "gl03_04",
@@ -31,7 +34,8 @@
       "term_en": "Metaclass",
       "definition_es": "La clase de una clase: controla cómo se crea una clase. `type` es la metaclase por defecto; para muchos casos `__init_subclass__` es una alternativa más simple que una metaclase custom.",
       "definition_en": "The class of a class: it controls how a class is created. `type` is the default metaclass; for many cases `__init_subclass__` is a simpler alternative to a custom metaclass.",
-      "source": "CPython docs 3.13 — Data model § Metaclasses; PEP 487"
+      "source": "CPython docs 3.13 — Data model § Metaclasses; PEP 487",
+      "skill_id": "sk030301"
     },
     {
       "id": "gl03_05",
@@ -39,7 +43,8 @@
       "term_en": "Descriptor",
       "definition_es": "Objeto que define `__get__`/`__set__`/`__delete__` y gobierna el acceso a un atributo de otra clase. Sustenta `property`, `classmethod`, `staticmethod` y los campos de los ORMs.",
       "definition_en": "An object defining `__get__`/`__set__`/`__delete__` that governs access to an attribute of another class. It underpins `property`, `classmethod`, `staticmethod` and ORM fields.",
-      "source": "CPython docs 3.13 — Descriptor HowTo Guide; Data model § Implementing Descriptors"
+      "source": "CPython docs 3.13 — Descriptor HowTo Guide; Data model § Implementing Descriptors",
+      "skill_id": "sk030304"
     },
     {
       "id": "gl03_06",
@@ -47,7 +52,8 @@
       "term_en": "Type hint",
       "definition_es": "Anotación de tipo (`x: int`) que no se verifica en tiempo de ejecución sino con herramientas estáticas como mypy. Desde PEP 695 hay sintaxis nativa para genéricos y alias de tipo.",
       "definition_en": "A type annotation (`x: int`) that is not checked at run time but by static tools such as mypy. Since PEP 695 there is native syntax for generics and type aliases.",
-      "source": "PEP 484 — Type Hints; PEP 695 — Type Parameter Syntax"
+      "source": "PEP 484 — Type Hints; PEP 695 — Type Parameter Syntax",
+      "skill_id": "sk030401"
     },
     {
       "id": "gl03_07",
@@ -55,7 +61,8 @@
       "term_en": "Protocol (structural subtyping)",
       "definition_es": "Interfaz basada en la forma: una clase satisface un `Protocol` si tiene los métodos requeridos, sin heredar de él. Es el «duck typing» comprobado estáticamente.",
       "definition_en": "A shape-based interface: a class satisfies a `Protocol` if it has the required methods, without inheriting from it. It is “duck typing” checked statically.",
-      "source": "PEP 544 — Protocols: Structural subtyping"
+      "source": "PEP 544 — Protocols: Structural subtyping",
+      "skill_id": "sk030403"
     },
     {
       "id": "gl03_08",
@@ -63,7 +70,8 @@
       "term_en": "multiprocessing vs threading",
       "definition_es": "`threading` comparte memoria pero está limitado por el GIL para trabajo de CPU; `multiprocessing` usa procesos separados con memoria propia (los datos se envían por `pickle`) y logra paralelismo real de CPU.",
       "definition_en": "`threading` shares memory but is GIL-bound for CPU work; `multiprocessing` uses separate processes with their own memory (data is sent via `pickle`) and achieves true CPU parallelism.",
-      "source": "CPython docs 3.13 — multiprocessing; threading"
+      "source": "CPython docs 3.13 — multiprocessing; threading",
+      "skill_id": "sk030502"
     },
     {
       "id": "gl03_09",
@@ -71,7 +79,8 @@
       "term_en": "Garbage collection (GC)",
       "definition_es": "CPython libera memoria principalmente por conteo de referencias; un recolector generacional cíclico adicional detecta y libera ciclos de referencias que el conteo por sí solo no puede.",
       "definition_en": "CPython frees memory chiefly by reference counting; an additional generational cyclic collector detects and frees reference cycles that counting alone cannot.",
-      "source": "CPython docs 3.13 — gc; Data model § object lifecycle"
+      "source": "CPython docs 3.13 — gc; Data model § object lifecycle",
+      "skill_id": "sk030102"
     },
     {
       "id": "gl03_10",
@@ -79,7 +88,8 @@
       "term_en": "Big-O complexity",
       "definition_es": "Notación del crecimiento asintótico del coste de un algoritmo. En CPython, indexar una lista es O(1) pero `list.insert(0, x)` es O(n); concatenar strings en bucle es O(n²) — usar `deque`, `join` o `collections`.",
       "definition_en": "Notation for the asymptotic growth of an algorithm's cost. In CPython, indexing a list is O(1) but `list.insert(0, x)` is O(n); string concatenation in a loop is O(n²) — use `deque`, `join` or `collections`.",
-      "source": "CPython docs 3.13 — TimeComplexity wiki; collections"
+      "source": "CPython docs 3.13 — TimeComplexity wiki; collections",
+      "skill_id": "sk030602"
     },
     {
       "id": "gl03_11",
@@ -87,7 +97,8 @@
       "term_en": "Bytecode",
       "definition_es": "Instrucciones intermedias que el compilador de CPython genera desde el código fuente y que ejecuta la máquina virtual; se cachean en archivos `.pyc`. `dis.dis()` las muestra. El término se deja en inglés, sin traducir.",
       "definition_en": "The intermediate instructions CPython's compiler produces from source and its virtual machine executes; they are cached in `.pyc` files. `dis.dis()` shows them for any function.",
-      "source": "CPython docs 3.13 — dis; Glossary (“bytecode”)"
+      "source": "CPython docs 3.13 — dis; Glossary (“bytecode”)",
+      "skill_id": "sk030104"
     },
     {
       "id": "gl03_12",
@@ -103,7 +114,8 @@
       "term_en": "Interning",
       "definition_es": "CPython reutiliza un único objeto para ciertos valores inmutables (enteros pequeños, cadenas con forma de identificador) como optimización. Por eso `a is b` puede dar `True` con valores pequeños y `False` con grandes: `is` compara identidad, no igualdad. Detalle de implementación, nunca algo en lo que apoyarse.",
       "definition_en": "CPython reuses a single object for certain immutable values (small ints, identifier-like strings) as an optimisation. That is why `a is b` can be `True` for small values and `False` for large ones: `is` compares identity, not equality. An implementation detail, never something to rely on.",
-      "source": "CPython docs 3.13 — sys.intern; Glossary (“immutable”)"
+      "source": "CPython docs 3.13 — sys.intern; Glossary (“immutable”)",
+      "skill_id": "sk030103"
     },
     {
       "id": "gl03_14",
@@ -127,7 +139,8 @@
       "term_en": "Coroutine",
       "definition_es": "Función `async def` que se suspende en cada `await` y devuelve el control al event loop. Se diferencia de un generador en que no produce valores para un `for`, sino que espera E/S; y llamarla no ejecuta nada: hay que hacerle `await` o envolverla en una Task.",
       "definition_en": "An `async def` function that suspends at each `await` and hands control back to the event loop. Unlike a generator it does not produce values for a `for` loop but waits on I/O; and calling it runs nothing — you must `await` it or wrap it in a Task.",
-      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — Coroutines and Tasks"
+      "source": "PEP 492 — Coroutines with async and await syntax; CPython docs 3.13 — Coroutines and Tasks",
+      "skill_id": "sk030203"
     },
     {
       "id": "gl03_17",
@@ -143,7 +156,8 @@
       "term_en": "`asyncio.gather`",
       "definition_es": "Ejecuta varios awaitables a la vez y devuelve la lista de resultados en el ORDEN DE LOS ARGUMENTOS, no de finalización; el tiempo total es el del más lento, no la suma. `TaskGroup` (3.11+) hace lo mismo pero cancela a los hermanos cuando uno falla.",
       "definition_en": "Runs several awaitables at once and returns their results in ARGUMENT ORDER, not completion order; total time is the slowest one, not the sum. `TaskGroup` (3.11+) does the same while cancelling siblings when one of them fails.",
-      "source": "CPython docs 3.13 — asyncio: Running Tasks Concurrently; asyncio.TaskGroup"
+      "source": "CPython docs 3.13 — asyncio: Running Tasks Concurrently; asyncio.TaskGroup",
+      "skill_id": "sk030204"
     },
     {
       "id": "gl03_19",
@@ -175,7 +189,8 @@
       "term_en": "`__new__` vs `__init__`",
       "definition_es": "`__new__` crea y devuelve la instancia (recibe `cls`); `__init__` inicializa una que ya existe (recibe `self`) y debe devolver `None`. Solo hace falta tocar `__new__` con inmutables como `int`/`str`/`tuple` o para singletons; si `__new__` devuelve algo que no es instancia de la clase, `__init__` ni se llama.",
       "definition_en": "`__new__` creates and returns the instance (it takes `cls`); `__init__` initialises one that already exists (it takes `self`) and must return `None`. You only need `__new__` for immutables like `int`/`str`/`tuple` or for singletons; if `__new__` returns something that is not an instance of the class, `__init__` is never called.",
-      "source": "CPython docs 3.13 — Data model: Basic customization (object.__new__)"
+      "source": "CPython docs 3.13 — Data model: Basic customization (object.__new__)",
+      "skill_id": "sk030303"
     },
     {
       "id": "gl03_23",
@@ -183,7 +198,8 @@
       "term_en": "`__init_subclass__`",
       "definition_es": "Hook (PEP 487) que la clase padre ejecuta cada vez que alguien la hereda: registro de subclases, validación de atributos. Cubre casi todo lo que antes pedía una metaclase, y sin los conflictos de metaclase que aparecen en herencia múltiple.",
       "definition_en": "A hook (PEP 487) the parent class runs every time someone subclasses it: subclass registries, attribute validation. It covers most of what used to need a metaclass, without the metaclass conflicts multiple inheritance brings.",
-      "source": "PEP 487 — Simpler customisation of class creation; CPython docs 3.13 — Data model"
+      "source": "PEP 487 — Simpler customisation of class creation; CPython docs 3.13 — Data model",
+      "skill_id": "sk030302"
     },
     {
       "id": "gl03_24",
@@ -207,7 +223,8 @@
       "term_en": "`TypeVar` and generics",
       "definition_es": "Un `TypeVar` es un hueco de tipo que se rellena en cada uso: `def first(xs: list[T]) -> T` conserva el tipo del elemento en lugar de perderlo en `Any`. PEP 695 permite escribirlo como `def first[T](...)` sin declarar el TypeVar aparte.",
       "definition_en": "A `TypeVar` is a type slot filled in at each use: `def first(xs: list[T]) -> T` preserves the element type instead of losing it to `Any`. PEP 695 lets you write it as `def first[T](...)` with no separate TypeVar declaration.",
-      "source": "PEP 484 — Type Hints: Generics; PEP 695 — Type Parameter Syntax"
+      "source": "PEP 484 — Type Hints: Generics; PEP 695 — Type Parameter Syntax",
+      "skill_id": "sk030402"
     },
     {
       "id": "gl03_27",
@@ -231,7 +248,8 @@
       "term_en": "mypy (static type checking)",
       "definition_es": "Comprobador que lee las anotaciones y avisa ANTES de ejecutar; `--strict` exige anotarlo todo y prohíbe el `Any` implícito. Python nunca valida los hints en runtime: `x: int = \"a\"` se ejecuta sin error. `reveal_type()` pregunta qué tipo ha inferido y `cast()` lo fuerza sin comprobar nada.",
       "definition_en": "A checker that reads the annotations and reports BEFORE anything runs; `--strict` demands full annotation and bans implicit `Any`. Python itself never validates hints at run time: `x: int = \"a\"` executes fine. `reveal_type()` asks what it inferred; `cast()` overrides it without checking anything.",
-      "source": "PEP 484 — Type Hints: Non-goals; CPython typing docs 3.13 — typing.cast"
+      "source": "PEP 484 — Type Hints: Non-goals; CPython typing docs 3.13 — typing.cast",
+      "skill_id": "sk030404"
     },
     {
       "id": "gl03_30",
@@ -239,7 +257,8 @@
       "term_en": "Process vs thread",
       "definition_es": "Los hilos de un proceso comparten memoria (compartir sale barato, pero obliga a sincronizar) y en CPython comparten un mismo GIL. Cada proceso tiene su memoria y su propio intérprete: no hay carreras de datos, pero todo lo que cruce debe serializarse con `pickle` y arrancarlo cuesta tiempo real.",
       "definition_en": "Threads within one process share memory (sharing is cheap but forces synchronisation) and in CPython share a single GIL. Each process has its own memory and its own interpreter: no data races, but anything crossing between them must be `pickle`d, and starting one costs real time.",
-      "source": "CPython docs 3.13 — threading; multiprocessing"
+      "source": "CPython docs 3.13 — threading; multiprocessing",
+      "skill_id": "sk030501"
     },
     {
       "id": "gl03_31",
@@ -255,7 +274,8 @@
       "term_en": "Race condition",
       "definition_es": "El resultado depende del orden en que se intercalan los hilos. `x += 1` no es atómico (lee, suma, escribe) y puede perder incrementos aun con el GIL puesto: el GIL serializa bytecode, no operaciones lógicas. Se corrige con un `Lock` o pasando el trabajo por `queue.Queue`.",
       "definition_en": "The outcome depends on how the threads happen to interleave. `x += 1` is not atomic (load, add, store) and can lose increments even with the GIL in place: the GIL serialises bytecode, not logical operations. Fix it with a `Lock`, or hand work through `queue.Queue`.",
-      "source": "CPython docs 3.13 — threading; queue.Queue"
+      "source": "CPython docs 3.13 — threading; queue.Queue",
+      "skill_id": "sk030504"
     },
     {
       "id": "gl03_33",
@@ -271,7 +291,8 @@
       "term_en": "`concurrent.futures` and `Future`",
       "definition_es": "API única sobre hilos y procesos: se cambia `ThreadPoolExecutor` por `ProcessPoolExecutor` y no hay que tocar nada más. `submit()` devuelve un `Future` cuyo `result()` bloquea hasta tener el valor (o relanza la excepción del worker); `map()` conserva el orden de entrada.",
       "definition_en": "One API over both threads and processes: swap `ThreadPoolExecutor` for `ProcessPoolExecutor` and nothing else changes. `submit()` hands back a `Future` whose `result()` blocks until the value arrives (or re-raises the worker's exception); `map()` preserves input order.",
-      "source": "CPython docs 3.13 — concurrent.futures"
+      "source": "CPython docs 3.13 — concurrent.futures",
+      "skill_id": "sk030503"
     },
     {
       "id": "gl03_35",
@@ -295,7 +316,8 @@
       "term_en": "Profiling (`cProfile`)",
       "definition_es": "Medir cómo se reparte de verdad el tiempo por función antes de optimizar nada. En `cProfile`, `tottime` es el tiempo dentro de la función sin contar lo que llama y `cumtime` sí lo incluye: ordenar por `tottime` señala al culpable concreto.",
       "definition_en": "Measuring where a program's time actually goes, function by function, before optimising anything. In `cProfile`, `tottime` is time inside the function excluding its callees and `cumtime` includes them: sorting by `tottime` points at the real culprit.",
-      "source": "CPython docs 3.13 — The Python Profilers (cProfile)"
+      "source": "CPython docs 3.13 — The Python Profilers (cProfile)",
+      "skill_id": "sk030601"
     },
     {
       "id": "gl03_38",
@@ -311,7 +333,8 @@
       "term_en": "Cython vs Numba",
       "definition_es": "Dos salidas de la velocidad de Python puro. Cython compila a C un superconjunto de Python con tipos declarados, en un paso de build; Numba compila con LLVM en la primera llamada, con el decorador `@njit` y sin build. Cython cubre más lenguaje; Numba brilla en bucles numéricos y NumPy.",
       "definition_en": "Two routes out of pure-Python speed. Cython compiles a typed superset of Python down to C as a build step; Numba JIT-compiles with LLVM on the first call, via an `@njit` decorator and no build at all. Cython covers more of the language; Numba shines on numeric loops and NumPy.",
-      "source": "Cython docs — Language Basics; Numba docs — Compiling Python code with @jit"
+      "source": "Cython docs — Language Basics; Numba docs — Compiling Python code with @jit",
+      "skill_id": "sk030604"
     },
     {
       "id": "gl03_40",
@@ -335,7 +358,8 @@
       "term_en": "weak reference",
       "definition_es": "Referencia a un objeto que no impide que el recolector de basura lo libere. Al llamarla devuelve el objeto mientras viva y `None` cuando ya fue destruido.",
       "definition_en": "A reference to an object that does not stop the garbage collector from freeing it. Calling it returns the object while it lives and `None` once it has been destroyed.",
-      "source": "Python Docs — https://docs.python.org/3/library/weakref.html"
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "skill_id": "sk030105"
     },
     {
       "id": "gl03_43",
@@ -343,7 +367,8 @@
       "term_en": "__slots__",
       "definition_es": "Variable de clase que declara de forma explícita los atributos de las instancias y reserva espacio para ellos. Con ella Python no crea `__dict__` ni `__weakref__` en cada instancia, salvo que se incluyan en la lista.",
       "definition_en": "A class variable that explicitly declares the attributes of instances and reserves room for them. With it, Python creates neither `__dict__` nor `__weakref__` on each instance unless they are included in the list.",
-      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html"
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "skill_id": "sk030106"
     },
     {
       "id": "gl03_44",
@@ -351,7 +376,8 @@
       "term_en": "context variable",
       "definition_es": "Valor declarado con `ContextVar` que se lee y se asigna en el contexto actual, de modo que cada tarea o contexto copiado ve el suyo.",
       "definition_en": "A value declared with `ContextVar` that is read and set in the current context, so each task or copied context sees its own.",
-      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html"
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "skill_id": "sk030205"
     },
     {
       "id": "gl03_45",
@@ -359,7 +385,8 @@
       "term_en": "NewType",
       "definition_es": "Ayuda de `typing` que declara ante el verificador estático un tipo distinto basado en otro, por ejemplo UserId sobre int. En ejecución es un llamable que devuelve su argumento sin cambios.",
       "definition_en": "A `typing` helper that declares to the static checker a distinct type based on another one, for example UserId over int. At runtime it is a callable that returns its argument unchanged.",
-      "source": "Python Docs — https://docs.python.org/3/library/typing.html"
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "skill_id": "sk030405"
     },
     {
       "id": "gl03_46",
@@ -367,7 +394,8 @@
       "term_en": "Structural pattern matching",
       "definition_es": "Mecanismo de la sentencia match/case que compara un valor con patrones que describen su forma y, al encajar, liga partes del valor a nombres. Solo se ejecuta el primer bloque cuyo patrón (y guarda) tenga éxito.",
       "definition_en": "A mechanism of the match/case statement that compares a value against patterns describing its shape and, on a match, binds parts of the value to names. Only the first block whose pattern (and guard) succeeds is executed.",
-      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html"
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "skill_id": "sk030701"
     },
     {
       "id": "gl03_47",
@@ -375,7 +403,8 @@
       "term_en": "exception group",
       "definition_es": "Excepción que envuelve varias excepciones independientes para lanzarlas juntas. Se trata con except*, que reparte sus hijos por tipo y vuelve a lanzar los que nadie atendió.",
       "definition_en": "An exception that wraps several unrelated exceptions so they can be raised together. It is handled with except*, which sorts its children by type and re-raises those nobody handled.",
-      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html"
+      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
+      "skill_id": "sk030702"
     },
     {
       "id": "gl03_48",
@@ -383,7 +412,8 @@
       "term_en": "Decimal",
       "definition_es": "Tipo numérico del módulo decimal que guarda los números en base diez, de modo que valores como 0.1 son exactos; el redondeo y la precisión los controla el contexto activo.",
       "definition_en": "Numeric type from the decimal module that stores numbers in base ten, so values such as 0.1 are exact; rounding and precision are controlled by the active context.",
-      "source": "Python Docs — https://docs.python.org/3/library/decimal.html"
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "skill_id": "sk030703"
     },
     {
       "id": "gl03_49",
@@ -391,7 +421,18 @@
       "term_en": "single dispatch",
       "definition_es": "Técnica por la que una función genérica elige qué implementación ejecutar según el tipo de su primer argumento; en functools se activa con singledispatch y se amplía con register.",
       "definition_en": "A technique where a generic function picks which implementation to run based on the type of its first argument; in functools it is enabled with singledispatch and extended with register.",
-      "source": "Python Docs — https://docs.python.org/3/library/functools.html"
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "skill_id": "sk030704"
+    },
+    {
+      "id": "gl03_50",
+      "track_id": "track03",
+      "skill_id": "sk030603",
+      "term_es": "Estructura de datos eficiente",
+      "term_en": "Efficient data structure",
+      "definition_es": "Estructura elegida para las operaciones dominantes de un programa según sus costes de tiempo y memoria. La selección depende del patrón de acceso y actualización; no existe una estructura óptima para todas las cargas.",
+      "definition_en": "Data structure selected for a program's dominant operations according to time and memory costs. The choice depends on access and update patterns; no single structure is optimal for every workload.",
+      "source": "Python documentation — https://docs.python.org/3/library/collections.html"
     }
   ]
 }

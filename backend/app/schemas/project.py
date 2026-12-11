@@ -60,7 +60,9 @@ class SubmissionRead(BaseModel):
 class StepSubmitRequest(BaseModel):
     step_number: int
     code: str = Field(default="", max_length=MAX_CODE_CHARS)
-    # Solo cuenta en Python/JS (navegador). En SQL lo decide el servidor (43.6).
+    # Legacy compatibility field only. The server never trusts it as evidence;
+    # SQL is verified server-side and Python/JS remain exploratory until a
+    # trusted verifier is available.
     passed: bool = False
 
 

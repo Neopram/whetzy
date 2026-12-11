@@ -189,6 +189,40 @@ describe('useTimedExam', () => {
     expect(result.current.expired).toBe(false);
   });
 
+  it('restores a sitting and serializes answer/position saves with optimistic versions', async () => {
+    const resume = vi.fn().mockResolvedValue({
+      ...sittingAt(600),
+      saved_answers: { q2: 1 },
+      current_index: 1,
+      progress_version: 4,
+    });
+    const saveProgress = vi.fn().mockImplementation(
+      async (_attemptId: string, _answers: Record<string, number>, _index: number, version: number) => ({
+        progress_version: version + 1,
+      }),
+    );
+    const { result } = renderHook(() => useTimedExam({
+      start: vi.fn(),
+      resume,
+      saveProgress,
+      submit: vi.fn(),
+      errorMessage: ERROR,
+    }));
+
+    await waitFor(() => expect(result.current.phase).toBe('running'));
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(result.current.index).toBe(1);
+    expect(result.current.answers).toEqual({ q2: 1 });
+
+    act(() => result.current.choose('q1', 3));
+    await waitFor(() => expect(saveProgress).toHaveBeenCalledTimes(1));
+    expect(saveProgress).toHaveBeenNthCalledWith(1, 'att-1', { q2: 1, q1: 3 }, 1, 4);
+
+    act(() => result.current.goTo(0));
+    await waitFor(() => expect(saveProgress).toHaveBeenCalledTimes(2));
+    expect(saveProgress).toHaveBeenNthCalledWith(2, 'att-1', { q2: 1, q1: 3 }, 0, 5);
+  });
+
   it('navigates without running off either end', async () => {
     const start = vi.fn().mockResolvedValue(sittingAt(600));
     const { result } = renderHook(() =>

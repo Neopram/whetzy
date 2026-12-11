@@ -85,6 +85,7 @@ export function DuelScreen() {
   const [rival, setRival] = useState<DuelRivalAnswer | null>(null);
   // 42.4: tras contestar, si acertó, cuál era la buena y por qué.
   const [feedback, setFeedback] = useState<DuelAnswerResponse | null>(null);
+  const [answerError, setAnswerError] = useState(false);
   // Se reinicia con cada pregunta: antes se fijaba al montar la pantalla y el
   // tiempo de respuesta que llega al motor crecía pregunta a pregunta.
   const questionStart = useRef(Date.now());
@@ -131,6 +132,7 @@ export function DuelScreen() {
     setSelected(null);
     setRival(null);
     setFeedback(null);
+    setAnswerError(false);
     setPlayingDuelId(res.duel_id);
     questionStart.current = Date.now();
     setView('playing');
@@ -165,9 +167,13 @@ export function DuelScreen() {
 
   // ── Answer ────────────────────────────────────────────────────────────────
   const handleAnswer = async (choice: number) => {
-    if (!activeDuel || !playingDuelId || submitting || selected !== null) return;
-    setSelected(choice);
+    if (!activeDuel || !playingDuelId || submitting || feedback !== null) return;
+    // Once selected, only that same option can be retried. The API is
+    // idempotent for a stored identical answer, including a lost response.
+    if (selected !== null && selected !== choice) return;
+    if (selected === null) setSelected(choice);
     setSubmitting(true);
+    setAnswerError(false);
     const rt = Date.now() - questionStart.current;
     const q = activeDuel.questions[qIndex];
     try {
@@ -179,19 +185,22 @@ export function DuelScreen() {
       setRival(res.rival ?? null);
       setFeedback(res);
     } catch {
-      /* continue anyway */
+      // Keep the choice on screen. The learner can retry the same option;
+      // advancing is blocked until the server confirms the stored answer.
+      setAnswerError(true);
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleNext = () => {
-    if (!activeDuel) return;
+    if (!activeDuel || feedback === null) return;
     if (qIndex + 1 < activeDuel.questions.length) {
       setQIndex((i) => i + 1);
       setSelected(null);
       setRival(null);
       setFeedback(null);
+      setAnswerError(false);
       questionStart.current = Date.now();
     } else {
       setDuelResult(null);
@@ -297,7 +306,8 @@ export function DuelScreen() {
                 feedback?.correct_index === i ? styles.optionCorrect : ''
               } ${feedback && selected === i && !feedback.correct ? styles.optionWrong : ''}`}
               onClick={() => handleAnswer(i)}
-              disabled={selected !== null || submitting}
+              disabled={submitting || feedback !== null || (selected !== null && selected !== i)}
+              aria-busy={submitting && selected === i}
             >
               <span className={styles.letter} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
               <span>{opt}</span>
@@ -305,6 +315,9 @@ export function DuelScreen() {
           ))}
         </div>
         </div>
+
+        {submitting && <p className={styles.muted} role="status">{t('duel.savingAnswer')}</p>}
+        {answerError && <p className={styles.muted} role="alert">{t('duel.answerNotSaved')}</p>}
 
         {/* Una sola región viva: el veredicto, la explicación y, si el rival ya
             jugó, cómo le fue en esta pregunta (42.4). */}
@@ -334,7 +347,7 @@ export function DuelScreen() {
           </div>
         )}
 
-        {selected !== null && (
+        {selected !== null && feedback !== null && (
           <Button type="button" onClick={handleNext}>
             {isLast ? t('duel.finish') : t('duel.next')}
           </Button>

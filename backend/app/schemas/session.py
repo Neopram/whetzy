@@ -98,6 +98,8 @@ class QuizAnswerRequest(BaseModel):
     # (no answer sent). When true, `selected_index` is ignored.
     declared_unknown: bool = False
     selected_index: int | None = None
+    # Client-reported elapsed time. The server currently validates only that
+    # it is non-negative; it does not independently measure or attest duration.
     response_time_ms: int = Field(ge=0)
     # For exec-type questions (fill_blank_exec, fix_bug): the actual stdout
     # produced by the client's Pyodide run.  Server validates against the stored

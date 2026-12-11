@@ -127,6 +127,20 @@ async def test_un_refresh_de_antes_del_cambio_se_acepta_una_vez_y_entra_en_la_ca
 
 
 @pytest.mark.asyncio
+async def test_un_refresh_legacy_sin_sid_se_rechaza_sin_emitir_otro(
+    client: AsyncClient, db_session: AsyncSession
+):
+    user = await _user(db_session)
+    viejo = create_refresh_token(user.id, jwt_version=user.jwt_version)
+    assert jwt.decode(viejo, options={"verify_signature": False}).get("sid") is None
+
+    r = await _refresh(client, viejo)
+    assert r.status_code == 401
+    assert r.json() == {"detail": "Invalid refresh token"}
+    assert "set-cookie" not in r.headers
+
+
+@pytest.mark.asyncio
 async def test_un_refresh_de_otra_sesion_con_jti_inventado_no_vale(client: AsyncClient, db_session: AsyncSession):
     user = await _user(db_session)
     t0 = await _login(client, user)
