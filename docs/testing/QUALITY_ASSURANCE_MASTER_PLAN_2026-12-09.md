@@ -243,3 +243,8 @@ La misma suite recibió tres regresiones adversarias adicionales: rechazar `true
 ## QA-03-002 — autorización por propietario de entregas de proyecto (2026-12-11)
 
 La inspección de `backend/app/api/v1/endpoints/project.py` confirmó que las consultas de progreso y envío filtran por `project_id` Y `current_user.id`. La suite existente `backend/tests/test_project_endpoints.py` cubría el flujo legítimo, pero no intentaba acceso con un segundo token válido. Se añadió una regresión con dos cuentas sintéticas: el segundo usuario recibe 404 al leer el progreso y al enviar un paso; después se comprueba que el propietario conserva acceso y que `current_step`, `step_code` y `completed` no cambiaron. No se crea una suite duplicada. QA-03-002 pasa a `EXISTING_NOT_RUN`; la prueba no se ha ejecutado y no demuestra autorización por objeto en todas las demás superficies de Whetzy.
+
+
+## QA-03-004 — atomicidad del webhook Paddle de certificación (2026-12-11)
+
+La ruta `backend/app/api/v1/endpoints/webhooks.py` inserta y hace flush de `PaddleEvent` antes de aplicar el efecto; el contrato del modelo exige que el ledger y el efecto se confirmen en una sola transacción. Se añadió a la suite existente `backend/tests/unit/test_paddle_billing.py` una regresión adversaria que sustituye temporalmente `grant_paddle` por un doble que modifica una cuenta sintética, inserta una compra sintética, hace flush y falla. El primer request debe devolver 500 y dejar cero filas del evento y de la compra, sin conservar la mutación de cuenta. Después se restaura el servicio real y se reenvía exactamente el mismo evento: debe procesarse una vez. QA-03-004 pasa a `EXISTING_NOT_RUN`, fixture `FX-BILLING`; no se ejecutó ningún test y no se llamó a Paddle.
