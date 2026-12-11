@@ -228,3 +228,10 @@ Se amplió `backend/tests/unit/test_quiz_engine_transition.py` en lugar de crear
 ## QA-14-002 — idempotencia de selección de ruta activa (2026-12-11)
 
 Se inspeccionó `frontend/src/stores/useAppStore.ts`: repetir `setActiveTrack(id)` enviaba otro `PATCH /auth/me` aunque la misma ruta ya fuera la activa. La acción ahora consulta el estado actual; si el target ya coincide, solo corrige `selectedTrackId` local cuando haga falta y no repite la mutación remota. Cambiar a otra ruta sigue produciendo un único PATCH. Se añadió `frontend/src/test/store-idempotency.test.ts` con tres escenarios sintéticos. QA-14-002 queda `EXISTING_NOT_RUN`; no se ejecutó Vitest ni se llamó a la API.
+
+
+## QA-24-001 / QA-24-002 — reconciliación de cobertura existente (2026-12-11)
+
+La inspección estática de `tests/test_final_evidence_bundle.py` confirmó que los dos contratos catalogados como `TO_AUTHOR` ya tienen cobertura sintética implementada: SHA completo compartido entre registros y rechazo de evidencia de otro SHA; y rechazo de cobertura incompleta, estados `SKIP`/`FLAKY`, workflows distintos de CI, CI fallido, revisiones fuera de alcance, decisiones Owner inválidas y bloqueadores abiertos. No se creó una suite duplicada. Ambos casos pasan a `EXISTING_NOT_RUN`, con target `tests/test_final_evidence_bundle.py`; el fixture `FX-RELEASE` pasa a `EXISTING_SYNTHETIC_CANDIDATE` porque la factory de test genera SHA, CI run, review y decisiones completamente sintéticos. Ningún test ni validador fue ejecutado. La familia QA-24 permanece BLOCKED y no constituye autorización de release.
+
+Conteo del catálogo tras esta reconciliación: 97 casos totales; 59 `EXISTING_NOT_RUN`, 27 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 26 totales; 12 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
