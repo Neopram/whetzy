@@ -430,7 +430,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 ## Catálogo de pruebas — 2026-12-09
 
 | `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-11 |
-| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 68 existentes y 18 pendientes de autoría; ejecutar solo en el gate final | 2026-12-11 |
+| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 69 existentes y 17 pendientes de autoría; ejecutar solo en el gate final | 2026-12-11 |
 | `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 27 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | 13 candidatos existentes y 10 pendientes de autoría; conservar determinismo y reset seguro | 2026-12-11 |
 | `docs/testing/test-case.schema.json` | contrato | esquema JSON para validar el catálogo de casos QA | versionar de forma compatible y mantenerlo alineado con el validador | 2026-12-09 |
 | `docs/testing/test-evidence.schema.json` | contrato | esquema JSON para evidencias NOT_RUN/PASS/FAIL vinculadas a SHA y run | nunca aceptar PASS sin comando, SHA y workflow_run_id verificables | 2026-12-09 |
@@ -452,6 +452,9 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/test/component-state-contracts.test.tsx` | test | contratos de accesibilidad para estados de carga/vacío/error/éxito, acción vacía, reintento ES/EN y etiqueta visible del estado | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` |
 | `backend/tests/unit/test_quiz_engine_transition.py` | test | replay versionado BKT/Elo/FSRS, tipos de snapshot, timestamps opcionales y captura timezone-aware obligatoria | escrito/ampliado; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
 | `frontend/src/test/store-idempotency.test.ts` | test | idempotencia de setActiveTrack: repetir target activo no duplica PATCH; cambio de target produce uno | escrito; `NOT_RUN`; ejecutar solo con `validation_mode=final` | 2026-12-11 |
+| `frontend/e2e/admin.spec.ts` | E2E | deep-link /admin para alumno: deniega antes de cualquier petición /api/v1/admin/*; `NOT_RUN` | 2026-12-11 |
+| `frontend/src/test/route-authorization.test.tsx` | test | seis regresiones: Owner, alumno, creador, revocación en vivo y permiso Instructor; `NOT_RUN` | 2026-12-11 |
+| `frontend/src/pages/AdminRoute.tsx` | guardia de ruta | /admin exige sesión hidratada e isOwner antes de montar CommandCenter; backend mantiene owner + 2FA | 2026-12-11 |
 
 | `backend/tests/test_project_endpoints.py` | test | flujo de proyectos y autorización por propietario de ProjectSubmission (lectura de progreso y envío de pasos) | escrito; `NOT_RUN`; ejecutar solo en aceptación final | 2026-12-11 |
 
