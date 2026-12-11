@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,6 +23,8 @@ from app.schemas.exam import (
     CertificationReadiness,
     CertificationUnlockRequest,
     DomainReadiness,
+    ExamProgressResponse,
+    ExamProgressUpdate,
     MockExamStartRequest,
     MockExamStartResponse,
     MockExamSubmitRequest,
@@ -95,6 +97,94 @@ async def _serialise_mock_start(db: AsyncSession, attempt: MockExamAttempt) -> M
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
         questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
+        saved_answers=attempt.saved_answers or {},
+        current_index=attempt.current_index or 0,
+        progress_version=attempt.progress_version or 0,
+    )
+
+
+@router.get("/mock/active", response_model=MockExamStartResponse)
+async def resume_active_mock_exam(
+    track_id: str,
+    kind: str = Query(default="certification"),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> MockExamStartResponse:
+    """Resume the newest owned in-progress mock/certifying sitting for this track."""
+    if kind not in {"certification", certification_service.KIND_CERTIFYING}:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid mock exam kind")
+    attempt = await db.scalar(
+        select(MockExamAttempt)
+        .where(
+            MockExamAttempt.user_id == current_user.id,
+            MockExamAttempt.track_id == track_id,
+            MockExamAttempt.kind == kind,
+            MockExamAttempt.status == "in_progress",
+        )
+        .order_by(MockExamAttempt.started_at.desc(), MockExamAttempt.id.desc())
+        .limit(1)
+    )
+    if attempt is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "no active mock exam")
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+    if frozen is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "active exam snapshot is unavailable")
+    return MockExamStartResponse(
+        attempt_id=attempt.id,
+        track_id=attempt.track_id,
+        duration_minutes=attempt.duration_minutes,
+        started_at=attempt.started_at,
+        expires_at=attempt.expires_at,
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
+        saved_answers=attempt.saved_answers or {},
+        current_index=attempt.current_index or 0,
+        progress_version=attempt.progress_version or 0,
+    )
+
+
+@router.put("/attempts/{attempt_id}/progress", response_model=ExamProgressResponse)
+async def save_exam_progress(
+    attempt_id: uuid.UUID,
+    payload: ExamProgressUpdate,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ExamProgressResponse:
+    """Atomically persist answers and current position with optimistic concurrency."""
+    attempt = await db.scalar(
+        select(MockExamAttempt)
+        .where(
+            MockExamAttempt.id == attempt_id,
+            MockExamAttempt.user_id == current_user.id,
+        )
+        .with_for_update()
+    )
+    if attempt is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "mock exam attempt not found")
+    if attempt.status != "in_progress" or mock_exam_service.is_expired(attempt):
+        raise HTTPException(status.HTTP_409_CONFLICT, "exam attempt is no longer active")
+    if payload.expected_version != (attempt.progress_version or 0):
+        raise HTTPException(status.HTTP_409_CONFLICT, "exam progress version conflict")
+    if payload.current_index >= len(attempt.question_ids):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "current question index is out of range")
+    if not set(payload.answers).issubset(set(attempt.question_ids)):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "answer references a question outside this exam")
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+    if frozen is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "exam snapshot is unavailable")
+    for question_id, selected_index in payload.answers.items():
+        public = frozen[question_id]["public"]
+        options = public.get("options_es") or public.get("options_en") or []
+        if options and selected_index >= len(options):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "selected option is out of range")
+
+    attempt.saved_answers = dict(payload.answers)
+    attempt.current_index = payload.current_index
+    attempt.progress_version = (attempt.progress_version or 0) + 1
+    await db.commit()
+    return ExamProgressResponse(
+        answers=attempt.saved_answers,
+        current_index=attempt.current_index,
+        progress_version=attempt.progress_version,
     )
 
 
@@ -185,6 +275,9 @@ async def _start_and_serialise(
         started_at=attempt.started_at,
         expires_at=attempt.expires_at,
         questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
+        saved_answers=attempt.saved_answers or {},
+        current_index=attempt.current_index or 0,
+        progress_version=attempt.progress_version or 0,
     )
 
 
@@ -325,6 +418,51 @@ async def start_track_exam(
     except track_exam_service.TrackExamError as err:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(err)) from err
     return await _start_and_serialise(db, attempt)
+
+
+@router.get("/track/active", response_model=TrackExamStartResponse)
+async def resume_active_track_exam(
+    track_id: str,
+    kind: str = Query(default=track_exam_service.KIND_TRACK_FINAL),
+    module_id: str | None = Query(default=None),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> TrackExamStartResponse:
+    """Resume the newest owned in-progress track-final or test-out sitting."""
+    if kind not in {track_exam_service.KIND_TRACK_FINAL, track_exam_service.KIND_TEST_OUT}:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid track exam kind")
+    if kind == track_exam_service.KIND_TEST_OUT and not module_id:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "module_id is required for test-out")
+    statement = select(MockExamAttempt).where(
+        MockExamAttempt.user_id == current_user.id,
+        MockExamAttempt.track_id == track_id,
+        MockExamAttempt.kind == kind,
+        MockExamAttempt.status == "in_progress",
+    )
+    if kind == track_exam_service.KIND_TEST_OUT:
+        statement = statement.where(MockExamAttempt.module_id == module_id)
+    attempt = await db.scalar(
+        statement.order_by(MockExamAttempt.started_at.desc(), MockExamAttempt.id.desc()).limit(1)
+    )
+    if attempt is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "no active track exam")
+    frozen = snapshot_by_id(attempt.question_snapshots, attempt.question_ids)
+    if frozen is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "active exam snapshot is unavailable")
+    return TrackExamStartResponse(
+        attempt_id=attempt.id,
+        track_id=attempt.track_id,
+        module_id=attempt.module_id,
+        kind=attempt.kind,
+        duration_minutes=attempt.duration_minutes,
+        pass_pct=attempt.pass_pct or track_exam_service.DEFAULT_PASS_PCT,
+        started_at=attempt.started_at,
+        expires_at=attempt.expires_at,
+        questions=[QuestionPublic.model_validate(frozen[qid]["public"]) for qid in attempt.question_ids],
+        saved_answers=attempt.saved_answers or {},
+        current_index=attempt.current_index or 0,
+        progress_version=attempt.progress_version or 0,
+    )
 
 
 @router.get("/module/{module_id}/test-out/blueprint", response_model=TestOutBlueprint)
