@@ -258,10 +258,10 @@
       "title": "Protected downgrade rejects destructive or unsupported transitions",
       "kind": "migration",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/test_migration_protection.py",
-      "fixture_id": "FX-MIGRATION",
-      "acceptance": "A prohibited downgrade stops before dropping protected data or schema.",
+      "fixture_id": "FX-MIGRATION-DOWNGRADE-GUARDS",
+      "acceptance": "For each protected migration represented in the downgrade-guard regression matrix, synthetic protected evidence raises RuntimeError before any Alembic DDL operation is invoked. Both evidence queries are covered where a migration checks more than one table/column. The existing provider-event and job-claim migration suites remain the coverage source for those two guards. This in-process contract does not claim that a real database downgrade/upgrade rehearsal has run.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
