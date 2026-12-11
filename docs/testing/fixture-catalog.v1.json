@@ -231,7 +231,7 @@
         "QA-02",
         "QA-11"
       ],
-      "strategy": "Synthetic learners with fixed delivered question snapshots, lesson-gate state, deterministic practice answers, adaptive-placement sequence and frozen mock/track-exam attempts; captures IDs at delivery, answer submission and report.",
+      "strategy": "Synthetic learners with fixed delivered question snapshots, lesson-gate state, deterministic practice answers, adaptive-placement sequence and frozen mock/track-exam attempts; captures IDs at delivery, answer submission, report and reconnect/resume. Include persisted in-progress attempt state with saved answer map/index once QA-16-005 recovery contract is implemented.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -240,7 +240,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Used by frontend/e2e/learning-complete-journey.spec.ts (lesson -> 10 answers -> progress dashboard/skill attempts), frontend/e2e/placement-exam-snapshots.spec.ts (20 unique placement question IDs and 65-question certification mock submission), and backend integration snapshot tests. No real learner data or live provider; persisted progress/snapshot tests remain NOT_RUN."
+      "note": "Used by frontend/e2e/learning-complete-journey.spec.ts (lesson -> 10 answers -> progress dashboard/skill attempts), frontend/e2e/placement-exam-snapshots.spec.ts (20 unique placement question IDs and 65-question certification mock submission), and backend integration snapshot tests. No real learner data or live provider; persisted progress/snapshot tests remain NOT_RUN. Timed-exam resume remains a known gap: current API does not expose an in-progress resume payload and selected answers are component-local; QA-16-005 remains TO_AUTHOR until the endpoint, client persistence and recovery semantics exist."
     },
     {
       "fixture_id": "FX-CONTENT",
