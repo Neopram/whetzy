@@ -271,3 +271,10 @@ La ruta catalogada `scripts/test_db_restore_roundtrip.sh` no existe en la rama; 
 
 
 El target de QA-21-002 queda reconciliado a `scripts/db_restore_test.sh`; tras esta inspección, los conteos acumulados son 64 casos con suite existente no ejecutada y 22 pendientes de autoría. Los gates de Owner y revisión independiente no cambian.
+
+
+## QA-04-004 — cancelación de worker y recuperación de deadlock PostgreSQL (2026-12-11)
+
+La inspección de `backend/app/services/job_worker.py` confirmó que `process_pending_jobs` ya maneja `CancelledError` con rollback del trabajo no confirmado y registra `job_execution_cancelled_outcome_unknown`; las pruebas existentes solo verificaban cancelación del handler por pérdida/timeout del lease, no la eliminación de una escritura parcial ni el estado terminal duradero. Se añadió una prueba con `db_session` real de SQLite en memoria que hace flush de un `AnalyticsEvent` sintético dentro del handler, lo cancela y exige cero eventos persistidos y un job `failed` con outcome desconocido, nunca `queued`.
+
+También se añadió un caso PostgreSQL separado con dos sesiones independientes, dos filas `Instructor` sintéticas y dos bloqueos `FOR UPDATE` adquiridos en orden inverso. Cada transacción inserta un `InstructorPayout` antes de esperar en una barrera; se espera que PostgreSQL aborte una con SQLSTATE `40P01`, mientras la otra confirma. El oráculo exige una sola fila durable y ninguna fila parcial del perdedor. La prueba está condicionada a `WHETZY_PG_TEST_URL`, usa solo registros identificados de test y limpia esos IDs. No se conectó PostgreSQL ni se ejecutó el test.
