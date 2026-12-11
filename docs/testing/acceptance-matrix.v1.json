@@ -319,16 +319,20 @@
       "name": "Frontend unit and component",
       "wave": "W3-W7",
       "risk": "HIGH",
-      "state": "298 test files; exact-SHA acceptance absent",
+      "state": "Admin deep-link now waits for /auth/me and requires isOwner; route, store-revocation and instructor guard regressions authored; all NOT_RUN",
       "existing_paths": [
-        "frontend/src/test/"
+        "frontend/src/test/",
+        "frontend/src/pages/AdminRoute.tsx",
+        "frontend/src/test/route-authorization.test.tsx",
+        "frontend/e2e/admin.spec.ts"
       ],
       "planned_cases": [
         "Authored: LoadingState announces the actual message in a polite atomic status region; EmptyState has a labelled heading/action and hides decorative emoji; ErrorState announces an alert and translated retry; StatusChip exposes a visible label and explicit state.",
         "Form and keyboard behavior",
         "Store and router transitions",
         "No secret/PII in client logs",
-        "Accessible component semantics"
+        "Accessible component semantics",
+        "QA-14-003: authenticated direct /admin gate, isOwner-only mount, live role revocation, creator-vs-Owner distinction and Instructor canCreateCourses gate; browser E2E asserts no admin API call for non-owner; NOT_RUN."
       ],
       "final_execution_gate": "FINAL"
     },
