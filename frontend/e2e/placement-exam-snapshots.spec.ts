@@ -25,6 +25,14 @@ async function answerPlacementUntilResult(page: import('@playwright/test').Page)
 
 test.describe('delivery snapshot journeys', () => {
   test('placement accepts only the 20 questions delivered in sequence', async ({ page }) => {
+    test.setTimeout(200_000);
+    const resultResponse = page.waitForResponse((response) => {
+      const pathname = new URL(response.url()).pathname;
+      return response.request().method() === 'GET'
+        && pathname.startsWith('/api/v1/placement/')
+        && pathname.endsWith('/result');
+    }, { timeout: 170_000 });
+
     await registerUser(page, {
       username: uniqueUsername('e2e_place_snapshot_'),
       displayName: 'E2E Placement Snapshot',
@@ -64,6 +72,7 @@ test.describe('delivery snapshot journeys', () => {
     await answerPlacementUntilResult(page);
     await expect(page.getByRole('heading', { name: /Tu nivel estimado/ })).toBeVisible();
 
+    const placementResult = await (await resultResponse).json() as JsonObject;
     await Promise.all(pending);
     expect(observed.start).toHaveLength(1);
     expect(observed.answers).toHaveLength(20);
@@ -94,10 +103,15 @@ test.describe('delivery snapshot journeys', () => {
 
     expect(deliveredIds).toHaveLength(20);
     expect(new Set(deliveredIds).size).toBe(20);
+    expect(placementResult.session_id).toBe(sessionId);
+    expect(placementResult.total_questions).toBe(20);
+    expect(placementResult.snapshot_status).toBe('frozen_v1');
+    expect(placementResult.evidence_eligible).toBe(true);
     await expect(page.getByRole('button', { name: 'IR A HOY' })).toBeVisible();
   });
 
   test('mock exam submits only ids from its frozen 65-question delivery', async ({ page }) => {
+    test.setTimeout(120_000);
     await registerUser(page, {
       username: uniqueUsername('e2e_mock_snapshot_'),
       displayName: 'E2E Mock Snapshot',
