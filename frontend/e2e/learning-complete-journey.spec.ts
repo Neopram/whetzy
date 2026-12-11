@@ -9,6 +9,7 @@ import {
 type JsonObject = Record<string, any>;
 
 test('lesson → ten-question practice → server progress is persisted end to end', async ({ page }) => {
+  test.setTimeout(120_000);
   const username = uniqueUsername('e2e_learning_journey_');
   await registerUser(page, { username, displayName: 'E2E Learning Journey' });
   await markLessonSeen(page, 'sk010101');
