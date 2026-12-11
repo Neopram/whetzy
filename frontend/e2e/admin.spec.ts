@@ -13,6 +13,17 @@ const BODIES: Record<string, unknown> = JSON.parse(
 ).bodies;
 
 async function serveAdminBodies(page: import('@playwright/test').Page) {
+  // Owner-screen E2Es test the rendered client journey with synthetic admin
+  // responses. Elevate only the /auth/me response in this browser context;
+  // the real backend remains untouched, and backend integration tests continue
+  // to prove that actual owner + 2FA credentials are required by every endpoint.
+  await page.route('**/api/v1/auth/me', async (route) => {
+    const response = await route.fetch();
+    if (!response.ok()) return route.fulfill({ response });
+    const body = await response.json() as Record<string, unknown>;
+    return route.fulfill({ response, json: { ...body, is_owner: true } });
+  });
+
   await page.route('**/api/v1/admin/**', (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname.slice(url.pathname.indexOf('/admin/'));
