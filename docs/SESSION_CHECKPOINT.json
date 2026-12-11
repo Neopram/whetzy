@@ -5,11 +5,11 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-09: inspected all 93 commits after checkpoint anchor 277f9a93c738888baca9549a371da380f56df7be through integration HEAD 6b1681de6ad811a5a263c32bf4f52c25fd6933f1. Exact-SHA CI run 47601403587 reviewed. No tests were executed. Added machine-readable acceptance matrix, validator, WAOS QA mission, deferred preflight mode and sandbox browser regressions. Follow-up static review aligned the WAOS mission aggregate budget with the sum of its bounded task budgets; no planner or tests were executed. Final continuity review aligned session_start fallback and canonical prompt to the authorized #516 integration branch; #489 remains preserved. Authored backend regression corrections for the known exact-SHA defects: offline evaluation now raises ValueError for invalid probability/outcome types as its existing tests require; catalogue resolver accepts the annotated same-cell question-count suffix and adds a preservation regression. No tests were run. Static review corrected the catalogue preservation regression to avoid a stray escape before literal backticks; no test execution. Restored seven known patched npm overrides and exact lock metadata from preserved source PR #489 without replacing the integrated lockfile; added a static dependency-pin guard and regression tests. No install or audit executed. Static compatibility correction: frontend engine metadata now requires Node.js >=22.0.0, matching CI and pinned tar 8.0.4; added a regression to prevent lowering this contract. No install or test run. Authored low-risk Ruff remediations and tightened content_loader lesson-order type contracts; added rejection regressions for booleans/non-integer types and malformed numeric strings. None of the affected tests were executed. Authored strict-mypy repairs for optional FSRS timestamps, replay boolean typing, snapshot payload typing, response correctness, Paddle datetime variable, Stripe webhook/deleted subscription types, public project completion filtering and duplicate duel variable. No mypy command/tests executed. Case-level QA expansion authored after the previous checkpoint: 96 unique case contracts across all 24 QA families; 26 synthetic-only fixture contracts; JSON Schemas for case registry and exact-SHA evidence; static validator and negative/positive regression suite; linked final-CI metadata guards; deterministic offline-evaluation property tests. All case execution statuses remain NOT_RUN. Static remote JSON/reference review found no dangling fixture references, no family undercoverage, no non-NOT_RUN claims, and no fixture allowing real PII, live secrets or live providers. No project validator, tests, build, linters, audit or workflow was executed.",
-  "next_action": "Continue static repository inspection and authoring of remaining TO_AUTHOR cases and source-level quality corrections. Keep validation_mode=deferred and all project tests/builds/audits/CI unexecuted. Reconcile this checkpoint after each bounded authoring batch; only transition to final mode when the test catalogue, executable suites, fixtures, code, ledger, ADR and documentation are complete.",
-  "anchor_sha": "eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3",
+  "substep": "2026-12-11: reconciled all 72 commits after anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c (19 changed paths); confirmed docs/AUTONOMOUS_STATE.md unchanged and no master/production mutation. Authored QA-14-001 component-state suite plus accessible LoadingState/EmptyState semantics, mapped catalogue/family/plan/inventory; commit f76bdb768e7dc183eac7eb38678d569179179270. Static repository review only. No tests, validators, builds, dependency audits, migrations or workflows executed.",
+  "next_action": "Continue the 31 remaining TO_AUTHOR test cases and 11 TO_AUTHOR fixture contracts in bounded batches. Inspect current source and existing suites before adding anything; update target paths and acceptance oracles precisely. Preserve all OWNER_DECISION_REQUIRED and INDEPENDENT_REVIEW_REQUIRED blockers, #492 P0 and Track30 NO_GO. Keep validation_mode=deferred; do not execute tests, validators, builds, audits, migrations or GitHub Actions until all code, contracts, fixtures, docs, ledger and ADR reconciliation are complete and the final gate is explicitly authorized.",
+  "anchor_sha": "f76bdb768e7dc183eac7eb38678d569179179270",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-11",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -75,7 +75,9 @@
     "Added JSON Schemas for the case catalogue and exact-SHA test evidence; PASS requires executed status, command and workflow run identifier.",
     "Added a standard-library static QA case catalogue validator and positive/negative contract regressions; added both to final CI wiring only.",
     "Added deterministic property-style offline evaluation tests for AUC permutation/complement invariance, reliability bins, ECE/Brier bounds, probability extremes, empty samples and input immutability.",
-    "Updated acceptance matrix, QA master plan, WAOS final mission and document inventory to the case-level registry; all authored cases remain NOT_RUN."
+    "Updated acceptance matrix, QA master plan, WAOS final mission and document inventory to the case-level registry; all authored cases remain NOT_RUN.",
+    "Reconciled the 72 commits after checkpoint anchor eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 through e7d41b28ba786eab905f18bb8576818abaace46c; inspected the affected files and confirmed the authoritative task ledger was not changed in this batch.",
+    "Authored QA-14-001 frontend component-state contract tests and corresponding accessibility corrections for LoadingState live announcements and decorative EmptyState emoji; catalogue state is EXISTING_NOT_RUN."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for all cases currently marked TO_AUTHOR; reconcile every target path with the actual code and existing ledger/ADR before adding redundant tests.",
@@ -157,7 +159,10 @@
     "docs/testing/test-evidence.schema.json",
     "scripts/check_test_case_catalog.py",
     "tests/test_test_case_catalog.py",
-    "backend/tests/unit/test_offline_eval_properties.py"
+    "backend/tests/unit/test_offline_eval_properties.py",
+    "frontend/src/components/common/LoadingState.tsx",
+    "frontend/src/components/common/EmptyState.tsx",
+    "frontend/src/test/component-state-contracts.test.tsx"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -211,13 +216,15 @@
     "AUTHORING ONLY: case/evidence schemas, static catalogue validator and regression tests added; workflow wiring targets final validation. No validator or regression test was run.",
     "AUTHORING ONLY: offline evaluation property regressions authored with deterministic synthetic data; NOT_RUN.",
     "REMOTE OBSERVATION: exact HEAD eea0943ebfec2b32bfefbeb763eeebe5a4ab5fd3 has no pull_request workflow run; PR #516 remains OPEN/DRAFT/unmerged.",
-    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, build, linter, dependency audit, migration or workflow was executed in this authoring batch."
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no test, build, linter, dependency audit, migration or workflow was executed in this authoring batch.",
+    "REMOTE_STATIC 2026-12-11: PR #516 remains OPEN/DRAFT/unmerged at f76bdb768e7dc183eac7eb38678d569179179270; exact-SHA pull_request workflow list is empty; no CI was started.",
+    "AUTHORING_ONLY: QA-14-001 source/test/documentation authored; test execution NOT_RUN by Owner instruction."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry currently contains 96 cases across 24 families; all remain NOT_RUN.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 97 cases across 24 families: QA-14-001 is EXISTING_NOT_RUN; the remaining cases retain their declared NOT_RUN/Owner/reviewer dispositions. validation_mode=deferred.",
   "validation_mode": "deferred"
 }
