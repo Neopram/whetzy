@@ -54,6 +54,9 @@ const CASOS: Caso[] = [
   ['duels.join', () => duels.join('d1'), 'GET', '/duels/d1/join'],
   ['duels.result', () => duels.result('d1'), 'GET', '/duels/d1/result'],
   ['content.tracks', () => content.tracks(), 'GET', '/content/tracks'],
+  ['exams.resumeMock', () => exams.resumeMock('track10'), 'GET', '/exams/mock/active?track_id=track10&kind=certification'],
+  ['exams.resumeTrack', () => exams.resumeTrack({ trackId: 'track10', kind: 'track_final' }), 'GET', '/exams/track/active?kind=track_final&track_id=track10'],
+  ['exams.saveProgress', () => exams.saveProgress('a1', { q1: 2 }, 3, 4), 'PUT', '/exams/attempts/a1/progress', { answers: { q1: 2 }, current_index: 3, expected_version: 4 }],
   ['exams.startMock', () => exams.startMock('track10'), 'POST', '/exams/mock/start', { track_id: 'track10' }],
   [
     'exams.submitMock',
