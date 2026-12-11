@@ -231,7 +231,7 @@
         "QA-02",
         "QA-11"
       ],
-      "strategy": "Deterministic BKT/FSRS/Elo snapshots, assistance and holdout-by-learner labels.",
+      "strategy": "Synthetic learners with fixed delivered question snapshots, lesson-gate state, deterministic practice answers, adaptive-placement sequence and frozen mock/track-exam attempts; captures IDs at delivery, answer submission and report.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -240,7 +240,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Synthetic BKT/FSRS/Elo learner snapshots and disposable versioned DKT checkpoint metadata; registry regressions use a valid prior checkpoint plus a deliberately unreadable candidate artifact. No real learner data or trained model weights."
+      "note": "Used by frontend/e2e/learning-complete-journey.spec.ts (lesson -> 10 answers -> progress dashboard/skill attempts), frontend/e2e/placement-exam-snapshots.spec.ts (20 unique placement question IDs and 65-question certification mock submission), and backend integration snapshot tests. No real learner data or live provider; persisted progress/snapshot tests remain NOT_RUN."
     },
     {
       "fixture_id": "FX-CONTENT",
@@ -435,7 +435,7 @@
         "QA-16",
         "QA-23"
       ],
-      "strategy": "Synthetic Owner/Admin actions, decoy credentials and redacted audit records.",
+      "strategy": "Synthetic Owner/learner actors (including Owner without 2FA), isolated billing provider-event review response, synthetic target account, granted-plan mutation and audit-log event.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "The browser E2E in frontend/e2e/admin.spec.ts intercepts /auth/me to return is_owner=true only for the synthetic UI journey; provider-event review is stubbed so no external Paddle operation is called. backend/tests/integration/test_admin_owner_journey.py ties grant_plan to the persisted entitlement and action-log entry, and proves learner/Owner-without-2FA rejection leaves no business/audit side effect. Existing admin_users/user_actions tests cover view/unlock audit and 2FA denial."
     },
     {
       "fixture_id": "FX-RELEASE",
