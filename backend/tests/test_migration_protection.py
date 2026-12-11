@@ -131,7 +131,7 @@ class _OperationSpy:
     def get_bind(self) -> _Bind:
         return self._bind
 
-    def __getattr__(self, name: str):
+    def __getattr__(self, name: str) -> Any:
         def record(*args: Any, **kwargs: Any) -> None:
             self.calls.append((name, args, kwargs))
 
