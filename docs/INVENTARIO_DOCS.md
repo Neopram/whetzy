@@ -429,9 +429,9 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 ## Catálogo de pruebas — 2026-12-09
 
-| `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-09 |
-| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | ampliar sin duplicar IDs; ejecutar solo en el gate final | 2026-12-09 |
-| `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 27 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | conservar determinismo, aislamiento, ámbito por familia y reset seguro | 2026-12-09 |
+| `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-11 |
+| `docs/testing/test-cases.v1.json` | operativo-vivo | 97 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 66 existentes y 20 pendientes de autoría; ejecutar solo en el gate final | 2026-12-11 |
+| `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 27 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | 13 candidatos existentes y 10 pendientes de autoría; conservar determinismo y reset seguro | 2026-12-11 |
 | `docs/testing/test-case.schema.json` | contrato | esquema JSON para validar el catálogo de casos QA | versionar de forma compatible y mantenerlo alineado con el validador | 2026-12-09 |
 | `docs/testing/test-evidence.schema.json` | contrato | esquema JSON para evidencias NOT_RUN/PASS/FAIL vinculadas a SHA y run | nunca aceptar PASS sin comando, SHA y workflow_run_id verificables | 2026-12-09 |
 | `scripts/check_test_case_catalog.py` | guardia | validador estático de IDs, familias, fixtures sintéticos, bloqueos y ejecución diferida | ejecutar en la fase final; durante construcción solo autoría | 2026-12-09 |
