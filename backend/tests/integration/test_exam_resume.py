@@ -6,7 +6,6 @@ run and are deliberately NOT executed during deferred construction.
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, datetime, timedelta
 
 import pytest
 import pytest_asyncio
@@ -14,7 +13,6 @@ from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.content import Domain, Module, Question, Skill, Track
-from app.models.exam import MockExamAttempt
 from app.models.user import User
 
 BASE = "/api/v1/exams"
