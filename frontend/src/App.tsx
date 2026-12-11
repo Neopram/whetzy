@@ -443,7 +443,9 @@ function App() {
 
   // «Atrás» y recarga dentro de la app: cada pantalla principal tiene su URL
   // (lib/screenHistory.ts). Va aquí, encima de los returns, como el resto.
-  useScreenHistory(authState === 'authed' && !showOnboarding);
+  // /admin is a standalone protected URL, not a SCREEN_PATHS entry; do not let
+  // the in-app screen history replace it with '/' during auth hydration.
+  useScreenHistory(authState === 'authed' && !showOnboarding && path !== '/admin');
 
   function finishOnboarding() {
     try {
