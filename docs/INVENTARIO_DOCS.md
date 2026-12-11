@@ -479,3 +479,9 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/src/hooks/useTimedExam.ts` | hook | recupera intento activo, restaura answers/index y serializa guardados con expected_version; pruebas `NOT_RUN` | 2026-12-11 |
 | `frontend/src/test/hooks.useTimedExam.test.tsx` | test | recuperación del estado y orden/versionado de guardados; `NOT_RUN` | 2026-12-11 |
 | `frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java` | Android instrumentation | ActivityScenario CREATED→RESUMED y recreation de MainActivity; no afirma recuperación de estado JS ni WebView; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/load/api_latency.js` | k6 load | 10 VUs; read-only API mix; route latency/errors and p50/p95/p99; guarded local/isolated target; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/load/db_pool_saturation.js` | k6 stress | 40-VU read-only DB pressure + recovery probe; no job/payment/tutor side effects; guarded target; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/load/tutor_budget.js` | k6 performance | five local-only fake-provider tutor calls; requires disposable Plus token/question; `NOT_RUN`; budgets pending Owner approval | 2026-12-11 |
+| `backend/tests/load/fake_openai_server.py` | fixture server | loopback-only fake OpenAI-compatible provider, fixed 128/32/160 token usage, requires qa-local-fake key; no external calls or prompt logging | 2026-12-11 |
+| `backend/tests/load/tutor_budget_report.sql` | report SQL | p50/p95/p99, tokens and verified cost from llm_calls plus per-user tutor_usage; no prompt/user ID in provider telemetry | 2026-12-11 |
+| `backend/tests/load/README.md` | runbook | disposable target guardrails, declared workloads, no production use, tutor fake-provider setup and no-SLA/no-price boundary | 2026-12-11 |
