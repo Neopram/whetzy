@@ -455,7 +455,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `frontend/e2e/admin.spec.ts` | E2E | deep-link /admin: visitante anónimo entra en autenticación; alumno autenticado recibe denegación; ambos sin peticiones /api/v1/admin/*; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_admin_owner_journey.py` | integración | Owner + 2FA concede plan y deja audit event persistido/visible; alumno y Owner sin 2FA no cambian cuenta ni log; `NOT_RUN` | 2026-12-11 |
 | `frontend/e2e/timed-exam-recovery.spec.ts` | E2E | QA-16-005: reload real de mock y track final; mismo attempt_id, deadline, preguntas y respuestas; `NOT_RUN` | 2026-12-11 |
-| `backend/tests/integration/test_exam_resume.py` | integración | cinco contratos sintéticos de resume mock/track, snapshot/deadline, respuestas/índice, ownership, versión optimista, rechazo de IDs inválidos y bloqueo tras submit; `NOT_RUN` | 2026-12-11 |
+| `backend/tests/integration/test_exam_resume.py` | integración | seis contratos sintéticos de resume mock/track final/test-out, snapshot/deadline, respuestas/índice, ownership, versión optimista, rechazo de IDs/índices inválidos y bloqueo tras submit; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_track_exam.py` | integración | intento de track final expirado rechaza segundo submit con 409; `NOT_RUN` | 2026-12-11 |
 | `backend/tests/integration/test_mock_exam.py` | integración | expiración, rechazo de rescore y recuperación idéntica del reporte expired; `NOT_RUN` | 2026-12-11 |
 | `frontend/e2e/placement-exam-snapshots.spec.ts` | E2E | placement 20 ids únicos en secuencia; mock 65 ids congelados, respuestas de set servido y reporte 3/62; `NOT_RUN` | 2026-12-11 |
