@@ -34,7 +34,7 @@ def downgrade() -> None:
     row = bind.execute(
         sa.text(
             "SELECT count(*) FROM mock_exam_attempts "
-            "WHERE saved_answers <> '{}' OR current_index <> 0 OR progress_version <> 0"
+            "WHERE current_index <> 0 OR progress_version <> 0"
         )
     ).scalar_one()
     if row:
