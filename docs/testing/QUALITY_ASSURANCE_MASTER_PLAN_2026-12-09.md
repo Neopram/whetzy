@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004 elevan las suites existentes catalogadas a 63 sin ejecutar ninguna. Los cuatro casos usan exclusivamente cuentas, firmas, eventos, checkpoints y payloads sintéticos; no invocan servicios externos. La batería continúa incompleta: 23 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004, junto con la reconciliación de QA-21-002 con el script real, dejan 64 casos con suite existente catalogada y no ejecutada. Los cuatro casos añadidos usan exclusivamente cuentas, firmas, eventos, checkpoints y payloads sintéticos; no invocan servicios externos. La batería continúa incompleta: 22 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
