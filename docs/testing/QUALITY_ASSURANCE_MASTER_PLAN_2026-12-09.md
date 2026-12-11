@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001, QA-12-003, QA-14-003 y QA-16-002/003/004, junto con las reconciliaciones de QA-21-002 y la matriz de migraciones, dejan 72 casos con suite existente catalogada y no ejecutada. Las regresiones incluyen protecciones de downgrade, referencias independientes de answer keys, equivalencia ES/EN, guardas de ruta y tres recorridos completos de aprendizaje, snapshots de placement/examen y Owner/audit; el contenido de preguntas y las APIs se mantienen sintéticos. La batería continúa incompleta: 14 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-05-002, QA-08-002, QA-11-004, QA-12-001, QA-12-003, QA-14-003 y QA-16-002/003/004, junto con la cobertura móvil QA-18-004 y las reconciliaciones QA-21-002, dejan 73 casos con suite existente catalogada y no ejecutada. La batería continúa incompleta: 14 casos requieren autoría, ocho decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
@@ -376,3 +376,20 @@ Conteo actualizado: **97 casos — 73 EXISTING_NOT_RUN / 13 TO_AUTHOR / 8 OWNER_
 La inspección de `frontend/android/app/build.gradle` confirmó que ya están declarados `testInstrumentationRunner`, AndroidX JUnit y Espresso; no había ficheros de pruebas bajo `app/src/androidTest`. Se creó `frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java` con cuatro contratos instrumentados: lanzamiento de `MainActivity`, resolución del esquema `whetzy://`, y resolución de enlaces HTTPS para `whetzy.com` y `www.whetzy.com`. Los intent filters reales están en `AndroidManifest.xml`; el test consulta PackageManager y no hace red ni invoca servicios externos.
 
 QA-18-002 permanece `TO_AUTHOR`: este primer slice no cubre todavía system back, transición background/foreground, reanudación después de process death, permiso PushNotifications (grant/deny/permanently denied), teclado ni safe-area real. No se afirma que `autoVerify` haya sido validado contra Digital Asset Links. La inspección de `frontend/ios/App/App.xcodeproj/project.pbxproj` mostró un único target de aplicación y ningún target XCTest/XCUITest; no se añadió un fichero de test iOS huérfano que Xcode no compilaría. Crear ese target y definir el harness iOS queda como trabajo explícito. La suite Android tampoco se ha compilado ni ejecutado.
+
+
+## QA-16 — timed exam: expiry, partial submit, idempotency and reconnect gap (2026-12-11)
+
+### Existing contracts now linked
+
+Los endpoints de mock y track crean el intento en servidor con `question_ids`, `question_snapshots`, `started_at`, `expires_at`, `duration_minutes` y `status=in_progress`. Las regresiones existentes comprueban que el deadline se calcula en servidor, un submit tardío se califica pero queda `expired`, una sesión expirada de track no obtiene certificado y un segundo submit recibe 409. El mock también comprueba que un informe ya finalizado se vuelve a leer idéntico mediante GET y no puede rescoring. Se extendió `backend/tests/integration/test_mock_exam.py` con un recorrido tardío integrado: cambia expires_at a pasado, somete una respuesta vacía, comprueba estado expired, rechaza un segundo submit con 409 y recupera mediante GET el mismo reporte inmutable. Se amplió `backend/tests/integration/test_track_exam.py` para exigir 409 ante un segundo envío de una final ya expirada. Ambos cambios están NOT_RUN.
+
+### Gap confirmado — QA-16-005 remains TO_AUTHOR
+
+La recuperación de un intento en curso no está implementada, pese a que `backend/app/models/exam.py` describe que el snapshot persistido debería permitir continuar el mismo examen tras recargar. El router actual ofrece GET `/exams/mock/{attempt_id}` solo como lector de resultado final: devuelve 409 si `attempt.report` es null. No existe una ruta GET equivalente para reanudar un track final/test-out. Además, `MockExamScreen` mantiene `exam`, `answers`, `index` y `phase` en estado React local, y el hook de `TrackExamScreen` comparte estado local; no se encontró persistencia de respuestas/índice en servidor ni almacenamiento de cliente. La presencia del snapshot en base no basta para una reconexión: el cliente no puede recuperar el intento activo ni las respuestas elegidas.
+
+Se añadió QA-16-005 como `TO_AUTHOR`, sin inventar un test que deba fallar contra un requisito no implementado. Su aceptación exige reanudar el mismo attempt id, preguntas congeladas, deadline original, índice actual y todas las respuestas ya guardadas tras reload/reconnect; no crear un segundo intento ni resetear el reloj, preservar ownership, mantener expiración server-side y evitar dobles puntuaciones/certificados/rewards/audit events. Antes de escribir el test es necesario decidir e implementar un contrato explícito de resume (API + persistencia del progreso/respuestas + estrategia de identidad y almacenamiento del cliente), y luego cubrirlo en `backend/tests/integration/test_exam_resume.py` y `frontend/e2e/timed-exam-recovery.spec.ts`.
+
+El gap no invalida los contratos ya existentes de expiry, partial submission y duplicate-finalization, pero impide declarar completo el ciclo de recuperación. QA-16-005 continúa `TO_AUTHOR`; no se afirma que un refresh/reconnect preserve el trabajo en curso.
+
+Conteo actualizado tras añadir el caso pendiente: 98 casos — 73 `EXISTING_NOT_RUN`, 14 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED` y 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixtures: 27 — 13 `EXISTING_SYNTHETIC_CANDIDATE`, 10 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED` y 1 `INDEPENDENT_REVIEW_REQUIRED`.
