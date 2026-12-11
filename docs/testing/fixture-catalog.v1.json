@@ -250,7 +250,7 @@
         "QA-02",
         "QA-12"
       ],
-      "strategy": "Small bilingual corpus with independently computed answer keys and license metadata.",
+      "strategy": "Small bilingual question sample with independently curated answer references, rationale tokens, source-registry/license metadata and negative tampering cases.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -259,7 +259,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Reference bytes are authored in backend/tests/content/fixtures/answer_key_reference.sample.json: ten curated bank records, five source-registry entries and four answer modes. The sample checks independently recomputed option positions, accepted answers, expected stdout, bilingual explanations and source/license metadata. It is not a full-bank audit or editorial/license sign-off; broader synthetic lesson/content fixtures and independent review remain pending."
     },
     {
       "fixture_id": "FX-RAG-ATTACKS",
