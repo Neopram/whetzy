@@ -231,7 +231,7 @@
         "QA-02",
         "QA-11"
       ],
-      "strategy": "Synthetic learners with fixed delivered question snapshots, lesson-gate state, deterministic practice answers, adaptive-placement sequence and frozen mock/track-exam attempts; captures IDs at delivery, answer submission, report and reconnect/resume. Include persisted in-progress attempt state with saved answer map/index once QA-16-005 recovery contract is implemented.",
+      "strategy": "Synthetic learners with frozen delivered question snapshots, deterministic answer maps, current question position and optimistic progress versions persisted to mock_exam_attempts; authenticated resume queries recover the same in-progress attempt, deadline and snapshot after browser reload. Browser journeys reload the real app and use the same test learner; no real learner data or live providers.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -240,7 +240,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Used by frontend/e2e/learning-complete-journey.spec.ts (lesson -> 10 answers -> progress dashboard/skill attempts), frontend/e2e/placement-exam-snapshots.spec.ts (20 unique placement question IDs and 65-question certification mock submission), and backend integration snapshot tests. No real learner data or live provider; persisted progress/snapshot tests remain NOT_RUN. Timed-exam resume remains a known gap: current API does not expose an in-progress resume payload and selected answers are component-local; QA-16-005 remains TO_AUTHOR until the endpoint, client persistence and recovery semantics exist."
+      "note": "Used by learning-complete-journey.spec.ts, placement-exam-snapshots.spec.ts, backend snapshot tests and QA-16-005 recovery tests. backend/tests/integration/test_exam_resume.py covers mock and track-final resume, immutable question IDs/deadline, saved answers/index, owner isolation, stale-version rejection, invalid question/position rejection and finished-attempt mutation denial. frontend/e2e/timed-exam-recovery.spec.ts covers full page reload for mock and track-final; all suites remain NOT_RUN."
     },
     {
       "fixture_id": "FX-CONTENT",
