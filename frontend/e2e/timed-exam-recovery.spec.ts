@@ -28,19 +28,19 @@ test.describe('timed exam recovery', () => {
     const started = await (await startResponsePromise).json();
     await expect(page.getByRole('radiogroup')).toBeVisible({ timeout: 30_000 });
 
+    const firstSavePromise = page.waitForResponse((response) =>
+      response.url().includes(`/exams/attempts/${started.attempt_id}/progress`)
+      && response.request().method() === 'PUT',
+    );
     await page.getByRole('radio').nth(1).click();
-    const firstSave = await page.waitForResponse((response) =>
-      response.url().includes(`/exams/attempts/${started.attempt_id}/progress`)
-      && response.request().method() === 'PUT',
-    );
-    expect(firstSave.status()).toBe(200);
+    expect((await firstSavePromise).status()).toBe(200);
 
-    await page.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
-    const secondSave = await page.waitForResponse((response) =>
+    const secondSavePromise = page.waitForResponse((response) =>
       response.url().includes(`/exams/attempts/${started.attempt_id}/progress`)
       && response.request().method() === 'PUT',
     );
-    expect(secondSave.status()).toBe(200);
+    await page.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+    expect((await secondSavePromise).status()).toBe(200);
 
     await page.reload();
     await page.getByRole('button', { name: 'Rutas' }).click();
@@ -86,12 +86,12 @@ test.describe('timed exam recovery', () => {
     const started = await (await startResponsePromise).json();
     await expect(page.getByRole('radiogroup')).toBeVisible({ timeout: 30_000 });
 
-    await page.getByRole('radio').nth(1).click();
-    const firstSave = await page.waitForResponse((response) =>
+    const firstSavePromise = page.waitForResponse((response) =>
       response.url().includes(`/exams/attempts/${started.attempt_id}/progress`)
       && response.request().method() === 'PUT',
     );
-    expect(firstSave.status()).toBe(200);
+    await page.getByRole('radio').nth(1).click();
+    expect((await firstSavePromise).status()).toBe(200);
 
     await page.reload();
     await page.getByRole('button', { name: 'Rutas' }).click();
