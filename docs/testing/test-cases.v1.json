@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-09",
-  "total_cases": 97,
+  "total_cases": 98,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1369,6 +1369,20 @@
       "fixture_id": "FX-RELEASE",
       "acceptance": "The dossier validator requires every catalogue case to PASS on one frozen SHA, validates CI run linkage, blocks SKIP/FLAKY/FAIL, requires independent review and Owner decisions, rejects open blockers, and never merges or deploys.",
       "final_execution_gate": "FINAL_OWNER_APPROVAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-16-005",
+      "family_id": "QA-16",
+      "title": "Timed exam reconnect resumes the same attempt, deadline and saved answers",
+      "kind": "integration_e2e",
+      "priority": "HIGH",
+      "state": "TO_AUTHOR",
+      "target_path": "backend/tests/integration/test_exam_resume.py; frontend/e2e/timed-exam-recovery.spec.ts",
+      "fixture_id": "FX-ADAPTIVE",
+      "acceptance": "After starting a timed mock or track exam, a reload/network interruption and re-authentication by the same learner must recover the same in-progress attempt id, immutable delivered question snapshot, original server expires_at/deadline, current question index and all previously selected answers. Recovery must not create a second attempt, extend/reset the timer, expose another user's attempt, accept answers after expiry as on-time, or duplicate scoring/certificate/learning-reward/audit side effects on retry. API contract must explicitly distinguish in-progress resume from final report retrieval. The current GET /mock/{attempt_id} returns 409 while in progress, no corresponding track-attempt resume route exists, and selected answers/index remain in component state; this case is TO_AUTHOR until recovery is implemented.",
+      "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
     }
