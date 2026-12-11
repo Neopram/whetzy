@@ -358,11 +358,11 @@
     {
       "fixture_id": "FX-PERFORMANCE",
       "name": "Synthetic load and latency workload",
-      "status": "TO_AUTHOR",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
       "applicable_families": [
         "QA-19"
       ],
-      "strategy": "Deterministic request mix, concurrency schedule and synthetic learners.",
+      "strategy": "Guarded k6 read-only API latency and DB-pool pressure/recovery workloads against disposable local or exact-host isolated staging; local-only tutor workload uses a loopback fake OpenAI-compatible provider, synthetic Plus learner/question, fixed token usage and SQL telemetry report. No production provider or PII.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -371,7 +371,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "api_latency.js: 10 VUs, 1m ramp/3m hold/1m ramp-down, read-only health/content/glossary endpoints, p50/p95/p99 and route errors. db_pool_saturation.js: 40 VUs, 2m pressure and 1-VU recovery, read-only health/content endpoints; does not prove all pools saturate or job idempotency. tutor_budget.js: five local fake-provider calls; token/latency telemetry and cost report via tutor_budget_report.sql. Current llm_prices.json is empty and per-operation budgets await Owner approval. All workloads remain NOT_RUN."
     },
     {
       "fixture_id": "FX-SUPPLYCHAIN",
