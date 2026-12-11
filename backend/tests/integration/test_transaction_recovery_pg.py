@@ -5,12 +5,12 @@ from __future__ import annotations
 import asyncio
 import os
 from datetime import UTC, datetime, timedelta
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import DBAPIError
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.models.analytics import AnalyticsEvent
 from app.models.instructor import Instructor, InstructorPayout
@@ -40,7 +40,7 @@ async def test_cancelled_worker_rolls_back_uncommitted_effect_and_records_unknow
 
     handler_started = asyncio.Event()
 
-    async def handler(_job: Job, db) -> dict[str, object]:
+    async def handler(_job: Job, db: AsyncSession) -> dict[str, object]:
         db.add(
             AnalyticsEvent(
                 user_id=user.id,
@@ -118,10 +118,10 @@ async def test_postgres_deadlock_rolls_back_loser_payout_transaction_without_par
     )
     barrier = asyncio.Barrier(2)
     period_start = datetime(2026, 12, 1, tzinfo=UTC)
-    period_end = period_start + timedelta(days=30) - timedelta(microseconds=1)
+    period_end = datetime(2026, 12, 31, 23, 59, 59, tzinfo=UTC)
 
     async def reverse_lock_transaction(
-        own_id, other_id, payout_instructor_id
+        own_id: UUID, other_id: UUID, payout_instructor_id: UUID
     ) -> str:
         async with factory() as session:
             try:
