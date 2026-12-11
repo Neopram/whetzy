@@ -414,3 +414,17 @@ El back button está cubierto por `frontend/src/test/screenHistory.android.test.
 **Push nativo no es una capacidad implementada actualmente.** `usePushNotifications.ts` usa Service Worker/PushManager Web Push; el RUNBOOK declara que Android WebView no lo ofrece y que FCM/`google-services.json`/plugin nativo siguen sin cablear. El manifest inspeccionado solo declara INTERNET y no incluye `POST_NOTIFICATIONS`. Por tanto, QA-18-002 no debe probar grant/deny de una función inexistente ni añadir permisos de sistema como parte de una suite de pruebas: la aceptación de notificaciones nativas queda condicionada a la implementación real de FCM y a su decisión de producto.
 
 QA-18-002 permanece `TO_AUTHOR` por la integración de system back en WebView y la evidencia de dispositivos reales. QA-18-003 iOS sigue `TO_AUTHOR`: el proyecto Xcode conserva un solo target App y no hay XCTest/XCUITest target. No se crea un fichero de test iOS huérfano.
+
+
+## QA-19 — rendimiento y carga (2026-12-11, autoría parcial)
+
+Se inspeccionó el baseline antiguo `backend/tests/load/baseline.js`: no se reutiliza porque el source contiene quoting duplicado, rutas que no coinciden con el router actual y llamadas a tutor/proveedor real dentro de una carga general. Se crearon workloads nuevos con guardas explícitas:
+
+- `api_latency.js`: 10 VUs, 1m ramp / 3m hold / 1m ramp-down; solo GET read-only de health/live, health/ready, content/tracks y glossary/track01. Registra p50/p95/p99, latencia por ruta y errores.
+- `db_pool_saturation.js`: 40 VUs con 30s ramp + 2m hold + 30s ramp-down y probe de recuperación de 1 VU a partir de 3m. Solo readiness y public tracks; no crea jobs, pagos, sesiones ni llamadas LLM. No afirma que 40 VUs saturen todos los tamaños de pool.
+- Ambos scripts exigen `BASE_URL`, `WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY` y entorno `local-disposable` o `isolated-staging` con hostname exacto. Rechazan `*.whetzy.com`, Railway y Render.
+- `tutor_budget.js` permite solo localhost, cinco llamadas, token de usuario Plus desechable y pregunta sintética no reservada. `fake_openai_server.py` escucha solo en 127.0.0.1, exige la clave `qa-local-fake` y devuelve uso fijo 128/32/160 tokens sin persistir prompt ni llamar a terceros. `tutor_budget_report.sql` agrega latencia, tokens y coste verificable de `llm_calls`, junto con el ledger `tutor_usage`.
+- El catálogo `backend/data/llm_prices.json` está vacío: coste se conserva como NULL, no como cero/estimación. No hay presupuesto por operación aprobado por Owner; QA-19-003 permanece `TO_AUTHOR` hasta disponer de precio verificable y límites aprobados.
+- QA-19-004 ya tiene `frontend/e2e/perf-budget.spec.ts` para LCP/load fallback y DOM interactive en dev server. El acceptance se corrigió para no afirmar que hoy mida INP, CLS o memoria; esos presupuestos de dispositivo real siguen pendientes.
+
+QA-19-001 y QA-19-002 pasan a `EXISTING_NOT_RUN`. QA-19-003 sigue `TO_AUTHOR` por falta de precio verificable y decisión Owner. QA-19-004 sigue `EXISTING_NOT_RUN`. FX-PERFORMANCE pasa a `EXISTING_SYNTHETIC_CANDIDATE`. No se ejecutó k6, fake provider, SQL, benchmark, build ni test.
