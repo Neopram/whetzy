@@ -83,7 +83,7 @@ class MockExamAttempt(Base):
 
     # Learner progress is persisted after each answer/navigation action so a
     # reload resumes the same sitting without changing its frozen draw/deadline.
-    saved_answers: Mapped[dict[str, int]] = mapped_column(JSON, nullable=False, default=dict)
+    saved_answers: Mapped[dict[str, int]] = mapped_column(JSON, nullable=False, default=dict, server_default=text("'{}'"))
     current_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     # Optimistic concurrency prevents two tabs from silently overwriting one
     # another's progress. Each accepted update increments this version.
