@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "fixture_id": "FX-CONTENT",
-  "scope": "Eight curated ES/EN question pairs across three tracks, seven curriculum skills and four question types. The reference checks shared learning-objective mapping, effective difficulty, semantic anchors, aligned distractors/options and answer payloads; it is not a substitute for human editorial review.",
+  "scope": "Eight curated ES/EN question pairs across three tracks, seven curriculum skills and four answer modes. The reference checks shared learning-objective mapping, effective difficulty, semantic anchors, aligned distractors/options and answer payloads; it is not a substitute for human editorial review.",
   "difficulty_contract": "The content loader persists difficulty_tier or defaults a missing value to medium. The test reproduces this documented data contract without importing the loader.",
   "cases": [
     {
@@ -48,7 +48,8 @@
       "explanation_contains_en": [
         "value individuals and interactions",
         "processes and tools"
-      ]
+      ],
+      "answer_mode": "option"
     },
     {
       "question_id": "q300101_004",
@@ -94,7 +95,8 @@
       "explanation_contains_en": [
         "four values",
         "Continuous training"
-      ]
+      ],
+      "answer_mode": "option"
     },
     {
       "question_id": "q300201_005",
@@ -142,7 +144,8 @@
       "explanation_contains_en": [
         "ten or fewer people",
         "universal minimum"
-      ]
+      ],
+      "answer_mode": "option"
     },
     {
       "question_id": "q040501002",
@@ -184,7 +187,8 @@
       "explanation_contains_en": [
         "HttpOnly prevents",
         "Secure forces"
-      ]
+      ],
+      "answer_mode": "true_false"
     },
     {
       "question_id": "q040502006",
@@ -215,7 +219,8 @@
       "explanation_contains_en": [
         "sub (subject)",
         "token's principal"
-      ]
+      ],
+      "answer_mode": "free_text"
     },
     {
       "question_id": "q040503006",
@@ -248,7 +253,8 @@
       "explanation_contains_en": [
         "Proof Key for Code Exchange",
         "code verifier"
-      ]
+      ],
+      "answer_mode": "free_text"
     },
     {
       "question_id": "q010101ex001",
@@ -280,7 +286,8 @@
       "explanation_contains_en": [
         "integer 42",
         "stdout"
-      ]
+      ],
+      "answer_mode": "expected_output"
     },
     {
       "question_id": "q010202fb001",
@@ -312,7 +319,8 @@
       "explanation_contains_en": [
         "end with a colon",
         "SyntaxError"
-      ]
+      ],
+      "answer_mode": "expected_output"
     }
   ]
 }
