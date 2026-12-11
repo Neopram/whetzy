@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: QA-16 learning, exam-snapshot and Owner/admin journeys reconciled from the live branch. Existing frontend E2E artifacts cover lesson→10-question practice→server-persisted progress, 20-question placement delivery and 65-question mock-exam frozen snapshots. Existing admin UI E2E covers user lookup/plan grant and billing-conflict review with synthetic responses; backend integration test proves Owner+2FA plan grant, committed AdminActionLog visibility, and 403/no-side-effect for non-Owner and Owner without 2FA. QA-16-002/003/004 moved from TO_AUTHOR to EXISTING_NOT_RUN. Backend suites already cover late-submit expiry, partial reports, duplicate-submit rejection, immutable report reread and cross-user isolation. The remaining gap is browser recovery/resume of an active attempt after reload: the inspected router has no active-attempt retrieval endpoint; this is a product contract gap, not a missing test. Counts: 97 cases = 72 EXISTING_NOT_RUN / 14 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixtures = 13/10/3/1. All NOT_RUN; no tests, E2E, typecheck, lint, build, audit, migration or workflow executed.",
-  "next_action": "QA-16 timed-exam coverage is now reconciled: do not duplicate expiry, partial-submit, double-submit or report-read tests. Record active-attempt browser resume after reload as a product gap because no endpoint currently exposes an in-progress attempt. Continue with QA-18 mobile/PWA lifecycle and QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. If active-attempt recovery is a required product behavior, obtain the Owner's explicit decision on resumability, expiry and state restoration before designing an API or test oracle. Keep validation_mode=deferred; do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until all planned artifacts and independent reviews are ready and final validation is explicitly authorized.",
-  "anchor_sha": "593d0a006ecd9351968653488ddb89a5a2476820",
+  "substep": "2026-12-11: QA-18-001 PWA offline journey exists in frontend/e2e/offline.spec.ts; QA-18-004 mobile viewport/touch contracts authored in frontend/e2e/mobile-viewport-accessibility.spec.ts for 320×640, 390×844 and 844×390 touch-enabled contexts. It checks auth/home overflow, ≥16px inputs, ≥44px primary CTA, viewport-fit=cover, safe-bottom token declaration and focused-field viewport bounds. It does not emulate physical keyboard, real notch/home-indicator insets or native WebView. QA-18-002 Android and QA-18-003 iOS remain TO_AUTHOR because no instrumented Android suite or XCTest/XCUITest target was found. All tests remain NOT_RUN; no installation, build, validator, audit or workflow executed.",
+  "next_action": "Continue QA-18 native coverage: inspect Android/iOS project test-target structure and author Android instrumentation plus iOS XCTest/XCUITest contracts only where the existing native project can support them without unverified build assumptions. Cover app launch/resume, deep-link routing, system back, push-permission decision states and safe-area/keyboard lifecycle; keep real-device evidence separate from emulation. Then proceed to QA-19 performance/resource tests, followed by QA-20 supply chain and QA-21 backup/restore. Do not execute any test, build, native sync, install, audit, migration or workflow until the final acceptance phase is explicitly authorized.",
+  "anchor_sha": "88ada4718d48f71b2737e8a11b8738c3d8bfbe86",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -120,7 +120,9 @@
     "Reclassified QA-16-002 learning E2E, QA-16-003 placement/mock-exam snapshot E2E, and QA-16-004 Owner/admin journey as EXISTING_NOT_RUN after inspecting their real frontend and backend contracts; no duplicate suites created.",
     "Updated FX-FRONTEND and FX-ADMIN notes, QA master plan, acceptance case catalogue, document inventory and checkpoint. Explicitly retained timed-exam timeout/reconnect/recovery as an unclosed QA-16 gap.",
     "Inspected timed exam routes and backend integration suites. Confirmed mock/track exam expiry handling, partial submissions, duplicate-submit 409, report reread immutability and ownership isolation are already covered by NOT_RUN tests; no duplicate tests authored.",
-    "Reconciled QA-16-003 target paths and acceptance with the existing placement/mock-exam browser journeys plus backend timed-exam integration suites. Documented active-attempt browser resume after reload as a product/API gap: no in-progress attempt retrieval route exists in the inspected router."
+    "Reconciled QA-16-003 target paths and acceptance with the existing placement/mock-exam browser journeys plus backend timed-exam integration suites. Documented active-attempt browser resume after reload as a product/API gap: no in-progress attempt retrieval route exists in the inspected router.",
+    "Inspected PWA offline queue, service worker, viewport metadata, safe-area CSS, Capacitor configuration and Android/iOS project files; distinguished browser coverage from native-device evidence.",
+    "Authored frontend/e2e/mobile-viewport-accessibility.spec.ts for touch-enabled compact portrait, large portrait and landscape viewports; updated QA-18-004, FX-MOBILE strategy/note, acceptance family, QA master plan, document inventory and checkpoint. Test NOT_RUN."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 14 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -223,7 +225,8 @@
     "frontend/src/pages/AdminRoute.tsx",
     "frontend/src/test/route-authorization.test.tsx",
     "frontend/e2e/admin.spec.ts",
-    "WHETZY_FRONTEND_MAP.md"
+    "WHETZY_FRONTEND_MAP.md",
+    "frontend/e2e/mobile-viewport-accessibility.spec.ts"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -320,7 +323,8 @@
     "CHECKPOINT_ANCHOR: exact implementation/documentation HEAD before this checkpoint-only commit; validation_mode remains deferred.",
     "AUTHORING_ONLY 2026-12-11: QA-16-002/003/004 reconciled to existing frontend E2E and backend integration artifacts; catalog/fixture/plan/inventory/checkpoint updated. Static source inspection only. No tests, Playwright, typecheck, lint, build, audit, migration or workflow executed.",
     "REMOTE_STATIC: latest authored documentation commit before this checkpoint is b3ed0d7e48a3c2cdd7918587540d7fd5c1c2690d; this checkpoint commit is continuity-only. Branch comparison from prior anchor 351eccf648dda41be05afbad8dbfae723037b7ab reported 9 commits ahead, 0 behind before the QA-16 documentation reconciliation.",
-    "AUTHORING_ONLY 2026-12-11: QA-16-003 lifecycle evidence reconciled with existing backend mock/track exam suites; late-submit expiry, duplicate-submit rejection, immutable report reread and cross-user isolation are existing NOT_RUN coverage. Browser active-attempt resume is not implemented in the inspected route surface. No test or workflow executed."
+    "AUTHORING_ONLY 2026-12-11: QA-16-003 lifecycle evidence reconciled with existing backend mock/track exam suites; late-submit expiry, duplicate-submit rejection, immutable report reread and cross-user isolation are existing NOT_RUN coverage. Browser active-attempt resume is not implemented in the inspected route surface. No test or workflow executed.",
+    "AUTHORING_ONLY 2026-12-11: QA-18-004 mobile viewport E2E authored for three touch-enabled browser viewports; native Android/iOS lifecycle remains uncovered. No Playwright, build, native sync, install, validator, audit or workflow executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
