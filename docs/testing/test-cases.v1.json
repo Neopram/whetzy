@@ -1028,10 +1028,10 @@
       "title": "Keyboard, viewport and safe-area interactions work across target devices",
       "kind": "accessibility",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/e2e/mobile-viewport-accessibility.spec.ts",
       "fixture_id": "FX-MOBILE",
-      "acceptance": "Inputs remain visible and operable with virtual keyboard and safe-area insets.",
+      "acceptance": "Playwright mobile emulation at 320×640, 390×844 and 844×390 verifies no horizontal overflow on auth/home, visible form inputs at ≥16px, a ≥44px primary submit target, viewport-fit=cover and the declared safe-bottom token; focusing the first field keeps it inside the layout viewport. This does not prove a real OS virtual keyboard, non-zero notch/home-indicator insets, or native WebView behavior.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
