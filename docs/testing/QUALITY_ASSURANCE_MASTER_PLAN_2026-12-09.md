@@ -220,3 +220,7 @@ Estos casos ya tienen una suite o guardia candidata; todos siguen `NOT_RUN`.
 ## QA-14-001 — contrato accesible de estados de componentes (2026-12-11)
 
 Se creó `frontend/src/test/component-state-contracts.test.tsx` con fixtures de props deterministas y sin llamadas de red: carga, estado vacío, error/reintento ES/EN y chips de éxito/progreso/aviso/error/información. La inspección del componente real descubrió dos defectos semánticos: el mensaje de carga quedaba fuera del nodo `role=status`, y el emoji textual del `EmptyState` se exponía al lector de pantalla. Se modificó `LoadingState` para usar una región `status` polite/atomic que contiene el mensaje completo y ocultar el spinner decorativo; el icono emoji de `EmptyState` queda marcado `aria-hidden`. El caso QA-14-001 se mueve a `EXISTING_NOT_RUN`: suite escrita, nunca ejecutada. La prueba no acredita WCAG completa ni sustituye E2E/lector de pantalla real.
+
+## QA-02-003 — timestamps opcionales FSRS y captura obligatoria (2026-12-11)
+
+Se amplió `backend/tests/unit/test_quiz_engine_transition.py` en lugar de crear una suite redundante. La regresión de primera revisión confirma que `fsrs.before.due` y `fsrs.before.last_review` pueden ser `null` y que el replay reconstruye el estado. Una regresión parametrizada comprueba que `captured_at`, que sí es obligatorio, falla cerrado cuando es `null` o carece de zona horaria. QA-02-003 queda `EXISTING_NOT_RUN`; no se ejecutó el módulo.

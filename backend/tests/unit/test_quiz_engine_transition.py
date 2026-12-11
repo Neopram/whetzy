@@ -230,6 +230,8 @@ def test_transition_marks_only_explicit_unassisted_practice_as_calibration_eligi
         },
     )
     assert transition["calibration_eligible"] is True
+    assert transition["fsrs"]["before"]["due"] is None
+    assert transition["fsrs"]["before"]["last_review"] is None
     assert replay_engine_transition(transition)["replay_status"] == "verified"
 
 
@@ -271,6 +273,35 @@ def test_transition_replay_rejects_malformed_core_json_types(path, value, messag
     for key in path[:-1]:
         target = target[key]
     target[path[-1]] = value
+
+    with pytest.raises(TransitionReplayError, match=message):
+        replay_engine_transition(transition)
+
+
+@pytest.mark.parametrize(
+    ("captured_at", "message"),
+    [
+        (None, "captured_at is required"),
+        ("2026-12-11T12:00:00", "snapshot datetime must include a timezone"),
+    ],
+)
+def test_transition_replay_rejects_missing_or_timezone_naive_capture_timestamp(
+    captured_at: str | None,
+    message: str,
+) -> None:
+    now = datetime.now(UTC)
+    transition = {}
+    _apply_engines(
+        _state(attempts=0, stability=0.0, last_review=None),
+        _question(),
+        True,
+        response_time_ms=100,
+        expected_time_ms=1000,
+        now=now,
+        source="practice",
+        transition_out=transition,
+    )
+    transition["captured_at"] = captured_at
 
     with pytest.raises(TransitionReplayError, match=message):
         replay_engine_transition(transition)

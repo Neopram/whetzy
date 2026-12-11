@@ -104,10 +104,10 @@
       "title": "Optional FSRS/replay timestamps fail closed when absent",
       "kind": "boundary",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/unit/test_engine_contracts.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_quiz_engine_transition.py",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "Missing optional timestamps never reach an unguarded .isoformat call.",
+      "acceptance": "Optional FSRS before-state due/last_review timestamps may be null on a first review and are preserved as null; replay must accept that valid state. The mandatory captured_at timestamp must be present and timezone-aware; null or naive values are rejected with an explicit TransitionReplayError before replay continues.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
