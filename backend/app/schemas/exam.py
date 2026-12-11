@@ -23,11 +23,28 @@ class MockExamStartResponse(BaseModel):
     started_at: datetime
     expires_at: datetime
     questions: list[QuestionPublic]
+    saved_answers: dict[str, int] = Field(default_factory=dict)
+    current_index: int = Field(default=0, ge=0)
+    progress_version: int = Field(default=0, ge=0)
 
 
 class MockExamAnswer(BaseModel):
     question_id: str = Field(min_length=1, max_length=64)
     selected_index: int = Field(ge=0, le=9)
+
+
+class ExamProgressUpdate(BaseModel):
+    """Full replacement of an owned in-progress sitting's saved client state."""
+
+    answers: dict[str, int] = Field(default_factory=dict)
+    current_index: int = Field(ge=0)
+    expected_version: int = Field(ge=0)
+
+
+class ExamProgressResponse(BaseModel):
+    answers: dict[str, int]
+    current_index: int
+    progress_version: int
 
 
 class MockExamSubmitRequest(BaseModel):
@@ -183,6 +200,9 @@ class TrackExamStartResponse(BaseModel):
     started_at: datetime
     expires_at: datetime
     questions: list[QuestionPublic]
+    saved_answers: dict[str, int] = Field(default_factory=dict)
+    current_index: int = Field(default=0, ge=0)
+    progress_version: int = Field(default=0, ge=0)
 
 
 class TrackExamSkillResult(BaseModel):
