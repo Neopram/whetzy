@@ -282,7 +282,7 @@ const defaultMissions: Mission[] = [
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       currentScreen: 'home',
       previousScreen: 'home',
       setScreen: (screen) =>
@@ -404,6 +404,13 @@ export const useAppStore = create<AppState>()(
       browseTracks: () =>
         set((s) => ({ tracksBrowse: true, previousScreen: s.currentScreen, currentScreen: 'tracks' })),
       setActiveTrack: (trackId) => {
+        const current = get();
+        if (current.activeTrackId === trackId) {
+          // Reabrir la ruta activa puede cambiar la selección local, pero no
+          // requiere repetir el PATCH que ya estableció el mismo target.
+          if (current.selectedTrackId !== trackId) set({ selectedTrackId: trackId });
+          return;
+        }
         set({ activeTrackId: trackId, selectedTrackId: trackId });
         // Nunca se borra progreso al cambiar: todo vive por skill y por track.
         void auth.updateMe({ target_track_id: trackId }).catch(() => { /* sin red: vale en este dispositivo */ });

@@ -224,3 +224,7 @@ Se creó `frontend/src/test/component-state-contracts.test.tsx` con fixtures de 
 ## QA-02-003 — timestamps opcionales FSRS y captura obligatoria (2026-12-11)
 
 Se amplió `backend/tests/unit/test_quiz_engine_transition.py` en lugar de crear una suite redundante. La regresión de primera revisión confirma que `fsrs.before.due` y `fsrs.before.last_review` pueden ser `null` y que el replay reconstruye el estado. Una regresión parametrizada comprueba que `captured_at`, que sí es obligatorio, falla cerrado cuando es `null` o carece de zona horaria. QA-02-003 queda `EXISTING_NOT_RUN`; no se ejecutó el módulo.
+
+## QA-14-002 — idempotencia de selección de ruta activa (2026-12-11)
+
+Se inspeccionó `frontend/src/stores/useAppStore.ts`: repetir `setActiveTrack(id)` enviaba otro `PATCH /auth/me` aunque la misma ruta ya fuera la activa. La acción ahora consulta el estado actual; si el target ya coincide, solo corrige `selectedTrackId` local cuando haga falta y no repite la mutación remota. Cambiar a otra ruta sigue produciendo un único PATCH. Se añadió `frontend/src/test/store-idempotency.test.ts` con tres escenarios sintéticos. QA-14-002 queda `EXISTING_NOT_RUN`; no se ejecutó Vitest ni se llamó a la API.
