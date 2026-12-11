@@ -250,7 +250,7 @@
         "QA-02",
         "QA-12"
       ],
-      "strategy": "Small bilingual question sample with independently curated answer references, rationale tokens, source-registry/license metadata and negative tampering cases.",
+      "strategy": "Small bilingual question sample with independently curated answer references, ES/EN semantic-pair references, curriculum skill mapping, effective difficulty, rationale tokens, source-registry/license metadata and negative tampering cases.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -259,7 +259,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Reference bytes are authored in backend/tests/content/fixtures/answer_key_reference.sample.json: ten curated bank records, five source-registry entries and four answer modes. The sample checks independently recomputed option positions, accepted answers, expected stdout, bilingual explanations and source/license metadata. It is not a full-bank audit or editorial/license sign-off; broader synthetic lesson/content fixtures and independent review remain pending."
+      "note": "Reference bytes are authored in backend/tests/content/fixtures/answer_key_reference.sample.json (ten answer-key examples) and backend/tests/content/fixtures/bilingual_equivalence_reference.sample.json (eight ES/EN pairs). The samples cover five source-registry entries, three tracks, seven skills and four answer modes; checks include recomputed option positions, accepted answers, expected stdout, curriculum alignment, effective difficulty, bilingual rationale/option mapping and source/license metadata. They are curated regressions, not a full-bank audit or editorial/legal sign-off; broader content coverage and independent review remain pending."
     },
     {
       "fixture_id": "FX-RAG-ATTACKS",
