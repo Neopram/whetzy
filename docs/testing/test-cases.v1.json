@@ -678,10 +678,10 @@
       "title": "Spanish and English content are pedagogically equivalent for tested learning objectives",
       "kind": "content",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
+      "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/content/test_bilingual_equivalence.py",
       "fixture_id": "FX-CONTENT",
-      "acceptance": "Both locales preserve the objective, difficulty and valid answer semantics.",
+      "acceptance": "Eight curated ES/EN question pairs across three tracks and seven skills are checked against a separate equivalence reference. The suite verifies the same curriculum skill/objective mapping, effective difficulty (including the documented medium default), semantic stem/explanation anchors, every option/distractor pair and index, free-text answer equivalence, and identical executable code/output payloads. Adversarial mutations cover dropped English negation, a swapped English distractor, changed difficulty and free-answer drift. It is not a machine-translation score or a substitute for human editorial review.",
       "final_execution_gate": "FINAL_AND_EDITORIAL_LICENSE_SIGNOFF",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
