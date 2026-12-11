@@ -92,26 +92,33 @@ test.describe('timed exam recovery', () => {
     );
     await page.getByRole('radio').nth(1).click();
     expect((await firstSavePromise).status()).toBe(200);
+    const secondSavePromise = page.waitForResponse((response) =>
+      response.url().includes(`/exams/attempts/${started.attempt_id}/progress`)
+      && response.request().method() === 'PUT',
+    );
+    await page.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+    expect((await secondSavePromise).status()).toBe(200);
 
     await page.reload();
     await page.getByRole('button', { name: 'Rutas' }).click();
     const reopenedFinalCta = page.getByRole('button', { name: /Examen final del curso|Course final exam/ });
     await expect(reopenedFinalCta).toBeVisible({ timeout: 15_000 });
-    await reopenedFinalCta.click();
-
     const resumeResponsePromise = page.waitForResponse((response) =>
       response.url().includes('/exams/track/active')
       && response.request().method() === 'GET',
     );
+    await reopenedFinalCta.click();
     const resumed = await (await resumeResponsePromise).json();
     expect(resumed.attempt_id).toBe(started.attempt_id);
     expect(resumed.expires_at).toBe(started.expires_at);
-    expect(resumed.current_index).toBe(0);
+    expect(resumed.current_index).toBe(1);
     expect(resumed.saved_answers[started.questions[0].id]).toBe(1);
     expect(resumed.questions.map((question: { id: string }) => question.id))
       .toEqual(started.questions.map((question: { id: string }) => question.id));
 
     await expect(page.getByRole('radiogroup')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Pregunta 2 de|Question 2 of/)).toBeVisible();
+    await page.getByRole('button', { name: /^(Anterior|Previous)$/ }).click();
     await expect(page.getByRole('radio').nth(1)).toBeChecked();
   });
 });
