@@ -891,7 +891,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/e2e/learning-complete-journey.spec.ts",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "A registered learner passes the lesson gate, completes ten practice questions, receives one start/ten answer/one end response under the same session id, and sees the committed progress dashboard increase by one session and ten answered questions plus ten practice attempts across the skill ledger. This proves browser-to-API-to-persisted-progress continuity, not scoring correctness; immutable grading is covered by the dedicated quiz snapshot integration case. NOT_RUN.",
+      "acceptance": "A disposable registered learner marks a lesson seen, completes one ten-question practice session and receives the server-calculated result; the same session ID links start, all ten answers and end, while persisted dashboard totals increase by exactly one session and ten answered questions and skill practice_attempts increase by ten.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
@@ -905,7 +905,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "frontend/e2e/placement-exam-snapshots.spec.ts",
       "fixture_id": "FX-ADAPTIVE",
-      "acceptance": "Placement delivers 20 distinct question ids in sequence; every submitted placement answer references the exact currently delivered id and the final result is snapshot_status=frozen_v1/evidence_eligible=true. The certification mock delivers a unique frozen set of 65 ids; only delivered ids may be submitted, and the partial report must account for 3 answered + 62 unanswered with frozen_v1/evidence_eligible=true. Existing backend quiz/mock/track exam snapshot tests mutate current question keys/text/skill links after delivery and verify historical grading/evidence remains bound to the frozen snapshot. NOT_RUN.",
+      "acceptance": "Placement accepts only the 20 sequentially delivered question IDs and returns the frozen_v1 snapshot; the mock exam starts from a frozen 65-question delivery, accepts only IDs from that delivery, and reports the persisted answered/unanswered counts and evidence eligibility. This is snapshot coverage, not a timed-expiry or recovery rehearsal.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
@@ -917,9 +917,9 @@
       "kind": "e2e",
       "priority": "HIGH",
       "state": "EXISTING_NOT_RUN",
-      "target_path": "frontend/e2e/admin.spec.ts",
+      "target_path": "frontend/e2e/admin.spec.ts; backend/tests/integration/test_admin_owner_journey.py",
       "fixture_id": "FX-ADMIN",
-      "acceptance": "The browser Owner UI E2E uses a synthetic is_owner=true /auth/me response only within its test context, verifies plan grant and provider-event billing review without external provider operations, and exercises the Owner panel. Backend integration verifies Owner+2FA is required, a real grant_plan mutation persists the entitlement and a matching audit_log event with actor/target/reason/data becomes visible, while a learner and an Owner without 2FA are rejected without entitlement or audit side effects. Existing admin detail/unlock audit contracts remain linked. NOT_RUN.",
+      "acceptance": "The synthetic browser journey covers owner user lookup/plan grant and provider-conflict review without external provider effects. The backend integration journey proves an Owner with 2FA can grant a synthetic plan and read the matching committed audit event; a non-Owner and an Owner without 2FA receive 403 and leave neither entitlement nor audit event.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
