@@ -84,6 +84,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   const progressVersionRef = useRef(0);
   const progressQueueRef = useRef<Promise<void>>(Promise.resolve());
   const answersRef = useRef(answers);
+  const resumeTrackRef = useRef<string | null>(null);
   answersRef.current = answers;
 
   const persistProgress = useCallback((
@@ -107,6 +108,8 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   // A page reload restores the newest active mock or certifying attempt for
   // this learner/track; the server remains authoritative for ownership/deadline.
   useEffect(() => {
+    if (resumeTrackRef.current === trackId) return;
+    resumeTrackRef.current = trackId;
     let alive = true;
     setPhase('grading');
     void (async () => {
