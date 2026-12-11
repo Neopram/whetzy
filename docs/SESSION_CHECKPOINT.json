@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "W0 / QA Master Plan — test construction with final-only execution",
-  "substep": "2026-12-11: authored QA-05-002 on Neopram/whetzy PR #516. Added backend/tests/test_migration_protection.py with 11 synthetic refusal scenarios across nine guarded migrations: revoked certification purchases, admin action audit context, admin failure evidence, BKT provenance, engine transition snapshots, exam question snapshots, learning-assistance event/session evidence, session delivery snapshots and test-out engine ledger. The DDL operation spy requires each downgrade to raise before any Alembic schema operation. Reused the existing provider-event and job-claim migration regression suites rather than duplicating them. Updated the QA case catalogue (QA-05-002 -> EXISTING_NOT_RUN), added FX-MIGRATION-DOWNGRADE-GUARDS as EXISTING_SYNTHETIC_CANDIDATE, updated the QA-05 acceptance family, master plan and document inventory. The real disposable PostgreSQL migration fixture remains TO_AUTHOR; no database downgrade/upgrade or restore rehearsal was run. All tests remain NOT_RUN. Corrected the QA master plan's cumulative authoring totals in both dated summary references to 66 EXISTING_NOT_RUN and 20 TO_AUTHOR; fixture totals remain 27 (13 synthetic candidates, 10 to author, 3 Owner decisions, 1 independent review).",
-  "next_action": "Continue with QA-12-001 independent answer-key recomputation. Inspect the content question schemas, answer-key derivation rules, source/licensing metadata and existing content QA suites before authoring; use deterministic synthetic question records and an independent recomputation oracle, and do not infer missing answer keys. Then update QA-12-003 bilingual pedagogical equivalence only after reviewing the actual ES/EN content pairing contract. Keep validation_mode=deferred and do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until the full authored project, fixtures, documentation, ledger and ADR reconciliation are complete and final validation is explicitly authorized.",
-  "anchor_sha": "77352b506cc0cc6b81f41a1c9f96cf1b7e9d6e80",
+  "substep": "2026-12-11: QA-05-002 completed as authored/not-run, then QA-12-001 authored. Added backend/tests/content/fixtures/answer_key_reference.sample.json with ten independent answer references across five source-registry/license entries and four answer modes (option, true_false, free_text, expected_output). Added backend/tests/content/test_answer_key_independent.py: independently locates expected options in both ES/EN and recomputes indices, compares free-text and expected stdout to external reference values, checks bilingual rationale tokens/source citations/license metadata, and includes adversarial wrong-index/free-answer tampering cases. Test never imports production quiz/exam grading, fetches network, or executes question code. QA-12-001 is EXISTING_NOT_RUN; QA-12-003 bilingual equivalence remains TO_AUTHOR; full corpus/editorial/licensing review remains open. Updated FX-CONTENT note, QA-12 case catalog, QA-12 acceptance family, QA master plan and document inventory. Case counts now 67 EXISTING_NOT_RUN / 19 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 27 = 13/10/3/1. No test, content script, license checker, validator, linter, build, audit, migration or workflow was executed.",
+  "next_action": "Continue with QA-12-003 ES/EN pedagogical equivalence. Inspect actual bilingual pairs and their curriculum objective/skill/difficulty/answer contract; author deterministic mutation-resistant regressions that detect meaning reversal, dropped negation, mismatched distractors, answer-key drift and difficulty asymmetry without relying on machine translation or asserting translation identity. Keep editorial judgment and legal/source sign-off separate. Then continue QA-14-003 frontend route authorization and QA-16 full learning/exam/admin journeys. Maintain validation_mode=deferred; do not execute tests, validators, linters, builds, audits, migrations or GitHub Actions until all planned project artifacts are authored and final validation is explicitly authorized.",
+  "anchor_sha": "33c2aa59ef3d245fcf0b2ccad568a2f9cfefda8e",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-11",
   "completed_steps": [
@@ -99,7 +99,11 @@
     "Reused existing backend/tests/test_provider_event_migration.py and backend/tests/test_job_claim_token_migration.py for provider-event and worker-lease downgrade guards; avoided duplicate suites; NOT_RUN.",
     "Added FX-MIGRATION-DOWNGRADE-GUARDS as a synthetic-only candidate fixture; retained FX-MIGRATION as TO_AUTHOR because real disposable DB migration rehearsal and restore coverage remain pending.",
     "Updated QA-05-002 catalogue state, QA-05 acceptance family, fixture count, QA master plan and document inventory.",
-    "Reconciled both cumulative count references in docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md to 66 existing suites and 20 remaining authoring cases; all execution states remain deferred."
+    "Reconciled both cumulative count references in docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md to 66 existing suites and 20 remaining authoring cases; all execution states remain deferred.",
+    "Authored QA-12-001 independent answer reference fixture: ten bank questions, five registered sources with expected license/SPDX/mark metadata and four answer modes; reference values are separate from bank key fields.",
+    "Authored backend/tests/content/test_answer_key_independent.py: independently recalculates ES/EN option positions, checks free-text/expected stdout, validates rationale tokens and source/license registry metadata, and includes negative mutations for a wrong valid index and altered free answer; NOT_RUN.",
+    "Confirmed the new answer-key suite does not import production quiz/exam graders, make network requests or execute question-provided code; QA-12-001 remains NOT_RUN and sample scope is not full-corpus editorial sign-off.",
+    "Updated FX-CONTENT, QA-12-001 catalogue state, QA-12 acceptance matrix, QA master plan, document inventory and cumulative state to 67 EXISTING_NOT_RUN / 19 TO_AUTHOR / 8 Owner decisions / 3 independent reviews; 27 fixtures remain 13/10/3/1."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 20 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -110,7 +114,7 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (66 EXISTING_NOT_RUN, 20 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
+    "QA case/fixture snapshot as of 2026-12-11: 97 cases total (67 EXISTING_NOT_RUN, 19 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); 27 fixture contracts (13 EXISTING_SYNTHETIC_CANDIDATE, 10 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). All execution_status values remain NOT_RUN."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -193,7 +197,9 @@
     "backend/tests/test_project_endpoints.py",
     "backend/tests/unit/test_model_registry.py",
     "backend/tests/integration/test_transaction_recovery_pg.py",
-    "backend/tests/test_migration_protection.py"
+    "backend/tests/test_migration_protection.py",
+    "backend/tests/content/test_answer_key_independent.py",
+    "backend/tests/content/fixtures/answer_key_reference.sample.json"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -268,7 +274,12 @@
     "CATALOG_RECONCILIATION: QA-05-002 now EXISTING_NOT_RUN; QA case states 66 EXISTING_NOT_RUN / 20 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; fixtures 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
     "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no pytest, validator, linter, build, dependency audit, database migration, restore rehearsal or GitHub Actions workflow executed.",
     "CHECKPOINT_ANCHOR: points to the exact implementation and QA documentation HEAD before this continuity-only checkpoint commit; validation_mode remains deferred.",
-    "DOC_RECONCILIATION: all QA master plan cumulative totals now agree with the 97-case catalogue (66/20/8/3) and 27-fixture catalogue (13/10/3/1)."
+    "DOC_RECONCILIATION: all QA master plan cumulative totals now agree with the 97-case catalogue (66/20/8/3) and 27-fixture catalogue (13/10/3/1).",
+    "AUTHORING_ONLY: QA-12-001 sample includes ten independent question references across five registered sources and four answer modes; all content regressions remain NOT_RUN.",
+    "STATIC_REVIEW: oracle data is stored outside the question bank; suite does not import production grader, perform network fetch or execute code snippets.",
+    "CATALOG_RECONCILIATION: QA catalogue 97 cases = 67 EXISTING_NOT_RUN / 19 TO_AUTHOR / 8 OWNER_DECISION_REQUIRED / 3 INDEPENDENT_REVIEW_REQUIRED; 27 fixtures = 13 EXISTING_SYNTHETIC_CANDIDATE / 10 TO_AUTHOR / 3 OWNER_DECISION_REQUIRED / 1 INDEPENDENT_REVIEW_REQUIRED.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction; no pytest, scripts/check_question_bank.py, scripts/check_source_licenses.py, validators, linter, build, audit, migration or GitHub Actions workflow executed.",
+    "CHECKPOINT_ANCHOR: exact implementation/documentation HEAD before this checkpoint-only commit; validation_mode remains deferred."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
