@@ -142,6 +142,10 @@ def test_reference_manifest_is_independent_and_has_no_stored_key_fields() -> Non
     assert len(cases) == 10
     assert len(question_ids) == len(set(question_ids))
     assert len({case["bank_path"] for case in cases}) >= 4
+    assert {case["answer_mode"] for case in cases} == {
+        "option", "true_false", "free_text", "expected_output"
+    }
+    assert len({case["source_id"] for case in cases}) == 5
 
     forbidden = {"correct_index", "correct_answer_es", "correct_answer_en", "stored_key"}
     for case in cases:
