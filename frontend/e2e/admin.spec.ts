@@ -108,14 +108,18 @@ test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', as
   await page.getByRole('button', { name: 'Yo', exact: true }).click();
   await expect(page.getByRole('button', { name: /Panel de administración|Admin/ })).toHaveCount(0);
 
-  // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada) y
-  // la pantalla lo dice en vez de ofrecer pestañas y «Reintentar» (34.8).
-  // El Command Center no pide métricas hasta que se abre un módulo: lo primero que pide es
-  // el estado del servicio, y ese ya llega con el 403.
-  const estado = page.waitForResponse((r) => r.url().includes('/api/v1/admin/ops/health'));
+  // La navegación directa pasa primero por la hidratación de /auth/me y la
+  // guarda del cliente. Un alumno no debe montar el Command Center ni llegar
+  // a disparar consultas administrativas; las pruebas del backend siguen
+  // cubriendo independientemente los 401/403 de cada endpoint protegido.
+  const adminRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/api/v1/admin/')) adminRequests.push(url.pathname);
+  });
   await page.goto('/admin');
-  expect((await estado).status()).toBe(403);
   await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
+  expect(adminRequests).toEqual([]);
   await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
 
 });
