@@ -478,3 +478,4 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `backend/alembic/versions/20261211_exam_progress.py` | migración | añade saved_answers/current_index/progress_version; downgrade bloqueado si existe progreso versionado; pendiente de ejecución | 2026-12-11 |
 | `frontend/src/hooks/useTimedExam.ts` | hook | recupera intento activo, restaura answers/index y serializa guardados con expected_version; pruebas `NOT_RUN` | 2026-12-11 |
 | `frontend/src/test/hooks.useTimedExam.test.tsx` | test | recuperación del estado y orden/versionado de guardados; `NOT_RUN` | 2026-12-11 |
+| `frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java` | Android instrumentation | ActivityScenario CREATED→RESUMED y recreation de MainActivity; no afirma recuperación de estado JS ni WebView; `NOT_RUN` | 2026-12-11 |
