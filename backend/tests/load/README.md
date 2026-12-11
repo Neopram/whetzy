@@ -49,6 +49,14 @@ WHETZY_LOAD_TEST_ENV=local-disposable \\
 WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \\
 BASE_URL=http://127.0.0.1:8000 \\
 k6 run backend/tests/load/db_pool_saturation.js
+
+WHETZY_LOAD_TEST_ENV=local-disposable \\
+WHETZY_LOAD_TEST_ACK=DISPOSABLE_ONLY \\
+WHETZY_TUTOR_PROVIDER=local-fake \\
+WHETZY_TUTOR_TEST_TOKEN='<disposable-plus-token>' \\
+WHETZY_TUTOR_TEST_QUESTION_ID='<synthetic-question-id>' \\
+BASE_URL=http://127.0.0.1:8000 \\
+k6 run backend/tests/load/tutor_budget.js
 ```
 
 Record the exact commit SHA, disposable DB state, runtime, CPU/memory limits,
@@ -70,8 +78,8 @@ configure the local backend with `GROQ_API_KEY=qa-local-fake`,
 third party. Set `WHETZY_TUTOR_PROVIDER=local-fake` as an explicit operator
 acknowledgement before running the script.
 
-Afterward, use `tutor_budget_report.sql` against the disposable DB with exact
-run timestamps and UTC day. `llm_calls` deliberately contains no user ID or
+Afterward, use `tutor_budget_report.sql` against the disposable PostgreSQL DB with exact
+run timestamps and UTC day (the percentile query is PostgreSQL-specific). `llm_calls` deliberately contains no user ID or
 prompt; `tutor_usage` contains per-user totals. The checked-in
 `backend/data/llm_prices.json` has no verified price entries, so cost remains
 NULL and must not be presented as zero or estimated. QA-19-003 stays open until
