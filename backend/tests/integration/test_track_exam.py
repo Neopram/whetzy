@@ -399,6 +399,10 @@ async def test_late_submission_is_graded_but_marked_expired(
     # Graded rather than discarded - the work was done - but never cashed in.
     assert body["report"]["raw_pct"] == 100.0
     assert body["certificate"] is None, "an expired sitting must not earn a certificate"
+    duplicate = await client.post(
+        f"{BASE}/track/{attempt_id}/submit", json={"answers": answers}, headers=auth_headers
+    )
+    assert duplicate.status_code == 409, "an expired track final must not be rescored"
 
 
 @pytest.mark.asyncio
