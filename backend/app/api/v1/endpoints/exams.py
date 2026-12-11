@@ -422,7 +422,7 @@ async def start_track_exam(
 
 @router.get("/track/active", response_model=TrackExamStartResponse)
 async def resume_active_track_exam(
-    track_id: str,
+    track_id: str | None = Query(default=None),
     kind: str = Query(default=track_exam_service.KIND_TRACK_FINAL),
     module_id: str | None = Query(default=None),
     current_user: User = Depends(get_current_user),
@@ -433,12 +433,15 @@ async def resume_active_track_exam(
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "invalid track exam kind")
     if kind == track_exam_service.KIND_TEST_OUT and not module_id:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "module_id is required for test-out")
+    if kind == track_exam_service.KIND_TRACK_FINAL and not track_id:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "track_id is required for track final")
     statement = select(MockExamAttempt).where(
         MockExamAttempt.user_id == current_user.id,
-        MockExamAttempt.track_id == track_id,
         MockExamAttempt.kind == kind,
         MockExamAttempt.status == "in_progress",
     )
+    if track_id:
+        statement = statement.where(MockExamAttempt.track_id == track_id)
     if kind == track_exam_service.KIND_TEST_OUT:
         statement = statement.where(MockExamAttempt.module_id == module_id)
     attempt = await db.scalar(
