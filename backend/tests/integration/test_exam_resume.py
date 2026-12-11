@@ -212,7 +212,6 @@ async def test_progress_is_owner_scoped_and_rejects_stale_versions(
     client: AsyncClient,
     auth_headers: dict[str, str],
     db_session: AsyncSession,
-    user: User,
     resumable_exam_tracks: dict[str, str],
 ) -> None:
     started = await client.post(
