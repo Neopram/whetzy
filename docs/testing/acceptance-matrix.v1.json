@@ -446,16 +446,22 @@
       "name": "Performance and load",
       "wave": "W9/W10",
       "risk": "HIGH",
-      "state": "Baseline requires refresh",
+      "state": "Guarded k6 API latency and DB pool pressure/recovery workloads authored (NOT_RUN); tutor telemetry harness authored but cost budget awaits verified price/Owner approval; frontend dev LCP/DOM-interactive baseline exists; INP/CLS/memory target budgets open.",
       "existing_paths": [
         "backend/tests/load/baseline.js",
-        "frontend/e2e/perf-budget.spec.ts"
+        "frontend/e2e/perf-budget.spec.ts",
+        "backend/tests/load/api_latency.js",
+        "backend/tests/load/db_pool_saturation.js",
+        "backend/tests/load/tutor_budget.js",
+        "backend/tests/load/fake_openai_server.py",
+        "backend/tests/load/tutor_budget_report.sql",
+        "backend/tests/load/README.md"
       ],
       "planned_cases": [
-        "API p50/p95/p99 under concurrency",
-        "DB pool saturation and recovery",
-        "LCP/INP/CLS on target devices",
-        "Tutor latency/token/cost envelopes",
+        "API p50/p95/p99: guarded 10-VU read-only k6 workload authored; NOT_RUN",
+        "DB pool pressure/recovery: guarded 40-VU read-only k6 workload authored; does not assert lost-job semantics; NOT_RUN",
+        "LCP/DOM interactive: existing dev-server Playwright budget; INP/CLS/memory/target-device thresholds remain open",
+        "Tutor latency/token/cost: local fake-provider telemetry harness authored; verified price and Owner-approved per-operation budgets still required",
         "Memory and CPU boundedness"
       ],
       "final_execution_gate": "FINAL_STAGING"
