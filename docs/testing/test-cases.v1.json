@@ -171,13 +171,13 @@
     {
       "case_id": "QA-03-004",
       "family_id": "QA-03",
-      "title": "Transaction failure rolls back multi-entity mutations atomically",
+      "title": "Paddle certification webhook rolls back the event ledger and partial database effects atomically",
       "kind": "integration",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_transaction_atomicity.py",
-      "fixture_id": "FX-PG-CONCURRENCY",
-      "acceptance": "A forced mid-transaction failure leaves no partial state.",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_paddle_billing.py",
+      "fixture_id": "FX-BILLING",
+      "acceptance": "A forced failure after synthetic purchase/user mutations returns 500 and rolls back both PaddleEvent deduplication marker and partial purchase/account changes; retrying the same event ID after recovery applies exactly one purchase and one event record.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
