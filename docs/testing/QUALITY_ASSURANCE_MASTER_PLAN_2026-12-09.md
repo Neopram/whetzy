@@ -262,7 +262,7 @@ La suite `backend/tests/unit/test_paddle_billing.py` ya contenía vectores de fi
 
 ## Estado acumulado de autoría — 2026-12-11
 
-Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004, junto con la reconciliación de QA-21-002 con el script real, dejan 64 casos con suite existente catalogada y no ejecutada. Los cuatro casos añadidos usan exclusivamente cuentas, firmas, eventos, checkpoints y payloads sintéticos; no invocan servicios externos. La batería continúa incompleta: 22 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
+Las incorporaciones de QA-03-002, QA-03-004, QA-04-004, QA-08-002 y QA-11-004, junto con la reconciliación de QA-21-002 con el script real, dejan 65 casos con suite existente catalogada y no ejecutada. Las regresiones añadidas usan únicamente cuentas, eventos, registros de auditoría, checkpoints y pagos sintéticos; no invocan servicios externos. La batería continúa incompleta: 21 casos aún requieren autoría, ocho requieren decisión explícita del Owner y tres revisión independiente. El modo de validación permanece DEFERRED.
 
 
 ## QA-21-002 — reconciliación del smoke de backup/restore existente (2026-12-11)
@@ -270,7 +270,7 @@ Las incorporaciones de QA-03-002, QA-03-004, QA-08-002 y QA-11-004, junto con la
 La ruta catalogada `scripts/test_db_restore_roundtrip.sh` no existe en la rama; el script real es `scripts/db_restore_test.sh`. Su inspección estática confirma creación de una base efímera, restauración del dump, comparación de filas de `users`, `questions`, `tracks`, `modules`, `skills` y `study_sessions`, y rechazo de un dump truncado. Se corrigió el target y se estrechó el criterio para no afirmar checksums de filas ni invariantes de toda la aplicación que el script no calcula. QA-21-002 queda `EXISTING_NOT_RUN`; el script no se ejecutó y no se conectó a ninguna base.
 
 
-El target de QA-21-002 queda reconciliado a `scripts/db_restore_test.sh`; tras esta inspección, los conteos acumulados son 64 casos con suite existente no ejecutada y 22 pendientes de autoría. Los gates de Owner y revisión independiente no cambian.
+El target de QA-21-002 queda reconciliado a `scripts/db_restore_test.sh`; tras esta inspección y la autoría de QA-04-004, los conteos acumulados son 65 casos con suite existente no ejecutada y 21 pendientes de autoría. Los gates de Owner y revisión independiente no cambian.
 
 
 ## QA-04-004 — cancelación de worker y recuperación de deadlock PostgreSQL (2026-12-11)
