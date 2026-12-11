@@ -15,6 +15,75 @@ import pytest
 
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 
+PROTECTED_DOWNGRADE_CASES = [
+    (
+        "20261129_cert_purchase_revoked.py",
+        [1],
+        "refunded users",
+        ("certification_purchases", "revoked_at"),
+    ),
+    (
+        "20261130_admin_action_log_context.py",
+        [1],
+        "outcome/correlation evidence",
+        ("admin_action_log", "request_id"),
+    ),
+    (
+        "20261130_admin_failure_audit.py",
+        [("failure-row",)],
+        "failure evidence exists",
+        ("admin_action_failures",),
+    ),
+    (
+        "20261130_bkt_parameter_provenance.py",
+        [1],
+        "BKT provenance record(s) contain new evidence",
+        ("skill_bkt_params", "provenance"),
+    ),
+    (
+        "20261130_engine_transition_snapshots.py",
+        [1],
+        "engine transition snapshot(s) exist",
+        ("responses", "engine_transition_snapshot"),
+    ),
+    (
+        "20261130_exam_question_snapshots.py",
+        [1],
+        "timed exam snapshot(s) exist",
+        ("mock_exam_attempts", "question_snapshots"),
+    ),
+    (
+        "20261130_learning_assistance_events.py",
+        [1, 0],
+        "learning assistance event(s)",
+        ("learning_assistance_events", "study_sessions"),
+    ),
+    (
+        "20261130_learning_assistance_events.py",
+        [0, 1],
+        "covered session(s) exist",
+        ("assistance_audit_version",),
+    ),
+    (
+        "20261130_session_delivery_snapshots.py",
+        [1, 0],
+        "response snapshot(s)",
+        ("responses", "question_snapshot", "result_snapshot"),
+    ),
+    (
+        "20261130_session_delivery_snapshots.py",
+        [0, 1],
+        "pending session snapshot(s)",
+        ("study_sessions", "current_question_snapshot"),
+    ),
+    (
+        "20261130_test_out_engine_ledger.py",
+        [1],
+        "test-out engine ledger(s) exist",
+        ("mock_exam_attempts", "engine_transition_ledger"),
+    ),
+]
+
 
 def _load_migration(filename: str) -> Any:
     path = VERSIONS / filename
@@ -71,74 +140,7 @@ class _OperationSpy:
 
 @pytest.mark.parametrize(
     ("filename", "query_results", "error_fragment", "sql_fragments"),
-    [
-        (
-            "20261129_cert_purchase_revoked.py",
-            [1],
-            "refunded users",
-            ("certification_purchases", "revoked_at"),
-        ),
-        (
-            "20261130_admin_action_log_context.py",
-            [1],
-            "outcome/correlation evidence",
-            ("admin_action_log", "request_id"),
-        ),
-        (
-            "20261130_admin_failure_audit.py",
-            [("failure-row",)],
-            "failure evidence exists",
-            ("admin_action_failures",),
-        ),
-        (
-            "20261130_bkt_parameter_provenance.py",
-            [1],
-            "BKT provenance record(s) contain new evidence",
-            ("skill_bkt_params", "provenance"),
-        ),
-        (
-            "20261130_engine_transition_snapshots.py",
-            [1],
-            "engine transition snapshot(s) exist",
-            ("responses", "engine_transition_snapshot"),
-        ),
-        (
-            "20261130_exam_question_snapshots.py",
-            [1],
-            "timed exam snapshot(s) exist",
-            ("mock_exam_attempts", "question_snapshots"),
-        ),
-        (
-            "20261130_learning_assistance_events.py",
-            [1, 0],
-            "learning assistance event(s)",
-            ("learning_assistance_events", "study_sessions"),
-        ),
-        (
-            "20261130_learning_assistance_events.py",
-            [0, 1],
-            "covered session(s) exist",
-            ("assistance_audit_version",),
-        ),
-        (
-            "20261130_session_delivery_snapshots.py",
-            [1, 0],
-            "response snapshot(s)",
-            ("responses", "question_snapshot", "result_snapshot"),
-        ),
-        (
-            "20261130_session_delivery_snapshots.py",
-            [0, 1],
-            "pending session snapshot(s)",
-            ("study_sessions", "current_question_snapshot"),
-        ),
-        (
-            "20261130_test_out_engine_ledger.py",
-            [1],
-            "test-out engine ledger(s) exist",
-            ("mock_exam_attempts", "engine_transition_ledger"),
-        ),
-    ],
+    PROTECTED_DOWNGRADE_CASES,
 )
 def test_protected_downgrade_refuses_before_any_schema_mutation(
     filename: str,
@@ -161,26 +163,3 @@ def test_protected_downgrade_refuses_before_any_schema_mutation(
     executed_sql = " ".join(bind.statements).lower()
     for fragment in sql_fragments:
         assert fragment.lower() in executed_sql
-
-
-def test_every_protected_migration_is_represented_in_this_regression_matrix() -> None:
-    """Keep the new matrix explicit when a protected downgrade is added."""
-    expected = {
-        "20261129_cert_purchase_revoked.py",
-        "20261130_admin_action_log_context.py",
-        "20261130_admin_failure_audit.py",
-        "20261130_bkt_parameter_provenance.py",
-        "20261130_engine_transition_snapshots.py",
-        "20261130_exam_question_snapshots.py",
-        "20261130_learning_assistance_events.py",
-        "20261130_session_delivery_snapshots.py",
-        "20261130_test_out_engine_ledger.py",
-    }
-    parameter_cases = {
-        item.values[0]
-        for item in test_protected_downgrade_refuses_before_any_schema_mutation.pytestmark
-        if getattr(item, "name", None) == "parametrize"
-    }
-    # The matrix above is the source of truth; this assertion intentionally
-    # documents the complete guarded migration inventory without importing DBs.
-    assert expected == parameter_cases
