@@ -70,7 +70,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Synthetic PostgreSQL race tests create uniquely identified disposable users/instructors/payouts with independent async sessions and explicit barriers; cancellation tests use the in-memory SQLite fixture. Cleanup is scoped to generated IDs. No production DB or real payment rails."
     },
     {
       "fixture_id": "FX-MIGRATION",
