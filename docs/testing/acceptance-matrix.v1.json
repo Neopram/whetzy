@@ -471,7 +471,7 @@
       "name": "Supply chain, secrets and licensing",
       "wave": "W1/W8",
       "risk": "CRITICAL",
-      "state": "PARTIAL_LOCK_SBOM_AND_HISTORY_SCAN_GUARDS_AUTHORED_NOT_AUDITED",
+      "state": "PARTIAL_LOCK_SBOM_HISTORY_AND_LICENSE_REVIEW_GUARDS_AUTHORED_NOT_AUDITED",
       "existing_paths": [
         "frontend/package.json",
         "frontend/package-lock.json",
@@ -486,7 +486,9 @@
         "scripts/check_secret_history.py",
         "tests/test_secret_history_scan.py",
         "tests/fixtures/supply_chain/secret_history_cases.json",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "scripts/export_license_review.py",
+        "tests/test_license_review_queue.py"
       ],
       "planned_cases": [
         "npm audit and pip-audit clean or dated approved exception",
@@ -504,7 +506,8 @@
         "Paired CycloneDX SBOMs are complete, provenance-bearing, and exactly match npm and Python transitive lock inventories.",
         "The Python resolver/lock toolchain and every CI-added dependency are pinned; final installs consume only the committed hash-checked lock appropriate to each environment.",
         "A pinned Gitleaks binary is checksum-verified before use and its exact version is checked by the runner.",
-        "CI fetches complete Git history and invokes the Git scanner across all reachable refs with redaction enabled; raw findings are not persisted to artifacts."
+        "CI fetches complete Git history and invokes the Git scanner across all reachable refs with redaction enabled; raw findings are not persisted to artifacts.",
+        "CycloneDX SPDX IDs, expressions, custom names, NONE/NOASSERTION and missing license fields are exported to a deterministic pending human-review queue; the exporter never approves licenses or declares legal compatibility."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -594,7 +597,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 101,
+  "test_case_count": 102,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
