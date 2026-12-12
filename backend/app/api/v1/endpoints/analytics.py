@@ -131,6 +131,10 @@ async def post_client_events(
         f"client-events:{current_user.id}", limit=30, window_seconds=60
     ):
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="rate_limited")
+    # Internal/test accounts and the Owner are excluded before the anonymous
+    # aggregate write. No user ID is retained in the event row (ADR-68).
+    if current_user.is_internal or current_user.is_owner:
+        return {"accepted": 0}
     # 47.2: el nivel 0 (tap) no es un momento que medir: el cliente ya no lo
     # manda, pero un bundle anterior o un POST directo sí. Se acepta el lote
     # (rechazarlo perdería los demás eventos) y se descarta solo ese.
