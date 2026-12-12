@@ -88,7 +88,6 @@ async def test_user_scoped_business_metrics_exclude_internal_and_owner(
 
     # Three complete days for CURR, engagement and weekly payer activity.
     today = datetime(now.year, now.month, now.day, tzinfo=UTC)
-    reference = today - timedelta(days=2)
     for person in people:
         for offset in fixture["engagement"]["complete_utc_day_offsets_from_today"]:
             start = today - timedelta(days=offset) + timedelta(hours=9)
@@ -146,7 +145,10 @@ async def test_user_scoped_business_metrics_exclude_internal_and_owner(
     assert steps["checkout_unit"] == "visits"
 
     engagement_data = await engagement(db_session, period_days=7)
-    assert engagement_data["distinct_active_users"] == fixture["engagement"]["expected_distinct_active_users"]
+    assert (
+        engagement_data["distinct_active_users"]
+        == fixture["engagement"]["expected_distinct_active_users"]
+    )
     assert engagement_data["total_sessions"] == fixture["engagement"]["expected_sessions"]
 
     curr_data = await curr(db_session)
@@ -187,7 +189,8 @@ async def test_client_events_are_not_recorded_for_internal_or_owner_accounts(
             headers={"Authorization": f"Bearer {create_access_token(excluded.id)}"},
         )
         assert response.status_code == 202
-        assert response.json() == {"accepted": fixture["anonymous_client_events"][f"expected_{'internal' if excluded is internal else 'owner'}_accepted"]}
+        expected_key = "expected_internal_accepted" if excluded is internal else "expected_owner_accepted"
+        assert response.json() == {"accepted": fixture["anonymous_client_events"][expected_key]}
     after = len((await db_session.scalars(select(AnalyticsEvent))).all())
     assert after == before
 
