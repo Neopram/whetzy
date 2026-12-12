@@ -25,7 +25,7 @@ from app.services.analytics import (
 
 ANALYTICS = "/api/v1/analytics"
 FIXTURE_PATH = (
-    Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[3]
     / "tests"
     / "fixtures"
     / "analytics"
