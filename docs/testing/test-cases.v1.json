@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-12",
-  "total_cases": 99,
+  "total_cases": 100,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1396,6 +1396,20 @@
       "target_path": "tests/test_supply_chain_provenance.py",
       "fixture_id": "FX-SUPPLYCHAIN",
       "acceptance": "Synthetic regressions cover npm version/license/source/SHA-512 metadata, exact direct Python pins, full-SHA external workflow actions, high-confidence credential patterns and an explicit incomplete status when transitive Python lock/SBOM coverage is absent.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-20-006",
+      "family_id": "QA-20",
+      "title": "Paired CycloneDX SBOMs exactly represent the frozen npm and Python lock inventories",
+      "kind": "supply_chain",
+      "priority": "HIGH",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "tests/test_sbom_provenance.py",
+      "fixture_id": "FX-SUPPLYCHAIN",
+      "acceptance": "Both CycloneDX artifacts provide generator/version/timestamp, component PackageURLs, exact versions, license evidence and complete non-dangling dependency nodes; component identity sets equal the corresponding npm and Python lock inventories. Actual locks and generated SBOM artifacts remain absent until final generation.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
