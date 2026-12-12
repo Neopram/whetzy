@@ -482,7 +482,11 @@
         "scripts/check_sbom_provenance.py",
         "tests/test_sbom_provenance.py",
         "tests/fixtures/supply_chain/cyclonedx_pair_cases.json",
-        "docs/testing/QA-20_SUPPLY_CHAIN.md"
+        "docs/testing/QA-20_SUPPLY_CHAIN.md",
+        "scripts/check_secret_history.py",
+        "tests/test_secret_history_scan.py",
+        "tests/fixtures/supply_chain/secret_history_cases.json",
+        ".github/workflows/ci.yml"
       ],
       "planned_cases": [
         "npm audit and pip-audit clean or dated approved exception",
@@ -498,7 +502,9 @@
         "High-confidence credential-format scan is a narrow signal only and must not be reported as exhaustive secret scanning.",
         "Python transitive dependency lock, complete SBOM generation, upstream license verification and history-aware secret scanning remain mandatory before QA-20-004 can close.",
         "Paired CycloneDX SBOMs are complete, provenance-bearing, and exactly match npm and Python transitive lock inventories.",
-        "The Python resolver/lock toolchain and every CI-added dependency are pinned; final installs consume only the committed hash-checked lock appropriate to each environment."
+        "The Python resolver/lock toolchain and every CI-added dependency are pinned; final installs consume only the committed hash-checked lock appropriate to each environment.",
+        "A pinned Gitleaks binary is checksum-verified before use and its exact version is checked by the runner.",
+        "CI fetches complete Git history and invokes the Git scanner across all reachable refs with redaction enabled; raw findings are not persisted to artifacts."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -588,7 +594,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 100,
+  "test_case_count": 101,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
