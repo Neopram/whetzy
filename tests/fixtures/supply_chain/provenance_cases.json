@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "policy": "SYNTHETIC_ONLY_NO_LIVE_SERVICES",
+  "npm_lock": {
+    "lockfileVersion": 3,
+    "packages": {
+      "": {},
+      "node_modules/example-package": {
+        "version": "1.2.3",
+        "resolved": "https://registry.npmjs.org/example-package/-/example-package-1.2.3.tgz",
+        "integrity": "sha512-c3ludGhldGljLWZpeHR1cmU=",
+        "license": "MIT"
+      }
+    }
+  },
+  "python_requirements": "# synthetic direct dependencies\nexample-package==1.2.3\n",
+  "workflows": {
+    "ci.yml": "steps:\n  - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v1\n"
+  },
+  "secret_scan_safe_files": {
+    "src/example.py": "TOKEN = os.environ.get('SERVICE_TOKEN')\n",
+    "docs/example.md": "Use a placeholder such as YOUR_TOKEN_HERE.\n"
+  },
+  "negative_cases": {
+    "unlocked_python": "example-package>=1.2.3\n",
+    "unpinned_action": "steps:\n  - uses: actions/checkout@v4\n",
+    "missing_license": {
+      "lockfileVersion": 3,
+      "packages": {
+        "": {},
+        "node_modules/no-license": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/no-license/-/no-license-1.0.0.tgz",
+          "integrity": "sha512-c3ludGhldGljLWZpeHR1cmU="
+        }
+      }
+    }
+  }
+}
