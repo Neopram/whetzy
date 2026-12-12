@@ -86,6 +86,10 @@ class SbomProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(SbomProvenanceError, "no exact package==version"):
             python_lock_identities("requests>=2.0\n")
 
+    def test_python_lock_rejects_a_pinned_package_without_artifact_hashes(self):
+        with self.assertRaisesRegex(SbomProvenanceError, "no SHA-256 artifact hash"):
+            python_lock_identities("certifi==2026.1.4 \\\n")
+
     def test_scoped_npm_package_identity_is_normalized(self):
         lock = {
             "lockfileVersion": 3,
