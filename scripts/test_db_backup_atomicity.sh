@@ -3,7 +3,7 @@
 # Stubs pg_dump and pg_restore; no database or real backup is required.
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 mkdir -p "$TMP_DIR/bin" "$TMP_DIR/out"
@@ -13,18 +13,18 @@ cat > "$TMP_DIR/bin/pg_dump" <<'STUB'
 OUTPUT=""
 for argument in "$@"; do
   case "$argument" in
-    --file=*) OUTPUT="\${argument#--file=}" ;;
+    --file=*) OUTPUT="${argument#--file=}" ;;
   esac
 done
 [[ -n "$OUTPUT" ]] || { echo "missing --file" >&2; exit 90; }
 printf '%s\n' 'synthetic archive body' > "$OUTPUT"
-exit "\${FAKE_PG_DUMP_EXIT:-0}"
+exit "${FAKE_PG_DUMP_EXIT:-0}"
 STUB
 
 cat > "$TMP_DIR/bin/pg_restore" <<'STUB'
 #!/usr/bin/env bash
 [[ "$1" == "--list" ]] || { echo "unexpected pg_restore invocation" >&2; exit 91; }
-exit "\${FAKE_PG_RESTORE_LIST_EXIT:-0}"
+exit "${FAKE_PG_RESTORE_LIST_EXIT:-0}"
 STUB
 
 chmod +x "$TMP_DIR/bin/pg_dump" "$TMP_DIR/bin/pg_restore"
