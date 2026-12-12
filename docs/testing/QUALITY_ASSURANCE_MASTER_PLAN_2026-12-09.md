@@ -428,3 +428,25 @@ Se inspeccionó el baseline antiguo `backend/tests/load/baseline.js`: no se reut
 - QA-19-004 ya tiene `frontend/e2e/perf-budget.spec.ts` para LCP/load fallback y DOM interactive en dev server. El acceptance se corrigió para no afirmar que hoy mida INP, CLS o memoria; esos presupuestos de dispositivo real siguen pendientes.
 
 QA-19-001 y QA-19-002 pasan a `EXISTING_NOT_RUN`. QA-19-003 sigue `TO_AUTHOR` por falta de precio verificable y decisión Owner. QA-19-004 sigue `EXISTING_NOT_RUN`. FX-PERFORMANCE pasa a `EXISTING_SYNTHETIC_CANDIDATE`. No se ejecutó k6, fake provider, SQL, benchmark, build ni test.
+
+## 11. Construction update — 2026-12-12 (QA-18 / QA-20)
+
+### QA-18 — native harness boundary
+
+- Android `MainActivity` remains a minimal `BridgeActivity` subclass. The existing `NativeLifecycleTest` covers ActivityScenario launch, foreground/background lifecycle transition and recreation only.
+- The inspected native project does not yet expose a verified app-level WebView navigation/back contract. No system-back assertion was added by guessing Capacitor internals or assuming how the installed App plugin dispatches history.
+- The iOS Xcode project currently declares one application target; no XCTest/XCUITest target or test bundle is present in the project file. Do not invent an unattached test target.
+- Native push remains deferred: the web hook uses Service Worker + PushManager + VAPID. The generated Android project references the Capacitor push plugin, but the inspected app manifest/configuration does not establish a working FCM registration path or checked-in Firebase configuration. Do not add a native permission test until native push is actually wired.
+- QA-18 remains open. Next valid work is to author an explicit platform acceptance contract and later add tests only against a real, configured Android/iOS harness.
+
+### QA-20 — static provenance preflight authored, full assurance still open
+
+- Added `scripts/check_supply_chain_provenance.py`. It reads npm lock metadata, exact-pinned direct Python requirements, all nested GitHub workflow action references and tracked text files for a narrow set of recognizable credential formats. It does not install packages, contact registries, query vulnerability databases, generate an SBOM or execute tests.
+- The npm lockfile inspection covered 392 package-map entries; all non-root package entries had version, license, HTTPS resolution and SHA-512 integrity metadata in the inspected branch snapshot.
+- Added six synthetic regressions in `tests/test_supply_chain_provenance.py` and fixture bytes in `tests/fixtures/supply_chain/provenance_cases.json`. The cases cover valid metadata, missing npm license, non-exact Python requirements, mutable GitHub Action tags, recognizable credential shapes and safe environment-variable references.
+- Wired the read-only preflight into the CI preflight step and the new test module into the WAOS regression list. Construction commits use `[skip ci]`; this wiring has not been triggered or executed.
+- QA-20-005 is `EXISTING_NOT_RUN`. QA-20-004 remains `TO_AUTHOR`: `backend/requirements.txt` pins direct dependencies only; there is no Python transitive lockfile; no complete npm+Python SBOM is generated; license metadata is not independently checked against upstream legal terms; the credential patterns are not a history-aware secret scanner; and action coverage still needs independent reconciliation against every workflow in the final tree.
+- The preflight deliberately reports `complete: false`; its success must never be represented as a clean vulnerability audit, complete SBOM, or supply-chain certification.
+
+All QA-18/QA-20 artifacts remain NOT_RUN. No Android/iOS sync, dependency installation, package audit, SBOM generation, tests, builds, migration, SQL, benchmark, or workflow execution was performed.
+
