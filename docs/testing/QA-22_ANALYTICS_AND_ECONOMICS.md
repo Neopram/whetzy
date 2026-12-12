@@ -15,9 +15,9 @@ eligible_business_user := is_internal == false AND role != "owner"
 
 This applies to registration counts, first-quiz event counts, D1/D7/D30 cohorts, CURR, D35 conversion, DAU/engagement, current-payer activity, BKT skill mastery and H4 unseen-first-attempt evaluation. User-linked events are joined to their current user row before counting, so an account marked internal later is excluded from subsequent aggregates as well.
 
-The rule intentionally does not rewrite or delete historical user events. It changes which accounts contribute to business-facing analytics at query time.
+The rule intentionally does not rewrite or delete historical user events. It changes which accounts contribute to business-facing analytics at query time. This is a current-state classification, not an immutable event-time snapshot: toggling `is_internal` later can retroactively change historical aggregate results. No effective-dated internal-account eligibility history currently exists.
 
-Anonymous browser events remain anonymous under ADR-68. The authenticated client-event ingestion endpoint now discards new batches submitted by internal accounts and the Owner before writing rows; the persisted event still has \`user_id = NULL\` and no IP. Previously stored anonymous events cannot be attributed retroactively and cannot be reliably removed by account identity.
+Anonymous browser events remain anonymous under ADR-68. The authenticated client-event ingestion endpoint now discards new batches submitted by internal accounts and the Owner before writing rows; the persisted event still has \`user_id = NULL\` and no IP. Previously stored anonymous events cannot be attributed retroactively and cannot be reliably removed by account identity. Consequently, anonymous checkout/survey/feedback visit totals for periods before this ingestion guard may include internal or Owner activity; those historic rows cannot be separated from external traffic with the current schema.
 
 ## 2. Metric dictionary and contracts
 
