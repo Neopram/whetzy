@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-12",
-  "total_cases": 100,
+  "total_cases": 101,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1410,6 +1410,20 @@
       "target_path": "tests/test_sbom_provenance.py",
       "fixture_id": "FX-SUPPLYCHAIN",
       "acceptance": "Both CycloneDX artifacts provide generator/version/timestamp, component PackageURLs, exact versions, license evidence and complete non-dangling dependency nodes; component identity sets equal the corresponding npm and Python lock inventories. Actual locks and generated SBOM artifacts remain absent until final generation.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-20-007",
+      "family_id": "QA-20",
+      "title": "Pinned redacted secret scanner examines all reachable Git history",
+      "kind": "security",
+      "priority": "CRITICAL",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "tests/test_secret_history_scan.py",
+      "fixture_id": "FX-SUPPLYCHAIN",
+      "acceptance": "CI fetches complete Git history, downloads Gitleaks v8.30.1 from the official release URL, verifies its published Linux x64 SHA-256, checks the exact binary version, and scans --all reachable refs with redaction. Findings or scanner errors fail the check; scan output is redacted and is not persisted as an unredacted artifact. This case is authored but the scanner has not been executed.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
