@@ -394,11 +394,11 @@
     {
       "fixture_id": "FX-OPS",
       "name": "Disposable backup/restore and incident snapshots",
-      "status": "TO_AUTHOR",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
       "applicable_families": [
         "QA-21"
       ],
-      "strategy": "Disposable PostgreSQL dump, checksum, recovery point and failure injection plan.",
+      "strategy": "Synthetic disposable backup/restore metadata and failure scenarios in tests/fixtures/operations/restore_contracts.json; stubbed pg_dump/pg_restore contracts cover atomic publication, checksum sidecars, target safety and transaction failure; rollback-drill plan uses synthetic evidence fields only. No database or production data.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -407,7 +407,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Synthetic fixture bytes are authored. scripts/test_db_backup_atomicity.sh and scripts/test_db_restore_error_handling.sh are stub-only and have not been executed. tests/test_recovery_runbook_contract.py guards non-destructive rollback guidance. No actual PostgreSQL dump, database restore, staging rollback drill, RPO/RTO decision or production recovery was performed; full application-invariant and row-checksum coverage remains pending."
     },
     {
       "fixture_id": "FX-ANALYTICS",
