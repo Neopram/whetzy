@@ -418,7 +418,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/WHETZY_CI_STATIC_AUDIT_2026-11-30.md` | auditoría-viva | estructura, cobertura declarada, gates, artefactos y bloqueos de ejecución del workflow CI | actualizar con logs y SHA real; no equiparar YAML completo con CI operativo | 2026-11-30 |
 | `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md` | seguridad-viva | threat model del playground, riesgo same-origin Worker/IndexedDB/CacheStorage y plan de aceptación | P0 abierto; requiere decisión supersedente ADR-10 y pruebas Chromium/Firefox/WebKit exact-SHA | 2026-11-30 |
 | `docs/AGENT_OS/PROMPT_SCRIPTS/HIERARCHICAL_PLANNER.md` | referencia-viva | contrato del planificador jerárquico WAOS; describe DAG, límites y validación, no ejecución autónoma | mantener sincronizado con `scripts/waos_hierarchy.py` y sus regresiones | 2026-12-05 |
-| `docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md` | operativo-vivo | matriz integral de aceptación y plan para construir todas las pruebas sin ejecutarlas antes del gate final; incluye corte QA-18/QA-20 del 2026-12-12 | actualizar el estado por SHA; nunca convertir pruebas escritas en PASS | 2026-12-12 |
+| `docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md` | operativo-vivo | matriz integral de aceptación y plan para construir todas las pruebas sin ejecutarlas antes del gate final; incluye cortes QA-18/QA-21 del 2026-12-12 | actualizar el estado por SHA; nunca convertir pruebas escritas en PASS | 2026-12-12 |
 | `docs/testing/QA-20_SUPPLY_CHAIN.md` | operativo-vivo | contrato para congelar dependencias Python, generar y validar SBOM CycloneDX, revisar licencias y cubrir el historial de secretos | mantener instrucciones separadas de ejecución; completar solo con evidencia final-SHA | 2026-12-12 |
 | `docs/testing/operations/rollback-drill.md` | operativo-vivo | contrato de ensayo de rollback y recuperación en staging aislado; exige SHA, revisiones Alembic, backup, invariantes y aprobación Owner | documenta procedimiento, no evidencia una ejecución; completar con rehearsal exact-SHA | 2026-12-12 |
 
@@ -431,7 +431,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 ## Catálogo de pruebas — 2026-12-09
 
-| `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido; QA-20 registra la cobertura parcial de provenance | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-12 |
+| `docs/testing/acceptance-matrix.v1.json` | operativo-vivo | 24 familias QA, estados conocidos y gates exact-SHA en modo diferido; QA-20 provenance y QA-21 backup/restore permanecen parciales | mantener paths, riesgos y estados sincronizados; nunca marcar PASS desde el inventario | 2026-12-12 |
 | `docs/testing/test-cases.v1.json` | operativo-vivo | 105 contratos de caso con ID estable, tipo, ruta destino, fixture, aceptación y estado NOT_RUN | 83 existentes y 11 pendientes de autoría; ejecutar solo en el gate final | 2026-12-12 |
 | `docs/testing/fixture-catalog.v1.json` | operativo-vivo | 27 contratos de fixtures sintéticos sin PII real, secretos ni proveedores live | 15 candidatos existentes, 8 pendientes de autoría, 3 Owner decisions y 1 revisión independiente; conservar determinismo y reset seguro | 2026-12-12 |
 | `docs/testing/test-case.schema.json` | contrato | esquema JSON para validar el catálogo de casos QA | versionar de forma compatible y mantenerlo alineado con el validador | 2026-12-09 |
