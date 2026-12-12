@@ -11,6 +11,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -95,12 +96,21 @@ def validate_cyclonedx_sbom(payload: Any, ecosystem: str) -> dict[str, Any]:
     timestamp = metadata.get("timestamp")
     if not isinstance(timestamp, str) or not timestamp.strip():
         raise SbomProvenanceError("SBOM generation timestamp is required")
+    try:
+        datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SbomProvenanceError("SBOM generation timestamp must be ISO-8601") from exc
     tools = metadata.get("tools")
     tool_items = tools if isinstance(tools, list) else (
         tools.get("components", []) if isinstance(tools, dict) else []
     )
-    if not isinstance(tool_items, list) or not tool_items:
-        raise SbomProvenanceError("SBOM generator tool provenance is required")
+    if not isinstance(tool_items, list) or not any(
+        isinstance(tool, dict)
+        and isinstance(tool.get("name"), str) and tool["name"].strip()
+        and isinstance(tool.get("version"), str) and tool["version"].strip()
+        for tool in tool_items
+    ):
+        raise SbomProvenanceError("SBOM generator name and version provenance is required")
 
     components = payload.get("components")
     if not isinstance(components, list) or not components:
@@ -153,6 +163,11 @@ def validate_cyclonedx_sbom(payload: Any, ecosystem: str) -> dict[str, Any]:
         for target in depends_on:
             if not isinstance(target, str) or target not in refs:
                 raise SbomProvenanceError(f"dependencies[{index}] references an unknown component")
+    missing_nodes = sorted(refs - dependency_refs)
+    if missing_nodes:
+        raise SbomProvenanceError(
+            f"dependency graph omits component nodes: {missing_nodes[:10]}"
+        )
 
     text = json.dumps(payload, ensure_ascii=False)
     for kind, pattern in SECRET_PATTERNS.items():
