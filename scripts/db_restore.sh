@@ -11,7 +11,7 @@
 #   DB_NAME       source database name; default: neurium
 #   PGPASSWORD    required unless a .pgpass file is configured
 #
-# The target database must exist, differ from DB_NAME, and contain no user tables.
+# The target database must exist, differ from DB_NAME, and contain no user objects.
 # When a SHA-256 sidecar exists it is verified before pg_restore. Legacy dumps
 # without a sidecar are accepted with an explicit warning.
 set -euo pipefail
@@ -66,7 +66,7 @@ TABLE_COUNT="$(psql \
       WHERE nspname NOT IN ('pg_catalog', 'information_schema', 'public') AND nspname NOT LIKE 'pg_toast%');")"
 TABLE_COUNT="$(printf '%s' "$TABLE_COUNT" | tr -d '[:space:]')"
 if [[ ! "$TABLE_COUNT" =~ ^[0-9]+$ || "$TABLE_COUNT" != "0" ]]; then
-  echo "[restore] ERROR: target database must be empty (user_table_count=${TABLE_COUNT:-invalid})" >&2
+  echo "[restore] ERROR: target database must be empty (user_object_count=${TABLE_COUNT:-invalid})" >&2
   exit 1
 fi
 
