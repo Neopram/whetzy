@@ -8,7 +8,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.check_secret_history import (
+    LINUX_X64_ASSET,
     LINUX_X64_SHA256,
+    LINUX_X64_URL,
     PINNED_VERSION,
     SecretHistoryScanError,
     build_scan_command,
@@ -29,6 +31,8 @@ class SecretHistoryScanTests(unittest.TestCase):
         fixture = _fixture()
         self.assertEqual(PINNED_VERSION, fixture["scanner"]["version"])
         self.assertEqual(LINUX_X64_SHA256, fixture["scanner"]["sha256"])
+        self.assertEqual(LINUX_X64_ASSET, fixture["scanner"]["asset"])
+        self.assertIn(fixture["scanner"]["asset"], LINUX_X64_URL)
         self.assertEqual(fixture["scanner"]["report_format"], "json")
 
     def test_version_gate_accepts_only_the_pinned_release(self):
@@ -50,17 +54,6 @@ class SecretHistoryScanTests(unittest.TestCase):
         self.assertIn("json", command)
         self.assertIn("--log-opts=--all", command)
         self.assertEqual(command[-1], str(repository.resolve()))
-        self.assertNotIn("--report-path", command)
-
-    def test_scan_report_is_redacted_json_on_stdout_not_a_persisted_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            repository = Path(tmp) / "repo"
-            repository.mkdir()
-            (repository / ".git").mkdir()
-            command = build_scan_command("gitleaks", repository)
-        self.assertIn("--redact", command)
-        self.assertIn("--report-format", command)
-        self.assertIn("json", command)
         self.assertNotIn("--report-path", command)
 
     def test_scan_requires_real_git_metadata(self):
