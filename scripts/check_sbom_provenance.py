@@ -224,7 +224,8 @@ def python_lock_identities(lock_text: str) -> set[tuple[str, str]]:
         if not line or line.startswith("#"):
             continue
         if line.startswith("--hash="):
-            if current_identity is None or not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", line):
+            hash_token = line.rstrip("\\").strip()
+            if current_identity is None or not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", hash_token):
                 raise SbomProvenanceError("Python lock hash must be SHA-256 and follow its pinned package")
             hashes_seen[current_identity] = True
             continue
@@ -240,9 +241,10 @@ def python_lock_identities(lock_text: str) -> set[tuple[str, str]]:
         current_identity = (_canonical_name(package), match.group(2))
         expected.add(current_identity)
         hashes_seen[current_identity] = False
-        trailing = line[match.end():].strip().rstrip("\\").strip()
+        trailing = line[match.end():].strip()
         if trailing.startswith("--hash="):
-            if not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", trailing):
+            hash_token = trailing.rstrip("\\").strip()
+            if not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", hash_token):
                 raise SbomProvenanceError("Python lock hash must be SHA-256")
             hashes_seen[current_identity] = True
         elif trailing and trailing != "\\":
