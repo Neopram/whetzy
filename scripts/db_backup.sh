@@ -39,12 +39,16 @@ fi
 TEMP_OUTPUT="$(mktemp "${OUTPUT}.tmp.XXXXXX")"
 TEMP_CHECKSUM="$(mktemp "${CHECKSUM_OUTPUT}.tmp.XXXXXX")"
 PUBLISHED_ARCHIVE=false
+PUBLISHED_CHECKSUM=false
 PUBLISHED=false
 
 cleanup() {
   rm -f "$TEMP_OUTPUT" "$TEMP_CHECKSUM"
   if [[ "$PUBLISHED_ARCHIVE" == "true" && "$PUBLISHED" != "true" ]]; then
     rm -f "$OUTPUT"
+  fi
+  if [[ "$PUBLISHED_CHECKSUM" == "true" && "$PUBLISHED" != "true" ]]; then
+    rm -f "$CHECKSUM_OUTPUT"
   fi
 }
 trap cleanup EXIT
@@ -69,9 +73,13 @@ printf '%s  %s\n' "$HASH" "$OUTPUT_BASE" > "$TEMP_CHECKSUM"
 
 # Both renames stay on the output filesystem; an incomplete dump is never
 # published as a successful backup.
+# Publish the checksum first: a consumer can never observe the archive without
+# its integrity sidecar. Before the archive link appears, restores still fail
+# closed because the backup file itself is absent.
+ln -- "$TEMP_CHECKSUM" "$CHECKSUM_OUTPUT"
+PUBLISHED_CHECKSUM=true
 ln -- "$TEMP_OUTPUT" "$OUTPUT"
 PUBLISHED_ARCHIVE=true
-ln -- "$TEMP_CHECKSUM" "$CHECKSUM_OUTPUT"
 rm -f "$TEMP_OUTPUT" "$TEMP_CHECKSUM"
 PUBLISHED=true
 trap - EXIT
