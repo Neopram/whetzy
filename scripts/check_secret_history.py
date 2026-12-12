@@ -30,7 +30,7 @@ class SecretHistoryScanError(ValueError):
 
 
 def is_pinned_version(output: str) -> bool:
-    return isinstance(output, str) and VERSION_RE.search(output.strip()) is not None
+    return isinstance(output, str) and VERSION_RE.fullmatch(output.strip()) is not None
 
 
 def build_scan_command(
