@@ -142,9 +142,10 @@ def build_provenance_summary(
 def _read_repository_inputs() -> tuple[Any, str, dict[str, str], dict[str, str]]:
     lock = json.loads(PACKAGE_LOCK.read_text(encoding="utf-8"))
     requirements = PYTHON_REQUIREMENTS.read_text(encoding="utf-8")
+    workflow_paths = sorted(WORKFLOWS.rglob("*.yml")) + sorted(WORKFLOWS.rglob("*.yaml"))
     workflows = {
-        path.name: path.read_text(encoding="utf-8")
-        for path in sorted(WORKFLOWS.glob("*.yml")) + sorted(WORKFLOWS.glob("*.yaml"))
+        path.relative_to(ROOT).as_posix(): path.read_text(encoding="utf-8")
+        for path in workflow_paths
     }
     tracked = subprocess.run(
         ["git", "ls-files", "-z"],
