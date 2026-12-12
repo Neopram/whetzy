@@ -80,6 +80,20 @@ class SecretHistoryScanTests(unittest.TestCase):
         self.assertIn("--redact", command)
 
     @patch("scripts.check_secret_history.subprocess.run")
+    def test_detected_history_finding_propagates_failure_status(self, mocked_run):
+        fixture = _fixture()
+        mocked_run.side_effect = [
+            type("Completed", (), {"returncode": 0, "stdout": fixture["version_outputs"]["valid"], "stderr": ""})(),
+            type("Completed", (), {"returncode": 1})(),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            repository = Path(tmp) / "repo"
+            repository.mkdir()
+            (repository / ".git").mkdir()
+            result = run_history_scan("gitleaks", repository)
+        self.assertEqual(result, 1)
+
+    @patch("scripts.check_secret_history.subprocess.run")
     def test_wrong_scanner_version_stops_before_history_scan(self, mocked_run):
         fixture = _fixture()
         mocked_run.return_value = type(
