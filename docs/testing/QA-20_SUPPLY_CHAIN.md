@@ -91,6 +91,8 @@ Final evidence must include:
 
 Do not use a successful SBOM generation as a substitute for dependency vulnerability scanning. Do not silently add ignores to make audits pass.
 
+A read-only queue exporter, `scripts/export_license_review.py`, converts the CycloneDX license declarations into a deterministic human-review JSON queue. It preserves SPDX identifiers/expressions, license names and URLs, and classifies `NONE`, `NOASSERTION`, custom names and missing declarations as manual-review cases. Every row starts with `decision: PENDING`, no reviewer or review date, and no legal approval. The exporter performs no upstream URL fetch, compatibility conclusion or license grant. CI invokes it in incomplete-tolerant mode and includes `tests/test_license_review_queue.py` in the deferred regression list. QA-20-008 tracks the contract; actual queue generation waits until the real SBOM pair exists.
+
 ## 5. History-aware secret scanning
 
 `scripts/check_supply_chain_provenance.py` scans recognizable credential patterns in tracked working-tree text. This is intentionally a small defensive preflight, not a release secret scan.
@@ -127,6 +129,8 @@ The test fixture uses mocked subprocess calls only. The pinned binary has not be
 | `scripts/check_secret_history.py` | Verify pinned scanner version and scan all reachable Git history with redaction | Authored; NOT_RUN |
 | `tests/test_secret_history_scan.py` | Synthetic contracts for version pin, checksum, full-history invocation and fail-closed wrapper | Authored; NOT_RUN |
 | `tests/fixtures/supply_chain/secret_history_cases.json` | Synthetic scanner metadata and positive/negative version outputs | Authored |
+| `scripts/export_license_review.py` | Create a deterministic pending human-review queue from CycloneDX license declarations | Authored; NOT_RUN |
+| `tests/test_license_review_queue.py` | Synthetic license evidence classification; verifies that no automatic approval is created | Authored; NOT_RUN |
 | History-aware secret scan evidence | Actual repository-history findings and redacted dispositions | TO_AUTHOR; scanner has not been downloaded or executed |
 
 No package resolver, dependency install, SBOM generator, vulnerability audit, license scanner, secret scanner, test, build or workflow was executed while authoring this document.
