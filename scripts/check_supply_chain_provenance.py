@@ -155,15 +155,19 @@ def _read_repository_inputs() -> tuple[Any, str, dict[str, str], dict[str, str]]
         text=False,
     ).stdout.split(b"\0")
     secret_files: dict[str, str] = {}
+    max_file_bytes = 2 * 1024 * 1024
     for raw_path in tracked:
         if not raw_path:
             continue
         relative = raw_path.decode("utf-8", errors="strict")
         candidate = ROOT / relative
-        if candidate.suffix.lower() not in {".py", ".js", ".jsx", ".ts", ".tsx", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".env", ".pem", ".key"}:
-            continue
         try:
-            secret_files[relative] = candidate.read_text(encoding="utf-8")
+            if candidate.is_symlink() or not candidate.is_file():
+                continue
+            raw_content = candidate.read_bytes()
+            if len(raw_content) > max_file_bytes or b"\0" in raw_content:
+                continue
+            secret_files[relative] = raw_content.decode("utf-8", errors="strict")
         except (OSError, UnicodeDecodeError):
             continue
     return lock, requirements, workflows, secret_files
