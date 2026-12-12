@@ -95,7 +95,7 @@ Do not use a successful SBOM generation as a substitute for dependency vulnerabi
 
 `scripts/check_supply_chain_provenance.py` scans recognizable credential patterns in tracked working-tree text. This is intentionally a small defensive preflight, not a release secret scan.
 
-A dedicated history-aware scan must inspect commit patches reachable from repository refs, not only the current file tree. Gitleaks' Git mode scans patches via `git log -p` and accepts `--log-opts`; the authored invocation uses `--log-opts=--all` after CI fetches complete repository history. Upstream explicitly describes Gitleaks as feature-complete, with future releases limited to security patches, and points future development toward Betterleaks. It is therefore a **provisionally pinned compatibility choice**, not a long-term tool commitment; reassess Gitleaks/Betterleaks before future upgrades rather than silently switching providers. <Link citation omitted>
+A dedicated history-aware scan must inspect commit patches reachable from repository refs, not only the current file tree. Gitleaks' Git mode scans patches via `git log -p` and accepts `--log-opts`; the authored invocation uses `--log-opts=--all` after CI fetches complete repository history. Upstream explicitly describes Gitleaks as feature-complete, with future releases limited to security patches, and points future development toward Betterleaks. It is therefore a **provisionally pinned compatibility choice**, not a long-term tool commitment; reassess Gitleaks/Betterleaks before future upgrades rather than silently switching providers.
 
 Pinned release evidence at this cut:
 - Version: `8.30.1` (upstream release marked latest on 2026-12-12).
