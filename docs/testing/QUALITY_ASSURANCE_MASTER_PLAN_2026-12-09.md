@@ -470,3 +470,19 @@ All QA-18/QA-20 artifacts remain NOT_RUN. No Android/iOS sync, dependency instal
 
 No dependency resolution, install, SBOM generation, vulnerability audit, license scan, secret scan, test, build, migration, SQL, benchmark or workflow was executed. The Gitleaks download, checksum verification and history scan are defined in CI but remain unexecuted under deferred validation.
 
+## 13. Construction update — 2026-12-12 (QA-21 backup/restore safety)
+
+- Hardened `scripts/db_backup.sh`: custom-format archive is first written to a same-directory temporary file, parsed via `pg_restore --list`, hashed with SHA-256, then published without overwriting an existing archive or sidecar. `umask 077` gives owner-only permissions; failed dump/archive validation cleans temporary files and does not publish an incomplete backup.
+- Hardened `scripts/db_restore.sh`: target database is explicit and must differ from `DB_NAME`; existing SHA-256 sidecars are verified before any database connection, legacy sidecar-less archives are explicitly warned; target must have no user relations, functions, types or non-default schemas; restore uses `--exit-on-error --single-transaction`; post-restore `users` verification is only reached after success.
+- Restricted destructive `scripts/db_restore_test.sh` to explicit `WHETZY_RESTORE_TEST_ACK=DISPOSABLE_ONLY`, loopback host and local port 5433. It creates uniquely named temporary databases, compares six core table row counts and requires a truncated archive to fail with no user objects left behind. It does not claim row-level checksums or full application invariants.
+- Added stub-only shell harnesses `scripts/test_db_backup_atomicity.sh` and `scripts/test_db_restore_error_handling.sh`, included under the CI shell-contract step. They use fake `pg_dump`, `pg_restore` and `psql` executables and do not connect to a database. Both remain NOT_RUN.
+- Added synthetic metadata fixture `tests/fixtures/operations/restore_contracts.json` and `tests/test_recovery_runbook_contract.py` for static rollback guidance, local-only smoke guards and recovery contract assertions. These remain NOT_RUN.
+- Replaced the unsafe production runbook instruction to issue a generic `alembic downgrade -1` with migration-specific review, schema-compatibility assessment, isolated restoration and explicit Owner authorization. The runbook now distinguishes historical restore log evidence from the revised NOT_RUN safeguards.
+- Added `docs/testing/operations/rollback-drill.md`. It defines a staged rehearsal and evidence record for candidate/last-good SHA, deployment IDs, Alembic revisions, backup checksum, row counts, migration-specific invariants and Owner/reviewer decisions. No rehearsal was performed; RPO/RTO remain unapproved.
+- QA-21-005 covers atomic backup publication and QA-21-006 covers restore checksum/target/transaction contracts; QA-21-007 guards governed rollback documentation. QA-21-003 remains TO_AUTHOR for the actual isolated staging rehearsal, and QA-21-004 remains TO_AUTHOR pending a concrete notification channel and operational alert integration.
+- FX-OPS now has synthetic fixture bytes and is an EXISTING_SYNTHETIC_CANDIDATE. Actual database dump/restore, checksums against a live backup, staging rollback, recovery cutover and production procedures remain unexecuted.
+
+**Updated catalog:** 105 cases = 83 `EXISTING_NOT_RUN`, 11 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 15 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. Every execution status remains `NOT_RUN`.
+
+No tests, shell scripts, database commands, migrations, backup/restore, build, audit, staging drill or workflow were executed.
+
