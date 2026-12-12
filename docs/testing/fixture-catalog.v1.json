@@ -416,7 +416,7 @@
       "applicable_families": [
         "QA-22"
       ],
-      "strategy": "Synthetic events, refunds, fees, dates and small-cohort edge cases.",
+      "strategy": "Synthetic external/internal/Owner account cohorts, 1/7/30-day return windows, D35 subscription-start events, UTC session days, skill-mastery values and anonymous checkout events in tests/fixtures/analytics/business_kpi_exclusions.json. Provider-money reconciliation fixture remains incomplete because no durable transaction/adjustment/settlement ledger exists; no real revenue values are fabricated.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -425,7 +425,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Metric exclusion and anonymous-event ingestion contracts are authored in backend/tests/integration/test_analytics_business_exclusions.py and remain NOT_RUN. The fixture records synthetic expected counts only. No normalized provider transaction ledger, verified fee/tax/refund semantics or actual revenue reconciliation fixture exists; QA-22-002 remains TO_AUTHOR. Privacy suppression remains blocked on the Owner/privacy decision in QA-22-003."
     },
     {
       "fixture_id": "FX-ADMIN",
