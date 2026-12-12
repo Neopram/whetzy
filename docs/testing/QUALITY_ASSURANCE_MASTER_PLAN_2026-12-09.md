@@ -450,3 +450,20 @@ QA-19-001 y QA-19-002 pasan a `EXISTING_NOT_RUN`. QA-19-003 sigue `TO_AUTHOR` po
 
 All QA-18/QA-20 artifacts remain NOT_RUN. No Android/iOS sync, dependency installation, package audit, SBOM generation, tests, builds, migration, SQL, benchmark, or workflow execution was performed.
 
+## 12. Construction update — 2026-12-12 (QA-20 lock/SBOM)
+
+- Added `docs/testing/QA-20_SUPPLY_CHAIN.md` defining the Python transitive-lock migration, lock consumers, dual SBOM generation, license review, vulnerability evidence and history-aware secret-scanning contract.
+- Researched the lock resolver choice. `pip-tools==7.6.2` is the current pinned candidate for compiling the existing direct input to a hash-bearing requirements lock. It is not added as an application dependency. The lock itself is deliberately not fabricated: resolution and artifact-hash collection require the deferred resolver run in the target Python/Linux environment. The proposed process must first reconcile the existing CI-only unpinned tools and Docker/CI consumers.
+- Rejected native `pip lock` as the sole contract for now because upstream labels it experimental and says the generated lock is only guaranteed for the Python version/platform on which it is made.
+- Added `scripts/check_sbom_provenance.py`. The offline checker validates CycloneDX metadata, generator identity/version, ISO-8601 timestamp, component PackageURLs, exact versions, license evidence, unique references, full dependency nodes and non-dangling relationships. It compares all npm/PyPI package identities to their corresponding frozen lock inventory and requires SHA-256 hashes for every package in the Python lock.
+- The checker defaults to missing final artifacts as `INCOMPLETE` with a zero exit status, so construction CI does not misrepresent missing evidence as a pass. The release gate must use `--require-complete` once the Python lock and both generated SBOMs exist.
+- Added nine synthetic SBOM/lock regression tests in `tests/test_sbom_provenance.py` and `tests/fixtures/supply_chain/cyclonedx_pair_cases.json`. The pair fixture is not a real Whetzy SBOM and its package metadata is deliberately synthetic.
+- CI now includes the nonblocking SBOM preflight and the synthetic test module in its regression list. All construction commits use `[skip ci]`; no workflows have been triggered by this work.
+- Official generation plan: npm `npm sbom --sbom-format=cyclonedx --package-lock-only --sbom-type=application`; Python `cyclonedx-py requirements backend/requirements.lock --sv 1.6 --of JSON --output-reproducible`. These commands are documented for the final evidence phase only and have not been run.
+- Gitleaks is recorded as a possible history-scan candidate, not adopted or executed. The final scan must cover Git commit history, use a verified pinned release/checksum, redact findings and require rotation/remediation for confirmed exposures.
+- QA-20-006 now represents the pairwise SBOM-to-lock acceptance contract. QA-20-004 remains `TO_AUTHOR` until the real Python lock, real SBOM pair, complete license evidence and history-aware secret scan exist.
+
+**Updated catalog:** 100 cases = 78 `EXISTING_NOT_RUN`, 11 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 14 `EXISTING_SYNTHETIC_CANDIDATE`, 9 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. Every execution status remains `NOT_RUN`.
+
+No dependency resolution, install, SBOM generation, vulnerability audit, license scan, secret scan, test, build, migration, SQL, benchmark or workflow was executed.
+
