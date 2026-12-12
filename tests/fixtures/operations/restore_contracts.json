@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "policy": "SYNTHETIC_ONLY_NO_LIVE_SERVICES",
+  "generated_at": "2026-12-12",
+  "backup": {
+    "archive_name": "synthetic-postgres.dump",
+    "format": "custom",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sidecar_name": "synthetic-postgres.dump.sha256",
+    "permissions": "0600",
+    "source_database": "whetzy_fixture_source",
+    "contains_real_data": false
+  },
+  "restore": {
+    "target_database": "whetzy_fixture_recovery",
+    "target_must_differ_from_source": true,
+    "target_must_be_empty": true,
+    "checksum_required_for_new_backups": true,
+    "restore_transaction": "single",
+    "exit_on_error": true,
+    "verify_after_restore": [
+      "users",
+      "health_ready",
+      "scenario_invariants"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "backup_dump_failure",
+      "expected": "no_final_archive_or_checksum"
+    },
+    {
+      "id": "backup_archive_validation_failure",
+      "expected": "no_final_archive_or_checksum"
+    },
+    {
+      "id": "checksum_mismatch",
+      "expected": "reject_before_target_query_or_restore"
+    },
+    {
+      "id": "source_target_collision",
+      "expected": "reject_before_database_query"
+    },
+    {
+      "id": "nonempty_target",
+      "expected": "reject_before_restore"
+    },
+    {
+      "id": "restore_failure",
+      "expected": "nonzero_exit_and_no_partial_user_objects"
+    },
+    {
+      "id": "truncated_archive",
+      "expected": "reject_and_preserve_empty_target"
+    }
+  ],
+  "forbidden": {
+    "production_database": false,
+    "live_credentials": false,
+    "real_dump_bytes": false,
+    "real_personal_data": false,
+    "provider_calls": false
+  }
+}
