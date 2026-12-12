@@ -550,16 +550,28 @@
       "name": "Analytics and unit economics",
       "wave": "W10",
       "risk": "MEDIUM",
-      "state": "Partial; no business acceptance",
+      "state": "USER_METRIC_EXCLUSIONS_AND_PRIVACY_RECONCILIATION_CONTRACT_AUTHORED_NOT_RUN",
       "existing_paths": [
         "backend/tests/integration/test_analytics.py",
-        "backend/tests/integration/test_analytics_dashboard.py"
+        "backend/tests/integration/test_analytics_dashboard.py",
+        "backend/app/services/analytics.py",
+        "backend/app/api/v1/endpoints/analytics.py",
+        "backend/tests/integration/test_analytics_business_exclusions.py",
+        "tests/fixtures/analytics/business_kpi_exclusions.json",
+        "docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md",
+        "backend/app/models/paddle_event.py",
+        "backend/app/models/payment_provider_event.py",
+        "backend/app/api/v1/endpoints/webhooks.py"
       ],
       "planned_cases": [
         "Metric definitions and source freshness",
         "Cohort and funnel calculations",
         "Revenue/fees/refunds reconciliation",
-        "Privacy aggregation and small-cohort suppression"
+        "Privacy aggregation and small-cohort suppression",
+        "User-linked business dashboard metrics exclude Owner and Owner-managed is_internal accounts at query time; anonymous ADR-68 events remain user-ID-free.",
+        "New anonymous client-event batches from internal/Owner accounts are dropped before persistence; historic anonymous rows cannot be retrospectively attributed.",
+        "Financial reconciliation remains blocked until a durable provider transaction/adjustment/settlement ledger captures actual gross, tax, fee, refunds and net by currency; entitlements and price IDs are not revenue.",
+        "Small-cohort suppression/retention is Owner/privacy-decision gated; current sample_too_small flags do not suppress exact count payloads."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -610,7 +622,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 105,
+  "test_case_count": 106,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
