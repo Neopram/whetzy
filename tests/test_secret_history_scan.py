@@ -43,22 +43,25 @@ class SecretHistoryScanTests(unittest.TestCase):
             repository.mkdir()
             (repository / ".git").mkdir()
             report = Path(tmp) / "reports" / "gitleaks.sarif"
-            command = build_scan_command("gitleaks", repository, report)
+            command = build_scan_command("gitleaks", repository)
         self.assertEqual(command[1], "git")
         self.assertIn("--redact", command)
         self.assertIn("--report-format", command)
-        self.assertIn("sarif", command)
+        self.assertIn("json", command)
         self.assertIn("--log-opts=--all", command)
         self.assertEqual(command[-1], str(repository.resolve()))
-        self.assertEqual(command[command.index("--report-path") + 1], str(report.resolve()))
+        self.assertNotIn("--report-path", command)
 
-    def test_scan_report_must_not_be_written_inside_repository(self):
+    def test_scan_report_is_redacted_json_on_stdout_not_a_persisted_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             repository = Path(tmp) / "repo"
             repository.mkdir()
             (repository / ".git").mkdir()
-            with self.assertRaisesRegex(SecretHistoryScanError, "outside"):
-                build_scan_command("gitleaks", repository, repository / "report.sarif")
+            command = build_scan_command("gitleaks", repository)
+        self.assertIn("--redact", command)
+        self.assertIn("--report-format", command)
+        self.assertIn("json", command)
+        self.assertNotIn("--report-path", command)
 
     def test_scan_requires_real_git_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -76,7 +79,7 @@ class SecretHistoryScanTests(unittest.TestCase):
             repository = Path(tmp) / "repo"
             repository.mkdir()
             (repository / ".git").mkdir()
-            result = run_history_scan("gitleaks", repository, Path(tmp) / "report.sarif")
+            result = run_history_scan("gitleaks", repository)
         self.assertEqual(result, 0)
         self.assertEqual(mocked_run.call_count, 2)
         command = mocked_run.call_args_list[1].args[0]
