@@ -5,8 +5,8 @@
   "source_matrix": "docs/testing/acceptance-matrix.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
-  "authored_at": "2026-12-09",
-  "total_cases": 98,
+  "authored_at": "2026-12-12",
+  "total_cases": 99,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1143,7 +1143,7 @@
       "state": "TO_AUTHOR",
       "target_path": "scripts/check_supply_chain_provenance.py",
       "fixture_id": "FX-SUPPLYCHAIN",
-      "acceptance": "Every shipped component has version/license provenance and no secret is committed.",
+      "acceptance": "Full acceptance requires a generated CycloneDX/SPDX SBOM covering npm and Python transitive components, verified license provenance, every workflow action pinned by immutable SHA, and a history-aware secret scan. The new offline preflight is intentionally partial and does not satisfy this case.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
@@ -1382,6 +1382,20 @@
       "target_path": "backend/alembic/versions/20261211_exam_progress.py; backend/app/models/exam.py; backend/app/schemas/exam.py; backend/app/api/v1/endpoints/exams.py; backend/tests/integration/test_exam_resume.py; frontend/src/services/api.ts; frontend/src/hooks/useTimedExam.ts; frontend/src/pages/MockExamScreen.tsx; frontend/src/pages/TrackExamScreen.tsx; frontend/src/test/hooks.useTimedExam.test.tsx; frontend/src/test/api.wrappers.test.ts; frontend/e2e/timed-exam-recovery.spec.ts",
       "fixture_id": "FX-ADAPTIVE",
       "acceptance": "After starting a timed mock or track final/test-out, the authenticated owner can resume the newest matching in-progress attempt and recover the same attempt_id, immutable question snapshot, original server expires_at, current question index and saved selected answers after reload/reconnect, provided the last progress write was acknowledged by the server. PUT progress persists a full answer map/index with optimistic expected_version; stale writes return 409, other owners receive 404, undelivered question IDs/out-of-range index receive 422, and expired/finished attempts cannot be mutated. Client screens restore the same attempt and serialize saves; a failed in-flight write is surfaced but there is no offline outbox yet, so unacknowledged local-only changes are not guaranteed across a hard reload; final submit remains one-time (409 on duplicate) and existing expired-submit/report/certificate contracts remain in place. Backend integration (mock, track final and test-out), hook/API wrapper and browser reload E2E contracts are authored and NOT_RUN.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-20-005",
+      "family_id": "QA-20",
+      "title": "Offline provenance preflight rejects malformed npm, Python and workflow metadata",
+      "kind": "supply_chain",
+      "priority": "HIGH",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "tests/test_supply_chain_provenance.py",
+      "fixture_id": "FX-SUPPLYCHAIN",
+      "acceptance": "Synthetic regressions cover npm version/license/source/SHA-512 metadata, exact direct Python pins, full-SHA external workflow actions, high-confidence credential patterns and an explicit incomplete status when transitive Python lock/SBOM coverage is absent.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
