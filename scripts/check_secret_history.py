@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the pinned Gitleaks Git-history scan with redacted SARIF output.
+"""Run the pinned Gitleaks Git-history scan with redacted JSON output on stdout.
 
 The binary is provisioned by CI from the upstream release archive and verified
 against the published SHA-256 before this wrapper is invoked. This script
