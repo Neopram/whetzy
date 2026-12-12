@@ -486,3 +486,19 @@ No dependency resolution, install, SBOM generation, vulnerability audit, license
 
 No tests, shell scripts, database commands, migrations, backup/restore, build, audit, staging drill or workflow were executed.
 
+## 14. Construction update — 2026-12-12 (QA-22 analytics and unit economics)
+
+- Inspected the existing analytics service, ingestion endpoint, User and UserSkillState models, webhook handlers and payment-provider event models.
+- Added a shared `_business_user_filters()` rule in `backend/app/services/analytics.py`: user-level business analytics include only `is_internal=false` and `role != owner`.
+- Applied the eligibility rule to funnel registrations and first-quiz events, D1/D7/D30 cohort queries, CURR/engagement sessions, D35 eligible cohorts and subscription-start events, current-payer activity, skill mastery, H4 unseen first-attempt evaluation and user-linked conversion steps.
+- Updated `POST /api/v1/analytics/client-events` to discard new client-event batches from internal accounts and the Owner before writing the still-anonymous aggregate row. Normal events continue to be stored without `user_id` or IP under ADR-68. Historic anonymous events cannot be attributed retroactively and have not been rewritten.
+- Added `tests/fixtures/analytics/business_kpi_exclusions.json` and `backend/tests/integration/test_analytics_business_exclusions.py`. The synthetic fixture covers external/internal/Owner cohorts, D1/D7/D30, D35, UTC day activity, 31-minute sessions, mastery and anonymous checkout events. Two integration tests assert the exclusions and anonymity contracts. Both remain NOT_RUN.
+- Added `docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md` and indexed it in `docs/README.md` and `docs/INVENTARIO_DOCS.md`. The document records source, numerator/denominator, timezone/window, exclusion and freshness limitations for the current metric family.
+- Confirmed that the payment-event models are not a financial ledger: `PaddleEvent` records identity/type/entity/time for deduplication and ordering; `BillingProviderEvent` records minimal event identity and review status without raw payload or monetary fields. The inspected Paddle transaction path grants certification entitlement but does not persist gross/tax/fee/net amounts; the refund path revokes access but does not write actual refunded money. `subscription_started` is an entitlement event, not settlement proof.
+- QA-22-002 therefore remains TO_AUTHOR until a durable, provider-backed transaction/adjustment/settlement ledger exists with currency, integer minor-unit amounts, actual fees/refunds/chargebacks, settlement references and approved accounting semantics. No revenue, MRR, net-receipt or unit-economics amounts have been inferred from premium entitlements, price IDs or legacy percentage defaults.
+- QA-22-003 remains OWNER_DECISION_REQUIRED. Current `sample_too_small` flags for survey/D35 and minimum FX samples do not suppress exact counts. No privacy threshold, complementary suppression or differencing policy has been invented.
+- QA-22-001 and QA-22-004 are EXISTING_NOT_RUN. FX-ANALYTICS remains TO_AUTHOR because a financial reconciliation fixture cannot truthfully exist before the money ledger contract is implemented.
+
+**Updated catalog:** 106 cases = 85 `EXISTING_NOT_RUN`, 10 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 15 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. Every execution status remains `NOT_RUN`.
+
+No tests, SQL, database mutation, provider call, financial statement retrieval, build, audit, dependency install, migration, benchmark or workflow was executed.
