@@ -68,6 +68,20 @@ class SbomProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(SbomProvenanceError, "specVersion"):
             validate_cyclonedx_sbom(broken, "pypi")
 
+    def test_component_without_dependency_graph_node_is_rejected(self):
+        fixture = _fixture()
+        broken = copy.deepcopy(fixture["npm_sbom"])
+        broken["dependencies"] = [{"ref": "frontend-root", "dependsOn": ["npm-left-pad"]}]
+        with self.assertRaisesRegex(SbomProvenanceError, "omits component nodes"):
+            validate_cyclonedx_sbom(broken, "npm")
+
+    def test_invalid_sbom_timestamp_is_rejected(self):
+        fixture = _fixture()
+        broken = copy.deepcopy(fixture["npm_sbom"])
+        broken["metadata"]["timestamp"] = "not-a-timestamp"
+        with self.assertRaisesRegex(SbomProvenanceError, "ISO-8601"):
+            validate_cyclonedx_sbom(broken, "npm")
+
     def test_python_lock_requires_exact_pinned_versions(self):
         with self.assertRaisesRegex(SbomProvenanceError, "no exact package==version"):
             python_lock_identities("requests>=2.0\n")
