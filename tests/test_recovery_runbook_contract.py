@@ -20,7 +20,7 @@ class RecoveryRunbookContractTests(unittest.TestCase):
         self.assertIn("alembic downgrade -1", runbook)
         self.assertNotRegex(
             runbook,
-            re.compile(r"If migration was applied:\s*alembic downgrade -1 against the prod DB", re.I),
+            re.compile(r"(?im)^\s*\d+\.\s*If migration was applied:.*alembic downgrade -1.*prod"),
         )
 
     def test_runbook_requires_owner_approval_before_production_recovery_or_cutover(self):
