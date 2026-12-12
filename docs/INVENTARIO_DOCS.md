@@ -27,9 +27,10 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | obsoleto | 6 |
 | operativo-vivo | 5 |
 | auditoría-viva | 7 |
+| operativo-vivo | 6 |
 | seguridad-viva | 1 |
 | checkpoint-histórico | 1 |
-| **Total** | **301** |
+| **Total** | **302** |
 
 ## Raíz del repo y otras carpetas
 
@@ -419,6 +420,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/WHETZY_PLAYGROUND_THREAT_MODEL_2026-11-30.md` | seguridad-viva | threat model del playground, riesgo same-origin Worker/IndexedDB/CacheStorage y plan de aceptación | P0 abierto; requiere decisión supersedente ADR-10 y pruebas Chromium/Firefox/WebKit exact-SHA | 2026-11-30 |
 | `docs/AGENT_OS/PROMPT_SCRIPTS/HIERARCHICAL_PLANNER.md` | referencia-viva | contrato del planificador jerárquico WAOS; describe DAG, límites y validación, no ejecución autónoma | mantener sincronizado con `scripts/waos_hierarchy.py` y sus regresiones | 2026-12-05 |
 | `docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md` | operativo-vivo | matriz integral de aceptación y plan para construir todas las pruebas sin ejecutarlas antes del gate final; incluye corte QA-18/QA-20 del 2026-12-12 | actualizar el estado por SHA; nunca convertir pruebas escritas en PASS | 2026-12-12 |
+| `docs/testing/QA-20_SUPPLY_CHAIN.md` | operativo-vivo | contrato para congelar dependencias Python, generar y validar SBOM CycloneDX, revisar licencias y cubrir el historial de secretos | mantener instrucciones separadas de ejecución; completar solo con evidencia final-SHA | 2026-12-12 |
 
 | `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md` | auditoría-viva | inventario Python/npm, lockfiles, Actions refs, .env y hallazgos de supply chain | completar scanner de secretos, licencias transitivas y pinning solo tras revisión; no cambiar dependencias a ciegas | 2026-11-30 |
 
