@@ -247,7 +247,7 @@ def python_lock_identities(lock_text: str) -> set[tuple[str, str]]:
             if not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", hash_token):
                 raise SbomProvenanceError("Python lock hash must be SHA-256")
             hashes_seen[current_identity] = True
-        elif trailing and trailing != "\\":
+        elif trailing and trailing != "\\" and not trailing.startswith(";"):
             raise SbomProvenanceError(f"unrecognized Python lock suffix for {current_identity}")
     close_current()
     if not expected:
