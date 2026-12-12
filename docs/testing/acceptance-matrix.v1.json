@@ -471,11 +471,14 @@
       "name": "Supply chain, secrets and licensing",
       "wave": "W1/W8",
       "risk": "CRITICAL",
-      "state": "SECURITY_OVERRIDES_AND_NODE_ENGINE_GUARD_AUTHORED_NOT_AUDITED",
+      "state": "PARTIAL_STATIC_PROVENANCE_GUARD_AUTHORED_NOT_AUDITED",
       "existing_paths": [
         "frontend/package.json",
         "frontend/package-lock.json",
-        "backend/requirements.txt"
+        "backend/requirements.txt",
+        "scripts/check_supply_chain_provenance.py",
+        "tests/test_supply_chain_provenance.py",
+        "tests/fixtures/supply_chain/provenance_cases.json"
       ],
       "planned_cases": [
         "npm audit and pip-audit clean or dated approved exception",
@@ -485,7 +488,11 @@
         "No disallowed third-party build origins",
         "Exact npm override pins and matching lockfile integrity metadata are guarded before npm audit.",
         "cross-spawn, DOMPurify, glob, minimatch, rimraf, tar and ws stay at the approved patched versions.",
-        "The declared Node.js minimum matches the actual pinned CLI, test runner and tar dependency engine requirement."
+        "The declared Node.js minimum matches the actual pinned CLI, test runner and tar dependency engine requirement.",
+        "Offline preflight validates npm lock version/license/HTTPS/SHA-512 metadata and exact-pinned direct Python requirements.",
+        "Every external action in all nested GitHub workflow files is pinned to a full immutable commit SHA; local actions are explicitly distinguished.",
+        "High-confidence credential-format scan is a narrow signal only and must not be reported as exhaustive secret scanning.",
+        "Python transitive dependency lock, complete SBOM generation, upstream license verification and history-aware secret scanning remain mandatory before QA-20-004 can close."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -575,7 +582,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 98,
+  "test_case_count": 99,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
