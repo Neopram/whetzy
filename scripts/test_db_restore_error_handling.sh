@@ -27,7 +27,7 @@ STUB
 cat > "$TMP_DIR/bin/psql" <<'STUB'
 #!/usr/bin/env bash
 case "$*" in
-  *"FROM pg_tables"*)
+  *"FROM pg_class"*)
     printf '%s\n' "${FAKE_TABLE_COUNT:-0}"
     ;;
   *"FROM users"*)
