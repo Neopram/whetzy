@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-12",
-  "total_cases": 105,
+  "total_cases": 106,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1210,10 +1210,10 @@
       "title": "Cohort retention and funnel metrics use documented denominators and time windows",
       "kind": "analytics",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_analytics_contracts.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/integration/test_analytics_business_exclusions.py",
       "fixture_id": "FX-ANALYTICS",
-      "acceptance": "Every metric definition identifies source, timezone, exclusions and freshness.",
+      "acceptance": "Synthetic external/internal/Owner cohorts prove that registrations, first-quiz events, D1/D7/D30 retention, D35 conversion, engagement, CURR, current-payer activity and skill mastery exclude is_internal=true and role=owner. Metric source, UTC windows, denominator, freshness and limitations are documented in docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
@@ -1480,6 +1480,20 @@
       "target_path": "tests/test_recovery_runbook_contract.py",
       "fixture_id": "FX-OPS",
       "acceptance": "Static regressions ensure the runbook forbids generic production alembic downgrade -1, requires explicit Owner authorization before production recovery/cutover, documents an isolated-staging drill with exact SHAs and RPO/RTO decision gates, and states that current backup/restore drills remain NOT_RUN.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-22-004",
+      "family_id": "QA-22",
+      "title": "Anonymous client analytics excludes internal and Owner submissions without adding identity",
+      "kind": "privacy",
+      "priority": "HIGH",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/integration/test_analytics_business_exclusions.py",
+      "fixture_id": "FX-ANALYTICS",
+      "acceptance": "Normal account client events remain anonymous with user_id=NULL and no IP; is_internal=true and role=owner authenticated batches are accepted as no-ops before persistence. Historical anonymous events remain unattributable and are not rewritten.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
