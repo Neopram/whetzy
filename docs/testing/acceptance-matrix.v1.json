@@ -516,11 +516,19 @@
       "name": "Observability, backups and recovery",
       "wave": "W9",
       "risk": "HIGH",
-      "state": "Docs/implementation partial; runtime gaps",
+      "state": "LOCAL_ATOMIC_BACKUP_RESTORE_AND_GOVERNED_ROLLBACK_CONTRACTS_AUTHORED_NOT_RUN",
       "existing_paths": [
         "scripts/test_db_restore_error_handling.sh",
         "docs/RUNBOOK.md",
-        "docs/RELEASE.md"
+        "docs/RELEASE.md",
+        "scripts/db_backup.sh",
+        "scripts/db_restore.sh",
+        "scripts/db_restore_test.sh",
+        "scripts/test_db_backup_atomicity.sh",
+        "scripts/test_db_restore_error_handling.sh",
+        "tests/test_recovery_runbook_contract.py",
+        "tests/fixtures/operations/restore_contracts.json",
+        "docs/testing/operations/rollback-drill.md"
       ],
       "planned_cases": [
         "Health/readiness and structured error correlation",
@@ -528,7 +536,12 @@
         "Backup restore verification",
         "Rollback and recovery after partial failure",
         "SLO alerts and incident runbook",
-        "Reconciled QA-21-002 to scripts/db_restore_test.sh: ephemeral restore, core-table row parity and truncated-dump rejection exist; full row checksums and application invariants remain uncovered (NOT_RUN)."
+        "Reconciled QA-21-002 to scripts/db_restore_test.sh: ephemeral restore, core-table row parity and truncated-dump rejection exist; full row checksums and application invariants remain uncovered (NOT_RUN).",
+        "Backup archive is validated by pg_restore --list, published atomically with a SHA-256 sidecar, owner-only permissions and no overwrite.",
+        "Restore verifies a sidecar when present, rejects source/target collisions and non-empty user-object targets, and applies the restore with --exit-on-error --single-transaction.",
+        "The destructive restore smoke is permitted only with explicit disposable acknowledgement, loopback host and local port 5433; truncated archive failure leaves no user objects.",
+        "Production rollback runbook prohibits generic alembic downgrade -1 and requires exact migration review, isolated recovery, evidence and Owner authorization.",
+        "An isolated staging rollback rehearsal must capture last-good/candidate SHA, Alembic revisions, backup checksum, row counts, migration-specific invariants and explicit Owner/reviewer decisions; RPO/RTO remain unapproved."
       ],
       "final_execution_gate": "FINAL_STAGING"
     },
@@ -597,7 +610,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 102,
+  "test_case_count": 105,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
