@@ -498,42 +498,50 @@ Pendiente:
 
 ## Rollback a bad deploy
 
-1. In Railway: Deployments → click the last-good deploy → "Redeploy"
-2. If migration was applied: `alembic downgrade -1` against the prod DB (needs direct DB access)
+**Do not run a generic `alembic downgrade -1` against production.** A code rollback and a database rollback are separate decisions. A migration may preserve evidence, contain irreversible data transforms, or explicitly refuse a destructive downgrade. The existence of a previous application deployment does not make the database safe to downgrade.
+
+1. Stop promotion of the candidate and preserve the failed deployment's commit SHA, release/deploy ID, logs, current Alembic revision, and incident timeline.
+2. Identify whether the release was code-only, schema-additive, or performed a data/destructive migration. Inspect the exact migration and all application versions still serving traffic.
+3. Prefer a reviewed application rollback only when the previous application is compatible with the current database schema. Do not downgrade the database merely to match the old code.
+4. If the schema/data state is uncertain or a migration is irreversible, keep the current database intact. Take a new checksummed backup, restore it into an isolated database, and compare the affected records and application invariants there.
+5. Choose a forward fix, isolated recovery, or an Owner-approved traffic/database cutover only after the recovery point, data-loss window, dependencies and rollback path are understood.
+6. Record the exact SHA, Alembic revisions, backup SHA-256, restore target, verification evidence, operator and explicit Owner decision. Do not call an unexecuted rehearsal a successful rollback.
+
+Production recovery is an incident operation. It requires explicit Owner authorization and an approved plan; this runbook does not authorize replacing a production database or switching traffic.
 
 ## DB backup / restore
 
-Scripts (all read `PGPASSWORD`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_NAME` from the
-environment; defaults match the local Docker DB):
+Scripts read `PGPASSWORD`, `DB_HOST`, `DB_PORT`, `DB_USER`, and `DB_NAME` from the environment. Defaults target the local Docker PostgreSQL service.
 
 | Script | Purpose |
 |---|---|
-| `scripts/db_backup.sh [out.dump]` | Dump the DB to a compressed custom-format file (`backups/neurium_YYYYMMDD_HHMMSS.dump`) |
-| `scripts/db_restore.sh <file> [db]` | Restore into an existing (empty) database; filters the benign `transaction_timeout` warning from `pg_dump ≥ 17` against `pg16` and verifies `users` exists |
-| `scripts/db_restore_test.sh [file]` | Backup → restore into a temp DB → row-parity check → cleanup (`trap cleanup EXIT`, also on failure) |
+| `scripts/db_backup.sh [out.dump]` | Creates a PostgreSQL custom-format dump in a temporary file, validates its archive directory, writes a SHA-256 sidecar (`.sha256`), then publishes the archive and sidecar without overwriting existing files. Files are owner-only by default (`umask 077`). |
+| `scripts/db_restore.sh <file> <empty_target_db>` | Requires an explicit target distinct from `DB_NAME`; verifies a sidecar when present, requires the target to contain no user objects, restores with `--exit-on-error --single-transaction`, then verifies the `users` table is queryable. Legacy dumps without a sidecar are accepted only with a warning. |
+| `scripts/db_restore_test.sh [file]` | Destructive local smoke only: requires `WHETZY_RESTORE_TEST_ACK=DISPOSABLE_ONLY`, loopback host and port `5433`; creates and drops uniquely named disposable databases, compares six core table row counts and verifies a truncated dump leaves no user objects. It does not establish row checksums or full application invariants. |
+| `scripts/test_db_backup_atomicity.sh` | Stub-only regression harness for backup atomic publication, checksum, cleanup and no-overwrite behavior; no database required. |
+| `scripts/test_db_restore_error_handling.sh` | Stub-only regression harness for checksum, empty/distinct target, transactional restore and exit-status behavior; no database required. |
 
 ```bash
-# Local: backup, and a full restore smoke test
+# Local only: backup and restore smoke against the disposable Docker database
 PGPASSWORD=neurium_dev ./scripts/db_backup.sh
-PGPASSWORD=neurium_dev ./scripts/db_restore_test.sh
+WHETZY_RESTORE_TEST_ACK=DISPOSABLE_ONLY PGPASSWORD=neurium_dev ./scripts/db_restore_test.sh
 
-# Production (Railway): tunnel with the CLI, then dump
+# Manual production backup: owner/operator connects through an approved Railway tunnel.
+# Keep the resulting dump and .sha256 sidecar off-repository and access-controlled.
 railway connect --service whetzy-db
-DB_HOST=localhost DB_PORT=5432 PGPASSWORD=<railway-password> \
+DB_HOST=localhost DB_PORT=5432 PGPASSWORD=<railway-password> \\
   ./scripts/db_backup.sh backups/prod_$(date +%Y%m%d).dump
 
-# Restore into a fresh local DB
+# Restore into an isolated local target, never over the source database
 PGPASSWORD=neurium_dev createdb --host=localhost --port=5433 --username=neurium neurium_recovery
 PGPASSWORD=neurium_dev ./scripts/db_restore.sh backups/<file>.dump neurium_recovery
 ```
 
-**Before a production migration**: take a `pre_migration_<ts>.dump` first. Since
-a merge into `master` deploys and runs `alembic upgrade head` automatically, do
-the backup *before* the owner merges. Store production backups off-machine; never commit them.
+**Before any production migration:** the Owner/operator must take a pre-migration backup and preserve its SHA-256 sidecar outside the repository. Verify that the backup file and sidecar are both readable and access-controlled. A backup being created is not proof that its restore is valid.
 
-Recovery: pick the last clean dump (`ls -lht backups/`) → `createdb` an empty target →
-`db_restore.sh` → point `DATABASE_URL` at it → `GET /health/ready` → `db_restore_test.sh <dump>`
-for row parity → swap traffic. Last full test: **2026-09-26** on the full catalogue (35 tracks, 177 modules, 723 skills): all tables match and a truncated dump is rejected (`docs/restore_log.md`). The three scripts were `100644` in git and failed with "Permission denied" when chained; now executable. Dumps (`backups/*.dump`) are git-ignored.
+**Recovery acceptance:** restore to an isolated target first; compare the six current smoke tables and then the migration-specific data invariants, row-level checksums or reconciliations required by the incident. Confirm `GET /health/ready` and application-level workflows against the isolated recovery environment. Only an explicit Owner-approved incident plan can authorize production cutover.
+
+`docs/restore_log.md` contains a historical restore entry dated 2026-09-26. That row predates the new SHA-256 and single-transaction safeguards and is not evidence that the revised scripts have passed. All revised restore and backup contracts remain NOT_RUN until the final exact-SHA acceptance gate.
 
 ---
 
