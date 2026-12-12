@@ -478,7 +478,11 @@
         "backend/requirements.txt",
         "scripts/check_supply_chain_provenance.py",
         "tests/test_supply_chain_provenance.py",
-        "tests/fixtures/supply_chain/provenance_cases.json"
+        "tests/fixtures/supply_chain/provenance_cases.json",
+        "scripts/check_sbom_provenance.py",
+        "tests/test_sbom_provenance.py",
+        "tests/fixtures/supply_chain/cyclonedx_pair_cases.json",
+        "docs/testing/QA-20_SUPPLY_CHAIN.md"
       ],
       "planned_cases": [
         "npm audit and pip-audit clean or dated approved exception",
@@ -492,7 +496,9 @@
         "Offline preflight validates npm lock version/license/HTTPS/SHA-512 metadata and exact-pinned direct Python requirements.",
         "Every external action in all nested GitHub workflow files is pinned to a full immutable commit SHA; local actions are explicitly distinguished.",
         "High-confidence credential-format scan is a narrow signal only and must not be reported as exhaustive secret scanning.",
-        "Python transitive dependency lock, complete SBOM generation, upstream license verification and history-aware secret scanning remain mandatory before QA-20-004 can close."
+        "Python transitive dependency lock, complete SBOM generation, upstream license verification and history-aware secret scanning remain mandatory before QA-20-004 can close.",
+        "Paired CycloneDX SBOMs are complete, provenance-bearing, and exactly match npm and Python transitive lock inventories.",
+        "The Python resolver/lock toolchain and every CI-added dependency are pinned; final installs consume only the committed hash-checked lock appropriate to each environment."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -582,7 +588,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 99,
+  "test_case_count": 100,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
