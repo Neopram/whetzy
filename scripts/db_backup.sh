@@ -31,19 +31,20 @@ CHECKSUM_OUTPUT="${OUTPUT}.sha256"
 
 mkdir -p "$OUTPUT_DIR"
 
-if [[ -e "$OUTPUT" || -e "$CHECKSUM_OUTPUT" ]]; then
+if [[ -e "$OUTPUT" || -L "$OUTPUT" || -e "$CHECKSUM_OUTPUT" || -L "$CHECKSUM_OUTPUT" ]]; then
   echo "[backup] ERROR: refusing to overwrite an existing backup or checksum: $OUTPUT" >&2
   exit 1
 fi
 
 TEMP_OUTPUT="$(mktemp "${OUTPUT}.tmp.XXXXXX")"
-TEMP_CHECKSUM="${CHECKSUM_OUTPUT}.tmp.$$"
+TEMP_CHECKSUM="$(mktemp "${CHECKSUM_OUTPUT}.tmp.XXXXXX")"
+PUBLISHED_ARCHIVE=false
 PUBLISHED=false
 
 cleanup() {
   rm -f "$TEMP_OUTPUT" "$TEMP_CHECKSUM"
-  if [[ "$PUBLISHED" != "true" ]]; then
-    rm -f "$OUTPUT" "$CHECKSUM_OUTPUT"
+  if [[ "$PUBLISHED_ARCHIVE" == "true" && "$PUBLISHED" != "true" ]]; then
+    rm -f "$OUTPUT"
   fi
 }
 trap cleanup EXIT
@@ -68,8 +69,9 @@ printf '%s  %s\n' "$HASH" "$OUTPUT_BASE" > "$TEMP_CHECKSUM"
 
 # Both renames stay on the output filesystem; an incomplete dump is never
 # published as a successful backup.
-mv -- "$TEMP_OUTPUT" "$OUTPUT"
-mv -- "$TEMP_CHECKSUM" "$CHECKSUM_OUTPUT"
+ln -- "$TEMP_OUTPUT" "$OUTPUT"
+PUBLISHED_ARCHIVE=true
+ln -- "$TEMP_CHECKSUM" "$CHECKSUM_OUTPUT"
 PUBLISHED=true
 trap - EXIT
 
