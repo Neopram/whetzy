@@ -112,6 +112,9 @@ The final secret-scan report must identify tool/version, repository commit/ref s
 | Python transitive lock | Freeze every transitive package and artifact hash | TO_AUTHOR; resolver execution deferred |
 | CycloneDX artifacts | Actual repository SBOMs | TO_AUTHOR; generation deferred |
 | License inventory/review | Verify all direct/transitive license evidence | TO_AUTHOR / independent legal review |
-| History-aware secret scan | Scan commits, not just current tracked files | TO_AUTHOR; scanner selection and execution deferred |
+| `scripts/check_secret_history.py` | Verify pinned scanner version and scan all reachable Git history with redaction | Authored; NOT_RUN |
+| `tests/test_secret_history_scan.py` | Synthetic contracts for version pin, checksum, full-history invocation and fail-closed wrapper | Authored; NOT_RUN |
+| `tests/fixtures/supply_chain/secret_history_cases.json` | Synthetic scanner metadata and positive/negative version outputs | Authored |
+| History-aware secret scan evidence | Actual repository-history findings and redacted dispositions | TO_AUTHOR; scanner has not been downloaded or executed |
 
 No package resolver, dependency install, SBOM generator, vulnerability audit, license scanner, secret scanner, test, build or workflow was executed while authoring this document.
