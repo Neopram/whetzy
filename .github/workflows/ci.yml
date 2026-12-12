@@ -180,9 +180,11 @@ jobs:
           python scripts/ledger.py check
           python scripts/check_source_licenses.py
 
-      - name: Backup restore failure propagation (no database required)
+      - name: Backup and restore shell contracts (stubbed; no database)
         working-directory: .
-        run: bash scripts/test_db_restore_error_handling.sh
+        run: |
+          bash scripts/test_db_backup_atomicity.sh
+          bash scripts/test_db_restore_error_handling.sh
 
       - name: Dependency audit (pip-audit)
         if: ${{ always() && steps.pg_fresh.outcome == 'success' && steps.pg_rollback.outcome == 'success' }}
