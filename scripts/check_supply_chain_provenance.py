@@ -21,7 +21,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 REQUIREMENT_RE = re.compile(
     r"^[A-Za-z0-9][A-Za-z0-9._-]*(?:\[[A-Za-z0-9_,.-]+\])?==[A-Za-z0-9][A-Za-z0-9.!+_-]*$"
 )
-ACTION_RE = re.compile(r"^\\s*(?:-\\s*)?uses:\\s*([^\\s#]+)", re.MULTILINE)
+ACTION_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
 PINNED_ACTION_RE = re.compile(r"^.+@[0-9a-f]{40}(?:#.*)?$")
 SECRET_PATTERNS = {
     "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
