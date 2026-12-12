@@ -13,7 +13,7 @@
 #   PGPASSWORD  required (set it or use a .pgpass file)
 #
 # The archive is written to a same-directory temporary file, validated with
-# pg_restore --list, hashed, and renamed into place only after success.
+# pg_restore --list, hashed, then published with no-overwrite hard links.
 set -euo pipefail
 umask 077
 
@@ -71,7 +71,7 @@ pg_restore --list "$TEMP_OUTPUT" >/dev/null
 HASH="$(sha256sum "$TEMP_OUTPUT" | cut -d ' ' -f 1)"
 printf '%s  %s\n' "$HASH" "$OUTPUT_BASE" > "$TEMP_CHECKSUM"
 
-# Both renames stay on the output filesystem; an incomplete dump is never
+# Both hard links stay on the output filesystem; an incomplete dump is never
 # published as a successful backup.
 # Publish the checksum first: a consumer can never observe the archive without
 # its integrity sidecar. Before the archive link appears, restores still fail
