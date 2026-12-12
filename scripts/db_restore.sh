@@ -55,7 +55,15 @@ TABLE_COUNT="$(psql \
   --set=ON_ERROR_STOP=1 \
   --tuples-only \
   --no-align \
-  --command="SELECT COUNT(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema') AND schemaname NOT LIKE 'pg_toast%';")"
+  --command="SELECT
+    (SELECT COUNT(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+    + (SELECT COUNT(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+      WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+    + (SELECT COUNT(*) FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace
+      WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+    + (SELECT COUNT(*) FROM pg_namespace
+      WHERE nspname NOT IN ('pg_catalog', 'information_schema', 'public') AND nspname NOT LIKE 'pg_toast%');")"
 TABLE_COUNT="$(printf '%s' "$TABLE_COUNT" | tr -d '[:space:]')"
 if [[ ! "$TABLE_COUNT" =~ ^[0-9]+$ || "$TABLE_COUNT" != "0" ]]; then
   echo "[restore] ERROR: target database must be empty (user_table_count=${TABLE_COUNT:-invalid})" >&2
