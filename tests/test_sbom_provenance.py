@@ -90,6 +90,13 @@ class SbomProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(SbomProvenanceError, "no SHA-256 artifact hash"):
             python_lock_identities("certifi==2026.1.4 \\\n")
 
+    def test_python_lock_accepts_environment_markers_with_sha256_hashes(self):
+        lock = (
+            "importlib-metadata==8.0.0; python_version < '3.13' \\\n"
+            "    --hash=sha256:" + ("a" * 64) + "\n"
+        )
+        self.assertEqual(python_lock_identities(lock), {("importlib-metadata", "8.0.0")})
+
     def test_scoped_npm_package_identity_is_normalized(self):
         lock = {
             "lockfileVersion": 3,
