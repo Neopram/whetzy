@@ -1465,7 +1465,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "scripts/test_db_restore_error_handling.sh",
       "fixture_id": "FX-OPS",
-      "acceptance": "Stub contracts cover checksum mismatch rejection before DB query, target/source database distinction, empty-target requirement, --exit-on-error and --single-transaction flags, preserved pg_restore failure status, and skipped post-restore verification on failure. No real database is contacted.",
+      "acceptance": "Stub contracts cover checksum mismatch rejection before any psql call, target/source database distinction, empty-target requirement, --exit-on-error and --single-transaction flags, preserved pg_restore failure status, and skipped post-restore verification on failure. The harness also proves db_restore_test.sh refuses a missing disposable acknowledgement, remote/non-loopback host and non-local port before any database connection. No real database is contacted.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
