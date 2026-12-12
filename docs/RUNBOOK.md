@@ -529,7 +529,7 @@ WHETZY_RESTORE_TEST_ACK=DISPOSABLE_ONLY PGPASSWORD=neurium_dev ./scripts/db_rest
 # Manual production backup: owner/operator connects through an approved Railway tunnel.
 # Keep the resulting dump and .sha256 sidecar off-repository and access-controlled.
 railway connect --service whetzy-db
-DB_HOST=localhost DB_PORT=5432 PGPASSWORD=<railway-password> \\
+DB_HOST=localhost DB_PORT=5432 PGPASSWORD=<railway-password> \
   ./scripts/db_backup.sh backups/prod_$(date +%Y%m%d).dump
 
 # Restore into an isolated local target, never over the source database
