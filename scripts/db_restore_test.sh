@@ -122,9 +122,17 @@ if [[ "$TRUNC_STATUS" -eq 0 ]]; then
   exit 1
 fi
 
-TRUNC_TABLE_COUNT="$(PSQL "SELECT COUNT(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema') AND schemaname NOT LIKE 'pg_toast%';" "$TRUNC_DB" | tr -d '[:space:]')"
-if [[ "$TRUNC_TABLE_COUNT" != "0" ]]; then
-  echo "[test] ERROR: failed restore left user tables behind (count=$TRUNC_TABLE_COUNT)" >&2
+TRUNC_OBJECT_COUNT="$(PSQL "SELECT
+  (SELECT COUNT(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+  + (SELECT COUNT(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+  + (SELECT COUNT(*) FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace
+    WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg_toast%')
+  + (SELECT COUNT(*) FROM pg_namespace
+    WHERE nspname NOT IN ('pg_catalog', 'information_schema', 'public') AND nspname NOT LIKE 'pg_toast%');" "$TRUNC_DB" | tr -d '[:space:]')
+if [[ "$TRUNC_OBJECT_COUNT" != "0" ]]; then
+  echo "[test] ERROR: failed restore left user objects behind (count=$TRUNC_OBJECT_COUNT)" >&2
   exit 1
 fi
 echo "[test] Truncated dump rejected; target schema remains empty."
