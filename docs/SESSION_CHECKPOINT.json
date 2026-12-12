@@ -143,7 +143,8 @@
     "Reconciled QA-19-001/002 to EXISTING_NOT_RUN, retained QA-19-003 TO_AUTHOR pending price/budget decision, clarified QA-19-004 actual LCP/DOM interactive coverage, and promoted FX-PERFORMANCE to EXISTING_SYNTHETIC_CANDIDATE.",
     "Retired unsafe legacy k6 baseline by making baseline.js a compatibility re-export of guarded api_latency.js; replaced docs/capacity.md production URL/1,000-VU guidance and inventoried the change.",
     "Inspected Android/iOS native harnesses without inventing unsupported integration tests; documented the missing Android WebView/back contract, absent XCTest target and unwired FCM path.",
-    "Authored QA-20 offline supply-chain provenance preflight, six synthetic regression contracts and FX-SUPPLYCHAIN bytes; wired deferred CI checks; retained QA-20-004 as TO_AUTHOR because no Python transitive lock, complete SBOM or history-aware secret scan exists."
+    "Authored QA-20 offline supply-chain provenance preflight, six synthetic regression contracts and FX-SUPPLYCHAIN bytes; wired deferred CI checks; retained QA-20-004 as TO_AUTHOR because no Python transitive lock, complete SBOM or history-aware secret scan exists.",
+    "Reconciled the documentation inventory dates and QA catalogue/fixture counts after the QA-20 authoring update."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 13 cases still marked TO_AUTHOR and 10 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -396,5 +397,5 @@
   },
   "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Case registry contains 98 cases across 24 families: 76 EXISTING_NOT_RUN, 11 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED and 3 INDEPENDENT_REVIEW_REQUIRED. Fixture registry contains 27 contracts: 14 EXISTING_SYNTHETIC_CANDIDATE, 9 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED and 1 INDEPENDENT_REVIEW_REQUIRED. QA-16-005 is EXISTING_NOT_RUN; QA-19-001/002 are EXISTING_NOT_RUN; QA-19-003 remains TO_AUTHOR pending verified price and Owner-approved budget. QA-18 native Android/iOS acceptance remains open. validation_mode=deferred.",
   "validation_mode": "deferred",
-  "last_work_commit_sha": "460449d84b7bed0d0e4a83f16ba4f5b2d2c10127"
+  "last_work_commit_sha": "cae8cd8eabdee60fa7ffe4a757488a67b47c147b"
 }
