@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.check_supply_chain_provenance import (
     SupplyChainError,
     build_provenance_summary,
+    decode_tracked_text,
     find_high_confidence_secrets,
     validate_action_pins,
     validate_npm_lock,
@@ -59,6 +60,16 @@ class SupplyChainProvenanceTests(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0]["kind"], "aws_access_key")
         self.assertNotIn(synthetic_aws_key, json.dumps(findings))
+
+    def test_tracked_markdown_is_included_in_bounded_text_scan(self):
+        self.assertEqual(
+            decode_tracked_text(b"Example documentation: use a VAPID public key.\n"),
+            "Example documentation: use a VAPID public key.\n",
+        )
+
+    def test_binary_and_oversized_tracked_blobs_are_not_decoded(self):
+        self.assertIsNone(decode_tracked_text(b"binary\x00payload"))
+        self.assertIsNone(decode_tracked_text(b"x" * 9, max_file_bytes=8))
 
     def test_environment_variable_references_are_not_secrets(self):
         fixture = _fixture()
