@@ -210,21 +210,47 @@ def python_lock_identities(lock_text: str) -> set[tuple[str, str]]:
     if not isinstance(lock_text, str):
         raise SbomProvenanceError("Python requirements lock must be text")
     expected: set[tuple[str, str]] = set()
+    hashes_seen: dict[tuple[str, str], bool] = {}
+    current_identity: tuple[str, str] | None = None
+
+    def close_current() -> None:
+        if current_identity is not None and not hashes_seen.get(current_identity, False):
+            raise SbomProvenanceError(
+                f"Python locked package has no SHA-256 artifact hash: {current_identity}"
+            )
+
     for raw in lock_text.splitlines():
         line = raw.strip()
-        if not line or line.startswith("#") or line.startswith("--"):
+        if not line or line.startswith("#"):
             continue
-        if line.startswith(("-", "\\")):
+        if line.startswith("--hash="):
+            if current_identity is None or not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", line):
+                raise SbomProvenanceError("Python lock hash must be SHA-256 and follow its pinned package")
+            hashes_seen[current_identity] = True
             continue
+        if line.startswith("--"):
+            continue
+        if line.startswith("-"):
+            raise SbomProvenanceError("Python lock must not include nested requirements or editable/VCS inputs")
         match = LOCK_REQUIREMENT_RE.match(line)
         if not match:
             continue
+        close_current()
         package = match.group(1).split("[", 1)[0]
-        expected.add((_canonical_name(package), match.group(2)))
+        current_identity = (_canonical_name(package), match.group(2))
+        expected.add(current_identity)
+        hashes_seen[current_identity] = False
+        trailing = line[match.end():].strip().rstrip("\\").strip()
+        if trailing.startswith("--hash="):
+            if not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", trailing):
+                raise SbomProvenanceError("Python lock hash must be SHA-256")
+            hashes_seen[current_identity] = True
+        elif trailing and trailing != "\\":
+            raise SbomProvenanceError(f"unrecognized Python lock suffix for {current_identity}")
+    close_current()
     if not expected:
         raise SbomProvenanceError("Python lock contains no exact package==version entries")
     return expected
-
 
 def validate_sbom_pair(
     npm_lock: Any,
