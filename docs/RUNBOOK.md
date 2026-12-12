@@ -515,7 +515,7 @@ Scripts read `PGPASSWORD`, `DB_HOST`, `DB_PORT`, `DB_USER`, and `DB_NAME` from t
 
 | Script | Purpose |
 |---|---|
-| `scripts/db_backup.sh [out.dump]` | Creates a PostgreSQL custom-format dump in a temporary file, validates its archive directory, writes a SHA-256 sidecar (`.sha256`), then publishes the archive and sidecar without overwriting existing files. Files are owner-only by default (`umask 077`). |
+| `scripts/db_backup.sh [out.dump]` | Creates a PostgreSQL custom-format dump in a temporary file, validates its archive table of contents, writes a SHA-256 sidecar (`.sha256`), then publishes the archive and sidecar without overwriting existing files. Files are owner-only by default (`umask 077`). |
 | `scripts/db_restore.sh <file> <empty_target_db>` | Requires an explicit target distinct from `DB_NAME`; verifies a sidecar when present, requires the target to contain no user objects, restores with `--exit-on-error --single-transaction`, then verifies the `users` table is queryable. Legacy dumps without a sidecar are accepted only with a warning. |
 | `scripts/db_restore_test.sh [file]` | Destructive local smoke only: requires `WHETZY_RESTORE_TEST_ACK=DISPOSABLE_ONLY`, loopback host and port `5433`; creates and drops uniquely named disposable databases, compares six core table row counts and verifies a truncated dump leaves no user objects. It does not establish row checksums or full application invariants. |
 | `scripts/test_db_backup_atomicity.sh` | Stub-only regression harness for backup atomic publication, checksum, cleanup and no-overwrite behavior; no database required. |
