@@ -1,7 +1,6 @@
 """Synthetic offline supply-chain provenance regressions; authored, not executed."""
 from __future__ import annotations
 
-import copy
 import json
 import unittest
 from pathlib import Path
