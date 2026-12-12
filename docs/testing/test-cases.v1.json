@@ -1213,7 +1213,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/integration/test_analytics_business_exclusions.py",
       "fixture_id": "FX-ANALYTICS",
-      "acceptance": "Synthetic external/internal/Owner cohorts prove that registrations, first-quiz events, D1/D7/D30 retention, D35 conversion, engagement, CURR, current-payer activity and skill mastery exclude is_internal=true and role=owner. Metric source, UTC windows, denominator, freshness and limitations are documented in docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md.",
+      "acceptance": "Synthetic external/internal/Owner cohorts prove that registrations, first-quiz events, D1/D7/D30 retention, D35 conversion, engagement, CURR, current-payer activity and skill mastery exclude is_internal=true and role=owner. Metric source, UTC windows, denominator, freshness and limitations are documented in docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md. Eligibility is evaluated from current user state, not an immutable event-time snapshot; toggling is_internal can retrospectively change aggregates, and no effective-dated eligibility history currently exists.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
@@ -1493,7 +1493,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/integration/test_analytics_business_exclusions.py",
       "fixture_id": "FX-ANALYTICS",
-      "acceptance": "Normal account client events remain anonymous with user_id=NULL and no IP; is_internal=true and role=owner authenticated batches are accepted as no-ops before persistence. Historical anonymous events remain unattributable and are not rewritten.",
+      "acceptance": "Normal account client events remain anonymous with user_id=NULL and no IP; is_internal=true and role=owner authenticated batches are accepted as no-ops before persistence. Historical anonymous events remain unattributable and are not rewritten. Historic anonymous visits recorded before the ingestion guard may include internal/Owner traffic and cannot be split retrospectively.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
