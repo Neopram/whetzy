@@ -29,7 +29,7 @@ class SecretHistoryScanTests(unittest.TestCase):
         fixture = _fixture()
         self.assertEqual(PINNED_VERSION, fixture["scanner"]["version"])
         self.assertEqual(LINUX_X64_SHA256, fixture["scanner"]["sha256"])
-        self.assertEqual(fixture["scanner"]["report_format"], "sarif")
+        self.assertEqual(fixture["scanner"]["report_format"], "json")
 
     def test_version_gate_accepts_only_the_pinned_release(self):
         fixture = _fixture()
@@ -42,7 +42,6 @@ class SecretHistoryScanTests(unittest.TestCase):
             repository = Path(tmp) / "repo"
             repository.mkdir()
             (repository / ".git").mkdir()
-            report = Path(tmp) / "reports" / "gitleaks.sarif"
             command = build_scan_command("gitleaks", repository)
         self.assertEqual(command[1], "git")
         self.assertIn("--redact", command)
@@ -66,7 +65,7 @@ class SecretHistoryScanTests(unittest.TestCase):
     def test_scan_requires_real_git_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(SecretHistoryScanError, "metadata is missing"):
-                build_scan_command("gitleaks", tmp, Path(tmp).parent / "report.sarif")
+                build_scan_command("gitleaks", tmp)
 
     @patch("scripts.check_secret_history.subprocess.run")
     def test_wrapper_checks_version_then_runs_history_scan(self, mocked_run):
@@ -98,7 +97,7 @@ class SecretHistoryScanTests(unittest.TestCase):
             repository.mkdir()
             (repository / ".git").mkdir()
             with self.assertRaisesRegex(SecretHistoryScanError, "exactly version"):
-                run_history_scan("gitleaks", repository, Path(tmp) / "report.sarif")
+                run_history_scan("gitleaks", repository)
         self.assertEqual(mocked_run.call_count, 1)
 
 
