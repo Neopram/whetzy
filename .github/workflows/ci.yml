@@ -100,6 +100,7 @@ jobs:
           python scripts/check_frontend_security_pins.py
           python scripts/check_supply_chain_provenance.py
           python scripts/check_sbom_provenance.py
+          python scripts/export_license_review.py
           python scripts/check_acceptance_matrix.py
           python scripts/check_test_case_catalog.py
           python scripts/agent_os.py test
@@ -135,6 +136,7 @@ jobs:
             tests/test_supply_chain_provenance.py \
             tests/test_secret_history_scan.py \
             tests/test_sbom_provenance.py \
+            tests/test_license_review_queue.py \
             tests/test_test_case_catalog.py \
             tests/test_final_evidence_bundle.py \
             -q
