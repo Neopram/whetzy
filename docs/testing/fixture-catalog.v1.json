@@ -380,7 +380,7 @@
       "applicable_families": [
         "QA-20"
       ],
-      "strategy": "Copied test manifests/lock snippets; no install or network audit.",
+      "strategy": "Synthetic npm lock metadata, exact-pinned Python requirements, workflow action references and harmless environment-variable placeholders; negative variants omit license metadata, use a ranged Python dependency or a mutable action tag. Fixture bytes: tests/fixtures/supply_chain/provenance_cases.json.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -389,7 +389,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Fixture contract only; fixture bytes remain to be authored or independently reviewed."
+      "note": "Synthetic regression data is authored and contains no live credentials. tests/test_supply_chain_provenance.py exercises the offline provenance helpers; no package installation, network audit, secret-provider access or tests have been executed. The fixture does not establish a complete SBOM or a history-aware secret scan."
     },
     {
       "fixture_id": "FX-OPS",
