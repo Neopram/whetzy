@@ -21,7 +21,7 @@ LINUX_X64_URL = (
     "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/"
     + LINUX_X64_ASSET
 )
-VERSION_RE = re.compile(r"(?:^|[^0-9])v?8\.30\.1(?:$|[^0-9])")
+VERSION_RE = re.compile(r"(?:gitleaks\s+version:\s*)?v?8\.30\.1", re.IGNORECASE)
 ROOT = Path(__file__).resolve().parents[1]
 
 
