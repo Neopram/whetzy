@@ -25,9 +25,8 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | histórico | 94 |
 | legal | 39 |
 | obsoleto | 6 |
-| operativo-vivo | 5 |
-| auditoría-viva | 7 |
 | operativo-vivo | 6 |
+| auditoría-viva | 7 |
 | seguridad-viva | 1 |
 | checkpoint-histórico | 1 |
 | **Total** | **302** |
