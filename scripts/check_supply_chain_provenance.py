@@ -96,6 +96,16 @@ def validate_action_pins(workflows: dict[str, str]) -> dict[str, int]:
     return {"external_actions": checked}
 
 
+def decode_tracked_text(raw_content: bytes, max_file_bytes: int = 2 * 1024 * 1024) -> str | None:
+    """Decode bounded UTF-8 text files regardless of extension; skip binary/oversized blobs."""
+    if len(raw_content) > max_file_bytes or b"\0" in raw_content:
+        return None
+    try:
+        return raw_content.decode("utf-8", errors="strict")
+    except UnicodeDecodeError:
+        return None
+
+
 def find_high_confidence_secrets(files: dict[str, str]) -> list[dict[str, str]]:
     """Find a narrow set of recognizable credential formats; not a full secret scan."""
     findings: list[dict[str, str]] = []
@@ -155,7 +165,6 @@ def _read_repository_inputs() -> tuple[Any, str, dict[str, str], dict[str, str]]
         text=False,
     ).stdout.split(b"\0")
     secret_files: dict[str, str] = {}
-    max_file_bytes = 2 * 1024 * 1024
     for raw_path in tracked:
         if not raw_path:
             continue
@@ -165,10 +174,10 @@ def _read_repository_inputs() -> tuple[Any, str, dict[str, str], dict[str, str]]
             if candidate.is_symlink() or not candidate.is_file():
                 continue
             raw_content = candidate.read_bytes()
-            if len(raw_content) > max_file_bytes or b"\0" in raw_content:
-                continue
-            secret_files[relative] = raw_content.decode("utf-8", errors="strict")
-        except (OSError, UnicodeDecodeError):
+            decoded = decode_tracked_text(raw_content)
+            if decoded is not None:
+                secret_files[relative] = decoded
+        except OSError:
             continue
     return lock, requirements, workflows, secret_files
 
