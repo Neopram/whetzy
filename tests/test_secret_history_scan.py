@@ -36,6 +36,7 @@ class SecretHistoryScanTests(unittest.TestCase):
         self.assertTrue(is_pinned_version(fixture["version_outputs"]["valid"]))
         self.assertFalse(is_pinned_version(fixture["version_outputs"]["missing"]))
         self.assertFalse(is_pinned_version(fixture["version_outputs"]["wrong"]))
+        self.assertFalse(is_pinned_version(fixture["version_outputs"]["prerelease"]))
 
     def test_scan_command_covers_all_reachable_refs_and_redacts_output(self):
         with tempfile.TemporaryDirectory() as tmp:
