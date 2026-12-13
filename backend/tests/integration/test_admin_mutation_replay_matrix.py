@@ -172,6 +172,16 @@ async def test_promo_batch_replay_returns_exact_codes_without_logging_them(
     for code in first.json()["codes"]:
         assert code not in serialized_log
 
+    status_response = await client.get(
+        f"{ADMIN}/actions/promo_batch/status",
+        params={"idempotency_key": str(key)},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
+    )
+    assert status_response.status_code == 200
+    assert status_response.json()["status"] == "success"
+    assert status_response.json()["data"] == {"count": 3}
+    assert status_response.json()["same_session"] is True
+
 
 async def test_email_test_replay_calls_fake_provider_only_once(
     client, owner2fa, monkeypatch: pytest.MonkeyPatch
@@ -223,6 +233,17 @@ async def test_email_unknown_provider_outcome_stays_pending_and_is_never_retried
     replay = await client.post(url, headers=_headers(owner2fa, key))
     assert replay.status_code == 409
     assert replay.json()["detail"] == "action_outcome_unknown"
+
+    # Read-only reconciliation can inspect the pending outcome, never resend.
+    status_response = await client.get(
+        f"{ADMIN}/actions/email_test/status",
+        params={"idempotency_key": str(key)},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
+    )
+    assert status_response.status_code == 200
+    assert status_response.json()["status"] == "pending"
+    assert status_response.json()["same_session"] is True
+    assert status_response.json()["data"] == {}
     assert calls == 1
 
 
