@@ -1333,7 +1333,7 @@ export const adminEconomy = {
       `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}${seg}`,
     );
   },
-  async clawback(referralId: string, reason: ClawbackReason, idempotencyKey = createAdminIdempotencyKey()) {
+  async clawback(referralId: string, reason: ClawbackReason, idempotencyKey = getAdminIdempotencyKey('referral_clawback', referralId)) {
     return request<{ recovered_credits: number; unrecovered_credits: number; milestone_revoked: string | null }>(
       `/admin/economy/referrals/${referralId}/clawback`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
@@ -2396,13 +2396,13 @@ export const adminData = {
     }>(
       `/admin/actions/${encodeURIComponent(action)}/status?idempotency_key=${encodeURIComponent(idempotencyKey)}`,
     ),
-  reviewProviderEvent: (id: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) =>
+  reviewProviderEvent: (id: string, reason: string, idempotencyKey = getAdminIdempotencyKey('review_billing_provider_event', id)) =>
     request<{ id: string; event_id: string; status: string }>(
       `/admin/billing/provider-events/${id}/review`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     ),
   /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
-  cancelDeletion: (userId: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) =>
+  cancelDeletion: (userId: string, reason: string, idempotencyKey = getAdminIdempotencyKey('cancel_deletion', userId)) =>
     request<{ id: string; status: string; reactivated: boolean }>(
       `/admin/gdpr/deletions/${userId}/cancel`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
@@ -2428,7 +2428,7 @@ export const adminModeration = {
       `/admin/moderation/reports?state=${state}&page=${page}`,
     );
   },
-  resolve(id: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) {
+  resolve(id: string, reason: string, idempotencyKey = getAdminIdempotencyKey('resolve_report', id)) {
     return request<{ ok: boolean; id: string; resolved_at: string }>(
       `/admin/moderation/reports/${id}/resolve`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
