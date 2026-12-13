@@ -1506,8 +1506,8 @@
       "priority": "HIGH",
       "state": "TO_AUTHOR",
       "target_path": "backend/tests/integration/test_admin_mutation_replay_matrix.py",
-      "fixture_id": "FX-ADMIN",
-      "acceptance": "Inventory every state-changing Owner/admin route outside /admin/users/{user_id}/actions/{action}; classify repeat semantics, add stable idempotency or explicit one-way conflict contracts for GDPR cancel, billing review, clawback, promo batch, email test, course/payout status, moderation resolve and model rollback. Read-only draft validation/diff routes are excluded. Verify concurrent duplicate requests do not create duplicate state changes or external calls.",
+      "fixture_id": "FX-ADMIN-MUTATION-REPLAY",
+      "acceptance": "Cover route-specific same-key replay, changed-key terminal conflicts, known failure and pending outcomes, audit redaction, email fake-provider single-call behavior, promo code/CSV recovery without code exposure, row locks and PostgreSQL independent-session races for GDPR cancel, billing review, clawback, course/payout status and moderation resolve. ML rollback remains a design blocker until the active desired version is durable and all workers converge/recover. Read-only content-studio validate/diff are excluded. All contracts remain NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
