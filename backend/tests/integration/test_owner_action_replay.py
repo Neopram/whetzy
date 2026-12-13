@@ -268,3 +268,61 @@ async def test_known_rejected_action_reserves_key_and_cannot_be_replayed_as_anot
     assert original.reason == "cannot_suspend_self"
     assert original.request_fingerprint is not None
 
+    status = await client.get(
+        f"{USERS}/{owner2fa.id}/actions/suspend/status",
+        params={"idempotency_key": str(key)},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
+    )
+    assert status.status_code == 200, status.text
+    assert status.json()["status"] == "failed"
+    assert status.json()["reason"] == "cannot_suspend_self"
+    assert status.json()["same_session"] is True
+
+async def test_successful_action_status_can_be_reconciled_from_a_new_owner_session(
+    client, db_session, owner2fa, qa_target_user
+):
+    key = uuid.uuid4()
+    action = await _grant_plan(client, qa_target_user, owner2fa.token, key)
+    assert action.status_code == 200, action.text
+
+    second_session = UserSession(
+        user_id=owner2fa.id,
+        fingerprint="c" * 64,
+        ip="127.0.0.3",
+        user_agent="whetzy-qa-reconcile-session",
+        device_name="QA reconciliation session",
+    )
+    db_session.add(second_session)
+    await db_session.commit()
+    await db_session.refresh(second_session)
+    second_token = create_access_token(
+        owner2fa.id,
+        jwt_version=owner2fa.jwt_version,
+        sid=second_session.id,
+    )
+
+    status = await client.get(
+        f"{USERS}/{qa_target_user.id}/actions/grant_plan/status",
+        params={"idempotency_key": str(key)},
+        headers={"Authorization": f"Bearer {second_token}"},
+    )
+    assert status.status_code == 200, status.text
+    assert status.json()["status"] == "success"
+    assert status.json()["same_session"] is False
+    assert status.json()["data"] == action.json()["data"]
+
+    # Reconciliation is a read; it must not create another grant or replay row.
+    await db_session.refresh(qa_target_user)
+    assert qa_target_user.granted_tier == "pro"
+    rows = list(
+        (
+            await db_session.execute(
+                select(AdminActionLog).where(
+                    AdminActionLog.idempotency_key == key,
+                    AdminActionLog.action == "grant_plan",
+                )
+            )
+        ).scalars().all()
+    )
+    assert len(rows) == 1
+
