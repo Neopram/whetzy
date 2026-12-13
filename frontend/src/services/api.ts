@@ -2391,7 +2391,7 @@ export const adminUsers = {
     id: string,
     action: AdminUserAction,
     body: { reason: string; tier?: 'plus' | 'pro'; days?: number },
-    idempotencyKey: string = crypto.randomUUID(),
+    idempotencyKey: string,
   ) {
     return request<{ ok: boolean; action: string; data: Record<string, unknown>; replayed: boolean }>(
       `/admin/users/${id}/actions/${action}`,
