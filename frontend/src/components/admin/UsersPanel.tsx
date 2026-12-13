@@ -119,6 +119,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
     if (!actionAttempt) setActionAttempt(attempt);
     setBusy(true);
     setError(null);
+    let mutationAccepted = false;
     try {
       await adminUsers.act(
         attempt.targetUserId,
@@ -126,6 +127,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
         attempt.body,
         attempt.idempotencyKey,
       );
+      mutationAccepted = true;
       setNotice(t('admin.users.done', { action: t(`admin.users.actions.${attempt.action}`) }));
       // Refresh first; if that read fails after a committed action, keep the
       // exact key/body so the next click replays the stored result safely.
@@ -135,9 +137,18 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
       setReason('');
       setActionAttempt(null);
     } catch (err) {
-      // Keep the exact key and frozen body after any uncertain/error response.
-      // A retry must reconcile the same server-side operation, never create a
-      // new key that could repeat a privileged state transition.
+      // Keep the key after network/5xx/unknown outcomes, or if the mutation
+      // succeeded but the detail refresh failed. A known 4xx rejection is safe
+      // to abandon; a corrected user action will receive a fresh key.
+      const definitiveFailure =
+        !mutationAccepted &&
+        err instanceof ApiError &&
+        err.status !== null &&
+        err.status < 500 &&
+        err.status !== 408 &&
+        err.message !== 'action_outcome_unknown' &&
+        err.message !== 'idempotency_key_reused';
+      if (definitiveFailure) setActionAttempt(null);
       forbid(err);
       setError(t(errorKey(err)));
     } finally {
