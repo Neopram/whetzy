@@ -1,6 +1,6 @@
 """Bind privileged account actions to one authenticated Owner session and key.
 
-Revision ID: 20261213_admin_action_idempotency
+Revision ID: 20261213_admin_action_idem
 Revises: 20261211_exam_progress
 """
 from __future__ import annotations
