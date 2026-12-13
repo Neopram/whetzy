@@ -142,10 +142,17 @@ de nada, en silencio).
 4. **Comprobarlo, no suponerlo:**
 
 ```bash
-TOKEN=<token de una cuenta con role=owner>
+TOKEN=<token Owner con sesión viva y sid>
 API=https://api.whetzy.com/api/v1
 curl -s -H "Authorization: Bearer $TOKEN" $API/admin/email/status
-curl -s -X POST -H "Authorization: Bearer $TOKEN" $API/admin/email/test
+
+# SOLO en entorno aislado autorizado: este POST envía un correo real.
+# Conserva la misma UUIDv4 si pierdes la respuesta o necesitas reconciliar.
+KEY=$(python -c 'import uuid; print(uuid.uuid4())')
+curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $KEY" "$API/admin/email/test"
+
+# Consulta read-only; no vuelve a enviar el correo.
+curl -s -H "Authorization: Bearer $TOKEN" "$API/admin/actions/email_test/status?idempotency_key=$KEY"
 ```
 
 `status` debe decir `"configured": true`; `test` envía un correo real a la
