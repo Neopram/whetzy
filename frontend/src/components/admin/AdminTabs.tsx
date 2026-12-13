@@ -300,12 +300,13 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
     setBusy(true);
     const identity = `${selected.id}:${reason.trim()}`;
     try {
+      const command = { reason: reason.trim() };
       const key = actionKey.current?.identity === identity
         ? actionKey.current.key
-        : getAdminIdempotencyKey('review_billing_provider_event', selected.id);
+        : await getAdminIdempotencyKey('review_billing_provider_event', selected.id, command);
       actionKey.current = { identity, key };
       await guard(adminData.reviewProviderEvent(selected.id, reason.trim(), key));
-      clearAdminIdempotencyKey('review_billing_provider_event', selected.id);
+      await clearAdminIdempotencyKey('review_billing_provider_event', selected.id, command);
       setMessage({ ok: true, text: t('producto:adminPanel.billingReview.saved') });
       close();
       state.reload();
@@ -623,12 +624,13 @@ function GdprTab({ guard }: TabProps) {
     setBusy(true);
     const identity = `${cancelling}:${reason.trim()}`;
     try {
+      const command = { reason: reason.trim() };
       const key = actionKey.current?.identity === identity
         ? actionKey.current.key
-        : getAdminIdempotencyKey('cancel_deletion', cancelling);
+        : await getAdminIdempotencyKey('cancel_deletion', cancelling, command);
       actionKey.current = { identity, key };
       await adminData.cancelDeletion(cancelling, reason.trim(), key);
-      clearAdminIdempotencyKey('cancel_deletion', cancelling);
+      await clearAdminIdempotencyKey('cancel_deletion', cancelling, command);
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
       close();
       s.reload();
