@@ -12,7 +12,7 @@ import { AcademicIntelligence } from './AcademicIntelligence';
 import { ReportsPanel } from './ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
 import { useApi } from '../../hooks/useApi';
-import { ApiError, adminData, createAdminIdempotencyKey, type AdminBillingProviderEvent, type AdminRange, type AdminSegment } from '../../services/api';
+import { ApiError, adminData, clearAdminIdempotencyKey, getAdminIdempotencyKey, type AdminBillingProviderEvent, type AdminRange, type AdminSegment } from '../../services/api';
 import { useAdminForbidden } from './forbidden';
 import styles from './AdminTabs.module.css';
 import form from './UsersPanel.module.css';
@@ -301,10 +301,11 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
     const identity = `${selected.id}:${reason.trim()}`;
     const key = actionKey.current?.identity === identity
       ? actionKey.current.key
-      : createAdminIdempotencyKey();
+      : getAdminIdempotencyKey('review_billing_provider_event', selected.id);
     actionKey.current = { identity, key };
     try {
       await guard(adminData.reviewProviderEvent(selected.id, reason.trim(), key));
+      clearAdminIdempotencyKey('review_billing_provider_event', selected.id);
       setMessage({ ok: true, text: t('producto:adminPanel.billingReview.saved') });
       close();
       state.reload();
@@ -627,6 +628,7 @@ function GdprTab({ guard }: TabProps) {
     actionKey.current = { identity, key };
     try {
       await adminData.cancelDeletion(cancelling, reason.trim(), key);
+      clearAdminIdempotencyKey('cancel_deletion', cancelling);
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
       close();
       s.reload();
