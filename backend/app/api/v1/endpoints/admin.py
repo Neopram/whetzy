@@ -21,7 +21,7 @@ from app.core.security import (
     user_has_2fa,
 )
 from app.core.security_middleware import client_ip
-from app.models.admin import AdminActionFailure, GDPRRequest
+from app.models.admin import AdminActionFailure, AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
