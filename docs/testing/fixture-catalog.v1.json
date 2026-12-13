@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Backend integration contracts cover session-bound Owner account actions: one-shot grant_plan, same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. QA-23-005 separately inventories nine remaining privileged mutations (GDPR cancellation, billing review, referral clawback, email test, promo batch, instructor course/payout status, moderation resolution and ML checkpoint rollback). Route-specific replay tests and synthetic entities remain TO_AUTHOR. All contracts remain NOT_RUN; no real user, secret or live provider."
+      "note": "Backend integration contracts cover session-bound Owner account actions: one-shot grant_plan, same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. QA-23-005 now has separate synthetic resource/provider fixtures and route-level replay contracts for the eight active database/external mutations plus a fail-closed regression for ML rollback. PostgreSQL race contracts currently cover shared unique-key arbitration and per-beneficiary referral serialization; endpoint-specific concurrent HTTP races remain TO_AUTHOR. Everything is NOT_RUN; no real user, secret or live provider."
     },
     {
       "fixture_id": "FX-RELEASE",
@@ -538,7 +538,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Authored synthetic-only candidate; not executed. No live email, payment, provider, ML rollout or production mutation. The fixture file is backend/tests/fixtures/admin_mutation_replay.json; tests are NOT_RUN until FINAL acceptance."
+      "note": "Synthetic-only candidate; backend/tests/fixtures/admin_mutation_replay.json; backend/tests/integration/test_admin_mutation_replay_matrix.py; backend/tests/unit/test_admin_mutation_replay_pg.py; backend/tests/integration/test_ml_rollback.py. Includes missing-target known-failure replay, fake email single-call/unknown outcome, promo code redaction, session-bound keys and PostgreSQL concurrency. Endpoint-specific concurrent HTTP races remain incomplete. No tests run; NOT_RUN."
     }
   ]
 }
