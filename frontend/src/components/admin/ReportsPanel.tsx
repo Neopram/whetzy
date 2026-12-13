@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ApiError, adminModeration, createAdminIdempotencyKey, type AdminReportItem, type AdminReportState } from '../../services/api';
+import { ApiError, adminModeration, clearAdminIdempotencyKey, getAdminIdempotencyKey, type AdminReportItem, type AdminReportState } from '../../services/api';
 import { Pager } from './Pager';
 import { Loading } from '../common/Loading';
 import { Modal } from '../common/Modal';
@@ -61,11 +61,12 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
     const identity = `${resolving.id}:${reason.trim()}`;
     const key = actionKey.current?.identity === identity
       ? actionKey.current.key
-      : createAdminIdempotencyKey();
+      : getAdminIdempotencyKey('resolve_report', resolving.id);
     actionKey.current = { identity, key };
     try {
       await adminModeration.resolve(resolving.id, reason.trim(), key);
       actionKey.current = null;
+      clearAdminIdempotencyKey('resolve_report', resolving.id);
       setItems((list) => (list ?? []).filter((it) => it.id !== resolving.id));
       setOpenCount((n) => Math.max(0, n - 1));
       setTotal((n) => Math.max(0, n - 1));
