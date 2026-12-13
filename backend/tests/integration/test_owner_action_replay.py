@@ -6,7 +6,6 @@ final acceptance gate and deliberately remain NOT_RUN during construction.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
 
 import pytest
 from sqlalchemy import select
@@ -211,7 +210,7 @@ async def test_non_uuid4_idempotency_key_is_rejected_and_audited(
         json={"reason": "invalid idempotency key", "tier": "pro", "days": 30},
         headers=_action_headers(
             owner2fa.token,
-            uuid.UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            uuid.UUID("3fa85f64-5717-1562-b3fc-2c963f66afa6"),
         ),
     )
     assert response.status_code == 422
