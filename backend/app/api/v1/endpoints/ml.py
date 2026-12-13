@@ -4,14 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.endpoints.admin import require_admin
 from app.core.db import get_db
 from app.core.security import get_current_user
-from app.core.security_middleware import client_ip
 from app.ml.registry import registry
 from app.models.session import StudySession
 from app.models.user import User
@@ -85,33 +84,17 @@ async def get_ab_stats(
 
 @router.post(
     "/rollback",
-    summary="Roll back to a previous DKT checkpoint",
+    summary="Rollback unavailable until durable multi-worker model versioning exists",
     dependencies=[Depends(require_admin)],
 )
-async def rollback_model(
-    version: int,
-    request: Request,
-    owner: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-) -> dict[str, Any]:
-    """Load a specific DKT checkpoint version (replaces the active model)."""
-    from app.services import admin_log
+async def rollback_model(version: int) -> dict[str, Any]:
+    """Fail closed: process-local registry rollback is not a durable global mutation.
 
-    available = registry.list_versions()
-    if not available:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="No DKT checkpoints found.",
-        )
-    if version not in available:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Version v{version} not found. Available: {available}",
-        )
-    await registry.rollback(version)
-    await admin_log.record(
-        db, actor_id=owner.id, action="ml_rollback", data={"version": version},
-        ip=client_ip(request),
+    Each worker owns a separate module singleton and asyncio lock. Until a
+    database-backed desired version, worker convergence and crash reconciliation
+    are implemented, this route must not switch only the current process.
+    """
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="durable_ml_rollback_unavailable",
     )
-    await db.commit()
-    return registry.current_info()
