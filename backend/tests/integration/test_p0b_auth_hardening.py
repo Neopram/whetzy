@@ -157,21 +157,33 @@ async def test_b11_lockout_uses_the_client_ip(client, db_session, ana):
 @pytest.fixture
 async def owner2fa(db_session, owner):
     db_session.add(User2FA(user_id=owner.id, secret_key=SECRET, backup_codes=[], enabled=True))
+    session = UserSession(
+        user_id=owner.id,
+        fingerprint="c" * 64,
+        ip="127.0.0.1",
+        user_agent="p0b-admin-session",
+        device_name="P0B admin session",
+    )
+    db_session.add(session)
     await db_session.commit()
+    await db_session.refresh(session)
+    owner.token = create_access_token(owner.id, jwt_version=owner.jwt_version, sid=session.id)
     return owner
 
 
 @pytest.mark.asyncio
 async def test_promo_batch_is_logged_without_the_codes(client, db_session, owner2fa):
+    key = str(uuid.uuid4())
     r = await client.post(
         "/api/v1/admin/promo/batch?code_type=campaign&credits=50&count=2&reason=campa%C3%B1a%20oto%C3%B1o",
-        headers=_bearer(create_access_token(owner2fa.id)),
+        headers={**_bearer(owner2fa.token), "Idempotency-Key": key},
     )
     assert r.status_code == 200, r.text
     [row] = (await db_session.execute(
         select(AdminActionLog).where(AdminActionLog.action == "promo_batch")
     )).scalars().all()
-    assert (row.actor_id, row.reason, row.data["count"], row.data["credits"]) == (owner2fa.id, "campaña otoño", 2, 50)
+    assert (row.actor_id, row.reason, row.data["count"]) == (owner2fa.id, "campaña otoño", 2)
+    assert set(row.data) == {"promo_code_ids", "count"}
     assert not any(code in str(row.data) for code in r.json()["codes"])
     assert row.ip is not None
 
@@ -182,7 +194,8 @@ async def test_email_test_logs_without_the_address(client, db_session, owner2fa,
 
     monkeypatch.setattr(email_svc, "_send_now", lambda to, subject, html: "test")
     r = await client.post(
-        "/api/v1/admin/email/test?to=otra.persona@example.com", headers=_bearer(create_access_token(owner2fa.id))
+        "/api/v1/admin/email/test?to=otra.persona@example.com",
+        headers={**_bearer(owner2fa.token), "Idempotency-Key": str(uuid.uuid4())},
     )
     assert r.status_code == 200, r.text
     [row] = (await db_session.execute(
