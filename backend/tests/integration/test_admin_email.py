@@ -89,7 +89,7 @@ class TestEmailTest:
             lambda to, s, h: enviados.append((to, s, h)),
         )
 
-        r = await client.post(f"{ADMIN}/email/test", headers=_h(owner2fa))
+        r = await client.post(f"{ADMIN}/email/test", headers=_mutation_headers(owner2fa))
 
         assert r.status_code == 200, r.text
         assert r.json() == {"sent": True, "provider": "resend", "to": owner2fa.email}
@@ -114,5 +114,5 @@ class TestEmailTest:
         assert "no se repetirá automáticamente" in r.json()["detail"]
 
     async def test_solo_el_owner(self, client, auth_headers) -> None:
-        r = await client.post(f"{ADMIN}/email/test", headers=auth_headers)
+        r = await client.post(f"{ADMIN}/email/test", headers={**auth_headers, "Idempotency-Key": str(uuid.uuid4())})
         assert r.status_code == 403
