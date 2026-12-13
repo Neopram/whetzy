@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { adminEconomy, type AdminReferral, type ClawbackReason, type AdminSegment } from '../../services/api';
+import { adminEconomy, createAdminIdempotencyKey, type AdminReferral, type ClawbackReason, type AdminSegment } from '../../services/api';
 import styles from './ReferralClawback.module.css';
 import { Button } from '../common/Button';
 import { useAdminForbidden } from './forbidden';
@@ -29,6 +29,7 @@ export function ReferralClawback({ segment = 'all' }: { segment?: AdminSegment }
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const actionKeys = useRef(new Map<string, string>());
 
   async function load(at: number) {
     try {
@@ -49,8 +50,13 @@ export function ReferralClawback({ segment = 'all' }: { segment?: AdminSegment }
   async function run(id: string) {
     setBusy(true);
     setError(null);
+    const selectedReason = reason[id] ?? 'fraud';
+    const actionIdentity = `${id}:${selectedReason}`;
+    const actionKey = actionKeys.current.get(actionIdentity) ?? createAdminIdempotencyKey();
+    actionKeys.current.set(actionIdentity, actionKey);
     try {
-      const res = await adminEconomy.clawback(id, reason[id] ?? 'fraud');
+      const res = await adminEconomy.clawback(id, selectedReason, actionKey);
+      actionKeys.current.delete(actionIdentity);
       setMessage(
         t('admin.referrals.done', { recovered: res.recovered_credits, unrecovered: res.unrecovered_credits })
         + (res.milestone_revoked ? ` ${t('admin.referrals.milestoneRevoked', { milestone: res.milestone_revoked })}` : ''),
