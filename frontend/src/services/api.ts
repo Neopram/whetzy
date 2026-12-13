@@ -2387,10 +2387,19 @@ export const adminUsers = {
   detail(id: string) {
     return request<AdminUserDetail>(`/admin/users/${id}`);
   },
-  act(id: string, action: AdminUserAction, body: { reason: string; tier?: 'plus' | 'pro'; days?: number }) {
-    return request<{ ok: boolean; action: string; data: Record<string, unknown> }>(
+  act(
+    id: string,
+    action: AdminUserAction,
+    body: { reason: string; tier?: 'plus' | 'pro'; days?: number },
+    idempotencyKey: string = crypto.randomUUID(),
+  ) {
+    return request<{ ok: boolean; action: string; data: Record<string, unknown>; replayed: boolean }>(
       `/admin/users/${id}/actions/${action}`,
-      { method: 'POST', body: JSON.stringify(body) },
+      {
+        method: 'POST',
+        headers: { 'Idempotency-Key': idempotencyKey },
+        body: JSON.stringify(body),
+      },
     );
   },
   log(page = 1) {
