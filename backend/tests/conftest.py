@@ -248,10 +248,20 @@ async def owner2fa(db_session: AsyncSession, owner: User) -> User:
     """El dueño con la verificación en dos pasos: lo que exige todo `/admin/*`
     desde el 2026-10-31 (B7). `owner` a secas queda para probar el 403
     `2fa_required`."""
-    from app.models.auth import User2FA
+    from app.models.auth import User2FA, UserSession
 
     db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    session = UserSession(
+        user_id=owner.id,
+        fingerprint="a" * 64,
+        ip="127.0.0.1",
+        user_agent="whetzy-qa-owner-session",
+        device_name="QA session",
+    )
+    db_session.add(session)
     await db_session.commit()
+    await db_session.refresh(session)
+    owner.token = create_access_token(owner.id, jwt_version=owner.jwt_version, sid=session.id)
     return owner
 
 
