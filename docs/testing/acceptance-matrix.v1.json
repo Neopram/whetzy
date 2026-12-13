@@ -35,7 +35,8 @@
       "weaken_release_gates"
     ],
     "construction_commit_suffix": "[skip ci]",
-    "final_transition": "Set validation_mode=final, remove [skip ci], freeze the candidate SHA and execute the full acceptance matrix."
+    "final_transition": "Set validation_mode=final only after Owner authorization, remove both construction skip markers, freeze the candidate SHA and execute the full acceptance matrix.",
+    "construction_commit_prefix": "[Skip CI]"
   },
   "families": [
     {
@@ -580,7 +581,7 @@
       "name": "Admin, Owner actions and audit",
       "wave": "W1/W7",
       "risk": "HIGH",
-      "state": "USER_ACCOUNT_ACTION_IDEMPOTENCY_AUTHORED_NOT_RUN_OTHER_PRIVILEGED_MUTATIONS_TO_AUTHOR",
+      "state": "ACCOUNT_ACTION_REPLAY_AUTHORED_NOT_RUN_PRIVILEGED_MUTATIONS_PARTIALLY_AUTHORED_NOT_RUN_ML_ROLLBACK_BLOCKED",
       "existing_paths": [
         "backend/tests/integration/test_admin_contract.py",
         "backend/tests/integration/test_admin_action_log_context.py",
@@ -589,7 +590,19 @@
         "backend/app/models/admin.py",
         "backend/alembic/versions/20261213_admin_action_idempotency.py",
         "backend/tests/integration/test_owner_action_replay.py",
-        "backend/tests/test_migration_protection.py"
+        "backend/tests/test_migration_protection.py",
+        "backend/app/services/admin_action_idempotency.py",
+        "backend/app/api/v1/endpoints/admin.py",
+        "backend/app/api/v1/endpoints/admin_moderation.py",
+        "backend/app/services/economy.py",
+        "backend/tests/integration/test_admin_mutation_replay_matrix.py",
+        "backend/tests/unit/test_admin_mutation_replay_pg.py",
+        "backend/tests/fixtures/admin_mutation_replay.json",
+        "frontend/src/services/api.ts",
+        "frontend/src/components/admin/ReferralClawback.tsx",
+        "frontend/src/components/admin/ReportsPanel.tsx",
+        "frontend/src/components/admin/AdminTabs.tsx",
+        "docs/testing/QA-23_ADMIN_OWNER.md"
       ],
       "planned_cases": [
         "Least privilege per endpoint and object",
@@ -605,7 +618,12 @@
         "Classify each Owner mutation as replay-safe, explicit one-way conflict or key-bound idempotent; read-only content-studio validate/diff endpoints are excluded.",
         "Use independent sessions/PostgreSQL for concurrent duplicate-request verification; no duplicate external email or payout/provider side effect may be accepted.",
         "Owner privacy/export visibility and IP-retention decisions remain blocked separately under QA-23-004.",
-        "A known failed attempt retains the UUIDv4 key and request fingerprint; retrying the same failed request returns action_previously_failed, while changing its body/action/target/session returns idempotency_key_reused."
+        "A known failed attempt retains the UUIDv4 key and request fingerprint; retrying the same failed request returns action_previously_failed, while changing its body/action/target/session returns idempotency_key_reused.",
+        "QA-23-005 authored contracts: exact same-key response replay and one mutation/audit row for each database-backed privileged mutation; changed actor/session/action/path/target/payload returns 409.",
+        "QA-23-005 authored contracts: independent PostgreSQL sessions exercise unique-key arbitration and serialize distinct referral clawbacks against one beneficiary before wallet/milestone reads.",
+        "QA-23-005 authored contracts: fake email provider is invoked once per key; uncertain provider outcome stays pending, is read-only reconcilable and is never automatically resent.",
+        "QA-23-005 authored contracts: promo replay reconstructs the same codes/CSV from internal row IDs; general action-log/status views never expose redeemable codes or internal IDs.",
+        "QA-23-005 outstanding blocker: /ml/rollback remains non-certified while active version is process-local; persist desired version and implement worker convergence, reload and crash reconciliation before replay guarantees."
       ],
       "final_execution_gate": "FINAL"
     },
