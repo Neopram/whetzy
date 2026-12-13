@@ -226,3 +226,45 @@ async def test_non_uuid4_idempotency_key_is_rejected_and_audited(
         )
     )
     assert failed is not None
+
+async def test_known_rejected_action_reserves_key_and_cannot_be_replayed_as_another_action(
+    client, db_session, owner2fa
+):
+    key = uuid.uuid4()
+    response = await client.post(
+        f"{USERS}/{owner2fa.id}/actions/suspend",
+        json={"reason": "self-suspension is forbidden"},
+        headers=_action_headers(owner2fa.token, key),
+    )
+    assert response.status_code == 409
+    assert response.json()["detail"] == "cannot_suspend_self"
+
+    same_request = await client.post(
+        f"{USERS}/{owner2fa.id}/actions/suspend",
+        json={"reason": "self-suspension is forbidden"},
+        headers=_action_headers(owner2fa.token, key),
+    )
+    assert same_request.status_code == 409
+    assert same_request.json()["detail"] == "action_previously_failed"
+
+    changed_action = await client.post(
+        f"{USERS}/{owner2fa.id}/actions/mark_internal",
+        json={"reason": "reuse of rejected key is forbidden"},
+        headers=_action_headers(owner2fa.token, key),
+    )
+    assert changed_action.status_code == 409
+    assert changed_action.json()["detail"] == "idempotency_key_reused"
+
+    await db_session.refresh(owner2fa)
+    assert owner2fa.suspended_at is None
+    assert owner2fa.is_internal is False
+
+    original = await db_session.scalar(
+        select(AdminActionLog).where(AdminActionLog.idempotency_key == key)
+    )
+    assert original is not None
+    assert original.action == "suspend"
+    assert original.result == "failed"
+    assert original.reason == "cannot_suspend_self"
+    assert original.request_fingerprint is not None
+
