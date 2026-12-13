@@ -169,3 +169,25 @@ def test_protected_downgrade_refuses_before_any_schema_mutation(
     executed_sql = " ".join(bind.statements).lower()
     for fragment in sql_fragments:
         assert fragment.lower() in executed_sql
+
+def test_owner_action_idempotency_downgrade_can_remove_only_empty_metadata() -> None:
+    migration = _load_migration("20261213_admin_action_idempotency.py")
+    bind = _Bind([None])
+    operations = _OperationSpy(bind)
+    migration.op = operations
+
+    migration.downgrade()
+
+    assert len(bind.statements) == 1
+    assert "idempotency_key" in bind.statements[0]
+    assert "request_fingerprint" in bind.statements[0]
+    names = [name for name, _, _ in operations.calls]
+    assert names == [
+        "drop_index",
+        "drop_index",
+        "drop_constraint",
+        "drop_column",
+        "drop_column",
+        "drop_column",
+    ]
+
