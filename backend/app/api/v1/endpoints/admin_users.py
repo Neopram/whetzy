@@ -624,6 +624,15 @@ async def user_action_status(
 # ── B6: leer el registro (44.3) ──────────────────────────────────────────────
 
 
+def _public_action_log_data(row: AdminActionLog) -> dict[str, Any] | None:
+    """Hide internal promo row IDs from the general Owner audit listing."""
+    if row.data is None:
+        return None
+    if row.action == "promo_batch":
+        return {"count": int(row.data.get("count", 0))}
+    return row.data
+
+
 @log_router.get("")
 async def action_log(
     page: int = Query(default=1, ge=1, le=1000),
@@ -653,7 +662,7 @@ async def action_log(
                 "result": row.result,
                 "request_id": row.request_id,
                 "reason": row.reason,
-                "data": row.data,
+                "data": _public_action_log_data(row),
                 "actor_username": actor_name,
                 "target_user_id": str(row.target_user_id) if row.target_user_id else None,
                 "target_username": target_name,
