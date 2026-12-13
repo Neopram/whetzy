@@ -127,10 +127,13 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
         attempt.idempotencyKey,
       );
       setNotice(t('admin.users.done', { action: t(`admin.users.actions.${attempt.action}`) }));
+      // Refresh first; if that read fails after a committed action, keep the
+      // exact key/body so the next click replays the stored result safely.
+      const refreshedDetail = await adminUsers.detail(attempt.targetUserId);
+      setDetail(refreshedDetail);
       setPending(null);
       setReason('');
       setActionAttempt(null);
-      setDetail(await adminUsers.detail(attempt.targetUserId));
     } catch (err) {
       // Keep the exact key and frozen body after any uncertain/error response.
       // A retry must reconcile the same server-side operation, never create a
