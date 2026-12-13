@@ -324,7 +324,7 @@ async def test_owner_cancel_cancels_every_duplicate_pending_request(
     response = await client.post(
         f"/api/v1/admin/gdpr/deletions/{user.id}/cancel",
         json={"reason": "el titular confirmó que desea recuperar la cuenta"},
-        headers=_h({"Authorization": f"Bearer {owner2fa.token}"}),
+        headers=_h({"Authorization": f"Bearer {owner2fa.token}", "Idempotency-Key": str(uuid.uuid4())}),
     )
     assert response.status_code == 200, response.text
 
