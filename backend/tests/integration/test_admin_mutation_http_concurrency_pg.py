@@ -20,6 +20,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from app.api.v1.endpoints import admin as admin_routes, admin_moderation as moderation_routes
 from app.core.db import get_db
 from app.core.security import create_access_token
 from app.main import app
@@ -277,9 +278,29 @@ async def _race_same_command(
 
 
 @pytest.mark.asyncio
-async def test_active_database_mutations_are_single_commit_under_concurrent_http_replay() -> None:
+async def test_active_database_mutations_are_single_commit_under_concurrent_http_replay(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Same key sent at once through separate PostgreSQL sessions mutates each target once."""
     keys = [uuid.uuid4() for _ in range(7)]
+    # Hold both requests immediately before the helper's first read/reservation,
+    # proving the unique-index arbitration path is exercised, not merely a
+    # later request arriving after the first commit.
+    claim_barrier = asyncio.Barrier(2)
+    original_admin_reserve = admin_routes.reserve_admin_action
+    original_moderation_reserve = moderation_routes.reserve_admin_action
+
+    async def synchronized_admin_reserve(*args: Any, **kwargs: Any) -> Any:
+        await claim_barrier.wait()
+        return await original_admin_reserve(*args, **kwargs)
+
+    async def synchronized_moderation_reserve(*args: Any, **kwargs: Any) -> Any:
+        await claim_barrier.wait()
+        return await original_moderation_reserve(*args, **kwargs)
+
+    monkeypatch.setattr(admin_routes, "reserve_admin_action", synchronized_admin_reserve)
+    monkeypatch.setattr(moderation_routes, "reserve_admin_action", synchronized_moderation_reserve)
+
     async with _postgres_clients() as (factory, client_a, client_b):
         seed = await _seed_owner_and_targets(factory, prefix="qa23-http-race")
         headers = [_owner_headers(seed["token"], key) for key in keys]
@@ -380,6 +401,15 @@ async def test_active_database_mutations_are_single_commit_under_concurrent_http
                     code in str(promo_row.data)
                     for code in promo_a["codes"]
                 )
+                promo_rows = (
+                    await db.execute(
+                        select(PromoCode).where(
+                            PromoCode.campaign_id == seed["campaign_id"]
+                        )
+                    )
+                ).scalars().all()
+                assert len(promo_rows) == 3
+                assert {row.code for row in promo_rows} == set(promo_a["codes"])
 
                 deletion = await db.get(GDPRRequest, seed["deletion_id"])
                 billing = await db.get(BillingProviderEvent, seed["billing_id"])
