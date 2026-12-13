@@ -52,9 +52,10 @@ export function ReferralClawback({ segment = 'all' }: { segment?: AdminSegment }
     setError(null);
     const selectedReason = reason[id] ?? 'fraud';
     const actionIdentity = `${id}:${selectedReason}`;
-    const actionKey = actionKeys.current.get(actionIdentity) ?? getAdminIdempotencyKey('referral_clawback', id);
-    actionKeys.current.set(actionIdentity, actionKey);
     try {
+      const actionKey = actionKeys.current.get(actionIdentity)
+        ?? getAdminIdempotencyKey('referral_clawback', id);
+      actionKeys.current.set(actionIdentity, actionKey);
       const res = await adminEconomy.clawback(id, selectedReason, actionKey);
       actionKeys.current.delete(actionIdentity);
       clearAdminIdempotencyKey('referral_clawback', id);
