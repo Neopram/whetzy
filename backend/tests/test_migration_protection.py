@@ -213,3 +213,28 @@ def test_owner_action_idempotency_downgrade_can_remove_only_empty_metadata() -> 
         "drop_column",
     ]
 
+def test_owner_action_idempotency_upgrade_creates_session_fk_and_partial_unique_index() -> None:
+    migration = _load_migration("20261213_admin_action_idempotency.py")
+    operations = _OperationSpy(_Bind([]))
+    migration.op = operations
+
+    migration.upgrade()
+
+    names = [name for name, _, _ in operations.calls]
+    assert names == [
+        "batch_alter_table",
+        "add_column",
+        "add_column",
+        "add_column",
+        "create_foreign_key",
+        "create_index",
+        "create_index",
+    ]
+    unique_index = next(
+        kwargs
+        for name, _, kwargs in operations.calls
+        if name == "create_index" and kwargs.get("unique") is True
+    )
+    assert "postgresql_where" in unique_index
+    assert "sqlite_where" in unique_index
+
