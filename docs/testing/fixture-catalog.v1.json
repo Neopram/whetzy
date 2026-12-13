@@ -435,7 +435,7 @@
         "QA-16",
         "QA-23"
       ],
-      "strategy": "Synthetic Owner/learner actors (including Owner without 2FA), isolated billing provider-event review response, synthetic target account, granted-plan mutation and audit-log event.",
+      "strategy": "Synthetic Owner/learner actors (including Owner without 2FA), active Owner sessions, UUIDv4 idempotency keys, canonical action fingerprints, synthetic target account, granted-plan mutation, replay/conflict attempts and audit-log events; no real user, secret or live provider.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Backend integration fixture creates a disposable target user and exercises Owner+2FA plan grant, committed AdminActionLog retrieval, and 403/no-side-effect rejection for a non-Owner and an Owner without 2FA. frontend/e2e/admin.spec.ts separately exercises user search/plan-grant UI and provider-conflict review with synthetic admin responses; no provider refund, cancellation, payment or external mutation is invoked."
+      "note": "Backend integration contracts create a disposable target and session-bound Owner, exercise one-shot grant_plan plus same-session replay, reject changed body and alternate Owner session, reject session-less legacy Owner token, and verify cookie CSRF Origin denial before mutation. All cases remain NOT_RUN; no provider refund, cancellation, payment or external mutation is invoked."
     },
     {
       "fixture_id": "FX-RELEASE",
