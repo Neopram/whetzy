@@ -127,6 +127,23 @@ class _Bind:
         return _Result(value)
 
 
+class _BatchOperations:
+    def __init__(self, owner: "_OperationSpy") -> None:
+        self._owner = owner
+
+    def __enter__(self) -> "_BatchOperations":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> bool:
+        return False
+
+    def __getattr__(self, name: str) -> Any:
+        def record(*args: Any, **kwargs: Any) -> None:
+            self._owner.calls.append((name, args, kwargs))
+
+        return record
+
+
 class _OperationSpy:
     """Records every Alembic operation other than obtaining the read-only bind."""
 
@@ -136,6 +153,10 @@ class _OperationSpy:
 
     def get_bind(self) -> _Bind:
         return self._bind
+
+    def batch_alter_table(self, *args: Any, **kwargs: Any) -> _BatchOperations:
+        self.calls.append(("batch_alter_table", args, kwargs))
+        return _BatchOperations(self)
 
     def __getattr__(self, name: str) -> Any:
         def record(*args: Any, **kwargs: Any) -> None:
@@ -183,6 +204,7 @@ def test_owner_action_idempotency_downgrade_can_remove_only_empty_metadata() -> 
     assert "request_fingerprint" in bind.statements[0]
     names = [name for name, _, _ in operations.calls]
     assert names == [
+        "batch_alter_table",
         "drop_index",
         "drop_index",
         "drop_constraint",
