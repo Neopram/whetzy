@@ -521,6 +521,24 @@
         "CI_disposable"
       ],
       "note": "Supports QA-05-002 source-level downgrade-guard contracts only. It does not replace the separate disposable PostgreSQL fixture and end-to-end migration rehearsal for QA-05-001/003 and QA-21."
+    },
+    {
+      "fixture_id": "FX-ADMIN-MUTATION-REPLAY",
+      "name": "Synthetic fixtures for replay-safe privileged mutations",
+      "status": "EXISTING_SYNTHETIC_CANDIDATE",
+      "applicable_families": [
+        "QA-23"
+      ],
+      "strategy": "backend/tests/fixtures/admin_mutation_replay.json plus the isolated-PostgreSQL race contracts. Uses session-bound synthetic Owner identity, unique synthetic GDPR/provider-event/referral/course/payout/report entities, a counting fake email provider, synthetic promo batch and separate database sessions. Includes known-failure, pending/unknown, same-key replay, changed-fingerprint conflict, status reconciliation and per-beneficiary row-lock scenarios. ML rollback is explicitly non-certified until durable desired-version persistence and worker convergence/recovery exist.",
+      "contains_real_pii": false,
+      "contains_live_secrets": false,
+      "uses_live_provider": false,
+      "permitted_environments": [
+        "local_disposable",
+        "CI_disposable",
+        "isolated_staging_when_approved"
+      ],
+      "note": "Authored synthetic-only candidate; not executed. No live email, payment, provider, ML rollout or production mutation. The fixture file is backend/tests/fixtures/admin_mutation_replay.json; tests are NOT_RUN until FINAL acceptance."
     }
   ]
 }
