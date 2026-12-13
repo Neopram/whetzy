@@ -258,8 +258,12 @@ async def test_b8_refresh_keeps_a_used_session_out_of_the_90_day_purge(client, d
 async def test_b8_suspending_closes_the_listed_sessions(client, db_session, ana, owner2fa):
     await _login(client, ana)
     r = await client.post(
-        f"/api/v1/admin/users/{ana.id}/actions/suspend", json={"reason": "fraude"},
-        headers=_bearer(create_access_token(owner2fa.id)),
+        f"/api/v1/admin/users/{ana.id}/actions/suspend",
+        json={"reason": "fraude"},
+        headers={
+            **_bearer(owner2fa.token),
+            "Idempotency-Key": str(uuid.uuid4()),
+        },
     )
     assert r.status_code == 200, r.text
     rows = (await db_session.execute(select(UserSession.revoked).where(UserSession.user_id == ana.id))).scalars()
