@@ -575,6 +575,52 @@ async def user_action(
     return {"ok": True, "action": action, "data": data, "replayed": False}
 
 
+@router.get("/{user_id}/actions/{action}/status")
+async def user_action_status(
+    user_id: uuid.UUID,
+    action: str,
+    request: Request,
+    idempotency_key: uuid.UUID = Query(alias="idempotency_key"),
+    owner: User = Depends(require_owner_2fa),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Read-only reconciliation for an Owner action whose browser outcome was lost.
+
+    A new live Owner session may inspect the original result, but cannot replay
+    the mutation. The record is visible only to its original actor and exact
+    target/action tuple. Pending outcomes remain explicitly unknown.
+    """
+    if action not in Action.__args__:  # type: ignore[attr-defined]
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown action")
+    existing = await db.scalar(
+        select(AdminActionLog).where(AdminActionLog.idempotency_key == idempotency_key)
+    )
+    if (
+        existing is None
+        or existing.actor_id != owner.id
+        or existing.target_user_id != user_id
+        or existing.action != action
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="idempotency_action_not_found",
+        )
+
+    raw_session_id = getattr(request.state, "auth_session_id", None)
+    try:
+        current_session_id = uuid.UUID(str(raw_session_id))
+    except (ValueError, TypeError):
+        current_session_id = None
+
+    return {
+        "status": existing.result,
+        "data": existing.data or {},
+        "reason": existing.reason if existing.result == "failed" else None,
+        "same_session": current_session_id is not None
+        and existing.actor_session_id == current_session_id,
+    }
+
+
 # ── B6: leer el registro (44.3) ──────────────────────────────────────────────
 
 
