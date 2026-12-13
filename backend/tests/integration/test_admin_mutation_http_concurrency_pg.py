@@ -58,8 +58,8 @@ async def _postgres_clients() -> AsyncIterator[
     transport_b = ASGITransport(app=app)
     try:
         async with (
-            AsyncClient(transport=transport_a, base_url="http://qa23-a") as client_a,
-            AsyncClient(transport=transport_b, base_url="http://qa23-b") as client_b,
+            AsyncClient(transport=transport_a, base_url="http://testserver") as client_a,
+            AsyncClient(transport=transport_b, base_url="http://testserver") as client_b,
         ):
             yield factory, client_a, client_b
     finally:
