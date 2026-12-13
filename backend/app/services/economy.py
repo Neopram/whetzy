@@ -663,6 +663,18 @@ class ReferralService:
         revoked: str | None = None
         was_credited = referral.status == "credited"
         if was_credited:
+            # Serialize all clawbacks for one beneficiary before observing the
+            # credited-referral count or wallet balance. Locking only the
+            # referral row allows two distinct referrals to calculate against
+            # the same pre-clawback balance and milestone count.
+            locked_referrer_id = await db.scalar(
+                select(User.id)
+                .where(User.id == referral.referrer_id)
+                .with_for_update()
+            )
+            if locked_referrer_id is None:
+                raise ValueError("referrer_not_found")
+
             credited_before = (
                 await db.execute(
                     select(func.count()).select_from(Referral).where(
