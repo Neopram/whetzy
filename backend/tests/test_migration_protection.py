@@ -38,7 +38,7 @@ PROTECTED_DOWNGRADE_CASES = [
         "20261213_admin_action_idempotency.py",
         [("keyed-action",)],
         "Refusing to remove admin action idempotency evidence",
-        ("admin_action_log", "idempotency_key", "request_fingerprint"),
+        ("admin_action_log", "idempotency_key", "request_fingerprint", "actor_session_id"),
     ),
     (
         "20261130_bkt_parameter_provenance.py",
