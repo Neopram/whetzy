@@ -52,7 +52,7 @@ async def test_owner_grants_plan_and_audit_log_exposes_the_same_committed_action
     response = await client.post(
         f"{USERS}/{qa_target_user.id}/actions/grant_plan",
         json={"reason": reason, "tier": "pro", "days": 30},
-        headers=_headers(owner2fa),
+        headers={**_headers(owner2fa), "Idempotency-Key": str(uuid.uuid4())},
     )
     assert response.status_code == 200, response.text
     await db_session.refresh(qa_target_user)
