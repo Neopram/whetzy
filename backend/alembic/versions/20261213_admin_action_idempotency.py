@@ -55,6 +55,7 @@ def downgrade() -> None:
         sa.text(
             "SELECT 1 FROM admin_action_log "
             "WHERE idempotency_key IS NOT NULL OR request_fingerprint IS NOT NULL "
+            "OR actor_session_id IS NOT NULL "
             "LIMIT 1"
         )
     ).first()
