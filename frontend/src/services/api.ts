@@ -58,22 +58,57 @@ export function createAdminIdempotencyKey(): string {
   return crypto.randomUUID();
 }
 
-const ADMIN_ACTION_KEY_PREFIX = 'whetzy:admin-action-key:v1:';
+const ADMIN_ACTION_KEY_PREFIX = 'whetzy:admin-action-key:v2:';
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function canonicalAdminCommand(value: unknown): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalAdminCommand).join(',')}]`;
+  const record = value as Record<string, unknown>;
+  return `{${Object.keys(record).sort().map((key) =>
+    `${JSON.stringify(key)}:${canonicalAdminCommand(record[key])}`,
+  ).join(',')}}`;
+}
+
+async function adminActionStorageKey(
+  action: string,
+  targetRef: string,
+  command: unknown,
+): Promise<string> {
+  const canonical = canonicalAdminCommand({ action, targetRef, command });
+  if (!globalThis.crypto?.subtle) {
+    throw new Error('owner_action_key_crypto_unavailable');
+  }
+  const digest = await globalThis.crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(canonical),
+  );
+  const fingerprint = Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
+  return ADMIN_ACTION_KEY_PREFIX
+    + encodeURIComponent(action)
+    + ':'
+    + encodeURIComponent(targetRef)
+    + ':'
+    + fingerprint;
+}
 
 /**
  * Reuses an Owner mutation key across retries and page reloads in this tab.
- * The storage identity contains only action + resource, never the request
- * reason, body, destination address or other potentially sensitive payload.
+ * Only action/resource + a SHA-256 command fingerprint are stored; reason,
+ * request body, recipient address and other payload text never enter storage.
  */
-export function getAdminIdempotencyKey(action: string, targetRef: string): string {
-  const storageKey = ADMIN_ACTION_KEY_PREFIX + encodeURIComponent(action) + ':' + encodeURIComponent(targetRef);
+export async function getAdminIdempotencyKey(
+  action: string,
+  targetRef: string,
+  command: unknown,
+): Promise<string> {
+  const storageKey = await adminActionStorageKey(action, targetRef, command);
   try {
     const stored = sessionStorage.getItem(storageKey);
     if (stored !== null) {
       if (UUID_V4.test(stored)) return stored;
-      // A malformed persisted key cannot safely be replaced: the server may
-      // already have acted on the corresponding request.
       throw new Error('stored_owner_action_key_invalid');
     }
 
@@ -84,22 +119,25 @@ export function getAdminIdempotencyKey(action: string, targetRef: string): strin
     }
     return created;
   } catch {
-    // Fail closed. Never send a mutation with a newly minted in-memory key if
+    // Fail closed: never send a privileged mutation with a newly minted key if
     // this tab cannot guarantee reuse after a lost response/reload.
     throw new Error('owner_action_key_storage_unavailable');
   }
 }
 
-/** Removes the tab-scoped key only after the server confirms success. */
-export function clearAdminIdempotencyKey(action: string, targetRef: string): void {
-  const storageKey = ADMIN_ACTION_KEY_PREFIX + encodeURIComponent(action) + ':' + encodeURIComponent(targetRef);
+/** Removes only the matching command key after the server confirms success. */
+export async function clearAdminIdempotencyKey(
+  action: string,
+  targetRef: string,
+  command: unknown,
+): Promise<void> {
+  const storageKey = await adminActionStorageKey(action, targetRef, command);
   try {
     sessionStorage.removeItem(storageKey);
   } catch {
-    // A missing/unavailable sessionStorage does not affect the server record.
+    // The request already succeeded; stale local storage cannot undo it.
   }
 }
-
 // Requests are bounded so a provider/network/database stall cannot leave a
 // screen loading forever. A timeout is deliberately NOT retried: for POSTs,
 // the server may have committed the operation even when the response was lost.
