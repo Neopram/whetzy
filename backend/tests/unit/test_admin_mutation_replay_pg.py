@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import delete, func, select
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from starlette.requests import Request
 
 from app.models.admin import AdminActionLog
@@ -49,7 +49,7 @@ def _request(session_id: uuid.UUID, path: str) -> Request:
     return request
 
 
-async def _new_user(db, prefix: str) -> User:
+async def _new_user(db: AsyncSession, prefix: str) -> User:
     uid = uuid.uuid4()
     user = User(
         id=uid,
@@ -86,8 +86,11 @@ async def test_two_independent_sessions_claim_one_idempotency_key_once() -> None
             db.add(session)
             await db.commit()
 
+        barrier = asyncio.Barrier(2)
+
         async def submit() -> str:
             async with factory() as db:
+                await barrier.wait()
                 claim = await reserve_admin_action(
                     db,
                     _request(session_id, path),
@@ -160,7 +163,9 @@ async def test_two_referral_clawbacks_for_one_beneficiary_recalculate_milestone_
                     db, referral_id, "fraud", now=now
                 )
                 await db.commit()
-                return result["milestone_revoked"]  # type: ignore[return-value]
+                revoked = result["milestone_revoked"]
+                assert revoked is None or isinstance(revoked, str)
+                return revoked
 
         outcomes = await asyncio.gather(
             clawback(referral_ids[0]),
