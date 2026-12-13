@@ -16,7 +16,7 @@ de los `.md` fuera de `archive/` está roto.
 
 ## Resumen
 
-La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 304 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
+La tabla conserva como base el inventario estructural reconciliado en el corte `a0c14e8ca5b9068112fab50507bc533b274ebfe0`; esta ampliación incorpora documentos de gobierno, invariantes, UX, deuda técnica y continuidad API/worker, y actualiza el resumen a 305 rutas únicas. `check_docs.py` [22] exige que el resumen cuadre con las filas y todo Markdown vivo tenga clasificación. El HEAD vivo de la rama se consulta en GitHub y no se congela en este inventario. Este recuento documental no certifica que los estados técnicos de snapshots antiguos sigan vigentes.
 
 | Clase | Ficheros |
 |---|---|
@@ -25,11 +25,11 @@ La tabla conserva como base el inventario estructural reconciliado en el corte `
 | histórico | 94 |
 | legal | 39 |
 | obsoleto | 6 |
-| operativo-vivo | 8 |
+| operativo-vivo | 9 |
 | auditoría-viva | 7 |
 | seguridad-viva | 1 |
 | checkpoint-histórico | 1 |
-| **Total** | **304** |
+| **Total** | **305** |
 
 ## Raíz del repo y otras carpetas
 
@@ -421,6 +421,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 | `docs/testing/QUALITY_ASSURANCE_MASTER_PLAN_2026-12-09.md` | operativo-vivo | matriz integral de aceptación y plan para construir todas las pruebas sin ejecutarlas antes del gate final; incluye QA-23 replay/owner del 2026-12-13 | actualizar el estado por SHA; nunca convertir pruebas escritas en PASS | 2026-12-13 |
 | `docs/testing/QA-20_SUPPLY_CHAIN.md` | operativo-vivo | contrato para congelar dependencias Python, generar y validar SBOM CycloneDX, revisar licencias y cubrir el historial de secretos | mantener instrucciones separadas de ejecución; completar solo con evidencia final-SHA | 2026-12-12 |
 | `docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md` | operativo-vivo | diccionario de métricas, exclusión de cuentas internas/Owner, privacidad de cohortes y gaps del ledger financiero | mantener definiciones vinculadas a fuentes; no inferir ingresos desde derechos de acceso | 2026-12-12 |
+| `docs/testing/QA-23_ADMIN_OWNER.md` | operativo-vivo | inventario estático de mutaciones privilegiadas restantes, riesgos de replay y contratos QA-23-005 | mantener cada ruta ligada a su handler, prueba y estado NOT_RUN; no inferir aprobación de autorización | 2026-12-13 |
 | `docs/testing/operations/rollback-drill.md` | operativo-vivo | contrato de ensayo de rollback y recuperación en staging aislado; exige SHA, revisiones Alembic, backup, invariantes y aprobación Owner | documenta procedimiento, no evidencia una ejecución; completar con rehearsal exact-SHA | 2026-12-12 |
 
 | `docs/WHETZY_DEPENDENCY_AND_CONFIG_AUDIT_2026-11-30.md` | auditoría-viva | inventario Python/npm, lockfiles, Actions refs, .env y hallazgos de supply chain | completar scanner de secretos, licencias transitivas y pinning solo tras revisión; no cambiar dependencias a ciegas | 2026-11-30 |

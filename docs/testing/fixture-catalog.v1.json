@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Backend integration contracts create a disposable target and session-bound Owner, exercise one-shot grant_plan plus same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. All cases remain NOT_RUN; no provider refund, cancellation, payment or external mutation is invoked. Other privileged mutations outside /admin/users/{user_id}/actions/{action} remain a separate TO_AUTHOR inventory (QA-23-005)."
+      "note": "Backend integration contracts cover session-bound Owner account actions: one-shot grant_plan, same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. QA-23-005 separately inventories nine remaining privileged mutations (GDPR cancellation, billing review, referral clawback, email test, promo batch, instructor course/payout status, moderation resolution and ML checkpoint rollback). Route-specific replay tests and synthetic entities remain TO_AUTHOR. All contracts remain NOT_RUN; no real user, secret or live provider."
     },
     {
       "fixture_id": "FX-RELEASE",
