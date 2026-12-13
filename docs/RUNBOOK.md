@@ -155,9 +155,12 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $KEY" "$A
 curl -s -H "Authorization: Bearer $TOKEN" "$API/admin/actions/email_test/status?idempotency_key=$KEY"
 ```
 
-`status` debe decir `"configured": true`; `test` envía un correo real a la
-dirección del owner y devuelve 503 **con el motivo** si el proveedor lo rechaza
-(clave inválida, dominio sin verificar). En los logs de arranque:
+`status` debe decir `"configured": true`. `test` envía un correo real a la
+dirección del owner y exige una sesión Owner viva (`sid`) más `Idempotency-Key`
+UUIDv4. Si el proveedor acepta el correo pero se pierde la respuesta, el estado
+queda `pending`; consulta el endpoint read-only con la misma clave. Un resultado
+ambiguo no se reenvía automáticamente ni se debe probar contra producción para
+validar esta PR. En los logs de arranque:
 `Email: proveedor resend, remitente ...`, o `email_not_configured` si falta.
 
 ## Pendiente de firma del dueño (preparado el 2026-10-02, SIN aplicar)
