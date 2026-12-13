@@ -2,7 +2,7 @@
 
 **Corte estático:** 2026-12-13  
 **Rama:** `integration/whetzy-unified-2026-12-06`  
-**HEAD inspeccionado para este corte:** `afb3b6f584ce2f1dac72614fc4686aec2b933bdc`  
+**HEAD de código inspeccionado antes de esta actualización:** `7cb0af93ac075595178cceb3c29f4621ac57a67d`  
 **Modo de validación:** `deferred`; todas las pruebas permanecen `NOT_RUN`.
 
 ## Alcance
@@ -60,11 +60,12 @@ La cobertura de frontend está en `frontend/src/test/adminIdempotencyKey.test.ts
 |---|---|
 | `backend/tests/integration/test_admin_mutation_replay_matrix.py` | Replay por ruta para GDPR, billing, clawback, promo, correo, curso/payout y moderación; outcome incierto del correo; requisito de clave/sesión; fallos 404 reservados y reintento idéntico bloqueado. |
 | `backend/tests/unit/test_admin_mutation_replay_pg.py` | Reserva de la misma clave desde sesiones PostgreSQL independientes y serialización de dos clawbacks distintos para el mismo beneficiario. |
+| `backend/tests/integration/test_admin_mutation_http_concurrency_pg.py` | Dos clientes HTTP con `AsyncSession` separadas prueban same-key concurrente en GDPR, billing, clawback, promo, curso/payout y moderación; el fake de correo fuerza `pending` durable mientras el duplicado recibe 409 y no repite envío. |
 | `backend/tests/integration/test_ml_rollback.py` | Verifica que ML rollback devuelve 503 y nunca llama al registry en memoria. |
 | `backend/tests/fixtures/admin_mutation_replay.json` | Actores, recursos y proveedores sintéticos; no PII, secretos ni proveedores live. |
 | `backend/tests/authz_matrix.json` | Incluye el endpoint read-only genérico de estado de mutación. |
 
-**Brecha restante:** todavía faltan carreras HTTP end-to-end con sesiones independientes para cada endpoint (GDPR, billing, email, promo, curso/payout y moderación). El test PostgreSQL actual demuestra la unicidad del helper común y la serialización del clawback, pero no sustituye esas carreras específicas. Por eso QA-23-005 sigue `TO_AUTHOR` y no debe cambiarse a `EXISTING_NOT_RUN` hasta que esa cobertura esté escrita.
+**Estado del caso:** QA-23-005 pasa a `EXISTING_NOT_RUN` porque las ocho mutaciones activas ya tienen contratos de replay y carreras HTTP concurrentes escritas para PostgreSQL usando sesiones independientes; el test de correo fuerza la ventana `pending` y verifica que el duplicado no provoca un segundo envío. La regresión de ML mantiene el endpoint deshabilitado. Esto solo indica que los artefactos de prueba están escritos: todos siguen `NOT_RUN`, sin evidencia de ejecución ni certificación.
 
 ## Exclusiones
 
