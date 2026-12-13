@@ -187,6 +187,18 @@ async def test_promo_batch_is_logged_without_the_codes(client, db_session, owner
     assert not any(code in str(row.data) for code in r.json()["codes"])
     assert row.ip is not None
 
+    action_log = await client.get(
+        "/api/v1/admin/action-log",
+        headers=_bearer(owner2fa.token),
+    )
+    assert action_log.status_code == 200
+    [public_row] = [item for item in action_log.json()["items"] if item["action"] == "promo_batch"]
+    assert public_row["data"] == {"count": 2}
+    assert not any(
+        str(promo_id) in str(public_row["data"])
+        for promo_id in row.data["promo_code_ids"]
+    )
+
 
 @pytest.mark.asyncio
 async def test_email_test_logs_without_the_address(client, db_session, owner2fa, monkeypatch):
