@@ -1915,6 +1915,43 @@ async def admin_update_payout_status(
     await db.commit()
     return response
 
+@router.get("/actions/{action}/status")
+async def admin_action_status(
+    action: str,
+    request: Request,
+    idempotency_key: uuid.UUID = Query(...),
+    owner: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Read the recorded state of an Owner mutation; never retries its effect."""
+    row = await db.scalar(
+        select(AdminActionLog).where(
+            AdminActionLog.idempotency_key == idempotency_key,
+            AdminActionLog.actor_id == owner.id,
+            AdminActionLog.action == action,
+        )
+    )
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="action_not_found")
+
+    current_session = getattr(request.state, "auth_session_id", None)
+    same_session = (
+        current_session is not None
+        and row.actor_session_id is not None
+        and str(row.actor_session_id) == str(current_session)
+    )
+    data = row.data or {}
+    # Never expose the identifiers used internally to reconstruct a promo batch.
+    if action == "promo_batch":
+        data = {"count": data.get("count", 0)}
+    return {
+        "status": row.result,
+        "data": data,
+        "reason": row.reason,
+        "same_session": same_session,
+    }
+
+
 @router.get("/action-failures", dependencies=[Depends(require_owner)])
 async def list_admin_action_failures(
     limit: int = Query(default=50, ge=1, le=100),
