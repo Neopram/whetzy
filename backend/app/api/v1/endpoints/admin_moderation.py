@@ -160,26 +160,3 @@ async def resolve_report(
     complete_admin_action(claim, response)
     await db.commit()
     return response
-async def resolve_report(
-    report_id: uuid.UUID,
-    payload: ResolveRequest,
-    request: Request,
-    owner: User = Depends(require_owner_2fa),
-    db: AsyncSession = Depends(get_db),
-) -> dict[str, Any]:
-    report = await db.get(UserReport, report_id)
-    if report is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report not found")
-    if report.resolved_at is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="already_resolved")
-
-    report.resolved_at = datetime.now(UTC)
-    report.resolved_by_id = owner.id
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=report.reported_id, action="resolve_report",
-            reason=payload.reason, data={"report_id": str(report.id)}, ip=client_ip(request),
-        )
-    )
-    await db.commit()
-    return {"ok": True, "id": str(report.id), "resolved_at": report.resolved_at.isoformat()}
