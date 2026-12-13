@@ -50,7 +50,7 @@ describe('Admin — reportes', () => {
     expect(confirm).toBeDisabled();
     fireEvent.change(screen.getByLabelText('Motivo'), { target: { value: 'Nombre cambiado' } });
     fireEvent.click(confirm);
-    expect(adminModeration.resolve).toHaveBeenCalledWith('r1', 'Nombre cambiado');
+    expect(adminModeration.resolve).toHaveBeenCalledWith('r1', 'Nombre cambiado', expect.stringMatching(/^[0-9a-f-]{36}$/i));
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
     expect(screen.getByText('1 abierto')).toBeInTheDocument();
   });
