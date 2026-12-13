@@ -386,3 +386,82 @@ async def test_mutation_requires_key_and_session_bound_owner_token(
     assert no_sid.status_code == 403
     assert no_sid.json()["detail"] == "owner_session_required"
     assert calls == 0
+
+@pytest.mark.parametrize(
+    ("method", "path", "params", "body", "action"),
+    [
+        (
+            "POST",
+            f"{ADMIN}/gdpr/deletions/{uuid.uuid4()}/cancel",
+            None,
+            {"reason": "synthetic missing GDPR target"},
+            "cancel_deletion",
+        ),
+        (
+            "POST",
+            f"{ADMIN}/billing/provider-events/{uuid.uuid4()}/review",
+            None,
+            {"reason": "synthetic missing billing event"},
+            "review_billing_provider_event",
+        ),
+        (
+            "POST",
+            f"{ADMIN}/economy/referrals/{uuid.uuid4()}/clawback",
+            None,
+            {"reason": "fraud"},
+            "referral_clawback",
+        ),
+        (
+            "PATCH",
+            f"{ADMIN}/instructor/courses/{uuid.uuid4()}/status",
+            {"new_status": "published"},
+            None,
+            "course_status",
+        ),
+        (
+            "PATCH",
+            f"{ADMIN}/instructor/payouts/{uuid.uuid4()}/status",
+            {"new_status": "completed"},
+            None,
+            "payout_status",
+        ),
+        (
+            "POST",
+            f"{ADMIN}/moderation/reports/{uuid.uuid4()}/resolve",
+            None,
+            {"reason": "synthetic missing report"},
+            "resolve_report",
+        ),
+    ],
+)
+async def test_missing_target_failure_is_reserved_and_same_key_is_not_replayed(
+    client, db_session, owner2fa, method, path, params, body, action
+) -> None:
+    key = uuid.uuid4()
+    headers = _headers(owner2fa, key)
+
+    first = await client.request(
+        method,
+        path,
+        params=params,
+        json=body,
+        headers=headers,
+    )
+    assert first.status_code == 404, first.text
+
+    same_key_retry = await client.request(
+        method,
+        path,
+        params=params,
+        json=body,
+        headers=headers,
+    )
+    assert same_key_retry.status_code == 409
+    assert same_key_retry.json()["detail"] == "action_previously_failed"
+
+    rows = await _logs(db_session, action)
+    assert len(rows) == 1
+    assert rows[0].result == "failed"
+    assert rows[0].idempotency_key == key
+    assert rows[0].data == {"status_code": 404}
+
