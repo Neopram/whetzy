@@ -17,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog
 
 
@@ -148,6 +149,7 @@ async def reserve_admin_action(
         reason=reason,
         idempotency_key=idempotency_key,
         request_fingerprint=fingerprint,
+        ip=client_ip(request),
     )
     db.add(row)
     try:
