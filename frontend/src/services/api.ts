@@ -108,8 +108,8 @@ export async function getAdminIdempotencyKey(
   targetRef: string,
   command: unknown,
 ): Promise<string> {
-  const storageKey = await adminActionStorageKey(action, targetRef, command);
   try {
+    const storageKey = await adminActionStorageKey(action, targetRef, command);
     const stored = sessionStorage.getItem(storageKey);
     if (stored !== null) {
       if (UUID_V4.test(stored)) return stored;
@@ -124,7 +124,7 @@ export async function getAdminIdempotencyKey(
     return created;
   } catch {
     // Fail closed: never send a privileged mutation with a newly minted key if
-    // this tab cannot guarantee reuse after a lost response/reload.
+    // this tab cannot hash and persist it for reuse after a lost response/reload.
     throw new Error('owner_action_key_storage_unavailable');
   }
 }
@@ -135,11 +135,11 @@ export async function clearAdminIdempotencyKey(
   targetRef: string,
   command: unknown,
 ): Promise<void> {
-  const storageKey = await adminActionStorageKey(action, targetRef, command);
   try {
+    const storageKey = await adminActionStorageKey(action, targetRef, command);
     sessionStorage.removeItem(storageKey);
   } catch {
-    // The request already succeeded; stale local storage cannot undo it.
+    // The request already succeeded; a local cleanup failure cannot undo it.
   }
 }
 // Requests are bounded so a provider/network/database stall cannot leave a
