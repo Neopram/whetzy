@@ -53,11 +53,46 @@ export function isQuotaError(err: unknown): err is ApiError & { detail: QuotaErr
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
-/** Creates a cryptographically random UUIDv4 for an Owner mutation.
- * Keep and reuse the same value while reconciling an uncertain request.
- */
+/** Creates a cryptographically random UUIDv4 for an Owner mutation. */
 export function createAdminIdempotencyKey(): string {
   return crypto.randomUUID();
+}
+
+const ADMIN_ACTION_KEY_PREFIX = 'whetzy:admin-action-key:v1:';
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/**
+ * Reuses an Owner mutation key across retries and page reloads in this tab.
+ * The storage identity contains only action + resource, never the request
+ * reason, body, destination address or other potentially sensitive payload.
+ */
+export function getAdminIdempotencyKey(action: string, targetRef: string): string {
+  const storageKey = ADMIN_ACTION_KEY_PREFIX + encodeURIComponent(action) + ':' + encodeURIComponent(targetRef);
+  try {
+    const stored = sessionStorage.getItem(storageKey);
+    if (stored && UUID_V4.test(stored)) return stored;
+  } catch {
+    // Storage can be disabled by browser policy; callers still retain the key
+    // in component state for same-page retries.
+  }
+
+  const created = createAdminIdempotencyKey();
+  try {
+    sessionStorage.setItem(storageKey, created);
+  } catch {
+    // Fail closed to an in-memory key; never replace an existing stored key.
+  }
+  return created;
+}
+
+/** Removes the tab-scoped key only after the server confirms success. */
+export function clearAdminIdempotencyKey(action: string, targetRef: string): void {
+  const storageKey = ADMIN_ACTION_KEY_PREFIX + encodeURIComponent(action) + ':' + encodeURIComponent(targetRef);
+  try {
+    sessionStorage.removeItem(storageKey);
+  } catch {
+    // A missing/unavailable sessionStorage does not affect the server record.
+  }
 }
 
 // Requests are bounded so a provider/network/database stall cannot leave a
