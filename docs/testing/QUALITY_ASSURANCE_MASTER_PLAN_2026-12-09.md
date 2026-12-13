@@ -502,3 +502,23 @@ No tests, shell scripts, database commands, migrations, backup/restore, build, a
 **Updated catalog:** 106 cases = 85 `EXISTING_NOT_RUN`, 10 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 15 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. Every execution status remains `NOT_RUN`.
 
 No tests, SQL, database mutation, provider call, financial statement retrieval, build, audit, dependency install, migration, benchmark or workflow was executed.
+
+## 12. Construction update — 2026-12-13 (QA-23 Owner action replay)
+
+### Privileged account-action replay boundary
+
+- Inspected the central account-action route `POST /api/v1/admin/users/{user_id}/actions/{action}`. Before this change it validated Owner + 2FA and wrote an audit row, but it had no server-enforced idempotency key.
+- Added a mandatory UUIDv4 `Idempotency-Key` for that route. The server requires the authenticated Owner token to carry a live `sid`; the fingerprint binds Owner ID, session ID, target user ID, action and canonical request body.
+- Added `actor_session_id`, `idempotency_key` and `request_fingerprint` to `AdminActionLog`, with a partial unique index for non-NULL keys. The migration is evidence-preserving on downgrade and uses Alembic batch mode for SQLite/PostgreSQL portability.
+- A successful identical retry from the same Owner session returns the stored success payload with `replayed=true`; it does not reapply the business transition. Reusing the key for another payload, target, action or session returns 409. An unresolved `pending` action returns `action_outcome_unknown`; the system does not automatically retry potentially external side effects.
+- Failed validation/action attempts and replay/reuse attempts produce minimal audit events. The legacy Owner access token without a session `sid` is rejected for this reserved account-mutation route; read-only Owner routes retain their existing compatibility.
+- The frontend now requires callers to pass the same key on a retry. `UsersPanel` freezes the request body and key after the first submit, keeps them across failures, and clears them only after the idempotent result and the subsequent detail refresh succeed. This avoids generating a new key after a server commit followed by a frontend read failure.
+- Added five backend integration contracts in `backend/tests/integration/test_owner_action_replay.py`: same-session replay, changed-body/session key collision, cookie CSRF Origin denial, legacy session-less token denial and non-UUIDv4 rejection. Added frontend wrapper coverage and a protected-migration downgrade contract. Existing Owner journey and audit-context tests now use the session-bound Owner fixture / UUIDv4 header.
+- All new and modified tests remain NOT_RUN. No PostgreSQL concurrency rehearsal, database migration, build, frontend test, backend test, browser test, CI workflow or scanner was executed.
+
+### Scope boundary still open — QA-23-005
+
+The new idempotency contract covers the central user-account action route only. Static route inspection found additional privileged mutations outside that endpoint, including GDPR deletion cancellation, billing-event review, referral clawback, promo-batch generation, email test delivery, instructor course/payout status updates, moderation report resolution and ML checkpoint rollback. Some already have one-way status conflicts, but that is not proof of uniform replay/concurrency safety. QA-23-005 remains TO_AUTHOR to inventory and specify each route's replay semantics, including concurrent duplicates and external side effects. Read-only content-studio validate/diff endpoints are not mutations and are excluded.
+
+**Updated QA catalogue:** 107 cases = 86 `EXISTING_NOT_RUN`, 10 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 15 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. QA-23-003 is `EXISTING_NOT_RUN`; QA-23-005 remains `TO_AUTHOR`. All execution_status values remain NOT_RUN.
+
