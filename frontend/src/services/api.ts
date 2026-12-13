@@ -2402,6 +2402,16 @@ export const adminUsers = {
       },
     );
   },
+  actionStatus(id: string, action: AdminUserAction, idempotencyKey: string) {
+    return request<{
+      status: 'success' | 'failed' | 'pending';
+      data: Record<string, unknown>;
+      reason: string | null;
+      same_session: boolean;
+    }>(
+      `/admin/users/${id}/actions/${action}/status?idempotency_key=${encodeURIComponent(idempotencyKey)}`,
+    );
+  },
   log(page = 1) {
     return request<Page<AdminLogItem>>(`/admin/action-log?page=${page}`);
   },
