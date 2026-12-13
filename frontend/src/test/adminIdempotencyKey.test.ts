@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   clearAdminIdempotencyKey,
@@ -10,12 +10,13 @@ describe('Owner mutation idempotency key persistence', () => {
     sessionStorage.clear();
   });
 
-  it('reuses one UUIDv4 for the same action and resource after a reload boundary', () => {
-    const first = getAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
+  it('reuses one UUIDv4 for the same action, target and command across reloads', async () => {
+    const command = { reason: 'synthetic resolution reason' };
+    const first = await getAdminIdempotencyKey('resolve_report', 'synthetic-report-1', command);
 
     // A second call models a freshly mounted component after page reload:
     // only tab-scoped sessionStorage survives, not the component ref.
-    const afterReload = getAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
+    const afterReload = await getAdminIdempotencyKey('resolve_report', 'synthetic-report-1', command);
 
     expect(first).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
@@ -23,33 +24,92 @@ describe('Owner mutation idempotency key persistence', () => {
     expect(afterReload).toBe(first);
   });
 
-  it('isolates keys by action and target without storing command payloads', () => {
-    const reportKey = getAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
-    const deletionKey = getAdminIdempotencyKey('cancel_deletion', 'synthetic-user-1');
+  it('isolates changed commands without storing their plaintext payload', async () => {
+    const first = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-1',
+      { reason: 'original synthetic reason' },
+    );
+    const changed = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-1',
+      { reason: 'changed synthetic reason' },
+    );
     const storedNames = Array.from({ length: sessionStorage.length }, (_, i) =>
       sessionStorage.key(i) ?? '',
     );
+    const storedValues = storedNames.map((name) => sessionStorage.getItem(name) ?? '');
 
-    expect(deletionKey).not.toBe(reportKey);
-    expect(storedNames).toContain(
-      'whetzy:admin-action-key:v1:resolve_report:synthetic-report-1',
-    );
-    expect(storedNames).toContain(
-      'whetzy:admin-action-key:v1:cancel_deletion:synthetic-user-1',
-    );
-    expect(storedNames.join('\n')).not.toContain('reason');
-    expect(storedNames.join('\n')).not.toContain('email');
+    expect(changed).not.toBe(first);
+    expect(storedNames).toHaveLength(2);
+    expect(storedNames.join('\n')).not.toContain('original synthetic reason');
+    expect(storedNames.join('\n')).not.toContain('changed synthetic reason');
+    expect(storedValues.join('\n')).not.toContain('original synthetic reason');
+    expect(storedValues.join('\n')).not.toContain('changed synthetic reason');
   });
 
-  it('removes only the completed action key', () => {
-    const completed = getAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
-    const pending = getAdminIdempotencyKey('resolve_report', 'synthetic-report-2');
+  it('isolates keys by action and target', async () => {
+    const reportKey = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-1',
+      { reason: 'synthetic' },
+    );
+    const deletionKey = await getAdminIdempotencyKey(
+      'cancel_deletion',
+      'synthetic-user-1',
+      { reason: 'synthetic' },
+    );
 
-    clearAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
+    expect(deletionKey).not.toBe(reportKey);
+    expect(sessionStorage.length).toBe(2);
+    expect(Array.from({ length: sessionStorage.length }, (_, i) => sessionStorage.key(i))).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining(':resolve_report:synthetic-report-1:'),
+        expect.stringContaining(':cancel_deletion:synthetic-user-1:'),
+      ]),
+    );
+  });
 
-    const nextCompleted = getAdminIdempotencyKey('resolve_report', 'synthetic-report-1');
-    const stillPending = getAdminIdempotencyKey('resolve_report', 'synthetic-report-2');
+  it('removes only the completed command key', async () => {
+    const completedCommand = { reason: 'completed synthetic action' };
+    const pendingCommand = { reason: 'pending synthetic action' };
+    const completed = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-1',
+      completedCommand,
+    );
+    const pending = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-2',
+      pendingCommand,
+    );
+
+    await clearAdminIdempotencyKey('resolve_report', 'synthetic-report-1', completedCommand);
+
+    const nextCompleted = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-1',
+      completedCommand,
+    );
+    const stillPending = await getAdminIdempotencyKey(
+      'resolve_report',
+      'synthetic-report-2',
+      pendingCommand,
+    );
     expect(nextCompleted).not.toBe(completed);
     expect(stillPending).toBe(pending);
+  });
+
+  it('fails closed when the key cannot be persisted in this tab', async () => {
+    const store = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage disabled', 'SecurityError');
+    });
+    try {
+      await expect(
+        getAdminIdempotencyKey('resolve_report', 'synthetic-report-3', { reason: 'synthetic' }),
+      ).rejects.toThrow('owner_action_key_storage_unavailable');
+    } finally {
+      store.mockRestore();
+    }
   });
 });
