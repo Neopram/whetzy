@@ -604,7 +604,8 @@
         "Extend the replay/idempotency inventory beyond user-account actions to GDPR deletion cancellation, billing review, referral clawback, promo batch generation, email test, instructor course/payout status, moderation resolution and ML checkpoint rollback.",
         "Classify each Owner mutation as replay-safe, explicit one-way conflict or key-bound idempotent; read-only content-studio validate/diff endpoints are excluded.",
         "Use independent sessions/PostgreSQL for concurrent duplicate-request verification; no duplicate external email or payout/provider side effect may be accepted.",
-        "Owner privacy/export visibility and IP-retention decisions remain blocked separately under QA-23-004."
+        "Owner privacy/export visibility and IP-retention decisions remain blocked separately under QA-23-004.",
+        "A known failed attempt retains the UUIDv4 key and request fingerprint; retrying the same failed request returns action_previously_failed, while changing its body/action/target/session returns idempotency_key_reused."
       ],
       "final_execution_gate": "FINAL"
     },
