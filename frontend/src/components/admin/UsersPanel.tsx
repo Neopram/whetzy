@@ -45,6 +45,12 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<AdminUserAction | null>(null);
   const [reason, setReason] = useState('');
+  const [actionAttempt, setActionAttempt] = useState<{
+    idempotencyKey: string;
+    targetUserId: string;
+    action: AdminUserAction;
+    body: { reason: string; tier?: 'plus' | 'pro'; days?: number };
+  } | null>(null);
   const [tier, setTier] = useState<'plus' | 'pro'>('pro');
   const [days, setDays] = useState(30);
 
@@ -100,19 +106,35 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
   }, [initialUserId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function confirm() {
-    if (!detail || !pending || !reason.trim()) return;
+    if (!detail || !pending || (!reason.trim() && !actionAttempt)) return;
+    const attempt = actionAttempt ?? {
+      idempotencyKey: crypto.randomUUID(),
+      targetUserId: detail.id,
+      action: pending,
+      body: {
+        reason: reason.trim(),
+        ...(pending === 'grant_plan' ? { tier, days } : {}),
+      },
+    };
+    if (!actionAttempt) setActionAttempt(attempt);
     setBusy(true);
     setError(null);
     try {
-      await adminUsers.act(detail.id, pending, {
-        reason: reason.trim(),
-        ...(pending === 'grant_plan' ? { tier, days } : {}),
-      });
-      setNotice(t('admin.users.done', { action: t(`admin.users.actions.${pending}`) }));
+      await adminUsers.act(
+        attempt.targetUserId,
+        attempt.action,
+        attempt.body,
+        attempt.idempotencyKey,
+      );
+      setNotice(t('admin.users.done', { action: t(`admin.users.actions.${attempt.action}`) }));
       setPending(null);
       setReason('');
-      setDetail(await adminUsers.detail(detail.id));
+      setActionAttempt(null);
+      setDetail(await adminUsers.detail(attempt.targetUserId));
     } catch (err) {
+      // Keep the exact key and frozen body after any uncertain/error response.
+      // A retry must reconcile the same server-side operation, never create a
+      // new key that could repeat a privileged state transition.
       forbid(err);
       setError(t(errorKey(err)));
     } finally {
@@ -172,7 +194,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
         <article className={styles.detail} aria-label={t('admin.users.detailTitle', { username: detail.account.username })}>
           <div className={styles.detailHead}>
             <h3 className={styles.h3}>{t('admin.users.detailTitle', { username: detail.account.username })}</h3>
-            <Button type="button" variant="ghost" size="sm" onClick={() => setDetail(null)}>{t('admin.users.back')}</Button>
+            <Button type="button" variant="ghost" size="sm" onClick={() => { if (!actionAttempt) setDetail(null); }}>{t('admin.users.back')}</Button>
           </div>
 
           <dl className={styles.grid}>
@@ -207,7 +229,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           <h4 className={styles.h4}>{t('admin.users.actionsTitle')}</h4>
           <div className={styles.actions}>
             {[...ACTIONS, detail.account.is_internal ? 'unmark_internal' as const : 'mark_internal' as const].map((a) => (
-              <Button key={a} type="button" variant={a === 'suspend' ? 'danger' : 'secondary'} size="sm" onClick={() => setPending(a)} disabled={busy}>
+              <Button key={a} type="button" variant={a === 'suspend' ? 'danger' : 'secondary'} size="sm" onClick={() => { setPending(a); setReason(''); setActionAttempt(null); }} disabled={busy || actionAttempt !== null}>
                 {t(`admin.users.actions.${a}`)}
               </Button>
             ))}
@@ -217,7 +239,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
 
       <Modal
         open={pending !== null}
-        onClose={() => { setPending(null); setReason(''); }}
+        onClose={() => { if (!actionAttempt) { setPending(null); setReason(''); } }}
         title={pending ? t(`admin.users.actions.${pending}`) : ''}
         footer={
           <Button type="button" onClick={() => void confirm()} disabled={busy || !reason.trim()}>
@@ -229,7 +251,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           <div className={styles.grantRow}>
             <label className={styles.label}>
               {t('admin.users.tier')}
-              <select className={styles.control} value={tier} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
+              <select className={styles.control} value={tier} disabled={actionAttempt !== null} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
                 {/* ADR-41: el plan `plus` se vende como «Pro» y `pro` como «Pro Max». */}
                 <option value="plus">{label('tier', 'plus')}</option>
                 <option value="pro">{label('tier', 'pro')}</option>
@@ -237,7 +259,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
             </label>
             <label className={styles.label}>
               {t('admin.users.days')}
-              <input className={styles.control} type="number" min={1} max={90} value={days} onChange={(e) => setDays(Number(e.target.value))} />
+              <input className={styles.control} type="number" min={1} max={90} value={days} disabled={actionAttempt !== null} onChange={(e) => setDays(Number(e.target.value))} />
             </label>
           </div>
         )}
@@ -248,6 +270,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           rows={3}
           maxLength={500}
           value={reason}
+          disabled={actionAttempt !== null}
           onChange={(e) => setReason(e.target.value)}
         />
         <p className={styles.hint}>{t('admin.users.reasonHint')}</p>
