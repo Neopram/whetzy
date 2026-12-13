@@ -70,19 +70,24 @@ export function getAdminIdempotencyKey(action: string, targetRef: string): strin
   const storageKey = ADMIN_ACTION_KEY_PREFIX + encodeURIComponent(action) + ':' + encodeURIComponent(targetRef);
   try {
     const stored = sessionStorage.getItem(storageKey);
-    if (stored && UUID_V4.test(stored)) return stored;
-  } catch {
-    // Storage can be disabled by browser policy; callers still retain the key
-    // in component state for same-page retries.
-  }
+    if (stored !== null) {
+      if (UUID_V4.test(stored)) return stored;
+      // A malformed persisted key cannot safely be replaced: the server may
+      // already have acted on the corresponding request.
+      throw new Error('stored_owner_action_key_invalid');
+    }
 
-  const created = createAdminIdempotencyKey();
-  try {
+    const created = createAdminIdempotencyKey();
     sessionStorage.setItem(storageKey, created);
+    if (sessionStorage.getItem(storageKey) !== created) {
+      throw new Error('owner_action_key_persistence_failed');
+    }
+    return created;
   } catch {
-    // Fail closed to an in-memory key; never replace an existing stored key.
+    // Fail closed. Never send a mutation with a newly minted in-memory key if
+    // this tab cannot guarantee reuse after a lost response/reload.
+    throw new Error('owner_action_key_storage_unavailable');
   }
-  return created;
 }
 
 /** Removes the tab-scoped key only after the server confirms success. */
