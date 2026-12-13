@@ -2,7 +2,7 @@
 
 **Corte estático:** 2026-12-13  
 **Rama:** `integration/whetzy-unified-2026-12-06`  
-**HEAD de código inspeccionado antes de esta actualización:** `7cb0af93ac075595178cceb3c29f4621ac57a67d`  
+**HEAD de código inspeccionado antes de esta actualización:** `72fba5a2d9ca5e236ac5c76f2a43a8d94b056069`
 **Modo de validación:** `deferred`; todas las pruebas permanecen `NOT_RUN`.
 
 ## Alcance
@@ -60,7 +60,7 @@ La cobertura de frontend está en `frontend/src/test/adminIdempotencyKey.test.ts
 |---|---|
 | `backend/tests/integration/test_admin_mutation_replay_matrix.py` | Replay por ruta para GDPR, billing, clawback, promo, correo, curso/payout y moderación; outcome incierto del correo; requisito de clave/sesión; fallos 404 reservados y reintento idéntico bloqueado. |
 | `backend/tests/unit/test_admin_mutation_replay_pg.py` | Reserva de la misma clave desde sesiones PostgreSQL independientes y serialización de dos clawbacks distintos para el mismo beneficiario. |
-| `backend/tests/integration/test_admin_mutation_http_concurrency_pg.py` | Dos clientes HTTP con `AsyncSession` separadas prueban same-key concurrente en GDPR, billing, clawback, promo, curso/payout y moderación; el fake de correo fuerza `pending` durable mientras el duplicado recibe 409 y no repite envío. |
+| `backend/tests/integration/test_admin_mutation_http_concurrency_pg.py` | Dos clientes HTTP con `AsyncSession` independientes y una barrera justo antes de `reserve_admin_action` fuerzan la carrera del índice único en GDPR, billing, clawback, promo, curso/payout y moderación; el fake de correo fuerza `pending` durable mientras el duplicado recibe 409 y no repite envío. Verifica una sola fila de acción y tres códigos promocionales, no seis. |
 | `backend/tests/integration/test_ml_rollback.py` | Verifica que ML rollback devuelve 503 y nunca llama al registry en memoria. |
 | `backend/tests/fixtures/admin_mutation_replay.json` | Actores, recursos y proveedores sintéticos; no PII, secretos ni proveedores live. |
 | `backend/tests/authz_matrix.json` | Incluye el endpoint read-only genérico de estado de mutación. |
