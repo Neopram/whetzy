@@ -15,6 +15,7 @@ async def test_committed_admin_action_is_correlated_and_exposes_result(
     headers = {
         "Authorization": f"Bearer {owner2fa.token}",
         "X-Request-ID": request_id,
+        "Idempotency-Key": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     }
     response = await client.post(
         f"/api/v1/admin/users/{user.id}/actions/mark_internal",
@@ -56,6 +57,7 @@ async def test_oversized_client_request_id_is_replaced_before_persistence(
         headers={
             "Authorization": f"Bearer {owner2fa.token}",
             "X-Request-ID": supplied,
+            "Idempotency-Key": "3fa85f64-5717-4562-b3fc-2c963f66afa7",
         },
     )
     assert response.status_code == 200, response.text
