@@ -60,13 +60,14 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
     setResolveError(false);
     const identity = `${resolving.id}:${reason.trim()}`;
     try {
+      const command = { reason: reason.trim() };
       const key = actionKey.current?.identity === identity
         ? actionKey.current.key
-        : getAdminIdempotencyKey('resolve_report', resolving.id);
+        : await getAdminIdempotencyKey('resolve_report', resolving.id, command);
       actionKey.current = { identity, key };
       await adminModeration.resolve(resolving.id, reason.trim(), key);
       actionKey.current = null;
-      clearAdminIdempotencyKey('resolve_report', resolving.id);
+      await clearAdminIdempotencyKey('resolve_report', resolving.id, command);
       setItems((list) => (list ?? []).filter((it) => it.id !== resolving.id));
       setOpenCount((n) => Math.max(0, n - 1));
       setTotal((n) => Math.max(0, n - 1));
