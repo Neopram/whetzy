@@ -1283,7 +1283,7 @@
       "state": "EXISTING_NOT_RUN",
       "target_path": "backend/tests/integration/test_owner_action_replay.py",
       "fixture_id": "FX-ADMIN",
-      "acceptance": "A privileged account mutation requires a session-bound Owner access token and a UUIDv4 Idempotency-Key. Same key + same session + same canonical request returns the original successful result without repeating the side effect; changed payload/action/target/session is rejected with 409 and a minimal audit event; cookie-authenticated requests from an untrusted Origin fail before mutation; legacy Owner tokens without sid cannot execute reserved actions. All outcomes remain NOT_RUN until final acceptance.",
+      "acceptance": "A privileged account mutation requires a session-bound Owner access token and a UUIDv4 Idempotency-Key. Same key + same session + same canonical request returns the original successful result without repeating the side effect; known failed outcomes retain the key and an identical retry returns action_previously_failed; changed payload/action/target/session is rejected with 409 and a minimal audit event; cookie-authenticated requests from an untrusted Origin fail before mutation; legacy Owner tokens without sid cannot execute reserved actions. All cases remain NOT_RUN until final acceptance.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
