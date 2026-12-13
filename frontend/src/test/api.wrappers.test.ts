@@ -146,4 +146,18 @@ describe('envoltorios de services/api.ts', () => {
     expect(new Headers(init.headers).get('Idempotency-Key')).toBe(key);
     expect(JSON.parse(init.body as string)).toEqual(body);
   });
+
+  it('adminUsers.actionStatus performs a read-only reconciliation lookup', async () => {
+    const key = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
+    await adminUsers.actionStatus('target-user', 'grant_plan', key);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe(
+      `${API_BASE_URL}/admin/users/target-user/actions/grant_plan/status?idempotency_key=${key}`,
+    );
+    expect(init.method ?? 'GET').toBe('GET');
+    expect(init.body).toBeUndefined();
+    expect(init.credentials).toBe('include');
+  });
 });
