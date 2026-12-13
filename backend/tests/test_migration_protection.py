@@ -202,6 +202,7 @@ def test_owner_action_idempotency_downgrade_can_remove_only_empty_metadata() -> 
     assert len(bind.statements) == 1
     assert "idempotency_key" in bind.statements[0]
     assert "request_fingerprint" in bind.statements[0]
+    assert "actor_session_id" in bind.statements[0]
     names = [name for name, _, _ in operations.calls]
     assert names == [
         "batch_alter_table",
