@@ -59,11 +59,11 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
     setBusy(true);
     setResolveError(false);
     const identity = `${resolving.id}:${reason.trim()}`;
-    const key = actionKey.current?.identity === identity
-      ? actionKey.current.key
-      : getAdminIdempotencyKey('resolve_report', resolving.id);
-    actionKey.current = { identity, key };
     try {
+      const key = actionKey.current?.identity === identity
+        ? actionKey.current.key
+        : getAdminIdempotencyKey('resolve_report', resolving.id);
+      actionKey.current = { identity, key };
       await adminModeration.resolve(resolving.id, reason.trim(), key);
       actionKey.current = null;
       clearAdminIdempotencyKey('resolve_report', resolving.id);
