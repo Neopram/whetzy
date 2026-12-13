@@ -581,7 +581,7 @@
       "name": "Admin, Owner actions and audit",
       "wave": "W1/W7",
       "risk": "HIGH",
-      "state": "ACCOUNT_ACTION_REPLAY_AUTHORED_NOT_RUN_PRIVILEGED_MUTATIONS_PARTIALLY_AUTHORED_NOT_RUN_ML_ROLLBACK_BLOCKED",
+      "state": "ACCOUNT_ACTION_REPLAY_AUTHORED_NOT_RUN_PRIVILEGED_ROUTES_AUTHORED_NOT_RUN_ENDPOINT_CONCURRENCY_REMAINING_ML_FAIL_CLOSED",
       "existing_paths": [
         "backend/tests/integration/test_admin_contract.py",
         "backend/tests/integration/test_admin_action_log_context.py",
@@ -602,28 +602,26 @@
         "frontend/src/components/admin/ReferralClawback.tsx",
         "frontend/src/components/admin/ReportsPanel.tsx",
         "frontend/src/components/admin/AdminTabs.tsx",
-        "docs/testing/QA-23_ADMIN_OWNER.md"
+        "docs/testing/QA-23_ADMIN_OWNER.md",
+        "backend/app/api/v1/endpoints/ml.py",
+        "backend/tests/integration/test_ml_rollback.py",
+        "backend/tests/authz_matrix.json",
+        "frontend/src/test/adminIdempotencyKey.test.ts"
       ],
       "planned_cases": [
-        "Least privilege per endpoint and object",
-        "Owner 2FA for reserved actions",
-        "Failed and successful action audit",
-        "No secret serialization",
-        "Adversarial token/CSRF/replay",
-        "Reserved Owner account mutations require a session-bound access token with a live sid and UUIDv4 Idempotency-Key.",
-        "The idempotency fingerprint binds actor, session, target, action and canonical request body; the same request replays stored success without repeating the state transition.",
-        "A key reused with a different payload, action, target or Owner session returns 409 and creates a minimal audit event; a pending outcome is never auto-retried.",
-        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write.",
-        "Extend the replay/idempotency inventory beyond user-account actions to GDPR deletion cancellation, billing review, referral clawback, promo batch generation, email test, instructor course/payout status, moderation resolution and ML checkpoint rollback.",
-        "Classify each Owner mutation as replay-safe, explicit one-way conflict or key-bound idempotent; read-only content-studio validate/diff endpoints are excluded.",
-        "Use independent sessions/PostgreSQL for concurrent duplicate-request verification; no duplicate external email or payout/provider side effect may be accepted.",
-        "Owner privacy/export visibility and IP-retention decisions remain blocked separately under QA-23-004.",
-        "A known failed attempt retains the UUIDv4 key and request fingerprint; retrying the same failed request returns action_previously_failed, while changing its body/action/target/session returns idempotency_key_reused.",
-        "QA-23-005 authored contracts: exact same-key response replay and one mutation/audit row for each database-backed privileged mutation; changed actor/session/action/path/target/payload returns 409.",
-        "QA-23-005 authored contracts: independent PostgreSQL sessions exercise unique-key arbitration and serialize distinct referral clawbacks against one beneficiary before wallet/milestone reads.",
-        "QA-23-005 authored contracts: fake email provider is invoked once per key; uncertain provider outcome stays pending, is read-only reconcilable and is never automatically resent.",
-        "QA-23-005 authored contracts: promo replay reconstructs the same codes/CSV from internal row IDs; general action-log/status views never expose redeemable codes or internal IDs.",
-        "QA-23-005 outstanding blocker: /ml/rollback remains non-certified while active version is process-local; persist desired version and implement worker convergence, reload and crash reconciliation before replay guarantees."
+        "Least privilege per endpoint and object; every reserved privileged mutation remains behind Owner role and 2FA.",
+        "Owner 2FA for reserved actions and a live session-bound access token carrying sid.",
+        "Every active DB-backed privileged mutation requires UUIDv4 Idempotency-Key; a canonical SHA-256 fingerprint binds actor, session, method/path, target and normalized command.",
+        "Same key and fingerprint replays the original response without repeating the state transition or audit record; changed actor/session/action/path/target/payload returns 409.",
+        "Known missing-target failures are durably reserved; same-key retries return action_previously_failed. Pending unknown external outcomes are never auto-retried.",
+        "Email test commits pending reservation before provider call; fake provider is called once per key and ambiguous transport result stays pending/read-only reconcilable.",
+        "Promo replay reconstructs the exact original code set/CSV from persisted promo row identifiers; action-log and status views never expose redeemable code values or internal promo IDs.",
+        "Course and payout records use row locks and same-key replay. Payout status only changes administrative metadata; it does not transfer money.",
+        "Moderation resolution is row-locked and same-key replay-safe; a new key after terminal resolution conflicts.",
+        "Use independent PostgreSQL sessions to test unique-key arbitration and referral-beneficiary serialization; endpoint-specific concurrent HTTP races are still TO_AUTHOR.",
+        "ML /rollback is fail-closed with 503 durable_ml_rollback_unavailable and must not mutate process-local registry state; successful rollback waits for durable desired-version persistence and worker convergence/recovery.",
+        "Read-only content-studio validate/diff endpoints are excluded. QA-23-004 privacy/export visibility and IP retention remain a separate Owner decision.",
+        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -656,5 +654,5 @@
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
   "test_case_count": 107,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
-  "fixture_count": 27
+  "fixture_count": 28
 }
