@@ -62,7 +62,11 @@ const ADMIN_ACTION_KEY_PREFIX = 'whetzy:admin-action-key:v2:';
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function canonicalAdminCommand(value: unknown): string {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (value === null || typeof value !== 'object') {
+    const encoded = JSON.stringify(value);
+    if (encoded === undefined) throw new Error('owner_action_command_not_serializable');
+    return encoded;
+  }
   if (Array.isArray(value)) return `[${value.map(canonicalAdminCommand).join(',')}]`;
   const record = value as Record<string, unknown>;
   return `{${Object.keys(record).sort().map((key) =>
@@ -1371,7 +1375,7 @@ export const adminEconomy = {
       `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}${seg}`,
     );
   },
-  async clawback(referralId: string, reason: ClawbackReason, idempotencyKey = getAdminIdempotencyKey('referral_clawback', referralId)) {
+  async clawback(referralId: string, reason: ClawbackReason, idempotencyKey: string) {
     return request<{ recovered_credits: number; unrecovered_credits: number; milestone_revoked: string | null }>(
       `/admin/economy/referrals/${referralId}/clawback`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
@@ -2434,13 +2438,13 @@ export const adminData = {
     }>(
       `/admin/actions/${encodeURIComponent(action)}/status?idempotency_key=${encodeURIComponent(idempotencyKey)}`,
     ),
-  reviewProviderEvent: (id: string, reason: string, idempotencyKey = getAdminIdempotencyKey('review_billing_provider_event', id)) =>
+  reviewProviderEvent: (id: string, reason: string, idempotencyKey: string) =>
     request<{ id: string; event_id: string; status: string }>(
       `/admin/billing/provider-events/${id}/review`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     ),
   /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
-  cancelDeletion: (userId: string, reason: string, idempotencyKey = getAdminIdempotencyKey('cancel_deletion', userId)) =>
+  cancelDeletion: (userId: string, reason: string, idempotencyKey: string) =>
     request<{ id: string; status: string; reactivated: boolean }>(
       `/admin/gdpr/deletions/${userId}/cancel`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
@@ -2466,7 +2470,7 @@ export const adminModeration = {
       `/admin/moderation/reports?state=${state}&page=${page}`,
     );
   },
-  resolve(id: string, reason: string, idempotencyKey = getAdminIdempotencyKey('resolve_report', id)) {
+  resolve(id: string, reason: string, idempotencyKey: string) {
     return request<{ ok: boolean; id: string; resolved_at: string }>(
       `/admin/moderation/reports/${id}/resolve`,
       { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
