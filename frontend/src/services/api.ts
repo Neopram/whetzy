@@ -53,6 +53,13 @@ export function isQuotaError(err: unknown): err is ApiError & { detail: QuotaErr
 
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
+/** Creates a cryptographically random UUIDv4 for an Owner mutation.
+ * Keep and reuse the same value while reconciling an uncertain request.
+ */
+export function createAdminIdempotencyKey(): string {
+  return crypto.randomUUID();
+}
+
 // Requests are bounded so a provider/network/database stall cannot leave a
 // screen loading forever. A timeout is deliberately NOT retried: for POSTs,
 // the server may have committed the operation even when the response was lost.
@@ -1286,10 +1293,10 @@ export const adminEconomy = {
       `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}${seg}`,
     );
   },
-  async clawback(referralId: string, reason: ClawbackReason) {
+  async clawback(referralId: string, reason: ClawbackReason, idempotencyKey = createAdminIdempotencyKey()) {
     return request<{ recovered_credits: number; unrecovered_credits: number; milestone_revoked: string | null }>(
       `/admin/economy/referrals/${referralId}/clawback`,
-      { method: 'POST', body: JSON.stringify({ reason }) },
+      { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     );
   },
 };
@@ -2340,16 +2347,25 @@ export const adminData = {
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
   providerEvents: () => request<AdminBillingProviderEvents>('/admin/billing/provider-events?event_status=manual_review'),
-  reviewProviderEvent: (id: string, reason: string) =>
+  actionStatus: (action: string, idempotencyKey: string) =>
+    request<{
+      status: 'success' | 'failed' | 'pending';
+      data: Record<string, unknown>;
+      reason: string | null;
+      same_session: boolean;
+    }>(
+      `/admin/actions/${encodeURIComponent(action)}/status?idempotency_key=${encodeURIComponent(idempotencyKey)}`,
+    ),
+  reviewProviderEvent: (id: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) =>
     request<{ id: string; event_id: string; status: string }>(
       `/admin/billing/provider-events/${id}/review`,
-      { method: 'POST', body: JSON.stringify({ reason }) },
+      { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     ),
   /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
-  cancelDeletion: (userId: string, reason: string) =>
+  cancelDeletion: (userId: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) =>
     request<{ id: string; status: string; reactivated: boolean }>(
       `/admin/gdpr/deletions/${userId}/cancel`,
-      { method: 'POST', body: JSON.stringify({ reason }) },
+      { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     ),
 };
 
@@ -2372,10 +2388,10 @@ export const adminModeration = {
       `/admin/moderation/reports?state=${state}&page=${page}`,
     );
   },
-  resolve(id: string, reason: string) {
+  resolve(id: string, reason: string, idempotencyKey = createAdminIdempotencyKey()) {
     return request<{ ok: boolean; id: string; resolved_at: string }>(
       `/admin/moderation/reports/${id}/resolve`,
-      { method: 'POST', body: JSON.stringify({ reason }) },
+      { method: 'POST', headers: { 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ reason }) },
     );
   },
 };
