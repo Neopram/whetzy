@@ -5,9 +5,9 @@
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
   "active_task": "QA-23-005 — privileged mutation replay matrix",
-  "substep": "2026-12-13: reconciled the 47 commits after last_work_commit_sha (0 behind) on PR #516. QA-23-003 now includes session-bound UUIDv4 idempotency, canonical request fingerprints, durable known-failure key reservation, downgrade protection, read-only status lookup and frontend persistence/reconciliation after reload. Static inspection found nine additional privileged mutation routes outside account actions; QA-23-005 remains TO_AUTHOR. Added docs/testing/QA-23_ADMIN_OWNER.md with route-level effects, replay risks and required contracts. All tests remain NOT_RUN.",
-  "next_action": "Author QA-23-005 route-specific idempotency contracts and deterministic fixtures, starting with the nine inventoried routes. Implement a shared session-bound reservation/replay primitive only after confirming transaction boundaries per route; keep email delivery and promo-code recovery fail-closed on ambiguous outcomes. Update test-cases, fixture catalog, acceptance matrix, API docs and checkpoint. Do not execute tests, builds, validators, migrations, audits, providers, scanners or workflows.",
-  "anchor_sha": "87bf870f7467037a97b26cdaa093c656107c5cc3",
+  "substep": "2026-12-13: PR #516 HEAD 85e289052e24e2cd23d5db671809685280df8b72 is 75 commits ahead of the prior checkpoint cursor 87bf870f7467037a97b26cdaa093c656107c5cc3 and 0 behind. QA-23-005 now has a shared session-bound idempotency helper, eight active route integrations, route-level replay/known-failure contracts, synthetic fixture, PostgreSQL helper/referral concurrency contracts, ML rollback fail-closed behavior, read-only status reconciliation, promo audit redaction, and command-hash-bound frontend key persistence. QA-23-005 deliberately remains TO_AUTHOR because endpoint-specific concurrent HTTP requests across independent PostgreSQL sessions are not yet authored. All tests remain NOT_RUN.",
+  "next_action": "Continue QA-23-005 by authoring endpoint-specific concurrent HTTP requests with independent PostgreSQL sessions for GDPR cancellation, billing review, email test, promo batch, course/payout status and moderation resolution. Keep ML rollback fail-closed until durable desired-version persistence and worker convergence/recovery exist. Review definite provider-rejection versus unknown email outcomes without enabling automatic retries. Reconcile catalogue counts and documentation after the tests are authored. Do not execute tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners or workflows.",
+  "anchor_sha": "85e289052e24e2cd23d5db671809685280df8b72",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-13",
   "completed_steps": [
@@ -159,7 +159,15 @@
     "Documented QA-22 metric dictionary, cohort windows, denominators, freshness/privacy limitations and current-state eligibility caveats in docs/testing/QA-22_ANALYTICS_AND_ECONOMICS.md; added README and inventory links.",
     "Inspected provider models and Paddle transaction/refund handlers; confirmed no durable transaction/adjustment/settlement monetary ledger exists, so revenue reconciliation remains TO_AUTHOR and no amounts were inferred.",
     "REMOTE RECONCILIATION 2026-12-13: PR #516 HEAD 87bf870f7467037a97b26cdaa093c656107c5cc3 is 47 commits ahead of last_work_commit_sha bd09675ba807ef0486492922531029cb591104d3 and 0 behind. The 47 commits cover QA-23-003 session-bound account-action idempotency, failure replay semantics, migration guards, read-only status reconciliation and frontend reload recovery. No tests/workflows were run.",
-    "AUTHORING ONLY 2026-12-13: statically inventoried nine remaining privileged mutation routes for QA-23-005 and documented current authorization dependencies, side effects, duplicate risks, route-specific replay requirements and outstanding coverage. QA-23-005 remains TO_AUTHOR; all execution remains NOT_RUN."
+    "AUTHORING ONLY 2026-12-13: statically inventoried nine remaining privileged mutation routes for QA-23-005 and documented current authorization dependencies, side effects, duplicate risks, route-specific replay requirements and outstanding coverage. QA-23-005 remains TO_AUTHOR; all execution remains NOT_RUN.",
+    "AUTHORING ONLY 2026-12-13: added shared server-side session-bound UUIDv4 idempotency helper with canonical fingerprint, database uniqueness arbitration, same-key replay, known-failure reservation and unknown-outcome blocking.",
+    "AUTHORING ONLY 2026-12-13: integrated replay protection into GDPR cancel, billing review, referral clawback, email test, promo batch, instructor course/payout status and moderation resolution; all endpoints keep Owner+2FA guards.",
+    "AUTHORING ONLY 2026-12-13: serialized referral clawbacks per beneficiary before balance/milestone reads; added PostgreSQL contracts for unique-key arbitration and shared-beneficiary clawback order.",
+    "SAFETY 2026-12-13: disabled process-local ML rollback with HTTP 503 durable_ml_rollback_unavailable and authored fail-closed regression; no worker's in-memory registry can be switched by this endpoint.",
+    "AUTHORING ONLY 2026-12-13: added QA-23-005 route replay/known-failure matrix, synthetic mutation fixture, PostgreSQL race contracts, frontend idempotency key persistence tests and legacy test-header/session alignment; all remain NOT_RUN.",
+    "PRIVACY 2026-12-13: promo batch replay stores internal promo row IDs/count only; generic action status and general Owner action-log views redact those IDs and never expose redeemable codes.",
+    "FRONTEND 2026-12-13: Owner mutation keys are stored in sessionStorage by action, resource and SHA-256 command fingerprint; commands are not stored in plaintext; key storage failure blocks the mutation; success-only cleanup failure does not mask server success.",
+    "DOCUMENTATION 2026-12-13: reconciled QA-23 route inventory, API and email runbook, test-case catalogue, fixture catalogue (28 contracts), acceptance matrix and document inventory. QA-23-005 remains TO_AUTHOR for route-specific concurrent HTTP coverage."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 10 cases still marked TO_AUTHOR and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -170,7 +178,9 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA-23-005: add replay/idempotency and concurrent-duplicate contracts for GDPR deletion cancellation, billing-event review, referral clawback, email test delivery, promo batch generation, instructor course/payout status, moderation resolution and ML checkpoint rollback. Resolve promo-code response recovery without storing redeemable codes in audit logs."
+    "QA-23-005: author endpoint-specific concurrent HTTP tests with independent PostgreSQL sessions for GDPR, billing review, email test, promo batch, instructor course/payout and moderation. Current PG coverage proves shared unique-key arbitration and per-beneficiary referral serialization only.",
+    "QA-23-005: decide and test how definitive provider rejection is distinguished from ambiguous email outcome; keep every unknown outcome pending and never auto-retry.",
+    "QA-23: retain /ml/rollback HTTP 503 fail-closed until desired model version is durable and all workers have verified convergence/recovery."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -293,7 +303,31 @@
     "backend/tests/load/README.md",
     "backend/tests/load/baseline.js",
     "docs/capacity.md",
-    "docs/testing/QA-23_ADMIN_OWNER.md"
+    "docs/testing/QA-23_ADMIN_OWNER.md",
+    "backend/app/api/v1/endpoints/admin.py",
+    "backend/app/api/v1/endpoints/admin_moderation.py",
+    "backend/app/api/v1/endpoints/admin_users.py",
+    "backend/app/api/v1/endpoints/ml.py",
+    "backend/app/services/admin_action_idempotency.py",
+    "backend/app/services/economy.py",
+    "backend/tests/fixtures/admin_mutation_replay.json",
+    "backend/tests/integration/test_account_lifecycle.py",
+    "backend/tests/integration/test_account_deletion.py",
+    "backend/tests/integration/test_admin_email.py",
+    "backend/tests/integration/test_admin_moderation.py",
+    "backend/tests/integration/test_admin_mutation_replay_matrix.py",
+    "backend/tests/integration/test_ml_rollback.py",
+    "backend/tests/integration/test_p0b_auth_hardening.py",
+    "backend/tests/integration/test_promo_codes.py",
+    "backend/tests/unit/test_admin_mutation_replay_pg.py",
+    "backend/tests/unit/test_referral_program.py",
+    "backend/tests/unit/test_account_deletion.py",
+    "frontend/src/components/admin/AdminTabs.tsx",
+    "frontend/src/components/admin/ReferralClawback.tsx",
+    "frontend/src/components/admin/ReportsPanel.tsx",
+    "frontend/src/test/adminIdempotencyKey.test.ts",
+    "frontend/src/test/referralClawback.test.tsx",
+    "frontend/src/test/reportsPanel.test.tsx"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -406,14 +440,18 @@
     "AUTHORING_ONLY 2026-12-11: QA-19 k6 and fake-provider harnesses authored but NOT_RUN. All scripts reject production targets; tutor load requires loopback fake provider and disposable credentials.",
     "SAFETY_RECONCILIATION 2026-12-11: legacy k6 baseline no longer targets production or invokes live tutor calls; capacity runbook replaced with explicit disposable-only guardrails.",
     "REMOTE STATIC 2026-12-13: PR #516 OPEN/DRAFT/unmerged at 87bf870f7467037a97b26cdaa093c656107c5cc3; exact-SHA pull_request runs=0 and push runs=0. The last 47 commits are [skip ci]. No current-HEAD CI evidence exists.",
-    "TEST_EXECUTION: NOT_RUN by Owner instruction. No tests, builds, validators, shell harnesses, audits, migrations, installations, providers, scanners or workflows executed during this continuation."
+    "TEST_EXECUTION: NOT_RUN by Owner instruction. No tests, builds, validators, shell harnesses, audits, migrations, installations, providers, scanners or workflows executed during this continuation.",
+    "REMOTE STATIC 2026-12-13: PR #516 remains OPEN/DRAFT/unmerged at 85e289052e24e2cd23d5db671809685280df8b72; compare against prior cursor 87bf870f7467037a97b26cdaa093c656107c5cc3 reports 75 ahead and 0 behind. No divergence.",
+    "AUTHORING ONLY 2026-12-13: QA-23-005 source, fixture, docs and route tests updated; current route-level concurrency gap is documented. Tests, PostgreSQL tests, typecheck, lint, builds and validators were NOT_RUN.",
+    "SAFETY 2026-12-13: all construction commits use [Skip CI] prefix and [skip ci] suffix; no Actions/workflow, Cloudflare build, deployment or merge was triggered by this continuation.",
+    "TEST_EXECUTION: NOT_RUN by explicit Owner instruction. No tests, builds, typecheck, lint, validators, migration, audit, provider, scanner or workflow executed."
   ],
   "last_ci_run": {
     "run_id": 47601403587,
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (86 EXISTING_NOT_RUN, 10 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 27 contracts (15 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay is EXISTING_NOT_RUN; QA-23-005 remaining privileged mutation matrix is TO_AUTHOR; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (86 EXISTING_NOT_RUN, 10 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 28 contracts (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay is EXISTING_NOT_RUN; QA-23-005 privileged route replay is partially authored and remains TO_AUTHOR until endpoint-specific PostgreSQL HTTP concurrency is written; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
   "validation_mode": "deferred",
-  "last_work_commit_sha": "87bf870f7467037a97b26cdaa093c656107c5cc3"
+  "last_work_commit_sha": "85e289052e24e2cd23d5db671809685280df8b72"
 }
