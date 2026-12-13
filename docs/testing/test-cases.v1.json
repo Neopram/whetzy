@@ -1504,10 +1504,10 @@
       "title": "All other privileged admin mutations have explicit replay and duplicate-side-effect contracts",
       "kind": "adversarial",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/integration/test_admin_mutation_replay_matrix.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py",
       "fixture_id": "FX-ADMIN-MUTATION-REPLAY",
-      "acceptance": "Cover route-level same-key replay and changed-key terminal conflict for the eight active database/external mutations (GDPR cancel, billing review, referral clawback, email test, promo batch, instructor course/payout status and moderation resolve); known missing-target failures are durably reserved and same-key retries return action_previously_failed. Verify fake-provider email is called once, uncertain delivery remains pending/read-only reconcilable, and promo replay returns the exact same codes/CSV without code values in action logs/status. ML rollback is intentionally unavailable and must return 503 durable_ml_rollback_unavailable without touching the process-local registry. Shared PostgreSQL key arbitration and per-beneficiary clawback serialization are authored; independent-session HTTP races for each endpoint remain TO_AUTHOR. All contracts remain NOT_RUN.",
+      "acceptance": "Cover route-level same-key replay and changed-key terminal conflict for the eight active database/external mutations (GDPR cancel, billing review, referral clawback, email test, promo batch, instructor course/payout status and moderation resolve); known missing-target failures are durably reserved and same-key retries return action_previously_failed. Verify fake-provider email is called once, an in-flight duplicate observes durable pending/read-only status and does not send again, and promo replay returns the exact same codes/CSV without code values in action logs/status. Concurrent HTTP pairs use independent PostgreSQL AsyncSessions and assert one action-log record plus one resulting state transition. ML rollback is unavailable and returns 503 durable_ml_rollback_unavailable without touching the process-local registry. All contracts remain NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
