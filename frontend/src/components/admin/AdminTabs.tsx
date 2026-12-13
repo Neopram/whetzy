@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loading } from '../common/Loading';
 import { ErrorState } from '../common/ErrorState';
@@ -12,7 +12,7 @@ import { AcademicIntelligence } from './AcademicIntelligence';
 import { ReportsPanel } from './ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
 import { useApi } from '../../hooks/useApi';
-import { ApiError, adminData, type AdminBillingProviderEvent, type AdminRange, type AdminSegment } from '../../services/api';
+import { ApiError, adminData, createAdminIdempotencyKey, type AdminBillingProviderEvent, type AdminRange, type AdminSegment } from '../../services/api';
 import { useAdminForbidden } from './forbidden';
 import styles from './AdminTabs.module.css';
 import form from './UsersPanel.module.css';
@@ -290,15 +290,20 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const actionKey = useRef<{ identity: string; key: string } | null>(null);
   const forbid = useAdminForbidden();
 
   if (!state.data) return <Pending state={state} />;
-  const close = () => { setSelected(null); setReason(''); };
+  const close = () => { setSelected(null); setReason(''); actionKey.current = null; };
   const save = async () => {
     if (!selected || !reason.trim()) return;
     setBusy(true);
+    const identity = `${selected.id}:${reason.trim()}`;
+    if (actionKey.current?.identity !== identity) {
+      actionKey.current = { identity, key: createAdminIdempotencyKey() };
+    }
     try {
-      await guard(adminData.reviewProviderEvent(selected.id, reason.trim()));
+      await guard(adminData.reviewProviderEvent(selected.id, reason.trim(), actionKey.current.key));
       setMessage({ ok: true, text: t('producto:adminPanel.billingReview.saved') });
       close();
       state.reload();
@@ -307,7 +312,6 @@ function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T>
       setMessage({ ok: false, text: error instanceof ApiError && error.message === '2fa_required'
         ? t('admin.users.errors.twoFactor')
         : t('producto:adminPanel.billingReview.failed') });
-      close();
     } finally {
       setBusy(false);
     }
@@ -607,15 +611,20 @@ function GdprTab({ guard }: TabProps) {
   const [cancelling, setCancelling] = useState<string | null>(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const actionKey = useRef<{ identity: string; key: string } | null>(null);
   const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
   const deletions = s.data;
-  const close = () => { setCancelling(null); setReason(''); };
+  const close = () => { setCancelling(null); setReason(''); actionKey.current = null; };
   const cancel = async () => {
     if (!cancelling || !reason.trim()) return;
     setBusy(true);
+    const identity = `${cancelling}:${reason.trim()}`;
+    if (actionKey.current?.identity !== identity) {
+      actionKey.current = { identity, key: createAdminIdempotencyKey() };
+    }
     try {
-      await adminData.cancelDeletion(cancelling, reason.trim());
+      await adminData.cancelDeletion(cancelling, reason.trim(), actionKey.current.key);
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
       close();
       s.reload();
@@ -623,7 +632,6 @@ function GdprTab({ guard }: TabProps) {
       forbid(err);
       const twoFactor = err instanceof ApiError && err.message === '2fa_required';
       setMsg({ ok: false, text: twoFactor ? t('admin.users.errors.twoFactor') : t('producto:adminPanel.gdpr.cancelError') });
-      close();
     } finally {
       setBusy(false);
     }
