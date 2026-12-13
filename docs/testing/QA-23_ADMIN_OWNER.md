@@ -2,67 +2,68 @@
 
 **Corte estático:** 2026-12-13  
 **Rama:** `integration/whetzy-unified-2026-12-06`  
-**HEAD inspeccionado:** `87bf870f7467037a97b26cdaa093c656107c5cc3`  
-**Ejecución:** diferida. Todo contrato y test de esta familia permanece `NOT_RUN`.
+**HEAD inspeccionado:** `b27ab8b9749c2220e1096e0d4a2e856c84952229`  
+**Modo:** construcción con validación diferida. Todos los casos siguen `NOT_RUN`.
 
-## Alcance
+## Alcance y clasificación
 
-QA-23-003 ya cubre la familia de acciones de cuenta en `/admin/users/{user_id}/actions/{action}`: sesión Owner viva, 2FA, clave UUIDv4, fingerprint canónico, reserva de resultados fallidos, replay del resultado exitoso y consulta de estado de solo lectura. La migración `20261213_admin_action_idem` protege la evidencia persistida frente a downgrade.
+QA-23-003 ya cubre la familia `POST /admin/users/{user_id}/actions/{action}`: sesión Owner viva, 2FA, UUIDv4, fingerprint canónico, reserva de clave, replay de éxito, persistencia de fallos conocidos, conflicto de clave reutilizada y consulta de estado de solo lectura.
 
-QA-23-005 cubre las demás mutaciones privilegiadas. La inspección estática de los handlers identificó estas rutas:
+QA-23-005 cubre las nueve mutaciones privilegiadas restantes identificadas en el HEAD inspeccionado. Esta lista se obtuvo de los routers montados en `backend/app/api/v1/router.py` y de los handlers, no de la documentación por sí sola.
 
-| Ruta | Dependencia de autorización observada | Efecto actual observado | Riesgo de repetición |
+| Ruta real | Guardia actual | Efecto y frontera actual | Riesgo / contrato necesario |
 |---|---|---|---|
-| `POST /admin/gdpr/deletions/{user_id}/cancel` | `require_owner` | Bloquea usuario/solicitudes pendientes, cancela las filas pendientes y actualiza el ciclo de vida | Una segunda llamada ya no encuentra solicitudes pendientes; no reproduce la respuesta original |
-| `POST /admin/billing/provider-events/{provider_event_id}/review` | `require_owner` | Bloquea el evento y cambia `manual_review` a `reviewed` | La repetición recibe 409; no hay replay por clave |
-| `POST /admin/economy/referrals/{referral_id}/clawback` | `require_admin` | Ejecuta `ReferralService.clawback`, registra auditoría y confirma | El servicio rechaza estados cerrados, pero la ruta no conserva una respuesta idempotente |
-| `POST /admin/email/test` | `require_owner` | Envía correo mediante proveedor y registra auditoría después del envío | Una repetición puede enviar otro correo; un resultado de entrega incierto no tiene reserva durable previa |
-| `POST /admin/promo/batch` | `require_owner_2fa` | Genera códigos promocionales y registra el lote | Una repetición puede crear un segundo lote; el resultado incluye códigos |
-| `PATCH /admin/instructor/courses/{course_id}/status` | `require_admin` | Asigna estado y registra auditoría | La misma asignación puede generar otra fila de auditoría |
-| `PATCH /admin/instructor/payouts/{payout_id}/status` | `require_admin` | Asigna estado; al marcar `completed`, actualiza `payout_date`; registra auditoría | La repetición puede volver a escribir fecha y auditoría |
-| `POST /admin/reports/{report_id}/resolve` | `require_owner_2fa` | Marca el reporte resuelto y registra auditoría | La repetición recibe 409 `already_resolved`; no reproduce la respuesta original |
-| `POST /ml/rollback` | `require_admin` | Cambia el checkpoint activo mediante `registry.rollback` y registra auditoría | La repetición puede volver a cargar el modelo; la auditoría se confirma después |
+| `POST /admin/gdpr/deletions/{user_id}/cancel` | `require_owner` | Bloquea primero usuario y después solicitudes GDPR pendientes; cancela todas las filas pendientes del usuario, ajusta el ciclo de vida, registra acción y confirma en una transacción. | El segundo intento termina en 404 y no reproduce la respuesta previa. Añadir replay ligado a clave y fingerprint; conservar el orden de locks. |
+| `POST /admin/billing/provider-events/{provider_event_id}/review` | `require_owner` | Bloquea evento con `FOR UPDATE`; transición `manual_review` → `reviewed`; auditoría y commit juntos. No ejecuta refund/cancelación externa. | El intento posterior da 409. Añadir replay por clave; una clave nueva tras cerrar el evento debe dar conflicto sin duplicar auditoría. |
+| `POST /admin/economy/referrals/{referral_id}/clawback` | `require_admin` | El servicio bloquea referral; para un referral abonado consulta recuento y saldo, ejecuta gasto FIFO y revoca hito. La ruta registra acción, commit y después evento de auditoría secundario. | La fila de usuario beneficiario se bloquea dentro de `spend_fifo`, después de consultar saldo e hitos. Serializar por usuario **antes** de esas lecturas; evitar clawback/ledger/hito duplicados y reconciliar la auditoría secundaria. |
+| `POST /admin/email/test` | `require_owner` | Envía mediante `asyncio.to_thread(_send_now, ...)`; solo después escribe auditoría y confirma. La dirección se devuelve al cliente; se enmascara en el log de error. | Si el proveedor aceptó pero la respuesta o el commit se perdieron, un reintento puede enviar otro correo. Reservar y confirmar `pending` antes de llamar al proveedor; un resultado ambiguo no se reenvía automáticamente. No exponer el destino ni el detalle crudo del proveedor en logs/auditoría. |
+| `POST /admin/promo/batch` | `require_owner_2fa` | Genera códigos aleatorios, registra metadatos (no los códigos), confirma y devuelve códigos + CSV. | Un retry genera otro lote. El replay debe recuperar exactamente el mismo lote; los códigos no deben guardarse en `AdminActionLog.data` ni quedar disponibles en la lista general de auditoría. Se necesita un vínculo durable de lote a clave y recuperación restringida al mismo actor/sesión/fingerprint. |
+| `PATCH /admin/instructor/courses/{course_id}/status` | `require_admin` | Lee curso sin lock, asigna estado, registra auditoría y confirma. | Dos cambios concurrentes pueden sobrescribirse; repetir la misma asignación genera otra auditoría. Bloquear fila, comprobar transición esperada y devolver respuesta original con la misma clave. |
+| `PATCH /admin/instructor/payouts/{payout_id}/status` | `require_admin` | Lee payout sin lock, asigna estado; al pasar a `completed` reescribe `payout_date`; registra auditoría y confirma. El handler no mueve dinero. | Bloquear fila y validar transición. Un replay no debe cambiar la fecha ni crear otra auditoría. No describir esta ruta como transferencia de dinero. |
+| `POST /admin/moderation/reports/{report_id}/resolve` | `require_owner_2fa` | Lee reporte sin lock; comprueba `resolved_at`; actualiza fecha/actor, añade acción y confirma. | La comprobación y escritura no están serializadas; dos sesiones pueden aceptar simultáneamente. Bloquear reporte, registrar una sola resolución y diferenciar replay con misma clave de nueva clave posterior (409). |
+| `POST /ml/rollback` | `require_admin` | Comprueba versión disponible, ejecuta `registry.rollback(version)` en el registry en memoria del proceso, registra auditoría y confirma después. | El lock interno del registry no coordina workers; el cambio en memoria puede ocurrir antes de que falle el commit. No certificar como durable ni multiworker. Requiere estado deseado persistido, convergencia/reload de workers y reconciliación tras reinicio antes de declarar el replay seguro. |
 
-Las dependencias anteriores son las observadas en los handlers, no una aprobación de que el nivel de autorización sea suficiente. QA-23-001 conserva la comprobación independiente de least privilege y 2FA. No se debe cambiar una política de roles por inferencia durante esta tarea.
+Las guardias observadas exigen rol `owner` y 2FA (el nombre `require_admin` no concede acceso a un rol staff). Sin embargo, estas nueve rutas aún no implementan el contrato de `Idempotency-Key` y sesión que ya existe en las acciones de cuenta. No se debe presentar la autorización como validación independiente completa ni cambiar roles durante QA-23-005.
 
 ## Rutas excluidas
 
-`POST /admin/studio/validate` y `POST /admin/studio/diff` son explícitamente de solo lectura: validan o calculan un diff y no persisten cambios. No deben recibir una clave de mutación ni crear registros de acción.
+`POST /admin/content/studio/validate` y `POST /admin/content/studio/diff` son operaciones de validación/diff sin mutación persistida; permanecen fuera de la matriz. También quedan fuera `GET /admin/action-log` y todos los GET de lectura.
 
-Las rutas de usuario/instructor (`/billing/*`, `/instructor/courses`, `/moderation/report`, `/moderation/block`) no se clasifican aquí como acciones administrativas del Owner. Sus contratos pertenecen a sus familias funcionales.
+## Contrato común propuesto
 
-## Contrato común propuesto para QA-23-005
+1. Cada mutación incluye `Idempotency-Key` UUIDv4 y exige un `sid` vivo asociado al actor autenticado.
+2. El fingerprint SHA-256 liga actor, sesión, método/ruta, recurso objetivo y parámetros/cuerpo canónicos (incluyendo la razón cuando forme parte del comando).
+3. La unicidad de la clave se impone en PostgreSQL. Dos sesiones independientes con la misma clave no pueden ejecutar ambas la operación.
+4. Misma clave + mismo fingerprint + misma sesión devuelve la respuesta original sin repetir transición, auditoría ni efecto externo.
+5. Misma clave con otra sesión, operación, objetivo o payload devuelve 409 `idempotency_key_reused`; no se almacenan secretos ni payloads crudos en el registro.
+6. Una operación terminal ya ejecutada con **otra** clave sigue la regla de dominio y devuelve conflicto explícito; no se convierte en un segundo efecto.
+7. Resultado definitivamente fallido queda reservado como `failed`; outcome desconocido queda `pending` y nunca se reintenta automáticamente.
+8. Para acciones PostgreSQL puras, reserva, transición y resultado se confirman atómicamente. Para efectos externos, la reserva `pending` debe confirmarse antes de invocar el proveedor.
+9. Las pruebas de carreras usan PostgreSQL desechable y sesiones independientes. Dobles/fakes de proveedor cuentan llamadas y nunca hacen llamadas live.
+10. `AdminActionLog.data` contiene solo metadatos mínimos y respuesta no sensible. Las respuestas recuperables que incluyan códigos promocionales deben vivir fuera del log general y tener autorización de lectura estrecha.
 
-1. Toda mutación incluida recibe una clave UUIDv4 explícita; la huella canónica incluye actor, sesión autenticada, método/ruta, recurso objetivo y parámetros/cuerpo normalizados.
-2. La reserva de clave se hace durable antes de cualquier efecto externo o no reversible. La unicidad se impone en base de datos para serializar peticiones concurrentes.
-3. Misma clave + mismo actor/sesión + misma operación/objetivo/solicitud devuelve el resultado original y no repite la transición ni el efecto externo.
-4. Misma clave con cuerpo, acción, objetivo o sesión distintos devuelve 409 y deja una auditoría mínima sin secretos ni payloads sensibles.
-5. Un rechazo de negocio definitivo conserva el resultado fallido; el mismo intento devuelve `action_previously_failed`. Un estado pendiente/ambiguo nunca se reintenta automáticamente.
-6. La comprobación CSRF de solicitudes autenticadas por cookie ocurre antes de cualquier escritura de negocio o auditoría.
-7. La auditoría no almacena claves promocionales, tokens, contraseñas, destinatarios de terceros, payloads crudos del proveedor ni secretos de configuración.
-8. La repetición con una clave nueva se decide por transición: las operaciones terminales (cancelación, revisión, clawback, resolución) deben responder conflicto sin duplicar efectos; operaciones deliberadamente repetibles (por ejemplo, un nuevo correo de prueba) requieren una nueva clave y una acción explícita.
-9. Las pruebas de concurrencia usan sesiones independientes y PostgreSQL desechable. Los dobles de proveedor cuentan llamadas y nunca acceden a servicios live.
+## Contratos de recuperación por tipo
 
-## Decisiones de diseño por efecto
+- **GDPR, revisión de billing y resolución de moderación:** mismo key/fingerprint devuelve el resultado original; key nueva tras transición terminal devuelve conflicto y no registra una segunda transición.
+- **Clawback:** bloqueo del referral y del usuario beneficiario antes de calcular saldo/escala; una única operación lógica de ledger y una sola revocación del hito. La prueba debe comprobar saldo y ledger, no solo el HTTP status.
+- **Correo de prueba:** `pending` durable antes del envío. Una excepción de transporte no demuestra que el proveedor no aceptó el mensaje: queda outcome desconocido y el sistema no vuelve a llamar automáticamente. La conciliación es lectura de estado; un nuevo envío debe ser una operación explícita con clave nueva.
+- **Lote promocional:** el identificador de lote debe persistirse en cada código o en un registro de lote; replay recupera exactamente los códigos originales y no crea nuevos. La recuperación de CSV/códigos no debe pasar por el endpoint general de action-log.
+- **Curso y payout:** locks de fila + transición válida/esperada; preservar `payout_date` en replay. El payout es cambio administrativo de estado, no transferencia de fondos.
+- **Rollback ML:** permanece como bloqueo de diseño hasta que la versión deseada sea durable y todos los workers puedan converger. Un estado en singleton por proceso no da una garantía global.
 
-- **Correo de prueba:** persistir primero el intento y su fingerprint. Si el proveedor devuelve un resultado inequívoco, guardar el resultado; si la entrega queda incierta, conservar `pending` y prohibir el reenvío automático. El destino no se copia al log.
-- **Lote promocional:** el replay debe recuperar el mismo lote sin crear códigos adicionales. La respuesta con códigos requiere un mecanismo de recuperación restringido; no se deben copiar códigos en el log de auditoría. El diseño debe decidir cómo recuperar el CSV sin ampliar la exposición de códigos.
-- **Clawback:** demostrar que un replay no vuelve a recuperar créditos ni revoca hitos dos veces y que el ledger conserva una sola operación lógica.
-- **Payout:** no volver a cambiar `payout_date` en un replay; no asumir que cambiar a `completed` mueve dinero (el handler observado solo cambia estado).
-- **Rollback ML:** la evidencia debe distinguir la reserva durable, el resultado del cambio en memoria y el estado después de reiniciar el proceso. No afirmar persistencia del modelo cargado si el registry no la ofrece.
+## Cobertura pendiente
 
-## Cobertura que falta autorizar/autorizar en código
+El catálogo mantiene QA-23-005 en `TO_AUTHOR` hasta que estén escritas las pruebas de comportamiento y los fixtures sintéticos específicos. La implementación/contrato debe cubrir:
 
-El caso existente `QA-23-005` permanece `TO_AUTHOR`. Antes de moverlo a `EXISTING_NOT_RUN` deben existir:
+- éxito, replay idéntico, misma clave con payload/actor/sesión/objetivo distintos y fallo conocido para cada ruta;
+- transición terminal con clave nueva (409) y no duplicación de auditoría;
+- carreras PostgreSQL para GDPR, billing, clawback, curso, payout y moderación;
+- correo: éxito, fallo definitivo, outcome ambiguo y exactamente una llamada por clave;
+- promo: mismo conjunto exacto de códigos/CSV en replay, cero códigos duplicados y ausencia de códigos en action-log;
+- ML: no declarar conformidad global mientras el estado siga siendo solo memoria por proceso;
+- ausencia de secretos, direcciones de terceros, tokens y cuerpos de proveedor en logs/auditoría;
+- ruta OpenAPI/documentación coherente y fixture sintética sin PII, secretos ni proveedores live.
 
-- pruebas de éxito/replay/conflicto/fallo para cada ruta incluida;
-- pruebas concurrentes con dos sesiones independientes para transiciones de estado y generación de lotes;
-- un fake de correo que demuestre una sola llamada para una misma clave, incluida la respuesta incierta;
-- una fixture sintética de reportes, solicitudes GDPR, eventos de billing, referrals, códigos promocionales, cursos, payouts y checkpoints;
-- pruebas de no filtración de claves, destinatarios, datos de proveedor y códigos promocionales en auditoría;
-- contratos de rollback de migración que se nieguen a borrar evidencia idempotente;
-- documentación API, catálogo QA, fixture catalog y checkpoint reconciliados.
+## Evidencia y límites
 
-## Límites de evidencia
-
-Este documento deriva de lectura estática de los handlers y contratos existentes en el HEAD indicado. No se ejecutó código, prueba, shell harness, build, validador, auditoría, migración, proveedor, escáner ni workflow. No constituye una verificación de runtime, aprobación Owner ni revisión independiente.
+Este corte es una inspección estática del HEAD señalado. No se ejecutó código, tests, builds, validadores, migraciones, auditorías, proveedores, scanners ni workflows. Los contratos anteriores son objetivos de construcción, no pruebas superadas, certificación de runtime, aprobación Owner ni revisión independiente.
