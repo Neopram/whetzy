@@ -580,7 +580,7 @@
       "name": "Admin, Owner actions and audit",
       "wave": "W1/W7",
       "risk": "HIGH",
-      "state": "SESSION_BOUND_IDEMPOTENCY_AUTHORED_NOT_RUN_PRIVACY_REVIEW_PENDING",
+      "state": "USER_ACCOUNT_ACTION_IDEMPOTENCY_AUTHORED_NOT_RUN_OTHER_PRIVILEGED_MUTATIONS_TO_AUTHOR",
       "existing_paths": [
         "backend/tests/integration/test_admin_contract.py",
         "backend/tests/integration/test_admin_action_log_context.py",
@@ -588,7 +588,8 @@
         "backend/app/api/v1/endpoints/admin_users.py",
         "backend/app/models/admin.py",
         "backend/alembic/versions/20261213_admin_action_idempotency.py",
-        "backend/tests/integration/test_owner_action_replay.py"
+        "backend/tests/integration/test_owner_action_replay.py",
+        "backend/tests/test_migration_protection.py"
       ],
       "planned_cases": [
         "Least privilege per endpoint and object",
@@ -599,7 +600,11 @@
         "Reserved Owner account mutations require a session-bound access token with a live sid and UUIDv4 Idempotency-Key.",
         "The idempotency fingerprint binds actor, session, target, action and canonical request body; the same request replays stored success without repeating the state transition.",
         "A key reused with a different payload, action, target or Owner session returns 409 and creates a minimal audit event; a pending outcome is never auto-retried.",
-        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write."
+        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write.",
+        "Extend the replay/idempotency inventory beyond user-account actions to GDPR deletion cancellation, billing review, referral clawback, promo batch generation, email test, instructor course/payout status, moderation resolution and ML checkpoint rollback.",
+        "Classify each Owner mutation as replay-safe, explicit one-way conflict or key-bound idempotent; read-only content-studio validate/diff endpoints are excluded.",
+        "Use independent sessions/PostgreSQL for concurrent duplicate-request verification; no duplicate external email or payout/provider side effect may be accepted.",
+        "Owner privacy/export visibility and IP-retention decisions remain blocked separately under QA-23-004."
       ],
       "final_execution_gate": "FINAL"
     },
@@ -630,7 +635,7 @@
   "case_catalog": "docs/testing/test-cases.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "test_evidence_schema": "docs/testing/test-evidence.schema.json",
-  "test_case_count": 106,
+  "test_case_count": 107,
   "final_evidence_bundle_schema": "docs/testing/final-evidence-bundle.schema.json",
   "fixture_count": 27
 }
