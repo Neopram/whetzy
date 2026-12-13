@@ -22,7 +22,6 @@ from sqlalchemy.orm import aliased
 from app.api.v1.endpoints.admin import require_owner_2fa
 from app.api.v1.endpoints.admin_users import PAGE_SIZE
 from app.core.db import get_db
-from app.core.security_middleware import client_ip
 from app.models.moderation import UserReport
 from app.models.user import User
 from app.services import account_lifecycle
