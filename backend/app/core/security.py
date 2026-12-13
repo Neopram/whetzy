@@ -294,6 +294,9 @@ async def get_current_user(
             detail="Session revoked",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    # Privileged mutation routes may require the exact authenticated session,
+    # not merely the Owner identity or a legacy session-less access token.
+    request.state.auth_session_id = token_data.sid
     return user
 
 
