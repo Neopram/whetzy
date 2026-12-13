@@ -444,7 +444,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Backend integration contracts cover session-bound Owner account actions: one-shot grant_plan, same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. QA-23-005 now has separate synthetic resource/provider fixtures and route-level replay contracts for the eight active database/external mutations plus a fail-closed regression for ML rollback. PostgreSQL race contracts currently cover shared unique-key arbitration and per-beneficiary referral serialization; endpoint-specific concurrent HTTP races remain TO_AUTHOR. Everything is NOT_RUN; no real user, secret or live provider."
+      "note": "Backend integration contracts cover session-bound Owner account actions: one-shot grant_plan, same-session success replay, known failed-action key reservation, changed-body and alternate-session conflicts, session-less legacy Owner denial, non-UUIDv4 rejection and cookie CSRF Origin denial. QA-23-005 is covered by separate synthetic resource/provider fixtures and route-level replay plus concurrent HTTP contracts for the eight active database/external mutations; ML rollback is separately fail-closed. All tests remain NOT_RUN; no real user, secret or live provider."
     },
     {
       "fixture_id": "FX-RELEASE",
