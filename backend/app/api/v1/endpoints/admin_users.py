@@ -439,6 +439,8 @@ async def user_action(
         await db.flush()
     except IntegrityError:
         await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
         existing = await db.scalar(
             select(AdminActionLog).where(AdminActionLog.idempotency_key == idempotency_key)
         )
@@ -506,6 +508,8 @@ async def user_action(
             data["status"] = state.label
     except HTTPException as exc:
         await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
         await _record_action_attempt(
             db,
             owner,
@@ -520,6 +524,8 @@ async def user_action(
         raise
     except account_lifecycle.LifecycleError as exc:
         await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
         await _record_action_attempt(
             db,
             owner,
