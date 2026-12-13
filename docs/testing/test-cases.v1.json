@@ -1507,7 +1507,7 @@
       "state": "TO_AUTHOR",
       "target_path": "backend/tests/integration/test_admin_mutation_replay_matrix.py",
       "fixture_id": "FX-ADMIN-MUTATION-REPLAY",
-      "acceptance": "Cover route-specific same-key replay, changed-key terminal conflicts, known failure and pending outcomes, audit redaction, email fake-provider single-call behavior, promo code/CSV recovery without code exposure, row locks and PostgreSQL independent-session races for GDPR cancel, billing review, clawback, course/payout status and moderation resolve. ML rollback remains a design blocker until the active desired version is durable and all workers converge/recover. Read-only content-studio validate/diff are excluded. All contracts remain NOT_RUN.",
+      "acceptance": "Cover route-level same-key replay and changed-key terminal conflict for the eight active database/external mutations (GDPR cancel, billing review, referral clawback, email test, promo batch, instructor course/payout status and moderation resolve); known missing-target failures are durably reserved and same-key retries return action_previously_failed. Verify fake-provider email is called once, uncertain delivery remains pending/read-only reconcilable, and promo replay returns the exact same codes/CSV without code values in action logs/status. ML rollback is intentionally unavailable and must return 503 durable_ml_rollback_unavailable without touching the process-local registry. Shared PostgreSQL key arbitration and per-beneficiary clawback serialization are authored; independent-session HTTP races for each endpoint remain TO_AUTHOR. All contracts remain NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
