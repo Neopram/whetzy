@@ -39,8 +39,9 @@ async def qa_target_user(db_session) -> User:
 
 
 def _headers(actor: User) -> dict[str, str]:
+    token = getattr(actor, "token", None) or create_access_token(actor.id)
     return {
-        "Authorization": f"Bearer {create_access_token(actor.id)}",
+        "Authorization": f"Bearer {token}",
         "X-Forwarded-For": f"203.0.113.{next(_ip) % 250 + 1}",
     }
 
