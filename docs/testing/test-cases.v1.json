@@ -6,7 +6,7 @@
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
   "authored_at": "2026-12-13",
-  "total_cases": 106,
+  "total_cases": 107,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
     "TO_AUTHOR": "A concrete test contract exists; executable test/fixture code remains to be authored.",
@@ -1494,6 +1494,20 @@
       "target_path": "backend/tests/integration/test_analytics_business_exclusions.py",
       "fixture_id": "FX-ANALYTICS",
       "acceptance": "Normal account client events remain anonymous with user_id=NULL and no IP; is_internal=true and role=owner authenticated batches are accepted as no-ops before persistence. Historical anonymous events remain unattributable and are not rewritten. Historic anonymous visits recorded before the ingestion guard may include internal/Owner traffic and cannot be split retrospectively.",
+      "final_execution_gate": "FINAL",
+      "execution_status": "NOT_RUN",
+      "owner_decision_ref": null
+    },
+    {
+      "case_id": "QA-23-005",
+      "family_id": "QA-23",
+      "title": "All other privileged admin mutations have explicit replay and duplicate-side-effect contracts",
+      "kind": "adversarial",
+      "priority": "HIGH",
+      "state": "TO_AUTHOR",
+      "target_path": "backend/tests/integration/test_admin_mutation_replay_matrix.py",
+      "fixture_id": "FX-ADMIN",
+      "acceptance": "Inventory every state-changing Owner/admin route outside /admin/users/{user_id}/actions/{action}; classify repeat semantics, add stable idempotency or explicit one-way conflict contracts for GDPR cancel, billing review, clawback, promo batch, email test, course/payout status, moderation resolve and model rollback. Read-only draft validation/diff routes are excluded. Verify concurrent duplicate requests do not create duplicate state changes or external calls.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
