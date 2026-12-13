@@ -473,6 +473,7 @@ Ninguna sesión cambia estos textos. Lo comprobable, comprobado el 2026-10-01:
 
 | `backend/tests/unit/test_model_registry.py` | test | descubrimiento/versionado de checkpoints DKT y preservación del modelo servido y su provenance ante carga fallida del candidato | escrito; `NOT_RUN`; artefactos sintéticos sin pesos reales | 2026-12-11 |
 
+| `backend/tests/integration/test_admin_mutation_http_concurrency_pg.py` | integración PostgreSQL | siete mutaciones privilegiadas concurrentes por dos clientes HTTP/AsyncSessions con barrera pre-reserva; correo con fake bloqueante para pending/duplicate; cleanup sintético; `NOT_RUN` | ejecutar solo con `WHETZY_PG_TEST_URL` desechable y `validation_mode=final` | 2026-12-13 |
 | `backend/tests/integration/test_transaction_recovery_pg.py` | test de recuperación | cancelación de worker revierte efecto DB no confirmado y deja outcome unknown; deadlock PostgreSQL SQLSTATE 40P01 revierte el payout del perdedor y deja un único commit ganador | escrito; `NOT_RUN`; SQLite efímero + PostgreSQL desechable `WHETZY_PG_TEST_URL` | 2026-12-11 |
 
 | `backend/tests/integration/test_mock_exam.py` | integración | examen cronometrado: expiración, rechazo de doble submit, reporte persistido/inmutable, intento sin resultado y aislamiento por usuario; `NOT_RUN` | 2026-12-11 |
