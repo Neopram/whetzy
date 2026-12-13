@@ -581,7 +581,7 @@
       "name": "Admin, Owner actions and audit",
       "wave": "W1/W7",
       "risk": "HIGH",
-      "state": "ACCOUNT_ACTION_REPLAY_AUTHORED_NOT_RUN_PRIVILEGED_ROUTES_AUTHORED_NOT_RUN_ENDPOINT_CONCURRENCY_REMAINING_ML_FAIL_CLOSED",
+      "state": "ACCOUNT_ACTION_REPLAY_AND_PRIVILEGED_MUTATION_HTTP_CONCURRENCY_AUTHORED_NOT_RUN_ML_FAIL_CLOSED",
       "existing_paths": [
         "backend/tests/integration/test_admin_contract.py",
         "backend/tests/integration/test_admin_action_log_context.py",
@@ -606,7 +606,8 @@
         "backend/app/api/v1/endpoints/ml.py",
         "backend/tests/integration/test_ml_rollback.py",
         "backend/tests/authz_matrix.json",
-        "frontend/src/test/adminIdempotencyKey.test.ts"
+        "frontend/src/test/adminIdempotencyKey.test.ts",
+        "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py"
       ],
       "planned_cases": [
         "Least privilege per endpoint and object; every reserved privileged mutation remains behind Owner role and 2FA.",
@@ -618,10 +619,12 @@
         "Promo replay reconstructs the exact original code set/CSV from persisted promo row identifiers; action-log and status views never expose redeemable code values or internal promo IDs.",
         "Course and payout records use row locks and same-key replay. Payout status only changes administrative metadata; it does not transfer money.",
         "Moderation resolution is row-locked and same-key replay-safe; a new key after terminal resolution conflicts.",
-        "Use independent PostgreSQL sessions to test unique-key arbitration and referral-beneficiary serialization; endpoint-specific concurrent HTTP races are still TO_AUTHOR.",
+        "Use separate clients/AsyncSessions against disposable PostgreSQL for concurrent same-key HTTP requests across GDPR, billing review, referral clawback, promo batch, instructor course/payout and moderation; assert a single action row and one state transition. Email uses a counting/blocking fake to prove durable pending and no duplicate provider call.",
         "ML /rollback is fail-closed with 503 durable_ml_rollback_unavailable and must not mutate process-local registry state; successful rollback waits for durable desired-version persistence and worker convergence/recovery.",
         "Read-only content-studio validate/diff endpoints are excluded. QA-23-004 privacy/export visibility and IP retention remain a separate Owner decision.",
-        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write."
+        "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write.",
+        "QA-23-005 is EXISTING_NOT_RUN: route-specific same-key concurrent HTTP tests are authored for all eight active privileged mutations; tests remain NOT_RUN.",
+        "Provider exceptions for email remain conservatively pending/unknown and are never automatically resent; classification of a provably rejected provider response is an improvement candidate, not an automatic retry permission."
       ],
       "final_execution_gate": "FINAL"
     },
