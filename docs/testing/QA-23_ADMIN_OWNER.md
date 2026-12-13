@@ -21,15 +21,15 @@ QA-23-005 cubre las nueve mutaciones privilegiadas restantes identificadas en el
 | `PATCH /admin/instructor/courses/{course_id}/status` | `require_admin` | Lee curso sin lock, asigna estado, registra auditoría y confirma. | Dos cambios concurrentes pueden sobrescribirse; repetir la misma asignación genera otra auditoría. Bloquear fila, comprobar transición esperada y devolver respuesta original con la misma clave. |
 | `PATCH /admin/instructor/payouts/{payout_id}/status` | `require_admin` | Lee payout sin lock, asigna estado; al pasar a `completed` reescribe `payout_date`; registra auditoría y confirma. El handler no mueve dinero. | Bloquear fila y validar transición. Un replay no debe cambiar la fecha ni crear otra auditoría. No describir esta ruta como transferencia de dinero. |
 | `POST /admin/moderation/reports/{report_id}/resolve` | `require_owner_2fa` | Lee reporte sin lock; comprueba `resolved_at`; actualiza fecha/actor, añade acción y confirma. | La comprobación y escritura no están serializadas; dos sesiones pueden aceptar simultáneamente. Bloquear reporte, registrar una sola resolución y diferenciar replay con misma clave de nueva clave posterior (409). |
-| `POST /ml/rollback` | `require_admin` | Comprueba versión disponible, ejecuta `registry.rollback(version)` en el registry en memoria del proceso, registra auditoría y confirma después. | El lock interno del registry no coordina workers; el cambio en memoria puede ocurrir antes de que falle el commit. No certificar como durable ni multiworker. Requiere estado deseado persistido, convergencia/reload de workers y reconciliación tras reinicio antes de declarar el replay seguro. |
+| `POST /ml/rollback` | `require_admin` | Actualmente falla cerrado con HTTP 503 `durable_ml_rollback_unavailable`; no llama a `registry.rollback()` ni altera el modelo del worker. | La ruta se mantiene deshabilitada hasta que exista versión deseada durable, convergencia y reload verificable de todos los workers, más recuperación tras reinicio. Hay regresión de rechazo fail-closed en `backend/tests/integration/test_ml_rollback.py`; sigue `NOT_RUN`. |
 
-Las guardias observadas exigen rol `owner` y 2FA (el nombre `require_admin` no concede acceso a un rol staff). Sin embargo, estas nueve rutas aún no implementan el contrato de `Idempotency-Key` y sesión que ya existe en las acciones de cuenta. No se debe presentar la autorización como validación independiente completa ni cambiar roles durante QA-23-005.
+Las guardias observadas exigen rol `owner` y 2FA (el nombre `require_admin` no concede acceso a un rol staff). Las ocho mutaciones activas (GDPR, billing, clawback, email, promo, curso, payout y moderación) usan `reserve_admin_action()` con `Idempotency-Key` UUIDv4, `sid` vivo y fingerprint canónico. `/ml/rollback` queda deliberadamente fuera del replay: es `503` fail-closed mientras no exista persistencia/convergencia multiworker. Las reglas de autorización siguen siendo las del backend; la interfaz no sustituye esa frontera.
 
 ## Rutas excluidas
 
 `POST /admin/content/studio/validate` y `POST /admin/content/studio/diff` son operaciones de validación/diff sin mutación persistida; permanecen fuera de la matriz. También quedan fuera `GET /admin/action-log` y todos los GET de lectura.
 
-## Contrato común propuesto
+## Contrato común implementado — revisión estática, `NOT_RUN`
 
 1. Cada mutación incluye `Idempotency-Key` UUIDv4 y exige un `sid` vivo asociado al actor autenticado.
 2. El fingerprint SHA-256 liga actor, sesión, método/ruta, recurso objetivo y parámetros/cuerpo canónicos (incluyendo la razón cuando forme parte del comando).
@@ -51,11 +51,11 @@ Las guardias observadas exigen rol `owner` y 2FA (el nombre `require_admin` no c
 - **Curso y payout:** locks de fila + transición válida/esperada; preservar `payout_date` en replay. El payout es cambio administrativo de estado, no transferencia de fondos.
 - **Rollback ML:** permanece como bloqueo de diseño hasta que la versión deseada sea durable y todos los workers puedan converger. Un estado en singleton por proceso no da una garantía global.
 
-## Cobertura pendiente
+## Cobertura y límites pendientes
 
-El catálogo mantiene QA-23-005 en `TO_AUTHOR` hasta que estén escritas las pruebas de comportamiento y los fixtures sintéticos específicos. La implementación/contrato debe cubrir:
+La implementación y los contratos de las ocho mutaciones activas están escritos; el rechazo seguro de ML también tiene test. QA-23-005 puede pasar a `EXISTING_NOT_RUN` cuando catálogo, fixture, aceptación y documentación queden reconciliados. No implica PASS: toda la ejecución permanece `NOT_RUN`. La matriz actual cubre:
 
-- éxito, replay idéntico, misma clave con payload/actor/sesión/objetivo distintos y fallo conocido para cada ruta;
+- transición terminal con clave nueva (409) y no duplicación de auditoría;
 - transición terminal con clave nueva (409) y no duplicación de auditoría;
 - carreras PostgreSQL para GDPR, billing, clawback, curso, payout y moderación;
 - correo: éxito, fallo definitivo, outcome ambiguo y exactamente una llamada por clave;
@@ -63,6 +63,21 @@ El catálogo mantiene QA-23-005 en `TO_AUTHOR` hasta que estén escritas las pru
 - ML: no declarar conformidad global mientras el estado siga siendo solo memoria por proceso;
 - ausencia de secretos, direcciones de terceros, tokens y cuerpos de proveedor en logs/auditoría;
 - ruta OpenAPI/documentación coherente y fixture sintética sin PII, secretos ni proveedores live.
+
+
+
+## Estado de archivos QA-23-005 en el HEAD de PR #516
+
+- Implementación compartida: `backend/app/services/admin_action_idempotency.py`.
+- Mutaciones activas: `backend/app/api/v1/endpoints/admin.py` y `backend/app/api/v1/endpoints/admin_moderation.py`.
+- Clawback serializado por la fila de beneficiario antes de consultar saldo/recuento: `backend/app/services/economy.py`.
+- ML fail-closed + regresión: `backend/app/api/v1/endpoints/ml.py` y `backend/tests/integration/test_ml_rollback.py`.
+- Matriz de replay: `backend/tests/integration/test_admin_mutation_replay_matrix.py`.
+- Carrera PostgreSQL: `backend/tests/unit/test_admin_mutation_replay_pg.py`.
+- Datos sintéticos: `backend/tests/fixtures/admin_mutation_replay.json`.
+- Cliente web: `frontend/src/services/api.ts`, componentes Admin y `frontend/src/test/adminIdempotencyKey.test.ts`; la clave persiste en `sessionStorage` por acción/recurso y falla cerrado si el almacenamiento no está disponible.
+
+**Limitación no ocultada:** las pruebas PostgreSQL actuales prueban la unicidad de reserva compartida y la serialización de clawbacks por beneficiario, pero aún no ejecutan carreras HTTP independientes para cada endpoint. Se debe ampliar esa matriz en la fase de construcción/QA antes de certificar concurrencia end-to-end.
 
 ## Evidencia y límites
 
