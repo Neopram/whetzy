@@ -1332,10 +1332,9 @@ async def post_email_test(
         # A transport exception cannot prove that the provider did not accept
         # the message. Leave the durable action pending; never auto-send again.
         logger.error(
-            "email_test_outcome_unknown to=%s error=%s: %s",
+            "email_test_outcome_unknown to=%s error_type=%s",
             email_svc.mask_email(destino),
             type(exc).__name__,
-            email_svc.redact_emails(str(exc)),
         )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
