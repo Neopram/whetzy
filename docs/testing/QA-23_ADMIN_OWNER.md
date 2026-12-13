@@ -2,7 +2,7 @@
 
 **Corte estático:** 2026-12-13  
 **Rama:** `integration/whetzy-unified-2026-12-06`  
-**HEAD inspeccionado para este corte:** `866231049fd5ae9423efe2c71470ba76f4dfac2f`  
+**HEAD inspeccionado para este corte:** `afb3b6f584ce2f1dac72614fc4686aec2b933bdc`  
 **Modo de validación:** `deferred`; todas las pruebas permanecen `NOT_RUN`.
 
 ## Alcance
