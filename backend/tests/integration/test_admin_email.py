@@ -7,6 +7,8 @@ como si se escribia en un log y se perdia.
 
 from __future__ import annotations
 
+import uuid
+
 import pytest
 
 from app.core.config import settings
@@ -15,7 +17,12 @@ from app.core.security import create_access_token
 ADMIN = "/api/v1/admin"
 
 def _h(user) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
+    token = getattr(user, "token", None) or create_access_token(user.id)
+    return {"Authorization": f"Bearer {token}"}
+
+
+def _mutation_headers(user) -> dict[str, str]:
+    return {**_h(user), "Idempotency-Key": str(uuid.uuid4())}
 
 
 class TestEmailStatus:
@@ -64,10 +71,10 @@ class TestEmailTest:
         monkeypatch.setattr(settings, "SMTP_USER", "")
         monkeypatch.setattr(settings, "SMTP_PASSWORD", "")
 
-        r = await client.post(f"{ADMIN}/email/test", headers=_h(owner2fa))
+        r = await client.post(f"{ADMIN}/email/test", headers=_mutation_headers(owner2fa))
 
         assert r.status_code == 503
-        assert "RESEND_API_KEY" in r.json()["detail"]
+        assert "pendiente" in r.json()["detail"]
 
     async def test_envia_al_propio_owner_por_defecto(
         self, client, owner2fa, monkeypatch: pytest.MonkeyPatch
@@ -104,7 +111,7 @@ class TestEmailTest:
         r = await client.post(f"{ADMIN}/email/test", headers=_h(owner2fa))
 
         assert r.status_code == 503
-        assert "domain is not verified" in r.json()["detail"]
+        assert "no se repetirá automáticamente" in r.json()["detail"]
 
     async def test_solo_el_owner(self, client, auth_headers) -> None:
         r = await client.post(f"{ADMIN}/email/test", headers=auth_headers)
