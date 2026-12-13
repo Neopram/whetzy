@@ -53,12 +53,13 @@ export function ReferralClawback({ segment = 'all' }: { segment?: AdminSegment }
     const selectedReason = reason[id] ?? 'fraud';
     const actionIdentity = `${id}:${selectedReason}`;
     try {
+      const command = { reason: selectedReason };
       const actionKey = actionKeys.current.get(actionIdentity)
-        ?? getAdminIdempotencyKey('referral_clawback', id);
+        ?? await getAdminIdempotencyKey('referral_clawback', id, command);
       actionKeys.current.set(actionIdentity, actionKey);
       const res = await adminEconomy.clawback(id, selectedReason, actionKey);
       actionKeys.current.delete(actionIdentity);
-      clearAdminIdempotencyKey('referral_clawback', id);
+      await clearAdminIdempotencyKey('referral_clawback', id, command);
       setMessage(
         t('admin.referrals.done', { recovered: res.recovered_credits, unrecovered: res.unrecovered_credits })
         + (res.milestone_revoked ? ` ${t('admin.referrals.milestoneRevoked', { milestone: res.milestone_revoked })}` : ''),
