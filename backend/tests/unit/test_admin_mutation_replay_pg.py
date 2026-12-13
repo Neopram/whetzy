@@ -155,7 +155,6 @@ async def test_two_referral_clawbacks_for_one_beneficiary_recalculate_milestone_
                 for referral_id, referred in zip(referral_ids, referred_users, strict=True)
             )
             await db.commit()
-            referred_ids = [user.id for user in referred_users]
 
         async def clawback(referral_id: uuid.UUID) -> str | None:
             async with factory() as db:
