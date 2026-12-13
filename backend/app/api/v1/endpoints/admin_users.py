@@ -284,6 +284,8 @@ async def _record_action_attempt(
     reason: str,
     actor_session_id: uuid.UUID | None,
     data: dict[str, Any] | None = None,
+    idempotency_key: uuid.UUID | None = None,
+    request_fingerprint: str | None = None,
 ) -> None:
     """Append a minimal, separately committed record for rejected/replayed attempts."""
     db.add(
@@ -295,6 +297,8 @@ async def _record_action_attempt(
             result=result,
             reason=reason,
             data=data,
+            idempotency_key=idempotency_key,
+            request_fingerprint=request_fingerprint,
             ip=client_ip(request),
         )
     )
@@ -333,6 +337,23 @@ async def _resolve_existing_action_key(
             data={"original_action": action, "original_log_id": existing.id},
         )
         return {"ok": True, "action": action, "data": existing.data or {}, "replayed": True}
+
+    if same_request and existing.result == "failed":
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action="action_replayed",
+            result="replayed",
+            reason="idempotent_failure_replay",
+            actor_session_id=actor_session_id,
+            data={"original_action": action, "original_log_id": existing.id},
+        )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="action_previously_failed",
+        )
 
     code = "action_outcome_unknown" if same_request else "idempotency_key_reused"
     await _record_action_attempt(
@@ -515,11 +536,13 @@ async def user_action(
             owner,
             target,
             request,
-            action="action_rejected",
+            action=action,
             result="failed",
             reason=str(exc.detail)[:200],
             actor_session_id=actor_session_id,
-            data={"attempted_action": action, "status_code": exc.status_code},
+            data={"status_code": exc.status_code},
+            idempotency_key=idempotency_key,
+            request_fingerprint=fingerprint,
         )
         raise
     except account_lifecycle.LifecycleError as exc:
@@ -531,11 +554,13 @@ async def user_action(
             owner,
             target,
             request,
-            action="action_rejected",
+            action=action,
             result="failed",
             reason=exc.code,
             actor_session_id=actor_session_id,
-            data={"attempted_action": action, "status_code": 409},
+            data={"status_code": 409},
+            idempotency_key=idempotency_key,
+            request_fingerprint=fingerprint,
         )
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code) from exc
     except Exception:
