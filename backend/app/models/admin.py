@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, DateTime, ForeignKey, Index, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
 
@@ -70,6 +70,13 @@ class AdminActionLog(Base):
     request_id: Mapped[str | None] = mapped_column(
         String(64), nullable=True, default=_current_request_id, index=True
     )
+    # Reserved account mutations are bound to one live Owner session and one
+    # idempotency key. Historical rows and non-mutating "view" entries remain NULL.
+    actor_session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user_sessions.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    idempotency_key: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    request_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
     # Obligatorio en las acciones (44.2); `view` no lo lleva.
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True), nullable=True)
@@ -77,6 +84,15 @@ class AdminActionLog(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )
+
+
+Index(
+    "uq_admin_action_log_idempotency_key",
+    AdminActionLog.idempotency_key,
+    unique=True,
+    postgresql_where=text("idempotency_key IS NOT NULL"),
+    sqlite_where=text("idempotency_key IS NOT NULL"),
+)
 
 
 class AdminActionFailure(Base):
