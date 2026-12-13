@@ -1031,7 +1031,6 @@ async def clawback_referral(
     if claim.replayed:
         return claim.replay_data or {}
 
-    referral = await db.get(Referral, referral_id)
     try:
         result = await ReferralService.clawback(db, referral_id, body.reason)
     except ValueError as exc:
@@ -1041,7 +1040,12 @@ async def clawback_referral(
         )
         raise HTTPException(code, str(exc)) from exc
 
-    claim.log.target_user_id = referral.referrer_id if referral else None
+    # Read the referrer only after the service has acquired the referral lock;
+    # do not let an earlier identity-map read supply stale relationship data.
+    referrer_id = await db.scalar(
+        select(Referral.referrer_id).where(Referral.id == referral_id)
+    )
+    claim.log.target_user_id = referrer_id
     response = dict(result)
     complete_admin_action(claim, response)
     await db.commit()
