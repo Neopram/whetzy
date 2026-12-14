@@ -533,3 +533,14 @@ The new idempotency contract covers the central user-account action route only. 
 - QA-21-004 remains `TO_AUTHOR`: no notification channel is declared or integrated. Do not invent a destination, delivery guarantee or alert SLA; author the operational alert test only after a concrete channel/integration contract exists.
 
 **Updated catalog:** 107 cases = 87 `EXISTING_NOT_RUN`, 9 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 28 fixtures remain catalogued. All execution status values remain `NOT_RUN`.
+
+
+## 16. Construction update — 2026-12-14 (QA-01 ADR/code lineage, partial)
+
+- Added `docs/testing/QA-01_LINEAGE.md`, pinned to inspected branch HEAD `928019f63196c67764ea50c3c746188d0b87562f`. It maps four critical domains: Owner/admin authentication, adaptive evidence/replay, anonymous client analytics and Owner-controlled PR integration.
+- Each mapped row identifies its decision or authority, implementation symbol/path, API/UI consumer, supporting test case and current evidence limitation. Admin mutation idempotency is deliberately labeled as a QA contract without an ADR-specific decision found in the inspected `docs/DECISIONS.md`; no ADR number was invented.
+- QA-01-004 remains `TO_AUTHOR`: this is a partial sample, not a census of all material claims across README, API, architecture, RUNBOOK, roadmap, ledger and release documentation. Unmapped domains must be marked as gaps, not silently treated as covered.
+- QA-02-004 remains `EXISTING_NOT_RUN` after authoring finite synthetic adaptive transition, replay, cross-user and rollback properties. The email provider outcome taxonomy for QA-23-005 also remains authored only.
+- Updated the docs inventory and navigation. The catalog still has 107 cases: 88 `EXISTING_NOT_RUN`, 8 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 28 fixtures: 16 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. All tests remain `NOT_RUN`.
+
+No tests, builds, typecheck, lint, documentation validator, catalog validator, migration, audit, provider, benchmark, scanner or workflow was executed.
