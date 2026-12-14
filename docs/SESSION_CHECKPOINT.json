@@ -4,12 +4,12 @@
   "pr_number": 516,
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
-  "active_task": "QA-23-005 — privileged mutation replay and PostgreSQL HTTP concurrency authored",
-  "substep": "2026-12-13: PR #516 HEAD d6054d92de88de02e9d5fa961e54d0c75ae803ba is 17 commits ahead of checkpoint anchor 85e289052e24e2cd23d5db671809685280df8b72 and 0 behind. QA-23-005 moved TO_AUTHOR → EXISTING_NOT_RUN after authoring concurrent HTTP contracts for all eight active privileged mutations. The PostgreSQL suite uses two AsyncClients, a dedicated AsyncEngine/session factory (new AsyncSession per HTTP request), and an asyncio barrier immediately before reserve_admin_action to force simultaneous same-key claims. GDPR, billing review, clawback, promo batch, course/payout status and moderation assert identical replay responses and one AdminActionLog/business transition; promo asserts exactly three persisted codes. Email holds a counting fake provider after the durable pending commit while the duplicate request gets 409 action_outcome_unknown and status lookup sees pending; provider call count remains one. ML rollback remains 503 fail-closed. All tests remain NOT_RUN; no builds, checks or workflows executed.",
-  "next_action": "Continue the QA backlog with the remaining nine TO_AUTHOR cases. First, author a narrow email-provider outcome taxonomy only where the provider response proves non-acceptance; do not infer rejection from transport timeout/disconnect and never auto-retry an unknown outcome. Keep /ml/rollback disabled until durable desired-version persistence, worker convergence and restart recovery are designed. Do not execute tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners or workflows until validation_mode=final is explicitly authorized.",
-  "anchor_sha": "d6054d92de88de02e9d5fa961e54d0c75ae803ba",
+  "active_task": "QA-23-005 — provider rejection taxonomy and replay state authored; NOT_RUN",
+  "substep": "2026-12-14: reconciled PR #516 at HEAD faa36ea6e2ca45174628d73cfdb56efb6e91b1dc (the prior checkpoint anchor was 14e64af4ac04926bf6010acd04c45d1f8124572f, two commits ahead and zero behind). Added a narrow provider-outcome taxonomy: explicit Resend rejection statuses and explicit SMTP negative-response exceptions become durable failed; ambiguous HTTP statuses and transport failures remain pending. Added service/route regression contracts and reconciled QA-23 documentation/catalogues. All remain NOT_RUN; no builds, checks or workflows executed.",
+  "next_action": "Continue the nine remaining TO_AUTHOR cases from docs/testing/test-cases.v1.json, prioritizing unblocked deterministic contracts. Keep validation_mode=deferred: do not run tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners or workflows until final validation is explicitly authorized. Keep /ml/rollback at 503 fail-closed until durable desired-version persistence and worker convergence/recovery are designed.",
+  "anchor_sha": "faa36ea6e2ca45174628d73cfdb56efb6e91b1dc",
   "created_at": "2026-12-01",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "completed_steps": [
     "Verified PR #489 remains OPEN/DRAFT/unmerged and confirmed the active integration branch.",
     "Identified the distinction between the backlog ledger and the missing per-session execution cursor.",
@@ -170,7 +170,8 @@
     "DOCUMENTATION 2026-12-13: reconciled QA-23 route inventory, API and email runbook, test-case catalogue, fixture catalogue (28 contracts), acceptance matrix and document inventory. QA-23-005 remains TO_AUTHOR for route-specific concurrent HTTP coverage.",
     "AUTHORING ONLY 2026-12-13: authored backend/tests/integration/test_admin_mutation_http_concurrency_pg.py with a dedicated disposable PostgreSQL engine and per-request AsyncSessions. Two concurrent HTTP clients synchronize at the idempotency reservation boundary for GDPR, billing review, referral clawback, promo batch, instructor course/payout and moderation.",
     "AUTHORING ONLY 2026-12-13: the email concurrency test holds a counting fake provider after the durable pending commit; a concurrent duplicate returns 409 action_outcome_unknown, read-only status reports pending, and the fake sender is called once. No live provider.",
-    "CATALOG RECONCILIATION 2026-12-13: QA-23-005 moved TO_AUTHOR → EXISTING_NOT_RUN; QA catalogue is 107 cases (87 EXISTING_NOT_RUN, 9 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); fixture catalogue remains 28 (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED)."
+    "CATALOG RECONCILIATION 2026-12-13: QA-23-005 moved TO_AUTHOR → EXISTING_NOT_RUN; QA catalogue is 107 cases (87 EXISTING_NOT_RUN, 9 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); fixture catalogue remains 28 (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED).",
+    "AUTHORING ONLY 2026-12-14: distinguished explicit provider rejection from unknown email outcomes. Resend 400/401/403/404/413/415/422/429 and explicit SMTP negative responses are typed and persisted as failed; Resend 408/409/425/unclassified/5xx and SMTP/network timeout/disconnect remain pending. Same-key retries never resend. Added NOT_RUN service/route regressions and reconciled QA-23, API and runbook contracts."
   ],
   "pending_actions": [
     "Continue authoring executable suites and deterministic fixtures for the 10 cases still marked TO_AUTHOR and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
@@ -181,7 +182,6 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA-23-005 email follow-up: author an exact classification for provider responses that prove rejection versus ambiguous transport outcomes; all unknown outcomes remain pending and are never automatically resent.",
     "QA-23 ML follow-up: retain /ml/rollback HTTP 503 fail-closed until the desired model version is durable and all workers have verified convergence/recovery."
   ],
   "changed_paths": [
@@ -330,7 +330,8 @@
     "frontend/src/test/adminIdempotencyKey.test.ts",
     "frontend/src/test/referralClawback.test.tsx",
     "frontend/src/test/reportsPanel.test.tsx",
-    "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py"
+    "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py",
+    "backend/app/services/email.py"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -460,5 +461,5 @@
   },
   "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (87 EXISTING_NOT_RUN, 9 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 28 contracts (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay and QA-23-005 privileged mutation replay/concurrency are EXISTING_NOT_RUN; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
   "validation_mode": "deferred",
-  "last_work_commit_sha": "d6054d92de88de02e9d5fa961e54d0c75ae803ba"
+  "last_work_commit_sha": "faa36ea6e2ca45174628d73cfdb56efb6e91b1dc"
 }
