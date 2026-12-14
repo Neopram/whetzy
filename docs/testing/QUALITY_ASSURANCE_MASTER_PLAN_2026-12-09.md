@@ -544,3 +544,14 @@ The new idempotency contract covers the central user-account action route only. 
 - Updated the docs inventory and navigation. The catalog still has 107 cases: 88 `EXISTING_NOT_RUN`, 8 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 28 fixtures: 16 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. All tests remain `NOT_RUN`.
 
 No tests, builds, typecheck, lint, documentation validator, catalog validator, migration, audit, provider, benchmark, scanner or workflow was executed.
+
+
+## 17. Construction update — 2026-12-14 (QA-18-002 Android instrumentation reconciliation)
+
+- Confirmed that `NativeEntryPointTest.java` is present and covers native `MainActivity` launch plus manifest resolution for `whetzy://`, `https://whetzy.com` and `https://www.whetzy.com`.
+- Confirmed that `NativeLifecycleTest.java` is present and covers Activity `CREATED → RESUMED`, recreation and a live host window.
+- Both suites are Android instrumentation source and remain `NOT_RUN`; no build, emulator, simulator or physical device was used. QA-18-002 is reconciled to `EXISTING_NOT_RUN` for this narrowly defined contract.
+- Android Capacitor WebView back behavior, process-death state restoration, physical keyboard and non-zero safe-area behavior remain open. Native FCM is not integrated; no push permission test is invented. QA-18-003 iOS remains `TO_AUTHOR` without an XCTest/XCUITest target, and FX-MOBILE remains `TO_AUTHOR` for the wider device matrix.
+- Current case catalogue: 107 cases = 89 `EXISTING_NOT_RUN`, 7 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`. Fixture catalogue remains 28 contracts = 16 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. All execution statuses remain `NOT_RUN`.
+
+No tests, builds, typecheck, lint, validator, migration, audit, scanner, provider, benchmark or workflow was executed.
