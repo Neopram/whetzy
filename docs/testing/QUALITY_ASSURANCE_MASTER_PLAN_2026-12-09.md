@@ -522,3 +522,14 @@ The new idempotency contract covers the central user-account action route only. 
 
 **Updated QA catalogue:** 107 cases = 86 `EXISTING_NOT_RUN`, 10 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 27 fixtures = 15 `EXISTING_SYNTHETIC_CANDIDATE`, 8 `TO_AUTHOR`, 3 `OWNER_DECISION_REQUIRED`, 1 `INDEPENDENT_REVIEW_REQUIRED`. QA-23-003 is `EXISTING_NOT_RUN`; QA-23-005 remains `TO_AUTHOR`. All execution_status values remain NOT_RUN.
 
+
+
+## 15. Construction update — 2026-12-14 (QA-02 domain-state properties)
+
+- Added `backend/tests/fixtures/domain_state_properties.json` with eight deterministic synthetic pre-states across practice, duel, test-out and placement; correct/wrong/declared-unknown outcomes; mastery and Elo ranges; and new/review FSRS states.
+- Added `backend/tests/unit/test_domain_state_properties.py`. It checks exact counter deltas, bounded mastery/probabilities, item-Elo behavior for explicit unknowns, deterministic immutable replay, tampering detection and fail-closed invalid snapshot metadata. This is finite property-style parametrization, not Hypothesis fuzzing.
+- Added `backend/tests/integration/test_quiz_transition_properties.py`. It checks same-event replay without repeated response/XP/session/mastery effects, rejects cross-user event reuse without answer/explanation leakage, and injects a post-mutation/pre-commit failure to verify rollback through the request-scoped database dependency from a fresh session.
+- QA-02-004 changes from `TO_AUTHOR` to `EXISTING_NOT_RUN`; execution status stays `NOT_RUN`. Existing quiz/event suites remain supporting authorization and replay evidence. No test, build, typecheck, lint, validator, migration, audit, provider, benchmark or workflow was executed.
+- QA-21-004 remains `TO_AUTHOR`: no notification channel is declared or integrated. Do not invent a destination, delivery guarantee or alert SLA; author the operational alert test only after a concrete channel/integration contract exists.
+
+**Updated catalog:** 107 cases = 87 `EXISTING_NOT_RUN`, 9 `TO_AUTHOR`, 8 `OWNER_DECISION_REQUIRED`, 3 `INDEPENDENT_REVIEW_REQUIRED`; 28 fixtures remain catalogued. All execution status values remain `NOT_RUN`.
