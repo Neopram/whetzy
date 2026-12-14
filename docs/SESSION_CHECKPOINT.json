@@ -4,10 +4,10 @@
   "pr_number": 516,
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
-  "active_task": "QA-23-005 — provider rejection taxonomy and replay state authored; NOT_RUN",
-  "substep": "2026-12-14: reconciled PR #516 at HEAD faa36ea6e2ca45174628d73cfdb56efb6e91b1dc (the prior checkpoint anchor was 14e64af4ac04926bf6010acd04c45d1f8124572f, two commits ahead and zero behind). Added a narrow provider-outcome taxonomy: explicit Resend rejection statuses and explicit SMTP negative-response exceptions become durable failed; ambiguous HTTP statuses and transport failures remain pending. Added service/route regression contracts and reconciled QA-23 documentation/catalogues. All remain NOT_RUN; no builds, checks or workflows executed.",
-  "next_action": "Continue the nine remaining TO_AUTHOR cases from docs/testing/test-cases.v1.json, prioritizing unblocked deterministic contracts. Keep validation_mode=deferred: do not run tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners or workflows until final validation is explicitly authorized. Keep /ml/rollback at 503 fail-closed until durable desired-version persistence and worker convergence/recovery are designed.",
-  "anchor_sha": "faa36ea6e2ca45174628d73cfdb56efb6e91b1dc",
+  "active_task": "QA-02-004 — domain-state transition, rollback and replay properties authored; NOT_RUN",
+  "substep": "2026-12-14: prior PR #516 HEAD 5e390a6ca95939a8e864f3e91a954133b5abbcbb. Added a versioned eight-case synthetic adaptive-state matrix, pure generated transition/replay/tampering contracts and DB-backed same-event replay, cross-user event rejection and post-mutation transaction rollback contracts. Updated QA-02 case/family, FX-USER-TENANT, inventory and master QA plan. All authored tests remain NOT_RUN; no execution tools were run.",
+  "next_action": "Continue the eight remaining TO_AUTHOR cases, prioritizing only contracts that can be grounded in implemented behavior and synthetic fixtures. QA-21-004 remains blocked until a concrete notification channel and operational alert integration are declared. Keep validation_mode=deferred: do not run tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners, benchmarks or workflows until final validation is explicitly authorized. Keep /ml/rollback at 503 fail-closed until durable desired-version persistence and worker convergence/recovery are designed.",
+  "anchor_sha": "5e390a6ca95939a8e864f3e91a954133b5abbcbb",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-14",
   "completed_steps": [
@@ -171,10 +171,11 @@
     "AUTHORING ONLY 2026-12-13: authored backend/tests/integration/test_admin_mutation_http_concurrency_pg.py with a dedicated disposable PostgreSQL engine and per-request AsyncSessions. Two concurrent HTTP clients synchronize at the idempotency reservation boundary for GDPR, billing review, referral clawback, promo batch, instructor course/payout and moderation.",
     "AUTHORING ONLY 2026-12-13: the email concurrency test holds a counting fake provider after the durable pending commit; a concurrent duplicate returns 409 action_outcome_unknown, read-only status reports pending, and the fake sender is called once. No live provider.",
     "CATALOG RECONCILIATION 2026-12-13: QA-23-005 moved TO_AUTHOR → EXISTING_NOT_RUN; QA catalogue is 107 cases (87 EXISTING_NOT_RUN, 9 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED); fixture catalogue remains 28 (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED).",
-    "AUTHORING ONLY 2026-12-14: distinguished explicit provider rejection from unknown email outcomes. Resend 400/401/403/404/413/415/422/429 and explicit SMTP negative responses are typed and persisted as failed; Resend 408/409/425/unclassified/5xx and SMTP/network timeout/disconnect remain pending. Same-key retries never resend. Added NOT_RUN service/route regressions and reconciled QA-23, API and runbook contracts."
+    "AUTHORING ONLY 2026-12-14: distinguished explicit provider rejection from unknown email outcomes. Resend 400/401/403/404/413/415/422/429 and explicit SMTP negative responses are typed and persisted as failed; Resend 408/409/425/unclassified/5xx and SMTP/network timeout/disconnect remain pending. Same-key retries never resend. Added NOT_RUN service/route regressions and reconciled QA-23, API and runbook contracts.",
+    "AUTHORING ONLY 2026-12-14: QA-02-004 now has a deterministic eight-case synthetic adaptive state matrix, pure transition/replay/tampering properties, same-event HTTP replay, cross-user event_id denial and a post-mutation DB rollback contract. QA case state is EXISTING_NOT_RUN; execution_status remains NOT_RUN."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for the 10 cases still marked TO_AUTHOR and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, existing suites, fixture contracts and ADR/ledger before additions, preferring precise extensions over duplication.",
+    "Continue authoring executable suites and deterministic fixtures for the 9 remaining TO_AUTHOR cases and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, ADR/ledger and fixture provenance, and leave owner-/integration-blocked cases open.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
@@ -182,7 +183,8 @@
     "Keep #496/#497/#498/#499 blocked where provider semantics, expiry policy, proxy trust, IP retention or legal/Owner decisions are unresolved; do not invent acceptance or production behavior.",
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
-    "QA-23 ML follow-up: retain /ml/rollback HTTP 503 fail-closed until the desired model version is durable and all workers have verified convergence/recovery."
+    "QA-23 ML follow-up: retain /ml/rollback HTTP 503 fail-closed until the desired model version is durable and all workers have verified convergence/recovery.",
+    "QA-21-004 remains TO_AUTHOR until a concrete notification channel, integration adapter, delivery/error semantics and bounded alert contract are declared; do not author an invented channel assertion."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -331,7 +333,11 @@
     "frontend/src/test/referralClawback.test.tsx",
     "frontend/src/test/reportsPanel.test.tsx",
     "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py",
-    "backend/app/services/email.py"
+    "backend/app/services/email.py",
+    "backend/tests/fixtures/domain_state_properties.json",
+    "backend/tests/unit/test_domain_state_properties.py",
+    "backend/tests/integration/test_quiz_transition_properties.py",
+    "docs/testing/QA-02_DOMAIN_STATE.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -461,5 +467,5 @@
   },
   "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (87 EXISTING_NOT_RUN, 9 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 28 contracts (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay and QA-23-005 privileged mutation replay/concurrency are EXISTING_NOT_RUN; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
   "validation_mode": "deferred",
-  "last_work_commit_sha": "faa36ea6e2ca45174628d73cfdb56efb6e91b1dc"
+  "last_work_commit_sha": "5e390a6ca95939a8e864f3e91a954133b5abbcbb"
 }
