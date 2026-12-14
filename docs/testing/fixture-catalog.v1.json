@@ -39,7 +39,7 @@
         "QA-06",
         "QA-23"
       ],
-      "strategy": "Deterministic student/admin/Owner accounts and cross-tenant records.",
+      "strategy": "Deterministic student/admin/Owner accounts, cross-tenant records and finite generated BKT/Elo/FSRS transition states from backend/tests/fixtures/domain_state_properties.json.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -48,7 +48,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Synthetic student and second-account identities use isolated test database rows and generated tokens; cross-owner project submission access is exercised with no production identity or credential."
+      "note": "Synthetic student and second-account identities use isolated test database rows and generated tokens; cross-owner project submission access is exercised with no production identity or credential. Adaptive state-property inputs are synthetic, versioned and provider-free."
     },
     {
       "fixture_id": "FX-PG-CONCURRENCY",
