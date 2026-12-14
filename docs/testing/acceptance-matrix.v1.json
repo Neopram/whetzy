@@ -607,7 +607,8 @@
         "backend/tests/integration/test_ml_rollback.py",
         "backend/tests/authz_matrix.json",
         "frontend/src/test/adminIdempotencyKey.test.ts",
-        "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py"
+        "backend/tests/integration/test_admin_mutation_http_concurrency_pg.py",
+        "backend/tests/integration/test_admin_email.py"
       ],
       "planned_cases": [
         "Least privilege per endpoint and object; every reserved privileged mutation remains behind Owner role and 2FA.",
@@ -615,7 +616,7 @@
         "Every active DB-backed privileged mutation requires UUIDv4 Idempotency-Key; a canonical SHA-256 fingerprint binds actor, session, method/path, target and normalized command.",
         "Same key and fingerprint replays the original response without repeating the state transition or audit record; changed actor/session/action/path/target/payload returns 409.",
         "Known missing-target failures are durably reserved; same-key retries return action_previously_failed. Pending unknown external outcomes are never auto-retried.",
-        "Email test commits pending reservation before provider call; fake provider is called once per key and ambiguous transport result stays pending/read-only reconcilable.",
+        "Email test commits pending reservation before provider call. Explicit Resend 400/401/403/404/413/415/422/429 and explicit SMTP negative responses are persisted as failed; same-key retries return action_previously_failed without resending. Resend 408/409/425/other statuses/5xx and SMTP/network timeouts or disconnects remain pending, are read-only reconcilable and never auto-retried.",
         "Promo replay reconstructs the exact original code set/CSV from persisted promo row identifiers; action-log and status views never expose redeemable code values or internal promo IDs.",
         "Course and payout records use row locks and same-key replay. Payout status only changes administrative metadata; it does not transfer money.",
         "Moderation resolution is row-locked and same-key replay-safe; a new key after terminal resolution conflicts.",
@@ -624,7 +625,7 @@
         "Read-only content-studio validate/diff endpoints are excluded. QA-23-004 privacy/export visibility and IP retention remain a separate Owner decision.",
         "Cookie-authenticated state-changing requests from an untrusted Origin must be rejected before the route and before any audit/business write.",
         "QA-23-005 is EXISTING_NOT_RUN: route-specific same-key concurrent HTTP tests are authored for all eight active privileged mutations; tests remain NOT_RUN.",
-        "Provider exceptions for email remain conservatively pending/unknown and are never automatically resent; classification of a provably rejected provider response is an improvement candidate, not an automatic retry permission."
+        "Email provider outcomes are classified only when an explicit negative response proves rejection; every ambiguous status or transport failure remains pending and is never auto-retried."
       ],
       "final_execution_gate": "FINAL"
     },
