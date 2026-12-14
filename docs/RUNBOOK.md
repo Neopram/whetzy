@@ -157,10 +157,13 @@ curl -s -H "Authorization: Bearer $TOKEN" "$API/admin/actions/email_test/status?
 
 `status` debe decir `"configured": true`. `test` envía un correo real a la
 dirección del owner y exige una sesión Owner viva (`sid`) más `Idempotency-Key`
-UUIDv4. Si el proveedor acepta el correo pero se pierde la respuesta, el estado
-queda `pending`; consulta el endpoint read-only con la misma clave. Un resultado
-ambiguo no se reenvía automáticamente ni se debe probar contra producción para
-validar esta PR. En los logs de arranque:
+UUIDv4. Un rechazo explícito de Resend (400/401/403/404/413/415/422/429) o una
+respuesta SMTP negativa conocida queda `failed`; la misma clave devuelve
+`action_previously_failed` y no reenvía. Resend 408/409/425, otros estados no
+clasificados, 5xx, timeouts y desconexiones quedan `pending`; la misma clave
+devuelve `action_outcome_unknown`. El estado ambiguo nunca se reenvía
+automáticamente. Consulta el endpoint read-only con la misma clave y no pruebes
+esta ruta contra producción para validar esta PR. En los logs de arranque:
 `Email: proveedor resend, remitente ...`, o `email_not_configured` si falta.
 
 ## Pendiente de firma del dueño (preparado el 2026-10-02, SIN aplicar)
