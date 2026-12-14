@@ -7,12 +7,15 @@ como si se escribia en un log y se perdia.
 
 from __future__ import annotations
 
+import smtplib
 import uuid
 
 import pytest
+from sqlalchemy import select
 
 from app.core.config import settings
 from app.core.security import create_access_token
+from app.models.admin import AdminActionLog
 
 ADMIN = "/api/v1/admin"
 
@@ -95,23 +98,101 @@ class TestEmailTest:
         assert r.json() == {"sent": True, "provider": "resend", "to": owner2fa.email}
         assert enviados[0][0] == owner2fa.email
 
-    async def test_el_error_del_proveedor_llega_al_owner(
-        self, client, owner2fa, monkeypatch: pytest.MonkeyPatch
+    async def test_rechazo_explicito_del_proveedor_se_guarda_como_failed_y_no_se_reenvia(
+        self, client, db_session, owner2fa, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Un dominio sin verificar en Resend se arregla en un minuto si se lee."""
         from app.services import email as email_service
 
-        monkeypatch.setattr(settings, "RESEND_API_KEY", "re_test_key")
+        calls = 0
+        key = uuid.uuid4()
 
-        def explota(to: str, subject: str, html: str) -> None:
-            raise RuntimeError("Resend 403: The whetzy.com domain is not verified")
+        def reject(to: str, subject: str, html: str) -> None:
+            nonlocal calls
+            calls += 1
+            raise email_service.EmailProviderRejectedError("resend", status_code=403)
 
-        monkeypatch.setattr(email_service, "_send_resend", explota)
+        monkeypatch.setattr(email_service, "_send_now", reject)
+        headers = {**_h(owner2fa), "Idempotency-Key": str(key)}
 
-        r = await client.post(f"{ADMIN}/email/test", headers=_h(owner2fa))
+        first = await client.post(f"{ADMIN}/email/test", headers=headers)
 
-        assert r.status_code == 503
-        assert "no se repetirá automáticamente" in r.json()["detail"]
+        assert first.status_code == 503
+        assert "rechazó explícitamente" in first.json()["detail"]
+        row = await db_session.scalar(
+            select(AdminActionLog).where(AdminActionLog.idempotency_key == key)
+        )
+        assert row is not None
+        assert row.result == "failed"
+        assert row.reason == "provider_rejected:resend:403"
+        assert row.data == {"status_code": 503}
+
+        replay = await client.post(f"{ADMIN}/email/test", headers=headers)
+
+        assert replay.status_code == 409
+        assert replay.json()["detail"] == "action_previously_failed"
+        assert calls == 1
+
+    @pytest.mark.parametrize(
+        ("http_status", "definitive_rejection"),
+        [
+            (400, True), (401, True), (403, True), (404, True),
+            (413, True), (415, True), (422, True), (429, True),
+            (408, False), (409, False), (425, False),
+            (500, False), (502, False), (503, False),
+        ],
+    )
+    def test_resend_http_outcomes_are_classified_conservatively(
+        self, monkeypatch: pytest.MonkeyPatch, http_status: int, definitive_rejection: bool
+    ) -> None:
+        from app.services import email as email_service
+
+        class Response:
+            status_code = http_status
+            text = "sensitive provider response body must not leak"
+
+        monkeypatch.setattr("httpx.post", lambda *args, **kwargs: Response())
+
+        if definitive_rejection:
+            with pytest.raises(email_service.EmailProviderRejectedError) as caught:
+                email_service._send_resend("qa@example.test", "subject", "<p>body</p>")
+            assert caught.value.provider == "resend"
+            assert caught.value.status_code == http_status
+        else:
+            with pytest.raises(email_service.EmailProviderOutcomeUnknownError) as caught:
+                email_service._send_resend("qa@example.test", "subject", "<p>body</p>")
+            assert caught.value.provider == "resend"
+            assert caught.value.status_code == http_status
+        assert "sensitive provider response body" not in str(caught.value)
+
+    def test_smtp_explicit_recipient_refusal_is_classified_as_rejection(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from app.services import email as email_service
+
+        class FakeSMTP:
+            def __init__(self, *args, **kwargs) -> None:
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def sendmail(self, sender, recipient, message):
+                raise smtplib.SMTPRecipientsRefused(
+                    {recipient: (550, b"synthetic recipient rejection")}
+                )
+
+        monkeypatch.setattr(settings, "SMTP_USE_TLS", False)
+        monkeypatch.setattr(settings, "SMTP_USER", "")
+        monkeypatch.setattr(email_service.smtplib, "SMTP", FakeSMTP)
+
+        with pytest.raises(email_service.EmailProviderRejectedError) as caught:
+            email_service._send_smtp("qa@example.test", "subject", "<p>body</p>")
+
+        assert caught.value.provider == "smtp"
+        assert caught.value.status_code == 550
 
     async def test_solo_el_owner(self, client, auth_headers) -> None:
         r = await client.post(f"{ADMIN}/email/test", headers={**auth_headers, "Idempotency-Key": str(uuid.uuid4())})
