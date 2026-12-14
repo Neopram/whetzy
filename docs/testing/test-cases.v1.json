@@ -997,13 +997,13 @@
     {
       "case_id": "QA-18-002",
       "family_id": "QA-18",
-      "title": "Android release candidate completes native lifecycle and permission smoke",
+      "title": "Android native entry-point and Activity lifecycle instrumentation is authored",
       "kind": "mobile",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java; frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java; frontend/android/app/build.gradle; frontend/android/variables.gradle; frontend/android/app/src/main/AndroidManifest.xml",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "frontend/android/app/src/androidTest/java/app/whetzy/NativeEntryPointTest.java; frontend/android/app/src/androidTest/java/app/whetzy/NativeLifecycleTest.java; frontend/android/app/src/main/AndroidManifest.xml; frontend/android/app/build.gradle; docs/testing/QA-18_ANDROID.md",
       "fixture_id": "FX-MOBILE",
-      "acceptance": "Android instrumentation verifies MainActivity launch, custom/HTTPS intent-filter resolution and Activity host lifecycle CREATED→RESUMED plus recreation. This does not yet verify the JavaScript backButton listener in a real WebView, post-process-death restoration of app state, physical keyboard/safe-area behavior or native push permissions. Native FCM is not wired: usePushNotifications is Web Push only, no google-services.json is present and POST_NOTIFICATIONS is not declared; do not author permission tests until native push is an implemented product capability.",
+      "acceptance": "Android instrumentation verifies MainActivity launch, custom/HTTPS intent-filter resolution and Activity host lifecycle CREATED→RESUMED plus recreation. This does not yet verify the JavaScript backButton listener in a real WebView, post-process-death restoration of app state, physical keyboard/safe-area behavior or native push permissions. Native FCM is not wired: usePushNotifications is Web Push only, no google-services.json is present and POST_NOTIFICATIONS is not declared; do not author permission tests until native push is an implemented product capability. These exact instrumentation contracts are present but remain NOT_RUN; this state does not assert release/device execution. Android WebView back behavior, process-death JS restoration, physical keyboard/safe-area behavior and native FCM permissions remain outside this case; iOS remains QA-18-003.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
