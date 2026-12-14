@@ -44,18 +44,22 @@
       "name": "Repo/docs/ledger/API/ADR integrity",
       "wave": "W0",
       "risk": "HIGH",
-      "state": "CATALOGUE_RESOLVER_FIX_AUTHORED_NOT_RUN",
+      "state": "PARTIAL_FOUR_DOMAIN_LINEAGE_MAP_AUTHORED_NOT_RUN_FULL_INVENTORY_OPEN",
       "existing_paths": [
         "scripts/check_docs.py",
         "scripts/ledger.py",
-        "scripts/check_question_bank.py"
+        "scripts/check_question_bank.py",
+        "docs/testing/QA-01_LINEAGE.md"
       ],
       "planned_cases": [
         "Markdown inventory and links",
         "Ledger parse and phase consistency",
         "API.md ↔ OpenAPI route parity",
         "ADR → code → consumer → test → evidence traceability",
-        "Annotated same-cell catalogue labels remain intact when only tracked metrics are updated."
+        "Annotated same-cell catalogue labels remain intact when only tracked metrics are updated.",
+        "Four high-impact domains have a partial ADR/authority → implementation symbol → API/UI consumer → test case map pinned to exact inspected SHA 928019f63196c67764ea50c3c746188d0b87562f.",
+        "Admin idempotency is explicitly identified as a QA contract without an ADR-specific decision found in the reviewed decision log; do not invent an ADR number.",
+        "Full acceptance remains open until material claims across README/API/architecture/RUNBOOK/roadmap/ledger/release docs are inventoried and each gap is labeled, with final-SHA evidence and Owner/independent review gates."
       ],
       "final_execution_gate": "FINAL"
     },
