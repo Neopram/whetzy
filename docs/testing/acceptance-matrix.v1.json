@@ -64,9 +64,14 @@
       "name": "Backend unit contracts",
       "wave": "W1-W9",
       "risk": "HIGH",
-      "state": "CI_FAILURES_AND_STATIC_MYPY_REPAIRS_AUTHORED_NOT_RUN",
+      "state": "DOMAIN_STATE_TRANSITION_ROLLBACK_AND_REPLAY_PROPERTIES_AUTHORED_NOT_RUN",
       "existing_paths": [
-        "backend/tests/unit/"
+        "backend/tests/unit/",
+        "backend/tests/unit/test_domain_state_properties.py",
+        "backend/tests/integration/test_quiz_transition_properties.py",
+        "backend/tests/integration/test_quiz.py",
+        "backend/tests/integration/test_quiz_eventos.py",
+        "backend/tests/fixtures/domain_state_properties.json"
       ],
       "planned_cases": [
         "Boundary and invalid-type parametrization",
@@ -77,7 +82,13 @@
         "Lesson order rejects boolean and non-integer types with TypeError while malformed numeric strings produce ValueError.",
         "No implicit coercion of booleans, floats or malformed strings into integer database fields.",
         "Optional FSRS dates produce explicit false/None rather than unguarded .isoformat calls.",
-        "Webhook event payloads, persisted snapshots and completion timestamps are runtime-type guarded."
+        "Webhook event payloads, persisted snapshots and completion timestamps are runtime-type guarded.",
+        "Generated finite synthetic state matrix spans practice/duel/test_out/placement, correct/wrong/declared-unknown outcomes, low/high mastery, early/late learner Elo and new/review FSRS cards.",
+        "Each valid transition must advance its counters exactly once, preserve bounded mastery and item-rating semantics, and produce a deterministic replay that does not mutate the snapshot or live domain objects.",
+        "Tampered BKT counters, Elo output, FSRS output and outcome fields must produce a mismatch; invalid source/version/time metadata must fail closed.",
+        "Repeated quiz answer with the same event_id returns the immutable response with events suppressed and creates no second Response, XP, session count or mastery transition.",
+        "A second user reusing another learner's event_id receives 409 without answer/explanation leakage or any session, response or XP mutation.",
+        "A synthetic failure after response flush and session/user/engine mutations but before commit must roll back the entire request transaction when read through a fresh session."
       ],
       "final_execution_gate": "FINAL"
     },
