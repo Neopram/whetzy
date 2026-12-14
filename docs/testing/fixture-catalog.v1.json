@@ -529,7 +529,7 @@
       "applicable_families": [
         "QA-23"
       ],
-      "strategy": "backend/tests/fixtures/admin_mutation_replay.json plus isolated-PostgreSQL helper/service and concurrent HTTP race contracts. Uses session-bound synthetic Owner identity, unique synthetic GDPR/provider-event/referral/course/payout/report entities, a counting/blocking fake email provider, synthetic promo batch and separate database sessions per request. Includes missing-target known-failure replay, durable pending/unknown email outcome with no second send, same-key HTTP replay, changed-fingerprint conflict, status reconciliation, promo-code redaction and per-beneficiary row-lock scenarios. ML rollback is explicitly non-certified and fail-closed until durable desired-version persistence and worker convergence/recovery exist.",
+      "strategy": "backend/tests/fixtures/admin_mutation_replay.json plus isolated-PostgreSQL helper/service and concurrent HTTP race contracts. Uses session-bound synthetic Owner identity, unique synthetic GDPR/provider-event/referral/course/payout/report entities, a counting/blocking fake email provider, synthetic promo batch and separate database sessions per request. Includes missing-target known-failure replay, explicit synthetic Resend/SMTP rejection persisted as failed, plus durable pending/unknown email outcome with no second send, same-key HTTP replay, changed-fingerprint conflict, status reconciliation, promo-code redaction and per-beneficiary row-lock scenarios. ML rollback is explicitly non-certified and fail-closed until durable desired-version persistence and worker convergence/recovery exist.",
       "contains_real_pii": false,
       "contains_live_secrets": false,
       "uses_live_provider": false,
@@ -538,7 +538,7 @@
         "CI_disposable",
         "isolated_staging_when_approved"
       ],
-      "note": "Synthetic-only candidate; backend/tests/fixtures/admin_mutation_replay.json; backend/tests/integration/test_admin_mutation_replay_matrix.py; backend/tests/unit/test_admin_mutation_replay_pg.py; backend/tests/integration/test_admin_mutation_http_concurrency_pg.py; backend/tests/integration/test_ml_rollback.py. Covers seven concurrent database-backed HTTP mutation routes plus the email pending/duplicate gate, each using independent PostgreSQL sessions; all are NOT_RUN. No real PII, live secret or live provider."
+      "note": "Synthetic-only candidate; backend/tests/fixtures/admin_mutation_replay.json; backend/tests/integration/test_admin_mutation_replay_matrix.py; backend/tests/unit/test_admin_mutation_replay_pg.py; backend/tests/integration/test_admin_mutation_http_concurrency_pg.py; backend/tests/integration/test_ml_rollback.py. Covers seven concurrent database-backed HTTP mutation routes plus the email explicit-rejection and pending/duplicate gates, each using independent PostgreSQL sessions; all are NOT_RUN. No real PII, live secret or live provider."
     }
   ]
 }
