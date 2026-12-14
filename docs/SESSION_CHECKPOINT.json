@@ -4,10 +4,10 @@
   "pr_number": 516,
   "branch": "integration/whetzy-unified-2026-12-06",
   "status": "in_progress",
-  "active_task": "QA-01-004 — partial ADR/code/consumer/test lineage map authored; full inventory remains TO_AUTHOR",
-  "substep": "2026-12-14: PR #516 branch HEAD before this documentation batch was 928019f63196c67764ea50c3c746188d0b87562f. Static inspection of the new QA-02 property suites and current decision/code/test paths completed. Added a four-domain traceability map (Owner/admin, adaptive evidence, analytics privacy, PR governance) with exact inspected SHA. QA-01-004 remains TO_AUTHOR because the whole-repository material-claims census is not complete.",
-  "next_action": "Continue the eight remaining TO_AUTHOR cases only where implemented source, consumer and acceptance are all grounded. QA-01-004 still needs a complete material-claims census; QA-21-004 needs a declared notification channel and integration; QA-21-003, QA-18-002/003, QA-19-003, QA-20-004 and QA-22-002 retain their staging/device/budget/lock/SBOM/financial-ledger blockers. Keep validation_mode=deferred: do not run tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners, benchmarks or workflows until final validation is explicitly authorized. Keep /ml/rollback at 503 fail-closed until durable desired-version persistence and worker convergence/recovery are designed.",
-  "anchor_sha": "e1440b14fc2cf18b8987ade2a280e449cf4e937f",
+  "active_task": "QA-18-002 — Android manifest entry-point and Activity lifecycle suites reconciled as EXISTING_NOT_RUN",
+  "substep": "2026-12-14: branch HEAD before this batch was c456c6c4627b924fd7612419b18eef8109edb8b7. Reconciled QA-18-002 against existing NativeEntryPointTest and NativeLifecycleTest, whose scope matches the catalogue acceptance: host launch, custom/HTTPS intent resolution, CREATED→RESUMED and recreation. Reclassified only authored test contracts to EXISTING_NOT_RUN; no emulator/device/build run. Broader WebView back, process-death, hardware/keyboard/safe-area, native push and iOS remain open.",
+  "next_action": "Continue the seven remaining TO_AUTHOR cases only where implemented source, consumer and acceptance are all grounded. QA-01-004 still needs a complete material-claims census; QA-18-003 iOS has no XCTest/XCUITest target; QA-21-004 needs a declared notification channel and integration; QA-21-003, QA-19-003, QA-20-004 and QA-22-002 retain staging/budget/lock/SBOM/financial-ledger blockers. QA-18-002 remains authored NOT_RUN and its broader device acceptance stays open. Keep validation_mode=deferred: do not run tests, builds, typecheck, lint, validators, migrations, audits, providers, scanners, benchmarks or workflows until final validation is explicitly authorized. Keep /ml/rollback at 503 fail-closed.",
+  "anchor_sha": "c456c6c4627b924fd7612419b18eef8109edb8b7",
   "created_at": "2026-12-01",
   "updated_at": "2026-12-14",
   "completed_steps": [
@@ -176,7 +176,7 @@
     "AUTHORING ONLY 2026-12-14: QA-01-004 now has a partial exact-SHA lineage map for four high-impact domains. It remains TO_AUTHOR because the full claims inventory is not complete. Updated docs navigation/inventory and QA catalogue; all execution statuses remain NOT_RUN."
   ],
   "pending_actions": [
-    "Continue authoring executable suites and deterministic fixtures for the 8 remaining TO_AUTHOR cases and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, ADR/ledger and fixture provenance, and leave owner-/integration-blocked cases open.",
+    "Continue authoring executable suites and deterministic fixtures for the 7 remaining TO_AUTHOR cases and 8 fixture contracts still marked TO_AUTHOR; inspect exact source, ADR/ledger and fixture provenance, and leave owner-/integration-blocked cases open.",
     "Review the historical 12 backend failures, 35 Ruff diagnostics and 137 strict-mypy errors from exact-SHA run 47601403587 after the later authored remediations; no current-head result exists until final validation.",
     "Revisit the historical frontend npm audit findings (7 vulnerabilities: 1 critical, 3 high, 3 moderate) after the static pins/lockfile work; npm install and audit remain NOT RUN.",
     "Review historical Playwright failures/flakes on the integrated baseline and author targeted UI regressions without weakening selectors, thresholds or timeouts.",
@@ -185,7 +185,8 @@
     "Keep Track30 NO_GO until independent editorial/originality/licence review of 32 lessons and 420 questions is recorded.",
     "Do not execute the final suite matrix, builds, audits, migration rehearsal or GitHub Actions until code, contracts, fixtures, docs and repo reconciliation are complete and validation_mode is explicitly switched to final.",
     "QA-21-004 remains TO_AUTHOR until a concrete notification channel, integration adapter, delivery/error semantics and bounded alert contract are declared; do not author an invented channel assertion.",
-    "QA-18-002: NativeEntryPointTest.java and NativeLifecycleTest.java are already authored for manifest resolution, MainActivity launch and host recreation; keep the case TO_AUTHOR until its remaining Android release/device acceptance is reconciled. Do not duplicate the tests or claim a device run."
+    "QA-18-002 is now EXISTING_NOT_RUN for authored MainActivity launch, manifest deep-link resolution and Activity recreation instrumentation. Keep physical WebView back/device-state/keyboard/safe-area acceptance separate; do not claim a device run.",
+    "QA-18-003 remains TO_AUTHOR: current Xcode project has an App target but no XCTest/XCUITest target; do not fabricate iOS test execution or simulator coverage."
   ],
   "changed_paths": [
     "scripts/session_checkpoint.py",
@@ -339,7 +340,8 @@
     "backend/tests/unit/test_domain_state_properties.py",
     "backend/tests/integration/test_quiz_transition_properties.py",
     "docs/testing/QA-02_DOMAIN_STATE.md",
-    "docs/testing/QA-01_LINEAGE.md"
+    "docs/testing/QA-01_LINEAGE.md",
+    "docs/testing/QA-18_ANDROID.md"
   ],
   "uncommitted_paths": [],
   "verification": [
@@ -467,7 +469,7 @@
     "associated_head_sha": "6b1681de6ad811a5a263c32bf4f52c25fd6933f1",
     "observed_status": "failure"
   },
-  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (88 EXISTING_NOT_RUN, 8 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 28 contracts (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay and QA-23-005 privileged mutation replay/concurrency are EXISTING_NOT_RUN; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
+  "owner_note": "Owner instruction 2026-12-09: author all test families, fixtures and contracts before executing any tests. Deferred mode is authoring-only, not verification or release approval. PR #516 is the approved OPEN/DRAFT integration branch; PR #489 remains preserved. No merge/deploy. Current QA catalogue: 107 cases (89 EXISTING_NOT_RUN, 7 TO_AUTHOR, 8 OWNER_DECISION_REQUIRED, 3 INDEPENDENT_REVIEW_REQUIRED). Fixture catalogue: 28 contracts (16 EXISTING_SYNTHETIC_CANDIDATE, 8 TO_AUTHOR, 3 OWNER_DECISION_REQUIRED, 1 INDEPENDENT_REVIEW_REQUIRED). QA-23-003 account-action replay and QA-23-005 privileged mutation replay/concurrency are EXISTING_NOT_RUN; QA-23-004 privacy/export visibility and IP retention remains OWNER_DECISION_REQUIRED. All execution_status values remain NOT_RUN; validation_mode=deferred.",
   "validation_mode": "deferred",
-  "last_work_commit_sha": "e1440b14fc2cf18b8987ade2a280e449cf4e937f"
+  "last_work_commit_sha": "c456c6c4627b924fd7612419b18eef8109edb8b7"
 }
