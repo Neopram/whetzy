@@ -399,7 +399,7 @@ GET  /admin/academic/questions           → las 50 preguntas (≥ 30 respuestas
 ### Correo (H.30)
 ```
 GET  /admin/email/status                 → {provider, configured, from, …} 🔒 owner — si el correo sale y por dónde; nunca devuelve la clave
-POST /admin/email/test                   → {sent, provider, to} 🔒 owner — sends a real test email (query `to`, default Owner); requires Idempotency-Key UUIDv4; commits `pending` before provider call; ambiguous transport outcome returns generic 503, stays pending and is never auto-retried
+POST /admin/email/test                   → {sent, provider, to} 🔒 owner — sends a real test email (query `to`, default Owner); requires Idempotency-Key UUIDv4; commits `pending` before provider call; explicit Resend/SMTP rejection is durably `failed` (same-key retry: 409); ambiguous HTTP/transport outcome stays `pending` (same-key retry: 409) and is never auto-retried
 ```
 
 ### Economy & credits
