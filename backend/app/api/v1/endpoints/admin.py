@@ -1328,9 +1328,30 @@ async def post_email_test(
     await db.commit()
     try:
         provider = await asyncio.to_thread(email_svc._send_now, destino, asunto, cuerpo)
+    except email_svc.EmailProviderRejectedError as exc:
+        # Persist only a bounded provider classification; never store the raw
+        # provider body, recipient details or exception text.
+        rejection_reason = f"provider_rejected:{exc.provider}"
+        if exc.status_code is not None:
+            rejection_reason += f":{exc.status_code}"
+        await fail_admin_action(
+            db, claim, status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            reason=rejection_reason,
+        )
+        logger.warning(
+            "email_test_provider_rejected provider=%s status_code=%s to=%s",
+            exc.provider, exc.status_code, email_svc.mask_email(destino),
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "El proveedor rechazó explícitamente el envío. "
+                "El fallo queda registrado y no se repetirá automáticamente."
+            ),
+        ) from exc
     except Exception as exc:
-        # A transport exception cannot prove that the provider did not accept
-        # the message. Leave the durable action pending; never auto-send again.
+        # A transport exception or ambiguous provider response cannot prove
+        # non-acceptance. Keep the durable action pending; never auto-send again.
         logger.error(
             "email_test_outcome_unknown to=%s error_type=%s",
             email_svc.mask_email(destino),
