@@ -38,6 +38,49 @@ from pathlib import Path
 
 logger = logging.getLogger("whetzy.email")
 
+
+class EmailProviderRejectedError(RuntimeError):
+    """An explicit provider response proves this email attempt was rejected."""
+
+    def __init__(self, provider: str, status_code: int | None = None) -> None:
+        self.provider = provider
+        self.status_code = status_code
+        suffix = f" with status {status_code}" if status_code is not None else ""
+        super().__init__(f"{provider} explicitly rejected the email{suffix}")
+
+
+class EmailProviderOutcomeUnknownError(RuntimeError):
+    """A provider response does not prove whether the email was accepted."""
+
+    def __init__(self, provider: str, status_code: int) -> None:
+        self.provider = provider
+        self.status_code = status_code
+        super().__init__(f"{provider} returned an ambiguous HTTP response ({status_code})")
+
+
+_RESEND_DEFINITE_REJECTION_STATUSES = frozenset({400, 401, 403, 404, 413, 415, 422, 429})
+_SMTP_DEFINITE_REJECTION_ERRORS = (
+    smtplib.SMTPAuthenticationError,
+    smtplib.SMTPConnectError,
+    smtplib.SMTPHeloError,
+    smtplib.SMTPNotSupportedError,
+    smtplib.SMTPRecipientsRefused,
+    smtplib.SMTPSenderRefused,
+    smtplib.SMTPDataError,
+)
+
+
+def _smtp_rejection_status_code(exc: Exception) -> int | None:
+    if isinstance(exc, smtplib.SMTPRecipientsRefused):
+        codes = {
+            int(response[0])
+            for response in exc.recipients.values()
+            if isinstance(response, tuple) and response
+        }
+        return next(iter(codes)) if len(codes) == 1 else None
+    code = getattr(exc, "smtp_code", None)
+    return int(code) if isinstance(code, int) else None
+
 # Los envios en segundo plano se guardan aqui mientras corren: una tarea de
 # asyncio sin referencia viva puede recogerla el GC a media ejecucion.
 _en_vuelo: set[asyncio.Task[None]] = set()
@@ -505,20 +548,28 @@ def _send_smtp(to: str, subject: str, html: str, unsubscribe_url: str | None = N
     msg.attach(MIMEText(html, "html", "utf-8"))
 
     context = ssl.create_default_context()
-    with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as smtp:
-        if settings.SMTP_USE_TLS:
-            smtp.starttls(context=context)
-        if settings.SMTP_USER:
-            smtp.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
-        smtp.sendmail(settings.EMAIL_FROM_ADDRESS, to, msg.as_string())
+    try:
+        with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as smtp:
+            if settings.SMTP_USE_TLS:
+                smtp.starttls(context=context)
+            if settings.SMTP_USER:
+                smtp.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+            smtp.sendmail(settings.EMAIL_FROM_ADDRESS, to, msg.as_string())
+    except _SMTP_DEFINITE_REJECTION_ERRORS as exc:
+        # A protocol-level negative response proves that SMTP did not accept
+        # this message. Disconnects/timeouts are deliberately not caught here.
+        raise EmailProviderRejectedError(
+            "smtp", status_code=_smtp_rejection_status_code(exc)
+        ) from exc
 
 
 def _send_resend(to: str, subject: str, html: str, unsubscribe_url: str | None = None) -> None:
-    """Envia por la API de Resend.
+    """Send via Resend and preserve the distinction between rejection and ambiguity.
 
-    Con `urllib` el `if resp.status >= 400` era codigo muerto —`urlopen` ya lanza
-    en 4xx— y el motivo real (clave invalida, remitente sin verificar) se perdia.
-    `httpx` deja leer el cuerpo, que es donde Resend explica que pasa.
+    Only explicitly enumerated client/rate-limit responses prove this request
+    was rejected. 408/409/425, other unclassified statuses, 5xx and transport
+    exceptions remain outcome-unknown; response bodies are never copied into
+    exceptions or audit records.
     """
     import httpx
 
@@ -538,8 +589,10 @@ def _send_resend(to: str, subject: str, html: str, unsubscribe_url: str | None =
         headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}"},
         timeout=10.0,
     )
+    if resp.status_code in _RESEND_DEFINITE_REJECTION_STATUSES:
+        raise EmailProviderRejectedError("resend", status_code=resp.status_code)
     if resp.status_code >= 400:
-        raise RuntimeError(f"Resend {resp.status_code}: {resp.text[:400]}")
+        raise EmailProviderOutcomeUnknownError("resend", status_code=resp.status_code)
 
 
 def mask_email(address: str) -> str:
