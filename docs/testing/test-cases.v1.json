@@ -5,7 +5,7 @@
   "source_matrix": "docs/testing/acceptance-matrix.v1.json",
   "fixture_catalog": "docs/testing/fixture-catalog.v1.json",
   "execution_policy": "DEFERRED_UNTIL_FINAL_ACCEPTANCE",
-  "authored_at": "2026-12-13",
+  "authored_at": "2026-12-14",
   "total_cases": 107,
   "status_semantics": {
     "EXISTING_NOT_RUN": "A corresponding test or gate exists; its final-SHA execution is pending.",
@@ -118,10 +118,10 @@
       "title": "State transitions preserve rollback and idempotent replay invariants",
       "kind": "property",
       "priority": "HIGH",
-      "state": "TO_AUTHOR",
-      "target_path": "backend/tests/unit/test_domain_state_properties.py",
+      "state": "EXISTING_NOT_RUN",
+      "target_path": "backend/tests/unit/test_domain_state_properties.py; backend/tests/integration/test_quiz_transition_properties.py; backend/tests/integration/test_quiz.py; backend/tests/integration/test_quiz_eventos.py",
       "fixture_id": "FX-USER-TENANT",
-      "acceptance": "Generated valid/invalid transitions never skip authorization or duplicate side effects.",
+      "acceptance": "A deterministic synthetic BKT/Elo/FSRS matrix across practice, duel, test_out and placement produces bounded, replay-verified transitions; repeated replay is pure; tampered/invalid snapshots never verify. HTTP/database properties prove same-event replay creates one Response and one set of XP/session/mastery effects, a foreign user's event_id is rejected without answer leakage or mutation, and a failure after ORM mutations is rolled back by the request DB dependency. Existing quiz/event tests remain the authorization source; all tests remain NOT_RUN.",
       "final_execution_gate": "FINAL",
       "execution_status": "NOT_RUN",
       "owner_decision_ref": null
