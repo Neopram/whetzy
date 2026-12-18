@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "policy": "SYNTHETIC_ONLY_NO_LIVE_SERVICES",
+  "description": "Synthetic cases for business dashboard cohorts and anonymized client events. No financial amounts or personal identifiers.",
+  "accounts": [
+    {
+      "key": "external",
+      "role": "user",
+      "is_internal": false,
+      "eligible": true
+    },
+    {
+      "key": "internal",
+      "role": "user",
+      "is_internal": true,
+      "eligible": false
+    },
+    {
+      "key": "owner",
+      "role": "owner",
+      "is_internal": false,
+      "eligible": false
+    }
+  ],
+  "cohorts": {
+    "period_days": 90,
+    "registration_days_ago": 40,
+    "return_days": [
+      1,
+      7,
+      30
+    ],
+    "expected_eligible_registrations": 1,
+    "expected_first_quiz_events": 1,
+    "expected_d1_cohort": 1,
+    "expected_d7_cohort": 1,
+    "expected_d30_cohort": 1
+  },
+  "conversion": {
+    "conversion_event": "subscription_started",
+    "conversion_days_after_registration": 20,
+    "measurement_window_days": 35,
+    "expected_eligible_users": 1,
+    "expected_converted_users": 1
+  },
+  "engagement": {
+    "complete_utc_day_offsets_from_today": [
+      3,
+      2,
+      1
+    ],
+    "session_minutes": 31,
+    "expected_distinct_active_users": 1,
+    "expected_sessions": 3,
+    "expected_current_user_daus": 1,
+    "expected_returned_next_day": 1
+  },
+  "mastery": {
+    "expected_external_p_known": 0.8,
+    "internal_p_known": 0.1,
+    "owner_p_known": 0.2,
+    "expected_contributing_users": 1
+  },
+  "anonymous_client_events": {
+    "event": {
+      "type": "checkout_viewed",
+      "plan": "plus"
+    },
+    "expected_external_accepted": 1,
+    "expected_internal_accepted": 0,
+    "expected_owner_accepted": 0,
+    "persisted_user_id": null
+  },
+  "revenue_reconciliation": {
+    "status": "NO_AUTHORITATIVE_PROVIDER_LEDGER_IN_CURRENT_MODEL",
+    "required_evidence_fields": [
+      "provider",
+      "provider_transaction_id",
+      "event_id",
+      "currency",
+      "gross_amount_minor",
+      "tax_amount_minor",
+      "provider_fee_minor",
+      "refund_amount_minor",
+      "net_receipt_minor",
+      "occurred_at",
+      "settled_at",
+      "source_statement_reference"
+    ],
+    "formula_status": "OWNER_AND_ACCOUNTING_POLICY_REQUIRED",
+    "do_not_infer_from": "User.is_premium, subscription_started, price_id, or legacy percentage defaults"
+  },
+  "privacy": {
+    "minimum_survey_sample_n": 30,
+    "conversion_d35_small_sample_n": 50,
+    "suppression_status": "OWNER_DECISION_REQUIRED",
+    "historical_anonymous_events_cannot_be_reassigned_to_users": true
+  }
+}

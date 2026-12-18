@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,6 +17,8 @@ from app.core.entitlements import require_tier, user_meets_tier
 from app.core.security import get_current_user
 from app.models.content import Question
 from app.models.exam import MockExamAttempt
+from app.models.learning_assistance import LearningAssistanceEvent
+from app.models.session import StudySession
 from app.models.user import User
 from app.services import tutor_quota
 from app.services.ai import tutor as tutor_service
@@ -49,12 +51,18 @@ class ExplainRequest(BaseModel):
     conversation_history: list[dict[str, Any]] | None = None
 
 
+class TutorSource(BaseModel):
+    source: str
+    kind: Literal["question", "glossary"]
+
+
 class ExplainResponse(BaseModel):
     explanation: str
     provider: str
     grounded: bool
     times_missed: int = 0
     mode: TutorMode = "why"
+    sources: list[TutorSource] = Field(default_factory=list)
 
 
 @router.post("/explain", response_model=ExplainResponse)
@@ -90,6 +98,23 @@ async def explain(
         ).scalars().all()
         if any(payload.question_id in ids for ids in active_attempts):
             raise HTTPException(status.HTTP_403_FORBIDDEN, detail=EXAM_IN_PROGRESS)
+
+    # Bind this tutor request to the active server-owned delivery, if any.
+    # The event timestamp is written only after a real explanation is returned,
+    # so a concurrent answer submitted while the LLM is running is not marked assisted.
+    active_session_id = None
+    if question is not None:
+        active_session_id = await db.scalar(
+            select(StudySession.id)
+            .where(
+                StudySession.user_id == current_user.id,
+                StudySession.current_question_id == payload.question_id,
+                StudySession.ended_at.is_(None),
+                StudySession.assistance_audit_version == 1,
+            )
+            .order_by(StudySession.started_at.desc())
+            .limit(1)
+        )
 
     # Pro tiene cupo diario de explicaciones; Pro Max, ilimitado (38.6,
     # ADR-49). El cupo por tokens (41.17) nunca bloquea a quien ADR-49 ya
@@ -166,10 +191,21 @@ async def explain(
     # configurado cuando agota su cupo diario o falla la cadena entera
     # (41.5) — eso no es una explicación real, aunque responda 200.
     actual_tokens = result.pop("tokens_used", 0)
-    if not result.pop("degraded_fallback", False):
+    degraded_fallback = bool(result.pop("degraded_fallback", False))
+    if not degraded_fallback:
         await tutor_quota.settle(
             db, current_user.id, day, token_estimate=token_estimate, actual_tokens=actual_tokens
         )
+        if question is not None:
+            db.add(
+                LearningAssistanceEvent(
+                    user_id=current_user.id,
+                    session_id=active_session_id,
+                    question_id=question.id,
+                    kind="tutor",
+                    created_at=datetime.now(UTC),
+                )
+            )
     else:
         await tutor_quota.release(db, current_user.id, day, token_estimate=token_estimate)
     await db.commit()

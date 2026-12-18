@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './NewsletterForm.module.css';
-import { API_BASE_URL } from '../../services/api';
+import { API_BASE_URL, fetchJsonWithTimeout, isRequestTimeout } from '../../services/api';
 import { Button } from '../common/Button';
 
 /* Alta al newsletter (26.10). Habla con el endpoint real, `POST /newsletter/subscribe`
@@ -9,7 +9,7 @@ import { Button } from '../common/Button';
    igual exista ya la dirección o no, así que aquí «enviado» significa «solicitud
    aceptada», nunca «ya estás suscrito». */
 
-type Status = 'idle' | 'sending' | 'sent' | 'invalid' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'invalid' | 'error' | 'uncertain';
 
 export function NewsletterForm() {
   const { t, i18n } = useTranslation();
@@ -25,22 +25,28 @@ export function NewsletterForm() {
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      const res = await fetch(`${API_BASE_URL}/newsletter/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email.trim(),
-          language: i18n.language?.startsWith('en') ? 'en' : 'es',
-        }),
-      });
-      if (res.ok) setStatus('sent');
-      else setStatus(res.status === 422 ? 'invalid' : 'error');
-    } catch {
-      setStatus('error');
+      const { response } = await fetchJsonWithTimeout(
+        `${API_BASE_URL}/newsletter/subscribe`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email.trim(),
+            language: i18n.language?.startsWith('en') ? 'en' : 'es',
+          }),
+        },
+        12_000,
+      );
+      if (response.ok) setStatus('sent');
+      else setStatus(response.status === 422 ? 'invalid' : 'error');
+    } catch (error) {
+      // The confirmation request may have been accepted even when its response
+      // was lost. Ask the visitor to check their inbox before submitting again.
+      setStatus(isRequestTimeout(error) ? 'uncertain' : 'error');
     }
   }
 
-  const failed = status === 'invalid' || status === 'error';
+  const failed = status === 'invalid' || status === 'error' || status === 'uncertain';
 
   return (
     <form className={styles.form} onSubmit={onSubmit} aria-labelledby={titleId} noValidate>
@@ -71,7 +77,13 @@ export function NewsletterForm() {
           </div>
           {failed && (
             <p id={msgId} role="alert" className={styles.error}>
-              {t(status === 'invalid' ? 'landing.newsletter.invalid' : 'landing.newsletter.error')}
+              {t(
+                status === 'invalid'
+                  ? 'landing.newsletter.invalid'
+                  : status === 'uncertain'
+                    ? 'landing.newsletter.uncertain'
+                    : 'landing.newsletter.error',
+              )}
             </p>
           )}
         </>

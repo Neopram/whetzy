@@ -91,3 +91,8 @@ EN nativos. No lo toco aquí porque los 5 puntos pedidos para este PR eran
 otros y esto es un cambio de forma del texto, no de la aritmética — queda
 anotado para quien conecte el endpoint público (el `NECESITO` de arriba),
 ya que ahí hace falta decidir también en qué idioma sirve el informe.
+
+
+## Relación con D05 — 2026-11-29
+
+El informe de dominio es aritmética de evidencia, no una credencial externa ni una promesa de competencia. D05 del catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` exige issuer, rúbrica, versionado, revocación, incertidumbre y minimización antes de exponer un pasaporte verificable. La URL pública y su idioma siguen siendo decisiones pendientes documentadas aquí.

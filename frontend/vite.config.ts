@@ -22,6 +22,45 @@ import { injectBuildVersion } from './scripts/swVersion.js'
  * to `_redirects`, so this plugin exists purely to make local `vite preview`
  * measurements trustworthy, not to change any production behavior.
  */
+
+/**
+ * Apply the same worker-specific CSP during local dev/preview that Cloudflare
+ * Pages applies from public/_headers. Worker responses carry an additional
+ * policy that narrows the document policy (which allows API connections for
+ * the app itself). This makes the E2E sandbox test meaningful before release.
+ */
+function exerciseWorkerCspPlugin(): Plugin {
+  const policies: Record<string, string> = {
+    '/js-sandbox-frame.html':
+      "default-src 'none'; script-src 'sha256-yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+    '/sql-worker.js':
+      "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/pyodide-worker.js':
+      "default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+  };
+  return {
+    name: 'exercise-worker-csp',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        next();
+      });
+    },
+  };
+}
+
 function cloudflarePrettyUrlsPreviewPlugin(): Plugin {
   return {
     name: 'cloudflare-pretty-urls-preview',
@@ -357,13 +396,44 @@ function buildCommitSha(): string {
   return `${head.stdout.trim()}${dirty.stdout.trim() ? '-dirty' : ''}`;
 }
 
+function buildContentSnapshotMeta(): { tree: string; updatedAt: string } {
+  const treeResult = spawnSync('git', ['rev-parse', 'HEAD:content'], { encoding: 'utf-8' });
+  const shallowResult = spawnSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf-8' });
+  const shallow = shallowResult.status === 0 && shallowResult.stdout.trim() === 'true';
+  // Pathspec magic makes this work when Vite is launched from frontend/.
+  const dateResult = shallow
+    ? null
+    : spawnSync('git', ['log', '-1', '--format=%cI', '--', ':(top)content'], { encoding: 'utf-8' });
+  const statusResult = spawnSync('git', ['status', '--porcelain', '--', ':(top)content'], { encoding: 'utf-8' });
+  if (treeResult.status !== 0 || !treeResult.stdout.trim()) {
+    return { tree: 'unknown', updatedAt: 'unknown' };
+  }
+
+  // A dirty or uninspectable checkout must not be presented as an exact committed tree.
+  const dirty = statusResult.status !== 0 || Boolean(statusResult.stdout.trim());
+  const updatedAt = shallow
+    ? 'unknown-shallow-history'
+    : dateResult?.status === 0
+      ? dateResult.stdout.trim() || 'unknown'
+      : 'unknown';
+  return {
+    tree: `${treeResult.stdout.trim()}${dirty ? '-dirty' : ''}`,
+    updatedAt,
+  };
+}
+
 function buildCommitMetaPlugin(): Plugin {
   const sha = buildCommitSha();
+  const content = buildContentSnapshotMeta();
   return {
     name: 'build-commit-meta',
     apply: 'build',
     transformIndexHtml() {
-      return [{ tag: 'meta', attrs: { name: 'whetzy-build', content: sha }, injectTo: 'head' }];
+      return [
+        { tag: 'meta', attrs: { name: 'whetzy-build', content: sha }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'whetzy-content-tree', content: content.tree }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'whetzy-content-updated-at', content: content.updatedAt }, injectTo: 'head' },
+      ];
     },
   };
 }
@@ -414,6 +484,7 @@ function typecheckPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     typecheckPlugin(),
+    exerciseWorkerCspPlugin(),
     buildCommitMetaPlugin(),
     swVersionPlugin(),
     react(),

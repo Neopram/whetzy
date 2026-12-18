@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "fixture_id": "FX-ADMIN-MUTATION-REPLAY",
+  "purpose": "Synthetic seed contract for QA-23-005 privileged mutation replay and concurrency coverage.",
+  "policy": {
+    "synthetic_only": true,
+    "contains_real_pii": false,
+    "contains_live_secrets": false,
+    "uses_live_provider": false,
+    "permitted_environments": [
+      "local_disposable",
+      "CI_disposable",
+      "isolated_staging_when_approved"
+    ],
+    "owner_authorization_required_for_staging": true,
+    "execution_status": "NOT_RUN"
+  },
+  "actors": {
+    "owner": {
+      "role": "owner",
+      "two_factor_enabled": true,
+      "authenticated_session": "fresh_synthetic_session_per_test",
+      "access_token": "generated_by_fixture",
+      "idempotency_key": "generated_uuid4_per_operation"
+    }
+  },
+  "entities": {
+    "gdpr_deletion": {
+      "target_user": "synthetic_user",
+      "pending_deletion_requests": 2,
+      "initial_account_state": "deletion_pending",
+      "expected_cancelled_rows": 2,
+      "expected_repeat_with_new_key": "409_conflict_no_pending_deletion"
+    },
+    "billing_provider_event": {
+      "provider": "synthetic_provider",
+      "event_id": "evt_qa23_synthetic_review",
+      "event_type": "synthetic_manual_review",
+      "status": "manual_review",
+      "external_provider_action": false,
+      "expected_repeat_with_new_key": "409_conflict_already_reviewed"
+    },
+    "referral_clawback": {
+      "referral_status": "credited",
+      "referrer_balance_credits": 300,
+      "credited_referrals_before": 3,
+      "referral_reason": "fraud",
+      "expected_single_ledger_operation": true,
+      "expected_single_milestone_reversal": true,
+      "concurrent_referrals_same_referrer": 2
+    },
+    "email_test": {
+      "recipient": "synthetic_owner_mailbox",
+      "provider": "counting_fake",
+      "provider_acceptance_modes": [
+        "accepted",
+        "definitive_rejection",
+        "acceptance_unknown"
+      ],
+      "expected_provider_calls_per_idempotency_key": 1,
+      "ambiguous_outcome_state": "pending",
+      "automatic_retry_allowed": false
+    },
+    "promo_batch": {
+      "code_type": "campaign",
+      "credits": 25,
+      "count": 3,
+      "max_uses": 1,
+      "language": "en",
+      "campaign_id": "qa23_synthetic_campaign",
+      "created_by": "synthetic_owner",
+      "expected_replay_same_code_set": true,
+      "expected_new_rows_on_replay": 0,
+      "audit_log_may_contain_codes": false,
+      "replay_authorization_scope": "same_actor_same_live_session_same_fingerprint"
+    },
+    "instructor_course": {
+      "initial_status": "draft",
+      "requested_status": "published",
+      "expected_same_key_replay": true,
+      "expected_new_key_after_transition": "409_conflict_no_second_audit",
+      "concurrent_independent_sessions": 2
+    },
+    "instructor_payout": {
+      "initial_status": "processing",
+      "requested_status": "completed",
+      "initial_payout_date": "fixed_synthetic_timestamp",
+      "expected_payout_date_unchanged_on_replay": true,
+      "external_money_transfer": false,
+      "concurrent_independent_sessions": 2
+    },
+    "moderation_report": {
+      "initial_status": "open",
+      "reason": "synthetic_policy_report",
+      "path": "/admin/moderation/reports/{report_id}/resolve",
+      "expected_single_resolution": true,
+      "concurrent_independent_sessions": 2
+    },
+    "ml_rollback": {
+      "available_versions": [
+        1,
+        2
+      ],
+      "initial_active_version": 2,
+      "requested_version": 1,
+      "simulated_worker_count": 2,
+      "required_durable_desired_version": true,
+      "certification_blocker": "current registry is process-local; multiworker convergence is not established"
+    }
+  },
+  "assertions": {
+    "same_key_same_fingerprint": "replay_original_response_without_repeating_business_or_external_effect",
+    "same_key_changed_fingerprint": "409_idempotency_key_reused",
+    "missing_key": "422_before_business_mutation",
+    "non_uuid4_key": "422_before_business_mutation",
+    "missing_live_session": "403_before_business_mutation",
+    "known_failure": "reserve_failed_result_and_reject_identical_retry",
+    "unknown_external_outcome": "retain_pending_and_never_automatically_retry",
+    "audit_redaction": "no_tokens_passwords_provider_payloads_third_party_addresses_or_promo_codes",
+    "concurrency": "independent_postgresql_sessions_produce_one_logical_mutation",
+    "read_only_exclusions": [
+      "/admin/content/studio/validate",
+      "/admin/content/studio/diff"
+    ]
+  },
+  "execution": {
+    "final_execution_gate": "FINAL",
+    "status": "NOT_RUN",
+    "note": "This file describes synthetic values and expected contracts only; it is not evidence that tests or application behavior have been executed."
+  }
+}

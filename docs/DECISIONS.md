@@ -151,15 +151,32 @@ worker. The worker is terminated after `timeoutMs` (default 5 000 ms).
    when `URL.createObjectURL` with `{type: 'application/javascript'}` achieves
    the same isolation from a string literal in the component.
 
-A Blob-URL Worker satisfies all three constraints: it runs off the main thread,
-the Blob URL has no script-src CSP restriction in Chrome/Firefox/Safari, it
-cannot access the DOM, and `worker.terminate()` provides hard timeout semantics
-without a `try/catch` around `setTimeout` on the main thread.
+A Blob-URL Worker runs off the main thread and cannot access the DOM. That
+isolation is useful for responsiveness, but it is **not equivalent to a network-
+restricted security boundary**: a Blob Worker inherits relevant CSP from its
+creator and can use Worker networking APIs unless a restrictive policy blocks
+them. The original implementation is retained here as the historical choice;
+the security limits are clarified by the 2026-11-30 amendment below.
 
 **`new Function` instead of raw `eval`:** `new Function('console', code)(c)`
 scopes `console` as a parameter, preventing the worker's native `console` from
 printing to DevTools (where it would be invisible to the question runner) and
-allowing the captured `logs` array to be `postMessage`-d back.
+allowing captured logs to be returned to the runner.
+
+**Amendment — 2026-11-30, PR #489:** replace the Blob Worker with a same-origin
+dedicated `/js-worker.js` asset. Its response CSP permits `unsafe-eval` only
+for running the exercise, sets `connect-src 'none'`, disables imported script
+sources and child workers, and sends results over a transferred `MessagePort`
+rather than trusting learner-controlled `self.postMessage`. The app's other
+workers receive their own narrower policies: SQL may fetch only same-origin
+self-hosted WASM assets; Pyodide may load its same-origin JS/WASM runtime but
+cannot connect to the API origin or spawn child workers. Vite dev/preview mirrors
+the production header rules, and browser E2E exercises these restrictions.
+
+CSP is defense in depth, not a VM or proof against every browser/runtime attack.
+Python/SQL/JS work remains client-side practice and is not server-authoritative
+unless a server verifier explicitly accepts it. Never place secrets or trusted
+application data in an exercise Worker.
 
 **Alternatives discarded:** `eval` on main thread (CSP + blocks UI); `<iframe
 sandbox>` (CSP relaxation needed, DOM reachable); server-side execution (latency,
@@ -2423,6 +2440,7 @@ Decisiones que el dueño dio en el chat de la sesión del Command Center (`wonde
 **Qué NO queda decidido (y por tanto no se hace):**
 - **Los precios.** El repo no tiene ninguna tabla de precios de LLM. Los aporta el dueño con su fuente y su fecha; hasta entonces el coste se guarda como `NULL`, nunca como 0 ni como estimación. La sesión no los escribe de memoria.
 - **Retención de `llm_calls`.** No se incluye ninguna purga en 54.1; la tabla crece como mucho al ritmo de `LLM_DAILY_CALL_LIMIT` por proceso. Se revisa si el volumen lo pide.
+  - **Nota de implementación (2026-11-28, PR #489 draft):** la cuota de llamadas LLM propuesta en esa rama se comparte por entorno y fecha UTC mediante `llm_daily_budgets` en PostgreSQL; el límite no se multiplica por worker cuando el cambio llegue a producción. La decisión de no añadir purga en 54.1 sigue vigente; esta nota no añade retención por usuario ni cambia el registro sin `user_id`.
 - **Coste por persona exacto** (guardar `user_id`): rechazado por ahora (#8). Si se quisiera, es un bloque aparte con cambio en la política de privacidad y borrado en cascada.
 - **Qué fuente concreta** desbloquea cada fila 54.3–54.6 (una integración contable, Search Console, una plataforma de experimentos…): la elige el dueño.
 
@@ -2479,10 +2497,10 @@ zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 
 | # | Pregunta | Respuesta del dueño | Estado en el código |
 |---|---|---|---|
-| 1 | ¿Pro Max incluye las certificaciones? | **Sí, las incluye.** | **Sin implementar.** Enmienda el reparto de ADR-49 (Pro Max = tutor ilimitado; certificación a 39,99 $ de pago único): falta decidir qué pasa con esa compra suelta y definirlo en `lib/plans.ts` y el backend de planes. Los precios siguen siendo los de ADR-41. |
+| 1 | ¿Pro Max incluye las certificaciones? | **Sí, las incluye.** | **Implementación en rama #489 (2026-11-30), pendiente de ejecución:** `certification.access()` aplica `user_meets_tier(user, "pro")`; Pro Max activo puede iniciar sin compra individual, Pro y Pro Max vencido no. `MockExamScreen` solo muestra precio/CTA si el servidor indica que el usuario no puede iniciar, el paywall está activo y la plataforma vende. Se conserva el registro de compra individual; no se crea una compra ficticia. Regresiones backend y frontend añadidas; CI sin runner. |
 | 2 | ¿Los regalos pueden ser masivos? | **Sí, pueden ser masivos.** | **Sin implementar.** Falta definir topes, auditoría y qué se regala (la respuesta no lo detalla). |
 | 3 | Longitud por defecto de la sesión. | **40 min.** | **Sin implementar.** Hay que localizar el valor actual y cambiarlo con su prueba; no he comprobado dónde vive. |
-| 4 | ¿La cifra del banco sale de los textos de difusión? | **Sí: las cifras se esconden, al menos en la landing y para usuarios free.** | **La landing, hecha** (la portada ya no publica el número de preguntas ni de rutas: etiqueta, bloque de cifras, planes y JSON-LD). **Pendiente** para usuarios free dentro de la app (resumen del catálogo «N rutas · M preguntas», `common.json` `summary_*`) y la página de Evidencia, que usa el número de rutas: falta confirmar qué pantallas cuentan. |
+| 4 | ¿La cifra del banco sale de los textos de difusión? | **Sí: las cifras se esconden, al menos en la landing y para usuarios free.** | **Implementada en código en rama #489; tests escritos, ejecución pendiente:** el API pone `total_questions=null` para Free; Rutas/Marketplace no publican totalizadores cuando faltan cifras; se mantienen visibles los metadatos de formato del examen certificador; Evidencia omite contadores del catálogo y tiene regresión de copy ES/EN. No equivale a verificación visual/browser en este SHA. |
 
 **No cambia:** nada firmado antes (ADR-41, ADR-49 se enmiendan solo en lo que dice la fila 1), ni ADR-58 (los créditos no compran simulacros ni cursos).
 
@@ -2614,5 +2632,62 @@ La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorn
 - Residual conocido: el registro de nonces vive en la memoria de cada proceso (hay 2 workers de gunicorn); una petición firmada
   capturada podría repetirse una vez por proceso dentro de los 5 minutos. Cerrarlo pide un almacén compartido (tabla o Redis).
 
+  **Nota de implementación (2026-11-28, PR #489 draft):** la rama limpia añade un almacén PostgreSQL compartido `admin_request_nonces` con digest SHA-256, TTL y reclamación única transaccional entre workers. Ante un fallo del almacén, staging/production responde 503 en vez de degradar a memoria. El residual descrito arriba sigue siendo el comportamiento de `master` hasta que #489 pase CI, sea revisado, fusionado y desplegado.
+
 **Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
 un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).
+
+
+---
+
+## ADR-101 — Aprobación estratégica del alcance World-Class de Whetzy y su integración en W0–W11 (DUEÑO, 2026-11-30)
+
+**Contexto:** los documentos World-Class, WCE, las expansiones de producto y el análisis de assurance describen propuestas complementarias que se solapan con código, series y gates ya existentes. Mantenerlas como listas desconectadas provoca doble conteo, roadmaps paralelos y confusión entre propuesta e implementación. La orden del Owner del 2026-11-30 pide incorporar este inventario específicamente a Whetzy, aprobar el alcance estratégico y actualizar los planes y oleadas.
+
+**Decisión:** se aprueba como dirección estratégica y alcance de roadmap para Whetzy:
+- Los quince dominios D01–D15 del catálogo World-Class.
+- Whetzy Cognitive Engine (WCE), sus siete motores conceptuales y fases C0–C10 como arquitectura objetivo incremental, con baseline actual preservado y shadow evaluation antes de promoción.
+- Las expansiones educativas, Skill Graph/misiones, Whetzy Atlas, tutor avanzado, IDE/labs, proyectos/portfolio, sistema visual, operaciones/negocio, soporte/growth e inteligencia de producto descritas en docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md.
+- Las nueve dimensiones NEW_PROPOSED 122, 124, 126, 127, 133, 144, 148, 151 y 153 como alcance del programa de assurance, respetando los criterios de no duplicación y los estados diferidos del análisis 121–160.
+- La integración de todo lo anterior en las doce oleadas existentes W0–W11. No se crean quince oleadas nuevas ni series paralelas por el mero hecho de aprobar el catálogo.
+
+**Alcance de esta aprobación:** aprobar roadmap, objetivos, inventarios, criterios de aceptación y priorización estratégica. Las propuestas pasan de PROPOSED / PENDING OWNER SCOPE APPROVAL a APPROVED_SCOPE / PENDING INDIVIDUAL RECONCILIATION. La reconciliación por módulo/contrato/consumidor/test determina si cada una se conserva, amplía, integra, difiere o descarta.
+
+**No autorizado por esta ADR:** implementación masiva indiscriminada; nuevos proveedores, dependencias, servicios o bases de datos; migraciones; tratamientos de datos personales; ejecución remota de código; fine-tuning; experimentos con usuarios; emisión de credenciales externas; cambios de precio/planes/entitlements; activación de rails financieros o payouts; comunicaciones externas autónomas; cambios en producción; merge, deploy o promoción de PR #489. Esos actos requieren decisiones y gates específicos.
+
+**Invariantes:**
+1. AUTONOMOUS_STATE.md + scripts/ledger.py siguen siendo la autoridad de estados y prioridades de las series.
+2. No duplicar código, entidades, métricas, dimensiones ni filas del ledger.
+3. No degradar Free ni cambiar Pro Max; no prometer empleo, certificación, readiness o superioridad sin evidencia.
+4. Mantener PostgreSQL y el runtime browser-side acordado salvo ADR específica y threat model.
+5. Privacidad, exportación, borrado, retención, licencias, accesibilidad, seguridad, coste y rollback se diseñan antes de ampliar datos o capacidades.
+6. Ningún test pasa por estar escrito; toda afirmación de PASS requiere ejecución real en SHA y entorno identificables.
+7. Los estados de oleada no cambian automáticamente por aprobar el alcance.
+
+**Documentos de ejecución:** docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md, docs/WAVE_STATUS_UPDATE_2026-11-30.md, docs/IMPLEMENTATION_MASTER_PLAN.md, docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md, docs/WHETZY_WORLD_CLASS_TRANSFORMATION_PLAN_2026-11-29.md y docs/WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md.
+
+**Consecuencia:** la dirección estratégica queda aprobada. La aceptación técnica y el release siguen sujetos a las oleadas, el ledger, los tests exact-SHA, las revisiones independientes y la aprobación operativa específica.
+
+
+## ADR-10B — Opaque-origin JavaScript exercise isolation (2026-11-30)
+
+**Decision (owner-directed implementation):** JavaScript learner code must not execute in a same-origin Dedicated Worker. The host creates a hidden iframe with `sandbox="allow-scripts"` and deliberately omits `allow-same-origin`, `allow-forms`, `allow-popups`, and navigation permissions. This gives the frame a unique opaque origin. A response-CSP-pinned bootstrap inside that frame creates a Blob Dedicated Worker; learner code executes only in that Worker, with no DOM, no app origin, and no application/API network access.
+
+**Transport:** the host transfers one `MessagePort` to the sandbox frame. The frame transfers a second, private port to the Worker. Only the private port is used to return the structured result; ordinary `self.postMessage` events from learner code are never forwarded as trusted results. The host destroys the entire iframe on completion or timeout. Code is capped at 50 KiB and captured output at 64 KiB.
+
+**Security properties intended by this design:**
+- no `allow-same-origin`: the execution document and its Blob Worker must have an opaque origin, not the Whetzy origin;
+- no host DOM: learner code executes in a Worker, not in the iframe document;
+- no app storage: IndexedDB/CacheStorage access is tested against host-origin marker data;
+- no network/imports/nested workers: enforced by response CSP and disabled Worker/SharedWorker constructors as defense in depth;
+- bounded source/output and host-owned termination/recovery.
+
+**Why this supersedes the earlier design:** ADR-10 rejected iframe execution in 2026-09-18 because it would expose DOM APIs and add a document lifecycle. The new design does not execute learner code in the iframe document; the iframe is a trusted, isolated Worker factory only. The previous same-origin Worker violated the stronger storage-isolation requirement because CSP network directives do not revoke origin-scoped storage APIs.
+
+**Owner approval boundary:** the repository owner explicitly instructed implementation/approval of resolution for the playground P0 in this conversation on 2026-11-30. This records approval to implement this architecture, not independent security sign-off or permission to release. The P0 remains open until the exact-SHA Chromium test and a reviewed Firefox/WebKit matrix demonstrate opaque-origin storage isolation, CSP denials, message integrity, timeout and recovery. No claim of browser execution is made by this ADR.
+
+**Alternatives rejected:** same-origin Worker (cannot isolate origin storage); execute code directly in sandbox iframe (would expose that frame's DOM to learner code); execute code in host page (unacceptable); server execution (separate product/security/operations model and no offline execution).
+
+**Rollout:** same-origin `/js-worker.js` entrypoint is removed. New frame route is served with a pinned script hash, `worker-src blob:`, `connect-src 'none'`, `frame-ancestors 'self'`, and `X-Frame-Options: SAMEORIGIN`. The iframe sandbox attribute remains the origin isolation boundary; response CSP is defense in depth.
+
+**Amendment — 2026-12-01, based on the first real Chromium run:** do **not** send `X-Frame-Options: SAMEORIGIN` on `/js-sandbox-frame.html`. The iframe is deliberately assigned an opaque origin by omitting `allow-same-origin`; XFO SAMEORIGIN can reject this combination before the trusted bootstrap runs. The route removes inherited XFO and relies on the explicit response directive `frame-ancestors 'self'` to restrict which parent origin may embed it. The `sandbox="allow-scripts"` attribute, no-network CSP, pinned bootstrap, private MessagePort transport and host-owned termination remain unchanged. Vite dev/preview mirrors the same header behavior. This is a targeted correction to the response-header policy, not a relaxation of the sandbox execution boundary. Exact-SHA browser verification remains required.

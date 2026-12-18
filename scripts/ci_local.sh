@@ -447,6 +447,7 @@ asyncio.run(tocar())' >/dev/null 2>&1; then
   fi
 else
   titulo "frontend"; echo "[--] sin node_modules; me lo salto"
+  SALTADOS+=("frontend — sin node_modules")
 fi
 
 # Lo anunciado que no dio veredicto cuenta como rojo, no como silencio.

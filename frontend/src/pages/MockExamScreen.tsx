@@ -81,6 +81,66 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
 
   // Guards the auto-submit so a re-render at the deadline cannot fire it twice.
   const submittingRef = useRef(false);
+  const progressVersionRef = useRef(0);
+  const progressQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const answersRef = useRef(answers);
+  const resumeTrackRef = useRef<string | null>(null);
+  answersRef.current = answers;
+
+  const persistProgress = useCallback((
+    attemptId: string,
+    nextAnswers: Record<string, number>,
+    nextIndex: number,
+  ) => {
+    const operation = progressQueueRef.current.catch(() => undefined).then(async () => {
+      const saved = await exams.saveProgress(
+        attemptId,
+        nextAnswers,
+        nextIndex,
+        progressVersionRef.current,
+      );
+      progressVersionRef.current = saved.progress_version;
+    });
+    progressQueueRef.current = operation;
+    void operation.catch(() => setError(t('mockExam.errorGeneric')));
+  }, [t]);
+
+  // A page reload restores the newest active mock or certifying attempt for
+  // this learner/track; the server remains authoritative for ownership/deadline.
+  useEffect(() => {
+    if (resumeTrackRef.current === trackId) return;
+    resumeTrackRef.current = trackId;
+    let alive = true;
+    setPhase('grading');
+    void (async () => {
+      for (const candidate of ['certification', 'certifying'] as const) {
+        try {
+          const restored = await exams.resumeMock(trackId, candidate);
+          if (!alive) return;
+          setMode(candidate === 'certifying' ? 'certifying' : 'mock');
+          setExam(restored);
+          answersRef.current = restored.saved_answers ?? {};
+          setAnswers(answersRef.current);
+          setIndex(restored.current_index ?? 0);
+          progressVersionRef.current = restored.progress_version ?? 0;
+          progressQueueRef.current = Promise.resolve();
+          submittingRef.current = false;
+          setPhase('running');
+          return;
+        } catch (err) {
+          if (!(err instanceof ApiError && err.status === 404)) {
+            if (alive) {
+              setError(t('mockExam.errorGeneric'));
+              setPhase('intro');
+            }
+            return;
+          }
+        }
+      }
+      if (alive) setPhase('intro');
+    })();
+    return () => { alive = false; };
+  }, [trackId, t]);
 
   const questions: QuestionPublic[] = exam?.questions ?? [];
   const current = questions[index];
@@ -90,7 +150,8 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
     submittingRef.current = true;
     setPhase('grading');
     try {
-      const res = await exams.submitMock(exam.attempt_id, answers);
+      await progressQueueRef.current.catch(() => undefined);
+      const res = await exams.submitMock(exam.attempt_id, answersRef.current);
       setReport(res.report);
       setExpired(res.expired);
       setCertificate(res.certificate ?? null);
@@ -101,7 +162,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
       setPhase('running');
       setError(t('mockExam.errorGeneric'));
     }
-  }, [exam, answers, t]);
+  }, [exam, t]);
 
   // The countdown is derived from the server's deadline on every tick rather
   // than decremented locally: a background tab throttles timers, and a clock
@@ -129,8 +190,11 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
       try {
         const res = next === 'certifying' ? await exams.startCertifying(trackId) : await exams.startMock(trackId);
         setExam(res);
+        answersRef.current = {};
         setAnswers({});
         setIndex(0);
+        progressVersionRef.current = 0;
+        progressQueueRef.current = Promise.resolve();
         submittingRef.current = false;
         setPhase('running');
       } catch (err) {
@@ -147,10 +211,20 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
 
   const choose = useCallback(
     (questionId: string, option: number) => {
-      setAnswers((prev) => ({ ...prev, [questionId]: option }));
+      const nextAnswers = { ...answersRef.current, [questionId]: option };
+      answersRef.current = nextAnswers;
+      setAnswers(nextAnswers);
+      setError(null);
+      if (exam) persistProgress(exam.attempt_id, nextAnswers, index);
     },
-    [],
+    [exam, index, persistProgress],
   );
+
+  const goTo = useCallback((nextIndex: number) => {
+    const bounded = Math.min(Math.max(0, nextIndex), Math.max(0, questions.length - 1));
+    setIndex(bounded);
+    if (exam) persistProgress(exam.attempt_id, answersRef.current, bounded);
+  }, [questions.length, exam, persistProgress]);
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
   const reduce = useStillMotion();
@@ -206,7 +280,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               </p>
             )}
             {/* ADR-77: en la app nativa ni precio ni compra hasta el pago de la tienda. */}
-            {canSell() && (
+            {access.available && !access.can_start && access.paywall_enabled && canSell() && (
               <p className={styles.format}>
                 {t('mockExam.certPrice', { price: isSpanish ? String(CERTIFICATION_PRICE_USD).replace('.', ',') : CERTIFICATION_PRICE_USD })}
               </p>
@@ -214,7 +288,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
             {!access.available && (
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
-            {access.available && !access.can_start && canSell() && (
+            {access.available && !access.can_start && access.paywall_enabled && canSell() && (
               <a className={`${btn.btn} ${btn.primary} ${btn.sm} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
                 {t('mockExam.certBuy')}
               </a>
@@ -373,7 +447,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         title={t('mockExam.title')}
         questions={questions}
         index={index}
-        onGo={setIndex}
+        onGo={goTo}
         answers={answers}
         onChoose={choose}
         secondsLeft={secondsLeft}

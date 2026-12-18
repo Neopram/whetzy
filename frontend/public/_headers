@@ -26,3 +26,26 @@
 # la cabecera no distingue a quien hizo opt-in (test: paddle.checkout.test.tsx).
 /u/*
   X-Robots-Tag: noindex
+
+
+# The exercise document is only framed with sandbox="allow-scripts" (no
+# allow-same-origin). Its response policy pins the trusted bootstrap script;
+# the bootstrap creates one Blob Worker with an opaque origin and no network.
+# The host receives results only over a transferred MessagePort.
+/js-sandbox-frame.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  # X-Frame-Options:SAMEORIGIN rejects an opaque sandboxed frame in some browsers.
+  # frame-ancestors 'self' below restricts embedding while sandbox="allow-scripts"
+  # (without allow-same-origin) remains the execution-origin boundary.
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+
+# sql.js needs same-origin runtime assets only; no external connections or
+# nested workers are required.
+/sql-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'
+
+# Pyodide loads self-hosted JS/WASM from /pyodide/ but has no reason to contact
+# the API origin or any external host. Same-origin child workers are disabled.
+/pyodide-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'

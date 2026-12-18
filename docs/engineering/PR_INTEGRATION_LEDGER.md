@@ -240,3 +240,7 @@ git tag -a "pr-448-close" -m "PR #448: Pilot v2 close — 3/10 failed per ADR-99
 *Ledger generated as part of Pass 17 — Final Independent Audit, under ABES v1.0 authorization.*
 *PR inventory complete as of 2026-11-16, branch `build/bes-2026-11-16`.*
 *12 PRs analyzed: 11 local branches + GitHub PR #480 (unauthorized for autonomous merge).*
+
+## Capability catalog and integration policy — 2026-11-29
+
+The D01–D15 catalog is documented at `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. It adds no PR integration permission and no new branch/merge policy. Each accepted implementation must be traceable to an existing ledger row or a separately approved new row, with tests executed on the exact candidate SHA. A workflow failure with no runner/steps is infrastructure evidence only: neither PASS nor a code-test failure. Keep PR #489 in draft until CI runs real steps/logs and the full release gate is satisfied.

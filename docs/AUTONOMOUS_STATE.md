@@ -25,8 +25,8 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic HEAD | `20261116_skill_bkt_params` (79 migraciones) |
-| Contenido | **14.021 preguntas** / 35 tracks / 912 skills / **912 lecciones (100 %)** / **1.335 términos glosario**. Tracks 09/10/11 =… |
+| Alembic HEAD | `20261130_admin_failure_audit` (94 migraciones documentadas en rama #489; grafo AST y ScriptDirectory esperan esta punta; ejecución de heads/upgrade/downgrade/re-upgrade y alembic_version PostgreSQL pendientes) |
+| Contenido | **14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.555 términos glosario** (1.068 asociados a skill; 487 transversales; 963/963 skills con al menos un término). Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
@@ -112,45 +112,9 @@
 
 **Verdad que condiciona toda la serie:** H.11 cerrado 2026-09-18 (frontend desplegado). Hasta que el dueño cierre **H.SEED** (cargar el…
 
-#### Prompt de arranque — serie 17 (anatomía Fable)
+#### Prompt de arranque — serie 17 (archivado)
 
-> Copiar tal cual en la próxima sesión. Cada bloque tiene una función: sin uno de ellos la sesión improvisa.
-
-```
-[IDENTIDAD] Eres el orquestador autónomo de Whetzy (docs/ORCHESTRATOR.md). Hilo
-principal Sonnet/Fable; Haiku para inventarios y autoría por fichero; Opus ≤ 2 y
-solo para arquitectura irreversible.
-
-[CONTEXTO] Lee docs/AUTONOMOUS_STATE.md entero antes de tocar nada. La serie 17
-(«De quiz a escuela + release definitivo») es el roadmap vigente. Estado de
-partida: 4.512 Q, lecciones 15/281, 7 tracks sin ejercicios ejecutables, Android
-generado, iOS inexistente, prod con build viejo (H.11) y contenido sin cargar
-(H.SEED). CI sin evidencia hasta H.13.
-
-[MISIÓN] Ejecutar la serie 17 en este orden y no en otro: 17.0 → 17.8 → 17.1 →
-17.9 → 17.2 → 17.6 → 17.3 → 17.4 → 17.5 → 17.10 → 17.7. Se sale del orden solo
-para arreglar una regresión propia o CI en rojo.
-
-[RESTRICCIONES] Líneas rojas del ORCHESTRATOR sin excepción: evidencia o no
-pasó; ES/EN nativo; fuente real por cada contenido (inventarla es la falta más
-grave); solo licencias permisivas dentro de la app (CC BY-NC se cita, CC BY-SA
-espera H.LIC); ningún origen de terceros en prod; nunca create_all; nunca
-rotar ni tocar la GROQ_API_KEY de docs/STATUS.md; ningún despliegue, submisión
-ni acción de cuenta: eso es del humano y va a la cola HUMAN-BLOCKED con todo
-preparado. Autoría siempre por fichero (≤ 32k tokens por agente). Máx. 3
-workers en paralelo sobre ficheros disjuntos.
-
-> [EVIDENCIA] → `LEDGER_HISTORY.md` §K
-
-[SALIDA] Al cerrar cada ítem: fila del ledger actualizada con evidencia, commit
-con Co-Authored-By, push a master. Al cerrar la sesión: fila en el Scorecard
-con números medidos, cola HUMAN-BLOCKED al día, y el prompt de la siguiente
-sesión reescrito si el orden cambió.
-
-[CIERRE] Termina siempre recordando al dueño, en una línea cada uno, que H.11,
-H.SEED, H.10, H.13, H.LIC, H.2, H.3, H.5 y H.14 son suyos y qué desbloquea cada
-uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
-```
+> Material histórico conservado íntegro en `docs/archive/LEDGER_HISTORY.md` §X.
 
 ### 18. Techo de código — todo el catálogo, sin racionar (abierta 2026-09-16, sesión au)
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
@@ -213,22 +177,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 24.8 | **2** | **Perfil público** `/u/<handle>` (opt-in): dominio verificado,… | PARCIAL `0e26ec4`, `bbe8ded` (`/u/*` noindex) | e2e; imagen OG (fuera de alcance) |
 | 24.9 | **2** | Panel B2B (`SEGMENTOS.md` segmento 5): progreso por empleado, tiem… |  | → §I (criterio archivado por 20.10) |
 
-#### Dependencias
+#### Dependencias (archivadas)
 
-- La serie entera espera a **20.7, 21.7, 22.1 y 23.1** (`DONE`): sin CI local no hay evidencia, sin legales no hay landing, sin admin no…
-- **24.1 antes que 24.2–24.12** (todos consumen los tokens).
-- 24.6 usa datos reales solo con **29.0–29.2**; 24.7 con **17.2** y **29.10**; 24.9 y 24.14 con **22.1**; 24.10 y 24.11 son mock hasta…
-- 24.13 al final (graba las pantallas ya aprobadas). **26.0 y 27.0** esperan a 24.13.
-
-#### Grupos paralelos (ficheros disjuntos, ADR-6)
-
-| Grupo | Tareas | Ficheros |
-|---|---|---|
-| G-A | 24.2, 24.3 | `LandingScreen*`, `OnboardingScreen*`, `AuthScreen*` |
-| G-B | 24.4, 24.5, 24.6 | `HomeScreen*`, `QuizScreen*`, `components/gamification/*`, `components/wallet/*` |
-| G-C | 24.7, 24.8 | `CertificationScreen*`, `ProfileScreen*`, `VerifyScreen*` |
-| G-D | 24.9, 24.10, 24.11 | `admin-company/*`, `instructor/*`, `MarketplaceScreen*` |
-| Secuencial | 24.0 → 24.1 → grupos → 24.12 → 24.13 → 24.14 | — |
+> Detalle histórico conservado íntegro en `docs/archive/LEDGER_HISTORY.md` §X.
 
 ### 26. Distribución masiva ES (ADR-23, ADR-27; spec `DISTRIBUCION.md`)
 
@@ -442,7 +393,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 42.1 | **0** | Prueba de nivel: estimador EAP con prior | PARCIAL (EAP hecho, #219; la siembra pasa a 43.3) | test rojo antes y verde después; simulación de la parada por SE adjunta |
-| 42.3 | **1** | E2E: specs desfasados y `/auth` colgado | PARCIAL: 0 saltados en CI `8435112` | traza de los colgados (no probada) |
+| 42.3 | **1** | E2E: specs desfasados y `/auth` colgado | PARCIAL — PR #489 añade deadlines de API común (30 s general, 45 s tutor, 60 s exportación), flags (8 s), Web Push (8/12 s; browser API 12 s y permiso 60 s), newsletter (12 s), analytics (1,5 s) y health status (5 s). El timer cubre JSON body; `AbortError` de caller se conserva. Quiz timeout = outcome unknown, sin offline queue ni reenvío. El worker clasifica cancelación como outcome unknown; DB/provider/job timeout y E2E end-to-end siguen pendientes | ejecutar Vitest/typecheck/E2E, probar fetch/body bloqueado, caller abort, refresh transitorio, newsletter incierto, baja Push, health, rutas E2E y fallos server-side |
 | 42.7 | **1** | `exam_pass_predictor`: retirar o conectar tras bandera | TODO (tras H.53) | sin importadores en `backend/app`, o endpoint con test |
 | 42.8 | **1** | Prior del onboarding y siembra con encogimiento | BLOCKED (sustituida por 43.3: siembra por módulo, ADR-65 D4) | 1/1 deja de dar 0,94; prior por experiencia con test |
 | 42.10 | **2** | Historial de pantallas; atrás de Android | PARCIAL (`pushState`, #218; Android sin probar) | prueba en dispositivo Android (cola humana) |
@@ -545,10 +496,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | PARCIAL — la cubre #366 (fusionada); falta cotejar sus transiciones con este criterio | reactivar no cancela un borrado pendiente (C-03); cancelar el borrado no levanta una suspensión; 5 transiciones probadas y mutadas |
-| 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | TODO | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios |
+| 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | PARCIAL — la rama serializa solicitud/restauración/purga con lock de usuario y revalidación; tests de carreras PostgreSQL están escritos, no ejecutados. Sigue abierto DEBT-PAY-02/03: la baja no tiene outbox durable ante fallo de cancelación Paddle y restaurar la cuenta local no revierte una cancelación futura de Paddle | reactivar no cancela un borrado pendiente (C-03); cancelar el borrado no levanta una suspensión; 5 transiciones probadas y mutadas; reconciliar solo cancelaciones creadas por Whetzy |
+| 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | PARCIAL — `admin_action_log` conserva éxitos correlacionados; `admin_action_failures` registra excepciones y HTTP 5xx de rutas admin con sesión independiente. No cubre rechazos 4xx ni cada fallo de proveedor/finanzas. Código, migración y tests escritos; no ejecutados ni validados en PostgreSQL | todo endpoint admin que muta escribe en `admin_action_log`; fallos 5xx sobreviven al rollback; sin IP ni texto libre innecesarios; validar migración y suites en SQLite/PostgreSQL |
 | 55.3 | **1** | A · Cuentas internas y de prueba fuera de las métricas; MRR desde `prices.py` | TODO — la regla de «interna» la decide el dueño | alternativas e impacto presentados antes; KPI y MRR iguales con y sin marcadas, salvo el filtro |
-| 55.4 | **1** | A · Payouts por `payout_id` en el webhook | TODO | dos payouts a la vez no se cruzan; payouts siguen apagados (H.25) |
+| 55.4 | **1** | A · Payouts por `payout_id` en el webhook | PARCIAL — el handler identifica el pago por `payout_id` + `instructor_id` + `status=processing`, bloquea la fila y ahora falla cerrado ante importe ausente/no entero/distinto. Tests escritos, no ejecutados; payouts siguen apagados (H.25); el modelo no define moneda ni contrato provider-specific para conciliar Stripe Connect/USDC/Wise; aceptación sandbox y concurrencia PostgreSQL pendientes | dos payouts a la vez no se cruzan; discrepancia de importe nunca completa; definir moneda/currency per payout y external payout reference; pruebas de concurrencia/idempotencia; payouts siguen apagados hasta autorización |
 | 55.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 55.3 | cada cifra admin tiene entrada; ninguna fórmula duplicada con otro significado |
 | 55.6 | **2** | B · Admin Command Center: primero las pestañas leen del registro; después se reorganizan | TODO — dep. 55.5 | test: ninguna cifra sin entrada; solo entonces módulos y navegación |
 | 55.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 55.5 | cambios fechados que anotan series; sin atribuir causa |
@@ -617,6 +568,4 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ## 6. Cadena de sesiones
 
-> → `docs/archive/LEDGER_HISTORY.md` §G
-
-- 2026-10-16 · Oleada 0 (serie 41), rama `claude/ultracode-0-docs-sync`
+> El historial detallado se conserva en `docs/archive/LEDGER_HISTORY.md` §X. El estado operativo vigente y el próximo paso se mantienen en `docs/SESSION_CHECKPOINT.json`; no duplicar snapshots obsoletos aquí.

@@ -663,6 +663,18 @@ class ReferralService:
         revoked: str | None = None
         was_credited = referral.status == "credited"
         if was_credited:
+            # Serialize all clawbacks for one beneficiary before observing the
+            # credited-referral count or wallet balance. Locking only the
+            # referral row allows two distinct referrals to calculate against
+            # the same pre-clawback balance and milestone count.
+            locked_referrer_id = await db.scalar(
+                select(User.id)
+                .where(User.id == referral.referrer_id)
+                .with_for_update()
+            )
+            if locked_referrer_id is None:
+                raise ValueError("referrer_not_found")
+
             credited_before = (
                 await db.execute(
                     select(func.count()).select_from(Referral).where(
@@ -928,7 +940,7 @@ class PromoCodeService:
                     .values(current_uses=PromoCode.current_uses + 1)
                     .execution_options(synchronize_session=False)
                 )
-                if claimed.rowcount != 1:  # type: ignore[attr-defined]
+                if claimed.rowcount != 1:
                     raise _PromoAgotado
                 lot = await CreditsService.grant_credits(
                     db,

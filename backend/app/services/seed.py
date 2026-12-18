@@ -24,10 +24,12 @@ LEAGUES: list[dict[str, Any]] = [
     {"id": "diamond", "name": "Diamante", "tier": "diamond", "min_xp": 10000},
 ]
 
-# Mission `type` MUST be one of the values apply_quiz_event handles:
-# questions_answered | correct_answers | xp_earned | perfect_combo.
-# The service picks the first 3 by id, so ids are prefixed to control the mix.
+# Mission `type` MUST be one of the values apply_quiz_event handles.
+# Daily assignment selects a mix from FSRS due reviews and BKT mastery signals.
+# Review templates are selectable per learner according to eligible due skills.
 MISSIONS: list[dict[str, Any]] = [
+    {"id": "m0_review_1", "type": "reviews_completed", "target_value": 1, "xp_reward": 12,
+     "name_es": "Completa un repaso pendiente", "name_en": "Complete one due review"},
     {"id": "m1_questions", "type": "questions_answered", "target_value": 10, "xp_reward": 30,
      "name_es": "Responde 10 preguntas", "name_en": "Answer 10 questions"},
     {"id": "m2_correct", "type": "correct_answers", "target_value": 8, "xp_reward": 25,

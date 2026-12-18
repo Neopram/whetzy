@@ -1,6 +1,8 @@
 """Integration tests for streak push reminders (P.13).
 
 Covers:
+- GET /push/preferences → returns persisted push_streak_enabled
+- GET/PATCH /push/preferences → require authentication
 - PATCH /push/preferences → updates push_streak_enabled
 - POST /push/streak-reminder → requires admin key → 403 without
 - POST /push/streak-reminder → sends push to eligible users (mocked)
@@ -73,6 +75,19 @@ async def _make_user_with_sub(db_session, *, streak: int = 5, push_enabled: bool
 
 
 # ── Preferences ───────────────────────────────────────────────────────────────
+
+
+async def test_get_preferences_returns_persisted_value(client, user, db_session):
+    user.push_streak_enabled = False
+    await db_session.commit()
+    r = await client.get(f"{PUSH}/preferences", headers=_h(_auth(user)))
+    assert r.status_code == 200, r.text
+    assert r.json() == {"push_streak_enabled": False}
+
+
+async def test_get_preferences_requires_auth(client):
+    r = await client.get(f"{PUSH}/preferences", headers=_h())
+    assert r.status_code == 401
 
 
 async def test_patch_preferences_disables_streak_push(client, user, db_session):

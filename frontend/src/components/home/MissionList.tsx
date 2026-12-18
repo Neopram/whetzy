@@ -23,6 +23,7 @@ const MISSION_ICON: Record<string, GameIconName> = {
   correct_answers: 'diana',
   xp_earned: 'estrella',
   perfect_combo: 'rayo',
+  reviews_completed: 'libro',
 };
 
 /** 47.3 (ADR-72): las misiones de hoy, cada una con su avance en cifras. Sale

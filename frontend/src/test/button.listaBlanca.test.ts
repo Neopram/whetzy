@@ -7,7 +7,7 @@
  * Una entrada que ya no aparece también falla: la lista no guarda muertos.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const SRC = join(__dirname, '..');
@@ -116,7 +116,7 @@ export function botones(src: string): string[] {
 }
 
 const FILES = [...tsx(join(SRC, 'pages')), ...tsx(join(SRC, 'components'))]
-  .map((f) => f.slice(SRC.length + 1))
+  .map((f) => relative(SRC, f).split(sep).join('/'))
   .filter((f) => f !== 'components/common/Button.tsx');
 
 describe('34.3: los botones hechos a mano son solo piezas propias con motivo', () => {

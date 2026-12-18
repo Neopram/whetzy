@@ -355,6 +355,15 @@ async def _complete(
         return mfa_redirect
 
     await account_deletion.restore_if_pending(db, user)
+    if not user.is_active:
+        # Igual que complete_login: la comprobación previa puede quedar obsoleta
+        # mientras el callback espera el lock del ciclo GDPR.
+        error_redirect = RedirectResponse(
+            url=f"{settings.FRONTEND_BASE_URL}/?oauth_error=account_inactive",
+            status_code=302,
+        )
+        clear_oauth_state_cookie(error_redirect)
+        return error_redirect
     # B8: OAuth también abre una sesión revocable (antes no aparecía en Ajustes).
     from app.core.security import create_session, new_refresh_jti
     from app.core.security_middleware import client_ip

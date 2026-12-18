@@ -4,21 +4,24 @@
     "term_es": "Nube Pública",
     "term_en": "Public Cloud",
     "definition_es": "Infraestructura compartida ofrecida por un proveedor de nube.",
-    "definition_en": "Cloud infrastructure shared by a cloud provider."
+    "definition_en": "Cloud infrastructure shared by a cloud provider.",
+    "skill_id": "sk440101"
   },
   {
     "track_id": "track44",
     "term_es": "Nube Privada",
     "term_en": "Private Cloud",
     "definition_es": "Infraestructura exclusiva para una organización.",
-    "definition_en": "Cloud infrastructure exclusive to one organization."
+    "definition_en": "Cloud infrastructure exclusive to one organization.",
+    "skill_id": "sk440104"
   },
   {
     "track_id": "track44",
     "term_es": "IaaS",
     "term_en": "IaaS",
     "definition_es": "Infraestructura como Servicio. Proporciona máquinas virtuales y redes.",
-    "definition_en": "Infrastructure as a Service. Provides VMs and networking."
+    "definition_en": "Infrastructure as a Service. Provides VMs and networking.",
+    "skill_id": "sk440102"
   },
   {
     "track_id": "track44",
@@ -39,7 +42,8 @@
     "term_es": "Escalabilidad",
     "term_en": "Scalability",
     "definition_es": "Capacidad de aumentar recursos cuando sea necesario.",
-    "definition_en": "Ability to increase resources as needed."
+    "definition_en": "Ability to increase resources as needed.",
+    "skill_id": "sk440103"
   },
   {
     "track_id": "track44",
@@ -60,7 +64,8 @@
     "term_es": "Región de Azure",
     "term_en": "Azure Region",
     "definition_es": "Ubicación geográfica que contiene centros de datos.",
-    "definition_en": "Geographic location containing data centers."
+    "definition_en": "Geographic location containing data centers.",
+    "skill_id": "sk440205"
   },
   {
     "track_id": "track44",
@@ -81,7 +86,8 @@
     "term_es": "Máquina Virtual",
     "term_en": "Virtual Machine",
     "definition_es": "Computadora simulada ejecutándose en la nube.",
-    "definition_en": "Simulated computer running in the cloud."
+    "definition_en": "Simulated computer running in the cloud.",
+    "skill_id": "sk440201"
   },
   {
     "track_id": "track44",
@@ -109,14 +115,16 @@
     "term_es": "Blob Storage",
     "term_en": "Blob Storage",
     "definition_es": "Almacenamiento para objetos binarios grandes.",
-    "definition_en": "Storage for large binary objects."
+    "definition_en": "Storage for large binary objects.",
+    "skill_id": "sk440203"
   },
   {
     "track_id": "track44",
     "term_es": "Red Virtual",
     "term_en": "Virtual Network",
     "definition_es": "Aislamiento lógico de recursos de red en Azure.",
-    "definition_en": "Logical isolation of network resources in Azure."
+    "definition_en": "Logical isolation of network resources in Azure.",
+    "skill_id": "sk440202"
   },
   {
     "track_id": "track44",
@@ -130,13 +138,65 @@
     "term_es": "RBAC",
     "term_en": "RBAC",
     "definition_es": "Control de Acceso Basado en Roles para gestionar permisos.",
-    "definition_en": "Role-Based Access Control to manage permissions."
+    "definition_en": "Role-Based Access Control to manage permissions.",
+    "skill_id": "sk440204"
   },
   {
     "track_id": "track44",
     "term_es": "Cumplimiento",
     "term_en": "Compliance",
     "definition_es": "Adherencia a leyes y estándares regulatorios.",
-    "definition_en": "Adherence to legal and regulatory standards."
+    "definition_en": "Adherence to legal and regulatory standards.",
+    "skill_id": "sk440302"
+  },
+  {
+    "id": "g44_21",
+    "track_id": "track44",
+    "skill_id": "sk440105",
+    "term_es": "CapEx y OpEx",
+    "term_en": "CapEx and OpEx",
+    "definition_es": "CapEx representa inversión inicial en activos; OpEx representa gasto operativo recurrente. La nube suele desplazar parte del gasto hacia consumo operativo, pero el coste total depende del uso, compromisos y arquitectura.",
+    "definition_en": "CapEx represents upfront investment in assets; OpEx represents recurring operating expense. Cloud often shifts some spending toward operational consumption, but total cost depends on usage, commitments, and architecture.",
+    "source": "Microsoft Azure pricing concepts — https://learn.microsoft.com/azure/cost-management-billing/"
+  },
+  {
+    "id": "g44_22",
+    "track_id": "track44",
+    "skill_id": "sk440301",
+    "term_es": "Azure Cost Management",
+    "term_en": "Azure Cost Management",
+    "definition_es": "Conjunto de herramientas para analizar consumo, presupuestos, alertas y tendencias de gasto en Azure. Permite asignar costes y detectar desviaciones, pero requiere etiquetas y estructura de cuentas coherentes.",
+    "definition_en": "Set of tools for analyzing Azure consumption, budgets, alerts, and spending trends. It supports cost allocation and anomaly detection but requires consistent tagging and account structure.",
+    "source": "Microsoft Learn — https://learn.microsoft.com/azure/cost-management-billing/"
+  },
+  {
+    "id": "g44_23",
+    "track_id": "track44",
+    "skill_id": "sk440303",
+    "term_es": "Plantilla ARM",
+    "term_en": "ARM template",
+    "definition_es": "Archivo declarativo JSON que describe recursos de Azure y sus dependencias para desplegarlos de forma repetible mediante Azure Resource Manager.",
+    "definition_en": "Declarative JSON file describing Azure resources and their dependencies so they can be deployed repeatably through Azure Resource Manager.",
+    "source": "Microsoft Learn — https://learn.microsoft.com/azure/azure-resource-manager/templates/"
+  },
+  {
+    "id": "g44_24",
+    "track_id": "track44",
+    "skill_id": "sk440304",
+    "term_es": "Azure Monitor",
+    "term_en": "Azure Monitor",
+    "definition_es": "Servicio de observabilidad que recopila métricas, registros y trazas de recursos y aplicaciones de Azure para detectar problemas, analizar rendimiento y configurar alertas.",
+    "definition_en": "Observability service that collects metrics, logs, and traces from Azure resources and applications to detect issues, analyze performance, and configure alerts.",
+    "source": "Microsoft Learn — https://learn.microsoft.com/azure/azure-monitor/"
+  },
+  {
+    "id": "g44_25",
+    "track_id": "track44",
+    "skill_id": "sk440305",
+    "term_es": "Azure Portal y Azure CLI",
+    "term_en": "Azure Portal and Azure CLI",
+    "definition_es": "Herramientas de administración de Azure: el portal ofrece una interfaz gráfica y Azure CLI permite automatizar operaciones mediante comandos y scripts reproducibles.",
+    "definition_en": "Azure management tools: the portal provides a graphical interface, while Azure CLI automates operations through repeatable commands and scripts.",
+    "source": "Microsoft Learn — https://learn.microsoft.com/cli/azure/"
   }
 ]

@@ -4,9 +4,11 @@ import uuid
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.security import create_access_token
 from app.models.project import Project, ProjectStep, ProjectSubmission
 from app.models.user import User
 
@@ -83,12 +85,17 @@ async def test_project_crud(client: AsyncClient, db_session: AsyncSession, auth_
     r = await client.post(
         "/api/v1/projects/test-hello-world/submit-step",
         headers=auth_headers,
-        # 43.6: Python se valida en el navegador; el código de partida no cuenta.
+        # El resultado del navegador no es evidencia: el código se guarda,
+        # pero el servidor no avanza pasos Python sin verificación confiable.
         json={"step_number": 1, "code": "print('hola')", "passed": True},
     )
     assert r.status_code == 200
     result = r.json()
-    assert result["completed"] is True
+    assert result["step_passed"] is False
+    assert result["error"] == "server_verification_unavailable"
+    assert result["completed"] is False
+    assert result["current_step"] == 1
+    assert result["step_code"] == {"1": "print('hola')"}
     assert result["verified"] is False
 
     r = await client.get("/api/v1/projects?track_id=track01")
@@ -116,3 +123,76 @@ async def test_una_entrega_por_alumno_y_proyecto(db_session: AsyncSession, user:
     with pytest.raises(IntegrityError):
         await db_session.commit()
     await db_session.rollback()
+
+
+
+@pytest.mark.asyncio
+async def test_project_submission_is_scoped_to_the_authenticated_user(
+    client: AsyncClient,
+    db_session: AsyncSession,
+    user: User,
+    auth_headers: dict[str, str],
+) -> None:
+    """A second valid account cannot read or mutate another learner's submission."""
+    project = Project(
+        id=uuid.uuid4(),
+        slug="test-submission-owner-scope",
+        track_id="track01",
+        runtime="python",
+        name_es="Privado",
+        name_en="Private",
+        difficulty=1,
+        order=1,
+    )
+    outsider = User(
+        id=uuid.uuid4(),
+        email=f"outsider-{uuid.uuid4().hex[:8]}@example.com",
+        username=f"outsider{uuid.uuid4().hex[:8]}",
+        hashed_password="not-a-real-password-hash",
+        display_name="Other Learner",
+        language="en",
+    )
+    db_session.add_all([project, outsider])
+    await db_session.flush()
+
+    submission = ProjectSubmission(
+        id=uuid.uuid4(),
+        project_id=project.id,
+        user_id=user.id,
+    )
+    db_session.add(submission)
+    await db_session.commit()
+
+    outsider_headers = {
+        "Authorization": f"Bearer {create_access_token(outsider.id)}"
+    }
+
+    progress = await client.get(
+        f"/api/v1/projects/{project.slug}/progress",
+        headers=outsider_headers,
+    )
+    assert progress.status_code == 404
+
+    forged_step = await client.post(
+        f"/api/v1/projects/{project.slug}/submit-step",
+        headers=outsider_headers,
+        json={"step_number": 1, "code": "SELECT 1;", "passed": True},
+    )
+    assert forged_step.status_code == 404
+
+    owner_progress = await client.get(
+        f"/api/v1/projects/{project.slug}/progress",
+        headers=auth_headers,
+    )
+    assert owner_progress.status_code == 200
+    assert owner_progress.json()["current_step"] == 1
+    assert owner_progress.json()["step_code"] == {}
+
+    persisted = await db_session.scalar(
+        select(ProjectSubmission).where(ProjectSubmission.id == submission.id)
+    )
+    assert persisted is not None
+    assert persisted.user_id == user.id
+    assert persisted.current_step == 1
+    assert persisted.step_code == {}
+    assert persisted.completed is False

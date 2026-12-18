@@ -55,6 +55,16 @@ async def track(
     db.add(AnalyticsEvent(user_id=user_id, event_type=event_type, properties=properties))
 
 
+def _business_user_filters() -> tuple[Any, Any]:
+    """Exclude Owner and explicitly marked internal accounts from user-level business KPIs.
+
+    User.is_internal is an Owner-managed exclusion flag; the Owner is always
+    excluded by role. Anonymous client events remain aggregate-only (ADR-68)
+    and are handled at ingestion, not by joining a user identifier later.
+    """
+    return (User.is_internal.is_(False), User.role != "owner")
+
+
 # ---------------------------------------------------------------------------
 # Funnel query
 # ---------------------------------------------------------------------------
@@ -100,7 +110,7 @@ async def _sessions_by_user(
 
 
 def _count_returned_in_window(
-    eligible: Sequence[Row[uuid.UUID, datetime]],
+    eligible: Sequence[Row[tuple[uuid.UUID, datetime]]],
     sessions_by_user: dict[uuid.UUID, list[datetime]],
     window_start_offset: timedelta,
     window_end_offset: timedelta,
@@ -141,16 +151,20 @@ async def funnel(db: AsyncSession, period_days: int = 30) -> dict[str, object]:
     # Registrations in window
     reg_count: int = (
         await db.scalar(
-            select(func.count(User.id)).where(User.created_at >= since)
+            select(func.count(User.id)).where(User.created_at >= since, *_business_user_filters())
         )
     ) or 0
 
     # First-quiz events in window (from analytics_events table)
     fq_count: int = (
         await db.scalar(
-            select(func.count(AnalyticsEvent.id)).where(
+            select(func.count(AnalyticsEvent.id))
+            .select_from(AnalyticsEvent)
+            .join(User, User.id == AnalyticsEvent.user_id)
+            .where(
                 AnalyticsEvent.event_type == "first_quiz_answer",
                 AnalyticsEvent.created_at >= since,
+                *_business_user_filters(),
             )
         )
     ) or 0
@@ -176,6 +190,7 @@ async def funnel(db: AsyncSession, period_days: int = 30) -> dict[str, object]:
                 select(User.id, User.created_at).where(
                     User.created_at >= cohort_until - timedelta(days=period_days),
                     User.created_at < cohort_until,
+                    *_business_user_filters(),
                 )
             )
         ).all()
@@ -273,9 +288,12 @@ async def curr(db: AsyncSession) -> dict[str, object]:
 
     rows = (
         await db.execute(
-            select(StudySession.user_id, StudySession.started_at).where(
+            select(StudySession.user_id, StudySession.started_at)
+            .join(User, User.id == StudySession.user_id)
+            .where(
                 StudySession.started_at >= window_start,
                 StudySession.started_at < today_start,
+                *_business_user_filters(),
             )
         )
     ).all()
@@ -335,7 +353,8 @@ async def conversion_d35(db: AsyncSession, period_days: int = 90) -> dict[str, o
     eligible_rows = (
         await db.execute(
             select(User.id, User.created_at).where(
-                User.created_at.between(eligible_since, now - timedelta(days=35))
+                User.created_at.between(eligible_since, now - timedelta(days=35)),
+                *_business_user_filters(),
             )
         )
     ).all()
@@ -348,9 +367,12 @@ async def conversion_d35(db: AsyncSession, period_days: int = 90) -> dict[str, o
     if eligible_rows:
         rows = (
             await db.execute(
-                select(AnalyticsEvent.user_id, AnalyticsEvent.created_at).where(
+                select(AnalyticsEvent.user_id, AnalyticsEvent.created_at)
+                .join(User, User.id == AnalyticsEvent.user_id)
+                .where(
                     AnalyticsEvent.event_type == "subscription_started",
                     AnalyticsEvent.user_id.in_([r[0] for r in eligible_rows]),
+                    *_business_user_filters(),
                     # Bounded, not "every subscription_started this user ever
                     # fired": a conversion can't predate the eligible window
                     # (nobody converts before registering) or postdate `now`.
@@ -394,7 +416,9 @@ async def engagement(db: AsyncSession, period_days: int = 7) -> dict[str, object
                 StudySession.started_at,
                 StudySession.ended_at,
                 StudySession.questions_answered,
-            ).where(StudySession.started_at >= since)
+            )
+            .join(User, User.id == StudySession.user_id)
+            .where(StudySession.started_at >= since, *_business_user_filters())
         )
     ).all()
 
@@ -455,7 +479,7 @@ async def weekly_30min_rate_among_payers(db: AsyncSession) -> dict[str, object]:
     since = now - timedelta(days=7)
 
     payer_ids: set[uuid.UUID] = set(
-        (await db.scalars(select(User.id).where(User.is_premium.is_(True)))).all()
+        (await db.scalars(select(User.id).where(User.is_premium.is_(True), *_business_user_filters()))).all()
     )
     if not payer_ids:
         return {"payers": 0, "at_or_above_30min": 0, "rate": None}
@@ -501,7 +525,10 @@ async def skill_mastery_stats(db: AsyncSession) -> dict[str, object]:
                 UserSkillState.skill_id,
                 func.avg(UserSkillState.p_known).label("avg_p_known"),
                 func.count(UserSkillState.user_id).label("user_count"),
-            ).group_by(UserSkillState.skill_id)
+            )
+            .join(User, User.id == UserSkillState.user_id)
+            .where(*_business_user_filters())
+            .group_by(UserSkillState.skill_id)
         )
     ).all()
 
@@ -553,9 +580,11 @@ async def unseen_first_attempt_accuracy(db: AsyncSession, window: int = H4_WINDO
     rows = (
         await db.execute(
             select(StudySession.user_id, Response.question_id, Response.correct, Response.created_at)
+            .join(User, User.id == StudySession.user_id)
             .join(Response, Response.session_id == StudySession.id)
             .join(Question, Question.id == Response.question_id)
             .where(
+                *_business_user_filters(),
                 StudySession.mode != "placement",
                 Response.declared_unknown.is_(False),
                 Question.pool == "practica",
@@ -658,13 +687,18 @@ async def conversion_steps(db: AsyncSession, days: int = 30) -> dict[str, object
     """
     since = datetime.now(UTC) - timedelta(days=days)
     registrations: int = (
-        await db.scalar(select(func.count(User.id)).where(User.created_at >= since))
+        await db.scalar(select(func.count(User.id)).where(User.created_at >= since, *_business_user_filters()))
     ) or 0
 
     async def _count(event_type: str) -> int:
         n = await db.scalar(
-            select(func.count(AnalyticsEvent.id)).where(
-                AnalyticsEvent.event_type == event_type, AnalyticsEvent.created_at >= since
+            select(func.count(AnalyticsEvent.id))
+            .select_from(AnalyticsEvent)
+            .join(User, User.id == AnalyticsEvent.user_id)
+            .where(
+                AnalyticsEvent.event_type == event_type,
+                AnalyticsEvent.created_at >= since,
+                *_business_user_filters(),
             )
         )
         return int(n or 0)

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whetzy.com/schemas/test-cases.v1.schema.json",
+  "title": "Whetzy QA test case catalogue",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repository",
+    "baseline_sha",
+    "source_matrix",
+    "fixture_catalog",
+    "execution_policy",
+    "total_cases",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "repository": {
+      "const": "Neopram/whetzy"
+    },
+    "baseline_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_matrix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fixture_catalog": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_policy": {
+      "const": "DEFERRED_UNTIL_FINAL_ACCEPTANCE"
+    },
+    "authored_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_cases": {
+      "type": "integer",
+      "minimum": 80
+    },
+    "status_semantics": {
+      "type": "object"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 80,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "family_id",
+          "title",
+          "kind",
+          "priority",
+          "state",
+          "target_path",
+          "fixture_id",
+          "acceptance",
+          "final_execution_gate",
+          "execution_status"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^QA-[0-9]{2}-[0-9]{3}$"
+          },
+          "family_id": {
+            "type": "string",
+            "pattern": "^QA-[0-9]{2}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 8
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "contract",
+              "unit",
+              "integration",
+              "concurrency",
+              "migration",
+              "security",
+              "privacy",
+              "boundary",
+              "property",
+              "recovery",
+              "negative",
+              "content",
+              "license",
+              "adversarial",
+              "resource",
+              "manual",
+              "component",
+              "accessibility",
+              "e2e",
+              "cross_browser",
+              "mobile",
+              "stress",
+              "performance",
+              "supply_chain",
+              "operations",
+              "analytics",
+              "release"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "EXISTING_NOT_RUN",
+              "TO_AUTHOR",
+              "OWNER_DECISION_REQUIRED",
+              "INDEPENDENT_REVIEW_REQUIRED"
+            ]
+          },
+          "target_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fixture_id": {
+            "type": "string",
+            "pattern": "^FX-[A-Z0-9-]+$"
+          },
+          "acceptance": {
+            "type": "string",
+            "minLength": 20
+          },
+          "final_execution_gate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_status": {
+            "const": "NOT_RUN"
+          },
+          "owner_decision_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

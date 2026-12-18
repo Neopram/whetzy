@@ -1,5 +1,7 @@
 > **ANÁLISIS incorporado al inventario v2 ([`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md)); sigue siendo solo documentación, sin ADR ni implementación.** Generado el 2026-11-02 sobre `origin/master` = `7b145b8f`. Las dimensiones 121–160 son **propuestas** hasta que el dueño apruebe este análisis. La numeración y el historial de las 120 originales (`WHETZY_SCORECARD.md`) **no se tocan**. Diseño del sistema de seguimiento: [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md). No se modificó código, infraestructura, producción, precios, permisos ni migraciones.
 
+> **Estado actualizado 2026-11-30:** el Owner aprobó por ADR-101 la incorporación al roadmap de las nueve dimensiones NEW_PROPOSED (122, 124, 126, 127, 133, 144, 148, 151 y 153). La aprobación es de alcance y criterios; no implica implementación, verificación ni puntuación. La nota histórica «sin ADR» del análisis original ya no describe la decisión vigente.
+
 # WHETZY — Dimensiones 121–160: contraste con las 120 y criterios de aceptación
 
 ## 1. Resultado del contraste (resumen)
@@ -204,3 +206,15 @@ Ver §4.
 2. **Conflicto con ADR-95 #8** en 145 y con ADR-95 #5 en todo el programa: cada fila debe declarar la **decisión concreta que ayuda a tomar**.
 3. **Conflicto potencial con el cuadro de 120.** `WHETZY_SCORECARD.md` contiene porcentajes manuales; bajo las nuevas reglas queda como **histórico/opinión** (ver marco §9).
 4. **Nada de esto está implementado.** Ningún criterio de las nuevas filas se ha ejecutado salvo los tres registros de muestra del marco.
+
+
+## Addendum — relación con D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` no crea otras quince dimensiones ni aprueba las propuestas 121–160. Se debe construir un crosswalk entre D01–D15 y las dimensiones ya existentes para detectar cobertura, solapamiento y vacíos. La aprobación de alcance quedó resuelta por ADR-101; la implementación sigue sujeta a reconciliación individual, ledger, privacidad, seguridad, coste y evidencia. No cambia la clasificación ni la puntuación.
+
+
+## Ratificación de assurance — ADR-101 (2026-11-30)
+
+El Owner aprueba incorporar al roadmap las nueve propuestas clasificadas NEW_PROPOSED: 122, 124, 126, 127, 133, 144, 148, 151 y 153. Su aprobación es de alcance/criterios, no certifica implementación ni cambia puntuaciones. Se conserva la clasificación original de las demás 31 propuestas (23 COVERED_EXTENDS, 2 MERGED_INTO y 6 NOT_APPLICABLE_YET), y se prohíbe el doble conteo de propiedades transversales como 124/158.
+
+Crosswalk y criterios de aceptación: [WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md](docs/WHETZY_EXPANSION_SCOPE_APPROVAL_2026-11-30.md). El detalle de 122, 124, 126, 127, 133, 144, 148, 151 y 153 se integra a W0/W1/W3/W6/W7/W8/W9/W11 según ese mapa. La dimensión 127 sigue requiriendo historial operativo; 124 se deriva de las pruebas de idempotencia de cada dominio y no debe puntuarse como una implementación separada.

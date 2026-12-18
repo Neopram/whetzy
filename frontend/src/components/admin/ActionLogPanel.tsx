@@ -7,8 +7,8 @@ import styles from './UsersPanel.module.css';
 import { useAdminForbidden } from './forbidden';
 
 /**
- * Admin → Registro (44.3, docs/PLAN_BACKOFFICE.md B6): quién abrió qué ficha y
- * qué hizo, con su motivo. Solo se lee: nada aquí lo edita ni lo borra.
+ * Admin → Registro (44.3, docs/PLAN_BACKOFFICE.md B6): quién hizo qué, con qué
+ * resultado y request ID para correlacionar el evento con logs. Solo lectura.
  */
 export function ActionLogPanel() {
   const { t, i18n } = useTranslation();
@@ -49,7 +49,17 @@ export function ActionLogPanel() {
             <span className={styles.muted}>{when(it.created_at)}</span>
             <span className={styles.username}>{t([`admin.log.actions.${it.action}`, `producto:adminPanel.logActions.${it.action}`], { defaultValue: it.action })}</span>
             <span>{it.actor_username ?? '—'} → {it.target_username ?? '—'}</span>
-            <span className={styles.muted}>{it.reason ?? '—'}</span>
+            <div className={styles.logMeta}>
+              <span className={styles.muted}>{it.reason ?? '—'}</span>
+              <span className={it.result === 'success' ? styles.ok : styles.warn}>
+                {t('admin.log.result')}: {t(`admin.log.results.${it.result}`, { defaultValue: it.result })}
+              </span>
+              {it.request_id && (
+                <span className={styles.muted}>
+                  {t('admin.log.requestId')}: <code className={styles.logRequestId}>{it.request_id}</code>
+                </span>
+              )}
+            </div>
           </li>
         ))}
       </ul>

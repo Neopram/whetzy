@@ -523,3 +523,51 @@ Tras documentar su estado, se **archivaron** con `archive_session` (estado devue
 | `session_01WruEMjvpLW7jAqJDoYm4G8` (esta, coordinadora) | **No puedo archivarme a mí misma**; termina al acabar la misión. Cierre manual: archivarla desde la interfaz de Claude Code una vez leído el resumen | — |
 
 No quedó ningún proceso local de esta sesión en ejecución (comprobado con `ps` tras la parada). Los agentes de lectura lanzados en la misión (7) ya habían terminado.
+
+
+---
+
+## Addendum de reconciliación — 2026-11-29 (PRs #407–#410 y PR #489)
+
+El historial de este inventario conserva el estado observado el 2026-11-02. El estado actual, comprobado en GitHub el 2026-11-29, es distinto:
+
+- Solo existe una PR abierta en el repositorio: **#489**, draft y sin merge. HEAD `629787d33ca68d0bff8492e4fdbcc67f6dbdb37f`, base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`, 366 commits, 234 archivos cambiados (+18.965 / −1.952).
+- #407–#410 están cerradas sin merge por la operación administrativa de cierre. No deben reabrirse ni fusionarse individualmente en paralelo a #489. Sus ramas originales se mantienen como evidencia histórica y fuente de comparación.
+- Rescate selectivo verificado en #489:
+  - #407: labels accesibles en los campos de hueco, foco visible en Tracks y eliminación de la promesa Free “unlimited” no demostrada.
+  - #408: `CertificationPurchase.price_usd` pasa a `Numeric(10,2)`/`Decimal`; índice parcial concurrente para `credit_ledger.lot_id`.
+  - #409: compras de certificación reembolsadas se conservan con `revoked_at`; índice único parcial permite una sola compra activa; replay de la transaction ID no restaura el derecho.
+  - #410: contrato `total_questions: int | None`; las rutas de Marketplace/Tracks/Evidence/Checkout no exponen cifras restringidas de catálogo al plan Free.
+- #408/#409 se reencadenaron en la cabeza de #489. No se deben importar sus migraciones antiguas con `down_revision=20261101_llm_calls`; la secuencia actual termina en `20261129_cert_purchase_revoked`.
+- El directorio Alembic contiene 84 ficheros. La cabeza es la prevista por el código, todavía no verificada con `alembic heads`/PostgreSQL.
+- No se ejecutaron pruebas como parte de esta reconciliación y no hubo cambios en `master`, merge ni despliegue.
+
+La integración se centraliza en #489 para evitar ramas de migración divergentes y conflictos repetidos en i18n, CHANGELOG, modelos y documentación.
+
+
+### Addendum — rescate de #488 sin merge (2026-11-29)
+
+#488 se cerró sin merge por contaminación del integrador. Se inspeccionó el diff por archivo y se portaron selectivamente a #489:
+- Rate limiting PostgreSQL en staging/production usando la tabla shared_rate_limit_buckets ya migrada en #489, con HMAC-SHA256 por entorno/ventana y 503 fail-closed.
+- Lifecycle de siete tareas background con tracking, logging y cancelación/await antes del drain de telemetría y cierre de DB.
+
+No se portó:
+- practice_answers en readiness de exams.py (requiere contrato y UI).
+- metric_registry.py parcial (métricas NPS y definición de población requieren decisiones Owner).
+- Los artefactos de documentación/CI, E2E, lockfiles y componentes de UI de la rama histórica sin comparar con el sistema actual.
+
+La rama fuente #488 no se reabre ni se fusiona. El rescate se valida en #489; tests todavía pendientes.
+
+
+## Continuity reference — 2026-11-29
+
+The current strategic scope is documented in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`; it adds D01–D15 as audit domains and retains the twelve-wave program. This note does not update branch inventory or imply that all listed domains are implemented. Refresh live branch/PR/HEAD data from GitHub before integration.
+
+
+## Snapshot de continuidad — 2026-11-29 (antes del commit de esta nota)
+
+- PR #489 abierta, draft y sin fusionar; rama `feat/whetzy-clean-transform-2026-11-28` sobre `master`.
+- HEAD observado: `23311341f9f2a094ff160e33d46ccd459332c438`; comparación: 493 ahead / 0 behind; merge base `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+- 300 archivos cambiados (+20.986 / −1.991) en la PR.
+- Run `46230887230`: failure en Android/frontend/E2E/backend y `steps=null` en los cuatro jobs. No hay evidencia de tests ejecutados.
+- Este es un snapshot fechado, no un puntero vivo. Refrescar GitHub antes de continuar. No merge ni deploy.

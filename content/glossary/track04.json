@@ -7,7 +7,8 @@
       "term_en": "SOLID",
       "definition_es": "Cinco principios de diseño orientado a objetos: Responsabilidad Única, Abierto/Cerrado, Sustitución de Liskov, Segregación de Interfaces e Inversión de Dependencias. Buscan código cohesivo y poco acoplado.",
       "definition_en": "Five object-oriented design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation and Dependency Inversion. They aim for cohesive, loosely coupled code.",
-      "source": "Robert C. Martin — Clean Architecture / Agile Software Development"
+      "source": "Robert C. Martin — Clean Architecture / Agile Software Development",
+      "skill_id": "sk040201"
     },
     {
       "id": "gl04_02",
@@ -15,7 +16,8 @@
       "term_en": "Idempotency (HTTP)",
       "definition_es": "Propiedad por la que repetir la misma petición produce el mismo efecto en el servidor que hacerla una vez. GET, PUT y DELETE son idempotentes; POST, en general, no.",
       "definition_en": "The property whereby repeating the same request has the same effect on the server as making it once. GET, PUT and DELETE are idempotent; POST generally is not.",
-      "source": "RFC 9110 — HTTP Semantics §9.2.2 (Idempotent Methods)"
+      "source": "RFC 9110 — HTTP Semantics §9.2.2 (Idempotent Methods)",
+      "skill_id": "sk040303"
     },
     {
       "id": "gl04_03",
@@ -23,7 +25,8 @@
       "term_en": "REST",
       "definition_es": "Estilo arquitectónico para APIs basado en recursos identificados por URI, manipulados con métodos HTTP uniformes y representaciones (JSON, etc.), sin estado de sesión en el servidor.",
       "definition_en": "An architectural style for APIs based on resources identified by URI, manipulated through uniform HTTP methods and representations (JSON, etc.), with no server-side session state.",
-      "source": "Roy T. Fielding — Architectural Styles and the Design of Network-based Software Architectures (dissertation, ch. 5)"
+      "source": "Roy T. Fielding — Architectural Styles and the Design of Network-based Software Architectures (dissertation, ch. 5)",
+      "skill_id": "sk040301"
     },
     {
       "id": "gl04_04",
@@ -31,7 +34,8 @@
       "term_en": "Normalization (databases)",
       "definition_es": "Proceso de estructurar tablas para eliminar redundancia y anomalías de actualización. La 3FN exige que cada atributo no clave dependa de la clave, de toda la clave y de nada más que la clave.",
       "definition_en": "The process of structuring tables to remove redundancy and update anomalies. 3NF requires every non-key attribute to depend on the key, the whole key, and nothing but the key.",
-      "source": "C. J. Date — An Introduction to Database Systems; PostgreSQL 16 documentation"
+      "source": "C. J. Date — An Introduction to Database Systems; PostgreSQL 16 documentation",
+      "skill_id": "sk040402"
     },
     {
       "id": "gl04_05",
@@ -39,7 +43,8 @@
       "term_en": "ACID",
       "definition_es": "Garantías de las transacciones: Atomicidad (todo o nada), Consistencia (invariantes preservadas), Aislamiento (transacciones concurrentes no se interfieren) y Durabilidad (lo confirmado persiste).",
       "definition_en": "Transaction guarantees: Atomicity (all or nothing), Consistency (invariants preserved), Isolation (concurrent transactions don't interfere) and Durability (committed data persists).",
-      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 7"
+      "source": "Kleppmann — Designing Data-Intensive Applications, ch. 7",
+      "skill_id": "sk040401"
     },
     {
       "id": "gl04_06",
@@ -55,7 +60,8 @@
       "term_en": "JWT (JSON Web Token)",
       "definition_es": "Token firmado (header.payload.signature) que transporta claims. El payload es legible (no cifrado), así que no debe llevar secretos; hay que rechazar `alg: none` y validar siempre la firma.",
       "definition_en": "A signed token (header.payload.signature) carrying claims. The payload is readable (not encrypted), so it must not hold secrets; reject `alg: none` and always verify the signature.",
-      "source": "RFC 7519 — JSON Web Token; OWASP JWT Cheat Sheet"
+      "source": "RFC 7519 — JSON Web Token; OWASP JWT Cheat Sheet",
+      "skill_id": "sk040502"
     },
     {
       "id": "gl04_08",
@@ -63,7 +69,8 @@
       "term_en": "Password hashing (Argon2/bcrypt)",
       "definition_es": "Guardar contraseñas mediante funciones lentas y con sal, diseñadas para resistir fuerza bruta. Argon2id y bcrypt son memory-hard/costosas a propósito; nunca usar hashes rápidos (MD5/SHA-256) a secas.",
       "definition_en": "Storing passwords via slow, salted functions designed to resist brute force. Argon2id and bcrypt are deliberately memory-hard/costly; never use plain fast hashes (MD5/SHA-256).",
-      "source": "RFC 9106 — Argon2; OWASP Password Storage Cheat Sheet"
+      "source": "RFC 9106 — Argon2; OWASP Password Storage Cheat Sheet",
+      "skill_id": "sk040504"
     },
     {
       "id": "gl04_09",
@@ -71,7 +78,8 @@
       "term_en": "Image vs container (Docker)",
       "definition_es": "Una imagen es una plantilla inmutable en capas; un contenedor es una instancia en ejecución de esa imagen con una capa de escritura efímera. Compilar en multi-stage y correr como usuario no-root.",
       "definition_en": "An image is an immutable, layered template; a container is a running instance of that image with an ephemeral writable layer. Build with multi-stage and run as a non-root user.",
-      "source": "Docker documentation — Images, Containers, Multi-stage builds"
+      "source": "Docker documentation — Images, Containers, Multi-stage builds",
+      "skill_id": "sk040601"
     },
     {
       "id": "gl04_10",
@@ -79,7 +87,8 @@
       "term_en": "CI/CD",
       "definition_es": "Integración Continua (mezclar y probar cambios pequeños a menudo) y Entrega/Despliegue Continuos (automatizar el paso a producción). La pirámide de tests y los feature flags reducen el riesgo de cada despliegue.",
       "definition_en": "Continuous Integration (merging and testing small changes often) and Continuous Delivery/Deployment (automating the path to production). The test pyramid and feature flags reduce each deploy's risk.",
-      "source": "Humble & Farley — Continuous Delivery; GitHub Actions documentation"
+      "source": "Humble & Farley — Continuous Delivery; GitHub Actions documentation",
+      "skill_id": "sk040701"
     },
     {
       "id": "gl04_11",
@@ -87,7 +96,8 @@
       "term_en": "Commit",
       "definition_es": "Instantánea del repositorio registrada en el historial de Git con metadatos (autor, timestamp, mensaje descriptivo). Cada commit tiene un hash único (SHA-1 o SHA-256) que lo identifica.",
       "definition_en": "A snapshot of the repository recorded in Git history with metadata (author, timestamp, descriptive message). Each commit has a unique hash (SHA-1 or SHA-256) identifying it.",
-      "source": "Git documentation — git-commit"
+      "source": "Git documentation — git-commit",
+      "skill_id": "sk040101"
     },
     {
       "id": "gl04_12",
@@ -95,7 +105,8 @@
       "term_en": "Branch",
       "definition_es": "Puntero nombrado a un commit que permite desarrollo paralelo independiente. `main` o `master` es la rama por defecto; las ramas de feature aíslan cambios hasta integración.",
       "definition_en": "A named pointer to a commit enabling independent parallel development. `main` or `master` is the default branch; feature branches isolate changes until integration.",
-      "source": "Git documentation — git-branch; GitHub Flow"
+      "source": "Git documentation — git-branch; GitHub Flow",
+      "skill_id": "sk040102"
     },
     {
       "id": "gl04_13",
@@ -111,7 +122,8 @@
       "term_en": "Rebase",
       "definition_es": "Reaaplicar commits de una rama sobre otra para linealizar el historial. Reescribe el historial (peligroso en ramas compartidas); `--interactive` permite editar/reorganizar commits.",
       "definition_en": "Reapplying commits from one branch on top of another to linearize history. Rewrites history (dangerous on shared branches); `--interactive` allows editing/reorganizing commits.",
-      "source": "Git documentation — git-rebase"
+      "source": "Git documentation — git-rebase",
+      "skill_id": "sk040103"
     },
     {
       "id": "gl04_15",
@@ -119,7 +131,8 @@
       "term_en": "Pull Request",
       "definition_es": "Solicitud formal de integración de cambios de una rama en otra, típicamente con revisión de código y verificación de CI. Facilita discusión antes de mergear.",
       "definition_en": "A formal request to integrate changes from one branch into another, typically with code review and CI verification. Enables discussion before merging.",
-      "source": "GitHub documentation — About pull requests"
+      "source": "GitHub documentation — About pull requests",
+      "skill_id": "sk040105"
     },
     {
       "id": "gl04_16",
@@ -159,7 +172,8 @@
       "term_en": "Refactoring",
       "definition_es": "Reestructuración de código sin cambiar comportamiento externo. Mejora legibilidad, reduce complejidad y habilita cambios futuros; debe estar acompañado de tests.",
       "definition_en": "Restructuring code without changing external behavior. Improves readability, reduces complexity and enables future changes; must be accompanied by tests.",
-      "source": "Martin Fowler — Refactoring: Improving the Design of Existing Code"
+      "source": "Martin Fowler — Refactoring: Improving the Design of Existing Code",
+      "skill_id": "sk040204"
     },
     {
       "id": "gl04_21",
@@ -167,7 +181,8 @@
       "term_en": "HTTP method",
       "definition_es": "Verbo que especifica operación sobre recurso: GET (recuperar), POST (crear), PUT (reemplazar), PATCH (actualización parcial), DELETE (eliminar). Cada uno tiene semántica y propiedades de idempotencia diferentes.",
       "definition_en": "A verb specifying operation on a resource: GET (retrieve), POST (create), PUT (replace), PATCH (partial update), DELETE (remove). Each has different semantics and idempotency properties.",
-      "source": "RFC 9110 — HTTP Semantics, §9 (Methods)"
+      "source": "RFC 9110 — HTTP Semantics, §9 (Methods)",
+      "skill_id": "sk040302"
     },
     {
       "id": "gl04_22",
@@ -191,7 +206,8 @@
       "term_en": "OAuth 2.0",
       "definition_es": "Protocolo de delegación para que apps terceras soliciten datos del usuario sin almacenar contraseñas. Usa tokens de acceso con scope limitado; soporta múltiples flujos (authorization code, implicit, client credentials).",
       "definition_en": "A delegation protocol for third-party apps to request user data without storing passwords. Uses access tokens with limited scope; supports multiple flows (authorization code, implicit, client credentials).",
-      "source": "RFC 6749 — The OAuth 2.0 Authorization Framework"
+      "source": "RFC 6749 — The OAuth 2.0 Authorization Framework",
+      "skill_id": "sk040503"
     },
     {
       "id": "gl04_25",
@@ -199,7 +215,8 @@
       "term_en": "Authentication",
       "definition_es": "Verificación de identidad de un usuario o sistema (¿quién eres?). Típicamente mediante credenciales (usuario/contraseña), autenticación multifactor (MFA) o certificados.",
       "definition_en": "Verifying the identity of a user or system (who are you?). Typically via credentials (username/password), multi-factor authentication (MFA) or certificates.",
-      "source": "OWASP Authentication Cheat Sheet"
+      "source": "OWASP Authentication Cheat Sheet",
+      "skill_id": "sk040501"
     },
     {
       "id": "gl04_26",
@@ -223,7 +240,8 @@
       "term_en": "Index (database)",
       "definition_es": "Estructura de datos (B-tree, hash, etc.) que acelera búsquedas y ordenamientos en columnas. Intercambia costo de escritura por velocidad de lectura; crítico en tablas grandes.",
       "definition_en": "A data structure (B-tree, hash, etc.) accelerating lookups and sorts on columns. Trades write overhead for read speed; critical on large tables.",
-      "source": "PostgreSQL 16 documentation — Indexes"
+      "source": "PostgreSQL 16 documentation — Indexes",
+      "skill_id": "sk040403"
     },
     {
       "id": "gl04_29",
@@ -231,7 +249,8 @@
       "term_en": "ORM",
       "definition_es": "Librería que mapea tablas relacionales a objetos/clases del lenguaje (SQLAlchemy, Hibernate, Django ORM). Abstrae SQL permitiendo consultas en código; riesgo de N+1 si no se carga eagerly.",
       "definition_en": "A library mapping relational tables to language objects/classes (SQLAlchemy, Hibernate, Django ORM). Abstracts SQL enabling queries in code; N+1 risk if not eager-loaded.",
-      "source": "Fowler — Patterns of Enterprise Application Architecture (Active Record, Data Mapper)"
+      "source": "Fowler — Patterns of Enterprise Application Architecture (Active Record, Data Mapper)",
+      "skill_id": "sk040404"
     },
     {
       "id": "gl04_30",
@@ -255,7 +274,8 @@
       "term_en": "Docker Compose",
       "definition_es": "Herramienta que define aplicaciones multi-contenedor en YAML (docker-compose.yml). Simplifica orquestación local para desarrollo y testing; comando `docker compose up` arranca toda la pila.",
       "definition_en": "A tool defining multi-container applications in YAML (docker-compose.yml). Simplifies local orchestration for development and testing; `docker compose up` starts the entire stack.",
-      "source": "Docker documentation — Compose"
+      "source": "Docker documentation — Compose",
+      "skill_id": "sk040603"
     },
     {
       "id": "gl04_33",
@@ -263,7 +283,8 @@
       "term_en": "Dockerfile",
       "definition_es": "Archivo de texto con instrucciones (FROM, RUN, COPY, CMD, EXPOSE, etc.) que construye una Docker image capa a capa. Cada instrucción crea una capa; heredar de imágenes base pequeñas optimiza tamaño.",
       "definition_en": "A text file with instructions (FROM, RUN, COPY, CMD, EXPOSE, etc.) building a Docker image layer by layer. Each instruction creates a layer; inheriting from small base images optimizes size.",
-      "source": "Docker documentation — Dockerfile Reference"
+      "source": "Docker documentation — Dockerfile Reference",
+      "skill_id": "sk040602"
     },
     {
       "id": "gl04_34",
@@ -279,7 +300,8 @@
       "term_en": "Unit test",
       "definition_es": "Prueba de una función/método aislada con mocks de dependencias. Rápida, enfocada, alta cobertura. Esencial para confianza en refactoring y mantenimiento de código.",
       "definition_en": "A test of a single function/method in isolation with mocked dependencies. Fast, focused, high coverage. Essential for confidence in refactoring and code maintenance.",
-      "source": "xUnit Patterns; TDD literature"
+      "source": "xUnit Patterns; TDD literature",
+      "skill_id": "sk040704"
     },
     {
       "id": "gl04_36",
@@ -303,7 +325,8 @@
       "term_en": "Strangler Fig",
       "definition_es": "Patrón de migración incremental en el que una fachada enruta las solicitudes y va reemplazando funcionalidades del sistema heredado por otras nuevas hasta poder retirarlo.",
       "definition_en": "An incremental migration pattern where a façade routes requests while legacy functionality is replaced piece by piece by new services, until the old system can be retired.",
-      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig"
+      "source": "Strangler Fig Pattern — https://learn.microsoft.com/azure/architecture/patterns/strangler-fig",
+      "skill_id": "sk040801"
     },
     {
       "id": "gl04_39",
@@ -311,7 +334,88 @@
       "term_en": "Compensating event",
       "definition_es": "Registro añadido más tarde para anular o corregir lo que hizo un evento anterior. El registro previo se conserva intacto en el flujo, de modo que la reversión queda a la vista.",
       "definition_en": "An entry appended later to cancel or fix what an earlier event did. The earlier record stays untouched in the stream, so the reversal remains visible.",
-      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing"
+      "source": "Event Sourcing Pattern — https://learn.microsoft.com/azure/architecture/patterns/event-sourcing",
+      "skill_id": "sk040802"
+    },
+    {
+      "id": "gl04_40",
+      "track_id": "track04",
+      "skill_id": "sk040104",
+      "term_es": "Conflicto de merge",
+      "term_en": "Merge conflict",
+      "definition_es": "Situación en la que Git no puede combinar automáticamente cambios incompatibles en una misma zona. Requiere inspeccionar las versiones, decidir el resultado correcto y marcar los archivos resueltos antes de completar el merge.",
+      "definition_en": "Situation in which Git cannot automatically combine incompatible changes to the same area. It requires inspecting the versions, choosing the correct result, and marking files as resolved before completing the merge.",
+      "source": "Git documentation — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "gl04_41",
+      "track_id": "track04",
+      "skill_id": "sk040202",
+      "term_es": "Factory Method",
+      "term_en": "Factory Method",
+      "definition_es": "Patrón creacional que define una operación para crear objetos, dejando que una subclase o implementación concreta decida qué clase instanciar. Desacopla al cliente de la clase concreta creada.",
+      "definition_en": "Creational pattern that defines an operation for creating objects while allowing a subclass or concrete implementation to decide which class to instantiate. It decouples the client from the concrete class being created.",
+      "source": "Refactoring.Guru — https://refactoring.guru/design-patterns/factory-method"
+    },
+    {
+      "id": "gl04_42",
+      "track_id": "track04",
+      "skill_id": "sk040203",
+      "term_es": "Patrón Adapter",
+      "term_en": "Adapter pattern",
+      "definition_es": "Patrón estructural que envuelve una interfaz existente y la presenta mediante otra interfaz que espera el cliente. Permite colaborar a componentes incompatibles sin reescribir sus implementaciones.",
+      "definition_en": "Structural pattern that wraps an existing interface and presents it through another interface expected by the client. It lets incompatible components collaborate without rewriting their implementations.",
+      "source": "Refactoring.Guru — https://refactoring.guru/design-patterns/adapter"
+    },
+    {
+      "id": "gl04_43",
+      "track_id": "track04",
+      "skill_id": "sk040304",
+      "term_es": "OpenAPI",
+      "term_en": "OpenAPI",
+      "definition_es": "Especificación independiente del lenguaje para describir la superficie de una API HTTP: rutas, operaciones, parámetros, cuerpos, respuestas y mecanismos de seguridad. Permite generar documentación y herramientas a partir de un contrato legible por máquinas.",
+      "definition_en": "Language-independent specification for describing an HTTP API surface: paths, operations, parameters, request bodies, responses, and security mechanisms. It enables documentation and tooling to be generated from a machine-readable contract.",
+      "source": "OpenAPI Specification — https://spec.openapis.org/oas/latest.html"
+    },
+    {
+      "id": "gl04_44",
+      "track_id": "track04",
+      "skill_id": "sk040405",
+      "term_es": "Base de datos NoSQL",
+      "term_en": "NoSQL database",
+      "definition_es": "Familia de sistemas de datos que no se limita al modelo relacional tabular. Incluye modelos de documentos, clave-valor, familias de columnas y grafos; cada modelo ofrece compromisos distintos de consulta, consistencia y escalado.",
+      "definition_en": "Family of data systems not limited to the relational table model. It includes document, key-value, column-family, and graph models; each offers different trade-offs in querying, consistency, and scaling.",
+      "source": "MongoDB documentation — https://www.mongodb.com/resources/basics/databases/nosql-explained"
+    },
+    {
+      "id": "gl04_45",
+      "track_id": "track04",
+      "skill_id": "sk040604",
+      "term_es": "Volumen y red Docker",
+      "term_en": "Docker volume and network",
+      "definition_es": "Un volumen conserva datos fuera del ciclo de vida de un contenedor; una red conecta contenedores y controla cómo se descubren y comunican. Ambos recursos se gestionan por separado de la imagen.",
+      "definition_en": "A volume preserves data outside a container's lifecycle; a network connects containers and controls how they discover and communicate with one another. Both resources are managed separately from the image.",
+      "source": "Docker documentation — https://docs.docker.com/engine/storage/volumes/"
+    },
+    {
+      "id": "gl04_46",
+      "track_id": "track04",
+      "skill_id": "sk040702",
+      "term_es": "GitHub Actions",
+      "term_en": "GitHub Actions",
+      "definition_es": "Plataforma de automatización que ejecuta workflows definidos en YAML ante eventos del repositorio o mediante programación. Un workflow agrupa jobs y steps que pueden construir, probar y publicar software.",
+      "definition_en": "Automation platform that runs YAML-defined workflows in response to repository events or on a schedule. A workflow groups jobs and steps that can build, test, and publish software.",
+      "source": "GitHub Actions documentation — https://docs.github.com/actions"
+    },
+    {
+      "id": "gl04_47",
+      "track_id": "track04",
+      "skill_id": "sk040703",
+      "term_es": "Despliegue continuo",
+      "term_en": "Continuous deployment",
+      "definition_es": "Práctica en la que cada cambio que supera automáticamente las puertas de calidad se despliega en producción sin una aprobación manual por cambio. Se diferencia de la entrega continua, donde el despliegue puede requerir una decisión humana.",
+      "definition_en": "Practice in which every change that passes automated quality gates is deployed to production without a manual approval for each change. It differs from continuous delivery, where deployment may require a human decision.",
+      "source": "Martin Fowler — Continuous Delivery: https://martinfowler.com/bliki/ContinuousDelivery.html"
     }
   ]
 }

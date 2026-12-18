@@ -167,3 +167,8 @@ Series 22.2 Status: **Security headers completed**, CORS configuration fixed, te
 - CWE-384: Session Fixation
 - CWE-613: Insufficient Session Expiration
 - OWASP ASVS 5.0 (Level 2)
+
+
+## Addendum — amenazas de D01–D15 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade amenazas para perfiles cognitivos y eventos de aprendizaje, ingesta de fuentes, sandbox/escenarios, credenciales, experimentación, comunidad, recomendaciones profesionales, proveedores de IA, integraciones, antifraude y analítica. Tratar inferencias de aprendizaje como datos personales potencialmente sensibles por contexto; minimizar y versionar; modelar amenazas de abuso/filtración y probar los límites del sandbox. Esta nota no confirma que todas las amenazas se hayan materializado ni reemplaza el threat model específico de cada flujo.

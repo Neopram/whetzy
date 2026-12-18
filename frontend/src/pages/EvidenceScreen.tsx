@@ -1,20 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './EvidenceScreen.module.css';
 
-const CAPTURE_DATE = '2026-11-01';
-
-// Catálogo real, y la única copia de estos números en esta página.
+// Evidence describes what can be substantiated publicly. Catalog bank-size
+// counters are intentionally omitted for Free/public visitors (ADR-98).
 //
-// Estaban escritos a mano dentro de dos cadenas y se quedaron en «8 tracks
-// 3 419 Q» mientras el banco crecía a 11 tracks y 4.724 preguntas: la página
-// que existe para publicar evidencia reproducible publicaba dos cifras falsas.
-// `scripts/check_docs.py` (sección 4) los compara contra
-// `content/curriculum/tracks.json` y `content/questions/` y FALLA si mienten,
-// así que la próxima vez que el banco crezca el guardia avisa en vez de que
-// nadie se entere. Si cambias uno a mano sin que el contenido lo respalde,
-// CI se pone en rojo — que es la idea.
-import { CATALOG_COURSES, CATALOG_TRACKS } from '../lib/catalog';
+
 import { BrandMark } from '../components/common/BrandMark';
 import { DecorPiece } from '../components/common/NeonArt';
 
@@ -26,9 +17,23 @@ const BEHIND_KEYS = ['catalogBreadth', 'videoContent', 'community', 'mobileNativ
 
 export function EvidenceScreen() {
   const { t } = useTranslation();
+  const [buildMeta, setBuildMeta] = useState<{
+    code: string | null;
+    contentTree: string | null;
+    contentUpdatedAt: string | null;
+  }>({ code: null, contentTree: null, contentUpdatedAt: null });
 
   useEffect(() => {
     document.title = t('evidence.pageTitle');
+    const readMeta = (name: string): string | null => {
+      const value = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content?.trim();
+      return value || null;
+    };
+    setBuildMeta({
+      code: readMeta('whetzy-build'),
+      contentTree: readMeta('whetzy-content-tree'),
+      contentUpdatedAt: readMeta('whetzy-content-updated-at'),
+    });
   }, [t]);
 
   return (
@@ -43,9 +48,17 @@ export function EvidenceScreen() {
           </div>
           <h1 className={styles.heroTitle}>{t('evidence.heroTitle')}</h1>
           <p className={styles.heroSub}>{t('evidence.heroSub')}</p>
-          <p className={styles.captureDate}>
-            {t('evidence.capturedLabel')}: {CAPTURE_DATE}
+          <p className={styles.captureDate} role="note" data-testid="evidence-snapshot-status">
+            {t('evidence.snapshotStatus')}
           </p>
+          <dl className={styles.captureDate} data-testid="evidence-build-meta">
+            <dt>{t('evidence.codeBuildLabel')}</dt>
+            <dd><code>{buildMeta.code ?? t('evidence.buildUnavailable')}</code></dd>
+            <dt>{t('evidence.contentSnapshotLabel')}</dt>
+            <dd><code>{buildMeta.contentTree ?? t('evidence.buildUnavailable')}</code></dd>
+            <dt>{t('evidence.contentUpdatedLabel')}</dt>
+            <dd>{buildMeta.contentUpdatedAt ?? t('evidence.buildUnavailable')}</dd>
+          </dl>
         </div>
       </header>
 
@@ -82,7 +95,7 @@ export function EvidenceScreen() {
             {BEHIND_KEYS.map((k) => (
               <li key={k}>
                 <strong>{t(`evidence.behind.${k}.label`)}</strong>{' '}
-                {t(`evidence.behind.${k}.text`, { tracks: CATALOG_TRACKS, courses: CATALOG_COURSES })}
+                {t(`evidence.behind.${k}.text`)}
               </li>
             ))}
           </ul>
@@ -90,7 +103,7 @@ export function EvidenceScreen() {
       </main>
 
       <footer className={styles.footer}>
-        <p>{t('evidence.footer')} · <a href="/" className={styles.link}>{t('evidence.backToApp')}</a> · {t('evidence.engineLicense')} · {t('evidence.contentPsf')}</p>
+        <p>{t('evidence.footer')} · <a href="/" className={styles.link}>{t('evidence.backToApp')}</a> · {t('evidence.engineLicense')} · {t('evidence.contentLicense')}</p>
       </footer>
     </div>
   );

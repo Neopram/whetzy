@@ -20,7 +20,7 @@ function nextKey(prefix: string): string {
 export function renderInline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   // Un solo paso con alternancia: code | bold | italic | link, el resto es texto.
-  const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  const pattern = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = pattern.exec(text))) {
@@ -30,12 +30,22 @@ export function renderInline(text: string): ReactNode[] {
     else if (bold !== undefined) out.push(<strong key={nextKey('b')}>{bold}</strong>);
     else if (italic !== undefined) out.push(<em key={nextKey('i')}>{italic}</em>);
     else if (linkText !== undefined) {
-      const external = /^https?:\/\//.test(linkHref);
-      out.push(
-        <a key={nextKey('a')} href={linkHref} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-          {linkText}
-        </a>,
-      );
+      const destination = safeLinkHref(linkHref);
+      // An unsafe or malformed destination degrades to plain text; content
+      // remains readable and no executable URL reaches the DOM.
+      if (!destination) {
+        out.push(linkText);
+      } else {
+        out.push(
+          <a
+            key={nextKey('a')}
+            href={destination.href}
+            {...(destination.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {linkText}
+          </a>,
+        );
+      }
     }
     last = pattern.lastIndex;
   }
@@ -77,6 +87,49 @@ function renderTable(lines: string[]): ReactNode {
 
 const isTableSeparator = (line: string) => /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?$/.test(line.trim());
 const isTableRow = (line: string) => line.trim().startsWith('|');
+
+/**
+ * Resolve a markdown destination before creating an anchor.
+ *
+ * Only web/mail/telephone protocols are allowed. Relative paths and fragments
+ * resolve against the app's own origin. Removing ASCII controls for the
+ * validation pass prevents strings such as "java\nscript:" from bypassing the
+ * scheme check; the original trimmed destination is kept for display.
+ */
+function safeLinkHref(rawHref: string): { href: string; external: boolean } | null {
+  const href = rawHref.trim();
+  if (!href) return null;
+
+  // Remove control characters that URL parsers normalize away, but keep
+  // ordinary spaces so relative paths retain the same meaning in the anchor.
+  const validationValue = Array.from(href)
+    .filter((character) => {
+      const code = character.charCodeAt(0);
+      return code > 0x1f && code !== 0x7f;
+    })
+    .join('');
+  if (!validationValue || validationValue.startsWith('//')) return null;
+
+  // Browsers and URL parsers can normalize whitespace inside a scheme-like
+  // prefix (for example, "java script:") differently. Reject dangerous or
+  // unsupported schemes after removing whitespace from the prefix candidate.
+  const compact = validationValue.replace(/\s+/g, '');
+  const scheme = compact.match(/^([a-z][a-z0-9+.-]*):/i)?.[1]?.toLowerCase();
+  if (scheme && !['http', 'https', 'mailto', 'tel'].includes(scheme)) return null;
+
+  try {
+    const parsed = new URL(validationValue, 'https://whetzy.invalid/');
+    if (!['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) return null;
+    return {
+      href: validationValue,
+      external:
+        (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+        parsed.origin !== 'https://whetzy.invalid',
+    };
+  } catch {
+    return null;
+  }
+}
 
 /** Convierte el cuerpo markdown de un artículo (sin frontmatter) en nodos React. */
 export function renderMarkdown(markdown: string): ReactNode[] {

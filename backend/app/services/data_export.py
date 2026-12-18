@@ -12,8 +12,9 @@ Qué no sale nunca, aunque esté en una tabla exportada:
 
 - secretos: el hash de la contraseña, el secreto TOTP y los códigos de
   respaldo, el hash de cada token, las claves de los avisos push;
-- datos de otra persona: quién reportó o bloqueó al alumno, y el id y la IP
-  del titular en el registro de administración (art. 15.4).
+- datos de terceros: quién reportó o bloqueó al alumno; en `admin_action_log`
+  se omiten IDs, IP, request ID y payload JSON de terceros, y también la nota
+  actor-side que pudiera describir a otra persona (art. 15.4).
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ from app.models.session import Response as QuizResponse
 from app.models.session import StudySession
 from app.models.user import User
 
-EXPORT_VERSION = 2
+EXPORT_VERSION = 4
 
 # Columnas que no salen de ninguna tabla: credenciales o claves, no datos sobre
 # la persona (ASVS V8.3). El perfil sale de `users` sin la contraseña.
@@ -57,10 +58,10 @@ class Rule:
 EXPORTED: dict[str, Rule] = {
     name: Rule()
     for name in (
-        "analytics_events", "audit_log", "bootcamp_enrollments", "campaign_clicks",
+        "analytics_events", "audit_log", "billing_provider_events", "bootcamp_enrollments", "campaign_clicks",
         "certificates", "certification_purchases", "credit_expense_caps", "credit_ledger",
         "email_verification_tokens", "experiment_assignments", "gdpr_requests",
-        "instructor_enrollments", "instructors", "jobs", "league_entries",
+        "instructor_enrollments", "instructors", "jobs", "learning_assistance_events", "league_entries",
         "lesson_completions", "lesson_views", "mastery_reports", "mock_exam_attempts",
         "oauth_accounts", "paddle_subscriptions", "password_reset_tokens",
         "project_submissions", "promo_code_redemptions", "push_subscriptions",
@@ -70,6 +71,9 @@ EXPORTED: dict[str, Rule] = {
     )
 }
 EXPORTED |= {
+    # Ledger mínimo de proveedores: se exporta al titular, pero se omite la FK
+    # interna user_id porque el apartado tables ya está dentro de su export.
+    "billing_provider_events": Rule(drop={"user_id": frozenset({"user_id"})}),
     # Un duelo y un referido son de dos personas; el otro solo aparece por su id.
     "duels": Rule(
         match=("challenger_id", "opponent_id"),
@@ -87,7 +91,17 @@ EXPORTED |= {
     ),
     # Lo que el titular hizo con su cuenta, sin el id ni la IP del titular.
     "admin_action_log": Rule(
-        match=("target_user_id",), drop={"target_user_id": frozenset({"actor_id", "ip"})}
+        match=("actor_id", "target_user_id"),
+        drop={
+            # Actor-side notes may describe another learner or contain internal support context.
+            "actor_id": frozenset({
+                "actor_id", "target_user_id", "ip", "request_id", "reason", "data",
+            }),
+            # For the affected learner, keep the reason about their own case only.
+            "target_user_id": frozenset({
+                "actor_id", "target_user_id", "ip", "request_id", "data",
+            }),
+        },
     ),
 }
 

@@ -188,13 +188,13 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 
 - `users` (`models/user.py`): `is_premium` (`:47`), `stripe_*` (`:81-82`), `subscription_status/tier/expires_at/provider` (`:83-89`), `paddle_subscription_id` (`:92`), `eu_withdrawal_waiver_at` (`:93`), `granted_tier(_expires_at)` (`:97-98`), `is_internal` (`:148`).
 - `paddle_events` (`models/paddle_event.py:26-35`): PK `event_id`, índice en `entity_id`, sin FK. Migración `alembic/versions/20261012_paddle_events.py`.
-- `credit_ledger` (`models/economy.py:67-104`): FK a `users`; `lot_id` FK a sí misma.
+- `credit_ledger` (`models/economy.py`): FK a `users`; `lot_id` FK a sí misma; índice parcial `ix_credit_ledger_lot_id` para lotes no NULL.
 - `referral_codes` (`:107-119`): `user_id` único → `users`.
 - `referrals` (`:122-145`): `referrer_id`, `referred_id` (único) → `users`; `uq_referrer_referred`.
 - `promo_codes` (`:148-171`); `promo_code_redemptions` (`:174-196`): FK a `promo_codes`, `users` y `credit_ledger`; `uq_user_promo`.
 - `credit_expense_caps` (`:199-222`): solo modelo, sin uso (residual).
 - `mastery_reports` (`:225-245`): `request_id` único.
-- `certification_purchases` (`models/exam.py:130-156`): `uq_certification_purchases_user_track`; FK a `users` (CASCADE) y `tracks`.
+- `certification_purchases` (`models/exam.py`): `Numeric(10,2)` para `price_usd`; `revoked_at` conserva compras reembolsadas; índice único parcial `uq_certification_purchases_user_track_active` limita a una compra vigente por usuario/track; FK a `users` (CASCADE) y `tracks`.
 - Marketplace (`models/instructor.py`): `instructors` (1:1 con user, `:23-64`); `instructor_courses` (FK instructor, `:67-109`); `instructor_enrollments` (`uq_instructor_course_user`, `:112-143`); `instructor_payouts` (FK instructor, sin único, `:146-180`).
 - Residual sin uso fuera de exportaciones: `payment_rail_config`, `stripe_customers`, `paddle_subscriptions`, `payment_webhooks` (`models/payment.py:39-118`). Solo `PaymentService.get_config` (`payment_service.py:35-54`) los toca, y no tiene llamadores.
 
@@ -462,3 +462,13 @@ No guarda (`llm_call.py:4-5`; `telemetry.py:4-5`): ni `user_id`, ni el texto del
 ## 7. Cuentas internas y métricas de negocio
 
 Las cifras del Command Center (MRR, pagadores, K-factor) son **estimaciones**: MRR = Σ(precio configurado × cuenta por tier), no cobros reales (`admin.py:1222-1231`). Cuentas internas (`is_internal`) y `role=owner` se excluyen de «usuarios reales» (`admin.py:601-603`). **No verificado:** que los precios configurados coincidan con los de Paddle en producción.
+
+
+## Estado del rescate de reembolsos en la rama #489 — 2026-11-29
+
+El diagrama y las notas anteriores describen el corte histórico de `master`. En #489, el servicio ya conserva cada compra reembolsada con `revoked_at`, `purchase_for()` solo devuelve compras vigentes, el índice parcial permite recomprar sin perder el historial y un replay de la misma transaction ID devuelve el registro revocado en vez de conceder un derecho nuevo. El endpoint de administración incluye el timestamp de revocación. Esta mejora sigue pendiente de ejecutar migraciones y validar en PostgreSQL; no se ha fusionado ni desplegado.
+
+
+## Business capability scope — 2026-11-29
+
+See `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`, especially D08 Career Intelligence, D11 Unit Economics and D15 Product Intelligence. Preserve the existing Free/Pro Max positioning and pricing decisions. New metrics must distinguish gross/net revenue, taxes, payment fees, AI/infrastructure/support costs, refunds and chargebacks. No entitlement or pricing change is authorized by this catalog.

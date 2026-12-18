@@ -21,36 +21,77 @@ const localStorageMock = {
 };
 Object.defineProperty(globalThis, 'localStorage', { value: localStorageMock });
 
-// jsdom trae ni Worker ni URL.createObjectURL, y useRuntime('js') usa los dos
-// (JS_WORKER_SRC -> Blob -> new Worker(url)). Sin este doble, el test de
-// useRuntime muere con `ReferenceError: Worker is not defined` (22.9).
-//
-// El doble ejecuta el codigo EN EL MISMO hilo reproduciendo el contrato del
-// worker real de src/hooks/useRuntime.ts: recibe {code}, captura console.* y
-// responde {output, error, timedOut}. Sirve para probar el cableado de runJs
-// (promesa, timeout, settle una sola vez, terminate); **NO prueba el aislamiento
-// real**, que solo existe en un navegador de verdad y se cubre en e2e.
+// jsdom trae ni Worker ni MessageChannel; este doble mantiene el contrato de
+// runJs y usa el puerto transferido para devolver el resultado. Ejecuta en el
+// mismo hilo y **NO prueba aislamiento ni CSP**: eso se verifica en E2E real.
+
+// jsdom does not expose MessageChannel in every supported Node/jsdom pairing.
+// This paired-port double is sufficient for the FakeWorker below; browser E2E
+// uses the real browser MessageChannel and transfer semantics.
+if (typeof globalThis.MessageChannel === 'undefined') {
+  class FakeMessagePort {
+    onmessage: ((event: MessageEvent) => void) | null = null;
+    onmessageerror: ((event: MessageEvent) => void) | null = null;
+    peer: FakeMessagePort | null = null;
+    closed = false;
+
+    postMessage(data: unknown): void {
+      if (this.closed || !this.peer || this.peer.closed) return;
+      const receiver = this.peer;
+      queueMicrotask(() => {
+        if (!receiver.closed) receiver.onmessage?.({ data } as MessageEvent);
+      });
+    }
+
+    start(): void {}
+    close(): void { this.closed = true; }
+  }
+
+  class FakeMessageChannel {
+    readonly port1 = new FakeMessagePort() as unknown as MessagePort;
+    readonly port2 = new FakeMessagePort() as unknown as MessagePort;
+
+    constructor() {
+      (this.port1 as unknown as FakeMessagePort).peer = this.port2 as unknown as FakeMessagePort;
+      (this.port2 as unknown as FakeMessagePort).peer = this.port1 as unknown as FakeMessagePort;
+    }
+  }
+
+  Object.defineProperty(globalThis, 'MessageChannel', {
+    value: FakeMessageChannel,
+    writable: true,
+    configurable: true,
+  });
+}
+
 class FakeWorker {
   onmessage: ((e: { data: unknown }) => void) | null = null;
   onerror: ((e: { message?: string }) => void) | null = null;
   terminated = false;
 
-  postMessage(data: { code: string }): void {
+  postMessage(data: { code: string }, transfer?: Transferable[]): void {
+    const resultPort = transfer?.[0] as MessagePort | undefined;
     const logs: string[] = [];
     const log = (...args: unknown[]) => {
       logs.push(args.map(x => (typeof x === 'object' && x !== null ? JSON.stringify(x) : String(x))).join(' '));
     };
     const console_ = { log, error: log, warn: log, info: log, debug: log };
-    let error: string | null = null;
-    try {
-      new Function('console', data.code)(console_);
-    } catch (err) {
-      error = err instanceof Error ? err.message : String(err);
-    }
-    queueMicrotask(() => {
-      if (this.terminated) return;
-      this.onmessage?.({ data: { output: logs.join('\n'), error, timedOut: false } });
-    });
+    void (async () => {
+      let error: string | null = null;
+      try {
+        const execute = new Function(
+          'console',
+          `return (async function() {\n${data.code}\n}).call(undefined)`,
+        );
+        await execute(console_);
+      } catch (err) {
+        error = err instanceof Error ? err.message : String(err);
+      }
+      queueMicrotask(() => {
+        if (this.terminated) return;
+        resultPort?.postMessage({ output: logs.join('\n'), error, timedOut: false });
+      });
+    })();
   }
 
   terminate(): void {
@@ -67,8 +108,7 @@ Object.defineProperty(globalThis, 'Worker', {
   configurable: true,
 });
 
-// Siempre, no solo si falta: jsdom 30 trae su propio createObjectURL y revienta
-// (`reading '_buffer'`) con el Blob que construye useRuntime. El FakeWorker no
-// lee la URL, así que el doble basta.
+// Keep download tests deterministic: jsdom's Blob URL implementation differs
+// from browsers. This stub is for UI download flows, not the JS Worker runtime.
 URL.createObjectURL = () => 'blob:fake';
 URL.revokeObjectURL = () => undefined;

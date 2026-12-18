@@ -4,7 +4,6 @@ import i18n from '../i18n';
 import { ApiError, auth, billing, exams, type PaddleConfig, type UserRead } from '../services/api';
 import { trackCheckout } from '../lib/fxAnalytics';
 import { loadPaddle, parseCheckoutRequest, type PaddleEvent, type PaddlePlan } from '../lib/paddle';
-import { CATALOG_TRACKS } from '../lib/catalog';
 import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { DecorPiece } from '../components/common/NeonArt';
@@ -205,7 +204,6 @@ export function CheckoutScreen() {
         blurb: t(`landing.${monthly.landingKey}.blurb`),
         perks: t(`landing.${monthly.landingKey}.perks`, {
           returnObjects: true,
-          tracks: CATALOG_TRACKS,
           tutorLimit: TUTOR_DAILY_LIMIT_PRO,
         }) as string[],
       }

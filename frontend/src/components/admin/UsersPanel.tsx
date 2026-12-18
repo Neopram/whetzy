@@ -23,6 +23,82 @@ import { Pager } from './Pager';
 
 const ACTIONS: AdminUserAction[] = ['resend_verification', 'close_sessions', 'unlock', 'grant_plan', 'suspend', 'reactivate'];
 
+type AdminActionAttempt = {
+  idempotencyKey: string;
+  targetUserId: string;
+  action: AdminUserAction;
+  body: { reason: string; tier?: 'plus' | 'pro'; days?: number };
+  state: 'submitted' | 'acknowledged';
+};
+
+const ACTION_ATTEMPT_STORAGE_KEY = 'whetzy.admin.pending-account-action.v1';
+const ALL_ADMIN_ACTIONS: readonly AdminUserAction[] = [
+  'resend_verification', 'close_sessions', 'unlock', 'grant_plan',
+  'suspend', 'reactivate', 'mark_internal', 'unmark_internal',
+];
+const UUID_V4_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function saveAdminActionAttempt(attempt: AdminActionAttempt): void {
+  try {
+    window.sessionStorage.setItem(ACTION_ATTEMPT_STORAGE_KEY, JSON.stringify(attempt));
+  } catch {
+    // Storage may be disabled. The in-memory key still protects same-page retries.
+  }
+}
+
+function clearAdminActionAttempt(): void {
+  try {
+    window.sessionStorage.removeItem(ACTION_ATTEMPT_STORAGE_KEY);
+  } catch {
+    // A blocked storage API must not break the current action lifecycle.
+  }
+}
+
+function readAdminActionAttempt(): AdminActionAttempt | null {
+  try {
+    const raw = window.sessionStorage.getItem(ACTION_ATTEMPT_STORAGE_KEY);
+    if (!raw) return null;
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== 'object') return null;
+    const candidate = value as Record<string, unknown>;
+    const body = candidate.body as Record<string, unknown> | null;
+    if (
+      typeof candidate.idempotencyKey !== 'string' ||
+      !UUID_V4_PATTERN.test(candidate.idempotencyKey) ||
+      typeof candidate.targetUserId !== 'string' ||
+      !candidate.targetUserId ||
+      typeof candidate.action !== 'string' ||
+      !ALL_ADMIN_ACTIONS.includes(candidate.action as AdminUserAction) ||
+      !body ||
+      typeof body.reason !== 'string' ||
+      !body.reason.trim() ||
+      (candidate.state !== 'submitted' && candidate.state !== 'acknowledged')
+    ) return null;
+    if (candidate.action === 'grant_plan') {
+      if (
+        (body.tier !== 'plus' && body.tier !== 'pro') ||
+        typeof body.days !== 'number' ||
+        !Number.isInteger(body.days) ||
+        body.days < 1 ||
+        body.days > 90
+      ) return null;
+    }
+    return {
+      idempotencyKey: candidate.idempotencyKey,
+      targetUserId: candidate.targetUserId,
+      action: candidate.action as AdminUserAction,
+      body: {
+        reason: body.reason,
+        ...(body.tier === 'plus' || body.tier === 'pro' ? { tier: body.tier } : {}),
+        ...(typeof body.days === 'number' ? { days: body.days } : {}),
+      },
+      state: candidate.state,
+    };
+  } catch {
+    return null;
+  }
+}
+
 function errorKey(err: unknown): string {
   if (err instanceof ApiError && err.message === '2fa_required') return 'admin.users.errors.twoFactor';
   if (err instanceof ApiError && err.status === 404) return 'admin.users.errors.notFound';
@@ -45,6 +121,8 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<AdminUserAction | null>(null);
   const [reason, setReason] = useState('');
+  const [actionAttempt, setActionAttempt] = useState<AdminActionAttempt | null>(null);
+  const [restoredActionAttempt, setRestoredActionAttempt] = useState(false);
   const [tier, setTier] = useState<'plus' | 'pro'>('pro');
   const [days, setDays] = useState(30);
 
@@ -99,20 +177,112 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
     if (initialUserId) void open(initialUserId);
   }, [initialUserId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const restored = readAdminActionAttempt();
+    if (!restored) return;
+    setActionAttempt(restored);
+    setPending(restored.action);
+    setReason(restored.body.reason);
+    if (restored.body.tier) setTier(restored.body.tier);
+    if (typeof restored.body.days === 'number') setDays(restored.body.days);
+    setRestoredActionAttempt(true);
+  }, []);
+
   async function confirm() {
-    if (!detail || !pending || !reason.trim()) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await adminUsers.act(detail.id, pending, {
+    if (!actionAttempt && (!detail || !pending || !reason.trim())) return;
+    const attempt: AdminActionAttempt = actionAttempt ?? {
+      idempotencyKey: crypto.randomUUID(),
+      targetUserId: detail!.id,
+      action: pending!,
+      body: {
         reason: reason.trim(),
         ...(pending === 'grant_plan' ? { tier, days } : {}),
-      });
-      setNotice(t('admin.users.done', { action: t(`admin.users.actions.${pending}`) }));
+      },
+      state: 'submitted',
+    };
+    if (!actionAttempt) {
+      setActionAttempt(attempt);
+      saveAdminActionAttempt(attempt);
+    }
+    setBusy(true);
+    setError(null);
+    let mutationAccepted = attempt.state === 'acknowledged';
+    try {
+      // After a page reload, first reconcile the server record. A read-only
+      // status lookup can prove success/failure without repeating the action.
+      if (restoredActionAttempt || attempt.state === 'acknowledged') {
+        let knownStatus: Awaited<ReturnType<typeof adminUsers.actionStatus>> | null = null;
+        try {
+          knownStatus = await adminUsers.actionStatus(
+            attempt.targetUserId,
+            attempt.action,
+            attempt.idempotencyKey,
+          );
+        } catch (statusError) {
+          const keyNotFound =
+            statusError instanceof ApiError &&
+            statusError.status === 404 &&
+            statusError.message === 'idempotency_action_not_found';
+          if (!keyNotFound || attempt.state === 'acknowledged') throw statusError;
+        }
+
+        if (knownStatus?.status === 'success') {
+          mutationAccepted = true;
+        } else if (knownStatus?.status === 'failed') {
+          setActionAttempt(null);
+          setRestoredActionAttempt(false);
+          clearAdminActionAttempt();
+          setError(t(errorKey(new ApiError('action_previously_failed', 409))));
+          return;
+        } else if (knownStatus?.status === 'pending') {
+          // A pending row can represent an external side effect with an
+          // uncertain delivery result. Never issue another key automatically.
+          setError(t(errorKey(new ApiError('action_outcome_unknown', 409))));
+          return;
+        }
+      }
+
+      if (!mutationAccepted) {
+        await adminUsers.act(
+          attempt.targetUserId,
+          attempt.action,
+          attempt.body,
+          attempt.idempotencyKey,
+        );
+        mutationAccepted = true;
+      }
+
+      const acknowledged: AdminActionAttempt = { ...attempt, state: 'acknowledged' };
+      setActionAttempt(acknowledged);
+      saveAdminActionAttempt(acknowledged);
+      setRestoredActionAttempt(false);
+      setNotice(t('admin.users.done', { action: t(\`admin.users.actions.\${attempt.action}\`) }));
+
+      // Keep the acknowledged key until the follow-up read succeeds. If the
+      // browser reloads or this GET fails, the status endpoint reconciles the
+      // committed action without repeating it.
+      const refreshedDetail = await adminUsers.detail(attempt.targetUserId);
+      setDetail(refreshedDetail);
       setPending(null);
       setReason('');
-      setDetail(await adminUsers.detail(detail.id));
+      setActionAttempt(null);
+      clearAdminActionAttempt();
     } catch (err) {
+      // Known 4xx rejections are safe to abandon. Network, 5xx, pending outcome
+      // or key/session conflicts keep the same key/body for explicit reconcile.
+      const definitiveFailure =
+        !mutationAccepted &&
+        err instanceof ApiError &&
+        err.status !== null &&
+        err.status < 500 &&
+        err.status !== 408 &&
+        err.message !== 'action_outcome_unknown' &&
+        err.message !== 'idempotency_key_reused';
+      if (definitiveFailure) {
+        setActionAttempt(null);
+        setRestoredActionAttempt(false);
+        clearAdminActionAttempt();
+      }
       forbid(err);
       setError(t(errorKey(err)));
     } finally {
@@ -172,7 +342,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
         <article className={styles.detail} aria-label={t('admin.users.detailTitle', { username: detail.account.username })}>
           <div className={styles.detailHead}>
             <h3 className={styles.h3}>{t('admin.users.detailTitle', { username: detail.account.username })}</h3>
-            <Button type="button" variant="ghost" size="sm" onClick={() => setDetail(null)}>{t('admin.users.back')}</Button>
+            <Button type="button" variant="ghost" size="sm" onClick={() => { if (!actionAttempt) setDetail(null); }} disabled={busy || actionAttempt !== null}>{t('admin.users.back')}</Button>
           </div>
 
           <dl className={styles.grid}>
@@ -207,7 +377,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           <h4 className={styles.h4}>{t('admin.users.actionsTitle')}</h4>
           <div className={styles.actions}>
             {[...ACTIONS, detail.account.is_internal ? 'unmark_internal' as const : 'mark_internal' as const].map((a) => (
-              <Button key={a} type="button" variant={a === 'suspend' ? 'danger' : 'secondary'} size="sm" onClick={() => setPending(a)} disabled={busy}>
+              <Button key={a} type="button" variant={a === 'suspend' ? 'danger' : 'secondary'} size="sm" onClick={() => { setPending(a); setReason(''); setActionAttempt(null); setRestoredActionAttempt(false); clearAdminActionAttempt(); }} disabled={busy || actionAttempt !== null}>
                 {t(`admin.users.actions.${a}`)}
               </Button>
             ))}
@@ -217,7 +387,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
 
       <Modal
         open={pending !== null}
-        onClose={() => { setPending(null); setReason(''); }}
+        onClose={() => { if (!actionAttempt) { setPending(null); setReason(''); clearAdminActionAttempt(); } }}
         title={pending ? t(`admin.users.actions.${pending}`) : ''}
         footer={
           <Button type="button" onClick={() => void confirm()} disabled={busy || !reason.trim()}>
@@ -229,7 +399,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           <div className={styles.grantRow}>
             <label className={styles.label}>
               {t('admin.users.tier')}
-              <select className={styles.control} value={tier} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
+              <select className={styles.control} value={tier} disabled={actionAttempt !== null} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
                 {/* ADR-41: el plan `plus` se vende como «Pro» y `pro` como «Pro Max». */}
                 <option value="plus">{label('tier', 'plus')}</option>
                 <option value="pro">{label('tier', 'pro')}</option>
@@ -237,7 +407,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
             </label>
             <label className={styles.label}>
               {t('admin.users.days')}
-              <input className={styles.control} type="number" min={1} max={90} value={days} onChange={(e) => setDays(Number(e.target.value))} />
+              <input className={styles.control} type="number" min={1} max={90} value={days} disabled={actionAttempt !== null} onChange={(e) => setDays(Number(e.target.value))} />
             </label>
           </div>
         )}
@@ -248,6 +418,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
           rows={3}
           maxLength={500}
           value={reason}
+          disabled={actionAttempt !== null}
           onChange={(e) => setReason(e.target.value)}
         />
         <p className={styles.hint}>{t('admin.users.reasonHint')}</p>

@@ -18,10 +18,11 @@ import asyncio
 import pytest
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
+from starlette.requests import Request
 
 from app.core.config import settings
 from app.core.rate_limiter import InMemoryRateLimiter
-from app.core.security_middleware import RateLimitMiddleware
+from app.core.security_middleware import RateLimitMiddleware, client_ip
 
 
 def _app(*, auth_limit: int = 3, default_limit: int = 50) -> FastAPI:
@@ -45,7 +46,7 @@ def _app(*, auth_limit: int = 3, default_limit: int = 50) -> FastAPI:
 
 
 async def _pedir(app: FastAPI, path: str, n: int, ip: str | None = None) -> list[int]:
-    headers = {"X-Forwarded-For": ip} if ip else {}
+    headers = {"X-Real-IP": ip} if ip else {}
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://t"
     ) as client:
@@ -92,9 +93,8 @@ class TestQueCuentaComoSensible:
 
 class TestIdentidadDelCliente:
     async def test_dos_ips_no_comparten_cubo(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        """Detras del proxy todos compartian uno solo."""
+        """Railway's X-Real-IP keeps separate visitors in separate buckets."""
         monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
-        monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 1)
         app = _app(auth_limit=2)
 
         agotada = await _pedir(app, "/api/v1/auth/login", 3, ip="203.0.113.1")
@@ -103,26 +103,26 @@ class TestIdentidadDelCliente:
         otra = await _pedir(app, "/api/v1/auth/login", 2, ip="203.0.113.2")
         assert 429 not in otra, otra
 
-    async def test_el_cliente_no_puede_inventarse_una_ip(
+    async def test_x_forwarded_for_no_puede_cambiar_la_ip_autoritativa(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Se leia la entrada mas a la izquierda, que la escribe quien llama.
-
-        Con una cabecera distinta en cada peticion, el limite entero se esquivaba.
-        La IP de confianza es la que anade el proxy, a la derecha.
-        """
+        """Railway overwrites X-Real-IP; attacker-controlled XFF is ignored."""
         monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
-        monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 1)
         app = _app(auth_limit=2)
-
-        codigos = []
-        for i in range(5):
-            # El atacante antepone una IP inventada distinta cada vez; el proxy
-            # anade la suya real al final.
-            codigos += await _pedir(
-                app, "/api/v1/auth/login", 1, ip=f"10.0.0.{i}, 203.0.113.9"
-            )
-        assert 429 in codigos, codigos
+        codigos: list[int] = []
+        async with AsyncClient(
+            transport=ASGITransport(app=app), base_url="http://t"
+        ) as client:
+            for i in range(5):
+                response = await client.get(
+                    "/api/v1/auth/login",
+                    headers={
+                        "X-Forwarded-For": f"10.0.0.{i}",
+                        "X-Real-IP": "203.0.113.9",
+                    },
+                )
+                codigos.append(response.status_code)
+        assert codigos.count(429) == 3, codigos
 
 
 class TestMemoria:
@@ -143,7 +143,7 @@ class TestMemoria:
 
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
             for i in range(20):
-                await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
+                await c.get("/api/v1/auth/login", headers={"X-Real-IP": f"192.0.2.{i}"})
 
         assert len(limiter._hits) == 20
 
@@ -154,6 +154,89 @@ class TestMemoria:
             bucket.clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
             for i in range(20):
-                await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
+                await c.get("/api/v1/auth/login", headers={"X-Real-IP": f"192.0.2.{i}"})
 
         assert len(limiter._hits) <= 20
+
+
+class _UnavailableSharedLimiter:
+    async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
+        from app.core.rate_limiter import RateLimitStoreUnavailable
+
+        raise RateLimitStoreUnavailable("database unavailable")
+
+
+@pytest.mark.asyncio
+async def test_production_rate_limit_store_failure_returns_503_not_unlimited_traffic() -> None:
+    app = FastAPI()
+    app.add_middleware(RateLimitMiddleware, limiter=_UnavailableSharedLimiter())
+
+    @app.get("/api/v1/auth/login")
+    async def login() -> dict[str, bool]:
+        return {"ok": True}
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as client:
+        response = await client.get("/api/v1/auth/login")
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"] == "60"
+    assert response.json() == {"detail": "Rate limiting temporarily unavailable."}
+
+
+class TestRailwayClientIdentityHeader:
+    def test_x_real_ip_is_validated_and_preferred_over_forwarded_chain(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "scheme": "https",
+                "path": "/api/v1/auth/login",
+                "headers": [
+                    (b"x-forwarded-for", b"198.51.100.77"),
+                    (b"x-real-ip", b"203.0.113.9"),
+                ],
+                "client": ("10.0.0.8", 443),
+                "server": ("whetzy.test", 443),
+            }
+        )
+        assert client_ip(request) == "203.0.113.9"
+
+    def test_malformed_x_real_ip_falls_back_to_socket_peer_not_xff(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "scheme": "https",
+                "path": "/api/v1/auth/login",
+                "headers": [
+                    (b"x-forwarded-for", b"198.51.100.77"),
+                    (b"x-real-ip", b"not-an-ip"),
+                ],
+                "client": ("10.0.0.8", 443),
+                "server": ("whetzy.test", 443),
+            }
+        )
+        assert client_ip(request) == "10.0.0.8"
+
+    def test_proxy_headers_disabled_uses_socket_peer(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", False)
+        request = Request(
+            {
+                "type": "http",
+                "method": "POST",
+                "scheme": "https",
+                "path": "/api/v1/auth/login",
+                "headers": [(b"x-real-ip", b"203.0.113.9")],
+                "client": ("10.0.0.8", 443),
+                "server": ("whetzy.test", 443),
+            }
+        )
+        assert client_ip(request) == "10.0.0.8"

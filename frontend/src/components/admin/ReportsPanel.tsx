@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ApiError, adminModeration, type AdminReportItem, type AdminReportState } from '../../services/api';
+import { ApiError, adminModeration, clearAdminIdempotencyKey, getAdminIdempotencyKey, type AdminReportItem, type AdminReportState } from '../../services/api';
 import { Pager } from './Pager';
 import { Loading } from '../common/Loading';
 import { Modal } from '../common/Modal';
@@ -35,6 +35,7 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [resolveError, setResolveError] = useState(false);
+  const actionKey = useRef<{ identity: string; key: string } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,8 +58,16 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
     if (!resolving || !reason.trim()) return;
     setBusy(true);
     setResolveError(false);
+    const identity = `${resolving.id}:${reason.trim()}`;
     try {
-      await adminModeration.resolve(resolving.id, reason.trim());
+      const command = { reason: reason.trim() };
+      const key = actionKey.current?.identity === identity
+        ? actionKey.current.key
+        : await getAdminIdempotencyKey('resolve_report', resolving.id, command);
+      actionKey.current = { identity, key };
+      await adminModeration.resolve(resolving.id, reason.trim(), key);
+      actionKey.current = null;
+      await clearAdminIdempotencyKey('resolve_report', resolving.id, command);
       setItems((list) => (list ?? []).filter((it) => it.id !== resolving.id));
       setOpenCount((n) => Math.max(0, n - 1));
       setTotal((n) => Math.max(0, n - 1));

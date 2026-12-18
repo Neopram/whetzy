@@ -1,0 +1,56 @@
+{
+ "lesson": "pl09",
+ "reviewer": "r1",
+ "defectos": [
+  {
+   "severidad": "major",
+   "bloque": "mini_preguntas",
+   "cita_leccion": "q010802005 (Counter('abracadabra'), print(c['a']))",
+   "motivo": "La mini-pregunta del bloque evalua collections.Counter, que no aparece en ningun parrafo ni en los fragmentos asignados (f09, f06, f08, f02); la leccion no ensena lo que la pregunta examina.",
+   "evidencia": "f08 solo cita collections.deque; 'Counter' no aparece en los 4 fragmentos ni en el texto de la leccion. La respuesta correcta (5) es cierta por ejecucion, pero no esta respaldada por la fuente."
+  },
+  {
+   "severidad": "major",
+   "bloque": "concepto (Decimal frente a float)",
+   "cita_leccion": "Decimal('0.70') recibe el número escrito como texto. Así el valor que entra en el cálculo es justo el que tú has escrito",
+   "motivo": "Afirmacion tecnica sobre construir Decimal desde texto y su motivo no figura en los fragmentos; el fragmento solo muestra Decimal('0.70') sin explicar por que el texto. Se repite en errores ('escribe cada importe como texto') y en el resumen ('Escribe los importes como texto').",
+   "evidencia": "f09 solo contiene '>>> round(Decimal('0.70') * Decimal('1.05'), 2)' sin comentario sobre cadenas vs numeros. Regla de respaldo: un hecho cierto fuera de los fragmentos no esta respaldado."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "errores",
+   "cita_leccion": "Calcular dinero con float y redondear al final.",
+   "motivo": "El titulo describe mal el error: en el recibo (c1) float se redondea por llamada (round(.70*1.05,2)), no al final; el fallo sale del redondeo de 0.735 en float, no de redondear al final. Puede ensenar una causa equivocada.",
+   "evidencia": "c1: total_float += round(.70 * 1.05, 2) dentro del bucle; salida 'float por llamada: 0.73'."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto (Exactitud, cifras y precisión)",
+   "cita_leccion": "El ajuste vale para los cálculos posteriores.",
+   "motivo": "Hecho sobre getcontext().prec (alcance posterior, tambien repetido en resumen: 'fija la precisión de los cálculos posteriores') que los fragmentos no dicen.",
+   "evidencia": "f09: '>>> getcontext().prec = 36' sin explicar su alcance."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto (Dar formato y registrar)",
+   "cita_leccion": "con el formato nivel, nombre del registrador y mensaje: WARNING:root:...",
+   "motivo": "Interpretar 'root' como nombre del registrador y 'de menor a mayor' como orden de prioridad no esta en f06 (solo lista los niveles y muestra la salida).",
+   "evidencia": "f06: 'WARNING:root:Warning:config file server.conf not found'; la prioridad se menciona sin declarar orden ni 'logger name'."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto (Exactitud, cifras y precisión)",
+   "cita_leccion": "Por eso el recibo muestra 0.74 solo después de redondear a dos decimales. / 0.70 por 1.05 da 0.7350",
+   "motivo": "El valor 0.7350 solo se respalda por ejecucion (c2 lo imprime), pero el bloque 2 no lleva codigo_ref; el codigo c2 queda asociado solo a errores, que ademas lo usa para otras lineas ajenas (prec=36, 0.7350).",
+   "evidencia": "Ejecucion 3.12 y 3.13 de c2: '0.7350' y '0.1428...' (36 digitos); coinciden con salida_esperada."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "visual",
+   "cita_leccion": "Muchos números pequeños | array",
+   "motivo": "La fuente dice datos homogeneos almacenados de forma compacta, no 'muchos numeros pequenos'; encuadre ligeramente impreciso.",
+   "evidencia": "f08: 'stores only homogeneous data and stores it more compactly'."
+  }
+ ],
+ "veredicto": "Ejecucion limpia: c1-c4 dan la salida_esperada identica en Python 3.12 y 3.13 y check_leccion.py devuelve OK. No hay blockers. Se hallan 2 majors (mini-pregunta sobre Counter sin respaldo en los fragmentos; afirmacion sobre construir Decimal desde texto no respaldada) y varios minors. Requiere correccion de esos dos puntos antes de aprobar."
+}

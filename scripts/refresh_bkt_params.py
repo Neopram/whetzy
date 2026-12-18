@@ -27,6 +27,8 @@ import os
 import sys
 from pathlib import Path
 
+os.environ.setdefault("ENVIRONMENT", "development")
+
 BACKEND = Path(__file__).resolve().parents[1] / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
@@ -38,6 +40,7 @@ from app.models.bkt import SkillBKTParams  # noqa: E402
 from app.services.engine.bkt_params import (  # noqa: E402
     collect_populations,
     derive_params,
+    refresh_all_skill_params,
 )
 
 
@@ -68,20 +71,12 @@ async def _run(dry_run: bool) -> int:
                     f"{skill_id}: p_g={params.p_g:.3f} p_s={params.p_s:.3f} "
                     f"(n={population.n_questions})"
                 )
-                continue
-            if row is None:
-                row = SkillBKTParams(skill_id=skill_id)
-                session.add(row)
-            row.p_l0 = params.p_l0
-            row.p_t = params.p_t
-            row.p_g = params.p_g
-            row.p_s = params.p_s
-            row.p_dk_known = params.p_dk_known
-            row.p_dk_unknown = params.p_dk_unknown
-            row.source = "prior"
-            written += 1
+                written += 1
 
         if not dry_run:
+            # Use the service's single authoritative upsert so parameter
+            # version and exact content provenance cannot be omitted here.
+            written = await refresh_all_skill_params(session)
             await session.commit()
             total = (
                 await session.execute(select(func.count(SkillBKTParams.skill_id)))
@@ -100,8 +95,6 @@ def main() -> int:
         help="print what would change without writing anything",
     )
     args = parser.parse_args()
-
-    os.environ.setdefault("ENVIRONMENT", "development")
 
     try:
         written = asyncio.run(_run(args.dry_run))

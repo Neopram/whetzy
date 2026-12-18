@@ -111,18 +111,20 @@ async def test_una_fecha_ilegible_cierra_el_pago_con_la_hora_actual(db_session: 
 
 
 @pytest.mark.asyncio
-async def test_un_importe_distinto_avisa_pero_no_frena_el_cierre(
-    db_session: AsyncSession, caplog: pytest.LogCaptureFixture
+@pytest.mark.parametrize("amount", [999, None, True, "1000"])
+async def test_importe_ausente_invalido_o_distinto_no_completa_el_payout(
+    db_session: AsyncSession, caplog: pytest.LogCaptureFixture, amount
 ) -> None:
     ins = await _instructor(db_session)
     p = await _payout(db_session, ins)
     evt = _evt(p, ins)
-    evt["amount_cents"] = 999
-    with caplog.at_level("WARNING"):
+    evt["amount_cents"] = amount
+    with caplog.at_level("ERROR"):
         await handle_payout_completed(evt, db_session)
     await db_session.refresh(p)
-    assert p.status == "completed"
-    assert "999" in caplog.text and "1000" in caplog.text
+    assert p.status == "processing"
+    assert p.payout_date is None
+    assert "payout_completion_amount_mismatch" in caplog.text
 
 
 @pytest.mark.asyncio

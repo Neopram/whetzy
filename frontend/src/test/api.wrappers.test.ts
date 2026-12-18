@@ -9,6 +9,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   API_BASE_URL,
+  adminUsers,
   auth,
   certificates,
   content,
@@ -54,6 +55,9 @@ const CASOS: Caso[] = [
   ['duels.join', () => duels.join('d1'), 'GET', '/duels/d1/join'],
   ['duels.result', () => duels.result('d1'), 'GET', '/duels/d1/result'],
   ['content.tracks', () => content.tracks(), 'GET', '/content/tracks'],
+  ['exams.resumeMock', () => exams.resumeMock('track10'), 'GET', '/exams/mock/active?track_id=track10&kind=certification'],
+  ['exams.resumeTrack', () => exams.resumeTrack({ trackId: 'track10', kind: 'track_final' }), 'GET', '/exams/track/active?kind=track_final&track_id=track10'],
+  ['exams.saveProgress', () => exams.saveProgress('a1', { q1: 2 }, 3, 4), 'PUT', '/exams/attempts/a1/progress', { answers: { q1: 2 }, current_index: 3, expected_version: 4 }],
   ['exams.startMock', () => exams.startMock('track10'), 'POST', '/exams/mock/start', { track_id: 'track10' }],
   [
     'exams.submitMock',
@@ -128,5 +132,32 @@ describe('envoltorios de services/api.ts', () => {
     expect(init.credentials).toBe('include');
     if (cuerpo === undefined) expect(init.body).toBeUndefined();
     else expect(JSON.parse(init.body as string)).toEqual(cuerpo);
+  });
+
+  it('adminUsers.act sends the caller-stable Idempotency-Key UUID', async () => {
+    const key = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
+    const body = { reason: 'qa replay wrapper', tier: 'pro' as const, days: 30 };
+    await adminUsers.act('target-user', 'grant_plan', body, key);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe(`${API_BASE_URL}/admin/users/target-user/actions/grant_plan`);
+    expect(init.method).toBe('POST');
+    expect(new Headers(init.headers).get('Idempotency-Key')).toBe(key);
+    expect(JSON.parse(init.body as string)).toEqual(body);
+  });
+
+  it('adminUsers.actionStatus performs a read-only reconciliation lookup', async () => {
+    const key = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
+    await adminUsers.actionStatus('target-user', 'grant_plan', key);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe(
+      `${API_BASE_URL}/admin/users/target-user/actions/grant_plan/status?idempotency_key=${key}`,
+    );
+    expect(init.method ?? 'GET').toBe('GET');
+    expect(init.body).toBeUndefined();
+    expect(init.credentials).toBe('include');
   });
 });

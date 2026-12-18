@@ -142,15 +142,25 @@ async def test_skills_skipped_by_a_passed_test_out_pay_50_each(db_session: Async
     await _master(db_session, u, skills[:2])
     await _master(db_session, u, skills[2:], p=0.5)
 
-    def attempt(passed: bool, status: str = "submitted") -> MockExamAttempt:
+    def attempt(
+        passed: bool,
+        status: str = "submitted",
+        *,
+        evidence_eligible: bool = True,
+    ) -> MockExamAttempt:
         return MockExamAttempt(
             id=uuid.uuid4(), user_id=u.id, track_id="trk_lr", module_id="m_lr0", kind="test_out",
             question_ids=[], duration_minutes=15, expires_at=NOW, status=status,
-            report={"passed": passed},
+            report={
+                "passed": passed,
+                "evidence_eligible": evidence_eligible,
+                "snapshot_status": "frozen_v1" if evidence_eligible else "legacy_unverifiable",
+            },
         )
 
     db_session.add(attempt(False))
     db_session.add(attempt(True, status="expired"))  # fuera de tiempo no cuenta
+    db_session.add(attempt(True, evidence_eligible=False))  # sin snapshot no es evidencia fiable
     await db_session.flush()
     assert await award_learning_credits(db_session, u, NOW) == 0
 

@@ -524,3 +524,8 @@ def test_login_flow_with_lockout():
 - Database credentials rotated regularly
 - IP blacklist/whitelist maintained by ops team
 - User agent spoofing not considered a threat (fingerprint is convenience, not security)
+
+
+## D13 — Trust, Integrity & Anti-Abuse — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` amplía el alcance de confianza a fraude de certificados, XP/wallet, bots, colusión y manipulación de evidencias. Las señales deben ser server-side, proporcionales y explicables; sanciones de impacto requieren revisión humana y apelación. No usar fingerprinting invasivo por defecto ni convertir response_time_ms cliente en prueba de fraude.

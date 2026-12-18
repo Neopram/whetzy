@@ -26,6 +26,7 @@ from app.services.engine.bkt_params import (
     P_G_FLOOR,
     P_S_BOUNDS,
     SkillPopulation,
+    collect_populations,
     derive_params,
     ensure_params,
     format_guess_rate,
@@ -124,6 +125,11 @@ async def test_refresh_writes_one_row_per_skill(db_session, content_seed) -> Non
     assert row.source == "prior"
     # The seeded question has three options, so its guess rate is 1/3.
     assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+    assert row.parameter_version == "bkt-content-prior-v1"
+    assert row.provenance["status"] == "derived"
+    assert row.provenance["population"]["question_count"] == 1
+    assert row.provenance["population"]["source"] == "active_practice_questions"
+    assert row.provenance["population"]["items"][0]["question_id"] == content_seed["question_id"]
 
 
 @pytest.mark.asyncio
@@ -140,6 +146,11 @@ async def test_the_row_survives_a_reload_of_the_registry(db_session, content_see
     assert params.p_g == pytest.approx(1 / 3, abs=0.01)
     # Without the registry the model would answer with the shared defaults.
     assert params.p_g != pytest.approx(model.default_params.p_g)
+    metadata = model.get_param_metadata(content_seed["skill_id"])
+    assert metadata["source"] == "prior"
+    assert metadata["status"] == "derived"
+    assert metadata["parameter_version"] == "bkt-content-prior-v1"
+    assert metadata["provenance_sha256"]
 
 
 @pytest.mark.asyncio
@@ -161,6 +172,9 @@ async def test_ensure_params_derives_and_persists_a_missing_skill(
         )
     ).scalar_one()
     assert row.p_g == pytest.approx(1 / 3, abs=0.01)
+    metadata = model.get_param_metadata(skill_id)
+    assert metadata["status"] == "derived"
+    assert metadata["parameter_version"] == "bkt-content-prior-v1"
 
 
 @pytest.mark.asyncio
@@ -191,6 +205,15 @@ async def test_a_calibrated_row_is_not_overwritten_by_a_prior(
     assert row.source == "calibrated"
     assert row.p_t == pytest.approx(0.33)
     assert row.p_g == pytest.approx(0.11)
+    # A legacy/manual calibrated marker is not evidence of a completed fit.
+    assert row.parameter_version == "bkt-params-unverified"
+    assert row.provenance is None
+    assert row.calibration_sample_size is None
+    assert row.calibration_user_count is None
+    assert row.calibrated_at is None
+    model = BKTModel()
+    await load_registry(db_session, model)
+    assert model.get_param_metadata(skill_id)["status"] == "unverified"
 
 
 @pytest.mark.asyncio
@@ -208,3 +231,219 @@ async def test_the_engine_really_uses_the_skill_parameters(
     assert skill_id in bkt.skill_params
     # The engine now answers with the skill's own numbers.
     assert bkt.get_params(skill_id).p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"is_active": False, "pool": "practica"},
+        {"is_active": True, "pool": "simulacro"},
+    ],
+    ids=["inactive", "reserved_mock_exam"],
+)
+async def test_non_practice_items_do_not_change_bkt_prior(
+    db_session, content_seed, overrides
+) -> None:
+    """Only active practice items contribute to the prior used by practice BKT."""
+    skill_id = content_seed["skill_id"]
+    db_session.add(
+        Question(
+            id=f"q_bkt_excluded_{'inactive' if not overrides['is_active'] else 'reserved'}",
+            skill_id=skill_id,
+            type="true_false",
+            difficulty_tier="medium",
+            question_es="Pregunta fuera de práctica",
+            question_en="Question outside practice",
+            options_es=["Sí", "No"],
+            options_en=["Yes", "No"],
+            correct_index=0,
+            explanation_es="",
+            explanation_en="",
+            pool=overrides["pool"],
+            is_active=overrides["is_active"],
+            discrimination=1.0,
+        )
+    )
+    await db_session.flush()
+
+    populations = await collect_populations(db_session)
+    assert populations[skill_id].n_questions == 1
+    assert populations[skill_id].mean_guess == pytest.approx(1 / 3)
+
+    params = await refresh_skill_params(db_session, skill_id)
+    assert params.p_g == pytest.approx(1 / 3)
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_recomputes_each_frozen_item_rate(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    assert _parameter_metadata(row)["status"] == "derived"
+
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"][0]["guess_rate"] = 0.99
+    row.provenance = corrupted
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_changed_discrimination_or_slip(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"][0]["discrimination"] = 2.0
+    assert _parameter_metadata(
+        SkillBKTParams(
+            skill_id=row.skill_id,
+            p_l0=row.p_l0,
+            p_t=row.p_t,
+            p_g=row.p_g,
+            p_s=row.p_s,
+            p_dk_known=row.p_dk_known,
+            p_dk_unknown=row.p_dk_unknown,
+            source=row.source,
+            parameter_version=row.parameter_version,
+            provenance=corrupted,
+        )
+    )["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_formula_mutation(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    corrupted = deepcopy(row.provenance)
+    corrupted["derivation"]["guess_formula"] = "client supplied"
+    row.provenance = corrupted
+    assert _parameter_metadata(row)["status"] == "unverified"
+
+
+@pytest.mark.asyncio
+async def test_empty_prior_is_not_cached_before_practice_content_is_activated(
+    db_session, content_seed
+) -> None:
+    model = BKTModel()
+    question = await db_session.get(Question, content_seed["question_id"])
+    assert question is not None
+    question.is_active = False
+    await db_session.flush()
+
+    skill_id = content_seed["skill_id"]
+    initial = await ensure_params(db_session, model, skill_id)
+    assert initial == SkillParams()
+    assert skill_id not in model.skill_params
+
+    question.is_active = True
+    await db_session.flush()
+    refreshed = await ensure_params(db_session, model, skill_id)
+    await db_session.commit()
+
+    assert skill_id in model.skill_params
+    assert refreshed.p_g == pytest.approx(1 / 3, abs=0.01)
+
+
+@pytest.mark.asyncio
+async def test_prior_provenance_rejects_noncanonical_item_order(db_session, content_seed) -> None:
+    from copy import deepcopy
+
+    from app.services.engine.bkt_params import _parameter_metadata
+
+    second_id = "q_bkt_provenance_second"
+    db_session.add(
+        Question(
+            id=second_id,
+            skill_id=content_seed["skill_id"],
+            type="mcq",
+            difficulty_tier="medium",
+            question_es="Segunda pregunta de procedencia",
+            question_en="Second provenance question",
+            options_es=["A", "B", "C", "D"],
+            options_en=["A", "B", "C", "D"],
+            correct_index=0,
+            explanation_es="",
+            explanation_en="",
+            pool="practica",
+            is_active=True,
+            discrimination=1.0,
+        )
+    )
+    await db_session.flush()
+    await refresh_all_skill_params(db_session)
+    await db_session.flush()
+    row = (
+        await db_session.execute(
+            select(SkillBKTParams).where(
+                SkillBKTParams.skill_id == content_seed["skill_id"]
+            )
+        )
+    ).scalar_one()
+    assert len(row.provenance["population"]["items"]) == 2
+
+    corrupted = deepcopy(row.provenance)
+    corrupted["population"]["items"].reverse()
+    assert _parameter_metadata(
+        SkillBKTParams(
+            skill_id=row.skill_id,
+            p_l0=row.p_l0,
+            p_t=row.p_t,
+            p_g=row.p_g,
+            p_s=row.p_s,
+            p_dk_known=row.p_dk_known,
+            p_dk_unknown=row.p_dk_unknown,
+            source=row.source,
+            parameter_version=row.parameter_version,
+            provenance=corrupted,
+        )
+    )["status"] == "unverified"
+
+
+def test_prior_pipeline_module_exports_are_complete() -> None:
+    from app.services.engine import bkt_params
+
+    required = {
+        "SkillPopulation",
+        "collect_populations",
+        "derive_params",
+        "format_guess_rate",
+        "slip_rate",
+        "refresh_skill_params",
+        "refresh_all_skill_params",
+        "ensure_params",
+        "load_registry",
+    }
+    assert required.issubset(set(bkt_params.__all__))
+    assert all(callable(getattr(bkt_params, name, None)) for name in required)

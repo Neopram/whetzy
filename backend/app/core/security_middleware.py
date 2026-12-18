@@ -3,12 +3,13 @@
 - Security response headers (ASVS V14.4 / V13): HSTS, CSP, X-Content-Type-Options,
   X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP/CORP.
 - A lightweight fixed-window per-IP rate limiter (ASVS V11.2 anti-automation).
-  Uses the shared ``RateLimiter`` interface from ``core/rate_limiter.py`` —
-  in-memory by default, Redis when ``REDIS_URL`` is set (22.6).
+  Staging/production use PostgreSQL shared counters; development uses memory or
+  an explicitly configured Redis adapter (22.6).
 """
 
 from __future__ import annotations
 
+import ipaddress
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -17,7 +18,12 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
 from app.core.config import settings
-from app.core.rate_limiter import RateLimiter, get_rate_limit_stats, get_rate_limiter
+from app.core.rate_limiter import (
+    RateLimiter,
+    RateLimitStoreUnavailable,
+    get_rate_limit_stats,
+    get_rate_limiter,
+)
 
 # ASVS V14.4: security headers. CSP is API-appropriate (no inline content served).
 _SECURITY_HEADERS = {
@@ -35,21 +41,25 @@ _SECURITY_HEADERS = {
 
 
 def client_ip(request: Request) -> str:
-    """IP del cliente, sin dejar que el cliente la elija.
+    """Return the client address supplied by the trusted Railway ingress.
 
-    ``X-Forwarded-For`` se lee **por la derecha**, saltando tantas
-    entradas como proxies de confianza haya. La usan el limitador y el
-    registro de administración (44.1).
+    Railway's public edge overwrites ``X-Real-IP`` and ``X-Forwarded-For``;
+    its documented recommendation for rate limiting is ``X-Real-IP``.
+    The API domain is DNS-only in Cloudflare and terminates at Railway. If the
+    header is absent or malformed, fall back to the immediate socket peer:
+    do not guess from a caller-controlled forwarding chain.
     """
     if settings.TRUST_PROXY_HEADERS:
-        fwd = request.headers.get("x-forwarded-for")
-        if fwd:
-            partes = [p.strip() for p in fwd.split(",") if p.strip()]
-            saltos = max(1, settings.TRUSTED_PROXY_HOPS)
-            if len(partes) >= saltos:
-                return partes[-saltos]
-            return partes[0]
+        raw = request.headers.get("x-real-ip")
+        if raw:
+            try:
+                return str(ipaddress.ip_address(raw.strip()))
+            except ValueError:
+                # A malformed header is not an identity. Never fall back to
+                # X-Forwarded-For: it may be a partial or caller-controlled chain.
+                pass
     return request.client.host if request.client else "unknown"
+
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     def __init__(self, app: Any, enable_hsts: bool = False) -> None:
@@ -69,9 +79,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
     """Fixed-window per-client rate limiter delegating to the shared
-    ``RateLimiter`` interface (22.6).  When ``REDIS_URL`` is set the
-    limit is enforced across replicas; otherwise it falls back to an
-    in-memory store per process.
+    ``RateLimiter`` interface (22.6). Deployed environments use PostgreSQL
+    upserts shared across workers; local development can use memory or an
+    explicitly configured Redis adapter. A PostgreSQL outage fails closed.
 
     Sensitive auth routes and the tutor endpoint get a stricter budget
     than the rest of the API (ASVS V11.2 / V2.2.1).
@@ -118,7 +128,16 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         key_suffix = "auth" if is_sensible else "tutor" if is_tutor else "api"
         key = f"{self._client_key(request)}:{key_suffix}"
 
-        if not await self._limiter.is_allowed(key, limit, self._window):
+        try:
+            allowed = await self._limiter.is_allowed(key, limit, self._window)
+        except RateLimitStoreUnavailable:
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "Rate limiting temporarily unavailable."},
+                headers={"Retry-After": str(self._window)},
+            )
+
+        if not allowed:
             get_rate_limit_stats().record_hit(self._client_key(request), key_suffix)
             return JSONResponse(
                 status_code=429,

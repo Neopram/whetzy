@@ -94,3 +94,8 @@ unitarios (`test_pick_question_by_elo_sortea_entre_las_cinco_mas_cercanas` y
    cinco respuestas.
 4. **Al experto se le repasa de más**: acierta el 97–99 % de los repasos (semilla 12: 96 %) cuando
    FSRS apunta al 90 %. Los repasos le llegan antes de hacer falta.
+
+
+## Relación con WCE C0/C9 y D06 — 2026-11-29
+
+Los resultados de esta simulación describen alumnos sintéticos y coherencia interna, no calibración, retención ni desempeño de usuarios reales. WCE debe conservarlos como baseline sintético separado de evaluación productiva y no mezclar ambos datasets. El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` define las métricas de ciencia del aprendizaje.

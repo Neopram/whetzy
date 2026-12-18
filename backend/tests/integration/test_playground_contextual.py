@@ -80,6 +80,53 @@ def test_toda_leccion_sin_runtime_es_de_un_lenguaje_que_el_navegador_no_ejecuta(
                 assert str(language).lower() not in _LESSON_RUNTIMES, f.name
 
 
+
+@pytest.mark.parametrize("invalid_order", [True, 1.5, None, []])
+async def test_el_loader_rechaza_tipos_de_order_no_admitidos(db_session, invalid_order):
+    db_session.add(
+        Track(id="t_bad_order", name_es="T", name_en="T", order=98, icon="x", color="#000", total_questions=0)
+    )
+    db_session.add(
+        Module(id="t_bad_order_m1", track_id="t_bad_order", name_es="M", name_en="M", order=1,
+               description_es="", description_en="")
+    )
+    db_session.add(Skill(id="t_bad_order_s1", module_id="t_bad_order_m1", name_es="S", name_en="S", order=1))
+    await db_session.flush()
+    base = {
+        "skill_id": "t_bad_order_s1",
+        "title_es": "L",
+        "title_en": "L",
+        "body_es": "b",
+        "body_en": "b",
+        "source": "test",
+    }
+    with pytest.raises(TypeError, match="order must be an integer"):
+        await _upsert_lesson(db_session, {**base, "id": "l_bad_order", "order": invalid_order})
+
+
+@pytest.mark.parametrize("invalid_order", ["", "abc", "-1", "1.5"])
+async def test_el_loader_rechaza_cadenas_de_order_no_numericas(db_session, invalid_order):
+    db_session.add(
+        Track(id="t_bad_order_text", name_es="T", name_en="T", order=98, icon="x", color="#000", total_questions=0)
+    )
+    db_session.add(
+        Module(id="t_bad_order_text_m1", track_id="t_bad_order", name_es="M", name_en="M", order=1,
+               description_es="", description_en="")
+    )
+    db_session.add(Skill(id="t_bad_order_text_s1", module_id="t_bad_order_text_m1", name_es="S", name_en="S", order=1))
+    await db_session.flush()
+    base = {
+        "skill_id": "t_bad_order_text_s1",
+        "title_es": "L",
+        "title_en": "L",
+        "body_es": "b",
+        "body_en": "b",
+        "source": "test",
+    }
+    with pytest.raises(ValueError, match="order must be an integer"):
+        await _upsert_lesson(db_session, {**base, "id": "l_bad_order_text", "order": invalid_order})
+
+
 async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_session):
     db_session.add(
         Track(id="t_pg", name_es="T", name_en="T", order=98, icon="x", color="#000", total_questions=0)
@@ -93,11 +140,13 @@ async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_sessi
     base = {"skill_id": "t_pg_s1", "title_es": "L", "title_en": "L", "body_es": "b",
             "body_en": "b", "source": "test"}
     await _upsert_lesson(db_session, {**base, "id": "l_sql", "example_code": "SELECT 1;",
-                                      "language": "sql", "order": 1})
+                                      "language": "sql", "order": "21"})
     await _upsert_lesson(db_session, {**base, "id": "l_sh", "example_code": "ls",
                                       "language": "shell", "order": 2})
     await db_session.commit()
-    assert (await db_session.get(Lesson, "l_sql")).code_runtime == "sql"
+    sql_lesson = await db_session.get(Lesson, "l_sql")
+    assert sql_lesson.code_runtime == "sql"
+    assert sql_lesson.order == 21
 
     r = await client.get("/api/v1/lessons/t_pg_s1")
     assert r.status_code == 200, r.text

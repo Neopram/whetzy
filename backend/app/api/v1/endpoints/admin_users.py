@@ -9,13 +9,16 @@ sobre la cuenta (B4, 44.2) exigen motivo y dejan su fila en el registro.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import String, cast, delete, func, or_, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
@@ -132,7 +135,12 @@ async def user_detail(
     ) or 0
     purchases = (
         await db.execute(
-            select(CertificationPurchase.track_id, CertificationPurchase.source, CertificationPurchase.created_at)
+            select(
+                CertificationPurchase.track_id,
+                CertificationPurchase.source,
+                CertificationPurchase.created_at,
+                CertificationPurchase.revoked_at,
+            )
             .where(CertificationPurchase.user_id == u.id)
             .order_by(CertificationPurchase.created_at.desc())
         )
@@ -180,7 +188,13 @@ async def user_detail(
             "granted_tier": u.granted_tier,
             "granted_tier_expires_at": u.granted_tier_expires_at,
             "certification_purchases": [
-                {"track_id": p.track_id, "source": p.source, "created_at": p.created_at} for p in purchases
+                {
+                    "track_id": p.track_id,
+                    "source": p.source,
+                    "created_at": p.created_at,
+                    "revoked_at": p.revoked_at,
+                }
+                for p in purchases
             ],
         },
         "progress": {
@@ -237,71 +251,386 @@ async def _close_sessions(db: AsyncSession, u: User) -> None:
     )
 
 
+def _action_request_fingerprint(
+    owner_id: uuid.UUID,
+    actor_session_id: uuid.UUID,
+    target_user_id: uuid.UUID,
+    action: str,
+    payload: ActionRequest,
+) -> str:
+    canonical = {
+        "actor_id": str(owner_id),
+        "actor_session_id": str(actor_session_id),
+        "target_user_id": str(target_user_id),
+        "action": action,
+        "payload": {
+            "reason": payload.reason,
+            "tier": payload.tier,
+            "days": payload.days,
+        },
+    }
+    encoded = json.dumps(canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+async def _record_action_attempt(
+    db: AsyncSession,
+    owner: User,
+    target: User,
+    request: Request,
+    *,
+    action: str,
+    result: str,
+    reason: str,
+    actor_session_id: uuid.UUID | None,
+    data: dict[str, Any] | None = None,
+    idempotency_key: uuid.UUID | None = None,
+    request_fingerprint: str | None = None,
+) -> None:
+    """Append a minimal, separately committed record for rejected/replayed attempts."""
+    db.add(
+        AdminActionLog(
+            actor_id=owner.id,
+            target_user_id=target.id,
+            actor_session_id=actor_session_id,
+            action=action,
+            result=result,
+            reason=reason,
+            data=data,
+            idempotency_key=idempotency_key,
+            request_fingerprint=request_fingerprint,
+            ip=client_ip(request),
+        )
+    )
+    await db.commit()
+
+
+async def _resolve_existing_action_key(
+    db: AsyncSession,
+    existing: AdminActionLog,
+    owner: User,
+    target: User,
+    request: Request,
+    *,
+    action: str,
+    idempotency_key: uuid.UUID,
+    actor_session_id: uuid.UUID,
+    fingerprint: str,
+) -> dict[str, Any]:
+    same_request = (
+        existing.actor_id == owner.id
+        and existing.target_user_id == target.id
+        and existing.actor_session_id == actor_session_id
+        and existing.action == action
+        and existing.request_fingerprint == fingerprint
+    )
+    if same_request and existing.result == "success":
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action="action_replayed",
+            result="replayed",
+            reason="idempotent_replay",
+            actor_session_id=actor_session_id,
+            data={"original_action": action, "original_log_id": existing.id},
+        )
+        return {"ok": True, "action": action, "data": existing.data or {}, "replayed": True}
+
+    if same_request and existing.result == "failed":
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action="action_replayed",
+            result="replayed",
+            reason="idempotent_failure_replay",
+            actor_session_id=actor_session_id,
+            data={"original_action": action, "original_log_id": existing.id},
+        )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="action_previously_failed",
+        )
+
+    code = "action_outcome_unknown" if same_request else "idempotency_key_reused"
+    await _record_action_attempt(
+        db,
+        owner,
+        target,
+        request,
+        action="action_rejected",
+        result="failed",
+        reason=code,
+        actor_session_id=actor_session_id,
+        data={"attempted_action": action, "idempotency_key": str(idempotency_key)},
+    )
+    raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=code)
+
+
 @router.post("/{user_id}/actions/{action}")
 async def user_action(
     user_id: uuid.UUID,
     action: str,
     payload: ActionRequest,
     request: Request,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     owner: User = Depends(require_owner_2fa),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     if action not in Action.__args__:  # type: ignore[attr-defined]
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown action")
-    u = await db.get(User, user_id)
-    if u is None:
+    target = await db.get(User, user_id)
+    if target is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
-    data: dict[str, Any] = {}
-    if action == "resend_verification":
-        if u.email_verified:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="already_verified")
-        require_outbound_email()
-        await send_verification_link(db, u)
-    elif action == "close_sessions":
-        await _close_sessions(db, u)
-    elif action == "unlock":
-        cleared = await db.execute(
-            delete(LoginAttempt).where(LoginAttempt.email == u.email, LoginAttempt.success.is_(False))
+    raw_session_id = getattr(request.state, "auth_session_id", None)
+    try:
+        actor_session_id = uuid.UUID(str(raw_session_id))
+    except (ValueError, TypeError):
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action="action_rejected",
+            result="failed",
+            reason="owner_session_required",
+            actor_session_id=None,
+            data={"attempted_action": action},
         )
-        data["cleared"] = cleared.rowcount  # type: ignore[attr-defined]
-    elif action == "grant_plan":
-        if payload.tier is None or payload.days is None:
-            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="tier and days are required")
-        u.granted_tier = payload.tier
-        u.granted_tier_expires_at = datetime.now(UTC) + timedelta(days=payload.days)
-        data = {"tier": payload.tier, "days": payload.days, "expires_at": u.granted_tier_expires_at.isoformat()}
-    elif action == "suspend":
-        if u.id == owner.id:
-            # Suspenderse a uno mismo cierra la única puerta del back-office.
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="cannot_suspend_self")
-        try:
-            state = await account_lifecycle.suspend(db, u, payload.reason)
-        except account_lifecycle.LifecycleError as exc:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
-        await _close_sessions(db, u)
-        data["status"] = state.label
-    elif action in ("mark_internal", "unmark_internal"):
-        u.is_internal = action == "mark_internal"
-        data["is_internal"] = u.is_internal
-    else:  # reactivate: levanta la suspensión; un borrado pedido sigue (B4)
-        try:
-            state = await account_lifecycle.reactivate(db, u)
-        except account_lifecycle.LifecycleError as exc:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
-        data["status"] = state.label
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="owner_session_required",
+        )
 
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=u.id, action=action, reason=payload.reason,
-            data=data or None, ip=client_ip(request),
+    if idempotency_key.version != 4:
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action="action_rejected",
+            result="failed",
+            reason="idempotency_key_must_be_uuid4",
+            actor_session_id=actor_session_id,
+            data={"attempted_action": action},
         )
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="idempotency_key_must_be_uuid4",
+        )
+
+    fingerprint = _action_request_fingerprint(
+        owner.id, actor_session_id, target.id, action, payload
     )
+    existing = await db.scalar(
+        select(AdminActionLog).where(AdminActionLog.idempotency_key == idempotency_key)
+    )
+    if existing is not None:
+        return await _resolve_existing_action_key(
+            db,
+            existing,
+            owner,
+            target,
+            request,
+            action=action,
+            idempotency_key=idempotency_key,
+            actor_session_id=actor_session_id,
+            fingerprint=fingerprint,
+        )
+
+    action_log = AdminActionLog(
+        actor_id=owner.id,
+        target_user_id=target.id,
+        actor_session_id=actor_session_id,
+        action=action,
+        result="pending",
+        reason=payload.reason,
+        idempotency_key=idempotency_key,
+        request_fingerprint=fingerprint,
+        ip=client_ip(request),
+    )
+    db.add(action_log)
+    try:
+        # The unique key is claimed before any state mutation or provider call.
+        # Concurrent duplicates block here; only the winner reaches the action.
+        await db.flush()
+    except IntegrityError:
+        await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
+        existing = await db.scalar(
+            select(AdminActionLog).where(AdminActionLog.idempotency_key == idempotency_key)
+        )
+        if existing is None:
+            raise
+        return await _resolve_existing_action_key(
+            db,
+            existing,
+            owner,
+            target,
+            request,
+            action=action,
+            idempotency_key=idempotency_key,
+            actor_session_id=actor_session_id,
+            fingerprint=fingerprint,
+        )
+
+    data: dict[str, Any] = {}
+    try:
+        if action == "resend_verification":
+            if target.email_verified:
+                raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="already_verified")
+            require_outbound_email()
+            # This helper commits its token record before contacting email. If
+            # delivery becomes uncertain, the idempotency row remains pending;
+            # a replay is blocked instead of sending a second message.
+            await send_verification_link(db, target)
+        elif action == "close_sessions":
+            await _close_sessions(db, target)
+        elif action == "unlock":
+            cleared = await db.execute(
+                delete(LoginAttempt).where(
+                    LoginAttempt.email == target.email,
+                    LoginAttempt.success.is_(False),
+                )
+            )
+            data["cleared"] = cleared.rowcount
+        elif action == "grant_plan":
+            if payload.tier is None or payload.days is None:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail="tier and days are required",
+                )
+            target.granted_tier = payload.tier
+            target.granted_tier_expires_at = datetime.now(UTC) + timedelta(days=payload.days)
+            data = {
+                "tier": payload.tier,
+                "days": payload.days,
+                "expires_at": target.granted_tier_expires_at.isoformat(),
+            }
+        elif action == "suspend":
+            if target.id == owner.id:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="cannot_suspend_self",
+                )
+            state = await account_lifecycle.suspend(db, target, payload.reason)
+            await _close_sessions(db, target)
+            data["status"] = state.label
+        elif action in ("mark_internal", "unmark_internal"):
+            target.is_internal = action == "mark_internal"
+            data["is_internal"] = target.is_internal
+        else:  # reactivate: a pending deletion request is intentionally untouched.
+            state = await account_lifecycle.reactivate(db, target)
+            data["status"] = state.label
+    except HTTPException as exc:
+        await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action=action,
+            result="failed",
+            reason=str(exc.detail)[:200],
+            actor_session_id=actor_session_id,
+            data={"status_code": exc.status_code},
+            idempotency_key=idempotency_key,
+            request_fingerprint=fingerprint,
+        )
+        raise
+    except account_lifecycle.LifecycleError as exc:
+        await db.rollback()
+        await db.refresh(owner)
+        await db.refresh(target)
+        await _record_action_attempt(
+            db,
+            owner,
+            target,
+            request,
+            action=action,
+            result="failed",
+            reason=exc.code,
+            actor_session_id=actor_session_id,
+            data={"status_code": 409},
+            idempotency_key=idempotency_key,
+            request_fingerprint=fingerprint,
+        )
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code) from exc
+    except Exception:
+        # Preserve unexpected outcome as pending if an internal helper committed
+        # before failing; otherwise rollback removes the uncommitted key claim.
+        await db.rollback()
+        raise
+
+    action_log.data = data or None
+    action_log.result = "success"
     await db.commit()
-    return {"ok": True, "action": action, "data": data}
+    return {"ok": True, "action": action, "data": data, "replayed": False}
+
+
+@router.get("/{user_id}/actions/{action}/status")
+async def user_action_status(
+    user_id: uuid.UUID,
+    action: str,
+    request: Request,
+    idempotency_key: uuid.UUID = Query(alias="idempotency_key"),
+    owner: User = Depends(require_owner_2fa),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Read-only reconciliation for an Owner action whose browser outcome was lost.
+
+    A new live Owner session may inspect the original result, but cannot replay
+    the mutation. The record is visible only to its original actor and exact
+    target/action tuple. Pending outcomes remain explicitly unknown.
+    """
+    if action not in Action.__args__:  # type: ignore[attr-defined]
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown action")
+    existing = await db.scalar(
+        select(AdminActionLog).where(AdminActionLog.idempotency_key == idempotency_key)
+    )
+    if (
+        existing is None
+        or existing.actor_id != owner.id
+        or existing.target_user_id != user_id
+        or existing.action != action
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="idempotency_action_not_found",
+        )
+
+    raw_session_id = getattr(request.state, "auth_session_id", None)
+    try:
+        current_session_id = uuid.UUID(str(raw_session_id))
+    except (ValueError, TypeError):
+        current_session_id = None
+
+    return {
+        "status": existing.result,
+        "data": existing.data or {},
+        "reason": existing.reason if existing.result == "failed" else None,
+        "same_session": current_session_id is not None
+        and existing.actor_session_id == current_session_id,
+    }
 
 
 # ── B6: leer el registro (44.3) ──────────────────────────────────────────────
+
+
+def _public_action_log_data(row: AdminActionLog) -> dict[str, Any] | None:
+    """Hide internal promo row IDs from the general Owner audit listing."""
+    if row.data is None:
+        return None
+    if row.action == "promo_batch":
+        return {"count": int(row.data.get("count", 0))}
+    return row.data
 
 
 @log_router.get("")
@@ -330,8 +659,10 @@ async def action_log(
                 "id": row.id,
                 "created_at": row.created_at,
                 "action": row.action,
+                "result": row.result,
+                "request_id": row.request_id,
                 "reason": row.reason,
-                "data": row.data,
+                "data": _public_action_log_data(row),
                 "actor_username": actor_name,
                 "target_user_id": str(row.target_user_id) if row.target_user_id else None,
                 "target_username": target_name,

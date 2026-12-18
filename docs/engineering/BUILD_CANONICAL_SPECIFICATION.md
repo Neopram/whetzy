@@ -84,4 +84,9 @@ Refunds must not erase the historical financial record
 4. Adaptive engine verification: Validate BKT, FSRS, Elo, Thompson Sampling implementations  
 5. Educational content completion: Verify all tracks in CATALOGO_MAESTRO.md are valid and connected  
 6. Security completion: Verify authentication, authorization, and security controls  
-7. Production infrastructure: Verify or document all external blockers 
+7. Production infrastructure: Verify or document all external blockers
+
+## Evolución objetivo posterior — Whetzy Cognitive Engine (2026-11-29)
+
+La arquitectura WCE se especifica en ../WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md. Es una evolución longitudinal y multidimensional sobre el baseline BKT/FSRS/Elo/IRT, no una sustitución de las cuatro capacidades ni de los 17 bloques de la serie 55. Las fases C0–C10 aún no son IDs del ledger. La primera fase es auditoría de solo lectura; shadow mode, evaluación y aprobación preceden a cualquier promoción.
+

@@ -1,3 +1,5 @@
+> **Advertencia de vigencia — 2026-11-30:** Este documento fue generado sobre master `7b145b8f` el 2026-11-02. Sus rutas, estados y hallazgos deben revalidarse; por ejemplo, el contrato de autenticación administrativa fue endurecido en la rama #489 y el Worker JS mantiene un hallazgo P0 independiente (#492); el resolver de IP por rate limit se actualizó a Railway `X-Real-IP`, con trust boundary de red privada pendiente (#498), y las métricas de IP en memoria requieren retención/pseudonimización (#499). Consultar [ADR_TRACEABILITY_AUDIT_2026-11-30.md](docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md) y [RELEASE_READINESS_2026-11-30.md](docs/RELEASE_READINESS_2026-11-30.md) para el estado actual. No usar esta snapshot como evidencia de seguridad verificada hoy.
+
 > **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
 # WHETZY — Auditoría de seguridad
@@ -306,3 +308,8 @@ No ejecuté ningún test. Solo comprobé que existen.
 ## 4. Lo que **no** se revisó en esta auditoría
 
 - Contenido de los tests de seguridad (solo sus rutas); `pip-audit`/`npm audit` no se ejecutaron; secretos de Railway/Cloudflare no se leyeron; no hubo pruebas dinámicas (DAST), ni revisión de XSS en el frontend, ni de cabeceras reales en producción (salvo `/metrics`). La ausencia de un hallazgo en este documento **no** prueba su ausencia en el sistema.
+
+
+## Cross-domain security scope — 2026-11-29
+
+The D01–D15 capability catalog adds review prompts, not confirmed vulnerabilities. Security review must include privacy and misuse risks for cognitive profiling (D01), automated content ingestion (D02), code execution (D03/D04), verifiable credentials (D05), experiments (D06), community abuse (D07), career recommendations (D08), AI providers/models (D09), external integrations (D10), financial analytics (D11), resilience/backup (D12), abuse/fraud (D13), accessibility data (D14) and product analytics (D15). Threat-model each data flow and trust boundary; do not infer safety from a frontend control or a static scan.

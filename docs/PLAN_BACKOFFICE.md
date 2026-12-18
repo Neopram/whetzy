@@ -70,3 +70,8 @@ Migración: `downgrade` probado y HEAD triple (CLAUDE.md, ledger, RUNBOOK) en el
   su ficha, regalarle Pro 7 días con motivo, y ver las dos filas (`view` y `grant_plan`) en
   «Registro». Con una cuenta de alumno, `/api/v1/admin/users?q=abc` → 403.
 - `alembic heads` con un solo HEAD, igual a las tres líneas documentadas.
+
+
+## Alcance transversal — catálogo D01–D15
+
+Consultar `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` para D09 (AI Governance), D11 (Unit Economics) y D13 (Trust/Anti-Abuse). El back-office debe exponer trazabilidad y controles proporcionales, no automatizar sanciones irreversibles ni decisiones financieras sin aprobación. Las métricas económicas deben conciliarse con pagos, fees, impuestos, devoluciones y costes. Este anexo no cambia permisos ni decisiones de la serie 44.

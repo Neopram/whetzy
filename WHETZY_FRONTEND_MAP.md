@@ -56,12 +56,12 @@ Motor: Node `>=20.19.0` (`package.json:7`; `.nvmrc` fija 20.19.0). Scripts: `pac
 No hay React Router en uso: `react-router-dom` no se importa. El enrutado es manual en `App.tsx`:
 
 - `App()` lee `window.location.pathname` en cada render (`App.tsx:246`) y lo compara con ramas `if (path === ...)`. Las rutas públicas y standalone se resuelven **antes** de cualquier sesión:
-  - `/landing` (253), `/admin` (255, renderiza `AdminScreen` que delega en `CommandCenter`, `pages/AdminScreen.tsx:1-9`), `/checkout` (268, solo si `canSell()`), `/status` (272), `/es/carrera`, `/en/career`, `/es/empresas`, `/en/enterprise` (275-278, stubs `noindex`), `/blog` (279), `/_ui` (281, solo `import.meta.env.DEV`, línea 112).
+  - `/landing` (253), `/checkout` (268, solo si `canSell()`), `/status` (272), `/es/carrera`, `/en/career`, `/es/empresas`, `/en/enterprise` (275-278, stubs `noindex`), `/blog` (279), `/_ui` (281, solo `import.meta.env.DEV`, línea 112).
   - `/r/<código>` guarda `whetzy_ref` y redirige a `/register` (283-294).
   - `/auth`, `/login`, `/register` (296), `/reset-password` (297), `/verify-email` (305).
   - Mapa `STANDALONE_DOC` (117-124) para `/delete-account`, `/privacy`, `/terms`, `/refund`, `/evidence`, `/landing` (314).
   - `/certificate/<c>` y `/verify/<c>` (318-323), `/report/<c>` (324), `/u/<handle>` (327).
-- Sesión: `authState` = `checking | retrying | unauthed | authed` (`App.tsx:126`, `:397`). `hydrateFromApi()` llama a `/auth/me` (`App.tsx:401-433`; `stores/useAppStore.ts:294-300`). Un 401 definitivo hace `logout()` (430).
+- Sesión: `authState` = `checking | retrying | unauthed | authed` (`App.tsx`, bloque de hidratación). `hydrateFromApi()` llama a `/auth/me` (`stores/useAppStore.ts`). Un 401 definitivo hace `logout()`. La ruta `/admin` ya no devuelve UI antes de esta máquina: tras `authed`, `AdminRoute` exige `user.isOwner`; usuarios anónimos ven AuthScreen y roles no-owner reciben denegación sin montar CommandCenter. La guarda visual es adicional: cada API admin sigue exigiendo Owner + 2FA en backend. `useScreenHistory` se desactiva en `/admin` para conservar esa URL durante la hidratación.
   - `unauthed`: `/` muestra `LandingPage` (487-489), el resto `AuthScreen` (492).
   - `authed` sin onboarding: `renderScreen()` (511-568) según `currentScreen` del store. `default` = Home (566).
 - Pantallas autenticadas sin URL propia: el store guarda `currentScreen`, y `lib/screenHistory.ts:26-35` (`SCREEN_PATHS`) asigna URL solo a `/`, `/tracks`, `/practice`, `/ranking`, `/profile`, `/stats`, `/wallet`, `/catalog`. El resto (quiz, lesson, mockexam, trackexam, readiness, placement, duels...) no tiene URL.
@@ -121,7 +121,7 @@ Asignación por dominio hecha a partir del nombre y de los comentarios del códi
 - **Aprender:** `HomeScreen` (`/`, Hoy); `TracksScreen` (`/tracks`, catálogo de rutas); `LessonScreen` (`lesson`, sin URL); `QuizScreen` (`quiz`, inmersiva, Monaco en lazy); `PracticeScreen` (`/practice`); `PlaygroundScreen` (`playground`); `ProjectScreen` (`projects`); `PlacementScreen` (`placement`, prueba de nivel CAT); `StatsScreen` (`/stats`); `LeagueScreen` (`/ranking`); `DuelScreen` (`duels`); `MarketplaceScreen` (`/catalog`); `WalletScreen` (`/wallet`); `ProfileScreen` (`/profile`); `OnboardingScreen` (previa a la app).
 - **Certificación:** `MockExamScreen` (`mockexam`, simulacro); `TrackExamScreen` (`trackexam`, examen final y test-out); `ReadinessScreen` (`readiness`); `CertificateScreen` (`/certificate/<c>`, `/verify/<c>`, verificación pública); `MasteryReportScreen` (`/report/<c>`, informe público); `EvidenceScreen` (`/evidence`).
 - **Cuenta y sesión:** `AuthScreen` (`/auth`, `/login`, `/register`; incluye `ForgotPasswordPage` en modo `forgot`, `AuthScreen.tsx:5, 220`); `ResetPasswordPage` (`/reset-password`); `VerifyEmailPage` (`/verify-email`); `DeleteAccountScreen` (`/delete-account`); `CheckoutScreen` (`/checkout`, Paddle en web); `PublicProfileScreen` (`/u/<handle>`); `LegalScreen` (`/privacy`, `/terms`, `/refund`); `StatusPage` (`/status`).
-- **Admin / instructor:** `AdminScreen` (`/admin` y `admin`, Command Center: `components/command/*`); `InstructorScreen` (`instructor`); `UiKitScreen` (`/_ui`, solo dev).
+- **Admin / instructor:** `AdminRoute` protege `/admin` y `currentScreen=admin` tras `/auth/me`; exige `user.isOwner` antes de montar `AdminScreen`/Command Center (`components/command/*`), mientras el backend mantiene Owner + 2FA. `InstructorScreen` comprueba `canCreateCourses` incluso si se llega por estado interno/deep link; `UiKitScreen` (`/_ui`) solo existe en dev.
 - **Marketing / portada:** `LandingScreen` (`/landing` y `/` sin sesión, `App.tsx:487`; prerender en build); `CareerPage` (`/es/carrera`, `/en/career`; stub `noindex` con texto honesto); `EnterprisePage` (`/es/empresas`, `/en/enterprise`; stub `noindex`); `BlogPage` (`/blog`, Markdown de `content/blog`).
 
 ## 9. Capas nativas (Capacitor)
@@ -185,3 +185,8 @@ Fuera del alcance pedido, pero visto en el mismo recuento:
 - **Verificado:** `frontend/src/**/*.test.ts(x)` son 283 ficheros en `7b145b8f` (284 en las ramas con un test nuevo); `frontend/e2e/` tiene decenas de `*.spec.ts` (Playwright) y las capturas visuales (288 PNG según `CLAUDE.md`) solo corren en el nivel 2 y con la plataforma de referencia.
 - **Verificado:** la regresión visual **no es reproducible** en el contenedor de esta sesión (líneas base de otro entorno). Las ramas #407/#410 y `hoy-estado` cambian pantallas con captura: hay que regenerar en el entorno de referencia.
 - **Contraste (parcialmente verificado):** el agente marca `react-router-dom` y `@tanstack/react-query` como declaradas y sin uso en `src/`; ver [`WHETZY_DUPLICATION_AND_DEAD_CODE.md`](WHETZY_DUPLICATION_AND_DEAD_CODE.md).
+
+
+## Capability UX coverage — 2026-11-29
+
+The product-wide capability scope is in `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. Frontend audit should map actual user journeys for D03/D04 (simulator/scenarios), D05 (competency evidence), D07 (opt-in community), D08 (career routes), D10 (locales/interoperability), D14 (accessibility) and D15 (product feedback/analytics controls). A route or component existing does not prove a complete journey. Include loading, empty, error, permission, mobile, keyboard, screen-reader and recovery states.

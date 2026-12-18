@@ -1,3 +1,5 @@
+> **Current branch status addendum — 2026-11-30 13:06 UTC:** This scorecard's body is a historical snapshot (version 2 generated 2026-11-02) and must not be read as a current score. At the inspected candidate `4c7da05edae7e07c72a44f332cf2c9d2351575a8`, PR #489 is OPEN / DRAFT / unmerged; branch `feat/whetzy-clean-transform-2026-11-28`; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1,548 commits ahead / 0 behind; 441 changed files; +41,595 / −3,288. The exact-HEAD workflow run `46425079428` ended with backend/frontend/E2E/Android all failing before execution (`runner_id=0`, `steps=[]`). The current Git tree contains 94 Python files under `backend/alembic/versions/`; this is a file count, **not** proof of a single Alembic head or successful migration lifecycle. The ADR inventory has 96 decision headings through ADR-100, but implementation compliance remains incompletely audited. Migration graph/lifecycle, security, payment sandbox, Track30 sign-offs, backup/restore, rollback and Owner acceptance remain unverified or blocked. **No global percentage is valid.** See [release readiness](docs/RELEASE_READINESS_2026-11-30.md), [ADR inventory](docs/engineering/ADR_INVENTORY_AUDIT_2026-11-30.md), and [ADR traceability audit](docs/engineering/ADR_TRACEABILITY_AUDIT_2026-11-30.md).
+
 > **Versión 2 · generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
 > **Alcance:** tarea exclusivamente de **análisis y documentación**. No se implementa ningún dashboard, backend, endpoint, modelo, migración, automatización, integración, Command Center, almacenamiento de evidencias ni cambio de Dockerfile. La versión 1 de este cuadro (120 dimensiones con porcentajes manuales) está en el commit `418c9d6a` de esta rama.
@@ -503,3 +505,88 @@ Cada criterio amplía la fila indicada; la capa es I (implementación), V (verif
 |---|---|---|---|
 | v1 | 2026-11-02 | 120 dimensiones con porcentajes manuales (commit `418c9d6a`) | Primer cuadro de mando |
 | v2 | 2026-11-02 | Inventario consolidado de 129 evaluables, tres capas, `unknown` explícito, porcentajes marcados como opinión | Corrección de alcance del dueño: análisis documental, sin herramientas |
+
+
+## Addendum — catálogo D01–D15 — 2026-11-29
+
+Los quince dominios de `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` son un mapa de capacidades de producto, no quince dimensiones nuevas ni porcentajes que deban sumarse al scorecard. Antes de ampliar las dimensiones 1–160, realizar crosswalk contra criterios existentes, eliminar duplicaciones y mantener `unknown` cuando no exista evidencia. Las cifras de esta versión siguen siendo el snapshot documental del 2026-11-02 y no deben presentarse como estado actual.
+
+
+## Snapshot de evidencia por dimensión — 2026-11-29
+
+Este corte no altera las métricas históricas de este documento. No existe una media global válida ni debe calcularse promediando dimensiones incomparables. Evaluar cada dimensión por separado y asociarla al SHA exacto.
+
+| Dimensión | Implementación | Integración | Pruebas ejecutadas | Seguridad | Operación | Despliegue |
+|---|---|---|---|---|---|---|
+| Adaptive engine / replay | Ampliado en rama #489 | Quiz, duelo, test-out y Placement conectados en rutas específicas | Escritas; no ejecutadas | límites conocidos: pool CAT no demuestra exhaustividad; replay no es no-repudio | calibración real no verificada | no verificado |
+| Auditoría admin / privacidad | result/request_id, export v4, purga, retención 90 días | API y panel Owner ES/EN | Escritas; no ejecutadas | TTL evento mínimo y auditoría de intentos fallidos pendientes | no verificado | no verificado |
+| API client stability | deadlines 30/45/60 s; body timeout; outcome unknown | API común + Quiz | Escritas; no ejecutadas | mutación no se reintenta automáticamente | timeouts DB/worker/provider requieren auditoría separada | no desplegado |
+| Academic content | catálogo/checkers/source index disponibles | loaders/rutas existentes | QA estructural disponible; ejecución del SHA pendiente | licencia y precisión por lote requieren revisión | revisión pedagógica completa pendiente | no verificado |
+| UX / accessibility | sistema visual y controles existentes | journeys parciales | visual/axe y E2E no validados en SHA actual | WCAG 2.2 AA no acreditado | research H.10 pendiente | no verificado |
+| Payments / commercial | reglas y ledgers aprobados; cambios de rama | flujos conectados | sandbox/concurrency sin ejecución | revisión de firma/idempotencia pendiente | reconciliación real pendiente | payouts/producción no autorizados |
+| CI / release | workflows configurados | cuatro jobs definidos | runner sin steps en runs previos; reconsultar el SHA actual | supply chain pendiente | staging/backup/restore pendiente | release bloqueado |
+
+No derivar un total o porcentaje global. La matriz de estado por tarea está en AUTONOMOUS_STATE.md y la evidencia detallada en TECHNICAL_DEBT_REGISTER_2026-11-29.md.
+
+
+## Snapshot de continuidad y evidencia — 2026-11-30
+
+**SHA:** `a16b46a9373a2b728e74cc49beafd5c5b4db132f` · **PR:** #489 OPEN/DRAFT · **base:** master `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`.
+
+Este snapshot complementa la tabla del 2026-11-29; no recalcula los porcentajes históricos del 2 de noviembre, no crea una media global y no convierte pruebas escritas en pruebas ejecutadas.
+
+| Área | Implementación en la rama | Pruebas | Estado real |
+|---|---|---|---|
+| Alembic / migraciones | Test de grafo actualizado a `20261130_admin_failure_audit`; 94 archivos fuente | Test escrito | No ejecutado; PostgreSQL fresh/upgrade/downgrade/re-upgrade desconocido |
+| Billing / payouts | Payout por ID + instructor + processing, con lock y verificación estricta del importe | Regresiones escritas | No ejecutadas; payout permanece desactivado y sin transferencia |
+| Sandbox JavaScript | Worker dedicado, CSP por Worker, retorno privado por MessagePort | E2E adversarial escrito | No ejecutado; no declarar aislamiento verificado |
+| Certificate / Mastery | 404 genérico y error temporal recuperable diferenciados | Tests de retry escritos | No ejecutados |
+| Duel | ACK obligatorio para avanzar; replay idéntico idempotente; selección distinta devuelve 409 | Backend + E2E de pérdida de respuesta escritos | No ejecutados |
+| Project | Python/JS local no otorgan progreso; SQL verificado en servidor | Backend ya cubre manipulación `passed=true`; no ejecutado | Python/JS aún sin verificador confiable |
+| Contenido Track30 | 32 lecciones/420 preguntas con sustitución de fuentes y correcciones registradas | Gates estructurales disponibles | NO_GO hasta revisión humana independiente, exactitud/pedagogía ES/EN y ejecución |
+| Accesibilidad / UX | Criterios por ruta en UX_ACCEPTANCE_GATES y baseline visual histórica | Automatización y revisión manual pendientes | WCAG 2.2 AA no acreditado; beta H.10 no realizada |
+| CI / release | Workflow define backend/frontend/E2E/Android | Run exacto 46363197279 | BLOCKED: runner_id=0, steps=[]; ningún test fue ejecutado |
+
+No derivar un total o porcentaje global. Los próximos estados deben asociarse al SHA y a logs/artefactos reales. Los gates P0 y los bloqueos humanos siguen abiertos.
+
+
+## Snapshot de continuidad y evidencia — 2026-11-30, corte remoto posterior
+
+**HEAD remoto observado:** `9e5c522cf0b5a5a329e2998653ba30528944ec00`; PR #489 OPEN / DRAFT / unmerged; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`. El corte anterior de esta misma tabla, sobre `a16b46a...`, es histórico y no representa el HEAD de este addendum.
+
+| Área | Implementación al SHA observado | Prueba/artefacto escrito | Verificación real |
+|---|---|---|---|
+| Alembic | 94 revisiones fuente; test AST/ScriptDirectory espera `20261130_admin_failure_audit` | Test de grafo y guardas de downgrade | No ejecutado; PostgreSQL fresh/upgrade/downgrade/re-upgrade desconocido |
+| CI | Workflow contiene backend/frontend/E2E/Android | Run [46365686879](https://github.com/Neopram/whetzy/actions/runs/46365686879) | Cuatro jobs `runner_id=0`, `steps=[]`; ningún test llegó a arrancar |
+| JavaScript Worker | Worker dedicado, CSP propia, retorno por MessagePort | E2E red/import/child worker/spoof | No ejecutado; CSP de producción no verificada |
+| Markdown de contenido | Allowlist de esquemas y degradación a texto plano | Regresiones javascript/data/vbscript/obfuscación/mailto/tel | No ejecutadas |
+| Evidencia del catálogo | Build expone código SHA y content tree SHA por separado; fecha del último commit de content, con fallback en historial superficial | Prueba i18n/metadatos y fallback | No ejecutada; SHA identifica archivos, no acredita calidad/licencia |
+| Tutor | Prompt multidominio y reglas curriculares/runtime | Tests de contexto Python/JS/fill_blank/fix_bug con proveedor capturador | No ejecutados; factualidad real por materia no medida |
+| Perfil / Push | Preferencia cargada desde servidor; control bloqueado durante carga y secuencia DELETE-first | Regresión de error de lectura y baja fallida | No ejecutadas; falta E2E multi-dispositivo/permisos |
+| Payout | Identidad, estado, lock e importe exacto fail-closed | Tests de mismatch/missing/bool/string | No ejecutados; falta moneda/proveedor canónicos y sandbox; payouts siguen apagados |
+| Retención | `admin_action_failures` purgado a 90 días y descrito en la matriz | Test de retención | No ejecutado; TTL legal de otras tablas sigue pendiente |
+| Gobierno Git | PR sin merge; master reportado sin protección | Evidencia API de objeto/rulesets | Owner debe activar protección o aprobar alternativa compatible |
+| Contenido Track30 | Reescritura/cambio de fuentes y gate explícito | Gates estructurales | `NO_GO`; falta sign-off humano independiente |
+| UX / accesibilidad | Criterios por ruta y base visual histórica | Tests y checklist | WCAG 2.2 AA no acreditado; H.9/H.10 requieren dispositivos y beta reales |
+
+No modificar los porcentajes históricos ni calcular media global. La mejora solo se puede elevar de implementación a verificada al incorporar comando, entorno, SHA, logs y artefacto con ejecución real.
+
+
+## Snapshot exacto de continuidad — 2026-11-30
+
+**SHA de código observado:** `1fb31fa5e7bc00bd0a44bb32b342b7d93aa47af2`; PR #489 OPEN / DRAFT / unmerged; base `master` = `ea3e11b59f472bb0e8842dd56ab1f740af5a4855`; 1.484 commits ahead, 0 behind. Este snapshot posterior no altera porcentajes históricos ni calcula una media.
+
+| Área | Estado de implementación | Evidencia actual | Resultado de verificación |
+|---|---|---|---|
+| Alembic | 94 archivos fuente; test de grafo espera `20261130_admin_failure_audit` | Tests/guardas fuente | No ejecutado; PostgreSQL fresh/downgrade/re-upgrade desconocido |
+| CI | Workflow define 4 jobs | Run [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) | Cuatro jobs `runner_id=0`, `steps=[]`; ningún test ejecutado |
+| Worker JS | Worker dedicado, CSP por Worker, retorno privado MessagePort | E2E adversarial escrito | No ejecutado; no declarar aislamiento verificado |
+| Markdown | Allowlist http/https/mailto/tel; unsafe URL a texto plano | Casos javascript/data/vbscript/obfuscación escritos | No ejecutados |
+| Tutor | Prompt multidominio y reglas específicas de Python/JS/fill_blank/fix_bug | Integración con proveedor capturador | No ejecutada; factualidad por dominio sin medir |
+| Evidence | Código SHA separado de content tree SHA; fecha de contenido y dirty/shallow fallback | Tests de meta y fallback | No ejecutados; el hash identifica contenido, no calidad/licencia |
+| Perfil / Push | Preferencia leída desde servidor; control bloqueado durante carga | Regresiones de carga y baja fallida | No ejecutadas; falta E2E multi-dispositivo |
+| Billing / payouts | ID + instructor + status + lock + importe exacto | Tests fail-closed | No ejecutados; moneda/proveedor y sandbox P0; payouts apagados |
+| Privacidad | Eventos admin 5xx independientes, retención 90 días | Test de retención añadido | No ejecutado; TTL legal de eventos restantes pendiente |
+| Gobierno | PR Draft; master reportado sin protección | Objeto de rama + restricción de rulesets observados | Owner debe activar protección o aprobar alternativa |
+
+No promediar estas dimensiones. No declarar release-ready mientras sigan abiertos P0, no exista ejecución real de suites y falten los sign-offs humanos.

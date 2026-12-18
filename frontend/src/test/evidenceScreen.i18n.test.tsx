@@ -9,10 +9,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
-import { CATALOG_TRACKS } from '../lib/catalog';
 import { EvidenceScreen } from '../pages/EvidenceScreen';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  document.head.querySelectorAll('meta[name^="whetzy-"]').forEach((node) => node.remove());
+});
 
 describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
   beforeEach(async () => {
@@ -47,9 +49,41 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(limites).toHaveTextContent(/evidencia insuficiente/);
   });
 
-  it('el catálogo se cuenta con las cifras reales', () => {
+  it('el catálogo se describe sin publicar contadores', () => {
     render(<EvidenceScreen />);
-    expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} rutas`))).toBeInTheDocument();
+    expect(screen.getByText(/Es nuestra dimensión más débil/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\d+ rutas|\d+ cursos/);
+  });
+
+  it('identifica por separado el commit de código y el árbol de contenido', async () => {
+    const metas = [
+      ['whetzy-build', 'a'.repeat(40)],
+      ['whetzy-content-tree', 'b'.repeat(40)],
+      ['whetzy-content-updated-at', '2026-11-29T23:11:55+00:00'],
+    ];
+    const nodes = metas.map(([name, content]) => {
+      const node = document.createElement('meta');
+      node.name = name;
+      node.content = content;
+      document.head.appendChild(node);
+      return node;
+    });
+
+    render(<EvidenceScreen />);
+
+    const build = await screen.findByTestId('evidence-build-meta');
+    expect(build).toHaveTextContent('Commit del código');
+    expect(build).toHaveTextContent('a'.repeat(40));
+    expect(build).toHaveTextContent('Árbol de contenido (Git)');
+    expect(build).toHaveTextContent('b'.repeat(40));
+    expect(build).toHaveTextContent('29T23:11:55');
+
+    nodes.forEach((node) => node.remove());
+  });
+
+  it('no inventa metadatos cuando el entorno no los proporciona', async () => {
+    render(<EvidenceScreen />);
+    expect(await screen.findAllByText('No disponible en este entorno')).toHaveLength(3);
   });
 
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {

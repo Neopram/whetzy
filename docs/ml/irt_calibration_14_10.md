@@ -200,3 +200,15 @@ cuántas respuestas tiene en total.
    mantiene con datos reales — la simulación usa un diseño denso (todos
    responden todos los ítems) que un banco real nunca tiene, así que el
    sesgo real podría ser distinto, no solo de magnitud menor.
+ 
+## Relación con Whetzy Cognitive Engine (2026-11-29)
+
+Esta herramienta sigue siendo calibración offline; su validación descrita en este documento usa datos simulados y no equivale a parámetros calibrados con respuestas reales de alumnos. La arquitectura objetivo WCE está en ../WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md.
+
+Nota de semántica a revisar en C0: PlacementEngine.probability_correct implementa una probabilidad 3PL (incluye guessing), mientras fisher_information documenta y calcula una aproximación 2PL que ignora guessing para seleccionar ítems. No se modifica esa fórmula en este addendum. Cualquier armonización requiere evaluación psicométrica y pruebas de regresión; no se debe llamar a todo el flujo simplemente “2PL” sin explicar esta diferencia.
+
+
+
+## Relación con WCE y catálogo D01–D15 — 2026-11-29
+
+Esta nota es evidencia de recuperación con datos simulados, no calibración de alumnos reales ni promoción a producción. El dominio D06 del catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` requiere muestra real suficiente, calibración, sesgo, validación fuera de muestra y trazabilidad. WCE §25 distingue parámetros Question activos de resultados JMLE offline; la función JMLE devuelve mapas en memoria y no escribe a DB. La diferencia 3PL scoring / Fisher 2PL aproximado sigue abierta a decisión estadística.

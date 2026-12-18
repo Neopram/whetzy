@@ -25,6 +25,7 @@ TIMESTAMP_HEADER = "X-Admin-Timestamp"
 NONCE_HEADER = "X-Admin-Nonce"
 SIGNATURE_HEADER = "X-Admin-Signature"
 MIN_NONCE_LENGTH = 16
+MAX_NONCE_LENGTH = 128
 
 
 def canonical_message(timestamp: str, nonce: str, method: str, path: str, query: str, body: bytes) -> str:

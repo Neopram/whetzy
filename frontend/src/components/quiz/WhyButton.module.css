@@ -217,3 +217,38 @@
 
 /* Las acciones del tutor son el Button común (34.3): aquí solo el ancho de la CTA. */
 .wide { width: 100%; }
+
+/* Course-source attribution belongs beside the grounding badge, not hidden in model prose. */
+.sources {
+  margin-top: var(--le-space-sm);
+  padding-top: var(--le-space-sm);
+  border-top: 1px solid var(--le-border);
+}
+
+.sourcesTitle {
+  margin: 0 0 var(--le-space-2xs);
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-semibold);
+}
+
+.sourcesList {
+  display: grid;
+  gap: var(--le-space-2xs);
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-normal);
+}
+
+.sourcesList a {
+  color: var(--le-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.sourcesList span {
+  overflow-wrap: anywhere;
+}

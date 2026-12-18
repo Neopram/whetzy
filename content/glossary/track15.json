@@ -92,7 +92,7 @@
     "term_en": "Daemon",
     "definition_es": "Proceso de fondo que se ejecuta continuamente en el sistema, generalmente sin interacción del usuario. Ejemplos: sshd, httpd, mysqld.",
     "definition_en": "Background process that runs continuously on the system, typically without user interaction. Examples: sshd, httpd, mysqld.",
-    "skill_id": "sk150203",
+    "skill_id": "sk150501",
     "track_id": "track15"
   },
   {
@@ -196,7 +196,7 @@
     "term_en": "Filter pipeline",
     "definition_es": "Cadena de comandos unidos con `|` donde la salida de cada uno es la entrada del siguiente, como `sort | uniq -c | sort -nr`.",
     "definition_en": "A chain of commands joined with `|` where each one's output is the next one's input, such as `sort | uniq -c | sort -nr`.",
-    "skill_id": "sk150401",
+    "skill_id": "sk150304",
     "track_id": "track15"
   },
   {
@@ -254,5 +254,85 @@
     "definition_en": "A way to refer to a shell job with `%`, such as `%1`, `%+` or `%-`, used by `fg`, `bg`, `kill` and `disown`.",
     "skill_id": "sk150209",
     "track_id": "track15"
+  },
+  {
+    "id": "gl15_33",
+    "track_id": "track15",
+    "skill_id": "sk150102",
+    "term_es": "Operaciones de archivos",
+    "term_en": "File operations",
+    "definition_es": "Comandos como cp, mv, rm, mkdir y rmdir para copiar, mover, eliminar y crear archivos o directorios. Antes de ejecutar operaciones destructivas conviene revisar rutas, comodines y permisos.",
+    "definition_en": "Commands such as cp, mv, rm, mkdir, and rmdir for copying, moving, deleting, and creating files or directories. Before destructive operations, review paths, wildcards, and permissions.",
+    "source": "GNU Coreutils — https://www.gnu.org/software/coreutils/manual/"
+  },
+  {
+    "id": "gl15_34",
+    "track_id": "track15",
+    "skill_id": "sk150103",
+    "term_es": "Búsqueda de contenido",
+    "term_en": "Content search",
+    "definition_es": "Localización de texto dentro de archivos mediante herramientas como grep, con opciones para patrones, recursión y contexto. La búsqueda debe distinguir coincidencias literales de expresiones regulares.",
+    "definition_en": "Locating text inside files with tools such as grep, including pattern, recursion, and context options. Searches should distinguish literal matches from regular expressions.",
+    "source": "GNU grep manual — https://www.gnu.org/software/grep/manual/"
+  },
+  {
+    "id": "gl15_35",
+    "track_id": "track15",
+    "skill_id": "sk150202",
+    "term_es": "Usuarios y grupos",
+    "term_en": "Users and groups",
+    "definition_es": "Identidades locales que determinan la propiedad de archivos y la pertenencia a grupos de permisos. Los comandos id, groups, useradd y groupadd permiten consultar y administrar esas identidades según los privilegios disponibles.",
+    "definition_en": "Local identities that determine file ownership and membership in permission groups. Commands such as id, groups, useradd, and groupadd inspect and manage these identities subject to available privileges.",
+    "source": "Linux man-pages — https://man7.org/linux/man-pages/"
+  },
+  {
+    "id": "gl15_36",
+    "track_id": "track15",
+    "skill_id": "sk150301",
+    "term_es": "Variable de Bash",
+    "term_en": "Bash variable",
+    "definition_es": "Nombre que almacena un valor en el entorno del shell o del proceso. Las asignaciones no llevan espacios alrededor de =; export permite incluir una variable en el entorno de los procesos hijos.",
+    "definition_en": "Name that stores a value in the shell or process environment. Assignments have no spaces around =; export places a variable in the environment of child processes.",
+    "source": "GNU Bash manual — https://www.gnu.org/software/bash/manual/"
+  },
+  {
+    "id": "gl15_37",
+    "track_id": "track15",
+    "skill_id": "sk150302",
+    "term_es": "Condicionales y bucles en Bash",
+    "term_en": "Bash conditionals and loops",
+    "definition_es": "Estructuras if, case, for, while y until para ejecutar bloques según condiciones o recorrer secuencias. Los códigos de salida de los comandos participan en la evaluación de condiciones.",
+    "definition_en": "if, case, for, while, and until constructs for executing blocks based on conditions or iterating over sequences. Command exit statuses participate in condition evaluation.",
+    "source": "GNU Bash manual — https://www.gnu.org/software/bash/manual/"
+  },
+  {
+    "id": "gl15_38",
+    "track_id": "track15",
+    "skill_id": "sk150303",
+    "term_es": "Función de Bash",
+    "term_en": "Bash function",
+    "definition_es": "Bloque con nombre que agrupa comandos y puede recibir argumentos posicionales. Las funciones permiten reutilizar lógica y controlar el estado de salida mediante return o el resultado del último comando.",
+    "definition_en": "Named block that groups commands and can receive positional arguments. Functions support logic reuse and control exit status through return or the last command's result.",
+    "source": "GNU Bash manual — https://www.gnu.org/software/bash/manual/"
+  },
+  {
+    "id": "gl15_39",
+    "track_id": "track15",
+    "skill_id": "sk150304",
+    "term_es": "grep, sed y awk",
+    "term_en": "grep, sed, and awk",
+    "definition_es": "Herramientas de procesamiento de texto: grep filtra líneas por patrones, sed transforma flujos de texto y awk procesa registros y campos. Combinadas mediante tuberías permiten construir filtros reproducibles.",
+    "definition_en": "Text-processing tools: grep filters lines by patterns, sed transforms text streams, and awk processes records and fields. Combined through pipelines, they build reproducible filters.",
+    "source": "GNU grep, sed and gawk manuals — https://www.gnu.org/software/"
+  },
+  {
+    "id": "gl15_40",
+    "track_id": "track15",
+    "skill_id": "sk150401",
+    "term_es": "Ordenación y procesamiento de columnas",
+    "term_en": "Sorting and column processing",
+    "definition_es": "Herramientas como sort, uniq, cut, tr y wc ordenan líneas, eliminan duplicados adyacentes, seleccionan campos, traducen caracteres y cuentan elementos. Su comportamiento depende de delimitadores, locale y orden de entrada.",
+    "definition_en": "Tools such as sort, uniq, cut, tr, and wc sort lines, remove adjacent duplicates, select fields, translate characters, and count items. Their behavior depends on delimiters, locale, and input ordering.",
+    "source": "GNU Coreutils — https://www.gnu.org/software/coreutils/manual/"
   }
 ]

@@ -70,3 +70,49 @@ flowchart LR
 ## 6. Huecos de calidad
 
 1. **Sin verificación remota** (ver §3). 2. Visual no reproducible en contenedor: toda rama que cambia pantallas deja baselines por regenerar. 3. No se ejecutaron `pip-audit`/`npm audit`. 4. Los carriles de e2e dependen de `WHETZY_E2E_DATABASE_URL`; sin ella quedan «SALTADOS». 5. Cobertura: el CI exige 80 % (`--cov-fail-under=80`, `ci.yml:71-78`), pero ese job no corre; el porcentaje real no está medido en esta misión.
+
+
+## Addendum — gates para D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` requiere pruebas por riesgo: replay/equivalencia de modelos, contratos de evidencia, aislamiento del simulador, rúbricas, credenciales, experimentación, seguridad, privacidad/export/delete, accesibilidad manual y restore operativo. Los tests sintéticos no validan aprendizaje real; los E2E no sustituyen revisión de contenido; axe no certifica por sí solo WCAG; un workflow sin steps no es PASS.
+
+Se añadió a `scripts/check_docs.py` una comprobación de rutas duplicadas en `INVENTARIO_DOCS.md`; el workflow `.github/workflows/ci.yml` invoca este script. La comprobación está conectada al pipeline, pero no se debe declarar ejecutada hasta que GitHub Actions devuelva logs/steps reales. Las cifras de esta ficha son el snapshot del 2026-11-02; consultar GitHub para el estado actual de PR, HEAD y runs.
+
+
+## Snapshot de CI de PR #489 — 2026-11-29
+
+En el HEAD observado `23311341f9f2a094ff160e33d46ccd459332c438`, el run `46230887230` terminó con conclusión `failure`; los jobs Android, frontend, E2E y backend devolvieron `steps=null`. Por tanto, este run no demuestra que las suites se hayan ejecutado y no puede etiquetarse como PASS ni como fallo funcional del código. La siguiente aceptación requiere un run con pasos y logs reales sobre el SHA candidato. El branch comparison consultado fue 493 ahead / 0 behind; PR #489 permanecía draft y sin merge.
+
+
+## Reintento de CI — 2026-11-29
+
+Se solicitó un reintento de los cuatro jobs fallidos del run `46231006749` sobre el HEAD `333883287e0576c8755ba747e732b03ed1233d93`. El reintento volvió a concluir `failure`; los cuatro jobs (backend, frontend, Android y E2E) devolvieron una lista de pasos vacía (`steps=[]`). La descarga de logs del job backend devolvió `BlobNotFound`. Esto confirma que no hay evidencia de ejecución de las suites; no se puede atribuir a un test funcional ni declararlo PASS. Se necesita resolver el entorno de Actions/runner antes de aceptar el código.
+
+
+## Último snapshot de validación — 2026-11-29 05:56 UTC
+
+HEAD observado: `5210648a917a05a88872c7a7bc8a0cd246e3c5cf`; PR #489 abierta y draft, 513 commits ahead / 0 behind, 304 archivos (+21.229 / −2.065). Run `46231263592`: failure en frontend/backend/Android/E2E; los cuatro jobs devuelven `steps=null`. No hay evidencia de ejecución de tests. El cambio BKT descrito en §28 de WCE tiene tests escritos, no ejecutados. No aceptar ni fusionar hasta tener CI con pasos/logs reales y revisión del diff.
+
+
+## Snapshot de CI posterior al cambio BKT — 2026-11-29 05:57 UTC
+
+HEAD observado antes de este addendum: `06635dfeb775f08bf357bb75e5ed3d9d956e3d31`. PR #489 sigue OPEN/DRAFT/unmerged; 522 commits ahead / 0 behind; 308 archivos (+21.277 / −2.070). Run `46231347354` concluyó failure en Android, E2E, frontend y backend; todos los jobs tienen `steps=null`. Por tanto, los tests añadidos al BKT y los checks documentales no se han ejecutado. Se requiere resolver GitHub Actions/runner y obtener logs reales antes de aceptar.
+
+
+## Continuidad de aceptación — estabilidad y gobernanza (2026-11-29)
+
+Nuevos documentos obligatorios:
+- docs/FINAL_EXECUTION_PROTOCOL.md
+- docs/PRODUCT_INVARIANTS.md
+- docs/UX_ACCEPTANCE_GATES.md
+- docs/TECHNICAL_DEBT_REGISTER_2026-11-29.md
+
+La PR #489 añade límites de timeout en el cliente frontend (30 s general, 45 s tutor, 60 s export) y trata el timeout de Quiz como resultado incierto, sin reintento automático ni cola offline. Existen pruebas escritas para fetch colgado, lectura de body colgada y refresh transitorio; no están ejecutadas.
+
+## Regla CI
+
+Un workflow configurado o un job que termina sin runner/steps no es un resultado de test. Todo reporte de aceptación debe declarar SHA, comando, sistema operativo/runtime, entorno, número de pruebas, pass/fail/skip/xfail, logs y artefactos. Las suites parciales no sustituyen a la matriz completa de release.
+
+## Regla de scores
+
+Reportar implementación, integración, pruebas, seguridad, operación y despliegue por separado. No crear un porcentaje global. El scorecard histórico no equivale a aceptación de producción.

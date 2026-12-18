@@ -167,3 +167,8 @@ hash(exp_id="abc", user_id="123") % 2 → always same result
 ```
 
 Running `pytest tests/test_experiments.py::test_deterministic_variant_assignment` confirms.
+
+
+## D06/D15 — criterios para experimentos educativos — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` exige que experimentos educativos definan hipótesis, métrica primaria de aprendizaje durable, retención/transferencia, tamaño de muestra, asignación, sesgo, privacidad y reglas de parada. El framework descrito aquí indica que la UI/admin/conclusión no están implementados; no afirmar que existe experimentación operativa completa. No activar un experimento bloqueado por H.10 sin autorización del Owner.

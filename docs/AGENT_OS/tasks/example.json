@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.1.0",
+  "prompt_id": "waos.inspect-agent-os",
+  "target_repo": "Neopram/whetzy",
+  "objective": "Inspect WAOS architecture, verify role and package integrity, and report gaps without modifying repository files.",
+  "mode": "inspect",
+  "base_sha": "3d01592309d994824d753a0d4d02d6927c490b7e",
+  "allowed_branches": [
+    "work/waos-generation1-expansion-2026-12-04"
+  ],
+  "allowed_paths": [
+    "docs/AGENT_OS/**",
+    "scripts/agent_os.py",
+    "tests/test_agent_os.py"
+  ],
+  "max_changed_files": 0,
+  "max_changed_lines": 0,
+  "roles": [
+    "mission-architect",
+    "reverse-engineer",
+    "security-guardian",
+    "adversarial-auditor",
+    "verification-engineer",
+    "independent-reviewer",
+    "database-architect",
+    "backend-specialist",
+    "frontend-specialist"
+  ],
+  "packages": [
+    "full-audit",
+    "reverse-engineering",
+    "adversarial-review"
+  ],
+  "tools": [
+    "repo_read",
+    "git_read",
+    "github_read",
+    "run_tests"
+  ],
+  "data_class": "INTERNAL",
+  "budget": {
+    "max_iterations": 3,
+    "max_tokens": 24000,
+    "max_seconds": 1800,
+    "max_tool_calls": 80
+  },
+  "acceptance": [
+    "Every material claim has a source path and exact evidence reference.",
+    "Facts, inferences, hypotheses and unknowns are separated.",
+    "No repository file is modified."
+  ],
+  "tests": [
+    "python scripts/agent_os.py validate",
+    "python scripts/agent_os.py test"
+  ],
+  "stop_conditions": [
+    "Branch or HEAD differs from the pinned baseline.",
+    "The requested target is outside the owner's authorized scope.",
+    "A secret or sensitive data exposure is encountered."
+  ],
+  "approval": {
+    "owner_required": false,
+    "independent_review_required": true,
+    "reserved_actions": [
+      "merge",
+      "deploy",
+      "production_migration"
+    ]
+  },
+  "rollback": "No changes are permitted; preserve accidental edits for owner review rather than resetting.",
+  "output_contract": [
+    "Architecture and role/package map",
+    "Integrity and validation report",
+    "Findings and next safe action"
+  ]
+}

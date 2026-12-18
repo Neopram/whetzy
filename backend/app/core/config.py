@@ -37,16 +37,12 @@ class Settings(BaseSettings):
     # Keeps /docs and /redoc hidden in production (ASVS V14.4).
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
-    # When True, trust the leftmost IP in X-Forwarded-For for rate limiting.
-    # Only enable behind a known reverse proxy (ASVS V11.2).
-    # Detras de un proxy (Railway, Cloudflare) esto tiene que estar en true o
-    # `request.client.host` es la IP del proxy — la misma para todo el mundo — y
-    # el limite por IP pasa a ser un limite global compartido por todos los
-    # usuarios. Medido en produccion el 2026-09-20: 14 de 20 intentos de login
-    # desde un solo cliente devolvian 429. La cabecera se lee por la derecha
-    # (ver `_client_key`), que es la parte que anade el proxy y no el cliente.
+    # Railway's public edge overwrites X-Real-IP. Use it for per-client
+    # rate limiting; if absent/malformed, client_ip() falls back to the socket
+    # peer rather than trusting an unverified X-Forwarded-For chain.
     TRUST_PROXY_HEADERS: bool = True
-    # Saltos de proxy de confianza entre el cliente y la app. Railway pone uno.
+    # Legacy compatibility only. The client IP resolver no longer interprets
+    # X-Forwarded-For hop counts; Railway recommends X-Real-IP instead.
     TRUSTED_PROXY_HOPS: int = 1
 
     # --- Database (PostgreSQL, async via asyncpg) -------------------------
@@ -57,8 +53,8 @@ class Settings(BaseSettings):
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
-    # --- Redis (caching, rate limiting, bandit state, etc.) ---------------
-    REDIS_URL: str = "redis://localhost:6379/0"
+    # --- Redis (optional local adapter; never required for production controls) ---
+    REDIS_URL: str = ""
 
     # --- Auth / JWT --------------------------------------------------------
     SECRET_KEY: str = _DEV_SECRET_KEY
@@ -271,7 +267,10 @@ class Settings(BaseSettings):
     # Base URL used to build OAuth callback URIs (should be the backend origin).
     OAUTH_REDIRECT_BASE_URL: str = "https://api-production-9751.up.railway.app"
 
-    # --- Stripe (7.2) -------------------------------------------------------
+    # --- Stripe legacy rail -------------------------------------------------
+    # H.29 owner decision: Paddle is the web MoR; legacy Stripe routes must stay
+    # closed unless the Owner explicitly re-authorizes this provider.
+    STRIPE_LEGACY_BILLING_ENABLED: bool = False
     STRIPE_SECRET_KEY: str = ""         # sk_test_... or sk_live_...
     STRIPE_WEBHOOK_SECRET: str = ""     # whsec_...
     STRIPE_PRICE_PLUS: str = ""         # price_... for the Plus plan

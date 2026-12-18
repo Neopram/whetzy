@@ -7,7 +7,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,15 +21,21 @@ from app.core.security import (
     user_has_2fa,
 )
 from app.core.security_middleware import client_ip
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionFailure, AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
-from app.models.economy import CreditLedger, CreditReasonEnum, Referral
+from app.models.economy import CreditLedger, CreditReasonEnum, PromoCode, Referral
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import account_lifecycle, admin_log
+from app.services import account_deletion, account_lifecycle, admin_log
+from app.services.admin_action_idempotency import (
+    complete_admin_action,
+    fail_admin_action,
+    reserve_admin_action,
+)
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -348,15 +354,16 @@ async def get_content_gaps(
     # 47.9: el recuento era un 0 fijo. Preguntas de práctica con enunciado en el
     # idioma pedido; el banco reservado del simulacro no cuenta (ADR-53 §4).
     text_col = Question.question_es if language == "es" else Question.question_en
-    counts = dict(
-        (
+    counts: dict[str, int] = {
+        row[0]: row[1]
+        for row in (
             await db.execute(
                 select(Question.skill_id, func.count(Question.id))
                 .where(Question.pool == "practica", func.length(text_col) > 0)
                 .group_by(Question.skill_id)
             )
         ).all()
-    )
+    }
 
     return {
         "language": language,
@@ -518,50 +525,170 @@ async def cancel_gdpr_deletion(
     user_id: uuid.UUID,
     payload: ReasonRequest,
     request: Request,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     owner: User = Depends(require_owner),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Cancelar el borrado que pidió un alumno, a petición suya (B3).
+    """Cancel pending deletion requests once; identical retries recover the result."""
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=owner.id,
+        target_user_id=None,
+        target_ref=user_id,
+        action="cancel_deletion",
+        idempotency_key=idempotency_key,
+        payload={"reason": payload.reason},
+        reason=payload.reason,
+    )
+    if claim.replayed:
+        return claim.replay_data or {}
 
-    Exige segundo factor y motivo, y queda en `admin_action_log`. Una cuenta
-    suspendida sigue suspendida: cancelar el borrado no levanta la suspensión
-    (P0-A, regla del dueño del 2026-11-01).
-    """
-    result = await db.execute(
-        select(GDPRRequest).where(
+    # Preserve the deletion lifecycle lock order: user first, then GDPR requests.
+    user = await account_deletion.lock_user_for_lifecycle(db, user_id)
+    if user is None:
+        await fail_admin_action(db, claim, status_code=404, reason="user_not_found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    pending_result = await db.execute(
+        select(GDPRRequest)
+        .where(
             GDPRRequest.user_id == user_id,
             GDPRRequest.request_type == "deletion",
             GDPRRequest.status == "pending",
         )
+        .order_by(desc(GDPRRequest.created_at), desc(GDPRRequest.id))
+        .with_for_update()
     )
-    pending = result.scalar_one_or_none()
-
-    if not pending:
+    pending_rows = list(pending_result.scalars().all())
+    if not pending_rows:
+        await fail_admin_action(
+            db, claim, status_code=404, reason="no_pending_deletion_request"
+        )
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No pending deletion request found",
         )
 
-    pending.status = "cancelled"
-    pending.completed_at = datetime.now(UTC)
-    # Cancelar la baja devuelve la cuenta, salvo que además esté suspendida:
-    # una suspensión solo la levanta «Reactivar» (account_lifecycle decide).
-    user = await db.get(User, user_id)
-    state_label = None
-    reactivated = False
-    if user is not None:
-        state = await account_lifecycle.after_deletion_cancelled(db, user)
-        state_label, reactivated = state.label, state.active
-    await admin_log.record(
-        db, actor_id=owner.id, action="cancel_deletion", target_user_id=user_id,
-        reason=payload.reason,
-        data={"request_id": str(pending.id), "reactivated": reactivated, "status": state_label},
-        ip=client_ip(request),
-    )
+    pending = pending_rows[0]
+    cancelled_at = datetime.now(UTC)
+    for row in pending_rows:
+        row.status = "cancelled"
+        row.completed_at = cancelled_at
+
+    # Canceling a deletion does not lift an independent suspension.
+    state = await account_lifecycle.after_deletion_cancelled(db, user)
+    response = {
+        "id": str(pending.id),
+        "status": "cancelled",
+        "reactivated": state.active,
+    }
+    claim.log.target_user_id = user_id
+    complete_admin_action(claim, response)
     await db.commit()
+    return response
 
-    return {"id": str(pending.id), "status": "cancelled", "reactivated": reactivated}
+@router.get("/billing/provider-events", dependencies=[Depends(require_owner)])
+async def list_billing_provider_events(
+    event_status: Literal["manual_review", "reviewed"] = Query(default="manual_review"),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner-only queue of minimal Stripe/RevenueCat event metadata.
 
+    It deliberately does not return webhook bodies, customer email, card data or
+    provider credentials. 'reviewed' means a human inspected the event, not that
+    an external refund/cancellation was performed.
+    """
+    base = select(BillingProviderEvent).where(BillingProviderEvent.status == event_status)
+    total = await db.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.status == event_status
+        )
+    ) or 0
+    rows = (
+        await db.execute(
+            base.order_by(
+                BillingProviderEvent.processed_at.desc(),
+                BillingProviderEvent.id.desc(),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "events": [
+            {
+                "id": str(row.id),
+                "provider": row.provider,
+                "event_id": row.event_id,
+                "event_type": row.event_type,
+                "user_id": str(row.user_id),
+                "entity_id": row.entity_id,
+                "occurred_at": row.occurred_at.isoformat(),
+                "processed_at": row.processed_at.isoformat(),
+                "status": row.status,
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
+    }
+
+
+@router.post("/billing/provider-events/{provider_event_id}/review")
+async def mark_billing_provider_event_reviewed(
+    provider_event_id: uuid.UUID,
+    payload: ReasonRequest,
+    request: Request,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
+    owner: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Mark one event as inspected; this never performs an external payment action."""
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=owner.id,
+        target_user_id=None,
+        target_ref=provider_event_id,
+        action="review_billing_provider_event",
+        idempotency_key=idempotency_key,
+        payload={"reason": payload.reason},
+        reason=payload.reason,
+    )
+    if claim.replayed:
+        return claim.replay_data or {}
+
+    event = await db.scalar(
+        select(BillingProviderEvent)
+        .where(BillingProviderEvent.id == provider_event_id)
+        .with_for_update()
+    )
+    if event is None:
+        await fail_admin_action(db, claim, status_code=404, reason="billing_event_not_found")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Billing event not found")
+    if event.status != "manual_review":
+        await fail_admin_action(
+            db, claim, status_code=409, reason="billing_event_not_pending_review"
+        )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Billing event is not pending review",
+        )
+
+    event.status = "reviewed"
+    response = {
+        "id": str(event.id),
+        "event_id": event.event_id,
+        "status": event.status,
+    }
+    claim.log.target_user_id = event.user_id
+    complete_admin_action(claim, response)
+    await db.commit()
+    return response
 
 def _billing_mode() -> str:
     """Con qué cuenta de Paddle corre el servidor (H.29: web = Paddle, sin Stripe).
@@ -882,35 +1009,59 @@ async def clawback_referral(
     referral_id: uuid.UUID,
     body: ClawbackRequest,
     request: Request,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Reembolso, baneo o fraude confirmado del referido → clawback (ECONOMIA
-    §3.5): recupera lo que quede de los 300 créditos y recalcula la escalera.
-    404 si no existe; 409 si ya estaba cerrado."""
+    """Reverse a credited referral once; the ledger and action result commit together."""
     from app.core.security import log_audit_event
     from app.services.economy import ReferralService
 
-    referral = await db.get(Referral, referral_id)
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=admin.id,
+        target_user_id=None,
+        target_ref=referral_id,
+        action="referral_clawback",
+        idempotency_key=idempotency_key,
+        payload={"reason": body.reason},
+        reason=body.reason,
+    )
+    if claim.replayed:
+        return claim.replay_data or {}
+
     try:
         result = await ReferralService.clawback(db, referral_id, body.reason)
     except ValueError as exc:
         code = status.HTTP_404_NOT_FOUND if str(exc) == "referral_not_found" else status.HTTP_409_CONFLICT
+        await fail_admin_action(
+            db, claim, status_code=code, reason=str(exc)[:200]
+        )
         raise HTTPException(code, str(exc)) from exc
-    await admin_log.record(
-        db, actor_id=admin.id, action="referral_clawback",
-        target_user_id=referral.referrer_id if referral else None, reason=body.reason,
-        data={"referral_id": str(referral_id), "recovered": result["recovered_credits"]},
-        ip=client_ip(request),
-    )
-    await db.commit()
-    await log_audit_event(
-        admin.id, "referral_clawback",
-        metadata={"referral_id": str(referral_id), "reason": body.reason,
-                 "recovered": result["recovered_credits"], "milestone_revoked": result["milestone_revoked"]},
-    )
-    return result
 
+    # Read the referrer only after the service has acquired the referral lock;
+    # do not let an earlier identity-map read supply stale relationship data.
+    referrer_id = await db.scalar(
+        select(Referral.referrer_id).where(Referral.id == referral_id)
+    )
+    claim.log.target_user_id = referrer_id
+    response = dict(result)
+    complete_admin_action(claim, response)
+    await db.commit()
+    # This secondary audit event is intentionally after commit. A same-key retry
+    # returns above and cannot emit it a second time.
+    await log_audit_event(
+        admin.id,
+        "referral_clawback",
+        metadata={
+            "referral_id": str(referral_id),
+            "reason": body.reason,
+            "recovered": result["recovered_credits"],
+            "milestone_revoked": result["milestone_revoked"],
+        },
+    )
+    return response
 
 @router.get("/economy/k-factor", dependencies=[Depends(require_admin)])
 async def get_economy_k_factor(
@@ -1141,47 +1292,85 @@ async def get_email_status(_: User = Depends(require_owner)) -> dict[str, Any]:
 @router.post("/email/test")
 async def post_email_test(
     request: Request,
-    to: str | None = Query(default=None, description="Destino; por defecto, el propio owner"),
+    to: str | None = Query(default=None, description="Destination; defaults to the Owner"),
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     user: User = Depends(require_owner),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Envia un correo de verdad y devuelve el fallo si lo hay.
-
-    A diferencia del envio normal —que nunca puede tumbar un registro ni delatar
-    si un correo existe—, aqui el error se propaga con el motivo que da el
-    proveedor: clave invalida, remitente sin verificar, SMTP que rechaza. Es la
-    comprobacion de treinta segundos despues de poner la clave en Railway.
-    """
+    """Send one test email per key; uncertain provider outcomes remain pending."""
     import asyncio
 
     from app.services import email as email_svc
 
     destino = to or user.email
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=user.id,
+        target_user_id=user.id,
+        target_ref=user.id,
+        action="email_test",
+        idempotency_key=idempotency_key,
+        payload={"to": destino},
+    )
+    if claim.replayed:
+        data = claim.replay_data or {}
+        return {"sent": True, "provider": data["provider"], "to": destino}
+
     asunto = "Whetzy: prueba de configuracion de correo"
     cuerpo = (
         "<h2>Funciona.</h2>"
         "<p>Si estas leyendo esto, el backend de Whetzy puede enviar correo y "
         "recuperar la contrasena ya no deja a nadie fuera de su cuenta.</p>"
     )
+
+    # The pending reservation must be durable before the external side effect.
+    await db.commit()
     try:
         provider = await asyncio.to_thread(email_svc._send_now, destino, asunto, cuerpo)
-    except Exception as exc:
-        logger.error(
-            "email_test_failed to=%s error=%s: %s",
-            email_svc.mask_email(destino), type(exc).__name__, email_svc.redact_emails(str(exc)),
+    except email_svc.EmailProviderRejectedError as exc:
+        # Persist only a bounded provider classification; never store the raw
+        # provider body, recipient details or exception text.
+        rejection_reason = f"provider_rejected:{exc.provider}"
+        if exc.status_code is not None:
+            rejection_reason += f":{exc.status_code}"
+        await fail_admin_action(
+            db, claim, status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            reason=rejection_reason,
+        )
+        logger.warning(
+            "email_test_provider_rejected provider=%s status_code=%s to=%s",
+            exc.provider, exc.status_code, email_svc.mask_email(destino),
         )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"No se pudo enviar: {exc}",
+            detail=(
+                "El proveedor rechazó explícitamente el envío. "
+                "El fallo queda registrado y no se repetirá automáticamente."
+            ),
         ) from exc
-    await admin_log.record(
-        # Sin la dirección: es de una persona si no es la del propio dueño.
-        db, actor_id=user.id, action="email_test",
-        data={"to_self": destino == user.email, "provider": provider}, ip=client_ip(request),
+    except Exception as exc:
+        # A transport exception or ambiguous provider response cannot prove
+        # non-acceptance. Keep the durable action pending; never auto-send again.
+        logger.error(
+            "email_test_outcome_unknown to=%s error_type=%s",
+            email_svc.mask_email(destino),
+            type(exc).__name__,
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "No se pudo confirmar el resultado del envío. "
+                "La operación queda pendiente y no se repetirá automáticamente."
+            ),
+        ) from exc
+
+    complete_admin_action(
+        claim,
+        {"provider": provider, "to_self": destino == user.email},
     )
     await db.commit()
     return {"sent": True, "provider": provider, "to": destino}
-
 
 # ── KPI dashboard (38.0) ────────────────────────────────────────────────────
 
@@ -1510,93 +1699,91 @@ async def generate_promo_batch(
     campaign_id: str | None = Query(default=None),
     expires_days: int | None = Query(default=None, ge=1, le=365),
     reason: str | None = _OptionalReason,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(require_owner_2fa),
 ) -> dict[str, Any]:
     from app.services.economy import PromoCodeService
 
-    expires_at = (
-        datetime.now(UTC) + timedelta(days=expires_days)
-        if expires_days
-        else None
-    )
-    codes = await PromoCodeService.generate_batch(
+    payload = {
+        "code_type": code_type,
+        "credits": credits,
+        "count": count,
+        "max_uses": max_uses,
+        "language": language,
+        "campaign_id": campaign_id,
+        "expires_days": expires_days,
+        "reason": reason,
+    }
+    claim = await reserve_admin_action(
         db,
-        code_type=code_type,
-        credits=credits,
-        count=count,
-        max_uses=max_uses,
-        expires_at=expires_at,
-        language=language,
-        campaign_id=campaign_id,
-        created_by=user.email,
+        request,
+        actor_id=user.id,
+        target_user_id=user.id,
+        target_ref=user.id,
+        action="promo_batch",
+        idempotency_key=idempotency_key,
+        payload=payload,
+        reason=reason,
     )
-    # Crear códigos es crear créditos: el lote queda en el registro (los códigos no).
-    await admin_log.record(
-        db, actor_id=user.id, action="promo_batch", reason=reason,
-        data={"code_type": code_type, "credits": credits, "count": len(codes),
-              "max_uses": max_uses, "campaign_id": campaign_id, "expires_days": expires_days},
-        ip=client_ip(request),
-    )
-    await db.commit()
+
+    if claim.replayed:
+        ids = (claim.replay_data or {}).get("promo_code_ids", [])
+        if not ids:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="action_result_unavailable",
+            )
+        rows = (
+            await db.execute(select(PromoCode).where(PromoCode.id.in_([uuid.UUID(x) for x in ids])))
+        ).scalars().all()
+        by_id = {str(row.id): row for row in rows}
+        if len(by_id) != len(ids):
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="action_result_unavailable",
+            )
+        codes = [by_id[x] for x in ids]
+    else:
+        expires_at = (
+            datetime.now(UTC) + timedelta(days=expires_days)
+            if expires_days
+            else None
+        )
+        codes = await PromoCodeService.generate_batch(
+            db,
+            code_type=code_type,
+            credits=credits,
+            count=count,
+            max_uses=max_uses,
+            expires_at=expires_at,
+            language=language,
+            campaign_id=campaign_id,
+            created_by=user.email,
+        )
+        complete_admin_action(
+            claim,
+            {
+                # Store only row identifiers, never redeemable code strings.
+                "promo_code_ids": [str(promo.id) for promo in codes],
+                "count": len(codes),
+            },
+        )
+        await db.commit()
+
     csv_lines = ["code,type,credits,max_uses,language,expires_at"]
-    for c in codes:
+    for promo in codes:
         csv_lines.append(
-            f"{c.code},{c.code_type},{c.credits},{c.max_uses or ''},"
-            f"{c.language or ''},{c.expires_at.isoformat() if c.expires_at else ''}"
+            f"{promo.code},{promo.code_type},{promo.credits},{promo.max_uses or ''},"
+            f"{promo.language or ''},{promo.expires_at.isoformat() if promo.expires_at else ''}"
         )
     return {
         "count": len(codes),
         "csv": "\n".join(csv_lines),
-        "codes": [c.code for c in codes],
+        "codes": [promo.code for promo in codes],
     }
 
 
-# ── Instructor admin (28.6) ───────────────────────────────────────────────
-
-
-@router.get("/instructor/courses", dependencies=[Depends(require_admin)])
-async def admin_list_instructor_courses(
-    status_filter: str | None = Query(default=None, alias="status"),
-    page: int = Query(default=1, ge=1),
-    per_page: int = Query(default=20, ge=1, le=100),
-    db: AsyncSession = Depends(get_db),
-) -> dict[str, Any]:
-    """List all instructor courses with moderation info."""
-    from app.models.instructor import Instructor, InstructorCourse
-
-    q = (
-        select(InstructorCourse)
-        .join(Instructor)
-        .order_by(desc(InstructorCourse.created_at))
-    )
-    if status_filter:
-        q = q.where(InstructorCourse.status == status_filter)
-
-    count_q = select(func.count()).select_from(q.subquery())
-    total = (await db.execute(count_q)).scalar() or 0
-
-    rows = (
-        await db.execute(q.offset((page - 1) * per_page).limit(per_page))
-    ).scalars().all()
-
-    courses = []
-    for c in rows:
-        instructor = await db.get(Instructor, c.instructor_id)
-        courses.append({
-            "id": str(c.id),
-            "title": c.title,
-            "description": c.description,
-            "price_cents": c.price_cents,
-            "status": c.status,
-            "enrolled_count": c.enrolled_count,
-            "revenue_cents": c.revenue_cents,
-            "instructor_name": instructor.display_name if instructor else None,
-            "instructor_id": str(c.instructor_id),
-            "created_at": c.created_at.isoformat() if c.created_at else None,
-        })
-
-    return {"total": total, "page": page, "per_page": per_page, "courses": courses}
 
 
 @router.patch("/instructor/courses/{course_id}/status")
@@ -1605,31 +1792,51 @@ async def admin_update_course_status(
     request: Request,
     new_status: str = Query(pattern="^(draft|published|archived|rejected)$"),
     reason: str | None = _OptionalReason,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Approve, reject, or archive an instructor course."""
+    """Update an instructor course status with a row lock and replay protection."""
     from app.models.instructor import InstructorCourse
 
-    course = await db.get(InstructorCourse, course_id)
-    if not course:
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=owner.id,
+        target_user_id=None,
+        target_ref=course_id,
+        action="course_status",
+        idempotency_key=idempotency_key,
+        payload={"new_status": new_status, "reason": reason},
+        reason=reason,
+    )
+    if claim.replayed:
+        return claim.replay_data or {}
+
+    course = await db.scalar(
+        select(InstructorCourse)
+        .where(InstructorCourse.id == course_id)
+        .with_for_update()
+    )
+    if course is None:
+        await fail_admin_action(db, claim, status_code=404, reason="course_not_found")
         raise HTTPException(status_code=404, detail="Course not found")
 
     old_status = course.status
-    course.status = new_status
-    await admin_log.record(
-        db, actor_id=owner.id, action="course_status", reason=reason,
-        data={"course_id": str(course.id), "old": old_status, "new": new_status}, ip=client_ip(request),
-    )
-    await db.commit()
+    if old_status == new_status:
+        await fail_admin_action(db, claim, status_code=409, reason="course_status_unchanged")
+        raise HTTPException(status_code=409, detail="course_status_unchanged")
 
-    return {
+    course.status = new_status
+    response = {
         "id": str(course.id),
         "title": course.title,
         "old_status": old_status,
         "new_status": new_status,
     }
-
+    complete_admin_action(claim, response)
+    await db.commit()
+    return response
 
 @router.get("/instructor/payouts", dependencies=[Depends(require_admin)])
 async def admin_list_payouts(
@@ -1680,31 +1887,126 @@ async def admin_update_payout_status(
     request: Request,
     new_status: str = Query(pattern="^(pending|processing|completed|failed)$"),
     reason: str | None = _OptionalReason,
+    idempotency_key: uuid.UUID = Header(alias="Idempotency-Key"),
     owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Update payout status (process, complete, or mark failed). Solo cambia
-    el estado: no mueve dinero."""
+    """Update payout metadata once; the handler does not transfer money."""
     from app.models.instructor import InstructorPayout
 
-    payout = await db.get(InstructorPayout, payout_id)
-    if not payout:
+    claim = await reserve_admin_action(
+        db,
+        request,
+        actor_id=owner.id,
+        target_user_id=None,
+        target_ref=payout_id,
+        action="payout_status",
+        idempotency_key=idempotency_key,
+        payload={"new_status": new_status, "reason": reason},
+        reason=reason,
+    )
+    if claim.replayed:
+        return claim.replay_data or {}
+
+    payout = await db.scalar(
+        select(InstructorPayout)
+        .where(InstructorPayout.id == payout_id)
+        .with_for_update()
+    )
+    if payout is None:
+        await fail_admin_action(db, claim, status_code=404, reason="payout_not_found")
         raise HTTPException(status_code=404, detail="Payout not found")
 
     old_status = payout.status
+    if old_status == new_status:
+        await fail_admin_action(db, claim, status_code=409, reason="payout_status_unchanged")
+        raise HTTPException(status_code=409, detail="payout_status_unchanged")
+
     payout.status = new_status
     if new_status == "completed":
         payout.payout_date = datetime.now(UTC)
-    await admin_log.record(
-        db, actor_id=owner.id, action="payout_status", reason=reason,
-        data={"payout_id": str(payout.id), "old": old_status, "new": new_status,
-              "earnings_cents": payout.earnings_cents}, ip=client_ip(request),
-    )
-    await db.commit()
-
-    return {
+    response = {
         "id": str(payout.id),
         "old_status": old_status,
         "new_status": new_status,
         "payout_date": payout.payout_date.isoformat() if payout.payout_date else None,
+    }
+    complete_admin_action(claim, response)
+    await db.commit()
+    return response
+
+@router.get("/actions/{action}/status")
+async def admin_action_status(
+    action: str,
+    request: Request,
+    idempotency_key: uuid.UUID = Query(...),
+    owner: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Read the recorded state of an Owner mutation; never retries its effect."""
+    row = await db.scalar(
+        select(AdminActionLog).where(
+            AdminActionLog.idempotency_key == idempotency_key,
+            AdminActionLog.actor_id == owner.id,
+            AdminActionLog.action == action,
+        )
+    )
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="action_not_found")
+
+    current_session = getattr(request.state, "auth_session_id", None)
+    same_session = (
+        current_session is not None
+        and row.actor_session_id is not None
+        and str(row.actor_session_id) == str(current_session)
+    )
+    data = row.data or {}
+    # Never expose the identifiers used internally to reconstruct a promo batch.
+    if action == "promo_batch":
+        data = {"count": data.get("count", 0)}
+    return {
+        "status": row.result,
+        "data": data,
+        "reason": row.reason,
+        "same_session": same_session,
+    }
+
+
+@router.get("/action-failures", dependencies=[Depends(require_owner)])
+async def list_admin_action_failures(
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner + 2FA view of independent admin 5xx evidence; never returns request payloads."""
+    total = await db.scalar(
+        select(func.count()).select_from(AdminActionFailure)
+    ) or 0
+    rows = (
+        await db.execute(
+            select(AdminActionFailure)
+            .order_by(
+                desc(AdminActionFailure.created_at),
+                desc(AdminActionFailure.id),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+    return {
+        "items": [
+            {
+                "id": str(row.id),
+                "request_id": row.request_id,
+                "method": row.method,
+                "route": row.route,
+                "status_code": row.status_code,
+                "error_type": row.error_type,
+                "created_at": row.created_at.isoformat(),
+            }
+            for row in rows
+        ],
+        "total": int(total),
+        "limit": limit,
+        "offset": offset,
     }

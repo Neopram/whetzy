@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './Button';
 import styles from './DistributionBanner.module.css';
-import { API_BASE_URL } from '../../services/api';
+import { API_BASE_URL, fetchJsonWithTimeout } from '../../services/api';
 
 /**
  * Distribution Banner Component (Serie 26)
@@ -57,16 +57,21 @@ export function DistributionBanner({
   const handleCTAClick = async () => {
     try {
       // Send analytics event
-      await fetch(`${API_BASE_URL}/analytics/campaign_click`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          campaign_code: campaignCode,
-          event_type: 'banner_click_26',
-          source: 'distribution_banner',
-          timestamp: new Date().toISOString(),
-        }),
-      }).catch(() => {}); // Silent fail (don't block UX)
+      await fetchJsonWithTimeout(
+        `${API_BASE_URL}/analytics/campaign_click`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            campaign_code: campaignCode,
+            event_type: 'banner_click_26',
+            source: 'distribution_banner',
+            timestamp: new Date().toISOString(),
+          }),
+          keepalive: true,
+        },
+        1_500,
+      ).catch(() => {}); // bounded best-effort telemetry; never block navigation indefinitely
     } catch (e) {
       console.warn('[DistributionBanner] Analytics error:', e);
     }

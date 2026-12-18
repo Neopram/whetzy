@@ -19,10 +19,12 @@ vi.mock('../services/api', async (importOriginal) => {
     content: { ...actual.content, tracks: vi.fn() },
     progress: { ...actual.progress, dashboard: vi.fn() },
   };
+
+
 });
 const m = (f: unknown) => f as ReturnType<typeof vi.fn>;
 
-const TRACK = (id: string, total_questions: number) => ({
+const TRACK = (id: string, total_questions: number | null) => ({
   id, name_es: `Ruta ${id}`, name_en: `Track ${id}`, order: 1, icon: '🐍', color: '#000',
   total_questions, is_certification: false, cert_provider: null,
   exam_question_count: null, exam_duration_minutes: null,
@@ -58,5 +60,33 @@ describe('resumen del Marketplace', () => {
     cleanup();
     await mount('en', [TRACK('a', 7)]);
     expect(await screen.findByText('1 track · 7 questions')).toBeInTheDocument();
+  });
+});
+
+
+describe('ADR-98: cifras del catálogo según respuesta del servidor', () => {
+  it('Free conserva el formato del examen en las tarjetas de certificación', async () => {
+    const certificationTrack = {
+      ...TRACK('cert', null),
+      is_certification: true,
+      cert_provider: 'AWS',
+      exam_question_count: 65,
+      exam_duration_minutes: 90,
+    };
+    await mount('es', [certificationTrack]);
+    expect(await screen.findByText('AWS')).toBeInTheDocument();
+    expect(document.body.textContent).toMatch(/65 preguntas en 90 min/i);
+  });
+
+  it('Free ES no recibe contadores', async () => {
+    await mount('es', [TRACK('a', null), TRACK('b', null)]);
+    expect(await screen.findByText('Ruta a')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\d+ rutas? ·|\d+ preguntas?/i);
+  });
+
+  it('Free EN no recibe contadores', async () => {
+    await mount('en', [TRACK('a', null), TRACK('b', null)]);
+    expect(await screen.findByText('Track a')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\d+ tracks? ·|\d+ questions?/i);
   });
 });

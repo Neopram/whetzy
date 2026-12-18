@@ -11,13 +11,15 @@ La solicitud vive en `gdpr_requests` (`request_type="deletion"`), la misma tabla
 que ya lista el panel de administración (`/admin/gdpr/deletions`): `pending`
 mientras corre la gracia, `cancelled` si el alumno vuelve, `completed` al purgar.
 
-Purgar no borra la fila de `users`: diez tablas la referencian sin
+Purgar no borra la fila de `users`: varias tablas la referencian sin
 `ON DELETE CASCADE` (registros económicos, de pago y antifraude), y un DELETE
-fallaría en Postgres en cuanto existiera una sola de esas filas. En su lugar se
-borran los datos personales y de aprendizaje del alumno y la fila de `users` se
-anonimiza de forma irreversible (sin email, sin nombre, sin contraseña). Lo que
-queda —apuntes económicos y de pago, duelos que también son de otro alumno,
-el propio registro de la solicitud— ya no se puede asociar a una persona.
+fallaría en Postgres si quedaran esas referencias. En su lugar se borran los
+datos personales y de aprendizaje definidos por el servicio y se sustituyen
+campos directos de `users` (email, username, nombre y credenciales). Esto es una
+seudonimización operativa, no una prueba de anonimización irreversible: los IDs
+persistentes de filas económicas, antifraude, solicitudes o auditoría pueden
+seguir siendo correlacionables. La matriz `docs/WHETZY_DATA_RETENTION_MATRIX_2026-11-29.md`
+registra esas excepciones y las decisiones de retención pendientes.
 """
 
 from __future__ import annotations
@@ -29,12 +31,13 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import Base
-from app.models.admin import GDPRRequest
+from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import LoginAttempt
+from app.models.newsletter import NewsletterSubscriber
 from app.models.user import User
 from app.services import account_lifecycle, paddle_billing
 
@@ -57,6 +60,8 @@ _OWNED_TABLES: tuple[str, ...] = (
     "league_entries",
     "lesson_completions",
     "lesson_views",
+    "learning_assistance_events",
+    "billing_provider_events",
     "experiment_assignments",
     "project_submissions",
     "bootcamp_enrollments",
@@ -112,18 +117,42 @@ def _aware(ts: datetime) -> datetime:
     return ts if ts.tzinfo is not None else ts.replace(tzinfo=UTC)
 
 
-async def _pending_request(db: AsyncSession, user_id: uuid.UUID) -> GDPRRequest | None:
-    result = await db.execute(
+async def lock_user_for_lifecycle(db: AsyncSession, user_id: uuid.UUID) -> User | None:
+    """Acquire the account row before touching its GDPR deletion requests.
+
+    All deletion writers (request, restore, owner cancellation and purge) use
+    this lock order: users first, then gdpr_requests. populate_existing refreshes
+    objects loaded earlier in the request before decisions are made.
+    """
+    return await db.scalar(
+        select(User)
+        .where(User.id == user_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+
+
+async def _pending_requests(
+    db: AsyncSession, user_id: uuid.UUID, *, for_update: bool = False
+) -> list[GDPRRequest]:
+    statement = (
         select(GDPRRequest)
         .where(
             GDPRRequest.user_id == user_id,
             GDPRRequest.request_type == "deletion",
             GDPRRequest.status == "pending",
         )
-        .order_by(GDPRRequest.created_at.desc())
-        .limit(1)
+        .order_by(GDPRRequest.created_at.desc(), GDPRRequest.id.desc())
     )
-    return result.scalar_one_or_none()
+    if for_update:
+        statement = statement.with_for_update()
+    rows = await db.execute(statement)
+    return list(rows.scalars().all())
+
+
+async def _pending_request(db: AsyncSession, user_id: uuid.UUID) -> GDPRRequest | None:
+    rows = await _pending_requests(db, user_id)
+    return rows[0] if rows else None
 
 
 async def request_deletion(db: AsyncSession, user: User) -> datetime:
@@ -132,21 +161,31 @@ async def request_deletion(db: AsyncSession, user: User) -> datetime:
     Devuelve la fecha a partir de la cual se purgará. Invalida los tokens
     emitidos (`jwt_version`) para que la sesión abierta deje de valer ya.
     """
+    locked_user = await lock_user_for_lifecycle(db, user.id)
+    if locked_user is None:
+        raise LookupError("user_not_found")
+    user = locked_user
     pending = await _pending_request(db, user.id)
+    is_new_request = pending is None
     if pending is None:
         pending = GDPRRequest(user_id=user.id, request_type="deletion", status="pending")
         db.add(pending)
         await db.flush()
         await db.refresh(pending)
-    user.is_active = False
-    user.jwt_version += 1
-    await db.execute(
-        update(Base.metadata.tables["refresh_tokens"])
-        .where(Base.metadata.tables["refresh_tokens"].c.user_id == user.id)
-        .values(revoked=True)
-    )
+
+    # Repeating the request is idempotent: do not bump token versions or ask
+    # Paddle to cancel again. If an inconsistent active+pending state is found,
+    # restore the local invariant while holding the same account lock.
+    if is_new_request or user.is_active:
+        user.is_active = False
+        user.jwt_version += 1
+        await db.execute(
+            update(Base.metadata.tables["refresh_tokens"])
+            .where(Base.metadata.tables["refresh_tokens"].c.user_id == user.id)
+            .values(revoked=True)
+        )
     await db.commit()
-    if user.paddle_subscription_id and user.subscription_provider == "paddle":
+    if is_new_request and user.paddle_subscription_id and user.subscription_provider == "paddle":
         # Sin más cobros durante la gracia: se cancela al final del periodo ya
         # pagado. Si Paddle no responde, el borrado sigue (queda en el log).
         await paddle_billing.cancel_subscription(user.paddle_subscription_id)
@@ -177,13 +216,23 @@ async def restore_if_pending(
     cuya gracia ya venció no se toca: devuelve False y el login sigue denegado.
     Solo se llama con el login completo, segundo factor incluido.
     """
-    now = now or _now()
-    if not await can_restore(db, user, now):
+    locked_user = await lock_user_for_lifecycle(db, user.id)
+    if locked_user is None or locked_user.suspended_at is not None:
         return False
-    pending = await _pending_request(db, user.id)
-    assert pending is not None  # lo acaba de comprobar can_restore
-    pending.status = "cancelled"
-    pending.completed_at = now
+    user = locked_user
+    pending_rows = await _pending_requests(db, user.id, for_update=True)
+    if not pending_rows:
+        return False
+
+    # Re-evaluate the grace period after obtaining the same lock used by purge.
+    # This prevents a login that waited behind a purge from restoring stale data.
+    now = now or _now()
+    latest = pending_rows[0]
+    if _aware(latest.created_at) + GRACE_PERIOD <= now:
+        return False
+    for pending in pending_rows:
+        pending.status = "cancelled"
+        pending.completed_at = now
     await account_lifecycle.after_deletion_cancelled(db, user)
     await db.commit()
     logger.info("account_deletion_cancelled user=%s", user.id)
@@ -202,13 +251,63 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
         )
     )
     await db.execute(delete(sessions).where(sessions.c.user_id == uid))
+
+    # Duels are shared with another learner, so keep the duel row but erase
+    # only the purged learner's answers and their private engine snapshots.
+    # The opponent's answers and timing remain their own data.
+    duels = tables["duels"]
+    await db.execute(
+        update(duels)
+        .where(duels.c.challenger_id == uid)
+        .values(challenger_answers=None, challenger_completed_at=None)
+    )
+    await db.execute(
+        update(duels)
+        .where(duels.c.opponent_id == uid)
+        .values(
+            opponent_answers=None,
+            opponent_completed_at=None,
+            opponent_started_at=None,
+        )
+    )
+    await db.execute(
+        update(duels).where(duels.c.winner_id == uid).values(winner_id=None)
+    )
+
     for name in _OWNED_TABLES:
         table = tables[name]
         await db.execute(delete(table).where(table.c.user_id == uid))
     for name in _DETACHED_TABLES:
         table = tables[name]
         await db.execute(update(table).where(table.c.user_id == uid).values(user_id=None))
+
+    # Keep the append-only audit event and its action/result/time, but detach
+    # both identity links and erase free-text/payload/IP/request ID that may contain personal
+    # data. FK ondelete=SET NULL alone is insufficient because account purge
+    # pseudonymizes users instead of physically deleting the row.
+    await db.execute(
+        update(AdminActionLog)
+        .where(
+            (AdminActionLog.actor_id == uid)
+            | (AdminActionLog.target_user_id == uid)
+        )
+        .values(
+            actor_id=None,
+            target_user_id=None,
+            reason=None,
+            data=None,
+            ip=None,
+            request_id=None,
+        )
+    )
     await db.execute(delete(LoginAttempt).where(LoginAttempt.email == user.email))
+    # Newsletter subscriptions have no FK to users; the same address is still
+    # personal data associated with this deletion request. Match case-insensitively.
+    await db.execute(
+        delete(NewsletterSubscriber).where(
+            func.lower(NewsletterSubscriber.email) == user.email.lower()
+        )
+    )
     blocks = tables["user_blocks"]
     await db.execute(
         delete(blocks).where((blocks.c.blocker_id == uid) | (blocks.c.blocked_id == uid))
@@ -271,32 +370,45 @@ async def purge_due(db: AsyncSession, now: datetime | None = None) -> int:
     """
     now = now or _now()
     cutoff = now - GRACE_PERIOD
-    rows = (
+    user_ids = (
         await db.execute(
-            select(GDPRRequest).where(
+            select(GDPRRequest.user_id)
+            .where(
                 GDPRRequest.request_type == "deletion",
                 GDPRRequest.status == "pending",
             )
+            .distinct()
         )
     ).scalars().all()
 
     purged = 0
-    for request in rows:
-        if _aware(request.created_at) > cutoff:
-            continue
-        user = await db.get(User, request.user_id)
-        if user is None:
-            continue
+    for user_id in user_ids:
         try:
             async with db.begin_nested():
+                # Match request/restore ordering: lock the account first, then
+                # re-read and lock its pending GDPR rows. The initial candidate
+                # list is only a hint and may be stale by the time we get here.
+                user = await lock_user_for_lifecycle(db, user_id)
+                if user is None:
+                    continue
+                pending_rows = await _pending_requests(db, user_id, for_update=True)
+                if not pending_rows:
+                    continue
+                latest = pending_rows[0]
+                if _aware(latest.created_at) > cutoff:
+                    continue
+
                 await _purge_user(db, user, now)
-                request.status = "completed"
-                request.completed_at = now
+                # Clean up historical duplicate pending rows as one lifecycle
+                # transition, so a second candidate can never purge twice.
+                for request in pending_rows:
+                    request.status = "completed"
+                    request.completed_at = now
         except Exception:  # una cuenta rota no puede frenar el resto
-            logger.exception("account_purge_failed user=%s", request.user_id)
+            logger.exception("account_purge_failed user=%s", user_id)
             continue
         purged += 1
-        logger.info("account_purged user=%s", request.user_id)
+        logger.info("account_purged user=%s", user_id)
     await db.commit()
     return purged
 

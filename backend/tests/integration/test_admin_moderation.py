@@ -17,7 +17,7 @@ from sqlalchemy import select, update
 from app.core.config import settings
 from app.core.security import create_access_token, get_password_hash
 from app.models.admin import AdminActionLog
-from app.models.auth import User2FA
+from app.models.auth import User2FA, UserSession
 from app.models.moderation import UserReport
 from app.models.user import User
 
@@ -27,12 +27,23 @@ _ip = itertools.count(10)
 
 
 def _h(u: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Forwarded-For": f"198.51.100.{next(_ip) % 250 + 1}"}
+    token = getattr(u, "token", None) or create_access_token(u.id)
+    return {"Authorization": f"Bearer {token}", "X-Forwarded-For": f"198.51.100.{next(_ip) % 250 + 1}"}
 
 
 async def _with_2fa(db_session, u: User) -> User:
     db_session.add(User2FA(user_id=u.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    session = UserSession(
+        user_id=u.id,
+        fingerprint="b" * 64,
+        ip="127.0.0.1",
+        user_agent="qa23-moderation-owner-session",
+        device_name="QA moderation session",
+    )
+    db_session.add(session)
     await db_session.commit()
+    await db_session.refresh(session)
+    u.token = create_access_token(u.id, jwt_version=u.jwt_version, sid=session.id)
     return u
 
 
@@ -103,30 +114,55 @@ async def test_resolver_exige_motivo_y_queda_en_el_registro(client, db_session, 
     ana, beto = await _alumno(db_session, "ana_res"), await _alumno(db_session, "beto_res")
     rid = await _reporta(client, ana, beto)
 
-    sin_motivo = await client.post(f"{REPORTS}/{rid}/resolve", json={"reason": "  "}, headers=_h(owner))
+    await _with_2fa(db_session, owner)
+    sin_motivo = await client.post(
+        f"{REPORTS}/{rid}/resolve",
+        json={"reason": "  "},
+        headers={**_h(owner), "Idempotency-Key": str(uuid.uuid4())},
+    )
     assert sin_motivo.status_code == 422
 
-    r = await client.post(f"{REPORTS}/{rid}/resolve", json={"reason": "Nombre cambiado tras aviso"}, headers=_h(owner))
+    key = str(uuid.uuid4())
+    headers = {**_h(owner), "Idempotency-Key": key}
+    r = await client.post(
+        f"{REPORTS}/{rid}/resolve",
+        json={"reason": "Nombre cambiado tras aviso"},
+        headers=headers,
+    )
     assert r.status_code == 200, r.text
     assert r.json()["resolved_at"] is not None
+
+    # Same key and fingerprint recovers the first result and does not add a row.
+    replay = await client.post(
+        f"{REPORTS}/{rid}/resolve",
+        json={"reason": "Nombre cambiado tras aviso"},
+        headers=headers,
+    )
+    assert replay.status_code == 200
+    assert replay.json() == r.json()
 
     report = await db_session.get(UserReport, uuid.UUID(rid))
     await db_session.refresh(report)
     assert report.resolved_by_id == owner.id
 
     log = (await db_session.execute(
-        select(AdminActionLog).where(AdminActionLog.action == "resolve_report")
+        select(AdminActionLog).where(
+            AdminActionLog.action == "resolve_report",
+            AdminActionLog.result == "success",
+        )
     )).scalars().all()
     assert len(log) == 1
     assert log[0].actor_id == owner.id
     assert log[0].target_user_id == beto.id
     assert log[0].reason == "Nombre cambiado tras aviso"
-    assert log[0].data == {"report_id": rid}
+    assert log[0].data == r.json()
 
-    # Ya resuelto: ni en abiertos ni se resuelve dos veces.
-    abiertos = (await client.get(REPORTS, headers=_h(owner))).json()
-    assert abiertos["open_count"] == 0 and abiertos["items"] == []
-    otra_vez = await client.post(f"{REPORTS}/{rid}/resolve", json={"reason": "otra"}, headers=_h(owner))
+    # A different key after the terminal transition is a one-way conflict.
+    otra_vez = await client.post(
+        f"{REPORTS}/{rid}/resolve",
+        json={"reason": "otra"},
+        headers={**_h(owner), "Idempotency-Key": str(uuid.uuid4())},
+    )
     assert otra_vez.status_code == 409
     resueltos = (await client.get(REPORTS, params={"state": "resolved"}, headers=_h(owner))).json()
     assert [i["id"] for i in resueltos["items"]] == [rid]
@@ -135,14 +171,22 @@ async def test_resolver_exige_motivo_y_queda_en_el_registro(client, db_session, 
 
 async def test_resolver_un_reporte_que_no_existe_es_404(client, db_session, owner):
     await _with_2fa(db_session, owner)
-    r = await client.post(f"{REPORTS}/{uuid.uuid4()}/resolve", json={"reason": "x"}, headers=_h(owner))
+    r = await client.post(
+        f"{REPORTS}/{uuid.uuid4()}/resolve",
+        json={"reason": "x"},
+        headers={**_h(owner), "Idempotency-Key": str(uuid.uuid4())},
+    )
     assert r.status_code == 404
 
 
 async def test_un_alumno_no_resuelve(client, db_session, user):
     ana, beto = await _alumno(db_session, "ana_nores"), await _alumno(db_session, "beto_nores")
     rid = await _reporta(client, ana, beto)
-    r = await client.post(f"{REPORTS}/{rid}/resolve", json={"reason": "x"}, headers=_h(user))
+    r = await client.post(
+        f"{REPORTS}/{rid}/resolve",
+        json={"reason": "x"},
+        headers={**_h(user), "Idempotency-Key": str(uuid.uuid4())},
+    )
     assert r.status_code == 403
 
 

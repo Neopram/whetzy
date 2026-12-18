@@ -19,8 +19,19 @@ from app.services.job_worker import handle_run_payouts
 
 
 @pytest.mark.asyncio
-async def test_payout_job_pending_payouts(db_session: AsyncSession) -> None:
-    """Test payout job handles pending instructor payouts."""
+async def test_payout_job_pending_payouts(
+    db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Test payout job handles pending payouts on the configured UTC payout day."""
+    from app.services import job_worker
+
+    class PayoutDay(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 12, 15, 12, tzinfo=UTC)
+            return fixed if tz is None else fixed.astimezone(tz)
+
+    monkeypatch.setattr(job_worker, "datetime", PayoutDay)
     user = User(
         id=uuid.uuid4(),
         email=f"instructor-{uuid.uuid4().hex[:8]}@whetzy.test",
@@ -70,8 +81,19 @@ async def test_payout_job_pending_payouts(db_session: AsyncSession) -> None:
 
 
 @pytest.mark.asyncio
-async def test_payout_job_filters_below_minimum(db_session: AsyncSession) -> None:
-    """Test payout job filters out payouts under €50 minimum."""
+async def test_payout_job_filters_below_minimum(
+    db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Test payout job filters below-minimum payouts on the configured UTC payout day."""
+    from app.services import job_worker
+
+    class PayoutDay(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = datetime(2026, 12, 15, 12, tzinfo=UTC)
+            return fixed if tz is None else fixed.astimezone(tz)
+
+    monkeypatch.setattr(job_worker, "datetime", PayoutDay)
     user = User(
         id=uuid.uuid4(),
         email=f"instructor-{uuid.uuid4().hex[:8]}@whetzy.test",
@@ -139,6 +161,7 @@ def _paddle_body() -> bytes:
     return json.dumps({
         "event_id": "evt_test_123",
         "event_type": "subscription.created",
+        "occurred_at": datetime.now(UTC).isoformat(),
         "data": {"id": "sub_test_123", "custom_data": {"user_id": str(uuid.uuid4())}},
     }).encode()
 

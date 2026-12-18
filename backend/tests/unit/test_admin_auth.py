@@ -196,3 +196,68 @@ async def test_the_script_signs_what_the_server_verifies(_set_admin_key):
     async with _client() as c:
         r = await c.post("/protected?x=1", content=raw, headers=headers)
     assert r.status_code == 200
+
+
+
+@pytest.mark.asyncio
+async def test_production_nonce_is_claimed_by_the_shared_postgres_store(monkeypatch):
+    import app.core.admin_auth as admin_auth
+
+    claims: list[tuple[str, str, int]] = []
+
+    async def claim(environment: str, nonce: str, *, ttl_seconds: int) -> bool:
+        claims.append((environment, nonce, ttl_seconds))
+        return len(claims) == 1
+
+    monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(admin_auth, "claim_admin_nonce", claim)
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0001")
+
+    async with _client() as c:
+        first = await c.get("/protected", headers=headers)
+        second = await c.get("/protected", headers=headers)
+
+    assert first.status_code == 200
+    assert second.status_code == 401
+    assert claims == [
+        ("production", "shared-nonce-0001", 600),
+        ("production", "shared-nonce-0001", 600),
+    ]
+
+
+@pytest.mark.asyncio
+async def test_production_admin_auth_fails_closed_when_postgres_is_unavailable(monkeypatch):
+    import app.core.admin_auth as admin_auth
+
+    async def unavailable(*args, **kwargs):
+        raise OSError("database unavailable")
+
+    monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
+    monkeypatch.setattr("app.core.config.settings.ENVIRONMENT", "production")
+    monkeypatch.setattr(admin_auth, "claim_admin_nonce", unavailable)
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="shared-nonce-0002")
+
+    async with _client() as c:
+        response = await c.get("/protected", headers=headers)
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Admin replay protection unavailable"
+    assert "shared-nonce-0002" not in _seen_nonces
+
+
+@pytest.mark.asyncio
+async def test_oversized_nonce_is_rejected_before_claiming_storage(_set_admin_key, monkeypatch):
+    import app.core.admin_auth as admin_auth
+
+    headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="n" * 129)
+
+    async def unexpected_claim(*args, **kwargs):
+        raise AssertionError("an oversized nonce must not reach the replay store")
+
+    monkeypatch.setattr(admin_auth, "_claim_nonce", unexpected_claim)
+    async with _client() as c:
+        response = await c.get("/protected", headers=headers)
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Nonce too long"

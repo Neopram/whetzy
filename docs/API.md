@@ -97,7 +97,7 @@ POST /duels/challenge                → {duel_id, questions[]} 🔒  — 409 {c
                                      when either player can't practise the skill yet (43.5, D7)
 GET  /duels/my                       → list of my duels 🔒
 GET  /duels/{duel_id}/join           → join a duel (returns questions) 🔒
-POST /duels/{duel_id}/answer         → {answered, completed} 🔒
+POST /duels/{duel_id}/answer         → {duel_id, answers_so_far, completed, correct, explanation, rival?} 🔒; replay of the same question+choice is idempotent, a different choice returns 409.
 GET  /duels/{duel_id}/result         → {status, winner_id, scores} 🔒
 ```
 
@@ -131,6 +131,9 @@ are blueprinted and in what passing earns.
 POST /exams/mock/start                      → certification mock (10.3), body {track_id}
 POST /exams/mock/{attempt_id}/submit        → per-domain report; pass/fail + certificate only for a certifying sitting
 GET  /exams/mock/{attempt_id}               → rereads a graded attempt
+GET  /exams/mock/active?track_id=...&kind=... → restores the newest owned in-progress mock/certifying attempt, original deadline and frozen delivery
+GET  /exams/track/active?kind=...&track_id=...&module_id=... → restores the newest owned in-progress track final/test-out (module_id required for test_out)
+PUT  /exams/attempts/{attempt_id}/progress   → replaces saved answers + current question index; requires expected_version (409 on stale write)
 
 GET  /exams/track/{track_id}/blueprint      → questions, minutes, pass mark (before committing)
 POST /exams/track/{track_id}/start          → course final exam (17.2)
@@ -150,6 +153,8 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 | Endpoint | Gotcha |
 |---|---|
 | `POST /exams/track/{...}/submit` | The path parameter is the **attempt id**, not the track id |
+| `GET /exams/mock/active`, `GET /exams/track/active` | Authenticated owner only; returns only an `in_progress` attempt and the original `expires_at`; 404 when none exists; never returns another user's attempt |
+| `PUT /exams/attempts/{attempt_id}/progress` | Full replacement with optimistic `expected_version`; 404 for another owner, 409 for stale version/finished/expired attempt, 422 for undelivered question IDs or invalid position; server never accepts client-supplied question snapshots/deadlines |
 | `POST /exams/track/{track_id}/start` | 400 on a certification track — use `/exams/mock/start` instead |
 | `POST /exams/mock/{...}/submit` | Never a scaled score. A plain mock has no pass; a certifying sitting (`kind=certifying`) adds `passed`, `pass_pct`, `pass_note_*` and, if passed on time, `certificate` |
 | `POST /exams/certification/{track_id}/start` | 402 `certification_purchase_required` only with `CERTIFICATION_PAYWALL=true` and no purchase; one purchase covers every retake (ADR-49) |
@@ -164,10 +169,10 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 ## Glossary endpoints
 
 ```
-GET  /glossary/{track_id}  → [{term_es, term_en, definition_es, definition_en}]
+GET  /glossary/{track_id}  → [{id, track_id, skill_id, term_es, term_en, definition_es, definition_en, source, order}]
 ```
 
-`track_id` is a string like `"track01"`. Unauthenticated.
+`track_id` is a string like `"track01"`. Unauthenticated. `skill_id` is nullable: a value links a term to one curriculum skill; `null` preserves legacy track-wide reference terms. The endpoint still returns the track's terms; the client filters skill-linked terms for the active skill.
 
 ## Public profile endpoint
 
@@ -199,7 +204,8 @@ GET  /projects                         → [{id, slug, track_id, runtime, name_e
 GET  /projects/{slug}                  → {…project, steps: [{id, step_number, title_es, title_en, instructions_es, instructions_en, starter_code, test_code}]}
 POST /projects/{slug}/start            → {id, project_id, current_step, completed, started_at, completed_at} 🔒  201 | 409 already started
 GET  /projects/{slug}/progress         → {id, project_id, current_step, completed, started_at, completed_at} 🔒  404 if not started
-POST /projects/{slug}/submit-step      → {id, project_id, current_step, completed, started_at, completed_at} 🔒  body: {step_number, passed}
+POST /projects/{slug}/submit-step      → {submission, step_passed, error, timed_out} 🔒  body: {step_number, code, passed?}
+SQL: el servidor ejecuta los tests. Python/JS: guarda el código, pero ignora el resultado del navegador y devuelve error=server_verification_unavailable; no avanza el paso ni completa el proyecto sin verificación confiable.
 ```
 
 List and detail are unauthenticated; start, progress and submit-step require login.
@@ -241,7 +247,8 @@ GET  /reports/question/{question_id}        → get reports for a question (admi
 GET    /push/vapid-key            → {public_key} — VAPID public key for ServiceWorker
 POST   /push/subscribe            → subscribe to web push 🔒
 DELETE /push/subscribe            → unsubscribe 🔒
-PATCH  /push/preferences          → update notification preferences 🔒
+GET    /push/preferences          → {push_streak_enabled} 🔒
+PATCH  /push/preferences          → {push_streak_enabled} 🔒  body: {streak_enabled}
 POST   /push/streak-reminder      → trigger a streak reminder; requires a request signed with HMAC (`X-Admin-Timestamp`, `X-Admin-Nonce`, `X-Admin-Signature`; `scripts/admin_request.py`), not a plain `X-Admin-Key`; not a user session
 ```
 
@@ -250,7 +257,7 @@ POST   /push/streak-reminder      → trigger a streak reminder; requires a requ
 ```
 GET  /ml/version           → {version, accuracy, deployed_at} — current model info
 GET  /ml/ab-stats          → cohort stats (BKT vs DKT); since 51.6 selection is BKT for every cohort (admin)
-POST /ml/rollback          → roll back to previous model version (admin)
+POST /ml/rollback          → 503 `durable_ml_rollback_unavailable`; fail-closed until desired version is durable and all workers can converge/recover (Owner + 2FA)
 ```
 
 Routes marked (admin) require a logged-in `owner` session with 2FA (`require_admin`), not a script key.
@@ -363,12 +370,14 @@ POST  /content/duplicates                   → embedding-based duplicate detect
 
 Admin routes require a logged-in `owner` session with 2FA (`require_admin` / `require_owner`), not a script key.
 
+**Privileged mutation replay contract (QA-23-005):** the covered commands require a live Owner token carrying `sid` plus an `Idempotency-Key` UUIDv4. Its SHA-256 fingerprint binds actor, session, HTTP method/path, resource target and canonical command fields. Same key + same fingerprint + same live session returns the stored response without re-running the transition. A key reused with another command, target, actor or session returns 409 `idempotency_key_reused`; a known failed command is retained and returns 409 `action_previously_failed`; a durable pending result returns 409 `action_outcome_unknown` and is never automatically retried. Legacy Owner tokens without `sid` receive 403 `owner_session_required`. Use the read-only status endpoint below to reconcile a key; never generate a fresh key just to retry an uncertain command.
+
 ### Instructor moderation (28.6)
 ```
 GET   /admin/instructor/courses                      → paginated course list with instructor info 🔒 admin — ?status=draft|published|archived|rejected &page= &per_page=
-PATCH /admin/instructor/courses/{course_id}/status   → approve/reject/archive a course 🔒 admin — ?new_status=published|rejected|archived|draft
+PATCH /admin/instructor/courses/{course_id}/status   → approve/reject/archive a course 🔒 admin — ?new_status=published|rejected|archived|draft; requires Idempotency-Key UUIDv4; row lock + same-key replay
 GET   /admin/instructor/payouts                      → paginated payout list 🔒 admin — ?status=pending|processing|completed|failed &page= &per_page=
-PATCH /admin/instructor/payouts/{payout_id}/status   → process/complete/fail a payout 🔒 admin — ?new_status=pending|processing|completed|failed
+PATCH /admin/instructor/payouts/{payout_id}/status   → change payout record status 🔒 admin — ?new_status=pending|processing|completed|failed; requires Idempotency-Key UUIDv4; row lock + replay; does not transfer money
 ```
 
 ### Content management
@@ -390,7 +399,7 @@ GET  /admin/academic/questions           → las 50 preguntas (≥ 30 respuestas
 ### Correo (H.30)
 ```
 GET  /admin/email/status                 → {provider, configured, from, …} 🔒 owner — si el correo sale y por dónde; nunca devuelve la clave
-POST /admin/email/test                   → {sent, provider, to} 🔒 owner — envía de verdad (query `to`, por defecto el propio owner); 503 con el motivo del proveedor si falla
+POST /admin/email/test                   → {sent, provider, to} 🔒 owner — sends a real test email (query `to`, default Owner); requires Idempotency-Key UUIDv4; commits `pending` before provider call; explicit Resend/SMTP rejection is durably `failed` (same-key retry: 409); ambiguous HTTP/transport outcome stays `pending` (same-key retry: 409) and is never auto-retried
 ```
 
 ### Economy & credits
@@ -398,23 +407,28 @@ POST /admin/email/test                   → {sent, provider, to} 🔒 owner —
 GET  /admin/economy/credits              → credit summary (emitted/spent/expired, sink/source ratio, inflation alert) + ledger rows
 GET  /admin/economy/k-factor             → K-factor statistics
 GET  /admin/economy/referrals            → {referrals[], total, limit, offset, segment} — `?status=all` o uno o varios de pending|activated|credited|rejected|clawed_back separados por comas (422 con otro valor), `&segment&limit` (50 por defecto, ≤ 500) `&offset`; `total` cuenta el filtro entero (estado y segmento), no la página. El clawback pide `activated,credited` al servidor y pagina de 20 en 20 (44.3)
-POST /admin/economy/referrals/{referral_id}/clawback → {recovered_credits, unrecovered_credits, milestone_revoked} 🔒 admin — `{reason: refund|ban|fraud}`; recupera lo que quede de los 300 sin saldo negativo y retira el premio del hito si se baja de él (ECONOMIA §3.5); 404 si no existe, 409 si ya estaba cerrado
+POST /admin/economy/referrals/{referral_id}/clawback → {referral_id, reason, recovered_credits, unrecovered_credits, milestone_revoked} 🔒 admin — `{reason: refund|ban|fraud}` + Idempotency-Key UUIDv4; locks referral then beneficiary before reading balance/milestone; 404 if missing, 409 if closed
 GET  /admin/reports/recent               → {reports[]} ?limit&reason — reportes de alumnos con su nota (incluye `ai_explanation`)
 GET  /admin/economy/scorecard            → 5 KPI metrics vs m3/m6/m12 targets (ECONOMIA.md §7) 🔒 admin — ?segment=all|es|en &days=30
-POST /admin/promo/batch ?code_type&credits&count&max_uses&language&campaign_id&expires_days → {count, codes[], csv} — genera lote de códigos promocionales; tipos: onboarding|campaign|reactivation|referral_bonus|instructor; alfabeto seguro sin 0OIL1
+POST /admin/promo/batch ?code_type&credits&count&max_uses&language&campaign_id&expires_days → {count, codes[], csv} — requires Idempotency-Key UUIDv4; same-key replay returns the exact same codes/CSV; only internal promo row IDs/count are stored in AdminActionLog, never redeemable code strings
 ```
 
 ### GDPR & user management
 ```
 GET  /admin/gdpr/deletions               → pending deletion requests
 GET  /admin/gdpr/exports                 → pending data export requests
-POST /admin/gdpr/deletions/{user_id}/cancel → cancel deletion request
+POST /admin/gdpr/deletions/{user_id}/cancel → cancel pending deletion requests once; requires Idempotency-Key UUIDv4 and replays the original response
 GET  /admin/users ?q&page                → {items[], page, page_size: 20, total} 🔒 owner con 2FA (403 `2fa_required` sin ella) — busca por email, usuario o prefijo de id (`q` ≥ 3 caracteres, 422 si no); cada item: id, username, `email_masked` (`fe***@gmail.com`), created_at, status (active|suspended). No queda en el registro (44.1)
 GET  /admin/users/{user_id}              → {account, plan, progress, security, gdpr} 🔒 owner con 2FA — la ficha (PLAN_BACKOFFICE B3), con el email completo y sin contraseñas; abrirla escribe una fila `view` en `admin_action_log`; 404 si no existe (44.1)
-POST /admin/users/{user_id}/actions/{action} → {ok, action, data} 🔒 owner con 2FA — B4 (44.2): `resend_verification` (409 si ya está verificado; 503 sin proveedor de correo en producción), `close_sessions` (`jwt_version` + refrescos revocados), `unlock` (borra sus intentos fallidos; `data.cleared`), `grant_plan` (`tier` plus|pro, `days` 1–90), `suspend` (cierra también las sesiones; 409 contra uno mismo) y `reactivate`. Body `{reason}` obligatorio (422 vacío o en blanco); cada una deja fila en `admin_action_log` con motivo y datos; acción desconocida o usuario inexistente 404
-GET  /admin/action-log ?page              → {items[], page, page_size: 20, total} 🔒 owner con 2FA — el registro de administración (pestaña «Registro», 44.3), del más nuevo al más viejo: id, created_at, action, reason, data, actor_username, target_user_id, target_username
+POST /admin/users/{user_id}/actions/{action} → `{ok, action, data, replayed}` 🔒 Owner con 2FA y sesión autenticada con `sid`; exige header `Idempotency-Key` con UUID v4. La huella SHA-256 liga Owner, sesión, destinatario, acción y body normalizado. Repetir misma clave + misma huella desde la misma sesión devuelve el resultado original (`replayed=true`) sin volver a mutar. Reutilizar la clave con otro body/acción/destinatario/sesión devuelve 409 `idempotency_key_reused`; una clave cuyo resultado sigue `pending` devuelve 409 `action_outcome_unknown`; una acción que ya falló de forma conocida conserva su clave y los reintentos idénticos devuelven 409 `action_previously_failed`. Ningún resultado incierto se reintenta automáticamente. Tokens Owner heredados sin `sid` reciben 403 `owner_session_required`. B4 (44.2): `resend_verification` (409 si ya está verificado; 503 sin proveedor de correo en producción), `close_sessions` (`jwt_version` + refrescos revocados), `unlock` (borra sus intentos fallidos; `data.cleared`), `grant_plan` (`tier` plus|pro, `days` 1–90), `suspend` (cierra también las sesiones; 409 contra uno mismo) y `reactivate`. Body `{reason}` obligatorio (422 vacío o en blanco); cada mutación exitosa y los rechazos/replays dejan evidencia mínima en `admin_action_log`; la clave es UUIDv4 y la autenticación no reemplaza la protección CSRF de cookies; acción desconocida o usuario inexistente 404
+GET  /admin/users/{user_id}/actions/{action}/status?idempotency_key → {status, data, reason, same_session} 🔒 Owner con 2FA — consulta de solo lectura para reconciliar una clave propia tras perder la respuesta; solo el actor original y el mismo target/action pueden verla. `success` y `failed` son resultados conocidos; `pending` sigue siendo outcome desconocido. Una sesión nueva puede inspeccionar, nunca repetir la mutación. 404 si la clave no pertenece a esa combinación.
+GET  /admin/actions/{action}/status?idempotency_key → {status, data, reason, same_session} 🔒 Owner con 2FA — estado read-only de las mutaciones privilegiadas cubiertas por QA-23-005; no repite operaciones. Para `promo_batch`, `data` devuelve el recuento y nunca los IDs internos ni los códigos promocionales.
+GET  /admin/action-log ?page              → {items[], page, page_size: 20, total} 🔒 owner con 2FA — registro de administración (pestaña «Registro», 44.3); promo_batch muestra solo `count` y oculta IDs internos; request_id correlaciona el cambio con logs operativos y se minimiza a los 90 días
+GET  /admin/action-failures ?limit&offset → {items[], total, limit, offset} 🔒 owner con 2FA — evidencia mínima de errores 5xx de acciones administrativas: request_id, method, route template, status_code, error_type, created_at; nunca incluye payloads ni datos sensibles
+GET  /admin/billing/provider-events → {events[], total, limit, offset} 🔒 owner con 2FA — query `event_status=manual_review|reviewed&limit&offset`; metadatos mínimos de eventos Stripe/RevenueCat; no devuelve webhook bodies, email, datos de tarjeta ni credenciales
+POST /admin/billing/provider-events/{provider_event_id}/review → {id, event_id, status: reviewed} 🔒 owner con 2FA — body {reason} + Idempotency-Key UUIDv4; marks the event inspected, locks the row, no refund/cancel; 404 missing, 409 if no longer pending
 GET  /admin/moderation/reports ?state=open|resolved&page → {items[], open_count, total, page, page_size: 20} 🔒 owner con 2FA — bandeja de reportes entre usuarios (App Store 1.2), del más nuevo al más viejo; `total` del estado pedido, `open_count` de abiertos; cada item: id, reason, context, created_at, resolved_at, reporter {id, username}, reported {id, username, display_name, status, open_reports}
-POST /admin/moderation/reports/{report_id}/resolve → {ok, id, resolved_at} 🔒 owner con 2FA — body `{reason}` obligatorio (422 en blanco); fila `resolve_report` en `admin_action_log` con `data.report_id`; 404 si no existe, 409 `already_resolved`
+POST /admin/moderation/reports/{report_id}/resolve → {ok, id, resolved_at} 🔒 owner con 2FA — body `{reason}` + Idempotency-Key UUIDv4; locks report row and replays exact response; 404 if missing, 409 if already resolved with a different key
 ```
 
 ### Metrics & analytics
@@ -509,3 +523,17 @@ Verified locally on `claude/ultracode-0-docs-sync` (base `0de27ad`):
 
 
 
+
+
+## Addendum — API inventory and D01–D15 — 2026-11-29
+
+The path/method counts above are a historical snapshot from branch `claude/ultracode-0-docs-sync` at commit `0de27ad`; they are not a current route count for PR #489. Regenerate OpenAPI and compare router files on the candidate SHA before using the totals operationally. The D01–D15 catalog in `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` does not add endpoints. Evidence snapshots, assistance events, credentials, experiments or LMS integrations require versioned API contracts, authorization, privacy/export/delete and backward-compatibility review before implementation.
+
+
+## Timeout del cliente API — contrato operativo de frontend
+
+El cliente impone deadlines de 30 s por defecto, 45 s para rutas de tutor y 60 s para exportación. El tiempo cubre recepción de respuesta y parseo del body. El timeout genera una señal local de resultado incierto (outcome unknown), no prueba que el servidor cancelara o revirtiera la operación.
+
+Para POST de Quiz, un timeout no se encola como respuesta offline y no se reenvía automáticamente. El frontend pide actualizar/reconciliar estado antes de otro intento. Los consumidores de pagos, certificados, duelos y demás mutaciones necesitan sus propias claves de idempotencia server-side y pruebas de reconciliación.
+
+Este contrato no reemplaza timeouts de DB/provider/worker ni confirma ejecución. Tests de fetch colgado, body colgado y refresh transitorio están escritos, no ejecutados en CI.

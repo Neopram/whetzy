@@ -81,3 +81,8 @@ Inventario y método: [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md). Riesgos: [`W
 1. Leer `WHETZY_SCORECARD.md` §1 (método) y el registro de discrepancias.
 2. Elegir una fila `unknown` de la lista P0, ejecutar **solo comprobaciones de lectura**, registrar procedimiento, entorno, fecha, commit y resultado, y actualizar la fila **sin** usar porcentajes.
 3. No implementar herramientas de seguimiento; no abrir PR de código; no cerrar ni fusionar PR.
+
+
+## Addendum — alcance estratégico actualizado — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` amplía el mapa a D01–D15, integrado en las doce oleadas existentes. No cambia el dictamen histórico ni convierte propuestas en tareas aprobadas. El siguiente paso sigue siendo auditoría de solo lectura y reconciliación con código/ledger; después se implementan únicamente gaps confirmados con autorización y evidencia.

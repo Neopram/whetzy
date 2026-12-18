@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "fixture_id": "FX-CONTENT",
+  "scope": "Ten independently referenced answer-key examples across five source records and four answer modes. This is a curated regression sample, not a claim that the full question bank has been editorially audited.",
+  "policy": "NO_LIVE_FETCH_NO_CODE_EXECUTION_NO_STORED_KEY_AS_ORACLE",
+  "source_registry": "content/sources/index.json",
+  "sources": [
+    {
+      "source_id": "agile-manifesto",
+      "expected_license": "Public domain (no explicit license)",
+      "expected_spdx": "NOASSERTION",
+      "expected_mark": "cita"
+    },
+    {
+      "source_id": "scrum-guide",
+      "expected_license": "CC BY-SA 4.0",
+      "expected_spdx": "CC-BY-SA-4.0",
+      "expected_mark": "cita"
+    },
+    {
+      "source_id": "owasp-cheatsheetseries",
+      "expected_license": "CC BY-SA 4.0",
+      "expected_spdx": "CC-BY-SA-4.0",
+      "expected_mark": "cita"
+    },
+    {
+      "source_id": "rfc-editor",
+      "expected_license": "IETF Trust — BCP 78 / RFC 5378 (no es dominio público ni licencia abierta estándar)",
+      "expected_spdx": "NOASSERTION",
+      "expected_mark": "cita"
+    },
+    {
+      "source_id": "cpython-docs",
+      "expected_license": "PSF-2.0",
+      "expected_spdx": "PSF-2.0",
+      "expected_mark": "reusar"
+    }
+  ],
+  "cases": [
+    {
+      "question_id": "q300101_001",
+      "bank_path": "content/questions/track30_agile/mod3001.json",
+      "answer_mode": "option",
+      "source_id": "agile-manifesto",
+      "source_evidence": "https://agilemanifesto.org/",
+      "expected_answer_es": "Individuos e interacciones",
+      "expected_answer_en": "Individuals and interactions",
+      "explanation_contains_es": [
+        "individuos e interacciones",
+        "procesos y herramientas"
+      ],
+      "explanation_contains_en": [
+        "individuals and interactions",
+        "processes and tools"
+      ],
+      "reference_rationale": "The official Agile Manifesto places individuals and interactions above processes and tools; the marked option must express that first value in both locales."
+    },
+    {
+      "question_id": "q300101_003",
+      "bank_path": "content/questions/track30_agile/mod3001.json",
+      "answer_mode": "option",
+      "source_id": "agile-manifesto",
+      "source_evidence": "https://agilemanifesto.org/",
+      "expected_answer_es": "2001",
+      "expected_answer_en": "2001",
+      "explanation_contains_es": [
+        "2001",
+        "17 líderes"
+      ],
+      "explanation_contains_en": [
+        "2001",
+        "17 leaders"
+      ],
+      "reference_rationale": "The official Manifesto identifies the 2001 signing; the answer is recomputed by matching the independently known year to each locale's option list."
+    },
+    {
+      "question_id": "q300101_004",
+      "bank_path": "content/questions/track30_agile/mod3001.json",
+      "answer_mode": "option",
+      "source_id": "agile-manifesto",
+      "source_evidence": "https://agilemanifesto.org/",
+      "expected_answer_es": "Capacitación continua",
+      "expected_answer_en": "Continuous training",
+      "explanation_contains_es": [
+        "capacitación continua",
+        "no es un valor principal"
+      ],
+      "explanation_contains_en": [
+        "continuous training",
+        "not a main value"
+      ],
+      "reference_rationale": "The Manifesto has four stated values; continuous training is not one of them. The question is negatively worded, so the independently expected option is the excluded item."
+    },
+    {
+      "question_id": "q300201_001",
+      "bank_path": "content/questions/track30_agile/mod3002.json",
+      "answer_mode": "option",
+      "source_id": "scrum-guide",
+      "source_evidence": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+      "expected_answer_es": "Maximizar el valor del producto gestionando el Backlog",
+      "expected_answer_en": "Maximize product value by managing the Backlog",
+      "explanation_contains_es": [
+        "maximizar el valor del producto",
+        "Product Backlog"
+      ],
+      "explanation_contains_en": [
+        "maximizing product value",
+        "Product Backlog"
+      ],
+      "reference_rationale": "The Scrum Guide assigns Product Backlog management accountability to the Product Owner, whose responsibility includes maximizing product value."
+    },
+    {
+      "question_id": "q300201_005",
+      "bank_path": "content/questions/track30_agile/mod3002.json",
+      "answer_mode": "option",
+      "source_id": "scrum-guide",
+      "source_evidence": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf",
+      "expected_answer_es": "Normalmente, diez personas o menos; la guía no fija un mínimo",
+      "expected_answer_en": "Typically ten or fewer people; the guide sets no minimum",
+      "explanation_contains_es": [
+        "diez personas o menos",
+        "no establece un mínimo universal"
+      ],
+      "explanation_contains_en": [
+        "ten or fewer people",
+        "does not set a universal minimum"
+      ],
+      "reference_rationale": "The Scrum Guide describes a Scrum Team as typically ten or fewer people; it does not prescribe a universal minimum."
+    },
+    {
+      "question_id": "q040501002",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "answer_mode": "true_false",
+      "source_id": "owasp-cheatsheetseries",
+      "source_evidence": "OWASP — Session Management Cheat Sheet",
+      "expected_answer_es": "Verdadero",
+      "expected_answer_en": "True",
+      "explanation_contains_es": [
+        "impide que javascript lea la cookie",
+        "solo por https"
+      ],
+      "explanation_contains_en": [
+        "prevents javascript from reading the cookie",
+        "only over https"
+      ],
+      "reference_rationale": "OWASP documents HttpOnly as preventing JavaScript access to the cookie and Secure as restricting cookie transmission to HTTPS; both reduce session-token theft exposure."
+    },
+    {
+      "question_id": "q040502006",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "answer_mode": "free_text",
+      "source_id": "rfc-editor",
+      "source_evidence": "https://www.rfc-editor.org/rfc/rfc7519",
+      "expected_answer_es": "sub",
+      "expected_answer_en": "sub",
+      "explanation_contains_es": [
+        "sub (subject)",
+        "principal del token"
+      ],
+      "explanation_contains_en": [
+        "sub (subject)",
+        "token's principal"
+      ],
+      "reference_rationale": "RFC 7519 §4.1.2 registers the `sub` (Subject) claim as identifying the principal that is the subject of the JWT."
+    },
+    {
+      "question_id": "q040503006",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "answer_mode": "free_text",
+      "source_id": "rfc-editor",
+      "source_evidence": "https://www.rfc-editor.org/rfc/rfc7636",
+      "expected_answer_es": "PKCE",
+      "expected_answer_en": "PKCE",
+      "explanation_contains_es": [
+        "proof key for code exchange",
+        "code verifier"
+      ],
+      "explanation_contains_en": [
+        "proof key for code exchange",
+        "code verifier"
+      ],
+      "reference_rationale": "RFC 7636 names the OAuth extension Proof Key for Code Exchange (PKCE) and defines its verifier/challenge pair."
+    },
+    {
+      "question_id": "q010101ex001",
+      "bank_path": "content/questions/track01_python_basics/exec_examples.json",
+      "answer_mode": "expected_output",
+      "source_id": "cpython-docs",
+      "source_evidence": "CPython docs 3.13 — Built-in functions: print()",
+      "expected_answer_es": "42",
+      "expected_answer_en": "42",
+      "explanation_contains_es": [
+        "almacena el entero 42",
+        "print(x)"
+      ],
+      "explanation_contains_en": [
+        "stores the integer 42",
+        "print(x)"
+      ],
+      "reference_rationale": "The prompt assigns the hole to x and prints x; assigning the integer 42 yields the requested one-line stdout `42`. No code is run by this fixture."
+    },
+    {
+      "question_id": "q010202fb001",
+      "bank_path": "content/questions/track01_python_basics/exec_examples.json",
+      "answer_mode": "expected_output",
+      "source_id": "cpython-docs",
+      "source_evidence": "CPython docs 3.13 — Compound statements: The for statement",
+      "expected_answer_es": "0\n1\n2\n3\n4",
+      "expected_answer_en": "0\n1\n2\n3\n4",
+      "explanation_contains_es": [
+        "dos puntos",
+        "syntaxerror"
+      ],
+      "explanation_contains_en": [
+        "end with a colon",
+        "syntaxerror"
+      ],
+      "reference_rationale": "The stated program iterates over range(5), whose values are 0 through 4; adding the required colon makes the loop valid and produces those five lines. No code is run by this fixture."
+    }
+  ]
+}

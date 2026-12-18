@@ -308,3 +308,8 @@ partir del mes 6; objetivo en §10.
 Ninguna campaña promete, menciona ni insinúa token, airdrop, staking ni recompensa
 convertible en dinero. Cualquier pieza que lo haga se retira. Los créditos se
 describen siempre como «créditos para comodines de racha e informes de dominio dentro de Whetzy».
+
+
+## Alcance de crecimiento e interoperabilidad — 2026-11-29
+
+D10 (Global Platform & Interoperability) y D15 (Product Intelligence) se describen en `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. La expansión debe basarse en localización real, soporte, coste, privacidad, canales verificables y métricas de activación/retención; no publicar claims de popularidad, empleabilidad o superioridad sin evidencia. Este anexo no autoriza gasto ni campañas.

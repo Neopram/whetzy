@@ -7,6 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { openAdminTab, renderAdmin } from './adminDesk';
+import adminBodies from './fixtures/adminBodies.json';
+
+const BODIES = adminBodies.bodies as Record<string, unknown>;
 
 let urls: string[] = [];
 let failNext = 0;
@@ -25,7 +28,10 @@ beforeEach(async () => {
       failNext -= 1;
       return Promise.resolve(new Response('{}', { status: 500 }));
     }
-    return Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const url = String(input);
+    const path = url.slice(url.indexOf('/admin/')).split('?')[0];
+    const body = BODIES[path] ?? {};
+    return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } }));
   }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });

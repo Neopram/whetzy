@@ -553,3 +553,35 @@ el banco: contenido en pausa, ADR-62) y retención (usuarios).
 públicas, no del interior de una lección, y no sostiene una nota por dimensión. Por eso aquí **no
 hay ningún «mejor que» ni «peor que»** frente a ellos; 40.13 sigue abierta hasta medir con cuenta y
 con usuarios.
+
+
+## Addendum — capacidades D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` amplía el mapa interno de capacidades. No debe convertirse en una tabla de claims competitivos: ninguna ventaja se afirma sin comparación reproducible, cuentas/planes equivalentes, fecha, fuentes y pruebas con usuarios. Se preservan las capturas históricas de este documento y la regla de no asignar puntuaciones de superioridad sin evidencia.
+
+
+## Addendum de precisión competitiva y técnica — 2026-11-30
+
+Las rúbricas anteriores siguen siendo fotografías fechadas; no deben tratarse como una comparación en vivo ni como claims de superioridad actuales. La propia sección 15 aclara que los rivales no tienen nota demostrada sin cuentas equivalentes y pruebas de usuario. Este addendum solo reconcilia el estado técnico de Whetzy:
+
+- La fila antigua que dice “Blob URL Web Worker” describe la implementación de 2026-09/10. En la rama #489 el runtime activo usa `/js-worker.js`, CSP de respuesta, bloqueo de conexiones/importaciones/workers hijos y canal MessagePort para el resultado.
+- Esa mejora es defensa en profundidad, no una VM ni garantía de sandbox fuerte. Los runtimes Python/SQL/JS siguen siendo locales en el navegador; SQL de proyectos tiene además verificación de servidor. Python/JS no pueden obtener progreso verificado a partir de un booleano del cliente.
+- El checkout web elegido es Paddle. Stripe es código heredado deshabilitado por defecto; RevenueCat sigue inactivo hasta compras de apps. No se afirma que los pagos productivos estén operativos ni se han ejecutado transacciones externas en esta rama.
+- El run CI exacto del corte (`46365686879`, SHA `9e5c522cf0b5a5a329e2998653ba30528944ec00`) no asignó runner y no ejecutó pasos. Por ello, ningún cambio reciente debe convertirse en puntuación competitiva, ni presentarse como validado en navegador o producción.
+- Track30 continúa `NO_GO` hasta revisión independiente de originalidad, exactitud de claves, pedagogía bilingüe y ejecución de los gates. El repositorio no tiene un total competitivo nuevo derivado de datos comparables.
+
+No se recalculan aquí las notas históricas. Para publicar una comparación nueva se necesitan versiones/planes equivalentes, tareas observables, resultados fechados y evidencia de usuarios, no cantidad de código o funcionalidades descritas.
+
+
+## Corte técnico complementario — 2026-11-30
+
+Las rúbricas fechadas de septiembre/octubre y las puntuaciones de interfaz no se convierten en medidas actuales. No se recalculan scores ni se afirma una ventaja competitiva sobre rivales sin cuentas, planes, tareas y cohortes comparables.
+
+Reconciliación de estado:
+- La mención histórica de Blob Worker (sección 10.x) ya no describe el runtime actual de la rama: JavaScript usa `/js-worker.js`, CSP de respuesta y resultados por MessagePort. No es una VM ni un aislamiento fuerte probado.
+- La ejecución de código sigue siendo browser-side; SQL de proyectos tiene verificación server-side, Python/JS no. El servidor ignora `passed=true` enviado por el browser para Python/JS y no concede progreso verificado.
+- Paddle es el rail web elegido; Stripe legacy está deshabilitado por defecto y RevenueCat sigue inactivo hasta compras de apps. No se ha verificado el entorno productivo ni se han ejecutado cobros.
+- El inventario fuente de Alembic tiene 94 archivos y termina en `20261130_admin_failure_audit`; las migraciones siguen sin ejecutar contra PostgreSQL.
+- Track30 permanece `NO_GO` hasta sign-offs independientes. El run CI [46366111315](https://github.com/Neopram/whetzy/actions/runs/46366111315) no obtuvo runner y no ejecutó tests.
+
+La comparación competitiva sigue sin una puntuación nueva verificable. El volumen de commits, los features escritos y los tests sin ejecutar no se convierten en una ventaja cuantificada.

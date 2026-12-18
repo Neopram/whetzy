@@ -13,8 +13,13 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
   fullScreen = false,
 }) => {
   return (
-    <div className={`${styles.container} ${fullScreen ? styles.fullScreen : ''} ${styles[size]}`}>
-      <div className={styles.spinner} role="status" aria-label="Cargando">
+    <div
+      className={`${styles.container} ${fullScreen ? styles.fullScreen : ''} ${styles[size]}`}
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div className={styles.spinner} aria-hidden="true">
         <div className={styles.glowRing} />
         <div className={styles.innerCore} />
       </div>

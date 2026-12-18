@@ -7,6 +7,16 @@ import { OUTBOX_DIR } from './e2e/outbox';
 // el e2e (2026-10-17, 43.1).
 const executablePath = process.env.PW_CHROMIUM_EXECUTABLE || undefined;
 
+
+// Enabled only for final acceptance; Firefox and WebKit run the JS isolation spec only.
+const finalSandboxBrowserMatrix = process.env.WHETZY_FINAL_BROWSER_MATRIX === '1';
+const finalSandboxProjects = finalSandboxBrowserMatrix
+  ? [
+      { name: 'sandbox-firefox', testMatch: /js-sandbox-isolation\.spec\.ts/, use: { ...devices['Desktop Firefox'], locale: 'es-ES' } },
+      { name: 'sandbox-webkit', testMatch: /js-sandbox-isolation\.spec\.ts/, use: { ...devices['Desktop Safari'], locale: 'es-ES' } },
+    ]
+  : [];
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
@@ -51,6 +61,7 @@ export default defineConfig({
         launchOptions: { executablePath, args: ['--test-third-party-cookie-phaseout'] },
       },
     },
+    ...finalSandboxProjects,
   ],
   // Skipped when E2E_BASE_URL is set (local runs against servers already
   // started by hand); CI always starts fresh so both come up from a clean,

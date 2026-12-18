@@ -5,15 +5,16 @@
 ## 1. Estado (Verificado)
 
 - Motor: PostgreSQL; ORM SQLAlchemy 2.0 async. Los modelos se importan en `backend/app/models/__init__.py`.
-- **76 migraciones lineales, una sola cabeza: `20261101_llm_calls`** (comprobado con Alembic sobre `7b145b8f`; mi cifra previa de «71» era un error de expresión regular, corregida).
+- **Corte histórico de este documento:** 76 migraciones lineales hasta `20261101_llm_calls` (comprobado sobre `7b145b8f`). Ese recuento no describe la rama de trabajo actual.
+- **Rama #489 (actualización 2026-11-29):** inventario documental de 92 revisiones. La cadena reciente llega a `20261130_job_claim_token`, después de `20261130_admin_action_log_context`; añade `jobs.claim_token UUID NULL` para ownership de claims. El test estático del grafo espera esta punta; no se ha ejecutado. `alembic heads`, upgrade/downgrade/re-upgrade, `alembic_version` de PostgreSQL y estado desplegado siguen sin validarse.
 - Regla del proyecto: nunca `create_all` en producción; toda migración con `alembic revision`. `init_db()` solo en `development` (`backend/app/main.py:41-42`).
 - Credenciales de la base local de desarrollo: ver `CLAUDE.md` (no se repiten aquí).
 - Ramas con migraciones pendientes de integrar (todas **sin ejecutar en producción**):
 
 | Rama / PR | Migraciones | Encadena sobre |
 |---|---|---|
-| `…-db-integridad` (#408) | `20261102_cert_price_numeric`, `20261102_credit_ledger_lot_idx` | `20261101_llm_calls` |
-| `…-reembolso-revocado` (#409) | `20261102_cert_purchase_revoked` | `20261102_credit_ledger_lot_idx` (apilada sobre #408) |
+| Rescate selectivo #408 (PR cerrada sin merge) | `20261129_cert_price_numeric`, `20261129_credit_ledger_lot_idx` | `20261128_glossary_skill_id` (rama #489) |
+| Rescate selectivo #409 (PR cerrada sin merge) | `20261129_cert_purchase_revoked` | `20261129_credit_ledger_lot_idx` (apilada sobre el rescate #408) |
 
 Otras ramas no añaden migraciones (H7, H8–H10, `admin-hmac`, `hoy-estado`, `salida-tiendas` no tocan el esquema).
 
@@ -267,6 +268,22 @@ erDiagram
 | 74 | `20261028_response_selection` | responses.selection_policy y fsrs_r_before; study_sessions.current_selection (51.5). |
 | 75 | `20261101_whetzy2036_base` | Base WHETZY 2036 (P0 + P1): ciclo de vida de la cuenta y cuentas internas. |
 | 76 | `20261101_llm_calls` | llm_calls: el registro de las llamadas a un LLM (54.1, ADR-95). |
+| 77 | `20261106_refresh_rotation` | user_sessions: cadena de refresh token y rotación por sesión (S-3). |
+| 78 | `20261113_questions_is_active` | questions.is_active: retirar preguntas sin borrar su historial de intentos/respuestas. |
+| 79 | `20261116_skill_bkt_params` | skill_bkt_params: parámetros BKT persistidos por skill (BUILD-08, G1). |
+| 80 | `20261128_shared_controls` | admin_request_nonces, llm_daily_budgets y shared_rate_limit_buckets: controles compartidos en PostgreSQL. |
+| 81 | `20261128_glossary_skill_id` | glossary_terms.skill_id: relación opcional del término con una skill. |
+| 82 | `20261129_cert_price_numeric` | certification_purchases.price_usd: conversión protegida a Numeric(10,2). |
+| 83 | `20261129_credit_ledger_lot_idx` | Índice parcial concurrente sobre credit_ledger.lot_id no nulo. |
+| 84 | `20261129_cert_purchase_revoked` | certification_purchases.revoked_at y unique parcial para conservar compras reembolsadas. |
+| 85 | `20261130_exam_question_snapshots` | mock_exam_attempts.question_snapshots: captura inmutable de los cuatro flujos de examen cronometrado. |
+| 86 | `20261130_session_delivery_snapshots` | study_sessions.current_question_snapshot; responses.question_snapshot/result_snapshot; FK responses.question_id pasa a RESTRICT. |
+| 87 | `20261130_engine_transition_snapshots` | responses.engine_transition_snapshot para reconstrucción BKT/Elo/FSRS. |
+| 88 | `20261130_test_out_engine_ledger` | mock_exam_attempts.engine_transition_ledger, privado y separado del informe del alumno. |
+| 89 | `20261130_bkt_parameter_provenance` | Versionado y procedencia verificable de parámetros BKT. |
+| 90 | `20261130_learning_assistance_events` | Evidencia server-confirmed de tutor/hint/solution y cobertura de sesión. |
+| 91 | `20261130_admin_action_log_context` | admin_action_log.result y request_id, con minimización y downgrade protector. |
+| 92 | `20261130_job_claim_token` | jobs.claim_token UUID nullable; ownership por worker y downgrade bloqueado con tokens presentes. |
 
 ## 5. Hallazgos de base de datos
 
@@ -274,9 +291,9 @@ erDiagram
 |---|---|---|---|
 | D-1 | **Deriva modelo/BD**: `alembic check` sobre una BD migrada muestra tablas de pago sin migración (`payment_rail_config`, `payment_webhooks`, `paddle_subscriptions`, `stripe_customers`) y FK con `ON DELETE CASCADE` reales que los modelos no declaran (`credit_ledger.user_id`, `referrals`, `referral_codes`, `promo_code_redemptions`, `credit_expense_caps`) | Salida de `alembic check` en la rama #408 (documentada en el cuerpo del PR) | **Verificado** que existe la deriva; **no verificado** su causa (¿tablas creadas por `create_all` en algún momento?) ni su efecto en producción |
 | D-2 | `models/*` declara 70 `ondelete`, mientras 19 ficheros de migración contienen `CASCADE`: no hay una sola política coherente de borrado en cascada; el borrado de cuentas **no** depende de la cascada sino de `_OWNED_TABLES`/`_KEPT_TABLES` en `services/account_deletion.py:51-99` | Conteo con `grep` en esta misión; lectura de `account_deletion.py` por el agente de seguridad | **Verificado** (conteos); la interacción con la BD real, **no verificado** |
-| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Corregido en la rama #408 (`Numeric(10,2)`), **no integrado** |
-| D-4 | `credit_ledger.lot_id` sin índice | Migraciones de `master` | Corregido en #408, **no integrado**; `CREATE INDEX CONCURRENTLY` no probado con volumen real |
-| D-5 | Reembolso borraba la fila de compra de certificación | `services/certification.py` en `master` | Corregido en #409 (`revoked_at`), **no integrado** |
+| D-3 | `certification_purchases.price_usd` era `Float` | `models/exam.py` en `master` | Rescatado en #489: modelo `Numeric(10,2)`, conversión `Decimal` y migración de protección de datos históricos; **ejecución y pruebas pendientes** |
+| D-4 | `credit_ledger.lot_id` sin índice | Migraciones de `master` | Rescatado en #489; índice parcial `CREATE INDEX CONCURRENTLY` añadido, **pendiente de ejecución PostgreSQL y validación de volumen** |
+| D-5 | Reembolso borraba la fila de compra de certificación | `services/certification.py` en `master` | Rescatado en #489: `revoked_at`, índice único parcial de compras vigentes, idempotencia por transaction ID y downgrade no destructivo; **implementado en rama, ejecución de migración y pruebas pendientes** |
 | D-6 | Dos columnas `DateTime` sin zona horaria: `billing_cycle_start/end` en `models/payment.py:96-97` (modelo heredado); 100 columnas con `DateTime(timezone=True)` en el resto | `grep` en esta misión | **Verificado**; impacto bajo si ese modelo no se usa (ver duplicación) |
 | D-7 | 5 usos de `datetime.utcnow()` (naive): `services/engine/fsrs.py:152,212` y `services/job_worker.py:73,94,99` | `grep` | **Verificado**; riesgo de comparar naive con aware en FSRS/jobs; no se probó un fallo concreto |
 | D-8 | `backend/backup.sql` y `backend/backup_local.sql` están **versionados** y vacíos (0 bytes) | `git ls-files`, `ls -la` | **Verificado**; sin datos expuestos, pero invitan a volcar datos reales al repo |
@@ -288,3 +305,33 @@ erDiagram
 2. El hook `pre-push` exige que la rama contenga `origin/master` si toca migraciones (`.githooks/pre-push:168-176`).
 3. Actualizar cabeza y recuento en `CLAUDE.md`, `docs/AUTONOMOUS_STATE.md` y `docs/RUNBOOK.md` (lo comprueba `scripts/check_docs.py`).
 4. Probar subida/bajada en una base desechable (patrón usado en #408/#409).
+
+
+## Actualización 2026-11-29 — rescate de #408/#409 en #489
+
+Las dos PRs se cerraron sin merge por una limpieza administrativa, no porque sus mejoras estuvieran ya en master. Sus cambios se portaron selectivamente a la rama limpia #489 y las tres migraciones se reencadenaron después de `20261128_glossary_skill_id`. La secuencia de la rama llega a `20261129_cert_purchase_revoked` (84 archivos de migración), pero aún no se ha ejecutado. La verificación de una sola cabeza, upgrade/downgrade, precisión sobre datos históricos y reembolso real queda pendiente de la fase final.
+
+
+## Capability data governance — 2026-11-29
+
+Before adding storage for any D01–D15 capability, consult `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` and classify the data: purpose, sensitivity, source, owner, retention, export, deletion, access policy, indexes, migration and rollback. New learning/analytics/AI events must be incorporated into export/delete/retention tests. Prefer existing PostgreSQL structures until a measured need justifies a new store. Do not persist inferred cognitive attributes without an explicit data contract and privacy review.
+
+
+## Actualización 2026-11-30 — snapshots de aprendizaje y exámenes
+
+Se añadieron dos migraciones después del último eslabón reciente inspeccionado: 20261130_exam_question_snapshots y 20261130_session_delivery_snapshots. El inventario de la rama pasa a 86 ficheros. La punta de cadena añadida es 20261130_session_delivery_snapshots, pero no se declara HEAD único: falta recorrer el grafo completo y verificar alembic_version en PostgreSQL. Las migraciones no se han ejecutado. La segunda migración cambia responses.question_id de ON DELETE CASCADE a RESTRICT; la política de contenido sigue siendo retirar lógicamente, no borrar preguntas con respuestas.
+
+
+## Actualización 2026-11-30 — snapshots de transiciones adaptativas
+
+Se añade `responses.engine_transition_snapshot` JSON nullable mediante `20261130_engine_transition_snapshots`, encadenada a `20261130_session_delivery_snapshots`. El inventario pasa a 87 ficheros en la rama; la revisión añadida es la punta reciente observada, no una declaración de HEAD único. La migración no se ha aplicado. El downgrade rechaza eliminar snapshots existentes. La columna se incluye automáticamente en exportación por el mapeo ORM de Response y se elimina junto con Response durante la purga de cuenta; la regresión explícita de exportación/purga se incorporó en esta oleada.
+
+
+## Snapshot actual de la PR #489 — 2026-11-29
+
+**Corte histórico anterior a `20261130_job_claim_token`:** el inventario entonces contenía 91 entradas y terminaba en `20261130_admin_action_log_context`. Ese párrafo es una fotografía del corte previo, no el inventario actual. La rama #489 incorpora ahora la revisión 92 `20261130_job_claim_token`; el head fuente esperado es esa revisión, y el test del grafo/ScriptDirectory se actualizó, pero no se ha ejecutado. Ninguna de estas cifras acredita una base de datos ni el `alembic_version` desplegado. No ejecutar la cadena contra producción desde esta PR.
+
+
+## Continuidad 2026-11-29 — ownership de jobs
+
+La rama #489 extiende la cadena Alembic con `20261130_job_claim_token` (parent `20261130_admin_action_log_context`). Añade `jobs.claim_token UUID NULL`; los workers nuevos lo asignan al reclamar y lo comparan al liberar o finalizar un trabajo. El downgrade se niega a quitar la columna mientras exista cualquier token no nulo. La cabeza de código de la PR pasa a `20261130_job_claim_token`; esto no acredita el estado de ninguna base desplegada ni una migración ejecutada.

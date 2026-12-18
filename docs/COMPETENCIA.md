@@ -697,3 +697,8 @@ Para cada competidor del §1, navegar el free tier y documentar:
 - [ ] Anotar: qué haría Whetzy diferente en esa misma pantalla
 
 Guardar en: `docs/archive/competencia-screenshots-2026-09-19/` (histórico, ADR-48; la captura vigente es §A)
+
+
+## Relación con D08/D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade Career & Workforce Intelligence y Product Intelligence. Este documento conserva sus capturas y fechas como investigación competitiva histórica; no deben presentarse precios, métricas o características fechadas como actuales sin nueva verificación. Cualquier recomendación profesional debe citar mercado/fecha y no prometer empleabilidad.

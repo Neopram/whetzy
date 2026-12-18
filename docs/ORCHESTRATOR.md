@@ -493,14 +493,33 @@ cadena corre en la nube, con la app cerrada.
 
 ---
 
+## CHECKPOINT OBLIGATORIO DE SESIÓN
+
+`docs/SESSION_CHECKPOINT.json` conserva el cursor operativo; `docs/AUTONOMOUS_STATE.md` sigue siendo la autoridad del backlog, sus prioridades, criterios y bloqueos humanos. No se sustituyen entre sí.
+
+**Entrada obligatoria de cada sesión:** ejecutar primero `python scripts/session_start.py`. Este preflight de solo lectura combina el `resume` local con árbol de trabajo, commits posteriores, upstream, estado de PR/CI mediante `gh` cuando está disponible y tareas del ledger. Solo `READY` permite continuar con ediciones/commits. `WAITING_CI` es solo lectura; `CI_NOT_FOUND` exige comprobar por qué no existe una ejecución exacta; `RECONCILIATION_REQUIRED` exige inspeccionar todos los commits posteriores; `REMOTE_UNVERIFIED` exige verificar GitHub por una conexión disponible; `STOP` prohíbe mutaciones hasta reconciliar.
+
+El detalle aislado del cursor sigue disponible con `python scripts/session_checkpoint.py resume`. Si devuelve `STOP`, no cambiar de rama, resetear ni reconstruir el estado automáticamente: inspeccionar PR, HEAD y commits posteriores.
+
+Después del `resume`, consultar `python scripts/ledger.py show <ID>` y `python scripts/ledger.py next`; confirmar que el estado de la tarea sigue siendo compatible con el checkpoint y con las ADR. El checkpoint nunca convierte una tarea en `DONE`.
+
+Cada commit del checkpoint en la rama de la PR mueve el HEAD y dispara una nueva ejecución de CI. No reescribas el checkpoint solo para anotar el run que valida ese mismo commit: crearías otro SHA y la concurrencia podría cancelar el run anterior. Consulta el run asociado al HEAD actual; registra el resultado observado en el siguiente checkpoint sustantivo.
+
+Al cerrar cada subpaso verificable, primero commitear el código y luego guardar el cursor con `python scripts/session_checkpoint.py save --task <ID-o-workstream> --substep "<punto-exacto>" --next-action "<acción-concreta>" --status in_progress --verification "<resultado + SHA/run>" --commit`. Repetir `--completed`, `--pending`, `--changed-path` y `--verification` según corresponda. `--commit` crea un commit que solo contiene el JSON. Después verifica `git status --short` y publica el checkpoint en la misma rama de la PR con `git push origin HEAD`; así sobrevive a la pérdida del entorno local. Si el push se rechaza, no usar force: hacer fetch e inspeccionar la divergencia. Nunca publicar a `master`. No usar `--allow-dirty` salvo que se quiera registrar explícitamente que hay cambios locales que todavía no son recuperables desde Git.
+
+Un checkpoint `blocked` debe indicar la dependencia y dejar una acción alternativa no bloqueada cuando exista. `completed` solo describe el workstream de la sesión; el ledger y el verificador adversario conservan la autoridad para cerrar tareas. Nunca guardar secretos, tokens ni datos personales.
+
 ## ARRANQUE
 
-```
-Continuidad → pre-flight → mirada de dueño → `python scripts/ledger.py next` →
-loop sin cierre voluntario en la rama de la sesión, PR abierto desde el primer commit →
-cuando no quede nada ejecutable, informar como dueño: ¿se puede lanzar?
-Prompt de arranque con control total: `docs/PROMPT_CONTROL_TOTAL.md` (ADR-45).
-Si `docs/PROMPT_SINCRONIZACION_DOCS.md` existe fuera de `archive/`, va antes de todo (0c).
-Escéptico con el ledger, honesto con la evidencia, tacaño con Opus, fiel a las
-líneas rojas.
-```
+Antes del pre-flight y de `ledger.py next`, ejecuta `python scripts/session_start.py` y respeta su estado. Después comprueba ADR, rama y PR actuales, consulta la tarea en el ledger y continúa desde el subpaso indicado. Si detecta divergencia, espera CI o falta de verificación remota, no hagas commits ni push hasta reconciliar. Nunca resetees, fusiones ni despliegues automáticamente.
+
+### Evolución académica objetivo — Whetzy Cognitive Engine
+
+
+La dirección técnica de largo plazo se documenta en [WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md](WHETZY_COGNITIVE_ENGINE_ARCHITECTURE_2026-11-29.md). Es una arquitectura objetivo, no una capacidad implementada: el baseline BKT/FSRS/Elo/IRT debe preservarse mientras se realiza C0 de solo lectura, se formalizan contratos y se valida cualquier mejora en shadow mode. El ledger y las ADR siguen siendo autoridad para estados y decisiones.
+
+
+
+## Capability catalog guardrail — 2026-11-29
+
+Before planning work outside the current ledger, consult `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`. D01–D15 are audit domains, not confirmed missing features. Reconcile against current code, ADRs, privacy, existing series and tests; do not create duplicate ledger rows or infrastructure by default. Keep the twelve-wave program and the current Free/Pro Max invariants. No completion claim without executed evidence.

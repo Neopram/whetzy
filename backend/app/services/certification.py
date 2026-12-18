@@ -8,11 +8,11 @@ es **de Whetzy**, dicho en voz alta: `passing_score_pct` del track o el 70 % de
 aciertos brutos que usan los finales de track. Aprobarlo emite un «Certificado
 Whetzy de preparación», que no sustituye al examen oficial del proveedor.
 
-El acceso cuesta un pago único por track; los reintentos van incluidos. Con
-`CERTIFICATION_PAYWALL` apagado (hasta que abra el cobro, H.19) está abierto a
-todos, igual que hoy el final de un track de aprendizaje. Con el cobro encendido
-también se desbloquea con `CERTIFICATION_PRICE_CREDITS` créditos (dueño,
-2026-10-28; ADR-83).
+El acceso puede concederse por compra única por track o por el plan Pro Max
+(ADR-98); Pro y Free no incluyen el examen cuando el paywall está activo. Los
+reintentos van incluidos. Con `CERTIFICATION_PAYWALL` apagado está abierto a
+todos. Cuando el paywall está activo también se puede desbloquear con
+`CERTIFICATION_PRICE_CREDITS` créditos (ADR-83).
 """
 
 from __future__ import annotations
@@ -20,6 +20,8 @@ from __future__ import annotations
 import logging
 import random
 import uuid
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any
 
 from sqlalchemy import select
@@ -27,6 +29,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.entitlements import user_meets_tier
 from app.models.content import Track
 from app.models.economy import CreditReasonEnum
 from app.models.exam import CertificationPurchase, MockExamAttempt
@@ -97,9 +100,28 @@ async def purchase_for(
             select(CertificationPurchase).where(
                 CertificationPurchase.user_id == user_id,
                 CertificationPurchase.track_id == track_id,
+                CertificationPurchase.revoked_at.is_(None),
             )
         )
     ).first()
+
+
+def _money(value: Decimal | float | str) -> Decimal:
+    """Normalize a non-negative USD amount to cents using explicit half-up rounding.
+
+    Numeric(10, 2) permits at most 99,999,999.99. Reject NaN, infinities,
+    negatives and out-of-range values before they reach the persistence layer.
+    """
+    try:
+        amount = Decimal(str(value))
+        if not amount.is_finite() or amount < 0:
+            raise ValueError("certification price must be a finite non-negative amount")
+        rounded = amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ValueError("invalid certification price") from exc
+    if rounded > Decimal("99999999.99"):
+        raise ValueError("certification price exceeds Numeric(10, 2)")
+    return rounded
 
 
 def _staff(user: User) -> bool:
@@ -110,7 +132,11 @@ async def access(db: AsyncSession, user: User, track_id: str) -> dict[str, Any]:
     await _certification_track(db, track_id)
     purchased = await purchase_for(db, user.id, track_id) is not None
     available = _certification_available()
-    paid_or_free = purchased or not settings.CERTIFICATION_PAYWALL
+    # ADR-98: Pro Max (internal tier `pro`) includes Whetzy certification exams.
+    # Use the shared server-side entitlement resolver so cancellation/expiry
+    # immediately removes the included access; do not mint a fake purchase row.
+    plan_includes = user_meets_tier(user, "pro")
+    paid_or_free = purchased or plan_includes or not settings.CERTIFICATION_PAYWALL
     return {
         "track_id": track_id,
         "price_usd": settings.CERTIFICATION_PRICE_USD,
@@ -129,7 +155,7 @@ async def grant(
     track_id: str,
     *,
     source: str,
-    price_usd: float | None = None,
+    price_usd: Decimal | float | str | None = None,
     external_ref: str | None = None,
 ) -> CertificationPurchase:
     """Registra la compra. Idempotente: comprar dos veces no crea dos derechos.
@@ -137,17 +163,31 @@ async def grant(
     Un reintento de Paddle del mismo webhook de compra puede llegar mientras
     el primero todavía no ha hecho commit — el `SELECT` de arriba no lo ve
     todavía, así que el `INSERT` necesita su propia red de seguridad contra
-    la unique constraint (user_id, track_id), no solo el check previo.
+    el índice único parcial de compras activas, no solo el check previo.
     """
     await _certification_track(db, track_id)
     existing = await purchase_for(db, user_id, track_id)
     if existing is not None:
         return existing
+
+    # A webhook may be redelivered with a different event_id after a refund.
+    # Never turn the same provider transaction back into an active purchase.
+    if external_ref is not None:
+        previous_transaction = (
+            await db.scalars(
+                select(CertificationPurchase).where(
+                    CertificationPurchase.external_ref == external_ref
+                )
+            )
+        ).first()
+        if previous_transaction is not None:
+            return previous_transaction
+
     purchase = CertificationPurchase(
         id=uuid.uuid4(),
         user_id=user_id,
         track_id=track_id,
-        price_usd=settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd,
+        price_usd=_money(settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd),
         source=source,
         external_ref=external_ref,
     )
@@ -229,6 +269,20 @@ async def grant_paddle(
     `certification_double_payment` en el log para reembolsarla en Paddle.
     """
     await _lock_user(db, user_id)
+
+    # Transaction IDs are the financial idempotency key, not Paddle event IDs.
+    # A second event for an already refunded transaction must return the
+    # historical revoked row even if another active entitlement now exists.
+    previous_transaction = (
+        await db.scalars(
+            select(CertificationPurchase).where(
+                CertificationPurchase.external_ref == txn_id
+            )
+        )
+    ).first()
+    if previous_transaction is not None:
+        return previous_transaction
+
     existing = await purchase_for(db, user_id, track_id)
     if existing is None:
         # Si un desbloqueo con créditos confirma antes de este INSERT, `grant()`
@@ -247,7 +301,7 @@ async def grant_paddle(
         )
         existing.source = "paddle"
         existing.external_ref = txn_id
-        existing.price_usd = settings.CERTIFICATION_PRICE_USD
+        existing.price_usd = _money(settings.CERTIFICATION_PRICE_USD)
         await db.flush()
         logger.info("certification_credits_refunded user=%s track=%s txn=%s", user_id, track_id, txn_id)
         return existing
@@ -285,25 +339,22 @@ async def _credits_spent_on(
 async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -> bool:
     """Retira el derecho de examen que ese cargo de Paddle concedió (reembolso).
 
-    Por `external_ref` (el id de la transacción), no por (user_id, track_id):
-    así un reembolso solo toca la compra que de verdad pagó esa transacción,
-    nunca una compra posterior y distinta del mismo usuario/track. Sin fila
-    de "revocado" en `certification_purchases` (sería otra migración; la 54
-    ya está en curso, una a la vez) se borra: sin ella, `purchase_for` ya
-    vuelve a dar None, que es justo lo que pasaba antes de pagar.
-    Idempotente: si no hay ninguna compra con ese external_ref (ya revocada,
-    o un reembolso repetido), no hace nada y devuelve False.
+    Por `external_ref` (el id de la transacción), no por (user_id, track_id),
+    así un reembolso solo revoca el cargo correspondiente y nunca una compra
+    posterior. La fila se conserva con `revoked_at` para auditoría financiera;
+    `purchase_for` ignora las filas revocadas. Idempotente: devuelve False
+    cuando no existe la compra o ya estaba revocada.
     """
     existing = (
         await db.scalars(
-            select(CertificationPurchase).where(
-                CertificationPurchase.external_ref == external_ref
-            )
+            select(CertificationPurchase)
+            .where(CertificationPurchase.external_ref == external_ref)
+            .with_for_update()
         )
     ).first()
-    if existing is None:
+    if existing is None or existing.revoked_at is not None:
         return False
-    await db.delete(existing)
+    existing.revoked_at = datetime.now(UTC)
     await db.flush()
     return True
 

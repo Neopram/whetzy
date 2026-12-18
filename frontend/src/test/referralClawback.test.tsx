@@ -120,7 +120,7 @@ describe('ReferralClawback', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       'Hecho: 100 créditos recuperados, 200 ya gastados. Premio retirado: pro_month.',
     );
-    expect(clawback).toHaveBeenCalledWith('1', 'refund');
+    expect(clawback).toHaveBeenCalledWith('1', 'refund', expect.stringMatching(/^[0-9a-f-]{36}$/i));
     expect(referrals).toHaveBeenCalledTimes(2);
   });
 

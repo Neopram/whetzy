@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loading } from '../common/Loading';
 import { ErrorState } from '../common/ErrorState';
@@ -12,7 +12,7 @@ import { AcademicIntelligence } from './AcademicIntelligence';
 import { ReportsPanel } from './ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
 import { useApi } from '../../hooks/useApi';
-import { ApiError, adminData, type AdminRange, type AdminSegment } from '../../services/api';
+import { ApiError, adminData, clearAdminIdempotencyKey, getAdminIdempotencyKey, type AdminBillingProviderEvent, type AdminRange, type AdminSegment } from '../../services/api';
 import { useAdminForbidden } from './forbidden';
 import styles from './AdminTabs.module.css';
 import form from './UsersPanel.module.css';
@@ -277,6 +277,98 @@ function RevenueTab({ range, segment, guard }: TabProps) {
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(churn.active_subscriptions)} />
         </Grid>
       </Section>
+      <BillingReviewPanel guard={guard} />
+    </>
+  );
+}
+
+function BillingReviewPanel({ guard }: { guard: <T>(p: Promise<T>) => Promise<T> }) {
+  const { t } = useTranslation();
+  const { date } = useFmt();
+  const state = useTab(() => guard(adminData.providerEvents()), []);
+  const [selected, setSelected] = useState<AdminBillingProviderEvent | null>(null);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const actionKey = useRef<{ identity: string; key: string } | null>(null);
+  const forbid = useAdminForbidden();
+
+  if (!state.data) return <Pending state={state} />;
+  const close = () => { setSelected(null); setReason(''); actionKey.current = null; };
+  const save = async () => {
+    if (!selected || !reason.trim()) return;
+    setBusy(true);
+    const identity = `${selected.id}:${reason.trim()}`;
+    try {
+      const command = { reason: reason.trim() };
+      const key = actionKey.current?.identity === identity
+        ? actionKey.current.key
+        : await getAdminIdempotencyKey('review_billing_provider_event', selected.id, command);
+      actionKey.current = { identity, key };
+      await guard(adminData.reviewProviderEvent(selected.id, reason.trim(), key));
+      await clearAdminIdempotencyKey('review_billing_provider_event', selected.id, command);
+      setMessage({ ok: true, text: t('producto:adminPanel.billingReview.saved') });
+      close();
+      state.reload();
+    } catch (error) {
+      forbid(error);
+      setMessage({ ok: false, text: error instanceof ApiError && error.message === '2fa_required'
+        ? t('admin.users.errors.twoFactor')
+        : t('producto:adminPanel.billingReview.failed') });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <Section title={t('producto:adminPanel.billingReview.title')} note={t('producto:adminPanel.billingReview.note')}>
+        {message && <p role={message.ok ? 'status' : 'alert'} className={styles.msg}>{message.text}</p>}
+        {(state.data.events ?? []).length === 0 ? <Empty /> : (
+          <DataTable
+            caption={t('producto:adminPanel.billingReview.title')}
+            columns={[
+              { key: 'provider', label: t('producto:adminPanel.billingReview.provider') },
+              { key: 'event', label: t('producto:adminPanel.billingReview.event') },
+              { key: 'account', label: t('producto:adminPanel.cols.user') },
+              { key: 'when', label: t('producto:adminPanel.cols.when') },
+              { key: 'action', label: t('producto:adminPanel.cols.action') },
+            ]}
+            rows={(state.data.events ?? []).map((event) => ({
+              provider: event.provider,
+              event: <code title={event.event_id}>{event.event_type}</code>,
+              account: <code>{event.user_id}</code>,
+              when: date(event.occurred_at),
+              action: <Button type="button" size="sm" variant="ghost" onClick={() => setSelected(event)}>
+                {t('producto:adminPanel.billingReview.review')}
+              </Button>,
+            }))}
+          />
+        )}
+      </Section>
+      <Modal
+        open={selected !== null}
+        onClose={close}
+        title={t('producto:adminPanel.billingReview.review')}
+        footer={<Button type="button" onClick={() => void save()} disabled={busy || !reason.trim()}>
+          {t('producto:adminPanel.billingReview.confirm')}
+        </Button>}
+      >
+        <p>{selected?.provider} · {selected?.event_type}</p>
+        <p><code>{selected?.event_id}</code></p>
+        <label className={form.label} htmlFor="admin-billing-review-reason">
+          {t('producto:adminPanel.billingReview.reasonLabel')}
+        </label>
+        <textarea
+          id="admin-billing-review-reason"
+          className={form.control}
+          rows={3}
+          maxLength={500}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+        />
+        <p className={styles.subNote}>{t('producto:adminPanel.billingReview.noFinancialAction')}</p>
+      </Modal>
     </>
   );
 }
@@ -522,15 +614,23 @@ function GdprTab({ guard }: TabProps) {
   const [cancelling, setCancelling] = useState<string | null>(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const actionKey = useRef<{ identity: string; key: string } | null>(null);
   const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
   const deletions = s.data;
-  const close = () => { setCancelling(null); setReason(''); };
+  const close = () => { setCancelling(null); setReason(''); actionKey.current = null; };
   const cancel = async () => {
     if (!cancelling || !reason.trim()) return;
     setBusy(true);
+    const identity = `${cancelling}:${reason.trim()}`;
     try {
-      await adminData.cancelDeletion(cancelling, reason.trim());
+      const command = { reason: reason.trim() };
+      const key = actionKey.current?.identity === identity
+        ? actionKey.current.key
+        : await getAdminIdempotencyKey('cancel_deletion', cancelling, command);
+      actionKey.current = { identity, key };
+      await adminData.cancelDeletion(cancelling, reason.trim(), key);
+      await clearAdminIdempotencyKey('cancel_deletion', cancelling, command);
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
       close();
       s.reload();
@@ -538,7 +638,6 @@ function GdprTab({ guard }: TabProps) {
       forbid(err);
       const twoFactor = err instanceof ApiError && err.message === '2fa_required';
       setMsg({ ok: false, text: twoFactor ? t('admin.users.errors.twoFactor') : t('producto:adminPanel.gdpr.cancelError') });
-      close();
     } finally {
       setBusy(false);
     }

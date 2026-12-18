@@ -352,7 +352,12 @@ async def purge_security_logs(db: AsyncSession, now: datetime | None = None) -> 
 
     # P0-C (2026-11-01): la fila del registro de administración se queda (es la
     # prueba de qué hizo el titular), la IP no pasa de los 90 días (ADR-58).
-    from app.models.admin import AdminActionLog
+    from app.models.admin import AdminActionFailure, AdminActionLog
+
+    result = await db.execute(
+        delete(AdminActionFailure).where(AdminActionFailure.created_at < cutoff)
+    )
+    deleted["admin_action_failures"] = int(getattr(result, "rowcount", 0) or 0)
 
     result = await db.execute(
         update(AdminActionLog)
@@ -361,6 +366,16 @@ async def purge_security_logs(db: AsyncSession, now: datetime | None = None) -> 
         .execution_options(synchronize_session="fetch")
     )
     deleted["admin_action_log_ip"] = int(getattr(result, "rowcount", 0) or 0)
+
+    # Request correlation IDs are operational metadata, not permanent audit content.
+    # Apply the same 90-day minimization window as the admin-action IP.
+    result = await db.execute(
+        update(AdminActionLog)
+        .where(AdminActionLog.created_at < cutoff, AdminActionLog.request_id.is_not(None))
+        .values(request_id=None)
+        .execution_options(synchronize_session="fetch")
+    )
+    deleted["admin_action_log_request_id"] = int(getattr(result, "rowcount", 0) or 0)
 
     # La analítica de producto no tiene plazo publicado: lo fija el titular en
     # ANALYTICS_EVENTS_RETENTION_DAYS (0 = se conserva, como hasta ahora).
@@ -390,6 +405,7 @@ async def process_monthly_payouts(db: AsyncSession, now: datetime | None = None)
             select(InstructorPayout)
             .where(InstructorPayout.status == "pending", InstructorPayout.earnings_cents > 0)
             .order_by(InstructorPayout.instructor_id)
+            .with_for_update(skip_locked=True)
         )
     ).scalars().all()
     valid = [p for p in pending if p.earnings_cents >= PAYOUT_MIN_CENTS]

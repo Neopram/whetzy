@@ -112,3 +112,8 @@ Anexo del dueño (2026-10-17): docs/PLAN_FLUJO_ALUMNO.md (PR del anexo; si no es
 - Logs de Railway: `POST /auth/register` 201 seguido de `GET /auth/me` 200 (hoy 401 [V]).
 - `catalog_coverage.py` con las mismas cifras de partida, como prueba de que no se tocó contenido.
 - Pendiente fuera del código, nombrado en el PR final: DNS `api.whetzy.com` (dueño) y contenido de proyectos (ADR-62).
+
+
+## Integración D01/D03/D05/D14 — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` añade el modelo cognitivo longitudinal (D01), simulador profesional (D03), pasaporte de competencias (D05) y accesibilidad (D14). El flujo del alumno debe distinguir práctica exploratoria de evidencia verificada; completar un proyecto no equivale a dominio ni transferencia. Los journeys deben incluir accesibilidad, estados de recuperación, control del alumno sobre evidencias y ausencia de penalización por pedir ayuda.

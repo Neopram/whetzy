@@ -167,3 +167,50 @@ describe('WhyButton', () => {
     expect(await screen.findByRole('button', { name: /Reintentar/i })).toBeInTheDocument();
   });
 });
+
+
+  it('shows exact RAG provenance, links only safe web URLs and keeps source labels as text', async () => {
+    const url = 'https://docs.python.org/3/library/stdtypes.html';
+    explainMock.mockResolvedValue({
+      explanation: 'La explicación del tutor.',
+      provider: 'groq',
+      grounded: true,
+      times_missed: 0,
+      sources: [
+        { source: url, kind: 'question' },
+        { source: 'CPython docs 3.13', kind: 'glossary' },
+        { source: 'javascript:alert(1)', kind: 'question' },
+      ],
+    });
+
+    render(<WhyButton questionId="q1" isPremium onUpgrade={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /¿Por qué\\?/i }));
+
+    expect(await screen.findByText('Fuentes consultadas')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: url });
+    expect(link).toHaveAttribute('href', url);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(screen.getByText('CPython docs 3.13')).toBeInTheDocument();
+    expect(screen.getByText('javascript:alert(1)')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'CPython docs 3.13' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'javascript:alert(1)' })).not.toBeInTheDocument();
+  });
+
+  it('does not render a source section when the RAG returns no citations', async () => {
+    explainMock.mockResolvedValue({
+      explanation: 'Respuesta general.',
+      provider: 'groq',
+      grounded: false,
+      times_missed: 0,
+      sources: [],
+    });
+
+    render(<WhyButton questionId="q1" isPremium onUpgrade={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /¿Por qué\\?/i }));
+
+    expect(await screen.findByText('Respuesta general.')).toBeInTheDocument();
+    expect(screen.getByText(/no verificado contra el curso/i)).toBeInTheDocument();
+    expect(screen.queryByText('Fuentes consultadas')).not.toBeInTheDocument();
+  });

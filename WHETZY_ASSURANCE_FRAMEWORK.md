@@ -175,3 +175,8 @@ Hasta que existan, el índice se muestra como `unknown`. No se estima.
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 2026-11-02 | Creación | Encargo de ampliación a 160 dimensiones con evidencia reproducible |
+
+
+## Addendum — alcance D01–D15 — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` es un índice de capacidades para auditar, no una adopción del framework ni autorización para crear almacenamiento de evidencias, dimensiones, dashboards o fases nuevas. El alcance de solo análisis/documentación indicado por el Owner para este framework permanece vigente hasta una aprobación separada. No duplicar el ledger ni persistir evidencias de assurance sin ADR y autorización.

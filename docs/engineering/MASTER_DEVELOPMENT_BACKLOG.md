@@ -729,3 +729,8 @@ Completed tasks are never deleted.
 - **Commit/PR**: #480
 - **Blocker**: requires explicit human authorization; the autonomous system
   may not merge to `master`.
+
+
+## Referencia transversal de alcance — 2026-11-29
+
+El catálogo `docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora quince dominios D01–D15 y sus criterios de auditoría/aceptación. Es una referencia de alcance, no un estado de implementación. Antes de crear trabajo, reconciliar con `docs/AUTONOMOUS_STATE.md`, decisiones ADR, código, contratos, pruebas ejecutadas y riesgos. Las doce oleadas existentes se conservan; no crear una serie paralela ni cambiar estados por documentación.

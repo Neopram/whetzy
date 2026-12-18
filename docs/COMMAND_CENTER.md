@@ -279,3 +279,8 @@ ayuda a tomar y con qué dato verificable; si no, no se añade.
 - Al fusionarse el PR #363, el nivel 2 local sobre el commit final no llegó a terminar (el contenedor se reinició dos veces); lo que sí se vio es el CI de GitHub sobre `4839b20e` (ver la descripción del PR).
 - Los 9 fallos de e2e y `check-prerender` del CI vienen de `master` (se reprodujeron en `master` limpio) y
   no son de este PR.
+
+
+## Addendum — D09/D11 governance boundary — 2026-11-29
+
+El catálogo `WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md` incorpora gobernanza de IA y unit economics. Este documento describe el Command Center y su estado de referencia al 2026-11-01; no se debe inferir que los módulos o cifras siguen iguales en el HEAD actual. Cualquier nuevo panel de modelos, costes o competencias requiere datos con procedencia, permisos, minimización y conciliación; no habilita acciones financieras o cambios de producción.

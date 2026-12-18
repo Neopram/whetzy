@@ -422,6 +422,30 @@ class TestGlossary:
         assert term.term_en == "Variable"
 
     @pytest.mark.asyncio
+    async def test_skill_mapping_is_ingested_and_unknown_skill_is_skipped(
+        self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root = build_tree(
+            tmp_path / "c",
+            glossary={
+                "track_id": "trackX",
+                "terms": [
+                    _term_payload("mapped", skill_id="skX01"),
+                    _term_payload("orphan", skill_id="skMissing"),
+                ],
+            },
+        )
+        monkeypatch.setenv("CONTENT_DIR", str(root))
+        stats = await load_content(db_session)
+
+        assert stats["glossary"] == 1
+        assert stats["skipped"] == 1
+        mapped = await db_session.get(GlossaryTerm, "mapped")
+        assert mapped is not None
+        assert mapped.skill_id == "skX01"
+        assert await db_session.get(GlossaryTerm, "orphan") is None
+
+    @pytest.mark.asyncio
     async def test_per_term_track_id_overrides_file_level(
         self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
@@ -470,6 +494,22 @@ class TestGlossary:
         monkeypatch.setenv("CONTENT_DIR", str(root))
         stats = await load_content(db_session)
         assert stats["glossary"] == 1
+
+    @pytest.mark.asyncio
+    async def test_bare_list_glossary_infers_track_from_filename(
+        self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Legacy list files without track_id inherit it from trackNN.json."""
+        root = build_tree(
+            tmp_path / "c", glossary=[_term_payload("solo")]  # no track_id on the term
+        )
+        monkeypatch.setenv("CONTENT_DIR", str(root))
+        stats = await load_content(db_session)
+
+        assert stats["glossary"] == 1
+        term = await db_session.get(GlossaryTerm, "solo")
+        assert term is not None
+        assert term.track_id == "trackX"
 
     @pytest.mark.asyncio
     async def test_rerun_updates_term_in_place(

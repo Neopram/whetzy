@@ -1,3 +1,5 @@
+> **Current-branch audit notice — 2026-11-30:** The classification table below is a historical partial matrix, not a complete audit of this branch. Its source baseline (`master 58a90c6b` / `build/bes-2026-11-16`) is stale. The current decision log contains **96 ADR headings** through ADR-100, with numeric gaps 42, 43, 44 and 64 (no corresponding decision records). The exact heading inventory and conservative implementation status are in [ADR_INVENTORY_AUDIT_2026-11-30.md](ADR_INVENTORY_AUDIT_2026-11-30.md). The first focused decision/code/evidence tranche is in [ADR_TRACEABILITY_AUDIT_2026-11-30.md](ADR_TRACEABILITY_AUDIT_2026-11-30.md); it does not close the remaining ADRs. All current implementation statuses remain unassessed there until traced to current code and executable evidence. Do not treat the historical classifications below as release approval.
+
 # BUILD-08 ADR Implementation Matrix
 
 Every architectural decision recorded in `docs/DECISIONS.md`, classified against
@@ -143,3 +145,8 @@ No ADR was rewritten to justify code that already existed.
   a test or an executable reproduction. It is not a claim that the behaviour is
   verified in production: that requires the infrastructure access recorded in
   `PRODUCTION_READINESS_MATRIX.md`, which this environment cannot reach.
+
+
+## Capability catalog relationship — 2026-11-29
+
+The D01–D15 catalog (`docs/WHETZY_WORLD_CLASS_CAPABILITY_CATALOG_2026-11-29.md`) is subordinate to existing ADRs. It does not override architectural decisions, authorize new infrastructure, or change deployment policy. Where a capability conflicts with an ADR, the ADR prevails until the Owner records a superseding decision. Record the ADR, affected contracts, migration/rollback and evidence in the implementation matrix before adoption.

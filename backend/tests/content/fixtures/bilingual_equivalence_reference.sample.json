@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "fixture_id": "FX-CONTENT",
+  "scope": "Eight curated ES/EN question pairs across three tracks, seven curriculum skills and four answer modes. The reference checks shared learning-objective mapping, effective difficulty, semantic anchors, aligned distractors/options and answer payloads; it is not a substitute for human editorial review.",
+  "difficulty_contract": "The content loader persists difficulty_tier or defaults a missing value to medium. The test reproduces this documented data contract without importing the loader.",
+  "cases": [
+    {
+      "question_id": "q300101_001",
+      "bank_path": "content/questions/track30_agile/mod3001.json",
+      "skill_id": "sk300101",
+      "curriculum_skill_es": "Manifiesto Ágil y Principios",
+      "curriculum_skill_en": "Agile Manifesto and Principles",
+      "expected_effective_difficulty": "medium",
+      "expected_type": "multiple_choice",
+      "objective_es": "Identificar el primer valor del Manifiesto Ágil.",
+      "objective_en": "Identify the first value of the Agile Manifesto.",
+      "stem_contains_es": [
+        "primer valor",
+        "Manifiesto Ágil"
+      ],
+      "stem_contains_en": [
+        "first value",
+        "Agile Manifesto"
+      ],
+      "option_pairs": [
+        {
+          "es": "Procesos y herramientas de gestión",
+          "en": "Processes and management tools"
+        },
+        {
+          "es": "Individuos e interacciones",
+          "en": "Individuals and interactions"
+        },
+        {
+          "es": "Documentación exhaustiva",
+          "en": "Comprehensive documentation"
+        },
+        {
+          "es": "Seguimiento de un plan",
+          "en": "Following the plan"
+        }
+      ],
+      "expected_correct_index": 1,
+      "explanation_contains_es": [
+        "valoramos más",
+        "individuos e interacciones"
+      ],
+      "explanation_contains_en": [
+        "value individuals and interactions",
+        "processes and tools"
+      ],
+      "answer_mode": "option"
+    },
+    {
+      "question_id": "q300101_004",
+      "bank_path": "content/questions/track30_agile/mod3001.json",
+      "skill_id": "sk300101",
+      "curriculum_skill_es": "Manifiesto Ágil y Principios",
+      "curriculum_skill_en": "Agile Manifesto and Principles",
+      "expected_effective_difficulty": "medium",
+      "expected_type": "multiple_choice",
+      "objective_es": "Distinguir los cuatro valores declarados frente a una práctica que no forma parte del Manifiesto.",
+      "objective_en": "Distinguish the four stated values from a practice that is not part of the Manifesto.",
+      "stem_contains_es": [
+        "NO es uno de los cuatro valores",
+        "Manifiesto Ágil"
+      ],
+      "stem_contains_en": [
+        "NOT one of the four main values",
+        "Agile Manifesto"
+      ],
+      "option_pairs": [
+        {
+          "es": "Software funcionando",
+          "en": "Working software"
+        },
+        {
+          "es": "Colaboración con el cliente",
+          "en": "Customer collaboration"
+        },
+        {
+          "es": "Respuesta al cambio",
+          "en": "Responding to change"
+        },
+        {
+          "es": "Capacitación continua",
+          "en": "Continuous training"
+        }
+      ],
+      "expected_correct_index": 3,
+      "explanation_contains_es": [
+        "cuatro valores",
+        "Capacitación continua"
+      ],
+      "explanation_contains_en": [
+        "four values",
+        "Continuous training"
+      ],
+      "answer_mode": "option"
+    },
+    {
+      "question_id": "q300201_005",
+      "bank_path": "content/questions/track30_agile/mod3002.json",
+      "skill_id": "sk300201",
+      "curriculum_skill_es": "Roles en Scrum",
+      "curriculum_skill_en": "Scrum Roles",
+      "expected_effective_difficulty": "medium",
+      "expected_type": "multiple_choice",
+      "objective_es": "Reconocer la orientación de tamaño del Scrum Team descrita en la Guía Scrum 2020.",
+      "objective_en": "Recognise the Scrum Team size guidance described in the 2020 Scrum Guide.",
+      "stem_contains_es": [
+        "tamaño",
+        "Scrum Team",
+        "2020"
+      ],
+      "stem_contains_en": [
+        "size",
+        "Scrum Team",
+        "2020"
+      ],
+      "option_pairs": [
+        {
+          "es": "Normalmente, diez personas o menos; la guía no fija un mínimo",
+          "en": "Typically ten or fewer people; the guide sets no minimum"
+        },
+        {
+          "es": "Entre 3 y 9 personas en total",
+          "en": "Between 3 and 9 people in total"
+        },
+        {
+          "es": "Exactamente 10 personas, incluyendo un suplente",
+          "en": "Exactly 10 people, including an alternate"
+        },
+        {
+          "es": "Entre 5 y 7 Developers, más PO y Scrum Master",
+          "en": "Between 5 and 7 Developers, plus PO and Scrum Master"
+        }
+      ],
+      "expected_correct_index": 0,
+      "explanation_contains_es": [
+        "diez personas o menos",
+        "mínimo universal"
+      ],
+      "explanation_contains_en": [
+        "ten or fewer people",
+        "universal minimum"
+      ],
+      "answer_mode": "option"
+    },
+    {
+      "question_id": "q040501002",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "skill_id": "sk040501",
+      "curriculum_skill_es": "Autenticación basada en sesiones",
+      "curriculum_skill_en": "Session-based authentication",
+      "expected_effective_difficulty": "medium",
+      "expected_type": "true_false",
+      "objective_es": "Reconocer cómo HttpOnly y Secure reducen la exposición de cookies de sesión.",
+      "objective_en": "Recognise how HttpOnly and Secure reduce exposure of session cookies.",
+      "stem_contains_es": [
+        "cookie de sesión",
+        "HttpOnly",
+        "Secure",
+        "robo de sesión"
+      ],
+      "stem_contains_en": [
+        "session cookie",
+        "HttpOnly",
+        "Secure",
+        "session-hijacking"
+      ],
+      "option_pairs": [
+        {
+          "es": "Verdadero",
+          "en": "True"
+        },
+        {
+          "es": "Falso",
+          "en": "False"
+        }
+      ],
+      "expected_correct_index": 0,
+      "explanation_contains_es": [
+        "HttpOnly impide",
+        "Secure obliga"
+      ],
+      "explanation_contains_en": [
+        "HttpOnly prevents",
+        "Secure forces"
+      ],
+      "answer_mode": "true_false"
+    },
+    {
+      "question_id": "q040502006",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "skill_id": "sk040502",
+      "curriculum_skill_es": "JWT y tokens",
+      "curriculum_skill_en": "JWT and tokens",
+      "expected_effective_difficulty": "expert",
+      "expected_type": "fill_blank",
+      "objective_es": "Identificar el claim estándar que representa al sujeto de un JWT.",
+      "objective_en": "Identify the standard claim representing a JWT subject.",
+      "stem_contains_es": [
+        "claim estándar de un JWT",
+        "sujeto",
+        "tres letras"
+      ],
+      "stem_contains_en": [
+        "standard JWT claim",
+        "subject",
+        "three letters"
+      ],
+      "expected_answer_es": "sub",
+      "expected_answer_en": "sub",
+      "explanation_contains_es": [
+        "sub (subject)",
+        "principal del token"
+      ],
+      "explanation_contains_en": [
+        "sub (subject)",
+        "token's principal"
+      ],
+      "answer_mode": "free_text"
+    },
+    {
+      "question_id": "q040503006",
+      "bank_path": "content/questions/track04_software_engineering/mod0405_auth.json",
+      "skill_id": "sk040503",
+      "curriculum_skill_es": "OAuth2",
+      "curriculum_skill_en": "OAuth2",
+      "expected_effective_difficulty": "expert",
+      "expected_type": "fill_blank",
+      "objective_es": "Nombrar la extensión que protege el Authorization Code flow mediante verifier y challenge.",
+      "objective_en": "Name the extension that protects the Authorization Code flow using a verifier and challenge.",
+      "stem_contains_es": [
+        "extensión de OAuth 2.0",
+        "Authorization Code flow",
+        "code verifier",
+        "code challenge"
+      ],
+      "stem_contains_en": [
+        "OAuth 2.0 extension",
+        "Authorization Code flow",
+        "code verifier",
+        "code challenge"
+      ],
+      "expected_answer_es": "PKCE",
+      "expected_answer_en": "PKCE",
+      "explanation_contains_es": [
+        "Proof Key for Code Exchange",
+        "code verifier"
+      ],
+      "explanation_contains_en": [
+        "Proof Key for Code Exchange",
+        "code verifier"
+      ],
+      "answer_mode": "free_text"
+    },
+    {
+      "question_id": "q010101ex001",
+      "bank_path": "content/questions/track01_python_basics/exec_examples.json",
+      "skill_id": "sk010101",
+      "curriculum_skill_es": "Variables",
+      "curriculum_skill_en": "Variables",
+      "expected_effective_difficulty": "easy",
+      "expected_type": "fill_blank_exec",
+      "objective_es": "Asignar un valor a una variable para producir la salida solicitada.",
+      "objective_en": "Assign a value to a variable to produce the requested output.",
+      "stem_contains_es": [
+        "imprima `42`",
+        "x = ___",
+        "print(x)"
+      ],
+      "stem_contains_en": [
+        "prints `42`",
+        "x = ___",
+        "print(x)"
+      ],
+      "expected_code_blocks_equal": true,
+      "expected_answer_es": "42",
+      "expected_answer_en": "42",
+      "explanation_contains_es": [
+        "entero 42",
+        "stdout"
+      ],
+      "explanation_contains_en": [
+        "integer 42",
+        "stdout"
+      ],
+      "answer_mode": "expected_output"
+    },
+    {
+      "question_id": "q010202fb001",
+      "bank_path": "content/questions/track01_python_basics/exec_examples.json",
+      "skill_id": "sk010202",
+      "curriculum_skill_es": "Bucle for",
+      "curriculum_skill_en": "For loop",
+      "expected_effective_difficulty": "easy",
+      "expected_type": "fix_bug",
+      "objective_es": "Corregir la sintaxis de un bucle for que imprime los valores de range(5).",
+      "objective_en": "Fix the syntax of a for loop that prints the values produced by range(5).",
+      "stem_contains_es": [
+        "números del 0 al 4",
+        "error de sintaxis",
+        "for i in range(5)"
+      ],
+      "stem_contains_en": [
+        "numbers 0 through 4",
+        "syntax error",
+        "for i in range(5)"
+      ],
+      "expected_code_blocks_equal": true,
+      "expected_answer_es": "0\n1\n2\n3\n4",
+      "expected_answer_en": "0\n1\n2\n3\n4",
+      "explanation_contains_es": [
+        "dos puntos",
+        "SyntaxError"
+      ],
+      "explanation_contains_en": [
+        "end with a colon",
+        "SyntaxError"
+      ],
+      "answer_mode": "expected_output"
+    }
+  ]
+}

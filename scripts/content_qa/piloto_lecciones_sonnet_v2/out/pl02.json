@@ -1,0 +1,330 @@
+{
+ "id": "pl02",
+ "skill_id": "sk010204",
+ "fuente_fichero": "Doc/tutorial/controlflow.rst",
+ "titulo_es": "break, continue y else en bucles",
+ "titulo_en": "break, continue and else in loops",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f05",
+    "f06"
+   ],
+   "titulo_es": "Revisar lecturas de un sensor",
+   "titulo_en": "Checking a sensor's readings",
+   "texto_es": "Un sensor envía varias lecturas al día. Algunas llegan vacías (el valor es None) y otras son negativas, lo que indica un fallo del aparato. Quieres revisar cada día con tres reglas. Primera: una lectura vacía no te sirve, así que la saltas y sigues con la siguiente. Segunda: en cuanto aparece una lectura negativa, el día ya está marcado como defectuoso y no merece la pena mirar el resto de ese día. Tercera: si el día entero se recorre sin ninguna negativa, quieres que el programa lo diga explícitamente. Con un simple bucle for no basta, porque un for corriente visita todos los elementos sin excepción. Necesitas tres herramientas de control: una para descartar una vuelta, otra para abandonar el bucle y una más para reaccionar cuando el bucle termina sin haber sido interrumpido. Esas tres herramientas son continue, break y la cláusula else de los bucles, y esta lección las estudia con este mismo problema. Al final verás el programa completo ejecutado sobre dos días de datos, uno con una lectura negativa y otro sin ninguna.",
+   "texto_en": "A sensor sends several readings per day. Some arrive empty (the value is None) and others are negative, which means the device is faulty. You want to review each day with three rules. First: an empty reading is useless, so you skip it and move on to the next one. Second: as soon as a negative reading shows up, the day is already flagged as defective and there is no point in looking at the rest of that day. Third: if the whole day is scanned without a single negative, you want the program to say so explicitly. A plain for loop is not enough, because an ordinary for visits every element without exception. You need three control tools: one to discard a single pass, one to abandon the loop, and one to react when the loop ends without having been interrupted. Those tools are continue, break and the else clause of loops, and this lesson studies them using this very problem. At the end you will see the complete program run over two days of data, one with a negative reading and one without any."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f03",
+    "f04",
+    "f05"
+   ],
+   "titulo_es": "break y continue: dos formas de alterar el recorrido",
+   "titulo_en": "break and continue: two ways to alter the traversal",
+   "texto_es": "Un bucle for recorre los elementos de una secuencia (una lista o una cadena) en el orden en que aparecen, y con range puedes recorrer una progresión de números. Por defecto lo hace hasta el final. Las sentencias break y continue permiten cambiar ese recorrido desde dentro del cuerpo, y casi siempre se escriben bajo un if que decide cuándo actuar. La sentencia break abandona el bucle for o while más interno que la rodea. Eso significa que, si tienes un bucle dentro de otro y el break está en el interior, solo termina el interior: el exterior sigue con su siguiente vuelta. Después de un break, la ejecución continúa en la primera línea que viene tras el bucle abandonado. La sentencia continue es más suave: no sale del bucle, sino que descarta lo que queda del cuerpo en la vuelta actual y pasa a la siguiente iteración. Por eso las líneas que escribas bajo un continue, dentro de esa misma vuelta, no se ejecutan jamás para ese elemento. En nuestro sensor, las lecturas vacías piden continue (saltar solo esa) y la primera lectura negativa pide break (dejar de mirar ese día). Conviene fijar la diferencia con una pregunta: tras la sentencia, ¿vuelvo a ver más elementos de este bucle? Con continue sí, con break no. Y una pista sobre la forma de range: el número final nunca forma parte de la secuencia, de modo que range(len(lecturas)) genera exactamente los índices válidos de la lista, de 0 hasta el último.",
+   "texto_en": "A for loop visits, one by one and in their original order, the elements of a sequence such as a list or a string, and with range you can go through a progression of numbers. By default it does so all the way to the end. The break and continue statements let you change that traversal from inside the body, and they are almost always written under an if that decides when to act. The break statement leaves the innermost for or while loop that encloses it. That means that if you have one loop inside another and the break sits in the inner one, only the inner loop ends: the outer one carries on with its next pass. After a break, execution resumes at the first line that follows the abandoned loop. The continue statement is gentler: it does not leave the loop, it discards whatever remains of the body in the current pass and moves to the next iteration. So any lines you write below a continue, within that same pass, never run for that element. In our sensor, empty readings call for continue (skip just that one) and the first negative reading calls for break (stop looking at that day). A question helps to tell them apart: after the statement, will I see more items of this loop? With continue yes, with break no. And a hint about the shape of range: the end value is never part of the sequence, so range(len(readings)) produces exactly the valid indices of the list, from 0 up to the last one."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f06"
+   ],
+   "titulo_es": "La cláusula else de un bucle",
+   "titulo_en": "The else clause of a loop",
+   "texto_es": "Un bucle for o while puede llevar una cláusula else escrita al mismo nivel de sangría que la palabra for o while. La regla es una sola: el bloque else se ejecuta cuando el bucle termina sin que se haya ejecutado ningún break. En un for, eso ocurre justo después de la última iteración. En un while, ocurre cuando la condición del bucle pasa a ser falsa. Si el bucle se corta con un break, el else no se ejecuta. Tampoco se ejecuta si el bucle se abandona de otra manera prematura, como un return dentro de una función o una excepción que se propaga. Esa regla responde justo a la tercera necesidad del sensor: «si recorrí el día entero sin encontrar una negativa, avísame». Escrito sin else, tendrías que inventar una variable auxiliar que marcara si se encontró algo; con else, la propia estructura del bucle expresa la idea. Hay un detalle que confunde a casi todos al principio: el else pertenece al bucle, no al if que tiene dentro. Una forma útil de pensarlo es imaginar el else emparejado con ese if: a lo largo del bucle se encuentra la secuencia if, if, if y, al final, el else. Cada if se evalúa una vez por vuelta; si la condición llega a cumplirse, hay un break; si nunca se cumple, se ejecuta el else de fuera. Otra analogía: el else de un bucle se parece más al else de un try que al de un if. En un try, el else corre cuando no ocurre ninguna excepción; en un bucle, cuando no ocurre ningún break.",
+   "texto_en": "A for or while loop can carry an else clause written at the same indentation level as the for or while keyword. There is a single rule: the else block runs when the loop ends without any break having been executed. In a for, that happens right after the last iteration. In a while, it happens when the loop condition becomes false. If the loop is cut short by a break, the else does not run. It does not run either if the loop is left some other premature way, such as a return inside a function or an exception that propagates. That rule answers exactly the third need of the sensor: \"if I scanned the whole day without finding a negative, tell me\". Written without else, you would have to invent a helper variable that flags whether something was found; with else, the structure of the loop itself expresses the idea. One detail confuses almost everybody at first: the else belongs to the loop, not to the if inside it. A useful way to think about it is to imagine the else paired with that if: over the course of the loop you meet the sequence if, if, if and, at the end, the else. Each if is evaluated once per pass; if its condition is ever met, there is a break; if it is never met, the outer else runs. Another analogy: the else of a loop has more in common with the else of a try than with that of an if. In a try, the else runs when no exception occurs; in a loop, when no break occurs."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f03",
+    "f04",
+    "f05",
+    "f06"
+   ],
+   "titulo_es": "El revisor de lecturas, paso a paso",
+   "titulo_en": "The readings checker, step by step",
+   "intro_es": "Este programa resuelve el problema del escenario sobre dos días de datos. Cada día es una lista: el primero contiene un valor vacío y uno negativo; el segundo contiene un valor vacío y ninguno negativo. Lee el código y, antes de mirar la salida, predice qué día termina con el aviso del else.",
+   "intro_en": "This program solves the scenario's problem over two days of data. Each day is a list: the first contains an empty value and a negative one; the second contains an empty value and no negative at all. Read the code and, before looking at the output, predict which day ends with the else message.",
+   "pasos": [
+    {
+     "es": "La variable days guarda dos listas, una por día. El primer día incluye None en la posición 1 y -3 en la posición 3; el segundo incluye None en la posición 2.",
+     "en": "The variable days holds two lists, one per day. The first day has None at position 1 and -3 at position 3; the second has None at position 2.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "El bucle exterior recorre los índices de days con range(len(days)). Cada vuelta toma la lista del día y escribe su número.",
+     "en": "The outer loop goes through the indices of days with range(len(days)). Each pass takes the day's list and prints its number.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "El bucle interior recorre los índices de esa lista y guarda en value la lectura de la posición actual.",
+     "en": "The inner loop goes through the indices of that list and stores in value the reading at the current position.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Si value es None, se anota que no hay dato y se ejecuta continue: la tercera sentencia del cuerpo no se alcanza para esa posición y el bucle pasa a la siguiente.",
+     "en": "If value is None, a note says there is no data and continue runs: the rest of the body is not reached for that position and the loop moves on to the next one.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Si value es negativo, se anota y se ejecuta break. Solo sale el bucle interior; el exterior seguirá con el día 1. Aquí el día 0 se corta en la posición 3 y la lectura 9 nunca se examina.",
+     "en": "If value is negative, a note is printed and break runs. Only the inner loop exits; the outer one goes on to day 1. Here day 0 is cut at position 3 and the reading 9 is never examined.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Si la lectura no está vacía ni es negativa, se imprime como correcta y el bucle sigue con la siguiente posición.",
+     "en": "If the reading is neither empty nor negative, it is printed as ok and the loop goes on with the next position.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "El else está alineado con el for interior, no con ningún if. En el día 0 hubo break, así que no se ejecuta. En el día 1 el bucle interior llegó al final sin break, así que imprime que no hay lecturas negativas.",
+     "en": "The else is aligned with the inner for, not with any if. On day 0 there was a break, so it does not run. On day 1 the inner loop reached its end without a break, so it prints that there are no negative readings.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La última línea está fuera de ambos bucles y se ejecuta una sola vez cuando el bucle exterior termina.",
+     "en": "The last line is outside both loops and runs just once when the outer loop ends.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué hace cada salida del bucle",
+   "titulo_en": "What each way out of a loop does",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Situación",
+       "en": "Situation"
+      },
+      {
+       "es": "Qué ocurre con el bucle",
+       "en": "What happens to the loop"
+      },
+      {
+       "es": "¿Se ejecuta el else?",
+       "en": "Does the else run?"
+      }
+     ],
+     "filas": [
+      [
+       {
+        "es": "continue",
+        "en": "continue"
+       },
+       {
+        "es": "Pasa a la siguiente iteración",
+        "en": "Moves to the next iteration"
+       },
+       {
+        "es": "Sí, si al final no hubo ningún break",
+        "en": "Yes, if in the end no break happened"
+       }
+      ],
+      [
+       {
+        "es": "break",
+        "en": "break"
+       },
+       {
+        "es": "Sale del bucle más interno",
+        "en": "Leaves the innermost loop"
+       },
+       {
+        "es": "No",
+        "en": "No"
+       }
+      ],
+      [
+       {
+        "es": "return o excepción",
+        "en": "return or exception"
+       },
+       {
+        "es": "Termina el bucle antes de tiempo",
+        "en": "Ends the loop early"
+       },
+       {
+        "es": "No",
+        "en": "No"
+       }
+      ],
+      [
+       {
+        "es": "for agota los elementos",
+        "en": "for runs out of items"
+       },
+       {
+        "es": "Termina tras la última iteración",
+        "en": "Ends after the last iteration"
+       },
+       {
+        "es": "Sí",
+        "en": "Yes"
+       }
+      ],
+      [
+       {
+        "es": "while con condición falsa",
+        "en": "while with a false condition"
+       },
+       {
+        "es": "Termina al fallar la condición",
+        "en": "Ends when the condition fails"
+       },
+       {
+        "es": "Sí",
+        "en": "Yes"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de cinco filas que compara continue, break, return o excepción, el agotamiento de un for y un while con condición falsa, indicando qué pasa con el bucle y si se ejecuta su else.",
+   "alt_en": "Five-row table comparing continue, break, return or exception, a for running out of items and a while with a false condition, showing what happens to the loop and whether its else runs."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f06"
+   ],
+   "titulo_es": "El else también sirve con while",
+   "titulo_en": "The else also works with while",
+   "intro_es": "Este segundo programa muestra la misma regla en un while y vuelve a comprobar que un break anula el else de un for.",
+   "intro_en": "This second program shows the same rule in a while and checks again that a break cancels the else of a for.",
+   "pasos": [
+    {
+     "es": "El while repite mientras n sea menor que 3 e imprime n, aumentándola en cada vuelta.",
+     "en": "The while repeats as long as n is less than 3 and prints n, increasing it on each pass.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Cuando n llega a 3 la condición se vuelve falsa y se ejecuta el else, que enseña el valor final de n.",
+     "en": "When n reaches 3 the condition becomes false and the else runs, showing the final value of n.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "El for de después hace break en k igual a 1, así que su else, que imprimiría un mensaje, queda sin ejecutar. Solo se ve la palabra final.",
+     "en": "The for after it does a break when k equals 1, so its else, which would print a message, is left unexecuted. Only the final word shows.",
+     "codigo_ref": "c2"
+    }
+   ],
+   "codigo_ref": "c2"
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f05",
+    "f06"
+   ],
+   "titulo_es": "Errores típicos",
+   "titulo_en": "Typical mistakes",
+   "items": [
+    {
+     "es": "Alinear el else con el if en lugar de con el for. El programa sigue siendo válido, pero cambia su significado: el else del if se ejecuta en cada vuelta en que la condición falla. En la primera mitad del programa de abajo salen los impares 3 y 5 uno por uno; en la segunda mitad, con el else a nivel del for, el aviso solo se daría si no hubiese ningún par, y como aparece el 4 no se imprime.",
+     "en": "Aligning the else with the if instead of the for. The program is still valid, but its meaning changes: the if's else runs on every pass where the condition fails. In the first half of the program below the odd numbers 3 and 5 are printed one by one; in the second half, with the else at the for's level, the notice would only appear if there were no even number at all, and since 4 appears it is not printed.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Confundir continue con break. Con continue se descartan solo las vueltas afectadas y el bucle sigue; con break se pierde todo lo que quedaba por recorrer. En el programa de abajo, saltar los múltiplos de 3 suma 1 + 2 + 4 + 5 = 12, mientras que cortar en el primero suma solo 1 + 2 = 3.",
+     "en": "Mixing up continue and break. With continue only the affected passes are discarded and the loop goes on; with break everything left to traverse is lost. In the program below, skipping the multiples of 3 adds 1 + 2 + 4 + 5 = 12, while cutting at the first one adds only 1 + 2 = 3.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Esperar que el else se ejecute cuando el bucle sale por un return. No ocurre: el return abandona el bucle de forma prematura y el else se salta. En la función de abajo, con datos que incluyen un negativo, el aviso no aparece; solo se ve cuando la lista no tiene ninguno.",
+     "en": "Expecting the else to run when the loop exits through a return. It does not: the return leaves the loop early and the else is skipped. In the function below, with data that includes a negative, the notice does not appear; it only shows when the list has none.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Creer que break sale de todos los bucles anidados. Solo termina el más interno. Si necesitas parar los dos, el bucle exterior tiene que decidirlo por su cuenta tras la salida del interior, o el código debe ir en una función que termine con un return.",
+     "en": "Believing that break leaves all nested loops. It only ends the innermost one. If you need to stop both, the outer loop has to decide that on its own after the inner one exits, or the code must live in a function that ends with a return."
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010204003",
+    "q010204005"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f05",
+    "f06"
+   ],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "break abandona el bucle for o while más interno y la ejecución sigue después de él.",
+    "continue descarta lo que queda del cuerpo en la vuelta actual y pasa a la siguiente iteración.",
+    "El else de un bucle se ejecuta cuando el bucle termina sin haber ejecutado ningún break: tras la última iteración en un for, y al volverse falsa la condición en un while.",
+    "Un break, un return o una excepción impiden que el else se ejecute.",
+    "El else pertenece al bucle, no al if interior; se parece al else de un try, que corre cuando no hay excepción.",
+    "En el problema del sensor, continue salta las lecturas vacías, break corta el día en la primera negativa y else avisa de que el día estaba limpio."
+   ],
+   "puntos_en": [
+    "break leaves the innermost for or while loop and execution continues after it.",
+    "continue discards the rest of the body in the current pass and moves to the next iteration.",
+    "The else of a loop runs when the loop ends without having executed any break: after the last iteration in a for, and when the condition becomes false in a while.",
+    "A break, a return or an exception stops the else from running.",
+    "The else belongs to the loop, not to the inner if; it resembles the else of a try, which runs when there is no exception.",
+    "In the sensor problem, continue skips empty readings, break cuts the day at the first negative and else reports that the day was clean."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: break and continue Statements",
+     "url": "https://docs.python.org/3.12/tutorial/controlflow.html#break-and-continue-statements"
+    },
+    {
+     "titulo": "The Python Tutorial: else Clauses on Loops",
+     "url": "https://docs.python.org/3.12/tutorial/controlflow.html#else-clauses-on-loops"
+    },
+    {
+     "titulo": "The Python Tutorial: range Function",
+     "url": "https://docs.python.org/3.12/tutorial/controlflow.html#the-range-function"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "days = [[12, None, 7, -3, 9], [5, 8, None, 6]]\nfor d in range(len(days)):\n    readings = days[d]\n    print(\"day\", d)\n    for i in range(len(readings)):\n        value = readings[i]\n        if value is None:\n            print(\"  position\", i, \"no data, skipped\")\n            continue\n        if value < 0:\n            print(\"  position\", i, \"negative:\", value)\n            break\n        print(\"  position\", i, \"ok:\", value)\n    else:\n        print(\"  no negative readings\")\nprint(\"review finished\")\n",
+   "salida_esperada": "day 0\n  position 0 ok: 12\n  position 1 no data, skipped\n  position 2 ok: 7\n  position 3 negative: -3\nday 1\n  position 0 ok: 5\n  position 1 ok: 8\n  position 2 no data, skipped\n  position 3 ok: 6\n  no negative readings\nreview finished"
+  },
+  {
+   "id": "c2",
+   "codigo": "n = 0\nwhile n < 3:\n    print(\"n =\", n)\n    n += 1\nelse:\n    print(\"condition became false, n =\", n)\nfor k in range(3):\n    if k == 1:\n        break\nelse:\n    print(\"never printed\")\nprint(\"done\")\n",
+   "salida_esperada": "n = 0\nn = 1\nn = 2\ncondition became false, n = 3\ndone"
+  },
+  {
+   "id": "c3",
+   "codigo": "for n in [3, 5, 4, 7]:\n    if n % 2 == 0:\n        print(\"even found:\", n)\n        break\n    else:\n        print(\"odd:\", n)\nprint(\"---\")\nfor n in [3, 5, 4, 7]:\n    if n % 2 == 0:\n        print(\"even found:\", n)\n        break\nelse:\n    print(\"no even numbers\")\n",
+   "salida_esperada": "odd: 3\nodd: 5\neven found: 4\n---\neven found: 4"
+  },
+  {
+   "id": "c4",
+   "codigo": "total = 0\nfor n in range(1, 7):\n    if n % 3 == 0:\n        continue\n    total += n\nprint(total)\ntotal = 0\nfor n in range(1, 7):\n    if n % 3 == 0:\n        break\n    total += n\nprint(total)\n",
+   "salida_esperada": "12\n3"
+  },
+  {
+   "id": "c5",
+   "codigo": "def first_negative(data):\n    for x in data:\n        if x < 0:\n            return x\n    else:\n        print(\"no negatives found\")\n    return None\n\nprint(first_negative([4, -2, 9]))\nprint(first_negative([4, 2, 9]))\n",
+   "salida_esperada": "-2\nno negatives found\nNone"
+  }
+ ]
+}

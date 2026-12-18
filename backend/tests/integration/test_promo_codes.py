@@ -149,7 +149,7 @@ async def test_redeem_rate_limit(client: AsyncClient, db_session):
 async def test_admin_batch_generates_codes(client: AsyncClient, owner2fa):
     resp = await client.post(
         f"{BATCH_URL}?code_type=campaign&credits=50&count=3&max_uses=10&language=es",
-        headers={"Authorization": f"Bearer {owner2fa.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}", "Idempotency-Key": str(uuid.uuid4())},
     )
     assert resp.status_code == 200
     data = resp.json()

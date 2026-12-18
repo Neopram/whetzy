@@ -12,7 +12,9 @@ from httpx import AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.duel import Duel
 from app.models.user import UserSkillState
+from app.services.engine_transition_replay import replay_engine_transition
 
 
 async def _register(client: AsyncClient, tag: str) -> dict[str, str]:
@@ -104,7 +106,33 @@ async def test_duel_answer_updates_skill_state(client: AsyncClient, db_session: 
     )
     assert ans_r.status_code == 200, ans_r.text
 
-    # Re-read state — attempts must have incremented
+    # A lost response can be retried safely. The same choice replays the
+    # original verdict; a different choice for the same question is rejected.
+    replay_r = await client.post(
+        f"/api/v1/duels/{duel_id}/answer",
+        json={
+            "question_id": q0["id"],
+            "selected_index": 0,
+            "response_time_ms": 3000,
+        },
+        headers=auth_a,
+    )
+    assert replay_r.status_code == 200, replay_r.text
+    assert replay_r.json()["answers_so_far"] == ans_r.json()["answers_so_far"]
+    assert replay_r.json()["correct"] == ans_r.json()["correct"]
+
+    changed_r = await client.post(
+        f"/api/v1/duels/{duel_id}/answer",
+        json={
+            "question_id": q0["id"],
+            "selected_index": 1,
+            "response_time_ms": 3000,
+        },
+        headers=auth_a,
+    )
+    assert changed_r.status_code == 409
+
+    # Re-read state — attempts must have incremented only once
     await db_session.rollback()
     state_after = (
         await db_session.execute(
@@ -120,3 +148,17 @@ async def test_duel_answer_updates_skill_state(client: AsyncClient, db_session: 
         f"Expected attempts={attempts_before + 1}, got {state_after.attempts} — "
         "duel answer did not update UserSkillState"
     )
+
+    # Duels have no Response row, so the immutable transition must live in
+    # the duel's JSON event log and replay independently of current DB state.
+    duel = (
+        await db_session.execute(select(Duel).where(Duel.id == uuid.UUID(duel_id)))
+    ).scalar_one()
+    stored = next(
+        answer for answer in duel.challenger_answers
+        if answer["question_id"] == q0["id"]
+    )
+    transition = stored["engine_transition_snapshot"]
+    replay = replay_engine_transition(transition)
+    assert replay["replay_status"] == "verified"
+    assert replay["passed_checks"] == replay["total_checks"]

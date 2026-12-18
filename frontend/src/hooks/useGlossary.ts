@@ -45,7 +45,9 @@ export function useGlossary(skillId: string | undefined): GlossaryTerm[] {
     }
     let active = true;
     void load(trackId).then((t) => {
-      if (active) setTerms(t);
+      // Skill-linked terms are scoped to this skill; legacy NULL mappings
+      // remain visible as track-wide reference terms.
+      if (active) setTerms(t.filter((term) => !term.skill_id || term.skill_id === skillId));
     });
     return () => {
       active = false;

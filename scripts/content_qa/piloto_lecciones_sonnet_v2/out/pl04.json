@@ -1,0 +1,338 @@
+{
+ "id": "pl04",
+ "skill_id": "sk010801",
+ "fuente_fichero": "Doc/tutorial/modules.rst",
+ "titulo_es": "import y from...import: usar el código de otros ficheros",
+ "titulo_en": "import and from...import: using code from other files",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "fuentes_fid": [
+    "f01",
+    "f02"
+   ],
+   "titulo_es": "Un fichero de ayuda que quieres usar en otro programa",
+   "titulo_en": "A helper file you want to use from another program",
+   "texto_es": "Has escrito una función que genera la serie de Fibonacci por debajo de un límite y la tienes guardada en un fichero llamado fibo.py. Ahora escribes otro programa y necesitas esa misma serie. Copiar y pegar la definición funcionaría hoy, pero mañana tendrías dos copias que corregir cada vez que aparezca un fallo. Lo que quieres es que el segundo programa use la función que ya está en el fichero, sin duplicarla.\n\nHay un detalle más. El fichero imprime un aviso de preparación nada más cargarse, y quieres comprobar que ese aviso sale una sola vez aunque dos partes de tu programa pidan el mismo fichero.\n\nPython lo resuelve con los módulos y la instrucción import. Verás cómo traer nombres de un módulo, cómo ponerles alias, por qué se desaconseja el asterisco, cómo hacer que un fichero sea módulo y script, y dónde busca Python.",
+   "texto_en": "You wrote a function that builds the Fibonacci series below a limit, and it lives in a file called fibo.py. Now you are writing another program and you need that same series. Copying and pasting the definition would work today, but tomorrow you would have two copies to fix every time a bug shows up. What you want is for the second program to use the function that already exists in the file, without duplicating it.\n\nThere is one more detail. The file prints a setup notice as soon as it loads, and you want to confirm that the notice appears only once even if two parts of your program ask for the same file.\n\nPython solves this with modules and the import statement. You will see how to bring names in from a module, how to alias them, why the asterisk is discouraged, how to make one file both a module and a script, and where Python looks."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f01",
+    "f02"
+   ],
+   "titulo_es": "Qué es un módulo y qué trae import",
+   "titulo_en": "What a module is and what import brings in",
+   "texto_es": "Si cierras el intérprete y lo abres de nuevo, las funciones y variables que habías definido desaparecen. Por eso, cuando un programa crece, conviene escribirlo en un fichero, y cuando crece más, repartirlo en varios ficheros. Así también puedes reutilizar una función útil en varios programas sin pegar su definición en cada uno. Python lo hace posible con los módulos: un módulo es un fichero con definiciones e instrucciones, y su nombre es el del fichero sin la terminación .py. Dentro del módulo, ese nombre está disponible como cadena en la variable global __name__.\n\nLa instrucción import fibo busca el módulo y lo carga. Fíjate en lo que añade: solo el nombre fibo en tu espacio de nombres actual, no los nombres de las funciones que contiene. Para llegar a una función escribes el nombre del módulo, un punto y el nombre de la función, como en fibo.fib2(100). Esa notación sirve para cualquier elemento del módulo, variables globales incluidas: nombre_del_módulo.elemento.\n\nCada módulo tiene su propio espacio de nombres privado, que es el espacio global de todas las funciones definidas en él. Gracias a eso, quien escribe el módulo puede usar variables globales sin miedo a pisar las del programa que lo importa. La contrapartida es que tú, desde fuera, también puedes tocarlas con esa misma notación, siempre que sepas lo que haces.",
+   "texto_en": "If you quit the interpreter and start it again, the functions and variables you had defined are gone. That is why, once a program grows, it is better to write it in a file, and once it grows more, to split it across several files. It also lets you reuse a handy function in several programs without pasting its definition into each one. Python makes this possible with modules: a module is a file that holds definitions and statements, and its name is the file name without the .py suffix. Inside the module, that name is available as a string in the global variable __name__.\n\nThe statement import fibo looks for the module and loads it. Notice what it adds: only the name fibo in your current namespace, not the names of the functions inside it. To reach a function you write the module name, a dot and the function name, as in fibo.fib2(100). That notation works for any item in the module, global variables included: module_name.item.\n\nEach module has its own private namespace, which serves as the global namespace for every function defined in it. Because of that, whoever writes a module can use globals freely without clobbering the importing program's own. The flip side is that you, from outside, can also touch them with that same notation, as long as you know what you are doing."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f01",
+    "f02"
+   ],
+   "titulo_es": "Cuándo se ejecuta el código de un módulo",
+   "titulo_en": "When a module's code runs",
+   "texto_es": "Un módulo puede contener instrucciones ejecutables además de definiciones de funciones. Esas instrucciones están pensadas para inicializar el módulo y se ejecutan solo la primera vez que el nombre del módulo aparece en una instrucción import. También se ejecutan si el fichero se lanza como script. Por eso, importar dos veces el mismo módulo no repite su aviso de preparación: la segunda importación no vuelve a cargarlo.\n\nPor eficiencia, cada módulo se importa una sola vez por sesión del intérprete. Si editas un módulo ya importado, el cambio no se verá hasta que reinicies el intérprete, o hasta que recargues solo ese módulo con importlib.reload.",
+   "texto_en": "A module can hold executable statements as well as function definitions. Those statements are meant to initialize the module, and they run only the first time the module name shows up in an import statement. They also run if the file is launched as a script. That is why importing the same module twice does not repeat its setup notice: the second import does not load it again.\n\nFor efficiency, each module is imported only once per interpreter session. If you edit a module that is already imported, the change will not show up until you restart the interpreter, or until you reload just that module with importlib.reload."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f02",
+    "f01"
+   ],
+   "titulo_es": "from ... import y los alias con as",
+   "titulo_en": "from ... import and aliases with as",
+   "texto_es": "Existe una variante que trae nombres concretos de un módulo directamente al espacio de nombres de quien importa: from fibo import fib, fib2. Después llamas a fib2(100) sin prefijo. Esta forma no introduce el nombre del módulo, así que fibo no queda definido en tu código. Si usas una función muy a menudo, el nombre corto te ahorra el prefijo; si prefieres que cada llamada diga de qué módulo viene, usa el import normal.\n\nLa palabra as añade un alias. Con import fibo as f, el nombre f queda ligado directamente al módulo y lo usas como f.fib2(10). El efecto es el mismo que import fibo, salvo que en tu código el módulo se llama f. También funciona junto a from: la línea from fibo import fib2 as serie trae la función con el nombre serie.",
+   "texto_en": "There is a variant that brings specific names from a module straight into the importer's namespace: from fibo import fib, fib2. After that you call fib2(100) with no prefix. This form does not introduce the module name, so fibo is not defined in your code. If you use a function very often, the short name saves the prefix; if you prefer each call to say which module it comes from, use the plain import.\n\nThe word as adds an alias. With import fibo as f, the name f is bound directly to the module and you use it as f.fib2(10). The effect is the same as import fibo, except that in your code the module is called f. It also works alongside from: the line from fibo import fib2 as serie brings the function in under the name serie."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f02"
+   ],
+   "titulo_es": "import * y los nombres con guion bajo",
+   "titulo_en": "import * and names with an underscore",
+   "texto_es": "Existe también una variante que trae todos los nombres que define un módulo: from fibo import *. Importa todo menos los nombres que empiezan por guion bajo (_), que se quedan fuera.\n\nLa mayoría de los programadores de Python no la usa, porque mete en tu código un conjunto de nombres que no conoces y puede tapar cosas que ya habías definido. Se considera una mala práctica importar con asterisco desde un módulo o un paquete, porque suele dejar el código difícil de leer: al ver un nombre suelto no sabes de dónde viene. Hay una excepción aceptada, las sesiones interactivas, donde sirve para escribir menos.",
+   "texto_en": "There is also a variant that brings in every name a module defines: from fibo import *. It imports everything except names that start with an underscore (_), which stay out.\n\nMost Python programmers do not use it, because it pours a set of names you do not know into your code and can cover up things you had already defined. Importing with an asterisk from a module or package is considered bad practice, since it often leaves code hard to read: when you see a bare name you cannot tell where it came from. There is one accepted exception, interactive sessions, where it saves typing."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f01",
+    "f03"
+   ],
+   "titulo_es": "Un fichero que es módulo y script a la vez",
+   "titulo_en": "One file that is both a module and a script",
+   "texto_es": "Cuando ejecutas un módulo directamente, por ejemplo con python fibo.py seguido de argumentos, su código se ejecuta igual que si lo importaras, pero __name__ vale la cadena \"__main__\" en lugar del nombre del módulo. Puedes aprovecharlo: al final del fichero escribes una condición que compara __name__ con \"__main__\" y, dentro, el código que lee la línea de comandos.\n\nEse bloque solo corre cuando el fichero es el principal. Si otro programa lo importa, no hace nada. Así un mismo fichero sirve como módulo reutilizable y como programa. Sirve para dar una interfaz al módulo o para pruebas.",
+   "texto_en": "When you run a module directly, for example with python fibo.py followed by arguments, its code runs just as if you had imported it, but __name__ holds the string \"__main__\" instead of the module name. You can take advantage of that: at the end of the file you write a condition that compares __name__ with \"__main__\" and, inside it, the code that reads the command line.\n\nThat block runs only when the file is the main one. If another program imports it, it does nothing. So one file works both as a reusable module and as a program. It serves to give the module an interface or to run tests."
+  },
+  {
+   "tipo": "concepto",
+   "fuentes_fid": [
+    "f04"
+   ],
+   "titulo_es": "Dónde busca Python el módulo",
+   "titulo_en": "Where Python looks for the module",
+   "texto_es": "Cuando importas un módulo llamado spam, el intérprete busca primero un módulo integrado con ese nombre; los nombres de los integrados figuran en sys.builtin_module_names. Si no lo encuentra, busca un fichero spam.py en la lista de directorios de sys.path. Esa lista se inicializa con tres orígenes: la carpeta del script que lanzaste (o la carpeta actual si no indicaste fichero), la variable de entorno PYTHONPATH y una ubicación por defecto que depende de la instalación y que, por convención, incluye un directorio site-packages.\n\nTras la inicialización, tu programa puede modificar sys.path, y eso es lo que hacen los ejemplos de esta lección para que Python encuentre su carpeta temporal. El directorio del script en ejecución se coloca al principio de la lista, antes que el de la biblioteca estándar. Por eso un fichero tuyo puede ocupar el sitio de un módulo de la biblioteca con el mismo nombre, algo que solo está bien si lo buscas a propósito.",
+   "texto_en": "When you import a module called spam, the interpreter first looks for a built-in module with that name; the built-in names are listed in sys.builtin_module_names. If it finds none, it looks for a file spam.py in the list of directories held in sys.path. That list is initialized from three sources: the folder holding the script you launched (or the working directory if you launched no file), the PYTHONPATH environment variable, and an installation-dependent default that, by convention, includes a site-packages directory.\n\nAfter initialization, your program can modify sys.path, and that is what the examples in this lesson do so Python finds their temporary folder. The directory of the running script is placed at the beginning of the list, ahead of the standard library's. That is why a file of yours can take the place of a library module with the same name, which is only fine if you do it on purpose."
+  },
+  {
+   "tipo": "ejemplo",
+   "fuentes_fid": [
+    "f01",
+    "f02"
+   ],
+   "titulo_es": "Reutilizar fib2 sin copiarla",
+   "titulo_en": "Reusing fib2 without copying it",
+   "intro_es": "Este programa resuelve el escenario: crea un fibo.py con aviso de preparación y la función fib2, y lo usa desde otro código. Lo ejecutas tal cual; su salida real son cuatro líneas.",
+   "intro_en": "This program solves the scenario: it creates a fibo.py with a setup notice and the fib2 function, and uses it from other code. You run it as is; its real output is four lines.",
+   "pasos": [
+    {
+     "es": "Las primeras líneas solo montan el escenario: crean una carpeta temporal, escriben en ella fibo.py con un aviso y la función fib2, y añaden esa carpeta al principio de sys.path para que Python encuentre el fichero. En un proyecto real, fibo.py ya estaría junto a tu script y no harías nada de esto.",
+     "en": "The first lines only set the stage: they create a temporary folder, write fibo.py into it with a notice and the fib2 function, and add that folder to the start of sys.path so Python can find the file. In a real project, fibo.py would already sit next to your script and you would do none of this.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "import fibo aparece dos veces a propósito, como si dos partes del programa necesitaran el módulo. El aviso «fibo: setup» sale una sola vez, porque las instrucciones del módulo se ejecutan solo en la primera importación.",
+     "en": "import fibo appears twice on purpose, as if two parts of the program needed the module. The \"fibo: setup\" notice prints only once, because the module's statements run only on the first import.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "fibo.fib2(100) llama a la función con el nombre del módulo por delante y devuelve la serie por debajo de 100: doce números, del 0 al 89. Es justo lo que pedía el escenario, sin copiar ninguna definición.",
+     "en": "fibo.fib2(100) calls the function with the module name in front and returns the series below 100: twelve numbers, from 0 to 89. That is exactly what the scenario asked for, with no definition copied.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "fibo.__name__ vale la cadena fibo: el nombre del módulo, que es el del fichero sin .py.",
+     "en": "fibo.__name__ is the string fibo: the module's name, which is the file name without .py.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Llamar a fib2(10) a secas provoca un NameError, que el programa atrapa e imprime con su tipo. Confirma que import fibo añadió solo el nombre fibo, no las funciones de dentro.",
+     "en": "Calling plain fib2(10) raises a NameError, which the program catches and prints by its type. It confirms that import fibo added only the name fibo, not the functions inside.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué deja cada forma de importar en tu código",
+   "titulo_en": "What each way of importing leaves in your code",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      {
+       "es": "Instrucción",
+       "en": "Statement"
+      },
+      {
+       "es": "Qué nombres añade",
+       "en": "Names it adds"
+      },
+      {
+       "es": "Cómo llamas a fib2",
+       "en": "How you call fib2"
+      }
+     ],
+     "filas": [
+      [
+       {
+        "es": "import fibo",
+        "en": "import fibo"
+       },
+       {
+        "es": "solo fibo",
+        "en": "only fibo"
+       },
+       {
+        "es": "fibo.fib2(100)",
+        "en": "fibo.fib2(100)"
+       }
+      ],
+      [
+       {
+        "es": "import fibo as f",
+        "en": "import fibo as f"
+       },
+       {
+        "es": "solo f, que es el módulo",
+        "en": "only f, which is the module"
+       },
+       {
+        "es": "f.fib2(100)",
+        "en": "f.fib2(100)"
+       }
+      ],
+      [
+       {
+        "es": "from fibo import fib2",
+        "en": "from fibo import fib2"
+       },
+       {
+        "es": "fib2, pero no fibo",
+        "en": "fib2, but not fibo"
+       },
+       {
+        "es": "fib2(100)",
+        "en": "fib2(100)"
+       }
+      ],
+      [
+       {
+        "es": "from fibo import fib2 as serie",
+        "en": "from fibo import fib2 as serie"
+       },
+       {
+        "es": "solo serie, que es la función",
+        "en": "only serie, which is the function"
+       },
+       {
+        "es": "serie(100)",
+        "en": "serie(100)"
+       }
+      ],
+      [
+       {
+        "es": "from fibo import *",
+        "en": "from fibo import *"
+       },
+       {
+        "es": "todo lo que define, salvo nombres con guion bajo inicial",
+        "en": "everything it defines, except names with a leading underscore"
+       },
+       {
+        "es": "fib2(100)",
+        "en": "fib2(100)"
+       }
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de cinco instrucciones de importación, con los nombres que cada una añade y cómo se llama después a la función fib2.",
+   "alt_en": "Table of five import statements, with the names each one adds and how fib2 is called afterwards."
+  },
+  {
+   "tipo": "errores",
+   "fuentes_fid": [
+    "f01",
+    "f02",
+    "f03",
+    "f04"
+   ],
+   "titulo_es": "Errores típicos",
+   "titulo_en": "Typical mistakes",
+   "items": [
+    {
+     "es": "Esperar el nombre del módulo después de from. Con from fibo import fib2 solo existe fib2, y fibo.fib2(30) da NameError porque fibo no está definido. Si quieres ambos, escribe las dos instrucciones. Con as, el nombre original de la función tampoco queda definido: en el programa solo existe serie, y el alias f ligado al módulo tampoco trae las funciones sueltas.",
+     "en": "Expecting the module name after from. With from fibo import fib2 only fib2 exists, and fibo.fib2(30) gives NameError because fibo is not defined. If you want both, write both statements. With as, the original function name is not defined either: in the program only serie exists, and the alias f bound to the module does not bring the functions in as bare names.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Usar from ... import * y perder tus propios nombres. En el programa, titulo ya valía «mine»; tras el asterisco vale el texto del módulo, sin aviso alguno. Además, el nombre _secreto no llegó, y pedirlo da NameError. Si necesitas un nombre, impórtalo por su nombre.",
+     "en": "Using from ... import * and losing your own names. In the program, titulo already held \"mine\"; after the asterisk it holds the module's text, with no warning at all. Also, the name _secreto did not arrive, and asking for it gives NameError. If you need a name, import it by name.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Escribir código de ejecución a nivel superior sin protegerlo. Se ejecutaría también al importar. El programa lanza el mismo fichero de dos maneras: como script, __name__ es __main__ y corre el bloque protegido; al importarlo, __name__ es saludo y el bloque se salta.",
+     "en": "Writing run-time code at the top level without guarding it. It would also run on import. The program launches the same file two ways: as a script, __name__ is __main__ and the guarded block runs; when imported, __name__ is saludo and the block is skipped.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Dar a tu fichero el nombre de un módulo de la biblioteca. Como el directorio del script va primero, tu colorsys.py se carga en lugar del módulo de la biblioteca: el programa imprime el origen local y comprueba que la función rgb_to_hsv no existe. Cambia el nombre de tu fichero.",
+     "en": "Giving your file the name of a library module. Since the script's directory comes first, your colorsys.py loads instead of the library module: the program prints the local origin and checks that the function rgb_to_hsv does not exist. Rename your file.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Editar un módulo y volver a importarlo esperando ver el cambio. El programa cambia LIMITE de 1 a 250 en el fichero; el segundo import sigue mostrando 1 y solo importlib.reload muestra 250. En una sesión real, reinicia el intérprete o recarga solo ese módulo.",
+     "en": "Editing a module and importing it again expecting to see the change. The program changes LIMITE from 1 to 250 in the file; the second import still shows 1 and only importlib.reload shows 250. In a real session, restart the interpreter or reload just that module.",
+     "codigo_ref": "c6"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010801011",
+    "q010801013"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "fuentes_fid": [
+    "f01",
+    "f02",
+    "f03",
+    "f04"
+   ],
+   "titulo_es": "Resumen",
+   "titulo_en": "Summary",
+   "puntos_es": [
+    "Un módulo es un fichero .py con definiciones e instrucciones; su nombre es el del fichero sin la terminación y está en __name__.",
+    "import fibo añade solo el nombre fibo, y accedes con fibo.fib2(...). from fibo import fib2 añade fib2 y no añade fibo.",
+    "as pone un alias: import fibo as f liga f al módulo; from fibo import fib2 as serie liga serie a la función.",
+    "from fibo import * trae todo salvo los nombres con guion bajo inicial y se desaconseja porque oculta de dónde viene cada nombre y puede pisar los tuyos.",
+    "Las instrucciones de un módulo se ejecutan solo en la primera importación de la sesión; para ver cambios, reinicia o usa importlib.reload.",
+    "Con if __name__ == \"__main__\": un fichero es módulo y script; Python busca primero los integrados y luego en sys.path, con el directorio del script al principio."
+   ],
+   "puntos_en": [
+    "A module is a .py file with definitions and statements; its name is the file name without the suffix and it is held in __name__.",
+    "import fibo adds only the name fibo, and you reach things with fibo.fib2(...). from fibo import fib2 adds fib2 and does not add fibo.",
+    "as sets an alias: import fibo as f binds f to the module; from fibo import fib2 as serie binds serie to the function.",
+    "from fibo import * brings everything except names with a leading underscore, and it is discouraged because it hides where each name comes from and can overwrite yours.",
+    "A module's statements run only on the first import in the session; to see changes, restart or use importlib.reload.",
+    "With if __name__ == \"__main__\": a file is both module and script; Python looks first for built-ins and then in sys.path, with the script's directory at the front."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: Modules (Python 3.12)",
+     "url": "https://docs.python.org/3.12/tutorial/modules.html"
+    },
+    {
+     "titulo": "The Python Tutorial: The Module Search Path (Python 3.12)",
+     "url": "https://docs.python.org/3.12/tutorial/modules.html#the-module-search-path"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "import os\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    with open(os.path.join(carpeta, \"fibo.py\"), \"w\") as f:\n        f.write(\n            'print(\"fibo: setup\")\\n'\n            \"\\n\"\n            \"def fib2(n):\\n\"\n            \"    result = []\\n\"\n            \"    a, b = 0, 1\\n\"\n            \"    while a < n:\\n\"\n            \"        result.append(a)\\n\"\n            \"        a, b = b, a + b\\n\"\n            \"    return result\\n\"\n        )\n    sys.path.insert(0, carpeta)\n\n    import fibo\n    import fibo\n\n    print(fibo.fib2(100))\n    print(fibo.__name__)\n    try:\n        fib2(10)\n    except NameError as e:\n        print(type(e).__name__)\n",
+   "salida_esperada": "fibo: setup\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\nfibo\nNameError"
+  },
+  {
+   "id": "c2",
+   "codigo": "import os\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    with open(os.path.join(carpeta, \"fibo.py\"), \"w\") as f:\n        f.write(\n            \"def fib2(n):\\n\"\n            \"    result = []\\n\"\n            \"    a, b = 0, 1\\n\"\n            \"    while a < n:\\n\"\n            \"        result.append(a)\\n\"\n            \"        a, b = b, a + b\\n\"\n            \"    return result\\n\"\n        )\n    sys.path.insert(0, carpeta)\n\n    from fibo import fib2 as serie\n    print(serie(30))\n    try:\n        fib2(30)\n    except NameError as e:\n        print(\"fib2:\", type(e).__name__)\n    try:\n        fibo.fib2(30)\n    except NameError as e:\n        print(\"fibo:\", type(e).__name__)\n\n    import fibo as f\n    print(f.fib2(10))\n",
+   "salida_esperada": "[0, 1, 1, 2, 3, 5, 8, 13, 21]\nfib2: NameError\nfibo: NameError\n[0, 1, 1, 2, 3, 5, 8]"
+  },
+  {
+   "id": "c3",
+   "codigo": "import os\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    with open(os.path.join(carpeta, \"ajustes.py\"), \"w\") as f:\n        f.write(\n            \"ancho = 80\\n\"\n            \"_secreto = 42\\n\"\n            \"titulo = 'from module'\\n\"\n        )\n    sys.path.insert(0, carpeta)\n\n    titulo = \"mine\"\n    from ajustes import *\n\n    print(ancho)\n    print(titulo)\n    try:\n        print(_secreto)\n    except NameError as e:\n        print(type(e).__name__)\n",
+   "salida_esperada": "80\nfrom module\nNameError"
+  },
+  {
+   "id": "c4",
+   "codigo": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    ruta = os.path.join(carpeta, \"saludo.py\")\n    with open(ruta, \"w\") as f:\n        f.write(\n            \"def hola():\\n\"\n            \"    return 'hi'\\n\"\n            \"\\n\"\n            \"print('name is', __name__)\\n\"\n            \"if __name__ == '__main__':\\n\"\n            \"    print('main part:', hola())\\n\"\n        )\n    print(\"--- run as script\")\n    r = subprocess.run([sys.executable, ruta], capture_output=True, text=True)\n    print(r.stdout.strip())\n    print(\"--- imported\")\n    sys.path.insert(0, carpeta)\n    import saludo\n",
+   "salida_esperada": "--- run as script\nname is __main__\nmain part: hi\n--- imported\nname is saludo"
+  },
+  {
+   "id": "c5",
+   "codigo": "import os\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    with open(os.path.join(carpeta, \"colorsys.py\"), \"w\") as f:\n        f.write(\"ORIGEN = 'local file'\\n\")\n    sys.path.insert(0, carpeta)\n\n    import colorsys\n\n    print(colorsys.ORIGEN)\n    print(hasattr(colorsys, \"rgb_to_hsv\"))\n",
+   "salida_esperada": "local file\nFalse"
+  },
+  {
+   "id": "c6",
+   "codigo": "import importlib\nimport os\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as carpeta:\n    ruta = os.path.join(carpeta, \"config.py\")\n    with open(ruta, \"w\") as f:\n        f.write(\"LIMITE = 1\\n\")\n    sys.path.insert(0, carpeta)\n\n    import config\n    print(config.LIMITE)\n\n    with open(ruta, \"w\") as f:\n        f.write(\"LIMITE = 250\\n\")\n\n    import config\n    print(config.LIMITE)\n\n    importlib.reload(config)\n    print(config.LIMITE)\n",
+   "salida_esperada": "1\n1\n250"
+  }
+ ]
+}
