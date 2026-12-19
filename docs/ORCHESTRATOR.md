@@ -1,5 +1,7 @@
 # Whetzy — Orquestador autónomo · versión final
 
+> **Entrada previa obligatoria:** antes de ejecutar este orquestador, lee completo el [`AGENTS.md`](../AGENTS.md) raíz y sigue su jerarquía de autoridad, límites de permisos y protocolo de arranque. Este documento describe el procedimiento operativo; no concede permisos reservados al propietario ni sustituye las ADR.
+
 > **Pausa levantada el 2026-10-01 (dueño, ADR-56).** Este documento vuelve a aplicar, con
 > rama + PR y `master` solo por el dueño (ADR-45). La pausa del 2026-09-30 y las trampas
 > del entorno quedan en `docs/CIERRE_2026-09-30.md`.
