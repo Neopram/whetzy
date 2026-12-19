@@ -118,6 +118,6 @@ No presentes trabajo sin commit, sin evidencia o sin estado claro como terminado
 
 - `AGENTS.md` es el punto de entrada común; no crees otro manual paralelo.
 - Si cambian las reglas, edita este archivo y los adaptadores mínimos que apuntan a él; no copies su contenido entero a otros archivos.
-- Mantén `CLAUDE.md`, `.github/copilot-instructions.md`, `README.md` y `docs/README.md` apuntando aquí.
+- Mantén `CLAUDE.md`, `.github/copilot-instructions.md`, `docs/ORCHESTRATOR.md`, `docs/PROMPT_CONTROL_TOTAL.md`, `README.md` y `docs/README.md` apuntando aquí.
 - Antes de cambiar permisos, jerarquía o límites, exige una decisión explícita del propietario y registra la decisión cuando corresponda.
 - Revisa y actualiza la fecha de revisión cuando cambie este contrato. No incluyas porcentajes ni snapshots de progreso que envejezcan.
