@@ -1,3 +1,5 @@
+> **Entrada obligatoria para cualquier agente:** lee primero el [`AGENTS.md`](AGENTS.md) raíz completo. Define el orden de arranque, la autoridad de los documentos y los límites comunes. Este `CLAUDE.md` conserva las reglas detalladas específicas de Whetzy y complementa el punto de entrada; no lo sustituye ni debe contradecir una ADR posterior aceptada o una instrucción actual del propietario.
+
 # Whetzy — instrucciones del proyecto
 
 **Pausa levantada el 2026-10-01 (dueño, ADR-56).** Las sesiones vuelven a trabajar en rama
