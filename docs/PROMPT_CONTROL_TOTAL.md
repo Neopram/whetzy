@@ -1,5 +1,7 @@
 # Prompt de arranque — control total de la sesión (v2, ADR-45; 2026-09-24)
 
+> **Entrada previa obligatoria:** antes de copiar o ejecutar este prompt, lee completo el [`AGENTS.md`](../AGENTS.md) raíz. Ese archivo es el punto de entrada común, define la jerarquía de autoridad y limita los permisos de cualquier agente. Este prompt es un procedimiento de arranque, no una fuente de autoridad independiente.
+
 > **Nota v2.5 (2026-10-16).** Plan ultracode del dueño (`PLAN_ULTRACODE.md`): antes de la FASE 0,
 > el paso 0 ejecuta `PROMPT_SINCRONIZACION_DOCS.md` si sigue fuera de `archive/`. Contenido nuevo
 > en espera (ADR-62 propuesto).
