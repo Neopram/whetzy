@@ -17,8 +17,6 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-logger = logging.getLogger("whetzy.quiz")
-
 from fastapi import HTTPException, status
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError
@@ -55,6 +53,8 @@ from app.services.engine.domain_thresholds import is_mastered
 from app.services.engine.evidence_policy import EvidenceSource
 from app.services.gamification import apply_quiz_event, get_or_create_current_entry
 from app.services.widgets import checkers as widget_checkers
+
+logger = logging.getLogger("whetzy.quiz")
 
 bkt = BKTModel()
 elo = EloRating()
