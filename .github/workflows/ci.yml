@@ -62,9 +62,6 @@ jobs:
         working-directory: .
         run: python scripts/check_question_bank.py
 
-      - name: Temporary Ruff import-order diagnostic
-        run: ruff check --fix --diff --output-format=concise app/services/quiz.py || true
-
       - name: Lint (ruff)
         run: ruff check app tests
 
