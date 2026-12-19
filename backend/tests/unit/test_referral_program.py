@@ -416,11 +416,12 @@ async def test_deleted_referred_account_is_rejected_not_paid(db_session: AsyncSe
 
 def test_same_plan_extends_and_a_higher_one_replaces_without_shortening():
     u = _user()
-    grant_plan_time(u, "plus", 30, NOW)
-    grant_plan_time(u, "plus", 30, NOW)
-    assert (u.granted_tier, u.granted_tier_expires_at) == ("plus", NOW + timedelta(days=60))
-    grant_plan_time(u, "pro", 10, NOW)
-    assert (u.granted_tier, u.granted_tier_expires_at) == ("pro", NOW + timedelta(days=60))
+    now = datetime.now(UTC) + timedelta(days=365)
+    grant_plan_time(u, "plus", 30, now)
+    grant_plan_time(u, "plus", 30, now)
+    assert (u.granted_tier, u.granted_tier_expires_at) == ("plus", now + timedelta(days=60))
+    grant_plan_time(u, "pro", 10, now)
+    assert (u.granted_tier, u.granted_tier_expires_at) == ("pro", now + timedelta(days=60))
 
 
 def test_grant_and_paid_plan_take_the_higher_and_survive_each_other():
@@ -584,31 +585,53 @@ async def test_activated_but_not_credited_is_closed_without_touching_credits(db_
 async def test_admin_clawback_endpoint(client: AsyncClient, db_session: AsyncSession):
     from app.core.security import create_access_token
     from app.models.admin import AdminActionLog
-    from app.models.auth import User2FA
+    from app.models.auth import User2FA, UserSession
 
     admin, plain, referrer = _user(role="owner"), _user(), _user()
     db_session.add_all([admin, plain, referrer])
     # P0-B: el clawback mueve créditos: exige el segundo factor del dueño.
     db_session.add(User2FA(user_id=admin.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    session = UserSession(
+        user_id=admin.id,
+        fingerprint="d" * 64,
+        ip="127.0.0.1",
+        user_agent="referral-clawback-owner-session",
+        device_name="Referral QA session",
+    )
+    db_session.add(session)
     [referral] = await _activated(db_session, referrer, 1)
     await ReferralService.credit_matured_referrals(db_session, now=NOW)
     await db_session.commit()
+    await db_session.refresh(session)
     url = f"/api/v1/admin/economy/referrals/{referral.id}/clawback"
 
-    def auth(u: User) -> dict[str, str]:
-        return {"Authorization": f"Bearer {create_access_token(u.id)}"}
+    def auth(u: User, *, owner_session: bool = False) -> dict[str, str]:
+        token = (
+            create_access_token(u.id, jwt_version=u.jwt_version, sid=session.id)
+            if owner_session
+            else create_access_token(u.id)
+        )
+        return {"Authorization": f"Bearer {token}", "Idempotency-Key": str(uuid.uuid4())}
 
     assert (await client.post(url, json={"reason": "fraud"}, headers=auth(plain))).status_code == 403
-    assert (await client.post(url, json={"reason": "whim"}, headers=auth(admin))).status_code == 422
-    r = await client.post(url, json={"reason": "fraud"}, headers=auth(admin))
+    assert (await client.post(url, json={"reason": "whim"}, headers=auth(admin, owner_session=True))).status_code == 422
+    key = str(uuid.uuid4())
+    headers = {
+        "Authorization": f"Bearer {create_access_token(admin.id, jwt_version=admin.jwt_version, sid=session.id)}",
+        "Idempotency-Key": key,
+    }
+    r = await client.post(url, json={"reason": "fraud"}, headers=headers)
     assert r.status_code == 200 and r.json()["recovered_credits"] == 300
+    replay = await client.post(url, json={"reason": "fraud"}, headers=headers)
+    assert replay.status_code == 200 and replay.json() == r.json()
     # 2026-10-31: el clawback deja fila en el registro de administración, como
     # cualquier acción del dueño (B6), con el referidor como afectado.
     fila = await db_session.scalar(select(AdminActionLog).where(AdminActionLog.action == "referral_clawback"))
     assert fila is not None and fila.target_user_id == referrer.id and fila.reason == "fraud"
     assert fila.data["referral_id"] == str(referral.id)
-    assert (await client.post(url, json={"reason": "fraud"}, headers=auth(admin))).status_code == 409
+    terminal = await client.post(url, json={"reason": "fraud"}, headers=auth(admin, owner_session=True))
+    assert terminal.status_code == 409
     missing = f"/api/v1/admin/economy/referrals/{uuid.uuid4()}/clawback"
-    assert (await client.post(missing, json={"reason": "fraud"}, headers=auth(admin))).status_code == 404
+    assert (await client.post(missing, json={"reason": "fraud"}, headers=auth(admin, owner_session=True))).status_code == 404
     listed = (await client.get("/api/v1/admin/economy/referrals?status=clawed_back", headers=auth(admin))).json()
     assert [x["id"] for x in listed["referrals"]] == [str(referral.id)]

@@ -24,7 +24,7 @@ from app.services import account_deletion, account_lifecycle
 
 AUTH = "/api/v1/auth"
 USERS = "/api/v1/admin/users"
-SECRET = "JBSWY3DPEHPK3PXP"
+SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 _ip = itertools.count(1)
 
 
@@ -192,7 +192,7 @@ async def test_b3_owner_cancel_requires_2fa(client, db_session, owner, eva):
     await account_deletion.request_deletion(db_session, eva)
     r = await client.post(
         f"/api/v1/admin/gdpr/deletions/{eva.id}/cancel", json={"reason": "lo pidió por correo"},
-        headers=_h(create_access_token(owner.id)),
+        headers={**_h(create_access_token(owner.id)), "Idempotency-Key": str(uuid.uuid4())},
     )
     assert r.status_code == 403
     assert r.json()["detail"] == "2fa_required"
@@ -204,7 +204,7 @@ async def test_b3_owner_cancel_requires_2fa(client, db_session, owner, eva):
 async def test_b3_owner_cancel_requires_a_reason(client, db_session, owner2fa, eva, body):
     await account_deletion.request_deletion(db_session, eva)
     r = await client.post(
-        f"/api/v1/admin/gdpr/deletions/{eva.id}/cancel", json=body, headers=_h(create_access_token(owner2fa.id)),
+        f"/api/v1/admin/gdpr/deletions/{eva.id}/cancel", json=body, headers={**_h(owner2fa.token), "Idempotency-Key": str(uuid.uuid4())},
     )
     assert r.status_code == 422
     assert await _statuses(db_session, eva.id) == ["pending"]
@@ -217,7 +217,7 @@ async def test_b3_owner_cancel_is_logged_and_keeps_a_suspension(client, db_sessi
 
     r = await client.post(
         f"/api/v1/admin/gdpr/deletions/{eva.id}/cancel", json={"reason": "lo pidió por correo"},
-        headers=_h(create_access_token(owner2fa.id)),
+        headers={**_h(owner2fa.token), "Idempotency-Key": str(uuid.uuid4())},
     )
 
     assert r.status_code == 200, r.text

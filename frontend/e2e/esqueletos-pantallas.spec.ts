@@ -54,10 +54,10 @@ for (const lang of ['es', 'en'] as const) {
         (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s });
       }, screen);
 
-      // La Home tarda en irse (AnimatePresence `mode="wait"`) y sus misiones
-      // recargan al cambiar el idioma: su esqueleto pasaba por el de la pantalla
-      // nueva (mutación del 2026-10-24: la Cartera sin esqueleto seguía en verde).
-      await expect(page.getByTestId('home-active-track')).toHaveCount(0);
+      // Espera al desmontaje completo de Home: su CTA desaparece antes que
+      // las secciones animadas, y medir ese tramo contaminaba el CLS de la
+      // pantalla destino con el desplazamiento de salida de la pantalla anterior.
+      await expect(page.getByTestId('home-screen')).toHaveCount(0);
 
       // Esqueleto: el contenedor ocupado y su forma, no un texto suelto. Solo los
       // visibles: la pantalla que se va puede dejar un esqueleto oculto en el DOM.
