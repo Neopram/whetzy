@@ -17,6 +17,7 @@ from typing import Any
 
 import cryptography.exceptions
 import qrcode
+from qrcode.image.pure import PyPNGImage
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
@@ -237,9 +238,9 @@ def verify_proof(credential: dict[str, Any]) -> bool:
 def qr_data_uri(code: str) -> str:
     """Generate a QR code as a data:image/png;base64 URI for the verification URL."""
     url = f"{_VERIFY_BASE}/{code}"
-    img = qrcode.make(url, box_size=6, border=2)
+    img = qrcode.make(url, image_factory=PyPNGImage, box_size=6, border=2)
     buf = io.BytesIO()
-    img.save(buf, format="PNG")
+    img.save(buf)
     b64 = base64.b64encode(buf.getvalue()).decode()
     return f"data:image/png;base64,{b64}"
 
@@ -247,7 +248,7 @@ def qr_data_uri(code: str) -> str:
 def qr_png_bytes(code: str) -> bytes:
     """Generate a QR code as raw PNG bytes."""
     url = f"{_VERIFY_BASE}/{code}"
-    img = qrcode.make(url, box_size=8, border=2)
+    img = qrcode.make(url, image_factory=PyPNGImage, box_size=8, border=2)
     buf = io.BytesIO()
-    img.save(buf, format="PNG")
+    img.save(buf)
     return buf.getvalue()

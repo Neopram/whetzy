@@ -116,8 +116,16 @@ def test_qr_data_uri():
 
 
 def test_qr_png_bytes():
+    import png as pypng
+
     from app.services.open_badges import qr_png_bytes
 
-    png = qr_png_bytes("abc123")
-    assert png[:4] == b"\x89PNG"
-    assert len(png) > 100
+    encoded = qr_png_bytes("abc123")
+    assert encoded[:8] == b"\x89PNG\r\n\x1a\n"
+    assert len(encoded) > 100
+
+    # Read the emitted PNG with the same pure-Python encoder backend, without PIL.
+    width, height, rows, info = pypng.Reader(bytes=encoded).read()
+    assert width > 0 and height > 0
+    assert info["greyscale"] is True
+    assert next(iter(rows))
