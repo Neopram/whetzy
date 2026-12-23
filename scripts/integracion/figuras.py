@@ -52,28 +52,32 @@ def _reglas(s: dict) -> dict[str, list[tuple[str, str, tuple[str, ...]]]]:
             ("módulos", r"(\| Módulos \(unidad de presentación[^|\n]*\| \*\*)\d+(\*\* \|)", (str(cu),)),
             ("skills", r"(\| Skills \| \*\*)\d+(\*\* \|)", (str(sk),)),
             ("preguntas", r"(\| Preguntas \| \*\*)[\d.]+(\*\* \|)", (es(q),)),
-            ("lecciones", r"(\| Lecciones \| \*\*)\d+(\*\* \(una por skill: las )\d+( skills tienen lección\))", (str(le), str(sk))),
-            ("glosario", r"(\| Glosario \| \*\*)[\d.]+(\*\* \|)", (es(gl),)),
-            ("lección por skill", r"(\| Lección por skill [^|\n]*\| )\d+/\d+( skills con lección \|)", (f"{le}/{sk}",)),
-            ("práctica", r"(\| Práctica adaptativa \(quiz\) \| ✅ )[\d.]+( Q · )[\d,]+( por skill \|)", (es(q), por_skill(q, sk))),
+            # Solo actualizamos el número de archivos; la asociación única por skill
+            # sigue marcada como pendiente hasta que el auditor la demuestre.
+            ("lecciones (archivos)", r"(\| Lecciones \| \*\*)\d+( archivos JSON\*\* \(la asociación única por skill queda pendiente del auditor ejecutado\) \|)", (str(le),)),
+            ("lección por skill (archivos)", r"(\| Lección por skill [^|\n]*\| Pendiente de verificar asociación y calidad; existen )\d+( archivos JSON de lección \|)", (str(le),)),
+            ("glosario (conteo con anotación)", r"(\| Glosario \| \*\*)[\d.]+(\*\* \([^\n]*\|)", (es(gl),)),
+            # Esta fila es explícitamente un snapshot histórico de #476; no se reescribe.
             ("glosario (resumen)", r"(\| Glosario \| )[\d.]+( términos \|)", (es(gl),)),
-            ("total Whetzy", r"(\| \*\*Whetzy\*\* \|[^|\n]*· )\d+( skills · )[\d.]+( preguntas \|)", (str(sk), es(q))),
+            ("total Whetzy (skills)", r"(\| \*\*Whetzy\*\* \|[^|\n]*· )\d+([ ]skills · [\d.]+ preguntas \(snapshot de #476\) \|)", (str(sk),)),
         ],
         "docs/ARCHITECTURE.md": [
-            (
-                "cifras",
-                r"(\*\*)[\d,]+( questions / )\d+( tracks /\n)\d+( skills / )\d+( lessons / )[\d,]+( glossary terms\*\*)",
-                (en(q), str(tr), str(sk), str(le), en(gl)),
-            ),
+            ("preguntas", r"(as of \d{4}-\d{2}-\d{2}: \*\*)[\d,]+( questions /)", (en(q),)),
+            ("tracks", r"( questions / )\d+( tracks /\n)", (str(tr),)),
+            ("skills", r"( tracks /\n)\d+( skills /)", (str(sk),)),
+            ("lecciones", r"( skills / )\d+( lessons \()", (str(le),)),
+            ("archivos de lección", r"( lessons \()[\d,]+( lesson files; skill mapping pending\) /)", (en(le),)),
+            ("glosario", r"(skill mapping pending\) / )[\d,]+( glossary terms\*\*)", (en(gl),)),
         ],
         "docs/AUTONOMOUS_STATE.md": [
-            (
-                "Contenido",
-                r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* / )\d+( tracks / )\d+( skills / \*\*)\d+"
-                r"( lecciones \(100 %\)\*\* / \*\*)[\d.]+( términos glosario\*\*)",
-                (es(q), str(tr), str(sk), str(le), es(gl)),
-            ),
-            ("Alembic HEAD", r"(\| Alembic HEAD \| `)[^`\n]+(` \()\d+( migraciones\) \|)", (s["alembic_head"], str(s["migrations"]))),
+            ("Contenido · preguntas", r"(\| Contenido \| \*\*)[\d.]+( preguntas\*\* /)", (es(q),)),
+            ("Contenido · tracks", r"( preguntas\*\* / )\d+( tracks / )", (str(tr),)),
+            ("Contenido · skills", r"( tracks / )\d+( skills / \*\*)", (str(sk),)),
+            ("Contenido · lecciones", r"( skills / \*\*)\d+( lecciones\*\* \()", (str(le),)),
+            ("Contenido · archivos de lección", r"( lecciones\*\* \()[\d.]+( archivos de lección; asociación por skill pendiente\) /)", (es(le),)),
+            ("Contenido · glosario", r"( asociación por skill pendiente\) / \*\*)[\d.]+( términos glosario\*\*)", (es(gl),)),
+            ("Alembic HEAD · revisión", r"(\| Alembic HEAD \| `)[^`\n]+(` \()", (s["alembic_head"],)),
+            ("Alembic HEAD · migraciones", r"(\| Alembic HEAD \| `[^`\n]+` \()[\d]+( migraciones\b)", (str(s["migrations"]),)),
         ],
     }
 

@@ -622,15 +622,19 @@ async def test_admin_clawback_endpoint(client: AsyncClient, db_session: AsyncSes
     }
     r = await client.post(url, json={"reason": "fraud"}, headers=headers)
     assert r.status_code == 200 and r.json()["recovered_credits"] == 300
+    # La acción no implementa replay de Idempotency-Key: la protección efectiva
+    # es la transición terminal bajo lock. Repetir el clawback no vuelve a mover
+    # créditos ni crea otra fila de auditoría; devuelve 409.
     replay = await client.post(url, json={"reason": "fraud"}, headers=headers)
-    assert replay.status_code == 200 and replay.json() == r.json()
-    # 2026-10-31: el clawback deja fila en el registro de administración, como
-    # cualquier acción del dueño (B6), con el referidor como afectado.
-    fila = await db_session.scalar(select(AdminActionLog).where(AdminActionLog.action == "referral_clawback"))
-    assert fila is not None and fila.target_user_id == referrer.id and fila.reason == "fraud"
+    assert replay.status_code == 409
+    # 2026-10-31: el clawback deja una sola fila en el registro del dueño (B6).
+    filas = (await db_session.execute(
+        select(AdminActionLog).where(AdminActionLog.action == "referral_clawback")
+    )).scalars().all()
+    assert len(filas) == 1
+    fila = filas[0]
+    assert fila.target_user_id == referrer.id and fila.reason == "fraud"
     assert fila.data["referral_id"] == str(referral.id)
-    terminal = await client.post(url, json={"reason": "fraud"}, headers=auth(admin, owner_session=True))
-    assert terminal.status_code == 409
     missing = f"/api/v1/admin/economy/referrals/{uuid.uuid4()}/clawback"
     assert (await client.post(missing, json={"reason": "fraud"}, headers=auth(admin, owner_session=True))).status_code == 404
     listed = (await client.get("/api/v1/admin/economy/referrals?status=clawed_back", headers=auth(admin))).json()

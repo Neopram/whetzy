@@ -194,7 +194,12 @@ async function goToAnsweredQuestion(page: Page, whyButtonName: RegExp = /¿Por q
   // WhyButton panel mid fade-in with a transient low-opacity/low-contrast frame.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const studyBtn = page.getByRole('button', { name: /^(ESTUDIAR AHORA|STUDY NOW)$/i });
+  // El copy del botón cambia por idioma y por tipo de acción (repaso,
+  // lección, palanca o práctica). «Hoy toca» es el contrato estable: contiene
+  // exactamente la acción primaria que inicia el flujo de quiz en este mock.
+  const today = page.getByTestId('home-today');
+  await expect(today).toBeVisible({ timeout: 15_000 });
+  const studyBtn = today.getByRole('button').first();
   await expect(studyBtn).toBeVisible({ timeout: 15_000 });
   await studyBtn.click();
 

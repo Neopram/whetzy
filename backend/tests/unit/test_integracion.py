@@ -163,7 +163,7 @@ class TestCifras:
     def test_pone_todas_las_cifras(self, arbol: Path):
         figuras.aplicar(arbol, SNAP, escribir=True)
         cat = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** |",
+        for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** (",
                          "| Lecciones | **924 archivos JSON**", "existen 924 archivos JSON de lección",
                          "14.141 Q (snapshot de #476; recuento local pendiente)",
                          "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):

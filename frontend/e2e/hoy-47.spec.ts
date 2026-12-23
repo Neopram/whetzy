@@ -25,24 +25,28 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
     await registerAndCompleteAQuiz(page, { username: uniqueUsername('e2e_hoy47_'), displayName: 'Hoy' });
     await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 15_000 });
-    await page.addInitScript(() => {
-      const w = window as unknown as { __cls: number; __clsSources: string[] };
-      w.__cls = 0;
-      w.__clsSources = [];
-      type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
-      new PerformanceObserver((list) => {
-        for (const e of list.getEntries() as unknown as Shift[]) {
-          if (e.hadRecentInput) continue;
-          w.__cls += e.value;
-          for (const src of e.sources ?? []) {
-            const el = src.node as Element | undefined;
-            w.__clsSources.push(`${e.value.toFixed(4)} ${el?.getAttribute?.('class') ?? el?.nodeName ?? '?'}: y ${Math.round(src.previousRect.y)}→${Math.round(src.currentRect.y)}, h ${Math.round(src.previousRect.height)}→${Math.round(src.currentRect.height)}`);
-          }
-        }
-      }).observe({ type: 'layout-shift', buffered: true });
-    });
     await slowApi(page);
     await page.reload();
+    // Empieza a medir cuando Home ya está montada, pero mientras las llamadas
+    // propias de la pantalla siguen retenidas por slowApi. Así no se cuentan
+    // como CLS los cambios de ruta/autenticación anteriores a la pantalla.
+    await expect(page.getByTestId('home-screen')).toBeVisible({ timeout: 20_000 });
+    await page.evaluate(() => {
+          const w = window as unknown as { __cls: number; __clsSources: string[] };
+          w.__cls = 0;
+          w.__clsSources = [];
+          type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries() as unknown as Shift[]) {
+              if (e.hadRecentInput) continue;
+              w.__cls += e.value;
+              for (const src of e.sources ?? []) {
+                const el = src.node as Element | undefined;
+                w.__clsSources.push(`${e.value.toFixed(4)} ${el?.getAttribute?.('class') ?? el?.nodeName ?? '?'}: y ${Math.round(src.previousRect.y)}→${Math.round(src.currentRect.y)}, h ${Math.round(src.previousRect.height)}→${Math.round(src.currentRect.height)}`);
+              }
+            }
+          }).observe({ type: 'layout-shift', buffered: false });
+        });
     await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId('missions-count')).toBeVisible({ timeout: 20_000 });
     // ADR-75: «Hoy toca» y la banda de «Tu estado» entran cuando llega su API:
@@ -52,6 +56,7 @@ for (const width of [390, 1280]) {
     await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 20_000 });
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
     await page.waitForTimeout(800);
+    await waitForAnimations(page);
     const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
     const sources = await page.evaluate(() => (window as unknown as { __clsSources: string[] }).__clsSources);
     expect(cls, `desplazamientos:\n${sources.join('\n')}`).toBeLessThan(0.01);
