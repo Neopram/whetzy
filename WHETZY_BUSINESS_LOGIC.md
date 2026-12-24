@@ -253,7 +253,7 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 
 **Código y registro.**
 - Código y enlace `https://whetzy.com/r/{code}`: `GET /economy/referral/code` (`economy.py:101-113`).
-- Registro: `POST /economy/referral/activate` (`economy.py:166`). Antes, `validate_registration` (`services/antifraud.py:247-290`): email desechable, autorreferido, límite por dispositivo. Lee `X-Device-Fingerprint` y `X-Forwarded-For` tal cual (`economy.py:191-192`).
+- Registro: `POST /economy/referral/activate` (`economy.py:166`). Antes, `validate_registration` (`services/antifraud.py:247-290`): email desechable, autorreferido, límite por dispositivo. Lee `X-Device-Fingerprint` y obtiene la IP con `client_ip()` desde el encabezado validado por el edge (`economy.py`).
 - `register_referral` (`services/economy.py:349-391`): referido `pending` y 200 créditos que caducan a 30 días (`:25-26`). Pasan a 90 cuando completa el diagnóstico (`:451-469`).
 
 **Activación** (bucle cada 6 h, `economy.py:33,774-799`; arranque `main.py:76`). Requisitos en `economy.py:437-449`: email verificado, diagnóstico, primer módulo y racha ≥3 (`:30`). Revisión si el referente tiene 5 activaciones en 7 días (`economy.py:496-500`, `antifraud.py:198-217`, `:31`). Pausa con `REFERRALS_PAUSED` (`config.py:297`) o fraude >5 % dos semanas seguidas (`economy.py:32`, `:720-736`).

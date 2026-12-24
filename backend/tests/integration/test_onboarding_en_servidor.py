@@ -26,7 +26,7 @@ async def auth_headers(client) -> dict[str, str]:
             "email": f"onb{i}@example.com", "username": f"onb_{i}", "password": "Str0ng!Pass",
             "display_name": "Onb", "language": "es", "age_confirmed": True,
         },
-        headers={"X-Forwarded-For": f"203.0.113.{i}"},
+        headers={"X-Real-IP": f"203.0.113.{i}"},
     )
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}

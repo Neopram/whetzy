@@ -21,7 +21,7 @@ _ip = itertools.count(30)
 
 
 def _h(extra: dict | None = None) -> dict:
-    h = {"X-Forwarded-For": f"203.0.116.{next(_ip) % 250 + 1}"}
+    h = {"X-Real-IP": f"203.0.116.{next(_ip) % 250 + 1}"}
     if extra:
         h.update(extra)
     return h

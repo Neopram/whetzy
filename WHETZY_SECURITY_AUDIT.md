@@ -204,7 +204,7 @@ flowchart LR
 ## 5. Límites de tasa y bloqueos
 
 **Límite por IP** (`backend/app/core/security_middleware.py`, `rate_limiter.py`)
-- Clave de IP: `client_ip` lee `X-Forwarded-For` por la derecha, saltando `TRUSTED_PROXY_HOPS` (security_middleware.py:37-52; `config.py:48,50`). `TRUST_PROXY_HEADERS` vale True por defecto.
+- Clave de IP: `client_ip` usa `X-Real-IP` sobrescrita por el edge de Railway; ignora la cadena `X-Forwarded-For` controlable por el cliente (security_middleware.py:37-52; `config.py:48,50`). `TRUST_PROXY_HEADERS` vale True por defecto.
 - Cubos y claves (security_middleware.py:80-89, 115-119): `"{ip}:auth"` para login, register, forgot, reset, resend, verify-email, `/auth/oauth` y `/auth/2fa`, con `AUTH_RATE_LIMIT`=60 por minuto (`config.py:85`, `main.py:125-129`). `"{ip}:tutor"` para `/api/v1/tutor`, con el mismo límite. `"{ip}:api"` para el resto, con `DEFAULT_RATE_LIMIT`=120 (`config.py:86`). `/health`, `/docs` y `/redoc` quedan fuera (security_middleware.py:112-113).
 - Ventana fija de 60 s. Cuenta todas las peticiones, no solo las fallidas. 429 con `Retry-After` (security_middleware.py:121-127).
 - Almacén: `InMemoryRateLimiter` por proceso (rate_limiter.py:60-79). `RedisRateLimiter` si hay `REDIS_URL` (rate_limiter.py:82-127). Por defecto apunta a localhost (`config.py`); si Redis falla, cae a memoria (rate_limiter.py:116-127).

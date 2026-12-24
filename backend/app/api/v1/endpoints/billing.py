@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import logging
 from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.user import User
 from app.services import analytics, paddle_billing, revenuecat_service, stripe_service
 
@@ -152,16 +157,12 @@ async def revenuecat_webhook(
     db: AsyncSession = Depends(get_db),
     authorization: str | None = Header(None),
 ) -> dict[str, Any]:
-    """Receive and process RevenueCat webhook events (17.14 — mobile IAP).
+    """Receive RevenueCat events with deduplication and a privacy-minimal ledger.
 
-    RevenueCat calls this directly; authentication is the shared-secret
-    Authorization header configured in its dashboard, not a JWT — same
-    pattern as /billing/webhook's Stripe signature, different mechanism.
-    Off (503) until REVENUECAT_WEBHOOK_AUTHORIZATION is set — sandbox/dev
-    only until the owner activates live App Store/Play Store keys (H.2, H.3).
+    TRANSFER is deliberately recorded for manual review; it never grants or
+    revokes access automatically until subscription ownership is decided.
     """
     payload = await request.body()
-
     try:
         event = revenuecat_service.verify_webhook(payload, authorization)
     except RuntimeError as exc:
@@ -170,24 +171,134 @@ async def revenuecat_webhook(
         logger.warning("RevenueCat webhook rejected: %s", exc)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
-    event_type = event.get("type", "")
-    logger.info("RevenueCat webhook received: %s", event_type)
+    event_type = event.get("type")
+    raw_event_id = event.get("id")
+    raw_timestamp = event.get("event_timestamp_ms")
+    if (
+        not isinstance(event_type, str)
+        or not event_type.strip()
+        or len(event_type) > 64
+        or not isinstance(raw_event_id, str)
+        or not raw_event_id.strip()
+        or len(raw_event_id) > 100
+        or isinstance(raw_timestamp, bool)
+        or not isinstance(raw_timestamp, int)
+        or raw_timestamp <= 0
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid RevenueCat event envelope",
+        )
+    try:
+        occurred_at = datetime.fromtimestamp(raw_timestamp / 1000, tz=UTC)
+    except (OverflowError, OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid RevenueCat event timestamp",
+        ) from exc
 
+    event_type = event_type.strip()
+    event_id = raw_event_id.strip()
     user_id = revenuecat_service.resolve_user_id(event)
-    if user_id is None:
+    user = None
+    if user_id is not None:
+        user = await db.scalar(
+            select(User).where(User.id == user_id).with_for_update()
+        )
+
+    external_id = event.get("original_transaction_id") or event.get("transaction_id")
+    entity_ref = None
+    if isinstance(external_id, str) and external_id:
+        entity_ref = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            external_id.encode("utf-8", errors="replace"),
+            hashlib.sha256,
+        ).hexdigest()[:32]
+
+    duplicate = await db.scalar(
+        select(BillingProviderEvent.id).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    if duplicate is not None:
         return {"received": True}
 
-    user = await db.get(User, user_id)
-    if not user:
-        logger.warning("RevenueCat webhook: no user found for app_user_id %s", user_id)
+    final_status = "received"
+    review_reason: str | None = None
+    should_apply = False
+    if event_type == "TRANSFER":
+        # Neither source nor destination aliases are persisted or inferred here.
+        final_status = "manual_review"
+        review_reason = "transfer_owner_decision_required"
+    elif user is None:
+        final_status = "ignored_unresolved"
+        review_reason = "user_not_resolved"
+    else:
+        latest = None
+        if entity_ref is not None:
+            latest = await db.scalar(
+                select(func.max(BillingProviderEvent.occurred_at)).where(
+                    BillingProviderEvent.provider == "revenuecat",
+                    BillingProviderEvent.user_id == user.id,
+                    BillingProviderEvent.entity_id == entity_ref,
+                )
+            )
+        if latest is not None:
+            if latest.tzinfo is None:
+                latest = latest.replace(tzinfo=UTC)
+            if occurred_at < latest:
+                final_status = "ignored_stale"
+                review_reason = "older_event_timestamp"
+
+        if final_status == "received":
+            review_reason = revenuecat_service.subscription_event_review_reason(user, event)
+            if review_reason:
+                final_status = "manual_review"
+            elif event_type not in {
+                "INITIAL_PURCHASE",
+                "RENEWAL",
+                "PRODUCT_CHANGE",
+                "UNCANCELLATION",
+                "SUBSCRIPTION_EXTENDED",
+                "CANCELLATION",
+                "EXPIRATION",
+            }:
+                final_status = "ignored_unsupported"
+                review_reason = "unsupported_event_type"
+            else:
+                should_apply = True
+
+    row = BillingProviderEvent(
+        provider="revenuecat",
+        event_id=event_id,
+        event_type=event_type,
+        user_id=user.id if user is not None else None,
+        entity_id=entity_ref,
+        occurred_at=occurred_at,
+        status=final_status,
+        review_reason=review_reason,
+    )
+    db.add(row)
+    try:
+        await db.flush()
+    except IntegrityError:
+        # A concurrent delivery with the same provider event id won the race.
+        await db.rollback()
         return {"received": True}
 
-    was_premium = user.is_premium
-    revenuecat_service.apply_subscription_event(user, event)
-    if user.is_premium and not was_premium:
-        await analytics.track(db, "subscription_started", user_id=user.id)
+    if should_apply and user is not None:
+        was_premium = user.is_premium
+        applied = revenuecat_service.apply_subscription_event(user, event)
+        if applied:
+            row.status = "processed"
+            row.review_reason = None
+            if user.is_premium and not was_premium:
+                await analytics.track(db, "subscription_started", user_id=user.id)
+        else:
+            row.status = "ignored_policy"
+            row.review_reason = "event_not_applicable"
     await db.commit()
-
     return {"received": True}
 
 

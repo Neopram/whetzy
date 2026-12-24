@@ -25,7 +25,7 @@ _ip = itertools.count(10)
 
 
 def _h(u: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Forwarded-For": f"203.0.114.{next(_ip) % 250 + 1}"}
+    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Real-IP": f"203.0.114.{next(_ip) % 250 + 1}"}
 
 
 

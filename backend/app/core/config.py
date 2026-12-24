@@ -37,16 +37,11 @@ class Settings(BaseSettings):
     # Keeps /docs and /redoc hidden in production (ASVS V14.4).
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
-    # When True, trust the leftmost IP in X-Forwarded-For for rate limiting.
-    # Only enable behind a known reverse proxy (ASVS V11.2).
-    # Detras de un proxy (Railway, Cloudflare) esto tiene que estar en true o
-    # `request.client.host` es la IP del proxy — la misma para todo el mundo — y
-    # el limite por IP pasa a ser un limite global compartido por todos los
-    # usuarios. Medido en produccion el 2026-09-20: 14 de 20 intentos de login
-    # desde un solo cliente devolvian 429. La cabecera se lee por la derecha
-    # (ver `_client_key`), que es la parte que anade el proxy y no el cliente.
+    # Trust only the single-client IP header overwritten by the known Railway
+    # public edge. X-Forwarded-For is deliberately ignored because it may
+    # include caller-controlled hops.
     TRUST_PROXY_HEADERS: bool = True
-    # Saltos de proxy de confianza entre el cliente y la app. Railway pone uno.
+    # Legacy setting retained for environment compatibility; no longer used.
     TRUSTED_PROXY_HOPS: int = 1
 
     # --- Database (PostgreSQL, async via asyncpg) -------------------------

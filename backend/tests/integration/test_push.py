@@ -40,7 +40,7 @@ def _ip() -> str:
 
 
 def _h(extra: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": _ip()}
+    headers = {"X-Real-IP": _ip()}
     if extra:
         headers.update(extra)
     return headers

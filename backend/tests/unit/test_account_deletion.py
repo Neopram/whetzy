@@ -28,7 +28,7 @@ _ips = itertools.count(1)
 
 
 def _h(extra: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": f"198.51.100.{next(_ips) % 255 or 255}"}
+    headers = {"X-Real-IP": f"198.51.100.{next(_ips) % 255 or 255}"}
     if extra:
         headers.update(extra)
     return headers

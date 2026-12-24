@@ -82,8 +82,8 @@ export default function (data) {
   // (simulates requests coming through a load balancer with TRUST_PROXY_HEADERS=true).
   const vuIp = `10.${Math.floor(__VU / 255)}.${__VU % 255}.1`;
   const authHeaders = token
-    ? { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Forwarded-For': vuIp }
-    : { 'Content-Type': 'application/json', 'X-Forwarded-For': vuIp };
+    ? { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Real-IP': vuIp }
+    : { 'Content-Type': 'application/json', 'X-Real-IP': vuIp };
 
   // 1. health check (unauthenticated)
   const health = http.get(`${BASE}/health`);

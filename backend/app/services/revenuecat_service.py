@@ -99,58 +99,122 @@ def resolve_user_id(event: dict[str, Any]) -> uuid.UUID | None:
         return None
 
 
-def _other_rail_is_live(user: User) -> bool:
-    """¿Paga hoy este usuario por otro raíl (Paddle, Stripe)?
+def subscription_expiration(
+    event: dict[str, Any], *, now: datetime | None = None
+) -> datetime | None:
+    """Return a strictly future expiration for a recurring RevenueCat product."""
+    raw = event.get("expiration_at_ms")
+    # bool is an int subclass: do not interpret true/false as Unix milliseconds.
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return None
+    try:
+        expires = datetime.fromtimestamp(raw / 1000, tz=UTC)
+    except (OverflowError, OSError, ValueError):
+        return None
+    reference = now or datetime.now(UTC)
+    return expires if expires > reference else None
 
-    Cada raíl solo gobierna lo suyo. Antes ningún manejador miraba
-    `subscription_provider`: una caducidad de RevenueCat le quitaba el acceso a
-    quien paga por Paddle, y una compra móvil le cambiaba el proveedor a quien
-    ya tenía Paddle activo (P0-D, 2026-11-01). Un plan del otro raíl ya vencido
-    no bloquea: la compra móvil es legítima."""
-    if user.subscription_provider in (None, "revenuecat") or not user.is_premium:
+
+def _other_rail_is_live(user: User) -> bool:
+    """Protect an active or grandfathered entitlement owned outside RevenueCat."""
+    if not user.is_premium or user.subscription_provider == "revenuecat":
         return False
     expires = user.subscription_expires_at
-    if expires is not None:
-        if expires.tzinfo is None:
-            expires = expires.replace(tzinfo=UTC)
-        if expires < datetime.now(UTC):
-            return False
-    return True
+    if expires is None:
+        # A None expiry may be an intentional manual/grandfathered grant.
+        return True
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=UTC)
+    return expires > datetime.now(UTC)
+
+
+def subscription_event_review_reason(
+    user: User, event: dict[str, Any]
+) -> str | None:
+    """Return a review reason when a RevenueCat event cannot safely change access."""
+    event_type = event.get("type", "")
+    if _other_rail_is_live(user):
+        return "other_provider_entitlement_active"
+    if event_type in _ACTIVATING_EVENTS:
+        entitlement_ids = event.get("entitlement_ids")
+        if not isinstance(entitlement_ids, list):
+            return None
+        tier_map = _entitlement_to_tier()
+        recognized = any(
+            isinstance(item, str) and item in tier_map for item in entitlement_ids
+        )
+        if not recognized:
+            return None
+        if subscription_expiration(event) is None:
+            raw = event.get("expiration_at_ms")
+            return "missing_or_invalid_expiration" if raw is None else "non_future_or_invalid_expiration"
+    return None
 
 
 def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
-    """Update *user* subscription state from a RevenueCat webhook event (in-place).
-
-    Devuelve False si el evento se ignoró porque el usuario paga por otro raíl."""
-    event_type: str = event.get("type", "")
+    """Apply a RevenueCat lifecycle event only when its ownership and expiry are valid."""
+    event_type = event.get("type", "")
     if _other_rail_is_live(user):
         logger.warning(
-            "revenuecat_%s ignorado: user=%s paga por %s (no se pisa)",
-            event_type.lower() or "evento", user.id, user.subscription_provider,
+            "revenuecat_%s ignored: user=%s has live entitlement from %s",
+            str(event_type).lower() or "event",
+            user.id,
+            user.subscription_provider,
         )
         return False
 
     if event_type in _ACTIVATING_EVENTS:
-        entitlement_ids: list[str] = event.get("entitlement_ids") or []
+        entitlement_ids = event.get("entitlement_ids")
+        if not isinstance(entitlement_ids, list):
+            return False
         tier_map = _entitlement_to_tier()
-        tier = next((tier_map[e] for e in entitlement_ids if e in tier_map), None)
+        tier = next(
+            (
+                tier_map[item]
+                for item in entitlement_ids
+                if isinstance(item, str) and item in tier_map
+            ),
+            None,
+        )
         if tier is None:
-            return False  # entitlement we don't sell/recognize — leave the user alone
+            return False
+        expires = subscription_expiration(event)
+        if expires is None:
+            logger.error(
+                "revenuecat_subscription_missing_valid_expiry user=%s event=%s",
+                user.id,
+                event.get("id"),
+            )
+            return False
         user.subscription_tier = tier
         user.subscription_status = "active"
         user.subscription_provider = "revenuecat"
         user.is_premium = True
-        expiration_ms = event.get("expiration_at_ms")
-        if expiration_ms:
-            user.subscription_expires_at = datetime.fromtimestamp(int(expiration_ms) / 1000, tz=UTC)
+        user.subscription_expires_at = expires
+        return True
 
-    elif event_type in _CANCELLING_EVENTS:
+    if event_type in _CANCELLING_EVENTS:
+        if user.subscription_provider != "revenuecat":
+            return False
         user.subscription_status = "canceled"
-        # Deliberately no is_premium/tier change: access continues until
-        # subscription_expires_at, same grace period Stripe's cancel-at-
-        # period-end flow gives (user_meets_tier already enforces the cutoff).
+        # Cancellation stops renewal; the existing paid expiry still controls access.
+        return True
 
-    elif event_type in _EXPIRING_EVENTS:
+    if event_type in _EXPIRING_EVENTS:
+        if user.subscription_provider != "revenuecat":
+            return False
+        now = datetime.now(UTC)
         user.subscription_status = "expired"
         user.is_premium = False
-    return True
+        current_expiry = user.subscription_expires_at
+        if current_expiry is None:
+            user.subscription_expires_at = now
+        else:
+            if current_expiry.tzinfo is None:
+                current_expiry = current_expiry.replace(tzinfo=UTC)
+            user.subscription_expires_at = min(current_expiry, now)
+        return True
+
+    # TRANSFER and unknown events do not change entitlement until the owner
+    # decides the account-ownership contract.
+    return False

@@ -18,7 +18,7 @@ _ip_counter = itertools.count(200)
 
 def _h() -> dict:
     n = next(_ip_counter)
-    return {"X-Forwarded-For": f"192.0.3.{n % 255 or 255}"}
+    return {"X-Real-IP": f"192.0.3.{n % 255 or 255}"}
 
 
 def _state_cookie_header(start_response) -> dict:

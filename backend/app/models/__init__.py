@@ -47,6 +47,7 @@ from app.models.moderation import UserBlock, UserReport
 from app.models.newsletter import NewsletterSubscriber
 from app.models.oauth import OAuthAccount, OAuthState
 from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.password_reset import PasswordResetToken
 from app.models.payment import (
     InstructorPayoutMethod,
@@ -67,6 +68,7 @@ __all__ = [
     "AnalyticsEvent",
     "AuditLog",
     "Badge",
+    "BillingProviderEvent",
     "Base",
     "Bootcamp",
     "BootcampEnrollment",

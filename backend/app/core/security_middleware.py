@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -17,7 +18,12 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
 from app.core.config import settings
-from app.core.rate_limiter import RateLimiter, get_rate_limit_stats, get_rate_limiter
+from app.core.rate_limiter import (
+    RateLimiter,
+    anonymize_client_ip,
+    get_rate_limit_stats,
+    get_rate_limiter,
+)
 
 # ASVS V14.4: security headers. CSP is API-appropriate (no inline content served).
 _SECURITY_HEADERS = {
@@ -35,20 +41,21 @@ _SECURITY_HEADERS = {
 
 
 def client_ip(request: Request) -> str:
-    """IP del cliente, sin dejar que el cliente la elija.
+    """Return the client IP set by the trusted Railway public edge.
 
-    ``X-Forwarded-For`` se lee **por la derecha**, saltando tantas
-    entradas como proxies de confianza haya. La usan el limitador y el
-    registro de administración (44.1).
+    Never parse ``X-Forwarded-For``: it can contain a caller-controlled
+    chain. Railway's public edge overwrites ``X-Real-IP``; malformed or
+    absent values fall back to the socket peer rather than trusting another
+    forwarding header.
     """
     if settings.TRUST_PROXY_HEADERS:
-        fwd = request.headers.get("x-forwarded-for")
-        if fwd:
-            partes = [p.strip() for p in fwd.split(",") if p.strip()]
-            saltos = max(1, settings.TRUSTED_PROXY_HOPS)
-            if len(partes) >= saltos:
-                return partes[-saltos]
-            return partes[0]
+        raw = request.headers.get("x-real-ip")
+        if raw:
+            try:
+                return str(ipaddress.ip_address(raw.strip()))
+            except ValueError:
+                # A malformed header is not a client identity.
+                pass
     return request.client.host if request.client else "unknown"
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -105,7 +112,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         )
 
     def _client_key(self, request: Request) -> str:
-        return client_ip(request)
+        return anonymize_client_ip(client_ip(request))
 
     async def dispatch(self, request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         path = request.url.path
@@ -119,7 +126,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         key = f"{self._client_key(request)}:{key_suffix}"
 
         if not await self._limiter.is_allowed(key, limit, self._window):
-            get_rate_limit_stats().record_hit(self._client_key(request), key_suffix)
+            get_rate_limit_stats().record_hit(client_ip(request), key_suffix)
             return JSONResponse(
                 status_code=429,
                 content={"detail": "Too many requests. Please slow down."},
