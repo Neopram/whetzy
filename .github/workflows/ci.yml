@@ -90,6 +90,9 @@ jobs:
       - name: Type check (mypy)
         run: mypy app --strict --ignore-missing-imports
 
+      - name: PostgreSQL instructor payout race regression (Pg-6)
+        run: python -m pytest -vv tests/unit/test_instructor_payout_race_pg.py
+
       - name: Tests
         run: |
           python -m pytest tests/ \

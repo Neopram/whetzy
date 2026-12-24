@@ -31,6 +31,9 @@ for (const width of [390, 1280]) {
     // propias de la pantalla siguen retenidas por slowApi. Así no se cuentan
     // como CLS los cambios de ruta/autenticación anteriores a la pantalla.
     await expect(page.getByTestId('home-screen')).toBeVisible({ timeout: 20_000 });
+    // Excluye la animación de entrada de la pantalla; la medición empieza
+    // con Home estable mientras las respuestas API siguen retenidas.
+    await waitForAnimations(page);
     await page.evaluate(() => {
           const w = window as unknown as { __cls: number; __clsSources: string[] };
           w.__cls = 0;

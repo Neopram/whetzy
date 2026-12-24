@@ -169,7 +169,7 @@ class TestCifras:
                          "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):
             assert esperado in cat, esperado
         assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
-        assert "**14,141 questions / 35 tracks /\n924 skills / 924 lessons / 1,347 glossary" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
+        assert "**14,141 questions / 35 tracks /\n924 skills / 924 lessons (924 lesson files; skill mapping pending) / 1,347 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
         assert "**14.141 preguntas** / 35 tracks / 924 skills / **924 lecciones (100 %)** / **1.347 términos" in led
         assert "`20261201_prueba` (78 migraciones)" in led

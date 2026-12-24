@@ -31,7 +31,7 @@ _ip = itertools.count(1)
 
 
 def _xff(ip: str | None = None) -> dict[str, str]:
-    return {"X-Real-IP": ip or f"198.51.100.{next(_ip) % 250 + 1}"}
+    return {"X-Forwarded-For": ip or f"198.51.100.{next(_ip) % 250 + 1}"}
 
 
 @pytest.fixture
@@ -183,7 +183,14 @@ async def test_promo_batch_is_logged_without_the_codes(client, db_session, owner
         select(AdminActionLog).where(AdminActionLog.action == "promo_batch")
     )).scalars().all()
     assert (row.actor_id, row.reason, row.data["count"]) == (owner2fa.id, "campaña otoño", 2)
-    assert set(row.data) == {"promo_code_ids", "count"}
+    assert row.data == {
+        "code_type": "campaign",
+        "credits": 50,
+        "count": 2,
+        "max_uses": 1,
+        "campaign_id": None,
+        "expires_days": None,
+    }
     assert not any(code in str(row.data) for code in r.json()["codes"])
     assert row.ip is not None
 
@@ -194,10 +201,7 @@ async def test_promo_batch_is_logged_without_the_codes(client, db_session, owner
     assert action_log.status_code == 200
     [public_row] = [item for item in action_log.json()["items"] if item["action"] == "promo_batch"]
     assert public_row["data"] == {"count": 2}
-    assert not any(
-        str(promo_id) in str(public_row["data"])
-        for promo_id in row.data["promo_code_ids"]
-    )
+    assert not any(code in str(public_row["data"]) for code in r.json()["codes"])
 
 
 @pytest.mark.asyncio
