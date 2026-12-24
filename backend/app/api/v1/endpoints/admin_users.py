@@ -331,7 +331,7 @@ async def action_log(
                 "created_at": row.created_at,
                 "action": row.action,
                 "reason": row.reason,
-                "data": row.data,
+                "data": ({"count": row.data.get("count")} if row.action == "promo_batch" and isinstance(row.data, dict) and type(row.data.get("count")) is int else row.data),
                 "actor_username": actor_name,
                 "target_user_id": str(row.target_user_id) if row.target_user_id else None,
                 "target_username": target_name,

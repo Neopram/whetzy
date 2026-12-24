@@ -171,7 +171,7 @@ class TestCifras:
         assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
         assert "**14,141 questions / 35 tracks /\n924 skills / 924 lessons (924 lesson files; skill mapping pending) / 1,347 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
-        assert "**14.141 preguntas** / 35 tracks / 924 skills / **924 lecciones (100 %)** / **1.347 términos" in led
+        assert "**14.141 preguntas** / 35 tracks / 924 skills / **924 lecciones** (924 archivos de lección; asociación por skill pendiente) / **1.347 términos glosario**" in led
         assert "`20261201_prueba` (78 migraciones)" in led
 
     def test_es_idempotente_y_check_no_escribe(self, arbol: Path):

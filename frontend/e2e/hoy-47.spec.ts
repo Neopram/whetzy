@@ -34,6 +34,9 @@ for (const width of [390, 1280]) {
     // Excluye la animación de entrada de la pantalla; la medición empieza
     // con Home estable mientras las respuestas API siguen retenidas.
     await waitForAnimations(page);
+    // Manrope/JetBrains Mono are self-hosted with font-display: swap. Establish
+    // final font metrics before measuring API-driven layout shifts.
+    await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => {
           const w = window as unknown as { __cls: number; __clsSources: string[] };
           w.__cls = 0;
