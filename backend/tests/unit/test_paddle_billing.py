@@ -252,6 +252,41 @@ async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_sess
 
 
 @pytest.mark.asyncio
+async def test_webhook_uses_known_subscription_when_custom_data_is_null(
+    client, db_session, user
+) -> None:
+    created = _event("subscription.created", _sub(user.id, sub_id="sub_known_without_custom_data"))
+    response = await client.post(WEBHOOK, content=created, headers={"Paddle-Signature": _sign(created)})
+    assert response.status_code == 200, response.text
+
+    # Paddle subscription webhooks contain a complete entity, but custom_data
+    # is nullable. Once the signed subscription ID is tied to this user, a
+    # later cancellation must still reach that same user.
+    canceled = _event(
+        "subscription.updated",
+        _sub(
+            user.id,
+            sub_id="sub_known_without_custom_data",
+            status="canceled",
+            custom_data=None,
+        ),
+    )
+    response = await client.post(WEBHOOK, content=canceled, headers={"Paddle-Signature": _sign(canceled)})
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_known_without_custom_data"
+    assert user.subscription_status == "canceled"
+    assert user.is_premium is False
+
+    row = await db_session.get(PaddleEvent, json.loads(canceled)["event_id"])
+    assert row is not None
+    assert row.user_id == user.id
+    assert row.processing_status == "processed"
+
+
+@pytest.mark.asyncio
 async def test_webhook_without_valid_recurring_expiry_is_recorded_for_manual_review(
     client, db_session, user
 ) -> None:
