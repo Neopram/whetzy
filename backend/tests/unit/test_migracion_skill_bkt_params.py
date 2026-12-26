@@ -19,7 +19,8 @@ from alembic.runtime.migration import MigrationContext
 
 from app.models.bkt import SkillBKTParams
 
-VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+VERSIONS = BACKEND_ROOT / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
 LATEST_HEAD = "20261224_provider_event_ledger"
@@ -56,8 +57,8 @@ def test_la_cadena_alembic_conserva_una_unica_cabeza_actual() -> None:
     from alembic.config import Config
     from alembic.script import ScriptDirectory
 
-    cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
-    cfg.set_main_option("script_location", str(Path(__file__).resolve().parents[1] / "alembic"))
+    cfg = Config(str(BACKEND_ROOT / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BACKEND_ROOT / "alembic"))
     script = ScriptDirectory.from_config(cfg)
     heads = script.get_heads()
     assert heads == [LATEST_HEAD], f"cabezas del grafo: {heads}"
