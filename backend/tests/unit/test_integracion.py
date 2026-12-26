@@ -180,14 +180,24 @@ class TestCifras:
         assert "**14,531 questions / 35 tracks /\n963 skills / 963 lessons (963 lesson files; skill mapping pending) / 1,405 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
         assert "**14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.405 términos glosario**" in led
-        assert "`20261116_skill_bkt_params` (79 migraciones)" in led
+        assert "`20261116_skill_bkt_params` (79 migraciones en esta rama;" in led
 
     def test_es_idempotente_y_check_no_escribe(self, arbol: Path):
-        assert figuras.aplicar(arbol, SNAP, escribir=False)  # desfasado
-        antes = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        figuras.aplicar(arbol, SNAP, escribir=False)
-        assert (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8") == antes  # --check no toca el disco
-        figuras.aplicar(arbol, SNAP, escribir=True)
+        # The fixture already reflects the live snapshot. Introduce one controlled
+        # stale value so --check has a deterministic change to report.
+        ruta = arbol / "frontend/src/lib/catalog.ts"
+        original = ruta.read_text(encoding="utf-8")
+        assert original.count("CATALOG_COURSES = 224;") == 1
+        ruta.write_text(
+            original.replace("CATALOG_COURSES = 224;", "CATALOG_COURSES = 223;"),
+            encoding="utf-8",
+        )
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        antes = ruta.read_text(encoding="utf-8")
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        assert ruta.read_text(encoding="utf-8") == antes  # --check never writes
+        assert figuras.aplicar(arbol, SNAP, escribir=True)
+        assert "CATALOG_COURSES = 224;" in ruta.read_text(encoding="utf-8")
         assert figuras.aplicar(arbol, SNAP, escribir=True) == {}
 
     def test_no_toca_numeros_ajenos_iguales_a_una_cifra(self, arbol: Path):
