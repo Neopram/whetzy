@@ -55,12 +55,12 @@ async function waitForInterruptSupport(page: import('@playwright/test').Page) {
       interruptError?: string | null;
     };
   } catch {
-    throw new Error(\`Pyodide worker failed before readiness: \${raw ?? '(empty status)'}\`);
+    throw new Error(`Pyodide worker failed before readiness: ${raw ?? '(empty status)'}`);
   }
-  expect(state.status, \`worker status: \${raw}\`).toBe('ready');
+  expect(state.status, `worker status: ${raw}`).toBe('ready');
   expect(
     state.interruptSupported,
-    \`Pyodide must confirm SharedArrayBuffer interruption support: \${state.interruptError ?? raw}\`,
+    `Pyodide must confirm SharedArrayBuffer interruption support: ${state.interruptError ?? raw}`,
   ).toBe(true);
 }
 
