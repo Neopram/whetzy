@@ -289,7 +289,11 @@ async def _apply_subscription(
     data: dict[str, Any],
     event_record: PaddleEvent,
 ) -> None:
-    user_id = paddle_billing.resolve_user_id(data)
+    # The receiver has already resolved and attached the account using
+    # custom_data.user_id, or the stored subscription_id when Paddle's
+    # documented nullable custom_data field is absent. Reuse that resolution;
+    # never grant to an account not linked to this signed subscription event.
+    user_id = paddle_billing.resolve_user_id(data) or event_record.user_id
     user = await db.get(User, user_id) if user_id else None
     if user is None:
         # The provider event is retained without raw identifiers; it cannot grant
