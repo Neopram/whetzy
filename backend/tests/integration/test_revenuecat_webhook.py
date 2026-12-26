@@ -23,6 +23,7 @@ import itertools
 import json
 import time
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import select
@@ -188,6 +189,99 @@ async def test_recurring_revenuecat_grant_without_future_expiry_goes_to_manual_r
         "missing_or_invalid_expiration",
         "non_future_or_invalid_expiration",
     }
+
+
+async def test_manual_review_revenuecat_event_does_not_block_older_valid_purchase(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"original-{user.id}"
+    now_ms = int(time.time() * 1000)
+    invalid = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=None,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+        event_timestamp_ms=now_ms + 60_000,
+    )
+    invalid_id = json.loads(invalid)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=invalid, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+    invalid_row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == invalid_id,
+        )
+    )
+    assert invalid_row is not None and invalid_row.status == "manual_review"
+
+    valid = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=now_ms + 30 * 86_400_000,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+        event_timestamp_ms=now_ms,
+    )
+    valid_id = json.loads(valid)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=valid, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    valid_row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == valid_id,
+        )
+    )
+    assert valid_row is not None and valid_row.status == "processed"
+
+
+async def test_revenuecat_refund_is_manual_review_until_owner_policy_exists(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    user.subscription_provider = "revenuecat"
+    user.subscription_status = "active"
+    user.subscription_tier = "plus"
+    user.subscription_expires_at = datetime.fromtimestamp(
+        int(time.time()) + 3600, tz=UTC
+    )
+    user.is_premium = True
+    await db_session.commit()
+
+    payload = _event(
+        "REFUND",
+        str(user.id),
+        original_transaction_id=f"original-{user.id}",
+        transaction_id=f"txn-{user.id}",
+    )
+    event_id = json.loads(payload)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers()
+    )
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_provider == "revenuecat"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "refund_owner_decision_required"
 
 
 async def test_revenuecat_transfer_is_recorded_for_review_without_changing_access(

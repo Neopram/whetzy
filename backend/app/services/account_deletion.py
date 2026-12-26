@@ -76,7 +76,13 @@ _OWNED_TABLES: tuple[str, ...] = (
 )
 
 # Trazas que se conservan pero dejan de apuntar a la persona.
-_DETACHED_TABLES: tuple[str, ...] = ("analytics_events", "audit_log", "campaign_clicks")
+_DETACHED_TABLES: tuple[str, ...] = (
+    "analytics_events",
+    "audit_log",
+    "billing_provider_events",
+    "campaign_clicks",
+    "paddle_events",
+)
 
 # Se conservan a propósito: con la fila de `users` anonimizada ya no señalan a
 # nadie, y su existencia es obligación contable o es también de otra persona.

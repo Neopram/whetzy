@@ -147,3 +147,37 @@ async def test_in_memory_rate_limiter_bounds_key_cardinality() -> None:
     for index in range(10):
         await limiter.is_allowed(f"client:{index}", 1, 60)
     assert len(limiter._hits) == 3
+
+
+
+@pytest.mark.asyncio
+async def test_in_memory_limiter_overflow_does_not_evict_active_clients() -> None:
+    limiter = InMemoryRateLimiter(max_keys=3)
+    assert await limiter.is_allowed("active-a", 1, 60) is True
+    assert await limiter.is_allowed("active-b", 1, 60) is True
+
+    # Every unknown key shares the reserved overflow bucket once regular
+    # capacity is full; churn cannot create a fresh allowance for active-a.
+    assert await limiter.is_allowed("new-client-1", 1, 60) is True
+    assert await limiter.is_allowed("new-client-2", 1, 60) is False
+    assert await limiter.is_allowed("new-client-3", 1, 60) is False
+    assert await limiter.is_allowed("active-a", 1, 60) is False
+    assert len(limiter._hits) <= 3
+    assert "active-a" in limiter._hits
+    assert "active-b" in limiter._hits
+
+
+@pytest.mark.asyncio
+async def test_in_memory_limiter_reclaims_only_expired_client_buckets(monkeypatch) -> None:
+    from app.core import rate_limiter
+
+    now = 100.0
+    monkeypatch.setattr(rate_limiter.time, "monotonic", lambda: now)
+    limiter = InMemoryRateLimiter(max_keys=2)
+    assert await limiter.is_allowed("old-client", 1, 10) is True
+
+    now = 111.0
+    assert await limiter.is_allowed("new-client", 1, 10) is True
+    assert "old-client" not in limiter._hits
+    assert "new-client" in limiter._hits
+    assert len(limiter._hits) <= 2

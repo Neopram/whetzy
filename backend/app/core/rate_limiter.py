@@ -20,6 +20,7 @@ from app.core.config import settings
 logger = logging.getLogger("whetzy")
 
 MAX_RATE_LIMIT_KEYS = 10_000
+_OVERFLOW_KEY = "__whetzy_rate_limit_overflow__"
 
 
 def anonymize_client_ip(client_ip: str) -> str:
@@ -84,25 +85,48 @@ class InMemoryRateLimiter(RateLimiter):
 
     def __init__(self, max_keys: int = MAX_RATE_LIMIT_KEYS) -> None:
         self._hits: OrderedDict[str, list[float]] = OrderedDict()
-        self._max_keys = max(1, max_keys)
+        # Reserve one slot for a shared overflow bucket. Active client buckets
+        # are never evicted: doing so would reset a victim's limit under key churn.
+        self._max_keys = max(2, max_keys)
+        self._client_capacity = self._max_keys - 1
+
+    def _drop_expired(self, window_start: float) -> None:
+        """Free only expired LRU buckets; never reset an active client's window."""
+        # OrderedDict is ordered by most-recent request. Since monotonic time
+        # only advances, once the oldest bucket is still live, every later
+        # bucket is live too; reclaiming from the front is both safe and cheap.
+        while self._hits:
+            oldest_key = next(iter(self._hits))
+            timestamps = self._hits[oldest_key]
+            if timestamps and timestamps[-1] >= window_start:
+                break
+            self._hits.popitem(last=False)
 
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
-        """Check if request is within rate limit."""
+        """Check the client bucket, failing closed when cardinality is exhausted."""
         now = time.monotonic()
         window_start = now - window_seconds
         bucket = self._hits.get(key)
         if bucket is None:
-            # Bound memory under high-cardinality source-key churn.
-            if len(self._hits) >= self._max_keys:
-                self._hits.popitem(last=False)
-            bucket = []
-            self._hits[key] = bucket
+            self._drop_expired(window_start)
+            client_keys = len(self._hits) - int(_OVERFLOW_KEY in self._hits)
+            if client_keys < self._client_capacity and key != _OVERFLOW_KEY:
+                bucket = []
+                self._hits[key] = bucket
+            else:
+                # Unknown identities share one conservative budget until an
+                # expired client slot becomes available. This keeps memory
+                # bounded without evicting an active key and reopening its limit.
+                bucket = self._hits.get(_OVERFLOW_KEY)
+                if bucket is None:
+                    bucket = []
+                    self._hits[_OVERFLOW_KEY] = bucket
+                else:
+                    self._hits.move_to_end(_OVERFLOW_KEY)
         else:
             self._hits.move_to_end(key)
 
-        # Drop timestamps outside the window
-        bucket[:] = [t for t in bucket if t >= window_start]
-
+        bucket[:] = [timestamp for timestamp in bucket if timestamp >= window_start]
         if len(bucket) >= limit:
             return False
 

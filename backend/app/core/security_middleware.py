@@ -126,7 +126,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         key = f"{self._client_key(request)}:{key_suffix}"
 
         if not await self._limiter.is_allowed(key, limit, self._window):
-            get_rate_limit_stats().record_hit(client_ip(request), key_suffix)
+            get_rate_limit_stats().record_hit(self._client_key(request), key_suffix)
             return JSONResponse(
                 status_code=429,
                 content={"detail": "Too many requests. Please slow down."},

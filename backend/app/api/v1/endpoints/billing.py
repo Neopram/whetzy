@@ -98,15 +98,10 @@ async def stripe_webhook(
     db: AsyncSession = Depends(get_db),
     stripe_signature: str | None = Header(None, alias="stripe-signature"),
 ) -> dict[str, Any]:
-    """Receive and process Stripe webhook events.
-
-    Stripe calls this endpoint directly; authentication is by signature
-    verification (STRIPE_WEBHOOK_SECRET), not by JWT.
-    """
+    """Process signed Stripe subscription events with deduplication and ordering."""
     payload = await request.body()
     if not stripe_signature:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing Stripe-Signature header")
-
     try:
         event = stripe_service.verify_webhook(payload, stripe_signature)
     except RuntimeError as exc:
@@ -115,39 +110,155 @@ async def stripe_webhook(
         logger.warning("Stripe webhook signature invalid: %s", exc)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid signature") from exc
 
-    event_type: str = event["type"]
-    logger.info("Stripe webhook received: %s", event_type)
+    event_type = event.get("type")
+    raw_event_id = event.get("id")
+    raw_created = event.get("created")
+    data = event.get("data")
+    data_obj = data.get("object") if isinstance(data, dict) else None
+    if (
+        not isinstance(event_type, str)
+        or not event_type.strip()
+        or not isinstance(raw_event_id, str)
+        or not raw_event_id.strip()
+        or len(raw_event_id) > 100
+        or isinstance(raw_created, bool)
+        or not isinstance(raw_created, int)
+        or raw_created <= 0
+        or not isinstance(data_obj, dict)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Stripe subscription event envelope",
+        )
 
-    if event_type in (
+    if event_type not in {
         "checkout.session.completed",
         "customer.subscription.created",
         "customer.subscription.updated",
         "customer.subscription.deleted",
+    }:
+        # Stripe may send other enabled account events. A valid signed event
+        # outside this billing contract must be acknowledged, not retried.
+        return {"received": True}
+
+    event_type = event_type.strip()
+    event_id = raw_event_id.strip()
+    occurred_at = datetime.fromtimestamp(raw_created, tz=UTC)
+    raw_customer_id = data_obj.get("customer")
+    customer_id = raw_customer_id.strip() if isinstance(raw_customer_id, str) else None
+    raw_subscription_id = (
+        data_obj.get("subscription")
+        if event_type == "checkout.session.completed"
+        else data_obj.get("id")
+    )
+    entity_ref = None
+    if (
+        isinstance(raw_subscription_id, str)
+        and raw_subscription_id.strip()
+        and len(raw_subscription_id) <= 512
     ):
-        data_obj = event["data"]["object"]
-        customer_id: str | None = data_obj.get("customer")
-        if not customer_id:
-            return {"received": True}
+        entity_ref = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            raw_subscription_id.strip().encode("utf-8", errors="replace"),
+            hashlib.sha256,
+        ).hexdigest()[:32]
 
-        result = await db.execute(
-            select(User).where(User.stripe_customer_id == customer_id)
+    user = None
+    if customer_id:
+        user = await db.scalar(
+            select(User)
+            .where(User.stripe_customer_id == customer_id)
+            .with_for_update()
         )
-        user = result.scalars().first()
-        if not user:
-            logger.warning("Stripe webhook: no user found for customer %s", customer_id)
-            return {"received": True}
 
-        # 37.20 (ADR-53 §8): conversion-to-paid rate needs the moment a user
-        # first becomes premium, and current state alone can't reconstruct
-        # that (a later churn erases it). Comparing before/after here, not
-        # inside apply_subscription_event, catches only the real transition —
-        # a renewal or tier change while already premium must not re-fire it.
+    duplicate = await db.scalar(
+        select(BillingProviderEvent.id).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    if duplicate is not None:
+        return {"received": True}
+
+    final_status = "received"
+    review_reason: str | None = None
+    subscription: dict[str, Any] | None = None
+    should_apply = False
+
+    if user is None:
+        final_status = "ignored_unresolved"
+        review_reason = "user_not_resolved"
+    elif entity_ref is None:
+        final_status = "manual_review"
+        review_reason = "subscription_identity_missing"
+    else:
+        latest = await db.scalar(
+            select(func.max(BillingProviderEvent.occurred_at)).where(
+                BillingProviderEvent.provider == "stripe",
+                BillingProviderEvent.user_id == user.id,
+                BillingProviderEvent.entity_id == entity_ref,
+                BillingProviderEvent.status == "processed",
+            )
+        )
+        if latest is not None:
+            if latest.tzinfo is None:
+                latest = latest.replace(tzinfo=UTC)
+            if occurred_at < latest:
+                final_status = "ignored_stale"
+                review_reason = "older_event_timestamp"
+
+        if final_status == "received":
+            try:
+                subscription = stripe_service.subscription_payload(event)
+            except Exception:
+                # Do not persist a dedupe row when Stripe's subscription API
+                # is unavailable; returning 5xx lets Stripe retry delivery.
+                await db.rollback()
+                logger.exception("Could not resolve Stripe subscription for event %s", event_id)
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Stripe subscription could not be resolved",
+                )
+
+            review_reason = stripe_service.subscription_event_review_reason(
+                user, event_type, subscription
+            )
+            if review_reason:
+                final_status = "manual_review"
+            else:
+                should_apply = True
+
+    row = BillingProviderEvent(
+        provider="stripe",
+        event_id=event_id,
+        event_type=event_type,
+        user_id=user.id if user is not None else None,
+        entity_id=entity_ref,
+        occurred_at=occurred_at,
+        status=final_status,
+        review_reason=review_reason,
+    )
+    db.add(row)
+    try:
+        await db.flush()
+    except IntegrityError:
+        # A concurrent delivery with the same provider event id won the race.
+        await db.rollback()
+        return {"received": True}
+
+    if should_apply and user is not None and subscription is not None:
         was_premium = user.is_premium
-        stripe_service.apply_subscription_event(user, event)
-        if user.is_premium and not was_premium:
-            await analytics.track(db, "subscription_started", user_id=user.id)
-        await db.commit()
+        applied = stripe_service.apply_subscription_event(user, event, subscription)
+        if applied:
+            row.status = "processed"
+            row.review_reason = None
+            if user.is_premium and not was_premium:
+                await analytics.track(db, "subscription_started", user_id=user.id)
+        else:
+            row.status = "ignored_policy"
+            row.review_reason = "event_not_applicable"
 
+    await db.commit()
     return {"received": True}
 
 
@@ -231,6 +342,11 @@ async def revenuecat_webhook(
         # Neither source nor destination aliases are persisted or inferred here.
         final_status = "manual_review"
         review_reason = "transfer_owner_decision_required"
+    elif event_type == "REFUND":
+        # Refund ownership and paid-through access policy are still an Owner
+        # decision; retain evidence without silently granting or revoking.
+        final_status = "manual_review"
+        review_reason = "refund_owner_decision_required"
     elif user is None:
         final_status = "ignored_unresolved"
         review_reason = "user_not_resolved"
@@ -242,6 +358,7 @@ async def revenuecat_webhook(
                     BillingProviderEvent.provider == "revenuecat",
                     BillingProviderEvent.user_id == user.id,
                     BillingProviderEvent.entity_id == entity_ref,
+                    BillingProviderEvent.status == "processed",
                 )
             )
         if latest is not None:

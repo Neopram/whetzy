@@ -1,23 +1,19 @@
-"""Eventos de Paddle ya procesados (D-10, dueño, 2026-10-12).
+"""Privacy-minimal Paddle webhook receipt, deduplication and ordering ledger.
 
-Paddle entrega los webhooks *al menos una vez* y sin orden garantizado. Esta
-tabla da las dos garantías que faltaban:
-
-- **Deduplicación**: `event_id` es la clave primaria; un evento que ya está
-  aquí no se vuelve a aplicar.
-- **Orden**: `entity_id` (`sub_…`, `txn_…`, `adj_…`) y `occurred_at` permiten
-  descartar un `subscription.*` más viejo que el último aplicado a esa misma
-  suscripción, que si no devolvía el plan a quien ya lo había cancelado.
-
-La fila se escribe en la misma transacción que el efecto del evento: si
-aplicarlo falla, no queda fila y el reintento de Paddle lo vuelve a intentar.
+Raw subscription identifiers are stored as HMAC references in new rows.
+`event_id` remains as the provider's idempotency key. A nullable internal
+`user_id` is used for safe ordering and Owner review; account deletion sets
+it to NULL while retaining the provider event id to prevent replay.
+Only `processed` events advance ordering. Manual-review/ignored events remain
+visible to the Owner without changing subscription access.
 """
 
 from __future__ import annotations
 
+import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, String, func
+from sqlalchemy import DateTime, ForeignKey, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -29,6 +25,12 @@ class PaddleEvent(Base):
     event_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)
     entity_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     occurred_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     processing_status: Mapped[str] = mapped_column(
         String(24), nullable=False, default="processed", server_default="processed"

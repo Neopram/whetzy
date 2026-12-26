@@ -220,7 +220,12 @@ def subscription_event_review_reason(
             current_live
             and user.subscription_provider == "paddle"
             and user.paddle_subscription_id not in (None, incoming_id)
+            and event_type != "subscription.created"
         ):
+            # A signed creation event may represent a new purchase replacing an
+            # older Paddle subscription. The webhook receiver serializes by user
+            # and checks the account-wide processed-event watermark before
+            # allowing this takeover; updates for a different id remain review-only.
             return "different_paddle_subscription_active"
     elif status == "past_due":
         current_expiry = user.subscription_expires_at
