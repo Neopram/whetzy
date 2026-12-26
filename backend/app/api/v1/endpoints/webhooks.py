@@ -122,7 +122,7 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         logger.error("Paddle webhook recibido sin PADDLE_WEBHOOK_SECRET configurado")
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except ValueError as exc:
-        logger.warning("Paddle webhook rechazado: %s", exc)
+        logger.warning("Paddle webhook rejected: invalid signature")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid signature") from exc
 
     event_type = event.get("event_type")
@@ -158,10 +158,10 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Subscription event is missing its id or occurred_at",
         )
-    logger.info("Paddle webhook: type=%s id=%s", event_type, event_id)
+    logger.info("Paddle webhook received: type=%s", event_type)
 
     if await db.get(PaddleEvent, event_id) is not None:
-        logger.info("Paddle webhook %s already recorded: duplicate ignored", event_id)
+        logger.info("Paddle webhook duplicate ignored")
         return {"received": True}
     subscription_owner_mismatch = False
     if event_type.startswith("subscription."):
@@ -191,7 +191,7 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     except IntegrityError:
         # Another delivery of the same event won the race.
         await db.rollback()
-        logger.info("Paddle webhook %s inserted concurrently: duplicate", event_id)
+        logger.info("Paddle webhook duplicate inserted concurrently")
         return {"received": True}
     if subscription_owner_mismatch:
         event_record.processing_status = "manual_review"
@@ -201,8 +201,8 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     if stale:
         event_record.processing_status = "ignored_stale"
         logger.info(
-            "Paddle %s %s older than the last event for %s: ignored",
-            event_type, event_id, entity_id,
+            "Paddle %s event older than the last processed event: ignored",
+            event_type,
         )
         await db.commit()
         return {"received": True}
@@ -217,7 +217,11 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         elif event_type == "payout.completed":
             await handle_payout_completed(data, db)
     except Exception as exc:
-        logger.exception("Error procesando el webhook de Paddle %s", event_id)
+        logger.error(
+            "Paddle webhook processing failed: type=%s error_type=%s",
+            event_type,
+            type(exc).__name__,
+        )
         await db.rollback()
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="processing error") from exc
     # Los manejadores hacen commit cuando cambian algo; si no cambiaron nada,
@@ -328,7 +332,7 @@ async def _apply_subscription(
         # a plan to an unresolved Whetzy account.
         event_record.processing_status = "ignored_unresolved"
         event_record.review_reason = "user_not_resolved"
-        logger.warning("Paddle %s without a resolvable user (sub=%s)", event_type, data.get("id"))
+        logger.warning("Paddle %s without a resolvable Whetzy user", event_type)
         return
 
     review_reason = paddle_billing.subscription_event_review_reason(
@@ -338,9 +342,7 @@ async def _apply_subscription(
         event_record.processing_status = "manual_review"
         event_record.review_reason = review_reason
         logger.error(
-            "Paddle subscription event requires manual review: user=%s event=%s reason=%s",
-            user.id,
-            event_record.event_id,
+            "Paddle subscription event requires manual review: reason=%s",
             review_reason,
         )
         return
@@ -367,7 +369,7 @@ async def _apply_transaction(db: AsyncSession, data: dict[str, Any]) -> None:
     user_id, track_id, txn_id = purchase
     user = await db.get(User, user_id)
     if user is None:
-        logger.warning("Paddle certificación de usuario inexistente %s (txn=%s)", user_id, txn_id)
+        logger.warning("Paddle certification event references no resolvable Whetzy user")
         return
     await certification_service.grant_paddle(db, user_id, track_id, txn_id)
     paddle_billing.record_withdrawal_waiver(user, data)
@@ -418,9 +420,9 @@ async def _apply_refund(
     if revoked or plan_revoked:
         await db.commit()
     if revoked:
-        logger.info("Certificación revocada por reembolso Paddle txn=%s", txn_id)
+        logger.info("Paddle certification purchase revoked after refund")
     if plan_revoked:
-        logger.info("Plan retirado por reembolso Paddle sub=%s txn=%s", subscription_id, txn_id)
+        logger.info("Paddle subscription entitlement revoked after full refund")
         # P0-D (2026-11-01): retirar el plan aquí no paraba la suscripción en
         # Paddle: en la renovación volvía a cobrar y su `subscription.updated`
         # devolvía el plan. Se cancela en el acto, después del commit (el plan
@@ -432,21 +434,16 @@ async def _apply_refund(
             cancel_ok = await paddle_billing.cancel_subscription(
                 str(subscription_id), immediately=True
             )
-        except Exception:
-            # Local entitlement has already been revoked and committed. Do not
-            # let a provider timeout turn the event into a permanent duplicate
-            # with no operator-visible follow-up.
-            logger.exception(
-                "paddle_cancel_after_refund_exception sub=%s txn=%s",
-                subscription_id,
-                txn_id,
+        except Exception as exc:
+            # Do not log provider identifiers or response payloads.
+            logger.error(
+                "Paddle cancellation after refund failed: error_type=%s",
+                type(exc).__name__,
             )
         if not cancel_ok:
             event_record.processing_status = "manual_review"
             event_record.review_reason = "provider_cancel_after_refund_failed"
             await db.commit()
             logger.error(
-                "paddle_cancel_after_refund_failed sub=%s txn=%s: cancélala a mano en Paddle",
-                subscription_id,
-                txn_id,
+                "Paddle cancellation after refund failed; owner action required",
             )
