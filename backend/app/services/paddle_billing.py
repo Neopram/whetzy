@@ -260,12 +260,9 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
             or user.paddle_subscription_id != subscription_id
         ):
             logger.info(
-                "paddle_%s ignored: sub=%s is not current (current=%s, provider=%s, user=%s)",
+                "paddle_%s ignored: subscription is not current (provider=%s)",
                 event_type or status,
-                subscription_id,
-                user.paddle_subscription_id,
                 user.subscription_provider,
-                user.id,
             )
             return False
         if event_type == "subscription.canceled" or status == "canceled":
@@ -287,9 +284,7 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
     review_reason = subscription_event_review_reason(user, event_type, data, now=now)
     if review_reason is not None:
         logger.warning(
-            "paddle_subscription_event_requires_review user=%s sub=%s reason=%s",
-            user.id,
-            subscription_id,
+            "paddle_subscription_event_requires_review reason=%s",
             review_reason,
         )
         return False
@@ -315,9 +310,7 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         return False
     if subscription_expiry_review_reason(data, now=now) is not None:
         logger.error(
-            "paddle_subscription_missing_valid_period_end user=%s sub=%s",
-            user.id,
-            subscription_id,
+            "paddle_subscription_missing_valid_period_end",
         )
         return False
 
@@ -374,7 +367,7 @@ async def cancel_subscription(subscription_id: str, *, immediately: bool = False
     no puede fallar porque el raíl de pago no esté dado de alta.
     """
     if not settings.PADDLE_API_KEY:
-        logger.warning("paddle_cancel_skipped no PADDLE_API_KEY sub=%s", subscription_id)
+        logger.warning("paddle_cancel_skipped: no PADDLE_API_KEY configured")
         return False
     effective = "immediately" if immediately else "next_billing_period"
     try:
@@ -384,13 +377,13 @@ async def cancel_subscription(subscription_id: str, *, immediately: bool = False
                 headers={"Authorization": f"Bearer {settings.PADDLE_API_KEY}"},
                 json={"effective_from": effective},
             )
-    except httpx.HTTPError:
-        logger.exception("paddle_cancel_failed sub=%s", subscription_id)
+    except httpx.HTTPError as exc:
+        logger.error("paddle_cancel_failed: error_type=%s", type(exc).__name__)
         return False
     if resp.status_code >= 400:
         logger.error(
-            "paddle_cancel_rejected sub=%s status=%s body=%s",
-            subscription_id, resp.status_code, resp.text[:300],
+            "paddle_cancel_rejected status=%s",
+            resp.status_code,
         )
         return False
     return True
