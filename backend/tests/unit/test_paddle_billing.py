@@ -251,9 +251,14 @@ async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_sess
     assert started.scalar_one() == 1
 
 
+@pytest.mark.parametrize(
+    "custom_data",
+    [None, {"user_id": "00000000-0000-0000-0000-000000000001"}],
+    ids=["null-custom-data", "unresolved-custom-user"],
+)
 @pytest.mark.asyncio
-async def test_webhook_uses_known_subscription_when_custom_data_is_null(
-    client, db_session, user
+async def test_webhook_uses_known_subscription_when_custom_data_is_unusable(
+    client, db_session, user, custom_data
 ) -> None:
     created = _event("subscription.created", _sub(user.id, sub_id="sub_known_without_custom_data"))
     response = await client.post(WEBHOOK, content=created, headers={"Paddle-Signature": _sign(created)})
@@ -268,7 +273,7 @@ async def test_webhook_uses_known_subscription_when_custom_data_is_null(
             user.id,
             sub_id="sub_known_without_custom_data",
             status="canceled",
-            custom_data=None,
+            custom_data=custom_data,
         ),
     )
     response = await client.post(WEBHOOK, content=canceled, headers={"Paddle-Signature": _sign(canceled)})
