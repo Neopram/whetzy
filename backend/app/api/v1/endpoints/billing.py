@@ -84,7 +84,7 @@ async def create_checkout(
     except RuntimeError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except Exception as exc:  # stripe.error.*
-        logger.exception("Stripe checkout error")
+        logger.error("Stripe checkout failed: error_type=%s", type(exc).__name__)
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Stripe error") from exc
 
     await db.commit()
@@ -107,7 +107,7 @@ async def stripe_webhook(
     except RuntimeError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except Exception as exc:
-        logger.warning("Stripe webhook signature invalid: %s", exc)
+        logger.warning("Stripe webhook signature invalid")
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid signature") from exc
 
     event_type = event.get("type")
@@ -210,11 +210,14 @@ async def stripe_webhook(
         if final_status == "received":
             try:
                 subscription = stripe_service.subscription_payload(event)
-            except Exception:
+            except Exception as exc:
                 # Do not persist a dedupe row when Stripe's subscription API
                 # is unavailable; returning 5xx lets Stripe retry delivery.
                 await db.rollback()
-                logger.exception("Could not resolve Stripe subscription for event %s", event_id)
+                logger.error(
+                    "Could not resolve Stripe subscription: error_type=%s",
+                    type(exc).__name__,
+                )
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail="Stripe subscription could not be resolved",
