@@ -635,7 +635,7 @@ async def list_provider_event_reviews(
             .limit(limit)
         )
     ).scalars().all()
-    paddle_rows = (
+    paddle_review_rows = (
         await db.execute(
             select(PaddleEvent)
             .where(PaddleEvent.processing_status.in_(("manual_review", "ignored_unresolved")))
@@ -658,22 +658,22 @@ async def list_provider_event_reviews(
                 "recorded_at": row.processed_at,
             }
         )
-    for row in paddle_rows:
+    for paddle_row in paddle_review_rows:
         reference = hmac.new(
             settings.SECRET_KEY.encode("utf-8"),
-            f"paddle:{row.event_id}".encode("utf-8", errors="replace"),
+            f"paddle:{paddle_row.event_id}".encode("utf-8", errors="replace"),
             hashlib.sha256,
         ).hexdigest()[:32]
         items.append(
             {
                 "provider": "paddle",
                 "record_ref": reference,
-                "event_type": row.event_type,
-                "user_id": str(row.user_id) if row.user_id else None,
-                "status": row.processing_status,
-                "review_reason": row.review_reason,
-                "occurred_at": row.occurred_at,
-                "recorded_at": row.processed_at,
+                "event_type": paddle_row.event_type,
+                "user_id": str(paddle_row.user_id) if paddle_row.user_id else None,
+                "status": paddle_row.processing_status,
+                "review_reason": paddle_row.review_reason,
+                "occurred_at": paddle_row.occurred_at,
+                "recorded_at": paddle_row.processed_at,
             }
         )
     items.sort(key=lambda item: item["recorded_at"], reverse=True)
