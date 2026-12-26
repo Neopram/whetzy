@@ -146,8 +146,16 @@ class TestDeduplicarFilas:
 
 
 # ------------------------------------------------------------------------------------ cifras
-SNAP = {"questions": 14141, "skills": 924, "lessons": 924, "glossary_terms": 1347, "courses": 214,
-        "tracks": 35, "migrations": 78, "alembic_head": "20261201_prueba"}
+SNAP = {
+    "questions": 14531,
+    "skills": 963,
+    "lessons": 963,
+    "glossary_terms": 1405,
+    "courses": 224,
+    "tracks": 35,
+    "migrations": 79,
+    "alembic_head": "20261116_skill_bkt_params",
+}
 
 
 @pytest.fixture()
@@ -163,23 +171,33 @@ class TestCifras:
     def test_pone_todas_las_cifras(self, arbol: Path):
         figuras.aplicar(arbol, SNAP, escribir=True)
         cat = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** (",
-                         "| Lecciones | **924 archivos JSON**", "existen 924 archivos JSON de lección",
+        for esperado in ("| Skills | **963** |", "| Preguntas | **14.531** |", "| Glosario | **1.405** (",
+                         "| Lecciones | **963 archivos JSON**", "existen 963 archivos JSON de lección",
                          "14.141 Q (snapshot de #476; recuento local pendiente)",
-                         "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):
+                         "963 skills · 14.141 preguntas", "| Glosario | 1.405 términos |"):
             assert esperado in cat, esperado
-        assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
-        assert "**14,141 questions / 35 tracks /\n924 skills / 924 lessons (924 lesson files; skill mapping pending) / 1,347 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
+        assert "CATALOG_COURSES = 224;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
+        assert "**14,531 questions / 35 tracks /\n963 skills / 963 lessons (963 lesson files; skill mapping pending) / 1,405 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
-        assert "**14.141 preguntas** / 35 tracks / 924 skills / **924 lecciones** (924 archivos de lección; asociación por skill pendiente) / **1.347 términos glosario**" in led
-        assert "`20261201_prueba` (78 migraciones)" in led
+        assert "**14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.405 términos glosario**" in led
+        assert "`20261116_skill_bkt_params` (79 migraciones en esta rama;" in led
 
     def test_es_idempotente_y_check_no_escribe(self, arbol: Path):
-        assert figuras.aplicar(arbol, SNAP, escribir=False)  # desfasado
-        antes = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        figuras.aplicar(arbol, SNAP, escribir=False)
-        assert (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8") == antes  # --check no toca el disco
-        figuras.aplicar(arbol, SNAP, escribir=True)
+        # The fixture already reflects the live snapshot. Introduce one controlled
+        # stale value so --check has a deterministic change to report.
+        ruta = arbol / "frontend/src/lib/catalog.ts"
+        original = ruta.read_text(encoding="utf-8")
+        assert original.count("CATALOG_COURSES = 224;") == 1
+        ruta.write_text(
+            original.replace("CATALOG_COURSES = 224;", "CATALOG_COURSES = 223;"),
+            encoding="utf-8",
+        )
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        antes = ruta.read_text(encoding="utf-8")
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        assert ruta.read_text(encoding="utf-8") == antes  # --check never writes
+        assert figuras.aplicar(arbol, SNAP, escribir=True)
+        assert "CATALOG_COURSES = 224;" in ruta.read_text(encoding="utf-8")
         assert figuras.aplicar(arbol, SNAP, escribir=True) == {}
 
     def test_no_toca_numeros_ajenos_iguales_a_una_cifra(self, arbol: Path):
@@ -205,7 +223,7 @@ class TestCifras:
 
         updated = ruta.read_text(encoding="utf-8")
         fila_actualizada = next(line for line in updated.splitlines() if line.startswith("| **Whetzy** |"))
-        assert "924 skills · 14.141 preguntas (snapshot de #476)" in fila_actualizada
+        assert "963 skills · 14.141 preguntas (snapshot de #476)" in fila_actualizada
         assert fila_actualizada.replace("`", "").endswith("| skill | catalog_coverage.py |")
         assert "(snapshot de #476)" in updated
 

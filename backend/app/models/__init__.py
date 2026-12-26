@@ -47,7 +47,6 @@ from app.models.moderation import UserBlock, UserReport
 from app.models.newsletter import NewsletterSubscriber
 from app.models.oauth import OAuthAccount, OAuthState
 from app.models.paddle_event import PaddleEvent
-from app.models.payment_provider_event import BillingProviderEvent
 from app.models.password_reset import PasswordResetToken
 from app.models.payment import (
     InstructorPayoutMethod,
@@ -56,6 +55,7 @@ from app.models.payment import (
     PaymentWebhook,
     StripeCustomer,
 )
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.project import Project, ProjectStep, ProjectSubmission
 from app.models.push_subscription import PushSubscription
 from app.models.question_report import QuestionReport
@@ -68,8 +68,8 @@ __all__ = [
     "AnalyticsEvent",
     "AuditLog",
     "Badge",
-    "BillingProviderEvent",
     "Base",
+    "BillingProviderEvent",
     "Bootcamp",
     "BootcampEnrollment",
     "BootcampWeek",

@@ -306,3 +306,12 @@ No ejecuté ningún test. Solo comprobé que existen.
 ## 4. Lo que **no** se revisó en esta auditoría
 
 - Contenido de los tests de seguridad (solo sus rutas); `pip-audit`/`npm audit` no se ejecutaron; secretos de Railway/Cloudflare no se leyeron; no hubo pruebas dinámicas (DAST), ni revisión de XSS en el frontend, ni de cabeceras reales en producción (salvo `/metrics`). La ausencia de un hallazgo en este documento **no** prueba su ausencia en el sistema.
+
+
+### Confianza de proxy y métricas de IP (2026-12-24)
+
+El backend acepta exclusivamente un `X-Real-IP` con formato IPv4/IPv6, esperado como sobrescrito por el edge público de Railway. Ignora `X-Forwarded-For` por completo. Si la cabecera falta o no es válida, recurre al peer TCP; no se interpreta ninguna IP elegida por el cliente.
+
+Rate limiting y antifraude de referidos usan el mismo `client_ip()`. Las claves y estadísticas se pseudonimizan con HMAC-SHA256 usando `SECRET_KEY`. Los mapas en memoria están acotados (10.000 claves del limiter, 4.096 clientes de estadísticas).
+
+Railway production fue inventariado: solo aparecen servicios de aplicación `api` y base de datos `Postgres`, en la misma región; el API tiene dominios públicos y no TCP proxy. No aparecen otros servicios de aplicación en ese entorno. La confianza de `X-Real-IP` aún depende de verificar que no hay clientes externos ni otros entornos/proyectos que alcancen el origin por una ruta privada. Véase #498. TTL/retención y acceso a estadísticas siguen pendientes de decisión del Owner (#499).
