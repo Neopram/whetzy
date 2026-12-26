@@ -24,12 +24,11 @@
   const TIMEOUT_MS = 5000;
   const HARD_LIMIT_MS = 20000;
 
-  const SLOT_SIGNAL = 0;
-  const SLOT_DEADLINE = 1;
   const SIGINT = 2;
 
   let worker = null;
-  let interruptBuffer = null;
+  let interruptSignal = null;
+  let deadlineBuffer = null;
   let deadlineTimer = null;
   let hardTimer = null;
 
@@ -46,20 +45,23 @@
     });
     try {
       if (typeof SharedArrayBuffer !== 'undefined') {
-        interruptBuffer = new Int32Array(new SharedArrayBuffer(8));
-        w.postMessage({ type: 'init', interruptBuffer });
+        interruptSignal = new Uint8Array(new SharedArrayBuffer(1));
+        deadlineBuffer = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
       }
     } catch {
-      interruptBuffer = null;
+      interruptSignal = null;
+      deadlineBuffer = null;
     }
+    // Always initialize so lack of isolation/interrupt support is explicit.
+    w.postMessage({ type: 'init', interruptSignal, deadlineBuffer });
     return w;
   }
 
   function armDeadline() {
     deadlineTimer = setTimeout(() => {
-      if (!interruptBuffer) return; // no SAB: nothing can be interrupted here
-      Atomics.store(interruptBuffer, SLOT_DEADLINE, 1);
-      Atomics.store(interruptBuffer, SLOT_SIGNAL, SIGINT);
+      if (!interruptSignal || !deadlineBuffer) return; // unsupported path
+      Atomics.store(deadlineBuffer, 0, 1);
+      Atomics.store(interruptSignal, 0, SIGINT);
     }, TIMEOUT_MS);
 
     // Records a failure rather than inventing a pass. The distinction is the
@@ -84,7 +86,13 @@
     }
 
     if (data.type === 'ready') {
-      document.getElementById('status').textContent = 'ready';
+      const interruptSupported = data.interruptSupported === true;
+      document.getElementById('status').textContent = JSON.stringify({
+        status: 'ready',
+        interruptSupported,
+        interruptError: data.interruptError ?? null,
+      });
+      if (!interruptSupported) return;
       worker.postMessage({ type: 'run', id: 'import-os', code: 'import os\nprint(os.getcwd())' });
       return;
     }
