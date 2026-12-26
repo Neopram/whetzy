@@ -292,6 +292,44 @@ async def test_webhook_uses_known_subscription_when_custom_data_is_unusable(
 
 
 @pytest.mark.asyncio
+async def test_webhook_custom_data_cannot_reassign_a_linked_subscription(
+    client, db_session, user, owner
+) -> None:
+    subscription_id = "sub_owner_mismatch"
+    created = _event("subscription.created", _sub(user.id, sub_id=subscription_id))
+    response = await client.post(WEBHOOK, content=created, headers={"Paddle-Signature": _sign(created)})
+    assert response.status_code == 200, response.text
+
+    # A signed update for an already-linked subscription contains valid but
+    # contradictory metadata for another account. Do not transfer or revoke.
+    conflicting = _event(
+        "subscription.updated",
+        _sub(
+            user.id,
+            sub_id=subscription_id,
+            status="canceled",
+            custom_data={"user_id": str(owner.id)},
+        ),
+    )
+    response = await client.post(WEBHOOK, content=conflicting, headers={"Paddle-Signature": _sign(conflicting)})
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    await db_session.refresh(owner)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == subscription_id
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    assert owner.is_premium is False
+
+    row = await db_session.get(PaddleEvent, json.loads(conflicting)["event_id"])
+    assert row is not None
+    assert row.user_id == user.id
+    assert row.processing_status == "manual_review"
+    assert row.review_reason == "subscription_owner_mismatch"
+
+
+@pytest.mark.asyncio
 async def test_webhook_without_valid_recurring_expiry_is_recorded_for_manual_review(
     client, db_session, user
 ) -> None:
