@@ -218,8 +218,14 @@ async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
     nada que serializar: ese evento no cambia a nadie."""
     user_id = paddle_billing.resolve_user_id(data)
     if user_id is not None:
-        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
-        return
+        locked_user_id = await db.scalar(
+            select(User.id).where(User.id == user_id).with_for_update()
+        )
+        if locked_user_id is not None:
+            return
+    # custom_data.user_id may be stale or refer to a deleted account. If it
+    # does not resolve, still serialize against the account already linked to
+    # this subscription before applying the fallback identity.
     if data.get("id"):
         await db.execute(
             select(User.id).where(User.paddle_subscription_id == str(data["id"])).with_for_update()
