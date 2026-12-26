@@ -282,7 +282,7 @@ async def revenuecat_webhook(
     except RuntimeError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except ValueError as exc:
-        logger.warning("RevenueCat webhook rejected: %s", exc)
+        logger.warning("RevenueCat webhook rejected: invalid authorization or signature")
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     event_type = event.get("type")
