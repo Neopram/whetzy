@@ -3,7 +3,7 @@
 Covers: start session, submit answer, end session, unauthenticated access.
 Uses content_seed fixture so the DB has a real Track→Module→Skill→Question.
 
-Each test sends a unique X-Forwarded-For header so the in-memory rate limiter
+Each test sends a unique X-Real-IP header so the in-memory rate limiter
 does not spill over between tests.
 """
 
@@ -27,7 +27,7 @@ def _unique_ip() -> str:
 
 
 def _h(auth_headers: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": _unique_ip()}
+    headers = {"X-Real-IP": _unique_ip()}
     if auth_headers:
         headers.update(auth_headers)
     return headers

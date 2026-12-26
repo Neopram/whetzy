@@ -22,6 +22,7 @@ from app.models.bkt import SkillBKTParams
 VERSIONS = Path(__file__).resolve().parents[1] / "alembic" / "versions"
 HEAD = "20261113_questions_is_active"
 NEW_REVISION = "20261116_skill_bkt_params"
+LATEST_HEAD = "20261224_provider_event_ledger"
 
 
 def _migracion():
@@ -50,9 +51,8 @@ def test_la_cadena_de_revisiones() -> None:
     assert mod.down_revision == HEAD
 
 
-def test_la_migracion_va_encima_de_la_cabeza_anterior() -> None:
-    """La cabeza del grafo es única y es la nueva: si otra migración apuntaba
-    a `20261113_questions_is_active`, el grafo tendría dos cabezas."""
+def test_la_cadena_alembic_conserva_una_unica_cabeza_actual() -> None:
+    """Las migraciones posteriores deben continuar el head, no crear otra rama."""
     from alembic.config import Config
     from alembic.script import ScriptDirectory
 
@@ -60,7 +60,10 @@ def test_la_migracion_va_encima_de_la_cabeza_anterior() -> None:
     cfg.set_main_option("script_location", str(Path(__file__).resolve().parents[1] / "alembic"))
     script = ScriptDirectory.from_config(cfg)
     heads = script.get_heads()
-    assert heads == [NEW_REVISION], f"cabezas del grafo: {heads}"
+    assert heads == [LATEST_HEAD], f"cabezas del grafo: {heads}"
+    latest = script.get_revision(LATEST_HEAD)
+    assert latest is not None
+    assert latest.down_revision == "20261224_paddle_event_review"
 
 
 def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo() -> None:

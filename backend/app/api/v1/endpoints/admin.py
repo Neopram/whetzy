@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import logging
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -26,6 +28,8 @@ from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
 from app.models.economy import CreditLedger, CreditReasonEnum, Referral
+from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
@@ -615,6 +619,65 @@ def _segment_filter(query: Any, segment: str) -> Any:
     if segment != "all":
         query = query.where(User.language == segment)
     return query
+
+
+@router.get("/billing/provider-events/review", dependencies=[Depends(require_owner)])
+async def list_provider_event_reviews(
+    limit: int = Query(default=50, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Owner-only, payload-free view of payment webhooks that require review."""
+    provider_rows = (
+        await db.execute(
+            select(BillingProviderEvent)
+            .where(BillingProviderEvent.status.in_(("manual_review", "ignored_unresolved")))
+            .order_by(BillingProviderEvent.processed_at.desc())
+            .limit(limit)
+        )
+    ).scalars().all()
+    paddle_review_rows = (
+        await db.execute(
+            select(PaddleEvent)
+            .where(PaddleEvent.processing_status.in_(("manual_review", "ignored_unresolved")))
+            .order_by(PaddleEvent.processed_at.desc())
+            .limit(limit)
+        )
+    ).scalars().all()
+
+    items: list[dict[str, Any]] = []
+    for row in provider_rows:
+        items.append(
+            {
+                "provider": row.provider,
+                "record_ref": str(row.id),
+                "event_type": row.event_type,
+                "user_id": str(row.user_id) if row.user_id else None,
+                "status": row.status,
+                "review_reason": row.review_reason,
+                "occurred_at": row.occurred_at,
+                "recorded_at": row.processed_at,
+            }
+        )
+    for paddle_row in paddle_review_rows:
+        reference = hmac.new(
+            settings.SECRET_KEY.encode("utf-8"),
+            f"paddle:{paddle_row.event_id}".encode("utf-8", errors="replace"),
+            hashlib.sha256,
+        ).hexdigest()[:32]
+        items.append(
+            {
+                "provider": "paddle",
+                "record_ref": reference,
+                "event_type": paddle_row.event_type,
+                "user_id": str(paddle_row.user_id) if paddle_row.user_id else None,
+                "status": paddle_row.processing_status,
+                "review_reason": paddle_row.review_reason,
+                "occurred_at": paddle_row.occurred_at,
+                "recorded_at": paddle_row.processed_at,
+            }
+        )
+    items.sort(key=lambda item: item["recorded_at"], reverse=True)
+    return {"items": items[:limit], "count": min(len(items), limit)}
 
 
 @router.get("/revenue/mrr", dependencies=[Depends(require_owner)])

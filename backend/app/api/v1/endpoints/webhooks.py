@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import logging
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -12,6 +14,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.db import get_db
 from app.models.instructor import InstructorPayout
 from app.models.paddle_event import PaddleEvent
@@ -122,55 +125,81 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         logger.warning("Paddle webhook rechazado: %s", exc)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid signature") from exc
 
-    event_type = str(event.get("event_type", ""))
+    event_type = event.get("event_type")
     data: dict[str, Any] = event["data"]
-    event_id = str(event.get("event_id") or "")
+    raw_event_id = event.get("event_id")
+    if (
+        not isinstance(event_type, str)
+        or not event_type.strip()
+        or not isinstance(raw_event_id, str)
+        or not raw_event_id.strip()
+        or len(raw_event_id) > 64
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Paddle event envelope",
+        )
+    event_id = raw_event_id.strip()
     occurred_at = paddle_billing.parse_ts(event.get("occurred_at"))
-    entity_id = str(data["id"]) if data.get("id") else None
+    raw_entity_id = data.get("id")
+    entity_id = str(raw_entity_id) if raw_entity_id is not None else None
+    raw_user_id = paddle_billing.resolve_user_id(data)
+    event_user_id = None
+    if raw_user_id is not None:
+        event_user_id = await db.scalar(select(User.id).where(User.id == raw_user_id))
+    if event_user_id is None and entity_id:
+        event_user_id = await db.scalar(
+            select(User.id).where(User.paddle_subscription_id == entity_id)
+        )
+    if event_type.startswith("subscription.") and (
+        occurred_at is None or entity_id is None or not entity_id.strip()
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Subscription event is missing its id or occurred_at",
+        )
     logger.info("Paddle webhook: type=%s id=%s", event_type, event_id)
 
-    if event_id:
-        if await db.get(PaddleEvent, event_id) is not None:
-            logger.info("Paddle webhook %s ya aplicado: se ignora el duplicado", event_id)
-            return {"received": True}
-        if event_type.startswith("subscription."):
-            # Pg-2: dos `subscription.*` del mismo alumno a la vez pasaban los dos la comprobación
-            # de abajo, y si el viejo confirmaba el último dejaba su estado. El bloqueo de la fila
-            # del alumno los aplica de uno en uno: el segundo ya ve confirmado el primero.
-            await _lock_subscriber(db, data)
-        stale = event_type.startswith("subscription.") and await _is_stale(
-            db, entity_id, occurred_at
+    if await db.get(PaddleEvent, event_id) is not None:
+        logger.info("Paddle webhook %s already recorded: duplicate ignored", event_id)
+        return {"received": True}
+    if event_type.startswith("subscription."):
+        # Serialize lifecycle events for one subscriber before checking order.
+        await _lock_subscriber(db, data)
+    stale = event_type.startswith("subscription.") and await _is_stale(
+        db, entity_id, occurred_at, event_user_id
+    )
+    event_record = PaddleEvent(
+        event_id=event_id,
+        event_type=event_type,
+        entity_id=_paddle_entity_ref(entity_id) if entity_id is not None else None,
+        user_id=event_user_id,
+        occurred_at=occurred_at,
+    )
+    db.add(event_record)
+    try:
+        await db.flush()
+    except IntegrityError:
+        # Another delivery of the same event won the race.
+        await db.rollback()
+        logger.info("Paddle webhook %s inserted concurrently: duplicate", event_id)
+        return {"received": True}
+    if stale:
+        event_record.processing_status = "ignored_stale"
+        logger.info(
+            "Paddle %s %s older than the last event for %s: ignored",
+            event_type, event_id, entity_id,
         )
-        db.add(
-            PaddleEvent(
-                event_id=event_id,
-                event_type=event_type,
-                entity_id=entity_id,
-                occurred_at=occurred_at,
-            )
-        )
-        try:
-            await db.flush()
-        except IntegrityError:
-            # Otra entrega del mismo evento ganó la carrera y ya lo aplicó.
-            await db.rollback()
-            logger.info("Paddle webhook %s aplicado en paralelo: duplicado", event_id)
-            return {"received": True}
-        if stale:
-            logger.info(
-                "Paddle %s %s más viejo que el último aplicado a %s: se descarta",
-                event_type, event_id, entity_id,
-            )
-            await db.commit()
-            return {"received": True}
+        await db.commit()
+        return {"received": True}
 
     try:
         if event_type.startswith("subscription."):
-            await _apply_subscription(db, event_type, data)
+            await _apply_subscription(db, event_type, data, event_record)
         elif event_type == "transaction.completed":
             await _apply_transaction(db, data)
         elif event_type in ("adjustment.created", "adjustment.updated"):
-            await _apply_refund(db, data)
+            await _apply_refund(db, data, event_record)
         elif event_type == "payout.completed":
             await handle_payout_completed(data, db)
     except Exception as exc:
@@ -197,39 +226,106 @@ async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
         )
 
 
-async def _is_stale(db: AsyncSession, entity_id: str | None, occurred_at: datetime | None) -> bool:
-    """¿Hay ya aplicado un `subscription.*` de esta suscripción posterior a este?"""
-    if entity_id is None or occurred_at is None:
+def _paddle_entity_ref(entity_id: str) -> str:
+    """Pseudonymize Paddle subscription/transaction identifiers at rest."""
+    return hmac.new(
+        settings.SECRET_KEY.encode("utf-8"),
+        entity_id.encode("utf-8", errors="replace"),
+        hashlib.sha256,
+    ).hexdigest()[:32]
+
+
+async def _is_stale(
+    db: AsyncSession,
+    entity_id: str | None,
+    occurred_at: datetime | None,
+    user_id: uuid.UUID | None = None,
+) -> bool:
+    """Compare with processed events for this subscription and this account.
+
+    The account-wide watermark prevents a late `subscription.created` for an
+    old subscription from replacing a newer subscription. Manual-review and
+    ignored rows never advance the watermark.
+    """
+    if occurred_at is None or (entity_id is None and user_id is None):
         return False
-    latest = await db.scalar(
-        select(func.max(PaddleEvent.occurred_at)).where(
-            PaddleEvent.entity_id == entity_id,
-            PaddleEvent.event_type.like("subscription.%"),
-        )
+    latest_values: list[datetime] = []
+    base = (
+        PaddleEvent.event_type.like("subscription.%"),
+        PaddleEvent.processing_status == "processed",
     )
-    if latest is None:
+    if entity_id is not None:
+        # New rows store only the HMAC reference; include the raw identifier
+        # only to recognize historical rows written before pseudonymization.
+        entity_values = (_paddle_entity_ref(entity_id), entity_id)
+        latest_entity = await db.scalar(
+            select(func.max(PaddleEvent.occurred_at)).where(
+                *base, PaddleEvent.entity_id.in_(entity_values)
+            )
+        )
+        if latest_entity is not None:
+            latest_values.append(latest_entity)
+    if user_id is not None:
+        latest_user = await db.scalar(
+            select(func.max(PaddleEvent.occurred_at)).where(
+                *base, PaddleEvent.user_id == user_id
+            )
+        )
+        if latest_user is not None:
+            latest_values.append(latest_user)
+    if not latest_values:
         return False
-    if latest.tzinfo is None:  # SQLite (tests) devuelve fechas sin zona
-        latest = latest.replace(tzinfo=UTC)
-    return occurred_at < latest
+    normalized = [
+        value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+        for value in latest_values
+    ]
+    incoming = occurred_at if occurred_at.tzinfo is not None else occurred_at.replace(tzinfo=UTC)
+    return incoming < max(normalized)
 
 
-async def _apply_subscription(db: AsyncSession, event_type: str, data: dict[str, Any]) -> None:
+async def _apply_subscription(
+    db: AsyncSession,
+    event_type: str,
+    data: dict[str, Any],
+    event_record: PaddleEvent,
+) -> None:
     user_id = paddle_billing.resolve_user_id(data)
     user = await db.get(User, user_id) if user_id else None
     if user is None:
-        # Sin `custom_data.user_id` (o de un usuario que no existe) no hay a
-        # quién dar el plan; reintentar no lo arregla.
-        logger.warning("Paddle %s sin usuario resoluble (sub=%s)", event_type, data.get("id"))
+        # The provider event is retained without raw identifiers; it cannot grant
+        # a plan to an unresolved Whetzy account.
+        event_record.processing_status = "ignored_unresolved"
+        event_record.review_reason = "user_not_resolved"
+        logger.warning("Paddle %s without a resolvable user (sub=%s)", event_type, data.get("id"))
         return
+
+    review_reason = paddle_billing.subscription_event_review_reason(
+        user, event_type, data
+    )
+    if review_reason:
+        event_record.processing_status = "manual_review"
+        event_record.review_reason = review_reason
+        logger.error(
+            "Paddle subscription event requires manual review: user=%s event=%s reason=%s",
+            user.id,
+            event_record.event_id,
+            review_reason,
+        )
+        return
+
     was_premium = user.is_premium
-    if paddle_billing.apply_subscription_event(user, event_type, data):
-        paddle_billing.record_withdrawal_waiver(user, data)
-        if user.is_premium and not was_premium:
-            # Mismo evento que los webhooks de Stripe y RevenueCat (37.20): solo
-            # en la transición real gratis → pago, nunca en una renovación.
-            await analytics.track(db, "subscription_started", user_id=user.id)
-        await db.commit()
+    applied = paddle_billing.apply_subscription_event(user, event_type, data)
+    if not applied:
+        event_record.processing_status = "ignored_policy"
+        event_record.review_reason = "event_not_applicable"
+        return
+
+    event_record.processing_status = "processed"
+    event_record.review_reason = None
+    paddle_billing.record_withdrawal_waiver(user, data)
+    if user.is_premium and not was_premium:
+        await analytics.track(db, "subscription_started", user_id=user.id)
+    await db.commit()
 
 
 async def _apply_transaction(db: AsyncSession, data: dict[str, Any]) -> None:
@@ -246,7 +342,9 @@ async def _apply_transaction(db: AsyncSession, data: dict[str, Any]) -> None:
     await db.commit()
 
 
-async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
+async def _apply_refund(
+    db: AsyncSession, data: dict[str, Any], event_record: PaddleEvent
+) -> None:
     """`adjustment.created`/`adjustment.updated`: retira lo que ese cargo dio.
 
     Paddle Billing manda los reembolsos como `adjustment`, no como un
@@ -297,8 +395,26 @@ async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
         # ya está retirado pase lo que pase con la llamada). Si Paddle no la
         # acepta no se responde 500: el evento ya consta como aplicado y el
         # reintento no la volvería a pedir; queda en el log para el titular.
-        if not await paddle_billing.cancel_subscription(str(subscription_id), immediately=True):
+        cancel_ok = False
+        try:
+            cancel_ok = await paddle_billing.cancel_subscription(
+                str(subscription_id), immediately=True
+            )
+        except Exception:
+            # Local entitlement has already been revoked and committed. Do not
+            # let a provider timeout turn the event into a permanent duplicate
+            # with no operator-visible follow-up.
+            logger.exception(
+                "paddle_cancel_after_refund_exception sub=%s txn=%s",
+                subscription_id,
+                txn_id,
+            )
+        if not cancel_ok:
+            event_record.processing_status = "manual_review"
+            event_record.review_reason = "provider_cancel_after_refund_failed"
+            await db.commit()
             logger.error(
                 "paddle_cancel_after_refund_failed sub=%s txn=%s: cancélala a mano en Paddle",
-                subscription_id, txn_id,
+                subscription_id,
+                txn_id,
             )

@@ -133,3 +133,14 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 | Fuga de la clave `X-Admin-Key` | Rotar `CONTENT_ADMIN_KEY` en Railway; revisar logs `admin_key_ok/rejected` | Dueño |
 | Fuga de la clave de Groq | Rotar `GROQ_API_KEY` (H.12 del ledger) | Dueño |
 | Rama o PR cerrado que se necesita | `git fetch origin <rama>` y reabrir el PR (ver Inventario §6) | Cualquiera con acceso |
+
+
+### Proxy identity contract (2026-12-24)
+
+The rate limiter and referral antifraud use the same `client_ip()` source:
+- A syntactically valid `X-Real-IP` is trusted only because the public Railway edge is expected to overwrite it.
+- Caller-controlled `X-Forwarded-For` is never parsed.
+- Missing or malformed `X-Real-IP` falls back to the socket peer.
+- Production inventory contains only the `api` application service and `Postgres` database, with no TCP proxy configured on `api`. Confirm that no other environment/project or external private-network client can reach the origin without the public edge before closing #498.
+
+Rate-limit storage uses HMAC-derived client references and bounded in-memory maps (10,000 limiter keys; 4,096 stats clients). It does not expose raw IPs in the rate-limit summary. TTL, history retention and access roles remain owner-governance decisions in #499.

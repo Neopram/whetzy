@@ -51,15 +51,15 @@ flowchart TD
 
 | ID | Riesgo | Sev. | Ref. |
 |---|---|---|---|
-| Pg-1 | Reembolso de suscripción con commit intermedio: si falla tras el commit del evento, el reintento de Paddle lo descarta y el plan no se retira | Media | `webhooks.py:139-146,255-266` |
-| Pg-2 | Orden de `subscription.*` no atómico (lectura de máximo y alta sin bloqueo) | Baja-media | `webhooks.py:136-148` |
+| Pg-1 | Reembolso de suscripción con commit intermedio | **Mitigado en rama #523**: certificación y plan en una transacción; test rollback/reintento. Cancelación remota fallida tras revocar localmente → `manual_review`. CI pendiente. |
+| Pg-2 | Orden de `subscription.*` no atómico | **Mitigado en rama #523**: bloqueo por alumno + watermark por suscripción/cuenta; test PostgreSQL; solo filas `processed` avanzan. CI pendiente. |
 | Pg-3 | Saldo sobrestimado tras extender el lote de bienvenida | Baja | `economy.py:228,451-468,107-108` |
 | Pg-4 | Promo `max_uses` sin bloqueo; unicidad sin captura | Media | `economy.py:858-895` |
 | Pg-5 | Unicidad sin savepoint en `grant_credits`/`register_referral` | Baja | `economy.py:78-97,364-376` |
 | Pg-6 | Pagos de instructor duplicables por periodo (sin único) — solo con marketplace encendido | Media (latente) | `instructor_service.py:183-198` |
 | Pg-7 | `spend_fifo` sin bloqueo propio | Media | `economy.py:175-210` |
-| Pg-8 | Stripe sin deduplicación ni orden; RevenueCat sin `REFUND` y devuelve `True` ante evento desconocido | Media (raíles sin uso) | `billing.py:113-145`, `revenuecat_service.py:37-46,156` |
-| Pg-9 | Acceso decidido por caducidad (`subscription_expires_at`): con Stripe, caducidad `NULL` mantiene acceso | Baja-media | `entitlements.py:74-83` |
+| Pg-8 | Stripe/RevenueCat sin idempotencia/orden; política `REFUND` sin definir | **Parcialmente mitigado en rama #523**: ledger idempotente/ordenado; `TRANSFER`/`REFUND` en revisión manual; desconocidos no cambian acceso. Owner debe definir resolución y retención; CI pendiente. |
+| Pg-9 | Grants recurrentes con expiración nula/no válida | **Mitigación propuesta en rama #523**: los tres rails exigen fecha válida/futura y precio reconocido; `manual_review` sin grant. CI pendiente; cuentas manuales/grandfathered quedan para decisión separada. |
 | Pg-10 | Creador sin camino de compra vivo | Informativo | `paddle_billing.py:129-141` |
 | Pg-11 | Reembolso de certificación borra la fila (corregido en #409, no integrado) | Media | `certification.py:285-308` |
 | Pg-12 | `price_usd` en `Float` (corregido en #408, no integrado) | Media | `models/exam.py` |

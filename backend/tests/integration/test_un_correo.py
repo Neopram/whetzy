@@ -34,7 +34,7 @@ _ip = itertools.count(1)
 
 
 def _h() -> dict:
-    return {"X-Forwarded-For": f"198.51.100.{next(_ip) % 255 or 255}"}
+    return {"X-Real-IP": f"198.51.100.{next(_ip) % 255 or 255}"}
 
 
 @pytest.fixture

@@ -16,6 +16,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy import select
 
+from app.api.v1.endpoints import webhooks
 from app.core.config import settings
 from app.models.content import Track
 from app.models.exam import CertificationPurchase
@@ -102,3 +103,54 @@ async def test_si_falla_la_retirada_del_plan_el_reintento_la_aplica(client, db_s
     assert (await db_session.scalars(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_pg1")
     )).first() is None
+
+
+
+@pytest.mark.asyncio
+async def test_manual_review_subscription_event_does_not_advance_paddle_watermark(
+    db_session,
+):
+    now = datetime.now(UTC)
+    db_session.add(
+        PaddleEvent(
+            event_id="evt_paddle_manual_watermark",
+            event_type="subscription.updated",
+            entity_id="sub_watermark",
+            occurred_at=now + timedelta(minutes=5),
+            processing_status="manual_review",
+            review_reason="missing_subscription_period_end",
+        )
+    )
+    await db_session.commit()
+
+    # An older but valid event is not stale because the newer event never
+    # changed entitlement; it was retained for manual review only.
+    assert await webhooks._is_stale(
+        db_session, "sub_watermark", now
+    ) is False
+
+
+
+@pytest.mark.asyncio
+async def test_failed_provider_cancellation_after_refund_is_manual_review(
+    client, db_session, user, monkeypatch
+) -> None:
+    refund = await _setup(client, db_session, user)
+
+    async def cancel_fails(sub_id: str, *, immediately: bool = False) -> bool:
+        return False
+
+    monkeypatch.setattr(paddle_billing, "cancel_subscription", cancel_fails)
+    body = _body("adjustment.created", refund, "evt_pg1_cancel_failed")
+    response = await _post(client, body)
+
+    assert response.status_code == 200
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert (await db_session.scalars(
+        select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_pg1")
+    )).first() is None
+    row = await db_session.get(PaddleEvent, "evt_pg1_cancel_failed")
+    assert row is not None
+    assert row.processing_status == "manual_review"
+    assert row.review_reason == "provider_cancel_after_refund_failed"

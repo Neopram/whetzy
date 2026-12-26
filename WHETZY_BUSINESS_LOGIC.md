@@ -129,9 +129,9 @@ Base: copia `wdocs` (origin/master), solo lectura. Rutas relativas a la raíz de
 - Reembolso parcial: no toca el plan (`webhooks.py:244-247`, `:261`).
 - Crédito o contracargo: ignorado (`webhooks.py:240-242`).
 
-**RevenueCat**: `verify_webhook` compara la cabecera con `compare_digest` (`revenuecat_service.py:62-86`). `apply_subscription_event` (`:121-156`) tiene un guard entre raíles (`:102-118`, `:126-131`). Activa con `INITIAL_PURCHASE`, `RENEWAL` y similares (`:38-40,133-145`). `CANCELLATION` (`:147-151`) y `EXPIRATION` (`:153-155`). No maneja `REFUND` (`:37-46`) ni tiene deduplicación.
+**RevenueCat**: `verify_webhook` compara Authorization con `compare_digest`. En PR #523, `billing_provider_events` deduplica por `provider+event_id`, guarda solo referencias HMAC y usa watermark de eventos `processed`. Los grants recurrentes requieren `expiration_at_ms` entero, válido y futuro. `TRANSFER` y `REFUND` quedan en `manual_review` sin cambiar acceso hasta que el Owner defina la política; tipos desconocidos quedan `ignored_unsupported`. Sin secreto, el endpoint sigue en 503.
 
-**Stripe (residual)**: `billing.py:101-111` verifica con `construct_event` (`stripe_service.py:76-90`). Procesa cuatro tipos de evento (`billing.py:116-121`) sin tabla de eventos ni control de orden. `checkout.session.completed` vuelve a leer la suscripción por API (`stripe_service.py:104-110`). `customer.subscription.deleted` pone `canceled` y `is_premium=False` y no toca tier ni caducidad (`:115-118`).
+**Stripe (residual, sin activación live)**: PR #523 propone ledger idempotente/ordenado, entidad HMAC y guardas por ID de suscripción. `active/trialing` requiere precio reconocido y `current_period_end` válido/futuro; sin evidencia → `manual_review`. La configuración de Stripe sigue descartada por H.29 y no se activan claves live.
 
 ## 4. Créditos
 
@@ -213,15 +213,15 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 
 ## 8. Fallos y condiciones de carrera confirmados en el código
 
-1. **Reembolso de suscripción con commit intermedio.** `webhooks.py:139-146` añade la fila de evento. `:255-258` hace commit si hubo revocación de certificación, y esa fila se persiste con él. Si falla `:260-266`, el reintento de Paddle encuentra el evento en `:132-135` y lo descarta. El plan no se retira. Requiere una excepción en esas líneas (no reproducido).
-2. **Orden de `subscription.*` no atómico.** `webhooks.py:136-138` lee el máximo `occurred_at` y `:139-148` inserta, sin bloqueo entre ambos.
+1. **Reembolso de suscripción con commit intermedio.** Mitigado en la rama #523: certificación y plan se revocan en una única transacción; `tests/unit/test_paddle_refund_atomico.py` cubre rollback/reintento. Si Paddle no acepta la cancelación externa tras revocar localmente, el evento queda `manual_review`; CI pendiente.
+2. **Orden de `subscription.*` no atómico.** Mitigado en la rama #523: bloqueo del alumno, watermark por suscripción y cuenta, y solo eventos `processed` avanzan la marca; `tests/unit/test_paddle_orden_race_pg.py` cubre concurrencia PostgreSQL. CI pendiente.
 3. **Saldo sobrestimado tras extender el lote de bienvenida.** `economy.py:228` copia el `expires_at` del lote al gasto en el momento del gasto. `:451-468` alarga solo el lote. `get_balance` (`:107-108`) cuenta el lote y no el gasto. Si el gasto ocurrió antes de la extensión, el saldo cuenta de más tras el vencimiento original.
 4. **Promo con `max_uses` sin bloqueo.** `economy.py:858-859` comprueba, `:893` incrementa, sin `FOR UPDATE`. La carrera en el alta por usuario (`:863-872`) choca con `uq_user_promo` (`models/economy.py:195`) y `flush` (`economy.py:895`) no captura el error.
 5. **Unicidad sin captura.** `grant_credits` comprueba (`economy.py:78-85`) e inserta (`:96-97`) sin savepoint. `register_referral` comprueba (`:364-368`) e inserta (`:375-376`). Chocan con `models/economy.py:92` y `:131`.
 6. **Pagos de instructor duplicados por periodo.** `instructor_service.py:183-198` busca y crea sin bloqueo. `models/instructor.py:146-180` no tiene único por (instructor, periodo). Solo con `INSTRUCTOR_MARKETPLACE_ENABLED`.
 7. **`spend_fifo` sin bloqueo propio.** `economy.py:175-176` comprueba el saldo y `:190-210` lee los lotes sin bloquear. `clawback` bloquea el `Referral` (`:626`) pero no al referente (`:644-650`). Los demás llamadores sí bloquean al usuario (`streak_shop.py:152-155`, `mastery_report.py:77-80`, `certification.py:194`).
-8. **Stripe sin deduplicación ni orden.** `billing.py:113-145` procesa cada entrega sin registro de eventos.
-9. **Acceso por caducidad, no por `is_premium`.** `entitlements.py:74-83` decide por `subscription_expires_at`. Con Stripe, `stripe_service.py:115-118` no toca tier ni caducidad. Si la caducidad es `NULL`, el acceso persiste.
+8. **Idempotencia/orden entre proveedores.** Mitigación propuesta en #523: Stripe y RevenueCat comparten ledger `billing_provider_events`; Paddle serializa por alumno. `TRANSFER`/`REFUND` RevenueCat quedan en revisión manual. CI exact-SHA y decisión de producto sobre reembolsos/transferencias siguen pendientes.
+9. **Caducidad de grants recurrentes.** Mitigación propuesta en #523: los tres proveedores requieren precio reconocido y expiración válida/futura antes de conceder `active/trialing`; sin evidencia se registra `manual_review` y no se concede el plan. CI pendiente; cuentas manuales/grandfathered siguen teniendo política separada.
 10. **Creador sin camino de compra vivo.** `paddle_billing.py:129-141` (sin `creator`) y `lib/paddle.ts:21`.
 11. **RevenueCat sin `REFUND`.** `revenuecat_service.py:37-46` no lo maneja. `:156` devuelve `True` aunque el evento no se reconozca.
 12. **Código residual sin llamadores.** `payment_service.py:144` (`schedule_instructor_payout`) y `:112-140` (`calculate_subscription_revenue`, que fija 100 y 300 créditos por plan).
@@ -253,7 +253,7 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 
 **Código y registro.**
 - Código y enlace `https://whetzy.com/r/{code}`: `GET /economy/referral/code` (`economy.py:101-113`).
-- Registro: `POST /economy/referral/activate` (`economy.py:166`). Antes, `validate_registration` (`services/antifraud.py:247-290`): email desechable, autorreferido, límite por dispositivo. Lee `X-Device-Fingerprint` y `X-Forwarded-For` tal cual (`economy.py:191-192`).
+- Registro: `POST /economy/referral/activate` (`economy.py:166`). Antes, `validate_registration` (`services/antifraud.py:247-290`): email desechable, autorreferido, límite por dispositivo. Lee `X-Device-Fingerprint` y obtiene la IP con `client_ip()` desde el encabezado validado por el edge (`economy.py`).
 - `register_referral` (`services/economy.py:349-391`): referido `pending` y 200 créditos que caducan a 30 días (`:25-26`). Pasan a 90 cuando completa el diagnóstico (`:451-469`).
 
 **Activación** (bucle cada 6 h, `economy.py:33,774-799`; arranque `main.py:76`). Requisitos en `economy.py:437-449`: email verificado, diagnóstico, primer módulo y racha ≥3 (`:30`). Revisión si el referente tiene 5 activaciones en 7 días (`economy.py:496-500`, `antifraud.py:198-217`, `:31`). Pausa con `REFERRALS_PAUSED` (`config.py:297`) o fraude >5 % dos semanas seguidas (`economy.py:32`, `:720-736`).

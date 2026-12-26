@@ -18,7 +18,7 @@ _ip = itertools.count(40)
 
 
 def _h() -> dict[str, str]:
-    return {"X-Forwarded-For": f"192.0.4.{next(_ip) % 250 + 1}"}
+    return {"X-Real-IP": f"192.0.4.{next(_ip) % 250 + 1}"}
 
 
 def _cookies(start) -> dict[str, str]:

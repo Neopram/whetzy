@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import select
@@ -16,6 +17,8 @@ from sqlalchemy import select
 from app.core.security import create_access_token, get_password_hash
 from app.models.admin import AdminActionLog
 from app.models.auth import AuditLog, User2FA
+from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.user import User
 
 USERS = "/api/v1/admin/users"
@@ -23,7 +26,7 @@ _ip = itertools.count(10)
 
 
 def _h(u: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Forwarded-For": f"203.0.113.{next(_ip) % 250 + 1}"}
+    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Real-IP": f"203.0.113.{next(_ip) % 250 + 1}"}
 
 
 async def _with_2fa(db_session, u: User) -> User:
@@ -181,3 +184,93 @@ async def test_el_registro_es_solo_del_dueno_con_2fa(client, db_session, owner, 
     assert (await client.get(LOG, headers=_h(user))).status_code == 403
     r = await client.get(LOG, headers=_h(owner))
     assert (r.status_code, r.json()["detail"]) == (403, "2fa_required")
+
+
+
+async def test_manual_billing_reviews_are_owner_only_and_payload_free(
+    client, db_session, owner, user
+):
+    await _with_2fa(db_session, owner)
+    db_session.add(
+        BillingProviderEvent(
+            provider="revenuecat",
+            event_id="evt_revenuecat_manual_secret",
+            event_type="TRANSFER",
+            user_id=user.id,
+            entity_id="a" * 32,
+            occurred_at=datetime.now(UTC),
+            status="manual_review",
+            review_reason="transfer_owner_decision_required",
+        )
+    )
+    db_session.add(
+        PaddleEvent(
+            event_id="evt_paddle_manual_secret",
+            event_type="subscription.created",
+            entity_id="a" * 32,
+            occurred_at=datetime.now(UTC),
+            user_id=user.id,
+            processing_status="manual_review",
+            review_reason="missing_subscription_period_end",
+        )
+    )
+    db_session.add(
+        BillingProviderEvent(
+            provider="revenuecat",
+            event_id="evt_revenuecat_orphan_secret",
+            event_type="INITIAL_PURCHASE",
+            user_id=None,
+            entity_id=None,
+            occurred_at=datetime.now(UTC),
+            status="ignored_unresolved",
+            review_reason="user_not_resolved",
+        )
+    )
+    db_session.add(
+        PaddleEvent(
+            event_id="evt_paddle_orphan_secret",
+            event_type="subscription.updated",
+            entity_id="b" * 32,
+            occurred_at=datetime.now(UTC),
+            user_id=None,
+            processing_status="ignored_unresolved",
+            review_reason="user_not_resolved",
+        )
+    )
+    await db_session.commit()
+
+    response = await client.get(
+        "/api/v1/admin/billing/provider-events/review", headers=_h(owner)
+    )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["count"] == 4
+    assert {item["provider"] for item in body["items"]} == {"paddle", "revenuecat"}
+    assert {item["status"] for item in body["items"]} == {"manual_review", "ignored_unresolved"}
+    paddle_item = next(
+        item for item in body["items"]
+        if item["provider"] == "paddle" and item["status"] == "manual_review"
+    )
+    assert paddle_item["user_id"] == str(user.id)
+    orphan_item = next(
+        item for item in body["items"]
+        if item["provider"] == "revenuecat" and item["status"] == "ignored_unresolved"
+    )
+    assert orphan_item["user_id"] is None
+    assert "evt_revenuecat_manual_secret" not in response.text
+    assert "evt_paddle_manual_secret" not in response.text
+    assert "evt_revenuecat_orphan_secret" not in response.text
+    assert "evt_paddle_orphan_secret" not in response.text
+    assert "sub_paddle_secret" not in response.text
+    assert all("review_reason" in item and "record_ref" in item for item in body["items"])
+
+
+async def test_manual_billing_reviews_require_owner_and_two_factor(
+    client, user, owner
+):
+    path = "/api/v1/admin/billing/provider-events/review"
+    assert (await client.get(path, headers=_h(user))).status_code == 403
+    response = await client.get(path, headers=_h(owner))
+    assert response.status_code == 403
+    assert response.json()["detail"] == "2fa_required"

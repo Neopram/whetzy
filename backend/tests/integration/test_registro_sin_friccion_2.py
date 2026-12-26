@@ -22,7 +22,7 @@ _ip = itertools.count(1)
 
 
 def _h() -> dict:
-    return {"X-Forwarded-For": f"203.0.113.{next(_ip) % 255 or 255}"}
+    return {"X-Real-IP": f"203.0.113.{next(_ip) % 255 or 255}"}
 
 
 async def test_oauth_encuentra_la_cuenta_vieja_con_mayusculas(db_session):

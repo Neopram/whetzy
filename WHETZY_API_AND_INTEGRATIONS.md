@@ -24,9 +24,9 @@ Documentación de la API pública: [`docs/API.md`](docs/API.md) (se mantiene all
 
 | Ruta | Verificación | Idempotencia / orden | Notas |
 |---|---|---|---|
-| `POST /api/v1/webhooks/paddle` | HMAC-SHA256 `ts:cuerpo`, tolerancia 5 s | `paddle_events` por `event_id`; `_is_stale` por entidad | Reintento forzado con 500 si falla el efecto |
-| `POST /api/v1/billing/revenuecat/webhook` | Comparación constante de la cabecera | **Ninguna**; no maneja `REFUND` | Esqueleto |
-| `POST /api/v1/billing/webhook` | `construct_event` de Stripe | **Ninguna** | Residual |
+| `POST /api/v1/webhooks/paddle` | HMAC-SHA256 `ts:cuerpo`, tolerancia 5 s | `paddle_events` por `event_id`; bloqueo por alumno; watermark de eventos `processed`; grants solo con fecha válida/futura | Fallo de cancelación remota tras reembolso y fechas ambiguas → `manual_review` |
+| `POST /api/v1/billing/revenuecat/webhook` | Authorization comparada en tiempo constante | `billing_provider_events` por `provider+event_id`, entidad HMAC; solo `processed` avanza orden | `TRANSFER` y `REFUND` → `manual_review`; tipos desconocidos → `ignored_unsupported`; política del Owner pendiente |
+| `POST /api/v1/billing/webhook` | `stripe-signature` con `construct_event` | Ledger idempotente/ordenado y entidad HMAC; precio reconocido + `current_period_end` futuro para grants | Residual sin activación live; eventos ambiguos → `manual_review` |
 | `POST /api/v1/auth/oauth/apple/callback` | `state` + cookie + `id_token` | `oauth_states` de un solo uso | Exento de CSRF por diseño |
 
 ## 3. Contrato frontend/backend
@@ -230,3 +230,6 @@ Documentación de la API pública: [`docs/API.md`](docs/API.md) (se mantiene all
 | GET | `/health` | public |
 | GET | `/health/live` | public |
 | GET | `/health/ready` | public |
+
+
+PR #523 propone una cola de lectura de webhooks con revisión manual en `GET /api/v1/admin/billing/provider-events/review` (Owner + 2FA). Devuelve solo metadatos y referencias pseudónimas; nunca payload bruto, aliases de RevenueCat ni subscription IDs sin proteger. La resolución de `REFUND`/`TRANSFER` y la retención del ledger siguen requiriendo decisión del Owner.

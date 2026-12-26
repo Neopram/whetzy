@@ -86,8 +86,8 @@ async def test_un_evento_viejo_que_confirma_el_ultimo_no_pisa_al_nuevo(monkeypat
 
             real = webhooks._is_stale
 
-            async def lento(db, entity_id, occurred_at):  # type: ignore[no-untyped-def]
-                stale = await real(db, entity_id, occurred_at)
+            async def lento(db, entity_id, occurred_at, user_id=None):  # type: ignore[no-untyped-def]
+                stale = await real(db, entity_id, occurred_at, user_id)
                 # El viejo sale de la comprobación el último y confirma el último.
                 await asyncio.sleep(0.8 if occurred_at < t0 - timedelta(seconds=30) else 0.1)
                 return stale
@@ -105,6 +105,79 @@ async def test_un_evento_viejo_que_confirma_el_ultimo_no_pisa_al_nuevo(monkeypat
         assert user is not None
         assert user.subscription_status == "canceled" and user.is_premium is False, (
             user.subscription_status, user.is_premium)
+    finally:
+        app.dependency_overrides.clear()
+        await engine.dispose()
+
+
+
+@pytest.mark.asyncio
+async def test_new_subscription_creation_replaces_current_and_stale_old_cancel_is_ignored(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert PG_URL is not None
+    monkeypatch.setattr(settings, "PADDLE_WEBHOOK_SECRET", SECRET)
+    monkeypatch.setattr(settings, "PADDLE_PRICE_PLUS", PLUS)
+    monkeypatch.setattr(settings, "PADDLE_PRICE_PRO", "pri_pro_test")
+    monkeypatch.setattr(settings, "PADDLE_WEBHOOK_TOLERANCE_SECONDS", 30)
+    engine = create_async_engine(PG_URL, pool_size=8)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def _override():
+        async with factory() as session:
+            yield session
+
+    app.dependency_overrides[get_db] = _override
+    uid = uuid.uuid4()
+    old_id, new_id = f"sub_old_{uid.hex[:6]}", f"sub_new_{uid.hex[:6]}"
+    t0 = datetime.now(UTC)
+    try:
+        async with factory() as session:
+            session.add(User(
+                id=uid,
+                email=f"pg2-switch-{uid.hex[:8]}@example.com",
+                username=f"pg2switch{uid.hex[:8]}",
+                hashed_password="x",
+                display_name="R",
+                language="es",
+            ))
+            await session.commit()
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            old_created = _body("subscription.created", _sub(uid, old_id, "active"), t0)
+            assert (await client.post(
+                "/api/v1/webhooks/paddle",
+                content=old_created,
+                headers={"Paddle-Signature": _sign(old_created)},
+            )).status_code == 200
+
+            new_created = _body(
+                "subscription.created",
+                {**_sub(uid, new_id, "active"), "items": [{"price": {"id": "pri_pro_test"}}]},
+                t0 + timedelta(seconds=30),
+            )
+            assert (await client.post(
+                "/api/v1/webhooks/paddle",
+                content=new_created,
+                headers={"Paddle-Signature": _sign(new_created)},
+            )).status_code == 200
+
+            late_old_cancel = _body(
+                "subscription.canceled",
+                _sub(uid, old_id, "canceled"),
+                t0 + timedelta(seconds=20),
+            )
+            assert (await client.post(
+                "/api/v1/webhooks/paddle",
+                content=late_old_cancel,
+                headers={"Paddle-Signature": _sign(late_old_cancel)},
+            )).status_code == 200
+
+        async with factory() as session:
+            user = await session.get(User, uid)
+        assert user is not None
+        assert user.paddle_subscription_id == new_id
+        assert user.subscription_tier == "pro"
+        assert user.is_premium is True
     finally:
         app.dependency_overrides.clear()
         await engine.dispose()
