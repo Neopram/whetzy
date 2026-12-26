@@ -45,7 +45,7 @@ async def handle_payout_completed(
         payout_uuid = uuid.UUID(str(payout_id))
         instructor_uuid = uuid.UUID(str(instructor_id))
     except ValueError:
-        logger.warning("payout.completed con ids inválidos: %r / %r", payout_id, instructor_id)
+        logger.warning("payout.completed contains invalid reference fields")
         return
 
     # Por el id del pago, no «el que esté processing de ese instructor» (54.4): con dos
@@ -60,7 +60,7 @@ async def handle_payout_completed(
     )
 
     if not payout:
-        logger.warning("No processing payout %s found for instructor %s", payout_id, instructor_id)
+        logger.warning("No matching processing payout found for payout.completed event")
         return
 
     # Un payload firmado pero mal formado no debe devolver 500 (Paddle reintentaría sin fin):
@@ -74,11 +74,11 @@ async def handle_payout_completed(
                 candidate = candidate.replace(tzinfo=UTC)
             parsed = candidate.astimezone(UTC)  # también falla con años y zonas extremos (OverflowError)
         except (ValueError, OverflowError):
-            logger.warning("payout.completed con payout_date ilegible %r: se usa la hora actual", payout_date)
+            logger.warning("payout.completed contains an unreadable payout date; using receipt time")
         else:
             # Un pago no se hace antes de que existiera Whetzy ni más de un día en el futuro.
             if not (datetime(2020, 1, 1, tzinfo=UTC) <= parsed <= now + timedelta(days=1)):
-                logger.warning("payout.completed con payout_date fuera de rango %r: se usa la hora actual", payout_date)
+                logger.warning("payout.completed contains an out-of-range payout date; using receipt time")
                 parsed = None
     if parsed is None:
         parsed = now
@@ -87,7 +87,7 @@ async def handle_payout_completed(
         # Solo aviso: con los payouts apagados (H.25) no hay datos reales con los que decidir
         # si un importe distinto debe frenar el cierre.
         logger.warning(
-            "payout %s: el evento trae %s céntimos y el pago tiene %s", payout.id, amount_cents, payout.earnings_cents
+            "payout.completed amount differs from the stored payout amount"
         )
 
     payout.status = "completed"
@@ -95,10 +95,7 @@ async def handle_payout_completed(
     await db.commit()
 
     logger.info(
-        "Payout %s for instructor %s marked completed (€%.2f)",
-        payout.id,
-        instructor_id,
-        (amount_cents or 0) / 100,
+        "Instructor payout marked completed",
     )
 
 
