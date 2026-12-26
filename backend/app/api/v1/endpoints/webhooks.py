@@ -163,11 +163,20 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     if await db.get(PaddleEvent, event_id) is not None:
         logger.info("Paddle webhook %s already recorded: duplicate ignored", event_id)
         return {"received": True}
+    subscription_owner_mismatch = False
     if event_type.startswith("subscription."):
-        # Serialize lifecycle events for one subscriber before checking order.
-        await _lock_subscriber(db, data)
-    stale = event_type.startswith("subscription.") and await _is_stale(
-        db, entity_id, occurred_at, event_user_id
+        # Lock an existing subscription owner first; provider-supplied custom
+        # metadata must never reassign an already-linked subscription.
+        locked_user_id, subscription_is_linked = await _lock_subscriber(db, data)
+        if subscription_is_linked and locked_user_id is not None:
+            subscription_owner_mismatch = (
+                event_user_id is not None and event_user_id != locked_user_id
+            )
+            event_user_id = locked_user_id
+    stale = (
+        event_type.startswith("subscription.")
+        and not subscription_owner_mismatch
+        and await _is_stale(db, entity_id, occurred_at, event_user_id)
     )
     event_record = PaddleEvent(
         event_id=event_id,
@@ -183,6 +192,11 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         # Another delivery of the same event won the race.
         await db.rollback()
         logger.info("Paddle webhook %s inserted concurrently: duplicate", event_id)
+        return {"received": True}
+    if subscription_owner_mismatch:
+        event_record.processing_status = "manual_review"
+        event_record.review_reason = "subscription_owner_mismatch"
+        await db.commit()
         return {"received": True}
     if stale:
         event_record.processing_status = "ignored_stale"
@@ -212,24 +226,32 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     return {"received": True}
 
 
-async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
-    """Bloquea la fila del alumno de un `subscription.*` (por `custom_data.user_id` o por la
-    suscripción ya guardada) hasta el final de la transacción. Sin alumno resoluble no hay
-    nada que serializar: ese evento no cambia a nadie."""
+async def _lock_subscriber(
+    db: AsyncSession, data: dict[str, Any]
+) -> tuple[uuid.UUID | None, bool]:
+    """Lock the canonical owner of a Paddle subscription, when one exists.
+
+    The stored subscription ID takes precedence over mutable provider metadata.
+    The boolean indicates whether the returned user was resolved through that
+    existing subscription link (rather than a new event's custom_data).
+    """
+    entity_id = data.get("id")
+    if entity_id:
+        linked_user_id = await db.scalar(
+            select(User.id)
+            .where(User.paddle_subscription_id == str(entity_id))
+            .with_for_update()
+        )
+        if linked_user_id is not None:
+            return linked_user_id, True
+
     user_id = paddle_billing.resolve_user_id(data)
     if user_id is not None:
         locked_user_id = await db.scalar(
             select(User.id).where(User.id == user_id).with_for_update()
         )
-        if locked_user_id is not None:
-            return
-    # custom_data.user_id may be stale or refer to a deleted account. If it
-    # does not resolve, still serialize against the account already linked to
-    # this subscription before applying the fallback identity.
-    if data.get("id"):
-        await db.execute(
-            select(User.id).where(User.paddle_subscription_id == str(data["id"])).with_for_update()
-        )
+        return locked_user_id, False
+    return None, False
 
 
 def _paddle_entity_ref(entity_id: str) -> str:
