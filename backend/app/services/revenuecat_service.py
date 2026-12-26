@@ -156,10 +156,8 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
     event_type = event.get("type", "")
     if _other_rail_is_live(user):
         logger.warning(
-            "revenuecat_%s ignored: user=%s has live entitlement from %s",
+            "revenuecat_%s ignored: another provider entitlement is active",
             str(event_type).lower() or "event",
-            user.id,
-            user.subscription_provider,
         )
         return False
 
@@ -181,9 +179,7 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
         expires = subscription_expiration(event)
         if expires is None:
             logger.error(
-                "revenuecat_subscription_missing_valid_expiry user=%s event=%s",
-                user.id,
-                event.get("id"),
+                "revenuecat_subscription_missing_valid_expiry",
             )
             return False
         user.subscription_tier = tier
