@@ -47,9 +47,10 @@ for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la vista previ
   const cta = await page.locator('section').first().getByRole('link', { name: CTA[lang] }).first().boundingBox();
   expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
 
-  // Las cifras del hero siguen ahí, debajo de la vista previa.
-  const stats = await page.locator('dl').first().boundingBox();
-  expect(stats!.y).toBeGreaterThan(box!.y);
+  // ADR-98: no mostramos contadores públicos del banco ni de rutas en la portada.
+  // La prueba valida la demo real, no inventa cifras para satisfacer un selector antiguo.
+  await expect(page.locator('dl')).toHaveCount(0);
+  await expect(page.locator('section').first().getByRole('link', { name: CTA[lang] })).toBeVisible();
 
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
   expect(cls, `CLS ${cls}`).toBeLessThan(0.01);

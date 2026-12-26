@@ -37,11 +37,39 @@ async function readResult(page: import('@playwright/test').Page, id: string) {
   };
 }
 
+async function waitForInterruptSupport(page: import('@playwright/test').Page) {
+  await page.waitForFunction(
+    () => {
+      const status = document.getElementById('status')?.textContent ?? '';
+      return status !== '' && status !== 'loading';
+    },
+    { timeout: PYODIDE_READY_TIMEOUT + 30_000 },
+  );
+
+  const raw = await page.locator('#status').textContent();
+  let state: { status?: string; interruptSupported?: boolean; interruptError?: string | null };
+  try {
+    state = JSON.parse(raw ?? '{}') as {
+      status?: string;
+      interruptSupported?: boolean;
+      interruptError?: string | null;
+    };
+  } catch {
+    throw new Error(`Pyodide worker failed before readiness: ${raw ?? '(empty status)'}`);
+  }
+  expect(state.status, `worker status: ${raw}`).toBe('ready');
+  expect(
+    state.interruptSupported,
+    `Pyodide must confirm SharedArrayBuffer interruption support: ${state.interruptError ?? raw}`,
+  ).toBe(true);
+}
+
 test.describe('Pyodide sandbox hardening', () => {
   test.setTimeout(180_000);
 
   test('import os is blocked', async ({ page }) => {
     await page.goto('/pyodide-sandbox-test.html');
+    await waitForInterruptSupport(page);
 
     await page.waitForFunction(
       () => (document.getElementById('result-import-os')?.textContent ?? '') !== '',
@@ -58,6 +86,7 @@ test.describe('Pyodide sandbox hardening', () => {
 
   test('while True: pass is interrupted, and the worker itself says so', async ({ page }) => {
     await page.goto('/pyodide-sandbox-test.html');
+    await waitForInterruptSupport(page);
 
     const start = Date.now();
     await page.waitForFunction(
@@ -90,6 +119,7 @@ test.describe('Pyodide sandbox hardening', () => {
 
   test('the interpreter survives the interrupt and runs the next snippet', async ({ page }) => {
     await page.goto('/pyodide-sandbox-test.html');
+    await waitForInterruptSupport(page);
 
     await page.waitForFunction(
       () => (document.getElementById('result-after-timeout')?.textContent ?? '') !== '',

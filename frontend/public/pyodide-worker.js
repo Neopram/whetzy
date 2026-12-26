@@ -1,6 +1,6 @@
 // Pyodide WebWorker — hardened sandbox with import blocking and a 5-second
-// timeout enforced by the MAIN thread (see the note on interruptBuffer below).
-// Messages IN:  { type: 'init', interruptBuffer: Int32Array on a SharedArrayBuffer }
+// timeout enforced by the MAIN thread.
+// Messages IN:  { type: 'init', interruptSignal: Uint8Array, deadlineBuffer: Int32Array }
 //               { type: 'run', id: string, code: string }
 // Messages OUT: { type: 'ready' }
 //               { type: 'result', id, output, error, timedOut }
@@ -42,27 +42,12 @@ del _b
 `;
 
 let pyodide = null;
-
-/**
- * Int32Array over a SharedArrayBuffer, created and owned by the MAIN thread.
- *
- * It has to come from there, and that is the whole point of task 12.11. This
- * worker used to allocate the buffer itself and arm a `setTimeout` here to
- * write the interrupt — which can never fire: `pyodide.runPython` is
- * synchronous, so while user code runs (`while True: pass` being the case that
- * matters) this worker's event loop is blocked and no callback of its own will
- * ever execute. The writer must be a different thread. A SharedArrayBuffer is
- * precisely the mechanism for that, and it was being used to talk to nobody.
- *
- * Slot 0 is Pyodide's own interrupt signal (2 = SIGINT -> KeyboardInterrupt),
- * written by the main thread.
- * Slot 1 is ours: the main thread sets it to 1 just before signalling, so this
- * worker can tell "the deadline killed it" from "the user's own code raised
- * KeyboardInterrupt" and report `timedOut` honestly either way.
- */
-let interruptBuffer = null;
-const SLOT_SIGNAL = 0;
-const SLOT_DEADLINE = 1;
+let interruptSignal = null;
+let deadlineBuffer = null;
+let pyodideReady = false;
+let initReceived = false;
+let readySent = false;
+let interruptError = null;
 
 (async () => {
   try {
@@ -70,42 +55,49 @@ const SLOT_DEADLINE = 1;
       indexURL: '/pyodide/',
     });
 
-    // If the main thread already sent its buffer, wire it up now; if it has not
-    // yet, the 'init' handler below does it. Either order works, because a
-    // worker queues messages until its listeners are registered.
-    applyInterruptBuffer();
-
     // Pre-import io/sys so first run doesn't pay the import cost.
     pyodide.runPython('import io, sys');
-    self.postMessage({ type: 'ready' });
+    pyodideReady = true;
+    finishStartup();
   } catch (err) {
     self.postMessage({ type: 'loadError', message: String(err) });
   }
 })();
 
 /**
- * Hands the main thread's buffer to Pyodide once both exist. Called from the
- * bootstrap and from the 'init' handler, whichever happens second.
- *
- * Cross-origin isolation (COOP + COEP) is what makes SharedArrayBuffer
- * available at all; without it the main thread sends nothing and this stays
- * null, which is a supported degradation, not a failure — the main thread then
- * falls back to terminating the worker. That path costs a full Pyodide reboot,
- * so it is the fallback rather than the design.
+ * Do not announce readiness until Pyodide is loaded and the main thread has
+ * supplied its shared buffers. A successful ready message explicitly confirms
+ * that Pyodide accepted the canonical one-byte interrupt signal view.
  */
-function applyInterruptBuffer() {
-  if (!pyodide || !interruptBuffer) return;
-  try {
-    pyodide.setInterruptBuffer(interruptBuffer);
-  } catch {
-    interruptBuffer = null;
+function finishStartup() {
+  if (!pyodideReady || !initReceived || readySent) return;
+
+  let interruptSupported = false;
+  if (interruptSignal && deadlineBuffer) {
+    try {
+      pyodide.setInterruptBuffer(interruptSignal);
+      interruptSupported = true;
+    } catch (err) {
+      interruptError = String(err);
+      interruptSignal = null;
+      deadlineBuffer = null;
+    }
   }
+
+  readySent = true;
+  self.postMessage({
+    type: 'ready',
+    interruptSupported,
+    interruptError,
+  });
 }
 
 self.addEventListener('message', ({ data }) => {
   if (data.type === 'init') {
-    interruptBuffer = data.interruptBuffer ?? null;
-    applyInterruptBuffer();
+    initReceived = true;
+    interruptSignal = data.interruptSignal instanceof Uint8Array ? data.interruptSignal : null;
+    deadlineBuffer = data.deadlineBuffer instanceof Int32Array ? data.deadlineBuffer : null;
+    finishStartup();
     return;
   }
   if (data.type !== 'run') return;
@@ -122,10 +114,8 @@ self.addEventListener('message', ({ data }) => {
 
   // Clear both slots so a signal left over from a previous run cannot interrupt
   // this one. The deadline itself is armed by the main thread, not here.
-  if (interruptBuffer) {
-    Atomics.store(interruptBuffer, SLOT_SIGNAL, 0);
-    Atomics.store(interruptBuffer, SLOT_DEADLINE, 0);
-  }
+  if (interruptSignal) Atomics.store(interruptSignal, 0, 0);
+  if (deadlineBuffer) Atomics.store(deadlineBuffer, 0, 0);
 
   try {
     // Redirect stdout + stderr into a single buffer.
@@ -141,7 +131,7 @@ self.addEventListener('message', ({ data }) => {
     try { output = pyodide.runPython('_nbuf.getvalue()'); } catch { /* nothing captured yet */ }
     // The main thread flags the deadline before signalling, so a KeyboardInterrupt
     // raised by the user's own code is not misreported as a timeout.
-    if (interruptBuffer && Atomics.load(interruptBuffer, SLOT_DEADLINE) === 1) {
+    if (deadlineBuffer && Atomics.load(deadlineBuffer, 0) === 1) {
       timedOut = true;
       error = `TimeoutError: code execution exceeded ${TIMEOUT_MS / 1000} seconds`;
     } else {
@@ -161,10 +151,8 @@ self.addEventListener('message', ({ data }) => {
       }
     }
   } finally {
-    if (interruptBuffer) {
-      Atomics.store(interruptBuffer, SLOT_SIGNAL, 0);
-      Atomics.store(interruptBuffer, SLOT_DEADLINE, 0);
-    }
+    if (interruptSignal) Atomics.store(interruptSignal, 0, 0);
+    if (deadlineBuffer) Atomics.store(deadlineBuffer, 0, 0);
     try {
       pyodide.runPython(
         '__import__("sys").stdout = __import__("sys").__stdout__\n' +
