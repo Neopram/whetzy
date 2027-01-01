@@ -349,11 +349,20 @@ async def revenuecat_webhook(
         # Neither source nor destination aliases are persisted or inferred here.
         final_status = "manual_review"
         review_reason = "transfer_owner_decision_required"
+    elif (
+        event_type == "CANCELLATION" and event.get("cancel_reason") == "BILLING_ERROR"
+    ):
+        # A failed renewal attempt is not an entitlement expiration. Preserve
+        # current access until RevenueCat sends EXPIRATION after any grace period.
+        final_status = "ignored_unsupported"
+        review_reason = "billing_error_wait_for_expiration"
     elif event_type == "REFUND" or (
         event_type == "CANCELLATION" and event.get("cancel_reason") == "CUSTOMER_SUPPORT"
+    ) or (
+        event_type == "EXPIRATION" and event.get("expiration_reason") == "CUSTOMER_SUPPORT"
     ):
         # RevenueCat reports subscription refunds as CANCELLATION with
-        # cancel_reason=CUSTOMER_SUPPORT, not as a separate REFUND event type.
+        # cancel_reason=CUSTOMER_SUPPORT; EXPIRATION may also report that reason.
         # Refund ownership and paid-through access remain an Owner decision;
         # retain evidence without silently granting or revoking access.
         final_status = "manual_review"
