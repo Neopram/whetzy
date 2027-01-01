@@ -174,21 +174,27 @@ async def test_valid_hmac_signature_accepts_the_exact_raw_request_body(client, u
     assert user.subscription_provider == "revenuecat"
 
 
-@pytest.mark.parametrize("signature_mode", ["tampered", "stale"])
+@pytest.mark.parametrize("signature_mode", ["tampered", "stale", "raw_body_changed"])
 async def test_invalid_or_stale_hmac_signature_is_rejected(client, monkeypatch, signature_mode):
     secret = "rc-signing-secret"
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", secret)
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS", 300)
     payload = _event("INITIAL_PURCHASE", str(uuid.uuid4()))
+    sent_payload = payload
     if signature_mode == "stale":
         signature = _hmac_signature(payload, secret=secret, timestamp=int(time.time()) - 301)
+    elif signature_mode == "raw_body_changed":
+        signature = _hmac_signature(payload, secret=secret)
+        # A semantically identical JSON body with one extra trailing space has
+        # different bytes and must not validate against the original signature.
+        sent_payload = payload + b" "
     else:
         valid = _hmac_signature(payload, secret=secret)
         signature = valid[:-1] + ("0" if valid[-1] != "0" else "1")
     response = await client.post(
         f"{BILLING}/revenuecat/webhook",
-        content=payload,
+        content=sent_payload,
         headers=_rc_headers(hmac_signature=signature),
     )
     assert response.status_code == 400
