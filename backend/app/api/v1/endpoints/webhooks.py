@@ -213,7 +213,7 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
             await _apply_refund(db, data, event_record)
         elif event_type == "payout.completed":
             await handle_payout_completed(data, db)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - rollback and map any processing failure to a safe 500
         logger.error(
             "Paddle webhook processing failed: type=%s error_type=%s",
             event_type,
@@ -431,7 +431,7 @@ async def _apply_refund(
             cancel_ok = await paddle_billing.cancel_subscription(
                 str(subscription_id), immediately=True
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - preserve manual-review state after post-commit provider failure
             # Do not log provider identifiers or response payloads.
             logger.error(
                 "Paddle cancellation after refund failed: error_type=%s",
