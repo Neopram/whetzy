@@ -84,6 +84,10 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     if sandbox is not None:
         assert "connect-src 'none'" in sandbox
         assert "frame-ancestors 'self'" in sandbox
+        # The child sandbox has its own strict CSP and does not need
+        # cross-origin isolation; the application shell keeps global COOP/COEP.
+        assert "! Cross-Origin-Opener-Policy" in sandbox
+        assert "! Cross-Origin-Embedder-Policy" in sandbox
 
 
 def test_hay_package_lock() -> None:
