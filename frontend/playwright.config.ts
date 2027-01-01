@@ -51,6 +51,18 @@ export default defineConfig({
         launchOptions: { executablePath, args: ['--test-third-party-cookie-phaseout'] },
       },
     },
+    {
+      name: 'firefox-sandbox',
+      testMatch: /sandbox\\.spec\\.ts/,
+      grep: /JavaScript opaque-origin sandbox isolation/,
+      use: { ...devices['Desktop Firefox'], locale: 'es-ES', launchOptions: { executablePath } },
+    },
+    {
+      name: 'webkit-sandbox',
+      testMatch: /sandbox\\.spec\\.ts/,
+      grep: /JavaScript opaque-origin sandbox isolation/,
+      use: { ...devices['Desktop Safari'], locale: 'es-ES', launchOptions: { executablePath } },
+    },
   ],
   // Skipped when E2E_BASE_URL is set (local runs against servers already
   // started by hand); CI always starts fresh so both come up from a clean,
