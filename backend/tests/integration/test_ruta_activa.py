@@ -40,7 +40,7 @@ async def _register(client) -> dict[str, str]:
         f"{BASE}/auth/register",
         json={"email": f"ra{i}@example.com", "username": f"ra_{i}", "password": "Str0ng!Pass",
               "display_name": "RA", "language": "es", "age_confirmed": True},
-        headers={"X-Forwarded-For": f"198.18.0.{i}"},
+        headers={"X-Real-IP": f"198.18.0.{i}"},
     )
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}

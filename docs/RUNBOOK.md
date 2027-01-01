@@ -580,7 +580,7 @@ management»): `GET /admin/users ?q&page`, `GET /admin/users/{id}`,
 | «No me llega el correo de verificación» | El alumno pulsa «Reenviar» en la franja de la app (45.3; 60 s entre envíos) y mira en spam. Si sigue sin llegar: logs de Railway (`email_sent ... subject='Verifica tu email en Whetzy'` o `email_failed`) y el panel de Resend (entregado, rebotado, bloqueado) |
 | AI tutor returns `provider=fallback` | GROQ_API_KEY not set or invalid |
 | RAG not used (`grounded=false`) | BM25 index not built yet — it starts async in `main.py`; check logs for `rag_ready` |
-| Rate limit 429 in tests | Each test must use a unique X-Forwarded-For header |
+| Rate limit 429 in tests | Each test must use a unique X-Real-IP header |
 | Alembic error "target database is not up to date" | Run `alembic upgrade head` |
 
 ## App iOS: lo que hay y qué falta para probarla en un iPhone (D.2, 2026-10-20)

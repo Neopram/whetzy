@@ -35,6 +35,17 @@ for (const lang of ['es', 'en'] as const) {
       }, lang);
       await page.waitForTimeout(300);
       await page.evaluate((s) => {
+        (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s });
+      }, screen);
+
+      // La métrica empieza con el esqueleto estable: excluye la salida animada de Home.
+      await expect(page.getByTestId('home-screen')).toHaveCount(0);
+      const busy = page.locator('[aria-busy="true"]:visible').first();
+      await expect(busy).toBeVisible();
+      await expect(busy.locator('[data-skeleton]')).toBeVisible();
+      await expect(page.locator('[data-boot-splash]')).toHaveCount(0);
+      await waitForAnimations(page);
+      await page.evaluate(() => {
         (window as unknown as { __cls: number }).__cls = 0;
         (window as unknown as { __clsSources: string[] }).__clsSources = [];
         type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
@@ -51,21 +62,8 @@ for (const lang of ['es', 'en'] as const) {
             }
           }
         }).observe({ type: 'layout-shift', buffered: false });
-        (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s });
-      }, screen);
+      });
 
-      // La Home tarda en irse (AnimatePresence `mode="wait"`) y sus misiones
-      // recargan al cambiar el idioma: su esqueleto pasaba por el de la pantalla
-      // nueva (mutación del 2026-10-24: la Cartera sin esqueleto seguía en verde).
-      await expect(page.getByTestId('home-active-track')).toHaveCount(0);
-
-      // Esqueleto: el contenedor ocupado y su forma, no un texto suelto. Solo los
-      // visibles: la pantalla que se va puede dejar un esqueleto oculto en el DOM.
-      const busy = page.locator('[aria-busy="true"]:visible').first();
-      await expect(busy).toBeVisible();
-      await expect(busy.locator('[data-skeleton]')).toBeVisible();
-      await expect(page.locator('[data-boot-splash]')).toHaveCount(0);
-      await waitForAnimations(page);
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
 

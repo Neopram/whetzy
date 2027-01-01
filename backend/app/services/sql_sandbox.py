@@ -27,6 +27,7 @@ import asyncio
 import multiprocessing
 import sqlite3
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
 
@@ -119,7 +120,9 @@ def check_sql(code: str, test: str, time_limit_s: float = TIME_LIMIT_S) -> SqlCh
     if not has_statement(test):
         return SqlCheck(passed=False, error="step has no test")
     receiver, sender = _CTX.Pipe(duplex=False)
-    child = _CTX.Process(
+    # typeshed omite BaseContext.Process aunque get_context() lo proporciona.
+    process_factory: Callable[..., multiprocessing.Process] = _CTX.Process  # type: ignore[attr-defined]
+    child = process_factory(
         target=_check_in_child, args=(code, test, time_limit_s, sender), daemon=True
     )
     child.start()
