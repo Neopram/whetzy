@@ -2616,3 +2616,26 @@ La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorn
 
 **Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
 un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).
+
+## ADR-10B — Opaque-origin JavaScript exercise isolation (2026-11-30)
+
+**Decision (owner-directed implementation):** JavaScript learner code must not execute in a same-origin Dedicated Worker. The host creates a hidden iframe with `sandbox="allow-scripts"` and deliberately omits `allow-same-origin`, `allow-forms`, `allow-popups`, and navigation permissions. This gives the frame a unique opaque origin. A response-CSP-pinned bootstrap inside that frame creates a Blob Dedicated Worker; learner code executes only in that Worker, with no DOM, no app origin, and no application/API network access.
+
+**Transport:** the host transfers one `MessagePort` to the sandbox frame. The frame transfers a second, private port to the Worker. Only the private port is used to return the structured result; ordinary `self.postMessage` events from learner code are never forwarded as trusted results. The host destroys the entire iframe on completion or timeout. Code is capped at 50 KiB and captured output at 64 KiB.
+
+**Security properties intended by this design:**
+- no `allow-same-origin`: the execution document and its Blob Worker must have an opaque origin, not the Whetzy origin;
+- no host DOM: learner code executes in a Worker, not in the iframe document;
+- no app storage: IndexedDB/CacheStorage access is tested against host-origin marker data;
+- no network/imports/nested workers: enforced by response CSP and disabled Worker/SharedWorker constructors as defense in depth;
+- bounded source/output and host-owned termination/recovery.
+
+**Why this supersedes the earlier design:** ADR-10 rejected iframe execution in 2026-09-18 because it would expose DOM APIs and add a document lifecycle. The new design does not execute learner code in the iframe document; the iframe is a trusted, isolated Worker factory only. The previous same-origin Worker violated the stronger storage-isolation requirement because CSP network directives do not revoke origin-scoped storage APIs.
+
+**Owner approval boundary:** the repository owner explicitly instructed implementation/approval of resolution for the playground P0 in this conversation on 2026-11-30. This records approval to implement this architecture, not independent security sign-off or permission to release. The P0 remains open until the exact-SHA Chromium test and a reviewed Firefox/WebKit matrix demonstrate opaque-origin storage isolation, CSP denials, message integrity, timeout and recovery. No claim of browser execution is made by this ADR.
+
+**Alternatives rejected:** same-origin Worker (cannot isolate origin storage); execute code directly in sandbox iframe (would expose that frame's DOM to learner code); execute code in host page (unacceptable); server execution (separate product/security/operations model and no offline execution).
+
+**Rollout:** same-origin `/js-worker.js` entrypoint is removed. New frame route is served with a pinned script hash, `worker-src blob:`, `connect-src 'none'`, `frame-ancestors 'self'`, and `X-Frame-Options: SAMEORIGIN`. The iframe sandbox attribute remains the origin isolation boundary; response CSP is defense in depth.
+
+**Amendment — 2026-12-01, based on the first real Chromium run:** do **not** send `X-Frame-Options: SAMEORIGIN` on `/js-sandbox-frame.html`. The iframe is deliberately assigned an opaque origin by omitting `allow-same-origin`; XFO SAMEORIGIN can reject this combination before the trusted bootstrap runs. The route removes inherited XFO and relies on the explicit response directive `frame-ancestors 'self'` to restrict which parent origin may embed it. The `sandbox="allow-scripts"` attribute, no-network CSP, pinned bootstrap, private MessagePort transport and host-owned termination remain unchanged. Vite dev/preview mirrors the same header behavior. This is a targeted correction to the response-header policy, not a relaxation of the sandbox execution boundary. Exact-SHA browser verification remains required.
