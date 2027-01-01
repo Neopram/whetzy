@@ -358,8 +358,32 @@ async def revenuecat_webhook(
         final_status = "ignored_unresolved"
         review_reason = "user_not_resolved"
     else:
+        # A user has one active entitlement slot in Whetzy. While a RevenueCat
+        # entitlement is live, only events tied to the same pseudonymous
+        # transaction identity may change it. Without this guard, a delayed
+        # EXPIRATION from an older/different purchase could revoke the current
+        # subscription even though per-entity ordering looked valid.
+        if user.is_premium and user.subscription_provider == "revenuecat":
+            current_entity_ref = await db.scalar(
+                select(BillingProviderEvent.entity_id)
+                .where(
+                    BillingProviderEvent.provider == "revenuecat",
+                    BillingProviderEvent.user_id == user.id,
+                    BillingProviderEvent.status == "processed",
+                    BillingProviderEvent.entity_id.is_not(None),
+                )
+                .order_by(
+                    BillingProviderEvent.occurred_at.desc(),
+                    BillingProviderEvent.processed_at.desc(),
+                )
+                .limit(1)
+            )
+            if entity_ref is None or current_entity_ref != entity_ref:
+                final_status = "manual_review"
+                review_reason = "different_revenuecat_subscription_active"
+
         latest = None
-        if entity_ref is not None:
+        if final_status == "received" and entity_ref is not None:
             latest = await db.scalar(
                 select(func.max(BillingProviderEvent.occurred_at)).where(
                     BillingProviderEvent.provider == "revenuecat",
