@@ -19,6 +19,8 @@ Covers:
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import itertools
 import json
 import time
@@ -74,8 +76,22 @@ def _event(event_type: str, app_user_id: str, **extra) -> bytes:
     return json.dumps(body).encode()
 
 
-def _rc_headers(configured: bool = True) -> dict:
-    return {**_h(), "Authorization": FAKE_AUTH if configured else "wrong-secret", "Content-Type": "application/json"}
+def _rc_headers(configured: bool = True, hmac_signature: str | None = None) -> dict:
+    headers = {
+        **_h(),
+        "Authorization": FAKE_AUTH if configured else "wrong-secret",
+        "Content-Type": "application/json",
+    }
+    if hmac_signature is not None:
+        headers["X-RevenueCat-Webhook-Signature"] = hmac_signature
+    return headers
+
+
+def _hmac_signature(payload: bytes, *, secret: str, timestamp: int | None = None) -> str:
+    timestamp = int(time.time()) if timestamp is None else timestamp
+    signed = str(timestamp).encode("ascii") + b"." + payload
+    digest = hmac.new(secret.encode("utf-8"), signed, hashlib.sha256).hexdigest()
+    return f"t={timestamp},v1={digest}"
 
 
 async def test_webhook_returns_503_when_not_configured(client):
@@ -108,6 +124,74 @@ async def test_webhook_missing_authorization_returns_400(client, monkeypatch):
         headers={**_h(), "Content-Type": "application/json"},
     )
     assert r.status_code == 400
+
+
+async def test_hmac_signature_is_required_when_signing_secret_is_configured(client, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", "rc-signing-secret")
+    payload = _event("INITIAL_PURCHASE", str(uuid.uuid4()))
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 400
+    assert "signature" in response.text.lower()
+
+
+async def test_hmac_signature_without_configured_secret_fails_closed(client, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", "")
+    payload = _event("INITIAL_PURCHASE", str(uuid.uuid4()))
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(hmac_signature="t=1,v1=" + "0" * 64),
+    )
+    assert response.status_code == 503
+
+
+async def test_valid_hmac_signature_accepts_the_exact_raw_request_body(client, user, db_session, monkeypatch):
+    secret = "rc-signing-secret"
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", secret)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    payload = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 30 * 86_400_000,
+    )
+    signature = _hmac_signature(payload, secret=secret)
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(hmac_signature=signature),
+    )
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_provider == "revenuecat"
+
+
+@pytest.mark.parametrize("signature_mode", ["tampered", "stale"])
+async def test_invalid_or_stale_hmac_signature_is_rejected(client, monkeypatch, signature_mode):
+    secret = "rc-signing-secret"
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", secret)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS", 300)
+    payload = _event("INITIAL_PURCHASE", str(uuid.uuid4()))
+    if signature_mode == "stale":
+        signature = _hmac_signature(payload, secret=secret, timestamp=int(time.time()) - 301)
+    else:
+        valid = _hmac_signature(payload, secret=secret)
+        signature = valid[:-1] + ("0" if valid[-1] != "0" else "1")
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=payload,
+        headers=_rc_headers(hmac_signature=signature),
+    )
+    assert response.status_code == 400
 
 
 async def test_initial_purchase_activates_subscription(client, user, db_session, monkeypatch):
