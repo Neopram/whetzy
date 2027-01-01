@@ -22,6 +22,38 @@ import { injectBuildVersion } from './scripts/swVersion.js'
  * to `_redirects`, so this plugin exists purely to make local `vite preview`
  * measurements trustworthy, not to change any production behavior.
  */
+function exerciseWorkerCspPlugin(): Plugin {
+  const policies: Record<string, string> = {
+    '/js-sandbox-frame.html':
+      "default-src 'none'; script-src 'sha256-yKHqLoq594YU3kY5SwO/4w9Rq/Y95ZlzajsZuLw30/U=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+    '/sql-worker.js':
+      "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/pyodide-worker.js':
+      "default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+  };
+  return {
+    name: 'exercise-worker-csp',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        next();
+      });
+    },
+  };
+}
+
 function cloudflarePrettyUrlsPreviewPlugin(): Plugin {
   return {
     name: 'cloudflare-pretty-urls-preview',
@@ -414,6 +446,7 @@ function typecheckPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     typecheckPlugin(),
+    exerciseWorkerCspPlugin(),
     buildCommitMetaPlugin(),
     swVersionPlugin(),
     react(),
