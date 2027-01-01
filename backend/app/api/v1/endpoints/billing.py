@@ -278,11 +278,15 @@ async def revenuecat_webhook(
     """
     payload = await request.body()
     try:
-        event = revenuecat_service.verify_webhook(payload, authorization)
+        event = revenuecat_service.verify_webhook(
+            payload,
+            authorization,
+            request.headers.get("X-RevenueCat-Webhook-Signature"),
+        )
     except RuntimeError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except ValueError as exc:
-        logger.warning("RevenueCat webhook rejected: invalid authorization or signature")
+        logger.warning("RevenueCat webhook rejected: invalid authorization or HMAC signature")
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     event_type = event.get("type")
