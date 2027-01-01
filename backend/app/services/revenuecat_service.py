@@ -22,9 +22,11 @@ for the Webhooks tool" per RevenueCat's own docs at the time of writing).
 
 from __future__ import annotations
 
+import hashlib
 import hmac
 import json
 import logging
+import time
 import uuid
 from datetime import UTC, datetime
 from typing import Any
@@ -59,13 +61,79 @@ def _entitlement_to_tier() -> dict[str, str]:
     return m
 
 
-def verify_webhook(payload: bytes, authorization_header: str | None) -> dict[str, Any]:
+def _verify_hmac_signature(
+    payload: bytes,
+    signature_header: str | None,
+    *,
+    now: float | None = None,
+) -> None:
+    """Verify RevenueCat's optional HMAC header over the exact request bytes.
+
+    RevenueCat signs "<timestamp>.<raw_json_body>". If an HMAC secret is
+    configured, every delivery must carry a valid, fresh signature. A
+    signature header without a configured secret is also rejected so enabling
+    signing in the provider dashboard cannot silently fall back to
+    Authorization-only validation.
+    """
+    secret = settings.REVENUECAT_WEBHOOK_HMAC_SECRET
+    if not secret:
+        if signature_header:
+            raise RuntimeError(
+                "RevenueCat HMAC signature received but REVENUECAT_WEBHOOK_HMAC_SECRET is not configured"
+            )
+        return
+    if not signature_header:
+        raise ValueError("Missing X-RevenueCat-Webhook-Signature header")
+
+    parts: dict[str, str] = {}
+    for part in signature_header.split(","):
+        key, separator, value = part.strip().partition("=")
+        if not separator or key not in {"t", "v1"} or key in parts:
+            if key in {"t", "v1"}:
+                raise ValueError("Malformed X-RevenueCat-Webhook-Signature header")
+            continue
+        parts[key] = value.strip()
+
+    raw_timestamp = parts.get("t", "")
+    supplied_signature = parts.get("v1", "")
+    if not raw_timestamp.isascii() or not raw_timestamp.isdecimal():
+        raise ValueError("Invalid RevenueCat HMAC timestamp")
+    try:
+        signature_bytes = bytes.fromhex(supplied_signature)
+    except ValueError as exc:
+        raise ValueError("Invalid RevenueCat HMAC signature") from exc
+    if len(signature_bytes) != hashlib.sha256().digest_size:
+        raise ValueError("Invalid RevenueCat HMAC signature")
+
+    signed_payload = raw_timestamp.encode("ascii") + b"." + payload
+    expected_signature = hmac.new(
+        secret.encode("utf-8"),
+        signed_payload,
+        hashlib.sha256,
+    ).digest()
+    if not hmac.compare_digest(expected_signature, signature_bytes):
+        raise ValueError("Invalid RevenueCat HMAC signature")
+
+    tolerance = settings.REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS
+    if tolerance < 0:
+        raise RuntimeError("REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS must be non-negative")
+    current_time = time.time() if now is None else now
+    if abs(current_time - int(raw_timestamp)) > tolerance:
+        raise ValueError("RevenueCat HMAC timestamp outside tolerance")
+
+
+def verify_webhook(
+    payload: bytes,
+    authorization_header: str | None,
+    signature_header: str | None = None,
+    *,
+    now: float | None = None,
+) -> dict[str, Any]:
     """Parse and authenticate a RevenueCat webhook request.
 
-    Raises ``RuntimeError`` if the rail isn't configured (mirrors
-    stripe_service.verify_webhook's own RuntimeError for the same case).
-    Raises ``ValueError`` on a missing/wrong Authorization header or
-    unparseable body — callers map both to 4xx, same as the Stripe endpoint.
+    The Authorization header is always required. HMAC is optional at first,
+    but becomes mandatory for every delivery when its signing secret is set.
+    The signature is verified against raw body bytes before JSON parsing.
     """
     if not _configured():
         raise RuntimeError("RevenueCat not configured: set REVENUECAT_WEBHOOK_AUTHORIZATION")
@@ -73,10 +141,13 @@ def verify_webhook(payload: bytes, authorization_header: str | None) -> dict[str
         authorization_header, settings.REVENUECAT_WEBHOOK_AUTHORIZATION
     ):
         raise ValueError("Invalid Authorization header")
+    _verify_hmac_signature(payload, signature_header, now=now)
     try:
         body = json.loads(payload)
     except json.JSONDecodeError as exc:
         raise ValueError("Invalid JSON body") from exc
+    if not isinstance(body, dict):
+        raise ValueError("Invalid JSON envelope")  # noqa: TRY004
     event = body.get("event")
     if not isinstance(event, dict):
         # ValueError, not TypeError: this is untrusted request data, not a
