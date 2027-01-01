@@ -38,7 +38,14 @@ function exerciseWorkerCspPlugin(): Plugin {
         const pathname = (req.url ?? '').split('?')[0];
         const policy = policies[pathname];
         if (policy) res.setHeader('Content-Security-Policy', policy);
-        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        if (pathname === '/js-sandbox-frame.html') {
+          res.removeHeader('X-Frame-Options');
+          // This frame runs only a bounded Blob Worker and does not need
+          // cross-origin isolation; keeping the app-wide COEP credentialless
+          // header here breaks worker startup in Firefox's opaque-origin frame.
+          res.removeHeader('Cross-Origin-Opener-Policy');
+          res.removeHeader('Cross-Origin-Embedder-Policy');
+        }
         next();
       });
     },
@@ -47,7 +54,14 @@ function exerciseWorkerCspPlugin(): Plugin {
         const pathname = (req.url ?? '').split('?')[0];
         const policy = policies[pathname];
         if (policy) res.setHeader('Content-Security-Policy', policy);
-        if (pathname === '/js-sandbox-frame.html') res.removeHeader('X-Frame-Options');
+        if (pathname === '/js-sandbox-frame.html') {
+          res.removeHeader('X-Frame-Options');
+          // This frame runs only a bounded Blob Worker and does not need
+          // cross-origin isolation; keeping the app-wide COEP credentialless
+          // header here breaks worker startup in Firefox's opaque-origin frame.
+          res.removeHeader('Cross-Origin-Opener-Policy');
+          res.removeHeader('Cross-Origin-Embedder-Policy');
+        }
         next();
       });
     },
