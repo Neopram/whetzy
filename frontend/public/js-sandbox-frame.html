@@ -34,6 +34,8 @@
       const MAX_LOG_ARGS = 32;
       const MAX_LOG_ARG_CHARS = 2048;
       const MAX_LOG_LINE_CHARS = 8192;
+      const MAX_LOG_CALLS = 2048;
+      let logCalls = 0;
       const describeValue = (value) => {
         if (value === null) return "null";
         switch (typeof value) {
@@ -56,7 +58,8 @@
         }
       };
       const log = (...args) => {
-        if (outputSize >= ${MAX_OUTPUT_CHARS}) return;
+        if (outputSize >= ${MAX_OUTPUT_CHARS} || logCalls >= MAX_LOG_CALLS) return;
+        logCalls += 1;
         const visibleCount = Math.min(args.length, MAX_LOG_ARGS);
         const parts = [];
         for (let index = 0; index < visibleCount; index += 1) {
@@ -64,10 +67,12 @@
         }
         if (args.length > visibleCount) parts.push("[additional arguments omitted]");
         const line = parts.join(" ").slice(0, MAX_LOG_LINE_CHARS);
-        const remaining = ${MAX_OUTPUT_CHARS} - outputSize;
+        const separatorSize = logs.length > 0 ? 1 : 0;
+        const remaining = ${MAX_OUTPUT_CHARS} - outputSize - separatorSize;
+        if (remaining <= 0) return;
         const clipped = line.slice(0, remaining);
         logs.push(clipped);
-        outputSize += clipped.length;
+        outputSize += clipped.length + separatorSize;
       };
       const safeConsole = { log, error: log, warn: log, info: log, debug: log };
 
