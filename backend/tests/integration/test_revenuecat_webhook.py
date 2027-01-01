@@ -518,6 +518,96 @@ async def test_customer_support_refund_is_manual_review_and_does_not_change_enti
     assert row.review_reason == "refund_owner_decision_required"
 
 
+async def test_billing_error_cancellation_does_not_change_live_access(client, user, db_session, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"billing-error-{user.id}"
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 60 * 60 * 1000,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    billing_error = _event(
+        "CANCELLATION",
+        str(user.id),
+        cancel_reason="BILLING_ERROR",
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    event_id = json.loads(billing_error)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=billing_error, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "ignored_unsupported"
+    assert row.review_reason == "billing_error_wait_for_expiration"
+
+
+async def test_customer_support_expiration_stays_in_manual_review(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"refund-expiration-{user.id}"
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 60 * 60 * 1000,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    refund_expiration = _event(
+        "EXPIRATION",
+        str(user.id),
+        expiration_reason="CUSTOMER_SUPPORT",
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    event_id = json.loads(refund_expiration)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=refund_expiration, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "refund_owner_decision_required"
+
+
 async def test_expiration_revokes_access(client, user, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
