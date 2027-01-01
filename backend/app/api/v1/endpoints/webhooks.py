@@ -322,7 +322,11 @@ async def _apply_subscription(
     # custom_data.user_id, or the stored subscription_id when Paddle's
     # documented nullable custom_data field is absent. Reuse that resolution;
     # never grant to an account not linked to this signed subscription event.
-    user_id = paddle_billing.resolve_user_id(data) or event_record.user_id
+    # The receiver has already resolved and validated the canonical owner:
+    # linked subscription ID takes precedence over provider-supplied custom_data.
+    # Do not parse custom_data again here: a syntactically valid but nonexistent
+    # UUID must not shadow the valid owner resolved from the signed subscription.
+    user_id = event_record.user_id
     user = await db.get(User, user_id) if user_id else None
     if user is None:
         # The provider event is retained without raw identifiers; it cannot grant
