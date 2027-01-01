@@ -214,7 +214,6 @@ describe('useRuntime', () => {
   });
 
   it('releases the concurrency slot when the host watchdog times out', async () => {
-    vi.useFakeTimers();
     const { result } = renderHook(() => useRuntime('js'));
     const sandbox = mockSandboxFrameResponse(
       { output: 'recovered', error: null, timedOut: false },
@@ -225,7 +224,8 @@ describe('useRuntime', () => {
       await Promise.resolve();
       expect(sandbox.framePostMessage).toHaveBeenCalledTimes(1);
 
-      await vi.advanceTimersByTimeAsync(3100);
+      // The host watchdog fires 3 seconds after the requested worker timeout.
+      await new Promise((resolve) => setTimeout(resolve, 3150));
       await expect(stalledRun).resolves.toEqual({
         output: '',
         error: 'Isolated runtime watchdog did not respond',
@@ -243,7 +243,6 @@ describe('useRuntime', () => {
       });
     } finally {
       sandbox.restore();
-      vi.useRealTimers();
     }
   });
 
