@@ -73,8 +73,7 @@ pwsh scripts/estado.ps1 -Quitar                 # borra esa tarea
 | Repo | `VITE_FEEDBACK_EMAIL`, carpeta iOS | — (avisos) | Ficheros de `origin/master` |
 | Repo | `sync.ps1` | Vuelve a aparecer y restaura con `pg_restore --clean` sobre una URL de Railway (§6) | Fichero |
 
-En GitHub, los checks de **GitHub Actions se cuentan aparte**. Sin runner (H.13), fallan en todos
-los PR y su rojo no dice nada del PR.
+En GitHub, los checks de **GitHub Actions se cuentan aparte**. **Actualización al 2027-01-01:** el workflow sí ejecuta jobs; el run [53137407091](https://github.com/Neopram/whetzy/actions/runs/53137407091) terminó con fallos en auditoría de dependencias, E2E y compilación Android. Ya no describir el estado actual como `runner_id: 0`. El PR #522 pasó sus cinco checks en su SHA; #523 pasó cuatro de cinco y falló backend. La foto completa está en `ESTADO_VERIFICADO_2027-01-01.md`.
 
 **Lo que no comprueba y por qué:**
 - **El estado de las sesiones de Claude.** Solo se lee con las herramientas de una sesión, no hay API
@@ -91,7 +90,7 @@ los PR y su rojo no dice nada del PR.
 |---|---|---|---|
 | **Programador de tareas de Windows** | **Listo**: `estado.ps1 -Registrar` | Nada en la nube. Probado con PowerShell 7.4.6 en Linux; el registro de la tarea solo puede probarse en Windows [P] | 0 |
 | **Railway (cron job)** | Propuesto | Crear un servicio nuevo es nivel H (`CONECTORES.md`): lo decide el dueño | Solo mientras corre [V: docs de Railway] |
-| **GitHub Actions** | Propuesto | `.github/**` es de S5 (SESIONES §3), y H.13: ningún job recibe runner desde el 2026-10-01 | Minutos de Actions |
+| **GitHub Actions** | Activo: `.github/workflows/ci.yml` ejecuta backend, frontend, E2E y Android | El run de `master` actual falla en pasos concretos; revisar logs del SHA exacto. No crear un workflow duplicado para resolver una supuesta falta de runners | Minutos de Actions |
 | **Cloudflare** | No recomendado | Pages no tiene cron. Un Worker con cron obligaría a reescribir el script en JS, y el script ya lee Cloudflare desde fuera | — |
 
 **Railway cron.** Railway ejecuta el comando de arranque del servicio según un horario de crontab en

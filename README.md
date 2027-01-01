@@ -55,9 +55,11 @@ docker-compose.yml, .github/workflows/ci.yml, .env.example
 
 ## Status
 Start at `docs/README.md`. The source of truth for progress and human blockers is
-`docs/AUTONOMOUS_STATE.md`; the scope is `docs/CATALOGO_MAESTRO.md`; the honest
+`docs/AUTONOMOUS_STATE.md`; the latest code/CI snapshot is `docs/ESTADO_VERIFICADO_2027-01-01.md`; the scope is `docs/CATALOGO_MAESTRO.md`; the honest
 competitive position (fixed weights, latest recalculation in §14) is
-`docs/competitive-teardown.md`. `docs/STATUS.md` is a historical per-session log.
+`docs/competitive-teardown.md`. The latest code/CI evidence snapshot is
+[`docs/ESTADO_VERIFICADO_2027-01-01.md`](docs/ESTADO_VERIFICADO_2027-01-01.md).
+`docs/STATUS.md` is a historical per-session log.
 
 ## License
 Code: proprietary, all rights reserved. Original educational content in `content/`: CC BY-NC-ND 4.0 (`LICENSE` §2). Third-party material keeps its own licence (`content/sources/index.json`). Details in [`LICENSE`](LICENSE).

@@ -4,6 +4,7 @@
 + PR (ADR-45); `master` lo sigue fusionando solo el dueño. Trampas del entorno medidas:
 `docs/CIERRE_2026-09-30.md` §7.
 
+- Estado contrastado más reciente: `docs/ESTADO_VERIFICADO_2027-01-01.md` (código, CI, PR y bloqueos; snapshot de evidencia, no sustituye el ledger).
 - Fuente de verdad del progreso: `docs/AUTONOMOUS_STATE.md` — **no lo leas entero**
   (~29.500 tokens). `python scripts/ledger.py next` responde «qué toca ahora» en ~114;
   `show <ID>`, `series <N>`, `blocked`, `inv`, `stats`. Parsea el ledger, no lo duplica:
@@ -45,9 +46,7 @@
   hasta que la guarda 37.0 esté en verde.
 - **Puerta local antes de cada push** (2026-09-20). `git push origin master` despliega a
   producción y hasta esa fecha no había **nada** en medio: cero hooks de git, y el
-  `.github/workflows/ci.yml` depende de la facturación de GitHub Actions: corrió en verde
-  el 2026-10-01 (runs de los #60 y #61) y desde ese mismo día, ~12:52 UTC, ningún job
-  recibe runner (`runner_id: 0`, sin pasos; H.13). La puerta local es la que vale. Dos niveles:
+  `.github/workflows/ci.yml` depende de GitHub Actions. **No usar el estado de runners de 2026-10 como estado actual:** el 2027-01-01 el run [53137407091](https://github.com/Neopram/whetzy/actions/runs/53137407091) ejecutó los cuatro jobs y falló en pasos concretos (pip-audit, npm audit, E2E y APK Android). El PR #522 sí pasó sus cinco checks en su SHA del 2026-12-26; #523 pasó cuatro de cinco y falló backend. Ver `docs/ESTADO_VERIFICADO_2027-01-01.md`. La puerta local sigue siendo necesaria, pero un job ejecutado y fallido **sí aporta evidencia**. Dos niveles:
   `.githooks/pre-push` **bloquea** (~20-30 s: ruff, guardas de esquema y contrato, y
   banco de preguntas / `check_docs.py` solo si cambió contenido o docs);
   `scripts/ci_local.sh` corre **al fondo sin bloquear** (suite entera, `tests/content`,
@@ -67,7 +66,7 @@
 - Fuentes de contenido: **solo gratuitas y legales** (ADR-11) — reutilizar MIT/Apache/BSD/CC BY/CC0/PSF/dominio público; CC BY-SA **no** se reutiliza (ADR-47, valor por defecto de H.LIC); CC BY-NC y propietario se cita, nunca se copia. Biblioteca: `docs/CATALOGO_MAESTRO.md` §2.1
 - Social login: si existe cualquier OAuth, **Sign in with Apple es obligatorio** antes de enviar a App Store (4.8, ADR-13)
 - DB local: Docker `:5433`, `neurium` / `neurium_dev` / db `neurium`
-- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261113_questions_is_active` (78 migraciones)
+- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261116_skill_bkt_params` (79 migraciones)
 - LLM: `qwen/qwen3.8-27b` en Groq
 - OpenAPI en `/api/v1/openapi.json`; `POST /quiz/start` devuelve el id en `.question.id`
 

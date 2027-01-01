@@ -26,7 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261116_skill_bkt_params` (79 migraciones) |
-| Contenido | **14.021 preguntas** / 35 tracks / 912 skills / **912 lecciones (100 %)** / **1.335 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **14.021 preguntas** (último recuento documentado; pendiente de recalcular) / 35 tracks / 963 skills (IDs distintos en `tracks.json`) / **912 lecciones** (cifra del último snapshot documentado; pendiente de recalcular) / **1.335 términos glosario** (último recuento documentado; pendiente de recalcular). Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
@@ -569,7 +569,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 > Decididas archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D: H.16, H.62, H.64, H.65.
 
 | H.12 | PRI 0 de seguridad — rotar la `GROQ_API_KEY`. Estuvo commite… |
-| H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322. **2026-11-06: de nuevo rojo** — `master` y las ramas fallan en ~4 s sin correr tests (p. ej. run 42213723937); causa sin investigar (¿facturación?), la puerta es la local |
+| H.13 | **Runner restaurado según evidencia actualizada 2027-01-01**: run [53137407091](https://github.com/Neopram/whetzy/actions/runs/53137407091) ejecutó backend, frontend, E2E y Android; `master` sigue en rojo por fallos en pip-audit, npm audit, E2E y APK, no por ausencia de runner. PR #522 pasó cinco checks en su SHA; véase `docs/ESTADO_VERIFICADO_2027-01-01.md`. No cerrar el estado de CI global hasta que `master` pase todos sus gates. |
 | H.2 | Apple Developer Program — y desde 2026-09-18 también bloquea… |
 | H.3 | Google Play Console |
 | H.5 | Submisión a stores |

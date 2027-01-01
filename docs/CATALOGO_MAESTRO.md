@@ -12,7 +12,7 @@
 > memoria del modelo, no una captura: la tarea **18.12** la sustituye por URL + fecha
 > o la borra. Un número sin comando ni URL es un bug de este doc.
 >
-> Última medición: 2026-10-16 (`python scripts/catalog_coverage.py` sobre `0de27ad`). Estado del banco: ver `## 1`.
+> Última medición de banco documentada: 2026-10-16 (`python scripts/catalog_coverage.py` sobre `0de27ad`). **Aviso de sincronización (2027-01-01):** el árbol actual de `tracks.json` contiene 35 tracks, 224 módulos y 963 IDs de skill distintos; la tabla de §1 conserva cifras de la medición de 2026-10-16 y no debe citarse como recuento actual de preguntas/lecciones/glosario. Para recalcular todos los totales, ejecutar `python scripts/project_snapshot.py`, `python scripts/catalog_coverage.py --json` y `python scripts/check_docs.py`. El contraste actual está en `ESTADO_VERIFICADO_2027-01-01.md`.
 > **Plan vigente desde el 2026-10-01 (ADR-54; sustituye el suelo y el ideal de ADR-53, que a su
 > vez sustituyó la meta de volumen de ADR-46):** cada track de aprendizaje tiene **una sola
 > forma**: 32 skills (8 módulos × 4) · 10 preguntas por skill, ≥ 3 de ellas **con código** (ejecutables o
