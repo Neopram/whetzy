@@ -210,7 +210,7 @@ async def stripe_webhook(
         if final_status == "received":
             try:
                 subscription = stripe_service.subscription_payload(event)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - Stripe SDK/transport failure must roll back so Stripe retries
                 # Do not persist a dedupe row when Stripe's subscription API
                 # is unavailable; returning 5xx lets Stripe retry delivery.
                 await db.rollback()
