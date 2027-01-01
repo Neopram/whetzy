@@ -354,11 +354,14 @@ class Settings(BaseSettings):
     # live keys): the mobile client shows no purchase UI and this webhook
     # rejects every request until REVENUECAT_WEBHOOK_AUTHORIZATION is set.
     #
-    # Auth: RevenueCat signs each webhook with the Authorization header value
-    # configured in its dashboard (not HMAC by default — verified live against
-    # revenuecat.com/docs/integrations/webhooks, 2026-09-27); the handler does
-    # a constant-time compare against this same value.
+    # Auth: the dashboard Authorization header remains required and is always
+    # compared in constant time. RevenueCat also supports optional HMAC signing
+    # over "<timestamp>.<raw_json_body>" via X-RevenueCat-Webhook-Signature.
+    # Set this secret only after enabling HMAC signing in the RevenueCat
+    # integration; once configured, missing/invalid/stale signatures fail closed.
     REVENUECAT_WEBHOOK_AUTHORIZATION: str = ""
+    REVENUECAT_WEBHOOK_HMAC_SECRET: str = ""
+    REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS: int = 300
     # RevenueCat "entitlement identifier" (configured in its dashboard, not a
     # store product id) → Whetzy tier, same shape as STRIPE_PRICE_* → tier.
     REVENUECAT_ENTITLEMENT_PLUS: str = ""   # "Pro" ($14.99/mes, ADR-41)
