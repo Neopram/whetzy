@@ -55,6 +55,7 @@ from app.models.payment import (
     PaymentWebhook,
     StripeCustomer,
 )
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.project import Project, ProjectStep, ProjectSubmission
 from app.models.push_subscription import PushSubscription
 from app.models.question_report import QuestionReport
@@ -68,6 +69,7 @@ __all__ = [
     "AuditLog",
     "Badge",
     "Base",
+    "BillingProviderEvent",
     "Bootcamp",
     "BootcampEnrollment",
     "BootcampWeek",

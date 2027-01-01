@@ -153,8 +153,8 @@ SNAP = {
     "glossary_terms": 1405,
     "courses": 224,
     "tracks": 35,
-    "migrations": 79,
-    "alembic_head": "20261116_skill_bkt_params",
+    "migrations": 81,
+    "alembic_head": "20261224_provider_event_ledger",
 }
 
 
@@ -180,7 +180,7 @@ class TestCifras:
         assert "**14,531 questions / 35 tracks /\n963 skills / 963 lessons (963 lesson files; skill mapping pending) / 1,405 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
         assert "**14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.405 términos glosario**" in led
-        assert "`20261116_skill_bkt_params` (79 migraciones en esta rama;" in led
+        assert "`20261224_provider_event_ledger` (81 migraciones en esta rama;" in led
 
     def test_es_idempotente_y_check_no_escribe(self, arbol: Path):
         # The fixture already reflects the live snapshot. Introduce one controlled

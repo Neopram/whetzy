@@ -19,17 +19,21 @@ import hmac
 import itertools
 import json
 import time
+from datetime import UTC, datetime
 from unittest.mock import MagicMock
 
+import pytest
 import stripe
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.core.security import create_access_token
 from app.models.analytics import AnalyticsEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.user import User
 
 BILLING = "/api/v1/billing"
 _ip_counter = itertools.count(400)
+_event_counter = itertools.count(1)
 
 FAKE_CUSTOMER_ID = "cus_test_abc123"
 FAKE_SUB_ID = "sub_test_xyz789"
@@ -43,7 +47,7 @@ def _ip() -> str:
 
 
 def _h(extra: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": _ip()}
+    headers = {"X-Real-IP": _ip()}
     if extra:
         headers.update(extra)
     return headers
@@ -71,8 +75,17 @@ def _fake_sub(status: str = "active", price_id: str = FAKE_PRICE_PLUS) -> dict:
     }
 
 
-def _fake_stripe_event(event_type: str, data_object: dict) -> dict:
+def _fake_stripe_event(
+    event_type: str,
+    data_object: dict,
+    *,
+    event_id: str | None = None,
+    created: int | None = None,
+) -> dict:
     return {
+        "id": event_id or f"evt_test_stripe_{next(_event_counter)}",
+        "object": "event",
+        "created": int(time.time()) if created is None else created,
         "type": event_type,
         "data": {"object": data_object},
     }
@@ -182,6 +195,7 @@ async def test_webhook_renewal_of_already_premium_user_does_not_refire_conversio
 ):
     user.stripe_customer_id = FAKE_CUSTOMER_ID
     user.stripe_subscription_id = FAKE_SUB_ID
+    user.subscription_provider = "stripe"
     user.is_premium = True
     user.subscription_status = "active"
     user.subscription_tier = "plus"
@@ -224,6 +238,7 @@ async def test_webhook_renewal_of_already_premium_user_does_not_refire_conversio
 async def test_webhook_subscription_deleted_cancels(client, user, db_session, monkeypatch):
     user.stripe_customer_id = FAKE_CUSTOMER_ID
     user.stripe_subscription_id = FAKE_SUB_ID
+    user.subscription_provider = "stripe"
     user.is_premium = True
     user.subscription_status = "active"
     await db_session.commit()
@@ -282,8 +297,10 @@ async def test_webhook_unknown_customer_returns_200(client, monkeypatch):
 async def test_webhook_subscription_updated(client, user, db_session, monkeypatch):
     user.stripe_customer_id = FAKE_CUSTOMER_ID
     user.stripe_subscription_id = FAKE_SUB_ID
+    user.subscription_provider = "stripe"
     user.is_premium = True
     user.subscription_status = "active"
+    user.subscription_expires_at = datetime.fromtimestamp(int(time.time()) + 3600, tz=UTC)
     await db_session.commit()
 
     mock_stripe = _make_stripe_mock()
@@ -308,6 +325,341 @@ async def test_webhook_subscription_updated(client, user, db_session, monkeypatc
     await db_session.refresh(user)
     assert user.subscription_status == "past_due"
     assert user.is_premium is False  # past_due is not active/trialing
+
+
+@pytest.mark.parametrize(
+    "invalid_period_end",
+    [None, "not-a-timestamp", True, int(time.time()) - 60],
+)
+async def test_active_stripe_subscription_without_future_expiry_goes_to_manual_review(
+    client, user, db_session, monkeypatch, invalid_period_end
+):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    monkeypatch.setattr("app.services.stripe_service.stripe", _make_stripe_mock())
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    sub = _fake_sub()
+    sub["customer"] = FAKE_CUSTOMER_ID
+    sub["current_period_end"] = invalid_period_end
+    event_id = f"evt_stripe_bad_expiry_{next(_event_counter)}"
+    event = _fake_stripe_event(
+        "customer.subscription.updated", sub, event_id=event_id
+    )
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    payload = json.dumps(event).encode()
+    response = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason in {
+        "missing_or_invalid_subscription_period_end",
+        "non_future_or_invalid_subscription_period_end",
+    }
+
+
+async def test_unknown_stripe_price_cannot_fall_back_to_plus(client, user, db_session, monkeypatch):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    monkeypatch.setattr("app.services.stripe_service.stripe", _make_stripe_mock())
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    sub = _fake_sub(price_id="price_not_sold_by_whetzy")
+    sub["customer"] = FAKE_CUSTOMER_ID
+    event = _fake_stripe_event("customer.subscription.created", sub)
+    event_id = event["id"]
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    payload = json.dumps(event).encode()
+    response = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "unrecognized_or_missing_stripe_price"
+
+
+async def test_manual_review_stripe_event_does_not_block_older_valid_update(
+    client, user, db_session, monkeypatch
+):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    now = int(time.time())
+    invalid = _fake_sub()
+    invalid["customer"] = FAKE_CUSTOMER_ID
+    invalid["current_period_end"] = None
+    invalid_event = _fake_stripe_event(
+        "customer.subscription.updated",
+        invalid,
+        event_id="evt_stripe_review_watermark",
+        created=now + 60,
+    )
+    valid = _fake_sub()
+    valid["customer"] = FAKE_CUSTOMER_ID
+    valid_event = _fake_stripe_event(
+        "customer.subscription.updated",
+        valid,
+        event_id="evt_stripe_valid_after_review",
+        created=now,
+    )
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        side_effect=[
+            stripe.Event.construct_from(invalid_event, "sk_test_fake"),
+            stripe.Event.construct_from(valid_event, "sk_test_fake"),
+        ]
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    for event in (invalid_event, valid_event):
+        payload = json.dumps(event).encode()
+        response = await client.post(
+            f"{BILLING}/webhook",
+            content=payload,
+            headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+        )
+        assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == "evt_stripe_valid_after_review",
+        )
+    )
+    assert row is not None and row.status == "processed"
+
+
+async def test_old_stripe_cancellation_cannot_revoke_a_new_subscription(
+    client, user, db_session, monkeypatch
+):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    user.stripe_subscription_id = "sub_current"
+    user.subscription_provider = "stripe"
+    user.subscription_status = "active"
+    user.subscription_tier = "plus"
+    user.subscription_expires_at = datetime.fromtimestamp(int(time.time()) + 3600, tz=UTC)
+    user.is_premium = True
+    await db_session.commit()
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+
+    event = _fake_stripe_event(
+        "customer.subscription.deleted",
+        {"id": "sub_old", "customer": FAKE_CUSTOMER_ID, "status": "canceled"},
+    )
+    event_id = event["id"]
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    payload = json.dumps(event).encode()
+    response = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.subscription_provider == "stripe"
+    assert user.stripe_subscription_id == "sub_current"
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "subscription_identity_not_current"
+
+
+async def test_duplicate_stripe_event_is_processed_once(client, user, db_session, monkeypatch):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    sub = _fake_sub()
+    sub["customer"] = FAKE_CUSTOMER_ID
+    event = _fake_stripe_event(
+        "customer.subscription.created", sub, event_id="evt_stripe_dedupe"
+    )
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+    payload = json.dumps(event).encode()
+    headers = {
+        **_h(),
+        "stripe-signature": _stripe_sig(payload),
+        "Content-Type": "application/json",
+    }
+
+    first = await client.post(f"{BILLING}/webhook", content=payload, headers=headers)
+    second = await client.post(f"{BILLING}/webhook", content=payload, headers=headers)
+
+    assert first.status_code == second.status_code == 200
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    count = await db_session.scalar(
+        select(func.count()).select_from(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == "evt_stripe_dedupe",
+        )
+    )
+    assert count == 1
+
+
+async def test_older_stripe_event_is_ignored_after_newer_event(
+    client, user, db_session, monkeypatch
+):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    await db_session.commit()
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    sub = _fake_sub()
+    sub["customer"] = FAKE_CUSTOMER_ID
+    current = int(time.time())
+    newer = _fake_stripe_event(
+        "customer.subscription.updated", sub,
+        event_id="evt_stripe_newer", created=current + 30,
+    )
+    older = _fake_stripe_event(
+        "customer.subscription.updated", {**sub, "status": "past_due"},
+        event_id="evt_stripe_older", created=current,
+    )
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        side_effect=[
+            stripe.Event.construct_from(newer, "sk_test_fake"),
+            stripe.Event.construct_from(older, "sk_test_fake"),
+        ]
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    for event in (newer, older):
+        payload = json.dumps(event).encode()
+        response = await client.post(
+            f"{BILLING}/webhook",
+            content=payload,
+            headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+        )
+        assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    older_row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == "evt_stripe_older",
+        )
+    )
+    assert older_row is not None
+    assert older_row.status == "ignored_stale"
+
+
+async def test_stripe_purchase_cannot_take_over_live_paddle_entitlement(
+    client, user, db_session, monkeypatch
+):
+    user.stripe_customer_id = FAKE_CUSTOMER_ID
+    user.subscription_provider = "paddle"
+    user.paddle_subscription_id = "sub_paddle_current"
+    user.subscription_status = "active"
+    user.subscription_tier = "pro"
+    user.subscription_expires_at = datetime.fromtimestamp(int(time.time()) + 3600, tz=UTC)
+    user.is_premium = True
+    await db_session.commit()
+    monkeypatch.setattr("app.core.config.settings.STRIPE_SECRET_KEY", "sk_test_fake")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_WEBHOOK_SECRET", "whsec_test")
+    monkeypatch.setattr("app.core.config.settings.STRIPE_PRICE_PLUS", FAKE_PRICE_PLUS)
+
+    sub = _fake_sub()
+    sub["customer"] = FAKE_CUSTOMER_ID
+    event = _fake_stripe_event("customer.subscription.created", sub)
+    event_id = event["id"]
+    mock = _make_stripe_mock()
+    mock.Webhook.construct_event = MagicMock(
+        return_value=stripe.Event.construct_from(event, "sk_test_fake")
+    )
+    monkeypatch.setattr("app.services.stripe_service.stripe", mock)
+
+    payload = json.dumps(event).encode()
+    response = await client.post(
+        f"{BILLING}/webhook",
+        content=payload,
+        headers={**_h(), "stripe-signature": _stripe_sig(payload), "Content-Type": "application/json"},
+    )
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_paddle_current"
+    assert user.subscription_tier == "pro"
+    assert user.is_premium is True
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "stripe",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "other_provider_entitlement_active"
 
 
 # ── Subscription state ────────────────────────────────────────────────────────
