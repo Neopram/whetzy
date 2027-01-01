@@ -3,7 +3,7 @@
 Covers: register, login, me, refresh, delete account.
 All tests use the conftest fixtures (client, user, auth_headers).
 
-Each test sends a unique X-Forwarded-For header so the in-memory rate limiter
+Each test sends a unique X-Real-IP header so the in-memory rate limiter
 (auth_limit=12/min) gives every test its own bucket and no test is blocked by
 its neighbours' requests.
 """
@@ -26,7 +26,7 @@ def _unique_ip() -> str:
 
 def _h(extra: dict | None = None) -> dict:
     """Build a headers dict with a unique IP and any extra headers."""
-    headers = {"X-Forwarded-For": _unique_ip()}
+    headers = {"X-Real-IP": _unique_ip()}
     if extra:
         headers.update(extra)
     return headers

@@ -37,16 +37,11 @@ class Settings(BaseSettings):
     # Keeps /docs and /redoc hidden in production (ASVS V14.4).
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"
-    # When True, trust the leftmost IP in X-Forwarded-For for rate limiting.
-    # Only enable behind a known reverse proxy (ASVS V11.2).
-    # Detras de un proxy (Railway, Cloudflare) esto tiene que estar en true o
-    # `request.client.host` es la IP del proxy — la misma para todo el mundo — y
-    # el limite por IP pasa a ser un limite global compartido por todos los
-    # usuarios. Medido en produccion el 2026-09-20: 14 de 20 intentos de login
-    # desde un solo cliente devolvian 429. La cabecera se lee por la derecha
-    # (ver `_client_key`), que es la parte que anade el proxy y no el cliente.
+    # Trust only the single-client IP header overwritten by the known Railway
+    # public edge. X-Forwarded-For is deliberately ignored because it may
+    # include caller-controlled hops.
     TRUST_PROXY_HEADERS: bool = True
-    # Saltos de proxy de confianza entre el cliente y la app. Railway pone uno.
+    # Legacy setting retained for environment compatibility; no longer used.
     TRUSTED_PROXY_HOPS: int = 1
 
     # --- Database (PostgreSQL, async via asyncpg) -------------------------
@@ -119,12 +114,14 @@ class Settings(BaseSettings):
         "PADDLE_PRICE_CERTIFICATION",
         "PADDLE_PRICE_PLUS_ANNUAL",
         "PADDLE_PRICE_PRO_ANNUAL",
+        "REVENUECAT_WEBHOOK_AUTHORIZATION",
+        "REVENUECAT_WEBHOOK_HMAC_SECRET",
         mode="before",
     )
     @classmethod
-    def _strip_paddle_values(cls, v: Any) -> Any:
-        # Un espacio o salto de línea pegado con el valor en Railway rompe la
-        # firma del webhook (401 «Invalid Paddle-Signature») sin decir por qué.
+    def _strip_provider_webhook_values(cls, v: Any) -> Any:
+        # Whitespace pasted into provider secrets breaks signature validation
+        # without an obvious indication of the underlying configuration issue.
         return v.strip() if isinstance(v, str) else v
 
     @model_validator(mode="after")
@@ -359,11 +356,14 @@ class Settings(BaseSettings):
     # live keys): the mobile client shows no purchase UI and this webhook
     # rejects every request until REVENUECAT_WEBHOOK_AUTHORIZATION is set.
     #
-    # Auth: RevenueCat signs each webhook with the Authorization header value
-    # configured in its dashboard (not HMAC by default — verified live against
-    # revenuecat.com/docs/integrations/webhooks, 2026-09-27); the handler does
-    # a constant-time compare against this same value.
+    # Auth: the dashboard Authorization header remains required and is always
+    # compared in constant time. RevenueCat also supports optional HMAC signing
+    # over "<timestamp>.<raw_json_body>" via X-RevenueCat-Webhook-Signature.
+    # Set this secret only after enabling HMAC signing in the RevenueCat
+    # integration; once configured, missing/invalid/stale signatures fail closed.
     REVENUECAT_WEBHOOK_AUTHORIZATION: str = ""
+    REVENUECAT_WEBHOOK_HMAC_SECRET: str = ""
+    REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS: int = 300
     # RevenueCat "entitlement identifier" (configured in its dashboard, not a
     # store product id) → Whetzy tier, same shape as STRIPE_PRICE_* → tier.
     REVENUECAT_ENTITLEMENT_PLUS: str = ""   # "Pro" ($14.99/mes, ADR-41)

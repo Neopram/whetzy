@@ -120,11 +120,15 @@ def test_whitespace_pasted_around_paddle_values_is_ignored() -> None:
         PADDLE_API_KEY=" pdl_live_apikey_x\n",
         PADDLE_PRICE_PLUS=f"{PLUS} ",
         PADDLE_ENVIRONMENT="production\n",
+        REVENUECAT_WEBHOOK_AUTHORIZATION="  rc_whsec_auth\n",
+        REVENUECAT_WEBHOOK_HMAC_SECRET=" rc_signing_secret ",
     )
     assert padded.PADDLE_WEBHOOK_SECRET == SECRET
     assert padded.PADDLE_API_KEY == "pdl_live_apikey_x"
     assert padded.PADDLE_PRICE_PLUS == PLUS
     assert padded.PADDLE_ENVIRONMENT == "production"
+    assert padded.REVENUECAT_WEBHOOK_AUTHORIZATION == "rc_whsec_auth"
+    assert padded.REVENUECAT_WEBHOOK_HMAC_SECRET == "rc_signing_secret"
 
 
 def test_unconfigured_rail_raises_runtime_error(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -167,8 +171,38 @@ def test_canceled_subscription_removes_access(user) -> None:
 
 
 def test_past_due_keeps_access_while_paddle_retries(user) -> None:
-    paddle_billing.apply_subscription_event(user, "subscription.updated", _sub(user.id, status="past_due"))
+    assert paddle_billing.apply_subscription_event(user, "subscription.created", _sub(user.id))
+    assert paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
     assert user.subscription_status == "past_due" and user_meets_tier(user, "plus")
+
+
+def test_past_due_cannot_create_a_new_paddle_entitlement(user) -> None:
+    assert not paddle_billing.apply_subscription_event(
+        user, "subscription.updated", _sub(user.id, status="past_due")
+    )
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    assert user.subscription_expires_at is None
+
+
+@pytest.mark.parametrize(
+    "invalid_end",
+    [
+        None,
+        "not-a-date",
+        (datetime.now(UTC) - timedelta(days=1)).isoformat(),
+    ],
+)
+def test_recurring_subscription_requires_a_valid_future_expiry(user, invalid_end) -> None:
+    data = _sub(user.id)
+    data["current_billing_period"]["ends_at"] = invalid_end
+    assert not paddle_billing.apply_subscription_event(user, "subscription.created", data)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    assert user.paddle_subscription_id is None
+    assert user.subscription_expires_at is None
 
 
 def test_paused_subscription_removes_access(user) -> None:
@@ -219,6 +253,103 @@ async def test_webhook_grants_the_plan_and_counts_one_conversion(client, db_sess
         )
     )
     assert started.scalar_one() == 1
+
+
+@pytest.mark.parametrize(
+    "custom_data",
+    [None, {"user_id": "00000000-0000-0000-0000-000000000001"}],
+    ids=["null-custom-data", "unresolved-custom-user"],
+)
+@pytest.mark.asyncio
+async def test_webhook_uses_known_subscription_when_custom_data_is_unusable(
+    client, db_session, user, custom_data
+) -> None:
+    created = _event("subscription.created", _sub(user.id, sub_id="sub_known_without_custom_data"))
+    response = await client.post(WEBHOOK, content=created, headers={"Paddle-Signature": _sign(created)})
+    assert response.status_code == 200, response.text
+
+    # Paddle subscription webhooks contain a complete entity, but custom_data
+    # is nullable. Once the signed subscription ID is tied to this user, a
+    # later cancellation must still reach that same user.
+    canceled = _event(
+        "subscription.updated",
+        _sub(
+            user.id,
+            sub_id="sub_known_without_custom_data",
+            status="canceled",
+            custom_data=custom_data,
+        ),
+    )
+    response = await client.post(WEBHOOK, content=canceled, headers={"Paddle-Signature": _sign(canceled)})
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == "sub_known_without_custom_data"
+    assert user.subscription_status == "canceled"
+    assert user.is_premium is False
+
+    row = await db_session.get(PaddleEvent, json.loads(canceled)["event_id"])
+    assert row is not None
+    assert row.user_id == user.id
+    assert row.processing_status == "processed"
+
+
+@pytest.mark.asyncio
+async def test_webhook_custom_data_cannot_reassign_a_linked_subscription(
+    client, db_session, user, owner
+) -> None:
+    subscription_id = "sub_owner_mismatch"
+    created = _event("subscription.created", _sub(user.id, sub_id=subscription_id))
+    response = await client.post(WEBHOOK, content=created, headers={"Paddle-Signature": _sign(created)})
+    assert response.status_code == 200, response.text
+
+    # A signed update for an already-linked subscription contains valid but
+    # contradictory metadata for another account. Do not transfer or revoke.
+    conflicting = _event(
+        "subscription.updated",
+        _sub(
+            user.id,
+            sub_id=subscription_id,
+            status="canceled",
+            custom_data={"user_id": str(owner.id)},
+        ),
+    )
+    response = await client.post(WEBHOOK, content=conflicting, headers={"Paddle-Signature": _sign(conflicting)})
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    await db_session.refresh(owner)
+    assert user.subscription_provider == "paddle"
+    assert user.paddle_subscription_id == subscription_id
+    assert user.subscription_status == "active"
+    assert user.is_premium is True
+    assert owner.is_premium is False
+
+    row = await db_session.get(PaddleEvent, json.loads(conflicting)["event_id"])
+    assert row is not None
+    assert row.user_id == user.id
+    assert row.processing_status == "manual_review"
+    assert row.review_reason == "subscription_owner_mismatch"
+
+
+@pytest.mark.asyncio
+async def test_webhook_without_valid_recurring_expiry_is_recorded_for_manual_review(
+    client, db_session, user
+) -> None:
+    data = _sub(user.id)
+    data["current_billing_period"]["ends_at"] = None
+    body = _event("subscription.created", data, event_id="evt_manual_review_expiry")
+    response = await client.post(WEBHOOK, content=body, headers={"Paddle-Signature": _sign(body)})
+
+    assert response.status_code == 200, response.text
+    await db_session.refresh(user)
+    assert user.is_premium is False
+    assert user.subscription_provider is None
+    row = await db_session.get(PaddleEvent, "evt_manual_review_expiry")
+    assert row is not None
+    assert row.processing_status == "manual_review"
+    assert row.review_reason == "missing_subscription_period_end"
 
 
 @pytest.mark.asyncio

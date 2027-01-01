@@ -6,7 +6,7 @@ Nombres de cara al usuario (ADR-41, dueño 2026-09-24): ``plus`` = **Pro**
 ($14.99/mes), ``pro`` = **Pro Max** ($19.99/mes), ``creator`` = **Creador**
 ($99.99/mes: todo lo de Pro Max + publicar bootcamps en el marketplace, con
 80/20 de cada venta). Los ids internos no cambian: están en la base de datos
-y en Stripe.
+y en los webhooks de proveedores de pago.
 
 Callers use ``require_tier`` as a FastAPI Depends factory:
 
@@ -50,12 +50,12 @@ def user_meets_tier(user: User, minimum: str) -> bool:
     are treated as "plus" for backwards compatibility.
 
     A lapsed subscription counts as free (39.31): ``subscription_expires_at``
-    is only ever written by the Stripe webhook (``stripe_service.py``), and
+    is maintained by payment-provider webhooks (Stripe, Paddle and RevenueCat), and
     the ``customer.subscription.deleted`` handler clears ``is_premium`` but
     never resets ``subscription_tier`` — so without this check, a canceled
     or expired paid plan kept full tier access forever through the stale
     field. ``None`` still means "no expiry" (grandfathered accounts that
-    predate Stripe, or accounts an admin set up by hand).
+    predate the payment rails, or accounts an admin set up by hand).
 
     Plan time won through referrals (``granted_tier``) counts too, while in
     date; the higher of the two wins (``effective_tier``).

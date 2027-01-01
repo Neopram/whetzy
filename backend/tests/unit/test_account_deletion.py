@@ -19,6 +19,8 @@ from app.models.admin import GDPRRequest
 from app.models.analytics import AnalyticsEvent
 from app.models.auth import LoginAttempt, RefreshToken
 from app.models.lesson_completion import LessonCompletion
+from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
 from app.services import account_deletion
@@ -28,7 +30,7 @@ _ips = itertools.count(1)
 
 
 def _h(extra: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": f"198.51.100.{next(_ips) % 255 or 255}"}
+    headers = {"X-Real-IP": f"198.51.100.{next(_ips) % 255 or 255}"}
     if extra:
         headers.update(extra)
     return headers
@@ -311,6 +313,57 @@ def test_every_table_pointing_at_users_is_classified() -> None:
         and any(f.column.table.name == "users" for c in t.columns for f in c.foreign_keys)
     }
     assert pointing - classified == set(), sorted(pointing - classified)
+
+
+@pytest.mark.asyncio
+async def test_purge_detaches_provider_webhook_evidence_for_deduplication(
+    db_session, user
+) -> None:
+    now = datetime.now(UTC)
+    db_session.add_all(
+        [
+            BillingProviderEvent(
+                provider="stripe",
+                event_id=f"evt_delete_{uuid.uuid4().hex}",
+                event_type="customer.subscription.deleted",
+                user_id=user.id,
+                entity_id="a" * 32,
+                occurred_at=now,
+                status="processed",
+            ),
+            PaddleEvent(
+                event_id=f"evt_paddle_delete_{uuid.uuid4().hex}",
+                event_type="subscription.canceled",
+                entity_id="sub_paddle_delete",
+                user_id=user.id,
+                occurred_at=now,
+                processing_status="processed",
+            ),
+        ]
+    )
+    await db_session.commit()
+    billing = (
+        await db_session.scalars(
+            select(BillingProviderEvent).where(BillingProviderEvent.user_id == user.id)
+        )
+    ).one()
+    paddle = (
+        await db_session.scalars(
+            select(PaddleEvent).where(PaddleEvent.user_id == user.id)
+        )
+    ).one()
+
+    await account_deletion.request_deletion(db_session, user)
+    await _age_request(db_session, user.id, days=31)
+    assert await account_deletion.purge_due(db_session) == 1
+
+    await db_session.refresh(billing)
+    await db_session.refresh(paddle)
+    assert billing.user_id is None
+    assert paddle.user_id is None
+    # Provider event ids stay as replay guards after account anonymization.
+    assert billing.event_id.startswith("evt_delete_")
+    assert paddle.event_id.startswith("evt_paddle_delete_")
 
 
 @pytest.mark.asyncio
