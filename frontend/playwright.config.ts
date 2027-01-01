@@ -53,13 +53,13 @@ export default defineConfig({
     },
     {
       name: 'firefox-sandbox',
-      testMatch: /sandbox\\.spec\\.ts/,
+      testMatch: /sandbox\.spec\.ts/,
       grep: /JavaScript opaque-origin sandbox isolation/,
       use: { ...devices['Desktop Firefox'], locale: 'es-ES', launchOptions: { executablePath } },
     },
     {
       name: 'webkit-sandbox',
-      testMatch: /sandbox\\.spec\\.ts/,
+      testMatch: /sandbox\.spec\.ts/,
       grep: /JavaScript opaque-origin sandbox isolation/,
       use: { ...devices['Desktop Safari'], locale: 'es-ES', launchOptions: { executablePath } },
     },
