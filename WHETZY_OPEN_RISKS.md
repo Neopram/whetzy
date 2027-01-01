@@ -108,3 +108,12 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |
+
+
+## Validación de PR #523 — actualización 2027-01-01
+
+- PR #529 (actualización de dependencias) fue fusionado en `master` el 2027-01-01; base integrada: `6fd67c853199950574bc9ecb2943062257ca31b6`.
+- PR #523 fue retargeteado a `master`. El CI anterior del HEAD `cde97613448d3c429ae4df12095600e92e77a8cd` pasó backend, frontend, E2E y Android, pero se ejecutó antes de la fusión/retarget final. Se requiere una nueva ejecución exacta sobre la base actualizada antes de aceptar el PR.
+- Los cambios y tests de la cola de eventos de proveedores siguen dejando `TRANSFER` y señales de reembolso en `manual_review`; el Owner aún debe definir cómo resolver y cuánto retener esos registros.
+- HMAC de RevenueCat está implementado y cubierto por tests, pero no está habilitado en el dashboard ni se ha provisionado `REVENUECAT_WEBHOOK_HMAC_SECRET` en Railway. No se debe afirmar que la firma esté activa en producción.
+- No se ha inspeccionado ni modificado ningún secreto, variable de entorno o credencial de producción en esta validación.
