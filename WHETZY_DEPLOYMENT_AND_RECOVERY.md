@@ -69,7 +69,7 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 - **Auth/red:** `ACCESS_TOKEN_EXPIRE_MINUTES`, `REFRESH_TOKEN_EXPIRE_DAYS`, `COOKIE_DOMAIN`, `COOKIE_SECURE`, `TRUST_PROXY_HEADERS` (`config.py:63-71`, `:48`), `TRUSTED_PROXY_HOPS`, `BACKEND_CORS_ORIGINS`, `DEFAULT_RATE_LIMIT`, `AUTH_RATE_LIMIT`, `DEBUG`, `API_V1_PREFIX`, `APP_NAME`.
 - **Base de datos y caché:** `DATABASE_ECHO`, `DATABASE_POOL_SIZE`, `DATABASE_MAX_OVERFLOW`, `REDIS_URL` (declarada; el uso real no se verificó).
 - **Correo:** `EMAIL_PROVIDER`, `RESEND_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_USE_TLS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `EMAIL_REPLY_TO`, `EMAIL_OUTBOX_DIR`. Producción sin proveedor se registra como error (`main.py:59-64`, `config.py:189-208`). **[OBLIG en la práctica]** `RESEND_API_KEY` o `SMTP_USER`+`SMTP_PASSWORD`.
-- **Pagos:** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PLUS|PRO|CREATOR`, `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` (`config.py:275-279`, `:352-353`). `PADDLE_WEBHOOK_SECRET` (si falta, `webhooks.py:119` lo registra como error), `PADDLE_API_KEY`, `PADDLE_ENVIRONMENT` (por defecto `sandbox`, `config.py:379`), `PADDLE_PRICE_*`, `PADDLE_CLIENT_TOKEN`, `PADDLE_VENDOR_ID`, `PADDLE_TAX_ID`, `PADDLE_PAYOUT_WEBHOOK_URL`, `PADDLE_WEBHOOK_TOLERANCE_SECONDS` (`config.py:372-400`). `REVENUECAT_WEBHOOK_AUTHORIZATION`, `REVENUECAT_ENTITLEMENT_PLUS|PRO` (`config.py:355-371`).
+- **Pagos:** `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PLUS|PRO|CREATOR`, `STRIPE_SUCCESS_URL`, `STRIPE_CANCEL_URL` (`config.py:275-279`, `:352-353`). `PADDLE_WEBHOOK_SECRET` (si falta, `webhooks.py:119` lo registra como error), `PADDLE_API_KEY`, `PADDLE_ENVIRONMENT` (por defecto `sandbox`, `config.py:379`), `PADDLE_PRICE_*`, `PADDLE_CLIENT_TOKEN`, `PADDLE_VENDOR_ID`, `PADDLE_TAX_ID`, `PADDLE_PAYOUT_WEBHOOK_URL`, `PADDLE_WEBHOOK_TOLERANCE_SECONDS` (`config.py:372-400`). `REVENUECAT_WEBHOOK_AUTHORIZATION` (always required), optional `REVENUECAT_WEBHOOK_HMAC_SECRET` (set after enabling HMAC in the RevenueCat dashboard), `REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS` (default 300), and `REVENUECAT_ENTITLEMENT_PLUS|PRO` (`config.py:355-373`).
 - **IA:** `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_BASE_URL`, `LLM_DAILY_CALL_LIMIT`, `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY`, `LLM_FALLBACK_MODEL` (`config.py:176-186`).
 - **Observabilidad:** `SENTRY_DSN` (vacío = desactivado, `error_tracking.py:35-37`), `SENTRY_TRACES_SAMPLE_RATE`, `OTEL_SERVICE_NAME`, `OTEL_EXPORTER_OTLP_ENDPOINT` (vacío = consola, `telemetry.py:54-71`), `METRICS_ENABLED` (`config.py:220-226`), `ANALYTICS_EVENTS_RETENTION_DAYS`.
 - **Otras:** `CONTENT_ADMIN_KEY`, `OB_SIGNING_PRIVATE_KEY`, `OB_SIGNING_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_EMAIL`, `PUSH_MAX_SUBSCRIPTIONS_PER_USER`, `FRONTEND_BASE_URL`, `API_PUBLIC_BASE_URL`, `OAUTH_REDIRECT_BASE_URL`, `GITHUB_CLIENT_ID|SECRET`, `GOOGLE_CLIENT_ID|SECRET`, `APPLE_CLIENT_ID|TEAM_ID|KEY_ID|PRIVATE_KEY` (`config.py:231-272`, `:349-350`).
@@ -133,3 +133,14 @@ Obligatorias en producción según código, marcadas **[OBLIG]**.
 | Fuga de la clave `X-Admin-Key` | Rotar `CONTENT_ADMIN_KEY` en Railway; revisar logs `admin_key_ok/rejected` | Dueño |
 | Fuga de la clave de Groq | Rotar `GROQ_API_KEY` (H.12 del ledger) | Dueño |
 | Rama o PR cerrado que se necesita | `git fetch origin <rama>` y reabrir el PR (ver Inventario §6) | Cualquiera con acceso |
+
+
+### Proxy identity contract (2026-12-24)
+
+The rate limiter and referral antifraud use the same `client_ip()` source:
+- A syntactically valid `X-Real-IP` is trusted only because the public Railway edge is expected to overwrite it.
+- Caller-controlled `X-Forwarded-For` is never parsed.
+- Missing or malformed `X-Real-IP` falls back to the socket peer.
+- Production inventory contains only the `api` application service and `Postgres` database, with no TCP proxy configured on `api`. Confirm that no other environment/project or external private-network client can reach the origin without the public edge before closing #498.
+
+Rate-limit storage uses HMAC-derived client references and bounded in-memory maps (10,000 limiter keys; 4,096 stats clients). It does not expose raw IPs in the rate-limit summary. TTL, history retention and access roles remain owner-governance decisions in #499.

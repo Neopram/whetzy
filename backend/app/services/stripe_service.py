@@ -90,47 +90,170 @@ def verify_webhook(payload: bytes, sig_header: str) -> dict[str, Any]:
     return data
 
 
-def apply_subscription_event(user: User, event: dict[str, Any]) -> None:
-    """Update *user* subscription state from a Stripe webhook event (in-place).
-
-    Handles:
-    - ``checkout.session.completed``   → activate subscription
-    - ``customer.subscription.updated``→ update status/tier/expiry
-    - ``customer.subscription.deleted``→ cancel subscription
-    """
-    event_type: str = event["type"]
-    data_object: dict[str, Any] = event["data"]["object"]
+def subscription_payload(event: dict[str, Any]) -> dict[str, Any] | None:
+    """Resolve the subscription object once for a signed Stripe event."""
+    event_type = event.get("type")
+    data = event.get("data")
+    data_object = data.get("object") if isinstance(data, dict) else None
+    if not isinstance(data_object, dict):
+        return None
 
     if event_type == "checkout.session.completed":
-        sub_id: str = data_object.get("subscription", "")
-        if not sub_id:
-            return
+        raw_id = data_object.get("subscription")
+        if not isinstance(raw_id, str) or not raw_id.strip():
+            return None
         stripe.api_key = settings.STRIPE_SECRET_KEY
-        sub = stripe.Subscription.retrieve(sub_id)
-        _set_subscription(user, sub.to_dict())
+        subscription = stripe.Subscription.retrieve(raw_id.strip())
+        return subscription.to_dict()
 
-    elif event_type in ("customer.subscription.updated", "customer.subscription.created"):
-        _set_subscription(user, data_object)
+    if event_type in (
+        "customer.subscription.created",
+        "customer.subscription.updated",
+        "customer.subscription.deleted",
+    ):
+        return data_object
+    return None
 
-    elif event_type == "customer.subscription.deleted":
+
+def _subscription_id(subscription: dict[str, Any]) -> str | None:
+    value = subscription.get("id")
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _subscription_tier(subscription: dict[str, Any]) -> str | None:
+    items = subscription.get("items")
+    rows = items.get("data") if isinstance(items, dict) else None
+    if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
+        return None
+    price = rows[0].get("price")
+    price_id = price.get("id") if isinstance(price, dict) else None
+    if not isinstance(price_id, str):
+        return None
+    return _price_map().get(price_id)
+
+
+def subscription_expiration(
+    subscription: dict[str, Any], *, now: datetime | None = None
+) -> datetime | None:
+    """Return a strictly future Stripe billing-period end."""
+    raw = subscription.get("current_period_end")
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return None
+    try:
+        expiry = datetime.fromtimestamp(raw, tz=UTC)
+    except (OverflowError, OSError, ValueError):
+        return None
+    reference = now or datetime.now(UTC)
+    return expiry if expiry > reference else None
+
+
+def _other_rail_is_live(user: User, *, now: datetime | None = None) -> bool:
+    """Do not let Stripe take over an active or grandfathered entitlement."""
+    if not user.is_premium or user.subscription_provider == "stripe":
+        return False
+    expiry = user.subscription_expires_at
+    if expiry is None:
+        return True
+    if expiry.tzinfo is None:
+        expiry = expiry.replace(tzinfo=UTC)
+    return expiry > (now or datetime.now(UTC))
+
+
+def subscription_event_review_reason(
+    user: User,
+    event_type: str,
+    subscription: dict[str, Any] | None,
+    *,
+    now: datetime | None = None,
+) -> str | None:
+    """Fail closed when Stripe cannot prove subscription identity, plan and expiry."""
+    reference = now or datetime.now(UTC)
+    if subscription is None:
+        return "subscription_not_resolved"
+    incoming_id = _subscription_id(subscription)
+    if incoming_id is None:
+        return "subscription_identity_missing"
+
+    if event_type == "customer.subscription.deleted":
+        if user.subscription_provider != "stripe" or user.stripe_subscription_id != incoming_id:
+            return "subscription_identity_not_current"
+        return None
+
+    if _other_rail_is_live(user, now=reference):
+        return "other_provider_entitlement_active"
+
+    current_expiry = user.subscription_expires_at
+    if current_expiry is not None and current_expiry.tzinfo is None:
+        current_expiry = current_expiry.replace(tzinfo=UTC)
+    current_live = (
+        user.is_premium
+        and (current_expiry is None or current_expiry > reference)
+    )
+    if current_live and user.subscription_provider == "stripe":
+        if user.stripe_subscription_id is None:
+            return "current_subscription_identity_missing"
+        if user.stripe_subscription_id != incoming_id:
+            return "different_stripe_subscription_active"
+
+    if str(subscription.get("status") or "") in ("active", "trialing"):
+        if _subscription_tier(subscription) is None:
+            return "unrecognized_or_missing_stripe_price"
+        raw_expiry = subscription.get("current_period_end")
+        if subscription_expiration(subscription, now=reference) is None:
+            return (
+                "missing_or_invalid_subscription_period_end"
+                if raw_expiry is None
+                else "non_future_or_invalid_subscription_period_end"
+            )
+    return None
+
+
+def apply_subscription_event(
+    user: User,
+    event: dict[str, Any],
+    subscription: dict[str, Any] | None = None,
+) -> bool:
+    """Apply one Stripe event after identity/expiry validation by the endpoint."""
+    event_type = event.get("type", "")
+    if subscription is None:
+        subscription = subscription_payload(event)
+    if subscription is None:
+        return False
+
+    subscription_id = _subscription_id(subscription)
+    if subscription_id is None:
+        return False
+
+    if event_type == "customer.subscription.deleted":
         user.subscription_status = "canceled"
         user.is_premium = False
-        user.stripe_subscription_id = data_object.get("id") or user.stripe_subscription_id
+        user.subscription_expires_at = datetime.now(UTC)
+        user.subscription_provider = "stripe"
+        user.stripe_subscription_id = subscription_id
+        return True
 
+    if event_type in (
+        "checkout.session.completed",
+        "customer.subscription.created",
+        "customer.subscription.updated",
+    ):
+        status = str(subscription.get("status") or "")
+        tier = _subscription_tier(subscription)
+        expiry = subscription_expiration(subscription)
+        user.stripe_subscription_id = subscription_id
+        user.subscription_status = status
+        user.subscription_provider = "stripe"
+        if status in ("active", "trialing"):
+            if tier is None or expiry is None:
+                return False
+            user.subscription_tier = tier
+            user.is_premium = True
+            user.subscription_expires_at = expiry
+        else:
+            user.subscription_tier = tier
+            user.is_premium = False
+            if expiry is not None:
+                user.subscription_expires_at = expiry
+        return True
 
-def _set_subscription(user: User, sub: dict[str, Any]) -> None:
-    tier_map = _price_map()
-    user.stripe_subscription_id = sub["id"]
-    user.subscription_status = sub["status"]
-    user.subscription_provider = "stripe"
-    user.is_premium = sub["status"] in ("active", "trialing")
-
-    # Derive tier from first line item price
-    items = sub.get("items", {}).get("data", [])
-    price_id = items[0]["price"]["id"] if items else None
-    user.subscription_tier = tier_map.get(price_id or "", None) if price_id else None
-
-    # current_period_end is a Unix timestamp
-    period_end = sub.get("current_period_end")
-    if period_end:
-        user.subscription_expires_at = datetime.fromtimestamp(int(period_end), tz=UTC)
+    return False

@@ -27,27 +27,9 @@ for (const lang of ['es', 'en'] as const) {
       }, lang);
       await page.waitForTimeout(300);
       await page.evaluate(() => {
-        // CLS del tramo: el esqueleto no puede empujar lo de abajo al llegar los datos.
-        (window as unknown as { __cls: number }).__cls = 0;
-        (window as unknown as { __clsSources: string[] }).__clsSources = [];
-        type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
-        new PerformanceObserver((list) => {
-          for (const e of list.getEntries() as unknown as Shift[]) {
-            if (e.hadRecentInput) continue;
-            (window as unknown as { __cls: number }).__cls += e.value;
-            // Qué se movió, para que un fallo en CI diga dónde (2026-10-21: 0,019 solo
-            // en inglés a 390 px en CI; en local, menos de 0,01).
-            for (const src of e.sources ?? []) {
-              const el = src.node as Element | undefined;
-              const name = el?.getAttribute?.('class') ?? el?.nodeName ?? '?';
-              (window as unknown as { __clsSources: string[] }).__clsSources.push(
-                `${e.value.toFixed(4)} ${name}: y ${Math.round(src.previousRect.y)}→${Math.round(src.currentRect.y)}, h ${Math.round(src.previousRect.height)}→${Math.round(src.currentRect.height)}`,
-              );
-            }
-          }
-        }).observe({ type: 'layout-shift', buffered: false });
         (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: 'stats' });
       });
+      await expect(page.getByTestId('home-screen')).toHaveCount(0);
       const busy = page.locator('[aria-busy="true"]').first();
       await expect(busy).toBeVisible();
       await expect(busy.locator('[data-skeleton]')).toBeVisible();
@@ -57,6 +39,25 @@ for (const lang of ['es', 'en'] as const) {
       await page.screenshot({ path: `../docs/ui-snapshots/46.14/esqueleto-${lang}-${width}.png` });
       await expect(page.locator('[data-boot-splash]')).toHaveCount(0);
       await waitForAnimations(page);
+      // Mide solo el tramo esqueleto → contenido, no la salida animada de Home.
+      await page.evaluate(() => {
+        (window as unknown as { __cls: number }).__cls = 0;
+        (window as unknown as { __clsSources: string[] }).__clsSources = [];
+        type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as unknown as Shift[]) {
+            if (e.hadRecentInput) continue;
+            (window as unknown as { __cls: number }).__cls += e.value;
+            for (const src of e.sources ?? []) {
+              const el = src.node as Element | undefined;
+              const name = el?.getAttribute?.('class') ?? el?.nodeName ?? '?';
+              (window as unknown as { __clsSources: string[] }).__clsSources.push(
+                `${e.value.toFixed(4)} ${name}: y ${Math.round(src.previousRect.y)}→${Math.round(src.currentRect.y)}, h ${Math.round(src.previousRect.height)}→${Math.round(src.currentRect.height)}`,
+              );
+            }
+          }
+        }).observe({ type: 'layout-shift', buffered: false });
+      });
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
       await expect(page.locator('[aria-busy="true"]')).toHaveCount(0, { timeout: 15_000 });

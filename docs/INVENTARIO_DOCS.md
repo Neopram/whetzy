@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 102 |
+| referencia-viva | 101 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **258** |
+| **Total** | **257** |
 
 ## Raíz del repo y otras carpetas
 
@@ -156,7 +156,6 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/restore_log.md` | referencia-viva | registro del simulacro de restauración; lo escribe scripts/db_restore_test.sh | se queda | 2026-09-26 |
 | `docs/supply-chain.md` | referencia-viva | seguridad de la cadena de suministro (22.4) | se queda [sin verificar] | 2026-09-26 |
 | `docs/ESTADO_AUTOMATICO.md` | referencia-viva | informe de estado automático (`scripts/estado.py`), dónde programarlo y foto de las sesiones del 2026-10-05 | se queda | 2026-10-05 |
-| `docs/ESTADO_VERIFICADO_2027-01-01.md` | referencia-viva | contraste de solo lectura de código, cifras estructurales, CI/PR, bloqueos de seguridad y orden recomendado al 2027-01-01 | se actualiza en cada sincronización de estado con evidencia | 2027-01-01 |
 | `docs/SESIONES.md` | normativo-vivo | sesiones en paralelo S1–S6: qué ficheros escribe cada una (bus #89) | se queda | 2026-10-04 |
 | `docs/STATUS.md` | histórico | registro por sesión; no se reescribe hacia atrás (solo se añaden entradas) | se queda | 2026-09-30 |
 | `docs/CHANGELOG.md` | histórico | cambios por versión, ES y EN; solo se añaden entradas | se queda | 2026-10-01 |

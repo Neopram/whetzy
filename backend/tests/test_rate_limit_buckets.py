@@ -44,8 +44,18 @@ def _app(*, auth_limit: int = 3, default_limit: int = 50) -> FastAPI:
     return app
 
 
-async def _pedir(app: FastAPI, path: str, n: int, ip: str | None = None) -> list[int]:
-    headers = {"X-Forwarded-For": ip} if ip else {}
+async def _pedir(
+    app: FastAPI,
+    path: str,
+    n: int,
+    ip: str | None = None,
+    forwarded_for: str | None = None,
+) -> list[int]:
+    headers: dict[str, str] = {}
+    if ip:
+        headers["X-Real-IP"] = ip
+    if forwarded_for:
+        headers["X-Forwarded-For"] = forwarded_for
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://t"
     ) as client:
@@ -106,21 +116,37 @@ class TestIdentidadDelCliente:
     async def test_el_cliente_no_puede_inventarse_una_ip(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Se leia la entrada mas a la izquierda, que la escribe quien llama.
-
-        Con una cabecera distinta en cada peticion, el limite entero se esquivaba.
-        La IP de confianza es la que anade el proxy, a la derecha.
-        """
+        """X-Forwarded-For is ignored: only the edge-overwritten X-Real-IP counts."""
         monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
         monkeypatch.setattr(settings, "TRUSTED_PROXY_HOPS", 1)
         app = _app(auth_limit=2)
 
         codigos = []
         for i in range(5):
-            # El atacante antepone una IP inventada distinta cada vez; el proxy
-            # anade la suya real al final.
+            # The attacker changes X-Forwarded-For on every call, but the
+            # trusted edge address remains stable in X-Real-IP.
             codigos += await _pedir(
-                app, "/api/v1/auth/login", 1, ip=f"10.0.0.{i}, 203.0.113.9"
+                app,
+                "/api/v1/auth/login",
+                1,
+                ip="203.0.113.9",
+                forwarded_for=f"10.0.0.{i}",
+            )
+        assert 429 in codigos, codigos
+
+    async def test_forwarded_for_is_ignored_when_x_real_ip_is_invalid(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)
+        app = _app(auth_limit=2)
+        codigos: list[int] = []
+        for index in range(5):
+            codigos += await _pedir(
+                app,
+                "/api/v1/auth/login",
+                1,
+                ip="not-an-ip",
+                forwarded_for=f"10.0.0.{index}",
             )
         assert 429 in codigos, codigos
 
@@ -143,7 +169,7 @@ class TestMemoria:
 
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
             for i in range(20):
-                await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
+                await c.get("/api/v1/auth/login", headers={"X-Real-IP": f"192.0.2.{i}"})
 
         assert len(limiter._hits) == 20
 
@@ -154,6 +180,6 @@ class TestMemoria:
             bucket.clear()
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
             for i in range(20):
-                await c.get("/api/v1/auth/login", headers={"X-Forwarded-For": f"192.0.2.{i}"})
+                await c.get("/api/v1/auth/login", headers={"X-Real-IP": f"192.0.2.{i}"})
 
         assert len(limiter._hits) <= 20

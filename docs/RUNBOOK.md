@@ -188,7 +188,17 @@ alembic current
 alembic downgrade -1
 ```
 
-Current Alembic HEAD: `20261116_skill_bkt_params` (79 migration files in the repository snapshot of 2027-01-01). This is the repository's declared head, **not proof** that production has applied it. Inspect the target environment before changing it. Historical incidents remain in the version files and `docs/restore_log.md`.
+Current Alembic HEAD: `20261113_questions_is_active` (78 migrations, single head —
+verified 2026-11-06 with `alembic heads` and `ls backend/alembic/versions/*.py | wc -l`; chains
+after `20261101_llm_calls` (76), which chains after `20261101_whetzy2036_base` (75), which chains after `20261028_response_selection` (74),
+which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
+after `20261010_tutor_tokens`, which chains after `20261010_oauth_pkce` (#177: both were
+born from the same parent and their merges left two heads, which took production down on
+2026-10-11); before that, `20261004_current_question_id` (#127, renamed from
+`20261004_study_session_current_question` by the #165 hotfix — the original
+39-char id overflowed `alembic_version`'s `varchar(32)` and crashed
+production; 55 migrations, from 2026-10-10); before that this line said
+`20261004_tracks_is_active`, 54 migrations, from 2026-10-04)
 
 Always recompute — never trust this line:
 
@@ -570,7 +580,7 @@ management»): `GET /admin/users ?q&page`, `GET /admin/users/{id}`,
 | «No me llega el correo de verificación» | El alumno pulsa «Reenviar» en la franja de la app (45.3; 60 s entre envíos) y mira en spam. Si sigue sin llegar: logs de Railway (`email_sent ... subject='Verifica tu email en Whetzy'` o `email_failed`) y el panel de Resend (entregado, rebotado, bloqueado) |
 | AI tutor returns `provider=fallback` | GROQ_API_KEY not set or invalid |
 | RAG not used (`grounded=false`) | BM25 index not built yet — it starts async in `main.py`; check logs for `rag_ready` |
-| Rate limit 429 in tests | Each test must use a unique X-Forwarded-For header |
+| Rate limit 429 in tests | Each test must use a unique X-Real-IP header |
 | Alembic error "target database is not up to date" | Run `alembic upgrade head` |
 
 ## App iOS: lo que hay y qué falta para probarla en un iPhone (D.2, 2026-10-20)

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from datetime import UTC, datetime
 
 import pyotp
 import pytest
@@ -104,9 +105,27 @@ async def test_a_backup_code_works_once(client: AsyncClient, db_session: AsyncSe
 
 
 @pytest.mark.asyncio
-async def test_wrong_codes_trigger_the_lockout(client: AsyncClient, db_session: AsyncSession):
+async def test_wrong_codes_trigger_the_lockout(
+    client: AsyncClient,
+    db_session: AsyncSession,
+    monkeypatch: pytest.MonkeyPatch,
+):
     user = await _user(db_session)
     await _enable(client, user)
+
+    # The policy grants a 1-second progressive delay after five failures.
+    # Freeze the security module's clock so CI load cannot make the sixth
+    # request arrive after that delay and turn this assertion timing-dependent.
+    from app.core import security
+
+    frozen_now = datetime.now(UTC)
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return frozen_now if tz else frozen_now.replace(tzinfo=None)
+
+    monkeypatch.setattr(security, "datetime", FrozenDateTime)
     token = (await _login(client, user)).json()["mfa_token"]
     codes = []
     for _ in range(6):

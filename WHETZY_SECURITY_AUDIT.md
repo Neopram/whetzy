@@ -204,7 +204,7 @@ flowchart LR
 ## 5. Límites de tasa y bloqueos
 
 **Límite por IP** (`backend/app/core/security_middleware.py`, `rate_limiter.py`)
-- Clave de IP: `client_ip` lee `X-Forwarded-For` por la derecha, saltando `TRUSTED_PROXY_HOPS` (security_middleware.py:37-52; `config.py:48,50`). `TRUST_PROXY_HEADERS` vale True por defecto.
+- Clave de IP: `client_ip` usa `X-Real-IP` sobrescrita por el edge de Railway; ignora la cadena `X-Forwarded-For` controlable por el cliente (security_middleware.py:37-52; `config.py:48,50`). `TRUST_PROXY_HEADERS` vale True por defecto.
 - Cubos y claves (security_middleware.py:80-89, 115-119): `"{ip}:auth"` para login, register, forgot, reset, resend, verify-email, `/auth/oauth` y `/auth/2fa`, con `AUTH_RATE_LIMIT`=60 por minuto (`config.py:85`, `main.py:125-129`). `"{ip}:tutor"` para `/api/v1/tutor`, con el mismo límite. `"{ip}:api"` para el resto, con `DEFAULT_RATE_LIMIT`=120 (`config.py:86`). `/health`, `/docs` y `/redoc` quedan fuera (security_middleware.py:112-113).
 - Ventana fija de 60 s. Cuenta todas las peticiones, no solo las fallidas. 429 con `Retry-After` (security_middleware.py:121-127).
 - Almacén: `InMemoryRateLimiter` por proceso (rate_limiter.py:60-79). `RedisRateLimiter` si hay `REDIS_URL` (rate_limiter.py:82-127). Por defecto apunta a localhost (`config.py`); si Redis falla, cae a memoria (rate_limiter.py:116-127).
@@ -306,3 +306,12 @@ No ejecuté ningún test. Solo comprobé que existen.
 ## 4. Lo que **no** se revisó en esta auditoría
 
 - Contenido de los tests de seguridad (solo sus rutas); `pip-audit`/`npm audit` no se ejecutaron; secretos de Railway/Cloudflare no se leyeron; no hubo pruebas dinámicas (DAST), ni revisión de XSS en el frontend, ni de cabeceras reales en producción (salvo `/metrics`). La ausencia de un hallazgo en este documento **no** prueba su ausencia en el sistema.
+
+
+### Confianza de proxy y métricas de IP (2026-12-24)
+
+El backend acepta exclusivamente un `X-Real-IP` con formato IPv4/IPv6, esperado como sobrescrito por el edge público de Railway. Ignora `X-Forwarded-For` por completo. Si la cabecera falta o no es válida, recurre al peer TCP; no se interpreta ninguna IP elegida por el cliente.
+
+Rate limiting y antifraude de referidos usan el mismo `client_ip()`. Las claves y estadísticas se pseudonimizan con HMAC-SHA256 usando `SECRET_KEY`. Los mapas en memoria están acotados (10.000 claves del limiter, 4.096 clientes de estadísticas).
+
+Railway production fue inventariado: solo aparecen servicios de aplicación `api` y base de datos `Postgres`, en la misma región; el API tiene dominios públicos y no TCP proxy. No aparecen otros servicios de aplicación en ese entorno. La confianza de `X-Real-IP` aún depende de verificar que no hay clientes externos ni otros entornos/proyectos que alcancen el origin por una ruta privada. Véase #498. TTL/retención y acceso a estadísticas siguen pendientes de decisión del Owner (#499).

@@ -142,7 +142,7 @@ Nada se marca `DONE` sin salida ejecutable pegada en el ledger.
 | "Tipos limpios" | `mypy`/`tsc` con `0 errors` |
 | "La UI está bien" | Screenshot del Browser pane |
 | "Está desplegado" | HTTP contra la URL pública |
-| "CI no llegó a ejecutar por falta de runner" | Solo afirmarlo cuando el run exacto muestre jobs sin runner/pasos (por ejemplo, `runner_id: 0`). Si los jobs se ejecutan y fallan, registrar el run id y el paso fallido; eso es evidencia de CI, pero no un CI verde. Si Actions no está disponible, registrar además `CI-LOCAL <fecha> exit <n>` con `scripts/verify_ci_local.ps1`. |
+| "CI está verde" **mientras H.13/H.17 bloqueen Actions** | **Imposible.** Escribe `CI-LOCAL <fecha> exit <n>` con la salida de `scripts/verify_ci_local.ps1` (20.7) **y** el run id que murió en < 10 s. «CI ✓» está prohibido |
 
 Sin evidencia → `BLOCKED` con la razón. Un ledger al 30 % honesto vale más que
 uno al 90 % inflado: el segundo hace que treinta sesiones construyan sobre
