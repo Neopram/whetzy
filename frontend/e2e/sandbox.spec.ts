@@ -194,6 +194,11 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     await page.goto('/');
     const response = await page.request.get(new URL('/js-sandbox-frame.html', page.url()).toString());
     expect(response.ok()).toBe(true);
+
+    const appResponse = await page.request.get(page.url());
+    expect(appResponse.headers()['cross-origin-opener-policy']).toBe('same-origin');
+    expect(appResponse.headers()['cross-origin-embedder-policy']).toBe('credentialless');
+
     const policy = response.headers()['content-security-policy'] ?? '';
     const html = await response.text();
     const bootstrap = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -210,9 +215,8 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     // X-Frame-Options:SAMEORIGIN can reject a sandboxed iframe once its
     // document receives an opaque origin; frame-ancestors is the embedding gate.
     expect(response.headers()['x-frame-options']).toBeUndefined();
-    // The top-level app retains COOP/COEP for Pyodide and SharedArrayBuffer.
-    // The bounded opaque-origin child does not use either feature and must not
-    // inherit COEP:credentialless, which prevents Firefox from starting its Blob Worker.
+    // The app shell retains COOP/COEP for Pyodide and SharedArrayBuffer.
+    // The bounded opaque-origin child does not need either response header.
     expect(response.headers()['cross-origin-opener-policy']).toBeUndefined();
     expect(response.headers()['cross-origin-embedder-policy']).toBeUndefined();
 
