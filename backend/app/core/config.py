@@ -114,12 +114,14 @@ class Settings(BaseSettings):
         "PADDLE_PRICE_CERTIFICATION",
         "PADDLE_PRICE_PLUS_ANNUAL",
         "PADDLE_PRICE_PRO_ANNUAL",
+        "REVENUECAT_WEBHOOK_AUTHORIZATION",
+        "REVENUECAT_WEBHOOK_HMAC_SECRET",
         mode="before",
     )
     @classmethod
-    def _strip_paddle_values(cls, v: Any) -> Any:
-        # Un espacio o salto de línea pegado con el valor en Railway rompe la
-        # firma del webhook (401 «Invalid Paddle-Signature») sin decir por qué.
+    def _strip_provider_webhook_values(cls, v: Any) -> Any:
+        # Whitespace pasted into provider secrets breaks signature validation
+        # without an obvious indication of the underlying configuration issue.
         return v.strip() if isinstance(v, str) else v
 
     @model_validator(mode="after")
