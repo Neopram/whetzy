@@ -28,7 +28,7 @@ vi.mock('../hooks/useSqlRuntime', () => ({
 
 type SandboxResult = { output: string; error: string | null; timedOut: boolean };
 
-function mockSandboxFrameResponse(response: SandboxResult) {
+function mockSandboxFrameResponse(response: SandboxResult, autoRespond = true) {
   const channels: Array<{
     port1: {
       onmessage: ((event: MessageEvent) => void) | null;
@@ -58,9 +58,11 @@ function mockSandboxFrameResponse(response: SandboxResult) {
 
   const framePostMessage = vi.fn(
     (_message: unknown, _targetOrigin: string, _ports: unknown[]) => {
-      queueMicrotask(() => {
-        channels.at(-1)?.port1.onmessage?.({ data: response } as MessageEvent);
-      });
+      if (autoRespond) {
+        queueMicrotask(() => {
+          channels.at(-1)?.port1.onmessage?.({ data: response } as MessageEvent);
+        });
+      }
     },
   );
 
@@ -91,6 +93,9 @@ function mockSandboxFrameResponse(response: SandboxResult) {
 
   return {
     framePostMessage,
+    respond(index: number, value: SandboxResult = response) {
+      channels[index]?.port1.onmessage?.({ data: value } as MessageEvent);
+    },
     restore() {
       createElementSpy.mockRestore();
       appendSpy.mockRestore();
@@ -165,6 +170,44 @@ describe('useRuntime', () => {
         '*',
         [expect.anything()],
       );
+    } finally {
+      sandbox.restore();
+    }
+  });
+
+  it('limits concurrent JavaScript exercises and releases the slot after completion', async () => {
+    const { result } = renderHook(() => useRuntime('js'));
+    const sandbox = mockSandboxFrameResponse(
+      { output: 'finished', error: null, timedOut: false },
+      false,
+    );
+    try {
+      const firstRun = result.current.runCode("console.log('first')");
+      const blockedRun = await result.current.runCode("console.log('second')");
+      expect(blockedRun).toEqual({
+        output: '',
+        error: 'A JavaScript exercise is already running. Wait for it to finish and try again.',
+        timedOut: false,
+      });
+
+      await Promise.resolve();
+      expect(sandbox.framePostMessage).toHaveBeenCalledTimes(1);
+      sandbox.respond(0);
+      await expect(firstRun).resolves.toEqual({
+        output: 'finished',
+        error: null,
+        timedOut: false,
+      });
+
+      const nextRun = result.current.runCode("console.log('third')");
+      await Promise.resolve();
+      expect(sandbox.framePostMessage).toHaveBeenCalledTimes(2);
+      sandbox.respond(1);
+      await expect(nextRun).resolves.toEqual({
+        output: 'finished',
+        error: null,
+        timedOut: false,
+      });
     } finally {
       sandbox.restore();
     }

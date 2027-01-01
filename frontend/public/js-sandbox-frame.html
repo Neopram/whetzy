@@ -31,17 +31,39 @@
 
       const logs = [];
       let outputSize = 0;
+      const MAX_LOG_ARGS = 32;
+      const MAX_LOG_ARG_CHARS = 2048;
+      const MAX_LOG_LINE_CHARS = 8192;
+      const describeValue = (value) => {
+        if (value === null) return "null";
+        switch (typeof value) {
+          case "string":
+            return value.slice(0, MAX_LOG_ARG_CHARS);
+          case "number":
+          case "boolean":
+          case "bigint":
+          case "undefined":
+            return String(value);
+          case "symbol":
+            return "[Symbol]";
+          case "function":
+            return "[Function]";
+          default:
+            // Never enumerate, inspect, stringify, or invoke getters on learner
+            // objects. JSON.stringify can allocate an unbounded temporary value
+            // before the output cap is applied.
+            return "[Object]";
+        }
+      };
       const log = (...args) => {
         if (outputSize >= ${MAX_OUTPUT_CHARS}) return;
-        const line = args.map((value) => {
-          if (typeof value !== "object" || value === null) return String(value);
-          try {
-            const json = JSON.stringify(value);
-            return json === undefined ? String(value) : json;
-          } catch {
-            return "[unserializable object]";
-          }
-        }).join(" ");
+        const visibleCount = Math.min(args.length, MAX_LOG_ARGS);
+        const parts = [];
+        for (let index = 0; index < visibleCount; index += 1) {
+          parts.push(describeValue(args[index]));
+        }
+        if (args.length > visibleCount) parts.push("[additional arguments omitted]");
+        const line = parts.join(" ").slice(0, MAX_LOG_LINE_CHARS);
         const remaining = ${MAX_OUTPUT_CHARS} - outputSize;
         const clipped = line.slice(0, remaining);
         logs.push(clipped);
@@ -57,7 +79,13 @@
         );
         await execute(safeConsole);
       } catch (caught) {
-        error = caught instanceof Error ? caught.message : String(caught);
+        if (caught instanceof Error) {
+          error = String(caught.message).slice(0, 2048);
+        } else if (typeof caught === "string") {
+          error = caught.slice(0, 2048);
+        } else {
+          error = "JavaScript exercise failed";
+        }
       }
 
       resultPort.postMessage({

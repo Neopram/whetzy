@@ -347,6 +347,22 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     expect(recovered.output.trim()).toBe('42');
   });
 
+  test('does not traverse learner objects while capturing console output', async ({ page }) => {
+    await page.goto('/');
+    const result = await runExercise(page, [
+      "let getterInvoked = false;",
+      "const value = { get payload() { getterInvoked = true; return 'x'.repeat(5 * 1024 * 1024); } };",
+      "console.log(value);",
+      "console.log('getterInvoked=' + getterInvoked);",
+    ].join('\\n'));
+
+    expect(result.error).toBeNull();
+    expect(result.timedOut).toBe(false);
+    expect(result.output).toContain('[Object]');
+    expect(result.output).toContain('getterInvoked=false');
+    expect(result.output.length).toBeLessThanOrEqual(64 * 1024);
+  });
+
   test('caps exercise source and output sizes', async ({ page }) => {
     await page.goto('/');
     const oversized = await runExercise(page, 'x'.repeat(51 * 1024));
