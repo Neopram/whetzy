@@ -6,10 +6,10 @@
  * from coverage, see vitest.config.ts) and useSqlRuntime already has its
  * own dedicated worker-level tests. What useRuntime itself is responsible
  * for — routing status/runCode to the right underlying runtime, disabling
- * the inactive one, and dispatching js to the Worker sandbox — is what these
- * tests exercise. `Worker` y `URL.createObjectURL` los aporta el doble de
- * src/test/setup.ts: jsdom no los trae. Ese doble ejecuta el codigo en el
- * mismo hilo, asi que aqui se prueba el cableado, no el aislamiento real.
+ * the inactive one, and dispatching js through the opaque-origin iframe's
+ * private MessageChannel — is what these tests exercise. The iframe handshake
+ * is simulated here; browser E2E tests validate the real sandbox boundary and
+ * execution isolation.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -25,6 +25,79 @@ vi.mock('../hooks/usePyodide', () => ({
 vi.mock('../hooks/useSqlRuntime', () => ({
   useSqlRuntime: (disabled: boolean) => sqlRuntimeMock(disabled),
 }));
+
+type SandboxResult = { output: string; error: string | null; timedOut: boolean };
+
+function mockSandboxFrameResponse(response: SandboxResult) {
+  const channels: Array<{
+    port1: {
+      onmessage: ((event: MessageEvent) => void) | null;
+      onmessageerror: ((event: MessageEvent) => void) | null;
+      start: () => void;
+      close: () => void;
+    };
+    port2: { close: () => void };
+  }> = [];
+
+  class FakeMessageChannel {
+    readonly port1 = {
+      onmessage: null as ((event: MessageEvent) => void) | null,
+      onmessageerror: null as ((event: MessageEvent) => void) | null,
+      start: vi.fn(),
+      close: vi.fn(),
+    };
+    readonly port2 = { close: vi.fn() };
+
+    constructor() {
+      channels.push(this);
+    }
+  }
+
+  const previousMessageChannel = globalThis.MessageChannel;
+  vi.stubGlobal('MessageChannel', FakeMessageChannel);
+
+  const framePostMessage = vi.fn(
+    (_message: unknown, _targetOrigin: string, _ports: unknown[]) => {
+      queueMicrotask(() => {
+        channels.at(-1)?.port1.onmessage?.({ data: response } as MessageEvent);
+      });
+    },
+  );
+
+  const originalCreateElement = document.createElement.bind(document);
+  const createElementSpy = vi.spyOn(document, 'createElement').mockImplementation(
+    ((tagName: string, options?: ElementCreationOptions) => {
+      const element = originalCreateElement(tagName, options);
+      if (tagName.toLowerCase() === 'iframe') {
+        Object.defineProperty(element, 'contentWindow', {
+          configurable: true,
+          value: { postMessage: framePostMessage },
+        });
+      }
+      return element;
+    }) as typeof document.createElement,
+  );
+
+  const appendSpy = vi.spyOn(document.body, 'append').mockImplementation(
+    (...nodes: (Node | string)[]) => {
+      for (const node of nodes) {
+        if (typeof node !== 'string' && (node as Element).tagName === 'IFRAME') {
+          const frame = node as HTMLIFrameElement;
+          queueMicrotask(() => frame.onload?.(new Event('load')));
+        }
+      }
+    },
+  );
+
+  return {
+    framePostMessage,
+    restore() {
+      createElementSpy.mockRestore();
+      appendSpy.mockRestore();
+      vi.stubGlobal('MessageChannel', previousMessageChannel);
+    },
+  };
+}
 
 describe('useRuntime', () => {
   beforeEach(() => {
@@ -78,20 +151,35 @@ describe('useRuntime', () => {
     expect(sqlRuntimeMock).toHaveBeenCalledWith(true);
   });
 
-  it('js runCode devuelve lo que el codigo imprime por console', async () => {
+  it('js runCode devuelve lo que el codigo imprime por console por el canal aislado', async () => {
     const { result } = renderHook(() => useRuntime('js'));
-    await expect(result.current.runCode('console.log(1)')).resolves.toEqual({
-      output: '1',
-      error: null,
-      timedOut: false,
-    });
+    const sandbox = mockSandboxFrameResponse({ output: '1', error: null, timedOut: false });
+    try {
+      await expect(result.current.runCode('console.log(1)')).resolves.toEqual({
+        output: '1',
+        error: null,
+        timedOut: false,
+      });
+      expect(sandbox.framePostMessage).toHaveBeenCalledWith(
+        { code: 'console.log(1)', timeoutMs: 5000 },
+        '*',
+        [expect.anything()],
+      );
+    } finally {
+      sandbox.restore();
+    }
   });
 
-  it('js runCode devuelve el mensaje de error sin lanzar', async () => {
+  it('js runCode devuelve el mensaje de error sin lanzar por el canal aislado', async () => {
     const { result } = renderHook(() => useRuntime('js'));
-    const res = await result.current.runCode('throw new Error("boom")');
-    expect(res.error).toBe('boom');
-    expect(res.timedOut).toBe(false);
+    const sandbox = mockSandboxFrameResponse({ output: '', error: 'boom', timedOut: false });
+    try {
+      const res = await result.current.runCode('throw new Error("boom")');
+      expect(res.error).toBe('boom');
+      expect(res.timedOut).toBe(false);
+    } finally {
+      sandbox.restore();
+    }
   });
 });
 
