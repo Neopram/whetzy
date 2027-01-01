@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_db
 from app.core.rate_limiter import InMemoryRateLimiter
 from app.core.security import get_current_user
+from app.core.security_middleware import client_ip
 from app.models.economy import ReferralCode
 from app.models.user import User
 from app.services import learning_rewards as lr
@@ -189,7 +190,7 @@ async def activate_referral(
         return {"activated": False, "message": "Invalid referral code"}
 
     device_fp = http_request.headers.get("X-Device-Fingerprint")
-    ip_addr = http_request.headers.get("X-Forwarded-For", http_request.client.host if http_request.client else "")
+    ip_addr = client_ip(http_request)
 
     allowed, reason = await AntiFraudService.validate_registration(
         db,

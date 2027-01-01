@@ -20,6 +20,8 @@ from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import LoginAttempt, RefreshToken, User2FA
 from app.models.economy import CreditLedger
 from app.models.moderation import UserBlock, UserReport
+from app.models.paddle_event import PaddleEvent
+from app.models.payment_provider_event import BillingProviderEvent
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
 from app.services import account_lifecycle, data_export
@@ -70,6 +72,23 @@ async def seeded(db_session, user: User, owner: User):
         UserBlock(blocker_id=other.id, blocked_id=user.id),
         UserBlock(blocker_id=user.id, blocked_id=other.id),
         AdminActionLog(actor_id=owner.id, target_user_id=user.id, action="view", ip="198.51.100.200"),
+        BillingProviderEvent(
+            provider="stripe",
+            event_id="evt_stripe_private_123",
+            event_type="customer.subscription.updated",
+            user_id=user.id,
+            entity_id="a" * 32,
+            occurred_at=now,
+            status="processed",
+        ),
+        PaddleEvent(
+            event_id="evt_paddle_private_123",
+            event_type="subscription.updated",
+            entity_id="sub_paddle_private_123",
+            user_id=user.id,
+            occurred_at=now,
+            processing_status="processed",
+        ),
     ])
     await db_session.commit()
     return other
@@ -85,6 +104,12 @@ async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers,
     assert [r["enabled"] for r in tables["user_2fa"]] == [True]
     assert len(tables["refresh_tokens"]) == 1
     assert [r["action"] for r in tables["admin_action_log"]] == ["view"]
+    assert [r["event_type"] for r in tables["billing_provider_events"]] == ["customer.subscription.updated"]
+    assert [r["event_type"] for r in tables["paddle_events"]] == ["subscription.updated"]
+    assert "event_id" not in tables["billing_provider_events"][0]
+    assert "entity_id" not in tables["billing_provider_events"][0]
+    assert "event_id" not in tables["paddle_events"][0]
+    assert "entity_id" not in tables["paddle_events"][0]
     assert data["export_meta"]["version"] == 2
     assert set(data["export_meta"]["excluded_tables"]) == set(data_export.EXCLUDED)
 
@@ -92,7 +117,15 @@ async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers,
 @pytest.mark.asyncio
 async def test_no_secret_ever_leaves(client, auth_headers, seeded) -> None:
     text = (await client.get(URL, headers=auth_headers)).text
-    for secret in (TOTP_SECRET, TOKEN_HASH, PUSH_AUTH, "c" * 64):
+    for secret in (
+        TOTP_SECRET,
+        TOKEN_HASH,
+        PUSH_AUTH,
+        "c" * 64,
+        "evt_stripe_private_123",
+        "evt_paddle_private_123",
+        "sub_paddle_private_123",
+    ):
         assert secret not in text
     for column in data_export.SECRET_COLUMNS:
         assert f'"{column}"' not in text

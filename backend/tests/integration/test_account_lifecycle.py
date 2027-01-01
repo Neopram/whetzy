@@ -29,7 +29,7 @@ _ip = itertools.count(1)
 
 
 def _h(token: str | None = None) -> dict[str, str]:
-    headers = {"X-Forwarded-For": f"192.0.2.{next(_ip) % 250 + 1}"}
+    headers = {"X-Real-IP": f"192.0.2.{next(_ip) % 250 + 1}"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     return headers

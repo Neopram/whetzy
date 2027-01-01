@@ -38,7 +38,7 @@ async def _see_lesson(db_session, user, skill_id: str) -> None:
 
 
 def _h(extra: dict | None = None) -> dict:
-    headers = {"X-Forwarded-For": _ip()}
+    headers = {"X-Real-IP": _ip()}
     if extra:
         headers.update(extra)
     return headers
