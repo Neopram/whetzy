@@ -213,6 +213,40 @@ describe('useRuntime', () => {
     }
   });
 
+  it('releases the concurrency slot when the host watchdog times out', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRuntime('js'));
+    const sandbox = mockSandboxFrameResponse(
+      { output: 'recovered', error: null, timedOut: false },
+      false,
+    );
+    try {
+      const stalledRun = result.current.runCode("while (true) {}", 100);
+      await Promise.resolve();
+      expect(sandbox.framePostMessage).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(3100);
+      await expect(stalledRun).resolves.toEqual({
+        output: '',
+        error: 'Isolated runtime watchdog did not respond',
+        timedOut: true,
+      });
+
+      const recoveredRun = result.current.runCode("console.log('recovered')", 100);
+      await Promise.resolve();
+      expect(sandbox.framePostMessage).toHaveBeenCalledTimes(2);
+      sandbox.respond(1);
+      await expect(recoveredRun).resolves.toEqual({
+        output: 'recovered',
+        error: null,
+        timedOut: false,
+      });
+    } finally {
+      sandbox.restore();
+      vi.useRealTimers();
+    }
+  });
+
   it('js runCode devuelve el mensaje de error sin lanzar por el canal aislado', async () => {
     const { result } = renderHook(() => useRuntime('js'));
     const sandbox = mockSandboxFrameResponse({ output: '', error: 'boom', timedOut: false });
