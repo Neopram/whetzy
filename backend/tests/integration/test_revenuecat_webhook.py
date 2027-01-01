@@ -432,16 +432,30 @@ async def test_renewal_refreshes_expiry(client, user, db_session, monkeypatch):
 
 async def test_cancellation_does_not_revoke_access_immediately(client, user, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"original-{user.id}"
+    expires_at = int(time.time() * 1000) + 60 * 60 * 1000
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=expires_at,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
 
-    user.is_premium = True
-    user.subscription_tier = "plus"
-    user.subscription_status = "active"
-    user.subscription_provider = "revenuecat"
-    await db_session.commit()
-
-    payload = _event("CANCELLATION", str(user.id))
+    payload = _event(
+        "CANCELLATION",
+        str(user.id),
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
     r = await client.post(f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers())
-    assert r.status_code == 200
+    assert r.status_code == 200, r.text
 
     await db_session.refresh(user)
     assert user.subscription_status == "canceled"
@@ -452,20 +466,80 @@ async def test_cancellation_does_not_revoke_access_immediately(client, user, db_
 
 async def test_expiration_revokes_access(client, user, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"original-{user.id}"
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 60 * 60 * 1000,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
 
-    user.is_premium = True
-    user.subscription_tier = "plus"
-    user.subscription_status = "canceled"
-    user.subscription_provider = "revenuecat"
-    await db_session.commit()
-
-    payload = _event("EXPIRATION", str(user.id))
+    payload = _event(
+        "EXPIRATION",
+        str(user.id),
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
     r = await client.post(f"{BILLING}/revenuecat/webhook", content=payload, headers=_rc_headers())
-    assert r.status_code == 200
+    assert r.status_code == 200, r.text
 
     await db_session.refresh(user)
     assert user.subscription_status == "expired"
     assert user.is_premium is False
+
+
+async def test_expiration_for_another_transaction_cannot_revoke_active_entitlement(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    current_transaction = f"current-{user.id}"
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 30 * 86_400_000,
+        original_transaction_id=current_transaction,
+        transaction_id=f"current-txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    older_transaction_expiration = _event(
+        "EXPIRATION",
+        str(user.id),
+        original_transaction_id=f"older-{user.id}",
+        transaction_id=f"older-txn-{user.id}",
+    )
+    event_id = json.loads(older_transaction_expiration)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=older_transaction_expiration,
+        headers=_rc_headers(),
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_provider == "revenuecat"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "different_revenuecat_subscription_active"
 
 
 async def test_unrecognized_entitlement_is_a_noop(client, user, db_session, monkeypatch):
