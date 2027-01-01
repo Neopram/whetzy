@@ -129,7 +129,7 @@ Base: copia `wdocs` (origin/master), solo lectura. Rutas relativas a la raíz de
 - Reembolso parcial: no toca el plan (`webhooks.py:244-247`, `:261`).
 - Crédito o contracargo: ignorado (`webhooks.py:240-242`).
 
-**RevenueCat**: `verify_webhook` compara Authorization con `compare_digest`. En PR #523, `billing_provider_events` deduplica por `provider+event_id`, guarda solo referencias HMAC y usa watermark de eventos `processed`. Los grants recurrentes requieren `expiration_at_ms` entero, válido y futuro. `TRANSFER` y `REFUND` quedan en `manual_review` sin cambiar acceso hasta que el Owner defina la política; tipos desconocidos quedan `ignored_unsupported`. Sin secreto, el endpoint sigue en 503.
+**RevenueCat**: `verify_webhook` exige Authorization comparado con `compare_digest`; admite HMAC-SHA256 opcional por `X-RevenueCat-Webhook-Signature` sobre el cuerpo HTTP crudo cuando se configura `REVENUECAT_WEBHOOK_HMAC_SECRET` (tolerancia por defecto 300 s). En PR #523, `billing_provider_events` deduplica por `provider+event_id`, guarda solo referencias HMAC y usa watermark de eventos `processed`. Los grants recurrentes requieren `expiration_at_ms` entero, válido y futuro. `TRANSFER` y reembolsos (`CANCELLATION`/`EXPIRATION` con `CUSTOMER_SUPPORT`) quedan en `manual_review`; `BILLING_ERROR` no cambia el acceso hasta `EXPIRATION`; las expiraciones de otra transacción no revocan el entitlement activo. Tipos desconocidos quedan `ignored_unsupported`. Sin Authorization, el endpoint sigue en 503.
 
 **Stripe (residual, sin activación live)**: PR #523 propone ledger idempotente/ordenado, entidad HMAC y guardas por ID de suscripción. `active/trialing` requiere precio reconocido y `current_period_end` válido/futuro; sin evidencia → `manual_review`. La configuración de Stripe sigue descartada por H.29 y no se activan claves live.
 
@@ -178,7 +178,10 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 | `CREATOR_PLAN_REQUIRED` | `False` (`config.py:293`) | sin exigir Creador (`instructor_marketplace.py:168-173`) |
 | `REFERRALS_PAUSED` | `False` (`config.py:297`) | activa y abona (`economy.py:722-723`) |
 | `INSTRUCTOR_MARKETPLACE_ENABLED` | `False` (`config.py:400`) | inscripción 501 (`instructor_marketplace.py:231-235`) |
-| `REVENUECAT_WEBHOOK_AUTHORIZATION` | `""` (`config.py:366`) | webhook 503 (`revenuecat_service.py:70-71`) |
+| `REVENUECAT_WEBHOOK_AUTHORIZATION` | `""` | siempre requerido; webhook 503 si falta |
+| `REVENUECAT_WEBHOOK_HMAC_SECRET` | `""` | HMAC opcional; al configurarlo, firma obligatoria en todas las entregas |
+| `REVENUECAT_WEBHOOK_HMAC_TOLERANCE_SECONDS` | `300` | tolerancia de marca temporal de firma |
+| `REVENUECAT_ENTITLEMENT_PLUS/PRO` | `""` | mapeo de entitlements a tiers
 | `STRIPE_SECRET_KEY` / `_WEBHOOK_SECRET` | `""` (`config.py:275-276`) | 503 (`billing.py:79-80,107-108`) |
 | `PADDLE_WEBHOOK_TOLERANCE_SECONDS` | `5` (`config.py:394`) | ventana de firma |
 | `PAYOUT_DAY` / `PAYOUT_MIN_CENTS` | `15` / `5000` (`periodic.py:61-62`) | solo el día 15, mínimo 50 € |
@@ -203,7 +206,7 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 - Paddle, firma y estado: `backend/tests/unit/test_paddle_billing.py` (53). Incluye dedupe (`:547`), cancelación tardía (`:566`), reembolso total (`:627`) y parcial (`:673`, `:691`), certificación (`:607`, `:740`) y créditos (`:786-925`).
 - Paddle, pagos a instructores: `tests/services/test_payout_scheduling.py` (5), `test_payout_completed_by_id.py` (7).
 - Stripe: `tests/integration/test_billing.py` (12).
-- RevenueCat: `tests/integration/test_revenuecat_webhook.py` (15). No hay test de reembolso (no existe el caso).
+- RevenueCat: `tests/integration/test_revenuecat_webhook.py` cubre Authorization/HMAC (firma válida, ausente, alterada, expirada y cuerpo crudo distinto), compra/renovación/cancelación/expiración, reembolso CUSTOMER_SUPPORT, BILLING_ERROR, expiración de otra transacción y revisión manual.
 - Entitlements: `tests/unit/test_entitlements.py` (14). Precios: `tests/test_constantes_planes.py` (7).
 - Referidos: `tests/unit/test_referral_program.py` (26), `test_antifraud.py` (15), `test_economy_endpoints.py` (4).
 - Créditos: `tests/unit/test_economy_services.py` (26), `tests/integration/test_promo_codes.py` (9), `tests/unit/test_periodic_jobs.py` (19), `test_streak_shop.py` y `test_streak_shop_race_pg.py`, `test_mastery_report.py` (3).
@@ -220,10 +223,10 @@ Unidad: 1 crédito = 0,01 $ (`endpoints/economy.py:231`; `config.py:323-324`).
 5. **Unicidad sin captura.** `grant_credits` comprueba (`economy.py:78-85`) e inserta (`:96-97`) sin savepoint. `register_referral` comprueba (`:364-368`) e inserta (`:375-376`). Chocan con `models/economy.py:92` y `:131`.
 6. **Pagos de instructor duplicados por periodo.** `instructor_service.py:183-198` busca y crea sin bloqueo. `models/instructor.py:146-180` no tiene único por (instructor, periodo). Solo con `INSTRUCTOR_MARKETPLACE_ENABLED`.
 7. **`spend_fifo` sin bloqueo propio.** `economy.py:175-176` comprueba el saldo y `:190-210` lee los lotes sin bloquear. `clawback` bloquea el `Referral` (`:626`) pero no al referente (`:644-650`). Los demás llamadores sí bloquean al usuario (`streak_shop.py:152-155`, `mastery_report.py:77-80`, `certification.py:194`).
-8. **Idempotencia/orden entre proveedores.** Mitigación propuesta en #523: Stripe y RevenueCat comparten ledger `billing_provider_events`; Paddle serializa por alumno. `TRANSFER`/`REFUND` RevenueCat quedan en revisión manual. CI exact-SHA y decisión de producto sobre reembolsos/transferencias siguen pendientes.
+8. **Idempotencia/orden entre proveedores.** Mitigación en validación en #523: Stripe y RevenueCat comparten ledger `billing_provider_events`; Paddle serializa por alumno. RevenueCat `TRANSFER` y reembolsos CUSTOMER_SUPPORT quedan en revisión manual; BILLING_ERROR no revoca acceso antes de EXPIRATION. CI exact-SHA y decisión del Owner sobre resolución/retención siguen pendientes.
 9. **Caducidad de grants recurrentes.** Mitigación propuesta en #523: los tres proveedores requieren precio reconocido y expiración válida/futura antes de conceder `active/trialing`; sin evidencia se registra `manual_review` y no se concede el plan. CI pendiente; cuentas manuales/grandfathered siguen teniendo política separada.
 10. **Creador sin camino de compra vivo.** `paddle_billing.py:129-141` (sin `creator`) y `lib/paddle.ts:21`.
-11. **RevenueCat sin `REFUND`.** `revenuecat_service.py:37-46` no lo maneja. `:156` devuelve `True` aunque el evento no se reconozca.
+11. **RevenueCat refund lifecycle.** Mitigación en validación en #523: RevenueCat comunica el reembolso de suscripción como `CANCELLATION` con `cancel_reason=CUSTOMER_SUPPORT` (y puede aparecer razón CUSTOMER_SUPPORT en EXPIRATION); ambos van a revisión manual sin cambiar acceso. El Owner debe definir la resolución/retención.
 12. **Código residual sin llamadores.** `payment_service.py:144` (`schedule_instructor_payout`) y `:112-140` (`calculate_subscription_revenue`, que fija 100 y 300 créditos por plan).
 
 ## NO VERIFICADO
