@@ -6,10 +6,11 @@ on:
       - dependabot/npm_and_yarn/frontend/npm-minor-patch-28517775c3
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   regenerate-lock:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -48,6 +49,21 @@ jobs:
         run: |
           node scripts/check-exec-pyodide.mjs
           npm run check:i18n
+
+      - name: Commit regenerated lockfile to dependency branch
+        working-directory: .
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile is already current; no commit needed."
+          else
+            git commit -m "fix(deps): regenerate npm lockfile from patched overrides [skip ci]"
+            git push origin "HEAD:${BRANCH_NAME}"
+          fi
 
       - name: Upload regenerated lockfile
         if: always()
