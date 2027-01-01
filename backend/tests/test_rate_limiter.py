@@ -69,6 +69,28 @@ def test_get_rate_limiter_factory():
     assert limiter is not None
 
 
+def test_redis_connection_credentials_are_not_written_to_logs(monkeypatch, caplog):
+    """Redis URLs may contain passwords and must never appear in application logs."""
+    import logging
+
+    import app.core.rate_limiter as rate_limiter_module
+
+    secret_url = "redis://whetzy-user:private-token@redis.internal:6379/0"
+
+    class FailingRedisLimiter:
+        def __init__(self, _redis_url: str):
+            raise RuntimeError(secret_url)
+
+    monkeypatch.setattr(rate_limiter_module, "RedisRateLimiter", FailingRedisLimiter)
+    caplog.set_level(logging.WARNING, logger="whetzy")
+    limiter = get_rate_limiter(redis_url=secret_url)
+
+    assert isinstance(limiter, InMemoryRateLimiter)
+    assert "private-token" not in caplog.text
+    assert "redis://" not in caplog.text
+    assert "RuntimeError" in caplog.text
+
+
 def test_rate_limit_stats_empty():
     stats = RateLimitStats()
     s = stats.summary()
