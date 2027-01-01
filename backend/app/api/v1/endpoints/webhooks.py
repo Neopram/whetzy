@@ -213,7 +213,7 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
             await _apply_refund(db, data, event_record)
         elif event_type == "payout.completed":
             await handle_payout_completed(data, db)
-    except Exception as exc:  # noqa: BLE001 - rollback and map any processing failure to a safe 500
+    except Exception as exc:
         logger.error(
             "Paddle webhook processing failed: type=%s error_type=%s",
             event_type,
