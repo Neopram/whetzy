@@ -150,7 +150,8 @@ class RedisRateLimiter(RateLimiter):
         # quedaba sin limite (logs del 2026-09-26/27, «allowing request»).
         self._fallback = InMemoryRateLimiter()
         self._fallback_warned = False
-        logger.info("Rate limiter: Using Redis backend (%s)", redis_url)
+        # Never log REDIS_URL: it may embed a username/password or token.
+        logger.info("Rate limiter: Using Redis backend")
 
     async def is_allowed(self, key: str, limit: int, window_seconds: int = 60) -> bool:
         """Check rate limit using Redis."""
@@ -177,7 +178,10 @@ class RedisRateLimiter(RateLimiter):
             # and the whole point of this fallback is to degrade instead of
             # raise, so it has to catch whatever shape that unusability takes.
             if not self._fallback_warned:
-                logger.warning("Redis rate limiter error: %s; limiting in memory", e)
+                logger.warning(
+                    "Redis rate limiter error (%s); limiting in memory",
+                    type(e).__name__,
+                )
                 self._fallback_warned = True
             return await self._fallback.is_allowed(key, limit, window_seconds)
 
@@ -188,5 +192,8 @@ def get_rate_limiter(redis_url: str | None = None) -> RateLimiter:
         try:
             return RedisRateLimiter(redis_url)
         except Exception as e:  # noqa: BLE001 - cualquier fallo al abrir Redis cae al limitador en memoria
-            logger.warning("Failed to initialize Redis limiter: %s; falling back to in-memory", e)
+            logger.warning(
+                "Failed to initialize Redis limiter (%s); falling back to in-memory",
+                type(e).__name__,
+            )
     return InMemoryRateLimiter()
