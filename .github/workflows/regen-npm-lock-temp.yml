@@ -1,0 +1,59 @@
+name: Regenerate npm lockfile (temporary validation)
+
+on:
+  push:
+    branches:
+      - dependabot/npm_and_yarn/frontend/npm-minor-patch-28517775c3
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate-lock:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Regenerate deterministic npm lockfile from package.json
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install exactly from regenerated lockfile
+        run: npm ci
+
+      - name: Audit resolved dependency graph
+        run: npm audit --audit-level=high
+
+      - name: Typecheck
+        run: npx tsc -b
+
+      - name: Lint
+        run: npx oxlint --deny-warnings
+
+      - name: Unit tests
+        run: npm run test:coverage
+
+      - name: Production build
+        run: npm run build
+
+      - name: Pyodide and localization checks
+        run: |
+          node scripts/check-exec-pyodide.mjs
+          npm run check:i18n
+
+      - name: Upload regenerated lockfile
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: whetzy-npm-lockfile-${{ github.sha }}
+          path: frontend/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
