@@ -66,7 +66,7 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     # Cloudflare Pages _headers may define route-specific CSP overrides.
     # Split by path markers instead of treating every intentionally isolated
     # worker policy as the app's global policy.
-    marcadores = list(re.finditer(r"(?m)^(/\\*|/[^\\s]+)\\s*$", cabeceras))
+    marcadores = list(re.finditer(r"(?m)^(/\*|/[^\s]+)\s*$", cabeceras))
     secciones: dict[str, str] = {}
     for index, marcador in enumerate(marcadores):
         fin = marcadores[index + 1].start() if index + 1 < len(marcadores) else len(cabeceras)
