@@ -120,11 +120,15 @@ def test_whitespace_pasted_around_paddle_values_is_ignored() -> None:
         PADDLE_API_KEY=" pdl_live_apikey_x\n",
         PADDLE_PRICE_PLUS=f"{PLUS} ",
         PADDLE_ENVIRONMENT="production\n",
+        REVENUECAT_WEBHOOK_AUTHORIZATION="  rc_whsec_auth\n",
+        REVENUECAT_WEBHOOK_HMAC_SECRET=" rc_signing_secret ",
     )
     assert padded.PADDLE_WEBHOOK_SECRET == SECRET
     assert padded.PADDLE_API_KEY == "pdl_live_apikey_x"
     assert padded.PADDLE_PRICE_PLUS == PLUS
     assert padded.PADDLE_ENVIRONMENT == "production"
+    assert padded.REVENUECAT_WEBHOOK_AUTHORIZATION == "rc_whsec_auth"
+    assert padded.REVENUECAT_WEBHOOK_HMAC_SECRET == "rc_signing_secret"
 
 
 def test_unconfigured_rail_raises_runtime_error(monkeypatch: pytest.MonkeyPatch) -> None:
