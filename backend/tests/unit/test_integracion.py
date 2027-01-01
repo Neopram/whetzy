@@ -146,8 +146,16 @@ class TestDeduplicarFilas:
 
 
 # ------------------------------------------------------------------------------------ cifras
-SNAP = {"questions": 14141, "skills": 924, "lessons": 924, "glossary_terms": 1347, "courses": 214,
-        "tracks": 35, "migrations": 78, "alembic_head": "20261201_prueba"}
+SNAP = {
+    "questions": 14531,
+    "skills": 963,
+    "lessons": 963,
+    "glossary_terms": 1405,
+    "courses": 224,
+    "tracks": 35,
+    "migrations": 79,
+    "alembic_head": "20261116_skill_bkt_params",
+}
 
 
 @pytest.fixture()
@@ -163,22 +171,33 @@ class TestCifras:
     def test_pone_todas_las_cifras(self, arbol: Path):
         figuras.aplicar(arbol, SNAP, escribir=True)
         cat = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        for esperado in ("| Skills | **924** |", "| Preguntas | **14.141** |", "| Glosario | **1.347** |",
-                         "las 924 skills tienen lección", "924/924 skills con lección", "14.141 Q · 15,3 por skill",
-                         "924 skills · 14.141 preguntas", "| Glosario | 1.347 términos |"):
+        for esperado in ("| Skills | **963** |", "| Preguntas | **14.531** |", "| Glosario | **1.405** (",
+                         "| Lecciones | **963 archivos JSON**", "existen 963 archivos JSON de lección",
+                         "14.141 Q (snapshot de #476; recuento local pendiente)",
+                         "963 skills · 14.141 preguntas", "| Glosario | 1.405 términos |"):
             assert esperado in cat, esperado
-        assert "CATALOG_COURSES = 214;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
-        assert "**14,141 questions / 35 tracks /\n924 skills / 924 lessons / 1,347 glossary" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
+        assert "CATALOG_COURSES = 224;" in (arbol / "frontend/src/lib/catalog.ts").read_text(encoding="utf-8")
+        assert "**14,531 questions / 35 tracks /\n963 skills / 963 lessons (963 lesson files; skill mapping pending) / 1,405 glossary terms**" in (arbol / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
         led = (arbol / "docs/AUTONOMOUS_STATE.md").read_text(encoding="utf-8")
-        assert "**14.141 preguntas** / 35 tracks / 924 skills / **924 lecciones (100 %)** / **1.347 términos" in led
-        assert "`20261201_prueba` (78 migraciones)" in led
+        assert "**14.531 preguntas** / 35 tracks / 963 skills / **963 lecciones** (963 archivos de lección; asociación por skill pendiente) / **1.405 términos glosario**" in led
+        assert "`20261116_skill_bkt_params` (79 migraciones en esta rama;" in led
 
     def test_es_idempotente_y_check_no_escribe(self, arbol: Path):
-        assert figuras.aplicar(arbol, SNAP, escribir=False)  # desfasado
-        antes = (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8")
-        figuras.aplicar(arbol, SNAP, escribir=False)
-        assert (arbol / "docs/CATALOGO_MAESTRO.md").read_text(encoding="utf-8") == antes  # --check no toca el disco
-        figuras.aplicar(arbol, SNAP, escribir=True)
+        # The fixture already reflects the live snapshot. Introduce one controlled
+        # stale value so --check has a deterministic change to report.
+        ruta = arbol / "frontend/src/lib/catalog.ts"
+        original = ruta.read_text(encoding="utf-8")
+        assert original.count("CATALOG_COURSES = 224;") == 1
+        ruta.write_text(
+            original.replace("CATALOG_COURSES = 224;", "CATALOG_COURSES = 223;"),
+            encoding="utf-8",
+        )
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        antes = ruta.read_text(encoding="utf-8")
+        assert figuras.aplicar(arbol, SNAP, escribir=False)
+        assert ruta.read_text(encoding="utf-8") == antes  # --check never writes
+        assert figuras.aplicar(arbol, SNAP, escribir=True)
+        assert "CATALOG_COURSES = 224;" in ruta.read_text(encoding="utf-8")
         assert figuras.aplicar(arbol, SNAP, escribir=True) == {}
 
     def test_no_toca_numeros_ajenos_iguales_a_una_cifra(self, arbol: Path):
@@ -193,6 +212,20 @@ class TestCifras:
         ruta.write_text(ruta.read_text(encoding="utf-8").replace("| Skills | **", "| Skills totales | **"), encoding="utf-8")
         with pytest.raises(rs.FormatoInesperado):
             figuras.aplicar(arbol, SNAP, escribir=True)
+
+    def test_total_whetzy_actualiza_cifras_y_conserva_anotacion_de_la_celda(self, arbol: Path):
+        ruta = arbol / "docs/CATALOGO_MAESTRO.md"
+        original = ruta.read_text(encoding="utf-8")
+        fila_original = next(line for line in original.splitlines() if line.startswith("| **Whetzy** |"))
+        assert "(snapshot de #476)" in fila_original
+
+        figuras.aplicar(arbol, SNAP, escribir=True)
+
+        updated = ruta.read_text(encoding="utf-8")
+        fila_actualizada = next(line for line in updated.splitlines() if line.startswith("| **Whetzy** |"))
+        assert "963 skills · 14.141 preguntas (snapshot de #476)" in fila_actualizada
+        assert fila_actualizada.replace("`", "").endswith("| skill | catalog_coverage.py |")
+        assert "(snapshot de #476)" in updated
 
     def test_quita_filas_duplicadas_del_ledger(self, arbol: Path):
         ruta = arbol / "docs/AUTONOMOUS_STATE.md"
@@ -253,6 +286,10 @@ class TestPuertas:
         for imprescindible in ("Pyodide", "cargador del corpus real", "tests/content", "check_docs", "sin marcas",
                                "contra Postgres"):
             assert imprescindible in nombres
+        por_nombre = {p.nombre: p.argv for p in puertas.catalogo("python")}
+        sufijo = ".cmd" if sys.platform == "win32" else ""
+        assert por_nombre["frontend: tipos"][0] == f"npx{sufijo}"
+        assert por_nombre["frontend: vitest"][0] == f"npm{sufijo}"
 
     def test_cargador_postgres_solo_local_y_sin_url_queda_saltada(self, monkeypatch):
         monkeypatch.delenv(puertas._PG_ENV, raising=False)
@@ -290,6 +327,10 @@ def repo(tmp_path: Path) -> Path:
     r = tmp_path / "r"
     r.mkdir()
     _git(r, "init", "-q", "-b", "main")
+    # The integration orchestrator invokes git commit itself; persist an
+    # identity in the temporary repo rather than relying on runner-global config.
+    subprocess.run(["git", "config", "--local", "user.name", "test"], cwd=r, check=True)
+    subprocess.run(["git", "config", "--local", "user.email", "test@example.com"], cwd=r, check=True)
     _w(r, "docs/CHANGELOG.md", "# Changelog\n\n---\n## base\n")
     _w(r, "backend/tests/content/exec_reference_solutions.json", dump({"a": {"k": 1}}))
     _w(r, "content/sources/index.json", fuentes(F1))
