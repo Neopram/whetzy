@@ -49,9 +49,11 @@ interface Pending {
  */
 const GRACE_MS = 2000;
 
-/** Slot 0: Pyodide's interrupt signal. Slot 1: "this one was our deadline". */
-const SLOT_SIGNAL = 0;
-const SLOT_DEADLINE = 1;
+/** Pyodide reads a one-byte signal view; deadline metadata stays separate. */
+interface InterruptBuffers {
+  signal: Uint8Array;
+  deadline: Int32Array;
+}
 const SIGINT = 2;
 
 /**
@@ -60,10 +62,13 @@ const SIGINT = 2;
  * (COOP + COEP; see vite.config.ts for dev and public/_headers for production).
  * Null is a supported degradation: the caller falls back to terminating.
  */
-function makeInterruptBuffer(): Int32Array | null {
+function makeInterruptBuffers(): InterruptBuffers | null {
   try {
     if (typeof SharedArrayBuffer === 'undefined') return null;
-    return new Int32Array(new SharedArrayBuffer(8));
+    return {
+      signal: new Uint8Array(new SharedArrayBuffer(1)),
+      deadline: new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT)),
+    };
   } catch {
     return null;
   }
@@ -75,13 +80,16 @@ function makeWorker(): Worker {
 
 export function usePyodide(disabled = false) {
   const workerRef = useRef<Worker | null>(null);
-  const interruptRef = useRef<Int32Array | null>(null);
+  const interruptRef = useRef<InterruptBuffers | null>(null);
   const pendingRef = useRef<Pending | null>(null);
   const [status, setStatus] = useState<PyodideStatus>(disabled ? 'ready' : 'loading');
 
   const attachWorker = useCallback((w: Worker) => {
     w.onmessage = ({ data }) => {
       if (data.type === 'ready') {
+        // Do not assume that a SharedArrayBuffer was accepted by Pyodide.
+        // Unsupported workers use the terminate-and-restart timeout fallback.
+        if (data.interruptSupported !== true) interruptRef.current = null;
         setStatus('ready');
       } else if (data.type === 'loadError') {
         setStatus('error');
@@ -113,11 +121,15 @@ export function usePyodide(disabled = false) {
     const w = makeWorker();
     workerRef.current = w;
     attachWorker(w);
-    const buffer = makeInterruptBuffer();
-    interruptRef.current = buffer;
-    // Sent immediately: a worker queues messages until it registers its
-    // listeners, so this cannot race with its Pyodide bootstrap.
-    if (buffer) w.postMessage({ type: 'init', interruptBuffer: buffer });
+    const buffers = makeInterruptBuffers();
+    interruptRef.current = buffers;
+    // Always send init, including null buffers, so the worker can report
+    // whether native interruption is supported before accepting work.
+    w.postMessage({
+      type: 'init',
+      interruptSignal: buffers?.signal ?? null,
+      deadlineBuffer: buffers?.deadline ?? null,
+    });
   }, [attachWorker]);
 
   useEffect(() => {
@@ -143,15 +155,13 @@ export function usePyodide(disabled = false) {
 
       return new Promise<RunResult>((resolve) => {
         const timer = setTimeout(() => {
-          const buffer = interruptRef.current;
-          if (buffer) {
+          const buffers = interruptRef.current;
+          if (buffers) {
             // Flag the deadline before signalling, so the worker can tell this
-            // apart from a KeyboardInterrupt the user's own code raised. It
-            // resolves through the normal 'result' path, with the output the
-            // code managed to print before being stopped, and the Pyodide
-            // instance stays alive for the next run.
-            Atomics.store(buffer, SLOT_DEADLINE, 1);
-            Atomics.store(buffer, SLOT_SIGNAL, SIGINT);
+            // apart from a KeyboardInterrupt the user's own code raised. The
+            // Pyodide signal is its own one-byte SharedArrayBuffer.
+            Atomics.store(buffers.deadline, 0, 1);
+            Atomics.store(buffers.signal, 0, SIGINT);
             const pending = pendingRef.current;
             if (pending) {
               pending.killTimer = setTimeout(() => {

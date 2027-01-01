@@ -27,7 +27,7 @@ _ip = itertools.count(10)
 
 
 def _h(u: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Forwarded-For": f"198.51.100.{next(_ip) % 250 + 1}"}
+    return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Real-IP": f"198.51.100.{next(_ip) % 250 + 1}"}
 
 
 async def _with_2fa(db_session, u: User) -> User:

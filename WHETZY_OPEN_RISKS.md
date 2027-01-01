@@ -14,7 +14,7 @@ flowchart TD
     DEPLOY --> MIGR["Migración lenta o fallida<br/>= caída hasta corregir"]
     DEPLOY --> ENV["ENVIRONMENT sin fijar en prod<br/>proveedor OAuth test, CORS, init_db"]
     PAY["Webhooks de pago"] --> RACE["Carreras: reembolso con commit intermedio,<br/>promo sin bloqueo, spend_fifo sin lock"]
-    PAY --> NIDEM["Stripe y RevenueCat sin idempotencia"]
+    PAY --> NIDEM["Idempotencia/orden: en validación en #523"]
     ADM["Rutas con X-Admin-Key"] --> KEY["Una clave filtrada = edición de contenido"]
     BK["Backups"] --> UNV["Programación y restauración no verificadas"]
     UI["Cambios visuales"] --> BASE["Baselines no reproducibles en contenedor"]
@@ -51,15 +51,15 @@ flowchart TD
 
 | ID | Riesgo | Sev. | Ref. |
 |---|---|---|---|
-| Pg-1 | Reembolso de suscripción con commit intermedio: si falla tras el commit del evento, el reintento de Paddle lo descarta y el plan no se retira | Media | `webhooks.py:139-146,255-266` |
-| Pg-2 | Orden de `subscription.*` no atómico (lectura de máximo y alta sin bloqueo) | Baja-media | `webhooks.py:136-148` |
+| Pg-1 | Reembolso de suscripción con commit intermedio | **Mitigado en rama #523**: certificación y plan en una transacción; test rollback/reintento. Cancelación remota fallida tras revocar localmente → `manual_review`. CI pendiente. |
+| Pg-2 | Orden de `subscription.*` no atómico | **Mitigado en rama #523**: bloqueo por alumno + watermark por suscripción/cuenta; test PostgreSQL; solo filas `processed` avanzan. CI pendiente. |
 | Pg-3 | Saldo sobrestimado tras extender el lote de bienvenida | Baja | `economy.py:228,451-468,107-108` |
 | Pg-4 | Promo `max_uses` sin bloqueo; unicidad sin captura | Media | `economy.py:858-895` |
 | Pg-5 | Unicidad sin savepoint en `grant_credits`/`register_referral` | Baja | `economy.py:78-97,364-376` |
 | Pg-6 | Pagos de instructor duplicables por periodo (sin único) — solo con marketplace encendido | Media (latente) | `instructor_service.py:183-198` |
 | Pg-7 | `spend_fifo` sin bloqueo propio | Media | `economy.py:175-210` |
-| Pg-8 | Stripe sin deduplicación ni orden; RevenueCat sin `REFUND` y devuelve `True` ante evento desconocido | Media (raíles sin uso) | `billing.py:113-145`, `revenuecat_service.py:37-46,156` |
-| Pg-9 | Acceso decidido por caducidad (`subscription_expires_at`): con Stripe, caducidad `NULL` mantiene acceso | Baja-media | `entitlements.py:74-83` |
+| Pg-8 | Idempotencia/orden y reembolsos de Stripe/RevenueCat | **Mitigación en validación en #523**: ledger idempotente/ordenado; `TRANSFER` y reembolsos (`CANCELLATION`/`EXPIRATION` con `CUSTOMER_SUPPORT`) quedan en `manual_review`; `BILLING_ERROR` no cambia el estado ni revoca acceso hasta `EXPIRATION`; expiraciones de otra transacción no revocan la suscripción activa. Falta que CI del HEAD exacto pase y que Owner defina resolución/retención de la cola. |
+| Pg-9 | Grants recurrentes con expiración nula/no válida | **Mitigación propuesta en rama #523**: los tres rails exigen fecha válida/futura y precio reconocido; `manual_review` sin grant. CI pendiente; cuentas manuales/grandfathered quedan para decisión separada. |
 | Pg-10 | Creador sin camino de compra vivo | Informativo | `paddle_billing.py:129-141` |
 | Pg-11 | Reembolso de certificación borra la fila (corregido en #409, no integrado) | Media | `certification.py:285-308` |
 | Pg-12 | `price_usd` en `Float` (corregido en #408, no integrado) | Media | `models/exam.py` |
@@ -108,3 +108,12 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |
+
+
+## Validación de PR #523 — actualización 2027-01-01
+
+- PR #529 (actualización de dependencias) fue fusionado en `master` el 2027-01-01; base integrada: `6fd67c853199950574bc9ecb2943062257ca31b6`.
+- PR #523 fue retargeteado a `master`. El CI anterior del HEAD `cde97613448d3c429ae4df12095600e92e77a8cd` pasó backend, frontend, E2E y Android, pero se ejecutó antes de la fusión/retarget final. Se requiere una nueva ejecución exacta sobre la base actualizada antes de aceptar el PR.
+- Los cambios y tests de la cola de eventos de proveedores siguen dejando `TRANSFER` y señales de reembolso en `manual_review`; el Owner aún debe definir cómo resolver y cuánto retener esos registros.
+- HMAC de RevenueCat está implementado y cubierto por tests, pero no está habilitado en el dashboard ni se ha provisionado `REVENUECAT_WEBHOOK_HMAC_SECRET` en Railway. No se debe afirmar que la firma esté activa en producción.
+- No se ha inspeccionado ni modificado ningún secreto, variable de entorno o credencial de producción en esta validación.

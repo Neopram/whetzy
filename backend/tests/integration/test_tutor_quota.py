@@ -96,7 +96,7 @@ async def test_pro_max_no_tiene_cupo(
 
 async def test_creador_dueno_y_admin_sin_cupo(db_session) -> None:
     assert (
-        tutor_quota.daily_limit(await _user(db_session, subscription_tier="creator"))
+        tutor_quota.daily_limit(await _user(db_session, subscription_tier="creator", is_premium=True))
         is None
     )
     assert tutor_quota.daily_limit(await _user(db_session, role="owner")) is None

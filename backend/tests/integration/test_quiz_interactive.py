@@ -22,7 +22,7 @@ _ip = itertools.count(20)
 
 
 def _h(auth_headers: dict) -> dict:
-    return {"X-Forwarded-For": f"198.51.101.{next(_ip) % 255 or 255}", **auth_headers}
+    return {"X-Real-IP": f"198.51.101.{next(_ip) % 255 or 255}", **auth_headers}
 
 
 async def _seed(db_session, spec: dict | None = SPEC, qid: str = "q_int401") -> None:

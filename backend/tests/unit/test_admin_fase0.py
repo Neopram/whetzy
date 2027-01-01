@@ -40,7 +40,7 @@ _ip = itertools.count(30)
 def _h(u: User) -> dict[str, str]:
     return {
         "Authorization": f"Bearer {create_access_token(u.id)}",
-        "X-Forwarded-For": f"203.0.113.{next(_ip) % 250 + 1}",
+        "X-Real-IP": f"203.0.113.{next(_ip) % 250 + 1}",
     }
 
 
@@ -122,7 +122,7 @@ async def test_login_en_gracia_no_reactiva_a_quien_el_dueno_suspendio(
     r = await client.post(
         "/api/v1/auth/login",
         data={"username": ana.email, "password": "Passw0rd!"},
-        headers={"X-Forwarded-For": "203.0.113.250"},
+        headers={"X-Real-IP": "203.0.113.250"},
     )
     assert r.status_code == 403, r.text
     await db_session.refresh(ana)

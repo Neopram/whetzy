@@ -122,7 +122,10 @@ async def test_un_importe_distinto_avisa_pero_no_frena_el_cierre(
         await handle_payout_completed(evt, db_session)
     await db_session.refresh(p)
     assert p.status == "completed"
-    assert "999" in caplog.text and "1000" in caplog.text
+    # Amounts are intentionally excluded from logs; only the discrepancy signal
+    # is retained so provider/customer financial details do not leak to log sinks.
+    assert "payout.completed amount differs from the stored payout amount" in caplog.text
+    assert "999" not in caplog.text and "1000" not in caplog.text
 
 
 @pytest.mark.asyncio

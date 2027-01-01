@@ -28,7 +28,7 @@ _ip = itertools.count(10)
 
 
 def _h() -> dict[str, str]:
-    return {"X-Forwarded-For": f"192.0.9.{next(_ip) % 250 + 1}"}
+    return {"X-Real-IP": f"192.0.9.{next(_ip) % 250 + 1}"}
 
 
 def _pem(key: ec.EllipticCurvePrivateKey | rsa.RSAPrivateKey) -> str:

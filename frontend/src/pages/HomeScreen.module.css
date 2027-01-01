@@ -198,7 +198,7 @@
   display: grid;
   gap: var(--le-space-xs);
   align-content: start;
-  min-height: 14rem;
+  min-height: 21rem;
   padding: var(--le-space-lg);
   overflow: hidden;
   border: 1px solid var(--le-neon-line-strong);
@@ -449,6 +449,7 @@
 
 .stateDetail {
   display: grid;
+  min-height: 13rem;
   gap: var(--le-space-sm);
   padding-top: var(--le-space-sm);
   border-top: 1px solid var(--le-border);
@@ -632,6 +633,73 @@
 
 .streakLine[data-lit] .flameState { color: var(--le-success-text); }
 
+
+/* Primer pliegue móvil: prioriza el saludo y la acción principal sin ocultar
+   evidencia ni controles. El detalle de «Tu estado» queda después de la CTA. */
+@media (max-width: 480px) {
+  .screen {
+    gap: var(--le-space-sm);
+    padding: var(--le-space-sm) var(--le-space-sm) var(--le-space-2xl);
+  }
+
+  .head {
+    gap: var(--le-space-2xs);
+    padding: var(--le-space-sm) var(--le-space-md);
+  }
+
+  .head > .decor {
+    top: var(--le-space-sm);
+    right: var(--le-space-sm);
+    width: 3.25rem;
+    opacity: 0.16;
+  }
+
+  .title { font-size: var(--le-fs-2xl); }
+
+  .trackMeta { line-height: var(--le-lh-snug); }
+
+  .prepEvidence {
+    min-height: 3.75rem;
+    margin-top: var(--le-space-2xs);
+    gap: var(--le-space-2xs);
+  }
+
+  .disclaimer { margin-top: var(--le-space-2xs); }
+
+  .today {
+    min-height: 20rem;
+    padding: var(--le-space-md);
+  }
+
+  .todayMain { gap: var(--le-space-2xs); }
+
+  .todayDecor {
+    width: 3.5rem;
+    opacity: 0.12;
+  }
+
+  .nextName { font-size: var(--le-fs-lg); }
+  .nextHint { font-size: var(--le-fs-sm); }
+
+  .study {
+    min-height: 48px;
+    margin-top: var(--le-space-2xs);
+    font-size: var(--le-fs-md);
+  }
+
+  .quickMetrics {
+    gap: var(--le-space-xs);
+    margin-top: var(--le-space-xs);
+    padding-top: var(--le-space-xs);
+  }
+
+  .quickMetric { font-size: var(--le-fs-xs); }
+  .quickIcon { width: 1.75rem; height: 1.75rem; }
+
+  /* Reserva el espacio del detalle que entra al acabar de cargar currículo/skills. */
+  .state { min-height: 19rem; }
+}
+
 /* ── Escritorio (53.22, panel 40 del dueño) ─────────────────────────────
    Tres filas: «Tu preparación» y «Hoy toca»; «Tu estado» con el progreso por
    dominio abierto; racha y misiones. Mismos datos y componentes que en móvil. */
@@ -668,7 +736,7 @@
   .head > :not(.decor) { max-width: none; }
 
   .today {
-    min-height: 18rem;
+    min-height: 21rem;
     padding: var(--le-space-xl);
   }
 
@@ -689,6 +757,7 @@
   }
 
   .state {
+    min-height: 18rem;
     padding: var(--le-space-xl);
   }
 
