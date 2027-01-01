@@ -11,13 +11,14 @@ core/entitlements.user_meets_tier, which neither rail bypasses. Wrapping that
 in an ABC would duplicate the contract, not add one, and risks the live,
 tested Stripe path for no behavioral gain (see the migration's docstring).
 
-Field names and the Authorization-header auth mechanism verified live against
-https://www.revenuecat.com/docs/integrations/webhooks and
-https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields
-(2026-09-27) — RevenueCat also offers an *optional* HMAC-SHA256 signature
-(X-RevenueCat-Webhook-Signature); this only implements the Authorization
-header, the one always-available mechanism ("the only option for security
-for the Webhooks tool" per RevenueCat's own docs at the time of writing).
+Field names and the Authorization-header mechanism were verified
+against RevenueCat's webhook docs. The dashboard Authorization header remains
+mandatory. RevenueCat also supports optional HMAC-SHA256 signing:
+X-RevenueCat-Webhook-Signature uses `t=<unix>,v1=<hex>` over the exact raw
+body bytes prefixed by `<timestamp>.`. When
+REVENUECAT_WEBHOOK_HMAC_SECRET is configured, this service requires the HMAC
+header and enforces the configured timestamp tolerance (300 seconds by
+default).
 """
 
 from __future__ import annotations
@@ -96,8 +97,17 @@ def _verify_hmac_signature(
 
     raw_timestamp = parts.get("t", "")
     supplied_signature = parts.get("v1", "")
-    if not raw_timestamp.isascii() or not raw_timestamp.isdecimal():
+    if (
+        not raw_timestamp.isascii()
+        or not raw_timestamp.isdecimal()
+        or len(raw_timestamp) > 12
+    ):
         raise ValueError("Invalid RevenueCat HMAC timestamp")
+    if len(supplied_signature) != 64 or any(
+        character not in "0123456789abcdefABCDEF"
+        for character in supplied_signature
+    ):
+        raise ValueError("Invalid RevenueCat HMAC signature")
     try:
         signature_bytes = bytes.fromhex(supplied_signature)
     except ValueError as exc:
