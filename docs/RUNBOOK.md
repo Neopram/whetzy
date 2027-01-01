@@ -188,16 +188,7 @@ alembic current
 alembic downgrade -1
 ```
 
-Current Alembic HEAD: `20261116_skill_bkt_params` (79 migrations; repository HEAD and migration-file count recorded in the 2027-01-01 state sync; re-run `alembic heads` against the target database before any production migration). The preceding chain
-after `20261101_llm_calls` (76), which chains after `20261101_whetzy2036_base` (75), which chains after `20261028_response_selection` (74),
-which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
-after `20261010_tutor_tokens`, which chains after `20261010_oauth_pkce` (#177: both were
-born from the same parent and their merges left two heads, which took production down on
-2026-10-11); before that, `20261004_current_question_id` (#127, renamed from
-`20261004_study_session_current_question` by the #165 hotfix — the original
-39-char id overflowed `alembic_version`'s `varchar(32)` and crashed
-production; 55 migrations, from 2026-10-10); before that this line said
-`20261004_tracks_is_active`, 54 migrations, from 2026-10-04)
+Current Alembic HEAD: `20261116_skill_bkt_params` (79 migration files in the repository snapshot of 2027-01-01). This is the repository's declared head, **not proof** that production has applied it. Inspect the target environment before changing it. Historical incidents remain in the version files and `docs/restore_log.md`.
 
 Always recompute — never trust this line:
 

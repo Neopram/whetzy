@@ -606,7 +606,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | **DECIDIDA** 2026-11-06 (ADR-99 #12): Sonnet = `claude-sonnet-5-5`, Haiku = `claude-haiku-5-5`; Fable y Opus vetados; tabla de `CLAUDE.md` al día | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
-| H.66 | CI sin runner otra vez (`runner_id: 0`, 2 s; serie 49 y #345): revisar Actions (ADR-81 #4) | Dueño |
+| H.66 | Hallazgo histórico de 2026-11-06 (`runner_id: 0`, 2 s; serie 49 y #345). Evidencia del 2027-01-01: Actions sí ejecuta jobs; el bloqueo vigente son fallos de pasos, documentados en `docs/ESTADO_VERIFICADO_2027-01-01.md`. Reevaluar runners si vuelve a ocurrir `runner_id: 0`. | Dueño |
 
 ## 5. Bitácora de decisiones
 
