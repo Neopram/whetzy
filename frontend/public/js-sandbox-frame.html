@@ -43,9 +43,10 @@
             return value.slice(0, MAX_LOG_ARG_CHARS);
           case "number":
           case "boolean":
-          case "bigint":
           case "undefined":
             return String(value);
+          case "bigint":
+            return "[BigInt]";
           case "symbol":
             return "[Symbol]";
           case "function":
