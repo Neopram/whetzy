@@ -58,7 +58,7 @@ flowchart TD
 | Pg-5 | Unicidad sin savepoint en `grant_credits`/`register_referral` | Baja | `economy.py:78-97,364-376` |
 | Pg-6 | Pagos de instructor duplicables por periodo (sin único) — solo con marketplace encendido | Media (latente) | `instructor_service.py:183-198` |
 | Pg-7 | `spend_fifo` sin bloqueo propio | Media | `economy.py:175-210` |
-| Pg-8 | Idempotencia/orden y reembolsos de Stripe/RevenueCat | **Mitigación en validación en #523**: ledger idempotente/ordenado; `TRANSFER` y `CANCELLATION` con `cancel_reason=CUSTOMER_SUPPORT` (reembolso) quedan en `manual_review`; las expiraciones de otra transacción no revocan la suscripción activa. Falta que CI del HEAD exacto pase y que Owner defina resolución/retención de la cola. |
+| Pg-8 | Idempotencia/orden y reembolsos de Stripe/RevenueCat | **Mitigación en validación en #523**: ledger idempotente/ordenado; `TRANSFER` y reembolsos (`CANCELLATION`/`EXPIRATION` con `CUSTOMER_SUPPORT`) quedan en `manual_review`; `BILLING_ERROR` no cambia el estado ni revoca acceso hasta `EXPIRATION`; expiraciones de otra transacción no revocan la suscripción activa. Falta que CI del HEAD exacto pase y que Owner defina resolución/retención de la cola. |
 | Pg-9 | Grants recurrentes con expiración nula/no válida | **Mitigación propuesta en rama #523**: los tres rails exigen fecha válida/futura y precio reconocido; `manual_review` sin grant. CI pendiente; cuentas manuales/grandfathered quedan para decisión separada. |
 | Pg-10 | Creador sin camino de compra vivo | Informativo | `paddle_billing.py:129-141` |
 | Pg-11 | Reembolso de certificación borra la fila (corregido en #409, no integrado) | Media | `certification.py:285-308` |
