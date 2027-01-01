@@ -210,6 +210,11 @@ test.describe('JavaScript opaque-origin sandbox isolation', () => {
     // X-Frame-Options:SAMEORIGIN can reject a sandboxed iframe once its
     // document receives an opaque origin; frame-ancestors is the embedding gate.
     expect(response.headers()['x-frame-options']).toBeUndefined();
+    // The top-level app retains COOP/COEP for Pyodide and SharedArrayBuffer.
+    // The bounded opaque-origin child does not use either feature and must not
+    // inherit COEP:credentialless, which prevents Firefox from starting its Blob Worker.
+    expect(response.headers()['cross-origin-opener-policy']).toBeUndefined();
+    expect(response.headers()['cross-origin-embedder-policy']).toBeUndefined();
 
     const result = await runExercise(page, [
       "console.log('origin=' + self.origin);",
