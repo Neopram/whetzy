@@ -116,7 +116,7 @@ were removed on 2026-10-13: nothing in the API used them.
 
 Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
 row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **14,021 questions / 35 tracks /
-912 skills / 912 lessons / 1,335 glossary terms**, every question with a canonical
+963 skills (tree verified 2027-01-01) / 912 lessons / 1,335 glossary terms (last documented snapshot)**, every question with a canonical
 `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
 carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
 Executable questions (`fill_blank_exec` / `fix_bug` / `sql_exec` / `js_exec`) have

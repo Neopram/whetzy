@@ -47,11 +47,11 @@ profundidad de producto*, no adquisición.
 
 ## 1. Estado del banco hoy (fuente: `check_question_bank.py` + `check_docs.py`)
 
-| Métrica | Valor 2026-10-16 | Comando |
+| Métrica | Valor (fecha indicada en aviso de sincronización) | Comando |
 |---|---|---|
 | Tracks | **35** (track01–23 + track26–30 + track40–46) | `python scripts/check_docs.py` |
-| Módulos (unidad de presentación en la web; el plan mide skills, ADR-54) | **211** | ídem |
-| Skills | **912** | ídem |
+| Módulos (unidad de presentación en la web; el plan mide skills, ADR-54) | **224** (árbol 2027-01-01) | ídem |
+| Skills | **963** (IDs distintos; árbol 2027-01-01) | ídem |
 | Preguntas | **14.021** | `python scripts/check_question_bank.py` |
 | Lecciones | **912** (una por skill: las 912 skills tienen lección) | `python scripts/catalog_coverage.py --json` |
 | Glosario | **1.335** | `check_docs.py` |
@@ -555,7 +555,7 @@ agente y no reproducido (probable); el resto de cifras antiguas se retiraron.
 | Brilliant | 14 cursos de CS, 35 de matemáticas | curso | [A] brilliant.org/topics/coding |
 | Mimo | 4 rutas de carrera + 8 cursos; lecciones de 5 min | ruta | [A] mimo.org |
 | Tutorials Dojo / Udemy (AWS) | 6 simulacros × 65 = 390 preguntas por examen (Maarek, Bonso); TD: 7–9 simulacros cronometrados | pregunta | [A] (Udemy devolvió 403) |
-| **Whetzy** | 24 tracks de aprendizaje + 11 certificaciones · 912 skills · 14.021 preguntas | skill | `catalog_coverage.py` |
+| **Whetzy** | 24 tracks de aprendizaje + 11 certificaciones · 963 skills (árbol 2027-01-01) · 14.021 preguntas (último dato documentado, 2026-10-16) | skill | `project_snapshot.py` + `catalog_coverage.py` |
 
 **Lectura honesta (2026-10-01, ADR-54):**
 - En **amplitud** Whetzy ya supera a su competencia directa: Boot.dev enseña en 3 rutas y

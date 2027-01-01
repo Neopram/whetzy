@@ -46,7 +46,7 @@ El manifiesto `scripts/metas_catalogo.json` conserva 45 filas de catálogo: 24 t
 
 El ledger y el catálogo aún muestran el último bloque de cifras documentado (14.021 preguntas, 912 lecciones y 1.335 términos de glosario, con medición declarada de 2026-10-16). No se vuelven a presentar aquí como recuentos actuales, porque en esta revisión no se ejecutó `scripts/project_snapshot.py`, `scripts/catalog_coverage.py` ni `scripts/check_docs.py`.
 
-**Discrepancia confirmada:** los 912 skills publicados en documentos antiguos no coinciden con los 963 IDs distintos que hay ahora en `tracks.json`. Antes de modificar el resto de cifras canónicas, ejecutar en un checkout limpio:
+**Discrepancia confirmada:** los 912 skills publicados en documentos antiguos no coinciden con los 963 IDs distintos que hay ahora en `tracks.json`. La página de catálogo también declaraba 211 cursos/módulos; se ha actualizado `CATALOG_COURSES` a 224, el total de módulos del árbol actual. Antes de modificar el resto de cifras canónicas, ejecutar en un checkout limpio:
 
 ```bash
 python scripts/project_snapshot.py
@@ -55,7 +55,7 @@ python scripts/check_docs.py
 python scripts/ledger.py check
 ```
 
-Después deben sincronizarse, con esa salida, `docs/AUTONOMOUS_STATE.md`, `docs/CATALOGO_MAESTRO.md`, `docs/ARCHITECTURE.md` y cualquier cifra pública vigilada por `check_docs.py`. No copiar estimaciones ni inferir recuentos a partir del número de archivos.
+Después deben sincronizarse, con esa salida, `docs/AUTONOMOUS_STATE.md`, las cifras de preguntas/lecciones/glosario de `docs/CATALOGO_MAESTRO.md` y `docs/ARCHITECTURE.md`, y cualquier cifra pública vigilada por `check_docs.py`. Las cifras estructurales ya actualizadas son tracks, módulos/cursos y skills. No copiar estimaciones ni inferir recuentos a partir del número de archivos.
 
 ## 3. Estado actual de CI y PR
 
