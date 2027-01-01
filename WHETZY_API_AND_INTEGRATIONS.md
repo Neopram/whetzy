@@ -232,4 +232,4 @@ Documentación de la API pública: [`docs/API.md`](docs/API.md) (se mantiene all
 | GET | `/health/ready` | public |
 
 
-PR #523 propone una cola de lectura de webhooks con revisión manual en `GET /api/v1/admin/billing/provider-events/review` (Owner + 2FA). Devuelve solo metadatos y referencias pseudónimas; nunca payload bruto, aliases de RevenueCat ni subscription IDs sin proteger. La resolución de `REFUND`/`TRANSFER` y la retención del ledger siguen requiriendo decisión del Owner.
+PR #523 propone una cola de lectura de webhooks con revisión manual en `GET /api/v1/admin/billing/provider-events/review` (Owner + 2FA). Devuelve solo metadatos y referencias pseudónimas; nunca payload bruto, aliases de RevenueCat ni subscription IDs sin proteger. La resolución de `TRANSFER` y de reembolsos (`CANCELLATION`/`EXPIRATION` con `CUSTOMER_SUPPORT`) y la retención del ledger siguen requiriendo decisión del Owner; `BILLING_ERROR` no revoca acceso antes de `EXPIRATION`.
