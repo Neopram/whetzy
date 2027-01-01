@@ -11,6 +11,7 @@ Covers:
 - INITIAL_PURCHASE → activates subscription, tier from entitlement_ids
 - RENEWAL → refreshes expiry
 - CANCELLATION → status=canceled, access NOT revoked immediately (39.31 handles the cutoff)
+- CANCELLATION with CUSTOMER_SUPPORT (refund) → manual_review pending Owner policy
 - EXPIRATION → is_premium False, status=expired
 - unknown entitlement_id → no-op (200, user untouched)
 - unknown app_user_id → no-op 200
@@ -468,6 +469,53 @@ async def test_cancellation_does_not_revoke_access_immediately(client, user, db_
     # Still premium — access continues until subscription_expires_at (39.31).
     assert user.is_premium is True
     assert user.subscription_tier == "plus"
+
+
+async def test_customer_support_refund_is_manual_review_and_does_not_change_entitlement(
+    client, user, db_session, monkeypatch
+):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_HMAC_SECRET", "")
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    transaction_id = f"refund-{user.id}"
+    purchase = _event(
+        "INITIAL_PURCHASE",
+        str(user.id),
+        entitlement_ids=[ENTITLEMENT_PLUS],
+        expiration_at_ms=int(time.time() * 1000) + 30 * 86_400_000,
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=purchase, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    refund_event = _event(
+        "CANCELLATION",
+        str(user.id),
+        cancel_reason="CUSTOMER_SUPPORT",
+        original_transaction_id=transaction_id,
+        transaction_id=f"txn-{user.id}",
+    )
+    event_id = json.loads(refund_event)["event"]["id"]
+    response = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=refund_event, headers=_rc_headers()
+    )
+    assert response.status_code == 200, response.text
+
+    await db_session.refresh(user)
+    assert user.is_premium is True
+    assert user.subscription_status == "active"
+    row = await db_session.scalar(
+        select(BillingProviderEvent).where(
+            BillingProviderEvent.provider == "revenuecat",
+            BillingProviderEvent.event_id == event_id,
+        )
+    )
+    assert row is not None
+    assert row.status == "manual_review"
+    assert row.review_reason == "refund_owner_decision_required"
 
 
 async def test_expiration_revokes_access(client, user, db_session, monkeypatch):
