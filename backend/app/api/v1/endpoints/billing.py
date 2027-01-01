@@ -349,9 +349,13 @@ async def revenuecat_webhook(
         # Neither source nor destination aliases are persisted or inferred here.
         final_status = "manual_review"
         review_reason = "transfer_owner_decision_required"
-    elif event_type == "REFUND":
-        # Refund ownership and paid-through access policy are still an Owner
-        # decision; retain evidence without silently granting or revoking.
+    elif event_type == "REFUND" or (
+        event_type == "CANCELLATION" and event.get("cancel_reason") == "CUSTOMER_SUPPORT"
+    ):
+        # RevenueCat reports subscription refunds as CANCELLATION with
+        # cancel_reason=CUSTOMER_SUPPORT, not as a separate REFUND event type.
+        # Refund ownership and paid-through access remain an Owner decision;
+        # retain evidence without silently granting or revoking access.
         final_status = "manual_review"
         review_reason = "refund_owner_decision_required"
     elif user is None:
