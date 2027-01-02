@@ -11,6 +11,7 @@ Frontend: React + Capacitor.
 
 | Quieres… | Lee |
 |---|---|
+| Iniciar cualquier sesión de agente y conocer la jerarquía obligatoria de instrucciones | [`../AGENTS.md`](../AGENTS.md) (punto de entrada común; leer completo antes de trabajar) |
 | Saber qué está hecho, qué está en curso y qué bloquea el humano | **`AUTONOMOUS_STATE.md`** (ledger; fuente de verdad; `python scripts/ledger.py next`) |
 | Operar una sesión (rama + PR, sin `master`; ADR-45) | `ORCHESTRATOR.md`, **`PROMPT_CONTROL_TOTAL.md`** y `../CLAUDE.md` |
 | Plan ultracode del 2026-10-16: oleadas de código sin contenido (serie 42); la Oleada 0 de documentación ya se ejecutó (prompt en `archive/`) | **`PLAN_ULTRACODE.md`** |

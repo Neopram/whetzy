@@ -54,7 +54,7 @@ docker-compose.yml, .github/workflows/ci.yml, .env.example
 ```
 
 ## Status
-Start at `docs/README.md`. The source of truth for progress and human blockers is
+Agents must start with [`AGENTS.md`](AGENTS.md), the mandatory shared instruction entry point, before following the [documentation index](docs/README.md). The source of truth for progress and human blockers is
 `docs/AUTONOMOUS_STATE.md`; the scope is `docs/CATALOGO_MAESTRO.md`; the honest
 competitive position (fixed weights, latest recalculation in §14) is
 `docs/competitive-teardown.md`. `docs/STATUS.md` is a historical per-session log.
