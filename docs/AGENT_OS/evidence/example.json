@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "bundle_id": "waos.evidence-reference",
+  "target_repo": "Neopram/whetzy",
+  "branch": "feat/example-evidence-bundle",
+  "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "ci_runs": [
+    {
+      "id": 1001,
+      "workflow": "CI",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "test_results": [
+    {
+      "id": "unit-tests",
+      "command": "python -m pytest tests/ -q",
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "result": "passed"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ci-main",
+      "kind": "ci_run",
+      "locator": "1001",
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "tests-main",
+      "kind": "test_result",
+      "locator": "unit-tests",
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "review-main",
+      "kind": "independent_review",
+      "locator": "review-001",
+      "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ci-green",
+      "statement": "The continuous integration workflow completed successfully on the exact commit under review.",
+      "classification": "fact",
+      "evidence_refs": [
+        "ci-main",
+        "tests-main",
+        "review-main"
+      ]
+    }
+  ],
+  "approvals": {
+    "owner_approved": true,
+    "independent_reviewed": true,
+    "reviewer_role": "independent-reviewer",
+    "review_id": "review-001",
+    "reviewed_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "open_findings": 0
+}

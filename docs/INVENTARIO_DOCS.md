@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 101 |
+| referencia-viva | 102 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **257** |
+| **Total** | **258** |
 
 ## Raíz del repo y otras carpetas
 
@@ -310,6 +310,8 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
+
+| `docs/AGENT_OS/README.md` | referencia-viva | contrato, arquitectura y límites de Agent Operating System (WAOS), generaciones 1–5 y comandos de validación | se mantiene junto a los contratos JSON, scripts y pruebas dedicadas | 2027-01-02 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 

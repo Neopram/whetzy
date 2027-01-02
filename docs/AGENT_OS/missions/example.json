@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "waos.generation3.reference-mission",
+  "target_repo": "Neopram/whetzy",
+  "base_sha": "5dc70391c85a6790cf8f2a679168c2e8fdd599e2",
+  "budget": {
+    "max_iterations": 6,
+    "max_tokens": 50000,
+    "max_seconds": 3600,
+    "max_tool_calls": 100
+  },
+  "tasks": [
+    {
+      "id": "inventory-baseline",
+      "objective": "Inspect the repository baseline and collect verifiable evidence for the selected engineering objective.",
+      "depends_on": [],
+      "roles": [
+        "mission-architect",
+        "reverse-engineer"
+      ],
+      "packages": [
+        "full-audit",
+        "reverse-engineering"
+      ],
+      "budget": {
+        "max_iterations": 2,
+        "max_tokens": 16000,
+        "max_seconds": 600,
+        "max_tool_calls": 30
+      },
+      "write_scope": false,
+      "approval": {
+        "owner_required": false,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Baseline evidence is indexed and reproducible."
+      ],
+      "expected_evidence": [
+        "Exact commit SHA",
+        "Source paths and test results"
+      ],
+      "stop_conditions": [
+        "Target branch or SHA mismatch",
+        "Sensitive data exposure"
+      ]
+    },
+    {
+      "id": "implement-approved-scope",
+      "objective": "Implement only the owner-approved and allowlisted change set derived from the verified baseline.",
+      "depends_on": [
+        "inventory-baseline"
+      ],
+      "roles": [
+        "principal-engineer",
+        "backend-specialist",
+        "security-guardian"
+      ],
+      "packages": [
+        "architecture",
+        "development",
+        "security-audit"
+      ],
+      "budget": {
+        "max_iterations": 2,
+        "max_tokens": 24000,
+        "max_seconds": 1800,
+        "max_tool_calls": 50
+      },
+      "write_scope": true,
+      "approval": {
+        "owner_required": true,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "Diff remains within approved paths and budgets.",
+        "No hard-denied action is attempted."
+      ],
+      "expected_evidence": [
+        "Exact diff and changed-file list",
+        "Focused regression tests"
+      ],
+      "stop_conditions": [
+        "Approval missing or revoked",
+        "Diff budget exceeded",
+        "Security gate failure"
+      ]
+    },
+    {
+      "id": "verify-and-review",
+      "objective": "Independently verify implementation behavior, policy compliance and evidence completeness before release consideration.",
+      "depends_on": [
+        "implement-approved-scope"
+      ],
+      "roles": [
+        "verification-engineer",
+        "adversarial-auditor",
+        "independent-reviewer"
+      ],
+      "packages": [
+        "testing",
+        "adversarial-review",
+        "release-readiness"
+      ],
+      "budget": {
+        "max_iterations": 2,
+        "max_tokens": 10000,
+        "max_seconds": 1200,
+        "max_tool_calls": 20
+      },
+      "write_scope": false,
+      "approval": {
+        "owner_required": false,
+        "independent_review_required": true
+      },
+      "acceptance": [
+        "All required tests have exact-SHA evidence.",
+        "Findings and residual risks are documented."
+      ],
+      "expected_evidence": [
+        "CI run tied to exact head SHA",
+        "Independent review report"
+      ],
+      "stop_conditions": [
+        "Critical test failure",
+        "Evidence cannot be reproduced"
+      ]
+    }
+  ]
+}
