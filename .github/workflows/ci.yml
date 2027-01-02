@@ -297,3 +297,29 @@ jobs:
           name: whetzy-debug-${{ github.sha }}
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+
+  waos:
+    name: WAOS contracts and adversarial regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Run WAOS validation and adversarial suites
+        run: |
+          python -m pytest -q \
+            tests/test_agent_os.py \
+            tests/test_agent_os_governance.py \
+            tests/test_agent_os_orchestrator.py \
+            tests/test_agent_os_evidence.py \
+            tests/test_agent_os_connectors.py \
+            tests/test_prompt_script_factory.py \
+            tests/test_waos_hierarchy.py
