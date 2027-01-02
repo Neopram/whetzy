@@ -26,3 +26,17 @@
 # la cabecera no distingue a quien hizo opt-in (test: paddle.checkout.test.tsx).
 /u/*
   X-Robots-Tag: noindex
+
+# The exercise document is only framed with sandbox="allow-scripts" (no
+# allow-same-origin). Its response policy pins the trusted bootstrap script;
+# the bootstrap creates one Blob Worker with an opaque origin and no network.
+# The host receives results only over a transferred MessagePort.
+/js-sandbox-frame.html
+  ! X-Frame-Options
+  ! Cross-Origin-Opener-Policy
+  ! Cross-Origin-Embedder-Policy
+  ! Content-Security-Policy
+  # X-Frame-Options:SAMEORIGIN rejects an opaque sandboxed frame in some browsers.
+  # frame-ancestors 'self' below restricts embedding while sandbox="allow-scripts"
+  # (without allow-same-origin) remains the execution-origin boundary.
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-xtoOw+nc5lsjse7wCbgj8GQHousdOtcph3XvQ9yynmw=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'

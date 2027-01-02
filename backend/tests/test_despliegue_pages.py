@@ -50,11 +50,11 @@ def test_la_api_de_produccion_no_es_el_frontend() -> None:
 
 
 def test_la_csp_deja_hablar_con_la_api() -> None:
-    """Cada `connect-src` de `public/_headers` incluye el origen de `VITE_API_URL`.
+    """La CSP global y la de checkout permiten llamar a la API.
 
-    Cambiar la URL de la API sin tocar la CSP deja el bundle apuntando a un
-    origen que el navegador bloquea: todas las llamadas fallan sin respuesta
-    del servidor (2026-10-17, paso a `api.whetzy.com`).
+    Las políticas por ruta de workers/sandboxes pueden y deben ser más
+    restrictivas: por ejemplo, el frame JavaScript opaco usa
+    `connect-src 'none'` deliberadamente y no debe heredar permisos de red.
     """
     env = (FRONTEND / ".env.production").read_text(encoding="utf-8")
     m = re.search(r"^VITE_API_URL=(\S+)$", env, re.MULTILINE)
@@ -62,10 +62,32 @@ def test_la_csp_deja_hablar_con_la_api() -> None:
     url = urlparse(m.group(1))
     origen = f"{url.scheme}://{url.netloc}"
     cabeceras = (FRONTEND / "public" / "_headers").read_text(encoding="utf-8")
-    politicas = re.findall(r"connect-src ([^;]+);", cabeceras)
-    assert politicas, "public/_headers sin connect-src"
-    sin_api = [p for p in politicas if origen not in p.split()]
-    assert not sin_api, f"connect-src sin {origen}: {sin_api}"
+
+    # Cloudflare Pages _headers may define route-specific CSP overrides.
+    # Split by path markers instead of treating every intentionally isolated
+    # worker policy as the app's global policy.
+    marcadores = list(re.finditer(r"(?m)^(/\*|/[^\s]+)\s*$", cabeceras))
+    secciones: dict[str, str] = {}
+    for index, marcador in enumerate(marcadores):
+        fin = marcadores[index + 1].start() if index + 1 < len(marcadores) else len(cabeceras)
+        secciones[marcador.group(1)] = cabeceras[marcador.start():fin]
+
+    politicas_api = []
+    for ruta in ("/*", "/checkout"):
+        bloque = secciones.get(ruta, "")
+        politicas_api.extend(re.findall(r"connect-src ([^;]+);", bloque))
+    assert politicas_api, "public/_headers sin connect-src global/checkout"
+    sin_api = [p for p in politicas_api if origen not in p.split()]
+    assert not sin_api, f"connect-src global/checkout sin {origen}: {sin_api}"
+
+    sandbox = secciones.get("/js-sandbox-frame.html")
+    if sandbox is not None:
+        assert "connect-src 'none'" in sandbox
+        assert "frame-ancestors 'self'" in sandbox
+        # The child sandbox has its own strict CSP and does not need
+        # cross-origin isolation; the application shell keeps global COOP/COEP.
+        assert "! Cross-Origin-Opener-Policy" in sandbox
+        assert "! Cross-Origin-Embedder-Policy" in sandbox
 
 
 def test_hay_package_lock() -> None:

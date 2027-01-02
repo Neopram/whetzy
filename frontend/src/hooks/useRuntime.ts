@@ -1,15 +1,8 @@
 // Unified runtime abstraction over Python (Pyodide), SQL (sql.js), and JS.
 //
-// Both usePyodide and useSqlRuntime are always called unconditionally (React
-// hook rules). Each accepts a `disabled` flag so only the active runtime
-// actually creates its worker. Passing the runtime type to this hook routes
-// the returned { status, runCode } to the correct underlying runtime.
-//
-// Supported runtimes:
-//   'python' — Pyodide WASM, used for fill_blank_exec and fix_bug questions
-//   'sql'    — sql.js WASM (SQLite), used for sql_exec questions
-//   'js'     — Blob URL Web Worker sandbox: no eval on main thread, console
-//              captured, timeout via terminate(), no DOM access
+// JavaScript exercises run in a Blob Worker created by a sandboxed iframe with
+// an opaque origin. The host can terminate the entire frame on timeout; student
+// code never runs in the app origin or has access to the host DOM.
 
 import { usePyodide } from './usePyodide';
 import { useSqlRuntime } from './useSqlRuntime';
@@ -17,50 +10,119 @@ import type { RunResult } from './usePyodide';
 
 export type RuntimeType = 'python' | 'sql' | 'js';
 
-// Worker source is inlined as a string so it can be loaded via Blob URL with
-// no extra build step and no CDN dependency (red line 5). The Worker has no
-// DOM access by design (Workers never do), and `new Function` runs in the
-// Worker global scope — isolated from the main thread. console.log/warn/error/
-// info are all redirected to the logs array so the learner sees full output.
-const JS_WORKER_SRC = `
-self.onmessage = function(e) {
-  var logs = [];
-  var _log = function() {
-    var args = Array.prototype.slice.call(arguments);
-    logs.push(args.map(function(x) {
-      return typeof x === 'object' ? JSON.stringify(x) : String(x);
-    }).join(' '));
-  };
-  var c = { log: _log, error: _log, warn: _log, info: _log, debug: _log };
-  try {
-    new Function('console', e.data.code)(c);
-    self.postMessage({ output: logs.join('\\n'), error: null, timedOut: false });
-  } catch (err) {
-    self.postMessage({ output: logs.join('\\n'), error: err.message, timedOut: false });
-  }
-};
-`;
+// A page may run only one learner JavaScript exercise at a time. This is
+// backpressure, not a browser memory quota: the browser still controls worker
+// memory, but multiple simultaneous workers cannot multiply that pressure.
+const MAX_CONCURRENT_JS_RUNS = 1;
+let activeJsRuns = 0;
 
 function runJs(code: string, timeoutMs = 5000): Promise<RunResult> {
+  if (activeJsRuns >= MAX_CONCURRENT_JS_RUNS) {
+    return Promise.resolve({
+      output: '',
+      error: 'A JavaScript exercise is already running. Wait for it to finish and try again.',
+      timedOut: false,
+    });
+  }
+
+  activeJsRuns += 1;
+  const effectiveTimeoutMs = Number.isFinite(timeoutMs)
+    ? Math.min(30_000, Math.max(100, Math.floor(timeoutMs)))
+    : 5000;
+
   return new Promise<RunResult>((resolve) => {
-    const blob = new Blob([JS_WORKER_SRC], { type: 'application/javascript' });
-    const url = URL.createObjectURL(blob);
-    const worker = new Worker(url);
     let settled = false;
+    let channel: MessageChannel | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let frame: HTMLIFrameElement | undefined;
+
     const settle = (result: RunResult) => {
       if (settled) return;
       settled = true;
-      clearTimeout(timer);
-      worker.terminate();
-      URL.revokeObjectURL(url);
+      if (timer !== undefined) clearTimeout(timer);
+      if (frame) {
+        frame.onload = null;
+        frame.onerror = null;
+      }
+      channel?.port1.close();
+      frame?.remove();
+      activeJsRuns = Math.max(0, activeJsRuns - 1);
       resolve(result);
     };
-    const timer = setTimeout(() => {
-      settle({ output: '', error: null, timedOut: true });
-    }, timeoutMs);
-    worker.onmessage = (e) => settle(e.data as RunResult);
-    worker.onerror = (e) => settle({ output: '', error: e.message ?? 'Worker error', timedOut: false });
-    worker.postMessage({ code });
+
+    try {
+      frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('title', 'Isolated JavaScript exercise');
+      frame.tabIndex = -1;
+      frame.referrerPolicy = 'no-referrer';
+      Object.assign(frame.style, {
+        position: 'fixed',
+        width: '0',
+        height: '0',
+        border: '0',
+        opacity: '0',
+        pointerEvents: 'none',
+      });
+
+      // The iframe's own watchdog terminates the worker at effectiveTimeoutMs.
+      // This later timer is only a fail-safe for a frame that never responds.
+      timer = setTimeout(() => {
+        settle({ output: '', error: 'Isolated runtime watchdog did not respond', timedOut: true });
+      }, effectiveTimeoutMs + 3000);
+
+      frame.onerror = () => settle({
+        output: '',
+        error: 'Isolated JavaScript frame could not be loaded',
+        timedOut: false,
+      });
+      frame.onload = () => {
+        if (!frame?.contentWindow) {
+          settle({ output: '', error: 'Isolated JavaScript frame is unavailable', timedOut: false });
+          return;
+        }
+        channel = new MessageChannel();
+        channel.port1.onmessage = (event: MessageEvent<RunResult>) => {
+          const value = event.data;
+          if (
+            !value ||
+            typeof value.output !== 'string' ||
+            typeof value.timedOut !== 'boolean'
+          ) {
+            settle({ output: '', error: 'Invalid isolated runtime result', timedOut: false });
+            return;
+          }
+          settle({
+            output: value.output.slice(0, 64 * 1024),
+            error: value.error == null ? null : String(value.error).slice(0, 2048),
+            timedOut: value.timedOut,
+          });
+        };
+        channel.port1.onmessageerror = () => settle({
+          output: '',
+          error: 'Isolated runtime result could not be decoded',
+          timedOut: false,
+        });
+        channel.port1.start();
+        // The frame has an opaque origin, so "*" is required. The transferred
+        // MessagePort is the only return path; window messages are not trusted.
+        frame.contentWindow.postMessage(
+          { code, timeoutMs: effectiveTimeoutMs }, '*', [channel.port2],
+        );
+      };
+
+      frame.src = '/js-sandbox-frame.html';
+      document.body.append(frame);
+    } catch (caught) {
+      settle({
+        output: '',
+        error: caught instanceof Error
+          ? caught.message.slice(0, 2048)
+          : 'Isolated JavaScript frame could not be initialized',
+        timedOut: false,
+      });
+    }
   });
 }
 

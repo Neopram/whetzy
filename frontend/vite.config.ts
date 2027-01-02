@@ -22,6 +22,58 @@ import { injectBuildVersion } from './scripts/swVersion.js'
  * to `_redirects`, so this plugin exists purely to make local `vite preview`
  * measurements trustworthy, not to change any production behavior.
  */
+function exerciseWorkerCspPlugin(): Plugin {
+  const policies: Record<string, string> = {
+    '/js-sandbox-frame.html':
+      "default-src 'none'; script-src 'sha256-xtoOw+nc5lsjse7wCbgj8GQHousdOtcph3XvQ9yynmw=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+    '/sql-worker.js':
+      "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+    '/pyodide-worker.js':
+      "default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+  };
+  return {
+    name: 'exercise-worker-csp',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+
+        // Vite's global server.headers would also apply to the opaque-origin
+        // exercise document. Keep app isolation on every other route, but do
+        // not set COOP/COEP on the sandbox frame.
+        if (pathname === '/js-sandbox-frame.html') {
+          res.removeHeader('X-Frame-Options');
+          res.removeHeader('Cross-Origin-Opener-Policy');
+          res.removeHeader('Cross-Origin-Embedder-Policy');
+        } else {
+          res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+          res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+        }
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? '').split('?')[0];
+        const policy = policies[pathname];
+        if (policy) res.setHeader('Content-Security-Policy', policy);
+
+        // Mirror the dev server's route-scoped cross-origin isolation policy.
+        if (pathname === '/js-sandbox-frame.html') {
+          res.removeHeader('X-Frame-Options');
+          res.removeHeader('Cross-Origin-Opener-Policy');
+          res.removeHeader('Cross-Origin-Embedder-Policy');
+        } else {
+          res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+          res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+        }
+        next();
+      });
+    },
+  };
+}
+
 function cloudflarePrettyUrlsPreviewPlugin(): Plugin {
   return {
     name: 'cloudflare-pretty-urls-preview',
@@ -414,6 +466,7 @@ function typecheckPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     typecheckPlugin(),
+    exerciseWorkerCspPlugin(),
     buildCommitMetaPlugin(),
     swVersionPlugin(),
     react(),
@@ -451,12 +504,8 @@ export default defineConfig({
     // answered 403 to every @fontsource font, so the visual regression saw the
     // fallback font and failed 64/64 (2026-10-25).
     fs: { allow: [resolve(__dirname, '..'), realpathSync(resolve(__dirname, 'node_modules'))] },
-    // Cross-Origin isolation required by SharedArrayBuffer (pyodide interrupt).
-    // COEP credentialless allows CDN resources without opt-in CORP headers.
-    headers: {
-      'Cross-Origin-Opener-Policy': 'same-origin',
-      'Cross-Origin-Embedder-Policy': 'credentialless',
-    },
+    // Cross-origin isolation headers are applied by exerciseWorkerCspPlugin
+    // so the opaque-origin JavaScript frame can be excluded from them.
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
@@ -470,10 +519,6 @@ export default defineConfig({
   // the app but not sign in or run an exec question, which is most of what is
   // worth checking there.
   preview: {
-    headers: {
-      'Cross-Origin-Opener-Policy': 'same-origin',
-      'Cross-Origin-Embedder-Policy': 'credentialless',
-    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
